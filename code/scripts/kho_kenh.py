@@ -1,0 +1,166 @@
+"""KHO KENH YouTube chua dung — dem va tim them (nguoi dung 29/11: tu tim kenh moi + chu de tot moi dem).
+
+    py -X utf8 scripts/kho_kenh.py dem                 # so kenh dung duoc ngay, theo chu de
+    py -X utf8 scripts/kho_kenh.py tim [--muc 150]     # thieu thi chay tim_99_link toi khi kho >= muc (chay dem, lau)
+    py -X utf8 scripts/kho_kenh.py cho-duyet [120]     # in kenh chua duyet cho Claude doc
+    py -X utf8 scripts/kho_kenh.py duyet <tep.json>    # gop ket qua Claude duyet {"ok":[cid], "bo":{cid: ly do}}
+CHI kenh Claude duyet OK (data/kho_kenh_duyet.json) moi duoc gan cho nick (29/11: loc tu dong con lot hoat hinh tre em, bong da, meme).
+
+Kenh DUNG DUOC = dat bo loc tim_99_link + loc so bo chuoi_89 (tre em, ban quyen, Nam A, trung chu...)
+  - KHONG nam trong bat ky lich nao cua app (profile_schedules — bai hoc 29/11: chi doc link_DA_DUNG.txt thi gan trung)
+  - khong thuoc chu de cam (data/danh_gia_chu_de.json "cam", mac dinh: game vui, khac)
+  - tieu de mau khong nhieu game/thuong hieu (RE_LOAI_TIEU_DE)
+  - kenh >= 100k sub phai da soat tich xanh = 'giu'
+Trong so chu de (uu tien chu de hieu qua) doc tu data/danh_gia_chu_de.json — Claude cap nhat moi toi.
+"""
+import json, os, re, subprocess, sys
+from collections import Counter
+S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
+sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
+import db_app, loc_giau_mat
+
+DANH_GIA_CD = os.path.join(DA, "data", "danh_gia_chu_de.json")
+KHO_DUYET = os.path.join(DA, "data", "kho_kenh_duyet.json")   # {"ok": [cid], "bo": {cid: ly_do}} — Claude duyet moi toi
+SHORTS_TOI_THIEU = 30
+CAM_MAC_DINH = ["khac"]   # 06/12: nguoi dung cho lam game + meme → bo "game vui" khoi danh sach cam
+# 29/11 loc tu dong con lot: hoat hinh tre em (Blaze), bong da, meme → loai them theo ten/handle
+RE_LOAI_THEM = re.compile(r"(monster ?machines|blaze|paw ?patrol|peppa|spongebob|nick ?jr|disney|pokemon|football|soccer|futbol|slime)", re.I)  # 06/12: bo pov vi nguoi dung muon thu chu de POV (Claude duyet tay)
+
+
+def doc_json(ten, mac=None):
+    """Doc data/<ten> (json), loi/thieu → mac."""
+    try: return json.load(open(os.path.join(DA, "data", ten), encoding="utf-8"))
+    except (OSError, ValueError): return mac
+
+
+def thieu_theo_chu_de(muc_cd=20):
+    """01/12: chu de TOT (trong so >= 1) hoac DANG THU ma kho (qua loc, chua dung) < muc_cd kenh → {chu_de: so kenh dang co}.
+    Bai hoc 01/12: tong kho 316 >= 150 nen dem nao cung bo tim, trong khi quan su (tang fl nhanh nhat) chi con 1 kenh duyet."""
+    ts, cam = doc_danh_gia_cd()["trong_so"], set(doc_danh_gia_cd()["cam"])
+    bo = set(doc_duyet()["bo"])
+    co = Counter(k["chu_de"] for k in kho() if k["cid"] not in bo)   # da duyet OK + cho duyet (kenh Claude da bo khong tinh)
+    can = {cd for cd, w in ts.items() if float(w) >= 1.0 and cd not in cam}
+    can |= {cd for cd, t in ((doc_json("thu_chu_de.json", {}) or {}).get("chu_de") or {}).items() if t.get("trang_thai") in ("tim_kenh", "dang_thu")}
+    return {cd: co.get(cd, 0) for cd in sorted(can) if co.get(cd, 0) < muc_cd}
+
+
+def doc_duyet():
+    try: d = json.load(open(KHO_DUYET, encoding="utf-8"))
+    except (OSError, ValueError): d = {}
+    d.setdefault("ok", []); d.setdefault("bo", {})
+    return d
+
+
+def cho_duyet(n=120):
+    """Kenh trong kho CHUA duoc Claude duyet (ok/bo) — de Claude doc ten + tieu de mau va quyet.
+    02/12: xep theo UU TIEN CHU DE truoc (chu de dang thu + trong so cao + it kenh OK), roi moi toi view,
+    de chu de tot nhat (vd quan su 65 kho / 5 OK) khong bi ket cuoi hang."""
+    d = doc_duyet(); xong = set(d["ok"]) | set(d["bo"])
+    ds = kho()
+    ok_cd = Counter(k["chu_de"] for k in ds if k["cid"] in set(d["ok"]))
+    ts = (doc_danh_gia_cd().get("trong_so") or {})
+    thu = {cd for cd, t in ((doc_json("thu_chu_de.json", {}) or {}).get("chu_de") or {}).items() if t.get("trang_thai") in ("tim_kenh", "dang_thu")}
+    def diem(cd):
+        return (1.3 if cd in thu else float(ts.get(cd, 1.0))) + (0.5 if ok_cd[cd] < 10 else 0)
+    cho = [k for k in ds if k["cid"] not in xong]
+    return sorted(cho, key=lambda k: (-diem(k["chu_de"]), -(k.get("trung_vi_chung") or 0)))[:n]
+
+
+def doc_danh_gia_cd():
+    try: d = json.load(open(DANH_GIA_CD, encoding="utf-8"))
+    except (OSError, ValueError): d = {}
+    d.setdefault("cam", CAM_MAC_DINH); d.setdefault("trong_so", {})
+    return d
+
+
+def kenh_trong_app():
+    """Tap @handle / channel/<id> (chu thuong) dang nam trong lich cua app (bat hay tat)
+    + kenh cac MAY KHAC trong cum dang dung (02/12, scripts/cum.py — chua co data/cum.json thi khong co gi them)."""
+    c = db_app.ket_noi(); ds = [u for (u,) in c.execute("select youtube_url from profile_schedules where youtube_url is not null and youtube_url != ''")]
+    try:
+        import cum
+        if cum.ds_may(): ds += list(cum.kenh_may_khac())
+    except Exception as loi:
+        print(f"  [kho_kenh] khong hoi duoc cum: {loi}", file=sys.stderr)
+    ra = set()
+    for u in ds:
+        m = re.search(r"youtube\.com/(@[^/?]+|channel/[^/?]+)", u or "", re.I)
+        if m: ra.add(m.group(1).lower())
+    return ra
+
+
+def kho():
+    """→ list kenh dung duoc (dict danh_gia + 'chu_de'), sap theo trung vi view giam dan."""
+    import chuoi_89 as c
+    import kiem_tich_xanh as kx
+    con, _ = c.loc_so_bo()
+    tx = {x["cid"]: x["ket_luan"] for x in kx.ket_qua().values()}
+    trong_app, cam = kenh_trong_app(), set(doc_danh_gia_cd()["cam"])
+    ra = []
+    for k in con:
+        h = (k.get("handle") or "").lower()
+        if h in trong_app or f"channel/{k['cid']}".lower() in trong_app: continue
+        if (k.get("sub") or 0) >= c.SUB_TICH_XANH and tx.get(k["cid"]) != "giu": continue
+        if RE_LOAI_THEM.search((k.get("ten") or "") + " " + h): continue
+        if (k.get("so_shorts_mau") or 0) < SHORTS_TOI_THIEU: continue   # 06/12: chi lam Short, kenh < 30 Shorts trong 60 moi nhat bi loai
+        mau = k.get("mau") or []
+        if mau and sum(1 for s in mau if c.RE_LOAI_TIEU_DE.search(s)) >= max(2, len(mau) // 4): continue
+        cd = c.dung_chu_de(k) or c.m.chu_de_cua(k)
+        if cd in cam: continue
+        if loc_giau_mat.la_nau_an(cd) and loc_giau_mat.cham(k)[0] == "lo_mat": continue   # 06/12: nau an chi lay kenh giau mat
+        ra.append({**k, "chu_de": cd})
+    return sorted(ra, key=lambda k: -(k.get("trung_vi_chung") or 0))
+
+
+def da_duyet():
+    """06/12 nguoi dung: KHONG can duyet tay. Moi kenh trong kho (da qua bo loc tu dong) deu gan duoc, tru kenh da danh dau 'bo'
+    (data/kho_kenh_duyet.json van dung de loai tay khi can)."""
+    bo = set(doc_duyet()["bo"])
+    return [k for k in kho() if k["cid"] not in bo]
+
+
+def dem():
+    ds = kho(); ok = {k["cid"] for k in da_duyet()}
+    theo = Counter(k["chu_de"] for k in ds if k["cid"] in ok)
+    print(f"KHO KENH qua loc: {len(ds)} | Claude da duyet OK (gan duoc ngay): {len(ok)} | cho duyet: {len(cho_duyet(10**6))}")
+    for cd, n in theo.most_common(): print(f"  {cd}: {n}")
+    return len(ok), dict(theo)
+
+
+def xuat_cho_duyet(n=120):
+    """In kenh cho duyet dang gon (cid | handle | ten | sub | chu de | 6 tieu de mau) cho Claude doc."""
+    for k in cho_duyet(n):
+        mau = " || ".join((k.get("mau") or [])[:5])   # 02/12: gon hon de duyet 250 kenh/toi khong ton them token
+        print(f"{k['cid']} | {k.get('handle')} | {k.get('ten')} | sub {k.get('sub')} | {k.get('quoc_gia')} | {k['chu_de']}"
+              f"{' | chia phan' if k.get('chia_phan') else ''} | {mau[:300]}")
+
+
+def tim(muc):
+    r = subprocess.run(["powershell", "-NoProfile", "-Command", "Get-CimInstance Win32_Process -Filter \"Name like 'py%'\" | % { $_.CommandLine }"],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
+    if "tim_99_link" in r or "tim_link_yt" in r: print("Đang có lượt tìm kênh khác chạy → thoát (không chạy chồng)"); return
+    n, _ = dem()
+    thieu = thieu_theo_chu_de()
+    if n >= muc and not thieu: print(f"Kho {n} >= {muc}, khong chu de nao thieu: khong can tim"); return
+    if thieu: print("Chu de thieu kenh (OK + cho duyet < 20): " + ", ".join(f"{cd} {v}" for cd, v in thieu.items()))
+    import tim_99_link as m
+    tong_dat = sum(1 for k in m.t.doc_jsonl(m.t.DANH_GIA) if k.get("dat"))
+    muc_tieu = tong_dat + max(int((muc - n) * 2), 20 * len(thieu))   # ~1/2 kenh dat qua duoc loc so bo + chua dung
+    print(f"Thieu {muc - n} kenh → tim_99_link --muc-tieu {muc_tieu} (hien dat {tong_dat})")
+    subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "tim_99_link.py"), "--muc-tieu", str(muc_tieu)], cwd=DA,
+                   env={**os.environ, "CHI_CHU_DE": "|".join(thieu)})   # co chu de thieu → chi tim key cua chu de do
+    dem()
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if not a or a[0] == "dem": dem()
+    elif a[0] == "tim": tim(int(a[a.index("--muc") + 1]) if "--muc" in a else 150)
+    elif a[0] == "cho-duyet": xuat_cho_duyet(int(a[1]) if len(a) > 1 else 120)
+    elif a[0] == "duyet":   # duyet <tep json {"ok":[cid], "bo":{cid: ly do}}> — gop vao kho_kenh_duyet.json
+        moi = json.load(open(a[1], encoding="utf-8")); d = doc_duyet()
+        d["ok"] = sorted(set(d["ok"]) | set(moi.get("ok", [])) - set(moi.get("bo", {})))
+        d["bo"].update(moi.get("bo", {}))
+        json.dump(d, open(KHO_DUYET, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(f"Da gop: ok {len(d['ok'])}, bo {len(d['bo'])}"); dem()
+    else: sys.exit(__doc__)

@@ -1,0 +1,108 @@
+# 02 — Setup acc: tìm kênh nguồn → lên lịch đăng → đổi tên/@/bio/avatar
+
+Thứ tự cho 1 lô acc mới: đăng nhập xong (file 01) → tìm/chọn kênh nguồn → lưu lịch TẮT + nạp video → kiểm → BẬT lịch → (≥ 1 ngày sau) đổi hồ sơ.
+
+---
+
+## 2.1 Tìm link kênh YouTube nguồn
+
+### Luật chọn kênh
+- **Khi tìm CHỦ ĐỀ / ngách mới cho kênh** (và chỉ lúc đó): đọc trước `C:\code\du-an-tool-profile v2\tai_lieu\dieu_khoan_tiktok.md` (điều khoản TikTok tóm tắt, tự cập nhật ngày 1 hằng tháng) — nhất là mục AI, nội dung không nguyên bản, tin sai. Việc khác không cần đọc file này.
+- Người Mỹ xem hiểu: **tiếng Anh hoặc không lời**. Loại kênh Nam Á (Ấn, Pakistan…), kể cả tiêu đề tiếng Anh nhưng khán giả Ấn.
+- **Chưa có TikTok riêng**: trang About không có link TikTok; @ cùng tên trên TikTok không phải tài khoản đang hoạt động; kênh ≥ 100k sub phải qua `kiem_tich_xanh.py` (có TikTok tích xanh / chính chủ ≥ 100k follower thì bỏ).
+- **Kho đủ dùng**: > 40 video (máy đăng 2 bài/ngày → 40 video ≈ 20 ngày), nhiều video ≥ 1.000 view. Kênh ít Shorts nhưng nhiều video dài → dùng **chia phần**.
+- Bỏ kênh tiêu đề lặp / chỉ có hashtag.
+- **Tránh chủ đề dễ bị TikTok gõ**: giải đua/thể thao lớn có bản quyền (MotoGP, F1, bóng đá giải lớn), clip streamer nổi tiếng, rượu, tin chính trị.
+- **Không trùng** kênh nào đang dùng (sổ `data/kenh_youtube.json` + lịch trong app; có máy khác thì cả máy khác).
+- Số sub: không giới hạn.
+
+### Lệnh
+```powershell
+python -X utf8 scripts/tim_link_yt.py --muc-tieu 200          # tìm tới khi đủ 200 kênh đạt (chạy lâu, chạy nền)
+python -X utf8 scripts/kiem_tich_xanh.py --tong-ket            # kênh >= 100k sub: soát TikTok chính chủ
+#   kênh có kết quả 'xem' → người dùng xem bằng mắt → ghi quyết định vào QUYET_DINH → kiem_tich_xanh.py --ap-dung
+python -X utf8 scripts/tim_link_yt.py --bao-cao --muc-tieu 5000   # xuất danh sách đạt
+python -X utf8 scripts/xuat_kho_link.py <nhãn ngày>               # kho link: Shorts / chia phần → data/tim_link_2110/kho_link_<ngày>.json + xlsx Desktop
+python -X utf8 scripts/tim_link_yt.py --kiem-lai                  # NGAY TRƯỚC khi giao kênh cho profile
+```
+- Kết quả nằm ở `data/tim_link_2110/` (`danh_gia.jsonl`, `link_CHUA_DUNG.txt`, `link_DA_DUNG.txt`, `link_BO.json`). Chạy lại được, tự bỏ kênh/từ khoá đã làm.
+- Từ khoá tìm nằm trong `KEY_GOC` × `DUOI` đầu file `tim_link_yt.py` — người dùng muốn ngách khác (vd chó mèo, nấu ăn, DIY) thì sửa danh sách này.
+- Kênh không lời (không phải tiếng Anh nhưng xem là hiểu) được đánh dấu `khong_loi='cho_ai'` trong `danh_gia.jsonl` → Claude liệt kê cho người dùng xem tay rồi quyết.
+- Người dùng tự đưa danh sách link: vẫn phải soát đủ luật trên (TikTok riêng, trùng, kho) trước khi gán.
+
+### Kênh đã chết / hết video
+- `python -X utf8 scripts/kiem_rieng_tu.py` → kênh nguồn bị riêng tư (403) / bị xoá (404) → cần thay kênh.
+- Báo cáo tình hình đăng bài (file 03) có mục "Hết video / còn < 9 video" → thay hoặc nạp thêm kênh trong ngày.
+
+---
+
+## 2.2 Lên lịch đăng
+
+### Luật lịch
+- **2 bài/ngày/profile**, 2 slot cách nhau ~12 giờ, rải đều cả ngày (không dồn đêm).
+- Hai profile **chung server proxy cách nhau ≥ 20 phút**, **chung thành phố ≥ 5 phút**, **mỗi khung 3 phút tối đa 6 bài** toàn máy. Profile bật chia phần tính là chiếm 25 phút.
+- Không sửa lịch trong ±15 phút quanh giờ đăng của chính profile đó.
+
+### Cấu hình chuẩn (qua API, `scripts/mcp.py`)
+```python
+from mcp import may
+cfg = {'profile': pid, 'enabled': False, 'youtubeUrl': 'https://www.youtube.com/@Kenh/shorts', 'timeSlots': ['08:15', '20:40'],
+       'caption': '', 'hashtags': '', 'contentType': 'both', 'videoSource': 'youtube',
+       'useAiContent': True, 'aiTargetLang': 'en', 'postOrder': 'popular', 'minViews': 0, 'maxViews': 0,
+       'splitEnabled': False, 'splitMode': 'minutes', 'splitOverMinutes': 10, 'splitPartMinutes': 5,
+       'forceMinDuration': False, 'splitRandomOne': False}
+may.json_tool('schedule_save', cfg)                       # 1. lưu TẮT
+may.json_tool('schedule_import_channel', {'profile': pid, 'contentType': 'both'}, timeout=120)   # 2. nạp video (chạy nền trong app)
+may.json_tool('schedule_get', {'profile': pid})           # 3. đọc lại: so từng trường + đếm video chờ
+# 4. bật: schedule_save với y nguyên cfg nhưng 'enabled': True → đọc lại lần nữa
+```
+- `contentType` chỉ nhận `"video" | "short" | "both"` (KHÔNG phải `"shorts"`).
+- `useAiContent` cần token DeepSeek trong app; không có thì app báo `NO_TOKEN` → đặt `False` và tự điền caption/hashtag.
+- **Kênh chỉ dùng Shorts**: link `/shorts`. App khi nạp vẫn có thể đọc cả tab `/videos` → `scripts/nap68.py` có luồng diệt yt-dlp đọc `/videos` để chỉ lấy Shorts (bản mẫu: sửa danh sách đầu vào). Sau khi nạp, đếm `video_type` trong hàng chờ; lọt video dài thì `schedule_videos` action `clear` rồi nạp lại.
+- **Kênh chia phần** (ít Shorts, nhiều video dài): `'splitEnabled': True, 'splitMode': 'minutes', 'splitOverMinutes': 10, 'splitPartMinutes': 5`, nạp cả video dài.
+- **Không chạy 2 lượt nạp cùng lúc.** Đang giờ đăng dày mà nạp xong thấy bài lỗi tải mới → dừng nạp (đọc kênh nhiều làm YouTube chặn proxy tải của app).
+- Thử tải 1–4 video đầu hàng chờ, hoặc đăng thật 1 bài bằng `schedule_trigger` (ĐĂNG THẬT — hỏi người dùng trước).
+- `schedule_enable` bật/tắt **cả máy hoặc cả folder**, không dùng cho từng profile. Bật cả folder phải loại acc đã bán + folder "tắt lịch", bật xong kiểm lại.
+
+### Xếp giờ + kiểm luật
+- Bản mẫu thuật toán: `scripts/xep_1000.py` (chu kỳ 8 giờ + kiểm luật). Lô nhỏ: Claude tự chọn giờ trống rồi kiểm.
+- Kiểm (chỉ đọc): `python -X utf8 scripts/kiem_gian_cach_0311.py <id,id,...>` → không được có vi phạm mới. Cần `data/nord_thanh_pho_us.json` + `data/sheet_tt_us/nord_host_city.json` (bảng server Nord → thành phố; proxy không phải Nord thì thành phố để trống, chỉ kiểm chung server + khung 3 phút).
+
+### Thay kênh cho profile đang chạy
+Bản mẫu `scripts/ap_dung_2411.py` (chép ra file mới, đổi đường dẫn bảng kế hoạch): mỗi nick sao lưu lịch → lưu TẮT kênh mới (giữ giờ cũ) → nạp → kiểm → thử tải → BẬT lại; né ±15 phút giờ đăng. Bảng kế hoạch: `{"<pid>": [ {handle, cid, ten, sub, quoc_gia, link, chia_phan, kho_that, ...} ]}` (phần tử đầu = kênh chính) + file `.tsv` cùng tên (cột: pid, @tiktok, handle, …, link ở cột 7).
+
+### Ghi sổ (bắt buộc)
+- Sao lưu rồi ghi `data/kenh_youtube.json` mục `phan_cong`: `{profile_id, tiktok, kenh, channel_id, ten_kenh, sub, ...}` — mỗi kênh chỉ thuộc 1 profile.
+- Thêm link vào `data/tim_link_2110/link_DA_DUNG.txt`.
+- Ghi `tasks/todo.md`: lô nào, profile nào nhận kênh nào, giờ nào.
+
+---
+
+## 2.3 Đổi tên / @ / bio / avatar
+
+### Luật
+- Chỉ đổi ở folder làm việc chính (acc đang nuôi). Acc mới đăng nhập chờ ≥ 1 ngày. Đổi @ khoá 30 ngày, tên khoá 7 ngày.
+- Tên ≤ 30 ký tự, bio ≤ 80 ký tự (emoji tính 2–3), @ 2–24 ký tự `a-z 0-9 _ .`.
+- Hồ sơ hợp ngách kênh nguồn và ngôn ngữ khán giả; kiểu đặt @/tên/bio **hỏi người dùng** (đưa 3–5 phương án cho họ chọn), không áp kiểu cố định.
+- Không trùng: soát gốc @ (bỏ phần đuôi chung, bỏ "s" cuối) và độ giống tên ≥ 0,85 với mọi acc đã có.
+- Đổi avatar trước, hoặc cách lần đổi tên/bio ≥ 48 giờ.
+
+### Lệnh
+Bảng `.tsv` (dòng đầu tiêu đề, cột **Profile**, **Tên**, **@username**, **Bio**; cách nhau Tab hoặc `|`):
+```powershell
+python -X utf8 scripts/kiem_at_trong.py data/doi_ho_so_<ddmm>.tsv --ghi      # @ còn trống không; trùng thì thử đuôi "duoi_at_thay_the" (cau_hinh.json, hỏi người dùng)
+# Ít profile (1 luồng, nghỉ 60 giây/profile):
+python -X utf8 doi_ho_so.py data/doi_ho_so_<ddmm>.tsv --chi-kiem               # điền form rồi Cancel, không lưu
+python -X utf8 doi_ho_so.py data/doi_ho_so_<ddmm>.tsv --chi 93                 # đổi thật 1 profile
+python -X utf8 doi_ho_so.py data/doi_ho_so_<ddmm>.tsv                          # cả bảng
+# Nhiều profile (vài luồng, mỗi acc Nord 1 profile mở một lúc, tự né giờ đăng):
+python -X utf8 scripts/doi_hang_loat.py data/doi_ho_so_<ddmm>.tsv --luong 3 [--folder "<tên folder>"]
+python -X utf8 scripts/doi_hang_loat.py data/avatar_<ddmm>.txt --avatar --luong 4 --anh <thư mục ảnh <id>.jpg>
+# Sau lượt chạy:
+python -X utf8 scripts/check_info_lai.py     # cho app cập nhật @ mới (mỗi acc cách nhau >= 60 giây)
+python -X utf8 scripts/dem_ho_so.py          # đếm acc đã đổi @/tên/bio
+```
+- Dừng êm `doi_hang_loat`: tạo tệp `data/DUNG_doi_hang_loat`; **xoá tệp này trước khi chạy lại**.
+- Kết quả: `<bảng>.ket_qua.jsonl`; chạy lại tự bỏ profile đã OK. Ô nào đã đúng thì không điền lại.
+- "Something went wrong" khi lưu = TikTok chặn sửa hồ sơ acc đó → để yên vài ngày, thử lại bằng mẫu 15–20 acc.
+- Không chạy cùng lúc với đăng nhập / soi Studio (luật vàng 1).

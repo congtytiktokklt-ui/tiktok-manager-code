@@ -1,0 +1,22 @@
+# Sổ thí nghiệm (giám đốc điều hành rà mỗi CN; kết luận xong → sổ quyết định)
+
+| Bắt đầu | Thí nghiệm | Nhóm | Ngày so | Trạng thái |
+|---|---|---|---|---|
+| 30/11 | Nuôi profile vs không nuôi | id ≥ 398 chẵn = nuôi, lẻ = không | 09/12 (task `ab-nuoi-ket-qua`) | đang chạy — chưa tự đổi quy trình |
+| 30/11 | post_order newest vs popular (chống "Trùng") | 25 nick newest | 05/12 (task `so-ket-qua-newest`) | đang chạy — chưa nhân ra máy |
+| 01/12 | Chrome 158 vs 150 | id ≥ 398 theo (id//4)%2 | 06/12 (task `so-chrome-158-150`) | đang chạy |
+| 01/12 | Vòng thử chủ đề mới (hàng không, rèn, trang trại, tàu biển) | ~15% nick mới, 6 nick/chủ đề | ~11/12 (Phòng Nội dung chấm) | đang thử — trang trại, rèn khởi đầu tốt |
+| 04/12 | Soft-start nick mới + bắt 0-view jail | nick mới | theo dõi tuần | soft-start đã chạy; soi_0view BẬT 04/12 (08:20 mỗi ngày) |
+| 04/12 | Chia lô nick mới 30% TEST / 70% ngách mạnh | `scripts/phan_lo.py` TY_LE_TEST | theo dõi tuần | đang chạy |
+| 04/12 | ĐỀ XUẤT: cắt khúc 60–90s thay vì 3 phút | 20 thử / 20 đối chứng | 7 ngày | đề xuất — chờ chỗ (sau 06/12) + duyệt |
+| 04/12 | ĐỀ XUẤT: điền 3–4 hashtag chủ đề cho nick nguồn ít hashtag | 20 nick | 7 ngày | đề xuất — hoặc bật AI caption (cần token DeepSeek) |
+| 05/12 | Kênh nguồn NHỎ (<50k sub) vs LỚN (≥50k) | CHỈ nick TEST lô 6t0: THỬ 410 411 413 414 422 425 430 434 440 451 453 454 461 463 465 · ĐỐI CHỨNG 412 415 421 423 431 432 433 442 462 464 424 441 443 450 455 (`data/thi_nghiem_kenh_nho.json`) — không xếp thêm thí nghiệm khác lên 30 nick này | 14/12 (task `so-ket-qua-kenh-nho`) | đang chạy (bật lịch 06/12) — chưa nhân rộng |
+| 05/12 | ĐỀ XUẤT: đổi Chrome 150→158 cho nick CŨ (kiểm 158 có tự làm view lên không, hay do lô acc) | 15 thử id 300–349 → chrome_version 158 / 15 đối chứng cùng dải, cùng chủ đề; loại nick newest/nuôi/kênh nhỏ; thử 2 nick trước | 7 ngày | đề xuất — chờ chỗ (7 đang chạy) + CHỈ khi so-chrome-158-150 (06/12) ủng hộ 158 |
+
+## Cập nhật 05/12 (người dùng duyệt hết)
+- A/B nuôi: DỜI so từ 09/12 → ~16/12 (mới 7/63 nick id≥398 đăng bài, lô 6t0 bật 06/12).
+- Newest vs popular: so xong 05/12 → NGANG (yếu: 25 nick chọn vì đang Trùng, không cùng điểm xuất phát). ĐÓNG, không nhân ra máy, không dời.
+- Chrome 158 vs 150: giữ 06/12; kết quả lệch tuổi nick/lô, đọc kèm lưu ý.
+- Chủ đề thử: 16 chủ đề; 10 chưa có nick vì nick mới đăng nhập 0/50 (hộp thư chưa có mã). Tỷ lệ khám phá 15%→25%. Chưa có nick sau 7 ngày kể từ lúc có suất → giữ, không bỏ vì chưa có số liệu.
+- 3 ĐỀ XUẤT (cắt 60–90s, hashtag 3–4, Chrome 150→158 nick cũ): ĐÃ DUYỆT, nhưng chỉ chạy khi có chỗ nick (không xếp lên 30 nick kênh nhỏ) và Chrome chỉ sau kết quả 06/12.
+- Luật xử 0-view/view kém: xem tasks/todo.md ngày 05/12.

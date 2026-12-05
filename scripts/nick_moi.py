@@ -57,7 +57,10 @@ def doc_file_nick(tep):
     for d in open(tep, encoding="utf-8-sig", errors="replace").read().splitlines():   # -sig: bo BOM cua Notepad
         c = [x.strip() for x in d.strip().split("|")]
         if len(c) < 4 or not c[0] or not c[1] or "@" not in c[2]: loi += d.strip() != ""; continue
-        ra.append({"ten_dang_nhap": c[0], "mat_khau": c[1], "email": c[2], "mat_khau_outlook": c[3]})
+        n = {"ten_dang_nhap": c[0], "mat_khau": c[1], "email": c[2], "mat_khau_outlook": c[3]}
+        # 06/12: cot 7 = mail khoi phuc shop cai san (fviainboxes) — PHAI giu, thieu thi Phase 1 doc ma o smvmail nham hop (50 nick 467-516 hong)
+        if len(c) == 7 and "@" in c[6] and c[6].lower().endswith(".com"): n["email_khoi_phuc"] = c[6]
+        ra.append(n)
     return ra, loi
 
 
@@ -107,7 +110,7 @@ def nhan_file(that, tt):
         shutil.move(tep, os.path.join(HOP_THU, "da_nhan", f"{dt.datetime.now():%d%m_%H%M}_{os.path.basename(tep)}"))
         if thieu:   # nick chua co cho → tra lai hop thu de lan sau gan tiep
             with open(os.path.join(HOP_THU, f"{ten}_con_lai_{dt.datetime.now():%d%m_%H%M}.txt"), "w", encoding="utf-8") as f:
-                for n in thieu: f.write(f"{n['ten_dang_nhap']}|{n['mat_khau']}|{n['email']}|{n['mat_khau_outlook']}\n")
+                for n in thieu: f.write(f"{n['ten_dang_nhap']}|{n['mat_khau']}|{n['email']}|{n['mat_khau_outlook']}|||{n.get('email_khoi_phuc', '')}\n")
     return bc
 
 

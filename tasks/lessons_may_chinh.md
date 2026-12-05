@@ -103,3 +103,8 @@ Mỗi lần bị người dùng sửa hoặc gặp sự cố mới: ghi 1 dòng 
 
 ## 05/12 — Kiểm tên hiển thị trong DB: khoá là `nickName` (N hoa)
 - tiktok_account.user lưu tên ở `nickName`, không phải `nickname` → đọc sai khoá thì cả 40 nick "hỏng" giả. So tên luôn dùng `u.get("nickName")`.
+
+- 06/12: Đổi/nhận file acc của shop thì PHẢI kiểm cột mail khôi phục (cột 7) có vào file lô không (`grep -c email_khoi_phuc data/lo_*.json`). nick_moi.py từng bỏ cột này → 50 nick đăng nhập 0/50, tốn cả ngày. Gặp "chưa có thư mã" thì việc đầu tiên: so mail Microsoft gửi mã tới (che *** trong ảnh lỗi) với hộp tool đang đọc.
+
+## 06/12 — Đọc file đo phải lấy dòng MỚI NHẤT mỗi nick
+Nghe có vẻ "147 nick lỗi" nhưng đó là dòng lỗi cũ đã được đo lại thành công. Đếm dòng thô ≠ đếm nick. Trước khi kết luận "dữ liệu thiếu", gom theo nick (dòng đọc được mới nhất) rồi mới đếm; và đừng nói web/phiên "sai" khi chưa kiểm lại bằng số gốc.

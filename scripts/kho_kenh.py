@@ -17,13 +17,14 @@ import json, os, re, subprocess, sys
 from collections import Counter
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
-import db_app
+import db_app, loc_giau_mat
 
 DANH_GIA_CD = os.path.join(DA, "data", "danh_gia_chu_de.json")
 KHO_DUYET = os.path.join(DA, "data", "kho_kenh_duyet.json")   # {"ok": [cid], "bo": {cid: ly_do}} — Claude duyet moi toi
-CAM_MAC_DINH = ["game vui", "khac"]
+SHORTS_TOI_THIEU = 30
+CAM_MAC_DINH = ["khac"]   # 06/12: nguoi dung cho lam game + meme → bo "game vui" khoi danh sach cam
 # 29/11 loc tu dong con lot: hoat hinh tre em (Blaze), bong da, meme → loai them theo ten/handle
-RE_LOAI_THEM = re.compile(r"(monster ?machines|blaze|paw ?patrol|peppa|spongebob|nick ?jr|disney|pokemon|meme|football|soccer|futbol|\bpov\b|slime)", re.I)
+RE_LOAI_THEM = re.compile(r"(monster ?machines|blaze|paw ?patrol|peppa|spongebob|nick ?jr|disney|pokemon|football|soccer|futbol|slime)", re.I)  # 06/12: bo pov vi nguoi dung muon thu chu de POV (Claude duyet tay)
 
 
 def doc_json(ten, mac=None):
@@ -101,18 +102,21 @@ def kho():
         if h in trong_app or f"channel/{k['cid']}".lower() in trong_app: continue
         if (k.get("sub") or 0) >= c.SUB_TICH_XANH and tx.get(k["cid"]) != "giu": continue
         if RE_LOAI_THEM.search((k.get("ten") or "") + " " + h): continue
+        if (k.get("so_shorts_mau") or 0) < SHORTS_TOI_THIEU: continue   # 06/12: chi lam Short, kenh < 30 Shorts trong 60 moi nhat bi loai
         mau = k.get("mau") or []
         if mau and sum(1 for s in mau if c.RE_LOAI_TIEU_DE.search(s)) >= max(2, len(mau) // 4): continue
         cd = c.dung_chu_de(k) or c.m.chu_de_cua(k)
         if cd in cam: continue
+        if loc_giau_mat.la_nau_an(cd) and loc_giau_mat.cham(k)[0] == "lo_mat": continue   # 06/12: nau an chi lay kenh giau mat
         ra.append({**k, "chu_de": cd})
     return sorted(ra, key=lambda k: -(k.get("trung_vi_chung") or 0))
 
 
 def da_duyet():
-    """Kenh trong kho DA duoc Claude duyet OK — chi nhung kenh nay duoc gan cho nick."""
-    ok = set(doc_duyet()["ok"])
-    return [k for k in kho() if k["cid"] in ok]
+    """06/12 nguoi dung: KHONG can duyet tay. Moi kenh trong kho (da qua bo loc tu dong) deu gan duoc, tru kenh da danh dau 'bo'
+    (data/kho_kenh_duyet.json van dung de loai tay khi can)."""
+    bo = set(doc_duyet()["bo"])
+    return [k for k in kho() if k["cid"] not in bo]
 
 
 def dem():

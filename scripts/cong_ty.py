@@ -184,13 +184,16 @@ def main():
     if lx:
         ngay_lx, f_lx = lx[-1]
         plays, bop = [], 0
+        moi_nick = {}   # 06/12: moi nick CHI LAY dong doc duoc moi nhat (chay lai/do lai khong tinh 2 lan)
         for l in open(f_lx, encoding="utf-8"):
             try: d = json.loads(l)
             except ValueError: continue
-            p = d.get("pid")
+            if d.get("ok") or d.get("pid") not in moi_nick: moi_nick[d.get("pid")] = d
+        for p, d in moi_nick.items():
             if p in ban: continue
             vs = [v for v in (d.get("video") or []) if not v.get("isDelete")]
-            gia = [v for v in vs if BAY_GIO.timestamp() - (v.get("createTime") or 0) >= 86400]
+            # 06/12: chi video 1–7 ngay tuoi (truoc: moi video >=24h ke ca video thang truoc/kenh cu → so "view TV" lech, khong so duoc giua cac ngay)
+            gia = [v for v in vs if 86400 <= BAY_GIO.timestamp() - (v.get("createTime") or 0) <= 7 * 86400]
             for v in gia:
                 plays.append(v.get("play") or 0)
                 if v.get("shadow") == "yes" or v.get("penaltyFlag"): bop += 1

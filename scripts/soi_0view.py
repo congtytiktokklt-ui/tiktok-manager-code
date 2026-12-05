@@ -35,6 +35,12 @@ TUOI_GIO = 48
 TOI_THIEU_BAI = 3        # can >= 3 video du tuoi moi ket luan
 TY_LE_0VIEW = 0.8        # >= 80% video du tuoi ~0 view
 PAUSE_NGAY = 3
+# 06/12: LUAT CO SOM — nick it video (1-2 bai dau) bi gan co shadow "khong len FYP" ma luat jail o tren khong bat duoc (can >=3 video >=48h).
+# Co gan RAT SOM (video <6h da co co) va khong tu go (0/450 video go duoc) => biet som thi dung som, do phi video nguon.
+CO_SOM_TOI_THIEU = 2     # >= 2 video bi co
+CO_SOM_TY_LE = 0.8       # va >= 80% video (du 6 gio tuoi, sau ngay gan kenh) bi co
+CO_SOM_TUOI_GIO = 6
+DUNG_NICK_CO_SOM = False # False = CHI BAO (mac dinh, luat "tat lich thi hoi nguoi dung"); True = tu dung PAUSE_NGAY ngay nhu jail
 TRAN_DUNG = 20           # chong bat nham: 1 luot khong dung qua 20 nick
 
 
@@ -71,6 +77,20 @@ def video_du_tuoi(tu):
     return ra, os.path.basename(f)
 
 
+def nick_co_som(tu):
+    """pid -> (so video xet, so video bi co shadow). Chi video cong khai, chua xoa, sau ngay gan kenh, tuoi >= CO_SOM_TUOI_GIO."""
+    teps = sorted(glob.glob(os.path.join(DA, "data", "luot_xem", "[0-9]*.jsonl")), key=os.path.getmtime)
+    if not teps: return {}
+    moc = time.time() - CO_SOM_TUOI_GIO * 3600; ra = {}
+    for d in open(teps[-1], encoding="utf-8"):
+        x = json.loads(d)
+        if not x.get("ok"): continue
+        vs = [a for a in x["video"] if not a.get("isPrivate") and not a.get("isDelete")
+              and tu.get(x["pid"], 0) <= (a.get("createTime") or 0) <= moc]
+        if vs: ra[x["pid"]] = (len(vs), sum(1 for a in vs if a.get("shadow") == "yes"))
+    return ra
+
+
 def dat_bat(pid, bat):
     """schedule_save bat/tat lich, giu nguyen moi field khac. -> True neu DB khop."""
     cfg = json.loads(call("schedule_get", {"profile": pid})["result"]["content"][0]["text"])["config"]
@@ -99,18 +119,32 @@ def main():
         if near0 / len(plays) >= TY_LE_0VIEW:
             jail.append((pid, len(plays), round(statistics.median(plays), 1), near0))
 
+    # 2b) CO SOM (chua bi bat boi jail)
+    jail_ids = {j[0] for j in jail}
+    co_som = []
+    for pid, (n, y) in nick_co_som(ngay_gan()).items():
+        if pid in lich and pid not in ban and pid not in beta and str(pid) not in tt and pid not in jail_ids                 and y >= CO_SOM_TOI_THIEU and y / n >= CO_SOM_TY_LE:
+            co_som.append((pid, n, y))
     print(f"Nguồn: {tep or '(không có file)'}; đang tạm dừng: {sorted(map(int, tt))}")
     print(f"Sẽ BẬT LẠI (nghỉ đủ {PAUSE_NGAY} ngày): {sorted(bat_lai)}")
     print(f"Phát hiện 0-view jail (≥{TOI_THIEU_BAI} video ≥{TUOI_GIO}h, ≥{int(TY_LE_0VIEW*100)}% có <{VIEW_TOI_THIEU} view): {len(jail)} nick")
     for pid, n, med, near0 in jail: print(f"  #{pid}: {near0}/{n} video ~0 view (trung vị {med})")
 
+    print(f"Phát hiện CỜ SỚM (≥{CO_SOM_TOI_THIEU} video bị cờ shadow, ≥{int(CO_SOM_TY_LE*100)}% video ≥{CO_SOM_TUOI_GIO}h bị cờ): {len(co_som)} nick"
+          + ("" if DUNG_NICK_CO_SOM else "  [chỉ báo, chưa tự dừng]"))
+    for pid, n, y in co_som: print(f"  #{pid}: {y}/{n} video bị cờ")
+    if len(co_som) > TRAN_DUNG: print(f"⚠ Quá {TRAN_DUNG} nick cờ sớm — nghi sự kiện chung (TikTok / proxy), KHÔNG tự dừng."); dung_co_som = False
+    else: dung_co_som = DUNG_NICK_CO_SOM
     if len(jail) > TRAN_DUNG:
         print(f"⚠ Quá {TRAN_DUNG} nick ({len(jail)}) — nghi lỗi quét/proxy hàng loạt, KHÔNG tự dừng. Xem lại nguồn {tep}.")
         jail = []
     if not that:
         print("THỬ — thêm --that để làm thật"); return
 
-    dong = [f"## {dt.datetime.now():%H:%M} 0-view jail (nguồn {tep})"]
+    dong = [f"## {dt.datetime.now():%H:%M} 0-view jail + cờ sớm (nguồn {tep})"]
+    if co_som:
+        dong.append(f"- CỜ SỚM {len(co_som)} nick (≥{CO_SOM_TOI_THIEU} video bị cờ, ≥{int(CO_SOM_TY_LE*100)}%): " + ", ".join(f"#{p} ({y}/{n})" for p, n, y in co_som)
+                    + ("" if dung_co_som else " — CHỈ BÁO, chưa dừng; cần người dùng quyết dừng hay không"))
     for pid in bat_lai:
         if nuoi_lai:
             subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "nuoi_profile.py"), str(pid), "--that"], cwd=DA)
@@ -120,6 +154,8 @@ def main():
         else: ghi(f"#{pid}: LỖI bật lại lịch")
     json.dump(tt, open(TT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
+    if dung_co_som:
+        for pid, n, y in co_som: jail.append((pid, n, None, y))   # dung chung duong tam dung voi jail
     for pid, n, med, near0 in jail:
         if ss.sat_gio_dang(lich[pid], 15): ghi(f"#{pid}: hoãn dừng (sát giờ đăng)"); continue
         if dat_bat(pid, False):

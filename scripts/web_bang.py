@@ -12,6 +12,7 @@ Chay tay: py -X utf8 scripts/web_bang.py [--lan] [--cong 8686]
 from __future__ import annotations
 
 import argparse
+import collections
 import datetime as dt
 import glob
 import html
@@ -46,7 +47,7 @@ TEN_TASK = {
     "soi toan bo CN": "Soi toàn bộ Studio (Chủ nhật)",
     "thu ky moi gio": "Thư ký cập nhật bảng (mỗi giờ)",
     "tim kenh dem": "Tìm kênh (đêm)",
-    "dong bo cum 6h00": "Đồng bộ code từ máy chính (máy phụ)",
+    "dong bo cum 6h00": "Đồng bộ code giữa các máy",
     "web bang dieu khien": "Web bảng điều khiển này",
     "don rac CN 4h30": "Dọn nhẹ (Chủ nhật, chỉ chuyển vào lưu trữ)",
 }
@@ -366,7 +367,8 @@ def tab_cum() -> str:
     """Cum nhieu may: moi may 1 dong (song/tat, nick, bat lich, follower, loi 24h, phien ban code)."""
     import cum
     ds = cum.tong_quan_ca_cum()
-    pb_chinh = next((x.get("phien_ban_code") for x in ds if x.get("vai_tro") == "chinh"), None)
+    pbs = collections.Counter(x.get("phien_ban_code") for x in ds if x.get("song"))
+    lech = len(pbs) > 1   # cac may song dang chay 2 phien ban code khac nhau
     hang, tong = [], {"nick_doc": 0, "bat_lich": 0, "tong_fl": 0, "tang_fl_1n": 0, "ok24": 0, "loi24": 0}
     for x in ds:
         cs = x.get("chi_so", {}) or {}
@@ -374,16 +376,15 @@ def tab_cum() -> str:
         if not x.get("song"):
             hang.append(f'<tr><td><b>{e(x.get("ma_may"))}</b><small>{e(x.get("dia_chi"))}</small></td><td><span class="nhan do">tắt / không trả lời</span></td><td colspan="5"></td></tr>'); continue
         pb = x.get("phien_ban_code")
-        cu = pb_chinh and pb != pb_chinh
-        hang.append(f'<tr><td><b>{e(x.get("ma_may"))}</b> {e(x.get("ten", ""))}<small>{e(x.get("dia_chi"))} · {e(x.get("vai_tro"))}</small></td>'
-                    f'<td><span class="nhan {"vang" if cu else "xanh"}">{"code cũ" if cu else "khớp"}</span><small>{e(pb)} · {e(x.get("luc", ""))}</small></td>'
+        cu = lech
+        hang.append(f'<tr><td><b>{e(x.get("ma_may"))}</b> {e(x.get("ten", ""))}<small>{e(x.get("dia_chi"))}</small></td>'
+                    f'<td><span class="nhan {"vang" if cu else "xanh"}">{"khác máy kia" if cu else "khớp"}</span><small>{e(pb)} · {e(x.get("luc", ""))}</small></td>'
                     f'<td>{cs.get("nick_doc", "?")}</td><td>{cs.get("bat_lich", "?")}</td><td>{cs.get("tong_fl", "?")}<small>+{cs.get("tang_fl_1n", "?")} hôm qua</small></td>'
                     f'<td>{cs.get("ok24", "?")} / <span style="color:var(--do)">{cs.get("loi24", "?")}</span></td><td>{cs.get("ram_pct", "?")}% · {cs.get("o_trong_gb", "?")} GB</td></tr>')
     th = "<thead><tr><th>Máy</th><th>Code</th><th>Nick</th><th>Bật lịch</th><th>Follower</th><th>Đăng 24h ok/lỗi</th><th>RAM · ổ trống</th></tr></thead>"
     cong = f'<tr><td><b>CẢ CỤM</b></td><td></td><td><b>{tong["nick_doc"]}</b></td><td><b>{tong["bat_lich"]}</b></td><td><b>{tong["tong_fl"]}</b><small>+{tong["tang_fl_1n"]}</small></td><td><b>{tong["ok24"]} / {tong["loi24"]}</b></td><td></td></tr>' if len(ds) > 1 else ""
     return (f'<div class="khoi"><h2>🖥 Cụm máy <small>({len(ds)} máy)</small></h2><div class="cuon"><table>{th}<tbody>{"".join(hang)}{cong}</tbody></table></div>'
-            '<small class="mo">Mỗi máy nuôi nick riêng. Máy chính giữ code gốc + tìm/duyệt kênh; máy phụ tự lấy code mới mỗi sáng 6:20. '
-            '"code cũ" = máy phụ chưa đồng bộ.</small></div>')
+            '<small class="mo">Các máy ngang hàng, mỗi máy nuôi nick riêng. "khác máy kia" = phiên bản code hai máy đang lệch nhau.</small></div>')
 
 
 # 02/12 soat: tim kenh doi 23:00 → 18:30 de task 21:30 duyet ngay trong toi
@@ -395,7 +396,12 @@ def tab_tong() -> str:
     return f'<iframe id="khung" src="{src}" title="Bảng tổng quan"></iframe>'
 
 
-TABS = [("tong", "📊 Tổng quan", tab_tong), ("homnay", "📅 Hôm nay", tab_hom_nay), ("lich", "⏰ Lịch tự động", tab_lich),
+def tab_video_view() -> str:
+    import web_video
+    return web_video.tab_video()
+
+
+TABS = [("tong", "📊 Tổng quan", tab_tong), ("video", "🎬 Video & View", tab_video_view), ("homnay", "📅 Hôm nay", tab_hom_nay), ("lich", "⏰ Lịch tự động", tab_lich),
         ("baocao", "📄 Báo cáo", tab_bao_cao), ("nhatky", "📓 Nhật ký", tab_nhat_ky), ("baihoc", "💡 Bài học", tab_bai_hoc),
         ("sotay", "📘 Sổ tay", tab_so_tay), ("cum", "🖥 Cụm máy", tab_cum), ("giaithich", "❓ Giải thích", wtq.tab_giai_thich)]
 

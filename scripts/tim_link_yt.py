@@ -64,6 +64,7 @@ MIN_VIDEO, MIN_1K, MAX_KQ_TIM = 41, 10, 100
 VIEW_TOI_THIEU = 1000   # 27/11: mức view tính là "video có view" (script tim_99_link.py nâng lên 5000); mặc định giữ 1000
 TRUNG_VI_TOI_THIEU = 0  # 27/11: >0 thì view trung vị của video đọc được phải >= mức này (người dùng: video dưới 5k view thì bỏ kênh)
 SHORTS_DU = 60     # 60 Shorts ≈ 30 ngày với 2 bài/ngày; ít hơn thì đọc thêm tab video dài
+SHORTS_TOI_THIEU = 30   # 06/12 nguoi dung: chi lam Short (video thuong duoi 15p khong tinh) → kenh phai co >= 30 trong 60 Shorts moi nhat
 PHIEN_BAN = 2      # 23/10: luật b tính cả video dài + tiêu đề lặp + TikTok cùng @ tích xanh
 NUOC_NOI_TIENG_ANH = ('United States', 'United Kingdom', 'Canada', 'Australia', 'New Zealand', 'Ireland')
 NUOC_LOAI = ('India', 'Pakistan', 'Bangladesh', 'Nepal', 'Sri Lanka')
@@ -425,7 +426,8 @@ def danh_gia(c, tranh):
     kq['so_shorts_mau'] = len(sh)
     kq['shorts_1k'] = sum(1 for v in vs if v >= VIEW_TOI_THIEU)
     kq['trung_vi'] = vs[len(vs) // 2] if vs else 0
-    dai = doc_tab(c['cid'], 'videos') if len(sh) < SHORTS_DU or kq['shorts_1k'] < MIN_1K else []
+    if len(sh) < SHORTS_TOI_THIEU: kq['bo'] = f'ít Shorts ({len(sh)}/{SHORTS_DU}, cần >= {SHORTS_TOI_THIEU})'; return kq
+    dai = []   # 06/12: bỏ đọc tab video dài, kênh phải sống bằng Shorts
     kq['so_dai_mau'] = len(dai)
     kq['dai_1k'] = sum(1 for v, _ in dai if (v or 0) >= VIEW_TOI_THIEU)
     kq['chia_phan'] = bool(dai)

@@ -34,7 +34,7 @@ CHU_DE = {
                               'military training', 'soldiers', 'war documentary', 'weapons', 'military helicopter', 'war drones',
                               'navy seals', 'bomber', 'submarine', 'army basic training', 'military aviation', 'military life', 'boot camp', 'drill sergeant', 'us marines', 'navy ships', 'military humor', 'military facts', 'army vehicles', 'fighter pilot', 'ww2 history', 'vietnam war', 'military technology', 'battleship', 'military parade', 'veterans', 'sniper'],
     'satisfying - phuc hoi': ['satisfying', 'oddly satisfying', 'restoration', 'pressure washing', 'cleaning', 'slime', 'kinetic sand', 'asmr'],
-    'game vui': ['minecraft funny moments', 'roblox funny moments', 'gta funny moments', 'beamng', 'fortnite funny', 'video game ranking'],
+    'game vui': ['minecraft funny moments', 'roblox funny moments', 'gta funny moments', 'beamng', 'fortnite funny', 'video game ranking', 'gaming shorts', 'minecraft shorts', 'roblox shorts', 'gaming memes', 'game clips'],
     'meo vat - DIY': ['life hacks', 'diy', 'crafts', 'woodworking', 'gadgets', 'home organizing', 'tiny house', 'home decor'],
     'khoa hoc - su that': ['science experiments', 'fun facts', 'facts', 'space', 'history', 'chemistry', 'physics', "how it's made", 'science', 'amazing facts', 'did you know', 'human body facts', 'physics experiments', 'ocean facts'],
     'hai - fail': ['fails', 'epic fails', 'funny fails', 'dad jokes', 'comedy skits', 'pov', 'memes', 'reaction', 'funny clips', 'funny moments', 'try not to laugh', 'funny videos'],
@@ -53,7 +53,7 @@ for _cd, _ks in _doc('tu_khoa_tim_kenh.json', {}).items():
     CHU_DE.setdefault(_cd, [])
     CHU_DE[_cd] += [k for k in _ks if k not in CHU_DE[_cd]]
 _dg = _doc('danh_gia_chu_de.json', {})
-_cam = set(_dg.get('cam', ['game vui', 'khac'])); _w = _dg.get('trong_so', {})
+_cam = set(_dg.get('cam', ['khac'])); _w = _dg.get('trong_so', {})
 _thu_tu = sorted((cd for cd in CHU_DE if cd not in _cam), key=lambda cd: -float(_w.get(cd, 1.0)))
 _n = max(len(v) for v in CHU_DE.values())
 # chu de trong so >= 1.5 duoc 2 key moi vong, < 0.6 thi 1 key moi 2 vong
@@ -114,7 +114,7 @@ if __name__ == '__main__':
         ds = [v for cd, v in CHU_DE.items() if any(x in cd for x in chon_cd)]
         n2 = max(len(v) for v in ds)
         t.KEY_GOC = [v[i] for i in range(n2) for v in ds if i < len(v)]
-        t.DUOI = ['shorts', 'videos']
+        t.DUOI = ['shorts']   # 06/12: chi Short
         print('Chi tim', chon_cd, '->', len(t.KEY_GOC), 'tu khoa', flush=True)
     if not a.bao_cao:
         t.chay(a.muc_tieu, a.luong, tich_xanh=False)

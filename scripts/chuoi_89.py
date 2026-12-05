@@ -189,7 +189,7 @@ def xep_gio(pids, chia, host, cu):
 
 RE_QUAN_SU = re.compile(r'\b(army|navy|marines?|military|soldiers?|war|wars|warships?|battle|battalion|tanks?|jets?|fighters?|bombers?|snipers?|special forces|seals?|air ?force|missiles?|aircraft|carrier|submarines?|weapons?|rifles?|combat|troops|paratroopers?|veterans?|drill sergeant|boot camp|infantry|howitzers?|artillery|ww2|wwii|world war|nato|pentagon|delta force|cadets?|medal of honor|f-?(15|16|22|35)|b-?(2|52)|a-?10|gunship|warfare|platoon|regiment|commandos?|ranger|rangers)\b', re.I)
 RE_NAU_AN = re.compile(r'(recipe|cook|bbq|barbecue|grill|smok(e|ed|er|ing)|bak(e|ed|ing)|cake|pizza|burger|steak|chicken|beef|pork|ribs|brisket|food|meal|dinner|lunch|breakfast|dessert|pasta|sandwich|taco|soup|salad|air ?fryer|kitchen|chef|dough|bread|eggs?\b|cheese|potato|noodle|ramen|sauce|crispy|homemade|seasoning|roast|butter|pie\b|cookie|chocolate|milkshake)', re.I)
-RE_LOAI_TIEU_DE = re.compile(r'(roblox|minecraft|\bgta\b|fortnite|call of duty|warzone|war thunder|world of tanks|war robots|star wars|marvel|avengers|john wick|football|soccer|babft|ufc|wwe|prank|bluey|lego)', re.I)
+RE_LOAI_TIEU_DE = re.compile(r'(star wars|marvel|avengers|john wick|football|soccer|ufc|wwe|prank|bluey|lego)', re.I)
 TU_AN_NHIEU = ('masala', 'paneer', 'jaldi', 'banao', 'sabzi', 'roti', 'chutney', 'bajji', 'amla', 'dosa', 'idli', 'biryani', 'tikka',
                'samosa', 'pakora', 'lassi', 'halwa', 'ladoo', 'datshi', 'schezwan', 'frankie', 'shami', 'udayipp', 'tadka', 'dal ', 'kitchenvlogs',
                'krathong', 'recipes vlog', 'vlogs')

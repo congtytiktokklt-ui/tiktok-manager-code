@@ -1,31 +1,36 @@
-"""CUM NHIEU MAY (02/12/2026) — moi may chay 1 Tiktok Manager rieng (nick rieng, acc Nord rieng), cung 1 bo code.
+"""CUM NHIEU MAY — moi may chay 1 Tiktok Manager rieng (nick rieng, acc Nord rieng), cung 1 bo code.
 
-Hinh dung: 1 chuoi cua hang. MAY CHINH = tru so (giu code goc, tim + duyet kenh, nghien cuu chu de, giam doc tuan).
-MAY PHU = chi nhanh (nuoi nick cua minh, sang nao cung lay code + tri thuc moi tu tru so).
+TU 06/12/2026: CAC MAY NGANG HANG, NHU NHAU, HOC HOI NHAU (khong con may chinh / may phu).
+- Code + skill + bai hoc + tri thuc + prompt nhan vien AI: gop 3 chieu moi sang qua GitHub (scripts/kho_chung.py).
+  May nao cung duoc sua code; sua khac cho → tu gop; sua trung cho → dung lai bao nguoi.
+- Viec "CA CUM CHI CAN 1 MAY LAM" (tim kenh dem, nghien cuu chu de, giam doc tuan, day web Cloudflare...): khong gan cung
+  cho may nao. Moi may deu co lich, toi gio thi hoi `phu_trach(viec)`: may DAU TIEN dang SONG theo thu tu
+  (cum.json "phan_viec": {"viec": "M2"} neu co, roi M1, M2, M3...) lam, may khac bo qua. May do tat → may sau tu lam thay.
+- Danh sach may lan truyen giua cac may (hop_ds_may): may moi bao danh voi BAT KY may nao la ca cum biet.
+- Web chung: may phu trach "day_web" gom trang cua MOI may (/api/web-tinh) thanh 1 web Cloudflare (scripts/xuat_web_tinh.py).
 Cac may noi chuyen qua web bang dieu khien (cong 8686, chi mang nha HOAC Tailscale 100.x) — khac mang thi cai Tailscale
 (mang rieng ao mien phi, cung 1 tai khoan tren moi may), dia chi may = IP 100.x cua Tailscale.
 
 Tep rieng tung may (KHONG dong bo, khong mang sang may khac):
-  data/may.json  {"ma_may": "M1", "ten": "May chinh", "vai_tro": "chinh"|"phu"}   (thieu → coi la M1 / chinh)
-  data/cum.json  {"may": [{"ma": "M1", "dia_chi": "192.168.1.105:8686"}, {"ma": "M2", "dia_chi": "..."}]}  (giong nhau o moi may)
+  data/may.json  {"ma_may": "M1", "ten": "May 1"}   (truong "vai_tro" cu: bo qua)
+  data/cum.json  {"may": [{"ma": "M1", "dia_chi": "100.x.y.z:8686"}, ...], "phan_viec": {}}  (tu lan truyen giua cac may)
 
 Lenh:
-  py -X utf8 scripts/cum.py                    # trang thai cum: may nao song, bao nhieu nick, phien ban code
-  py -X utf8 scripts/cum.py dong-bo            # (may phu) THU: so code + tri thuc voi may chinh, in tep se doi
-  py -X utf8 scripts/cum.py dong-bo --that     # lam that: sao luu tep cu → data/sao_luu_code/<moc>/, ghi tep moi
+  py -X utf8 scripts/cum.py                    # trang thai cum: may nao song, bao nhieu nick, phien ban code, ai phu trach gi
+  py -X utf8 scripts/cum.py phu-trach <viec>   # in CO/KHONG; ma thoat 0 = may nay lam viec do (dung trong task: ... && ...)
+  py -X utf8 scripts/cum.py hop-ds [--that]    # hoi cac may khac, them may moi vao data/cum.json
   py -X utf8 scripts/cum.py kenh               # so kenh cac may khac dang dung (de chong trung kenh)
-  py -X utf8 scripts/cum.py dia-chi [--that]   # cap nhat dia chi MAY NAY trong cum.json (uu tien IP Tailscale 100.x)
+  py -X utf8 scripts/cum.py dia-chi [--that]   # cap nhat dia chi MAY NAY trong cum.json (uu tien IP Tailscale 100.x) + bao moi may
 
 Luat:
-- SUA CODE CHI O MAY CHINH. May phu bi ghi de moi sang (task "dong bo cum 6h20"); ban sao luu nam trong data/sao_luu_code/.
 - Chong trung kenh: kho_kenh.kenh_trong_app() cong them kenh cua cac may khac (hoi qua mang; may tat → dung ban nho lan cuoi
-  data/cum/kenh_may_khac.json). Gan kenh lech gio giua cac may (nick_moi may phu chay phut :30) de giam dung do.
+  data/cum/kenh_may_khac.json). Gan kenh lech gio giua cac may (nick_moi lech 30 phut theo so may) de giam dung do.
 - Moi acc Nord chi duoc them vao app cua MOT may (1 acc Nord = 1 phien mo cung luc).
 """
 from __future__ import annotations
 
 import hashlib
-import io
+
 import ipaddress
 import json
 import os
@@ -35,7 +40,7 @@ import subprocess
 import sys
 import time
 import urllib.request
-import zipfile
+
 
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S)
 if S not in sys.path: sys.path.insert(0, S)
@@ -45,20 +50,23 @@ TEP_CUM = os.path.join(DA, "data", "cum.json")
 NHO_KENH = os.path.join(DA, "data", "cum", "kenh_may_khac.json")
 SKILL = os.path.join(os.path.expanduser("~"), ".claude", "skills", "tiktok-manager-van-hanh")
 
-# Code: thu muc/tep goc trong du an duoc dong bo (may chinh → may phu). Khong co data rieng, khong mat khau.
-CODE = ["scripts", "tool_profile", "tai_lieu", "chay.py", "chay.md", "doi_ho_so.py", "nhap_acc.py", "requirements.txt", "CLAUDE.md"]
+# Code: thu muc/tep goc trong du an, chung cho moi may (kho_chung.py gop). Khong co data rieng, khong mat khau.
+CODE = ["scripts", "tool_profile", "tai_lieu", "tac_vu_ai", "chay.py", "chay.md", "doi_ho_so.py", "nhap_acc.py", "requirements.txt", "CLAUDE.md"]
 BO_QUA = ("__pycache__", ".pyc", ".bak", ".log")
-# Tri thuc chung (may chinh tao ra): ghi de. kho_kenh_duyet.json thi GOP (may phu cung co the duyet them).
+# Tri thuc chung (may nao cung tao/sua duoc): kho_chung.py gop 3 chieu theo tung khoa (may kia SUA khoa nao thi nhan khoa do).
+# kho_kenh_duyet.json thi GOP rieng (hop danh sach duyet, "bo" thang).
 TRI_THUC = [
-    "data/danh_gia_chu_de.json", "data/tu_khoa_tim_kenh.json",
+    "data/danh_gia_chu_de.json", "data/tu_khoa_tim_kenh.json", "data/thu_chu_de.json",
     "data/tim_link_99/danh_gia.jsonl", "data/tim_link_99/key_xong.jsonl",
     "data/tim_link_2110/danh_gia.jsonl", "data/tim_link_2110/link_BO.json",
     "data/tich_xanh_2210/ket_qua.jsonl", "data/chuoi_99/ok_5cd.json",
     "data/nord_thanh_pho_us.json", "data/sheet_tt_us/nord_host_city.json",
 ]
 GOP = ["data/kho_kenh_duyet.json"]
-# Bai hoc may chinh: luu ban rieng, khong de len bai hoc cua may phu
-BAI_HOC_CHINH = ("tasks/lessons.md", "tasks/lessons_may_chinh.md")
+# Tri thuc CO CHU: chi may phu trach viec do ghi; may khac nhan NGUYEN BAN cua may phu trach (khong gop tung khoa —
+# tranh ban cu cua may khac de len). Viec chuyen may (may cu tat) → may moi tiep tuc tu ban da nhan.
+CHU_TRI_THUC = {"data/thu_chu_de.json": "nghien_cuu_chu_de", "data/danh_gia_chu_de.json": "nghien_cuu_chu_de",
+                "data/tu_khoa_tim_kenh.json": "nghien_cuu_chu_de"}
 
 
 def _json(f, mac):
@@ -69,23 +77,65 @@ def _json(f, mac):
 
 def may_nay() -> dict:
     m = _json(TEP_MAY, {})
-    m.setdefault("ma_may", "M1"); m.setdefault("ten", "Máy chính"); m.setdefault("vai_tro", "chinh")
+    m.setdefault("ma_may", "M1"); m.setdefault("ten", f"Máy {m['ma_may'][1:] or 1}")
     return m
 
 
-def la_may_chinh() -> bool:
-    return may_nay()["vai_tro"] == "chinh"
+def so_may(ma: str) -> int:
+    """'M2' → 2 (sai dang → 999, xep cuoi)."""
+    try: return int(str(ma)[1:])
+    except ValueError: return 999
 
 
 def ds_may(ca_may_nay=False) -> list[dict]:
+    """Cac may trong cum.json, xep theo so (M1, M2, M3...)."""
     ma = may_nay()["ma_may"]
-    return [x for x in _json(TEP_CUM, {}).get("may", []) if ca_may_nay or x.get("ma") != ma]
+    ds = [x for x in _json(TEP_CUM, {}).get("may", []) if ca_may_nay or x.get("ma") != ma]
+    return sorted(ds, key=lambda x: so_may(x.get("ma")))
 
 
-def may_chinh() -> dict | None:
-    """May co vai tro chinh trong cum.json (truong 'chinh': true), mac dinh may dau danh sach."""
-    ds = ds_may(ca_may_nay=True)
-    return next((x for x in ds if x.get("chinh")), ds[0] if ds else None)
+# ---------- ai phu trach viec chung (ngang hang, tu thay nhau) ----------
+_CACHE_SONG: dict = {}
+
+
+def hoi_may(m: dict, cho=4) -> dict | None:
+    """/api/may cua 1 may khac (cache 3 phut). None = khong tra loi (tat / mat mang)."""
+    k = m.get("dia_chi"); c = _CACHE_SONG.get(k)
+    if c and time.time() - c[0] < 180: return c[1]
+    try: tt = json.loads(_lay(k, "/api/may", cho))
+    except Exception: tt = None
+    _CACHE_SONG[k] = (time.time(), tt)
+    return tt
+
+
+def thu_tu_viec(viec: str) -> list[str]:
+    """Thu tu may duoc giao 1 viec chung: may ghi trong cum.json "phan_viec" truoc, roi M1, M2, M3..."""
+    ds = [x.get("ma") for x in ds_may(ca_may_nay=True)] or [may_nay()["ma_may"]]
+    if may_nay()["ma_may"] not in ds: ds.append(may_nay()["ma_may"])
+    uu = (_json(TEP_CUM, {}).get("phan_viec") or {}).get(viec)
+    return ([uu] if uu in ds else []) + [x for x in ds if x != uu]
+
+
+def ai_phu_trach(viec: str, can: str | None = None, cho=4) -> str:
+    """Ma may dau tien dang SONG (va co kha nang `can` neu dat) theo thu_tu_viec. May nay luon coi la song."""
+    ma = may_nay()["ma_may"]; theo_ma = {x.get("ma"): x for x in ds_may(ca_may_nay=True)}
+    for x in thu_tu_viec(viec):
+        if x == ma:
+            if not can or tong_quan_may_nay().get(can): return ma
+            continue
+        tt = hoi_may(theo_ma[x], cho) if x in theo_ma else None
+        if tt and (not can or tt.get(can)): return x
+    return ""
+
+
+def phu_trach(viec: str, can: str | None = None) -> bool:
+    """True = may nay lam viec chung `viec` luc nay (may dung truoc trong thu tu dang tat → may nay lam thay)."""
+    return ai_phu_trach(viec, can) == may_nay()["ma_may"]
+
+
+def la_may_chinh() -> bool:
+    """CU (truoc 06/12). Giu de code cu khong vo: = may nay phu trach viec 'chung'."""
+    return phu_trach("chung")
 
 
 TAILSCALE = ipaddress.ip_network("100.64.0.0/10")
@@ -128,7 +178,7 @@ def ip_cum() -> str:
 
 
 def doi_dia_chi(that=False) -> int:
-    """Ghi lai dia chi MAY NAY trong cum.json (vd vua cai Tailscale). May phu con bao lai may chinh."""
+    """Ghi lai dia chi MAY NAY trong cum.json (vd vua cai Tailscale), roi bao cho MOI may khac."""
     ip = ip_cum(); ma = may_nay()["ma_may"]; moi = f"{ip}:{CONG}"
     d = _json(TEP_CUM, {}); ds = d.setdefault("may", [])
     x = next((m for m in ds if m.get("ma") == ma), None)
@@ -137,14 +187,47 @@ def doi_dia_chi(that=False) -> int:
     print(f"  cum.json: {x.get('dia_chi') if x else '(chưa có dòng)'} → {moi}")
     if not that: print("(THỬ) thêm --that để ghi."); return 0
     if x: x["dia_chi"] = moi
-    else: ds.append({"ma": ma, "dia_chi": moi, **({"chinh": True} if la_may_chinh() else {})})
-    json.dump(d, open(TEP_CUM, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    else: ds.append({"ma": ma, "dia_chi": moi})
+    _ghi_cum(d)
     print("Đã ghi data/cum.json.")
-    mc = may_chinh()
-    if not la_may_chinh() and mc:
-        try: print("Báo máy chính:", _lay(mc["dia_chi"], f"/api/dang-ky?ma={ma}&cong={CONG}").decode())
-        except Exception as loi: print(f"[!] Chưa báo được máy chính ({loi}) → sửa tay dòng {ma} trong data/cum.json máy chính")
+    bao_danh()
     return 0
+
+
+def _ghi_cum(d: dict) -> None:
+    for x in d.get("may", []): x.pop("chinh", None)   # bo truong cu (truoc 06/12)
+    d["may"] = sorted(d.get("may", []), key=lambda x: so_may(x.get("ma")))
+    os.makedirs(os.path.dirname(TEP_CUM), exist_ok=True)
+    tam = TEP_CUM + ".tam"
+    with open(tam, "w", encoding="utf-8") as f: json.dump(d, f, ensure_ascii=False, indent=1)
+    os.replace(tam, TEP_CUM)
+
+
+def bao_danh(dia_chi_may_khac: list[str] | None = None) -> None:
+    """Bao ma + cong may nay cho cac may khac (may kia tu ghi IP that cua may nay vao cum.json cua no)."""
+    ma = may_nay()["ma_may"]
+    for dc in dia_chi_may_khac or [x["dia_chi"] for x in ds_may()]:
+        try: print(f"  báo {dc}:", _lay(dc, f"/api/dang-ky?ma={ma}&cong={CONG}").decode())
+        except Exception as loi: print(f"  [!] chưa báo được {dc} ({type(loi).__name__}) — máy đó sẽ biết khi hợp danh sách lần sau")
+
+
+def hop_ds_may(that=False, cho=4) -> list[str]:
+    """Hoi /api/cum cua moi may dang biet, them may MOI vao cum.json (dong cua may nao thi tin chinh may do:
+    dia chi do may do tu bao, khong de dia chi may khac bang tin don). Tra ve ma cac may moi them."""
+    d = _json(TEP_CUM, {}); ds = d.setdefault("may", []); co = {x.get("ma") for x in ds}
+    ma_toi = may_nay()["ma_may"]; them = []
+    for m in [x for x in ds if x.get("ma") != ma_toi]:
+        try: ds_kia = json.loads(_lay(m["dia_chi"], "/api/cum", cho)).get("may", [])
+        except Exception: continue
+        for x in ds_kia:
+            ma = x.get("ma")
+            if not ma or ma == ma_toi: continue
+            if ma not in co:   # may da biet: giu dia chi minh dang goi duoc, khong doi theo tin don
+                ds.append({"ma": ma, "dia_chi": x.get("dia_chi")}); co.add(ma); them.append(ma)
+    if them:
+        print(f"Máy mới nghe từ các máy khác: {them}")
+        if that: _ghi_cum(d)
+    return them
 
 
 def _lay(dia_chi: str, duong: str, cho=6) -> bytes:
@@ -168,7 +251,37 @@ def tong_quan_may_nay() -> dict:
             dong = [x for x in f if x.strip()]
         chi = json.loads(dong[-1]) if dong else {}
     except (OSError, ValueError): pass
-    return {**may_nay(), "phien_ban_code": phien_ban_code(), "chi_so": chi, "luc": time.strftime("%Y-%m-%d %H:%M")}
+    m = {k: v for k, v in may_nay().items() if k != "vai_tro"}
+    return {**m, "phien_ban_code": phien_ban_code(), "chi_so": chi, "luc": time.strftime("%Y-%m-%d %H:%M"),
+            "co_the_day_web": co_the_day_web(), "co_web_tinh": True}
+
+
+def co_the_day_web() -> bool:
+    """May nay day duoc web len Cloudflare: da bat trong data/cloudflare.json va lan day gan nhat khong loi dang nhap."""
+    ch = _json(os.path.join(DA, "data", "cloudflare.json"), {})
+    if not ch.get("bat") or not ch.get("du_an"): return False
+    ld = _json(os.path.join(DA, "data", "web_tinh", "lan_day.json"), {})
+    return ld.get("ok", True) is not False or time.time() - ld.get("luc", 0) > 6 * 3600   # loi dang nhap → nhuong 6 tieng roi thu lai
+
+
+def khoi_dong_lai_web() -> str:
+    """Tat web 8686 dang chay (pythonw web_bang.py) roi bat lai task Windows — de web dung code moi sau khi kho_chung ghi."""
+    ps = ("Get-CimInstance Win32_Process -Filter \"Name like 'python%'\" | ? { $_.CommandLine -like '*web_bang.py*' } | "
+          "% { Stop-Process -Id $_.ProcessId -Force }; Start-Sleep 2; Start-ScheduledTask -TaskName 'TiktokManager - web bang dieu khien'; 'ok'")
+    try:
+        r = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", ps], capture_output=True, text=True,
+                           timeout=60, creationflags=0x08000000)
+        return "đã khởi động lại web 8686" if "ok" in r.stdout else f"chưa khởi động lại được web: {r.stderr.strip()[:200]}"
+    except (OSError, subprocess.SubprocessError) as loi: return f"chưa khởi động lại được web: {loi}"
+
+
+def web_tinh_zip(cho=300) -> bytes:
+    """Trang web tinh cua MAY NAY (zip) cho may phu trach day web gom. Ve trong tien trinh rieng (khong dung trang thai web dang chay)."""
+    ra = os.path.join(DA, "data", "web_tinh", "may_nay.zip")
+    r = subprocess.run([sys.executable.replace("pythonw.exe", "python.exe"), "-X", "utf8", os.path.join(S, "xuat_web_tinh.py"), "--zip-may-nay", ra],
+                       cwd=DA, capture_output=True, timeout=cho, creationflags=0x08000000)
+    if r.returncode != 0 or not os.path.exists(ra): raise RuntimeError("ve web tinh loi: " + (r.stderr or b"").decode("utf-8", "replace")[-300:])
+    with open(ra, "rb") as f: return f.read()
 
 
 def _tep_code():
@@ -187,20 +300,6 @@ def phien_ban_code() -> str:
     for rel in sorted(_tep_code()):
         h.update(rel.encode()); h.update(open(os.path.join(DA, rel), "rb").read())
     return h.hexdigest()[:10]
-
-
-def goi_dong_bo() -> bytes:
-    """Zip code + tri thuc + skill (chi may chinh phat). Khong co data/lo_*, da_ban, may.json, cum.json, .mcp.json."""
-    b = io.BytesIO()
-    with zipfile.ZipFile(b, "w", zipfile.ZIP_DEFLATED) as z:
-        for rel in _tep_code(): z.write(os.path.join(DA, rel), "code/" + rel)
-        for rel in TRI_THUC + GOP + [BAI_HOC_CHINH[0]]:
-            if os.path.exists(os.path.join(DA, rel)): z.write(os.path.join(DA, rel), "tri_thuc/" + rel)
-        for r, _, ds_tep in os.walk(SKILL):
-            for t in ds_tep:
-                f = os.path.join(r, t); z.write(f, "skill/" + os.path.relpath(f, SKILL).replace("\\", "/"))
-        z.writestr("phien_ban.txt", phien_ban_code())
-    return b.getvalue()
 
 
 # ---------- phia may hoi ----------
@@ -229,17 +328,19 @@ def tong_quan_ca_cum(cho=4) -> list[dict]:
 
 
 def dang_ky(ma: str, ip: str, cong: str) -> str:
-    """May chinh: ghi (hoac cap nhat IP) 1 may phu vao cum.json. Chi nhan ma dang M<so>, IP mang nha/Tailscale (web da loc)."""
+    """BAT KY may nao: ghi (hoac cap nhat IP) 1 may vao cum.json. Chi nhan ma dang M<so>, IP mang nha/Tailscale (web da loc).
+    IP lay tu ket noi that (khong tin IP may kia tu khai)."""
     import re
     if not re.fullmatch(r"M\d{1,3}", ma or "") or not str(cong).isdigit(): return "sai ma may (vd M2)"
+    if ma == may_nay()["ma_may"]: return f"{ma} là chính máy này"
     d = _json(TEP_CUM, {}); ds = d.setdefault("may", [])
-    if not ds: ds.append({"ma": may_nay()["ma_may"], "dia_chi": f"127.0.0.1:{CONG}", "chinh": True})
+    if not any(m.get("ma") == may_nay()["ma_may"] for m in ds): ds.append({"ma": may_nay()["ma_may"], "dia_chi": f"{ip_cum()}:{CONG}"})
     x = next((m for m in ds if m.get("ma") == ma), None)
     dia_chi = f"{ip}:{cong}"
     if x and x.get("dia_chi") == dia_chi: return f"{ma} đã có ({dia_chi})"
     if x: x["dia_chi"] = dia_chi
     else: ds.append({"ma": ma, "dia_chi": dia_chi})
-    json.dump(d, open(TEP_CUM, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    _ghi_cum(d)
     return f"đã ghi {ma} = {dia_chi}"
 
 
@@ -249,62 +350,33 @@ def _gop_duyet(cu: dict, moi: dict) -> dict:
 
 
 def dong_bo(that=False) -> int:
-    if la_may_chinh(): print("Đây là MÁY CHÍNH — không lấy code từ máy khác."); return 0
-    mc = may_chinh()
-    if not mc: print("Chưa có data/cum.json → không biết máy chính ở đâu."); return 1
-    try:   # danh sach may: lay ban cua may chinh (co may moi bao danh), giu dong cua may nay
-        ds = json.loads(_lay(mc["dia_chi"], "/api/cum")).get("may", [])
-        ma = may_nay()["ma_may"]; cu = _json(TEP_CUM, {})
-        cua_toi = [x for x in cu.get("may", []) if x.get("ma") == ma]
-        moi = {**cu, "may": [x for x in ds if x.get("ma") != ma] + cua_toi}
-        if ds and moi != cu:
-            print(f"Danh sách máy cập nhật: {[x['ma'] for x in moi['may']]}")
-            if that: json.dump(moi, open(TEP_CUM, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    except Exception as loi: print(f"[!] Không lấy được danh sách máy: {loi}")
-    try: goi = _lay(mc["dia_chi"], "/api/goi-dong-bo", cho=120)
-    except Exception as loi: print(f"Không lấy được gói từ máy chính {mc['dia_chi']}: {loi}"); return 1
-    z = zipfile.ZipFile(io.BytesIO(goi))
-    pb = z.read("phien_ban.txt").decode()
-    doi = []   # (dich tuyet doi, du lieu moi)
-    for ten in z.namelist():
-        if ten.endswith("/") or ten == "phien_ban.txt": continue
-        loai, rel = ten.split("/", 1)
-        if loai == "code": dich = os.path.join(DA, rel)
-        elif loai == "skill": dich = os.path.join(SKILL, rel)
-        elif rel == BAI_HOC_CHINH[0]: dich = os.path.join(DA, BAI_HOC_CHINH[1])
-        else: dich = os.path.join(DA, rel)
-        moi = z.read(ten)
-        if loai == "tri_thuc" and rel in GOP:
-            moi = json.dumps(_gop_duyet(_json(dich, {}), json.loads(moi)), ensure_ascii=False, indent=1).encode("utf-8")
-        cu = open(dich, "rb").read() if os.path.exists(dich) else None
-        if cu != moi: doi.append((dich, moi))
-    print(f"Máy chính {mc['dia_chi']} phiên bản {pb} | máy này {phien_ban_code()} | {len(doi)} tệp khác")
-    for d, _ in doi[:40]: print("  ~", os.path.relpath(d, DA) if d.startswith(DA) else d)
-    if not that or not doi:
-        if doi: print("(THỬ) thêm --that để ghi.")
-        return 0
-    moc = os.path.join(DA, "data", "sao_luu_code", time.strftime("%Y%m%d_%H%M%S"))
-    for d, moi in doi:
-        if os.path.exists(d):
-            sl = os.path.join(moc, os.path.relpath(d, DA) if d.startswith(DA) else os.path.join("_skill", os.path.relpath(d, SKILL)))
-            os.makedirs(os.path.dirname(sl), exist_ok=True); shutil.copy2(d, sl)
-        os.makedirs(os.path.dirname(d), exist_ok=True)
-        tam = d + ".tam"
-        open(tam, "wb").write(moi); os.replace(tam, d)
-    print(f"Đã ghi {len(doi)} tệp. Bản cũ: {moc}")
+    print("Lệnh `dong-bo` (máy chính đè máy phụ) đã BỎ từ 06/12 — các máy ngang hàng, dùng: py -X utf8 scripts/kho_chung.py [--that]")
     return 0
+
+
+VIEC_CHUNG = ["tim_kenh", "nghien_cuu_chu_de", "phong_nghien_cuu", "toi_uu_tieu_de", "bao_cao_tuan", "day_web"]
 
 
 def main(a):
     if a and a[0] == "dong-bo": return dong_bo("--that" in a)
     if a and a[0] == "dia-chi": return doi_dia_chi("--that" in a)
+    if a and a[0] == "hop-ds": hop_ds_may("--that" in a); return 0
+    if a and a[0] == "phu-trach":
+        if len(a) < 2: print("cần tên việc, vd: cum.py phu-trach tim_kenh"); return 2
+        can = "co_the_day_web" if a[1] == "day_web" else None
+        ai = ai_phu_trach(a[1], can); toi = may_nay()["ma_may"]
+        print(f"{'CO' if ai == toi else 'KHONG'} — việc {a[1]}: máy {ai or '(không máy nào làm được)'} phụ trách" + ("" if ai == toi else f", máy này ({toi}) bỏ qua"))
+        return 0 if ai == toi else 1
     if a and a[0] == "kenh":
         k = kenh_may_khac(); print(f"Kênh các máy khác đang dùng: {len(k)}"); return 0
-    m = may_nay(); print(f"Máy này: {m['ma_may']} ({m['ten']}, {m['vai_tro']}) | code {phien_ban_code()}")
+    m = may_nay(); print(f"Máy này: {m['ma_may']} ({m['ten']}) | code {phien_ban_code()} | các máy NGANG HÀNG")
     for x in tong_quan_ca_cum():
         cs = x.get("chi_so", {})
         if x.get("song"): print(f"  {x.get('ma_may')} {x.get('dia_chi')}: SỐNG | code {x.get('phien_ban_code')} | nick {cs.get('nick_doc', '?')} | bật lịch {cs.get('bat_lich', '?')} | fl {cs.get('tong_fl', '?')}")
         else: print(f"  {x.get('ma_may')} {x.get('dia_chi')}: KHÔNG TRẢ LỜI ({x.get('loi')})")
+    print("Việc chung (1 máy làm cho cả cụm, máy đó tắt → máy sau tự làm):")
+    for v in VIEC_CHUNG:
+        print(f"  {v}: {ai_phu_trach(v, 'co_the_day_web' if v == 'day_web' else None) or '(chưa máy nào làm được)'}")
     return 0
 
 

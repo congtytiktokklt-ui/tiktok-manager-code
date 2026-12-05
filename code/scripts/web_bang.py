@@ -2,6 +2,8 @@
 
 Mo http://localhost:8686 (may nay) hoac http://<IP may>:8686 (dien thoai cung wifi, khi chay --lan).
 Tab: Tong quan (bang cong_ty) | Hom nay | Bao cao | Nhat ky (tasks/todo.md) | Bai hoc | Lich tu dong | So tay.
+06/12: cac may NGANG HANG — dau trang co dai nut "🏢 Ca cum | 🖥 M1 | 🖥 M2..." (trang /ca-cum ve boi web_cum.py);
+tab Bai hoc hien ca bai hoc may khac (tasks/lessons_<ma>.md); API /api/tom-tat + /api/web-tinh cho web chung Cloudflare.
 - CHI DOC, khong ghi gi vao app. Chi phuc vu file trong danh sach trang (khong lo file lo_*.json, da_ban...).
 - An email / mat khau / token truoc khi hien (phong ngua). Chi nhan may trong mang nha (IP noi bo).
 - Bang cu hon 70 phut (thu ky moi gio bi lo) → tu chay lai scripts/cong_ty.py (toi da 1 lan / 10 phut).
@@ -36,6 +38,7 @@ CU_QUA = 70 * 60
 _lan_chay_cuoi = [0.0]
 _khoa = threading.Lock()
 _cache_task = {"luc": 0.0, "ds": []}
+_khoa_tinh = threading.Lock()   # /api/web-tinh: 1 lan ve 1 luc
 
 TEN_TASK = {
     "buoi sang 7h": "Buổi sáng (quét follower, view, gắn kênh, kho)",
@@ -47,7 +50,9 @@ TEN_TASK = {
     "soi toan bo CN": "Soi toàn bộ Studio (Chủ nhật)",
     "thu ky moi gio": "Thư ký cập nhật bảng (mỗi giờ)",
     "tim kenh dem": "Tìm kênh (đêm)",
-    "dong bo cum 6h00": "Đồng bộ code giữa các máy",
+    "kho chung 6h00": "Kho chung (gộp code + tri thức + bài học các máy)",
+    "kho chung 6h15": "Kho chung (gộp code + tri thức + bài học các máy)",
+    "soi 0view 8h20": "Soi nick 0 view (tự dừng / bật lại)",
     "web bang dieu khien": "Web bảng điều khiển này",
     "don rac CN 4h30": "Dọn nhẹ (Chủ nhật, chỉ chuyển vào lưu trữ)",
 }
@@ -81,8 +86,12 @@ def ten_bao_cao(rel: str) -> str:
     return os.path.basename(rel)
 
 
+def link_xem_tinh(rel: str) -> str:
+    return "xem/" + re.sub(r"[^A-Za-z0-9_.-]", "_", rel) + ".html"
+
+
 def link_xem(rel: str) -> str:
-    if CHE_DO_TINH[0]: return "xem/" + re.sub(r"[^A-Za-z0-9_.-]", "_", rel) + ".html"
+    if CHE_DO_TINH[0]: return link_xem_tinh(rel)
     return "/xem?f=" + quote(rel)
 
 
@@ -178,7 +187,7 @@ def chia_muc(text: str, muc: str = "## ") -> list[tuple[str, str]]:
 def ds_bao_cao() -> list[tuple[str, str, float]]:
     """[(nhom, duong dan tuong doi, mtime)] cac file duoc phep xem, moi nhat truoc."""
     ra, thay = [], set()
-    for nhom, mau in NHOM_BAO_CAO + [("Sổ tay", m) for m in SO_TAY] + [("Nhật ký", "tasks/todo.md"), ("Bài học", "tasks/lessons.md")]:
+    for nhom, mau in NHOM_BAO_CAO + [("Sổ tay", m) for m in SO_TAY] + [("Nhật ký", "tasks/todo.md"), ("Bài học", "tasks/lessons*.md")]:
         for f in glob.glob(os.path.join(DA, mau)):
             rel = os.path.relpath(f, DA).replace("\\", "/")
             if rel in thay: continue
@@ -332,7 +341,15 @@ def tab_bai_hoc() -> str:
     dau = md(phan[0][1]) if phan else ""
     muc = [(t, n) for t, n in phan[1:]][::-1]
     ra = "".join(f'<details{" open" if i < 5 else ""}><summary>{_inline(t)}</summary>{md(n)}</details>' for i, (t, n) in enumerate(muc))
-    return f'<div class="khoi"><h2>💡 Bài học (mỗi lần sai → 1 luật)</h2>{ra}<h3>Bài học đầu tiên</h3>{dau}</div>'
+    # 06/12: bai hoc cac may khac (kho_chung.py mang ve tasks/lessons_<ma>.md) — may nay hoc cua may kia
+    khac = []
+    for f in sorted(glob.glob(os.path.join(DA, "tasks", "lessons_*.md"))):
+        ma = os.path.basename(f)[8:-3]
+        mk = [(t, n) for t, n in chia_muc(doc(f"tasks/lessons_{ma}.md"))[1:]][::-1]
+        if not mk: continue
+        ds_m = "".join(f'<details><summary>{_inline(t)}</summary>{md(n)}</details>' for t, n in mk[:30])
+        khac.append(f'<div class="khoi"><h2>💡 Bài học của máy {e(ma)} <small>({len(mk)} bài, tự về mỗi sáng)</small></h2><input class="loc" placeholder="🔍 Tìm..." oninput="loc(this)">{ds_m}</div>')
+    return f'<div class="khoi"><h2>💡 Bài học máy này (mỗi lần sai → 1 luật)</h2>{ra}<h3>Bài học đầu tiên</h3>{dau}</div>' + "".join(khac)
 
 
 def tab_lich() -> str:
@@ -385,7 +402,8 @@ def tab_cum() -> str:
     th = "<thead><tr><th>Máy</th><th>Code</th><th>Nick</th><th>Bật lịch</th><th>Follower</th><th>Đăng 24h ok/lỗi</th><th>RAM · ổ trống</th></tr></thead>"
     cong = f'<tr><td><b>CẢ CỤM</b></td><td></td><td><b>{tong["nick_doc"]}</b></td><td><b>{tong["bat_lich"]}</b></td><td><b>{tong["tong_fl"]}</b><small>+{tong["tang_fl_1n"]}</small></td><td><b>{tong["ok24"]} / {tong["loi24"]}</b></td><td></td></tr>' if len(ds) > 1 else ""
     return (f'<div class="khoi"><h2>🖥 Cụm máy <small>({len(ds)} máy)</small></h2><div class="cuon"><table>{th}<tbody>{"".join(hang)}{cong}</tbody></table></div>'
-            '<small class="mo">Các máy ngang hàng, mỗi máy nuôi nick riêng. "khác máy kia" = phiên bản code hai máy đang lệch nhau.</small></div>')
+            '<small class="mo">Các máy ngang hàng, mỗi máy nuôi nick riêng. "khác máy kia" = phiên bản code hai máy đang lệch nhau. '
+            'Xem gộp mọi máy (cần quyết, báo cáo, bài học): <a href="' + ("../../index.html" if CHE_DO_TINH[0] else "/ca-cum") + '">🏢 Cả cụm</a></small></div>')
 
 
 # 02/12 soat: tim kenh doi 23:00 → 18:30 de task 21:30 duyet ngay trong toi
@@ -415,6 +433,7 @@ header{position:sticky;top:0;z-index:5;background:var(--the);border-bottom:1px s
 nav{display:flex;gap:4px;overflow-x:auto;padding:4px 12px 0;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
 nav a{flex:none;padding:8px 12px;border-bottom:3px solid transparent;color:var(--mo);text-decoration:none;white-space:nowrap;font-weight:500}
 nav a.on{color:var(--nhan);border-color:var(--nhan)}
+nav.may{padding-top:0;border-bottom:1px solid var(--vien)}nav.may a{padding:4px 10px;font-size:13px;border-bottom-width:2px}
 main{max-width:1200px;margin:0 auto;padding:12px 16px 40px}.tab{display:none}.tab.on{display:block}
 .khoi{background:var(--the);border:1px solid var(--vien);border-radius:12px;padding:14px 16px;margin-bottom:12px}
 h2{font-size:16px;margin:0 0 10px}h2 small{color:var(--mo);font-weight:400}h3{font-size:15px;margin:14px 0 6px}h4,h5,h6{font-size:14px;margin:10px 0 4px}
@@ -466,9 +485,12 @@ def trang_chinh() -> bytes:
         noi.append(f'<section class="tab" id="{k}">{nd}</section>')
     try:
         import cum
+        import web_cum
         m = cum.may_nay(); ten_may = f' · {m["ma_may"]} {m["ten"]}'
-    except Exception: ten_may = ""
-    than = f"""<header><div class="dau"><b>🏢 Công ty TikTok{e(ten_may)}</b><small>cập nhật {cn} · tự tải lại 5 phút</small></div><nav>{nav}</nav></header>
+        ds_m = [{"ma": x.get("ma"), "dia_chi": x.get("dia_chi")} for x in cum.ds_may(ca_may_nay=True)]
+        thanh = f'<nav class="may">{web_cum.thanh_may(ds_m, CHE_DO_TINH[0], m["ma_may"], tu_trang_may=True)}</nav>' if len(ds_m) > 1 else ""
+    except Exception: ten_may, thanh = "", ""
+    than = f"""<header><div class="dau"><b>🏢 Công ty TikTok{e(ten_may)}</b><small>cập nhật {cn} · tự tải lại 5 phút</small></div>{thanh}<nav>{nav}</nav></header>
 <main>{"".join(noi)}</main><script>{JS}</script>"""
     return trang(than)
 
@@ -505,6 +527,9 @@ class XuLy(BaseHTTPRequestHandler):
         if u.path == "/xem":
             b = trang_xem(parse_qs(u.query).get("f", [""])[0])
             return self._gui(200, b) if b else self._gui(404, "Không xem được file này".encode())
+        if u.path == "/ca-cum":
+            import web_cum
+            return self._gui(200, web_cum.trang_ca_cum(web_cum.ds_song(), tinh=False))
         if u.path == "/tom-tat":
             return self._gui(200, an_nhay_cam(doc("data/cong_ty/tom_tat.md")).encode("utf-8"), "text/plain; charset=utf-8")
         # --- API cho cum nhieu may (scripts/cum.py), chi mang nha / Tailscale ---
@@ -517,12 +542,16 @@ class XuLy(BaseHTTPRequestHandler):
                     return self._gui(200, json.dumps({"ma_may": cum.may_nay()["ma_may"], "kenh": cum.kenh_cua_may_nay()}).encode(), "application/json; charset=utf-8")
                 if u.path == "/api/cum":
                     return self._gui(200, json.dumps(cum._json(cum.TEP_CUM, {}), ensure_ascii=False).encode(), "application/json; charset=utf-8")
-                if u.path == "/api/dang-ky" and cum.la_may_chinh():
+                if u.path == "/api/dang-ky":   # 06/12: may nao cung nhan bao danh (ngang hang)
                     q = parse_qs(u.query)
                     kq = cum.dang_ky(q.get("ma", [""])[0], self.client_address[0], q.get("cong", [str(cum.CONG)])[0])
                     return self._gui(200, kq.encode(), "text/plain; charset=utf-8")
-                if u.path == "/api/goi-dong-bo" and cum.la_may_chinh():
-                    return self._gui(200, cum.goi_dong_bo(), "application/zip")
+                if u.path == "/api/tom-tat":
+                    import web_cum
+                    return self._gui(200, json.dumps(web_cum.tom_tat_may_nay(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
+                if u.path == "/api/web-tinh":   # trang tinh cua may nay (zip) cho may day web chung gom
+                    with _khoa_tinh:
+                        return self._gui(200, cum.web_tinh_zip(), "application/zip")
             except Exception as loi:
                 return self._gui(500, f"loi: {type(loi).__name__}".encode(), "text/plain")
         self._gui(404, b"404", "text/plain")

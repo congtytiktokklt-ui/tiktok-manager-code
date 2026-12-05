@@ -30,13 +30,18 @@ def jload(p, mac=None):
 
 def cap_nhat_thu_chu_de(so_gan):
     """04/12: chu de thu 'tim_kenh' da co nick gan kenh → tu chuyen 'dang_thu' (ghi lich_su, sao luu truoc khi ghi).
-    Chi may CHINH ghi (may phu bi ghi de code/du lieu chu de tu may chinh). Tra ve dict chu_de."""
+    06/12: chi may PHU TRACH viec "nghien_cuu_chu_de" ghi (cac may ngang hang, viec nay tu chuyen sang may khac khi may do tat);
+    thu_chu_de.json la tri thuc co CHU: may khac nhan nguyen ban cua may phu trach qua kho_chung.py. Tra ve dict chu_de."""
     p = os.path.join(DA, "data", "thu_chu_de.json")
     d = jload(p, {}) or {}
     thu = d.get("chu_de") or {}
     doi = [cd_ for cd_, t in thu.items() if t.get("trang_thai") == "tim_kenh" and so_gan.get(cd_, 0) > 0]
-    la_chinh = (jload(os.path.join(DA, "data", "may.json"), {}) or {}).get("vai_tro") == "chinh"
-    if doi and la_chinh:
+    if doi:
+        try:
+            sys.path.insert(0, os.path.join(DA, "scripts")); import cum
+            if not cum.phu_trach("nghien_cuu_chu_de"): doi = []
+        except Exception: doi = []
+    if doi:
         os.makedirs(os.path.join(DA, "data", "sao_luu"), exist_ok=True)
         shutil.copy2(p, os.path.join(DA, "data", "sao_luu", f"thu_chu_de_{BAY_GIO:%d%m_%H%M}.json"))
         hom_nay = BAY_GIO.strftime("%Y-%m-%d")

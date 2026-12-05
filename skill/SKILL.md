@@ -43,10 +43,12 @@ Máy giống một khu chợ hàng trăm sạp mở 24 giờ. Mỗi sạp là 1 
 **Phải hỏi người dùng trước khi**: tắt/bật lịch, chuyển folder, đổi kênh nguồn, xoá bất cứ thứ gì, đăng nhập acc không có trong dữ liệu, làm gì với acc đã bán.
 
 ## Cụm nhiều máy (từ 02/12/2026)
-Mỗi máy 1 Tiktok Manager + nick + acc Nord riêng, chung 1 bộ code. `data/may.json` cho biết máy này là CHÍNH hay PHỤ; danh sách máy `data/cum.json`; web mỗi máy có tab "🖥 Cụm máy".
-- Máy PHỤ không sửa code / skill (sáng 6:00 `scripts/cum.py dong-bo --that` ghi đè từ máy chính, bản cũ ở `data/sao_luu_code/`). Tìm kênh đêm, nghiên cứu chủ đề, giám đốc tuần chỉ chạy ở máy CHÍNH.
+Mỗi máy 1 Tiktok Manager + nick + acc Nord riêng, chung 1 bộ code. `data/may.json` = máy này là ai (M1, M2…); danh sách máy `data/cum.json` (tự lan truyền giữa các máy). **Từ 06/12 các máy NGANG HÀNG, như nhau, học hỏi nhau, chung 1 web** — không có máy chính/phụ.
+- **Học hỏi nhau**: máy nào cũng được sửa code / skill / lời dặn nhân viên AI (`tac_vu_ai/`). Mỗi sáng `scripts/kho_chung.py --that` (M1 6:00, M2 6:15, M3 6:30…) gộp 3 chiều qua GitHub nhánh `chung`; xung đột → dừng, xem `data/kho_chung/xung_dot.txt`; bản cũ ở `data/sao_luu_code/kho_chung_*`. Bài học máy khác: `tasks/lessons_<mã>.md` — đọc cả. Tri thức chung gộp theo từng khoá; tri thức có chủ (chủ đề thử, điểm chủ đề, từ khoá) lấy nguyên bản của máy phụ trách nghiên cứu chủ đề. Xoá tệp ở 1 máy không lan sang máy kia.
+- **Việc chung cả cụm** (tim_kenh, nghien_cuu_chu_de, phong_nghien_cuu, toi_uu_tieu_de, bao_cao_tuan, day_web): mọi máy có lịch, `py -X utf8 scripts/cum.py phu-trach <viec>` quyết ai làm — máy đầu đang bật (thứ tự `phan_viec` trong cum.json rồi M1, M2…), máy đó tắt thì máy sau làm thay. `py -X utf8 scripts/cum.py` in ai đang lo việc gì.
+- **Web chung**: Cloudflare — trang Cả cụm + bảng từng máy `may/<mã>/`; hoặc `http://<máy bất kỳ>:8686/ca-cum`. Đầu mỗi trang có nút 🏢 Cả cụm | 🖥 M1 | 🖥 M2.
 - Chống trùng kênh giữa các máy: `kho_kenh.kenh_trong_app()` tự cộng kênh máy khác (qua `/api/kenh`). Luật vàng 1–2 (10 profile, 407) tính riêng từng máy.
-- Thêm máy: `tai_lieu/cum/BAT_DAU_O_DAY.md` (máy chính chạy `scripts/dong_goi_cum.py`, máy mới chạy `scripts/vao_cum.py`).
+- Thêm máy: `tai_lieu/cum/BAT_DAU_O_DAY.md` (máy BẤT KỲ chạy `scripts/dong_goi_cum.py`, máy mới chạy `scripts/vao_cum.py --noi <IP một máy>`).
 
 ## Chọn file hướng dẫn theo việc
 

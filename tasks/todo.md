@@ -202,3 +202,4 @@ Claude ghi vào đây mỗi việc đã làm (ngày, lệnh, kết quả, việc
 - BỊ CHẶN (kiểm an toàn auto mode), CHỜ người dùng: (1) tạo phong-ky-thuat 14:00; (2) bao-cao-tuan CN 20:00→19:00 + nghien-cuu-chu-de T3/T6→mỗi ngày 20:00; (3) tạm dừng cap-nhat-dieu-khoan-tiktok (đã gộp vào bao-cao-thang).
 - Chưa làm (không bắt buộc): wrangler login ở M2 để đẩy web thay khi M1 tắt. data/may.json còn vai_tro "phu" (vô hại).
 - Báo M1: M2 đã ở 6:15 → M1 đổi task kho chung về 6:00.
+- 06/12 01:55 Người dùng "cho phép" → đã làm nốt 3 việc bị chặn: tạo phong-ky-thuat (14:00, Auto); bao-cao-tuan CN 19:00; nghien-cuu-chu-de mỗi ngày 20:00; TẠM DỪNG cap-nhat-dieu-khoan-tiktok (gộp vào bao-cao-thang). M2 đủ 9 nhân viên AI như bộ chung.

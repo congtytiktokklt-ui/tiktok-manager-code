@@ -21,6 +21,17 @@ Luat:
 - Xoa tep o 1 may KHONG lan sang may khac (chi them/sua). Muon xoa han: xoa tay trong nhanh chung.
 - Tep tri thuc > 2 MB khong dua len (vd tim_link_99/danh_gia.jsonl 36 MB) — chong trung kenh da co /api/kenh cua cum.py.
 - Lan dau cua 1 may moi: nhanh rieng bat dau tu the `goc` (moc code chung 06/12 00:51) de chi tinh phan may do sua SAU moc.
+- Tri thuc CO CHU (cum.CHU_TRI_THUC: chu de thu, diem chu de, tu khoa): may khac nhan NGUYEN BAN cua may dang phu trach
+  viec do (cum.ai_phu_trach) — 1 nguoi ghi, khong lo ban cu de len.
+- Tri thuc json khac GOP 3 CHIEU theo tung khoa: may kia SUA khoa nao (so voi lan dong bo truoc) thi may nay nhan khoa do,
+  khoa may kia khong dong toi thi giu ban may nay. jsonl / danh sach: hop dong. (Truoc 06/12: trung khoa luon giu ban
+  may nhan → diem chu de may kia cap nhat KHONG BAO GIO sang duoc.)
+- Nhan vien AI: prompt cac task lap lai nam o tac_vu_ai/<taskId>.md (chung). Truoc khi gop: task o may nay vua bi sua
+  (SKILL.md moi hon) → chep vao tac_vu_ai/. Sau khi gop: chep tac_vu_ai/ → SKILL.md cac task da co o may nay.
+  Task chua co o may nay: Claude tao bang scheduled-tasks theo tac_vu_ai/tac_vu_ai.json (xem tai_lieu/cum/BAT_DAU_O_DAY.md).
+- Hai may day cung luc → may sau lay lai ban moi, gop lai (toi da 3 lan).
+- Code web (web_bang.py, cum.py, web_*.py) doi → tu khoi dong lai web 8686 de chay code moi.
+- Truoc khi gop: hoi cac may khac, may moi bao danh o may nao thi may nay cung biet (cum.hop_ds_may).
 """
 from __future__ import annotations
 
@@ -69,8 +80,8 @@ def co_the(ten: str) -> bool:
 
 
 # ---------- tep cua may nay → cay git ----------
-def tep_may_nay() -> dict[str, str]:
-    """{duong trong nhanh: duong tuyet doi o may nay}"""
+def tep_may_nay() -> dict[str, str | bytes]:
+    """{duong trong nhanh: duong tuyet doi o may nay (hoac noi dung bytes)}"""
     ma = ma_may(); ra = {}
     for rel in cum._tep_code():
         if not rel.endswith(BO_QUA): ra["code/" + rel] = os.path.join(DA, rel)
@@ -84,11 +95,77 @@ def tep_may_nay() -> dict[str, str]:
     for rel in cum.TRI_THUC + cum.GOP:
         f = os.path.join(DA, rel)
         if os.path.isfile(f) and os.path.getsize(f) <= GIOI_HAN: ra[f"tri_thuc/{ma}/{rel}"] = f
+    ra.update(ai_xuat())   # prompt nhan vien AI vua sua o may nay (bytes, chua ghi vao du an)
     return ra
 
 
 def doc(f):
-    return open(f, "rb").read() if os.path.exists(f) else None
+    if isinstance(f, bytes): return f
+    return open(f, "rb").read() if f and os.path.exists(f) else None
+
+
+# ---------- nhan vien AI: tac_vu_ai/<id>.md <-> ~/.claude/scheduled-tasks/<id>/SKILL.md ----------
+TASK_AI = os.path.join(os.path.expanduser("~"), ".claude", "scheduled-tasks")
+TV_AI = os.path.join(DA, "tac_vu_ai")
+NHA = os.path.expanduser("~")
+
+
+def _tach_skill(nd: str) -> tuple[str, str]:
+    """SKILL.md → (dau '---...---\n\n', than)."""
+    if nd.startswith("---"):
+        k = nd.find("\n---", 3)
+        if k > 0:
+            j = k + 4
+            while j < len(nd) and nd[j] == "\n": j += 1
+            return nd[:j], nd[j:]
+    return "", nd
+
+
+def _chuan(than: str) -> str:
+    """Bo duong dan rieng may (C:\\Users\\<ten>) → %USERPROFILE%, bo khoang trang cuoi."""
+    return than.replace(NHA, "%USERPROFILE%").replace(NHA.replace("\\", "/"), "%USERPROFILE%").rstrip() + "\n"
+
+
+def ds_ai() -> list[dict]:
+    try:
+        with open(os.path.join(TV_AI, "tac_vu_ai.json"), encoding="utf-8") as f: return json.load(f).get("ds", [])
+    except (OSError, ValueError): return []
+
+
+def ai_xuat() -> dict[str, bytes]:
+    """Task AI o may nay MOI SUA (SKILL.md moi hon tac_vu_ai/<id>.md, noi dung khac) → {duong code: noi dung moi}."""
+    ra = {}
+    for t in ds_ai():
+        sk = os.path.join(TASK_AI, t["taskId"], "SKILL.md"); tv = os.path.join(TV_AI, t["taskId"] + ".md")
+        if not os.path.exists(sk): continue
+        than = _chuan(_tach_skill(open(sk, encoding="utf-8").read())[1])
+        cu = open(tv, encoding="utf-8").read() if os.path.exists(tv) else None
+        if cu is None or (than != cu and os.path.getmtime(sk) > os.path.getmtime(tv) + 5):
+            ra["code/tac_vu_ai/" + t["taskId"] + ".md"] = than.encode("utf-8")
+    return ra
+
+
+def ai_nhap(that: bool) -> list[str]:
+    """tac_vu_ai/<id>.md → than SKILL.md cac task DA CO o may nay (giu phan dau). Tra ve ds task da/se doi."""
+    doi = []
+    for t in ds_ai():
+        sk = os.path.join(TASK_AI, t["taskId"], "SKILL.md"); tv = os.path.join(TV_AI, t["taskId"] + ".md")
+        if not (os.path.exists(sk) and os.path.exists(tv)): continue
+        dau, than = _tach_skill(open(sk, encoding="utf-8").read())
+        moi = open(tv, encoding="utf-8").read()
+        if _chuan(than) == moi: continue
+        doi.append(t["taskId"])
+        if that:
+            sl = os.path.join(DA, "data", "sao_luu_code", "ai_" + time.strftime("%Y%m%d"), t["taskId"] + ".md")
+            os.makedirs(os.path.dirname(sl), exist_ok=True); shutil.copy2(sk, sl)
+            with open(sk + ".tam", "w", encoding="utf-8") as f: f.write(dau + moi)
+            os.replace(sk + ".tam", sk)
+    return doi
+
+
+def ai_thieu() -> list[str]:
+    """Task AI trong tac_vu_ai.json ma may nay chua tao (Claude can tao bang scheduled-tasks)."""
+    return [t["taskId"] for t in ds_ai() if not os.path.exists(os.path.join(TASK_AI, t["taskId"], "SKILL.md"))]
 
 
 def ghi_vao_cay(ds: dict[str, str]) -> int:
@@ -102,8 +179,22 @@ def ghi_vao_cay(ds: dict[str, str]) -> int:
 
 
 # ---------- nhanh chung → may nay ----------
-def _gop_tri_thuc(rel: str, cua_toi: bytes | None, cua_ho: bytes) -> bytes | None:
-    """Tra ban moi cho may nay (None = giu nguyen)."""
+def gop3(goc, toi, ho):
+    """Gop 3 chieu: `ho` (may kia) SUA gi so voi `goc` (ban may kia lan dong bo truoc) thi lay, con lai giu `toi`."""
+    if isinstance(toi, dict) and isinstance(ho, dict):
+        goc = goc if isinstance(goc, dict) else {}
+        moi = dict(toi)
+        for k, v in ho.items():
+            if k not in goc or goc[k] != v:   # may kia them / sua khoa k
+                moi[k] = gop3(goc.get(k), toi[k], v) if k in toi else v
+        return moi   # may kia xoa khoa → khong lan sang (giong luat xoa tep)
+    if isinstance(toi, list) and isinstance(ho, list):
+        return toi + [x for x in ho if x not in toi]
+    return ho if ho != goc else toi
+
+
+def _gop_tri_thuc(rel: str, cua_toi: bytes | None, cua_ho: bytes, goc: bytes | None = None) -> bytes | None:
+    """Tra ban moi cho may nay (None = giu nguyen). goc = ban cua may kia o lan dong bo truoc (de biet may kia SUA gi)."""
     if cua_toi is None: return cua_ho
     try:
         if rel in cum.GOP:
@@ -115,17 +206,25 @@ def _gop_tri_thuc(rel: str, cua_toi: bytes | None, cua_ho: bytes) -> bytes | Non
             return ("\n".join(dong + them) + "\n").encode("utf-8") if them else None
         if rel.endswith(".json"):
             a, b = json.loads(cua_toi), json.loads(cua_ho)
-            if isinstance(a, dict) and isinstance(b, dict): moi = {**b, **a}          # trung khoa → giu cua may nay
-            elif isinstance(a, list) and isinstance(b, list): moi = a + [x for x in b if x not in a]
-            else: return None
+            if type(a) is not type(b) or not isinstance(a, (dict, list)): return None
+            if goc: moi = gop3(json.loads(goc), a, b)
+            elif isinstance(a, dict): moi = {**b, **a}   # chua co ban truoc de so → an toan: chi them khoa moi
+            else: moi = a + [x for x in b if x not in a]
             return None if moi == a else json.dumps(moi, ensure_ascii=False, indent=1).encode("utf-8")
     except Exception as loi:
         print(f"  [!] khong gop duoc {rel}: {loi} → giu ban may nay")
     return None
 
 
-def thay_doi_ve_may() -> list[tuple[str, bytes]]:
-    """Doc cay `chung` dang checkout, tra [(duong tuyet doi o may nay, du lieu moi)]."""
+def _ban_goc(nhanh: str, rel: str) -> bytes | None:
+    """Noi dung 1 tep trong nhanh rieng cua may nay (= ban chung o lan dong bo truoc)."""
+    r = subprocess.run(["git", "show", f"{nhanh}:{rel}"], cwd=GIT_DIR, capture_output=True)
+    return r.stdout if r.returncode == 0 else None
+
+
+def thay_doi_ve_may(goc_nhanh: str | None = None) -> list[tuple[str, bytes]]:
+    """Doc cay `chung` dang checkout, tra [(duong tuyet doi o may nay, du lieu moi)].
+    goc_nhanh: commit cua lan dong bo truoc (de gop tri thuc 3 chieu)."""
     ma = ma_may(); doi = {}
     for r, ds_tm, ds_tep in os.walk(GIT_DIR):
         ds_tm[:] = [d for d in ds_tm if d != ".git"]
@@ -143,7 +242,13 @@ def thay_doi_ve_may() -> list[tuple[str, bytes]]:
                 khac, _, tep = con.partition("/")
                 if khac == ma or tep not in cum.TRI_THUC + cum.GOP: continue
                 dich = os.path.join(DA, tep)
-                moi = _gop_tri_thuc(tep, doi.get(dich, doc(dich)), moi)   # 2+ may → gop lan luot
+                if tep in cum.CHU_TRI_THUC:   # tri thuc co chu: chi nhan nguyen ban tu may dang phu trach
+                    chu = cum.ai_phu_trach(cum.CHU_TRI_THUC[tep])
+                    if khac != chu or chu == ma: continue
+                    if doc(dich) != moi: doi[dich] = moi
+                    continue
+                goc = _ban_goc(goc_nhanh, rel) if goc_nhanh else None
+                moi = _gop_tri_thuc(tep, doi.get(dich, doc(dich)), moi, goc)   # 2+ may → gop lan luot
                 if moi is None: continue
             else: continue
             if doc(dich) != moi: doi[dich] = moi
@@ -161,10 +266,31 @@ def ghi_ve_may(doi) -> str:
     return moc
 
 
+CODE_WEB = ("scripts/web_bang.py", "scripts/cum.py", "scripts/web_tong_quan.py", "scripts/web_video.py", "scripts/xuat_web_tinh.py")
+
+
+def _gop_vao_chung(ma: str, rieng: str) -> int:
+    """Checkout `chung` moi nhat roi gop nhanh rieng vao. 0 = ok, 2 = xung dot (da ghi tep xung dot)."""
+    git("checkout", "--quiet", "-B", CHUNG, f"origin/{CHUNG}")
+    r = git("merge", "--no-edit", "-m", f"{ma}: gop vao chung {time.strftime('%d/%m %H:%M')}", rieng, ok=False, ra=True)
+    if r.returncode == 0:
+        if os.path.exists(TEP_XUNG_DOT): os.remove(TEP_XUNG_DOT)
+        return 0
+    xd = git("diff", "--name-only", "--diff-filter=U")
+    git("merge", "--abort", ok=False)
+    open(TEP_XUNG_DOT, "w", encoding="utf-8").write(
+        f"{time.strftime('%d/%m/%Y %H:%M')} may {ma}: XUNG DOT khi gop {rieng} vao {CHUNG}. Khong ghi gi vao may.\n"
+        f"Tep xung dot (2 may cung sua 1 cho):\n{xd}\n\nXu ly: mo {GIT_DIR}, git checkout {CHUNG}, git merge {rieng}, sua tay, commit, push.\n")
+    print(f"  [XUNG DOT] {xd.replace(chr(10), ', ')} → dung, xem {TEP_XUNG_DOT}")
+    return 2
+
+
 def chay(that=False) -> int:
     ma = ma_may(); rieng = f"may-{ma}"
     print(f"[{time.strftime('%d/%m %H:%M')}] KHO CHUNG — may {ma} ({'THAT' if that else 'THU'})")
     os.makedirs(THU_MUC, exist_ok=True)
+    try: cum.hop_ds_may(that)   # may moi bao danh o may khac → may nay cung biet
+    except Exception as loi: print(f"  [!] khong hop duoc danh sach may: {loi}")
     if not os.path.isdir(os.path.join(GIT_DIR, ".git")):
         subprocess.run(["git", "clone", "--quiet", KHO, GIT_DIR], check=True)
     git("fetch", "--quiet", "--prune", "--prune-tags", "--tags", "--force", "origin")
@@ -177,42 +303,50 @@ def chay(that=False) -> int:
     if co_nhanh_xa(rieng): git("checkout", "--quiet", "-B", rieng, f"origin/{rieng}")
     elif lan_dau_ca_kho: git("checkout", "--quiet", "--orphan", rieng); git("rm", "-rfq", "--ignore-unmatch", ".")
     else: git("checkout", "--quiet", "-B", rieng, GOC if co_the(GOC) else f"origin/{CHUNG}")
+    goc_nhanh = git("rev-parse", "HEAD", ok=False) or None     # = ban chung lan dong bo truoc (goc gop 3 chieu)
     n = ghi_vao_cay(tep_may_nay())
     git("add", "-A")
     if git("status", "--porcelain"):
         git("commit", "--quiet", "-m", f"{ma}: code/tri thuc {time.strftime('%d/%m %H:%M')}")
     print(f"  May nay: {n} tep moi/sua so voi lan truoc")
 
-    # 2) gop vao chung
-    if lan_dau_ca_kho:
-        git("checkout", "--quiet", "-B", CHUNG, rieng); git("tag", "-f", GOC)
-        print(f"  Kho chua co nhanh `{CHUNG}` → tao tu may {ma}, danh dau the `{GOC}`")
+    # 2) gop vao chung + day (may khac vua day truoc → lay lai, gop lai, toi da 3 lan)
+    for lan in range(3):
+        if lan_dau_ca_kho:
+            git("checkout", "--quiet", "-B", CHUNG, rieng); git("tag", "-f", GOC)
+            print(f"  Kho chua co nhanh `{CHUNG}` → tao tu may {ma}, danh dau the `{GOC}`")
+        elif _gop_vao_chung(ma, rieng): return 2
+        if not that: break
+        r = git("push", "--quiet", "origin", rieng, CHUNG, ok=False, ra=True)
+        if r.returncode == 0: break
+        print(f"  Day chua duoc (may khac vua day?) → lay lai ban moi, gop lai ({lan + 1}/3)")
+        git("fetch", "--quiet", "--force", "origin")
     else:
-        git("checkout", "--quiet", "-B", CHUNG, f"origin/{CHUNG}")
-        r = git("merge", "--no-edit", "-m", f"{ma}: gop vao chung {time.strftime('%d/%m %H:%M')}", rieng, ok=False, ra=True)
-        if r.returncode != 0:
-            xd = git("diff", "--name-only", "--diff-filter=U")
-            git("merge", "--abort", ok=False)
-            open(TEP_XUNG_DOT, "w", encoding="utf-8").write(
-                f"{time.strftime('%d/%m/%Y %H:%M')} may {ma}: XUNG DOT khi gop {rieng} vao {CHUNG}. Khong ghi gi vao may.\n"
-                f"Tep xung dot (2 may cung sua 1 cho):\n{xd}\n\nXu ly: mo {GIT_DIR}, git checkout {CHUNG}, git merge {rieng}, sua tay, commit, push.\n")
-            print(f"  [XUNG DOT] {xd.replace(chr(10), ', ')} → dung, xem {TEP_XUNG_DOT}")
-            return 2
-        if os.path.exists(TEP_XUNG_DOT): os.remove(TEP_XUNG_DOT)
+        print("  [!] Day that bai 3 lan → de lan sau."); return 1
+    if that and lan_dau_ca_kho: git("push", "--quiet", "origin", f"refs/tags/{GOC}")
 
     # 3) phan moi ve may nay
-    doi = thay_doi_ve_may()
+    doi = thay_doi_ve_may(goc_nhanh)
     print(f"  Tu may khac ve may nay: {len(doi)} tep")
     for d, _ in doi[:40]: print("   ~", os.path.relpath(d, DA) if d.startswith(DA) else d)
     if not that:
+        ai = ai_nhap(False)
+        if ai: print(f"  Nhan vien AI se cap nhat loi dan: {ai}")
         print("  (THU) chua day GitHub, chua ghi gi. Them --that de lam that.")
         return 0
-    git("push", "--quiet", "origin", rieng, CHUNG)
-    if lan_dau_ca_kho: git("push", "--quiet", "origin", f"refs/tags/{GOC}")
     if doi: print(f"  Da ghi {len(doi)} tep. Ban cu: {ghi_ve_may(doi)}")
+    ai = ai_nhap(True)
+    if ai: print(f"  Da cap nhat loi dan nhan vien AI: {ai}")
+    thieu = ai_thieu()
+    if thieu:
+        print(f"  [VIEC CHO CLAUDE] may nay chua co nhan vien AI: {thieu} → tao theo tac_vu_ai/tac_vu_ai.json")
+        with open(os.path.join(THU_MUC, "ai_thieu.txt"), "w", encoding="utf-8") as f: f.write("\n".join(thieu) + "\n")
+    elif os.path.exists(os.path.join(THU_MUC, "ai_thieu.txt")): os.remove(os.path.join(THU_MUC, "ai_thieu.txt"))
     # nhanh rieng theo kip chung (lan sau chi tinh phan may nay MOI sua)
     git("checkout", "--quiet", rieng); git("merge", "--quiet", "--ff-only", CHUNG)
     git("push", "--quiet", "origin", rieng)
+    if any(os.path.relpath(d, DA).replace("\\", "/") in CODE_WEB for d, _ in doi if d.startswith(DA)):
+        print("  " + cum.khoi_dong_lai_web())
     print("  XONG.")
     return 0
 

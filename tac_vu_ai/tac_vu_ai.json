@@ -1,0 +1,81 @@
+{
+ "ghi_chu": "Nhan vien AI lap lai CHUNG cho moi may (06/12/2026, cac may ngang hang). 'may': 'ca' = moi may tao task nay, lam cho nick cua minh; 'mot' = moi may cung tao, nhung prompt tu hoi `cum.py phu-trach <viec>` → chi 1 may lam, may do tat thi may sau lam thay. Tao task: cong cu scheduled-tasks create_scheduled_task (taskId, cronExpression, prompt = noi dung prompt_file, description, title). Sua prompt o may nao cung duoc: kho_chung.py chep sang may khac moi sang.",
+ "ds": [
+  {
+   "taskId": "bao-cao-buoi-sang",
+   "may": "ca",
+   "cron": "40 7 * * *",
+   "title": "【Mỗi ngày 07:40】Trưởng ca sáng — báo cáo sáng (đèn + 5 chỉ số)",
+   "description": "Mỗi ngày 7:40: báo cáo sáng DUY NHẤT bắt buộc — đèn + 5 chỉ số chính + việc cần bạn + nhắc mua nick",
+   "prompt_file": "tac_vu_ai/bao-cao-buoi-sang.md"
+  },
+  {
+   "taskId": "phong-ky-thuat",
+   "may": "ca",
+   "cron": "0 14 * * *",
+   "title": "【Mỗi ngày 14:00】Phòng Kỹ thuật — lỗi, bóp, Trùng, 0 view, xu hướng",
+   "description": "Mỗi ngày 14:00: đo sức khoẻ kỹ thuật (lỗi đăng, Trùng/hạn đề xuất, bóp, 0-view jail, 141), so 7 ngày, tìm nguyên nhân, xử lý việc mở. Chỉ nhắn khi ĐỎ.",
+   "prompt_file": "tac_vu_ai/phong-ky-thuat.md"
+  },
+  {
+   "taskId": "phong-nghien-cuu",
+   "may": "mot",
+   "viec": "phong_nghien_cuu",
+   "cron": "30 15 * * *",
+   "title": "【Mỗi ngày 15:30】Phòng Nghiên cứu — đòn bẩy view, tìm kiếm, thí nghiệm, sổ tri thức",
+   "description": "Mỗi ngày 15:30: (A) phân tích đòn bẩy theo lịch thứ (tiêu đề, hashtag, giờ, độ dài, kênh, tài khoản), (B) trả lời 1 câu hỏi bằng web + số liệu, (C) thiết kế thí nghiệm, giữ sổ tri thức. Không nhắn chat.",
+   "prompt_file": "tac_vu_ai/phong-nghien-cuu.md"
+  },
+  {
+   "taskId": "doi-ho-so-nick-moi",
+   "may": "ca",
+   "cron": "30 16 * * *",
+   "title": "【Mỗi ngày 16:30】Phòng Hồ sơ — đổi tên/@/bio nick mới + làm lại nick hỏng",
+   "description": "Mỗi ngày 16:30: kiểm kết quả đổi hồ sơ lần trước bằng DB, làm lại nick hỏng, rồi đặt tên/@/bio cho lô nick mới và chạy nền. Không nhắn chat trừ khi ≥30% hỏng.",
+   "prompt_file": "tac_vu_ai/doi-ho-so-nick-moi.md"
+  },
+  {
+   "taskId": "phong-toi-uu-tieu-de-lich-dang",
+   "may": "mot",
+   "viec": "toi_uu_tieu_de",
+   "cron": "0 17 * * *",
+   "title": "【Mỗi ngày 17:00】Phòng Tối ưu Tiêu đề & Lịch đăng",
+   "description": "Mỗi ngày 17:00: tối ưu tiêu đề/caption/hashtag, giờ đăng và số bài/ngày bằng A/B theo lô ngày",
+   "prompt_file": "tac_vu_ai/phong-toi-uu-tieu-de-lich-dang.md"
+  },
+  {
+   "taskId": "nghien-cuu-chu-de",
+   "may": "mot",
+   "viec": "nghien_cuu_chu_de",
+   "cron": "0 20 * * *",
+   "title": "【Mỗi ngày 20:00】Phòng Nội dung — chủ đề, kênh, ngách",
+   "description": "Mỗi ngày 20:00: Phòng Nội dung lo TẤT CẢ việc chủ đề/kênh — trọng số chủ đề chính, 6–8 chủ đề thử, duyệt kênh, từ khoá, lọc ngách. Không nhắn chat.",
+   "prompt_file": "tac_vu_ai/nghien-cuu-chu-de.md"
+  },
+  {
+   "taskId": "danh-gia-cuoi-ngay",
+   "may": "ca",
+   "cron": "30 21 * * *",
+   "title": "【Mỗi ngày 21:30】Trưởng ca tối — tự kiểm, sự cố, chốt ngày",
+   "description": "Mỗi tối 21:30: tự kiểm, sự cố chiều/tối, chốt ngày (gộp kết quả 4 phòng). Đổi hồ sơ đã tách sang Phòng Hồ sơ 16:30. Chỉ nhắn chat khi VÀNG/ĐỎ hoặc có việc cần bạn.",
+   "prompt_file": "tac_vu_ai/danh-gia-cuoi-ngay.md"
+  },
+  {
+   "taskId": "bao-cao-tuan",
+   "may": "mot",
+   "viec": "bao_cao_tuan",
+   "cron": "0 19 * * 0",
+   "title": "【Mỗi CN 19:00】Giám đốc điều hành — đánh giá tuần, ≤3 quyết định",
+   "description": "Chủ nhật 19:00: KPI tuần, nhân rộng cái tốt / cắt cái xấu, rà thí nghiệm, ≤3 đề xuất, giữ sổ quyết định + việc tối ưu, soi 1 script",
+   "prompt_file": "tac_vu_ai/bao-cao-tuan.md"
+  },
+  {
+   "taskId": "bao-cao-thang",
+   "may": "ca",
+   "cron": "0 10 1 * *",
+   "title": "【Ngày 1 hằng tháng 10:00】Tổng kết tháng + bảo trì + điều khoản TikTok",
+   "description": "Ngày 1 hằng tháng: tổng kết tháng, cập nhật điều khoản TikTok (gộp từ 04/12), sức khoẻ máy, nhắc sao lưu USB/gia hạn, lưu trữ sổ tháng cũ, kế hoạch tháng sau",
+   "prompt_file": "tac_vu_ai/bao-cao-thang.md"
+  }
+ ]
+}

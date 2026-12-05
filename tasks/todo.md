@@ -191,3 +191,14 @@ Claude ghi vào đây mỗi việc đã làm (ngày, lệnh, kết quả, việc
 - Task mới "TiktokManager - kho chung 6h00": chạy thử 1 lần, kết quả 0, nhật ký data/kho_chung/log.txt.
 - Sửa dòng CỤM trong CLAUDE.md (máy nào cũng được sửa code). Tin cho M1: tai_lieu/cum/tin_cho_m1_kho_chung_0612.md — M1 phải lấy kho_chung.py + chạy + tạo task 6:15 thì mới thật sự hai chiều.
 - CHỜ: M1 làm theo tin. Tới lúc đó M2 chỉ đẩy lên, chưa nhận gì từ M1.
+
+## 06/12/2026 01:45 — Nhận bản NGANG HÀNG từ M1 (theo tin_cho_m2_ngang_hang_0612.md)
+- kho_chung.py --that: nhận 30 tệp từ M1 (cum.py bỏ máy chính, web chung, tac_vu_ai/, vao_cum, skill…), sao lưu data/sao_luu_code/kho_chung_20261206_014725. Không xung đột.
+- `cum.py`: "các máy NGANG HÀNG", M1 + M2 đều SỐNG, việc chung (tìm kênh, nghiên cứu chủ đề, R&D, tối ưu tiêu đề, giám đốc tuần, đẩy web) đều M1 lo.
+- `vao_cum.py --tac-vu --that`: kho chung 6:15, buổi sáng 7:10, nick mới :20, thêm soi 0view 8h20 + tim kenh dem (chỉ chạy khi M1 tắt). XOÁ task cũ "dong bo cum 6h00".
+- SỬA chung `scripts/tac_vu_cum.json`: "lam moi app" thêm lech_may 15 (M2 6:30) — trước đó trùng giờ kho chung 6:15 ở M2. M1 vẫn 6:15. Đã đẩy lên nhánh chung.
+- Khởi động lại web 8686: /ca-cum, /api/tom-tat trả 200.
+- Nhân viên AI: lời dặn chung đã áp cho 5 task cũ (sao lưu data/sao_luu_code/ai_20261206). TẠO MỚI: phong-nghien-cuu (15:30), doi-ho-so-nick-moi (16:30), phong-toi-uu-tieu-de-lich-dang (17:00), chế độ Auto. Đổi tên/mô tả 3 task theo bộ chung.
+- BỊ CHẶN (kiểm an toàn auto mode), CHỜ người dùng: (1) tạo phong-ky-thuat 14:00; (2) bao-cao-tuan CN 20:00→19:00 + nghien-cuu-chu-de T3/T6→mỗi ngày 20:00; (3) tạm dừng cap-nhat-dieu-khoan-tiktok (đã gộp vào bao-cao-thang).
+- Chưa làm (không bắt buộc): wrangler login ở M2 để đẩy web thay khi M1 tắt. data/may.json còn vai_tro "phu" (vô hại).
+- Báo M1: M2 đã ở 6:15 → M1 đổi task kho chung về 6:00.

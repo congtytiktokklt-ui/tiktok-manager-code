@@ -270,7 +270,7 @@ THUAT_NGU = [
     ("Lô TEST / ngách mạnh", "Nick mới chia 30% để thử nghiệm, 70% vào ngách đang ăn chắc."),
     ("Nhân viên AI", "Các việc Claude tự làm theo giờ (báo cáo sáng, đánh giá cuối ngày, duyệt kênh…)."),
     ("Việc máy (Windows)", "Các script máy tự chạy theo giờ: quét follower, canh app, điều tiết bài…"),
-    ("Cụm máy", "Nhiều máy cùng chạy. Máy chính giữ code gốc; máy phụ tự lấy code mới mỗi sáng."),
+    ("Cụm máy", "Nhiều máy NGANG HÀNG cùng chạy, mỗi máy nuôi nick riêng. Mỗi sáng các máy gộp code, bài học, tri thức với nhau. Việc chung (tìm kênh, nghiên cứu chủ đề, đẩy web) máy đầu đang bật làm, tắt thì máy sau làm thay. Xem gộp: nút 🏢 Cả cụm."),
     ("407 / Proxy die", "Proxy (Nord) tạm hỏng. Máy tự nghỉ 15 phút rồi chạy lại."),
 ]
 

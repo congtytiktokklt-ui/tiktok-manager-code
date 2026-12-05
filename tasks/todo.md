@@ -203,3 +203,9 @@ Claude ghi vào đây mỗi việc đã làm (ngày, lệnh, kết quả, việc
 - Chưa làm (không bắt buộc): wrangler login ở M2 để đẩy web thay khi M1 tắt. data/may.json còn vai_tro "phu" (vô hại).
 - Báo M1: M2 đã ở 6:15 → M1 đổi task kho chung về 6:00.
 - 06/12 01:55 Người dùng "cho phép" → đã làm nốt 3 việc bị chặn: tạo phong-ky-thuat (14:00, Auto); bao-cao-tuan CN 19:00; nghien-cuu-chu-de mỗi ngày 20:00; TẠM DỪNG cap-nhat-dieu-khoan-tiktok (gộp vào bao-cao-thang). M2 đủ 9 nhân viên AI như bộ chung.
+- 06/12 Người dùng: "máy này làm chủ đề khác máy bên kia" + "tắt, giữ only me". Đã:
+  - data/cau_hinh.json tu_xoa_video_bi_go → false (video 141 giữ "Only me", không xoá; soi_toan_bo không còn --xoa-moi).
+  - CHỦ ĐỀ RIÊNG M2: data/may.json thêm "chu_de_rieng": true. cum.py: việc nghien_cuu_chu_de + tim_kenh máy có cờ này tự làm cho mình; máy khác bỏ qua nó; kho chung không ghi đè tệp chủ đề của nó (đã đúng sẵn qua CHU_TRI_THUC). gan_kenh_moi.py: máy chủ đề riêng → chủ đề không có trong trong_so = 0 (không lấy chủ đề M1).
+  - danh_gia_chu_de.json M2 = Tier S/A: nấu ăn 1.3, thú cưng 1.3, satisfying 1.3, hài-fail 1.2, mẹo vặt 1.0, khoa học 1.0, thể hình 0.8; cam = khac + chủ đề mạnh M1 (quân sự, ảo thuật, thiên nhiên, xe, game vui, vẽ). thu_chu_de.json M2 rỗng (Phòng Nội dung M2 tự mở, không trùng M1). Nick M2 đang chạy KHÔNG đổi kênh. Sao lưu: data/sao_luu/*_0612*.
+  - Thử chọn 20 kênh: chỉ ra mẹo vặt 9 / nấu ăn 6 / satisfying 4 / thú cưng 1 → kho chủ đề M2 còn mỏng; tìm kênh 18:30 nay chạy ở M2.
+  - Lời dặn nghien-cuu-chu-de.md thêm NGOẠI LỆ CHỦ ĐỀ RIÊNG. CHƯA đẩy kho chung (--that bị chặn quyền) → tự đẩy + áp lời dặn lúc 6:15 mai, hoặc người dùng cho phép chạy ngay.

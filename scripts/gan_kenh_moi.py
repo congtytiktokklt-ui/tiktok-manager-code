@@ -61,7 +61,9 @@ def chon_kenh(n, chi_manh=False, tru_cid=()):
     nhom = {}
     for k in ds: nhom.setdefault(k["chu_de"], []).append(k)
     for v in nhom.values(): v.sort(key=lambda k: (bool(k.get("chia_phan")), -(k.get("trung_vi_chung") or 0)))
-    w = {cd: float(ts.get(cd, 1.0)) for cd in nhom}
+    # 06/12: may "chu_de_rieng" (data/may.json) → chu de khong co trong trong_so cua may nay = 0 (khong lay chu de cua may khac)
+    import cum
+    w = {cd: float(ts.get(cd, 0.0 if cum.chu_de_rieng() else 1.0)) for cd in nhom}
     da = {cd: 0 for cd in nhom}; chon = []
     # 01/12: VONG THU CHU DE MOI (data/thu_chu_de.json) — chu de 'dang_thu' duoc giu cho truoc toi da ty_le_kham_pha
     # so nick moi lo, toi khi du so_nick_muc nick (tinh ca nick da gan truoc do trong kenh_youtube.json).

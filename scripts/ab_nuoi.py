@@ -9,9 +9,11 @@ Profile id < BAT_DAU_ID: NGOAI thi nghiem (lo 348-397 da nuoi het truoc khi chot
 
 Ghi: data/ab_nuoi.json. Chi phan nhom + ghi file, KHONG mo trinh duyet, KHONG dang nhap.
 """
-import json, os, datetime as dt
+import json, os, sys, datetime as dt
 
 DA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import phan_lo
 TEP = os.path.join(DA, "data", "ab_nuoi.json")
 BAT_DAU_ID = 398   # lo 348-397 (30/11) da nuoi het -> ngoai thi nghiem; thi nghiem bat dau tu id 398
 
@@ -32,6 +34,9 @@ def nhom_cua(pid):
     """Tra ve 'A' (nuoi), 'B' (khong nuoi), hoac None (ngoai thi nghiem)."""
     pid = int(pid)
     if pid < BAT_DAU_ID:
+        return None
+    # 04/12: chi nhom TEST (30%) vao A/B nuoi; production (70%) -> None = nuoi binh thuong (ngach manh).
+    if not phan_lo.la_test(pid):
         return None
     return "A" if pid % 2 == 0 else "B"
 

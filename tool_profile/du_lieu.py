@@ -14,12 +14,16 @@ class DongViec:
         ten_dang_nhap: str = "",
         mat_khau: str = "",
         mat_khau_outlook: str = "",
+        email_khoi_phuc: str = "",
     ) -> None:
         self.profile_id = profile_id
         self.email = email.strip()
         self.ten_dang_nhap = ten_dang_nhap.strip() or self.email
         self.mat_khau = mat_khau.strip()
         self.mat_khau_outlook = mat_khau_outlook.strip()
+        # Mail khôi phục có SẴN của acc (vd shop gửi kèm, đuôi ngẫu nhiên @fviainboxes.com).
+        # Có thì dùng thẳng; trống thì Phase 1 tự chế mail smvmail theo đuôi máy.
+        self.email_khoi_phuc = email_khoi_phuc.strip()
 
 
 def doc_danh_sach(tep: Path) -> list[DongViec]:
@@ -41,8 +45,10 @@ def doc_url_web(tep: Path) -> str:
 
 
 def kiem_hotmail(email: str) -> str:
-    """Phần trước @ của mail Microsoft (@hotmail.com / @outlook.com); mail khác thì ValueError.
-    M2 (03/12): nhận thêm @outlook.com — cùng đăng nhập login.live.com / đọc được ở outlook.live.com."""
+    """Phần trước @ của mail Microsoft (@hotmail.com hoặc @outlook.com); mail khác thì ValueError.
+
+    Outlook.com và hotmail.com cùng là Microsoft, đăng nhập chung một trang; mail khôi phục
+    smvmail suy ra `<tên>@smvmail.com` dùng được cho cả hai (lô 03/12 có acc @outlook.com)."""
     thu, dau, mien = email.strip().partition("@")
     if dau != "@" or not thu or mien.lower() not in ("hotmail.com", "outlook.com"):
         raise ValueError(f"Cần mail @hotmail.com hoặc @outlook.com, nhận được: {email}")
@@ -110,6 +116,7 @@ def _doc_excel(tep: Path) -> list[DongViec]:
                     _chu_o(dong, cot_ten),
                     _chu_o(dong, cot_mk),
                     _chu_o(dong, _cot(cot, "mat_khau_outlook")),
+                    _chu_o(dong, _cot(cot, "email_khoi_phuc", "mail_khoi_phuc")),
                 )
             )
         return ket_qua
@@ -127,7 +134,8 @@ def _dong(muc: Any, so: int) -> DongViec:
     ten = str(muc.get("ten_dang_nhap") or muc.get("username") or "")
     mk = str(muc.get("mat_khau") if muc.get("mat_khau") is not None else muc.get("password") or "")
     mk_outlook = str(muc.get("mat_khau_outlook") or "")
-    return DongViec(int(pid), str(email), ten, mk, mk_outlook)
+    khoi_phuc = str(muc.get("email_khoi_phuc") or muc.get("mail_khoi_phuc") or "")
+    return DongViec(int(pid), str(email), ten, mk, mk_outlook, khoi_phuc)
 
 
 def _chu_o(dong: tuple, chi_so: int | None) -> str:

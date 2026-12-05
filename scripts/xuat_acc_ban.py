@@ -52,7 +52,7 @@ tep = glob.glob(os.path.join(DA, "data", "lo_*.json")) + glob.glob(os.path.join(
 for f in sorted(tep, key=os.path.getmtime):
     try: ds = json.load(open(f, encoding="utf-8"))
     except (ValueError, OSError): continue
-    for x in (ds.values() if isinstance(ds, dict) else ds if isinstance(ds, list) else []):   # 03/12: file lo kieu dict
+    for x in ds if isinstance(ds, list) else []:
         if isinstance(x, dict) and x.get("profile_id") and x.get("email"):
             acc[int(x["profile_id"])] = dict(x, _tep=os.path.basename(f))
 # email khôi phục Phase 1 đã thêm: ghi trong log đăng nhập (nhat_ky/*/profile-*.log)

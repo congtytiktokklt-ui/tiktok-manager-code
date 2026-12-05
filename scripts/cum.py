@@ -2,7 +2,8 @@
 
 Hinh dung: 1 chuoi cua hang. MAY CHINH = tru so (giu code goc, tim + duyet kenh, nghien cuu chu de, giam doc tuan).
 MAY PHU = chi nhanh (nuoi nick cua minh, sang nao cung lay code + tri thuc moi tu tru so).
-Cac may noi chuyen qua web bang dieu khien (cong 8686, chi trong mang nha) — khong can dich vu ngoai.
+Cac may noi chuyen qua web bang dieu khien (cong 8686, chi mang nha HOAC Tailscale 100.x) — khac mang thi cai Tailscale
+(mang rieng ao mien phi, cung 1 tai khoan tren moi may), dia chi may = IP 100.x cua Tailscale.
 
 Tep rieng tung may (KHONG dong bo, khong mang sang may khac):
   data/may.json  {"ma_may": "M1", "ten": "May chinh", "vai_tro": "chinh"|"phu"}   (thieu → coi la M1 / chinh)
@@ -13,6 +14,7 @@ Lenh:
   py -X utf8 scripts/cum.py dong-bo            # (may phu) THU: so code + tri thuc voi may chinh, in tep se doi
   py -X utf8 scripts/cum.py dong-bo --that     # lam that: sao luu tep cu → data/sao_luu_code/<moc>/, ghi tep moi
   py -X utf8 scripts/cum.py kenh               # so kenh cac may khac dang dung (de chong trung kenh)
+  py -X utf8 scripts/cum.py dia-chi [--that]   # cap nhat dia chi MAY NAY trong cum.json (uu tien IP Tailscale 100.x)
 
 Luat:
 - SUA CODE CHI O MAY CHINH. May phu bi ghi de moi sang (task "dong bo cum 6h20"); ban sao luu nam trong data/sao_luu_code/.
@@ -24,9 +26,12 @@ from __future__ import annotations
 
 import hashlib
 import io
+import ipaddress
 import json
 import os
 import shutil
+import socket
+import subprocess
 import sys
 import time
 import urllib.request
@@ -81,6 +86,65 @@ def may_chinh() -> dict | None:
     """May co vai tro chinh trong cum.json (truong 'chinh': true), mac dinh may dau danh sach."""
     ds = ds_may(ca_may_nay=True)
     return next((x for x in ds if x.get("chinh")), ds[0] if ds else None)
+
+
+TAILSCALE = ipaddress.ip_network("100.64.0.0/10")
+
+
+def ip_hop_le(ip: str) -> bool:
+    """IP duoc noi chuyen voi cum / xem web: mang nha, may nay, hoac Tailscale (100.64.0.0/10)."""
+    try: x = ipaddress.ip_address(ip)
+    except ValueError: return False
+    return x.is_private or x.is_loopback or x in TAILSCALE
+
+
+def ip_tailscale() -> str | None:
+    """IP Tailscale 100.x cua may nay (None neu chua cai / chua dang nhap Tailscale)."""
+    exe = shutil.which("tailscale") or r"C:\Program Files\Tailscale\tailscale.exe"
+    if os.path.exists(exe):
+        try:
+            r = subprocess.run([exe, "ip", "-4"], capture_output=True, text=True, timeout=8)
+            for d in r.stdout.split():
+                if ip_hop_le(d) and ipaddress.ip_address(d) in TAILSCALE: return d
+        except (OSError, subprocess.SubprocessError): pass
+    try:   # du phong: doc dia chi cac card mang
+        for x in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET):
+            if ipaddress.ip_address(x[4][0]) in TAILSCALE: return x[4][0]
+    except OSError: pass
+    return None
+
+
+def ip_mang_nha() -> str:
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        s.connect(("192.168.1.1", 9)); return s.getsockname()[0]   # khong gui goi nao, chi hoi Windows dung card mang nao
+    except OSError: return "127.0.0.1"
+    finally: s.close()
+
+
+def ip_cum() -> str:
+    """Dia chi may nay cho cum: co Tailscale thi dung IP 100.x (chay duoc khac mang), khong thi IP mang nha."""
+    return ip_tailscale() or ip_mang_nha()
+
+
+def doi_dia_chi(that=False) -> int:
+    """Ghi lai dia chi MAY NAY trong cum.json (vd vua cai Tailscale). May phu con bao lai may chinh."""
+    ip = ip_cum(); ma = may_nay()["ma_may"]; moi = f"{ip}:{CONG}"
+    d = _json(TEP_CUM, {}); ds = d.setdefault("may", [])
+    x = next((m for m in ds if m.get("ma") == ma), None)
+    print(f"Máy này {ma}: IP Tailscale {ip_tailscale() or 'CHƯA CÓ'} | IP mạng nhà {ip_mang_nha()} → dùng {moi}")
+    if x and x.get("dia_chi") == moi: print("Đã đúng, không cần đổi."); return 0
+    print(f"  cum.json: {x.get('dia_chi') if x else '(chưa có dòng)'} → {moi}")
+    if not that: print("(THỬ) thêm --that để ghi."); return 0
+    if x: x["dia_chi"] = moi
+    else: ds.append({"ma": ma, "dia_chi": moi, **({"chinh": True} if la_may_chinh() else {})})
+    json.dump(d, open(TEP_CUM, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print("Đã ghi data/cum.json.")
+    mc = may_chinh()
+    if not la_may_chinh() and mc:
+        try: print("Báo máy chính:", _lay(mc["dia_chi"], f"/api/dang-ky?ma={ma}&cong={CONG}").decode())
+        except Exception as loi: print(f"[!] Chưa báo được máy chính ({loi}) → sửa tay dòng {ma} trong data/cum.json máy chính")
+    return 0
 
 
 def _lay(dia_chi: str, duong: str, cho=6) -> bytes:
@@ -165,7 +229,7 @@ def tong_quan_ca_cum(cho=4) -> list[dict]:
 
 
 def dang_ky(ma: str, ip: str, cong: str) -> str:
-    """May chinh: ghi (hoac cap nhat IP) 1 may phu vao cum.json. Chi nhan ma dang M<so>, IP trong mang nha (web da loc)."""
+    """May chinh: ghi (hoac cap nhat IP) 1 may phu vao cum.json. Chi nhan ma dang M<so>, IP mang nha/Tailscale (web da loc)."""
     import re
     if not re.fullmatch(r"M\d{1,3}", ma or "") or not str(cong).isdigit(): return "sai ma may (vd M2)"
     d = _json(TEP_CUM, {}); ds = d.setdefault("may", [])
@@ -233,6 +297,7 @@ def dong_bo(that=False) -> int:
 
 def main(a):
     if a and a[0] == "dong-bo": return dong_bo("--that" in a)
+    if a and a[0] == "dia-chi": return doi_dia_chi("--that" in a)
     if a and a[0] == "kenh":
         k = kenh_may_khac(); print(f"Kênh các máy khác đang dùng: {len(k)}"); return 0
     m = may_nay(); print(f"Máy này: {m['ma_may']} ({m['ten']}, {m['vai_tro']}) | code {phien_ban_code()}")

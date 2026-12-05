@@ -45,11 +45,16 @@ def main(argv: list[str] | None = None) -> int:
         return 1
     url_web = ""
     if tham_so.phase in (1, 12):
-        try:
-            print(f"Mail khôi phục: <tên hotmail>{duoi_mail_khoi_phuc()}@smvmail.com")
-        except ValueError as loi:
-            print(loi)
-            return 1
+        co_san = sum(1 for dong in danh_sach if getattr(dong, "email_khoi_phuc", ""))
+        if co_san:
+            print(f"Mail khôi phục: {co_san}/{len(danh_sach)} acc dùng mail có sẵn trong file (vd @fviainboxes.com).")
+        if co_san < len(danh_sach):
+            # Còn acc không kèm mail khôi phục → cần đuôi smvmail của máy để tự chế.
+            try:
+                print(f"Acc còn lại: mail khôi phục = <tên hotmail>{duoi_mail_khoi_phuc()}@smvmail.com")
+            except ValueError as loi:
+                print(loi)
+                return 1
     if tham_so.phase in (2, 12):
         thieu = [dong.profile_id for dong in danh_sach if not dong.mat_khau]
         if thieu:
@@ -175,6 +180,7 @@ def _ghi_danh_sach(danh_sach: list, tep: Path) -> None:
             "ten_dang_nhap": dong.ten_dang_nhap,
             "mat_khau": dong.mat_khau,
             "mat_khau_outlook": getattr(dong, "mat_khau_outlook", ""),
+            "email_khoi_phuc": getattr(dong, "email_khoi_phuc", ""),
         }
         for dong in danh_sach
     ]
@@ -226,7 +232,10 @@ def chay_mot(may, dong, phase, url_web, thu_muc, laya, kiem_proxy, dong_sau, nor
         elif phase == 2:
             kq = dang_nhap_web(may, dong.profile_id, dong.email, dong.mat_khau, url_web, thu_muc, laya)
         else:
-            kq = them_email(may, dong.profile_id, dong.email, thu_muc, laya, getattr(dong, "mat_khau_outlook", ""))
+            kq = them_email(
+                may, dong.profile_id, dong.email, thu_muc, laya,
+                getattr(dong, "mat_khau_outlook", ""), getattr(dong, "email_khoi_phuc", ""),
+            )
         if getattr(kq, "proxy_chet", False) and nord_chan is not None:
             nord_chan.set()
     finally:
@@ -253,7 +262,10 @@ def _luu_tiktok(may, profile_id, kq) -> None:
 def lam_ca_hai(may: MayChu, dong, url: str, thu_muc: Path, laya: NhanLaya) -> object:
     """Một profile: Phase 1 xong mới tới Phase 2. Phase 1 lỗi thì không mở web."""
     print(f"Profile {dong.profile_id}: bắt đầu Phase 1", flush=True)
-    kq1 = them_email(may, dong.profile_id, dong.email, thu_muc, laya, getattr(dong, "mat_khau_outlook", ""))
+    kq1 = them_email(
+        may, dong.profile_id, dong.email, thu_muc, laya,
+        getattr(dong, "mat_khau_outlook", ""), getattr(dong, "email_khoi_phuc", ""),
+    )
     if not kq1.ok:
         kq1.chu = "Phase 1 lỗi: " + kq1.chu
         return kq1

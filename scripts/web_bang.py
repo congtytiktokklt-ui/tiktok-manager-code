@@ -26,6 +26,9 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, quote, urlparse
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import web_tong_quan as wtq  # noqa: E402
+
 DA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BANG = os.path.join(DA, "data", "cong_ty", "bang_dieu_khien.html")
 CU_QUA = 70 * 60
@@ -48,16 +51,37 @@ TEN_TASK = {
     "don rac CN 4h30": "Dọn nhẹ (Chủ nhật, chỉ chuyển vào lưu trữ)",
 }
 # Bao cao duoc phep xem (glob tu thu muc du an) — nhom → mau
-NHOM_BAO_CAO = [
-    ("Trưởng ca / buổi sáng", "data/buoi_sang/bao_cao*.md"),
-    ("Đánh giá cuối ngày", "data/danh_gia_ngay/*.md"),
-    ("Nghiên cứu chủ đề", "data/nghien_cuu_chu_de/*.md"),
+NHOM_BAO_CAO = [   # 04/12: xep theo phong ban (tai_lieu/cong_ty/00_tong_quan.md muc 2)
+    ("Trưởng ca sáng", "data/buoi_sang/bao_cao*.md"),
+    ("Trưởng ca tối", "data/danh_gia_ngay/*.md"),
+    ("Phòng Nội dung (chủ đề, kênh)", "data/nghien_cuu_chu_de/*.md"),
+    ("Phòng Kỹ thuật (lỗi, bóp, Trùng)", "data/ky_thuat/*.md"),
+    ("Phòng Nghiên cứu (R&D)", "data/nghien_cuu/*.md"),
+    ("Giám đốc điều hành (tuần)", "data/bao_cao_tuan/*.md"),
+    ("Tổng kết tháng", "data/bao_cao_thang/*.md"),
     ("Tình hình đăng bài", "data/tinh_hinh_dang_bai_*.md"),
-    ("Giám đốc tuần / khác", "data/bao_cao*.md"),
+    ("Khác", "data/bao_cao*.md"),
     ("Thư ký (tóm tắt cho AI)", "data/cong_ty/tom_tat.md"),
     ("Dọn nhẹ (Chủ nhật)", "data/don_rac/bao_cao_*.md"),
+    ("Nick chết (tự tắt lịch)", "data/nick_chet/bao_cao_*.md"),
+    ("Cảnh báo canh app (mỗi giờ)", "data/canh_app/canh_bao_*.md"),
 ]
 SO_TAY = ["tai_lieu/cong_ty/*.md"]
+CHE_DO_TINH = [False]   # True khi xuat ban web tinh (Cloudflare): link bao cao tro toi file .html
+
+
+def ten_bao_cao(rel: str) -> str:
+    """Ten de doc cua bao cao = dong tieu de '# ...' dau file (cat 70 ky tu), khong co thi ten file."""
+    for d in doc(rel).splitlines()[:8]:
+        if d.startswith("#"):
+            t = an_nhay_cam(d.lstrip("# ").strip().replace("**", ""))
+            if t: return t[:70] + ("…" if len(t) > 70 else "")
+    return os.path.basename(rel)
+
+
+def link_xem(rel: str) -> str:
+    if CHE_DO_TINH[0]: return "xem/" + re.sub(r"[^A-Za-z0-9_.-]", "_", rel) + ".html"
+    return "/xem?f=" + quote(rel)
 
 
 # ---------- tien ich ----------
@@ -272,7 +296,7 @@ def tab_hom_nay() -> str:
     nhat_ky = "".join(reversed(nk)) or '<div class="trong">Chưa ghi gì hôm nay</div>'
     # bao cao hom nay
     bc = [(n, r) for n, r, m in ds_bao_cao() if dt.date.fromtimestamp(m) == hn and n not in ("Sổ tay", "Nhật ký", "Bài học")]
-    bao = "".join(f'<a class="the-link" href="/xem?f={quote(r)}">📄 {e(os.path.basename(r))}<small>{e(n)}</small></a>' for n, r in bc) or '<div class="trong">Chưa có báo cáo hôm nay</div>'
+    bao = "".join(f'<a class="the-link" href="{link_xem(r)}">📄 {e(ten_bao_cao(r))}<small>{e(n)} · {e(os.path.basename(r))}</small></a>' for n, r in bc) or '<div class="trong">Chưa có báo cáo hôm nay</div>'
     return f"""
 <div class="khoi"><h2>🙋 Cần bạn quyết <span class="dem">{len(cho)}</span></h2>{cq}</div>
 <div class="khoi"><h2>📝 Hôm nay đã làm gì (nhật ký)</h2>{nhat_ky}</div>
@@ -289,7 +313,7 @@ def tab_bao_cao() -> str:
     ra = []
     for n, _ in NHOM_BAO_CAO:
         if n not in nhom: continue
-        items = "".join(f'<a class="the-link" href="/xem?f={quote(r)}">📄 {e(os.path.basename(r))}<small>{dt.datetime.fromtimestamp(m).strftime("%d/%m %H:%M")}</small></a>' for r, m in nhom[n][:20])
+        items = "".join(f'<a class="the-link" href="{link_xem(r)}">📄 {e(ten_bao_cao(r))}<small>{dt.datetime.fromtimestamp(m).strftime("%d/%m %H:%M")} · {e(os.path.basename(r))}</small></a>' for r, m in nhom[n][:20])
         ra.append(f'<div class="khoi"><h2>{e(n)}</h2><div class="luoi-link">{items}</div></div>')
     return "".join(ra) or '<div class="trong">Chưa có báo cáo</div>'
 
@@ -363,9 +387,17 @@ def tab_cum() -> str:
 
 
 # 02/12 soat: tim kenh doi 23:00 → 18:30 de task 21:30 duyet ngay trong toi
-TABS = [("tong", "📊 Tổng quan", None), ("homnay", "📅 Hôm nay", tab_hom_nay), ("baocao", "📄 Báo cáo", tab_bao_cao),
-        ("nhatky", "📓 Nhật ký", tab_nhat_ky), ("baihoc", "💡 Bài học", tab_bai_hoc), ("lich", "⏰ Lịch tự động", tab_lich),
-        ("sotay", "📘 Sổ tay", tab_so_tay), ("cum", "🖥 Cụm máy", tab_cum)]
+def tab_tong() -> str:
+    """04/12: tong quan ve tu so_lieu.json; chua co file → hien bang cu (iframe)."""
+    nd = wtq.tab_tong_quan(jdoc("data/cho_duyet.json", {}))
+    if nd: return nd
+    src = "bang.html" if CHE_DO_TINH[0] else "/bang"
+    return f'<iframe id="khung" src="{src}" title="Bảng tổng quan"></iframe>'
+
+
+TABS = [("tong", "📊 Tổng quan", tab_tong), ("homnay", "📅 Hôm nay", tab_hom_nay), ("lich", "⏰ Lịch tự động", tab_lich),
+        ("baocao", "📄 Báo cáo", tab_bao_cao), ("nhatky", "📓 Nhật ký", tab_nhat_ky), ("baihoc", "💡 Bài học", tab_bai_hoc),
+        ("sotay", "📘 Sổ tay", tab_so_tay), ("cum", "🖥 Cụm máy", tab_cum), ("giaithich", "❓ Giải thích", wtq.tab_giai_thich)]
 
 CSS = """
 :root{--nen:#f4f5f7;--the:#fff;--chu:#1d2433;--mo:#6b7280;--vien:#e5e7eb;--nhan:#2563eb;--xanh:#16a34a;--do:#dc2626;--vang:#ca8a04;--code:#f1f5f9}
@@ -394,14 +426,15 @@ details{border-top:1px solid var(--vien);padding:8px 0}details>summary{cursor:po
 .loc{width:100%;padding:9px 12px;border:1px solid var(--vien);border-radius:8px;background:var(--nen);color:var(--chu);font-size:15px;margin-bottom:6px}
 iframe{width:100%;border:0;min-height:80vh;display:block;background:var(--nen)}
 .ve{display:inline-block;margin-bottom:10px;color:var(--nhan);text-decoration:none}
-@media (max-width:600px){main{padding:10px 10px 40px}.khoi{padding:12px}body{font-size:14px}}
-"""
+@media (max-width:600px){.dau b{font-size:15px}.dau small{max-width:110px;text-align:right}main{padding:10px 10px 40px}.khoi{padding:12px}body{font-size:14px}}
+""" + wtq.CSS_THEM
 
 JS = """
 function mo(id){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==id));
 document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t==id));history.replaceState(null,'','#'+id);}
 document.querySelectorAll('nav a').forEach(a=>a.onclick=ev=>{ev.preventDefault();mo(a.dataset.t);scrollTo(0,0)});
 mo((location.hash||'#tong').slice(1)||'tong');
+onhashchange=()=>mo(location.hash.slice(1)||'tong');
 function loc(o){const q=o.value.toLowerCase();o.parentNode.querySelectorAll('details').forEach(d=>{const ok=!q||d.textContent.toLowerCase().includes(q);d.style.display=ok?'':'none';if(q&&ok)d.open=true})}
 const f=document.getElementById('khung');function cao(){try{f.style.height=f.contentDocument.documentElement.scrollHeight+'px'}catch(x){}}
 if(f){f.onload=cao;setInterval(cao,2000)}
@@ -420,17 +453,15 @@ def trang_chinh() -> bytes:
     nav = "".join(f'<a href="#{k}" data-t="{k}">{e(t)}</a>' for k, t, _ in TABS)
     noi = []
     for k, _, ham in TABS:
-        if ham is None: nd = '<iframe id="khung" src="/bang" title="Bảng tổng quan"></iframe>'
-        else:
-            try: nd = ham()
-            except Exception as loi:  # 1 tab hong khong lam sap ca trang
-                nd = f'<div class="khoi">Tab lỗi: {e(loi)}</div>'
+        try: nd = ham()
+        except Exception as loi:  # 1 tab hong khong lam sap ca trang
+            nd = f'<div class="khoi">Tab lỗi: {e(loi)}</div>'
         noi.append(f'<section class="tab" id="{k}">{nd}</section>')
     try:
         import cum
         m = cum.may_nay(); ten_may = f' · {m["ma_may"]} {m["ten"]}'
     except Exception: ten_may = ""
-    than = f"""<header><div class="dau"><b>🏢 Công ty TikTok{e(ten_may)}</b><small>số liệu {cn} · tự tải lại 5 phút</small></div><nav>{nav}</nav></header>
+    than = f"""<header><div class="dau"><b>🏢 Công ty TikTok{e(ten_may)}</b><small>cập nhật {cn} · tự tải lại 5 phút</small></div><nav>{nav}</nav></header>
 <main>{"".join(noi)}</main><script>{JS}</script>"""
     return trang(than)
 
@@ -438,7 +469,8 @@ def trang_chinh() -> bytes:
 def trang_xem(rel: str) -> bytes | None:
     cho_phep = {r for _, r, _ in ds_bao_cao()}
     if rel not in cho_phep: return None
-    return trang(f'<main><a class="ve" href="javascript:history.back()">← Quay lại</a><div class="khoi"><h2>{e(rel)}</h2>{md(doc(rel))}</div></main>', os.path.basename(rel))
+    ve = "../index.html#baocao" if CHE_DO_TINH[0] else "javascript:history.back()"
+    return trang(f'<main><a class="ve" href="{ve}">← Quay lại</a><div class="khoi"><h2>{e(rel)}</h2>{md(doc(rel))}</div></main>', os.path.basename(rel))
 
 
 class XuLy(BaseHTTPRequestHandler):
@@ -452,7 +484,9 @@ class XuLy(BaseHTTPRequestHandler):
     def do_GET(self):  # noqa: N802
         try:
             ip = ipaddress.ip_address(self.client_address[0])
-            if not (ip.is_private or ip.is_loopback): return self._gui(403, b"Chi xem trong mang nha", "text/plain")
+            # mang nha, may nay, hoac Tailscale 100.64.0.0/10 (may phu / dien thoai khac mang)
+            if not (ip.is_private or ip.is_loopback or ip in ipaddress.ip_network("100.64.0.0/10")):
+                return self._gui(403, b"Chi xem trong mang nha / Tailscale", "text/plain")
         except ValueError: return self._gui(403, b"403", "text/plain")
         u = urlparse(self.path)
         if u.path in ("/", "/index.html"):
@@ -466,7 +500,7 @@ class XuLy(BaseHTTPRequestHandler):
             return self._gui(200, b) if b else self._gui(404, "Không xem được file này".encode())
         if u.path == "/tom-tat":
             return self._gui(200, an_nhay_cam(doc("data/cong_ty/tom_tat.md")).encode("utf-8"), "text/plain; charset=utf-8")
-        # --- API cho cum nhieu may (scripts/cum.py), chi trong mang nha ---
+        # --- API cho cum nhieu may (scripts/cum.py), chi mang nha / Tailscale ---
         if u.path.startswith("/api/"):
             try:
                 import cum

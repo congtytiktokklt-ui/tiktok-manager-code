@@ -12,7 +12,8 @@ DANG NHAP: chay.py --phase 12, moi acc Nord 1 luong (1 profile mo/acc), --dong-s
 THU LAI (data/nick_moi/trang_thai.json): "Outlook chua co thu ma" → --phase 2 sau 6 gio; Microsoft chan (qua nhieu lan sai,
   Password sign-in isn't available, 429) → --phase 12 sau 6 gio; toi da 2 lan. "Maximum number of attempts", banned, 2FA la
   → KHONG thu lai, bao nguoi dung.
-GAN KENH: gan_kenh_moi.py <pid dang nhap OK> --that (chi kenh Claude da duyet). Thieu kenh → thu lai lan chay sau.
+GAN KENH: gan_kenh_moi.py <pid dang nhap OK> --that (chi kenh Claude da duyet). 05/12: mac dinh (cau_hinh.json) luu TAT,
+  hen bat sau 2 ngay, 1 bai/ngay; hen_bat_lich.py (cuoi moi luot) toi han thi bat. Thieu kenh → thu lai lan chay sau.
 Bo qua ca luot neu dang co viec mo profile hang loat khac (buoi_sang, nuoi, soi Studio, doi ho so...).
 Bao cao: data/nick_moi/bao_cao_<ddmm>.md (Claude doc luc 21:30).
 """
@@ -48,7 +49,7 @@ def ghi_bc(dong):
 def da_co_nick():
     """Ten dang nhap da co trong cac file lo (chu thuong) — de khong nhap trung."""
     return {str(x.get("ten_dang_nhap", "")).lower() for f in glob.glob(os.path.join(DA, "data", "lo_*.json"))
-            for x in bs.ds_lo(doc(f, []))}   # 03/12: doc ca file lo kieu dict
+            for x in doc(f, []) if isinstance(x, dict)}
 
 
 def doc_file_nick(tep):
@@ -116,7 +117,18 @@ def can_dang_nhap(tt):
         if x["trang_thai"] == "cho_dang_nhap": ra.append(int(p))
         elif x["trang_thai"] == "cho_thu_lai" and x["lan"] < TOI_DA_LAN + 1 and \
                 dt.datetime.now() >= dt.datetime.fromisoformat(x["thu_lai_luc"]): ra.append(int(p))
-    return ra
+    # 04/12: profile DA co acc khac dang nhap (vd Claude dang nhap lo tay vao cung profile) -> KHONG thu lai de khong de acc.
+    c = db_app.ket_noi(); bo = []
+    for p in ra:
+        r = c.execute("select coalesce(tiktok_account,''), coalesce(cookie,'') from profiles where id=?", (p,)).fetchone()
+        try: u = (json.loads(r[0] or "{}").get("user") or {}).get("uniqueId") if r else None
+        except ValueError: u = None
+        if u and r[1] and tt[str(p)].get("lan", 0) > 0:   # lan 0 = vua gan, chua thu lan nao -> cookie cu khong phai cua lo khac
+            tt[str(p)]["trang_thai"] = "can_nguoi_xem"
+            tt[str(p)]["loi"] = f"profile đã có acc khác đăng nhập (@{u}) → không thử lại | " + str(tt[str(p)].get("loi", ""))[:150]
+            bo.append(p)
+    if bo: print(f"Bỏ thử lại {bo}: profile đã có acc khác đăng nhập")
+    return [p for p in ra if p not in bo]
 
 
 def dang_nhap(pids, tt, thu_muc):
@@ -193,12 +205,16 @@ def main():
             kq_teps = sorted(glob.glob(os.path.join(DA, "data", "gan_kenh", "*", "ket_qua.json")), key=os.path.getmtime)
             kq = doc(kq_teps[-1], {}) if kq_teps else {}
             for p in kq.get("bat", []): tt[str(p)]["trang_thai"] = "xong_bat_lich"
+            for p in kq.get("hen_bat", []):   # 05/12: lich luu TAT, hen bat sau N ngay (hen_bat_lich.py bat)
+                tt[str(p)]["trang_thai"] = "xong_bat_lich"; tt[str(p)]["hen_bat"] = True
             for p, ly in kq.get("de_tat", {}).items(): tt[p]["trang_thai"] = "gan_kenh_canh_bao"; tt[p]["loi"] = str(ly)[:200]
             for p, ly in kq.get("bo", {}).items():
                 if ly == "đã có kênh": tt[p]["trang_thai"] = "xong_bat_lich"
             json.dump(tt, open(TT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-            ghi_bc([f"## {now()} Gắn kênh {len(can_kenh)} nick: BẬT lịch {len(kq.get('bat', []))}, để TẮT (cảnh báo) {len(kq.get('de_tat', {}))}"
+            ghi_bc([f"## {now()} Gắn kênh {len(can_kenh)} nick: BẬT lịch {len(kq.get('bat', []))}, HẸN bật sau 2 ngày {len(kq.get('hen_bat', []))}, để TẮT (cảnh báo) {len(kq.get('de_tat', {}))}"
                     + (f", **thiếu kênh đã duyệt {len(kq.get('thieu_kenh', []))}** (chờ Claude duyệt kênh tối nay)" if kq.get("thieu_kenh") else "")])
+        # 04/12: lich da hen "chua dang voi" (gan_kenh_moi --hen-bat-ngay) -> toi han thi bat (scripts/hen_bat_lich.py)
+        subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "hen_bat_lich.py"), "--that"], cwd=DA)
     finally:
         if os.path.exists(KHOA): os.remove(KHOA)
 

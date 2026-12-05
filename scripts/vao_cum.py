@@ -1,15 +1,16 @@
 """VAO CUM — thiet lap 1 may vua cai xong de chay trong cum (02/12/2026). Chay tren MAY MOI, sau cai_dat_may_moi.ps1.
 
-    py -X utf8 scripts/vao_cum.py --ma M2 --ten "May 2" --chinh 192.168.1.105:8686          # THU: in ra se lam gi
-    py -X utf8 scripts/vao_cum.py --ma M2 --ten "May 2" --chinh 192.168.1.105:8686 --that   # lam that
+    py -X utf8 scripts/vao_cum.py --ma M2 --ten "May 2" --chinh <IP-may-chinh>:8686          # THU: in ra se lam gi
+    py -X utf8 scripts/vao_cum.py --ma M2 --ten "May 2" --chinh <IP-may-chinh>:8686 --that   # lam that
     py -X utf8 scripts/vao_cum.py --tac-vu --that      # chi tao lai task Windows theo scripts/tac_vu_cum.json
 
 Lam gi (--that):
  1. data/may.json (ma may, ten, vai tro phu|chinh). Khong co --chinh → may nay la MAY CHINH.
- 2. data/cum.json: lay danh sach tu may chinh (/api/cum) neu duoc, them dong cua may nay (IP mang nha + cong 8686).
+ 2. data/cum.json: lay danh sach tu may chinh (/api/cum) neu duoc, them dong cua may nay (IP + cong 8686).
+    IP: co Tailscale thi IP 100.x (2 may KHAC MANG van noi duoc), khong thi IP mang nha. Ep tay: --ip 100.x.y.z
  3. .mcp.json cho Claude: cong + ma khoa doc tu %APPDATA%\\tiktokmanager\\mcp-endpoint.json cua app may nay.
  4. Task Windows theo scripts/tac_vu_cum.json (dung py.exe tim thay tren may nay, lech gio cho may phu).
- 5. Mo cong 8686 trong tuong lua cho mang nha (can quyen admin; khong co thi in lenh cho nguoi dung).
+ 5. Mo cong 8686 trong tuong lua cho mang nha + Tailscale (can quyen admin; khong co thi in lenh cho nguoi dung).
 Khong dung vao app, khong dung vao profile/nick. Chay lai nhieu lan duoc.
 """
 from __future__ import annotations
@@ -29,14 +30,6 @@ sys.stdout.reconfigure(encoding="utf-8")
 import cum
 
 TIEN_TO = "TiktokManager - "
-
-
-def ip_mang_nha() -> str:
-    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    try:
-        s.connect(("192.168.1.1", 9)); return s.getsockname()[0]   # khong gui goi nao, chi hoi Windows dung card mang nao
-    except OSError: return "127.0.0.1"
-    finally: s.close()
 
 
 def tim_py() -> tuple[str, str]:
@@ -101,16 +94,36 @@ def tao_tac_vu(that: bool, la_phu: bool | None = None) -> None:
         print(f"  {'OK ' if 'ok' in r.stdout else 'LỖI'} {TIEN_TO}{t['ten']}{lech}" + ("" if "ok" in r.stdout else f" → {r.stderr.strip()[:300]}"))
 
 
+LENH_CONG = ('netsh advfirewall firewall add rule name="TiktokManager web 8686" dir=in action=allow protocol=TCP '
+             'localport=8686 remoteip=localsubnet,100.64.0.0/10')
+
+
+def mo_cong() -> None:
+    """Mo cong 8686 cho mang nha + Tailscale. Da co luat cu (chi mang nha) thi sua lai, khong tao trung."""
+    co = subprocess.run(["netsh", "advfirewall", "firewall", "show", "rule", "name=TiktokManager web 8686"], capture_output=True, text=True).returncode == 0
+    lenh = (["netsh", "advfirewall", "firewall", "set", "rule", "name=TiktokManager web 8686", "new", "remoteip=localsubnet,100.64.0.0/10"] if co else
+            ["netsh", "advfirewall", "firewall", "add", "rule", "name=TiktokManager web 8686", "dir=in", "action=allow",
+             "protocol=TCP", "localport=8686", "remoteip=localsubnet,100.64.0.0/10"])
+    r = subprocess.run(lenh, capture_output=True, text=True)
+    if r.returncode:
+        goi_y = ('netsh advfirewall firewall set rule name="TiktokManager web 8686" new remoteip=localsubnet,100.64.0.0/10' if co else LENH_CONG)
+        print(f"[!] Chưa mở được cổng 8686 (cần quyền admin). Nhờ người dùng chạy PowerShell 'Run as administrator':\n    {goi_y}")
+    else: print("Đã mở cổng 8686 cho mạng nhà + Tailscale.")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ma"); ap.add_argument("--ten")
     ap.add_argument("--chinh", help="IP:cong cua MAY CHINH (bo trong = may nay la may chinh)")
+    ap.add_argument("--ip", help="ep IP may nay trong cum (mac dinh: IP Tailscale 100.x neu co, khong thi IP mang nha)")
     ap.add_argument("--tac-vu", action="store_true", help="chi tao lai task Windows")
+    ap.add_argument("--mo-cong", action="store_true", help="chi mo/sua cong 8686 trong tuong lua (can admin)")
     ap.add_argument("--that", action="store_true")
     a = ap.parse_args()
     if a.tac_vu: tao_tac_vu(a.that); return 0
+    if a.mo_cong: mo_cong(); return 0
     if not a.ma: ap.error("can --ma (vd M2)")
-    ip = ip_mang_nha()
+    ip = a.ip or cum.ip_cum()
     may = {"ma_may": a.ma, "ten": a.ten or f"Máy {a.ma}", "vai_tro": "phu" if a.chinh else "chinh"}
     ds = []
     if a.chinh:
@@ -123,7 +136,7 @@ def main() -> int:
     if os.path.exists(ep):
         e = json.load(open(ep, encoding="utf-8"))
         mcp = {"mcpServers": {"tiktok-manager": {"type": "http", "url": f"http://127.0.0.1:{e['port']}/mcp", "headers": {"Authorization": f"Bearer {e['token']}"}}}}
-    print(f"Máy này: {may} | IP mạng nhà {ip}")
+    print(f"Máy này: {may} | IP trong cụm {ip} ({'Tailscale' if cum.ip_tailscale() == ip else 'mạng nhà — chỉ nối được máy cùng wifi'})")
     print(f"Cụm: {[x['ma'] + '@' + x['dia_chi'] for x in ds]}")
     print(f".mcp.json: {'tạo từ mcp-endpoint.json' if mcp else 'KHÔNG thấy mcp-endpoint.json → mở Tiktok Manager rồi chạy lại'}")
     if not a.that:
@@ -132,11 +145,7 @@ def main() -> int:
     json.dump(cum_moi, open(cum.TEP_CUM, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if mcp: json.dump(mcp, open(os.path.join(DA, ".mcp.json"), "w", encoding="utf-8"), indent=2)
     tao_tac_vu(True, bool(a.chinh))
-    r = subprocess.run(["netsh", "advfirewall", "firewall", "add", "rule", "name=TiktokManager web 8686", "dir=in", "action=allow",
-                        "protocol=TCP", "localport=8686", "remoteip=localsubnet"], capture_output=True, text=True)
-    if r.returncode: print("[!] Chưa mở được cổng 8686 (cần quyền admin). Nhờ người dùng chạy PowerShell 'Run as administrator':\n"
-                           '    netsh advfirewall firewall add rule name="TiktokManager web 8686" dir=in action=allow protocol=TCP localport=8686 remoteip=localsubnet')
-    else: print("Đã mở cổng 8686 cho mạng nhà.")
+    mo_cong()
     if a.chinh:   # bao danh voi may chinh → may chinh ghi may nay vao cum.json, cac may khac nhan qua dong bo sang hom sau
         try:
             kq = urllib.request.urlopen(f"http://{a.chinh}/api/dang-ky?ma={a.ma}&cong={cum.CONG}", timeout=6).read().decode()

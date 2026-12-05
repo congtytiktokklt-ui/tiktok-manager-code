@@ -38,6 +38,11 @@ TU_PHU = r'\b(shorts?|official|offical|tv|channel|eng|english|fun|hub)\b'
 # Xem lại bằng mắt mọi kênh có tài khoản tích xanh (22/10, lần chạy 2): {cid: (kết luận, @ tích xanh hoặc None, ghi chú)}.
 # "Popular creator" cũng là tích xanh (trang hồ sơ @saifshawaf, @jezelle.x: user.verified = true).
 QUYET_DINH = {
+    # 04/12 ngach hoat hinh giai thich (Claude xem tay)
+    'UC4xDcLGTEslWvwBD7HAogqQ': ('bo', 'goodenoughanimation', 'Good Enough co TikTok rieng @goodenoughanimation 369k'),
+    'UC714PX-D_8k8UuN2q7fVU1Q': ('giu', None, 'tich xanh tim ra la Peppa Pig, khong lien quan'),
+    'UCHacVMLp7bHDC7e4eoPi9Dw': ('giu', None, '@psychologiesimple1 la kenh tieng Phap khac chu'),
+    'UC_VeFWlNnRIg558hAeIpJ4w': ('bo', 'rickclips', 'Ricks Clips co TikTok rieng @rickclips 110k'),
     'UCKWaEZ-_VweaEx1j62do_vQ': ('bo', 'ibm', 'IBM Technology là kênh của hãng IBM'),
     'UCR1r4GPUBvdI0EJBpxKYPQQ': ('bo', 'pokemon', 'kênh chính thức Pokémon châu Á'),
     'UCKhx-TbkVeZpTTkG3YpAXBg': ('bo', 'sbmowing', 'cùng chủ: trang YouTube dẫn sang kênh SB Mowing'),

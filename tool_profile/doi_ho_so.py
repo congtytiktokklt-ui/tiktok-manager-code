@@ -225,14 +225,22 @@ def _lam(may: MayChu, ho_so: HoSo, nhat: _NhatKy, chi_kiem: bool) -> KetQua:
         return KetQua(pid, False, " ".join(ghi_chu) + " Không còn gì để đổi, chưa lưu.", username=cu["username"])
 
     if "username" in can:
-        for lan in range(3):
-            if lan:
-                time.sleep(3 * lan)
-            may.goi("browser_type", {"profile": pid, "selector": _SEL_USERNAME, "value": ho_so.username})
-            trang_thai, chu = _cho_kiem_username(may, pid, ho_so.username)
-            nhat.ghi(f"Kiểm @{ho_so.username}: {trang_thai} {chu}".rstrip())
-            if trang_thai in ("trong", "khong_dung_duoc"):
+        # 05/12: @ da co nguoi dung (12/40 nick toi 04/12 hong vi vay, khong ai lam lai) → tu thu toi da 4 bien the
+        goc = ho_so.username
+        for ung in [goc] + _bien_the_username(goc, pid):
+            ho_so.username = ung
+            for lan in range(3):
+                if lan:
+                    time.sleep(3 * lan)
+                may.goi("browser_type", {"profile": pid, "selector": _SEL_USERNAME, "value": ho_so.username})
+                trang_thai, chu = _cho_kiem_username(may, pid, ho_so.username)
+                nhat.ghi(f"Kiểm @{ho_so.username}: {trang_thai} {chu}".rstrip())
+                if trang_thai in ("trong", "khong_dung_duoc"):
+                    break
+            if trang_thai != "khong_dung_duoc":
                 break
+        if trang_thai == "trong" and ho_so.username != goc:
+            nhat.ghi(f"@{goc} đã có người dùng → dùng @{ho_so.username}")
         if trang_thai != "trong":
             _huy(may, pid)
             ly_do = (chu or "TikTok chưa trả lời").rstrip(".")
@@ -386,6 +394,20 @@ def _doc_form(may: MayChu, pid: int) -> dict:
     return kq if isinstance(kq, dict) else {"mo": False}
 
 
+def _bien_the_username(goc: str, pid: int) -> list[str]:
+    """05/12: 4 bien the khi @ goc da co nguoi dung. Luat TikTok: chu/so/_/. , toi da 24 ky tu, khong ket thuc bang '.'."""
+    import random
+    r = random.Random(pid)   # on dinh theo profile: chay lai ra cung bien the
+    goc = goc.strip(".")[:18]
+    duoi = [".hq", ".daily", ".tv", f"_{r.randint(10, 99)}", f".{r.randint(100, 999)}", ".official"]
+    ra = []
+    for d in duoi:
+        u = (goc + d)[:24].rstrip(".")
+        if u != goc and u not in ra:
+            ra.append(u)
+    return ra[:4]
+
+
 def _cho_kiem_username(may: MayChu, pid: int, username: str) -> tuple[str, str]:
     """('trong' | 'khong_dung_duoc' | 'chua_ro' | 'het_gio', chữ lỗi). Cần 2 lần đọc giống nhau liền nhau.
 
@@ -502,11 +524,6 @@ def _bo_chu_co_dinh(chu: str) -> str:
     return " | ".join(d.strip() for d in chu.splitlines() if d.strip() and not any(d.strip().startswith(c) for c in co_dinh))
 
 
-_JS_TU_CHOI_COOKIE = r"""(() => {
-  const nut = [...document.querySelectorAll('button')].find(b => /^\s*Decline optional cookies\s*$/i.test(b.innerText || ''));
-  if (!nut) return 0; nut.click(); return 1; })()"""
-
-
 def _an_thong_bao(may: MayChu, pid: int, nhat: _NhatKy | None = None) -> None:
     """Ẩn popup thông báo "… started following you" (góc phải) che nút Save/Confirm.
 
@@ -516,9 +533,6 @@ def _an_thong_bao(may: MayChu, pid: int, nhat: _NhatKy | None = None) -> None:
     KHÔNG thuộc form sửa hồ sơ / hộp xác nhận đổi @ (để không đụng nhầm)."""
     try:
         n = may.eval_js(pid, _JS_AN_THONG_BAO)
-        # 04/12: thanh "Allow cookies from TikTok" ở đáy đè nút Save → 10/11 nick rớt "form chưa đóng" (đêm 03/12). Bấm từ chối cookie không cần thiết.
-        c = may.eval_js(pid, _JS_TU_CHOI_COOKIE)
-        if c: nhat and nhat.ghi("Đã từ chối cookie banner che nút Save")
     except LoiMayChu:
         return
     if n and nhat:

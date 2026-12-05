@@ -8,6 +8,7 @@ Kiem:
   1. App KHONG co tien trinh → TU MO LAI (an toan: app tat thi khong bai nao dang dang; app tu dang bu khi mo lai).
      Toi da 4 lan/ngay. App CO tien trinh nhung API khong tra loi → chi GHI CANH BAO, KHONG giet (tranh hong DB).
   2. Lich bat ma >= 90 phut khong co luot dang nao (OK hay loi) trong so dang → GHI CANH BAO (khong tu lam gi).
+  3. (03/12) Proxy YouTube: >= 30% bi app ghi 'chet' hoac >= 8 loi tai video/60' → thu song + GHI CANH BAO (kiem_proxy_yt).
 Khong chay khi lam_moi_app dang tat/mo app (06:10–06:58) hoac dang chay.
 Ket qua: data/canh_app/log.txt; canh bao: data/canh_app/canh_bao_<ddmm>.md (bao cao 8:00 doc).
 """
@@ -25,6 +26,7 @@ LOG, CB = os.path.join(OUT, "log.txt"), os.path.join(OUT, f"canh_bao_{DDMM}.md")
 DEM = os.path.join(OUT, f"dem_{DDMM}.json")
 TOI_DA_MO = 4
 PHUT_IM = 90
+PROXY_CHET_PT, LOI_TAI_GIO = 30, 8   # canh bao khi >=30% proxy YouTube bi ghi 'chet' HOAC >=8 loi tai video/60 phut
 
 
 def ghi(msg, canh_bao=False):
@@ -70,6 +72,40 @@ def phut_tu_luot_cuoi():
     return (dt.datetime.now(dt.timezone.utc) - t).total_seconds() / 60
 
 
+def kiem_proxy_yt():
+    """03/12 (nguoi dung "lam het di"): app danh dau proxy YouTube 'chet' roi KHONG tu thu lai → 39/42 'chet' (thuc ra
+    song) → tai video bang IP may → YouTube chan → loi dang don 19-20h. App khong co lenh MCP sua danh sach, chi co nut
+    'Kiem tra tat ca' trang Proxy YouTube → o day CHI DO + CANH BAO (hien web tab Bao cao). 04/12: nut 'Kiem tra' KHONG hoi sinh proxy chet — phai xoa dong roi dan lai (cat/dan ca o). Thu song = HTTPS generate_204
+    qua proxy (nhe, toi da 10 cai, khong phai Nord)."""
+    import urllib.request
+    c = db_app.ket_noi()
+    cf = dict(c.execute("select key, value from config where key like 'ytextract_proxy%'"))
+    if cf.get("ytextract_proxy_enabled") != "1": return
+    ds = [x.strip() for x in (cf.get("ytextract_proxy_list") or "").splitlines() if x.strip()]
+    try: chet = set(json.loads(cf.get("ytextract_proxy_dead") or "[]"))
+    except ValueError: chet = set()
+    ds_chet = [x for x in ds if x.split("@")[-1] in chet]
+    loi_tai = c.execute("select count(*) from post_history where result!='success' and error like '%tải video%' "
+                        "and posted_at >= strftime('%Y-%m-%dT%H:%M:%S', 'now', '-60 minutes')").fetchone()[0]
+    if not ds: return
+    if len(ds_chet) * 100 < len(ds) * PROXY_CHET_PT and loi_tai < LOI_TAI_GIO:
+        ghi(f"OK proxy YouTube: {len(ds) - len(ds_chet)}/{len(ds)} sống, lỗi tải 60' = {loi_tai}"); return
+    song_that = 0
+    for x in ds_chet[:10]:
+        try:
+            o = urllib.request.build_opener(urllib.request.ProxyHandler({"http": "http://" + x, "https": "http://" + x}))
+            if o.open("https://www.youtube.com/generate_204", timeout=10).status == 204: song_that += 1
+        except Exception: pass
+    # 05/12: app v3.4.20 hoi sinh duoc bang nut 'Kiem tra' → tu bam (hoi_sinh_proxy_yt.py, UI Automation, toi da 8 lan/ngay)
+    if song_that and "--that" in sys.argv:
+        import hoi_sinh_proxy_yt
+        if hoi_sinh_proxy_yt.chay(True, ep=True):
+            ghi(f"🟡 Proxy YouTube: app ghi {len(ds_chet)}/{len(ds)} 'chết' (thử: {song_that} sống) → ĐÃ TỰ BẤM 'Kiểm tra' hồi sinh, lỗi tải 60' = {loi_tai}", True)
+            return
+    ghi(f"🔴 Proxy YouTube: app ghi {len(ds_chet)}/{len(ds)} proxy 'chết' (thử {min(10, len(ds_chet))} cái: {song_that} thực ra SỐNG), "
+        f"lỗi tải video 60' qua = {loi_tai} → tự hồi sinh KHÔNG được: vào app trang 'Proxy YouTube' bấm 'Kiểm tra' (vẫn chết thì Ctrl+A, Ctrl+X, Ctrl+V)", True)
+
+
 def main():
     that = "--that" in sys.argv
     if lam_moi_dang_chay(): print("Bỏ qua: đang trong giờ làm mới app"); return
@@ -93,6 +129,8 @@ def main():
         ghi(f"🔴 Lịch đang bật nhưng {p:.0f} phút không có lượt đăng nào (OK hay lỗi) — có thể lịch bị đứng", True)
     else:
         ghi(f"OK: app sống, lượt đăng cuối {p:.0f} phút trước" if p is not None else "OK: app sống")
+    try: kiem_proxy_yt()
+    except Exception as e: ghi(f"kiem_proxy_yt lỗi: {e}")
 
 
 if __name__ == "__main__":

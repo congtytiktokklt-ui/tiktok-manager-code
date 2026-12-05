@@ -71,10 +71,19 @@ def phan_loai(trang: Trang) -> str:
         return "o_lai"
     if "View basic information about your account" in chu:
         return "tai_khoan"
+    # Đăng nhập xong (qua "Use your password") có khi về trang chủ tài khoản (profile 352, 03/12).
+    if la_ms and (title.startswith("Microsoft account") and "notice" not in title.lower()):
+        return "tai_khoan"
     # Trang giới thiệu account.microsoft.com (lúc chưa đăng nhập, vòng xoay "Sign in to manage your account"):
     # nhập mật khẩu xong Microsoft có khi đưa về đây (198, 16/10).
     if "Sign In or Create Your Account Today" in title:
         return "gioi_thieu"
+    if "Sign in another way" in chu or title.startswith("Sign in another way"):
+        return "cach_khac"
+    # Trang cuối "Additional security options" có khi mời tạo passkey → phải xét trước passkey,
+    # không thì bị kẹt ở bước passkey dù đã thêm mail xong (profile 355, 03/12).
+    if "Additional security options" in title or "Additional security options" in chu:
+        return "chua_ro"
     if "fido" in url or "passkey" in chu.lower():
         return "passkey"
     if "usernameEntry" in ids or "i0116" in ids or "Email, phone, or Skype" in chu or "Email or phone number" in chu:

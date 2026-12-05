@@ -1,9 +1,9 @@
-"""SAO LUU HANG TUAN thu muc du an (Windows task Chu nhat 03:30, cai 01/12).
+"""SAO LUU thu muc du an — HANG NGAY 03:30 tu 04/12 (truoc la Chu nhat; Windows task van ten "sao luu CN 3h30").
 
     py -X utf8 -u scripts/sao_luu_tuan.py
 
 Nen data/, tasks/, scripts/, tai_lieu/, cac file .py/.md o goc → %USERPROFILE%\\SaoLuu_TiktokManager\\du_an_<yyyy-mm-dd>.zip
-Giu 8 ban moi nhat (~2 thang). KHONG gui len mang (trong data co mat khau acc).
+Giu 14 ban moi nhat (~2 tuan, ~9 MB/ban). KHONG gui len mang (trong data co mat khau acc).
 May chi co 1 o C: → ban nay chong XOA NHAM / HONG FILE, khong chong hong o. Bao cao thang nhac chep ra USB.
 Khong dung toi app / profiles.db (app tu sao luu rieng; luat vang 5: khong bam backup trong app khi lich chay).
 """
@@ -11,7 +11,7 @@ import datetime as dt, glob, os, sys, zipfile
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S)
 DICH = os.path.join(os.path.expandvars("%USERPROFILE%"), "SaoLuu_TiktokManager"); os.makedirs(DICH, exist_ok=True)
-GIU = 8
+GIU = 14
 THU_MUC = ("data", "tasks", "scripts", "tai_lieu")
 BO = ("__pycache__",)
 

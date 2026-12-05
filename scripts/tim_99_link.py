@@ -74,7 +74,8 @@ t.DUOI = ['shorts', 'compilation', 'funny shorts']
 
 def chu_de_cua(k):
     g = (k.get('key') or '')
-    for d in sorted(t.DUOI, key=len, reverse=True):
+    # 04/12: --chi-chu-de tim them duoi 'videos' → them vao day, neu khong kenh tim bang 'xxx videos' bi xep nham 'khac'
+    for d in sorted(set(t.DUOI) | {'videos'}, key=len, reverse=True):
         if g.endswith(' ' + d): g = g[:-len(d) - 1]; break
     return TEN_CHU_DE.get(g, 'khac')
 

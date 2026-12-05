@@ -63,3 +63,43 @@ Mỗi lần bị người dùng sửa hoặc gặp sự cố mới: ghi 1 dòng 
 ## 02/12/2026 — schedule_import_channel (nap68.nap) LẬT content_type của lịch sang 'both'
 - Đổi kênh 5 nick: đã lưu contentType='short' ở bước 1, nhưng sau nap68.nap (import contentType='both') thì content_type của LỊCH bị đặt về 'both' (split giữ nguyên over=3). Bước BẬT lưu y nguyên cfg sau nạp nên giữ 'both' → 5 nick thành 'both' dù hàng chờ 100% short.
 - Bài học: khi đổi/nạp kênh cho nick SHORT, phải RE-SAVE contentType='short' SAU khi nạp (ở bước BẬT), đừng tin KHOA giữ lại. Đã vá tay (fix_ct) + sửa scripts/doi_kenh_5nick_0212.py ép contentType ở bước 4. (Cùng gốc với bẫy flush 30/11 đã ghi.)
+
+## 02/12/2026 — Lô nick mới login lỗi đồng loạt = nghi nhà mail, không phải ban/proxy
+- 50 nick mới (348-397) đăng nhập 0/50, CÙNG lỗi "Hộp thư …nnteam@smvmail.com chưa có thư mã mới (đã bấm gửi lại mã 0 lần)". KHÔNG phải ban (chưa qua bước login), KHÔNG phải proxy chết (không có 407). Nhiều khả năng nhà mail smvmail chưa trả mã / giới hạn cả lô cùng lúc.
+- Bài học: khi ≥80%% một lô nick mới lỗi kiểu "hộp thư chưa có mã" → nghi nhà cung cấp mail lỗi/giới hạn CẢ LÔ (đừng retry phí từng nick, đừng mua thêm nick cùng nguồn mail tới khi mail về). Máy đã tự xếp thử lại phase 12; nếu lượt sau vẫn 0 → báo người dùng đổi/đợi nguồn mail. Nên có cảnh báo riêng cho tình huống này.
+
+## 03/12/2026 — Mail khôi phục Microsoft KHÁC domain theo từng lô
+- Lỗi "Hộp thư <...>nnteam@smvmail.com chưa có thư mã mới" cho cả 1 lô KHÔNG phải smvmail hỏng — mà có thể lô đó shop đặt mail khôi phục ở domain KHÁC (vd fviainboxes.com). Microsoft màn "Verify your email"/"Almost there" hiện domain thật (che local-part): PHẢI đọc dòng đó để biết đang gửi mã đi đâu, đừng mặc định smvmail.
+- Cách kiểm nhanh: mở tay 1 profile → account.live.com/proofs/Add → đọc "Send a code to se*****@<domain>".
+- File shop có thể KHÔNG kèm mail khôi phục (chỉ token MsaArtifacts + GUID) → không suy ra địa chỉ fviainboxes được, phải hỏi shop quy ước local-part.
+
+## 03/12/2026 — Đổi hồ sơ bị kẹt vì phụ thuộc kiem_at_trong (WAF)
+- 2 tối liền (02/12, 03/12) kiem_at_trong bị TikTok WAF chặn ngay nick đầu → bước D3 hoãn theo → 0 nick đổi, hàng chờ 240+. Luật: bước kiểm phụ (chỉ để tiện) không được chặn bước chính quá 1 lần; lần 2 phải đổi cách (chạy doi_hang_loat tự thử @ thay thế, hoặc chạy ban ngày) và báo.
+
+## 03/12/2026 — Trang đăng nhập Microsoft mới (Fluent UI) phải bấm đúng phần tử tương tác
+- Sự cố: tool kẹt ở "Sign in another way" và "Almost there / Send a code to". Các ô chọn (tile) là Fluent Card `div[data-testid=tile]`, nút thật là `span[role=button]` bên trong; chữ "Use your password" lặp ở nhiều lớp (listitem, card, header, link). Code cũ sort theo độ dài rồi bấm phần tử chữ đầu tiên (div listitem) → chỉ dội lên `role=main`, không chuyển trang.
+- Luật: khi bấm mục trên trang Microsoft mới, CHỈ nhắm phần tử tương tác thật — querySelector `[role=button],button,a[href],[data-testid=tile]` rồi lọc theo chữ chứa; và bắn đủ chuỗi sự kiện chuột (pointerdown/mousedown/pointerup/mouseup/click), không chỉ `.click()`. Đừng bấm div/span chữ thường rồi `closest()` (dễ trúng container không có handler).
+- Trang "Sign in another way" hiện NGẪU NHIÊN (có lúc vào thẳng password) → phải xử lý được, không dựa vào việc nó luôn/không bao giờ xuất hiện.
+- Khi cần soi DOM trang kẹt: chạy `chay.py` KHÔNG `--dong-sau` để browser còn mở, rồi dùng browser_eval; xong nhớ browser_close.
+
+## 04/12/2026 — Acc outlook.com của shop (lô uk) luôn thiếu mail khôi phục
+- Sự cố: 4 acc @outlook.com trong 2 lô (10uk327 + 5uk480) đều lỗi Phase 1: Microsoft hiện "Verify your email" bắt xác minh mail khôi phục CÓ SẴN (shop đặt) nhưng KHÔNG gửi kèm trong file → tool điền smvmail rồi chờ mã, không bao giờ về → timeout.
+- Luật: với acc không có mail khôi phục trong file mà Microsoft bắt "Verify your email" (xac_nhan_mail có ô nhập + mail bị che khác hotmail/smvmail), KHÔNG đoán = smvmail. Coi là acc thiếu mail khôi phục → báo xin shop. Ưu tiên yêu cầu shop giao acc HOTMAIL (kèm mail khôi phục fviainboxes), tránh acc outlook của shop này.
+- Mail khôi phục domain lạ (vd dropinboxes.com) phải kiểm còn sống không (DNS) trước khi tính đổi: dropinboxes.com đã chết, không đọc được mã.
+- kiem_hotmail (tool_profile/du_lieu.py) đã nới nhận @outlook.com để tạo mail smvmail, nhưng việc đó không cứu được acc bị bắt xác minh mail shop đặt.
+- 04/12: Chuyển sổ theo ngày bằng cách tìm "26/11" trong tiêu đề đã kéo nhầm "## Hồ sơ máy (hỏi đáp 26/11/2026)" sang lưu trữ → luôn loại trừ mục "Hồ sơ máy" và xem lại phần đầu file sau khi chuyển.
+- 04/12: Prompt task AI chép lại lịch/quyền → lệch dần với thật (giờ 23:00 cũ, "tự xoá 141" đã bị người dùng bỏ 03/12). Giờ chạy + phòng ban chỉ ghi 1 chỗ (00_tong_quan mục 2–3); quyền lấy từ data/cau_hinh.json; viết lại prompt phải đối chiếu memory/cau_hinh.
+
+## 04/12/2026 — Đăng nhập lô tay mà quên sổ nick_moi
+- Lô 6t0 (407–466) đăng nhập tay bằng chay.py, nhưng data/nick_moi/trang_thai.json vẫn giữ 10 profile (403, 407–423 lẻ) cho acc lô export c_0312 hỏng, hẹn tự thử lại lúc 18:18 → suýt đăng nhập acc khác đè lên nick vừa vào.
+- Bài học: TRƯỚC khi gán profile cho lô tay, đọc data/nick_moi/trang_thai.json (profile nào đang được nick_moi giữ/hẹn thử lại). Đã thêm chốt trong nick_moi.can_dang_nhap: profile đã có acc khác đăng nhập → không thử lại, chuyển can_nguoi_xem.
+
+## 04/12/2026 — kiem_at_trong WAF 3 tối liền
+- Đổi hồ sơ: kiem_at bị WAF mà doi_hang_loat vẫn đổi được (tối 04/12 #5 OK ngay) → WAF chỉ chặn trang kiểm @, không chặn sửa hồ sơ. Từ nay WAF ở kiem_at thì bỏ qua bước kiểm, chạy thẳng doi_hang_loat.
+
+## 05/12 — Đề xuất cũ nằm trong cho_duyet có thể đã lỗi thời
+- `doi_kenh_0412` đề xuất đổi kênh 12 nick, nhưng 10 nick trong đó đã chết và đã chuyển sang folder 4 (tắt lịch) từ 03/12. Trước khi làm một đề xuất đã duyệt, phải đọc lại DB (folder, enabled, da_ban) và bỏ nick đã tắt/bán. Phòng Nội dung khi lập đề xuất cũng phải lọc folder 3/4 + lịch tắt.
+- Proxy YouTube app v3.4.20: chỉ cần mở trang Proxy YouTube + nút "Kiểm tra" là hồi sinh (bản 3.4.17 phải cắt/dán). Khi app lên bản mới, thử lại các cách "app không làm được" trước khi giữ cách tay.
+
+## 05/12 — Kiểm tên hiển thị trong DB: khoá là `nickName` (N hoa)
+- tiktok_account.user lưu tên ở `nickName`, không phải `nickname` → đọc sai khoá thì cả 40 nick "hỏng" giả. So tên luôn dùng `u.get("nickName")`.

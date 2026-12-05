@@ -1,48 +1,117 @@
-# -*- coding: utf-8 -*-
-"""DOI KENH NGUON cho 1 nick (04/12): tu chon kenh Shorts sach trong kho da duyet roi dung doi_kenh_5nick_0212.mot_nick
-(sao luu lich, xoa hang cho cu, nap Shorts, thu tai, BAT lai). Dung cho nick trong data/xu_ly_ngay/can_doi_kenh.json.
+"""DOI KENH NGUON CHO 1 NICK (05/12/2026) — lay y tuong tu may doc lap (scripts/doi_kenh_1nick.py ben do), viet lai cho M1.
+Truoc day moi lan doi kenh phai sao 1 script moi (doi_kenh_9nick_0412 → doi_kenh_2nick_0512...). Script nay dung chung, 1 nick / lan.
 
-    py -X utf8 scripts/doi_kenh_1nick.py 92            # THU: in kenh se chon
-    py -X utf8 scripts/doi_kenh_1nick.py 92 --that [--kenh @handle]
-Chon: kho duyet OK (chua dung), chia_phan=False (Shorts), tieng Anh >= 0.9, hindi 0, trung vi view cao nhat, KHAC chu de kenh cu neu biet.
-Ghi so: data/xu_ly_ngay/da_doi_kenh.json. Chi nick KHONG phai da ban, lich dang BAT.
+    py -X utf8 scripts/doi_kenh_1nick.py 242                    # THU: in kenh se chon (+ dem Shorts that bang yt-dlp)
+    py -X utf8 scripts/doi_kenh_1nick.py 242 --kenh @CraftClassy # THU voi kenh chi dinh
+    py -X utf8 scripts/doi_kenh_1nick.py 242 --that [--kenh @x] [--khac-chu-de] [--ly-do "..."]
+
+Chon kenh: kho_kenh.da_duyet() (da duyet OK, CHUA nam trong app may nay + cac may khac trong cum, khong chu de cam),
+  chi kenh Shorts (chia_phan=False), tieng Anh >= 0.9, hindi = 0, mau >= 30 Shorts; mac dinh CUNG chu de kenh cu (--khac-chu-de de doi chu de);
+  sap trung vi view giam dan. Truoc khi lam that DEM SHORTS THAT bang yt-dlp (bai hoc 05/12: #20 gan kenh 11 Shorts) — < 30 thi thu kenh ke tiep.
+Lam that = doi_kenh_2nick_0512.mot_nick (sao luu lich data/sao_luu_doi_kenh/, xoa hang cho cu, nap Shorts, ep contentType short,
+  thu tai, du >= 30 video moi BAT lai; thieu thi de TAT cho nguoi dung xem) roi ghi so kenh_youtube.json + link_DA_DUNG.txt.
+AN TOAN: bo acc da ban / folder ban-tat / lich dang tat; ne +-15 phut gio dang (mot_nick tu cho). DOI KENH LA VIEC PHAI HOI NGUOI DUNG
+  (CLAUDE.md) — chi chay --that khi nguoi dung da duyet nick do.
 """
-import sys, os, json
+import json, os, shutil, subprocess, sys
+from datetime import datetime
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
-import kho_kenh as k
-import doi_kenh_5nick_0212 as m
-import db_app
+import db_app, kho_kenh
+import doi_kenh_2nick_0512 as m
 
-def chon(chu_de_cu=None, handle=None):
-    ok = set(k.doc_duyet()["ok"])
-    ds = [x for x in k.kho() if x["cid"] in ok and not x["chia_phan"] and x.get("en", 0) >= 0.9 and x.get("hindi", 0) == 0
-          and x.get("so_shorts_mau", 0) >= 30 and (not handle or x["handle"].lower() == handle.lower())]
-    if chu_de_cu: ds = [x for x in ds if x["chu_de"] != chu_de_cu] or ds
-    ds.sort(key=lambda x: -(x.get("trung_vi") or 0))
-    return ds[0] if ds else None
+m.TT = os.path.join(DA, "data", "doi_kenh_1nick_tt.json")      # trang thai rieng, khong lan voi lo 0512
+m.SAO = os.path.join(DA, "data", "sao_luu_doi_kenh")
+IT_NHAT = m.IT_NHAT
 
-def main():
-    pid = int(sys.argv[1]); that = "--that" in sys.argv
-    h = sys.argv[sys.argv.index("--kenh") + 1] if "--kenh" in sys.argv else None
+
+def dem_shorts(handle: str) -> int:
+    url = f"https://www.youtube.com/{handle}/shorts"
+    try:
+        p = subprocess.run([m.YT, "--flat-playlist", "--print", "id", "--no-warnings", "-q", "--playlist-end", "200", url],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=180)
+        return len([l for l in p.stdout.splitlines() if l.strip()])
+    except Exception:
+        return 0
+
+
+def nick(pid: int):
     c = db_app.ket_noi()
-    r = c.execute("select p.tiktok_account, s.youtube_url, s.enabled from profiles p join profile_schedules s on s.profile_id=p.id where p.id=?", (pid,)).fetchone()
-    if not r or not r[2]: print("nick khong co lich BAT → bo qua"); return
-    if pid in {int(x) for x in json.load(open(os.path.join(DA, "data", "da_ban.json"), encoding="utf-8"))}: print("acc da ban → bo qua"); return
-    try: nick = json.loads(r[0])["user"]["uniqueId"]
-    except Exception: nick = str(r[0])[:30]
-    x = chon(handle=h)
-    if not x: print("khong co kenh phu hop trong kho"); return
-    print(f"#{pid} {nick}: {r[1]} -> {x['handle']} ({x['chu_de']}, {x['sub']} sub, trung vi {x.get('trung_vi')})")
-    if not that: print("THU — them --that"); return
-    from mcp import may
-    ds = dict(pid=pid, tiktok=nick, handle=x["handle"], kenh=f"https://www.youtube.com/{x['handle']}/shorts", chia=False,
-              channel_id=x["cid"], ten_kenh=x["ten"], sub=x["sub"], quoc_gia=x.get("quoc_gia") or "", muc="kho", kenh_cu=r[1])
-    tt = {}
-    m.mot_nick(ds, tt, may)
-    f = os.path.join(DA, "data", "xu_ly_ngay", "da_doi_kenh.json"); os.makedirs(os.path.dirname(f), exist_ok=True)
-    so = json.load(open(f, encoding="utf-8")) if os.path.exists(f) else {}
-    so[str(pid)] = {"tu": r[1], "sang": ds["kenh"], "ket_qua": tt.get(str(pid), {})}
-    json.dump(so, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    r = c.execute("select p.tiktok_account, s.youtube_url from profiles p join profile_schedules s on s.profile_id = p.id "
+                  "where p.id = ? and p.deleted_at is null", (pid,)).fetchone()
+    if not r: return None
+    try: ten = json.loads(r[0])["user"]["uniqueId"]
+    except Exception: ten = str(r[0] or "")[:30]
+    phan = next((e for e in json.load(open(os.path.join(DA, "data", "kenh_youtube.json"), encoding="utf-8"))["phan_cong"]
+                 if e.get("profile_id") == pid), {})
+    return {"tiktok": ten, "url_cu": r[1], "chu_de_cu": phan.get("chu_de")}
 
-if __name__ == "__main__": main()
+
+def ung_vien(chu_de_cu, handle=None, khac_chu_de=False):
+    ds = [x for x in kho_kenh.da_duyet() if not x.get("chia_phan") and (x.get("en") or 0) >= 0.9 and not x.get("hindi")
+          and (x.get("so_shorts_mau") or 0) >= 30]
+    if handle: return [x for x in ds if (x.get("handle") or "").lower() == handle.lower()]
+    if chu_de_cu:
+        cung = [x for x in ds if x.get("chu_de") == chu_de_cu]
+        khac = [x for x in ds if x.get("chu_de") != chu_de_cu]
+        ds = (khac or cung) if khac_chu_de else (cung or khac)
+    return sorted(ds, key=lambda x: -(x.get("trung_vi_chung") or x.get("trung_vi") or 0))
+
+
+def ghi_so(x, t, ly_do):
+    tep = os.path.join(DA, "data", "kenh_youtube.json")
+    sao = tep.replace(".json", f"_truoc_doi_{x['pid']}_{datetime.now():%d%m_%H%M}.json"); shutil.copy2(tep, sao)
+    k = json.load(open(tep, encoding="utf-8"))
+    muc = next((e for e in k["phan_cong"] if e.get("profile_id") == x["pid"]), None)
+    moi = {"kenh": x["handle"], "channel_id": x["channel_id"], "ten_kenh": x["ten_kenh"], "quoc_gia": x["quoc_gia"], "sub": x["sub"],
+           "key": f"Đổi kênh {datetime.now():%d/%m} (doi_kenh_1nick): {ly_do}", "loai_video": "chỉ Shorts", "link": x["kenh"],
+           "chu_de": x["chu_de"], "ngay_gan": datetime.now().strftime("%Y-%m-%dT%H:%M:%S")}
+    if muc:
+        k.setdefault("kenh_da_dung", []).append({"kenh": muc.get("kenh"), "channel_id": muc.get("channel_id"), "ten_kenh": muc.get("ten_kenh"),
+                                                 "profile_id": x["pid"], "ngay_doi": datetime.now().strftime("%Y-%m-%d"), "ly_do": ly_do, "sub": muc.get("sub")})
+        muc.update(moi); muc.pop("canh_bao", None); muc.pop("ngoai_le", None)
+    else:
+        k["phan_cong"].append({"profile_id": x["pid"], "tiktok": x["tiktok"], **moi})
+    json.dump(k, open(tep, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    with open(os.path.join(DA, "data", "tim_link_2110", "link_DA_DUNG.txt"), "a", encoding="utf-8") as f:
+        f.write(f"{x['kenh']}\tprofile {x['pid']}\t{x['tiktok']}\tlấy {datetime.now():%Y-%m-%d} ({ly_do})\n")
+    t["ghi"] = True
+    print("Đã ghi sổ kenh_youtube.json (sao lưu", os.path.basename(sao) + ")")
+
+
+def main(a):
+    if not a or not a[0].isdigit(): sys.exit(__doc__)
+    pid, that = int(a[0]), "--that" in a
+    handle = a[a.index("--kenh") + 1] if "--kenh" in a else None
+    ly_do = a[a.index("--ly-do") + 1] if "--ly-do" in a else "ngách xấu (người dùng duyệt)"
+    n = nick(pid)
+    if not n: print(f"#{pid}: không thấy profile/lịch"); return 1
+    k = m.kiem_truoc(db_app.ket_noi(), {"pid": pid}, m.da_ban())
+    if k.get("canh"): print(f"#{pid}: ⚠ {'; '.join(k['canh'])}")
+    if any("KHÔNG làm" in w for w in k.get("canh", [])): return 1
+    ds = ung_vien(n["chu_de_cu"], handle, "--khac-chu-de" in a)
+    print(f"#{pid} @{n['tiktok']} | kênh cũ {n['url_cu']} | chủ đề {n['chu_de_cu']} | {len(ds)} kênh ứng viên")
+    chon = None
+    for x in ds[:6]:
+        so = dem_shorts(x["handle"])
+        print(f"  {x['handle']:28} {x.get('chu_de') or '?':24} {x.get('sub') or 0:>9,} sub  trung vị {x.get('trung_vi_chung') or x.get('trung_vi')}  Shorts thật: {so}")
+        if so >= IT_NHAT: chon = x; break
+    if not chon: print(f"Không có kênh đủ {IT_NHAT} Shorts → không đổi."); return 1
+    print(f"→ chọn {chon['handle']}")
+    if not that: print("THỬ — thêm --that để làm thật (chỉ khi người dùng đã duyệt đổi kênh nick này)"); return 0
+    from mcp import may
+    x = dict(pid=pid, tiktok=n["tiktok"], handle=chon["handle"], kenh=f"https://www.youtube.com/{chon['handle']}/shorts", chia=False,
+             channel_id=chon["cid"], ten_kenh=chon.get("ten"), sub=chon.get("sub"), quoc_gia=chon.get("quoc_gia") or "",
+             chu_de=chon.get("chu_de"), muc="kho")
+    tt = json.load(open(m.TT, encoding="utf-8")) if os.path.exists(m.TT) else {}
+    tt.pop(str(pid), None)   # moi lan doi la 1 lan moi
+    m.mot_nick(x, tt, may)
+    t = tt.get(str(pid), {})
+    if t.get("luu") == "ok": ghi_so(x, t, ly_do)   # da luu kenh moi vao lich (bat hay de tat) → so phai khop app
+    m.luu_tt(tt)
+    print("KẾT QUẢ:", json.dumps({kk: t.get(kk) for kk in ("luu", "nap", "thu", "canh", "bat", "xong", "loi")}, ensure_ascii=False))
+    return 0 if t.get("xong") else 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

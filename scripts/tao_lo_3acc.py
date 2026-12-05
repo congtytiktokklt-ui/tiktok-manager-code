@@ -29,9 +29,16 @@ CHROME = "150"         # 29/11 người dùng: "158 chưa chứng minh thì 150 
 AB_CHROME_TU_ID = 398
 
 
+# 05/12 nguoi dung: "do chi so thay 158 len co ve tot hon ... cu chia test di" (cung dot id 150-300: 158 fl TV 6 / +7,8 fl/ngay,
+#   150: 2 / +3,1). Roi: "dung xoay 7 ban lam gi ca, dung 2 ban thoi 150 voi 158" -> MOI nick moi (TEST lan ngach manh) chia
+#   150/158 xen ke theo chuc id (id//10): trong 1 chuc chan/le (nuoi A/B) deu nhau, khong dinh acc Nord (id%4).
+CHROME_AB = ["150", "158"]
+
+
 def chrome_cho(id_du_kien):
-    if id_du_kien >= AB_CHROME_TU_ID and (id_du_kien // 4) % 2 == 1: return "158"
-    return CHROME
+    i = int(id_du_kien)
+    if i < AB_CHROME_TU_ID: return CHROME
+    return CHROME_AB[(i // 10) % len(CHROME_AB)]
 from cau_hinh import doc as _doc_cau_hinh
 TIEN_TO = _doc_cau_hinh()["tien_to_ten_profile"]
 FOLDER_ID = __import__("db_app").ket_noi().execute("select id from folders where name=?", (_doc_cau_hinh()["folder_chinh"],)).fetchone()[0]   # 02/12: theo tên folder chính (máy chính = 2 "Acc đang nuôi")

@@ -1,4 +1,4 @@
-# Sổ tay công ty — tổng quan (cập nhật 01/12/2026)
+# Sổ tay công ty — tổng quan (cập nhật 04/12/2026: sắp lại phòng ban + lịch chuẩn)
 
 ## 1. Mục đích (người dùng chốt 01/12)
 Xưởng nuôi nick TikTok khán giả Mỹ. **Thành phẩm** = nick đủ điều kiện:
@@ -8,30 +8,48 @@ Xưởng nuôi nick TikTok khán giả Mỹ. **Thành phẩm** = nick đủ đi�
 Số quan trọng nhất **không phải số nick đang nuôi, mà là số nick đạt chuẩn** và tốc độ nick tiến lên phễu.
 Quy mô: hết 12/2026 khoảng 2.000–3.000 nick là trần cao; 10.000 là mục tiêu xa. Chi phí không theo dõi.
 
-## 2. Sơ đồ công ty
-| Phòng | Việc | Nhân viên (script = 0 token / AI = tốn token) |
-|---|---|---|
-| Giám đốc | Đặt hướng, duyệt ≤ 3 việc | Người dùng |
-| Giám đốc điều hành (AI) | Đánh giá TUẦN đầy đủ chỉ số, nghiên cứu, đề xuất thay đổi | task `bao-cao-tuan` (CN 20:00) |
-| Trưởng ca (AI) | Báo sáng gọn, xử lý đèn đỏ | task `bao-cao-buoi-sang` (07:40) |
-| Trưởng phòng tăng trưởng (AI) | Chấm chủ đề/ngách, duyệt kênh, đổi tên/bio | task `danh-gia-cuoi-ngay` (21:30) |
-| Nghiên cứu chủ đề (AI) | Chấm chủ đề đang thử, mở chủ đề mới, duyệt kênh, lọc ngách xấu | task `nghien-cuu-chu-de` (T3 + T6 20:00), file `data/thu_chu_de.json` |
-| Thư ký | Gom số liệu → tóm tắt cho AI + bảng điều khiển | `cong_ty.py` (mỗi giờ) |
-| Mua hàng / Kho | Nhận acc, kho 50 profile, tạo/nuôi profile | `nick_moi.py`, `buoi_sang.py`, `tao_lo_3acc.py`, `nuoi_profile.py` |
-| Sản xuất | Đăng nhập, gắn kênh, bật lịch, đổi hồ sơ | `chay.py`, `gan_kenh_moi.py`, `doi_hang_loat.py` |
-| Nội dung | Tìm kênh, lọc ngách, ưu tiên short, cắt 1 phút | `kho_kenh.py`, `loc_ngach.py`, `nap_dung.py`, `uu_tien_short.py` |
-| Vận hành đăng | Giữ app sống, điều tiết số bài | `lam_moi_app.py`, `canh_app.py`, `dieu_tiet_bai.py` |
-| Kiểm định | Quét follower, đo view/bóp, soi Studio, xoá 141, ẩn video cũ | `quet_hang_ngay.py`, `do_luot_xem.py`, `soi_studio.py`, `soi_toan_bo.py`, `an_video_cu.py` |
-| Thành phẩm / Bán | Đánh dấu nick đạt chuẩn, xếp hạng, xuất acc | `xuat_acc_ban.py` (CHƯA có bước tự đánh dấu chuẩn — việc tiếp theo) |
-| Nghiên cứu | Thí nghiệm A/B, luật TikTok | task thí nghiệm, `cap-nhat-dieu-khoan-tiktok` |
-| Hạ tầng | Sao lưu, sức chứa máy | `sao_luu_tuan.py`, `data/cong_ty/cau_hinh.json` |
+## 2. Sơ đồ công ty (sắp lại 04/12 — mỗi việc CHỈ 1 phòng làm)
+| Phòng | Việc DUY NHẤT của phòng | Ai làm | Giờ |
+|---|---|---|---|
+| Giám đốc | Đặt hướng, chốt ≤ 3 thay đổi/tuần, việc rủi ro | Người dùng | — |
+| Giám đốc điều hành (AI) | KPI tuần, nhân rộng cái tốt / cắt cái xấu, ≤ 3 đề xuất, sổ quyết định + sổ thí nghiệm, soi 1 script/tuần | task `bao-cao-tuan` | CN 19:00 |
+| Trưởng ca sáng (AI) | Báo cáo sáng (tin nhắn bắt buộc duy nhất mỗi ngày), xử lý đèn đỏ buổi sáng | task `bao-cao-buoi-sang` | 07:40 |
+| Phòng Nội dung (AI) | TẤT CẢ về chủ đề/kênh: trọng số chủ đề chính, chủ đề thử (6–8), duyệt kênh, từ khoá tìm kênh, lọc ngách | task `nghien-cuu-chu-de` | 20:00 |
+| Phòng Kỹ thuật (AI) | Sức khoẻ kỹ thuật: lỗi đăng, Trùng/hạn đề xuất, bóp, 0-view jail, 141, nick chết, task/script lỗi — xu hướng lên/xuống, nguyên nhân, sổ việc mở `data/ky_thuat/viec_mo.json` | task `phong-ky-thuat` + `ky_thuat.py` | 14:00 |
+| Phòng Nghiên cứu (AI) | Cái gì làm view lên/xuống: (A) đòn bẩy theo thứ — T2 tiêu đề, T3 hashtag, T4 giờ/số bài, T5 độ dài, T6 kênh/post_order, T7 tài khoản, CN tổng hợp (`phan_tich_don_bay.py`); (B) 1 câu hỏi/ngày tìm web (`data/nghien_cuu/cau_hoi.json`); (C) thiết kế thí nghiệm (không tự chạy) + sổ tri thức `04_so_tri_thuc.md` | task `phong-nghien-cuu` | 15:30 |
+| Trưởng ca tối (AI) | Vận hành: tự kiểm, sự cố buổi chiều/tối (nguyên nhân sâu → sổ việc Kỹ thuật), chốt ngày — không mở profile | task `danh-gia-cuoi-ngay` | 21:30 |
+| Phòng Hồ sơ (AI) | Kiểm + làm lại đổi hồ sơ lần trước, đổi tên/@/bio lô nick mới | task `doi-ho-so-nick-moi` | 16:30 |
+| Thư ký (script) | Gom số liệu → `tom_tat.md`, bảng điều khiển, tự chuyển chủ đề thử sang "đang thử" | `cong_ty.py` | mỗi giờ |
+| Kho / Sản xuất (script) | Nhận acc, tạo/nuôi profile, đăng nhập, gắn kênh, bật lịch | `buoi_sang.py`, `nick_moi.py`, `gan_kenh_moi.py`, `chay.py` | 07:00, mỗi giờ 08–22 |
+| Vận hành đăng (script) | Giữ app sống, điều tiết số bài | `lam_moi_app.py`, `canh_app.py`, `dieu_tiet_bai.py` | 06:15, mỗi giờ, 08:10+13:10 |
+| Kiểm định (script) | Quét follower, đo view/bóp, soi Studio (video 141 GIỮ "Only me", không xoá — người dùng chốt 03/12) | `quet_hang_ngay.py` (trong buổi sáng), `soi_toan_bo.py` | 07:00, CN 00:30 |
+| Tìm kênh (script) | Tìm kênh YouTube cho chủ đề thiếu | `kho_kenh.py tim` | 18:30 |
+| Hạ tầng (script) | Sao lưu, dọn rác | `sao_luu_tuan.py`, `don_rac.py` | 03:30 mỗi ngày, CN 04:30 |
+| Thành phẩm / Bán | Xuất acc bán | `xuat_acc_ban.py` | khi người dùng cần |
 
-## 3. Nhịp làm việc
-- **Web xem mọi thứ**: http://localhost:8686 (điện thoại cùng wifi: http://192.168.1.105:8686) — `scripts/web_bang.py`, tab Tổng quan/Hôm nay/Báo cáo/Nhật ký/Bài học/Lịch/Sổ tay. Sửa task AI → cập nhật `data/cong_ty/lich_ai.json`.
-- **Mỗi giờ**: thư ký cập nhật `data/cong_ty/tom_tat.md` + `bang_dieu_khien.html`.
-- **Mỗi ngày**: 07:40 trưởng ca (báo ≤ 3 dòng nếu xanh); 21:30 tăng trưởng (chỉ nhắn khi vàng/đỏ).
-- **Mỗi tuần (CN 20:00)**: giám đốc điều hành — ĐỦ bộ chỉ số `01_bo_chi_so.md`, 5 góc nhìn, tối đa 3 thay đổi đề xuất, soi 1–2 script để tối ưu.
-- **Mỗi tháng**: bảo trì, điều khoản TikTok.
+Luật phân việc: phòng nào không phải việc của mình thì KHÔNG làm, chỉ ghi "chuyển phòng X" vào báo cáo. Trưởng ca tối không chấm chủ đề / duyệt kênh; Phòng Nội dung và Trưởng ca tối không đổi hồ sơ (chỉ Phòng Hồ sơ) / không xử lý sự cố.
+
+## 3. Lịch vận hành chuẩn (NGUỒN DUY NHẤT — prompt task AI không chép lại giờ, chỉ trỏ về đây)
+**Mỗi ngày:** 03:30 sao lưu → 06:15 làm mới app → 07:00 buổi sáng (quét, đo, soi, sửa hàng chờ, kho profile) → **07:40 báo cáo sáng** → **14:00 Phòng Kỹ thuật** → **15:30 Phòng Nghiên cứu** → **16:30 Phòng Hồ sơ** (kiểm + làm lại đổi hồ sơ lần trước, đổi lô mới) → mỗi giờ 08–22 nick mới; mỗi giờ canh app + thư ký → 08:10, 13:10 điều tiết → 08:20 soi 0-view jail (tự dừng 3 ngày, tự bật lại) → 18:30 tìm kênh → **20:00 Phòng Nội dung** (duyệt luôn kênh vừa tìm) → **21:30 Trưởng ca tối** (tự kiểm, sự cố, chốt ngày — không mở profile).
+**Mỗi tuần (CN):** 00:30 soi toàn bộ Studio · 04:30 dọn rác · **19:00 giám đốc điều hành** (trước Phòng Nội dung 20:00 để không chạy chồng).
+**Mỗi tháng (ngày 1, 10:00):** tổng kết tháng + bảo trì + cập nhật điều khoản TikTok (gộp 1 task).
+Vì sao không phải mọi thứ đều hằng ngày: soi toàn bộ Studio mở MỌI profile (luật 10 profile/407) — hằng ngày đã soi nick hụt; đổi chiến lược lớn cần ≥ 3–7 ngày số liệu nên để tuần.
+
+**Báo cáo vào chat:** sáng (luôn, ≤ 3 dòng nếu xanh) · tối (CHỈ vàng/đỏ hoặc có việc cần bạn) · tuần · tháng. Phòng Nội dung, Kỹ thuật, Nghiên cứu không nhắn (Kỹ thuật chỉ nhắn khi ĐỎ thật); 3 dòng kết luận của họ đi vào tin tối/sáng. Dòng chảy: Kỹ thuật thấy vấn đề → gửi câu hỏi → Nghiên cứu tìm cách → đề xuất thí nghiệm → giám đốc CN / người dùng chốt. Thí nghiệm: báo đúng ngày hẹn (task 1 lần).
+**Web:** http://localhost:8686 (điện thoại cùng wifi: http://192.168.1.105:8686; Cloudflare: xem web_cloudflare.md). Sửa task AI → cập nhật `data/cong_ty/lich_ai.json`.
+
+## 3b. 5 CHỈ SỐ CHÍNH (dòng đầu mọi báo cáo, cùng thứ tự)
+1. **Nick đủ 1.000 fl** (tổng, +mới) — đích của công ty.
+2. **Sắp chạm 1k trong 30 ngày** (số nick).
+3. **+fl/nick/ngày** (trung bình máy) — tốc độ.
+4. **% lỗi đăng 24h** — sức khoẻ vận hành.
+5. **% video bị bóp** — sức khoẻ nội dung.
+Mọi đề xuất phải nói nó đẩy chỉ số nào.
+
+## 3c. Sổ sách (không để phình)
+- `tasks/todo.md`: "Hồ sơ máy" + nhật ký THÁNG HIỆN TẠI. Task AI chỉ ghi 1 dòng/lần. Đầu tháng giám đốc tháng chuyển tháng cũ sang `tasks/luu_tru/todo_<yyyy-mm>.md`.
+- Quyết định đã chốt → `02_so_quyet_dinh.md` (1 dòng). Thí nghiệm → `03_so_thi_nghiem.md`. Điều đã biết/chứng minh → `04_so_tri_thuc.md`.
+- Báo cáo chi tiết ở file; chat chỉ bản lọc.
 
 ## 4. Luật tiết kiệm token cho AI
 1. Việc lặp lại → script. AI chỉ làm việc cần phán đoán.
@@ -57,10 +75,9 @@ Quy mô: hết 12/2026 khoảng 2.000–3.000 nick là trần cao; 10.000 là m�
 - Trình duyệt cho đăng nhập/soi/nuôi 10.000 nick: 20–40 luồng → RAM 128 GB.
 - Kết luận: có thể chỉ cần **1–2 máy** (nâng RAM 128 GB + ổ 2 TB + cáp 1 Gbps) thay vì 5 máy như ước cũ. Chưa biết: app 1 bản có chịu 10.000 profile/1 DB không → kiểm khi qua 3.000.
 
-## 6. Việc tối ưu nhân viên đã thấy (chờ nghiên cứu)
-- Lỗi tải YouTube là lỗi số 1 (24h tới 01/12: 125/130 lỗi). Proxy mới từ 15:00 01/12 — theo dõi.
-- (đã xác minh 01/12) App hiện KHÔNG render (đăng nguyên bản mux copy) → GPU không phải nút thắt; chỉ quan trọng nếu sau này bật biến đổi video.
-- Creator Rewards cần video >1 phút + nguyên bản, mâu thuẫn luật "video <1 phút" → cần chiến lược riêng cho nick lớn (≥5k fl).
+## 6. Việc tối ưu đang mở (giám đốc điều hành cập nhật mỗi CN; xong thì xoá dòng, ghi sổ quyết định)
+- Lỗi tải YouTube vẫn là lỗi đăng số 1 → cần thêm proxy YouTube khi quá ~700 bài/ngày.
 - Chưa có bước tự đánh dấu nick đạt chuẩn giỏ hàng / xếp hạng bán.
-- 01/12 SỬA: tìm kênh đêm bỏ qua khi tổng kho ≥ 150 dù chủ đề tốt nhất (quân sự) chỉ còn 1 kênh duyệt → kho_kenh.tim nay tìm theo chủ đề thiếu (OK + chờ duyệt < 20).
-- 01/12 THÍ NGHIỆM: Chrome 150/158 trên profile id ≥ 398 theo (id//4)%2 (độc lập nuôi chẵn/lẻ và acc Nord id%4); vòng thử 4 chủ đề mới (hàng không, rèn-thủ công, trang trại, tàu biển).
+- Creator Rewards cần video >1 phút + nguyên bản → chiến lược riêng cho nick ≥ 5k fl (trần 3 phút đã có từ 01/12).
+- Nấu ăn (62 nick) + mẹo vặt (49 nick) chiếm nhiều chỗ mà +fl thấp → Phòng Nội dung đề xuất danh sách đổi kênh, giám đốc chốt.
+- Bảng chủ đề: từ 04/12 lấy chủ đề theo gắn kênh mới nhất, hiện đủ chủ đề (hết trễ 1 ngày).

@@ -8,6 +8,7 @@ Bộ script Python (Windows) vận hành hàng trăm profile TikTok trong app **
 - Chạy lệnh đứng ở thư mục này: `python -X utf8 scripts/<tên>.py`. Script có bước ghi mặc định chạy THỬ; làm thật thêm `--that` (đọc docstring đầu file).
 - Tối đa 10 profile mở cùng lúc; gặp 407 / "Proxy die" chờ 15 phút.
 - `data/lo_*.json`, `Desktop\da_ban\*.txt` có mật khẩu: không gửi đi, không in khi không cần.
+- Phiên tự động/báo cáo/thí nghiệm: trước khi kết luận hay đề xuất, làm đủ `tai_lieu/luat_bao_cao.md` mục 5 (kiểm kỹ).
 - Ghi mọi việc đã làm vào `tasks/todo.md`; bài học khi bị sửa vào `tasks/lessons.md`.
 - Comment/tên hàm/biến viết tiếng Việt không dấu (`chay`, `doi_ho_so`…) — giữ phong cách này khi sửa.
 - **CỤM NHIỀU MÁY** (từ 02/12): xem `data/may.json` (máy này là ai) + `tai_lieu/cum/BAT_DAU_O_DAY.md`. Máy CHÍNH giữ code gốc, tìm/duyệt kênh, nghiên cứu chủ đề. Máy PHỤ: KHÔNG sửa code (6:00 bị ghi đè từ máy chính, `scripts/cum.py dong-bo`); lỗi code thì ghi todo.md + báo. Mỗi acc Nord / file nick chỉ ở 1 máy. Thêm máy: `py -X utf8 scripts/dong_goi_cum.py` ở máy chính → chép `Desktop\goi_cum_may_moi` sang máy mới.

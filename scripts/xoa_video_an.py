@@ -48,6 +48,35 @@ def chi_con_only_me(pid, so):
     return (1 <= len(o) <= so and all(x == "Only me" for x in o)), o
 
 
+def da_an_cu(pid):
+    """Ma video CU (bai shop dang truoc khi nhan nick) do chinh may AN (status 140) bang an_video_cu.py.
+    03/12: cac video nay nam chung bo loc Only me voi video bi go -> truoc day lam chot an toan DUNG ca nick (10 nick ket 141)."""
+    f = os.path.join(DA, "data", "an_video_cu", "ket_qua.jsonl")
+    if not os.path.exists(f): return set()
+    ra = set()
+    for d in open(f, encoding="utf-8"):
+        try: x = json.loads(d)
+        except ValueError: continue
+        if x.get("pid") == pid: ra |= set(x.get("an") or [])
+    return ra
+
+
+def xoa_dong_theo_ma(pid, ma):
+    """Bam '…' -> Delete -> xac nhan, o DUNG dong co link /video/<ma> (khong bam dong cuoi: bo loc Only me con co video cu da an)."""
+    js = r"""(()=>{const a=[...document.querySelectorAll('a[href*="/video/__MA__"]')].filter(e=>e.offsetParent);if(a.length<1)return 'khong thay dong';
+const qrr=b=>b.offsetParent&&['Everyone','Only me','Friends'].includes(b.innerText.trim());
+let r=a[0];for(let i=0;i<15&&r;i++){r=r.parentElement;if(r&&[...r.querySelectorAll('button')].some(qrr))break;}
+if(!r)return 'khong thay dong';const q=[...r.querySelectorAll('button')].filter(qrr);if(q.length!==1||q[0].innerText.trim()!=='Only me')return 'dong la: '+q.map(b=>b.innerText.trim());
+const b=[...r.querySelectorAll('button')].filter(x=>x.offsetParent);b[b.length-1].click();return 'ok'})()""".replace("__MA__", ma)
+    r1 = ev(pid, js)
+    if r1 != "ok": return r1, None, None
+    time.sleep(1.5)
+    r2 = ev(pid, r"""(()=>{const v=[...document.querySelectorAll('*')].filter(e=>e.childElementCount==0&&e.innerText&&e.innerText.trim()==='Delete'&&e.offsetParent);if(v.length!==1)return 'so Delete='+v.length;(v[0].closest('[role=menuitem],li,button')||v[0]).click();return 'ok'})()""")
+    time.sleep(1.5)
+    r3 = ev(pid, r"""(()=>{const t=document.body.innerText.includes('Delete post?');const b=[...document.querySelectorAll('button')].filter(x=>x.innerText.trim()==='Delete'&&x.offsetParent);if(!t||b.length!==1)return 'KHONG thay hop xac nhan';b[0].click();return 'ok'})()""")
+    return r1, r2, r3
+
+
 def xoa_dong_cuoi(pid):
     ev(pid, r"""(()=>{const b=[...document.querySelectorAll('button')].filter(x=>x.offsetParent);b[b.length-1].click()})()""")
     time.sleep(1.5)
@@ -85,19 +114,24 @@ def main():
         tong, an = ds_an(pid)
         print(f"#{pid} trước: {tong} bài, bị ẩn {an}")
         # mọi video bất thường hiện có phải nằm trong danh sách cần xoá (có thể ÍT hơn: TikTok/người dùng đã tự xoá bớt — ca #111 12/11)
-        if not set(an) <= muc: raise SystemExit(f"DỪNG: video bị ẩn {sorted(an)} có video NGOÀI danh sách cần xoá {sorted(muc)}.")
-        while an:
+        # 03/12: video NGOAI danh sach chi duoc phep neu la video CU do chinh may an (an_video_cu.py) — khong xoa chung, giu nguyen
+        cu = da_an_cu(pid)
+        la = set(an) - muc - cu
+        if la: raise SystemExit(f"DỪNG: video bị ẩn {sorted(an)} có video NGOÀI danh sách cần xoá {sorted(la)}.")
+        while set(an) & muc:
+            ma = sorted(set(an) & muc)[0]
             r = loc_only_me(pid); print("  lọc Only me:", r)
             if r != "ok": raise SystemExit(f"DỪNG: không lọc được Only me ({r}) — không bấm gì thêm.")
             dung, o = chi_con_only_me(pid, len(an))
-            if not dung: raise SystemExit(f"DỪNG: danh sách đang hiện không chỉ gồm video cần xoá ({o}) — không bấm gì thêm.")
-            print("  xoá:", xoa_dong_cuoi(pid))
+            if not dung: raise SystemExit(f"DỪNG: danh sách đang hiện không chỉ gồm video Only me ({o}) — không bấm gì thêm.")
+            kq = xoa_dong_theo_ma(pid, ma); print("  xoá", ma, ":", kq)
+            if kq[0] != "ok": raise SystemExit(f"DỪNG: không thấy đúng dòng video {ma} ({kq[0]}) — không bấm gì thêm.")
             for _ in range(6):
                 time.sleep(5); t2, an2 = ds_an(pid)
                 if len(an2) < len(an): break
-            if len(an2) != len(an) - 1 or not set(an2) <= set(an): raise SystemExit(f"DỪNG: kết quả lạ sau khi xoá: {tong}->{t2}, ẩn {an2}")
-            print(f"  đã xoá {sorted(set(an) - set(an2))} -> còn {t2} bài, ẩn {an2}")
-            da_xoa += sorted(set(an) - set(an2))
+            if set(an2) != set(an) - {ma}: raise SystemExit(f"DỪNG: kết quả lạ sau khi xoá: {tong}->{t2}, ẩn {an2}")
+            print(f"  đã xoá {ma} -> còn {t2} bài, ẩn {an2}")
+            da_xoa.append(ma)
             tong, an = t2, an2
     finally:
         may.json_tool("browser_close", {"profiles": [pid]}, timeout=60)

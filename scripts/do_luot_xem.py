@@ -43,7 +43,8 @@ def co_bop(v):
 def do(pids):
     xong = set()
     if os.path.exists(TEP):
-        xong = {json.loads(d)["pid"] for d in open(TEP, encoding="utf-8")}
+        # 05/12: chi tinh "xong" nick doc DUOC — nick loi (vd reader het han bdturing, 142 nick sang 05/12) chay lai se do lai
+        xong = {x["pid"] for x in map(json.loads, open(TEP, encoding="utf-8")) if x.get("ok")}
     con = [p for p in pids if p not in xong]
     print(f"Đo lượt xem {len(con)} nick (đã có {len(xong)})")
     with open(TEP, "a", encoding="utf-8") as f:

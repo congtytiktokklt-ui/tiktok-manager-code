@@ -6,7 +6,8 @@ Windows task 08:10 + 13:10 moi ngay (sau buoi_sang do luot xem + soi Studio). Ch
 
 GIAM 2 → 1 bai/ngay khi (doc data/luot_xem/<ddmm>.jsonl moi nhat + data/vi_pham_studio/studio_*.jsonl 7 ngay):
   - >= 2 trong 6 video gan nhat (dang sau ngay gan kenh, cong khai) co co bop (khong len FYP / penalty / riskWarn), HOAC
-  - co video bi go (status 141) trong 7 ngay qua.
+  - co video bi go (status 141) trong 7 ngay qua, HOAC
+  - (04/12) nick MOI < 7 ngay: soft-start 1 bai/ngay tuan dau (kinh nghiem cong dong), >=7 ngay sach tu len 2.
   Giu lai khung gio TOT HON theo he so gio (xep_gio.he_so_gio, hien gio toi My = 00-03h VN tot nhat), bo khung kia.
 TRA LAI 2 bai khi: da giam >= 7 ngay VA tu luc giam co >= 3 video moi, 0 co bop, khong 141. (Huong dan pho bien: giam/tam dung
   1-2 tuan roi tang dan — data/nghien_cuu/0112_nen_tang.md.) Tra lai dung khung gio cu da luu.
@@ -28,6 +29,8 @@ NHAN = ["enabled", "youtubeUrl", "timeSlots", "caption", "hashtags", "contentTyp
         "aiTargetLang", "postOrder", "minViews", "maxViews", "splitEnabled", "splitMode", "splitPartCount", "splitOverMinutes",
         "splitPartMinutes", "forceMinDuration", "splitRandomOne"]
 NGAY_GIAM_TOI_THIEU = 7
+SOFT_START_NGAY = 7   # 04/12: nick moi < 7 ngay -> 1 bai/ngay (soft-start theo kinh nghiem cong dong), >=7 ngay sach thi tu len 2
+SOFT_START_TU = dt.datetime(2026, 12, 4).timestamp()   # CHI ap cho nick GAN tu hom nay tro di; nick cu dang chay khoe thi KHONG dung ngay
 
 
 def ghi(m):
@@ -80,16 +83,13 @@ def luu_slot(pid, slots):
     return ok, r
 
 
-EP = {int(x) for x in sys.argv[sys.argv.index("--ep") + 1].split(",")} if "--ep" in sys.argv else set()
-
-
 def main():
     that = "--that" in sys.argv
     c = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
     ban, beta = ss.acc_da_ban(c), ss.acc_beta(c)
     lich = {p: json.loads(t or "[]") for p, t in c.execute("select profile_id, time_slots from profile_schedules where enabled=1")}
     tt = json.load(open(TT, encoding="utf-8")) if os.path.exists(TT) else {}
-    vids, tep = video_gan(ngay_gan())
+    ng = ngay_gan(); vids, tep = video_gan(ng)
     go = bi_go_7_ngay()
     hs, _, _ = xep_gio.he_so_gio()
     print(f"Nguồn: {tep}; nick có video 141 trong 7 ngày: {sorted(go)}; đang giảm: {sorted(map(int, tt))}")
@@ -99,17 +99,20 @@ def main():
         # chi xet video >= 24 gio tuoi (bai hoc 29/11: video moi / nick vua doi kenh hay bi gan co tam "khong len FYP")
         v6 = [a for a in vids.get(pid, []) if time.time() - (a.get("createTime") or 0) >= 86400][:6]
         n_bop = sum(1 for a in v6 if co_bop(a))
+        g_ts = ng.get(pid, 0)
+        moi_toanh = g_ts >= SOFT_START_TU and (time.time() - g_ts) < SOFT_START_NGAY * 86400   # nick gán từ 04/12 & < 7 ngày
         if str(pid) in tt:
             e = tt[str(pid)]
             moi = [a for a in vids.get(pid, []) if (a.get("createTime") or 0) >= e["giam_luc"]]
             if (time.time() - e["giam_luc"] >= NGAY_GIAM_TOI_THIEU * 86400 and len(moi) >= 3
-                    and not any(co_bop(a) for a in moi) and pid not in go):
+                    and not any(co_bop(a) for a in moi) and pid not in go and not moi_toanh):
                 tra.append((pid, e))
             continue
-        if len(slots) >= 2 and pid in EP:   # 04/12: nguoi dung ep giam nick dang bi co (--ep 61,62,...), bo qua luat 24h
-            giam.append((pid, slots, "người dùng ép giảm 04/12: video bị cờ không lên FYP")); continue
-        if len(slots) >= 2 and (n_bop >= 2 or pid in go):
-            giam.append((pid, slots, f"{n_bop}/{len(v6)} video gần nhất bị bóp" if n_bop >= 2 else "có video bị gõ (141) trong 7 ngày"))
+        if len(slots) >= 2 and (n_bop >= 2 or pid in go or moi_toanh):
+            ly = (f"{n_bop}/{len(v6)} video gần nhất bị bóp" if n_bop >= 2
+                  else "có video bị gõ (141) trong 7 ngày" if pid in go
+                  else "nick mới < 7 ngày (soft-start 1 bài/ngày)")
+            giam.append((pid, slots, ly))
     print(f"Sẽ GIẢM về 1 bài/ngày: {len(giam)} nick; sẽ TRẢ LẠI 2 bài: {len(tra)} nick")
     for pid, slots, ly_do in giam:
         giu = max(slots, key=lambda s: diem_slot(s, hs))

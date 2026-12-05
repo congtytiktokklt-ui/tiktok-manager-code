@@ -23,9 +23,9 @@ TRANG_THAI = os.path.join(OUT, 'trang_thai.json')
 DB = __import__("db_app").DB.replace(chr(92), "/")
 SO_KENH = 99
 SUB_TICH_XANH = 100_000
-# 04/12 nguoi dung chot: kenh dai ('both'): <=3p dang nguyen, >3p cat khuc 2p dang lan luot; nick Shorts: >2p cat 1 khuc 1p30 (xem cau ben duoi)
-CHIA = {'splitEnabled': True, 'splitMode': 'minutes', 'splitOverMinutes': 3, 'splitPartMinutes': 2, 'splitPartCount': 3,
-        'splitRandomOne': False, 'forceMinDuration': False}
+# 01/12: tran 3 phut (nguoi dung chot) — video <=3p dang nguyen, >3p cat 1 khuc 3p ngau nhien
+CHIA = {'splitEnabled': True, 'splitMode': 'minutes', 'splitOverMinutes': 3, 'splitPartMinutes': 3, 'splitPartCount': 3,
+        'splitRandomOne': True, 'forceMinDuration': False}
 RE_TRE_EM = re.compile(r'(kids|baby|babies|nursery|toddler|cocomelon|moonbug|babybus|rhymes|preschool|cartoon|children|toy(?!ota)|hero ?cars|\bkid\b)', re.I)
 # giai dau / su kien co ban quyen: dung luat 02_setup_acc.md ("tranh chu de de bi TikTok go")
 RE_BAN_QUYEN = re.compile(r'(monster ?jam|motogp|formula ?1|\bf1\b|\bnba\b|\bnfl\b|\bufc\b|\bwwe\b|premier ?league|world ?cup|fifa)', re.I)
@@ -327,7 +327,7 @@ def mot(x, r, may, ad, nap68):
     cau = {'profile': pid, 'enabled': False, 'youtubeUrl': x['kenh'], 'timeSlots': x['gio'], 'caption': '', 'hashtags': '',
            'contentType': 'both' if x['chia'] else 'short', 'videoSource': 'youtube', 'useAiContent': True, 'aiTargetLang': 'en',
            'postOrder': 'popular', 'minViews': 0, 'maxViews': 0, 'splitEnabled': True, 'splitMode': 'minutes',
-           'splitOverMinutes': 2, 'splitPartMinutes': 1.5, 'forceMinDuration': False, 'splitRandomOne': True}
+           'splitOverMinutes': 3, 'splitPartMinutes': 3, 'forceMinDuration': False, 'splitRandomOne': True}
     if x['chia']: cau.update(CHIA)
     may.json_tool('schedule_save', cau)
     g = may.json_tool('schedule_get', {'profile': pid})['config']

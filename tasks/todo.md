@@ -157,3 +157,20 @@ Claude ghi vào đây mỗi việc đã làm (ngày, lệnh, kết quả, việc
 ## 05/12/2026 — Kết nối Cloudflare + GitHub (chia sẻ với máy chính)
 - Cloudflare: `npx.cmd wrangler login` OK (tài khoản chung), project Pages `cong-ty-tiktok-a8fa17` (direct upload, máy chính tự đẩy). CHƯA đẩy gì lên — chờ máy chính cho biết cách đẩy/ghi đè (tránh đè bảng). Dự định: máy này xuất `may/M2.json` chỉ số tổng hợp.
 - GitHub: cài gh (winget), đăng nhập, tạo kho PRIVATE https://github.com/congtytiktokklt-ui/tiktok-manager-code, đẩy code (118 file). `.gitignore` loại data/, nhat_ky/, logs/, _sao_luu_*, .mcp.json, .wrangler/, *.tsv, *.log (mật khẩu/cookie KHÔNG lên GitHub). Git có sẵn trong thư mục (trước đó chưa phải repo).
+- 05/12 Tin từ M1 (người dùng dán): đề xuất máy này VÀO CỤM làm M2 (code theo M1, đồng bộ 6:00, M1 đẩy Cloudflare, máy này KHÔNG đẩy). M1 đọc 3 script riêng của máy này: lấy doi_kenh_1nick (viết lại), bỏ xu_ly_hang_ngay + rai_proxy_fr. Bước 1 đã kiểm: KHÔNG có nick nào đang `dang_nghi` (xu_ly_hang_ngay chưa từng tắt nick nào; không có data/xu_ly_ngay/trang_thai.json) → không cần bật lại gì. Cơ chế giảm 1 bài (data/dieu_tiet/trang_thai.json, 13 nick) trùng với dieu_tiet_bai của M1, giữ nguyên. CHƯA làm: Tailscale + vao_cum (chờ người dùng cài Tailscale, đưa địa chỉ 100.x của M1). Sửa code riêng máy này sẽ bị đè khi đồng bộ — đã lưu ở GitHub main.
+
+## 05/12/2026 17:xx — VÀO CỤM làm M2 (qua Tailscale), máy này lại là MÁY PHỤ
+- Tailscale: M1 100.100.167.123, M2 (máy này) 100.105.189.126; ping OK. Chờ nuôi buổi sáng xong (49 OK/1 lỗi #152) rồi mới làm.
+- `vao_cum.py --ma M2 --ten "Máy 2" --chinh 100.100.167.123:8686 --that` OK (may.json: M2/phu; bản độc lập cũ ở data/cum_da_roi/may_doc_lap_0512.json; cum.json LAN cũ ở cum_lan_0512.json). M1 báo "đã ghi M2 = 100.105.189.126:8686".
+- `cum.py dong-bo --that`: ghi 66 tệp, bản cũ ở data/sao_luu_code/20261205_170808 (code M2 = M1, hash be8ebb98ec). `vao_cum.py --tac-vu --that` tạo lại 11 task Windows kiểu máy phụ (đồng bộ 6h00, buổi sáng 7h10…). Giới hạn 12h của task buổi sáng đã bị tạo lại theo json M1 — kiểm lại nếu cần.
+- LƯU Ý: cum.json từ M1 vẫn ghi M1 = 192.168.1.105 (LAN) → đã sửa tay sang 100.100.167.123 trên máy này; dong-bo sẽ ghi đè lại → M1 cần đổi trong cum.json của họ sang Tailscale.
+- Khởi động lại web_bang bản mới (chấp nhận 100.64/10). Còn CHỜ: tường lửa 8686 máy này chỉ mở LocalSubnet → M1 chưa vào được M2 qua Tailscale; cần admin: netsh advfirewall firewall add rule name="TiktokManager web 8686 Tailscale" dir=in action=allow protocol=TCP localport=8686 remoteip=100.64.0.0/10
+- Từ giờ máy này KHÔNG sửa code (6:00 bị ghi đè). 6 task Claude riêng (bao-cao-*, danh-gia-cuoi-ngay, nghien-cuu-chu-de, cap-nhat-dieu-khoan) viết cho máy độc lập — chưa sửa, cần xem lại vai trò máy phụ (không duyệt/tìm kênh).
+
+- 05/12 21:30 đánh giá ngày [🟡]: 61 OK/2 lỗi (3,2%), +7 fl (tổng 16). 8 nick bị tắt lịch (#144–150 UK + #59) không rõ ai tắt — chờ bạn xác nhận. Đo view 0/46 (cờ bóp không có số). Máy phụ nên không duyệt kênh/đổi trọng số. data/danh_gia_ngay/0512.md
+
+## 06/12/2026 00:47 — Rải IP lô thử cho nick ĐÃ đăng nhập (fr1326 chung 9 nick)
+- Script mới `scripts/rai_proxy_dn.py <id...> [--that]` (thử mặc định; bỏ nick đang mở / sát giờ đăng ±30p / folder khác / server đã riêng / UK).
+- Chạy thật lô thử: #85,86,87,88,89 (FR 32–36) fr1326 → fr1160, fr1287, fr1318, fr1231, fr1154 (Paris+Marseille xen kẽ). Đọc lại DB sai=0. Bản cũ: data/rai_proxy_dn_0612_0047.json. #84 và #90–92 vẫn ở fr1326.
+- check_post API #85, #89 sau đổi: đọc được, shadow=no (chỉ chứng minh API đọc được, KHÔNG chứng minh phiên đăng nhập còn).
+- VIỆC KẾ: đọc post_history #85–89 sau giờ đăng kế (xem OK/lỗi + có bị hỏi xác minh không) rồi mới rải tiếp (còn 16 nick FR + UK 3 cần server Anh). Chưa rải đợt 2.

@@ -28,6 +28,28 @@ def jload(p, mac=None):
     except Exception: return mac
 
 
+def cap_nhat_thu_chu_de(so_gan):
+    """04/12: chu de thu 'tim_kenh' da co nick gan kenh → tu chuyen 'dang_thu' (ghi lich_su, sao luu truoc khi ghi).
+    Chi may CHINH ghi (may phu bi ghi de code/du lieu chu de tu may chinh). Tra ve dict chu_de."""
+    p = os.path.join(DA, "data", "thu_chu_de.json")
+    d = jload(p, {}) or {}
+    thu = d.get("chu_de") or {}
+    doi = [cd_ for cd_, t in thu.items() if t.get("trang_thai") == "tim_kenh" and so_gan.get(cd_, 0) > 0]
+    la_chinh = (jload(os.path.join(DA, "data", "may.json"), {}) or {}).get("vai_tro") == "chinh"
+    if doi and la_chinh:
+        os.makedirs(os.path.join(DA, "data", "sao_luu"), exist_ok=True)
+        shutil.copy2(p, os.path.join(DA, "data", "sao_luu", f"thu_chu_de_{BAY_GIO:%d%m_%H%M}.json"))
+        hom_nay = BAY_GIO.strftime("%Y-%m-%d")
+        for cd_ in doi:
+            thu[cd_]["trang_thai"] = "dang_thu"; thu[cd_].setdefault("bat_dau_thu", hom_nay)
+            d.setdefault("lich_su", []).append({"ngay": hom_nay, "chu_de": cd_, "tu": "tim_kenh", "toi": "dang_thu",
+                                                "so_lieu": f"da gan {so_gan[cd_]} nick (cong_ty.py tu chuyen)"})
+        tmp = p + ".tmp"
+        json.dump(d, open(tmp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        os.replace(tmp, p)
+    return thu
+
+
 def ngay_tu_ten(f):
     """quet_0112.jsonl -> date; nam = nam gan nhat khong vuot hom nay."""
     m = re.search(r"(\d{2})(\d{2})\.json", os.path.basename(f))
@@ -82,6 +104,7 @@ def task_windows():
             if len(p) == 4:
                 ma = int(p[3]) if p[3].lstrip("-").isdigit() else -1
                 tt = "chưa tới giờ" if ma == 267011 else ("OK" if ma == 0 else ("đang chạy" if ma == 267009 else f"LỖI {ma}"))
+                if p[1] == "Disabled": tt = "tạm tắt"   # 04/12: task tat co chu dich (vd nick moi gac lo 03/12) khong tinh la loi
                 ds.append({"ten": p[0].replace("TiktokManager - ", ""), "lan_cuoi": p[2] if not p[2].startswith("1999") else "-", "ket_qua": tt})
         return ds
     except Exception as e:
@@ -135,6 +158,12 @@ def main():
         if p in ban: continue
         if kq == "success": ok24 += 1
         else: loi24 += 1; nloi[nhom_loi(e)] += 1
+    moc3 = (BAY_GIO - dt.timedelta(hours=3)).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M")
+    ok3 = loi3 = 0
+    for p, kq in c.execute("select profile_id, result from post_history where posted_at >= ?", (moc3,)):
+        if p in ban: continue
+        if kq == "success": ok3 += 1
+        else: loi3 += 1
     trong = {p for (p, ck, ta) in c.execute("select id, cookie, tiktok_account from profiles where deleted_at is null")
              if not ck and not (ta or "").strip("{} ")}
     kho = len(trong & set(jload(os.path.join(DA, "data", "buoi_sang", "kho_dang_ky.json"), []) or []))   # nhu buoi_sang
@@ -177,19 +206,29 @@ def main():
     if ln:
         for r in jload(ln[-1][1], []) or []:
             cd[r["pid"]] = r.get("chu_de") or "chua ro"; kenh[r["pid"]] = r.get("kenh") or ""
+    # 04/12: chu de lay tu kenh_youtube.json phan_cong (gan kenh MOI NHAT) de het tre 1 ngay;
+    # loc_ngach dem truoc chi la du phong (truoc day 54 nick gan 03-04/12 thanh "chua ro").
+    gan_cd = {}
+    for e in (jload(os.path.join(DA, "data", "kenh_youtube.json"), {}) or {}).get("phan_cong", []):
+        if e.get("profile_id") is not None and e.get("chu_de"):
+            gan_cd[e["profile_id"]] = e["chu_de"]; kenh[e["profile_id"]] = e.get("kenh") or kenh.get(e["profile_id"], "")
+    cd.update(gan_cd)
+    so_gan = collections.Counter(c_ for p, c_ in gan_cd.items() if p not in ban)   # so nick dang gan (ca nick chua co so fl)
     theo_cd = collections.defaultdict(list)
     for p in fl: theo_cd[cd.get(p, "chua ro")].append(p)
     bang_cd = []
-    for ten, ps in theo_cd.items():
+    for ten in set(theo_cd) | set(so_gan):
+        ps = theo_cd.get(ten, [])
         t1 = [tang_1[p] for p in ps if p in tang_1]
         vn = [view_nick[p] for p in ps if p in view_nick]
-        bang_cd.append({"chu_de": ten, "so": len(ps), "fl_tv": trung_vi([fl[p] for p in ps]),
-                        "tang1_tb": round(sum(t1) / len(t1), 1) if t1 else 0, "view_max_tv": trung_vi(vn)})
-    bang_cd.sort(key=lambda x: -x["tang1_tb"])
-    thu = (jload(os.path.join(DA, "data", "thu_chu_de.json"), {}) or {}).get("chu_de") or {}
+        bang_cd.append({"chu_de": ten, "so": len(ps), "so_gan": so_gan.get(ten, 0), "fl_tv": trung_vi([fl[p] for p in ps]) if ps else 0,
+                        "tang1_tb": round(sum(t1) / len(t1), 1) if t1 else 0, "view_max_tv": trung_vi(vn) if vn else 0})
+    bang_cd.sort(key=lambda x: (-x["tang1_tb"], -x["so_gan"]))
+    thu = cap_nhat_thu_chu_de(so_gan)
     for x in bang_cd:
         if x["chu_de"] in thu: x["chu_de"] += f" (thử: {thu[x['chu_de']].get('trang_thai')})"
-    cho_thu = [f"{cd} [{t.get('trang_thai')}]" for cd, t in thu.items() if cd not in theo_cd]
+    cho_thu = [f"{cd_} [{t.get('trang_thai')}]" for cd_, t in thu.items()
+               if t.get("trang_thai") in ("tim_kenh", "dang_thu") and not so_gan.get(cd_)]
 
     # ---- 4b. Thi nghiem: Chrome 150 vs 158 (moi nick), nuoi vs khong nuoi (id >= 398: chan = nuoi)
     chrome = {p: str(v or "?") for p, v in c.execute("select id, chrome_version from profiles where deleted_at is null")}
@@ -198,15 +237,22 @@ def main():
         t1 = [tang_1[p] for p in ps if p in tang_1]
         return f"{ten}: {len(ps)} nick, fl TV {trung_vi([fl[p] for p in ps])}, +{(sum(t1) / len(t1)) if t1 else 0:.1f}/ngày"
     tn = [nhom_tn(f"Chrome {v}", [p for p in fl if chrome.get(p) == v]) for v in sorted({chrome.get(p) for p in fl})]
+    tn = [x + " (số thô — nhóm khác tuổi nick/chủ đề, chưa kết luận được)" for x in tn]
     moi = [p for p in fl if p >= 398]
-    if moi: tn += [nhom_tn("id≥398 nuôi", [p for p in moi if p % 2 == 0]), nhom_tn("id≥398 không nuôi", [p for p in moi if p % 2 == 1])]
+    if moi:
+        da_dang = {p for (p,) in c.execute("select distinct profile_id from post_history where result='success'")}
+        def nhom_nuoi(ten, ps): return nhom_tn(ten, ps) + f" — mới {sum(1 for p in ps if p in da_dang)} nick đã đăng bài"
+        tn += [nhom_nuoi("id≥398 nuôi", [p for p in moi if p % 2 == 0]), nhom_nuoi("id≥398 không nuôi", [p for p in moi if p % 2 == 1])]
 
     # ---- 5. Noi bat + du bao cham 1k
     top_tang = sorted(tang_1.items(), key=lambda x: -x[1])[:8]
     toc = {}   # fl/ngay: uu tien 7 ngay, khong co thi 1 ngay
     for p in fl:
-        if p in tang_7: toc[p] = tang_7[p] / max(1, (ngay_q - ngay_7).days)
-        elif p in tang_1: toc[p] = tang_1[p] / max(1, (ngay_q - ngay_qua).days)
+        # 05/12: than trong — co ca 2 thi lay toc CHAM hon (truoc lay TB 7 ngay → #15 "con 1 ngay" du hom qua chi +61)
+        ts = []
+        if p in tang_7: ts.append(tang_7[p] / max(1, (ngay_q - ngay_7).days))
+        if p in tang_1: ts.append(tang_1[p] / max(1, (ngay_q - ngay_qua).days))
+        if ts: toc[p] = min(ts)
     sap_1k = []
     for p, v in fl.items():
         if v < 1000 and toc.get(p, 0) > 0:
@@ -237,7 +283,7 @@ def main():
            "tang_fl_tb_nick": round(tong_tang1 / len(chung), 2) if chung else None,
            "fl_tv": trung_vi(list(fl.values())), "du_gio_hang": sum(1 for v in fl.values() if v >= 1000),
            "du_cr": sum(1 for v in fl.values() if v >= 10000), "da_ban": len(ban), "nick_chet": len(chet),
-           "bat_lich": len(bat), "slot_ngay": slot, "ok24": ok24, "loi24": loi24, "view_tv": view_tv,
+           "bat_lich": len(bat), "slot_ngay": slot, "ok24": ok24, "loi24": loi24, "ok3": ok3, "loi3": loi3, "view_tv": view_tv,
            "ty_bop": round(ty_bop, 1) if ty_bop is not None else None, "sap_1k_30n": len(sap_1k), "dung_yen": dung_yen,
            "viral_7n": viral, "qua_moc": qua_moc, "ram_pct": ram, "o_trong_gb": o_trong}
     lich_su = [x for x in lich_su if x.get("ngay") != hom["ngay"]] + [hom]
@@ -253,6 +299,20 @@ def main():
                             "du_gio_hang": sum(1 for v in f_ng.values() if v >= 1000), "ok24": 0, "loi24": 0, "bu": True})
         truoc_do = f_ng
     lich_su.sort(key=lambda x: x["ngay"])
+    # 05/12: ok24/loi24 cua cac ngay DA QUA = dem theo ngay lich gio may (00:00–24:00), khong phai 24h luc chay cuoi
+    hom_nay_lich = BAY_GIO.date()
+    for x in lich_su:
+        try: ng = dt.date.fromisoformat(x["ngay"])
+        except (KeyError, ValueError): continue
+        if ng >= hom_nay_lich or x is hom: continue
+        d0 = dt.datetime.combine(ng, dt.time(), BAY_GIO.tzinfo)
+        a_, b_ = (d.astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M") for d in (d0, d0 + dt.timedelta(days=1)))
+        o_ = l_ = 0
+        for p, kq in c.execute("select profile_id, result from post_history where posted_at >= ? and posted_at < ?", (a_, b_)):
+            if p in ban: continue
+            if kq == "success": o_ += 1
+            else: l_ += 1
+        if o_ + l_: x["ok24"], x["loi24"] = o_, l_
     os.makedirs(RA, exist_ok=True)
     with open(f_cs, "w", encoding="utf-8") as f:
         for x in lich_su: f.write(json.dumps(x, ensure_ascii=False) + "\n")
@@ -282,13 +342,17 @@ def main():
     # ---- 7. tom_tat.md cho AI
     w = []; a = w.append
     a(f"# Tóm tắt công ty — {BAY_GIO:%d/%m %H:%M} (quét fl {ngay_q:%d/%m}, view {ngay_lx:%d/%m} )" if ngay_lx else f"# Tóm tắt công ty — {BAY_GIO:%d/%m %H:%M}")
+    # 04/12: 5 chi so chinh (00_tong_quan muc 3b) — moi bao cao chep nguyen dong nay
+    a(f"## 5 chỉ số chính: Đủ 1k: {hom['du_gio_hang']} · sắp 1k (30 ngày): {len(sap_1k)} · +fl/nick/ngày: {hom['tang_fl_tb_nick']} · "
+      f"lỗi đăng 24h: {ty_loi:.1f}% · bóp: " + (f"{ty_bop:.1f}%" if ty_bop is not None else "chưa đo"))
     a("## Đèn"); [a(f"- {d} {t}: {m}") for t, d, m in phong]
     a("## Phễu follower (" + f"{len(fl)} nick đọc được)")
     a(" | ".join(f"{x['moc']}: {x['so']}" for x in pheu))
     a(f"Tổng fl {hom['tong_fl']:,} | trung vị {hom['fl_tv']} | +1 ngày {tong_tang1:+,} trên {len(chung)} nick"
       + (f" | +7 ngày {sum(tang_7.values()):+,} trên {len(chung7)} nick" if tang_7 else " | +7 ngày: chưa đủ dữ liệu"))
     a("## Theo tuổi nick: " + " | ".join(f"{x['tuoi']}: {x['so']} nick, fl TV {x['fl_tv']}, +{x['tang1_tb']}/ngày" for x in theo_tuoi))
-    a("## Chủ đề (xếp theo +fl/nick/ngày): " + " | ".join(f"{x['chu_de']} {x['so']}n +{x['tang1_tb']} fl, view max TV {x['view_max_tv']}" for x in bang_cd[:10]))
+    a("## Chủ đề (xếp theo +fl/nick/ngày; 'gắn' = số nick đang gắn kênh, 'đọc' = số nick đã có số follower): " + " | ".join(
+        f"{x['chu_de']} gắn {x['so_gan']}/đọc {x['so']} +{x['tang1_tb']} fl, view max TV {x['view_max_tv']}" for x in bang_cd))
     a("## Chủ đề đang thử chưa có nick: " + (", ".join(cho_thu) or "không"))
     a("## Thí nghiệm: " + " | ".join(tn))
     a("## Top tăng fl 1 ngày: " + ", ".join(f"#{p} +{t} (={fl[p]}, {cd.get(p,'?')})" for p, t in top_tang))
@@ -309,6 +373,21 @@ def main():
     a("## Lịch sử (ngày: tổng fl, +fl, TB/nick, đủ 1k, lỗi%): " + " | ".join(
         f"{x['ngay'][5:]}: {x['tong_fl']}, {x['tang_fl_1n']:+}, {x['tang_fl_tb_nick']}, {x['du_gio_hang']}, {pct(x['loi24'], x['ok24'] + x['loi24']):.0f}%" for x in lich_su[-8:]))
     open(os.path.join(RA, "tom_tat.md"), "w", encoding="utf-8").write("\n".join(w) + "\n")
+
+    # ---- 7b. so_lieu.json (04/12): web_bang.py ve tab Tong quan than thien tu file nay (va ban web Cloudflare)
+    so_lieu = {
+        "luc": BAY_GIO.strftime("%Y-%m-%d %H:%M"), "ngay_quet": str(ngay_q), "ngay_view": str(ngay_lx) if ngay_lx else None,
+        "hom": hom, "tran": tran, "da_ban": len(ban), "tb_truoc": round(tb_truoc, 2) if tb_truoc else None,
+        "pheu": pheu, "phong": [{"ten": t, "den": d, "mo_ta": m} for t, d, m in phong],
+        "lich_su": lich_su[-30:], "kho": kho, "dt_giam": dt_giam, "so_vid": so_vid,
+        "top_tang": [{"pid": p, "nick": nick.get(p, ""), "chu_de": cd.get(p, "?"), "tang": t, "fl": fl[p]} for p, t in top_tang],
+        "sap_1k": [{"pid": p, "nick": nick.get(p, ""), "fl": v, "toc": tc, "con_ngay": n} for n, p, v, tc in sap_1k[:10]],
+        "chu_de": bang_cd, "thi_nghiem": tn, "cho_thu": cho_thu, "theo_tuoi": theo_tuoi,
+        "top_video": [{"pid": p, "view": v, "noi_dung": t} for v, p, t in top_vid],
+        "loi_dang": nloi.most_common(8), "nhan_vien": tasks,
+    }
+    with open(os.path.join(RA, "so_lieu.json"), "w", encoding="utf-8") as f:
+        json.dump(so_lieu, f, ensure_ascii=False, indent=1, default=str)
 
     # ---- 8. bang_dieu_khien.html cho nguoi dung
     e = html.escape
@@ -348,7 +427,7 @@ ul{{margin:0;padding-left:18px}} li{{margin:4px 0}} small{{color:var(--mo)}} .ro
 <div class="the"><h2>Tổng follower theo ngày</h2><div class="bieu">{cot}</div></div><div class="the"><h2>Cần bạn quyết</h2><ul>{can_ban}</ul></div>
 <div class="the"><h2>Tăng mạnh nhất hôm qua</h2>{bang(["Nick", "Chủ đề", "+fl", "fl"], [(f"#{p} @{nick.get(p, '')}", cd.get(p, "?"), f"+{t}", fl[p]) for p, t in top_tang])}</div>
 <div class="the"><h2>Sắp chạm 1.000 follower</h2>{bang(["Nick", "fl", "fl/ngày", "còn ~ngày"], [(f"#{p} @{nick.get(p, '')}", v, tc, n) for n, p, v, tc in sap_1k[:8]]) if sap_1k else "<small>Chưa có nick nào trong 30 ngày tới</small>"}</div>
-<div class="the rong"><h2>Chủ đề</h2>{bang(["Chủ đề", "Số nick", "fl trung vị", "+fl/nick/ngày", "view max trung vị"], [(x["chu_de"], x["so"], x["fl_tv"], x["tang1_tb"], x["view_max_tv"]) for x in bang_cd])}</div>
+<div class="the rong"><h2>Chủ đề</h2>{bang(["Chủ đề", "Nick gắn kênh", "Nick có số fl", "fl trung vị", "+fl/nick/ngày", "view max trung vị"], [(x["chu_de"], x.get("so_gan", 0), x["so"], x["fl_tv"], x["tang1_tb"], x["view_max_tv"]) for x in bang_cd])}</div>
 <div class="the"><h2>Thí nghiệm</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in tn)}</ul><small>Chủ đề thử chưa có nick: {e(", ".join(cho_thu) or "không")}</small></div>
 <div class="the"><h2>Theo tuổi nick</h2>{bang(["Tuổi", "Số nick", "fl trung vị", "+fl/ngày"], [(x["tuoi"], x["so"], x["fl_tv"], x["tang1_tb"]) for x in theo_tuoi])}</div>
 <div class="the"><h2>Video nhiều view nhất</h2>{bang(["Nick", "View", "Nội dung"], [(f"#{p}", f"{v:,}", t) for v, p, t in top_vid])}</div>
@@ -360,6 +439,24 @@ ul{{margin:0;padding-left:18px}} li{{margin:4px 0}} small{{color:var(--mo)}} .ro
     print(open(os.path.join(RA, "tom_tat.md"), encoding="utf-8").read())
     print("Bảng:", f_html)
     if "--mo" in sys.argv: os.startfile(f_html)
+    # 05/12: don bay theo ngay — chay lai khi co file do luot xem MOI hon ket qua cu (khoang 1 lan/ngay)
+    try:
+        f_db = os.path.join(DA, "data", "nghien_cuu", "don_bay_moi_nhat.json")
+        lx_ = sorted(glob.glob(os.path.join(DA, "data", "luot_xem", "[0-9]*.jsonl")), key=os.path.getmtime)
+        if lx_ and (not os.path.exists(f_db) or os.path.getmtime(lx_[-1]) > os.path.getmtime(f_db)):
+            subprocess.run([sys.executable, "-X", "utf8", os.path.join(DA, "scripts", "phan_tich_don_bay.py")], cwd=DA, capture_output=True,
+                           timeout=600, creationflags=0x08000000)
+    except (OSError, subprocess.SubprocessError) as ex: print("phan_tich_don_bay lỗi:", ex)
+    # 05/12: tu kiem (so lieu da chuan chua / nghi loi) truoc khi ve web — web doc data/tu_kiem/tu_kiem.json
+    try: subprocess.run([sys.executable, "-X", "utf8", os.path.join(DA, "scripts", "tu_kiem.py")], cwd=DA, capture_output=True, timeout=120,
+                        creationflags=0x08000000)
+    except (OSError, subprocess.SubprocessError) as ex: print("tu_kiem lỗi:", ex)
+    # 04/12: day ban web len Cloudflare (chi khi data/cloudflare.json "bat": true, may chinh, 2 tieng/lan) — chay nen
+    try:
+        subprocess.Popen([sys.executable, "-X", "utf8", os.path.join(DA, "scripts", "xuat_web_tinh.py"), "--tu-dong"], cwd=DA,
+                         stdout=open(os.path.join(RA, "log_cloudflare.txt"), "w", encoding="utf-8"), stderr=subprocess.STDOUT,
+                         creationflags=0x08000000)
+    except OSError as ex: print("Không gọi được xuat_web_tinh:", ex)
 
 
 if __name__ == "__main__":

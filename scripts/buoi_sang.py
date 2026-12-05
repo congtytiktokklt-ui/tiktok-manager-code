@@ -35,11 +35,6 @@ VIEC_MO_PROFILE = ("lam_moi_app", "chay.py", "nuoi_profile.py", "soi_studio", "q
 now = lambda: dt.datetime.now().strftime("%H:%M")
 
 
-def ds_lo(d):
-    """03/12: file lo cu luu kieu {"1": {...}, "2": {...}} (dict) thay vi list → tra ve list dict cho ca 2 kieu."""
-    return [x for x in (d.values() if isinstance(d, dict) else d or []) if isinstance(x, dict)]
-
-
 def doc_json(tep, mac_dinh):
     try: return json.load(open(tep, encoding="utf-8"))
     except (OSError, ValueError): return mac_dinh
@@ -153,7 +148,7 @@ def kho_va_nord():
     folder = c.execute("select id from folders where name=?", (cfg["folder_chinh"],)).fetchone()
     doc = {int(x) for x in re.findall(r"\d+", open(os.path.join(DA, "data", "sheet_tt_us", "profile_doc.txt")).read())}
     da_gan = {int(x["profile_id"]) for f in glob.glob(os.path.join(DA, "data", "lo_*.json"))
-              for x in ds_lo(doc_json(f, [])) if str(x.get("profile_id", "")).isdigit()}
+              for x in doc_json(f, []) if str(x.get("profile_id", "")).isdigit()}
     loai = set(doc_json(os.path.join(BS, "loai_tru.json"), []))
     trong = [r[0] for r in c.execute("""select id from profiles where deleted_at is null and folder_id=?
               and coalesce(tiktok_account,'')='' and coalesce(cookie,'')='' and coalesce(sec_uid,'')='' order by id""",
@@ -203,10 +198,12 @@ def main():
             ghi_bao_cao(["## 1a. Lượt xem + cờ bị bóp (check_post)", f"- Mã thoát {ma_lx}" + (" (DỪNG vì lỗi proxy, đo chưa đủ)" if ma_lx else ""),
                          f"- Nick có video bị gắn cờ (không lên FYP / penalty): {len(dlx.get('nick_co_bop', []))}; không đọc được: {len(dlx.get('khong_doc_duoc', []))}",
                          f"- Chi tiết + điểm chủ đề: data/luot_xem/diem_{DDMM}.json", ""])
+            if not ma_lx:   # 03/12 nguoi dung: nick chet (0 view tu bai dau, doi kenh van chet) → tu tat lich ngay
+                ma_nc = chay(os.path.join(S, "nick_chet.py"), "--that")
+                ghi_bao_cao(["## 1a2. Nick chết → tự tắt lịch", f"- Mã thoát {ma_nc}; chi tiết data/nick_chet/bao_cao_{DDMM}.md", ""])
             soi_va_xoa_nick_hut()
             sua_loi_nhe()
             gan_kenh_ban_giao()
-            chay(os.path.join(S, "xu_ly_hang_ngay.py"), "--that")   # 04/12: nick co video bi bop → tam dung/bat lai lich, ghi data/xu_ly_ngay/
 
         kho, nord, ten_max, tien_to = kho_va_nord()
         da_nuoi = set(doc_json(DA_NUOI, []))

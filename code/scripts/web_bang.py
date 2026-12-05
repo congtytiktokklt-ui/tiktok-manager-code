@@ -65,6 +65,7 @@ NHOM_BAO_CAO = [   # 04/12: xep theo phong ban (tai_lieu/cong_ty/00_tong_quan.md
     ("Thư ký (tóm tắt cho AI)", "data/cong_ty/tom_tat.md"),
     ("Dọn nhẹ (Chủ nhật)", "data/don_rac/bao_cao_*.md"),
     ("Nick chết (tự tắt lịch)", "data/nick_chet/bao_cao_*.md"),
+    ("Theo dõi bài đầu nick mới (shadow)", "data/bai_dau/bao_cao.md"),
     ("Cảnh báo canh app (mỗi giờ)", "data/canh_app/canh_bao_*.md"),
 ]
 SO_TAY = ["tai_lieu/cong_ty/*.md"]

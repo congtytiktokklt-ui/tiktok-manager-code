@@ -182,3 +182,12 @@ Claude ghi vào đây mỗi việc đã làm (ngày, lệnh, kết quả, việc
 - 6 task Claude riêng (bao-cao-*, danh-gia-cuoi-ngay, nghien-cuu-chu-de, cap-nhat-dieu-khoan) vẫn prompt "máy độc lập" — chưa sửa vì chưa có bản chuẩn M1.
 - thu ky moi gio LỖI 2147946720; "soi toan bo CN" 267009; điều phối đang nghỉ 407 tới 00:59.
 - 06/12 01:00 Xử lý: (1) BẬT lại lịch 8 nick (#144–150 UK giữ slot hiện có, #59 giữ 2 slot; schedule_save giữ nguyên cấu hình; DB xác nhận enabled=1 cả 8) → 46 nick bật. (2) thu ky LỖI 2147946720 = kết quả cũ, lần chạy gần nhất mã 0; soi toan bo 267009 = đang chạy, 407 tự nghỉ 15 phút — không phải lỗi. (3) 6 task Claude: đoạn mở đầu đổi từ "máy độc lập" sang "MÁY PHỤ M2" (không sửa code, không tìm/duyệt kênh/nghiên cứu chủ đề, không đẩy Cloudflare); bản cũ SKILL.md.bak_0612 cạnh mỗi file. Tắt nghien-cuu-chu-de + cap-nhat-dieu-khoan-tiktok BỊ CHẶN quyền (auto mode) → vẫn đang bật, nhưng prompt dặn bỏ qua bước của máy chính. CHƯA có bản task chuẩn M1 (tac_vu_ai/) — chờ M1 đưa vào GitHub nhánh may-chinh.
+
+## 06/12/2026 — Hai máy NGANG HÀNG: kho code chung trên GitHub
+- Ông chủ: "cho ngang nhau, như nhau, học hỏi nhau" → bỏ kiểu M1 ghi đè M2. Chọn "Làm kho chung".
+- TẮT task "TiktokManager - dong bo cum 6h00" (cum.py dong-bo). Bật lại nếu cần: schtasks /Change /TN "TiktokManager - dong bo cum 6h00" /ENABLE
+- Script mới `scripts/kho_chung.py` (thử mặc định, `--that` làm thật): code + skill + bài học + tri thức (≤2 MB) → nhánh `may-M2` → gộp 3 chiều vào nhánh `chung` (GitHub congtytiktokklt-ui/tiktok-manager-code) → chép phần mới của máy khác về (sao lưu data/sao_luu_code/kho_chung_*). Xung đột → dừng, data/kho_chung/xung_dot.txt. Bản sao git ở data/kho_chung/git.
+- Chạy thật lần đầu: tạo nhánh `chung`, `may-M2`, thẻ `goc` (168 tệp). Chạy lại: 0 thay đổi. Kiểm không có mật khẩu/cookie (chỉ chữ mẫu trong trang_nhap_acc.html).
+- Task mới "TiktokManager - kho chung 6h00": chạy thử 1 lần, kết quả 0, nhật ký data/kho_chung/log.txt.
+- Sửa dòng CỤM trong CLAUDE.md (máy nào cũng được sửa code). Tin cho M1: tai_lieu/cum/tin_cho_m1_kho_chung_0612.md — M1 phải lấy kho_chung.py + chạy + tạo task 6:15 thì mới thật sự hai chiều.
+- CHỜ: M1 làm theo tin. Tới lúc đó M2 chỉ đẩy lên, chưa nhận gì từ M1.

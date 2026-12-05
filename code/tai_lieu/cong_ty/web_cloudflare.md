@@ -4,13 +4,15 @@
 
 Web http://localhost:8686 chỉ xem được trong mạng nhà / Tailscale. Bản Cloudflare là **bản chụp** của chính web đó, đẩy lên Cloudflare Pages (miễn phí) mỗi 2 tiếng, mở bằng điện thoại ở đâu cũng được: `https://<tên dự án>.pages.dev`.
 
+**Từ 06/12: WEB CHUNG CHO MỌI MÁY.** Trang đầu = **Cả cụm** (số từng máy + cộng cả cụm, việc cần bạn quyết / báo cáo hôm nay / bài học mới của MỌI máy). Bấm 🖥 M1, 🖥 M2… để xem đủ bảng từng máy (`may/<mã>/`). Mỗi máy tự vẽ trang của mình (`/api/web-tinh` trên web 8686 của máy đó); máy phụ trách `day_web` gom lại và đẩy. Ai đẩy: máy đầu tiên đang bật **đã cài Cloudflare** (theo M1, M2…); máy đó tắt → máy sau (nếu đã `npx wrangler login` + có `data/cloudflare.json`) tự đẩy thay. Máy đang tắt → web hiện bản nhớ lần cuối, ghi "số lúc …". Web 8686 của máy nào cũng có trang gộp: `http://<máy>:8686/ca-cum`.
+
 **An toàn**
 - Đang chạy KHÔNG mật khẩu (người dùng chọn). Muốn bật lại: `"mat_khau": true` trong `data/cloudflare.json` + bước 4 dưới — khi đó thiếu mật khẩu thì web báo "đang khoá" (503) và script không đẩy.
 - Có dặn Google không đưa lên tìm kiếm (noindex).
-- Chỉ có những trang web 8686 đang hiện (email đã che, mật khẩu/token đã che). Không có file lô acc, file đã bán, API cụm.
+- Chỉ có những trang web 8686 đang hiện (email đã che, mật khẩu/token đã che). Không có file lô acc, file đã bán, API cụm. Trang của máy khác gom về chỉ nhận tệp .html/.json, không cho ghi ra ngoài thư mục web.
 - Chỉ xem, không bấm được gì làm thay đổi app.
 
-**Cài lần đầu (làm 1 lần ở máy chính)**
+**Cài lần đầu (làm 1 lần, ở máy nào cũng được; cài thêm ở máy khác để có máy đẩy thay)**
 1. Tạo tài khoản miễn phí ở https://dash.cloudflare.com/sign-up (bạn tự làm).
 2. Mở PowerShell ở thư mục dự án, gõ `npx wrangler login` → trình duyệt mở → bấm **Allow**.
 3. `py -X utf8 scripts/xuat_web_tinh.py --tao-du-an` (tạo dự án tên trong `data/cloudflare.json`, mặc định `cong-ty-tiktok-m1`; tên bị trùng thì đổi trong file đó).

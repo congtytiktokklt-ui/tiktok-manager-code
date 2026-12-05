@@ -1,4 +1,5 @@
-"""DONG GOI MAY MOI cho cum (02/12/2026) — chay o MAY CHINH, ra 1 thu muc + 1 file zip tren Desktop de chep sang may moi.
+"""DONG GOI MAY MOI cho cum (02/12/2026) — chay o BAT KY may nao trong cum (06/12: cac may ngang hang),
+ra 1 thu muc + 1 file zip tren Desktop de chep sang may moi.
 
     py -X utf8 scripts/dong_goi_cum.py            # tao Desktop\\goi_cum_may_moi\\ + Desktop\\goi_cum_may_moi.zip
 
@@ -6,7 +7,7 @@ Trong goi (KHONG co mat khau, khong co nick/acc cua may nay):
   CAI_DAT.bat + cai_dat_may_moi.ps1   bo cai may trang (Python, Node, Git, thu vien, skill, bo code)
   tiktok-manager-van-hanh/            skill quy trinh
   bo_code/du-an-tool-profile v2/      code + tri thuc chung (kenh da cham/duyet, trong so chu de) + cau hinh + so sach trong
-  tac_vu_ai/                          prompt cac nhan vien AI lap lai + tac_vu_ai.json (gio chay, may nao chay)
+  bo_code/.../tac_vu_ai/              prompt CHUNG cac nhan vien AI lap lai + tac_vu_ai.json (gio chay, 'ca' / 'mot')
   BAT_DAU_O_DAY.md                    huong dan cho nguoi dung + cho Claude o may moi
 Khong mang: data/lo_*.json, Desktop\\da_ban, profiles.db, thu muc profile trinh duyet, may.json, cum.json, .mcp.json.
 """
@@ -32,16 +33,7 @@ def desktop_that():
 DICH = os.path.join(desktop_that(), "goi_cum_may_moi")   # noi nguoi dung thay
 RA = os.path.join(os.environ.get("TEMP", NHA), "goi_cum_build", "goi_cum_may_moi")   # dung o TEMP roi moi chep ra (OneDrive hay khoa thu muc dang dong bo)
 BO_CAI = os.path.join(NHA, "Downloads", "setup")
-TASK_AI = os.path.join(NHA, ".claude", "scheduled-tasks")
-# Nhan vien AI lap lai mang sang: id → (cron, may nao chay). "ca" = moi may (bao cao may do), "chinh" = chi tru so.
-AI = {
-    "bao-cao-buoi-sang": ("40 7 * * *", "ca"),
-    "danh-gia-cuoi-ngay": ("30 21 * * *", "ca"),
-    "nghien-cuu-chu-de": ("0 20 * * 2,5", "chinh"),
-    "bao-cao-tuan": ("0 20 * * 0", "chinh"),
-    "bao-cao-thang": ("0 10 1 * *", "ca"),
-    "cap-nhat-dieu-khoan-tiktok": ("0 9 1 * *", "chinh"),
-}
+# Nhan vien AI: 06/12 nam trong code chung tac_vu_ai/ (kho_chung.py giu cho moi may giong nhau) → chep theo code.
 # Tep rieng may: mang ban TRONG (cung cau truc) de script khong vap
 TRONG = {
     "data/kenh_youtube.json": {"ghi_chu": "Phan cong kenh YouTube cho profile MAY NAY (gan_kenh_moi.py ghi).", "phan_cong": [], "du_phong": [], "kenh_da_dung": []},
@@ -84,32 +76,25 @@ def main():
     # 3. code + tri thuc + cau hinh + so trong
     for rel in cum._tep_code(): chep(rel)
     for rel in cum.TRI_THUC + cum.GOP + CHEP_NGUYEN: chep(rel)
-    chep("tasks/lessons.md", "tasks/lessons_may_chinh.md")
+    ma = cum.may_nay()["ma_may"]
+    chep("tasks/lessons.md", f"tasks/lessons_{ma}.md")   # bai hoc may dong goi (cac may khac tu ve qua kho chung)
+    for f in os.listdir(os.path.join(DA, "tasks")):
+        if re.fullmatch(r"lessons_M\d+\.md", f): chep("tasks/" + f)
     for rel, v in TRONG.items(): ghi(rel, v)
     ngay = time.strftime("%d/%m/%Y")
-    ghi("tasks/lessons.md", f"# Bài học (máy này)\n\nBài học chung của máy chính: `tasks/lessons_may_chinh.md` (tự cập nhật mỗi sáng). Bài học mới của máy này ghi ở đây.\n")
+    ghi("tasks/lessons.md", "# Bài học (máy này)\n\nBài học mới của máy này ghi ở đây — mỗi sáng tự sang các máy khác. "
+                            "Bài học các máy khác: `tasks/lessons_<mã>.md` (tự cập nhật mỗi sáng) — đọc cả.\n")
     ghi("tasks/todo.md", f"# Kế hoạch & nhật ký việc\n\nClaude ghi vào đây mỗi việc đã làm (ngày, lệnh, kết quả, việc để lại).\n\n"
-                         f"## Hồ sơ máy (cài từ gói cụm {ngay})\n- Máy PHỤ trong cụm (xem data/may.json, data/cum.json). Máy chính giữ code gốc: KHÔNG sửa code ở máy này (sáng nào cũng bị ghi đè).\n"
-                         f"- Cấu hình ban đầu chép từ máy chính (data/cau_hinh.json) — làm lại MÀN HỎI ĐÁP phần riêng máy: folder, profile đọc, tài khoản Nord, hộp thư nick.\n")
+                         f"## Hồ sơ máy (cài từ gói cụm {ngay}, gói từ {ma})\n- Máy trong cụm, các máy NGANG HÀNG (xem data/may.json, data/cum.json). Được sửa code; "
+                         f"mỗi sáng `scripts/kho_chung.py` gộp code + skill + bài học + tri thức + lời dặn nhân viên AI với các máy khác.\n"
+                         f"- Cấu hình ban đầu chép từ {ma} (data/cau_hinh.json) — làm lại MÀN HỎI ĐÁP phần riêng máy: folder, profile đọc, tài khoản Nord, hộp thư nick.\n")
     for d in ("data/sao_luu", "data/sheet_tt_us", "data/cum", "nhat_ky", "logs"): ghi(d + "/_giu_cho.txt", "giu thu muc\n")
-    # 4. nhan vien AI
-    os.makedirs(os.path.join(RA, "tac_vu_ai"))
-    ds_ai = []
-    for tid, (cron, may) in AI.items():
-        f = os.path.join(TASK_AI, tid, "SKILL.md")
-        if not os.path.exists(f): print("  thiếu task AI:", tid); continue
-        nd = an_duong_dan(open(f, encoding="utf-8").read())
-        m = re.search(r"^description:\s*(.*)$", nd, re.M)
-        than = re.sub(r"^---.*?---\s*", "", nd, flags=re.S)
-        open(os.path.join(RA, "tac_vu_ai", tid + ".md"), "w", encoding="utf-8").write(than)
-        ds_ai.append({"taskId": tid, "cron": cron, "may": may, "description": m.group(1).strip() if m else tid, "prompt_file": f"tac_vu_ai/{tid}.md"})
-    json.dump({"ghi_chu": "Claude o may moi tao cac task nay bang cong cu scheduled-tasks (create_scheduled_task). 'may': 'ca' = tao o moi may, 'chinh' = chi may chinh.",
-               "ds": ds_ai}, open(os.path.join(RA, "tac_vu_ai", "tac_vu_ai.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    # 5. huong dan
-    mc = cum.may_chinh() or {"dia_chi": "?"}
+    # 4. huong dan (nhan vien AI da nam trong bo_code/.../tac_vu_ai/)
+    ds_dc = [f"{x['ma']} `{x['dia_chi']}`" for x in cum.ds_may(ca_may_nay=True)]
     shutil.copy2(os.path.join(DA, "tai_lieu", "cum", "BAT_DAU_O_DAY.md"), RA)
     with open(os.path.join(RA, "BAT_DAU_O_DAY.md"), "a", encoding="utf-8") as f:
-        f.write(f"\n---\nGói tạo {time.strftime('%H:%M %d/%m/%Y')} từ {cum.may_nay()['ma_may']} · code {cum.phien_ban_code()} · máy chính: `{mc['dia_chi']}`\n")
+        f.write(f"\n---\nGói tạo {time.strftime('%H:%M %d/%m/%Y')} từ {ma} · code {cum.phien_ban_code()} · các máy đang có: {', '.join(ds_dc) or '?'} "
+                f"(dùng địa chỉ máy nào cũng được cho `--noi`)\n")
     # 6. kiem: khong lot tep mat khau
     lo = [os.path.join(r, t) for r, _, ts in os.walk(RA) for t in ts if re.match(r"(lo_.*\.json|.*da_ban.*\.txt|\.mcp\.json|may\.json|cum\.json)$", t)]
     if lo: print("DỪNG: lọt tệp nhạy cảm:", lo); shutil.rmtree(RA); return 1

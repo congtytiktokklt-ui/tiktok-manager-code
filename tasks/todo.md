@@ -174,3 +174,11 @@ Claude ghi vào đây mỗi việc đã làm (ngày, lệnh, kết quả, việc
 - Chạy thật lô thử: #85,86,87,88,89 (FR 32–36) fr1326 → fr1160, fr1287, fr1318, fr1231, fr1154 (Paris+Marseille xen kẽ). Đọc lại DB sai=0. Bản cũ: data/rai_proxy_dn_0612_0047.json. #84 và #90–92 vẫn ở fr1326.
 - check_post API #85, #89 sau đổi: đọc được, shadow=no (chỉ chứng minh API đọc được, KHÔNG chứng minh phiên đăng nhập còn).
 - VIỆC KẾ: đọc post_history #85–89 sau giờ đăng kế (xem OK/lỗi + có bị hỏi xác minh không) rồi mới rải tiếp (còn 16 nick FR + UK 3 cần server Anh). Chưa rải đợt 2.
+
+## 06/12/2026 00:50 — Kiểm M2 sau khi vào cụm + GitHub
+- Web Cloudflare tab Cụm máy: ĐÃ có 2 dòng (M1 449 nick/374 bật/6084 fl; M2 44 nick/38 bật/+7). Báo "khác máy kia" = hash code lệch (M1 sửa liên tục); đã `cum.py dong-bo --that` 00:51 (26 tệp, bản cũ data/sao_luu_code/20261206_005152); 6:00 tự đồng bộ tiếp.
+- GitHub: main = code máy này (đã đẩy 2 lần); nhánh `may-chinh` = code M1. tac_vu_ai/ (định nghĩa task AI chuẩn của M1) KHÔNG có trong GitHub lẫn gói đồng bộ → cần M1 đưa vào.
+- PHÁT HIỆN: lịch TẮT ở 8 nick: #144–150 (UK) + #59 — không rõ ai tắt, lần đăng cuối 05/12 sáng; mất ~13 bài/ngày. #59: doi_kenh_1nick dừng trước bước BẬT vì "45 video dài lọt" (nạp kênh có video dài) → lỗi của lần đổi kênh sáng 05/12, báo cáo cuối ngày ghi nhầm "bật lại OK". CHƯA bật lại (luật: hỏi trước).
+- 6 task Claude riêng (bao-cao-*, danh-gia-cuoi-ngay, nghien-cuu-chu-de, cap-nhat-dieu-khoan) vẫn prompt "máy độc lập" — chưa sửa vì chưa có bản chuẩn M1.
+- thu ky moi gio LỖI 2147946720; "soi toan bo CN" 267009; điều phối đang nghỉ 407 tới 00:59.
+- 06/12 01:00 Xử lý: (1) BẬT lại lịch 8 nick (#144–150 UK giữ slot hiện có, #59 giữ 2 slot; schedule_save giữ nguyên cấu hình; DB xác nhận enabled=1 cả 8) → 46 nick bật. (2) thu ky LỖI 2147946720 = kết quả cũ, lần chạy gần nhất mã 0; soi toan bo 267009 = đang chạy, 407 tự nghỉ 15 phút — không phải lỗi. (3) 6 task Claude: đoạn mở đầu đổi từ "máy độc lập" sang "MÁY PHỤ M2" (không sửa code, không tìm/duyệt kênh/nghiên cứu chủ đề, không đẩy Cloudflare); bản cũ SKILL.md.bak_0612 cạnh mỗi file. Tắt nghien-cuu-chu-de + cap-nhat-dieu-khoan-tiktok BỊ CHẶN quyền (auto mode) → vẫn đang bật, nhưng prompt dặn bỏ qua bước của máy chính. CHƯA có bản task chuẩn M1 (tac_vu_ai/) — chờ M1 đưa vào GitHub nhánh may-chinh.

@@ -209,3 +209,4 @@ Claude ghi vào đây mỗi việc đã làm (ngày, lệnh, kết quả, việc
   - danh_gia_chu_de.json M2 = Tier S/A: nấu ăn 1.3, thú cưng 1.3, satisfying 1.3, hài-fail 1.2, mẹo vặt 1.0, khoa học 1.0, thể hình 0.8; cam = khac + chủ đề mạnh M1 (quân sự, ảo thuật, thiên nhiên, xe, game vui, vẽ). thu_chu_de.json M2 rỗng (Phòng Nội dung M2 tự mở, không trùng M1). Nick M2 đang chạy KHÔNG đổi kênh. Sao lưu: data/sao_luu/*_0612*.
   - Thử chọn 20 kênh: chỉ ra mẹo vặt 9 / nấu ăn 6 / satisfying 4 / thú cưng 1 → kho chủ đề M2 còn mỏng; tìm kênh 18:30 nay chạy ở M2.
   - Lời dặn nghien-cuu-chu-de.md thêm NGOẠI LỆ CHỦ ĐỀ RIÊNG. CHƯA đẩy kho chung (--that bị chặn quyền) → tự đẩy + áp lời dặn lúc 6:15 mai, hoặc người dùng cho phép chạy ngay.
+  - 06/12 03:16 người dùng cho phép → kho_chung --that XONG: đẩy 5 tệp lên nhánh chung, lời dặn nghien-cuu-chu-de ở máy này đã cập nhật.

@@ -1,0 +1,8 @@
+openpyxl>=3.1
+psutil>=5.9
+# cho tìm link YouTube (scripts/tim_link_yt.py, kiem_tich_xanh.py)
+yt-dlp
+curl_cffi
+langdetect
+# kiem_tich_xanh.py (chi may chinh, soat tich xanh kenh): sau khi cai chay them "py -m playwright install chromium"
+playwright

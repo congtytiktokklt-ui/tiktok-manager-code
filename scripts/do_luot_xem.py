@@ -1,0 +1,125 @@
+"""DO LUOT XEM + CO BI BOP tung video qua check_post (API cua app, KHONG mo trinh duyet) → cham diem chu de (29/11).
+
+    py -X utf8 -u scripts/do_luot_xem.py [--chi 30,31]     # do (mac dinh: moi nick dang BAT lich, tru acc da ban)
+    py -X utf8 -u scripts/do_luot_xem.py --tinh            # chi tinh lai diem tu file da do hom nay
+
+Moi video: play, like, share, shadow/shadowReason (bi bop), penaltyFlag, riskWarn, isPrivate.
+LUU Y (luat vang 6): day chi la TIN HIEU them. Video co co bop / penalty → dua nick vao danh sach soi Studio;
+  khong co co KHONG co nghia la "sach" (app tung bao sach sai).
+Nhip: 1 nick / 3 giay, tuan tu. Gap 407 / Proxy die → DUNG ngay (luat vang 2), ghi so nick con lai.
+Ket qua:
+  data/luot_xem/<ddmm>.jsonl          moi dong 1 nick: pid, video [...]
+  data/luot_xem/diem_<ddmm>.json      theo nick (view trung vi 6 bai gan nhat, so co bop) + theo chu de + trong_so de xuat
+  data/vi_pham_studio/ds_co_bop_<ddmm>.txt   pid nick co video bi gan co → buoi_sang soi Studio cung nick hut
+"""
+import json, os, re, statistics, sys, time
+import datetime as dt
+S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
+sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
+import db_app
+from mcp import call
+
+OUT = os.path.join(DA, "data", "luot_xem"); os.makedirs(OUT, exist_ok=True)
+DDMM = dt.datetime.now().strftime("%d%m")
+TEP = os.path.join(OUT, f"{DDMM}.jsonl")
+NHIP = 3
+GIU = ("awemeId", "createTime", "play", "like", "comment", "share", "save", "isPrivate", "isDelete", "shadow", "shadowReason",
+       "riskWarn", "penaltyFlag", "duration", "desc")
+
+
+def ds_nick():
+    c = db_app.ket_noi()
+    try: da_ban = {int(x) for x in json.load(open(os.path.join(DA, "data", "da_ban.json"), encoding="utf-8"))}
+    except Exception: da_ban = set()
+    ban_f = {r[0] for r in c.execute("select id from folders where upper(name) like '%BÁN%' or name like '%BÁN%'")}
+    return [r[0] for r in c.execute("""select s.profile_id, p.folder_id from profile_schedules s join profiles p on p.id=s.profile_id
+             where s.enabled=1 and p.deleted_at is null order by s.profile_id""") if r[0] not in da_ban and r[1] not in ban_f]
+
+
+def co_bop(v):
+    return (v.get("shadow") not in (None, "", "no")) or v.get("penaltyFlag") or v.get("riskWarn")
+
+
+def do(pids):
+    xong = set()
+    if os.path.exists(TEP):
+        # 05/12: chi tinh "xong" nick doc DUOC — nick loi (vd reader het han bdturing, 142 nick sang 05/12) chay lai se do lai
+        xong = {x["pid"] for x in map(json.loads, open(TEP, encoding="utf-8")) if x.get("ok")}
+    con = [p for p in pids if p not in xong]
+    print(f"Đo lượt xem {len(con)} nick (đã có {len(xong)})")
+    with open(TEP, "a", encoding="utf-8") as f:
+        for i, pid in enumerate(con, 1):
+            try:
+                t = call("check_post", {"profile": pid, "count": 30}, timeout=90)["result"]["content"][0]["text"]
+            except Exception as e:
+                t = f"loi {e!r}"
+            # 01/12: chi xet loi proxy khi KET QUA KHONG thanh cong — truoc day khop nham so view "407"/chu trong caption
+            # (dung nham 2 ngay lien: 137/320 va 86/321 nick)
+            try: thanh_cong = bool((json.loads(t).get("result") or {}).get("success"))
+            except Exception: thanh_cong = False
+            if not thanh_cong and re.search(r"\b407\b|Proxy die|aborted", t):
+                print(f"DỪNG: #{pid} gặp lỗi proxy ({t[:100]}) — chờ 15 phút rồi chạy lại lệnh này (tự đọc tiếp)"); return False
+            try:
+                d = json.loads(t); r = d.get("result") or {}
+                vids = [{k: v.get(k) for k in GIU} for v in r.get("awemeList") or []]
+                f.write(json.dumps({"pid": pid, "ok": bool(r.get("success")), "video": vids,
+                                    "loi": "" if r.get("success") else str(r)[:200]}, ensure_ascii=False) + "\n"); f.flush()
+            except ValueError:
+                f.write(json.dumps({"pid": pid, "ok": False, "video": [], "loi": t[:200]}, ensure_ascii=False) + "\n")
+            if i % 25 == 0: print(f"  {i}/{len(con)}")
+            time.sleep(NHIP)
+    return True
+
+
+def tinh():
+    """Diem tung nick + tung chu de. Chu de lay tu kenh_youtube.json (phan_cong moi nhat cua profile)."""
+    k = json.load(open(os.path.join(DA, "data", "kenh_youtube.json"), encoding="utf-8"))
+    cd_cua, tu_ngay = {}, {}
+    for e in k.get("phan_cong", []):
+        if e.get("profile_id") is not None:
+            cd_cua[int(e["profile_id"])] = e.get("chu_de") or "chua ro"
+            if e.get("ngay_gan"):   # 29/11: chi tinh video dang SAU ngay gan kenh (video cu cua chu truoc lam lech diem chu de)
+                tu_ngay[int(e["profile_id"])] = dt.datetime.fromisoformat(e["ngay_gan"]).timestamp()
+    gio_moc = time.time() - 36 * 3600
+    nick, bop = {}, []
+    for d in open(TEP, encoding="utf-8"):
+        x = json.loads(d)
+        if not x["ok"]: nick[x["pid"]] = {"doc_duoc": False, "loi": x["loi"]}; continue
+        tat_ca = sorted(x["video"], key=lambda v: -(v.get("createTime") or 0))
+        if any(co_bop(a) for a in tat_ca): bop.append(x["pid"])            # danh sach soi: moi co (buoi_sang chi lay nick MOI bi co)
+        v = [a for a in tat_ca if (a.get("createTime") or 0) >= tu_ngay.get(x["pid"], 0)]   # cham diem: chi video sau ngay gan kenh
+        cu = [a for a in v if (a.get("createTime") or 0) < gio_moc]   # bo video < 36 gio (view chua on dinh)
+        gan = cu[:6]
+        n_bop = sum(1 for a in v if co_bop(a))
+        nick[x["pid"]] = {"doc_duoc": True, "so_video": len(v), "view_tv6": statistics.median([a.get("play") or 0 for a in gan]) if gan else None,
+                          "view_max": max([a.get("play") or 0 for a in v] or [0]), "co_bop": n_bop,
+                          "ly_do_bop": sorted({a.get("shadowReason") or ("penalty" if a.get("penaltyFlag") else "riskWarn" if a.get("riskWarn") else "")
+                                               for a in v if co_bop(a)}),
+                          "chu_de": cd_cua.get(x["pid"], "chua ro")}
+    theo_cd = {}
+    for pid, n in nick.items():
+        if not n.get("doc_duoc") or n["view_tv6"] is None: continue
+        theo_cd.setdefault(n["chu_de"], []).append(n)
+    tong = {}
+    tv_all = statistics.median([n["view_tv6"] for v in theo_cd.values() for n in v]) if theo_cd else 0
+    for cd, ds in theo_cd.items():
+        tv = statistics.median([n["view_tv6"] for n in ds]); ty_le_bop = sum(1 for n in ds if n["co_bop"]) / len(ds)
+        # trong so de xuat: view tuong doi so voi trung vi chung (gioi han 0.3–3), tru phat co bop; can >= 5 nick moi tin
+        w = max(0.3, min(3.0, (tv / tv_all if tv_all else 1.0) * (1 - min(0.7, ty_le_bop))))
+        tong[cd] = {"so_nick": len(ds), "view_tv6_tv": tv, "ty_le_co_bop": round(ty_le_bop, 2), "trong_so_de_xuat": round(w, 2) if len(ds) >= 5 else None}
+    kq = {"ngay": DDMM, "view_tv6_chung": tv_all, "theo_chu_de": tong, "nick": {str(k): v for k, v in nick.items()},
+          "nick_co_bop": bop, "khong_doc_duoc": [p for p, n in nick.items() if not n.get("doc_duoc")]}
+    json.dump(kq, open(os.path.join(OUT, f"diem_{DDMM}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    with open(os.path.join(DA, "data", "vi_pham_studio", f"ds_co_bop_{DDMM}.txt"), "w", encoding="utf-8") as f: f.write(",".join(map(str, bop)))
+    print(f"Đọc được {sum(1 for n in nick.values() if n.get('doc_duoc'))}/{len(nick)} nick; view trung vị chung {tv_all}; nick có cờ bóp: {len(bop)} {bop[:20]}")
+    for cd, t in sorted(tong.items(), key=lambda x: -x[1]["view_tv6_tv"]):
+        print(f"  {cd}: {t['so_nick']} nick, view TV {t['view_tv6_tv']}, cờ bóp {t['ty_le_co_bop']:.0%}, trọng số đề xuất {t['trong_so_de_xuat']}")
+    return kq
+
+
+if __name__ == "__main__":
+    a = sys.argv[1:]
+    if "--tinh" not in a:
+        pids = [int(x) for x in a[a.index("--chi") + 1].split(",")] if "--chi" in a else ds_nick()
+        if not do(pids): sys.exit(2)
+    tinh()

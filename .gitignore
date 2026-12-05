@@ -1,0 +1,17 @@
+# Khong bao gio day len: du lieu, nhat ky, mat khau, cookie, cau hinh MCP
+data/
+nhat_ky/
+logs/
+tasks/
+__pycache__/
+*.log
+*.jsonl
+*.db
+*.bak*
+*.sao_luu_*
+sao_luu_[0-9]*/
+.mcp.json
+data/lo_*.json
+da_ban*
+*cookie*
+*.env

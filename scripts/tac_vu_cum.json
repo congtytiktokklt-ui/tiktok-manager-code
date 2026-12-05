@@ -1,0 +1,17 @@
+{
+ "ghi_chu": "Danh sach task Windows cua moi may (02/12/2026). scripts/vao_cum.py doc file nay de tao lai task tren may moi. 'may': 'ca' = moi may, 'chinh' = chi may chinh, 'phu' = chi may phu. Gio 'lech_phu' (phut) cong them o may phu de cac may khong gan kenh cung luc. Sua lich o may chinh → may phu nhan qua dong bo, roi chay vao_cum.py --tac-vu --that de ap dung.",
+ "ds": [
+  {"ten": "dong bo cum 6h00", "may": "phu", "lenh": "scripts\\cum.py dong-bo --that", "log": "data\\cum\\log_dong_bo.txt", "kieu": "ngay", "gio": "06:00", "gioi_han_phut": 20, "danh_thuc": true},
+  {"ten": "lam moi app 6h40", "may": "ca", "lenh": "scripts\\lam_moi_app.py --that", "log": "data\\lam_moi_app\\log_task.txt", "kieu": "ngay", "gio": "06:15", "gioi_han_phut": 30, "danh_thuc": true},
+  {"ten": "buoi sang 7h", "may": "ca", "lenh": "scripts\\buoi_sang.py --that", "log": "data\\buoi_sang\\log.txt", "kieu": "ngay", "gio": "07:00", "lech_phu": 10, "gioi_han_phut": 480, "danh_thuc": true},
+  {"ten": "dieu tiet bai 8h10 13h10", "may": "ca", "lenh": "scripts\\dieu_tiet_bai.py --that", "log": "data\\dieu_tiet\\log_task.txt", "kieu": "ngay", "gio": ["08:10", "13:10"], "gioi_han_phut": 20},
+  {"ten": "nick moi moi gio", "may": "ca", "lenh": "scripts\\nick_moi.py --that", "log": "data\\nick_moi\\log.txt", "kieu": "lap", "gio": "08:00", "lech_phu": 30, "moi_phut": 60, "trong_gio": 14, "gioi_han_phut": 300, "danh_thuc": true},
+  {"ten": "canh app moi gio", "may": "ca", "lenh": "scripts\\canh_app.py --that", "log": "data\\canh_app\\log_task.txt", "kieu": "lap", "gio": "00:25", "moi_phut": 60, "gioi_han_phut": 10},
+  {"ten": "thu ky moi gio", "may": "ca", "lenh": "scripts\\cong_ty.py", "log": "data\\cong_ty\\log_task.txt", "ghi_de_log": true, "kieu": "lap", "gio": "00:50", "moi_phut": 60, "gioi_han_phut": 10},
+  {"ten": "tim kenh dem", "may": "chinh", "lenh": "scripts\\kho_kenh.py tim --muc 150", "log": "data\\gan_kenh\\log_tim_kenh.txt", "kieu": "ngay", "gio": "18:30", "gioi_han_phut": 420, "danh_thuc": true},
+  {"ten": "soi toan bo CN", "may": "ca", "lenh": "scripts\\soi_toan_bo.py --that", "log": "data\\vi_pham_studio\\log_soi_toan_bo.txt", "kieu": "tuan", "thu": "Sunday", "gio": "00:30", "gioi_han_phut": 360, "danh_thuc": true},
+  {"ten": "sao luu CN 3h30", "may": "ca", "lenh": "scripts\\sao_luu_tuan.py", "log": "data\\sao_luu\\log_sao_luu_tuan.txt", "kieu": "tuan", "thu": "Sunday", "gio": "03:30", "gioi_han_phut": 30},
+  {"ten": "don rac CN 4h30", "may": "ca", "lenh": "scripts\\don_rac.py --that", "log": "data\\don_rac\\log.txt", "kieu": "tuan", "thu": "Sunday", "gio": "04:30", "gioi_han_phut": 30},
+  {"ten": "web bang dieu khien", "may": "ca", "kieu": "dang_nhap", "web": true}
+ ]
+}

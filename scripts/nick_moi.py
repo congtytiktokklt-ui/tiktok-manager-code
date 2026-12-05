@@ -1,0 +1,223 @@
+﻿"""NICK MOI: nhan file nick → gan vao profile trong da nuoi → dang nhap → kiem DB → gan kenh + BAT lich (trong ngay).
+Windows task chay moi gio 08:00–22:00. Nguoi dung 29/11: "giai quyet nhanh trong ngay", "tu bat" lich khi du dieu kien.
+
+    py -X utf8 -u scripts/nick_moi.py            # THU: chi in se lam gi (file moi, profile trong, nick can thu lai)
+    py -X utf8 -u scripts/nick_moi.py --that     # lam that
+
+HOP THU: Downloads\\Acc tik tok\\*.txt — moi dong 1 nick, cot cach nhau "|": user|mat khau|email|mat khau email|... (nhu file shop ban).
+  File da nhan → chuyen sang Downloads\\Acc tik tok\\da_nhan\\. Nick trung (da co trong data/lo_*.json) → bo qua, ghi bao cao.
+GAN: profile trong da nuoi (cung dinh nghia kho cua buoi_sang.py), xoay vong theo acc Nord. Thieu profile → nick cho lan sau.
+DANG NHAP: chay.py --phase 12, moi acc Nord 1 luong (1 profile mo/acc), --dong-sau --thu-lai-proxy 2. XAC NHAN bang DB
+  (co @ + cookie + sec_uid), khong tin chu "Xong" trong log.
+THU LAI (data/nick_moi/trang_thai.json): "Outlook chua co thu ma" → --phase 2 sau 6 gio; Microsoft chan (qua nhieu lan sai,
+  Password sign-in isn't available, 429) → --phase 12 sau 6 gio; toi da 2 lan. "Maximum number of attempts", banned, 2FA la
+  → KHONG thu lai, bao nguoi dung.
+GAN KENH: gan_kenh_moi.py <pid dang nhap OK> --that (chi kenh Claude da duyet). 05/12: mac dinh (cau_hinh.json) luu TAT,
+  hen bat sau 2 ngay, 1 bai/ngay; hen_bat_lich.py (cuoi moi luot) toi han thi bat. Thieu kenh → thu lai lan chay sau.
+Bo qua ca luot neu dang co viec mo profile hang loat khac (buoi_sang, nuoi, soi Studio, doi ho so...).
+Bao cao: data/nick_moi/bao_cao_<ddmm>.md (Claude doc luc 21:30).
+"""
+import glob, json, os, re, shutil, subprocess, sys, time
+import datetime as dt
+S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
+sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
+import db_app
+import buoi_sang as bs
+
+HOP_THU = os.path.join(os.path.expanduser("~"), "Downloads", "Acc tik tok")   # người dùng chọn 29/11
+OUT = os.path.join(DA, "data", "nick_moi"); os.makedirs(OUT, exist_ok=True)
+TT = os.path.join(OUT, "trang_thai.json")
+KHOA = os.path.join(OUT, "dang_chay.lock")
+DDMM = dt.datetime.now().strftime("%d%m")
+BAO_CAO = os.path.join(OUT, f"bao_cao_{DDMM}.md")
+CHO_THU_LAI_GIO, TOI_DA_LAN = 6, 2
+KHONG_THU = ("Maximum number of attempts", "banned", "2FA", "email lạ", "suspended")
+MS_CHAN = ("quá nhiều lần sai", "Password sign-in isn't available", "429", "too many")
+now = lambda: dt.datetime.now().strftime("%H:%M")
+
+
+def doc(tep, md):
+    try: return json.load(open(tep, encoding="utf-8"))
+    except (OSError, ValueError): return md
+
+
+def ghi_bc(dong):
+    with open(BAO_CAO, "a", encoding="utf-8") as f: f.write("\n".join(dong) + "\n")
+    print("\n".join(dong))
+
+
+def da_co_nick():
+    """Ten dang nhap da co trong cac file lo (chu thuong) — de khong nhap trung."""
+    return {str(x.get("ten_dang_nhap", "")).lower() for f in glob.glob(os.path.join(DA, "data", "lo_*.json"))
+            for x in doc(f, []) if isinstance(x, dict)}
+
+
+def doc_file_nick(tep):
+    ra, loi = [], 0
+    for d in open(tep, encoding="utf-8-sig", errors="replace").read().splitlines():   # -sig: bo BOM cua Notepad
+        c = [x.strip() for x in d.strip().split("|")]
+        if len(c) < 4 or not c[0] or not c[1] or "@" not in c[2]: loi += d.strip() != ""; continue
+        ra.append({"ten_dang_nhap": c[0], "mat_khau": c[1], "email": c[2], "mat_khau_outlook": c[3]})
+    return ra, loi
+
+
+def nord_cua(pids):
+    c = db_app.ket_noi()
+    return {p: (c.execute("select proxy_username from profiles where id=?", (p,)).fetchone() or [""])[0] for p in pids}
+
+
+def kho_san_sang():
+    kho, *_ = bs.kho_va_nord()
+    da_nuoi = set(doc(bs.DA_NUOI, []))
+    pids = [p for p in kho if p in da_nuoi]
+    nd = nord_cua(pids); nhom = {}
+    for p in pids: nhom.setdefault(nd[p], []).append(p)
+    xoay = []   # xoay vong theo acc Nord de dang nhap song song deu
+    while any(nhom.values()):
+        for k in list(nhom):
+            if nhom[k]: xoay.append(nhom[k].pop(0))
+    return xoay
+
+
+def nhan_file(that, tt):
+    """Doc file moi trong hop thu → gan vao profile trong → ghi data/lo_<ten>_<ddmm>.json. → (so nick gan, bao cao)."""
+    os.makedirs(HOP_THU, exist_ok=True)
+    teps = sorted(glob.glob(os.path.join(HOP_THU, "*.txt")))
+    if not teps: return []
+    trong, co, bc = kho_san_sang(), da_co_nick(), []
+    for tep in teps:
+        nick, loi = doc_file_nick(tep)
+        moi = [n for n in nick if n["ten_dang_nhap"].lower() not in co]
+        trung = len(nick) - len(moi)
+        gan = list(zip(trong, moi)); trong = trong[len(gan):]
+        thieu = moi[len(gan):]
+        ten = re.sub(r"[^a-zA-Z0-9]+", "_", os.path.splitext(os.path.basename(tep))[0]).strip("_")[:30] or "nick"
+        bc.append(f"- File `{os.path.basename(tep)}`: {len(nick)} nick hợp lệ, {loi} dòng lỗi, {trung} trùng → gán {len(gan)} vào profile"
+                  + (f", **thiếu {len(thieu)} profile trống** (chờ lượt tạo/nuôi sau)" if thieu else ""))
+        if not that: continue
+        if gan:
+            lo = os.path.join(DA, "data", f"lo_{ten}_{DDMM}.json")
+            if os.path.exists(lo): lo = lo.replace(".json", f"_{dt.datetime.now():%H%M}.json")
+            json.dump([{"profile_id": p, **n} for p, n in gan], open(lo, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            shutil.copy2(lo, os.path.join(DA, "data", "sao_luu", os.path.basename(lo)))
+            for p, n in gan:
+                tt[str(p)] = {"lo": os.path.relpath(lo, DA), "nhan_luc": dt.datetime.now().isoformat(timespec="minutes"),
+                              "trang_thai": "cho_dang_nhap", "lan": 0, "phase": 12}
+        os.makedirs(os.path.join(HOP_THU, "da_nhan"), exist_ok=True)
+        shutil.move(tep, os.path.join(HOP_THU, "da_nhan", f"{dt.datetime.now():%d%m_%H%M}_{os.path.basename(tep)}"))
+        if thieu:   # nick chua co cho → tra lai hop thu de lan sau gan tiep
+            with open(os.path.join(HOP_THU, f"{ten}_con_lai_{dt.datetime.now():%d%m_%H%M}.txt"), "w", encoding="utf-8") as f:
+                for n in thieu: f.write(f"{n['ten_dang_nhap']}|{n['mat_khau']}|{n['email']}|{n['mat_khau_outlook']}\n")
+    return bc
+
+
+def can_dang_nhap(tt):
+    ra = []
+    for p, x in tt.items():
+        if x["trang_thai"] == "cho_dang_nhap": ra.append(int(p))
+        elif x["trang_thai"] == "cho_thu_lai" and x["lan"] < TOI_DA_LAN + 1 and \
+                dt.datetime.now() >= dt.datetime.fromisoformat(x["thu_lai_luc"]): ra.append(int(p))
+    # 04/12: profile DA co acc khac dang nhap (vd Claude dang nhap lo tay vao cung profile) -> KHONG thu lai de khong de acc.
+    c = db_app.ket_noi(); bo = []
+    for p in ra:
+        r = c.execute("select coalesce(tiktok_account,''), coalesce(cookie,'') from profiles where id=?", (p,)).fetchone()
+        try: u = (json.loads(r[0] or "{}").get("user") or {}).get("uniqueId") if r else None
+        except ValueError: u = None
+        if u and r[1] and tt[str(p)].get("lan", 0) > 0:   # lan 0 = vua gan, chua thu lan nao -> cookie cu khong phai cua lo khac
+            tt[str(p)]["trang_thai"] = "can_nguoi_xem"
+            tt[str(p)]["loi"] = f"profile đã có acc khác đăng nhập (@{u}) → không thử lại | " + str(tt[str(p)].get("loi", ""))[:150]
+            bo.append(p)
+    if bo: print(f"Bỏ thử lại {bo}: profile đã có acc khác đăng nhập")
+    return [p for p in ra if p not in bo]
+
+
+def dang_nhap(pids, tt, thu_muc):
+    """Chia theo acc Nord + phase → moi nhom 1 tien trinh chay.py song song. → {pid: chu loi} cua nick loi."""
+    nd = nord_cua(pids); nhom = {}
+    for p in pids: nhom.setdefault((nd[p], tt[str(p)]["phase"]), []).append(p)
+    os.makedirs(thu_muc, exist_ok=True); proc = []
+    for i, ((nord, phase), ds) in enumerate(nhom.items(), 1):
+        dong = []
+        for p in ds:
+            lo = doc(os.path.join(DA, tt[str(p)]["lo"]), [])
+            dong += [x for x in lo if int(x["profile_id"]) == p]
+        tep = os.path.join(thu_muc, f"luong{i}_phase{phase}.json")
+        json.dump(dong, open(tep, "w", encoding="utf-8"), ensure_ascii=False)
+        log = open(os.path.join(thu_muc, f"luong{i}_phase{phase}.log"), "w", encoding="utf-8")
+        proc.append((subprocess.Popen([sys.executable, "-X", "utf8", "-u", os.path.join(DA, "chay.py"), tep, "--phase", str(phase),
+                                       "--cung-luc", "1", "--dong-sau", "--thu-lai-proxy", "2"], cwd=DA, stdout=log, stderr=subprocess.STDOUT), log))
+        print(f"{now()} luồng {i}: {len(ds)} nick, phase {phase}"); time.sleep(10)
+    for pr, log in proc: pr.wait(); log.close()
+    loi = {}
+    for f in glob.glob(os.path.join(thu_muc, "*.log")):
+        for d in open(f, encoding="utf-8", errors="replace"):
+            m = re.match(r"Profile (\d+) (?:lỗi: )?(.*)", d.strip())
+            if m and int(m.group(1)) in pids: loi[int(m.group(1))] = m.group(2)[:200]
+    return loi
+
+
+def xac_nhan(pids):
+    c = db_app.ket_noi()
+    return {p for p in pids if all(c.execute("select coalesce(tiktok_account,''), coalesce(cookie,''), coalesce(sec_uid,'') "
+                                             "from profiles where id=?", (p,)).fetchone() or ["", "", ""])}
+
+
+def main():
+    that = "--that" in sys.argv
+    tt = doc(TT, {})
+    # 01/12: bo khoa toan may (truoc day bo luot khi nuoi/an video/buoi sang dang chay — 12 lan). Chi con cho LAM MOI APP;
+    # chay 2 ban nick_moi da co KHOA rieng (ben duoi); tranh chap trinh duyet do tool_profile/dieu_phoi.py lo.
+    khac = [x for x in bs.viec_khac_dang_chay() if "lam_moi_app" in x]
+    if khac:
+        print("Bỏ qua lượt này: đang có việc mở profile khác:", khac)
+        if not that: print("THỬ — sẽ nhận file:", glob.glob(os.path.join(HOP_THU, "*.txt")), "| cần đăng nhập:", can_dang_nhap(tt))
+        return
+    if not that:
+        print("THỬ — file trong hộp thư:", [os.path.basename(x) for x in glob.glob(os.path.join(HOP_THU, "*.txt"))])
+        print("Profile trống đã nuôi sẵn sàng:", len(kho_san_sang()), "| cần đăng nhập/thử lại:", can_dang_nhap(tt))
+        print("\n".join(nhan_file(False, tt))); return
+    if os.path.exists(KHOA):
+        cu = open(KHOA).read().strip()
+        if cu.isdigit() and cu in subprocess.run(["tasklist", "/FI", f"PID eq {cu}"], capture_output=True, text=True).stdout:
+            print("Lượt nick_moi khác đang chạy → thoát"); return
+    open(KHOA, "w").write(str(os.getpid()))
+    try:
+        bc = nhan_file(True, tt); json.dump(tt, open(TT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        if bc: ghi_bc([f"## {now()} Nhận nick", *bc])
+        pids = can_dang_nhap(tt)
+        if pids:
+            loi = dang_nhap(pids, tt, os.path.join(OUT, dt.datetime.now().strftime("%d%m_%H%M")))
+            ok = xac_nhan(pids); dong = [f"## {now()} Đăng nhập {len(pids)} nick: vào được {len(ok)} (xác nhận bằng DB)"]
+            for p in pids:
+                x = tt[str(p)]; x["lan"] += 1
+                if p in ok: x["trang_thai"] = "dang_nhap_ok"; x["dang_nhap_luc"] = dt.datetime.now().isoformat(timespec="minutes"); continue
+                chu = loi.get(p, "không rõ (xem log)"); x["loi"] = chu
+                if any(k.lower() in chu.lower() for k in KHONG_THU) or x["lan"] > TOI_DA_LAN:
+                    x["trang_thai"] = "can_nguoi_xem"; dong.append(f"- #{p}: **DỪNG, cần bạn xem** — {chu}")
+                else:
+                    x["trang_thai"] = "cho_thu_lai"; x["phase"] = 2 if "Outlook" in chu else 12
+                    x["thu_lai_luc"] = (dt.datetime.now() + dt.timedelta(hours=CHO_THU_LAI_GIO)).isoformat(timespec="minutes")
+                    dong.append(f"- #{p}: lỗi «{chu}» → thử lại phase {x['phase']} lúc {x['thu_lai_luc'][11:16]}")
+            json.dump(tt, open(TT, "w", encoding="utf-8"), ensure_ascii=False, indent=1); ghi_bc(dong)
+        can_kenh = [int(p) for p, x in tt.items() if x["trang_thai"] == "dang_nhap_ok"]
+        if can_kenh:
+            subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "gan_kenh_moi.py"), ",".join(map(str, can_kenh)), "--that"], cwd=DA)
+            kq_teps = sorted(glob.glob(os.path.join(DA, "data", "gan_kenh", "*", "ket_qua.json")), key=os.path.getmtime)
+            kq = doc(kq_teps[-1], {}) if kq_teps else {}
+            for p in kq.get("bat", []): tt[str(p)]["trang_thai"] = "xong_bat_lich"
+            for p in kq.get("hen_bat", []):   # 05/12: lich luu TAT, hen bat sau N ngay (hen_bat_lich.py bat)
+                tt[str(p)]["trang_thai"] = "xong_bat_lich"; tt[str(p)]["hen_bat"] = True
+            for p, ly in kq.get("de_tat", {}).items(): tt[p]["trang_thai"] = "gan_kenh_canh_bao"; tt[p]["loi"] = str(ly)[:200]
+            for p, ly in kq.get("bo", {}).items():
+                if ly == "đã có kênh": tt[p]["trang_thai"] = "xong_bat_lich"
+            json.dump(tt, open(TT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            ghi_bc([f"## {now()} Gắn kênh {len(can_kenh)} nick: BẬT lịch {len(kq.get('bat', []))}, HẸN bật sau 2 ngày {len(kq.get('hen_bat', []))}, để TẮT (cảnh báo) {len(kq.get('de_tat', {}))}"
+                    + (f", **thiếu kênh đã duyệt {len(kq.get('thieu_kenh', []))}** (chờ Claude duyệt kênh tối nay)" if kq.get("thieu_kenh") else "")])
+        # 04/12: lich da hen "chua dang voi" (gan_kenh_moi --hen-bat-ngay) -> toi han thi bat (scripts/hen_bat_lich.py)
+        subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "hen_bat_lich.py"), "--that"], cwd=DA)
+    finally:
+        if os.path.exists(KHOA): os.remove(KHOA)
+
+
+if __name__ == "__main__":
+    main()

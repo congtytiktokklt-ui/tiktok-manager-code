@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhập acc</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --nen: #f5f6f8; --the: #ffffff; --chu: #1c2230; --mo: #5c6577; --vien: #dce0e7;
+    --nhan: #2457d6; --nhan-chu: #ffffff;
+    --do: #b8312a; --do-nen: #fdeceb; --xanh: #1b7543; --xanh-nen: #e6f4ec; --vang: #7d5300; --vang-nen: #fff3d4;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --nen: #13161b; --the: #1b1f26; --chu: #e5e8ee; --mo: #98a1b0; --vien: #2d333e;
+      --nhan: #5b8cff; --nhan-chu: #0d1117;
+      --do: #ff7b72; --do-nen: #3a1c1c; --xanh: #56d364; --xanh-nen: #14301e; --vang: #e3b341; --vang-nen: #33290e;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--nen); color: var(--chu); font: 14px/1.45 system-ui, "Segoe UI", sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 20px 16px 120px; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 0 0 10px; }
+  code, .so { font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; }
+  .mo { color: var(--mo); }
+  .the { background: var(--the); border: 1px solid var(--vien); border-radius: 10px; padding: 16px; margin-top: 14px; }
+  .hang-nut { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+  button { font: inherit; padding: 6px 14px; border-radius: 7px; border: 1px solid var(--vien); background: var(--the); color: var(--chu); cursor: pointer; }
+  button:hover:not(:disabled) { border-color: var(--nhan); }
+  button.chinh { background: var(--nhan); border-color: var(--nhan); color: var(--nhan-chu); font-weight: 600; }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button.nho { padding: 2px 10px; font-size: 13px; }
+  input[type=text], input[type=number], textarea { font: inherit; color: var(--chu); background: var(--nen); border: 1px solid var(--vien); border-radius: 7px; padding: 6px 8px; }
+  input:focus, textarea:focus { outline: 2px solid var(--nhan); outline-offset: -1px; }
+  textarea { width: 100%; min-height: 130px; resize: vertical; font-family: ui-monospace, Consolas, monospace; font-size: 12.5px; white-space: pre; }
+  #o-bat-dau { width: 90px; }
+  .bao { border-radius: 8px; padding: 8px 12px; margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .bao.vang { background: var(--vang-nen); color: var(--vang); }
+  .bao.xanh { background: var(--xanh-nen); color: var(--xanh); }
+  .bao.do { background: var(--do-nen); color: var(--do); }
+  .loi-ds { margin: 8px 0 0; padding-left: 18px; color: var(--do); }
+  .cuon { overflow-x: auto; margin-top: 12px; }
+  table { border-collapse: collapse; width: 100%; min-width: 860px; }
+  th { text-align: left; font-weight: 600; color: var(--mo); font-size: 12.5px; padding: 6px 8px; border-bottom: 1px solid var(--vien); }
+  td { padding: 8px; border-bottom: 1px solid var(--vien); vertical-align: top; }
+  tr.co-loi td:first-child { box-shadow: inset 3px 0 var(--do); }
+  tr.on td:first-child { box-shadow: inset 3px 0 var(--xanh); }
+  td.id input { width: 84px; }
+  td.id input.sai { border-color: var(--do); }
+  .ten-profile { font-size: 13px; }
+  .loi-o { margin: 0; padding-left: 16px; color: var(--do); font-size: 13px; }
+  .dat { color: var(--xanh); font-size: 13px; }
+  .xoa { border: none; background: none; color: var(--mo); font-size: 18px; line-height: 1; padding: 2px 6px; }
+  .xoa:hover { color: var(--do); }
+  footer { position: fixed; left: 0; right: 0; bottom: 0; background: var(--the); border-top: 1px solid var(--vien); }
+  footer .trong { max-width: 1180px; margin: 0 auto; padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+  footer label { display: inline-flex; gap: 5px; align-items: center; cursor: pointer; }
+  #tt-luu { width: 100%; }
+  #tt-luu:empty { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Nhập acc vào danh sách</h1>
+  <div class="mo" id="tt-tep">Đang đọc file…</div>
+  <div id="tt-ql" class="bao vang">Đang đọc Tiktok Manager…</div>
+
+  <section class="the">
+    <h2>1. Dán acc</h2>
+    <div class="mo">Mỗi dòng một acc: <code>user|mk_tiktok|email|mk_outlook|…</code>. Từ cột thứ 5 trở đi (token) sẽ bị bỏ qua.</div>
+    <textarea id="o-dan" spellcheck="false" placeholder="fr46ca_bau8fr|mật khẩu TikTok|ten@hotmail.com|mật khẩu Outlook|M.C542…|9e5f94bc-…|"></textarea>
+    <div class="hang-nut">
+      <button id="nut-tach" class="chinh">Tách acc</button>
+      <span class="mo" id="tt-tach"></span>
+    </div>
+    <ul id="loi-tach" class="loi-ds"></ul>
+  </section>
+
+  <section class="the" id="khu-bang" hidden>
+    <h2>2. Gán profile ID</h2>
+    <div class="hang-nut">
+      <label for="o-bat-dau">Điền liên tiếp từ ID</label>
+      <input id="o-bat-dau" type="number" min="1" inputmode="numeric">
+      <button id="nut-dien">Điền</button>
+      <button id="nut-xoa-id">Xóa hết ID</button>
+      <span class="mo" id="tt-dien"></span>
+    </div>
+    <div class="cuon">
+      <table>
+        <thead><tr><th>#</th><th>Tài khoản</th><th>Mật khẩu TikTok / Outlook</th><th>Profile ID</th><th>Profile</th><th>Kiểm tra</th><th></th></tr></thead>
+        <tbody id="than-bang"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer id="khu-luu" hidden>
+  <div class="trong">
+    <strong id="tong-ket"></strong>
+    <label><input type="radio" name="che-do" value="ghi_de" checked> Ghi đè file</label>
+    <label><input type="radio" name="che-do" value="them_vao"> Thêm vào cuối file</label>
+    <button id="nut-luu" class="chinh" disabled>Lưu</button>
+    <div id="tt-luu"></div>
+  </div>
+</footer>
+<datalist id="ds-profile"></datalist>
+
+<script>
+const KHOA = "{{KHOA}}";
+let hang = [];
+let loiHang = [];
+let ql = { loi: "Đang đọc Tiktok Manager…", profile: [], thung_rac: {} };
+let tep = { duong_dan: "", ids: [], loi: "" };
+let profileTheoId = new Map();
+let lanKiem = 0;
+let dangKiem = false;
+let henGio = null;
+
+const $ = (id) => document.getElementById(id);
+
+function the(ten, thuoc_tinh = {}, ...con) {
+  const nut = document.createElement(ten);
+  for (const [k, v] of Object.entries(thuoc_tinh)) {
+    if (k === "lop") nut.className = v;
+    else if (k.startsWith("on")) nut.addEventListener(k.slice(2), v);
+    else nut.setAttribute(k, v);
+  }
+  for (const c of con) nut.append(c);
+  return nut;
+}
+
+async function goi(duong, du_lieu) {
+  const r = await fetch(duong, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "X-Khoa": KHOA },
+    body: JSON.stringify(du_lieu || {}),
+  });
+  const ra = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(ra.thong_bao || `Lỗi ${r.status}`);
+  return ra;
+}
+
+function cheDo() {
+  return document.querySelector("input[name=che-do]:checked").value;
+}
+
+// ---- trạng thái file và Tiktok Manager ----
+
+async function taiTrangThai(taiLai) {
+  const nut = $("nut-tai-lai");
+  if (nut) nut.disabled = true;
+  try {
+    const ra = await goi("/api/trang_thai", { tai_lai: !!taiLai });
+    ql = ra.quan_li;
+    tep = ra.tep;
+  } catch (e) {
+    ql = { loi: e.message, profile: [], thung_rac: {} };
+  }
+  profileTheoId = new Map(ql.profile.map((p) => [p.id, p]));
+  $("ds-profile").replaceChildren(
+    ...ql.profile.filter((p) => !p.da_dang_nhap).map((p) => the("option", { value: String(p.id), label: moTa(p) }))
+  );
+  veTrangThai();
+  hang.forEach((_, i) => veTenProfile(i));
+  kiemTra();
+}
+
+function moTa(p) {
+  return p.folder ? `${p.ten} · ${p.folder}` : p.ten;
+}
+
+function veTrangThai() {
+  if (tep.loi) {
+    $("tt-tep").textContent = `File đích: ${tep.duong_dan} · không đọc được: ${tep.loi}`;
+  } else if (tep.ids.length) {
+    $("tt-tep").textContent = `File đích: ${tep.duong_dan} · đang có ${tep.ids.length} profile: ${tep.ids.join(", ")}`;
+  } else {
+    $("tt-tep").textContent = `File đích: ${tep.duong_dan} · đang trống`;
+  }
+  const hop = $("tt-ql");
+  const nut = the("button", { id: "nut-tai-lai", lop: "nho", onclick: () => taiTrangThai(true) }, "Tải lại");
+  if (ql.loi) {
+    hop.className = "bao vang";
+    hop.replaceChildren(the("span", {}, ql.loi + " Chưa kiểm được ID có trong Tiktok Manager hay không."), nut);
+  } else {
+    hop.className = "bao xanh";
+    const rac = Object.keys(ql.thung_rac).length;
+    hop.replaceChildren(
+      the("span", {},
+        `Tiktok Manager: ${ql.profile.length} profile, ${ql.profile.filter((p) => !p.da_dang_nhap).length} chưa đăng nhập TikTok` +
+        (rac ? `, ${rac} trong thùng rác` : "") + "."),
+      nut
+    );
+  }
+}
+
+// ---- tách acc ----
+
+async function tach() {
+  const nut = $("nut-tach");
+  nut.disabled = true;
+  try {
+    const ra = await goi("/api/tach", { chu: $("o-dan").value });
+    // Tách lại sau khi sửa ô dán thì giữ ID đã gán, theo email.
+    const idCu = new Map(hang.map((h) => [h.email.toLowerCase(), h.profile_id]));
+    hang = ra.acc.map((a) => ({ ...a, profile_id: idCu.get(a.email.toLowerCase()) ?? "" }));
+    $("tt-tach").textContent = `Đọc được ${ra.acc.length} acc` + (ra.loi.length ? `, ${ra.loi.length} dòng bỏ qua.` : ".");
+    $("loi-tach").replaceChildren(...ra.loi.map((c) => the("li", {}, c)));
+    $("tt-luu").replaceChildren();
+    veBang();
+  } catch (e) {
+    $("tt-tach").textContent = e.message;
+  } finally {
+    nut.disabled = false;
+  }
+}
+
+// ---- bảng ----
+
+function veBang() {
+  loiHang = hang.map(() => []);
+  $("khu-bang").hidden = hang.length === 0;
+  $("khu-luu").hidden = hang.length === 0;
+  $("than-bang").replaceChildren(
+    ...hang.map((h, i) => {
+      const o = the("input", {
+        type: "text", inputmode: "numeric", list: "ds-profile", value: String(h.profile_id ?? ""),
+        "aria-label": `Profile ID dòng ${i + 1}`,
+        oninput: (ev) => { hang[i].profile_id = ev.target.value.trim(); veTenProfile(i); henKiemTra(); },
+      });
+      return the("tr", {},
+        the("td", { lop: "so" }, String(i + 1)),
+        the("td", {}, the("div", {}, h.ten_dang_nhap || "—"), the("div", { lop: "mo" }, h.email)),
+        the("td", { lop: "so" }, the("div", {}, h.mat_khau), the("div", { lop: "mo" }, h.mat_khau_outlook)),
+        the("td", { lop: "id" }, o),
+        the("td", { lop: "ten-profile" }),
+        the("td", { lop: "kiem" }, the("span", { lop: "mo" }, "…")),
+        the("td", {}, the("button", { lop: "xoa", title: "Bỏ dòng này", "aria-label": `Bỏ dòng ${i + 1}`, onclick: () => boDong(i) }, "×")),
+      );
+    })
+  );
+  hang.forEach((_, i) => veTenProfile(i));
+  kiemTra();
+}
+
+function veTenProfile(i) {
+  const o = $("than-bang").rows[i]?.querySelector(".ten-profile");
+  if (!o) return;
+  const id = Number(hang[i].profile_id);
+  const p = profileTheoId.get(id);
+  if (p) o.replaceChildren(the("div", {}, p.ten), the("div", { lop: "mo" }, p.da_dang_nhap ? `đã đăng nhập ${p.handle}`.trim() : p.folder));
+  else if (ql.thung_rac[String(id)]) o.replaceChildren(the("span", { lop: "mo" }, `${ql.thung_rac[String(id)]} (thùng rác)`));
+  else o.replaceChildren(the("span", { lop: "mo" }, "—"));
+}
+
+function boDong(i) {
+  hang.splice(i, 1);
+  veBang();
+}
+
+function dienLienTiep() {
+  const batDau = parseInt($("o-bat-dau").value, 10);
+  if (!(batDau > 0)) {
+    $("tt-dien").textContent = "Nhập ID bắt đầu.";
+    return;
+  }
+  let ids;
+  if (ql.loi) {
+    ids = hang.map((_, i) => batDau + i);
+    $("tt-dien").textContent = "Chưa đọc được Tiktok Manager nên điền số liên tục.";
+  } else {
+    // Chỉ lấy profile có trong Tiktok Manager và chưa đăng nhập TikTok.
+    ids = ql.profile.filter((p) => !p.da_dang_nhap && p.id >= batDau).map((p) => p.id);
+    const thieu = hang.length - ids.length;
+    $("tt-dien").textContent = thieu > 0
+      ? `Chỉ còn ${ids.length} profile chưa đăng nhập từ ID ${batDau} trở lên, ${thieu} dòng cuối chưa có ID.`
+      : "Đã bỏ qua ID không có trong Tiktok Manager hoặc đã đăng nhập TikTok.";
+  }
+  hang.forEach((h, i) => { h.profile_id = ids[i] !== undefined ? String(ids[i]) : ""; });
+  dongBoO();
+}
+
+function xoaHetId() {
+  hang.forEach((h) => { h.profile_id = ""; });
+  $("tt-dien").textContent = "";
+  dongBoO();
+}
+
+function dongBoO() {
+  [...$("than-bang").rows].forEach((tr, i) => {
+    tr.querySelector("td.id input").value = hang[i].profile_id;
+    veTenProfile(i);
+  });
+  kiemTra();
+}
+
+// ---- kiểm tra ----
+
+function henKiemTra() {
+  clearTimeout(henGio);
+  dangKiem = true;
+  veNutLuu();
+  henGio = setTimeout(kiemTra, 200);
+}
+
+async function kiemTra() {
+  clearTimeout(henGio);
+  if (!hang.length) { dangKiem = false; return; }
+  const lan = ++lanKiem;
+  dangKiem = true;
+  veNutLuu();
+  try {
+    const ra = await goi("/api/kiem_tra", { hang, them_vao: cheDo() === "them_vao" });
+    if (lan !== lanKiem) return;
+    loiHang = ra.loi;
+  } catch (e) {
+    if (lan !== lanKiem) return;
+    loiHang = hang.map(() => [e.message]);
+  }
+  dangKiem = false;
+  veLoi();
+}
+
+function veLoi() {
+  const dong = $("than-bang").rows;
+  loiHang.forEach((loi, i) => {
+    const tr = dong[i];
+    if (!tr) return;
+    tr.className = loi.length ? "co-loi" : "on";
+    tr.querySelector("td.id input").classList.toggle("sai", loi.length > 0);
+    tr.querySelector("td.kiem").replaceChildren(
+      loi.length
+        ? the("ul", { lop: "loi-o" }, ...loi.map((c) => the("li", {}, c)))
+        : the("span", { lop: "dat" }, ql.loi ? "✓ (chưa đối chiếu Tiktok Manager)" : "✓ Ổn")
+    );
+  });
+  const soLoi = loiHang.filter((l) => l.length).length;
+  $("tong-ket").textContent = soLoi
+    ? `${hang.length} acc · ${soLoi} dòng còn lỗi`
+    : `${hang.length} acc · sẵn sàng lưu`;
+  veNutLuu();
+}
+
+function veNutLuu() {
+  const soLoi = loiHang.filter((l) => l.length).length;
+  $("nut-luu").disabled = dangKiem || !hang.length || soLoi > 0;
+}
+
+// ---- lưu ----
+
+async function luu() {
+  const themVao = cheDo() === "them_vao";
+  if (!themVao && tep.ids.length) {
+    const dong_y = confirm(
+      `Ghi đè ${tep.duong_dan}?\n\nFile đang có ${tep.ids.length} profile: ${tep.ids.join(", ")}.\n` +
+      `Sau khi lưu, file chỉ còn ${hang.length} acc vừa nhập.`
+    );
+    if (!dong_y) return;
+  }
+  $("nut-luu").disabled = true;
+  const hop = $("tt-luu");
+  try {
+    const ra = await goi("/api/luu", { hang, them_vao: themVao });
+    if (ra.ok) {
+      tep = ra.tep;
+      veTrangThai();
+      hop.className = "bao xanh";
+      hop.replaceChildren(
+        the("span", {}, `Đã lưu ${ra.so_moi} acc. ${tep.duong_dan} giờ có ${tep.ids.length} profile: ${tep.ids.join(", ")}. Chạy: `),
+        the("code", {}, `python chay.py ${/\s/.test(tep.duong_dan) ? `"${tep.duong_dan}"` : tep.duong_dan} --phase 12`)
+      );
+      kiemTra();
+    } else {
+      hop.className = "bao do";
+      hop.replaceChildren(the("span", {}, ra.thong_bao));
+      if (ra.loi) { loiHang = ra.loi; veLoi(); }
+    }
+  } catch (e) {
+    hop.className = "bao do";
+    hop.replaceChildren(the("span", {}, e.message));
+  } finally {
+    veNutLuu();
+  }
+}
+
+$("nut-tach").addEventListener("click", tach);
+$("nut-dien").addEventListener("click", dienLienTiep);
+$("o-bat-dau").addEventListener("keydown", (ev) => { if (ev.key === "Enter") dienLienTiep(); });
+$("nut-xoa-id").addEventListener("click", xoaHetId);
+$("nut-luu").addEventListener("click", luu);
+document.querySelectorAll("input[name=che-do]").forEach((r) => r.addEventListener("change", () => { $("tt-luu").replaceChildren(); kiemTra(); }));
+taiTrangThai(false);
+</script>
+</body>
+</html>

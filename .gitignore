@@ -1,0 +1,16 @@
+# Du lieu rieng may nay: mat khau, cookie, nhat ky, ket qua -> KHONG dua len GitHub
+data/
+nhat_ky/
+logs/
+__pycache__/
+*.pyc
+_sao_luu_*/
+ket_qua_*.jsonl
+*.log
+*.lock
+.env
+*.tsv
+*.bak*
+.wrangler/
+.mcp.json
+.claude/

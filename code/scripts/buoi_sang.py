@@ -201,6 +201,7 @@ def main():
             if not ma_lx:   # 03/12 nguoi dung: nick chet (0 view tu bai dau, doi kenh van chet) → tu tat lich ngay
                 ma_nc = chay(os.path.join(S, "nick_chet.py"), "--that")
                 ghi_bao_cao(["## 1a2. Nick chết → tự tắt lịch", f"- Mã thoát {ma_nc}; chi tiết data/nick_chet/bao_cao_{DDMM}.md", ""])
+                chay(os.path.join(S, "theo_doi_bai_dau.py"))   # 06/12: theo doi co shadow cua nick moi theo gio ke tu bai dau (data/bai_dau/bao_cao.md)
             soi_va_xoa_nick_hut()
             sua_loi_nhe()
             gan_kenh_ban_giao()

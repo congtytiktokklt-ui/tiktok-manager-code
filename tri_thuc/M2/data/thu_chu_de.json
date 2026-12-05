@@ -1,0 +1,38 @@
+{
+ "cap_nhat": "2026-12-04",
+ "chu_de": {
+  "hang khong - may bay": {
+   "trang_thai": "tim_kenh",
+   "so_nick_muc": 6,
+   "bat_dau": "2026-12-04",
+   "ly_do": "ho hang cua quan su (chu de thang): may bay, plane spotting, phi cong; khong ban quyen lon"
+  },
+  "tau bien - dai duong": {
+   "trang_thai": "tim_kenh",
+   "so_nick_muc": 6,
+   "bat_dau": "2026-12-04",
+   "ly_do": "ho hang quan su (tau, hai quan) nhung an toan hon; tau container, boc do cang"
+  },
+  "ren - thu cong": {
+   "trang_thai": "tim_kenh",
+   "so_nick_muc": 6,
+   "bat_dau": "2026-12-04",
+   "ly_do": "dua dung, duc kim loai, da, gom: dang satisfying + DIY, video dai lam ngan de"
+  },
+  "trang trai - nong trai": {
+   "trang_thai": "tim_kenh",
+   "so_nick_muc": 6,
+   "bat_dau": "2026-12-04",
+   "ly_do": "homestead/farm khan gia My, noi dung on dinh, it ban quyen"
+  }
+ },
+ "lich_su": [
+  {
+   "ngay": "2026-12-04",
+   "chu_de": "4 chu de tren",
+   "tu": "-",
+   "toi": "tim_kenh",
+   "so_lieu": "may moi 46 nick 0-3 ngay tuoi, chua co du lieu; tao file lan dau"
+  }
+ ]
+}

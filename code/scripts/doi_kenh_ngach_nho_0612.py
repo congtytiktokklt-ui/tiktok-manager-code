@@ -20,7 +20,7 @@ TT = os.path.join(DA, 'data', 'doi_kenh_ngach_nho_0612_tt.json')
 SAO = os.path.join(DA, 'data', 'sao_luu_0612_ngach')
 GIU = {}
 # Kênh chia phần (không dùng ở lô này, cả 5 là Shorts): theo trần 3p mới.
-CHIA = {'splitEnabled': True, 'splitMode': 'minutes', 'splitOverMinutes': 3, 'splitPartMinutes': 3, 'splitPartCount': 3,
+CHIA = {'splitEnabled': True, 'splitMode': 'minutes', 'splitOverMinutes': 1, 'splitPartMinutes': 1, 'splitPartCount': 3,
         'splitRandomOne': True, 'forceMinDuration': False}
 # Nick Shorts: giữ trần 3p (short < 3p nên split không bao giờ cắt, nhưng đồng bộ với mọi nick short khác).
 TRAN3P = {'splitEnabled': True, 'splitMode': 'minutes', 'splitOverMinutes': 1, 'splitPartMinutes': 1, 'splitPartCount': 3,

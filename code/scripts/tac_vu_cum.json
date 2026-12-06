@@ -138,6 +138,17 @@
    "may": "ca",
    "kieu": "dang_nhap",
    "web": true
+  },
+  {
+   "ten": "bang diem cum 9h30",
+   "may": "ca",
+   "lenh": "scripts\\so_cum.py",
+   "log": "data\\cong_ty\\log_so_cum.txt",
+   "ghi_de_log": true,
+   "kieu": "ngay",
+   "gio": "09:30",
+   "lech_may": 10,
+   "gioi_han_phut": 10
   }
  ]
 }

@@ -17,7 +17,7 @@ import nap_dung, soi_studio as ss
 
 SAO = os.path.join(DA, "data", "sao_luu", "cfg_cat_1p_short_0112.json")
 # 01/12: nguoi dung nang tran 1 -> 3 phut. Dung tran_3p.py (ap cho MOI nick). Giu bien nay = 3p cho khoi lech.
-MOI = {"splitEnabled": True, "splitMode": "minutes", "splitOverMinutes": 3, "splitPartMinutes": 3, "splitRandomOne": True}
+MOI = {"splitEnabled": True, "splitMode": "minutes", "splitOverMinutes": 1, "splitPartMinutes": 1, "splitRandomOne": True}
 
 
 def main():

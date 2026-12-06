@@ -24,7 +24,7 @@ DB = __import__("db_app").DB.replace(chr(92), "/")
 SO_KENH = 99
 SUB_TICH_XANH = 100_000
 # 01/12: tran 3 phut (nguoi dung chot) — video <=3p dang nguyen, >3p cat 1 khuc 3p ngau nhien
-CHIA = {'splitEnabled': True, 'splitMode': 'minutes', 'splitOverMinutes': 3, 'splitPartMinutes': 3, 'splitPartCount': 3,
+CHIA = {'splitEnabled': True, 'splitMode': 'minutes', 'splitOverMinutes': 1, 'splitPartMinutes': 1, 'splitPartCount': 3,
         'splitRandomOne': True, 'forceMinDuration': False}
 RE_TRE_EM = re.compile(r'(kids|baby|babies|nursery|toddler|cocomelon|moonbug|babybus|rhymes|preschool|cartoon|children|toy(?!ota)|hero ?cars|\bkid\b)', re.I)
 # giai dau / su kien co ban quyen: dung luat 02_setup_acc.md ("tranh chu de de bi TikTok go")
@@ -327,7 +327,7 @@ def mot(x, r, may, ad, nap68):
     cau = {'profile': pid, 'enabled': False, 'youtubeUrl': x['kenh'], 'timeSlots': x['gio'], 'caption': '', 'hashtags': '',
            'contentType': 'both' if x['chia'] else 'short', 'videoSource': 'youtube', 'useAiContent': True, 'aiTargetLang': 'en',
            'postOrder': 'popular', 'minViews': 0, 'maxViews': 0, 'splitEnabled': True, 'splitMode': 'minutes',
-           'splitOverMinutes': 3, 'splitPartMinutes': 3, 'forceMinDuration': False, 'splitRandomOne': True}
+           'splitOverMinutes': 1, 'splitPartMinutes': 1, 'forceMinDuration': False, 'splitRandomOne': True}
     if x['chia']: cau.update(CHIA)
     may.json_tool('schedule_save', cau)
     g = may.json_tool('schedule_get', {'profile': pid})['config']

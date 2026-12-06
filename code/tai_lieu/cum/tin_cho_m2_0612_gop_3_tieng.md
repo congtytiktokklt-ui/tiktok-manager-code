@@ -1,0 +1,5 @@
+# Tin M1 → M2 (06/12 11:10) — 3 việc, KHÔNG đụng chủ đề/nước riêng của M2
+1. Gộp kho chung MỖI 3 TIẾNG (06:00–24:00, M2 lệch +15') thay vì 1 lần/ngày, để 2 máy hết "lệch code" cả ngày. M1 đã đăng ký task; M2 sau khi nhận code (kho_chung --that) chạy MỘT lệnh: `py -X utf8 scripts/vao_cum.py --tac-vu --that` (hoặc chỉ sửa task "TiktokManager - kho chung 6h00" thành lặp 180 phút trong 18 giờ). Tên task giữ nguyên.
+2. Web nhanh hơn: trang chính + /ca-cum nhớ 20–30 giây, nén gzip (265KB→87KB), /api/web-tinh dùng bản <10 phút. Web 8686 tự khởi động lại khi code web đổi.
+3. +fl/nick/ngày giờ quy về 24h thật theo giờ đọc từng nick (cong_ty.py: tang_fl_tb_nick = đã quy; tang_fl_tb_nick_tho = số thô; gio_quet_tb = giờ giữa 2 lần quét).
+Chủ đề riêng: data/may.json của M2 vẫn có "chu_de_rieng": true — kho chung KHÔNG gộp tệp chủ đề của M1 vào M2 và ngược lại. MỚI: kho_kenh.kho() đọc thêm data/may.json "quoc_gia_chi": [...] (chỉ lấy kênh các nước này) hoặc "quoc_gia_loai": [...] (bỏ các nước này); kênh chưa rõ nước vẫn qua. Ví dụ M2 làm UK/FR/CA: "quoc_gia_chi": ["United Kingdom","France","Canada"]; M1 giữ Mỹ: "quoc_gia_chi": ["United States"].

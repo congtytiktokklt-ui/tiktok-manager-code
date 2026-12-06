@@ -1,5 +1,5 @@
 """BẢN MẪU. Tạo <tien_to_ten_profile><tu>..<den> (data/cau_hinh.json) vào folder FOLDER_ID, Nord US, chia đều acc Nord theo id:
-Chrome: CHROME = 150 — bản đã chứng minh trên 188 nick (29/11 thử 158 rồi quay lại vì 158 chưa có số liệu).
+Chrome: từ 06/12 mọi profile tạo mới = 158 (CHROME_MOI; người dùng chốt sau khi so 158 thắng 150). Trước đó 150 / chia đôi 150-158.
 Mỗi acc Nord tối đa TOI_DA_MOI_ACC profile (người dùng chốt 250, 29/11): acc đầy thì bỏ qua; mọi acc đầy → DỪNG, mã thoát 3.
 bảng ACC_THEO_DU: số dư (id % số acc) → id trong bảng nord_accounts.
 Mỗi profile 1 server riêng: app chọn trúng server đã dùng thì proxy_set sang server trống cùng thành phố, cùng acc.
@@ -35,8 +35,15 @@ AB_CHROME_TU_ID = 398
 CHROME_AB = ["150", "158"]
 
 
+# 06/12 15:05 NGUOI DUNG CHOT "Chuyen 100% 158": ket qua so 06/12 cung lo ngay (158: view TV 622 / 0view 1% / bop 2,2%
+#   vs 150: 246 / 6,1% / 7%) -> MOI profile tao moi tu nay dung 158, bo chia doi. Nick cu GIU NGUYEN ban dang chay.
+#   Muon quay lai chia doi: CHROME_MOI = None.
+CHROME_MOI = "158"
+
+
 def chrome_cho(id_du_kien):
     i = int(id_du_kien)
+    if CHROME_MOI: return CHROME_MOI
     if i < AB_CHROME_TU_ID: return CHROME
     return CHROME_AB[(i // 10) % len(CHROME_AB)]
 from cau_hinh import doc as _doc_cau_hinh

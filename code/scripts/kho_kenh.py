@@ -13,6 +13,7 @@ Kenh DUNG DUOC = dat bo loc tim_99_link + loc so bo chuoi_89 (tre em, ban quyen,
   - kenh >= 100k sub phai da soat tich xanh = 'giu'
 Trong so chu de (uu tien chu de hieu qua) doc tu data/danh_gia_chu_de.json — Claude cap nhat moi toi.
 """
+from urllib.parse import unquote
 import json, os, re, subprocess, sys
 from collections import Counter
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
@@ -85,7 +86,8 @@ def kenh_trong_app():
     ra = set()
     for u in ds:
         m = re.search(r"youtube\.com/(@[^/?]+|channel/[^/?]+)", u or "", re.I)
-        if m: ra.add(m.group(1).lower())
+        # 06/12: giai ma %xx (link app luu "@%EC%82..." con kho luu "@사천꾹") — truoc day kenh ten unicode bi gan trung 2 nick (#6, #549)
+        if m: ra.add(unquote(m.group(1)).lower())
     return ra
 
 
@@ -104,7 +106,7 @@ def kho():
     for k in con:
         qg = (k.get("quoc_gia") or "").lower()
         if qg and ((qg_chi and qg not in qg_chi) or qg in qg_loai): continue
-        h = (k.get("handle") or "").lower()
+        h = unquote(k.get("handle") or "").lower()
         if h in trong_app or f"channel/{k['cid']}".lower() in trong_app: continue
         if (k.get("sub") or 0) >= c.SUB_TICH_XANH and tx.get(k["cid"]) != "giu": continue
         if RE_LOAI_THEM.search((k.get("ten") or "") + " " + h): continue

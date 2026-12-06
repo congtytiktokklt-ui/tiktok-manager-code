@@ -111,12 +111,15 @@ def noi_dung(f, ban, gan=None):
 
 def studio(f, ban):
     go = nick = c140 = 0
+    cuoi = {}
     for l in open(f, encoding="utf-8"):
         l = l.strip()
         if not l: continue
         try: d = json.loads(l)
         except ValueError: continue
         if d.get("pid") in ban: continue
+        cuoi[d.get("pid")] = d  # 06/12: 1 nick soi 2 lan/ngay chi tinh lan cuoi (tranh dem gap doi)
+    for d in cuoi.values():
         s = [b.get("status") for b in d.get("bai") or []]
         g = s.count(141); go += g; nick += 1 if g else 0; c140 += s.count(140)
     return {"go_141": go, "nick_141": nick, "video_140": c140}

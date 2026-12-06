@@ -101,7 +101,11 @@ def tab_video() -> str:
             ty = round(100 * loi / tong, 1) if tong else 0
             mau = "do" if ty >= 15 else "vang" if ty >= 8 else "xanh"
             hang.append([d[8:] + "/" + d[5:7], _so(ok), _so(loi), f'<span class="nhan {mau}">{ty}% lỗi</span>'])
-        gap = "".join(f"<div class='li'>{_e(t)} — <b>{n}</b> lần</div>" for t, n in _loi_hay_gap()) or "<div class='trong'>Không có lỗi 3 ngày qua</div>"
+        # 06/12: doi loi ky thuat sang loi de hieu + gop dong trung
+        import collections as _c, web_tong_quan as _w
+        _g = _c.Counter()
+        for t, n in _loi_hay_gap(): _g[_w.loi_de_hieu(t)] += n
+        gap = "".join(f"<div class='li'>{_e(t)} — <b>{n}</b> lần</div>" for t, n in _g.most_common()) or "<div class='trong'>Không có lỗi 3 ngày qua</div>"
         ra.append('<div class="khoi"><h2>📤 Bài đăng mỗi ngày <small>(giờ VN, từ lịch sử đăng của app)</small></h2>'
                   + _bang(["Ngày", "Đăng OK", "Lỗi", "Tỷ lệ"], hang)
                   + f"<h3>Lỗi hay gặp 3 ngày qua</h3>{gap}</div>")

@@ -850,6 +850,11 @@ _MAU_MA_FVIA = (
     r"verification code\s*:?\s*(\d{4,8})",
     r"\bcode is:?\s*(\d{4,8})",
     r"\bcode:?\s*(\d{4,8})",
+    # Thư Microsoft bản tiếng Trung (06/12: fviainboxes nhận "你的一次性代码 ...，你好! ..." mà mẫu tiếng Anh không bắt được)
+    r"一次性代码[为是]\s*[:：]?\s*(\d{4,8})",
+    r"安全代码[为是]?\s*[:：]?\s*(\d{4,8})",
+    r"验证码[为是]?\s*[:：]?\s*(\d{4,8})",
+    r"代码[为是]\s*[:：]?\s*(\d{4,8})",
 )
 
 

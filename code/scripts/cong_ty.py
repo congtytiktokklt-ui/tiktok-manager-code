@@ -133,7 +133,7 @@ def task_windows():
             p = l.strip().split("|")
             if len(p) == 4:
                 ma = int(p[3]) if p[3].lstrip("-").isdigit() else -1
-                tt = "chưa tới giờ" if ma == 267011 else ("OK" if ma == 0 else ("đang chạy" if ma == 267009 else f"LỖI {ma}"))
+                tt = "chưa tới giờ" if ma == 267011 else ("OK" if ma == 0 else ("đang chạy" if ma == 267009 else ("dừng giữa chừng (quá giờ)" if ma == 267014 else f"LỖI {ma}")))
                 if p[1] == "Disabled": tt = "tạm tắt"   # 04/12: task tat co chu dich (vd nick moi gac lo 03/12) khong tinh la loi
                 ds.append({"ten": p[0].replace("TiktokManager - ", ""), "lan_cuoi": p[2] if not p[2].startswith("1999") else "-", "ket_qua": tt})
         return ds

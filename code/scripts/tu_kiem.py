@@ -128,13 +128,19 @@ try:
 except (OSError, ValueError, KeyError) as ex:
     muc("Lịch", "Nick giảm bài lâu", "nghi", f"không đọc được data/dieu_tiet/trang_thai.json: {ex}")
 
+
+def _cat(t, n):
+    """06/12: cat o ranh gioi tu + '…' (truoc cat giua chu: 'khô ×1')."""
+    t = str(t or "").strip()
+    return t if len(t) <= n else t[:n].rsplit(" ", 1)[0].rstrip(" ,:(") + "…"
+
 # ===== 3. VIEC DEM: ket qua da doi chieu + phan hong da co huong xu ly chua
 f = moi_nhat("data/doi_ho_so_*.ket_qua.jsonl")
 if f:
     rows = jl(f); hong = [d for d in rows if not d.get("ok")]
     con_hong = [d["profile_id"] for d in hong if d["profile_id"] in pf and d["profile_id"] not in tat_ban]
     # da duoc lam lai thanh cong o file sau? → @ hien tai trong DB khac @ cu
-    ly = collections.Counter(("@ đã có người dùng" if "isn" in d.get("chu", "") else d.get("chu", "")[:40]) for d in hong)
+    ly = collections.Counter(("@ đã có người dùng" if "isn" in d.get("chu", "") else _cat(d.get("chu", ""), 60)) for d in hong)
     tt = "ok" if not con_hong else "nghi"
     muc("Việc đêm", f"Đổi hồ sơ ({os.path.basename(f)[10:14]})", tt, f"{len(rows) - len(hong)}/{len(rows)} OK"
         + (f"; hỏng {len(hong)}: " + ", ".join(f"{k} ×{v}" for k, v in ly.most_common(3)) + f" — nick {con_hong[:13]}" if hong else ""),
@@ -182,8 +188,21 @@ if os.path.exists(f):
         ids = [int(i) for i in ids if i]
         dang = {p for (p,) in c.execute("select distinct profile_id from post_history where result='success'")}
         n = sum(1 for i in ids if i in dang)
-        muc("Thí nghiệm", "Kênh nhỏ vs lớn", "ok" if n >= 24 else "nghi", f"{n}/{len(ids)} nick đã đăng bài; so {tn.get('so_ket_qua', '?')}",
-            "" if n >= 24 else "Chưa đủ nick đăng — kiểm lịch hẹn bật đã chạy chưa")
+        # 06/12: nick con dang CHO HEN BAT (data/hen_bat_lich.json, chua toi gio) thi chua dang la dung, khong bao nghi
+        hen = {}
+        try:
+            for h_ in json.load(open(os.path.join(DA, "data", "hen_bat_lich.json"), encoding="utf-8")):
+                if not h_.get("xong"):
+                    for p_ in h_.get("pids", []): hen[int(p_)] = h_.get("bat_tu", "")
+        except (OSError, ValueError): pass
+        bay = dt.datetime.now().isoformat(timespec="minutes")
+        cho_hen = [i for i in ids if i not in dang and hen.get(i, "") > bay]
+        qua_hen = [i for i in ids if i not in dang and i in hen and hen[i] <= bay]
+        tt_ = "ok" if n >= 24 or (len(cho_hen) + n >= 24 and not qua_hen) else "nghi"
+        muc("Thí nghiệm", "Kênh nhỏ vs lớn", tt_, f"{n}/{len(ids)} nick đã đăng bài"
+            + (f", {len(cho_hen)} nick chờ hẹn bật lúc {min(hen[i] for i in cho_hen)[11:16]} {min(hen[i] for i in cho_hen)[8:10]}/{min(hen[i] for i in cho_hen)[5:7]}" if cho_hen else "")
+            + (f", {len(qua_hen)} nick QUÁ giờ hẹn mà chưa đăng" if qua_hen else "") + f"; so {tn.get('so_ket_qua', '?')}",
+            "" if tt_ == "ok" else "Chưa đủ nick đăng — kiểm lịch hẹn bật đã chạy chưa")
     except (OSError, ValueError, TypeError): muc("Thí nghiệm", "Kênh nhỏ vs lớn", "nghi", "không đọc được data/thi_nghiem_kenh_nho.json")
 
 # Thi nghiem hashtag x tran 75s (05/12): app co THAT SU gan hashtag vao caption / cat ~75s khong (doc lan do view moi nhat)

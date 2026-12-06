@@ -21,6 +21,46 @@ def e(s) -> str:
     return html.escape(str(s), quote=True)
 
 
+import re as _re
+_KY_THUAT = _re.compile(r"\s*\((?=[^()]*(?:\.py|\.jsonl?|\.md|\.txt|scripts/|data/|tasks/|py -X|--that|_tt\b))[^()]*\)")
+_DUONG_DAN = _re.compile(r"\bpy -X utf8 \S+(?: --?[\w-]+)*|(?:[A-Za-z]:\\|/c/)[^\s,;)]*|(?:scripts|data|tasks|tai_lieu)/[\w./*<>-]+"
+                         r"|(?:\bfile\s+)?\b[\w-]*\.(?:py|jsonl?|md|txt)\b(?: --?[\w-]+)*")
+_TEN_MA = _re.compile(r"(?<![@\w.])(?:task\s+)?[a-z][a-z0-9]*(?:_[a-z0-9]+)+\b|(?<![@\w.])(?:task\s+)?[a-z0-9]+(?:-[a-z0-9]+){2,}\b")
+
+
+_LOI_DE_HIEU = [
+    (r"Không thể tải video|tải trực tiếp|yt-dlp|Lỗi tải video", "Không tải được video từ YouTube (proxy YouTube / kênh chặn)"),
+    (r"File local không tồn tại|File video mất|render lỗi", "File video tải về bị mất hoặc dựng lỗi trước khi đăng"),
+    (r"Chuẩn bị upload", "Lỗi lúc chuẩn bị đăng (app không nói lý do)"),
+    (r"error decoding response body", "TikTok trả lời hỏng lúc đăng (mạng chập chờn)"),
+    (r"proxy authorization|tunnel error|407|Proxy die", "Proxy của nick từ chối kết nối (lỗi 407)"),
+    (r"Login expired|phiên đăng nhập", "Nick bị văng đăng nhập"),
+]
+
+
+def loi_de_hieu(t) -> str:
+    """06/12: doi thong bao loi ky thuat cua app sang loi de hieu; khong khop mau thi loc bang de_hieu."""
+    for mau, loi in _LOI_DE_HIEU:
+        if _re.search(mau, str(t or ""), _re.I): return loi
+    return de_hieu(t)
+
+
+def de_hieu(s) -> str:
+    """06/12: chu cho NGUOI DUNG (khong biet code): bo ten script/duong dan file/lenh, doi list Python ['#1=8', 2] -> '#1=8, #2'.
+    Tra ve chuoi THO (chua escape) — goi e(de_hieu(x)) khi in HTML."""
+    s = str(s or "")
+    s = _KY_THUAT.sub("", s)
+    s = _re.sub(r"\[((?:\s*'?#?\w+(?:[=(][^,'\]]*)?'?\s*,?)+)\]", lambda m: ", ".join(
+        ("#" + x if x.isdigit() else x) for x in (y.strip(" '") for y in m.group(1).split(",")) if x), s)
+    s = _DUONG_DAN.sub("", s)
+    s = _TEN_MA.sub(lambda m: _re.sub(r"^task\s+", "việc ", m.group(0)).replace("_", " ").replace("-", " "), s)
+    s = _re.sub(r"(?:\s*\+\s*)+(?=[,.;:])|(?:Hoàn tác|Lệnh|Chạy)\s*:\s*(?=[.;]|$)", "", s)
+    s = _re.sub(r"\(\s+", "(", _re.sub(r"\s+(?:trong|ở|tại)(?=[,.;])", "", s))
+    s = _re.sub(r":\s*,", ":", s)
+    s = _re.sub(r"\s+([,.;→)])", r"\1", _re.sub(r"\(\s*\)", "", s))
+    return _re.sub(r"\s{2,}", " ", s).strip(" ;,")
+
+
 def so(n, dau=False) -> str:
     """4800 → '4.800' (kieu Viet); dau=True → '+1.103'."""
     if n is None: return "—"
@@ -210,7 +250,7 @@ def tab_tong_quan(cho: dict | None = None) -> str | None:
     chu_de = bang(["Chủ đề", "Nick gắn kênh", "Nick có số fl", "Follower tăng / nick / ngày", "Follower (trung vị)", "View cao nhất (trung vị)"],
                   [[e(x["chu_de"]), so(x.get("so_gan", x["so"])), so(x["so"]), f'<span class="o-thanh">{thanh(x.get("tang1_tb") or 0, mxc)}<b>{so(x.get("tang1_tb"))}</b></span>', so(x.get("fl_tv")), so(x.get("view_max_tv"))] for x in cds], {1, 2, 4, 5})
     vid = bang(["Nick", "View", "Nội dung"], [[f'<b>#{x["pid"]}</b>', so(x["view"]), e(x["noi_dung"])] for x in s.get("top_video", [])], {1})
-    loi = bang(["Loại lỗi", "Số bài"], [[e(k), so(v)] for k, v in s.get("loi_dang", [])], {1}) if s.get("loi_dang") else '<div class="trong">Không có lỗi 🎉</div>'
+    loi = bang(["Loại lỗi", "Số bài"], [[e(loi_de_hieu(k)), so(v)] for k, v in s.get("loi_dang", [])], {1}) if s.get("loi_dang") else '<div class="trong">Không có lỗi 🎉</div>'
     tuoi_n = bang(["Tuổi nick", "Số nick", "Follower (trung vị)", "Tăng/ngày"], [[e(x["tuoi"]), so(x["so"]), so(x["fl_tv"]), so(x.get("tang1_tb"))] for x in s.get("theo_tuoi", [])], {1, 2, 3})
     tn = "".join(f"<li>{e(x)}</li>" for x in s.get("thi_nghiem", []))
     # 05/12: o "Tu kiem" — so lieu/viec da chuan chua, cho nao nghi loi (scripts/tu_kiem.py, cong_ty goi moi gio)
@@ -218,9 +258,13 @@ def tab_tong_quan(cho: dict | None = None) -> str | None:
     try:
         with open(os.path.join(DA, "data", "tu_kiem", "tu_kiem.json"), encoding="utf-8") as f_: k_ = json.load(f_)
         ky = {"ok": "✅", "nghi": "🟡", "loi": "🔴"}; d_ = k_.get("dem", {})
-        dong = "".join(f'<li>{ky.get(x["trang_thai"], "")} <b>{e(x["nhom"])} · {e(x["ten"])}</b>: {e(x["chi_tiet"])}'
-                       + (f' <span class="mo">→ {e(x["nen_lam"])}</span>' if x.get("nen_lam") else "") + "</li>"
-                       for x in sorted(k_.get("muc", []), key=lambda x: {"loi": 0, "nghi": 1, "ok": 2}.get(x["trang_thai"], 3)))
+        # 06/12: chu de hieu (bo ten script/file), muc ✅ gap lai — nguoi dung chi can thay cho nghi/loi
+        def _d(x): return (f'<li>{ky.get(x["trang_thai"], "")} <b>{e(x["nhom"])} · {e(x["ten"])}</b>: {e(de_hieu(x["chi_tiet"]))}'
+                           + (f' <span class="mo">→ {e(de_hieu(x["nen_lam"]))}</span>' if x.get("nen_lam") else "") + "</li>")
+        ds_ = sorted(k_.get("muc", []), key=lambda x: {"loi": 0, "nghi": 1, "ok": 2}.get(x["trang_thai"], 3))
+        dong = "".join(_d(x) for x in ds_ if x["trang_thai"] != "ok")
+        dong_ok = "".join(_d(x) for x in ds_ if x["trang_thai"] == "ok")
+        if dong_ok: dong += f'<li><details><summary>✅ {d_.get("ok", 0)} mục đã chuẩn (bấm để xem)</summary><ul class="cau">{dong_ok}</ul></details></li>'
         tk = (f'<div class="khoi"><h2>🔍 Tự kiểm: số liệu đã chuẩn chưa? <small>(lúc {e(k_.get("luc", "")[11:])} · '
               f'✅ {d_.get("ok", 0)} chuẩn · 🟡 {d_.get("nghi", 0)} nghi lỗi · 🔴 {d_.get("loi", 0)} lỗi)</small></h2><ul class="cau">{dong}</ul>'
               f'<small class="mo">Máy tự soi mỗi giờ: quét có đủ nick không, cảnh báo có gây lỗi thật không, việc đêm có hỏng không, '

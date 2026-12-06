@@ -62,7 +62,7 @@ def main():
     def nhom(cd): return "nau an" if cd.startswith("nau an") else cd
     kho_nhom = collections.defaultdict(list)
     for cd, ks in theo.items(): kho_nhom[nhom(cd)] += ks
-    for ks in kho_nhom.values(): ks.sort(key=lambda k: -(k.get("trung_vi_chung") or 0))
+    for ks in kho_nhom.values(): ks.sort(key=lambda k: ((k.get("sub") or 0) >= 100000, -(k.get("trung_vi_chung") or 0)))   # 06/12 FL: kenh <100k sub len FL gap 2,5 lan kenh >=100k
     ke, het = [], []
     for x in sorted(kem, key=lambda x: x["tv"]):
         ds = kho_nhom.get(nhom(x["chu_de"]), [])

@@ -240,6 +240,7 @@ def kq_task(kq: int, tt: str) -> str:
     if tt == "Running" or kq == 267009: return '<span class="nhan xanh-d">đang chạy</span>'
     if kq == 0: return '<span class="nhan xanh">OK</span>'
     if kq == 267011: return '<span class="nhan xam">chưa chạy lần nào</span>'
+    if kq == 267014: return '<span class="nhan vang">bị dừng giữa chừng (quá giờ)</span>'
     return f'<span class="nhan do">lỗi ({kq})</span>'
 
 
@@ -294,7 +295,8 @@ def tab_hom_nay() -> str:
     mau_ngay = re.compile(rf"(?<!\d)0?{hn.day}/{hn.month:02d}(?!\d)")
     # can quyet (day du)
     cho = jdoc("data/cho_duyet.json", {})
-    cq = "".join(f'<div class="viec"><b>{e(v.get("viec", k))}</b><small>Đề xuất: {e(v.get("de_xuat", ""))} · từ {e(v.get("tu_ngay", ""))}</small></div>' for k, v in cho.items()) \
+    # 06/12: chu de hieu (bo ten script/file/lenh) cho nguoi dung khong biet code
+    cq = "".join(f'<div class="viec"><b>{e(wtq.de_hieu(v.get("viec", k)))}</b><small>Đề xuất: {e(wtq.de_hieu(v.get("de_xuat", "")))} · từ {e(v.get("tu_ngay", ""))}</small></div>' for k, v in cho.items()) \
         or '<div class="trong">Không có việc nào cần bạn quyết 🎉</div>'
     # viec may (Windows) hom nay
     hang = []
@@ -313,16 +315,28 @@ def tab_hom_nay() -> str:
     # nhat ky hom nay: muc co ngay hom nay + dong le "- 02/12 ..." trong muc cu
     nk = []
     for ten, nd in chia_muc(doc("tasks/todo.md")):
-        if ten and mau_ngay.search(ten.split("—")[0]): nk.append(f"<h3>{_inline(ten)}</h3>" + md(nd))
+        # 06/12: gap tung muc (truoc day tab Hom nay dai ~22 man hinh dien thoai), chi mo muc moi nhat
+        if ten and mau_ngay.search(ten.split("—")[0]): nk.append(f"<details><summary>{_inline(ten)}</summary>" + md_de_hieu(nd) + "</details>")
         else:
             le = [d for d in nd.splitlines() if re.match(r"^\s*[-*]\s*", d) and mau_ngay.search(d[:16])]
-            if le: nk.append(md("\n".join(le)))
-    nhat_ky = "".join(reversed(nk)) or '<div class="trong">Chưa ghi gì hôm nay</div>'
+            if le: nk.append(md_de_hieu("\n".join(le)))
+    nk = list(reversed(nk))
+    if nk and nk[0].startswith("<details>"): nk[0] = "<details open>" + nk[0][len("<details>"):]
+    nhat_ky = "".join(nk) or '<div class="trong">Chưa ghi gì hôm nay</div>'
     # bao cao hom nay
     bc = [(n, r) for n, r, m in ds_bao_cao() if dt.date.fromtimestamp(m) == hn and n not in ("Sổ tay", "Nhật ký", "Bài học")]
     bao = "".join(f'<a class="the-link" href="{link_xem(r)}">📄 {e(ten_bao_cao(r))}<small>{e(n)} · {e(os.path.basename(r))}</small></a>' for n, r in bc) or '<div class="trong">Chưa có báo cáo hôm nay</div>'
+    # 06/12: phien AI nao dang giu viec gi (scripts/khoa_viec.py) — de thay cac phien co giam len nhau khong
+    try:
+        import khoa_viec
+        giu_ds = khoa_viec._doc()
+    except Exception: giu_ds = []
+    giu_h = "".join(f"<tr><td>{e(x['phien'])}</td><td>{e(x['viec'])}</td><td>{len(x.get('nick', []))} nick</td><td>{e(x['tu'][11:16])}→{e(x['het'][11:16])}</td></tr>" for x in giu_ds)
+    giu_k = (f'<div class="cuon"><table><thead><tr><th>Phiên</th><th>Đang làm</th><th>Nick</th><th>Giờ</th></tr></thead><tbody>{giu_h}</tbody></table></div>'
+             if giu_h else '<div class="trong">Không phiên AI nào đang giữ việc</div>')
     return f"""
 <div class="khoi"><h2>🙋 Cần bạn quyết <span class="dem">{len(cho)}</span></h2>{cq}</div>
+<div class="khoi"><h2>🔒 Phiên AI đang làm gì</h2>{giu_k}<small class="mo">Mỗi phiên AI phải "giữ chỗ" trước khi sửa nick/lịch/code, để 2 phiên không làm đè lên nhau.</small></div>
 <div class="khoi"><h2>📝 Hôm nay đã làm gì (nhật ký)</h2>{nhat_ky}</div>
 <div class="khoi"><h2>📄 Báo cáo hôm nay</h2><div class="luoi-link">{bao}</div></div>
 <div class="khoi"><h2>🤖 Nhân viên AI hôm nay</h2>{ai}</div>
@@ -342,10 +356,21 @@ def tab_bao_cao() -> str:
     return "".join(ra) or '<div class="trong">Chưa có báo cáo</div>'
 
 
+
+def md_de_hieu(text: str) -> str:
+    """06/12: nhat ky cho NGUOI DUNG: bo ten script/file/lenh tung dong (giu dau dong markdown), roi ve nhu md()."""
+    ra = []
+    for d in (text or "").splitlines():
+        if d.lstrip().startswith("|") or d.startswith("```"): ra.append(d); continue
+        m = re.match(r"^(\s*(?:[-*]|#+|\d+\.)?\s*)(.*)$", d)
+        than = wtq.de_hieu(m.group(2)).replace("``", "")
+        ra.append((m.group(1) + re.sub(r"`\s*`", "", than)) if than else "")
+    return md("\n".join(ra))
+
 def tab_nhat_ky() -> str:
     muc = [(t, n) for t, n in chia_muc(doc("tasks/todo.md")) if t]
     muc.reverse()
-    ra = [f'<details{" open" if i < 3 else ""}><summary>{_inline(t)}</summary>{md(n)}</details>' for i, (t, n) in enumerate(muc)]
+    ra = [f'<details{" open" if i < 3 else ""}><summary>{_inline(t)}</summary>{md_de_hieu(n)}</details>' for i, (t, n) in enumerate(muc)]
     return '<div class="khoi"><h2>📓 Nhật ký công việc <small>(mới nhất trên cùng)</small></h2><input class="loc" placeholder="🔍 Tìm trong nhật ký..." oninput="loc(this)">' + "".join(ra) + "</div>"
 
 
@@ -473,7 +498,7 @@ function mo(id){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle(
 document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t==id));history.replaceState(null,'','#'+id);}
 document.querySelectorAll('nav a').forEach(a=>a.onclick=ev=>{ev.preventDefault();mo(a.dataset.t);scrollTo(0,0)});
 mo((location.hash||'#tong').slice(1)||'tong');
-onhashchange=()=>mo(location.hash.slice(1)||'tong');
+onhashchange=()=>{mo(location.hash.slice(1)||'tong');scrollTo(0,0)};
 function loc(o){const q=o.value.toLowerCase();o.parentNode.querySelectorAll('details').forEach(d=>{const ok=!q||d.textContent.toLowerCase().includes(q);d.style.display=ok?'':'none';if(q&&ok)d.open=true})}
 const f=document.getElementById('khung');function cao(){try{f.style.height=f.contentDocument.documentElement.scrollHeight+'px'}catch(x){}}
 if(f){f.onload=cao;setInterval(cao,2000)}
@@ -482,7 +507,7 @@ setTimeout(()=>{if(!document.activeElement||document.activeElement.tagName!='INP
 
 
 def trang(than: str, tieu_de: str = "Công ty TikTok") -> bytes:
-    return f"""<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    return f"""<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Ctext y=%2714%27 font-size=%2714%27%3E%F0%9F%8F%A2%3C/text%3E%3C/svg%3E">
 <title>{e(tieu_de)}</title><style>{CSS}</style></head><body>{than}</body></html>""".encode("utf-8")
 
 

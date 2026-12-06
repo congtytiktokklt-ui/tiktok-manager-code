@@ -3,12 +3,13 @@
 
 | | Luật | Bằng chứng | Ngày |
 |---|---|---|---|
-| 🔶 | Chrome 158 thắng 150 (view TV 508 vs 242, 0-view 0% vs 12%) | cùng ngày tạo 29/11, cùng proxy, chỉ short: 158 thắng 7/8 chủ đề, ô chủ đề×ngày 25/13 (66 vs 31 nick) — nhưng 158 = khối id 203–270, có thể do lô acc; chờ A/B 06/12 | 05/12 |
+| 🔶 | Nick TOP (+fl ≥10/ngày) = có video HIT ≥10k (19/22); công thức test: Short ≤2p kênh <100k sub, ≥3 hashtag, caption >80 ký tự, giờ Mỹ 12–14h, chủ đề quân sự/DIY/thiên nhiên | 22 nick top vs 180 thấp (diem_chung_nick_top_0612) | 06/12 |
+| 🔶 | Chrome 158 KHÔNG chắc thắng: 150 ngoài id 200–299 (122 nick, Shorts bỏ Part) view TV 591 ≈ 158 (624, 36 nick); 150 trong id 200–299 chỉ 271 (13 nick) → lợi thế do lô acc yếu, không phải phiên bản. 158 cho nick mới vô hại, không nhân sang nick cũ | 06/12 |
 | ❌ | Nick đăng nhiều bài (11+) hoặc già hơn (4–7 ngày) thì view tụt | cùng nick, bỏ Part/>3p: bài 11+ vs 4–10 = 14/17 (31 nick); tuổi 4+ vs 0–3 = 44/40 (85 nick); bài 4–10 vs 1–3 nhích lên 142/109 | 05/12 |
 | 🔶 | Kênh YouTube nguồn NHỎ (<50k sub) thắng kênh lớn; kênh 50k–1M bị Trùng nhiều | link shorts: <50k view TV 645, Trùng 5% (169 nick) vs 50–200k 275, Trùng 20% (49 nick); đúng cả kênh chia_phan (184 vs 26) | 04/12 |
 | 🔶 | View dồn vào vài nick: top 10% nick = 74% tổng view → chọn kênh trúng quan trọng hơn mọi chỉnh nhỏ | 332 nick, 2.383 video | 04/12 |
 | 🔶 | Quốc gia kênh nguồn (Mỹ hay không) không ảnh hưởng view | Mỹ 268 / không rõ 314 / khác 284, 0-view & Trùng như nhau | 04/12 |
-| 🔶 | Video dài ≥ 2 phút (khúc cắt 3 phút) kém hẳn short < 60s | 2.131 video: ≥120s view TV 95, 0-view 26% vs <30s 437 / 30–60s 415; cùng nick 50/78 nick video ≥60s kém hơn | 04/12 |
+| 🔶 | Độ dài tự nó KHÔNG làm view kém: Short nguồn bỏ Part 16s–3p đều view TV 532–642 (0-view ≤3%); 61–120s vs ≤60s cùng nick 20 cao/28 thấp (hòa). Kém thật chỉ là: >3p (TV 78), có Part (78), video dài cắt khúc 2–3p (228), nguồn không rõ | Shorts 1.569 video/bỏ Part, 11/27–12/04; thay dòng 04/12 | 06/12 |
 | 🔶 | Bài 3–5 hashtag tốt nhất, 0 hashtag kém nhất | 0 tag: view TV 199, 0-view 20% (47% số bài!) · 3–5 tag: 645, 7%; cùng nick 26/17 ủng hộ | 04/12 |
 | 🔶 | Hashtag YouTube (#shorts) KHÔNG làm hại (ngược dự đoán) | có: 479 vs không: 238; cùng nick 28/18 — có thể vì short gốc hay gắn #shorts | 04/12 |
 | 🔶 | Giờ đăng 12–17h giờ Mỹ miền Đông (≈ 00–05h VN) tốt nhất; 18–23h ET kém nhất | 12–17h: 446, Trùng 3% · 18–23h: 227, 0-view 20%, Trùng 11% (khớp hệ số giờ xep_gio) | 04/12 |

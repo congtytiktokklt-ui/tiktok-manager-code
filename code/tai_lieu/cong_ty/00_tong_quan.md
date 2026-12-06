@@ -77,8 +77,10 @@ Mọi đề xuất phải nói nó đẩy chỉ số nào.
 - Kết luận: có thể chỉ cần **1–2 máy** (nâng RAM 128 GB + ổ 2 TB + cáp 1 Gbps) thay vì 5 máy như ước cũ. Chưa biết: app 1 bản có chịu 10.000 profile/1 DB không → kiểm khi qua 3.000.
 
 ## 6. Việc tối ưu đang mở (giám đốc điều hành cập nhật mỗi CN; xong thì xoá dòng, ghi sổ quyết định)
-- Lỗi tải YouTube vẫn là lỗi đăng số 1 → cần thêm proxy YouTube khi quá ~700 bài/ngày.
-- Chưa có bước tự đánh dấu nick đạt chuẩn giỏ hàng / xếp hạng bán.
-- Creator Rewards cần video >1 phút + nguyên bản → chiến lược riêng cho nick ≥ 5k fl (trần 3 phút đã có từ 01/12).
-- Nấu ăn (62 nick) + mẹo vặt (49 nick) chiếm nhiều chỗ mà +fl thấp → Phòng Nội dung đề xuất danh sách đổi kênh, giám đốc chốt.
-- Bảng chủ đề: từ 04/12 lấy chủ đề theo gắn kênh mới nhất, hiện đủ chủ đề (hết trễ 1 ngày).
+- **Ổ đĩa trống 161→113 GB trong 4 ngày (−12 GB/ngày) → hết ~16/12**: dọn cache + cảnh báo <60 GB (đề xuất tuần 06/12).
+- Tồn 426 nick chưa đổi hồ sơ, đổi 40/ngày (~11 ngày) → đề xuất nâng 80/ngày.
+- Lỗi tải YouTube vẫn là lỗi đăng số 1 (đợt 05/12: 124 bài) → thêm proxy YouTube khi quá ~700 bài/ngày.
+- Chưa nick nào đủ 1k; #15 (883 fl) ~2 ngày nữa → chưa có bước tự đánh dấu nick đạt chuẩn giỏ hàng / xếp hạng bán.
+- Creator Rewards cần video >1 phút + nguyên bản → thí nghiệm Short 61–120s (chờ chỗ sau 11/12).
+- 130 nick đứng yên ≥7 ngày; nấu ăn/thú cưng/thể hình +fl thấp → Phòng Nội dung đề xuất đổi kênh, giám đốc chốt.
+- 141 dồn quân sự (6 nick gõ lặp) → theo dõi, đúng chốt 04/12 (không đổi hàng loạt).

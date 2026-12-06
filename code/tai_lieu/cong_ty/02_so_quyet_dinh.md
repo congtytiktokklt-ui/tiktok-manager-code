@@ -2,6 +2,7 @@
 
 | Ngày | Quyết định | Ai chốt | Lý do / số liệu | Hoàn tác |
 |---|---|---|---|---|
+| 06/12/2026 | Mọi profile TẠO MỚI dùng Chrome 158 (CHROME_MOI); nick cũ giữ nguyên | Người dùng ("Chuyển 100% 158", 15:05) | Thử Chrome: 158 không hại; "thắng" 150 là do lô acc | `scripts/tao_lo_3acc.py` CHROME_MOI=None quay lại chia đôi |
 | 06/12/2026 | Các máy NGANG HÀNG, học hỏi nhau, dùng chung web: kho chung GitHub gộp code/skill/bài học/tri thức/lời dặn AI mỗi sáng; việc chung 1 máy làm, tự thay khi máy đó tắt (`cum.py phu-trach`); web Cloudflare chung gom trang mọi máy; máy mới nối vào máy bất kỳ | Người dùng ("2 máy ngang nhau, như nhau, học hỏi nhau, cùng dùng chung web; thêm máy cũng vậy") | Trước: máy chính đè máy phụ; web chỉ có M1; điểm chủ đề M1 không sang M2 | Bản cũ ở data/sao_luu/truoc_ngang_hang_0612/ |
 | 04/12/2026 | Quân sự bị gõ 141 tăng: KHÔNG đổi kênh hàng loạt — nick ổn để nguyên, nick bị gõ hạn chế từ từ (dieu_tiet 1 bài/ngày); kênh mới tránh cảnh bắn súng; nick gõ lặp → đề xuất đổi kênh riêng nick đó | Người dùng | Quân sự tăng fl nhanh nhất (+7,7/nick/ngày) | — |
 | 04/12/2026 | Thử chủ đề "hoạt hình giải thích" (kênh tự làm cho người lớn, mẫu @AxenCool) — ngoại lệ của luật loại hoạt hình; vẫn loại hoạt hình trẻ em + phim bản quyền | Người dùng (phiên khác, 14:34) | Video dài 5–14p cắt 3p, không giả người thật | Đổi trang_thai "bo" trong data/thu_chu_de.json |

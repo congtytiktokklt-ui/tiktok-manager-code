@@ -17,6 +17,7 @@ import argparse
 import collections
 import datetime as dt
 import glob
+import gzip
 import html
 import ipaddress
 import json
@@ -38,6 +39,17 @@ CU_QUA = 70 * 60
 _lan_chay_cuoi = [0.0]
 _khoa = threading.Lock()
 _cache_task = {"luc": 0.0, "ds": []}
+_cache_trang = {}   # 06/12: khoa -> (luc, bytes) — trang chinh / ca-cum nho 30 giay (moi lan ve ton 0,6–2,5s)
+_khoa_cache = threading.Lock()
+
+
+def _nho(khoa: str, ham, giay: int = 30) -> bytes:
+    with _khoa_cache:
+        c = _cache_trang.get(khoa)
+        if c and time.time() - c[0] < giay: return c[1]
+    b = ham()
+    with _khoa_cache: _cache_trang[khoa] = (time.time(), b)
+    return b
 _khoa_tinh = threading.Lock()   # /api/web-tinh: 1 lan ve 1 luc
 
 TEN_TASK = {
@@ -507,6 +519,10 @@ class XuLy(BaseHTTPRequestHandler):
         self.send_response(ma)
         self.send_header("Content-Type", kieu)
         self.send_header("Cache-Control", "no-store")
+        if len(noi_dung) > 4096 and "gzip" in (self.headers.get("Accept-Encoding") or "") and not kieu.startswith("application/zip"):
+            noi_dung = gzip.compress(noi_dung, 5)   # 06/12: 265KB -> ~40KB (dien thoai / Tailscale)
+            self.send_header("Content-Encoding", "gzip")
+        self.send_header("Content-Length", str(len(noi_dung)))
         self.end_headers()
         self.wfile.write(noi_dung)
 
@@ -519,7 +535,7 @@ class XuLy(BaseHTTPRequestHandler):
         except ValueError: return self._gui(403, b"403", "text/plain")
         u = urlparse(self.path)
         if u.path in ("/", "/index.html"):
-            lam_moi_neu_cu(); return self._gui(200, trang_chinh())
+            lam_moi_neu_cu(); return self._gui(200, _nho("chinh", trang_chinh))
         if u.path == "/bang":
             try:
                 with open(BANG, "rb") as f: return self._gui(200, f.read().replace(b'<meta http-equiv="refresh" content="600">', b""))
@@ -529,7 +545,7 @@ class XuLy(BaseHTTPRequestHandler):
             return self._gui(200, b) if b else self._gui(404, "Không xem được file này".encode())
         if u.path == "/ca-cum":
             import web_cum
-            return self._gui(200, web_cum.trang_ca_cum(web_cum.ds_song(), tinh=False))
+            return self._gui(200, _nho("ca_cum", lambda: web_cum.trang_ca_cum(web_cum.ds_song(), tinh=False), 20))
         if u.path == "/tom-tat":
             return self._gui(200, an_nhay_cam(doc("data/cong_ty/tom_tat.md")).encode("utf-8"), "text/plain; charset=utf-8")
         # --- API cho cum nhieu may (scripts/cum.py), chi mang nha / Tailscale ---

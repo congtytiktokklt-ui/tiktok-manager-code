@@ -291,6 +291,10 @@ def khoi_dong_lai_web() -> str:
 def web_tinh_zip(cho=300) -> bytes:
     """Trang web tinh cua MAY NAY (zip) cho may phu trach day web gom. Ve trong tien trinh rieng (khong dung trang thai web dang chay)."""
     ra = os.path.join(DA, "data", "web_tinh", "may_nay.zip")
+    try:   # 06/12: ve lai moi lan ton ~6s → dung ban < 10 phut (may day web goi 2 tieng/lan, khong can tuoi hon)
+        if time.time() - os.path.getmtime(ra) < 600:
+            with open(ra, "rb") as f: return f.read()
+    except OSError: pass
     r = subprocess.run([sys.executable.replace("pythonw.exe", "python.exe"), "-X", "utf8", os.path.join(S, "xuat_web_tinh.py"), "--zip-may-nay", ra],
                        cwd=DA, capture_output=True, timeout=cho, creationflags=0x08000000)
     if r.returncode != 0 or not os.path.exists(ra): raise RuntimeError("ve web tinh loi: " + (r.stderr or b"").decode("utf-8", "replace")[-300:])

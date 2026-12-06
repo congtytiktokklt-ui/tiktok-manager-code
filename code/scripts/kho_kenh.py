@@ -96,8 +96,14 @@ def kho():
     con, _ = c.loc_so_bo()
     tx = {x["cid"]: x["ket_luan"] for x in kx.ket_qua().values()}
     trong_app, cam = kenh_trong_app(), set(doc_danh_gia_cd()["cam"])
+    # 06/12: may chia nuoc rieng (data/may.json: "quoc_gia_chi": [...] chi lay nuoc nay / "quoc_gia_loai": [...] bo nuoc nay;
+    # kenh chua biet nuoc (None) van qua) — M1/M2 lam nuoc khac nhau, kho kenh danh gia van gop chung
+    mj = doc_json("may.json", {}) or {}
+    qg_chi = {x.lower() for x in mj.get("quoc_gia_chi") or []}; qg_loai = {x.lower() for x in mj.get("quoc_gia_loai") or []}
     ra = []
     for k in con:
+        qg = (k.get("quoc_gia") or "").lower()
+        if qg and ((qg_chi and qg not in qg_chi) or qg in qg_loai): continue
         h = (k.get("handle") or "").lower()
         if h in trong_app or f"channel/{k['cid']}".lower() in trong_app: continue
         if (k.get("sub") or 0) >= c.SUB_TICH_XANH and tx.get(k["cid"]) != "giu": continue

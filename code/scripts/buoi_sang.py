@@ -202,6 +202,7 @@ def main():
                 ma_nc = chay(os.path.join(S, "nick_chet.py"), "--that")
                 ghi_bao_cao(["## 1a2. Nick chết → tự tắt lịch", f"- Mã thoát {ma_nc}; chi tiết data/nick_chet/bao_cao_{DDMM}.md", ""])
                 chay(os.path.join(S, "theo_doi_bai_dau.py"))   # 06/12: theo doi co shadow cua nick moi theo gio ke tu bai dau (data/bai_dau/bao_cao.md)
+                chay(os.path.join(S, "ngach_tot_kem.py"))   # 06/12: loc ngach tot/kem theo chu de moi sang (data/ngach_tot_kem_<ddmm>.md)
             soi_va_xoa_nick_hut()
             sua_loi_nhe()
             gan_kenh_ban_giao()

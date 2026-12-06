@@ -86,6 +86,31 @@ def doc_quet(f):
     return fl, chet, ko_doc, nick
 
 
+def gio_quet(f):
+    """{pid: thoi diem doc fl (UTC)} cua 1 file quet — de quy +fl ve 24h that (06/12: lan quet cach 17,6h lam +fl/nick tut gia)."""
+    ra = {}
+    for l in open(f, encoding="utf-8"):
+        try: d = json.loads(l)
+        except ValueError: continue
+        if d.get("code") == 0 and d.get("fl") is not None and d.get("luc"):
+            try: ra[d.get("pid")] = dt.datetime.fromisoformat(d["luc"].replace("Z", "+00:00"))
+            except ValueError: pass
+    return ra
+
+
+def tang_24h_tb(tang, g_nay, g_truoc, toi_thieu_gio=6.0):
+    """→ (+fl/nick/24h that, so gio TB giua 2 lan quet). Moi nick chia cho so gio THAT giua 2 lan doc (>= toi_thieu_gio de khong
+    nhan to). Nick thieu gio → dung 24h."""
+    tong_fl = tong_gio = 0.0; n = 0
+    for p, t in tang.items():
+        a, b = g_nay.get(p), g_truoc.get(p)
+        h = (a - b).total_seconds() / 3600 if a and b else 24.0
+        h = max(h, toi_thieu_gio)
+        tong_fl += t; tong_gio += h; n += 1
+    if not n: return None, None
+    return round(tong_fl / tong_gio * 24, 2), round(tong_gio / n, 1)
+
+
 def trung_vi(xs): return st.median(xs) if xs else 0
 
 
@@ -139,6 +164,7 @@ def main():
     tang_1 = {p: fl[p] - fl_qua[p] for p in chung}
     chung7 = [p for p in fl if p in fl_7]
     tang_7 = {p: fl[p] - fl_7[p] for p in chung7}
+    tb24, gio_tb = tang_24h_tb(tang_1, gio_quet(f_nay), gio_quet(qs[-2][1])) if len(qs) >= 2 else (None, None)
 
     pheu = []
     for a, b, ten in MOC_FL:
@@ -288,7 +314,8 @@ def main():
             try: lich_su.append(json.loads(l))
             except ValueError: pass
     hom = {"ngay": str(ngay_q), "nick_doc": len(fl), "tong_fl": sum(fl.values()), "tang_fl_1n": tong_tang1,
-           "tang_fl_tb_nick": round(tong_tang1 / len(chung), 2) if chung else None,
+           "tang_fl_tb_nick": tb24 if tb24 is not None else (round(tong_tang1 / len(chung), 2) if chung else None),   # 06/12: quy ve 24h that
+           "tang_fl_tb_nick_tho": round(tong_tang1 / len(chung), 2) if chung else None, "gio_quet_tb": gio_tb,
            "fl_tv": trung_vi(list(fl.values())), "du_gio_hang": sum(1 for v in fl.values() if v >= 1000),
            "du_cr": sum(1 for v in fl.values() if v >= 10000), "da_ban": len(ban), "nick_chet": len(chet),
            "bat_lich": len(bat), "slot_ngay": slot, "ok24": ok24, "loi24": loi24, "ok3": ok3, "loi3": loi3, "view_tv": view_tv,

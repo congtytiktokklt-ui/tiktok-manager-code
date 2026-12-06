@@ -45,16 +45,18 @@
    "bat_dau_thu": "2026-12-04"
   },
   "in 3D - che tao": {
-   "trang_thai": "tim_kenh",
+   "trang_thai": "dang_thu",
    "bat_dau": "2026-12-04",
    "so_nick_muc": 6,
-   "ly_do": "ho hang 'ao thuat - mo hinh' (+16.5 fl/nick/ngay cao nhat); video 3D print #207 dat 262k view; nguoi that quay may in, khong ban quyen"
+   "ly_do": "ho hang 'ao thuat - mo hinh' (+16.5 fl/nick/ngay cao nhat); video 3D print #207 dat 262k view; nguoi that quay may in, khong ban quyen",
+   "bat_dau_thu": "2026-12-06"
   },
   "may cong trinh - xay dung": {
-   "trang_thai": "tim_kenh",
+   "trang_thai": "dang_thu",
    "bat_dau": "2026-12-04",
    "so_nick_muc": 6,
-   "ly_do": "ho hang xe - may moc + trang trai (+12 fl): may xuc, cau, do be tong, cong truong My; quay that, de viral, an toan noi dung"
+   "ly_do": "ho hang xe - may moc + trang trai (+12 fl): may xuc, cau, do be tong, cong truong My; quay that, de viral, an toan noi dung",
+   "bat_dau_thu": "2026-12-06"
   },
   "nau an short - asmr": {
    "trang_thai": "tim_kenh",
@@ -75,10 +77,11 @@
    "ly_do": "nguoi dung 05/12 tranh cai vo hai: dua tren pizza, buoc steak, xep hang do an. Kenh Shorts, khong tre em"
   },
   "xep hang - ai hon ai": {
-   "trang_thai": "tim_kenh",
+   "trang_thai": "dang_thu",
    "bat_dau": "2026-12-05",
    "so_nick_muc": 6,
-   "ly_do": "nguoi dung 05/12 tranh cai vo hai: xep hang xe/may bay/tank/dao; tan dung nguon xe, hang khong, quan su"
+   "ly_do": "nguoi dung 05/12 tranh cai vo hai: xep hang xe/may bay/tank/dao; tan dung nguon xe, hang khong, quan su",
+   "bat_dau_thu": "2026-12-06"
   },
   "dung hay sai - ung xu": {
    "trang_thai": "tim_kenh",
@@ -196,6 +199,27 @@
    "tu": "ty_le 0.25",
    "toi": "0.5",
    "so_lieu": "nguoi dung 06/12: \"day manh test + nghien cuu chu de, chua toi uu, chua toc do\"; 10/16 chu de thu chua co nick"
+  },
+  {
+   "ngay": "2026-12-06",
+   "chu_de": "in 3D - che tao",
+   "tu": "tim_kenh",
+   "toi": "dang_thu",
+   "so_lieu": "da gan 7 nick (cong_ty.py tu chuyen)"
+  },
+  {
+   "ngay": "2026-12-06",
+   "chu_de": "may cong trinh - xay dung",
+   "tu": "tim_kenh",
+   "toi": "dang_thu",
+   "so_lieu": "da gan 5 nick (cong_ty.py tu chuyen)"
+  },
+  {
+   "ngay": "2026-12-06",
+   "chu_de": "xep hang - ai hon ai",
+   "tu": "tim_kenh",
+   "toi": "dang_thu",
+   "so_lieu": "da gan 3 nick (cong_ty.py tu chuyen)"
   }
  ]
 }

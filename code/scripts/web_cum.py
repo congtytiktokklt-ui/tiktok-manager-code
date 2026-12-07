@@ -39,13 +39,18 @@ def _so(x):
     return x if isinstance(x, (int, float)) else 0
 
 
+# 07/12: bang nhieu cot → the tren dien thoai + cap nhat 5 phut khong tai lai ca trang (giu cuon, muc dang mo)
+JS_CUM = wb.JS_XEM + "setInterval(()=>{if(document.hidden)return;fetch(location.pathname,{cache:'no-cache'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const d=new DOMParser().parseFromString(t,'text/html'),m=d.querySelector('main'),m0=document.querySelector('main');if(!m||!m0)return;const o=new Set([...m0.querySelectorAll('details')].map((x,i)=>x.open?i:-1).filter(i=>i>=0)),y=scrollY;m0.innerHTML=m.innerHTML;m0.querySelectorAll('details').forEach((x,i)=>x.open=o.has(i));theHoa(m0);scrollTo(0,y)}).catch(()=>{})},300000)"
+
+
 def trang_ca_cum(ds: list[dict], tinh: bool) -> bytes:
     """ds: [{"ma", "dia_chi", "song": bool, "tt": tom_tat|None, "anh_cu": "giờ ảnh chụp" nếu dùng bản nhớ}].
     tinh=True: link tuong doi may/<ma>/...; False: link http://<dia_chi>/..."""
     e = wb.e
 
     def goc(x):
-        return f"may/{x['ma']}/" if tinh else (f"http://{x['dia_chi']}/" if x.get("dia_chi") else "/")
+        if tinh: return f"may/{x['ma']}/"
+        return "/" if x.get("ma") == cum.may_nay()["ma_may"] or not x.get("dia_chi") else f"http://{x['dia_chi']}/"
 
     def link_bc(x, b):
         return goc(x) + b["tinh"] if tinh else goc(x) + "xem?f=" + quote(b["rel"])
@@ -69,7 +74,7 @@ def trang_ca_cum(ds: list[dict], tinh: bool) -> bytes:
                     f'<td>{cs.get("ok24", "—")} / <span style="color:var(--do)">{cs.get("loi24", "—")}</span></td>'
                     f'<td>{cs.get("du_gio_hang", "—")} / {cs.get("du_cr", "—")}</td></tr>')
         for k, v in (tt.get("cho_duyet") or {}).items():
-            cq.append(f'<div class="viec"><b>[{e(x["ma"])}] {e(v.get("viec", k))}</b><small>Đề xuất: {e(v.get("de_xuat", ""))} · từ {e(v.get("tu_ngay", ""))}</small></div>')
+            cq.append(wb.the_viec(v.get("viec", k), v.get("de_xuat", ""), v.get("tu_ngay", ""), x["ma"]))
         for b in tt.get("bao_cao_hom_nay") or []:
             bc.append(f'<a class="the-link" href="{link_bc(x, b)}">📄 [{e(x["ma"])}] {e(b.get("ten"))}<small>{e(b.get("nhom"))} · {e(b.get("luc", ""))}</small></a>')
         for t in tt.get("bai_hoc_moi") or []:
@@ -79,16 +84,16 @@ def trang_ca_cum(ds: list[dict], tinh: bool) -> bytes:
             f'<td><b>{tong["tong_fl"]}</b><small>+{tong["tang_fl_1n"]}</small></td><td><b>{tong["ok24"]} / {tong["loi24"]}</b></td>'
             f'<td><b>{tong["du_gio_hang"]} / {tong["du_cr"]}</b></td></tr>') if len(ds) > 1 else ""
     nut = "".join(f'<a class="the-link" href="{goc(x)}{"index.html" if tinh else ""}">🖥 Mở bảng của {e(x["ma"])}<small>đủ tab: tổng quan, video, hôm nay, báo cáo, nhật ký, bài học</small></a>' for x in ds)
-    than = f"""<header><div class="dau"><b>🏢 Công ty TikTok · Cả cụm ({len(ds)} máy)</b><small>cập nhật {dt.datetime.now().strftime("%H:%M %d/%m")}</small></div>
-<nav>{thanh_may(ds, tinh, "")}</nav></header>
-<main>
+    than = f"""<header class="top"><div class="hang1"><span class="logo">🏢</span><div class="ten"><b>Cả cụm · {len(ds)} máy</b><small>cập nhật {dt.datetime.now().strftime("%H:%M %d/%m")}</small></div></div>
+<nav class="may" aria-label="Chọn máy">{thanh_may(ds, tinh, "")}</nav></header>
+<main class="xem">
 <div class="khoi"><h2>🖥 Các máy <small>(ngang hàng, mỗi máy nuôi nick riêng)</small></h2><div class="cuon"><table>{th}<tbody>{"".join(hang)}{cong}</tbody></table></div>
 <small class="mo">Bấm tên máy để xem đủ bảng của máy đó. "lệch" = hai máy đang chạy hai bản code khác nhau (tự khớp lại sau lần gộp kho chung buổi sáng).</small></div>
-<div class="khoi"><h2>🙋 Cần bạn quyết <span class="dem">{len(cq)}</span></h2>{"".join(cq) or '<div class="trong">Không máy nào cần bạn quyết 🎉</div>'}</div>
+<div class="khoi"><h2>🙋 Cần bạn quyết <span class="dem">{len(cq)}</span></h2><p class="gt">Muốn làm / không làm: nhắn cho Claude ở máy đó.</p>{"".join(cq) or '<div class="trong">Không máy nào cần bạn quyết 🎉</div>'}</div>
 <div class="khoi"><h2>📄 Báo cáo hôm nay (mọi máy)</h2><div class="luoi-link">{"".join(bc) or '<div class="trong">Chưa có báo cáo hôm nay</div>'}</div></div>
 <div class="khoi"><h2>💡 Bài học mới (mọi máy học của nhau)</h2>{"".join(bh) or '<div class="trong">Chưa có</div>'}</div>
 <div class="khoi"><h2>Bảng từng máy</h2><div class="luoi-link">{nut}</div></div>
-</main><script>setTimeout(()=>location.reload(),300000)</script>"""
+</main><script>{JS_CUM}</script>"""
     return wb.trang(than, "Công ty TikTok · Cả cụm")
 
 
@@ -101,7 +106,8 @@ def thanh_may(ds: list[dict], tinh: bool, dang_xem: str, tu_trang_may=False) -> 
         lk = lambda x: (f"../{x['ma']}/index.html" if tu_trang_may else f"may/{x['ma']}/index.html")
     else:
         lk_cum = "/ca-cum"
-        lk = lambda x: f"http://{x['dia_chi']}/" if x.get("dia_chi") else "/"
+        toi = cum.may_nay()["ma_may"]   # 06/12: may nay → "/" (giu dung dia chi dang mo: localhost / IP nha / Tailscale)
+        lk = lambda x: "/" if x["ma"] == toi or not x.get("dia_chi") else f"http://{x['dia_chi']}/"
     ra = [f'<a href="{lk_cum}" class="{"on" if not dang_xem else ""}">🏢 Cả cụm</a>']
     ra += [f'<a href="{lk(x)}" class="{"on" if x["ma"] == dang_xem else ""}">🖥 {e(x["ma"])}</a>' for x in ds]
     return "".join(ra)

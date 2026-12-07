@@ -16,6 +16,25 @@ DA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEP_SO_LIEU = os.path.join(DA, "data", "cong_ty", "so_lieu.json")
 MUC_TIEU_NICK = 10000   # muc tieu cong ty (bo nho 01/12): 10k nick
 
+# Ten de doc cua task Windows "TiktokManager - <ten>" (dung o web_bang + Tong quan)
+TEN_TASK = {
+    "buoi sang 7h": "Buổi sáng (quét follower, view, gắn kênh, kho)",
+    "canh app moi gio": "Canh app (mỗi giờ)",
+    "dieu tiet bai 8h10 13h10": "Điều tiết bài nick bị bóp",
+    "lam moi app 6h40": "Làm mới app (tắt/mở lại)",
+    "nick moi moi gio": "Nick mới (mỗi giờ)",
+    "sao luu CN 3h30": "Sao lưu (Chủ nhật)",
+    "soi toan bo CN": "Soi toàn bộ Studio (Chủ nhật)",
+    "thu ky moi gio": "Thư ký cập nhật bảng (mỗi giờ)",
+    "tim kenh dem": "Tìm kênh (đêm)",
+    "kho chung 6h00": "Kho chung (gộp code + tri thức + bài học các máy)",
+    "kho chung 6h15": "Kho chung (gộp code + tri thức + bài học các máy)",
+    "soi 0view 8h20": "Soi nick 0 view (tự dừng / bật lại)",
+    "web bang dieu khien": "Web bảng điều khiển này",
+    "don rac CN 4h30": "Dọn nhẹ (Chủ nhật, chỉ chuyển vào lưu trữ)",
+}
+
+
 
 def e(s) -> str:
     return html.escape(str(s), quote=True)
@@ -131,7 +150,9 @@ def thanh(gt, toi_da, lop="") -> str:
 
 
 def the_so(nhan, gia_tri, phu="", giai_thich="", lop="") -> str:
-    return (f'<div class="the-so {lop}"><span class="nhan-so">{nhan}</span><b>{gia_tri}</b>'
+    # 07/12: giai thich an san, cham/bam vao the moi hien (dien thoai: 6 the dai ca man hinh vi chu giai thich)
+    bam = ' tabindex="0" role="button" aria-expanded="false"' if giai_thich else ""   # JS (web_bang) bat bam / Enter
+    return (f'<div class="the-so {lop}{" co-gt" if giai_thich else ""}"{bam}><span class="nhan-so">{nhan}</span><b>{gia_tri}</b>'
             f'{f"<small>{phu}</small>" if phu else ""}{f"<p class=gt>{giai_thich}</p>" if giai_thich else ""}</div>')
 
 
@@ -185,8 +206,10 @@ def tom_tat_bang_loi(s: dict, cho: dict) -> tuple[str, str, list[str]]:
         if tl3 is not None and tl >= 8: duoi += f" 3 giờ gần nhất: {so(o3)} OK / {so(l3)} lỗi."
     cau.append(f"📤 24 giờ qua đăng <b>{so(ok)} bài thành công</b>, {so(loi)} bài lỗi ({tl:.0f}%) — " + duoi)
     loi_nv = [t for t in s.get("nhan_vien", []) if str(t.get("ket_qua", "")).startswith("LỖI")]
-    if loi_nv: cau.append("⚠️ Việc máy tự chạy bị lỗi: " + ", ".join(f"<b>{e(t['ten'])}</b> ({e(t['ket_qua'])})" for t in loi_nv) + ".")
-    cau.append(f"🙋 Cần bạn quyết: <b>{len(cho)} việc</b> (xem tab Hôm nay)." if cho else "🙋 Không có việc nào cần bạn quyết.")
+    if loi_nv: cau.append("⚠️ Việc máy tự chạy bị lỗi: " + ", ".join(f"<b>{e(TEN_TASK.get(t['ten'], t['ten']))}</b> ({e(t['ket_qua'])})" for t in loi_nv)
+                          + '. <a class="lk" href="#lich" data-t="lich">Xem lịch tự động →</a>')
+    # 07/12: nut bam thay cho "(xem tab Hom nay)" — dien thoai bam 1 lan la toi
+    cau.append(f'🙋 Cần bạn quyết <b>{len(cho)} việc</b>. <a class="nut nut-chinh" href="#homnay" data-t="homnay">Xem và quyết →</a>' if cho else "🙋 Không có việc nào cần bạn quyết.")
     dens = [p["den"] for p in s.get("phong", [])]
     if "🔴" in dens or cho: return "xau" if "🔴" in dens else "canh", ("Có việc cần để ý" if not cho else "Có việc chờ bạn"), cau
     if "🟡" in dens: return "canh", "Mọi việc đang chạy, có vài chỗ để ý", cau
@@ -231,7 +254,7 @@ def tab_tong_quan(cho: dict | None = None) -> str | None:
     ls14 = [x for x in ls if not x.get("bu") or x.get("tong_fl")][-14:]
     nh = lambda x: f'{x["ngay"][8:]}/{x["ngay"][5:7]}'
     bd = (f'<div class="luoi2"><div class="khoi"><h2>Tổng follower theo ngày</h2>{bieu_do_duong([(nh(x), x.get("tong_fl") or 0) for x in ls14], "Tổng follower theo ngày")}'
-          f'<p class="gt">Rê chuột / chạm vào điểm để xem số từng ngày.</p></div>'
+          f'<p class="gt">Chạm vào điểm (hoặc rê chuột) để xem số từng ngày.</p></div>'
           f'<div class="khoi"><h2>Follower tăng mỗi ngày</h2>{bieu_do_cot([(nh(x), x.get("tang_fl_1n") or 0) for x in ls14[1:]], "Follower tăng mỗi ngày", True)}'
           f'<p class="gt">Mỗi cột = số follower mới của cả công ty trong ngày đó.</p></div></div>')
     # den cac phong
@@ -277,24 +300,24 @@ def tab_tong_quan(cho: dict | None = None) -> str | None:
         t7 = b_.get("tong_7") or {}; tl = b_.get("tong_lo") or {}
         nb = "".join(f"<li>{e(x)}</li>" for x in (b_.get("noi_bat") or [])[:12])
         cn = "".join(f'<li><b>{e(x["ten"])}</b>: {x["hon"]} nick cao hơn / {x["kem"]} thấp hơn — {e(x["huong"])}</li>' for x in b_.get("cung_nick", []))
-        db = (f'<div class="khoi"><h2>🧪 Đòn bẩy view <small>(view sau 48 giờ · tính lúc {e(b_.get("luc", "")[11:])} {e(b_.get("luc", "")[8:10])}/{e(b_.get("luc", "")[5:7])})</small></h2>'
+        db = (f'<details class="khoi gap"><summary><h2>🧪 Đòn bẩy view <small>(cái gì làm view lên/xuống · tính lúc {e(b_.get("luc", "")[11:])} {e(b_.get("luc", "")[8:10])}/{e(b_.get("luc", "")[5:7])})</small></h2></summary>'
               f'<p>7 ngày: <b>{so(t7.get("video"))}</b> video · view trung vị <b>{so(t7.get("view_tv"))}</b> · ≥1k view {so(t7.get("pt_1k"))}% · 0 view {so(t7.get("pt_0"))}%. '
               f'Lô mới nhất ({e(str(b_.get("lo_moi") or "")[5:])}): {so(tl.get("video"))} video, view trung vị <b>{so(tl.get("view_tv"))}</b>, 0 view {so(tl.get("pt_0"))}%.</p>'
               f'<h3>Nhóm lệch nhiều so với cả máy</h3><ul class="cau">{nb or "<li>Chưa có</li>"}</ul>'
               f'<h3>So trong cùng nick (chắc hơn)</h3><ul class="cau">{cn}</ul>'
-              f'<small class="mo">Đây là tương quan, chưa chắc là nguyên nhân. Bảng đủ: data/nghien_cuu/don_bay_*.md. Muốn chắc thì làm thí nghiệm A/B.</small></div>')
+              f'<small class="mo">Đây là tương quan, chưa chắc là nguyên nhân. Bảng đủ ở tab Báo cáo → Phòng Nghiên cứu. Muốn chắc thì làm thí nghiệm A/B.</small></details>')
     except (OSError, ValueError): pass
     return f"""{hero}
-{tk}
-{db}
 <div class="luoi-so">{the}</div>
 {bd}
+{tk}
 <div class="luoi2"><div class="khoi"><h2>🚦 Đèn các phòng <small>(xanh ổn · vàng để ý · đỏ cần xử lý)</small></h2>{phong}</div>
 <div>{muc_tieu}<div class="khoi"><h2>📶 Phễu follower <small>(số nick theo mức follower)</small></h2>{the_pheu}</div></div></div>
 <div class="luoi2"><div class="khoi"><h2>🔥 Tăng mạnh nhất hôm qua</h2>{top}</div><div class="khoi"><h2>⏳ Sắp chạm 1.000 follower</h2>{sap}</div></div>
 <div class="khoi"><h2>🗂 Chủ đề nào đang ăn? <small>(xếp theo tốc độ tăng follower)</small></h2>{chu_de}
 <p class="gt">"Trung vị" = con số của nick ở giữa danh sách — không bị 1–2 nick quá to làm lệch. Chủ đề "(thử: …)" là chủ đề mới đang thử nghiệm.</p></div>
 <div class="luoi2"><div class="khoi"><h2>🎬 Video nhiều view nhất</h2>{vid}</div><div class="khoi"><h2>❌ Lỗi đăng 24 giờ</h2>{loi}</div></div>
+{db}
 <div class="luoi2"><div class="khoi"><h2>🧪 Thí nghiệm đang chạy</h2><ul>{tn}</ul><small class="mo">Chủ đề thử chưa có nick: {e(", ".join(s.get("cho_thu") or []) or "không")}</small></div>
 <div class="khoi"><h2>🌱 Theo tuổi nick</h2>{tuoi_n}<p class="gt">Tuổi tính từ ngày gắn kênh nguồn.</p></div></div>"""
 

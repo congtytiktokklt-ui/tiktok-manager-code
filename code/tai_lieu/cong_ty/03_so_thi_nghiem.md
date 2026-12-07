@@ -26,4 +26,8 @@
 ## Cập nhật 06/12 (Phòng Nghiên cứu)
 - Chrome 158 vs 150: dòng "158 thắng" ở trên LỆCH — 150 ngoài id 200–299 (122 nick) view TV 591 ≈ 158 (624). HUỶ đề xuất đổi Chrome nick cũ. Giữ 158 cho nick mới (vô hại).
 - ĐỀ XUẤT: Short nguồn 61–120s cho 20 nick (vs 20 đối chứng) để vào Creator Rewards không mất view — 7 ngày — chờ chỗ (đang chạy >5), chi tiết data/cho_duyet.json `nc_0612_short_dai`.
-| 06/12 | ĐỀ XUẤT (Phòng Tối ưu): giờ đăng 12–14h giờ Mỹ ET vs giữ nguyên (view TV 555 vs ~300 trên số thô) | ≥15 nick/nhóm id chẵn/lẻ cùng chủ đề; loại nick hashtag cũ/TEST 2x2/kênh nhỏ/nuôi A/B/bóp | 7 ngày | đề xuất — chờ hashtag cũ (11/12) xong + duyệt |
+| 06/12 | ĐỀ XUẤT (Phòng Tối ưu): giờ đăng 12–14h giờ Mỹ ET vs giữ nguyên (view TV 555 vs ~300 trên số thô) | 30 nick/nhóm id chẵn/lẻ cùng chủ đề, dưới 50 fl; thử = dời 1 trong 2 giờ đăng vào 00:00–02:59 VN; loại nick hashtag cũ/TEST 2x2/kênh nhỏ/nuôi A/B/bóp (còn 127 nick đủ điều kiện, 07/12) | 7 ngày | đề xuất — chờ duyệt (không chồng thí nghiệm nào nên không phải chờ 11/12); chi tiết data/toi_uu/0712.md |
+
+## Cập nhật 07/12 (Phòng Nghiên cứu)
+- GỬI Phòng Nội dung (chấm vòng chủ đề thử ~11/12): bỏ bài ngày đầu của mỗi nick và lô uk 03–04/12 (profile 392–406), áp cùng cách cho mọi chủ đề; lô fvia bài ngày đầu 90% bị bóp. Chi tiết data/nghien_cuu/2026-12-07.md.
+- QUAN SÁT (không đổi gì): lô 6t0 có 25 nick Chrome 150 / 25 nick 158 → Phòng Nghiên cứu so view 48h ngày 10/12, +fl ngày 14/12.

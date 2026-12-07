@@ -12,7 +12,7 @@ Ket qua:
   data/luot_xem/diem_<ddmm>.json      theo nick (view trung vi 6 bai gan nhat, so co bop) + theo chu de + trong_so de xuat
   data/vi_pham_studio/ds_co_bop_<ddmm>.txt   pid nick co video bi gan co → buoi_sang soi Studio cung nick hut
 """
-import json, os, re, statistics, sys, time
+import glob, json, os, re, statistics, sys, time
 import datetime as dt
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
@@ -40,8 +40,27 @@ def co_bop(v):
     return (v.get("shadow") not in (None, "", "no")) or v.get("penaltyFlag") or v.get("riskWarn")
 
 
+def view_da_tung_doc():
+    """awemeId -> view cao nhat tung doc duoc trong moi file cu."""
+    co = {}
+    for f in glob.glob(os.path.join(OUT, "[0-9]*.jsonl")):
+        for d in open(f, encoding="utf-8"):
+            try: x = json.loads(d)
+            except ValueError: continue
+            for a in x.get("video") or []:
+                co[a.get("awemeId")] = max(co.get(a.get("awemeId"), 0), a.get("play") or 0)
+    return co
+
+
+def doc_sai(vids, co):
+    """07/12: check_post doi khi tra MOI video play=0 va like=0 (#141/#177/#197 bi soi_0view dung oan). View khong tu mat,
+    nen neu truoc do co video >= 20 view thi day la DOC LOI, khong phai 0 view that."""
+    return bool(vids) and all(not v.get("play") and not v.get("like") for v in vids) and any(co.get(v.get("awemeId"), 0) >= 20 for v in vids)
+
+
 def do(pids):
     xong = set()
+    co = view_da_tung_doc()
     if os.path.exists(TEP):
         # 05/12: chi tinh "xong" nick doc DUOC — nick loi (vd reader het han bdturing, 142 nick sang 05/12) chay lai se do lai
         xong = {x["pid"] for x in map(json.loads, open(TEP, encoding="utf-8")) if x.get("ok")}
@@ -62,8 +81,13 @@ def do(pids):
             try:
                 d = json.loads(t); r = d.get("result") or {}
                 vids = [{k: v.get(k) for k in GIU} for v in r.get("awemeList") or []]
-                f.write(json.dumps({"pid": pid, "ok": bool(r.get("success")), "video": vids,
-                                    "loi": "" if r.get("success") else str(r)[:200]}, ensure_ascii=False) + "\n"); f.flush()
+                if r.get("success") and doc_sai(vids, co):   # ok=False → moi noi bo qua, chay lai se do lai
+                    f.write(json.dumps({"pid": pid, "ok": False, "video": [], "loi": "doc loi: toan 0 view/0 like du truoc do co view"},
+                                       ensure_ascii=False) + "\n"); f.flush()
+                    print(f"  #{pid}: số đọc về toàn 0 dù trước đó có view → coi là ĐỌC LỖI")
+                else:
+                    f.write(json.dumps({"pid": pid, "ok": bool(r.get("success")), "video": vids,
+                                        "loi": "" if r.get("success") else str(r)[:200]}, ensure_ascii=False) + "\n"); f.flush()
             except ValueError:
                 f.write(json.dumps({"pid": pid, "ok": False, "video": [], "loi": t[:200]}, ensure_ascii=False) + "\n")
             if i % 25 == 0: print(f"  {i}/{len(con)}")

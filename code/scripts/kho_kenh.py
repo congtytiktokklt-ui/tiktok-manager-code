@@ -18,7 +18,7 @@ import json, os, re, subprocess, sys
 from collections import Counter
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
-import db_app, loc_giau_mat
+import db_app, loc_giau_mat, chu_de_lon
 
 DANH_GIA_CD = os.path.join(DA, "data", "danh_gia_chu_de.json")
 KHO_DUYET = os.path.join(DA, "data", "kho_kenh_duyet.json")   # {"ok": [cid], "bo": {cid: ly_do}} — Claude duyet moi toi
@@ -113,6 +113,8 @@ def kho():
         if (k.get("so_shorts_mau") or 0) < SHORTS_TOI_THIEU: continue   # 06/12: chi lam Short, kenh < 30 Shorts trong 60 moi nhat bi loai
         mau = k.get("mau") or []
         if mau and sum(1 for s in mau if c.RE_LOAI_TIEU_DE.search(s)) >= max(2, len(mau) // 4): continue
+        # 07/12: loc NGON NGU theo tieu de mau (lot kenh Hindi/Urdu chu Latin, kenh noi dung Tho Nhi Ky...) — chu_de_lon.tieng_anh
+        if mau and not chu_de_lon.tieng_anh(mau)[0]: continue
         cd = c.dung_chu_de(k) or c.m.chu_de_cua(k)
         if cd in cam: continue
         if loc_giau_mat.la_nau_an(cd) and loc_giau_mat.cham(k)[0] == "lo_mat": continue   # 06/12: nau an chi lay kenh giau mat

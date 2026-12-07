@@ -65,10 +65,11 @@
    "ly_do": "nguoi dung 05/12: nau an CHI short (<=60s, khong video dai). Nick nau an manh nhat la ASMR/burger/recipe nhanh (#191 asmrcookingbya max 157k, #71 SavageMeal, #90, #14, #18 view 1.7-3k); nau an BBQ/pitmaster dai va street food yeu (view<110). Chon kenh Shorts goc tay-chi/ASMR, bo BBQ dai, bo nau an co mat nguoi tre em"
   },
   "pov - goc nhin thu nhat": {
-   "trang_thai": "tim_kenh",
+   "trang_thai": "dang_thu",
    "bat_dau": "2026-12-05",
    "so_nick_muc": 6,
-   "ly_do": "nguoi dung 05/12: thu ngach POV. Chi lay POV QUAY THAT goc nhin thu nhat (nghe nghiep, nau an, cau ca, cam trai, tau/may bay) hoac POV hoat hinh 3D; BO POV skit/dien vien hai (co mat nguoi, tre em, kho do trung, tung bi loai o kho)"
+   "ly_do": "nguoi dung 05/12: thu ngach POV. Chi lay POV QUAY THAT goc nhin thu nhat (nghe nghiep, nau an, cau ca, cam trai, tau/may bay) hoac POV hoat hinh 3D; BO POV skit/dien vien hai (co mat nguoi, tre em, kho do trung, tung bi loai o kho)",
+   "bat_dau_thu": "2026-12-07"
   },
   "an uong - y kien gay soc": {
    "trang_thai": "tim_kenh",
@@ -90,10 +91,11 @@
    "ly_do": "nguoi dung 05/12 tranh cai vo hai: ung xu, tip, cho nguoi xem cai nhau; chi kenh quay that, KHONG tre em, KHONG nguoi trung"
   },
   "thi nghiem - cai nao thang": {
-   "trang_thai": "tim_kenh",
+   "trang_thai": "dang_thu",
    "bat_dau": "2026-12-05",
    "so_nick_muc": 6,
-   "ly_do": "nguoi dung 05/12 tranh cai vo hai: dau 2 cach/2 mon, hop meo vat DIY"
+   "ly_do": "nguoi dung 05/12 tranh cai vo hai: dau 2 cach/2 mon, hop meo vat DIY",
+   "bat_dau_thu": "2026-12-07"
   },
   "dao duc - ban chon gi": {
    "trang_thai": "tim_kenh",
@@ -220,6 +222,20 @@
    "tu": "tim_kenh",
    "toi": "dang_thu",
    "so_lieu": "da gan 3 nick (cong_ty.py tu chuyen)"
+  },
+  {
+   "ngay": "2026-12-07",
+   "chu_de": "pov - goc nhin thu nhat",
+   "tu": "tim_kenh",
+   "toi": "dang_thu",
+   "so_lieu": "da gan 2 nick (cong_ty.py tu chuyen)"
+  },
+  {
+   "ngay": "2026-12-07",
+   "chu_de": "thi nghiem - cai nao thang",
+   "tu": "tim_kenh",
+   "toi": "dang_thu",
+   "so_lieu": "da gan 1 nick (cong_ty.py tu chuyen)"
   }
  ]
 }

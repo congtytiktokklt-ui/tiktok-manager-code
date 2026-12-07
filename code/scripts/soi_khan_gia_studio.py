@@ -41,10 +41,11 @@ def doc_nick(pid, mo_san):
         time.sleep(4)
     may.json_tool("browser_goto", {"profile": pid, "url": "https://www.tiktok.com/tiktokstudio/analytics/followers",
                                    "waitUntil": "domcontentloaded"}, timeout=150)
-    for _ in range(8):
+    for _ in range(12):
         time.sleep(4)
         v = may.json_tool("browser_eval", {"profile": pid, "script": JS, "awaitPromise": True}, timeout=180).get("value")
-        if isinstance(v, dict) and v.get("d", {}).get("follower_active_history_hours"): return v
+        d = v.get("d", {}) if isinstance(v, dict) else {}
+        if d.get("follower_active_history_hours") and d.get("follower_location_percent") and d.get("follower_age_distribution"): return v
     return v if isinstance(v, dict) and v.get("d") else {"loi": "Studio không trả số follower (hết phiên? nick < ngưỡng?)"}
 
 

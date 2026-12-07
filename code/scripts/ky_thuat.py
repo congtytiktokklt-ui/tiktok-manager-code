@@ -36,8 +36,9 @@ CHI_SO = [
     ("ty_0view", "% video 0 view (≤10)", True, 20, 35),
     ("nick_jail", "Nick nghi 0-view jail", True, 10, 25),
     ("nick_do_loi", "Nick đo view lỗi (proxy)", True, 15, 40),
-    ("go_141", "Video bị gõ 141", True, 5, 15),
-    ("nick_141", "Nick có video 141", True, 3, 8),
+    ("go_141_moi", "Video bị gõ 141 MỚI (lần đầu thấy)", True, 5, 15),
+    ("go_141", "Video 141 còn trên nick đã soi (cộng dồn)", True, None, None),
+    ("nick_141", "Nick có video 141 (cộng dồn)", True, None, None),
 ]
 NHOM_KHOA = {"Lỗi tải video": "loi_tai", "Hết phiên": "loi_phien", "Proxy Nord": "loi_proxy", "Bị cấm đăng": "loi_cam", "Acc bị khoá": "loi_cam"}
 
@@ -109,6 +110,18 @@ def noi_dung(f, ban, gan=None):
             "nick_jail": len(jail), "nick_do_loi": len(loi_pid - ok_pid)}, jail
 
 
+def da_go_truoc(f):
+    """id video da thay status 141 o cac file studio NGAY TRUOC f."""
+    ra = set()
+    for t in glob.glob(os.path.join(os.path.dirname(f), "studio_????-??-??.jsonl")):
+        if os.path.basename(t) >= os.path.basename(f): continue
+        for l in open(t, encoding="utf-8"):
+            try: d = json.loads(l)
+            except ValueError: continue
+            ra.update(b.get("id") for b in d.get("bai") or [] if b.get("status") == 141)
+    return ra
+
+
 def studio(f, ban):
     go = nick = c140 = 0
     cuoi = {}
@@ -119,10 +132,12 @@ def studio(f, ban):
         except ValueError: continue
         if d.get("pid") in ban: continue
         cuoi[d.get("pid")] = d  # 06/12: 1 nick soi 2 lan/ngay chi tinh lan cuoi (tranh dem gap doi)
+    truoc = da_go_truoc(f); moi = set()  # 07/12: video 141 giu Only me nen con mai -> den chi tinh video MOI
     for d in cuoi.values():
+        moi.update(b.get("id") for b in d.get("bai") or [] if b.get("status") == 141 and b.get("id") not in truoc)
         s = [b.get("status") for b in d.get("bai") or []]
         g = s.count(141); go += g; nick += 1 if g else 0; c140 += s.count(140)
-    return {"go_141": go, "nick_141": nick, "video_140": c140}
+    return {"go_141_moi": len(moi), "go_141": go, "nick_141": nick, "video_140": c140}
 
 
 def file_ngay(ngay):
@@ -173,6 +188,7 @@ def main():
         den = "🟢" if tot else "⚪"
         if te and (vang is None or v >= vang): den = "🔴" if (do is not None and v >= do) else "🟡"
         if not cao_xau and te: den = "🟡"
+        if k in ("go_141", "nick_141"): den = "⚪"  # so cong don, phu thuoc soi bao nhieu nick -> chi tham khao
         if den in ("🟡", "🔴"): xau.append(f"{den} {ten}: {v} (TB {tb}, {doi:+.0f}%)")
         A(f"| {ten} | {v} | {tb} | {mui} {doi:+.0f}% | {den} |")
     A(""); A("## Kết luận máy (để AI đọc trước)")

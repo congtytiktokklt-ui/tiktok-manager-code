@@ -33,6 +33,9 @@ def rpc(method, params=None, timeout=120):
 def call(name, args=None, timeout=120):
     """01/12: browser_open/browser_close di qua bo dieu phoi (tool_profile/dieu_phoi.py): xin cho theo acc proxy."""
     if name not in ("browser_open", "browser_close"):
+        from tool_profile.bao_ve_kenh import ly_do_chan   # 07/12: cam doi kenh nick ngon
+        ld = ly_do_chan(name, args)
+        if ld: return {"result": {"isError": True, "content": [{"type": "text", "text": ld}]}}
         return rpc("tools/call", {"name": name, "arguments": args or {}}, timeout)
     from tool_profile import dieu_phoi as dp
     ps = dp.profiles_trong(args or {})

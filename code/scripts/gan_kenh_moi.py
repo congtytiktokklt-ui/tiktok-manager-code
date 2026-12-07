@@ -14,6 +14,9 @@ Nguoi dung 29/11: "tu bat" lich khi du dieu kien; chu de chon "theo hieu qua" (t
       (goi moi gio tu nick_moi.py) toi han thi bat bang chuoi_89.bat() (ne +-15', kiem trung kenh, kenh khop ke hoach).
 - 05/12 MAC DINH cho MOI nick moi (data/cau_hinh.json): nick_moi_cho_ngay=2 (luu TAT, hen bat sau 2 ngay) va
   nick_moi_bai_ngay=1 (chi giu 1 khung gio tot nhat). Co --hen-bat-ngay N / --bai-ngay N de ghi de (N=0 / 2 = cach cu).
+- 07/12 THI NGHIEM CHU DE LON -> NGACH NHO: nick TEST moi (phan_lo.la_test) chia deu 15 chu de lon x ngach nho
+  (scripts/thi_nghiem_chu_de_lon.py, ds nhom data/thi_nghiem_chu_de_lon_0712.json). Chi tu chay khi trang_thai=dang_gan;
+  --thi-nghiem-cdl de xem truoc / ep. Nick trong data/nick_bao_ve.json khong bao gio vao.
 - Nick co canh bao (it video, thu tai loi...) de TAT, ghi ly do. Ket qua: data/gan_kenh/<moc>/ke_hoach.json + trang_thai.json
 """
 import collections, json, os, re, shutil, sys, time
@@ -22,6 +25,7 @@ S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.pat
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 import db_app, kho_kenh
 from cau_hinh import doc as doc_cau_hinh
+THI_NGHIEM_CDL = "--thi-nghiem-cdl" in sys.argv   # 07/12: ep chia nick TEST vao thi nghiem chu de lon (xem thi_nghiem_chu_de_lon.py)
 
 
 def profile_hop_le(pids):
@@ -94,8 +98,15 @@ def lap_ke_hoach(pids, thu_muc, bai_ngay=2):
     prod = [p for p in ok if not phan_lo.la_test(p)]
     test = [p for p in ok if phan_lo.la_test(p)]
     kenh_prod = chon_kenh(len(prod), chi_manh=True)
-    kenh_test = chon_kenh(len(test), tru_cid=[k["cid"] for k in kenh_prod])
-    gan = list(zip(prod, kenh_prod)) + list(zip(test, kenh_test))
+    tru = [k["cid"] for k in kenh_prod]
+    # 07/12: THI NGHIEM chu de LON -> ngach NHO (scripts/thi_nghiem_chu_de_lon.py): nick TEST moi chia deu 15 chu de lon x ngach,
+    # toi khi moi chu de du muc. Chi chay khi trang_thai=dang_gan (nguoi dung duyet) hoac --thi-nghiem-cdl (xem truoc/ep).
+    import thi_nghiem_chu_de_lon as tn
+    gan_tn = tn.chon_kenh(test, tru_cid=tru) if (THI_NGHIEM_CDL or tn.dang_chay()) and test else []
+    co_tn = {p for p, _ in gan_tn}
+    test = [p for p in test if p not in co_tn]
+    kenh_test = chon_kenh(len(test), tru_cid=tru + [k["cid"] for _, k in gan_tn])
+    gan = list(zip(prod, kenh_prod)) + gan_tn + list(zip(test, kenh_test))
     thieu = prod[len(kenh_prod):] + test[len(kenh_test):]
     import xep_gio   # 29/11: xep gio theo diem (gio dep + rai tai), thay chuoi_89.xep_gio
     gio = xep_gio.xep([p for p, _ in gan], {p: bool(k.get("chia_phan")) for p, k in gan}, host, cu) if gan else {}
@@ -107,7 +118,9 @@ def lap_ke_hoach(pids, thu_muc, bai_ngay=2):
           "thieu_kenh": thieu,
           "gan": [dict(pid=pid, handle=k.get("handle"), kenh=c.t.link(k), cid=k["cid"], ten=k.get("ten"), sub=k.get("sub"),
                        quoc_gia=k.get("quoc_gia"), chu_de=k["chu_de"], chia=bool(k.get("chia_phan")), gio=gio[pid],
-                       trung_vi=k.get("trung_vi_chung")) for pid, k in gan]}
+                       trung_vi=k.get("trung_vi_chung"),
+                       **({"thi_nghiem": k["thi_nghiem"], "lon": k["lon"], "ngach": k["ngach"]} if k.get("thi_nghiem") else {}))
+                  for pid, k in gan]}
     os.makedirs(thu_muc, exist_ok=True)
     json.dump(kh, open(os.path.join(thu_muc, "ke_hoach.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return kh
@@ -118,16 +131,23 @@ def ghi_so(kh, tt):
     tep = os.path.join(DA, "data", "kenh_youtube.json")
     sao = os.path.join(DA, "data", "sao_luu", f"kenh_youtube_truoc_gan_kenh_{dt.datetime.now():%d%m}.json")
     if not os.path.exists(sao): shutil.copy2(tep, sao)
-    k = json.load(open(tep, encoding="utf-8")); hom_nay = f"{dt.date.today():%Y-%m-%d}"; n = 0
+    k = json.load(open(tep, encoding="utf-8")); hom_nay = f"{dt.date.today():%Y-%m-%d}"; n = 0; tn_moi = []
     with open(os.path.join(DA, "data", "tim_link_2110", "link_DA_DUNG.txt"), "a", encoding="utf-8") as f:
         for x in kh["gan"]:
             r = tt.get(str(x["pid"]), {})
             if r.get("luu") != "ok" or r.get("ghi"): continue
             k.setdefault("phan_cong", []).append({"profile_id": x["pid"], "kenh": x["handle"], "channel_id": x["cid"], "ten_kenh": x["ten"],
                 "sub": x["sub"], "quoc_gia": x["quoc_gia"], "loai": "chia_phan" if x["chia"] else "shorts", "link": x["kenh"],
-                "slots": x["gio"], "ngay_gan": hom_nay, "chu_de": x["chu_de"], "bat": r.get("bat")})
+                "slots": x["gio"], "ngay_gan": hom_nay, "chu_de": x["chu_de"], "bat": r.get("bat"),
+                **({"thi_nghiem": x["thi_nghiem"], "lon": x["lon"], "ngach": x["ngach"]} if x.get("thi_nghiem") else {})})
+            if x.get("thi_nghiem") == "chu_de_lon":
+                tn_moi.append({"pid": x["pid"], "lon": x["lon"], "ngach": x["ngach"], "cid": x["cid"], "handle": x["handle"],
+                               "kenh": x["kenh"], "chu_de": x["chu_de"], "sub": x["sub"], "ngay_gan": hom_nay})
             f.write(f"{x['kenh']}\tprofile {x['pid']}\tlay {hom_nay} (gan_kenh_moi)\n"); r["ghi"] = True; n += 1
     json.dump(k, open(tep, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    if tn_moi:
+        import thi_nghiem_chu_de_lon as tn
+        print(f"Thí nghiệm chủ đề lớn: ghi nhận {tn.ghi_nhan(tn_moi)} nick → {tn.TEP}")
     return n
 
 
@@ -197,7 +217,8 @@ if __name__ == "__main__":
     hb = _co("--hen-bat-ngay", int(cfg.get("nick_moi_cho_ngay", 0) or 0))
     bn = _co("--bai-ngay", int(cfg.get("nick_moi_bai_ngay", 2) or 2))
     kh = lap_ke_hoach(pids, thu_muc, bai_ngay=bn)
-    for x in kh["gan"]: print(f"  #{x['pid']} ← {x['handle']} [{x['chu_de']}]{' chia phần' if x['chia'] else ''} giờ {x['gio']}")
+    for x in kh["gan"]: print(f"  #{x['pid']} ← {x['handle']} [{x['chu_de']}]{' chia phần' if x['chia'] else ''} giờ {x['gio']}"
+                              + (f"  ★TN chủ đề lớn: {x['lon']} / {x['ngach']}" if x.get("thi_nghiem") else ""))
     print(f"Kế hoạch: gắn {len(kh['gan'])}, thiếu kênh {kh['thieu_kenh']}, bỏ {kh['bo']} → {thu_muc}")
     print(f"({bn} bài/ngày; " + (f"HẸN: lưu lịch TẮT, tự bật sau {hb} ngày)" if hb else "bật ngay)"))
     if "--that" in sys.argv: ap_dung(thu_muc, hen_bat_ngay=hb)

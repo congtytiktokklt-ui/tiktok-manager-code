@@ -31,6 +31,9 @@ class MayChu:
     def goi(self, ten: str, tham_so: dict[str, Any], timeout: float = 60) -> dict[str, Any]:
         """01/12: browser_open/browser_close di qua bo dieu phoi (tool_profile/dieu_phoi.py): xin cho theo acc proxy."""
         if ten not in ("browser_open", "browser_close"):
+            from tool_profile.bao_ve_kenh import ly_do_chan   # 07/12: cam doi kenh nick ngon
+            ld = ly_do_chan(ten, tham_so)
+            if ld: raise LoiMayChu(ld)
             return self._goi_tho(ten, tham_so, timeout)
         from tool_profile import dieu_phoi as dp
         ps = dp.profiles_trong(tham_so)

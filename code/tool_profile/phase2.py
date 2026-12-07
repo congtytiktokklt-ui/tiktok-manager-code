@@ -160,7 +160,7 @@ def dang_nhap_web(
 ) -> KetQua:
     thu_muc_log.mkdir(parents=True, exist_ok=True)
     nhat = _NhatKy(thu_muc_log / f"profile-{profile_id}.log")
-    # Web chỉ nhận Hotmail. Username TikTok không được điền vào ô đăng nhập.
+    # O "Email or username": chay.py dua USERNAME TikTok vao day neu co (07/12, email bi chan "Maximum attempts").
     mail = email.strip()
     if not mat_khau:
         nhat.ghi("Thiếu mật khẩu")

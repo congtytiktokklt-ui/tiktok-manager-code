@@ -230,7 +230,7 @@ def chay_mot(may, dong, phase, url_web, thu_muc, laya, kiem_proxy, dong_sau, nor
         if phase == 12:
             kq = lam_ca_hai(may, dong, url_web, thu_muc, laya)
         elif phase == 2:
-            kq = dang_nhap_web(may, dong.profile_id, dong.email, dong.mat_khau, url_web, thu_muc, laya)
+            kq = dang_nhap_web(may, dong.profile_id, _ten_tiktok(dong), dong.mat_khau, url_web, thu_muc, laya)
         else:
             kq = them_email(
                 may, dong.profile_id, dong.email, thu_muc, laya,
@@ -244,6 +244,14 @@ def chay_mot(may, dong, phase, url_web, thu_muc, laya, kiem_proxy, dong_sau, nor
     if kq.ok and phase in (2, 12):
         _luu_tiktok(may, dong.profile_id, kq)
     return kq
+
+
+def _ten_tiktok(dong) -> str:
+    """O "Email or username" cua TikTok: dung USERNAME TikTok neu co (07/12: dang nhap bang email bi TikTok bao
+    "Maximum number of attempts" ngay lan dau o lo 448 0/17 va lo uk 04/12; bang username vao ngay). Khong co thi dung email.
+    Ma xac minh (neu TikTok hoi) van doc trong Outlook da dang nhap o Phase 1."""
+    ten = (getattr(dong, "ten_dang_nhap", "") or "").strip().lstrip("@")
+    return ten if ten and "@" not in ten else dong.email
 
 
 def _luu_tiktok(may, profile_id, kq) -> None:
@@ -273,7 +281,7 @@ def lam_ca_hai(may: MayChu, dong, url: str, thu_muc: Path, laya: NhanLaya) -> ob
     kq2 = dang_nhap_web(
         may,
         dong.profile_id,
-        dong.email,
+        _ten_tiktok(dong),
         dong.mat_khau,
         url,
         thu_muc,

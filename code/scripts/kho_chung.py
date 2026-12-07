@@ -168,11 +168,20 @@ def ai_thieu() -> list[str]:
     return [t["taskId"] for t in ds_ai() if not os.path.exists(os.path.join(TASK_AI, t["taskId"], "SKILL.md"))]
 
 
+THUOC_TINH_GIT = b"# 07/12: luu LF trong kho (M1 CRLF / M2 LF tung lam xung dot ca tep)\n* text=auto\n*.bat text eol=crlf\n*.cmd text eol=crlf\n*.ps1 text eol=crlf\n"
+
+
+def giong(a, b) -> bool:
+    """Bang nhau, khong tinh khac biet xuong dong CRLF / LF."""
+    if a is None or b is None: return a is b
+    return a == b or a.replace(b"\r\n", b"\n") == b.replace(b"\r\n", b"\n")
+
+
 def ghi_vao_cay(ds: dict[str, str]) -> int:
     n = 0
     for rel, f in ds.items():
         dich = os.path.join(GIT_DIR, rel); moi = doc(f)
-        if moi is None or doc(dich) == moi: continue
+        if moi is None or giong(doc(dich), moi): continue
         os.makedirs(os.path.dirname(dich), exist_ok=True)
         open(dich, "wb").write(moi); n += 1
     return n
@@ -245,13 +254,13 @@ def thay_doi_ve_may(goc_nhanh: str | None = None) -> list[tuple[str, bytes]]:
                 if tep in cum.CHU_TRI_THUC:   # tri thuc co chu: chi nhan nguyen ban tu may dang phu trach
                     chu = cum.ai_phu_trach(cum.CHU_TRI_THUC[tep])
                     if khac != chu or chu == ma: continue
-                    if doc(dich) != moi: doi[dich] = moi
+                    if not giong(doc(dich), moi): doi[dich] = moi
                     continue
                 goc = _ban_goc(goc_nhanh, rel) if goc_nhanh else None
                 moi = _gop_tri_thuc(tep, doi.get(dich, doc(dich)), moi, goc)   # 2+ may → gop lan luot
                 if moi is None: continue
             else: continue
-            if doc(dich) != moi: doi[dich] = moi
+            if not giong(doc(dich), moi): doi[dich] = moi
     return list(doi.items())
 
 
@@ -272,7 +281,9 @@ CODE_WEB = ("scripts/web_bang.py", "scripts/cum.py", "scripts/web_tong_quan.py",
 def _gop_vao_chung(ma: str, rieng: str) -> int:
     """Checkout `chung` moi nhat roi gop nhanh rieng vao. 0 = ok, 2 = xung dot (da ghi tep xung dot)."""
     git("checkout", "--quiet", "-B", CHUNG, f"origin/{CHUNG}")
-    r = git("merge", "--no-edit", "-m", f"{ma}: gop vao chung {time.strftime('%d/%m %H:%M')}", rieng, ok=False, ra=True)
+    # 07/12: -Xrenormalize — M1 tung commit CRLF, M2 commit LF → git thay "ca tep bi sua" → xung dot moi sang.
+    # Nhanh chung co .gitattributes (* text=auto) de tu nay ca 2 may deu luu LF; renormalize lo cac commit cu.
+    r = git("merge", "-Xrenormalize", "--no-edit", "-m", f"{ma}: gop vao chung {time.strftime('%d/%m %H:%M')}", rieng, ok=False, ra=True)
     if r.returncode == 0:
         if os.path.exists(TEP_XUNG_DOT): os.remove(TEP_XUNG_DOT)
         return 0
@@ -305,6 +316,10 @@ def chay(that=False) -> int:
     else: git("checkout", "--quiet", "-B", rieng, GOC if co_the(GOC) else f"origin/{CHUNG}")
     goc_nhanh = git("rev-parse", "HEAD", ok=False) or None     # = ban chung lan dong bo truoc (goc gop 3 chieu)
     n = ghi_vao_cay(tep_may_nay())
+    # 07/12: M1 commit CRLF, M2 commit LF → git thay ca tep bi sua → xung dot moi sang. Chuan hoa: luu LF trong kho.
+    ga = os.path.join(GIT_DIR, ".gitattributes")
+    if doc(ga) != THUOC_TINH_GIT:
+        open(ga, "wb").write(THUOC_TINH_GIT); git("add", ".gitattributes"); git("add", "--renormalize", ".")
     git("add", "-A")
     if git("status", "--porcelain"):
         git("commit", "--quiet", "-m", f"{ma}: code/tri thuc {time.strftime('%d/%m %H:%M')}")

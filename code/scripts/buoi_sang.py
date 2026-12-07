@@ -147,8 +147,11 @@ def kho_va_nord():
     cfg = doc_cau_hinh()
     folder = c.execute("select id from folders where name=?", (cfg["folder_chinh"],)).fetchone()
     doc = {int(x) for x in re.findall(r"\d+", open(os.path.join(DA, "data", "sheet_tt_us", "profile_doc.txt")).read())}
+    def _dong_lo(f):   # lo_*.json co may ghi dang list, co may dang dict {"1": {...}} → lay cac phan tu dict
+        d = doc_json(f, [])
+        return [x for x in (d.values() if isinstance(d, dict) else d) if isinstance(x, dict)]
     da_gan = {int(x["profile_id"]) for f in glob.glob(os.path.join(DA, "data", "lo_*.json"))
-              for x in doc_json(f, []) if str(x.get("profile_id", "")).isdigit()}
+              for x in _dong_lo(f) if str(x.get("profile_id", "")).isdigit()}
     loai = set(doc_json(os.path.join(BS, "loai_tru.json"), []))
     trong = [r[0] for r in c.execute("""select id from profiles where deleted_at is null and folder_id=?
               and coalesce(tiktok_account,'')='' and coalesce(cookie,'')='' and coalesce(sec_uid,'')='' order by id""",

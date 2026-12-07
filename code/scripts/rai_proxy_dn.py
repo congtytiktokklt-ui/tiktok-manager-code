@@ -3,7 +3,7 @@ Chi doi server (cung Phap, cung tai khoan Nord, https cong 89); KHONG dang nhap 
     py -X utf8 scripts/rai_proxy_dn.py 85 86 87 88 89          -> in ke hoach (THU)
     py -X utf8 scripts/rai_proxy_dn.py 85 86 87 88 89 --that   -> proxy_set + doc lai DB
 Bo qua nick: khong o folder chinh, dang mo, co gio dang trong +-30 phut, server hien tai khong bi don,
-nick la UK (can server Anh, lam rieng). Server moi: Paris + Marseille xen ke, load <= 50, khong trung server nao dang dung.
+(06/12: ho tro ca nick UK — server Anh London + Manchester). Server moi Phap: Paris + Marseille xen ke, load <= 50, khong trung server nao dang dung.
 Ban cu: data/rai_proxy_dn_<ddmm_HHMM>.json. Khong in user/pass Nord."""
 import sys, os, json, sqlite3, datetime as dt, collections
 sys.stdout.reconfigure(encoding="utf-8")
@@ -44,7 +44,7 @@ for pid in ids:
     if not r: bo.append((pid, "khong co / da xoa")); continue
     _, ten, fol, host, u, p = r[0]
     if fol != FOLDER_CHINH: bo.append((pid, f"folder '{fol}'")); continue
-    if not host.startswith("fr"): bo.append((pid, "khong phai server Phap")); continue
+    if not host.startswith(("fr", "uk")): bo.append((pid, "khong phai server Phap/Anh")); continue
     if dem_host[host] < 2: bo.append((pid, "server da rieng")); continue
     if pid in dang_mo: bo.append((pid, "dang mo")); continue
     s = gan_gio_dang(pid)
@@ -54,17 +54,29 @@ for pid, ly in bo: print(f"BO #{pid}: {ly}")
 assert can, "Khong nick nao du dieu kien."
 
 dang_dung = set(dem_host)
-paris, mars, thay = [], [], set()
-for city, lst in (("Paris", paris), ("Marseille", mars)):
-    for s in (J(call("nord_servers", {"country": "FR", "city": city, "limit": 30})).get("servers") or []):
-        h = s["hostname"]
-        if s["load"] <= LOAD_MAX and h not in dang_dung and h not in thay:
-            thay.add(h); lst.append(h)
-pool = [h for pair in zip(paris, mars) for h in pair] + paris[len(mars):] + mars[len(paris):]   # xen ke 2 thanh pho
-assert len(pool) >= len(can), f"Chi co {len(pool)} server trong, can {len(can)}."
+thay = set()
+
+
+def kho_server(nuoc, tp1, tp2):
+    a, b = [], []
+    for city, lst in ((tp1, a), (tp2, b)):
+        for s in (J(call("nord_servers", {"country": nuoc, "city": city, "limit": 30})).get("servers") or []):
+            h = s["hostname"]
+            if s["load"] <= LOAD_MAX and h not in dang_dung and h not in thay:
+                thay.add(h); lst.append(h)
+    return [h for pair in zip(a, b) for h in pair] + a[len(b):] + b[len(a):]   # xen ke 2 thanh pho
+
+
+POOL = {"fr": kho_server("FR", "Paris", "Marseille") if any(h.startswith("fr") for _, _, h, _, _ in can) else [],
+        "uk": kho_server("GB", "London", "Manchester") if any(h.startswith("uk") for _, _, h, _, _ in can) else []}
+ghep = []
+for x in can:
+    nuoc = x[2][:2]
+    assert POOL[nuoc], f"Het server {nuoc} trong."
+    ghep.append((x, POOL[nuoc].pop(0)))
 
 ke_hoach = {}
-for (pid, ten, host_cu, u, p), host_moi in zip(can, pool):
+for (pid, ten, host_cu, u, p), host_moi in ghep:
     ke_hoach[pid] = {"ten": ten, "host_cu": host_cu, "host_moi": host_moi}
     print(f"{ten} (id {pid}): {host_cu.split('.')[0]} -> {host_moi.split('.')[0]}")
 print(f"\nTong: {len(ke_hoach)} nick | server moi khac nhau: {len({k['host_moi'] for k in ke_hoach.values()}) == len(ke_hoach)}")

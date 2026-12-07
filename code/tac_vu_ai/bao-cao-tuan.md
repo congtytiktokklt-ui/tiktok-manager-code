@@ -9,6 +9,7 @@ MỤC ĐÍCH công ty: nhiều nick ĐẠT CHUẨN — đủ giỏ hàng (~1.000
 VIỆC:
 1. Chạy `py -X utf8 scripts/cong_ty.py`, đọc data/cong_ty/tom_tat.md + data/cong_ty/chi_so.jsonl (7 dòng gần nhất vs 7 dòng trước). Đủ 12 chỉ số A–E trong 01_bo_chi_so.md (thiếu thì tự tính bằng script nhỏ từ file gốc, CÙNG tập nick; không đủ dữ liệu thì ghi rõ).
 2. 5 góc nhìn: phễu kẹt ở đâu; top 10 nick tăng mạnh có gì chung (chủ đề, kênh, video kéo, giờ đăng, short/dài) → NHÂN RỘNG; cái kéo xuống → CẮT; rủi ro; sức chứa (CPU/RAM/ổ đĩa, nick/trần).
+2b. HỌC NHAU GIỮA CÁC MÁY: đọc data/so_may/lich_su.jsonl của MỖI máy (hỏi qua /api hoặc báo cáo máy đó) — chỉ số máy nào KÉM so máy kia không hẹp lại sau 7 ngày → so cấu hình lịch (cỡ kênh nguồn, độ dài khúc, hashtag, giờ đăng, IP chung, nước nick) + bài học tasks/lessons_<mã>.md của máy tốt hơn → 1 đề xuất "máy X làm theo máy Y" (thử nhóm nhỏ, có đối chứng).
 3. THÍ NGHIỆM: rà 03_so_thi_nghiem.md (gồm thí nghiệm "đề xuất" của Phòng Nghiên cứu: chọn tối đa 2 cái đáng làm nhất đưa vào đề xuất tuần) — cái nào tới ngày/đủ số liệu thì kết luận (giữ / nhân ra / bỏ), cập nhật trạng thái. Kết luận cần người dùng chốt → đưa vào đề xuất. Không mở thí nghiệm mới nếu đang có > 5 cái.
 4. SOI 1 NHÂN VIÊN (luân phiên theo sơ đồ 00_tong_quan mục 2): chạy lâu, lỗi nhiều, làm thừa, chồng việc phòng khác, prompt task AI lệch với lịch chuẩn mục 3? Đề xuất cụ thể (không tự sửa code).
 5. Đề xuất TỐI ĐA 3 thay đổi cho tuần tới: mỗi cái nói đẩy chỉ số chính nào, số liệu chứng minh, thử nhóm nhỏ hay cả máy, cách hoàn tác.

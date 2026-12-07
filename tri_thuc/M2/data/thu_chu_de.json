@@ -1,7 +1,94 @@
 {
  "ghi_chu": "VONG THU CHU DE MOI (01/12/2026, nguoi dung: thu chu de moi lien tuc). trang_thai: tim_kenh (dem 23:00 tim kenh, Claude duyet) -> dang_thu (gan_kenh_moi giu toi da ty_le_kham_pha so nick moi moi lo toi khi du so_nick_muc) -> dat (dua vao danh_gia_chu_de.json trong so) | bo (them vao 'cam'). Danh gia: >=7 ngay, >=5 nick, so +fl/nick/ngay va view voi trung vi may (tom_tat.md). Nhan vien AI 'nghien-cuu-chu-de' quan ly file nay.",
- "ty_le_kham_pha": 0.5,
- "chu_de": {},
+ "ty_le_kham_pha": 1.0,
+ "chu_de": {
+  "hai - fail": {
+   "trang_thai": "dang_thu",
+   "so_nick_muc": 5,
+   "tu_ngay": "2026-12-06",
+   "nguon": "M2 phong thi nghiem"
+  },
+  "hoat hinh 3D ke chuyen": {
+   "trang_thai": "dang_thu",
+   "so_nick_muc": 5,
+   "tu_ngay": "2026-12-06",
+   "nguon": "M2 phong thi nghiem"
+  },
+  "trang trai - nong trai": {
+   "trang_thai": "dang_thu",
+   "so_nick_muc": 5,
+   "tu_ngay": "2026-12-06",
+   "nguon": "M2 phong thi nghiem"
+  },
+  "in 3D - che tao": {
+   "trang_thai": "dang_thu",
+   "so_nick_muc": 5,
+   "tu_ngay": "2026-12-06",
+   "nguon": "M2 phong thi nghiem"
+  },
+  "tau bien - dai duong": {
+   "trang_thai": "dang_thu",
+   "so_nick_muc": 5,
+   "tu_ngay": "2026-12-06",
+   "nguon": "M2 phong thi nghiem"
+  },
+  "xep hang - quiz": {
+   "trang_thai": "dang_thu",
+   "so_nick_muc": 5,
+   "tu_ngay": "2026-12-06",
+   "nguon": "M2 phong thi nghiem"
+  },
+  "hang khong - may bay": {
+   "trang_thai": "dang_thu",
+   "so_nick_muc": 5,
+   "tu_ngay": "2026-12-06",
+   "nguon": "M2 phong thi nghiem"
+  },
+  "ren - thu cong": {
+   "trang_thai": "dang_thu",
+   "so_nick_muc": 5,
+   "tu_ngay": "2026-12-06",
+   "nguon": "M2 phong thi nghiem"
+  },
+  "may cong trinh - xay dung": {
+   "trang_thai": "dang_thu",
+   "so_nick_muc": 5,
+   "tu_ngay": "2026-12-06",
+   "nguon": "M2 phong thi nghiem"
+  },
+  "hoat hinh giai thich": {
+   "trang_thai": "dang_thu",
+   "so_nick_muc": 5,
+   "tu_ngay": "2026-12-06",
+   "nguon": "M2 phong thi nghiem"
+  },
+  "nau an short - asmr": {
+   "trang_thai": "dang_thu",
+   "so_nick_muc": 5,
+   "tu_ngay": "2026-12-06",
+   "nguon": "M2 phong thi nghiem"
+  },
+  "xep hang - ai hon ai": {
+   "trang_thai": "dang_thu",
+   "so_nick_muc": 5,
+   "tu_ngay": "2026-12-06",
+   "nguon": "M2 phong thi nghiem"
+  },
+  "pov - goc nhin thu nhat": {
+   "trang_thai": "tim_kenh",
+   "so_nick_muc": 5,
+   "tu_ngay": "2026-12-06",
+   "nguon": "M2 phong thi nghiem",
+   "ly_do": "POV duoc lam tu 06/12; ho hang meme, keyword san co 28"
+  },
+  "thi nghiem - cai nao thang": {
+   "trang_thai": "tim_kenh",
+   "so_nick_muc": 5,
+   "tu_ngay": "2026-12-06",
+   "nguon": "M2 phong thi nghiem",
+   "ly_do": "ho hang xep hang/so sanh (dang thu), keyword san co 10"
+  }
+ },
  "lich_su": [
   {
    "ngay": "2026-12-04",
@@ -97,6 +184,14 @@
   {
    "ngay": "2026-12-06",
    "viec": "M2 tach chu de rieng: bo cac chu de thu cua M1 khoi file may nay; Phong Noi dung M2 tu mo chu de thu moi, KHONG trung chu de cua M1"
+  },
+  {
+   "ngay": "2026-12-06",
+   "chu_de": "pov + thi nghiem",
+   "tu": "-",
+   "toi": "tim_kenh",
+   "so_lieu": "mo them 2 chu de de du 14 (12 dang_thu + 2); chua co so lieu cham"
   }
- ]
+ ],
+ "ghi_chu_m2": "06/12 M2 PHONG THI NGHIEM: 100% nick moi vao chu de thu (moi chu de 5 nick), tim key thang cho nuoc ngoai My."
 }

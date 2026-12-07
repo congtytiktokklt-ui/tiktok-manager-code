@@ -49,7 +49,7 @@ def ghi_bc(dong):
 def da_co_nick():
     """Ten dang nhap da co trong cac file lo (chu thuong) — de khong nhap trung."""
     return {str(x.get("ten_dang_nhap", "")).lower() for f in glob.glob(os.path.join(DA, "data", "lo_*.json"))
-            for x in doc(f, []) if isinstance(x, dict)}
+            for d in [doc(f, [])] for x in (d.values() if isinstance(d, dict) else d) if isinstance(x, dict)}   # lo dang dict {"1": {...}} cung doc
 
 
 def doc_file_nick(tep):

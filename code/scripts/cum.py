@@ -116,7 +116,7 @@ def thu_tu_viec(viec: str) -> list[str]:
     return ([uu] if uu in ds else []) + [x for x in ds if x != uu]
 
 
-# CHU DE RIENG (06/12, nguoi dung: "may nay lam chu de khac may ben kia"): may co "chu_de_rieng": true trong data/may.json
+# CHU DE RIENG (06/12, nguoi dung: "may nay lam chu de khac may ben kia"): may co "chu_de_rieng": true trong data/may.json (06/12 chieu: = PHONG THI NGHIEM, cam giong may khac, 100% nick test)
 # tu lam viec chu de/kenh cho NICK CUA MINH (trong so chu de, chu de thu, tu khoa, tim kenh) va KHONG nhan tep chu de
 # cua may khac qua kho chung; cac may con lai bo qua may do khi chia viec chu de. Kho kenh duyet + tri thuc khac van gop chung.
 VIEC_CHU_DE = {"nghien_cuu_chu_de", "tim_kenh"}
@@ -127,16 +127,23 @@ def chu_de_rieng(tt: dict | None = None) -> bool:
     return bool((tt if tt is not None else may_nay()).get("chu_de_rieng"))
 
 
+def tu_lam(tt: dict | None = None) -> list:
+    """Viec chung ma may nay (hoac may co tong quan `tt`) TU LAM cho rieng minh (may.json "tu_lam", 07/12)."""
+    return list((tt if tt is not None else may_nay()).get("tu_lam") or [])
+
+
 def ai_phu_trach(viec: str, can: str | None = None, cho=4) -> str:
     """Ma may dau tien dang SONG (va co kha nang `can` neu dat) theo thu_tu_viec. May nay luon coi la song."""
     ma = may_nay()["ma_may"]; theo_ma = {x.get("ma"): x for x in ds_may(ca_may_nay=True)}
     if viec in VIEC_CHU_DE and chu_de_rieng(): return ma   # chu de rieng: tu lo cho minh
+    if viec in tu_lam(): return ma   # 07/12: may.json "tu_lam" — may nay tu lam viec do cho rieng minh
     for x in thu_tu_viec(viec):
         if x == ma:
             if not can or tong_quan_may_nay().get(can): return ma
             continue
         tt = hoi_may(theo_ma[x], cho) if x in theo_ma else None
         if tt and viec in VIEC_CHU_DE and chu_de_rieng(tt): continue   # may do chi lo chu de cua no
+        if tt and viec in tu_lam(tt): continue   # may do tu lam rieng → khong lam cho ca cum
         if tt and (not can or tt.get(can)): return x
     return ""
 
@@ -378,7 +385,8 @@ def main(a):
         if len(a) < 2: print("cần tên việc, vd: cum.py phu-trach tim_kenh"); return 2
         can = "co_the_day_web" if a[1] == "day_web" else None
         ai = ai_phu_trach(a[1], can); toi = may_nay()["ma_may"]
-        print(f"{'CO' if ai == toi else 'KHONG'} — việc {a[1]}: máy {ai or '(không máy nào làm được)'} phụ trách" + ("" if ai == toi else f", máy này ({toi}) bỏ qua"))
+        print(f"{'CO' if ai == toi else 'KHONG'} — việc {a[1]}: máy {ai or '(không máy nào làm được)'} phụ trách" + ("" if ai == toi else f", máy này ({toi}) bỏ qua")
+              + (" (máy này TỰ LÀM RIÊNG cho nick của mình — xem lời dặn)" if a[1] in tu_lam() else ""))
         return 0 if ai == toi else 1
     if a and a[0] == "kenh":
         k = kenh_may_khac(); print(f"Kênh các máy khác đang dùng: {len(k)}"); return 0

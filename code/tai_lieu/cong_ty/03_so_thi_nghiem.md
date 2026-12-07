@@ -12,6 +12,8 @@
 | 04/12 | ĐỀ XUẤT: điền 3–4 hashtag chủ đề cho nick nguồn ít hashtag | 20 nick | 7 ngày | đề xuất — hoặc bật AI caption (cần token DeepSeek) |
 | 05/12 | Kênh nguồn NHỎ (<50k sub) vs LỚN (≥50k) | CHỈ nick TEST lô 6t0: THỬ 410 411 413 414 422 425 430 434 440 451 453 454 461 463 465 · ĐỐI CHỨNG 412 415 421 423 431 432 433 442 462 464 424 441 443 450 455 (`data/thi_nghiem_kenh_nho.json`) — không xếp thêm thí nghiệm khác lên 30 nick này | 14/12 (task `so-ket-qua-kenh-nho`) | đang chạy (bật lịch 06/12) — chưa nhân rộng |
 | 05/12 | ĐỀ XUẤT: đổi Chrome 150→158 cho nick CŨ (kiểm 158 có tự làm view lên không, hay do lô acc) | 15 thử id 300–349 → chrome_version 158 / 15 đối chứng cùng dải, cùng chủ đề; loại nick newest/nuôi/kênh nhỏ; thử 2 nick trước | 7 ngày | đề xuất — chờ chỗ (7 đang chạy) + CHỈ khi so-chrome-158-150 (06/12) ủng hộ 158 |
+| 06/12 | [M2] Hashtag 4 tag theo niche vs để trống (AI caption không chạy, 0 hashtag) | 39 nick FR: 20 THỬ / 19 ĐỐI CHỨNG, ghép cặp cùng niche + cỡ kênh (`data/thi_nghiem_hashtag_m2.json`) | 13/12 | đang chạy — hoàn tác `scripts/thi_nghiem_hashtag_m2.py --hoan-tac` |
+| 06/12 | [M2] Kênh nguồn nhỏ <50k vs lớn | 10 THỬ / 10 ĐỐI CHỨNG nick FR kênh ≥50k | +7 ngày | ĐÃ DUYỆT, chờ kho kênh Shorts M2 (tìm kênh 06/12 tối) |
 
 ## Cập nhật 05/12 (người dùng duyệt hết)
 - A/B nuôi: DỜI so từ 09/12 → ~16/12 (mới 7/63 nick id≥398 đăng bài, lô 6t0 bật 06/12).

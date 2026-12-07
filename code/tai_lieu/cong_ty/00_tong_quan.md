@@ -8,6 +8,8 @@ Xưởng nuôi nick TikTok khán giả Mỹ. **Thành phẩm** = nick đủ đi�
 Số quan trọng nhất **không phải số nick đang nuôi, mà là số nick đạt chuẩn** và tốc độ nick tiến lên phễu.
 Quy mô: hết 12/2026 khoảng 2.000–3.000 nick là trần cao; 10.000 là mục tiêu xa. Chi phí không theo dõi.
 
+> 06/12: chuẩn agency + vòng đánh giá liên tục (so máy, test-and-learn, "xong" đúng nghĩa): `05_quy_trinh_chuan.md`.
+
 ## 2. Sơ đồ công ty (sắp lại 04/12 — mỗi việc CHỈ 1 phòng làm)
 | Phòng | Việc DUY NHẤT của phòng | Ai làm | Giờ |
 |---|---|---|---|

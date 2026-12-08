@@ -59,9 +59,11 @@ bat = {p for (p,) in c.execute("select profile_id from profile_schedules where e
 tat_ban = {p for p, x in pf.items() if x["folder"] in (3, 4)} | ban
 
 # ===== 1. QUET: phu du chua, co cu khong
-f = moi_nhat("data/sheet_tt_us/quet_*.jsonl")
+f = moi_nhat("data/sheet_tt_us/quet_[0-9]*.jsonl")  # 08/12: bo quet_lai_* (quet le vai nick) khoi chon file chinh
 if f:
     rows = jl(f); doc = {d["pid"] for d in rows if d.get("fl") is not None}
+    for f2 in glob.glob(os.path.join(DA, "data", "sheet_tt_us", "quet_lai_*.jsonl")):  # cong them nick quet lai sau file chinh
+        if os.path.getmtime(f2) >= os.path.getmtime(f): doc |= {d["pid"] for d in jl(f2) if d.get("fl") is not None}
     tuoi = (BAY.timestamp() - os.path.getmtime(f)) / 3600
     co_acc = {p for p, x in pf.items() if x["acc"]} - tat_ban
     thieu = sorted((bat & co_acc) - doc)
@@ -72,7 +74,10 @@ if f:
 f = moi_nhat("data/luot_xem/[0-9]*.jsonl")
 if f:
     ok = {d["pid"] for d in jl(f) if d.get("video")}
-    thieu = sorted(bat - ok)
+    # 08/12: nick chua co bai dang nao truoc luc do (lo vua bat) thi chua the do → khong tinh thieu
+    luc_do = dt.datetime.fromtimestamp(os.path.getmtime(f)).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M")
+    co_bai = {p for (p,) in c.execute("select distinct profile_id from post_history where result='success' and posted_at < ?", (luc_do,))}
+    thieu = sorted((bat & co_bai) - ok)
     tuoi = (BAY.timestamp() - os.path.getmtime(f)) / 3600
     tt = "ok" if len(thieu) <= 5 and tuoi < 30 else ("nghi" if len(thieu) <= 30 else "loi")
     muc("Quét", "Lượt xem", tt, f"đo được {len(bat & ok)}/{len(bat)} nick bật lịch ({tuoi:.0f} giờ trước)"
@@ -137,7 +142,10 @@ def _cat(t, n):
 # ===== 3. VIEC DEM: ket qua da doi chieu + phan hong da co huong xu ly chua
 f = moi_nhat("data/doi_ho_so_*.ket_qua.jsonl")
 if f:
-    rows = jl(f); hong = [d for d in rows if not d.get("ok")]
+    rows = jl(f)
+    cuoi = {}
+    for d in rows: cuoi[d["profile_id"]] = d  # 08/12: nick lam lai thanh cong sau do → tinh lan cuoi
+    rows = list(cuoi.values()); hong = [d for d in rows if not d.get("ok")]
     con_hong = [d["profile_id"] for d in hong if d["profile_id"] in pf and d["profile_id"] not in tat_ban]
     # da duoc lam lai thanh cong o file sau? → @ hien tai trong DB khac @ cu
     ly = collections.Counter(("@ đã có người dùng" if "isn" in d.get("chu", "") else _cat(d.get("chu", ""), 60)) for d in hong)

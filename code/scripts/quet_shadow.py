@@ -7,6 +7,7 @@
 Shadowban (nguong giong soi_0view.py, chi video cong khai, chua xoa, sau ngay gan kenh):
   CO     = >= 2 video du 6 gio tuoi, >= 80% bi co shadow
   0 VIEW = >= 3 video du 48 gio tuoi, >= 80% co < 5 view
+BO QUA nick co bai dau thanh cong chua du 48 gio (08/12): co 48h dau thuong tu het.
 Gap loi proxy -> dung, cho 15 phut chay lai "quet" (tu doc tiep).
 """
 import sys, os, json, time, shutil, datetime as dt
@@ -39,8 +40,13 @@ def loc():
         if x["pid"] not in cuoi or x.get("ok"): cuoi[x["pid"]] = x
     c = db_app.ket_noi()
     bat = {p for (p,) in c.execute("select profile_id from profile_schedules where enabled=1")}
-    ds, khong_doc = [], []
+    # 08/12 (nguoi dung duyet, bao cao data/nghien_cuu/chong_shadow_bai_dau_0812.md): nick moi bi co trong 48h dau ke tu
+    # bai dau da so tu het (~36h) → bai dau thanh cong chua du 48h thi BO QUA, khong tinh shadowban, khong chuyen folder.
+    moc48 = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=48)).strftime("%Y-%m-%dT%H:%M:%S")
+    bai_dau = dict(c.execute("select profile_id, min(posted_at) from post_history where result='success' group by profile_id"))
+    ds, khong_doc, moi_48h = [], [], []
     for pid in ds_nick():
+        if (bai_dau.get(pid) or "") > moc48: moi_48h.append(pid); continue
         x = cuoi.get(pid)
         if not x or not x.get("ok"): khong_doc.append(pid); continue
         v = [a for a in x["video"] if not a.get("isPrivate") and not a.get("isDelete") and (a.get("createTime") or 0) >= tu.get(pid, 0)]
@@ -51,9 +57,10 @@ def loc():
         if len(v6) >= 2 and co / len(v6) >= 0.8: ly.append(f"cờ {co}/{len(v6)}")
         if len(v48) >= 3 and khong / len(v48) >= 0.8: ly.append(f"0 view {khong}/{len(v48)}")
         if ly: ds.append({"pid": pid, "ly_do": ", ".join(ly), "dang_bat": pid in bat, "view_max": max([a.get("play") or 0 for a in v] or [0])})
-    json.dump({"luc": f"{dt.datetime.now():%Y-%m-%d %H:%M}", "shadow": ds, "khong_doc_duoc": khong_doc}, open(KQ, "w", encoding="utf-8"),
+    json.dump({"luc": f"{dt.datetime.now():%Y-%m-%d %H:%M}", "shadow": ds, "khong_doc_duoc": khong_doc, "bo_qua_bai_dau_duoi_48h": moi_48h}, open(KQ, "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     print(f"Quét {len(cuoi)} nick. SHADOWBAN: {len(ds)} (đang bật lịch {sum(d['dang_bat'] for d in ds)}). Không đọc được: {len(khong_doc)} {khong_doc}")
+    print(f"Bỏ qua {len(moi_48h)} nick bài đầu chưa đủ 48 giờ (cờ lúc đầu thường tự hết): {moi_48h[:20]}")
     for d in ds: print(f"  #{d['pid']}: {d['ly_do']}; view cao nhất {d['view_max']}; lịch {'BẬT' if d['dang_bat'] else 'tắt'}")
 
 

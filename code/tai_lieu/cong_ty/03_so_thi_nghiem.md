@@ -27,3 +27,4 @@
 - Chrome 158 vs 150: dòng "158 thắng" ở trên LỆCH — 150 ngoài id 200–299 (122 nick) view TV 591 ≈ 158 (624). HUỶ đề xuất đổi Chrome nick cũ. Giữ 158 cho nick mới (vô hại).
 - ĐỀ XUẤT: Short nguồn 61–120s cho 20 nick (vs 20 đối chứng) để vào Creator Rewards không mất view — 7 ngày — chờ chỗ (đang chạy >5), chi tiết data/cho_duyet.json `nc_0612_short_dai`.
 | 06/12 | ĐỀ XUẤT (Phòng Tối ưu): giờ đăng 12–14h giờ Mỹ ET vs giữ nguyên (view TV 555 vs ~300 trên số thô) | ≥15 nick/nhóm id chẵn/lẻ cùng chủ đề; loại nick hashtag cũ/TEST 2x2/kênh nhỏ/nuôi A/B/bóp | 7 ngày | đề xuất — chờ hashtag cũ (11/12) xong + duyệt |
+| 07/12 | [M2] ĐỀ XUẤT: caption tiếng Pháp (AI) vs nguyên tiêu đề YouTube tiếng Anh cho nick FR | 4 THỬ / 4 ĐỐI CHỨNG FR, chọn sau 13/12 | 7 ngày | đề xuất — chờ chỗ (hashtag M2 đến 13/12) + cần token DeepSeek; `data/cho_duyet.json` `nc_0712_caption_phap_m2` |

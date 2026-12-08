@@ -1,5 +1,5 @@
 {
- "cap_nhat": "2026-12-06",
+ "cap_nhat": "2026-12-07",
  "ghi_chu": "M2 PHONG THI NGHIEM tu 06/12 chieu: cam GIONG M1; trong so DEU 1.0 (thu deu moi chu de, khong uu tien) — Phong Noi dung M2 cham theo so lieu nuoc FR/UK roi ghi key thang vao so tri thuc.",
  "trong_so": {
   "ao thuat - mo hinh": 1.0,
@@ -25,12 +25,12 @@
   "hai - fail": "06/12 M2 thi nghiem: bat dau deu 1.0, chua co so lieu",
   "khoa hoc - su that": "06/12 M2 thi nghiem: bat dau deu 1.0, chua co so lieu",
   "meo vat - DIY": "06/12 M2 thi nghiem: bat dau deu 1.0, chua co so lieu",
-  "nau an - cong thuc": "06/12 M2 thi nghiem: bat dau deu 1.0, chua co so lieu",
+  "nau an - cong thuc": "07/12 FR: chi 3 nick bat co so (<5) → giu 1.0",
   "quan su - chien tranh": "06/12 M2 thi nghiem: bat dau deu 1.0, chua co so lieu",
-  "satisfying - phuc hoi": "06/12 M2 thi nghiem: bat dau deu 1.0, chua co so lieu",
+  "satisfying - phuc hoi": "07/12 FR so bo: 12 nick bat, +0.38 fl/nick/ngay (1.0x), view max TV 560 (1.8x); 10/18 fl tu #79; 5/17 nick bop 4/4 (29%, deu nick tat lich) → giu 1.0",
   "the hinh - suc khoe": "06/12 M2 thi nghiem: bat dau deu 1.0, chua co so lieu",
-  "thien nhien - sinh ton": "06/12 M2 thi nghiem: bat dau deu 1.0, chua co so lieu",
-  "thu cung - dong vat": "06/12 M2 thi nghiem: bat dau deu 1.0, chua co so lieu",
+  "thien nhien - sinh ton": "07/12 FR: chi 3 nick bat co so (<5) → giu 1.0",
+  "thu cung - dong vat": "07/12 FR so bo: 7 nick bat, +0.43 fl/nick/ngay (may 0.36, 1.2x), view max TV 429 (may 310, 1.4x); 4 ngay, 7/12 fl tu #56 → giu 1.0 (chua du chac)",
   "ve - nghe thuat": "06/12 M2 thi nghiem: bat dau deu 1.0, chua co so lieu",
   "xe - may moc": "06/12 M2 thi nghiem: bat dau deu 1.0, chua co so lieu"
  }

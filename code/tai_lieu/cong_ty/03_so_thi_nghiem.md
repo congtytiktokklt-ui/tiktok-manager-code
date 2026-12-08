@@ -31,3 +31,5 @@
 ## Cập nhật 07/12 (Phòng Nghiên cứu)
 - GỬI Phòng Nội dung (chấm vòng chủ đề thử ~11/12): bỏ bài ngày đầu của mỗi nick và lô uk 03–04/12 (profile 392–406), áp cùng cách cho mọi chủ đề; lô fvia bài ngày đầu 90% bị bóp. Chi tiết data/nghien_cuu/2026-12-07.md.
 - QUAN SÁT (không đổi gì): lô 6t0 có 25 nick Chrome 150 / 25 nick 158 → Phòng Nghiên cứu so view 48h ngày 10/12, +fl ngày 14/12.
+| 06/12 | ĐỀ XUẤT (Phòng Tối ưu): giờ đăng 12–14h giờ Mỹ ET vs giữ nguyên (view TV 555 vs ~300 trên số thô) | ≥15 nick/nhóm id chẵn/lẻ cùng chủ đề; loại nick hashtag cũ/TEST 2x2/kênh nhỏ/nuôi A/B/bóp | 7 ngày | đề xuất — chờ hashtag cũ (11/12) xong + duyệt |
+| 07/12 | [M2] ĐỀ XUẤT: caption tiếng Pháp (AI) vs nguyên tiêu đề YouTube tiếng Anh cho nick FR | 4 THỬ / 4 ĐỐI CHỨNG FR, chọn sau 13/12 | 7 ngày | đề xuất — chờ chỗ (hashtag M2 đến 13/12) + cần token DeepSeek; `data/cho_duyet.json` `nc_0712_caption_phap_m2` |

@@ -87,6 +87,18 @@
    "tu_ngay": "2026-12-06",
    "nguon": "M2 phong thi nghiem",
    "ly_do": "ho hang xep hang/so sanh (dang thu), keyword san co 10"
+  },
+  "trick shot - kheo tay": {
+   "trang_thai": "tim_kenh",
+   "so_nick_muc": 6,
+   "ngay_mo": "2026-12-07",
+   "ly_do": "Short nhieu view nhat YouTube la trick shot doi (Guinness 03/2026, 4,66 ty); ho hang satisfying (dang dan dau view FR). Khong sung, khong the thao ban quyen"
+  },
+  "cuu ho dong vat": {
+   "trang_thai": "tim_kenh",
+   "so_nick_muc": 6,
+   "ngay_mo": "2026-12-07",
+   "ly_do": "Ho hang thu cung (FR 1.2x fl, 1.4x view); top video may la cuu ho (#55 774/744 view); Short chó hoang top 26 the gioi 394tr view"
   }
  },
  "lich_su": [
@@ -191,6 +203,27 @@
    "tu": "-",
    "toi": "tim_kenh",
    "so_lieu": "mo them 2 chu de de du 14 (12 dang_thu + 2); chua co so lieu cham"
+  },
+  {
+   "ngay": "2026-12-07",
+   "chu_de": "trick shot - kheo tay",
+   "tu": "moi",
+   "toi": "tim_kenh",
+   "so_lieu": "du 16 chu de thu (14 → 16); Short nhieu view nhat YouTube la trick shot doi (Guinness 03"
+  },
+  {
+   "ngay": "2026-12-07",
+   "chu_de": "cuu ho dong vat",
+   "tu": "moi",
+   "toi": "tim_kenh",
+   "so_lieu": "du 16 chu de thu (14 → 16); Ho hang thu cung (FR 1.2x fl, 1.4x view); top video may la c"
+  },
+  {
+   "ngay": "2026-12-07",
+   "chu_de": "trang trai - nong trai",
+   "tu": "dang_thu",
+   "toi": "dang_thu",
+   "so_lieu": "FR 5 nick gan nhung 2 tat lich; 3 nick bat +0.25 fl/ngay (0.7x), view max TV 239 (0.8x) → o giua, giu them; chua du 5 nick song"
   }
  ],
  "ghi_chu_m2": "06/12 M2 PHONG THI NGHIEM: 100% nick moi vao chu de thu (moi chu de 5 nick), tim key thang cho nuoc ngoai My."

@@ -29,8 +29,9 @@ def tom_tat_may_nay() -> dict:
           for n, r, m in wb.ds_bao_cao() if dt.date.fromtimestamp(m) == hn and n not in KHONG_LA_BAO_CAO]
     phan = wb.chia_muc(wb.doc("tasks/lessons.md"))
     bai_hoc = [wb.an_nhay_cam(t) for t, _ in phan[1:]][-3:][::-1]
-    cho = {k: {"viec": wb.an_nhay_cam(str(v.get("viec", k))), "de_xuat": wb.an_nhay_cam(str(v.get("de_xuat", ""))), "tu_ngay": v.get("tu_ngay", "")}
-           for k, v in (wb.jdoc("data/cho_duyet.json", {}) or {}).items()}
+    cho = {k: {"viec": wb.an_nhay_cam(str(v.get("viec", k))), "de_xuat": wb.an_nhay_cam(str(v.get("de_xuat", ""))), "tu_ngay": v.get("tu_ngay", ""),
+               "loai": wb.cd.loai(v)}   # 08/12: quyet / theo_doi
+           for k, v in (wb.jdoc("data/cho_duyet.json", {}) or {}).items() if isinstance(v, dict)}
     return {"may": cum.tong_quan_may_nay(), "cho_duyet": cho, "bao_cao_hom_nay": bc, "bai_hoc_moi": bai_hoc,
             "luc": dt.datetime.now().strftime("%Y-%m-%d %H:%M")}
 
@@ -57,6 +58,7 @@ def trang_ca_cum(ds: list[dict], tinh: bool) -> bytes:
 
     tong = {"nick_doc": 0, "bat_lich": 0, "tong_fl": 0, "tang_fl_1n": 0, "ok24": 0, "loi24": 0, "du_gio_hang": 0, "du_cr": 0}
     hang, cq, bc, bh = [], [], [], []
+    theo = {}   # 08/12: viec AI theo doi (moi may)
     pbs = {(x.get("tt") or {}).get("may", {}).get("phien_ban_code") for x in ds if x.get("tt")}
     for x in ds:
         tt = x.get("tt") or {}; m = tt.get("may") or {}; cs = m.get("chi_so") or {}
@@ -74,7 +76,8 @@ def trang_ca_cum(ds: list[dict], tinh: bool) -> bytes:
                     f'<td>{cs.get("ok24", "—")} / <span style="color:var(--do)">{cs.get("loi24", "—")}</span></td>'
                     f'<td>{cs.get("du_gio_hang", "—")} / {cs.get("du_cr", "—")}</td></tr>')
         for k, v in (tt.get("cho_duyet") or {}).items():
-            cq.append(wb.the_viec(v.get("viec", k), v.get("de_xuat", ""), v.get("tu_ngay", ""), x["ma"]))
+            if v.get("loai") == "theo_doi": theo[f'{x["ma"]}:{k}'] = {**v, "_may": x["ma"]}   # 08/12: gap rieng
+            else: cq.append(wb.the_viec(v.get("viec", k), v.get("de_xuat", ""), v.get("tu_ngay", ""), x["ma"]))
         for b in tt.get("bao_cao_hom_nay") or []:
             bc.append(f'<a class="the-link" href="{link_bc(x, b)}">📄 [{e(x["ma"])}] {e(b.get("ten"))}<small>{e(b.get("nhom"))} · {e(b.get("luc", ""))}</small></a>')
         for t in tt.get("bai_hoc_moi") or []:
@@ -89,7 +92,7 @@ def trang_ca_cum(ds: list[dict], tinh: bool) -> bytes:
 <main class="xem">
 <div class="khoi"><h2>🖥 Các máy <small>(ngang hàng, mỗi máy nuôi nick riêng)</small></h2><div class="cuon"><table>{th}<tbody>{"".join(hang)}{cong}</tbody></table></div>
 <small class="mo">Bấm tên máy để xem đủ bảng của máy đó. "lệch" = hai máy đang chạy hai bản code khác nhau (tự khớp lại sau lần gộp kho chung buổi sáng).</small></div>
-<div class="khoi"><h2>🙋 Cần bạn quyết <span class="dem">{len(cq)}</span></h2><p class="gt">Muốn làm / không làm: nhắn cho Claude ở máy đó.</p>{"".join(cq) or '<div class="trong">Không máy nào cần bạn quyết 🎉</div>'}</div>
+<div class="khoi"><h2>🙋 Cần bạn quyết <span class="dem">{len(cq)}</span></h2><p class="gt">Muốn làm / không làm: nhắn cho Claude ở máy đó.</p>{"".join(cq) or '<div class="trong">Không máy nào cần bạn quyết 🎉</div>'}{wb.the_theo_doi(theo, lambda k, v: v.get("_may", ""))}</div>
 <div class="khoi"><h2>📄 Báo cáo hôm nay (mọi máy)</h2><div class="luoi-link">{"".join(bc) or '<div class="trong">Chưa có báo cáo hôm nay</div>'}</div></div>
 <div class="khoi"><h2>💡 Bài học mới (mọi máy học của nhau)</h2>{"".join(bh) or '<div class="trong">Chưa có</div>'}</div>
 <div class="khoi"><h2>Bảng từng máy</h2><div class="luoi-link">{nut}</div></div>

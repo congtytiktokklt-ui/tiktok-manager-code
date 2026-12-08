@@ -33,6 +33,7 @@ from urllib.parse import parse_qs, quote, urlparse
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import web_tong_quan as wtq  # noqa: E402
+import cho_duyet as cd  # noqa: E402  (08/12: viec can ban / AI theo doi)
 
 DA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BANG = os.path.join(DA, "data", "cong_ty", "bang_dieu_khien.html")
@@ -72,6 +73,7 @@ NHOM_BAO_CAO = [   # 04/12: xep theo phong ban (tai_lieu/cong_ty/00_tong_quan.md
     ("Phòng Nội dung (chủ đề, kênh)", "data/nghien_cuu_chu_de/*.md"),
     ("Phòng Kỹ thuật (lỗi, bóp, Trùng)", "data/ky_thuat/*.md"),
     ("Phòng Nghiên cứu (R&D)", "data/nghien_cuu/*.md"),
+    ("Phòng Tối ưu (tiêu đề, giờ đăng)", "data/toi_uu/*.md"),   # 08/12: truoc chua len web
     ("Giám đốc điều hành (tuần)", "data/bao_cao_tuan/*.md"),
     ("Tổng kết tháng", "data/bao_cao_thang/*.md"),
     ("Tình hình đăng bài", "data/tinh_hinh_dang_bai_*.md"),
@@ -352,14 +354,24 @@ def the_viec(viec, de_xuat, tu_ngay, ma: str = "") -> str:
             if than else f'<div class="viec"><b>{nhan}{e(v)}</b><small>từ {e(tu_ngay)}</small></div>')
 
 
+def the_theo_doi(theo: dict, ma_cua=None) -> str:
+    """08/12: viec AI dang tu lo / thi nghiem dang chay — gap lai, khong tinh la viec can ban."""
+    if not theo: return ""
+    the = "".join(the_viec(v.get("viec", k), v.get("de_xuat", ""), v.get("tu_ngay", ""), ma_cua(k, v) if ma_cua else "").replace('class="viec"', 'class="viec theo"')
+                  for k, v in theo.items())
+    return f'<details class="theo-doi"><summary>🤖 AI đang theo dõi ({len(theo)}) — không cần bạn làm gì</summary>{the}</details>'
+
+
 def tab_hom_nay() -> str:
     hn = dt.date.today()
     mau_ngay = re.compile(rf"(?<!\d)0?{hn.day}/{hn.month:02d}(?!\d)")
     # can quyet — chu de hieu (bo ten script/file/lenh: phan M1 06/12)
-    cho = jdoc("data/cho_duyet.json", {})
+    # 08/12: chi viec CAN BAN; viec AI tu theo doi / thi nghiem dang chay gap rieng (scripts/cho_duyet.py)
+    cho, theo = cd.chia(jdoc("data/cho_duyet.json", {}) or {})
     cq = "".join(the_viec(v.get("viec", k), v.get("de_xuat", ""), v.get("tu_ngay", "")) for k, v in cho.items())
     cq = (cq + '<p class="gt">Muốn làm / không làm: nhắn cho Claude, ví dụ "duyệt việc đổi kênh UK" hoặc "bỏ việc đó".</p>') if cq \
         else '<div class="trong">Không có việc nào cần bạn quyết 🎉</div>'
+    cq += the_theo_doi(theo)
     # viec may (Windows) hom nay
     hang = []
     for t in sorted(task_windows(), key=lambda x: x.get("cuoi") or ""):
@@ -521,7 +533,7 @@ def tab_cum() -> str:
 # 02/12 soat: tim kenh doi 23:00 → 18:30 de task 21:30 duyet ngay trong toi
 def tab_tong() -> str:
     """04/12: tong quan ve tu so_lieu.json; chua co file → hien bang cu (iframe)."""
-    nd = wtq.tab_tong_quan(jdoc("data/cho_duyet.json", {}))
+    nd = wtq.tab_tong_quan(cd.chia(jdoc("data/cho_duyet.json", {}) or {})[0])
     if nd: return nd
     src = "bang.html" if CHE_DO_TINH[0] else "/bang"
     return f'<iframe id="khung" src="{src}" title="Bảng tổng quan"></iframe>'
@@ -606,7 +618,7 @@ details[open]>summary:before{transform:rotate(45deg)}
 .khoi>details,.danh-muc>details{border-top:1px solid var(--vien)}
 details.khoi>summary{padding:0}details.khoi>summary h2{margin:0;flex:1}details.khoi[open]>summary{margin-bottom:10px}
 .viec{border:1px solid var(--vien);border-left:4px solid var(--vang);padding:10px 12px;margin:8px 0;background:var(--nen);border-radius:10px}.viec b{display:block}.viec small{display:block;color:var(--mo);margin-top:4px;font-size:13px;font-weight:400}
-details.viec>summary{padding:0;font-weight:600}details.viec[open]>summary{margin-bottom:6px}details.viec p{font-size:14px}
+details.viec>summary{padding:0;font-weight:600}.viec.theo{border-left-color:var(--vien)}details.theo-doi{margin-top:10px}details.theo-doi>summary{color:var(--mo);font-size:14px;cursor:pointer}details.viec[open]>summary{margin-bottom:6px}details.viec p{font-size:14px}
 .dem{background:var(--do);color:#fff;border-radius:10px;padding:0 8px;font-size:13px;vertical-align:2px}
 .nhan{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
 .xanh{background:color-mix(in srgb,var(--xanh) 14%,transparent);color:var(--xanh)}.xanh-d{background:color-mix(in srgb,var(--nhan) 14%,transparent);color:var(--nhan)}
@@ -755,7 +767,7 @@ def _cac_may() -> tuple[str, str, list[tuple[str, str, bool]]]:
 def trang_chinh() -> bytes:
     try: luc = os.path.getmtime(BANG); cn = dt.datetime.fromtimestamp(luc).strftime("%H:%M %d/%m")
     except OSError: luc, cn = time.time(), "?"
-    so_cho = len(jdoc("data/cho_duyet.json", {}) or {})
+    so_cho = len(cd.chia(jdoc("data/cho_duyet.json", {}) or {})[0])
     hieu = lambda k: f'<span class="so-hieu">{so_cho}</span>' if k == "homnay" and so_cho else ""
     tabs = "".join(f'<a href="#{k}" data-t="{k}">{b} {e(t)}{hieu(k)}</a>' for k, b, t, _, _ in TABS)
     noi = []

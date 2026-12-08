@@ -1,0 +1,100 @@
+"""VIEC CHO NGUOI DUNG — data/cho_duyet.json (08/12/2026).
+
+Truoc 08/12: viec chi duoc bo khi bao cao sang/toi chay (doc todo.md) → nguoi dung xu ly roi web van hien,
+thi nghiem dang chay / viec AI tu theo doi cung nam chung muc "Can ban quyet" → danh sach dai, khong ai don.
+
+Moi viec co "loai":
+  "quyet"    = CAN NGUOI DUNG lam/quyet (duyet doi kenh, bao shop, gia han proxy...) → web dem + hien len dau
+  "theo_doi" = AI dang lo / thi nghiem dang chay / chi de biet → web gap lai "AI dang theo doi", KHONG dem
+  Khong ghi loai: co "da_duyet" hoac "so_ket_qua" → theo_doi, con lai → quyet.
+
+LUAT (moi phien, moi nhan vien AI): xu ly xong / nguoi dung da quyet 1 viec → chay NGAY `xong`, dung de cho bao cao.
+  py -X utf8 scripts/cho_duyet.py                          liet ke (2 nhom)
+  py -X utf8 scripts/cho_duyet.py xong <ma> "<ket qua>"    bo khoi danh sach (luu lich su data/cho_duyet_xong.jsonl) + day web ngay
+  py -X utf8 scripts/cho_duyet.py them <ma> "<viec>" "<de xuat>" [--theo-doi]
+  py -X utf8 scripts/cho_duyet.py loai <ma> quyet|theo_doi
+  them --khong-day vao xong/them/loai neu khong muon day web (vd dang sua nhieu muc, day 1 lan cuoi).
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import subprocess
+import sys
+
+DA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TEP = os.path.join(DA, "data", "cho_duyet.json")
+TEP_XONG = os.path.join(DA, "data", "cho_duyet_xong.jsonl")
+
+
+def doc() -> dict:
+    try:
+        with open(TEP, encoding="utf-8") as f: d = json.load(f)
+        return d if isinstance(d, dict) else {}
+    except (OSError, ValueError): return {}
+
+
+def ghi(d: dict) -> None:
+    tam = TEP + ".tam"
+    with open(tam, "w", encoding="utf-8") as f: json.dump(d, f, ensure_ascii=False, indent=1)
+    os.replace(tam, TEP)
+
+
+def loai(v: dict) -> str:
+    if v.get("loai") in ("quyet", "theo_doi"): return v["loai"]
+    return "theo_doi" if (v.get("da_duyet") or v.get("so_ket_qua")) else "quyet"
+
+
+def chia(d: dict | None = None) -> tuple[dict, dict]:
+    """→ (can quyet, theo doi)."""
+    d = doc() if d is None else d
+    q = {k: v for k, v in d.items() if isinstance(v, dict) and loai(v) == "quyet"}
+    return q, {k: v for k, v in d.items() if k not in q}
+
+
+def day_web() -> None:
+    """Day web ngay de nguoi dung thay danh sach moi (link_web --day: may khong day web thi nho may day web)."""
+    try:
+        r = subprocess.run([sys.executable, "-X", "utf8", os.path.join(DA, "scripts", "link_web.py"), "--day"],
+                           cwd=DA, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=1200)
+        dong = [x for x in (r.stdout or "").splitlines() if x.strip()]
+        print(dong[-1] if dong else "(đẩy web: không có thông báo)")
+    except Exception as loi: print(f"[!] không đẩy được web: {loi}")
+
+
+def main() -> int:
+    a = [x for x in sys.argv[1:] if not x.startswith("--")]
+    co_day = "--khong-day" not in sys.argv
+    d = doc()
+    if not a:
+        q, t = chia(d)
+        print(f"CẦN BẠN QUYẾT ({len(q)}):")
+        for k, v in q.items(): print(f"  - {k}: {str(v.get('viec', ''))[:150]}")
+        print(f"AI ĐANG THEO DÕI ({len(t)}):")
+        for k, v in t.items(): print(f"  - {k}: {str(v.get('viec', ''))[:150]}")
+        return 0
+    lenh = a[0]
+    if lenh == "xong" and len(a) >= 2:
+        ma, kq = a[1], (a[2] if len(a) > 2 else "")
+        if ma not in d: print(f"Không có việc '{ma}'. Đang có: {', '.join(d)}"); return 1
+        v = d.pop(ma)
+        with open(TEP_XONG, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"ma": ma, "luc": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "ket_qua": kq, **v}, ensure_ascii=False) + "\n")
+        ghi(d); print(f"Đã bỏ '{ma}' khỏi danh sách (còn {len(d)}).")
+    elif lenh == "them" and len(a) >= 3:
+        ma = a[1]
+        v = {"viec": a[2], "de_xuat": a[3] if len(a) > 3 else "", "tu_ngay": dt.date.today().isoformat(),
+             "loai": "theo_doi" if "--theo-doi" in sys.argv else "quyet", "da_nhac_qua_han": False}
+        d[ma] = {**d.get(ma, {}), **v}; ghi(d); print(f"Đã ghi '{ma}' ({v['loai']}).")
+    elif lenh == "loai" and len(a) >= 3 and a[2] in ("quyet", "theo_doi"):
+        if a[1] not in d: print(f"Không có việc '{a[1]}'"); return 1
+        d[a[1]]["loai"] = a[2]; ghi(d); print(f"'{a[1]}' → {a[2]}")
+    else:
+        print(__doc__); return 2
+    if co_day: day_web()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

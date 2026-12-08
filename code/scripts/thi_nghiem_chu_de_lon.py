@@ -46,6 +46,11 @@ def luu(d):
     os.replace(tam, TEP)
 
 
+def muc_cua(d, cd):
+    """08/12: muc nick rieng tung chu de (vd "tre: nhay" chi 2 nick vi rui ro nhac ban quyen/tre con), mac dinh muc_moi_chu_de."""
+    return int((d.get("muc_rieng") or {}).get(cd, d.get("muc_moi_chu_de", 6)))
+
+
 def dang_chay(d=None):
     return (d or doc()).get("trang_thai") == "dang_gan"
 
@@ -79,7 +84,7 @@ def chon_kenh(pids, tru_cid=(), d=None, kho=None):
         return [n for n in (da_co + moi)[:so_ng] if nhom[lon][n]]
 
     for pid in pids:
-        con = [cd for cd in thu_tu if dem_lon[cd] < muc and ngach_cua(cd)]
+        con = [cd for cd in thu_tu if dem_lon[cd] < muc_cua(d, cd) and ngach_cua(cd)]
         if not con: break   # chu de nao cung du / het kenh -> nick con lai di cach cu
         con.sort(key=lambda cd: (dem_lon[cd], thu_tu.index(cd)))
         lon = con[0] if not (con[0] == truoc and len(con) > 1) else con[1]   # 2 nick ke nhau khac chu de
@@ -99,7 +104,7 @@ def ghi_nhan(ds):
         d["nick"].append(x); co.add(x["pid"]); n += 1
     if d["trang_thai"] == "dang_gan":
         muc = int(d.get("muc_moi_chu_de", 6)); dem = collections.Counter(x["lon"] for x in d["nick"])
-        if all(dem[cd] >= muc for cd in d["chu_de_lon"]): d["trang_thai"] = "du"; d["du_luc"] = dt.datetime.now().isoformat(timespec="seconds")
+        if all(dem[cd] >= muc_cua(d, cd) for cd in d["chu_de_lon"]): d["trang_thai"] = "du"; d["du_luc"] = dt.datetime.now().isoformat(timespec="seconds")
     luu(d)
     return n
 
@@ -113,7 +118,7 @@ def in_tien_do():
     print(f"Thí nghiệm: {d['ten']} | trạng thái: {d['trang_thai']} | mục {muc} nick/chủ đề | đã gán {len(d['nick'])} nick")
     for cd in d["chu_de_lon"]:
         n = sum(g[cd].values())
-        print(f"  {chu_de_lon.TEN_VN.get(cd, cd):22s} {n}/{muc} nick | kho còn {k_lon[cd]:3d} kênh | " + ", ".join(f"{a} {b}" for a, b in g[cd].most_common()))
+        print(f"  {chu_de_lon.TEN_VN.get(cd, cd):22s} {n}/{muc_cua(d, cd)} nick | kho còn {k_lon[cd]:3d} kênh | " + ", ".join(f"{a} {b}" for a, b in g[cd].most_common()))
 
 
 if __name__ == "__main__":

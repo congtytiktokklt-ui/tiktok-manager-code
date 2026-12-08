@@ -146,6 +146,37 @@ CHU_DE_LON = {
   "what if / gia thuyet": r"what if|what would happen",
   "su that thu vi": r"\bfacts?\b|did you know|explained",
  },
+ # 08/12 nguoi dung "Them di": nhom chu de cho khan gia TRE 18-34 (Studio: quan su/fail/DIY toan follower 55+). NE TRE CON:
+ # kenh nhom "tre" co tieu de mau dinh _TRE_CON (Minecraft/Roblox/Fortnite/MrBeast/kids/school...) bi loai o kenh_thi_nghiem.
+ # Dat TRUOC "hai" de prank/thu thach khong bi "funny" cuop; chu de khac dung truoc giu nguyen nhan cu.
+ "tre: prank / troll": {
+  "prank camera an": r"hidden camera|candid camera",
+  "prank duong pho": r"public prank|street prank|prank(ing|ed)? (on )?strangers|pranking people|\bstrangers?\b|freaks? out|\bbushman\b|\bscar(e|ed|ing)\b|\bscream",
+  "troll": r"\btroll",
+  "prank chung": r"\bprank",
+ },
+ "tre: thu thach": {
+  "thu thach an uong": r"(spicy|hot chip|hot sauce|pepper|eating|food|one chip) challenge|\bcarolina reaper|\bspic(y|e)\b",
+  "thu thach suc manh": r"(strength|grip|pull ?ups?|push ?ups?|gym|plank|hang) challenge|arm ?wrestl|dead ?hang|burpee|\blimbo\b|\$\d+ a (pull|push|burpee)",
+  "thu thach chung": r"\bchallenge",
+ },
+ "tre: phong van duong pho": {
+  "phong van duong pho": r"street interview|asking (strangers|people|random)|interview(ing)? strangers|man on the street"
+                         r"|what do you do for (a )?living|how much do you make|rate (my|your|his|her) (outfit|fit)",
+ },
+ "tre: gaming": {
+  "gta": r"\bgta\b|grand theft auto",
+  "game kinh di": r"horror game|scary game|jump ?scare",
+  "game ban sung": r"call of duty|\bcod\b|warzone|valorant|\bcs2\b|counter[- ]strike|\bapex|battlefield|\bfps\b",
+  "gaming chung": r"\bgaming\b|gameplay|\bgamers?\b|\bps5\b|\bxbox\b",
+ },
+ "tre: gym / calisthenics": {
+  "calisthenics": r"calisthenics|street workout|muscle ?ups?|planche|front lever",
+  "gym / ta": r"\bgym\b|deadlift|bench press|\bsquats?\b|powerlift|bodybuild|\blifting\b|gym ?bro|\bcurls?\b|pull-?ups?|\bbiceps?\b|\bflex\b|\bpump\b|fitness transformation|\bworkouts?\b|creatine|shoulder press|\bmuscles?\b|heavy weights|\bdumbbell",
+ },
+ "tre: nhay": {
+  "nhay": r"\bdanc(e|es|ing|er|ers)\b|choreograph|\bshuffle\b",
+ },
  "hai": {
   "fail": r"\bfails?\b|try not to laugh|\boops\b|gone wrong",
   "skit / hai kich": r"\bskits?\b|comedy|when your|when you|\bpov\b|be like",
@@ -157,7 +188,7 @@ CHU_DE_LON = {
 TEN_VN = {"thuy sinh": "thủy sinh", "quan su": "quân sự", "lich su": "lịch sử", "the thao": "thể thao", "du lich": "du lịch",
           "nha cua / xay dung": "nhà cửa/xây dựng", "sinh ton / cau ca": "sinh tồn/câu cá", "thu cung": "thú cưng", "do an": "đồ ăn",
           "nghe thuat / thu cong": "nghệ thuật/thủ công", "meo vat / DIY": "mẹo vặt/DIY", "xe / may moc": "xe/máy móc",
-          "satisfying": "satisfying", "khoa hoc / su that": "khoa học/sự thật", "hai": "hài",
+          "satisfying": "satisfying", "khoa hoc / su that": "khoa học/sự thật", "hai": "hài", "tre: prank / troll": "trẻ: prank/troll", "tre: thu thach": "trẻ: thử thách", "tre: phong van duong pho": "trẻ: phỏng vấn phố", "tre: gaming": "trẻ: gaming", "tre: gym / calisthenics": "trẻ: gym", "tre: nhay": "trẻ: nhảy",
           "nha may / san xuat": "nhà máy/sản xuất"}   # 08/12
 _RX = {lon: [(nho, re.compile(rx, re.I)) for nho, rx in ng.items()] for lon, ng in CHU_DE_LON.items()}
 
@@ -226,6 +257,9 @@ def tieng_anh(titles, nguong=0.7):
 
 NUOC_ANH = {None, "", "united states", "united kingdom", "canada", "australia", "new zealand", "ireland"}
 SUB_TOI_DA = 100_000
+# 08/12: dau hieu khan gia TRE CON (nhom chu de "tre:" chi lay kenh KHONG co tieu de mau nao dinh)
+_TRE_CON = re.compile(r"minecraft|roblox|fortnite|skibidi|mr ?beast|kids?|child|family|toys?|baby|cocomelon|cartoon"
+                      r"|brawl stars|among us|gacha|toca|poppy playtime|fnaf|sprunki|school|teacher|mom|dad|sister|brother", re.I)
 
 
 def kenh_thi_nghiem(ds=None):
@@ -243,6 +277,7 @@ def kenh_thi_nghiem(ds=None):
         if not tieng_anh(mau)[0]: continue
         lon, nho, tl = phan_loai(mau, nguong=0.5)   # kenh thi nghiem: >= 1/2 tieu de mau dung chu de (kenh "thuan")
         if lon == "?": continue
+        if lon.startswith("tre:") and any(_TRE_CON.search(t or "") for t in mau): continue   # 08/12: ne tre con
         ra.append({**k, "lon": lon, "ngach": nho, "khop": tl})
     return ra
 

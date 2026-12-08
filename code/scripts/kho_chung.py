@@ -168,7 +168,13 @@ def ai_thieu() -> list[str]:
     return [t["taskId"] for t in ds_ai() if not os.path.exists(os.path.join(TASK_AI, t["taskId"], "SKILL.md"))]
 
 
-THUOC_TINH_GIT = b"# 07/12: luu LF trong kho (M1 CRLF / M2 LF tung lam xung dot ca tep)\n* text=auto\n*.bat text eol=crlf\n*.cmd text eol=crlf\n*.ps1 text eol=crlf\n"
+THUOC_TINH_GIT = (b"# 07/12: luu LF trong kho (M1 CRLF / M2 LF tung lam xung dot ca tep)\n* text=auto\n*.bat text eol=crlf\n*.cmd text eol=crlf\n*.ps1 text eol=crlf\n"
+                  # 08/12: so CHI VIET THEM (2 may cung them dong cuoi so → xung dot moi sang, M2 ket 07-08/12)
+                  # → merge=union: giu dong cua CA HAI may. Chi dung cho so/nhat ky, KHONG dung cho code.
+                  b"code/tai_lieu/cong_ty/03_so_thi_nghiem.md merge=union\n"
+                  b"code/tai_lieu/cong_ty/04_so_tri_thuc*.md merge=union\n"
+                  b"bai_hoc/*.md merge=union\n"
+                  b"*.jsonl merge=union\n")
 
 
 def giong(a, b) -> bool:

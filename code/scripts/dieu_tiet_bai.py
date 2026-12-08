@@ -140,3 +140,11 @@ def main():
 
 if __name__ == "__main__":
     main()
+    # 08/12 (nguoi dung duyet ke hoach 10k): sau dieu tiet -> luat tang bai (qua 7 ngay sach len 2, ngoi sao T len 3)
+    # roi luat tu doi kenh nick chet view (chi luot 08:10). Loi o day khong lam hong dieu tiet.
+    for _ten in ("tang_bai", "doi_kenh_tu_dong"):
+        if _ten == "doi_kenh_tu_dong" and dt.datetime.now().hour >= 12: continue
+        try:
+            __import__(_ten).main("--that" in sys.argv)
+        except Exception as _loi:
+            ghi(f"{_ten} LỖI: {_loi!r}")

@@ -358,6 +358,8 @@ def main():
     tasks = task_windows()
     task_loi = [t for t in tasks if t["ket_qua"].startswith("LỖI")]
     cho = jload(os.path.join(DA, "data", "cho_duyet.json"), {}) or {}
+    import cho_duyet as _cd  # 08/12: tach viec can nguoi dung quyet / AI tu theo doi
+    cho, cho_theo = _cd.chia(cho)
     dt_giam = len(jload(os.path.join(DA, "data", "dieu_tiet", "trang_thai.json"), {}) or {})
     tg = hom["tang_fl_tb_nick"]
     phong = [
@@ -404,7 +406,8 @@ def main():
         a(f"## Điều phối trình duyệt: {so_cho} chỗ đang giữ / tối đa {dp.toi_da()}" + (f", ĐANG NGHỈ 407 tới {dt.datetime.fromtimestamp(nghi):%H:%M}" if nghi > BAY_GIO.timestamp() else ""))
     except Exception as ex: a(f"## Điều phối trình duyệt: không đọc được ({ex})")
     a("## Nhân viên lỗi: " + (", ".join(f"{t['ten']} ({t['ket_qua']})" for t in task_loi) or "không"))
-    a("## Chờ người dùng: " + ("; ".join(v.get("viec", k) for k, v in cho.items()) or "không"))
+    a("## Chờ người dùng quyết: " + ("; ".join(v.get("viec", k) for k, v in cho.items()) or "không"))
+    a("## AI tự theo dõi (không cần người dùng): " + ("; ".join(v.get("viec", k)[:90] for k, v in cho_theo.items()) or "không"))
     a("## Lịch sử (ngày: tổng fl, +fl, TB/nick, đủ 1k, lỗi%): " + " | ".join(
         f"{x['ngay'][5:]}: {x['tong_fl']}, {x['tang_fl_1n']:+}, {x['tang_fl_tb_nick']}, {x['du_gio_hang']}, {pct(x['loi24'], x['ok24'] + x['loi24']):.0f}%" for x in lich_su[-8:]))
     open(os.path.join(RA, "tom_tat.md"), "w", encoding="utf-8").write("\n".join(w) + "\n")

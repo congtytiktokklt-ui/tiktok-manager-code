@@ -35,3 +35,9 @@
 | 07/12 | [M2] ĐỀ XUẤT: caption tiếng Pháp (AI) vs nguyên tiêu đề YouTube tiếng Anh cho nick FR | 4 THỬ / 4 ĐỐI CHỨNG FR, chọn sau 13/12 | 7 ngày | đề xuất — chờ chỗ (hashtag M2 đến 13/12) + cần token DeepSeek; `data/cho_duyet.json` `nc_0712_caption_phap_m2` |
 
 | 08/12 | Giờ đăng 12–14h giờ Mỹ ET (00:00–02:59 VN) vs giữ nguyên — người dùng duyệt "Có, thử 30 nick" | 30 thử (id chẵn, dời 1/2 giờ) + 30 đối chứng (id lẻ) cùng chủ đề, <50 fl; danh sách `data/thi_nghiem_gio_0812.json` | 18/12 (CHƯA có task tự so — bị chặn tạo; Phòng Tối ưu 17:00 so khi đến hạn) | đang chạy — không đổi giờ 60 nick này tới 18/12 |
+| 08/12 | Nhóm ngôi sao 3 bài/ngày (T) vs 2 bài/ngày (C) — người dùng "duyệt hết" kế hoạch 10k | 36 nick có video ≥10k hoặc +≥10 fl/ngày, xen kẽ T/C theo fl (`data/thi_nghiem_3bai_0812.json`) | 15/12 | đang chạy — 17/18 T đã lên 3 khung (#251 lượt sau) |
+| 08/12 | ĐÃ ÁP (không thí nghiệm): hashtag chủ đề cho 425 lịch; chọn kênh <50k sub + chỉ Shorts; 57–63 nick cắt khúc → kênh Shorts; nick qua 7 ngày sạch → 2 bài; tự đổi kênh nick chết view | cả máy (trừ nhóm thí nghiệm) | so lô ngày trước/sau 08/12 vào 12/12 và 15/12 | đã áp — đo bằng +fl/nick/ngày, fl/1k view, % bài ≥10k |
+
+## Cách làm mới từ 08/12
+Phát hiện đúng trong cùng nick + lô ngày ≥3 ngày và hoàn tác được → áp cho MỘT NỬA máy (chia id riêng), so sau 3–4 ngày, thắng → cả máy. Bỏ "chờ chỗ", bỏ giới hạn 10%/5 thí nghiệm. Báo cáo đòn bẩy đầy đủ chỉ CN. Chi tiết: khối CÁCH LÀM MỚI trong tac_vu_ai/phong-*.md.
+

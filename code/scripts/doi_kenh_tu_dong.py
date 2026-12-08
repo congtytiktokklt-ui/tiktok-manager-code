@@ -1,0 +1,98 @@
+# -*- coding: utf-8 -*-
+"""TU DOI KENH NICK CHET VIEW — LUAT THUONG TRUC (08/12/2026, nguoi dung "duyet het" ke hoach 10k, viec 3:
+"nick 7 ngay khong ra view thi may tu doi kenh, khong hoi tung lan; nick bao ve va nick >= 100 fl khong dung").
+Chay kem dieu_tiet_bai.py luot 08:10 (sau buoi_sang do luot xem). Toi da MAX_NGAY nick/ngay.
+
+Nick bi doi khi TAT CA:
+  lich BAT, folder "Acc đang nuôi", gan kenh hien tai >= 7 ngay, >= 6 video (>= 24h tuoi) tu ngay gan kenh,
+  0 video >= 1.000 view, view trung vi < 150, follower < 100,
+  KHONG: acc ban/BETA, nick_bao_ve.json, nick 5 thi nghiem dang chay, dang trong dieu_tiet vi 141 (de dieu tiet xu ly).
+Kenh moi: doi_kenh_1nick (cung chu de, Shorts >= 30, uu tien < 50k sub, kenh da bi thay khong quay lai);
+  khong co kenh cung chu de -> --khac-chu-de. Hang cho lot video dai -> bat voi contentType='short'.
+Ket qua: data/doi_kenh_tu_dong/<ddmm>.json + dong "AI dang theo doi" tren web (cho_duyet loai theo_doi).
+    py -X utf8 scripts/doi_kenh_tu_dong.py           # THU: in danh sach
+    py -X utf8 scripts/doi_kenh_tu_dong.py --that
+"""
+import datetime as dt, json, os, re, statistics as st, subprocess, sys, time
+S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
+sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
+import db_app, soi_studio as ss
+import dieu_tiet_bai as dtb
+from tang_bai import TN_FILES, jl, quet
+
+MAX_NGAY = 25
+OUT = os.path.join(DA, "data", "doi_kenh_tu_dong"); os.makedirs(OUT, exist_ok=True)
+
+
+def danh_sach():
+    c = db_app.ket_noi()
+    ban, beta = ss.acc_da_ban(c), ss.acc_beta(c)
+    nuoi = c.execute("select id from folders where name='Acc đang nuôi'").fetchone()[0]
+    bat = [p for p, f in c.execute("select s.profile_id, p.folder_id from profile_schedules s join profiles p on p.id=s.profile_id "
+                                   "where s.enabled=1 and p.deleted_at is null") if f == nuoi]
+    tn = set()
+    for f in TN_FILES: tn |= {int(x) for x in re.findall(r'"pid": (\d+)', json.dumps(jl(os.path.join(DA, "data", f), {})))}
+    bv = {int(k) for k in (jl(os.path.join(DA, "data", "nick_bao_ve.json"), {}) or {}).get("nick", {})}
+    tt = jl(dtb.TT, {}) or {}
+    fl = quet(0); ng = dtb.ngay_gan(); vids, tep = dtb.video_gan(ng)
+    ra = []
+    for p in bat:
+        if p in ban | beta | tn | bv or fl.get(p, 0) >= 100: continue
+        if "141" in (tt.get(str(p), {}).get("ly_do") or ""): continue
+        if time.time() - ng.get(p, time.time()) < 7 * 86400: continue
+        v = [a for a in vids.get(p, []) if time.time() - (a.get("createTime") or 0) >= 86400]
+        if len(v) < 6: continue
+        play = [a.get("play") or 0 for a in v]
+        if max(play) >= 1000 or st.median(play) >= 150: continue
+        ra.append({"pid": p, "video": len(v), "view_max": max(play), "view_tv": st.median(play), "fl": fl.get(p, 0)})
+    ra.sort(key=lambda x: (x["view_tv"], x["view_max"]))
+    return ra, tep
+
+
+def doi(p):
+    from doi_kenh_shorts_0812 import bat_short
+    ly = "luật tự đổi kênh 08/12: nick chết view ≥7 ngày"
+    for them in ([], ["--khac-chu-de"]):
+        r = subprocess.run([sys.executable, "-X", "utf8", os.path.join(S, "doi_kenh_1nick.py"), str(p), "--that", "--ly-do", ly, *them],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=DA)
+        out = r.stdout + r.stderr
+        if "Đã ghi sổ" not in out:
+            if "Không có kênh" in out and not them: continue
+            return {"xong": False, "ghi_chu": (out.strip().splitlines() or [""])[-1][:160]}
+        chon = (re.findall(r"→ chọn (\S+)", out) or [""])[-1]
+        bat = bool(re.search(rf"{p} BẬT ok", out)); gc = "khác chủ đề" if them else ""
+        if not bat and "CHƯA BẬT" in out:
+            canh = (re.findall(r"⚠ (.*)", out) or [""])[-1].strip()
+            if re.fullmatch(r"\d+ video dài lọt", canh): bat = bat_short(p); gc += " bật ct=short"
+            else: gc += " để TẮT: " + canh
+        return {"xong": True, "kenh": chon, "bat": bat, "ghi_chu": gc.strip()}
+    return {"xong": False, "ghi_chu": "không có kênh"}
+
+
+def main(that=None):
+    that = ("--that" in sys.argv) if that is None else that
+    ds, tep = danh_sach()
+    print(f"Nguồn {tep}. Nick chết view ≥7 ngày đủ điều kiện đổi kênh: {len(ds)} (tối đa {MAX_NGAY}/ngày)")
+    for x in ds[:40]: print(f"  #{x['pid']}: {x['video']} video, view cao nhất {x['view_max']}, trung vị {x['view_tv']}, fl {x['fl']}")
+    if not that: print("THỬ — thêm --that"); return
+    f = os.path.join(OUT, f"{dt.datetime.now():%d%m}.json"); kq = jl(f, {}) or {}
+    for x in ds:
+        if sum(1 for v in kq.values() if v.get("xong")) >= MAX_NGAY: break
+        if str(x["pid"]) in kq: continue
+        kq[str(x["pid"])] = {**x, **doi(x["pid"]), "luc": f"{dt.datetime.now():%H:%M}"}
+        json.dump(kq, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print(f"#{x['pid']}: {kq[str(x['pid'])]}")
+    n = sum(1 for v in kq.values() if v.get("xong"))
+    try:
+        import cho_duyet as cd
+        d = cd.doc()
+        d["doi_kenh_tu_dong"] = {"viec": f"Luật tự đổi kênh nick chết view: hôm nay {dt.datetime.now():%d/%m} đổi {n} nick "
+                                         f"(còn {max(0, len(ds) - n)} nick chờ lượt sau). Chi tiết data/doi_kenh_tu_dong/{dt.datetime.now():%d%m}.json",
+                                 "de_xuat": "Không cần làm gì — máy tự làm mỗi sáng 08:10, tối đa 25 nick/ngày.",
+                                 "tu_ngay": f"{dt.date.today()}", "loai": "theo_doi"}
+        cd.ghi(d)
+    except Exception as loi: print("không ghi được cho_duyet:", loi)
+
+
+if __name__ == "__main__":
+    main()

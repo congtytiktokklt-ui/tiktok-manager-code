@@ -322,7 +322,8 @@ def _tep_code():
 def phien_ban_code() -> str:
     h = hashlib.sha1()
     for rel in sorted(_tep_code()):
-        h.update(rel.encode()); h.update(open(os.path.join(DA, rel), "rb").read())
+        # 08/12: bo khac biet xuong dong (M1 CRLF / M2 LF) — truoc day 2 may cung noi dung van bao "khac code"
+        h.update(rel.encode()); h.update(open(os.path.join(DA, rel), "rb").read().replace(b"\r\n", b"\n"))
     return h.hexdigest()[:10]
 
 

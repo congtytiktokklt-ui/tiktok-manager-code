@@ -16,7 +16,8 @@ Người dùng muốn **ít phải quan tâm**: máy tự lọc, chỉ báo cái
 - Không liệt kê nick lẻ trừ khi người dùng cần làm gì với nick đó. Gộp: "13 nick lỗi tải video" thay vì 13 dòng.
 
 ## 3. Việc chờ duyệt
-- Ghi trong `data/cho_duyet.json` {ma: {viec, tu_ngay, de_xuat, da_nhac_qua_han}}. Mỗi báo cáo cập nhật file này (thêm việc mới, bỏ việc người dùng đã quyết theo tasks/todo.md).
+- Ghi trong `data/cho_duyet.json` {ma: {viec, tu_ngay, de_xuat, loai, da_nhac_qua_han}} — **từ 08/12 chỉ sửa qua `py -X utf8 scripts/cho_duyet.py`** (`them <ma> "<việc>" "<đề xuất>"` [--theo-doi] · `xong <ma> "<kết quả>"` · `loai`). `loai`: "quyet" = người dùng phải làm/quyết (web đếm, hiện đầu); "theo_doi" = AI đang lo / thí nghiệm đang chạy / chỉ để biết (web gấp lại, không đếm). Đừng đưa việc AI tự làm được vào "quyet".
+- **XỬ LÝ XONG LÀ BỎ NGAY** (08/12 người dùng: "tôi xử lý rồi mà web không cập nhật"): phiên nào làm xong / người dùng đã quyết / kiểm thấy đã hết (vd proxy sống lại) → `cho_duyet.py xong` ngay trong phiên đó (tự đẩy web, M2 nhờ M1 đẩy). Báo cáo sáng/tối vẫn rà lại: mục nào hết đúng → xong.
 - Quá 3 ngày chưa quyết → nhắc 1 lần, kèm phương án mặc định; sau đó chỉ đưa vào báo cáo tuần.
 
 ## 4. Tuần / tháng

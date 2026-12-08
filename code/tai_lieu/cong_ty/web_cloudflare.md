@@ -1,5 +1,7 @@
 # Web bảng điều khiển trên Cloudflare (xem từ bất cứ đâu)
 
+**Đưa link cho người dùng (08/12):** `py -X utf8 scripts/link_web.py [tệp.md ...]` in link chung, link máy này và link THẲNG tới từng báo cáo (`.../may/<mã>/xem/<tệp>`). `--day` = máy đang đẩy web đẩy ngay (không tốn thêm lượt: lần tự đẩy sau tính lại từ lần này). Nhân viên AI (tac_vu_ai/) dùng lệnh này, không còn ghi localhost. Sau này gắn tên miền riêng: chỉ sửa dòng `WEB_CHUNG` trong scripts/link_web.py (code chung, sang mọi máy) → mọi link tự đổi.
+
 **Link: https://cong-ty-tiktok-a8fa17.pages.dev** — 04/12 người dùng chọn KHÔNG mật khẩu (`"mat_khau": false`): ai có link đều xem được, đừng đăng link công khai. Tự cập nhật 2 tiếng/lần. Trong PowerShell gõ `npx.cmd` thay cho `npx` (máy chặn npx.ps1).
 
 Web http://localhost:8686 chỉ xem được trong mạng nhà / Tailscale. Bản Cloudflare là **bản chụp** của chính web đó, đẩy lên Cloudflare Pages (miễn phí) mỗi 2 tiếng, mở bằng điện thoại ở đâu cũng được: `https://<tên dự án>.pages.dev`.

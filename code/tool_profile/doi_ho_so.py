@@ -530,8 +530,15 @@ def _an_thong_bao(may: MayChu, pid: int, nhat: _NhatKy | None = None) -> None:
     Nick có follower, khi mở form sửa hồ sơ TikTok hay bật thẻ thông báo follow ở góc phải, đè lên
     nút Save/Confirm làm browser_click trượt → "form chưa đóng" (18, 26, 54 ngày 01/12). Ẩn thẻ đó đi
     (display:none) để click rơi đúng nút. Chỉ ẩn thẻ nổi, chữ ngắn, khớp "started following you" và
-    KHÔNG thuộc form sửa hồ sơ / hộp xác nhận đổi @ (để không đụng nhầm)."""
+    KHÔNG thuộc form sửa hồ sơ / hộp xác nhận đổi @ (để không đụng nhầm).
+
+    08/12: nick proxy châu Âu (FR 54-59 M2) còn bị bảng cookie "Allow cookies from TikTok" đè đáy màn hình,
+    che nút Save → bấm "Decline optional cookies" (chỉ giữ cookie bắt buộc)."""
     try:
+        if may.eval_js(pid, _JS_TU_CHOI_COOKIE):
+            if nhat:
+                nhat.ghi("Bảng cookie che nút → bấm Decline optional cookies")
+            time.sleep(1.5)
         n = may.eval_js(pid, _JS_AN_THONG_BAO)
     except LoiMayChu:
         return
@@ -676,6 +683,23 @@ _JS_DANH_DAU_NUT = """(() => {
     if (b) { b.setAttribute('data-tm-bam', '1'); return true; }
   }
   return false;
+})()"""
+
+# Bảng cookie EU có thể nằm trong shadow DOM (thẻ tiktok-cookie-banner) nên dò cả shadowRoot. True = vừa bấm.
+_JS_TU_CHOI_COOKIE = """(() => {
+  const tim = goc => {
+    for (const el of goc.querySelectorAll('*')) {
+      if (el.tagName === 'BUTTON' && (el.innerText || '').trim() === 'Decline optional cookies'
+          && el.getBoundingClientRect().height > 0) return el;
+      const trong = el.shadowRoot && tim(el.shadowRoot);
+      if (trong) return trong;
+    }
+    return null;
+  };
+  const nut = tim(document);
+  if (!nut) return false;
+  nut.click();
+  return true;
 })()"""
 
 # Ẩn thẻ thông báo "… started following you" ở góc phải che nút Save/Confirm. Chỉ ẩn thẻ NỔI

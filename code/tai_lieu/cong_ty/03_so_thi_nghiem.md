@@ -33,3 +33,5 @@
 - QUAN SÁT (không đổi gì): lô 6t0 có 25 nick Chrome 150 / 25 nick 158 → Phòng Nghiên cứu so view 48h ngày 10/12, +fl ngày 14/12.
 | 06/12 | ĐỀ XUẤT (Phòng Tối ưu): giờ đăng 12–14h giờ Mỹ ET vs giữ nguyên (view TV 555 vs ~300 trên số thô) | ≥15 nick/nhóm id chẵn/lẻ cùng chủ đề; loại nick hashtag cũ/TEST 2x2/kênh nhỏ/nuôi A/B/bóp | 7 ngày | đề xuất — chờ hashtag cũ (11/12) xong + duyệt |
 | 07/12 | [M2] ĐỀ XUẤT: caption tiếng Pháp (AI) vs nguyên tiêu đề YouTube tiếng Anh cho nick FR | 4 THỬ / 4 ĐỐI CHỨNG FR, chọn sau 13/12 | 7 ngày | đề xuất — chờ chỗ (hashtag M2 đến 13/12) + cần token DeepSeek; `data/cho_duyet.json` `nc_0712_caption_phap_m2` |
+
+| 08/12 | Giờ đăng 12–14h giờ Mỹ ET (00:00–02:59 VN) vs giữ nguyên — người dùng duyệt "Có, thử 30 nick" | 30 thử (id chẵn, dời 1/2 giờ) + 30 đối chứng (id lẻ) cùng chủ đề, <50 fl; danh sách `data/thi_nghiem_gio_0812.json` | 18/12 (CHƯA có task tự so — bị chặn tạo; Phòng Tối ưu 17:00 so khi đến hạn) | đang chạy — không đổi giờ 60 nick này tới 18/12 |

@@ -16,7 +16,21 @@ S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.pat
 
 # Thu tu QUAN TRONG: chu de cu the dat truoc (thuy sinh truoc thu cung, may cong trinh o nha cua truoc xe).
 # Moi ngach: regex chu thuong tren tieu de. Ngach trong 1 chu de: cu the truoc, chung chung sau.
+# 08/12 nguoi dung: "chu de manufacturing hay, nghien cuu" -> "co, lam di" (them vao thi nghiem chu de lon, chi nick moi).
+# Dat DAU danh sach nhung moi ngach (tru cnc) BAT BUOC co dau hieu nha may (_NM) -> khong cuop tieu de cua chu de khac
+# (ren thu cong / do an / satisfying khong co chu factory/manufacturing van o cho cu).
+_NM = (r"factor(y|ies)|manufactur|how (it'?s|they'?re|it is|they are) made|\bhow\b.{0,50}\b(is|are) made\b|making process"
+       r"|production (line|process)|mass[- ]produc|assembly line|industrial process|processing plant|\bfoundry")
 CHU_DE_LON = {
+ "nha may / san xuat": {
+  "thuc pham nha may": rf"^(?=.*(?:{_NM})).*(food|snack|cand(y|ies)|chocolate|noodle|bread|biscuit|cookie|chips|sauce|juice|drink|bottled water"
+                       r"|milk|cheese|ice cream|sugar|\btea\b|coffee|\bmeat|sausage|seafood|\bfish|lobster|\brice\b|flour|cake|potato|powder"
+                       r"|\boil\b|honey|beer|soda|seaweed|tofu|\beggs?\b)",
+  "ren / duc cong nghiep": rf"^(?=.*(?:{_NM})).*(forg|\bcast(ing)?\b|molten|steel|metal|alumin|\biron\b|copper|brass|billet)"
+                           r"|hot forging|die forging|forging press|industrial forging|\bfoundry",
+  "cnc / gia cong": r"\bcnc\b|machining|injection mold|milling machine|metal stamping|press brake|5[- ]axis",
+  "nha may chung": _NM,
+ },
  "thuy sinh": {
   "ca betta": r"\bbetta",
   "be thuy sinh / aquascape": r"aquascap|planted tank|nano tank|aquarium|fish ?tank",
@@ -143,7 +157,8 @@ CHU_DE_LON = {
 TEN_VN = {"thuy sinh": "thủy sinh", "quan su": "quân sự", "lich su": "lịch sử", "the thao": "thể thao", "du lich": "du lịch",
           "nha cua / xay dung": "nhà cửa/xây dựng", "sinh ton / cau ca": "sinh tồn/câu cá", "thu cung": "thú cưng", "do an": "đồ ăn",
           "nghe thuat / thu cong": "nghệ thuật/thủ công", "meo vat / DIY": "mẹo vặt/DIY", "xe / may moc": "xe/máy móc",
-          "satisfying": "satisfying", "khoa hoc / su that": "khoa học/sự thật", "hai": "hài"}
+          "satisfying": "satisfying", "khoa hoc / su that": "khoa học/sự thật", "hai": "hài",
+          "nha may / san xuat": "nhà máy/sản xuất"}   # 08/12
 _RX = {lon: [(nho, re.compile(rx, re.I)) for nho, rx in ng.items()] for lon, ng in CHU_DE_LON.items()}
 
 

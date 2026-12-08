@@ -73,6 +73,25 @@ def phut_tu_luot_cuoi():
     return (dt.datetime.now(dt.timezone.utc) - t).total_seconds() / 60
 
 
+def so_slot_da_toi(p):
+    """08/12: so slot lich (gio may) da toi han tu sau luot dang cuoi (+10') toi 45' truoc → 0 = im lang DUNG theo lich
+    (vd M2 khong co slot 12-18h) → khong bao 'lich dung' gia."""
+    c = db_app.ket_noi()
+    bay_gio = dt.datetime.now()
+    tu, den = bay_gio - dt.timedelta(minutes=p - 10), bay_gio - dt.timedelta(minutes=45)
+    dem = 0
+    for (s,) in c.execute("select time_slots from profile_schedules where enabled=1"):
+        try: ds = json.loads(s or "[]")
+        except ValueError: continue
+        for g in ds:
+            try: hh, mm = map(int, str(g)[:5].split(":"))
+            except ValueError: continue
+            for lui in (0, 1):
+                t = (bay_gio - dt.timedelta(days=lui)).replace(hour=hh, minute=mm, second=0, microsecond=0)
+                if tu <= t <= den: dem += 1
+    return dem
+
+
 def kiem_proxy_yt():
     """03/12 (nguoi dung "lam het di"): app danh dau proxy YouTube 'chet' roi KHONG tu thu lai → 39/42 'chet' (thuc ra
     song) → tai video bang IP may → YouTube chan → loi dang don 19-20h. App khong co lenh MCP sua danh sach, chi co nut
@@ -126,7 +145,9 @@ def main():
         ghi("🔴 App có chạy nhưng KHÔNG trả lời (có thể treo) — không tự giết, cần xem tay", True); return
 
     p = phut_tu_luot_cuoi()
-    if p is not None and p >= PHUT_IM:
+    if p is not None and p >= PHUT_IM and not so_slot_da_toi(p):
+        ghi(f"OK: app sống, {p:.0f} phút chưa đăng nhưng lịch không có giờ đăng nào trong khoảng này")
+    elif p is not None and p >= PHUT_IM:
         ghi(f"🔴 Lịch đang bật nhưng {p:.0f} phút không có lượt đăng nào (OK hay lỗi) — có thể lịch bị đứng", True)
     else:
         ghi(f"OK: app sống, lượt đăng cuối {p:.0f} phút trước" if p is not None else "OK: app sống")

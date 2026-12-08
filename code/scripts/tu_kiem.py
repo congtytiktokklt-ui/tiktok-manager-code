@@ -93,13 +93,16 @@ muc("Đăng bài", "3 giờ gần nhất", "ok" if tl3 < 8 else ("nghi" if tl3 <
     "" if tl3 < 8 else "Xem nhóm lỗi trong post_history 3 giờ qua")
 cf = dict(c.execute("select key, value from config where key like 'ytextract_proxy%'"))
 ds = [x for x in (cf.get("ytextract_proxy_list") or "").splitlines() if x.strip()]
-try: chet = len(json.loads(cf.get("ytextract_proxy_dead") or "[]"))
+# 08/12: danh sach 'chet' cua app co the con proxy CU (da thay list) → chi dem proxy dang co trong list
+try: chet = len({x.strip().split("@")[-1] for x in ds} & {str(x) for x in json.loads(cf.get("ytextract_proxy_dead") or "[]")})
 except ValueError: chet = 0
 ip_may = 0
 try:
     with open(APP_LOG, "rb") as fh:
         fh.seek(max(0, os.path.getsize(APP_LOG) - 400_000))
-        ip_may = fh.read().decode("utf-8", "replace").count("tạm dùng IP máy")
+        doan = fh.read().decode("utf-8", "replace")
+    # 08/12: chi dem canh bao SAU lan cuoi app trich qua proxy thanh cong (canh bao cu truoc khi thay list = bao gia)
+    ip_may = doan[doan.rfind("Trích qua proxy") + 1:].count("tạm dùng IP máy")
 except OSError: pass
 if cf.get("ytextract_proxy_enabled") == "1" and ds:
     tt = "ok" if chet * 100 < len(ds) * 30 and not ip_may else ("loi" if ip_may else "nghi")

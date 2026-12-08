@@ -41,3 +41,15 @@
 ## Cách làm mới từ 08/12
 Phát hiện đúng trong cùng nick + lô ngày ≥3 ngày và hoàn tác được → áp cho MỘT NỬA máy (chia id riêng), so sau 3–4 ngày, thắng → cả máy. Bỏ "chờ chỗ", bỏ giới hạn 10%/5 thí nghiệm. Báo cáo đòn bẩy đầy đủ chỉ CN. Chi tiết: khối CÁCH LÀM MỚI trong tac_vu_ai/phong-*.md.
 
+| 08/12 | ĐỀ XUẤT (Phòng Nghiên cứu): câu mời theo dõi theo chủ đề ở đầu ô hashtag ("Follow for daily <chủ đề> 👉 #...") vs giữ nguyên — vì hashtag kéo view nhưng KHÔNG kéo follow | nửa máy: ~166 THỬ (md5('cta1208-id') chẵn) / ~170 ĐỐI CHỨNG, lịch bật folder nuôi, loại nick các thí nghiệm khác; thử 2 nick trước, không dùng ô caption | sơ bộ 12/12, chốt 15/12 | đề xuất — Phòng Tối ưu áp (hoàn tác: trả ô hashtag từ sao lưu); chỉ số chính fl/1k view, view TV không tụt >15%; `cho_duyet` nc_0812_cta_follow |
+
+## Cập nhật 08/12 tối — Thí nghiệm 50/50 + tự tính thời gian (người dùng: "áp dụng dần, tăng test lên 50/50, test bao lâu tự tính")
+- Công cụ: `scripts/thi_nghiem.py` (chia nhóm md5(tên-id) — các thí nghiệm chia ĐỘC LẬP, chạy chồng nhau vẫn so được; tính số ngày từ dữ liệu thật: view từng bài + fl từng ngày, 95%/80%). Sổ máy đọc: `data/thi_nghiem/so_50_50.json`.
+- PHÁT HIỆN: chênh lệch GIỮA nick rất lớn (view/bài lệch ~4 lần giữa nick) → so 2 nhóm nick khác nhau gần như không bao giờ đủ chắc; phải so TRƯỚC/SAU trong cùng nick. Bảng số ngày (bắt +25% / +50%):
+  - Nhanh (view bài, nick cũ: hashtag, câu mời, giờ, độ dài): 30 nick/nhóm 35/12 ngày · 157/nhóm (nửa máy) **9/4 ngày**.
+  - Chậm (+fl/ngày, nick cũ: 3 bài, kênh): ≥7 ngày; 18/nhóm cần 11 ngày cho +25%.
+  - Nick mới (chủ đề, Chrome, kênh nhỏ — không có mốc trước): cần ≥25 nick/nhánh, 14 ngày, và chỉ thấy hiệu ứng ≥ gấp đôi. 6 nick/ngách không đủ cho bất kỳ kết luận nào.
+- Hệ quả cho thí nghiệm đang chạy: giờ đăng 30/30 (18/12) chỉ bắt được +50%; kênh nhỏ 15/15 (14/12) KHÔNG đủ chắc — đọc như gợi ý, không chốt; chủ đề lớn → ngách nhỏ phải gộp ≥25 nick/nhánh hoặc chấm bằng view theo kênh.
+| 08/12 | Câu mời theo dõi đầu ô hashtag vs giữ nguyên — CHÍNH THỨC 50/50 | 317 nick: THỬ 157 / ĐỐI CHỨNG 160 (`thi_nghiem.nhom("cta1208")`), `scripts/thi_nghiem_cta_0812.py` | tự tính: so 15/12 (7 ngày) | ĐANG CHẠY — 157/157 nick THỬ đã gắn câu mời 08/12 tối (bài thật #312 #555 OK, giữ tiêu đề); hoàn tác `--hoan-tac` |
+- Chrome nick mới "thấp rồi nâng dần vs cao hẳn": app KHÔNG có lệnh đổi phiên bản Chrome profile đã tạo (profiles_edit chỉ sửa email/mật khẩu) → nhánh "nâng dần" chưa làm được tự động. Đang có sẵn so sánh thấp/cao trên nick mới: lô 6t0 25 nick 150 / 25 nick 158 (view 48h 10/12, +fl 14/12) — đủ cỡ cho hiệu ứng gấp đôi. Giữ 158 cho nick mới tới lúc đó.
+- 08/12 17:20 Phòng Tối ưu: THỬ mở rộng giờ 12–14h Mỹ ra nửa máy (lô 2, md5 gio1208b, `scripts/thi_nghiem_gio_nua_0812.py`) → KHÔNG áp: khung 00:00–02:59 VN đã 242/761 bài, 20/31 nick thử không có phút hợp lệ (luật giãn cách) → nhóm lệch 11/32. Lô 1 (30/30) giữ nguyên, chốt 18/12. Nếu thắng: thử khung phụ 15–17h Mỹ.

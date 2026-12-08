@@ -13,6 +13,18 @@
    "han": "09:30"
   },
   {
+   "taskId": "chuyen-gia-suc-khoe-nick",
+   "may": "ca",
+   "viec_phu": "suc_khoe_nick",
+   "cron": "0 11 * * *",
+   "title": "【Mỗi ngày 11:00】Chuyên gia sức khoẻ nick — ngâm bao lâu, làm gì, tra cứu",
+   "description": "Mỗi ngày 11:00: chấm sức khoẻ từng nick (giai đoạn, ngâm bao lâu, bước tiếp, ai lo), đo lại nick ngâm tới mốc, đo hiệu quả ngâm, tra cứu 1 câu/ngày (máy phụ trách suc_khoe_nick). Không nhắn chat.",
+   "prompt_file": "tac_vu_ai/chuyen-gia-suc-khoe-nick.md",
+   "model": "claude-opus-5-5",
+   "tep_ket_qua": "data/suc_khoe_nick/chuyen_gia_{ddmm}.md",
+   "han": "12:30"
+  },
+  {
    "taskId": "phong-ky-thuat",
    "may": "ca",
    "cron": "0 14 * * *",

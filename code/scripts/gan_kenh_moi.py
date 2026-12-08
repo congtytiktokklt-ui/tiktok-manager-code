@@ -64,7 +64,8 @@ def chon_kenh(n, chi_manh=False, tru_cid=()):
         ds = [k for k in ds if k["chu_de"] in manh]
     nhom = {}
     for k in ds: nhom.setdefault(k["chu_de"], []).append(k)
-    for v in nhom.values(): v.sort(key=lambda k: (bool(k.get("chia_phan")), -(k.get("trung_vi_chung") or 0)))
+    # 08/12 de xuat D (nguoi dung duyet): uu tien kenh Shorts, roi kenh NHO < 50k sub (view TV 489 vs 213 kenh >=200k, Trung it hon), roi view
+    for v in nhom.values(): v.sort(key=lambda k: (bool(k.get("chia_phan")), (k.get("sub") or 0) >= 50_000, -(k.get("trung_vi_chung") or 0)))
     # 06/12: may "chu_de_rieng" (data/may.json) → chu de khong co trong trong_so cua may nay = 0 (khong lay chu de cua may khac)
     import cum
     w = {cd: float(ts.get(cd, 0.0 if cum.chu_de_rieng() else 1.0)) for cd in nhom}

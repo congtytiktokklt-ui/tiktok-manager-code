@@ -55,7 +55,8 @@ def ung_vien(chu_de_cu, handle=None, khac_chu_de=False):
         cung = [x for x in ds if x.get("chu_de") == chu_de_cu]
         khac = [x for x in ds if x.get("chu_de") != chu_de_cu]
         ds = (khac or cung) if khac_chu_de else (cung or khac)
-    return sorted(ds, key=lambda x: -(x.get("trung_vi_chung") or x.get("trung_vi") or 0))
+    # 08/12 de xuat D: kenh NHO < 50k sub truoc, roi trung vi view
+    return sorted(ds, key=lambda x: ((x.get("sub") or 0) >= 50_000, -(x.get("trung_vi_chung") or x.get("trung_vi") or 0)))
 
 
 def ghi_so(x, t, ly_do):

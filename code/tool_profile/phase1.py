@@ -183,19 +183,20 @@ def _hoan_tat_doi_mail(may: MayChu, profile_id: int, mail_cu: str, mail_moi: str
         _bam_modal_nut(may, profile_id, ("OK", "Got it", "Done"), bat_buoc=False)
         _goto(may, profile_id, TRANG_QUAN_LY)
         _cho_quan_ly_san_sang(may, profile_id)
-    # 2) Gỡ mail cũ fviainboxes
-    if "fviainboxes" in _doc_trang(may, profile_id).text.lower():
-        nhat.ghi("Gỡ mail khôi phục cũ (fviainboxes)")
-        _mo_hang_mail(may, profile_id, "fviainboxes")
-        _bam_trong_hang(may, profile_id, "fviainboxes", "Remove")
+    # 2) Gỡ mail cũ (08/12: theo đuôi THẬT của mail cũ: fviainboxes / fviadropinbox / fviamail / dropinboxes)
+    nha = mail_cu.strip().lower().rsplit("@", 1)[-1].split(".")[0] or "fviainboxes"
+    if nha in _doc_trang(may, profile_id).text.lower():
+        nhat.ghi(f"Gỡ mail khôi phục cũ ({nha})")
+        _mo_hang_mail(may, profile_id, nha)
+        _bam_trong_hang(may, profile_id, nha, "Remove")
         _bam_dialog_remove(may, profile_id)
         time.sleep(3)
         _goto(may, profile_id, TRANG_QUAN_LY)
         _cho_quan_ly_san_sang(may, profile_id)
-    # 3) Kiểm tra: còn smvmail, hết fviainboxes
+    # 3) Kiểm tra: còn smvmail, hết mail cũ
     chu = _doc_trang(may, profile_id).text.lower()
-    if "fviainboxes" in chu:
-        raise RuntimeError("Gỡ fviainboxes chưa xong (vẫn còn trên trang bảo mật).")
+    if nha in chu:
+        raise RuntimeError(f"Gỡ {nha} chưa xong (vẫn còn trên trang bảo mật).")
     if "smvmail" not in chu:
         raise RuntimeError("Sau khi gỡ không còn thấy smvmail trên trang bảo mật — dừng để kiểm tra.")
     nhat.ghi("Đổi mail khôi phục xong: chỉ còn smvmail (đã verify)")
@@ -780,7 +781,7 @@ def _mail_an_khac(trang: Trang, mail_ma: str) -> str:
     for m in re.finditer(r"[A-Za-z0-9._%+\-*•●]{1,40}@[A-Za-z0-9._%+\-*•●]{1,40}\.[A-Za-z]{2,}", text):
         tok = m.group(0)
         thap = tok.lower()
-        if any(ch in tok for ch in "*•●") and "smvmail" not in thap and "fviainboxes" not in thap:
+        if any(ch in tok for ch in "*•●") and "smvmail" not in thap and not any(d.split(".")[0] in thap for d in DUOI_FVIA):
             return tok
     return ""
 
@@ -799,12 +800,17 @@ def _la_thu_cu(url: str, thu_cu: set[str]) -> bool:
     return any(href in url or url in href for href in thu_cu)
 
 
+# 08/12: cac duoi mail cung 1 nha (MX chung mail.fviadropinbox.com), doc chung tren trang fviainboxes.com
+# bang &domain=<duoi that>. Truoc chi nhan @fviainboxes.com -> acc @fviadropinbox.com/@fviamail.work bi doc nham hop smvmail.
+DUOI_FVIA = ("fviainboxes.com", "fviadropinbox.com", "fviamail.work", "dropinboxes.com")
+
+
 def _la_fvia(mail_ma: str) -> bool:
-    """Mail khôi phục nằm trên fviainboxes.com (lô shop gửi kèm, đọc mã qua API JSON)."""
-    return mail_ma.strip().lower().endswith("@fviainboxes.com")
+    """Mail khôi phục nằm trên nhà fviainboxes (lô shop gửi kèm, đọc mã qua API JSON của fviainboxes.com)."""
+    return mail_ma.strip().lower().rsplit("@", 1)[-1] in DUOI_FVIA
 
 
-def _fvia_js(username: str) -> str:
+def _fvia_js(username: str, domain: str = "fviainboxes.com") -> str:
     """Đọc hộp thư fviainboxes bằng XHR đồng bộ (cùng nguồn, không captcha).
 
     API danh sách /messages chỉ trả tiêu đề; nội dung (chứa mã) lấy riêng ở
@@ -814,7 +820,8 @@ def _fvia_js(username: str) -> str:
     return (
         "(() => {"
         f"  const u = {json.dumps(username)};"
-        "  const q = 'username=' + encodeURIComponent(u) + '&domain=fviainboxes.com';"
+        f"  const d = {json.dumps(domain)};"
+        "  const q = 'username=' + encodeURIComponent(u) + '&domain=' + encodeURIComponent(d);"
         "  const strip = s => String(s == null ? '' : s).replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\\s+/g, ' ').trim();"
         "  try {"
         "    const x = new XMLHttpRequest();"
@@ -885,7 +892,8 @@ def _cho_fvia_san_sang(may: MayChu, profile_id: int, giay: float = 25) -> None:
 def _fvia_doc(may: MayChu, profile_id: int, mail_ma: str) -> list[dict]:
     """Danh sách thư hiện có trong hộp fviainboxes: [{key, text}]. Đảm bảo đang ở tab fviainboxes trước khi đọc."""
     _sang_hop_thu(may, profile_id, mail_ma, tai_lai=False)
-    ket = may.eval_js(profile_id, _fvia_js(mail_ma.split("@", 1)[0]))
+    ten, _, duoi = mail_ma.strip().lower().partition("@")
+    ket = may.eval_js(profile_id, _fvia_js(ten, duoi or "fviainboxes.com"))
     if not isinstance(ket, dict) or not ket.get("ok"):
         return []
     ds = ket.get("ds") or []

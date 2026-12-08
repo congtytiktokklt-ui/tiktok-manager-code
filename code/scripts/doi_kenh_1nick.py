@@ -98,6 +98,9 @@ def main(a):
         print(f"  {x['handle']:28} {x.get('chu_de') or '?':24} {x.get('sub') or 0:>9,} sub  trung vị {x.get('trung_vi_chung') or x.get('trung_vi')}  Shorts thật: {so}")
         if so >= IT_NHAT: chon = x; break
     if not chon: print(f"Không có kênh đủ {IT_NHAT} Shorts → không đổi."); return 1
+    if n["chu_de_cu"] and chon.get("chu_de") != n["chu_de_cu"] and "--khac-chu-de" not in a and not handle:
+        # 08/12: het kenh cung chu de → truoc day tu lay kenh chu de khac khong bao (#588 quan su nhan kenh nha cua)
+        print(f"Hết kênh cùng chủ đề {n['chu_de_cu']} (kênh tốt nhất là {chon.get('chu_de')}) → không đổi; thêm --khac-chu-de nếu muốn."); return 1
     print(f"→ chọn {chon['handle']}")
     if not that: print("THỬ — thêm --that để làm thật (chỉ khi người dùng đã duyệt đổi kênh nick này)"); return 0
     from mcp import may

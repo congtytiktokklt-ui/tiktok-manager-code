@@ -27,6 +27,7 @@ Quy mô: hết 12/2026 khoảng 2.000–3.000 nick là trần cao; 10.000 là m�
 | Vận hành đăng (script) | Giữ app sống, điều tiết số bài | `lam_moi_app.py`, `canh_app.py`, `dieu_tiet_bai.py` | 06:15, mỗi giờ, 08:10+13:10 |
 | Kiểm định (script) | Quét follower, đo view/bóp, soi Studio (video 141 GIỮ "Only me", không xoá — người dùng chốt 03/12) | `quet_hang_ngay.py` (trong buổi sáng), `soi_toan_bo.py` | 07:00, CN 00:30 |
 | Tìm kênh (script) | Tìm kênh YouTube cho chủ đề thiếu | `kho_kenh.py tim` | 18:30 |
+| Lính gác AI (script, 08/12) | Nhân viên AI quá giờ chưa có báo cáo (hết hạn mức / app tắt) + lệnh nền phiên cũ chạy > 24h → "Cần bạn quyết" trên web, tự bỏ khi hết | `canh_ai.py` (trong `canh_app.py`) | mỗi giờ |
 | Hạ tầng (script) | Sao lưu, dọn rác | `sao_luu_tuan.py`, `don_rac.py` | 03:30 mỗi ngày, CN 04:30 |
 | Thành phẩm / Bán | Xuất acc bán | `xuat_acc_ban.py` | khi người dùng cần |
 
@@ -39,7 +40,7 @@ Luật phân việc: phòng nào không phải việc của mình thì KHÔNG l�
 Vì sao không phải mọi thứ đều hằng ngày: soi toàn bộ Studio mở MỌI profile (luật 10 profile/407) — hằng ngày đã soi nick hụt; đổi chiến lược lớn cần ≥ 3–7 ngày số liệu nên để tuần.
 
 **Báo cáo vào chat:** sáng (luôn, ≤ 3 dòng nếu xanh) · tối (CHỈ vàng/đỏ hoặc có việc cần bạn) · tuần · tháng. Phòng Nội dung, Kỹ thuật, Nghiên cứu không nhắn (Kỹ thuật chỉ nhắn khi ĐỎ thật); 3 dòng kết luận của họ đi vào tin tối/sáng. Dòng chảy: Kỹ thuật thấy vấn đề → gửi câu hỏi → Nghiên cứu tìm cách → đề xuất thí nghiệm → giám đốc CN / người dùng chốt. Thí nghiệm: báo đúng ngày hẹn (task 1 lần).
-**Web:** http://localhost:8686 (điện thoại cùng wifi: http://192.168.1.105:8686; Cloudflare: xem web_cloudflare.md). Sửa task AI → cập nhật `data/cong_ty/lich_ai.json`.
+**Web cho người dùng (08/12):** WEB CLOUDFLARE CHUNG https://cong-ty-tiktok-a8fa17.pages.dev (Cả cụm) + `/may/<mã>/` (bảng từng máy) — đưa link này, KHÔNG đưa localhost. Link thẳng tới 1 báo cáo: `py -X utf8 scripts/link_web.py <tệp.md>` (`--day` = đẩy web ngay). localhost:8686 / 192.168.1.105:8686 chỉ là máy chủ nội bộ (Cloudflare chụp từ đó). Sửa task AI → cập nhật `data/cong_ty/lich_ai.json`.
 
 ## 3b. 5 CHỈ SỐ CHÍNH (dòng đầu mọi báo cáo, cùng thứ tự)
 1. **Nick đủ 1.000 fl** (tổng, +mới) — đích của công ty.
@@ -55,6 +56,7 @@ Mọi đề xuất phải nói nó đẩy chỉ số nào.
 - Báo cáo chi tiết ở file; chat chỉ bản lọc.
 
 ## 4. Luật tiết kiệm token cho AI
+0. **Chọn model (08/12 người dùng):** Opus = ĐẦU ÓC (nghiên cứu, đánh giá, quyết định, so kết quả thí nghiệm: Phòng Nghiên cứu, Nội dung, Tối ưu, Trưởng ca tối, Giám đốc tuần/tháng, task so-ket-qua-*). Sonnet (hoặc Haiku cho việc rất đơn giản) = TAY CHÂN (báo cáo theo mẫu, đọc số, chạy script, quét lại, làm lại việc hỏng: Trưởng ca sáng, Kỹ thuật, Hồ sơ, phiên con chạy lại). KHÔNG dùng Fable. Model ghi ở `tac_vu_ai/tac_vu_ai.json` ("model"); app lưu model riêng từng máy → máy nào cũng phải tự đặt (`update_scheduled_task`). Task mới/phiên con: chọn theo luật này.
 1. Việc lặp lại → script. AI chỉ làm việc cần phán đoán.
 2. AI đọc `data/cong_ty/tom_tat.md` TRƯỚC (~50 dòng). Chỉ mở file chi tiết cho mục 🟡/🔴.
 3. Không đọc lại log dài, không in bảng to vào chat; chi tiết ghi file.

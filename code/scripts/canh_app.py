@@ -8,6 +8,7 @@ Kiem:
   1. App KHONG co tien trinh → TU MO LAI (an toan: app tat thi khong bai nao dang dang; app tu dang bu khi mo lai).
      Toi da 4 lan/ngay. App CO tien trinh nhung API khong tra loi → chi GHI CANH BAO, KHONG giet (tranh hong DB).
   2. Lich bat ma >= 90 phut khong co luot dang nao (OK hay loi) trong so dang → GHI CANH BAO (khong tu lam gi).
+  4. (08/12) canh_ai.py: nhan vien AI qua han chua co bao cao / lenh cu cua phien Claude chay ngam > 24h → len web.
   3. (03/12) Proxy YouTube: >= 30% bi app ghi 'chet' hoac >= 8 loi tai video/60' → thu song + GHI CANH BAO (kiem_proxy_yt).
 Khong chay khi lam_moi_app dang tat/mo app (06:10–06:58) hoac dang chay.
 Ket qua: data/canh_app/log.txt; canh bao: data/canh_app/canh_bao_<ddmm>.md (bao cao 8:00 doc).
@@ -135,3 +136,7 @@ def main():
 
 if __name__ == "__main__":
     main()
+    if "--that" in sys.argv:   # 08/12: linh gac nhan vien AI + lenh cu chay ngam (scripts/canh_ai.py), khong ton model
+        try:
+            import canh_ai; canh_ai.main()
+        except Exception as e: ghi(f"canh_ai lỗi: {e}")

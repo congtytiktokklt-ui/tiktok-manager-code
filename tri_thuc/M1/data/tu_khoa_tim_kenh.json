@@ -62,7 +62,14 @@
   "off grid cabin build",
   "winter survival shelter",
   "metal detecting finds",
-  "gold panning"
+  "gold panning",
+  "storm chaser shorts",
+  "lightning storm shorts",
+  "bushcraft shelter shorts",
+  "primitive skills shorts",
+  "national park shorts",
+  "river crossing shorts",
+  "wild camping shorts"
  ],
  "thu cung - dong vat": [
   "dog training",
@@ -98,7 +105,10 @@
   "puppy shorts",
   "reptile shorts",
   "bearded dragon",
-  "farm life shorts"
+  "farm life shorts",
+  "otter shorts",
+  "funny dog shorts",
+  "goat shorts"
  ],
  "satisfying - phuc hoi": [
   "car detailing asmr",
@@ -268,7 +278,14 @@
   "navy life at sea",
   "military museum tank restoration",
   "honor guard drill",
-  "veteran explains military"
+  "veteran explains military",
+  "tank restoration shorts",
+  "aircraft carrier life shorts",
+  "submarine life shorts",
+  "ww2 history shorts",
+  "navy ship tour shorts",
+  "military vehicle shorts",
+  "boot camp shorts"
  ],
  "the hinh - suc khoe": [
   "home workout",
@@ -893,7 +910,12 @@
   "boat ramp fails",
   "gym fails adults",
   "delivery driver fails",
-  "instant regret moments"
+  "instant regret moments",
+  "fails of the week shorts",
+  "dashcam fails shorts",
+  "ice fails shorts",
+  "diy fails shorts",
+  "parking lot fails shorts"
  ],
  "lich su - chuyen xua": [
   "ancient history facts",
@@ -1108,5 +1130,29 @@
   "street dance",
   "couple dance",
   "dance challenge adults"
+ ],
+ "dong vat hoang da - san moi": [
+  "wildlife encounters shorts",
+  "dangerous animals shorts",
+  "bear encounter shorts",
+  "shark encounter shorts",
+  "snake catcher shorts",
+  "alligator shorts",
+  "wildlife camera trap shorts",
+  "animal attack survival story",
+  "yellowstone wildlife shorts",
+  "deep sea creatures shorts"
+ ],
+ "cong viec nguy hiem - nghe la": [
+  "lineman shorts",
+  "dangerous jobs shorts",
+  "crab fishing shorts",
+  "tower climber shorts",
+  "logging truck shorts",
+  "deep sea welder",
+  "oil rig life shorts",
+  "tree felling shorts",
+  "bridge inspection shorts",
+  "window washer skyscraper"
  ]
 }

@@ -25,3 +25,4 @@
 | 01/12/2026 | Trần 900 nick với 10 luồng; mục tiêu tháng 12 khoảng 2–3k nick | Claude đo, người dùng chốt quy mô | Đỉnh 78 bài/giờ | Sửa `data/cong_ty/cau_hinh.json` |
 | 01/12/2026 | Tên/@/bio tự đổi không cần duyệt | Người dùng | — | `cau_hinh.json` ho_so_nick_moi |
 | 04/12/2026 | Quân sự bị 141: KHÔNG đổi kênh hàng loạt; nick ổn để nguyên, nick bị gõ tự giảm 1 bài/ngày (dieu_tiet), gõ lặp ≥2/7 ngày → đề xuất đổi kênh riêng; kênh mới tránh cảnh bắn súng/chiến trường thật | Người dùng | 141 dồn quân sự 44% nick | `cho_duyet` kt_0412_loc_kenh_quan_su |
+| 08/12/2026 | Chủ đề thử hàng không, trang trại, rèn → BỎ (không gắn nick mới; nick đã gắn giữ); mở động vật hoang dã + công việc nguy hiểm | Claude (Phòng Nội dung) | +fl 0,07–0,26× máy, view48 0–0,8× | data/thu_chu_de.json lich_su |

@@ -3,21 +3,21 @@
  "ty_le_kham_pha": 0.5,
  "chu_de": {
   "hang khong - may bay": {
-   "trang_thai": "dang_thu",
+   "trang_thai": "bo",
    "bat_dau": "2026-12-01",
    "so_nick_muc": 6,
    "ly_do": "gan quan su (tang fl nhanh nhat), nguoi My thich may bay/phi cong",
    "bat_dau_thu": "2026-12-04"
   },
   "ren - thu cong": {
-   "trang_thai": "dang_thu",
+   "trang_thai": "bo",
    "bat_dau": "2026-12-01",
    "so_nick_muc": 6,
    "ly_do": "ren dao, tien go, gom: giong satisfying nhung co cau chuyen lam ra san pham",
    "bat_dau_thu": "2026-12-04"
   },
   "trang trai - nong trai": {
-   "trang_thai": "dang_thu",
+   "trang_thai": "bo",
    "bat_dau": "2026-12-01",
    "so_nick_muc": 6,
    "ly_do": "doi song trang trai My, may keo, thu nuoi — khan gia nong thon My lon",
@@ -108,6 +108,18 @@
    "bat_dau": "2026-12-05",
    "so_nick_muc": 6,
    "ly_do": "nguoi dung 05/12 tranh cai vo hai: lam tuong lich su/khoa hoc/doi song; TRANH y te, chinh tri, ton giao"
+  },
+  "dong vat hoang da - san moi": {
+   "trang_thai": "tim_kenh",
+   "bat_dau": "2026-12-08",
+   "so_nick_muc": 6,
+   "ly_do": "ho hang thien nhien (nick moi view48 683, 1,9x); dong vat hoang da/nguy hiem My, ca map, ran, gau; KHONG san ban, KHONG mau me"
+  },
+  "cong viec nguy hiem - nghe la": {
+   "trang_thai": "tim_kenh",
+   "bat_dau": "2026-12-08",
+   "so_nick_muc": 6,
+   "ly_do": "ho hang quan su + may moc + hai: tho dien cao the, danh bat cua, khai thac go, cong nhan thap; nguoi My thich 'dirty jobs'"
   }
  },
  "lich_su": [
@@ -243,6 +255,48 @@
    "tu": "-",
    "toi": "-",
    "so_lieu": "chua chu de nao du dieu kien cham (trang trai 13/15 video 48h; hang khong, ren, tau bien du 4 ngay tu 08/12); du 16 chu de thu -> khong mo them"
+  },
+  {
+   "ngay": "2026-12-08",
+   "chu_de": "hang khong - may bay",
+   "tu": "dang_thu",
+   "toi": "bo",
+   "so_lieu": "15 nick, nick dau 8 ngay, 35 video: view48 TV 0 (nick moi cung tuoi 355), bop 57% (8/15 nick >30%), +fl 0,23 (0,07x). Nick da gan giu nguyen."
+  },
+  {
+   "ngay": "2026-12-08",
+   "chu_de": "trang trai - nong trai",
+   "tu": "dang_thu",
+   "toi": "bo",
+   "so_lieu": "7 nick, 6 ngay: +fl 0,87 (0,25x), view48 155 (0,44x nick moi cung tuoi), bop 42%. Nick da gan giu (#104 Tractorfails van tot)."
+  },
+  {
+   "ngay": "2026-12-08",
+   "chu_de": "ren - thu cong",
+   "tu": "dang_thu",
+   "toi": "bo",
+   "so_lieu": "15 nick, >=7 ngay (ket luan chac): +fl 0,92 (0,26x), trung vi 0,33; view48 384 (0,79x). Nick da gan giu nguyen."
+  },
+  {
+   "ngay": "2026-12-08",
+   "chu_de": "tau bien - dai duong",
+   "tu": "dang_thu",
+   "toi": "dang_thu",
+   "so_lieu": "5-6 nick, 4 ngay: +fl 9,0 do 1 nick (#384), trung vi 0,33, view48 107, bop 55% -> giu them 1 tuan."
+  },
+  {
+   "ngay": "2026-12-08",
+   "chu_de": "dong vat hoang da - san moi",
+   "tu": "-",
+   "toi": "tim_kenh",
+   "so_lieu": "mo moi: 13 chu de thu sau khi bo 3 -> them 2 (=15)"
+  },
+  {
+   "ngay": "2026-12-08",
+   "chu_de": "cong viec nguy hiem - nghe la",
+   "tu": "-",
+   "toi": "tim_kenh",
+   "so_lieu": "mo moi: 13 chu de thu sau khi bo 3 -> them 2 (=15)"
   }
  ]
 }

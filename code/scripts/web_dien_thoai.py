@@ -123,6 +123,11 @@ def tab_dien_thoai() -> str:
     if bo_qua:
         ghi_chu += (f'<p class="gt" style="color:var(--vang)">⚠️ Dữ liệu app có thêm {bo_qua} thiết bị lạ (TCP/emulator) — '
                     f'web chỉ tính {len(ds_g)} máy thật. Bấm "Xóa máy" trong app cho thiết bị đó.</p>')
+    khong_kn = [g for g in ds_g if g.get("pin") is None]
+    if khong_kn:
+        ghi_chu += (f'<p class="gt" style="color:var(--do)">⚠️ {len(khong_kn)} máy không kết nối ADB (app đang ẩn): '
+                    + ", ".join(g.get("may", "") for g in khong_kn)
+                    + ' — cắm lại + bấm "Allow USB debugging" để máy hiện lại.</p>')
     if rot:
         ghi_chu += ('<p class="gt" style="color:var(--do)">⚠️ Luồng hình rớt ' + f'{30} phút qua: '
                     + ", ".join(f"{m} ({t})" for m, t in rot)

@@ -121,6 +121,12 @@
    "bat_dau": "2026-12-08",
    "so_nick_muc": 6,
    "ly_do": "ho hang quan su + may moc + hai: tho dien cao the, danh bat cua, khai thac go, cong nhan thap; nguoi My thich 'dirty jobs'"
+  },
+  "do kim loai - san kho bau": {
+   "trang_thai": "tim_kenh",
+   "bat_dau": "2026-12-09",
+   "so_nick_muc": 6,
+   "ly_do": "ho hang thien nhien - sinh ton (1,76x fl, view48 1,28x): do kim loai, cau nam cham, san kho bau song/bien; kenh My nho nhieu (soat 09/12 gap 6 kenh), khong mat cung lam duoc"
   }
  },
  "lich_su": [
@@ -305,6 +311,27 @@
    "tu": "tim_kenh",
    "toi": "dang_thu",
    "so_lieu": "da gan 1 nick (cong_ty.py tu chuyen)"
+  },
+  {
+   "ngay": "2026-12-09",
+   "chu_de": "tau bien - dai duong",
+   "tu": "dang_thu",
+   "toi": "dang_thu",
+   "so_lieu": "6 nick, 5 ngay: +fl TB 10,0 chi do 1 nick, trung vi 0, view48 110 (0,21x may; 0,7x nick moi cung tuoi 158), bop 50% -> giu (o giua, hen 15/12 ket luan chac)."
+  },
+  {
+   "ngay": "2026-12-09",
+   "chu_de": "(7 chu de dang_thu moi gan)",
+   "tu": "dang_thu",
+   "toi": "dang_thu",
+   "so_lieu": "in 3D, may cong trinh, hoat hinh x2, POV, xep hang, thi nghiem, nau an short: nick dau <=2 ngay, chua co view48 -> chua cham."
+  },
+  {
+   "ngay": "2026-12-09",
+   "chu_de": "do kim loai - san kho bau",
+   "tu": "-",
+   "toi": "tim_kenh",
+   "so_lieu": "mo moi: 15 -> 16 chu de thu; 12 tu khoa."
   }
  ]
 }

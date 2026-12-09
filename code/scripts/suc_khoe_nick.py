@@ -10,6 +10,8 @@ AI LO buoc do (script nao da tu lam / chuyen gia de xuat / nguoi dung quyet). Ng
     py -X utf8 scripts/suc_khoe_nick.py               # CHAM (CHI DOC) → data/suc_khoe_nick/<ddmm>.json + bao_cao_<ddmm>.md + lich_su.jsonl
     py -X utf8 scripts/suc_khoe_nick.py --in          # them: in bao cao ra man hinh
     py -X utf8 scripts/suc_khoe_nick.py nick 177      # in the 1 nick (giai thich vi sao)
+    py -X utf8 scripts/suc_khoe_nick.py hoi-suc       # 08/12: khoa hoi suc dien thoai — nick nam vien + ung vien nen vao vien
+        # (doc app C:/code/phone_tiktok; may khong co dien thoai thi bo qua). Ghi them data/suc_khoe_nick/ung_vien_dien_thoai.json
     py -X utf8 -u scripts/suc_khoe_nick.py do-lai [--toi 40]
         # CHI DOC TikTok (check_post qua API app, KHONG mo trinh duyet): do lai view/co cua nick DANG NGAM toi moc "do lai"
         # → data/suc_khoe_nick/do_lai_<ddmm>.jsonl. Gap 407 / Proxy die → DUNG ngay (luat vang 2). Khong ghi gi vao app.
@@ -44,6 +46,10 @@ LUAT_MAC_DINH = {
     "sao_fl_ngay": {"v": 10, "tin": "🔶", "nguon": "nhom ngoi sao 08/12 (+fl/nick/ngay cao)"},
     "sap_dat_fl": {"v": 500, "tin": "🔶", "nguon": "muc tieu 1k fl (gio hang)"},
     "thanh_pham_fl": {"v": 1000, "tin": "✅", "nguon": "muc tieu cong ty 01/12: ~1k fl = gio hang"},
+    "hoi_suc_toi_thieu_ngay": {"v": 7, "tin": "🔶", "nguon": "gia thuyet 08/12: nam vien dien thoai >=7 ngay (luot xem nhu nguoi that) roi moi do lai"},
+    "hoi_suc_bo_ngay": {"v": 30, "tin": "🔶", "nguon": "gia thuyet 08/12: hoi suc >=30 ngay van co → nhuong giuong cho nick khac"},
+    "hoi_suc_bo_nuoi_ngay": {"v": 2, "tin": "🔶", "nguon": "08/12: nick nam vien ma >2 ngay khong duoc nuoi → bac si dien thoai kiem may"},
+    "ung_vien_tu_ngay": {"v": 3, "tin": "🔶", "nguon": "08/12: nick ngam/chet >=3 ngay (khong phai jail ngan) moi xep hang vao vien"},
     "nhat_ky": []
 }
 
@@ -55,6 +61,11 @@ NHAN = {
     "jail": (10, "🟠", "0-view jail — đang ngâm ngắn"), "ngam": (11, "🔴", "Đang ngâm (shadowban/tắt lịch)"),
     "chet": (12, "🔴", "Nick chết — đang ngâm"), "tat_khong_ro": (13, "❓", "Tắt lịch không rõ lý do"),
     "chua_dang": (14, "⚪", "Bật lịch nhưng chưa đăng được bài nào"),
+    # 08/12: tach khoi "tat_khong_ro" — nick tat lich vi chua setup xong / nguoi dung chot ngung nuoi (khong phai nick benh)
+    "chua_setup": (15, "⚪", "Nick mới chưa setup (chưa đăng bài nào)"),
+    "ngung": (16, "⚫", "Ngừng nuôi (người dùng chốt)"),
+    # 08/12: nick dang nam vien o dien thoai that (app C:\code\phone_tiktok) — nuoi luot xem theo ngach, khong dang
+    "hoi_suc": (11.5, "🏥", "Đang hồi sức ở điện thoại"),
 }
 
 
@@ -130,8 +141,51 @@ def ngay_ngam_shadow():
     return ra
 
 
+def thu_muc_dien_thoai():
+    """08/12: app dien thoai (khoa hoi suc) — chi co o may cam dien thoai (M2). Khong co → None (M1 bo qua)."""
+    for d in (os.environ.get("DIEN_THOAI_DIR"), r"C:\code\phone_tiktok", os.path.join(os.path.dirname(DA), "phone_tiktok")):
+        if d and os.path.exists(os.path.join(d, "data", "du_lieu.json")): return d
+    return None
+
+
+def khoa_hoi_suc():
+    """→ (giuong {pid: {...}}, so giuong trong, tong giuong, nick tren may chua noi pid). CHI DOC file app dien thoai."""
+    d = thu_muc_dien_thoai()
+    if not d: return {}, 0, 0, []
+    du = jl(os.path.join(d, "data", "du_lieu.json"), {}) or {}
+    may = du.get("may") or {}
+    su_kien = collections.defaultdict(list)   # pid → su kien 14 ngay
+    tu = (dt.datetime.now() - dt.timedelta(days=14)).strftime("%Y-%m-%d %H:%M:%S")
+    try:
+        for dong in open(os.path.join(d, "data", "nhat_ky_may.jsonl"), encoding="utf-8"):
+            try: m = json.loads(dong)
+            except ValueError: continue
+            if m.get("pid_pc") and m.get("luc", "") >= tu: su_kien[int(m["pid_pc"])].append(m)
+    except OSError: pass
+    giuong, trong, chua_noi = {}, 0, []
+    for sr, m in may.items():
+        a = m.get("acc") or {}
+        if not a.get("nick"): trong += 1; continue
+        if not a.get("pid_pc"): chua_noi.append(f"{m.get('ten', sr)} @{a['nick']}"); continue
+        p = int(a["pid_pc"]); vao = ts(a.get("ngay_vao"))
+        sk = [s for s in su_kien.get(p, []) if s.get("luc", "") >= (a.get("ngay_vao") or "")]
+        nuoi = [s for s in sk if s.get("loai") == "nuoi"]
+        n7 = [s for s in nuoi if (ts(s["luc"]) or 0) >= BAY_GIO - 7 * NGAY]
+        la = [s for s in sk if s.get("loai") in ("man_la", "bi_dang_xuat", "vi_pham", "bo_luot")]
+        giuong[p] = {"may": m.get("ten", sr), "so": m.get("so"), "serial": sr, "nick": a["nick"], "che_do": a.get("che_do", ""),
+                     "ngay_vao": ngay(vao), "vao_ts": vao, "so_ngay_vien": round((BAY_GIO - vao) / NGAY, 1) if vao else None,
+                     "nuoi_7": {"luot": len(n7), "phut": round(sum(s.get("giay", 0) for s in n7) / 60, 1),
+                                "video": sum(s.get("so_video", 0) for s in n7), "tim": sum(s.get("so_tim", 0) for s in n7)},
+                     "nuoi_cuoi": nuoi[-1]["luc"][:16] if nuoi else "",
+                     "ngay_nuoi_cuoi": round((BAY_GIO - (ts(nuoi[-1]["luc"]) or 0)) / NGAY, 1) if nuoi else None,
+                     "su_co": [f"{s['luc'][5:16]} {s['loai']}: {s.get('ly_do') or s.get('man') or ''}".strip(": ") for s in la[-5:]],
+                     "proxy": ((m.get("proxy") or {}).get("loai") or "").upper(), "ip_nuoc": (m.get("ip_cuoi") or {}).get("nuoc", "")}
+    return giuong, trong, len(may), chua_noi
+
+
 def cham(L=None):
     L = L or luat()
+    giuong = khoa_hoi_suc()[0]
     c = db_app.ket_noi()
     ban, beta = ss.acc_da_ban(c), ss.acc_beta(c)
     fo = dict(c.execute("select id, name from folders"))
@@ -174,7 +228,7 @@ def cham(L=None):
     for p, (f, acc, tao) in sorted(prof.items()):
         if p in ban or p in beta or not acc: continue
         ten_f = fo.get(f, "")
-        if ten_f not in ("Acc đang nuôi", "Acc tắt lịch"): continue
+        if ten_f not in ("Acc đang nuôi", "Acc tắt lịch") and p not in giuong: continue   # nick nam vien: cham du o folder nao
         bat, so_slot = lich.get(p, (0, 0))
         g = gan.get(p, (None, "", ""))
         vids, luc_do = lx.get(p, ([], None))
@@ -191,7 +245,9 @@ def cham(L=None):
              "do_view": ngay(luc_do), "bao_ve": str(p) in bv}
         # --- tinh trang + moc ngam
         tt, tu, ly = None, None, ""
-        if str(p) in chet:
+        if str(p) in chet and chet[str(p)].get("loai") == "ngung":   # tat_lich_ds.py --ngung: nguoi dung bo, khong phai nick chet
+            tt, tu, ly = "ngung", ts(chet[str(p)].get("tat_luc")), chet[str(p)].get("ly_do", "người dùng chốt ngừng")
+        elif str(p) in chet:
             tt, tu, ly = "chet", ts(chet[str(p)].get("tat_luc")), "nick chết (nick_chet)"
         elif str(p) in jail:
             j = jail[str(p)]; tt, tu, ly = "jail", j.get("dung_luc"), f"{j.get('ly_do','')}; mở lại {ngay(j.get('mo_lai_luc'))}"
@@ -205,6 +261,9 @@ def cham(L=None):
             elif str(p) in tay:
                 t2 = tay[str(p)]; tt = t2.get("loai") if t2.get("loai") in ("ngam", "chet") else "ngam"
                 tu, ly = ts(t2.get("tu_ngay")) or cuoi.get(p), f"{t2.get('ly_do', '')} (tra tay)"
+            elif not n_ok[p]:   # 08/12: chua tung dang bai = nick chua setup xong (dang nhap/ho so/kenh), khong phai nick benh
+                tt, tu = "chua_setup", g[0]
+                ly = "lịch tắt, chưa từng đăng bài" + ("" if g[0] else ", chưa gắn kênh")
             else:
                 tt, tu = "tat_khong_ro", cuoi.get(p) or g[0]
                 ly = "lịch tắt, không file nào ghi lý do" + ("" if n_ok[p] else "; chưa từng đăng bài")
@@ -228,6 +287,11 @@ def cham(L=None):
             tt = "cham"
         else:
             tt = "khoe"
+        x["nick"] = acc
+        if p in giuong:   # 08/12: dang nam vien o dien thoai — tinh trang PC giu o "tt_pc", moc tinh tu ngay vao vien
+            gv = giuong[p]; x["dien_thoai"] = gv; x["tt_pc"] = tt
+            tt, tu = "hoi_suc", gv.get("vao_ts") or tu
+            ly = f"{gv['may']} · trước khi vào: {NHAN[x['tt_pc']][2]}" + (f" ({ly[:40]})" if ly else "")
         x.update(tinh_trang=tt, nhan=NHAN[tt][2], den=NHAN[tt][1], ly_do=ly, ngam_tu=ngay(tu),
                  so_ngay=round((BAY_GIO - tu) / NGAY, 1) if tu else None, do_lai_luc=ngay(do_lai.get(p)))
         x["buoc"], x["ai_lo"] = buoc_tiep(x, L, do_lai.get(p))
@@ -239,6 +303,20 @@ def buoc_tiep(x, L, do_lai):
     """→ (buoc tiep theo, ai lo). Chi DE XUAT — khong lam."""
     tt, n = x["tinh_trang"], x["so_ngay"] or 0
     da_do_gan = do_lai and BAY_GIO - do_lai < L["do_lai_cach_ngay"] * NGAY
+    if tt == "hoi_suc":
+        gv = x["dien_thoai"]; o = gv["may"]
+        if x["bat"]: return f"Đang nằm viện ở {o} mà lịch PC vẫn BẬT → 2 nơi cùng dùng nick, tắt lịch PC", "chuyên gia → người dùng duyệt"
+        if gv["ngay_nuoi_cuoi"] is None and n >= 1 or (gv["ngay_nuoi_cuoi"] or 0) > L["hoi_suc_bo_nuoi_ngay"]:
+            bao_lau = "chưa được nuôi lần nào" if gv["ngay_nuoi_cuoi"] is None else "%g ngày chưa nuôi" % gv["ngay_nuoi_cuoi"]
+            return f"{o}: {bao_lau} → kiểm máy, cho nuôi", "bác sĩ điện thoại (AI)"
+        if n < L["hoi_suc_toi_thieu_ngay"]:
+            return f"Nuôi lướt xem theo ngách ở {o} (ngày {n:.0f}/{L['hoi_suc_toi_thieu_ngay']}), không đăng", "bác sĩ điện thoại (AI)"
+        if not da_do_gan: return "Tới mốc ĐO LẠI (suc_khoe_nick.py do-lai): cờ còn không", "chuyên gia sức khoẻ"
+        if x["co"] and x["co"].split("/")[0] == "0":
+            return f"Đo lại hết cờ → đề xuất RA VIỆN: thử 1 bài/ngày (trên {o} hoặc trả về PC)", "chuyên gia → người dùng duyệt"
+        if n >= L["hoi_suc_bo_ngay"]:
+            return f"Hồi sức ≥{L['hoi_suc_bo_ngay']} ngày vẫn xấu → đề xuất cho ra viện, nhường giường", "chuyên gia → người dùng duyệt"
+        return f"Còn cờ → nuôi tiếp ở {o}, đo lại sau {L['do_lai_cach_ngay']} ngày", "bác sĩ điện thoại (AI)"
     if tt == "thanh_pham": return "Giữ nguyên, không đổi kênh/hồ sơ; xem bán hoặc gắn giỏ", "người dùng"
     if tt == "sap_dat": return "Giữ nguyên mọi thứ (nick bảo vệ), theo dõi tới 1k", "script (nick_bao_ve)"
     if tt == "sao": return "Giữ kênh; đủ 7 ngày sạch → 2–3 bài/ngày", "script (tang_bai / thí nghiệm 3 bài)"
@@ -259,7 +337,45 @@ def buoc_tiep(x, L, do_lai):
         if n >= L["ngam_bo_ngay"]: return f"Ngâm ≥{L['ngam_bo_ngay']} ngày vẫn xấu → đề xuất loại khỏi nuôi", "chuyên gia → người dùng duyệt"
         return "Đã đo lại, vẫn xấu → ngâm tiếp, đo lại sau 7 ngày", "chuyên gia sức khoẻ"
     if tt == "tat_khong_ro": return "Tra lý do tắt (ai tắt, khi nào) → xếp vào nhóm đúng", "chuyên gia sức khoẻ"
+    if tt == "chua_setup":
+        return ("Gắn kênh → hẹn bật" if not x["gan_kenh"] or x["gan_kenh"] == "?" else "Có kênh mà chưa bật → xem vì sao"), "quy trình nick mới"
+    if tt == "ngung": return "Đã ngừng nuôi, không đăng; bán/xoá/dùng lại do người dùng quyết", "người dùng"
     return "?", "?"
+
+
+def ung_vien(the, L, toi=20):
+    """08/12: nick NEN dua vao khoa hoi suc dien thoai — ngam/chet >= ung_vien_tu_ngay, chua nam vien, lich PC tat.
+    Xep: nick nhieu fl truoc (dang cuu nhat), roi ngam lau truoc. Nick bao ve / ngung / acc ban da bi loai tu cham()."""
+    ds = [x for x in the if x["tinh_trang"] in ("ngam", "chet") and not x["bat"] and (x["so_ngay"] or 0) >= L["ung_vien_tu_ngay"]]
+    ds.sort(key=lambda x: (-(x["fl"] or 0), -(x["so_ngay"] or 0)))
+    return [{"pid": x["pid"], "nick": x.get("nick", ""), "fl": x["fl"], "tinh_trang": x["nhan"], "so_ngay": x["so_ngay"],
+             "ly_do": x["ly_do"][:60], "chu_de": x["chu_de"], "co": x["co"], "view_tv": x["view_tv"]} for x in ds[:toi]]
+
+
+def bao_cao_hoi_suc(the, L):
+    """Muc "Khoa hoi suc dien thoai" (rong neu may nay khong co app dien thoai)."""
+    giuong, trong, tong, chua_noi = khoa_hoi_suc()
+    if not tong: return []
+    vien = sorted([x for x in the if x["tinh_trang"] == "hoi_suc"], key=lambda x: x["dien_thoai"]["so"] or 0)
+    uv = ung_vien(the, L)
+    d = ["", f"## 🏥 Khoa hồi sức điện thoại — {len(giuong)}/{tong} giường có nick, {trong} giường trống", ""]
+    if chua_noi: d += [f"- ⚠ Nick trên máy chưa nối với profile PC (không theo dõi được sức khoẻ): {', '.join(chua_noi)}", ""]
+    if vien:
+        d += ["| Máy | Nick | Vào viện | Ngày | Trước khi vào | Nuôi 7 ngày (lượt · phút · tim) | Nuôi gần nhất | View TV · cờ | Bước tiếp |", "|---|---|---|---|---|---|---|---|---|"]
+        for x in vien:
+            g = x["dien_thoai"]; n7 = g["nuoi_7"]
+            d.append(f"| {g['may']} | #{x['pid']} @{g['nick']} | {g['ngay_vao']} | {x['so_ngay']} | {NHAN[x['tt_pc']][2]} | {n7['luot']} · {n7['phut']:g} · {n7['tim']} | "
+                     f"{g['nuoi_cuoi'] or 'chưa'} | {'—' if x['view_tv'] is None else '%g · cờ %s' % (x['view_tv'], x['co'])} | {x['buoc']} |")
+            if g["su_co"]: d.append(f"|  | ↳ sự cố: {'; '.join(g['su_co'][-3:])} | | | | | | | |")
+    else:
+        d.append("- Chưa có nick nào nằm viện.")
+    d += ["", f"**Ứng viên nên vào viện** (ngâm/chết ≥{L['ung_vien_tu_ngay']} ngày, lịch PC tắt, nhiều fl trước) — {len(uv)} nick"
+          + (f", còn {trong} giường trống:" if trong else " (hết giường — phải cho nick khác ra viện trước):"), ""]
+    for u in uv[:10]:
+        d.append(f"- #{u['pid']} @{u['nick']} · {u['fl'] if u['fl'] is not None else '?'} fl · {u['tinh_trang']} {u['so_ngay']} ngày · {u['ly_do']}")
+    if not uv: d.append("- (không có)")
+    d.append("- Đưa nick vào viện = đăng nhập nick trên điện thoại (Vào acc mới) — người dùng duyệt qua cho_duyet, không tự làm.")
+    return d
 
 
 def bao_cao(the, L):
@@ -281,6 +397,7 @@ def bao_cao(the, L):
     dong += ["", "## Nick đang ngâm (lâu nhất trước, 30 dòng)", "", "| Nick | Tình trạng | Ngâm từ | Ngày | Lý do | View trung vị · cờ (ngày đo) | Bước tiếp |", "|---|---|---|---|---|---|---|"]
     for x in ngam[:30]:
         dong.append(f"| #{x['pid']} | {x['nhan']} | {x['ngam_tu']} | {x['so_ngay']} | {x['ly_do'][:40]} | {'—' if x['view_tv'] is None else f"{x['view_tv']:g} · cờ {x['co']} ({x['do_view']})"} | {x['buoc']} |")
+    dong += bao_cao_hoi_suc(the, L)
     return "\n".join(dong) + "\n"
 
 
@@ -295,6 +412,14 @@ def ghi(the, L):
     cu.append(json.dumps({"ngay": str(dt.date.today()), "tt": {x["pid"]: [x["tinh_trang"], x["so_ngay"], x["fl"], x["view_tv"]] for x in the}},
                          ensure_ascii=False) + "\n")
     open(f, "w", encoding="utf-8").writelines(cu[-60:])
+    giuong, trong, tong, chua_noi = khoa_hoi_suc()
+    if tong:   # 08/12: cho app dien thoai / bac si AI doc (ai.py ung-vien)
+        json.dump({"luc": f"{dt.datetime.now():%Y-%m-%d %H:%M}", "giuong_trong": trong, "tong_giuong": tong, "chua_noi_pid": chua_noi,
+                   "dang_nam_vien": [{"pid": x["pid"], "may": x["dien_thoai"]["may"], "nick": x["dien_thoai"]["nick"], "so_ngay": x["so_ngay"],
+                                      "buoc": x["buoc"], "ai_lo": x["ai_lo"], "co": x["co"], "view_tv": x["view_tv"], "chu_de": x["chu_de"]}
+                                     for x in the if x["tinh_trang"] == "hoi_suc"],
+                   "ung_vien": ung_vien(the, L)},
+                  open(os.path.join(OUT, "ung_vien_dien_thoai.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return md
 
 
@@ -324,6 +449,8 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a and a[0] == "do-lai":
         do_lai(int(a[a.index("--toi") + 1]) if "--toi" in a else 40)
+    elif a and a[0] == "hoi-suc":   # 08/12: chi in muc khoa hoi suc dien thoai (giuong + ung vien)
+        L = luat(); print("\n".join(bao_cao_hoi_suc(cham(L), L)) or "Máy này không có app điện thoại.")
     elif a and a[0] == "nick":
         L = luat()
         for x in cham(L):

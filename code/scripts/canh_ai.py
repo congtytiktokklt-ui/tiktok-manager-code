@@ -48,6 +48,11 @@ def task_thieu(bay_gio: dt.datetime | None = None) -> list[str]:
                 ma_may = ma_may or cum.may_nay()["ma_may"]
                 if cum.ai_phu_trach(t.get("viec", "")) != ma_may: continue
             except Exception: continue
+        if t.get("may") == "dien_thoai":   # 08/12: chi may cam dien thoai (khoa hoi suc) moi phai co tep
+            try:
+                import web_dien_thoai
+                if not web_dien_thoai.co_dien_thoai(): continue
+            except Exception: continue
         thieu.append(t.get("title") or t["taskId"])
     return thieu
 

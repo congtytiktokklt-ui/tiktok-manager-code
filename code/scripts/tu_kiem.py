@@ -161,7 +161,13 @@ for f in sorted(glob.glob(os.path.join(DA, "data", "*_tt.json")), key=os.path.ge
     try: tt_ = json.load(open(f, encoding="utf-8"))
     except (OSError, ValueError): continue
     xong = [k for k, v in tt_.items() if isinstance(v, dict) and v.get("xong")]
-    loi = [k for k, v in tt_.items() if isinstance(v, dict) and not v.get("xong") and (v.get("loi") or v.get("canh"))]
+    # 09/12: nick doi kenh xong (luu ok) ma lich DA BAT trong DB, hoac dang trong hen_bat_lich (nick moi cho 2 ngay) → khong tinh loi
+    # (co "xong" chi dat khi chinh script bat lich; truoc day bao nham 43/48 "chua xong" trong khi 42 da bat, 6 dang cho hen)
+    try: _hen = json.dumps(json.load(open(os.path.join(DA, "data", "hen_bat_lich.json"), encoding="utf-8")))
+    except (OSError, ValueError): _hen = ""
+    _bat = {str(r[0]) for r in c.execute("select profile_id from profile_schedules where enabled=1")}
+    def _xong_that(k, v): return v.get("luu") == "ok" and not v.get("loi") and (k in _bat or re.search(r"(?<!\d)%s(?!\d)" % re.escape(k), _hen))
+    loi = [k for k, v in tt_.items() if isinstance(v, dict) and not v.get("xong") and (v.get("loi") or v.get("canh")) and not _xong_that(k, v)]
     muc("Việc đêm", os.path.basename(f).replace("_tt.json", ""), "ok" if not loi else "nghi",
         f"{len(xong)} xong" + (f", {len(loi)} chưa xong/lỗi: {loi[:10]}" if loi else ""), "" if not loi else "Xem lý do trong file _tt.json, làm lại hoặc báo người dùng")
 
@@ -172,7 +178,7 @@ for k, v in cho.items():
     chu = json.dumps(v, ensure_ascii=False)
     ids = {int(x) for x in re.findall(r"#(\d{1,4})\b", chu)}
     sai = sorted(i for i in ids if i in tat_ban or i not in pf)
-    if k in ("nick_chet",): continue   # muc nay noi ve nick chet la dung
+    if k in ("nick_chet",) or k.startswith("bao_shop"): continue   # muc nay noi ve nick chet la dung (09/12: bao shop bao hanh nick chet cung vay)
     if sai:
         muc("Đề xuất", k, "loi", f"nhắc {len(sai)} nick đã tắt lịch/bán/xoá: {sai[:12]}", "Viết lại đề xuất, bỏ các nick này")
     tu = v.get("tu_ngay")

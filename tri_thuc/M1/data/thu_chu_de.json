@@ -59,10 +59,11 @@
    "bat_dau_thu": "2026-12-06"
   },
   "nau an short - asmr": {
-   "trang_thai": "tim_kenh",
+   "trang_thai": "dang_thu",
    "bat_dau": "2026-12-05",
    "so_nick_muc": 6,
-   "ly_do": "nguoi dung 05/12: nau an CHI short (<=60s, khong video dai). Nick nau an manh nhat la ASMR/burger/recipe nhanh (#191 asmrcookingbya max 157k, #71 SavageMeal, #90, #14, #18 view 1.7-3k); nau an BBQ/pitmaster dai va street food yeu (view<110). Chon kenh Shorts goc tay-chi/ASMR, bo BBQ dai, bo nau an co mat nguoi tre em"
+   "ly_do": "nguoi dung 05/12: nau an CHI short (<=60s, khong video dai). Nick nau an manh nhat la ASMR/burger/recipe nhanh (#191 asmrcookingbya max 157k, #71 SavageMeal, #90, #14, #18 view 1.7-3k); nau an BBQ/pitmaster dai va street food yeu (view<110). Chon kenh Shorts goc tay-chi/ASMR, bo BBQ dai, bo nau an co mat nguoi tre em",
+   "bat_dau_thu": "2026-12-09"
   },
   "pov - goc nhin thu nhat": {
    "trang_thai": "dang_thu",
@@ -297,6 +298,13 @@
    "tu": "-",
    "toi": "tim_kenh",
    "so_lieu": "mo moi: 13 chu de thu sau khi bo 3 -> them 2 (=15)"
+  },
+  {
+   "ngay": "2026-12-09",
+   "chu_de": "nau an short - asmr",
+   "tu": "tim_kenh",
+   "toi": "dang_thu",
+   "so_lieu": "da gan 1 nick (cong_ty.py tu chuyen)"
   }
  ]
 }

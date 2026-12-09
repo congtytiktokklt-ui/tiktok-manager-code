@@ -116,14 +116,14 @@ def kiem_proxy_yt():
             o = urllib.request.build_opener(urllib.request.ProxyHandler({"http": "http://" + x, "https": "http://" + x}))
             if o.open("https://www.youtube.com/generate_204", timeout=10).status == 204: song_that += 1
         except Exception: pass
-    # 05/12: app v3.4.20 hoi sinh duoc bang nut 'Kiem tra' → tu bam (hoi_sinh_proxy_yt.py, UI Automation, toi da 8 lan/ngay)
+    # 09/12: app nho vinh vien proxy chet, 'Kiem tra' khong thu lai → hoi_sinh_proxy_yt.py: bo dong chet → dan lai du → Kiem tra (UIA, toi da 24 lan/ngay)
     if song_that and "--that" in sys.argv:
         import hoi_sinh_proxy_yt
         if hoi_sinh_proxy_yt.chay(True, ep=True):
-            ghi(f"🟡 Proxy YouTube: app ghi {len(ds_chet)}/{len(ds)} 'chết' (thử: {song_that} sống) → ĐÃ TỰ BẤM 'Kiểm tra' hồi sinh, lỗi tải 60' = {loi_tai}", True)
+            ghi(f"🟡 Proxy YouTube: app ghi {len(ds_chet)}/{len(ds)} 'chết' (thử: {song_that} sống) → ĐÃ TỰ bỏ dòng chết + dán lại + 'Kiểm tra', lỗi tải 60' = {loi_tai}", True)
             return
     ghi(f"🔴 Proxy YouTube: app ghi {len(ds_chet)}/{len(ds)} proxy 'chết' (thử {min(10, len(ds_chet))} cái: {song_that} thực ra SỐNG), "
-        f"lỗi tải video 60' qua = {loi_tai} → tự hồi sinh KHÔNG được: vào app trang 'Proxy YouTube' bấm 'Kiểm tra' (vẫn chết thì Ctrl+A, Ctrl+X, Ctrl+V)", True)
+        f"lỗi tải video 60' qua = {loi_tai} → tự hồi sinh KHÔNG được: vào app trang 'Proxy YouTube' chép danh sách → xoá dòng chết → dán lại đủ → bấm 'Kiểm tra'", True)
 
 
 def main():

@@ -26,3 +26,9 @@
 | 01/12/2026 | Tên/@/bio tự đổi không cần duyệt | Người dùng | — | `cau_hinh.json` ho_so_nick_moi |
 | 04/12/2026 | Quân sự bị 141: KHÔNG đổi kênh hàng loạt; nick ổn để nguyên, nick bị gõ tự giảm 1 bài/ngày (dieu_tiet), gõ lặp ≥2/7 ngày → đề xuất đổi kênh riêng; kênh mới tránh cảnh bắn súng/chiến trường thật | Người dùng | 141 dồn quân sự 44% nick | `cho_duyet` kt_0412_loc_kenh_quan_su |
 | 08/12/2026 | Chủ đề thử hàng không, trang trại, rèn → BỎ (không gắn nick mới; nick đã gắn giữ); mở động vật hoang dã + công việc nguy hiểm | Claude (Phòng Nội dung) | +fl 0,07–0,26× máy, view48 0–0,8× | data/thu_chu_de.json lich_su |
+
+## 09/12 — Mục tiêu + trách nhiệm + hậu quả (người dùng: "lúc nào cũng phải đi lên, nhiều acc đứng im là báo động, như công ty lớn")
+- North Star +Follower/ngày: 1.273 → mục tiêu 1.600 trước 16/12, +20%/tuần. 6 chỉ số, mỗi chỉ số 1 phòng chủ, chấm mỗi sáng (scripts/bang_trach_nhiem.py --that).
+- Hậu quả: 🔴 2 lần liền → cho_duyet truot_<chỉ số> + phòng nộp khắc phục trước mọi việc; 🔴 cả tuần → giám đốc CN viết lại lời dặn phòng. Nick đứng im phải có hành động trong 48h (thang "lên hoặc ra").
+- Tài liệu: tai_lieu/cong_ty/07_muc_tieu_trach_nhiem.md. Lời dặn 8 phòng đã gắn khối TRÁCH NHIỆM (sao lưu data/sao_luu_code/tac_vu_ai_0912/), đã chép sang task hẹn giờ.
+- Chờ duyệt: dung_im_3_luat (nới đổi kênh, 94 nick lên 2 bài, 16 nick sửa hồ sơ/câu mời).

@@ -30,6 +30,8 @@ NHAN = ["enabled", "youtubeUrl", "timeSlots", "caption", "hashtags", "contentTyp
         "splitPartMinutes", "forceMinDuration", "splitRandomOne"]
 NGAY_GIAM_TOI_THIEU = 7
 SOFT_START_NGAY = 7   # 04/12: nick moi < 7 ngay -> 1 bai/ngay (soft-start theo kinh nghiem cong dong), >=7 ngay sach thi tu len 2
+try: MIEN_SOFT = set(json.load(open(os.path.join(DA, "data", "dieu_tiet", "mien_soft_start.json"), encoding="utf-8")))
+except (OSError, ValueError): MIEN_SOFT = set()
 SOFT_START_TU = dt.datetime(2026, 12, 4).timestamp()   # CHI ap cho nick GAN tu hom nay tro di; nick cu dang chay khoe thi KHONG dung ngay
 
 
@@ -101,6 +103,7 @@ def main():
         n_bop = sum(1 for a in v6 if co_bop(a))
         g_ts = ng.get(pid, 0)
         moi_toanh = g_ts >= SOFT_START_TU and (time.time() - g_ts) < SOFT_START_NGAY * 86400   # nick gán từ 04/12 & < 7 ngày
+        if str(pid) in MIEN_SOFT: moi_toanh = False   # 09/12: nguoi dung cho 2 bai/ngay tu dau (data/dieu_tiet/mien_soft_start.json); bop/141 van giam
         if str(pid) in tt:
             e = tt[str(pid)]
             moi = [a for a in vids.get(pid, []) if (a.get("createTime") or 0) >= e["giam_luc"]]

@@ -11,6 +11,7 @@ Kenh thua (khong co profile) -> du_phong; 4 profile chua login (id 9,11,22,82) g
 """
 import json, os, re, shutil, sqlite3, sys, time, threading
 from datetime import datetime
+from urllib.parse import unquote
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S)
 sys.path.insert(0, S)
 sys.stdout.reconfigure(encoding='utf-8', line_buffering=True)
@@ -396,17 +397,17 @@ def bat():
     c0 = ad.db(); dung = {}
     for pid, u in c0.execute("select profile_id, youtube_url from profile_schedules where youtube_url is not null and youtube_url != ''"):
         mm = re.search(r'youtube\.com/(@[^/?]+|channel/[^/?]+)', u or '')
-        if mm: dung.setdefault(mm.group(1).lower(), set()).add(pid)
+        if mm: dung.setdefault(unquote(mm.group(1)).lower(), set()).add(pid)   # 09/12: kenh ten Han/Nhat app luu %xx
     c0.close(); n = 0
     hoan = []   # profile dang trong +-15 phut gio dang: lam sau, khong chan ca luot
     for x in kh['gan']:
         pid = x['pid']; r = tt.setdefault(str(pid), {})
         if r.get('luu') != 'ok' or r.get('canh') or r.get('bat') == 'ok' or r.get('loi'): print(f'  {pid}: bo qua (luu={r.get("luu")}, canh={r.get("canh")}, bat={r.get("bat")}, loi={r.get("loi")})'); continue
-        h = x['handle'].lower()
+        h = unquote(x['handle']).lower()
         if dung.get(h, set()) - {pid}: print(f'  {pid}: TRUNG kenh {h} voi profile {dung[h] - {pid}} -> KHONG bat'); continue
         if ad.gan_gio(x['gio']): print(f'  {pid}: gan gio dang -> hoan lai', flush=True); hoan.append(x); continue
         cf = may.json_tool('schedule_get', {'profile': pid})['config']
-        if (cf.get('youtubeUrl') or '').lower().find(h) < 0: print(f'  {pid}: kenh trong app khac ke hoach ({cf.get("youtubeUrl")}) -> KHONG bat'); continue
+        if unquote(cf.get('youtubeUrl') or '').lower().find(h) < 0: print(f'  {pid}: kenh trong app khac ke hoach ({cf.get("youtubeUrl")}) -> KHONG bat'); continue
         may.json_tool('schedule_save', {'profile': pid, 'enabled': True, **{k: cf[k] for k in ad.KHOA}})
         g2 = may.json_tool('schedule_get', {'profile': pid})['config']
         sai = [k for k in ad.KHOA if g2.get(k) != cf.get(k)] + ([] if g2['enabled'] else ['enabled'])

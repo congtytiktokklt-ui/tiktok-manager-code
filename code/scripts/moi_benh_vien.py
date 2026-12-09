@@ -23,6 +23,9 @@ OUT = os.path.join(DA, "data", "moi_benh_vien"); os.makedirs(OUT, exist_ok=True)
 TT = os.path.join(OUT, "trang_thai.json"); LOG = os.path.join(OUT, "log.txt")
 FOLDER_NGUON = "Acc tắt lịch"
 FOLDER_BV = "Bệnh viện"
+# 09/12: "bệnh viện" thật = 10 điện thoại ở M2 (dien_thoai.py). Chưa duyệt cách đưa nick M1 sang → TẮT tự chuyển folder + đổi kênh,
+# chỉ ghi chú "chờ vào viện điện thoại". Bật lại = True khi người dùng chốt.
+TU_CHUA_PC = False
 BO_QUA = {140: "TikTok báo 'Couldn't find this account' (bị BAN từ 02/12)"}
 NGUONG_VIEW = 100          # bai moi >= 100 view sau 24h = thoat 0-view (nick UK chet: 0 view tuyet doi; nick khoe TB ~200+)
 CHO_DO_GIO = 24
@@ -123,6 +126,12 @@ def do(that):
     print(f"ỔN ({len(on)}): {on}\nĐƯA BỆNH VIỆN ({len(bv)}): {bv}\nChưa đủ {CHO_DO_GIO}h / chưa đo được: {chua}")
     if not that: print("(THỬ — chưa chuyển folder. Thêm --that.)"); return
     hom = dt.datetime.now().strftime("%d/%m")
+    if bv and not TU_CHUA_PC:
+        for p, ly in bv:
+            tt[str(p)]["ket_luan"] = "cho_vien_dt"; tt[str(p)]["ly_do"] = ly
+            ghi_chu_tay(may, c, p, f"Mồi {hom}: {ly} → CHỜ vào viện (điện thoại M2), lịch vẫn tắt")
+        ghi(f"CHỜ vào viện điện thoại {len(bv)} nick (không chuyển folder/đổi kênh): {[p for p, _ in bv]}")
+        bv = []
     if bv:
         f = c.execute("select id from folders where name=?", (FOLDER_BV,)).fetchone()
         if not f:

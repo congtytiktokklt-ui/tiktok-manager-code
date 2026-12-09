@@ -10,7 +10,7 @@ Windows task 'TiktokManager*'. Tran suc chua: data/cong_ty/cau_hinh.json.
 
 Chay: py -X utf8 scripts/cong_ty.py          (them --mo de mo bang trong trinh duyet)
 """
-import ctypes, shutil, sys, os, json, glob, re, html, statistics as st, subprocess, collections, datetime as dt
+import ctypes, shutil, sys, os, json, glob, re, html, statistics as st, subprocess, collections, datetime as dt, socket
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from db_app import ket_noi
 from tinh_hinh_dang_bai import nhom_loi, gio, acc_da_ban
@@ -123,6 +123,15 @@ def den(gt, xanh, vang, cao_la_tot=True):
     return "🟢" if gt <= xanh else ("🟡" if gt <= vang else "🔴")
 
 
+def _web_dang_song(cong: int = 8686) -> bool:
+    """Web tra loi tren cong nay khong (task web bi ghi -1 khi bi dung de khoi dong lai)."""
+    try:
+        with socket.create_connection(("127.0.0.1", cong), timeout=1):
+            return True
+    except OSError:
+        return False
+
+
 def task_windows():
     lenh = ("Get-ScheduledTask | ? TaskName -like 'TiktokManager*' | % { $i = $_ | Get-ScheduledTaskInfo; "
             "'{0}|{1}|{2:yyyy-MM-dd HH:mm}|{3}' -f $_.TaskName, $_.State, $i.LastRunTime, $i.LastTaskResult }")
@@ -134,8 +143,11 @@ def task_windows():
             if len(p) == 4:
                 ma = int(p[3]) if p[3].lstrip("-").isdigit() else -1
                 tt = "chưa tới giờ" if ma == 267011 else ("OK" if ma == 0 else ("đang chạy" if ma == 267009 else ("dừng giữa chừng (quá giờ)" if ma == 267014 else f"LỖI {ma}")))
+                ten = p[0].replace("TiktokManager - ", "")
+                if ten == "web bang dieu khien" and ma not in (0, 267009) and _web_dang_song():
+                    tt = "OK"   # 09/12: web van tra loi (task bi dung de khoi dong lai, khong phai loi)
                 if p[1] == "Disabled": tt = "tạm tắt"   # 04/12: task tat co chu dich (vd nick moi gac lo 03/12) khong tinh la loi
-                ds.append({"ten": p[0].replace("TiktokManager - ", ""), "lan_cuoi": p[2] if not p[2].startswith("1999") else "-", "ket_qua": tt})
+                ds.append({"ten": ten, "lan_cuoi": p[2] if not p[2].startswith("1999") else "-", "ket_qua": tt})
         return ds
     except Exception as e:
         return [{"ten": "(không đọc được Windows task)", "lan_cuoi": "-", "ket_qua": f"LỖI {e}"}]

@@ -39,6 +39,7 @@ def ghi(m):
 def khan_gia_moi_nhat():
     moc = (dt.datetime.now() - dt.timedelta(days=TUOI_SO_LIEU)).isoformat()
     ra = {}
+    if not os.path.exists(KHO): return ra   # 09/12: chua soi khan gia nick nao -> chua co file, khong loi
     for l in open(KHO, encoding="utf-8"):
         r = json.loads(l)
         if r.get("luc", "") >= moc and r.get("gio_tb_vn") and max(r["gio_tb_vn"]) > 0: ra[r["pid"]] = r

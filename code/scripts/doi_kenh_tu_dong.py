@@ -5,7 +5,7 @@ Chay kem dieu_tiet_bai.py luot 08:10 (sau buoi_sang do luot xem). Toi da MAX_NGA
 
 Nick bi doi khi TAT CA:
   lich BAT, folder "Acc đang nuôi", gan kenh hien tai >= 7 ngay, >= 6 video (>= 24h tuoi) tu ngay gan kenh,
-  0 video >= 1.000 view, view trung vi < 150, follower < 100,
+  view trung vi < 300 (09/12, truoc: 0 video >= 1k va < 150), follower < 100,
   KHONG: acc ban/BETA, nick_bao_ve.json, nick 5 thi nghiem dang chay, dang trong dieu_tiet vi 141 (de dieu tiet xu ly).
 Kenh moi: doi_kenh_1nick (cung chu de, Shorts >= 30, uu tien < 50k sub, kenh da bi thay khong quay lai);
   khong co kenh cung chu de -> --khac-chu-de. Hang cho lot video dai -> bat voi contentType='short'.
@@ -21,6 +21,8 @@ import dieu_tiet_bai as dtb
 from tang_bai import TN_FILES, jl, quet
 
 MAX_NGAY = 25
+TANG_GIU = 3   # 09/12: nick tang >= 3 follower trong 3 lan quet gan nhat = dang len, giu kenh
+NGUONG_VIEW = 300   # 09/12 (dung_im_3_luat): view trung vi < 300 la 'chet view' (truoc: < 150 va 0 video >= 1k)
 OUT = os.path.join(DA, "data", "doi_kenh_tu_dong"); os.makedirs(OUT, exist_ok=True)
 
 
@@ -34,7 +36,7 @@ def danh_sach():
     for f in TN_FILES: tn |= {int(x) for x in re.findall(r'"pid": (\d+)', json.dumps(jl(os.path.join(DA, "data", f), {})))}
     bv = {int(k) for k in (jl(os.path.join(DA, "data", "nick_bao_ve.json"), {}) or {}).get("nick", {})}
     tt = jl(dtb.TT, {}) or {}
-    fl = quet(0); ng = dtb.ngay_gan(); vids, tep = dtb.video_gan(ng)
+    fl = quet(0); fl3 = quet(3); ng = dtb.ngay_gan(); vids, tep = dtb.video_gan(ng)
     ra = []
     for p in bat:
         if p in ban | beta | tn | bv or fl.get(p, 0) >= 100: continue
@@ -43,7 +45,8 @@ def danh_sach():
         v = [a for a in vids.get(p, []) if time.time() - (a.get("createTime") or 0) >= 86400]
         if len(v) < 6: continue
         play = [a.get("play") or 0 for a in v]
-        if max(play) >= 1000 or st.median(play) >= 150: continue
+        if st.median(play) >= NGUONG_VIEW: continue   # 09/12 nguoi dung duyet: nguong 150 + '0 video >=1k' -> view trung vi < 300
+        if p in fl3 and fl.get(p, 0) - fl3[p] >= TANG_GIU: continue   # 09/12: dang len (>= 3 fl / 3 lan quet) -> khong doi kenh
         ra.append({"pid": p, "video": len(v), "view_max": max(play), "view_tv": st.median(play), "fl": fl.get(p, 0)})
     ra.sort(key=lambda x: (x["view_tv"], x["view_max"]))
     return ra, tep

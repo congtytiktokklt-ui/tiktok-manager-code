@@ -3,6 +3,7 @@
 
 | | Luật | Bằng chứng | Ngày |
 |---|---|---|---|
+| ✅ | Đăng 2 bài/ngày thay 1 → +fl/ngày cao hơn rõ dù view/bài giảm ~15% (tổng view ~1,7×) → giữ luật 2 bài; bài hụt (khung không chạy) là mất fl thật | cùng nick: ngày 2 bài vs 1 bài 126 cao/62 thấp (237 nick, TB +1,7 fl/ngày); nick ≥8 ngày tuổi 44/18 (+1,8); lặp 2 đợt: 03–06/12 64/40 (+1,9), 06–09/12 56/18 (+0,9). 3 vs 2 bài: 8/7 (15 nick, chưa rõ — chờ thí nghiệm 15/12) | 09/12 |
 | ✅ | Hashtag ĐÚNG CHỦ ĐỀ (≥1 tag chủ đề, 3–5 tag là đủ) kéo view gấp ~2 lần và tỷ lệ hit ≥10k gấp ~3,5 lần so với 0 tag → đã áp cả máy 08/12 | 7 ngày 29/11–06/12, bỏ Part/>3p: tag chủ đề TV 634–644, ≥10k 3,1–3,3% vs 0 tag 289, 0,9%; cùng nick 63/35 (98 nick); lặp: 04/12 26/17, 08/12 61/36; A/B nick cũ sơ bộ 11/19 cặp thắng | 08/12 |
 | 🔶 | Hashtag KHÔNG kéo follow: follower/1k view ~0,52–0,57 dù nick ít hay nhiều bài có hashtag → cần đòn khác cho fl/1k view (câu mời theo dõi, hồ sơ khớp chủ đề) | 258 nick ≥5k view; A/B nick cũ +fl/ngày T 1,40 vs C 1,45 (sơ bộ 2 ngày) | 08/12 |
 | 🔶 | Reup nguyên Short YouTube gần như không ăn Creator Rewards (TikTok chấm "nguyên bản", loại video dùng lại ít chỉnh sửa; cần 10k fl, ≥1 phút) → tiền chính = bán acc/giỏ hàng | newsroom TikTok 2024 + nguồn ngoài 2026 (chưa thấy trang chính thức nói thẳng reup) | 08/12 |
@@ -17,7 +18,7 @@
 | 🔶 | Quốc gia kênh nguồn (Mỹ hay không) không ảnh hưởng view | Mỹ 268 / không rõ 314 / khác 284, 0-view & Trùng như nhau | 04/12 |
 | 🔶 | Độ dài tự nó KHÔNG làm view kém: Short nguồn bỏ Part 16s–3p đều view TV 532–642 (0-view ≤3%); 61–120s vs ≤60s cùng nick 20 cao/28 thấp (hòa). Kém thật chỉ là: >3p (TV 78), có Part (78), video dài cắt khúc 2–3p (228), nguồn không rõ | Shorts 1.569 video/bỏ Part, 11/27–12/04; thay dòng 04/12 | 06/12 |
 | ❌ | #shorts/#fyp/#viral tự nó kéo view; nhiều tag hơn (6+) tốt hơn 3–5 | cùng nick: #shorts 54/51, có #fyp/#viral 18/15, 6+ vs <6 17/17 (đều hòa); chỉ #fyp/#shorts không tag chủ đề: TV 372, ≥10k 1,6% (thay dòng #shorts 04/12) | 08/12 |
-| 🔶 | Giờ đăng 12–17h giờ Mỹ miền Đông (≈ 00–05h VN) tốt nhất; 18–23h ET kém nhất | 12–17h: 446, Trùng 3% · 18–23h: 227, 0-view 20%, Trùng 11% (khớp hệ số giờ xep_gio) | 04/12 |
+| 🔶 | Giờ đăng: chênh giữa các nick (00–02h & 12–14h ET TV 571–619 vs 18–20h 352) phần lớn là do NICK/KÊNH, không phải giờ — trong cùng nick các khung 3h chỉ lệch ±5% (0,96–1,05); 18–23h ET vs 06–11h cùng nick 0,94 (63/93, 156 nick). Lịch cố định 2 khung cách 12h nên chỉ thí nghiệm dời giờ (so 12/12 sơ bộ, 18–20/12) mới trả lời được | kho_video 7 ngày 30/11–08/12; thay dòng 04/12 | 09/12 |
 | ✅ | Caption = nguyên tiêu đề YouTube cho 100% bài: AI caption KHÔNG chạy vì app chưa có token DeepSeek | 883/883 bài 03–04/12; 3.806/3.806 bài từ 28/11 (đo lại 07/12); generate_content trả "Chưa cấu hình token DeepSeek" | 07/12 |
 | ✅ | Flop theo KÊNH, không theo chủ đề/render | cùng quân sự: Frontline USA 70.644 view vs Military Vexaro 0 | 30/11 |
 | ✅ | 0 view của nick vừa đổi kênh là do video kênh cũ — chỉ tính video sau ngày gắn kênh | 5 nick đổi kênh 03/12 | 04/12 |

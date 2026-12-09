@@ -102,6 +102,7 @@ def kho():
     # kenh chua biet nuoc (None) van qua) — M1/M2 lam nuoc khac nhau, kho kenh danh gia van gop chung
     mj = doc_json("may.json", {}) or {}
     qg_chi = {x.lower() for x in mj.get("quoc_gia_chi") or []}; qg_loai = {x.lower() for x in mj.get("quoc_gia_loai") or []}
+    nhan_sua = (doc_json("kho_kenh_nhan_sua.json", {}) or {}).get("sua") or {}
     ra = []
     for k in con:
         qg = (k.get("quoc_gia") or "").lower()
@@ -116,6 +117,8 @@ def kho():
         # 07/12: loc NGON NGU theo tieu de mau (lot kenh Hindi/Urdu chu Latin, kenh noi dung Tho Nhi Ky...) — chu_de_lon.tieng_anh
         if mau and not chu_de_lon.tieng_anh(mau)[0]: continue
         cd = c.dung_chu_de(k) or c.m.chu_de_cua(k)
+        # 08/12: nhan tu dong = tu khoa tim kenh, hay sai (kenh o to gan 'khoa hoc'...) → nhan Claude soat tay thang
+        cd = (nhan_sua.get(k["cid"]) or {}).get("chu_de") or cd
         if cd in cam: continue
         if loc_giau_mat.la_nau_an(cd) and loc_giau_mat.cham(k)[0] == "lo_mat": continue   # 06/12: nau an chi lay kenh giau mat
         ra.append({**k, "chu_de": cd})

@@ -24,6 +24,7 @@ import ipaddress
 import json
 import os
 import re
+import socket
 import subprocess
 import sys
 import threading
@@ -90,12 +91,30 @@ CHE_DO_TINH = [False]   # True khi xuat ban web tinh (Cloudflare): link bao cao 
 
 
 def ten_bao_cao(rel: str) -> str:
-    """Ten de doc cua bao cao = dong tieu de '# ...' dau file (cat 70 ky tu), khong co thi ten file."""
+    """Ten de doc cua bao cao = dong tieu de '# ...' dau file (cat 70 ky tu), khong co thi ten file.
+    09/12: canh_bao_<ddmm>.md khong co tieu de -> dat ten theo ngay/gio cho de doc
+    (truoc day web hien nguyen ten file canh_bao_0912.md)."""
     for d in doc(rel).splitlines()[:8]:
         if d.startswith("#"):
             t = an_nhay_cam(d.lstrip("# ").strip().replace("**", ""))
             if t: return t[:70] + ("…" if len(t) > 70 else "")
-    return os.path.basename(rel)
+    base = os.path.basename(rel)
+    m = re.match(r"canh_bao_(\d{2})(\d{2})\.md$", base)
+    if m:
+        try: ngay = dt.datetime.fromtimestamp(os.path.getmtime(os.path.join(DA, rel)))
+        except OSError: ngay = None
+        return (f"Cảnh báo canh app — {ngay:%d/%m %H:%M}" if ngay
+                else f"Cảnh báo canh app — {m.group(1)}/{m.group(2)}")
+    return base
+
+
+def _web_dang_song(cong: int = 8686) -> bool:
+    """Web tra loi tren cong nay khong (de khong bao 'loi' task web khi web van dang chay)."""
+    try:
+        with socket.create_connection(("127.0.0.1", cong), timeout=1):
+            return True
+    except OSError:
+        return False
 
 
 def link_xem_tinh(rel: str) -> str:
@@ -345,13 +364,19 @@ def tom_1_dong(s: str, toi_da: int = 110) -> str:
     return c + ("…" if len(c) < len(s) else "")
 
 
+def _ngay_ngan(s) -> str:
+    """'2026-12-09' -> '09/12' (cho de doc tren web)."""
+    try: return dt.date.fromisoformat(str(s)[:10]).strftime("%d/%m")
+    except (TypeError, ValueError): return str(s or "")
+
+
 def the_viec(viec, de_xuat, tu_ngay, ma: str = "") -> str:
     """07/12: 1 viec can quyet — dong tom tat dam, bam mo de doc du + de xuat (truoc: moi viec dai 1 man hinh dien thoai)."""
-    v = wtq.de_hieu(viec); d = wtq.de_hieu(de_xuat); ngan = tom_1_dong(v)
+    v = wtq.de_hieu(viec); d = wtq.de_hieu(de_xuat); ngan = tom_1_dong(v); ngay = e(_ngay_ngan(tu_ngay))
     nhan = f'<span class="nhan xanh-d">{e(ma)}</span> ' if ma else ""
     than = (f'<p>{e(v)}</p>' if ngan.rstrip("…") != v else "") + (f'<p><b>Claude đề xuất:</b> {e(d)}</p>' if d else "")
-    return (f'<details class="viec"><summary><span>{nhan}{e(ngan)}<small>từ {e(tu_ngay)}</small></span></summary>{than}</details>'
-            if than else f'<div class="viec"><b>{nhan}{e(v)}</b><small>từ {e(tu_ngay)}</small></div>')
+    return (f'<details class="viec"><summary><span>{nhan}{e(ngan)}<small>từ {ngay}</small></span></summary>{than}</details>'
+            if than else f'<div class="viec"><b>{nhan}{e(v)}</b><small>từ {ngay}</small></div>')
 
 
 def the_theo_doi(theo: dict, ma_cua=None) -> str:
@@ -479,7 +504,12 @@ def tab_lich() -> str:
     hang = []
     for t in sorted(task_windows(), key=lambda x: x.get("toi") or "9"):
         ten = t["ten"].replace("TiktokManager - ", "")
-        hang.append(f"<tr><td>{e(TEN_TASK.get(ten, ten))}</td><td>{gio_dep(t.get('cuoi'))}</td><td>{kq_task(t.get('kq', -1), t.get('tt', ''))}</td><td>{gio_dep(t.get('toi'))}</td></tr>")
+        kq = t.get("kq", -1)
+        # 09/12: task web bi ghi -1 khi bi dung de khoi dong lai (web van song) -> khong bao loi
+        kq_html = ('<span class="nhan xanh-d">đang chạy</span>'
+                   if ten == "web bang dieu khien" and kq not in (0, 267009) and _web_dang_song()
+                   else kq_task(kq, t.get("tt", "")))
+        hang.append(f"<tr><td>{e(TEN_TASK.get(ten, ten))}</td><td>{gio_dep(t.get('cuoi'))}</td><td>{kq_html}</td><td>{gio_dep(t.get('toi'))}</td></tr>")
     may = f'<div class="cuon"><table><thead><tr><th>Việc máy</th><th>Lần cuối</th><th>Kết quả</th><th>Lần tới</th></tr></thead><tbody>{"".join(hang)}</tbody></table></div>'
     lai = jdoc("data/cong_ty/lich_ai.json", {})
     bat, xong = [], []
@@ -550,10 +580,15 @@ TABS = [("tong", "📊", "Tổng quan", tab_tong, False), ("homnay", "📅", "H�
         ("baocao", "📄", "Báo cáo", tab_bao_cao, False), ("nhatky", "📓", "Nhật ký", tab_nhat_ky, True),
         ("baihoc", "💡", "Bài học", tab_bai_hoc, True), ("sotay", "📘", "Sổ tay", tab_so_tay, True),
         ("cum", "🖥", "Cụm máy", tab_cum, False), ("giaithich", "❓", "Giải thích", wtq.tab_giai_thich, False)]
+try:   # 08/12: may cam dien thoai (khoa hoi suc) → them tab Dien thoai
+    import web_dien_thoai as wdt
+    if wdt.co_dien_thoai(): TABS.insert(4, ("dienthoai", "📱", "Điện thoại", wdt.tab_dien_thoai, False))
+except Exception: pass
 CHINH = {"tong": "Tổng quan", "homnay": "Hôm nay", "video": "Video", "lich": "Lịch"}   # thanh duoi dien thoai
 MO_TA = {"baocao": "Báo cáo các phòng, mới nhất trước", "nhatky": "Mọi việc đã làm, có ô tìm",
          "baihoc": "Mỗi lần sai → 1 luật (cả máy khác)", "sotay": "Cách công ty chạy, quy trình",
-         "cum": "Các máy trong cụm, số từng máy", "giaithich": "Đọc web thế nào, từ khó"}
+         "cum": "Các máy trong cụm, số từng máy", "giaithich": "Đọc web thế nào, từ khó",
+         "dienthoai": "Khoa hồi sức: 10 máy thật nuôi lại nick"}
 
 CSS = """
 :root{--nen:#f3f4f6;--the:#fff;--chu:#111827;--mo:#6b7280;--vien:#e5e7eb;--nhan:#2563eb;--nhan-nhat:#eff6ff;--xanh:#16a34a;--do:#dc2626;--vang:#b45309;--code:#f3f4f6;
@@ -576,7 +611,7 @@ header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--t
 .nut-icon:active{transform:scale(.95)}.nut-icon.quay{animation:quay .8s linear infinite}
 @keyframes quay{to{transform:rotate(360deg)}}
 nav.tabs{display:none;max-width:1200px;margin:0 auto;padding:0 10px;gap:2px;overflow-x:auto;scrollbar-width:none}nav.tabs::-webkit-scrollbar{display:none}
-nav.tabs a{flex:none;padding:10px 12px;border-bottom:2px solid transparent;color:var(--mo);text-decoration:none;white-space:nowrap;font-weight:500;font-size:14.5px}
+nav.tabs a{flex:none;padding:10px 10px;border-bottom:2px solid transparent;color:var(--mo);text-decoration:none;white-space:nowrap;font-weight:500;font-size:14.5px}
 nav.tabs a:hover{color:var(--chu)}nav.tabs a.on{color:var(--nhan);border-color:var(--nhan)}
 nav.may{display:flex;gap:6px;max-width:1200px;margin:0 auto;padding:0 16px 8px;overflow-x:auto;scrollbar-width:none}
 nav.may a{flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--vien);color:var(--chu);text-decoration:none;font-size:13.5px;background:var(--the)}
@@ -644,7 +679,7 @@ main.xem{max-width:900px;padding-bottom:40px}
 .the-so.co-gt{cursor:pointer;position:relative}.the-so.co-gt:after{content:"?";position:absolute;top:10px;right:10px;width:18px;height:18px;border-radius:50%;border:1px solid var(--vien);color:var(--mo);font-size:11px;line-height:16px;text-align:center}
 .the-so .gt{display:none}.the-so.mo-rong .gt{display:block}
 /* ---- may tinh: tab tren, khong thanh duoi ---- */
-@media (min-width:900px){nav.tabs{display:flex}nav.day{display:none}main{padding-bottom:48px}.bao{bottom:24px}}
+@media (min-width:900px){nav.tabs{display:flex;flex-wrap:wrap;row-gap:0}nav.day{display:none}main{padding-bottom:48px}.bao{bottom:24px}}
 /* ---- dien thoai: bang nhieu cot thanh the ---- */
 @media (max-width:640px){
  body{font-size:15px}main{padding:10px 10px calc(var(--cao-day) + 24px)}.khoi{padding:14px;border-radius:12px}
@@ -657,6 +692,8 @@ main.xem{max-width:900px;padding-bottom:40px}
  table.the td:first-child{display:block;text-align:left;font-weight:600;font-size:15px;padding-bottom:6px;margin-bottom:2px;border-bottom:1px solid var(--vien)}
  table.the td:first-child:before{display:none}
  table.the td small{display:inline;margin-left:6px}
+ table.the td.dai{display:block;text-align:left}
+ table.the td.dai:before{display:block;max-width:none;margin-bottom:2px}
  table.the td:empty{display:none}
  .cuon{margin:0;padding:0}
  .luoi-link{grid-template-columns:1fr}
@@ -690,8 +727,9 @@ function taiLuoi(id,lai){const s=$('#t-'+id);if(!s||!s.dataset.luoi||(s.dataset.
 /* bang tran man hinh → the tren dien thoai (do khi tab dang hien) */
 function theHoa(r){(r.querySelectorAll?[...r.querySelectorAll('table')]:[]).forEach(t=>{if(t.dataset.da||!t.offsetWidth)return;t.dataset.da=1;
  const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent.trim());if(h.length<3||innerWidth>640)return;
- if(t.scrollWidth<=t.parentElement.clientWidth+2)return;t.classList.add('the');
- t.querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>td.dataset.nhan=h[i]||''))})}
+ const nhieu=h.length>=5;  /* 09/12: 5+ cot -> the tren dien thoai ca khi bang "vua" (truoc bi bop cot) */
+ if(!nhieu&&t.scrollWidth<=t.parentElement.clientWidth+2)return;t.classList.add('the');
+ t.querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>{td.dataset.nhan=h[i]||'';if((td.textContent||'').trim().length>60)td.classList.add('dai')}))})}
 document.addEventListener('toggle',ev=>theHoa(ev.target),true);
 function sauVe(r){theHoa(r)}
 /* bieu do: cham de xem so */
@@ -730,8 +768,9 @@ JS_XEM = r"""
 const $$=(s,r=document)=>[...r.querySelectorAll(s)];
 function theHoa(r){(r.querySelectorAll?[...r.querySelectorAll('table')]:[]).forEach(t=>{if(t.dataset.da||!t.offsetWidth)return;t.dataset.da=1;
  const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent.trim());if(h.length<3||innerWidth>640)return;
- if(t.scrollWidth<=t.parentElement.clientWidth+2)return;t.classList.add('the');
- t.querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>td.dataset.nhan=h[i]||''))})}
+ const nhieu=h.length>=5;  /* 09/12: 5+ cot -> the tren dien thoai ca khi bang "vua" (truoc bi bop cot) */
+ if(!nhieu&&t.scrollWidth<=t.parentElement.clientWidth+2)return;t.classList.add('the');
+ t.querySelectorAll('tbody tr').forEach(tr=>[...tr.children].forEach((td,i)=>{td.dataset.nhan=h[i]||'';if((td.textContent||'').trim().length>60)td.classList.add('dai')}))})}
 document.addEventListener('toggle',ev=>theHoa(ev.target),true);
 theHoa(document);
 """

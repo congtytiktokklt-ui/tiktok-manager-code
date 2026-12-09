@@ -32,7 +32,10 @@ def tom_tat_may_nay() -> dict:
     cho = {k: {"viec": wb.an_nhay_cam(str(v.get("viec", k))), "de_xuat": wb.an_nhay_cam(str(v.get("de_xuat", ""))), "tu_ngay": v.get("tu_ngay", ""),
                "loai": wb.cd.loai(v)}   # 08/12: quyet / theo_doi
            for k, v in (wb.jdoc("data/cho_duyet.json", {}) or {}).items() if isinstance(v, dict)}
-    return {"may": cum.tong_quan_may_nay(), "cho_duyet": cho, "bao_cao_hom_nay": bc, "bai_hoc_moi": bai_hoc,
+    try:   # 08/12: khoa hoi suc dien thoai (chi may cam dien thoai)
+        import web_dien_thoai; dthoai = web_dien_thoai.tom_tat()
+    except Exception: dthoai = {}
+    return {"may": cum.tong_quan_may_nay(), "cho_duyet": cho, "bao_cao_hom_nay": bc, "bai_hoc_moi": bai_hoc, "dien_thoai": dthoai,
             "luc": dt.datetime.now().strftime("%Y-%m-%d %H:%M")}
 
 
@@ -86,6 +89,11 @@ def trang_ca_cum(ds: list[dict], tinh: bool) -> bytes:
     cong = (f'<tr><td><b>CẢ CỤM</b></td><td></td><td></td><td><b>{tong["nick_doc"]}</b></td><td><b>{tong["bat_lich"]}</b></td>'
             f'<td><b>{tong["tong_fl"]}</b><small>+{tong["tang_fl_1n"]}</small></td><td><b>{tong["ok24"]} / {tong["loi24"]}</b></td>'
             f'<td><b>{tong["du_gio_hang"]} / {tong["du_cr"]}</b></td></tr>') if len(ds) > 1 else ""
+    dt_li = []   # 08/12: khoa hoi suc dien thoai cua tung may
+    for x in ds:
+        t = (x.get("tt") or {}).get("dien_thoai") or {}
+        if t: dt_li.append(f'<a class="the-link" href="{goc(x)}{"index.html" if tinh else ""}#dienthoai">📱 [{e(x["ma"])}] {t.get("co_nick", 0)}/{t.get("tong", 0)} giường có nick · {t.get("nuoi_24h", 0)} lượt nuôi 24h'
+                             f'<small>{"app đang mở" if t.get("app_mo") else "app tắt"}{" · " + str(t["su_co_24h"]) + " sự cố" if t.get("su_co_24h") else ""}</small></a>')
     nut = "".join(f'<a class="the-link" href="{goc(x)}{"index.html" if tinh else ""}">🖥 Mở bảng của {e(x["ma"])}<small>đủ tab: tổng quan, video, hôm nay, báo cáo, nhật ký, bài học</small></a>' for x in ds)
     than = f"""<header class="top"><div class="hang1"><span class="logo">🏢</span><div class="ten"><b>Cả cụm · {len(ds)} máy</b><small>cập nhật {dt.datetime.now().strftime("%H:%M %d/%m")}</small></div></div>
 <nav class="may" aria-label="Chọn máy">{thanh_may(ds, tinh, "")}</nav></header>
@@ -93,6 +101,7 @@ def trang_ca_cum(ds: list[dict], tinh: bool) -> bytes:
 <div class="khoi"><h2>🖥 Các máy <small>(ngang hàng, mỗi máy nuôi nick riêng)</small></h2><div class="cuon"><table>{th}<tbody>{"".join(hang)}{cong}</tbody></table></div>
 <small class="mo">Bấm tên máy để xem đủ bảng của máy đó. "lệch" = hai máy đang chạy hai bản code khác nhau (tự khớp lại sau lần gộp kho chung buổi sáng).</small></div>
 <div class="khoi"><h2>🙋 Cần bạn quyết <span class="dem">{len(cq)}</span></h2><p class="gt">Muốn làm / không làm: nhắn cho Claude ở máy đó.</p>{"".join(cq) or '<div class="trong">Không máy nào cần bạn quyết 🎉</div>'}{wb.the_theo_doi(theo, lambda k, v: v.get("_may", ""))}</div>
+{"<div class=\"khoi\"><h2>📱 Khoa hồi sức điện thoại</h2><div class=\"luoi-link\">" + "".join(dt_li) + "</div></div>" if dt_li else ""}
 <div class="khoi"><h2>📄 Báo cáo hôm nay (mọi máy)</h2><div class="luoi-link">{"".join(bc) or '<div class="trong">Chưa có báo cáo hôm nay</div>'}</div></div>
 <div class="khoi"><h2>💡 Bài học mới (mọi máy học của nhau)</h2>{"".join(bh) or '<div class="trong">Chưa có</div>'}</div>
 <div class="khoi"><h2>Bảng từng máy</h2><div class="luoi-link">{nut}</div></div>

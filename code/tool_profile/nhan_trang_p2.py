@@ -108,6 +108,8 @@ def cach_xu_ly_chan(da_reload: bool, da_gui: bool) -> str:
 
 def ly_do_loi(trang: Trang) -> str:
     chu = trang.text or ""
+    if _la_banned(chu):
+        return "Tài khoản bị TikTok khoá (Your account was banned) — acc chết, cần đổi acc khác."
     if "Incorrect account or password" in chu or "incorrect password" in chu.lower():
         return "Sai tài khoản hoặc mật khẩu."
     if la_chan_dang_nhap(trang):
@@ -151,7 +153,16 @@ def _la_loi(chu: str) -> bool:
         return True
     if "Maximum number of attempts" in chu or "too many attempts" in chu.lower():
         return True
+    if _la_banned(chu):
+        return True
     return _la_captcha(chu)
+
+
+def _la_banned(chu: str) -> bool:
+    """TikTok hien hop thoai "Your account was banned" de len trang dang nhap (form login van o duoi).
+    Truoc day bi nhan nham la dien_mail roi lap 3 lan -> "Ket o buoc dien_mail". Acc da bi khoa san = acc chet,
+    khong dang nhap duoc, khong retry."""
+    return "your account was banned" in (chu or "").lower()
 
 
 def _la_captcha(chu: str) -> bool:

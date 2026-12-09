@@ -106,9 +106,12 @@ def main(argv: list[str] | None = None) -> int:
 
     ket_qua = sorted(cuoi.values(), key=lambda kq: kq.profile_id)
     bo = [kq for kq in ket_qua if getattr(kq, "bo_qua", False)]
-    hu = [kq for kq in ket_qua if not kq.ok and not getattr(kq, "bo_qua", False)]
+    banned = [kq for kq in ket_qua if not kq.ok and not getattr(kq, "bo_qua", False) and _la_banned(kq)]
+    hu = [kq for kq in ket_qua if not kq.ok and not getattr(kq, "bo_qua", False) and not _la_banned(kq)]
     for kq in hu:
         print(f"Profile {kq.profile_id} lỗi: {kq.chu}")
+    for kq in banned:
+        print(f"Profile {kq.profile_id}: acc bị TikTok khoá (banned) — đổi acc khác")
     for kq in bo:
         print(f"Profile {kq.profile_id} {kq.chu}")
     tong_ket = _tong_ket(ket_qua)
@@ -117,7 +120,13 @@ def main(argv: list[str] | None = None) -> int:
     if hu:
         tep_lai = thu_muc / "chua_xong.json"
         _ghi_danh_sach(
-            [dong for dong in danh_sach if not cuoi[dong.profile_id].ok and not getattr(cuoi[dong.profile_id], "bo_qua", False)],
+            [
+                dong
+                for dong in danh_sach
+                if not cuoi[dong.profile_id].ok
+                and not getattr(cuoi[dong.profile_id], "bo_qua", False)
+                and not _la_banned(cuoi[dong.profile_id])
+            ],
             tep_lai,
         )
         tong_ket += f"\nFile chạy lại các profile chưa xong: {tep_lai}"
@@ -140,6 +149,11 @@ _NHOM_LOI = (
 )
 
 
+def _la_banned(kq) -> bool:
+    """Acc bi TikTok khoa san ("Your account was banned") — acc chet, KHONG retry, khong tinh la loi ky thuat."""
+    return "your account was banned" in (getattr(kq, "chu", "") or "").lower()
+
+
 def _nhom_loi(kq) -> tuple[str, str]:
     if getattr(kq, "proxy_chet", False):
         return "Proxy chết / Nord chặn", "đợi ít nhất 15 phút rồi chạy lại"
@@ -153,12 +167,24 @@ def _nhom_loi(kq) -> tuple[str, str]:
 def _tong_ket(ket_qua: list) -> str:
     """Tổng kết đủ MỌI profile chưa xong, chia theo nhóm lỗi (không chỉ nhóm proxy). Acc BỎ QUA tách riêng, không tính là lỗi."""
     bo = sorted((kq for kq in ket_qua if getattr(kq, "bo_qua", False)), key=lambda kq: kq.profile_id)
-    hu = sorted((kq for kq in ket_qua if not kq.ok and not getattr(kq, "bo_qua", False)), key=lambda kq: kq.profile_id)
-    dong = [f"Xong {len(ket_qua) - len(hu) - len(bo)}/{len(ket_qua)}."]
+    banned = sorted(
+        (kq for kq in ket_qua if not kq.ok and not getattr(kq, "bo_qua", False) and _la_banned(kq)),
+        key=lambda kq: kq.profile_id,
+    )
+    hu = sorted(
+        (kq for kq in ket_qua if not kq.ok and not getattr(kq, "bo_qua", False) and not _la_banned(kq)),
+        key=lambda kq: kq.profile_id,
+    )
+    dong = [f"Xong {len(ket_qua) - len(hu) - len(bo) - len(banned)}/{len(ket_qua)}."]
     if bo:
         dong.append(
             f"Bỏ qua {len(bo)} profile (shop đã thêm mail khôi phục khác — xem data/phase1_bo_qua.json): "
             + ", ".join(str(kq.profile_id) for kq in bo)
+        )
+    if banned:
+        dong.append(
+            f"Acc bị TikTok khoá (banned) — đổi acc khác, KHÔNG chạy lại ({len(banned)}): "
+            + ", ".join(str(kq.profile_id) for kq in banned)
         )
     if not hu:
         return "\n".join(dong)

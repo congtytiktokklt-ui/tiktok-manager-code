@@ -55,3 +55,13 @@ Phát hiện đúng trong cùng nick + lô ngày ≥3 ngày và hoàn tác đư�
 - 08/12 17:20 Phòng Tối ưu: THỬ mở rộng giờ 12–14h Mỹ ra nửa máy (lô 2, md5 gio1208b, `scripts/thi_nghiem_gio_nua_0812.py`) → KHÔNG áp: khung 00:00–02:59 VN đã 242/761 bài, 20/31 nick thử không có phút hợp lệ (luật giãn cách) → nhóm lệch 11/32. Lô 1 (30/30) giữ nguyên, chốt 18/12. Nếu thắng: thử khung phụ 15–17h Mỹ.
 
 - 08/12 19:40 người dùng "Có, mở rộng" → giờ đăng LÔ 2 (bản 2, `scripts/thi_nghiem_gio_nua_0812.py`, md5 gio1208b): khung giãn 23:00–03:59 VN (11–16h ET), lấy cả nick ≥398 và nick 1 bài/ngày, chỉ loại nick ở việc đụng giờ (lô 1, khán giả, 3 bài, 0 view). 233 nick đã có bài trong khung nên không vào. THỬ 62 (18 nick không xếp được phút hợp lệ vì luật giãn cách) / ĐỐI CHỨNG 92. Gộp lô 1 → ~105/nhóm → kết luận 20/12 (+25%), đọc sớm 12/12 (chỉ thấy nếu ≥+50%). Hoàn tác `--hoan-tac`. Lưu ý: nhóm thử hơi lệch về nick dễ xếp giờ.
+
+## Cập nhật 09/12 (Phòng Nghiên cứu, T4 giờ + số bài)
+- KHÔNG đề xuất thí nghiệm mới: giờ đăng đang có thí nghiệm (lô 1+2, đọc sớm 12/12, chốt 18–20/12), 3 bài đang chạy (15/12). Trong cùng nick không tách được giờ (lịch cố định 2 khung cách 12h).
+- Soi sớm câu mời theo dõi (cta1208, bài ~12h tuổi): THỬ 111 bài view TV 230 vs ĐỐI CHỨNG 110 bài 251 (−8%, trong ngưỡng an toàn 15%), 0-view 0 vs 1, Trùng 3 vs 1 → chưa có dấu hiệu bị bóp; giữ, đọc lại 12/12.
+- PHÁT HIỆN gửi Phòng Kỹ thuật: 904 khung lịch đang bật nhưng ngày 08/12 chỉ 684 lượt đăng (thành công + lỗi) → ~220 khung/ngày không chạy, không ghi lỗi; 59 nick có khung 06–15h VN chưa chạy hôm nay (vd #6 khung 12:07, last_fired 00:07). Theo luật ✅ 2 bài vs 1 bài (+1,7 fl/ngày/nick), cứu lại ~100–150 bài/ngày ≈ +170–250 fl/ngày. `cho_duyet` nc_0912_khung_hut.
+
+## Cập nhật 09/12 tối (Phòng Tối ưu) — AI ghi đè caption + hashtag
+- PHÁT HIỆN: từ ~11h VN 09/12 (token DeepSeek), mọi lịch `useAiContent=1` (M1 566/566, M2 70/70) → app viết lại caption VÀ THAY ô hashtag (6 tag AI, mất "Follow for daily…", mất #shorts #fyp). cta1208, câu mời 16 nick (luật 3), hashtag_cu_0612, tran75 bị đè ở CẢ 2 nhánh từ 09/12 11h.
+| 09/12 | Caption + hashtag AI vs tiêu đề YouTube + hashtag lịch — 50/50 | 272 nick: GIỮ AI 123 / TẮT AI 149 (`thi_nghiem.nhom("ai0912")`), `scripts/thi_nghiem_ai_0912.py`; + 74 nick thí nghiệm hashtag tắt AI hết (trả đúng thiết kế) | đọc sớm 12/12, chốt 19/12 (tự tính) | ĐANG CHẠY — chỉ số view 48h, fl/1k view; an toàn: AI tụt >15% view → tắt AI cả máy; hoàn tác `--hoan-tac` |
+- cta1208: LÀM LẠI CÓ LÝ DO — chỉ tính bài 08/12 tối→09/12 11h + từ 09/12 tối ở nửa TẮT AI; chưa đủ bài 15/12 thì chốt cùng 19/12. hashtag_cu (11/12), tran75 (14/12): bỏ bài 09/12 11h→lúc tắt AI khi so.

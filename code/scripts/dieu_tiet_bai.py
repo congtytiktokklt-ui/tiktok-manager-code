@@ -94,6 +94,8 @@ def main():
     ng = ngay_gan(); vids, tep = video_gan(ng)
     go = bi_go_7_ngay()
     hs, _, _ = xep_gio.he_so_gio()
+    # 09/12 (bay giu 84 nick o 1 bai): soft-start CHI cho nick that su moi (bai dau thanh cong < 7 ngay), KHONG cho nick cu vua doi kenh
+    bai_dau = {p: dt.datetime.fromisoformat(t[:19]).timestamp() for p, t in c.execute("select profile_id, min(posted_at) from post_history where result='success' group by profile_id")}
     print(f"Nguồn: {tep}; nick có video 141 trong 7 ngày: {sorted(go)}; đang giảm: {sorted(map(int, tt))}")
     giam, tra = [], []
     for pid, slots in lich.items():
@@ -103,6 +105,7 @@ def main():
         n_bop = sum(1 for a in v6 if co_bop(a))
         g_ts = ng.get(pid, 0)
         moi_toanh = g_ts >= SOFT_START_TU and (time.time() - g_ts) < SOFT_START_NGAY * 86400   # nick gán từ 04/12 & < 7 ngày
+        if pid in bai_dau and time.time() - bai_dau[pid] >= SOFT_START_NGAY * 86400: moi_toanh = False   # 09/12: nick cu doi kenh khong phai nick moi
         if str(pid) in MIEN_SOFT: moi_toanh = False   # 09/12: nguoi dung cho 2 bai/ngay tu dau (data/dieu_tiet/mien_soft_start.json); bop/141 van giam
         if str(pid) in tt:
             e = tt[str(pid)]
@@ -110,6 +113,8 @@ def main():
             if (time.time() - e["giam_luc"] >= NGAY_GIAM_TOI_THIEU * 86400 and len(moi) >= 3
                     and not any(co_bop(a) for a in moi) and pid not in go and not moi_toanh):
                 tra.append((pid, e))
+            elif str(e.get("ly_do", "")).startswith("nick mới") and not moi_toanh and n_bop < 2 and pid not in go:
+                tra.append((pid, e))   # 09/12: giam vi soft-start ma nay het moi + khong bop → tra ngay (truoc doi 0 co → ket mai)
             continue
         if len(slots) >= 2 and (n_bop >= 2 or pid in go or moi_toanh):
             ly = (f"{n_bop}/{len(v6)} video gần nhất bị bóp" if n_bop >= 2

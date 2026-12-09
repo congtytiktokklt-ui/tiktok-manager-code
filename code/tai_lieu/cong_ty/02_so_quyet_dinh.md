@@ -32,3 +32,6 @@
 - Hậu quả: 🔴 2 lần liền → cho_duyet truot_<chỉ số> + phòng nộp khắc phục trước mọi việc; 🔴 cả tuần → giám đốc CN viết lại lời dặn phòng. Nick đứng im phải có hành động trong 48h (thang "lên hoặc ra").
 - Tài liệu: tai_lieu/cong_ty/07_muc_tieu_trach_nhiem.md. Lời dặn 8 phòng đã gắn khối TRÁCH NHIỆM (sao lưu data/sao_luu_code/tac_vu_ai_0912/), đã chép sang task hẹn giờ.
 - Chờ duyệt: dung_im_3_luat (nới đổi kênh, 94 nick lên 2 bài, 16 nick sửa hồ sơ/câu mời).
+
+- 09/12 chiều — Người dùng "Duyệt cả 3" (dung_im_3_luat): (1) tự đổi kênh khi view trung vị <300 (giữ nick +≥3 fl/3 ngày); (2) nick ≥7 ngày không cờ bóp chạy 2 bài/ngày, soft-start chỉ cho nick thật sự mới; (3) nick có view không follow: câu mời + sửa hồ sơ/hashtag theo chủ đề.
+| 09/12 | Phòng Tối ưu | AI (DeepSeek) đã tự thay caption + hashtag cả máy chưa qua thử → mở 50/50 ai0912 (tắt AI cho 149 nick đối chứng) + tắt AI 74 nick thí nghiệm hashtag để giữ thiết kế; hoàn tác được | data/toi_uu/0912.md |

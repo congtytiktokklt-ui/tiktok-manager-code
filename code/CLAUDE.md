@@ -7,6 +7,7 @@ Bộ script Python (Windows) vận hành hàng trăm profile TikTok trong app **
 - App phải đang mở. Ghi vào app CHỈ qua `scripts/mcp.py`; DB `profiles.db` CHỈ ĐỌC (`scripts/db_app.py`).
 - Chạy lệnh đứng ở thư mục này: `python -X utf8 scripts/<tên>.py`. Script có bước ghi mặc định chạy THỬ; làm thật thêm `--that` (đọc docstring đầu file).
 - Tối đa 10 profile mở cùng lúc; gặp 407 / "Proxy die" chờ 15 phút.
+- **ĐIỆN THOẠI = KHOA HỒI SỨC (08/12)**: 10 máy thật ở M2 (app `C:\code\phone_tiktok`) nuôi lại nick bị shadowban/bóp/chết nặng bên PC. AI xem/ra lệnh: `py -X utf8 scripts/dien_thoai.py trang-thai | giuong 03 | nhat-ky | lenh <tên> ... --that` (app phải mở; lệnh mặc định chạy THỬ) — đọc `C:\code\phone_tiktok\HUONG_DAN_AI.md`. Máy Nord chạy SO LE, xếp chung hàng chờ `data/dieu_phoi` với trình duyệt PC (1 acc Nord = 1 luồng).
 - `data/lo_*.json`, `Desktop\da_ban\*.txt` có mật khẩu: không gửi đi, không in khi không cần.
 - Phiên tự động/báo cáo/thí nghiệm: trước khi kết luận hay đề xuất, làm đủ `tai_lieu/luat_bao_cao.md` mục 5 (kiểm kỹ).
 - Việc chờ người dùng (web "Cần bạn quyết"): chỉ sửa qua `py -X utf8 scripts/cho_duyet.py`; xử lý xong / người dùng đã quyết → `cho_duyet.py xong <ma> "<kết quả>"` NGAY (08/12).

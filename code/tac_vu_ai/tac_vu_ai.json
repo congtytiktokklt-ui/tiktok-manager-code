@@ -1,5 +1,5 @@
 {
- "ghi_chu": "Nhan vien AI lap lai CHUNG cho moi may (06/12/2026, cac may ngang hang). 'may': 'ca' = moi may tao task nay, lam cho nick cua minh; 'mot' = moi may cung tao, nhung prompt tu hoi `cum.py phu-trach <viec>` → chi 1 may lam, may do tat thi may sau lam thay. Tao task: cong cu scheduled-tasks create_scheduled_task (taskId, cronExpression, prompt = noi dung prompt_file, description, title). Sua prompt o may nao cung duoc: kho_chung.py chep sang may khac moi sang.",
+ "ghi_chu": "Nhan vien AI lap lai CHUNG cho moi may (06/12/2026, cac may ngang hang). 'may': 'ca' = moi may tao task nay, lam cho nick cua minh; 'mot' = moi may cung tao, nhung prompt tu hoi `cum.py phu-trach <viec>` → chi 1 may lam, may do tat thi may sau lam thay. Tao task: cong cu scheduled-tasks create_scheduled_task (taskId, cronExpression, prompt = noi dung prompt_file, description, title). Sua prompt o may nao cung duoc: kho_chung.py chep sang may khac moi sang. 08/12: 'may': 'dien_thoai' = chi may cam dien thoai (co C:\\code\\phone_tiktok) tao task nay; may khac bo qua.",
  "ds": [
   {
    "taskId": "bao-cao-buoi-sang",
@@ -11,6 +11,29 @@
    "model": "claude-sonnet-5-5",
    "tep_ket_qua": "data/buoi_sang/bao_cao_chat_{ddmm}.md",
    "han": "09:30"
+  },
+  {
+   "taskId": "chuyen-gia-suc-khoe-nick",
+   "may": "ca",
+   "viec_phu": "suc_khoe_nick",
+   "cron": "0 11 * * *",
+   "title": "【Mỗi ngày 11:00】Chuyên gia sức khoẻ nick — ngâm bao lâu, làm gì, tra cứu",
+   "description": "Mỗi ngày 11:00: chấm sức khoẻ từng nick (giai đoạn, ngâm bao lâu, bước tiếp, ai lo), đo lại nick ngâm tới mốc, đo hiệu quả ngâm, tra cứu 1 câu/ngày (máy phụ trách suc_khoe_nick). Không nhắn chat.",
+   "prompt_file": "tac_vu_ai/chuyen-gia-suc-khoe-nick.md",
+   "model": "claude-opus-5-5",
+   "tep_ket_qua": "data/suc_khoe_nick/chuyen_gia_{ddmm}.md",
+   "han": "12:30"
+  },
+  {
+   "taskId": "bac-si-dien-thoai",
+   "may": "dien_thoai",
+   "cron": "45 11 * * *",
+   "title": "【Mỗi ngày 11:45】Bác sĩ điện thoại — khoa hồi sức (10 máy thật nuôi lại nick)",
+   "description": "Mỗi ngày 11:45 (chỉ máy cắm điện thoại, hiện M2): khám 10 giường — nick nằm viện được nuôi đủ/đúng ngách chưa, sự cố (đăng xuất, vi phạm, màn cần người), nuôi bù, ghi ngách; đề xuất đưa nick vào/ra viện qua cho_duyet. Không nhắn chat.",
+   "prompt_file": "tac_vu_ai/bac-si-dien-thoai.md",
+   "model": "claude-opus-5-5",
+   "tep_ket_qua": "data/dien_thoai/bac_si_{ddmm}.md",
+   "han": "13:15"
   },
   {
    "taskId": "phong-ky-thuat",

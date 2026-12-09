@@ -4,7 +4,9 @@ Chi doi server (cung Phap, cung tai khoan Nord, https cong 89); KHONG dang nhap 
     py -X utf8 scripts/rai_proxy_dn.py 85 86 87 88 89 --that   -> proxy_set + doc lai DB
 Bo qua nick: khong o folder chinh, dang mo, co gio dang trong +-30 phut, server hien tai khong bi don,
 (06/12: ho tro ca nick UK — server Anh London + Manchester). Server moi Phap: Paris + Marseille xen ke, load <= 50, khong trung server nao dang dung.
-Ban cu: data/rai_proxy_dn_<ddmm_HHMM>.json. Khong in user/pass Nord."""
+Ban cu: data/rai_proxy_dn_<ddmm_HHMM>.json. Khong in user/pass Nord.
+08/12 --sang-my: nick FR/UK DOI NUOC sang server My (New York + Los Angeles xen ke, 1 nick/server), bo dieu kien "server bi don"
+  (thi nghiem 10 nick FR sang My, nguoi dung 08/12). Vd: py -X utf8 scripts/rai_proxy_dn.py 55 57 --sang-my [--that]"""
 import sys, os, json, sqlite3, datetime as dt, collections
 sys.stdout.reconfigure(encoding="utf-8")
 DA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -21,6 +23,7 @@ def db(sql, *a):
 
 
 ids = [int(x) for x in sys.argv[1:] if x.isdigit()]
+SANG_MY = "--sang-my" in sys.argv
 assert ids, "Can liet ke id nick, vd: 85 86 87 88 89"
 FOLDER_CHINH = json.load(open(os.path.join(DA, "data", "cau_hinh.json"), encoding="utf-8"))["folder_chinh"]
 dang_mo = {x.get("id") if isinstance(x, dict) else x for x in J(call("browser_running", {})).get("running", [])}
@@ -45,7 +48,7 @@ for pid in ids:
     _, ten, fol, host, u, p = r[0]
     if fol != FOLDER_CHINH: bo.append((pid, f"folder '{fol}'")); continue
     if not host.startswith(("fr", "uk")): bo.append((pid, "khong phai server Phap/Anh")); continue
-    if dem_host[host] < 2: bo.append((pid, "server da rieng")); continue
+    if dem_host[host] < 2 and not SANG_MY: bo.append((pid, "server da rieng")); continue
     if pid in dang_mo: bo.append((pid, "dang mo")); continue
     s = gan_gio_dang(pid)
     if s: bo.append((pid, f"sat gio dang {s}")); continue
@@ -69,9 +72,11 @@ def kho_server(nuoc, tp1, tp2):
 
 POOL = {"fr": kho_server("FR", "Paris", "Marseille") if any(h.startswith("fr") for _, _, h, _, _ in can) else [],
         "uk": kho_server("GB", "London", "Manchester") if any(h.startswith("uk") for _, _, h, _, _ in can) else []}
+if SANG_MY:
+    POOL = {"us": kho_server("US", "New York", "Los Angeles")}
 ghep = []
 for x in can:
-    nuoc = x[2][:2]
+    nuoc = "us" if SANG_MY else x[2][:2]
     assert POOL[nuoc], f"Het server {nuoc} trong."
     ghep.append((x, POOL[nuoc].pop(0)))
 
@@ -93,3 +98,13 @@ if not r.get("ok"): print("proxy_set LOI:", {k: v for k, v in r.items() if k != 
 sai = [pid for pid, k in ke_hoach.items()
        if db("select proxy_type, proxy_host, proxy_port from profiles where id=?", pid)[0] != ("https", k["host_moi"], 89)]
 print(f"Da rai {len(ke_hoach)} nick; doc lai DB sai: {sai or 0} | ban cu: {tep}")
+# 08/12: proxy_refresh cap nhat IP WebRTC + geo/timezone trong van tay theo proxy moi (truoc day thieu buoc nay → van tay
+# giu vi tri cu). Tung nick 1, cach 5 giay (goi chung nhieu nick 1 luc bi "Proxy die" do 1 acc Nord). Loi thi in ra de chay lai.
+import time
+loi_rf = []
+for pid in ke_hoach:
+    time.sleep(5)
+    kq = (J(call("proxy_refresh", {"profiles": [pid]})).get("results") or [{}])[0]
+    if not kq.get("ok"): loi_rf.append(pid)
+    print(f"  proxy_refresh #{pid}: {'ok' if kq.get('ok') else kq.get('error', '?')[:60]}")
+if loi_rf: print(f"CHUA cap nhat van tay: {loi_rf} → cho 15 phut roi goi proxy_refresh lai tung nick")

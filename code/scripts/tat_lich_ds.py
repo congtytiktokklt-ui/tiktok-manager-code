@@ -4,6 +4,7 @@ giu nguyen cau hinh, ne +-15 phut gio dang, doc lai DB). Ghi vao data/nick_chet/
     py -X utf8 scripts/tat_lich_ds.py 392,393 "ly do"          # THU: in nick + trang thai
     py -X utf8 scripts/tat_lich_ds.py 392,393 "ly do" --that   # tat that
 07/12: tat 10 nick uk.* 0 view tuyet doi (nguoi dung: "tat lich 10 nick").
+08/12: them --ngung = nick KHONG chet, nguoi dung chot ngung nuoi (vd bo FR/UK) → ghi loai="ngung", suc_khoe_nick xep "Ngừng nuôi".
 """
 import sys, os, json, sqlite3, datetime as dt
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
@@ -24,6 +25,7 @@ for pid in ids:
     kq, cfg = nc.tat_lich(pid)
     if kq == "ok":
         tt[str(pid)] = {"pid": pid, "ly_do": ly_do, "tat_luc": f"{dt.datetime.now():%Y-%m-%d %H:%M}", "cau_hinh_cu": {k: cfg[k] for k in nc.NHAN if k in cfg}}
+        if "--ngung" in sys.argv: tt[str(pid)].update(loai="ngung", da_xu_ly=True)   # da_xu_ly: nick_chet khong hoi lai
         json.dump(tt, open(nc.TT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         nc.ghi(f"TẮT LỊCH #{pid}: {ly_do}")
     print(f"#{pid}: {kq}")

@@ -26,6 +26,7 @@ HOM_NAY = dt.datetime.now()
 # Muc tieu (sua o day + ghi lai trong 07_muc_tieu_trach_nhiem.md). huong: "len" = cang cao cang tot, "xuong" = cang thap cang tot
 CHI_SO = {
     "fl_ngay":   dict(ten="+Follower/ngày (M1)", chu="Giám đốc điều hành (bao-cao-tuan) + Trưởng ca", muc=1600, huong="len"),
+    "fl_nick":   dict(ten="+Follower/nick/ngày (mọi máy, M1 đang ~3,0)", chu="Giám đốc điều hành (bao-cao-tuan) + Trưởng ca", muc=3.0, huong="len"),
     "dung_im":   dict(ten="% nick ≥7 ngày đứng im 3 ngày", chu="Chuyên gia sức khoẻ nick", muc=12.0, huong="xuong"),
     "it_view":   dict(ten="% nick ≥7 ngày dưới 300 view/bài", chu="Phòng Nội dung (nghien-cuu-chu-de)", muc=20.0, huong="xuong"),
     "fl_1k":     dict(ten="Follower / 1.000 view", chu="Phòng Tối ưu tiêu đề & lịch", muc=0.35, huong="len"),
@@ -34,7 +35,7 @@ CHI_SO = {
 }
 
 
-MAU_TOI_THIEU = {"dung_im": 20, "it_view": 20, "fl_1k": 20}   # 10/12: <20 nick truong thanh → khong du de do (6 nick: 4 im = 66.7% la nhieu)
+MAU_TOI_THIEU = {"fl_nick": 20, "dung_im": 20, "it_view": 20, "fl_1k": 20}   # 10/12: <20 nick truong thanh → khong du de do (6 nick: 4 im = 66.7% la nhieu)
 BAI_TOI_THIEU = 50                                              # 10/12: loi_dang can >= 50 bai (M2 chi ~20 bai/ngay: 2 loi = 10%)
 
 
@@ -87,6 +88,7 @@ def cham():
     if q1:
         chung = [p for p in q0 if p in q1]
         kq["fl_ngay"] = sum(q0[p]["fl"] - q1[p]["fl"] for p in chung)
+        if chung: kq["fl_nick"] = round(kq["fl_ngay"] / len(chung), 2); mau["fl_nick"] = len(chung)
     dung = []
     if q3:
         co3 = [p for p in tt if p in q3]

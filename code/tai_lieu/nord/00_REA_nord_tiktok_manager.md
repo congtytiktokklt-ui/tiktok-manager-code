@@ -526,6 +526,8 @@ py -X utf8 -c "import sys; sys.path.insert(0,'scripts'); import db_app; c=db_app
 py -X utf8 -m tool_profile.dieu_phoi
 ```
 
+> Chạy chia ở **máy nào thì đứng ở máy đó** (mỗi máy pool Nord riêng). Quy trình ngắn + cách kiểm máy khác: skill `references/06_nord.md`. `chia_acc_nord.py` đã hiểu cả 2 dạng `browser_running` (danh sách id số hoặc dict) — bản cũ crash trên M1.
+
 ---
 
 ## 11. Bản đồ file:dòng quan trọng

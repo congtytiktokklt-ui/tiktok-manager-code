@@ -34,6 +34,20 @@ CHI_SO = {
 }
 
 
+MAU_TOI_THIEU = {"dung_im": 20, "it_view": 20, "fl_1k": 20}   # 10/12: <20 nick truong thanh → khong du de do (6 nick: 4 im = 66.7% la nhieu)
+BAI_TOI_THIEU = 50                                              # 10/12: loi_dang can >= 50 bai (M2 chi ~20 bai/ngay: 2 loi = 10%)
+
+
+def muc_may(ma, mac_dinh):
+    """10/12: muc tieu theo MAY. data/may.json "muc_tieu": {"fl_ngay": 10} dat rieng; may lab (ty_le_test >= 0.5) khong cham
+    +Follower/ngay theo moc 1600 cua M1 (khong bao gio dat → do vinh vien, che tin hieu that) → None = chi THEO DOI."""
+    try: m = json.load(open(os.path.join(DA, "data", "may.json"), encoding="utf-8"))
+    except (OSError, ValueError): return mac_dinh
+    if (m.get("muc_tieu") or {}).get(ma) is not None: return m["muc_tieu"][ma]
+    if ma == "fl_ngay" and (m.get("ty_le_test") or 0) >= 0.5: return None
+    return mac_dinh
+
+
 def quet(ngay):
     f = os.path.join(DA, "data", "sheet_tt_us", f"quet_{ngay:%d%m}.jsonl")
     if not os.path.exists(f): return None
@@ -69,7 +83,7 @@ def cham():
         if p not in first or not lich.get(p, (0,))[0]: continue
         if (ngay - dt.datetime.fromisoformat(first[p][:19])).days < 7: continue
         tt.append(p)
-    kq = {}
+    kq, mau, cua_so = {}, {}, {}
     if q1:
         chung = [p for p in q0 if p in q1]
         kq["fl_ngay"] = sum(q0[p]["fl"] - q1[p]["fl"] for p in chung)
@@ -77,16 +91,20 @@ def cham():
     if q3:
         co3 = [p for p in tt if p in q3]
         dung = [p for p in co3 if q0[p]["fl"] - q3[p]["fl"] <= 0]
-        kq["dung_im"] = round(100 * len(dung) / max(1, len(co3)), 1)
+        kq["dung_im"] = round(100 * len(dung) / max(1, len(co3)), 1); mau["dung_im"] = len(co3); mau["fl_1k"] = len(co3)
         play = sum(sum(a.get("play", 0) for a in vid.get(p, [])) for p in co3)
         tang = sum(max(0, q0[p]["fl"] - q3[p]["fl"]) for p in co3)
         # xap xi: follower tang 3 ngay / tong view cac video doc duoc (6 video gan nhat ~ 3 ngay bai)
         if play: kq["fl_1k"] = round(1000 * tang / play, 3)
     tv = [diem[str(p)]["view_tv6"] for p in tt if str(p) in diem and diem[str(p)].get("view_tv6") is not None]
-    if tv: kq["it_view"] = round(100 * sum(1 for v in tv if v < 300) / len(tv), 1)   # trung vi ~740 da tot; van de la nhom it view
-    t24 = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M")
-    r = c.execute("select result from post_history where posted_at >= ?", (t24,)).fetchall()
-    if r: kq["loi_dang"] = round(100 * sum(1 for (x,) in r if x != "success") / len(r), 1)
+    if tv: kq["it_view"] = round(100 * sum(1 for v in tv if v < 300) / len(tv), 1); mau["it_view"] = len(tv)   # trung vi ~740 da tot; van de la nhom it view
+    for gio in (24, 72, 168):   # 10/12: it hon BAI_TOI_THIEU bai thi mo rong cua so (24h → 72h → 7 ngay)
+        t24 = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=gio)).strftime("%Y-%m-%dT%H:%M")
+        r = c.execute("select result from post_history where posted_at >= ?", (t24,)).fetchall()
+        if len(r) >= BAI_TOI_THIEU: break
+    if r:
+        kq["loi_dang"] = round(100 * sum(1 for (x,) in r if x != "success") / len(r), 1)
+        mau["loi_dang"] = len(r); cua_so["loi_dang"] = gio
     # SLA 48h nick dung im
     try: di = json.load(open(DI, encoding="utf-8"))
     except (OSError, ValueError): di = {}
@@ -106,12 +124,15 @@ def cham():
     json.dump(moi, open(DI, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     kq["qua_han"] = len(qua_han)
     chi_tiet = {"ngay_quet": f"{ngay:%d/%m}", "nick_truong_thanh": len(tt), "dung_im": sorted(dung), "qua_han": sorted(qua_han),
-                "da_xu_ly_tu_lan_truoc": sorted(set(da_xu_ly))}
+                "da_xu_ly_tu_lan_truoc": sorted(set(da_xu_ly)), "mau": mau, "cua_so_gio": cua_so}
     return kq, chi_tiet
 
 
-def den(ma, gt, truoc):
+def den(ma, gt, truoc, mau=None):
     m = CHI_SO[ma]
+    if muc_may(ma, m["muc"]) is None: return "⚪"   # chi theo doi (may lab)
+    if mau is not None and mau < (MAU_TOI_THIEU.get(ma) or (BAI_TOI_THIEU if ma == "loi_dang" else 0)) and ma != "loi_dang": return "⚪"   # mau nho
+    m = dict(m, muc=muc_may(ma, m["muc"]))
     dat = gt >= m["muc"] if m["huong"] == "len" else gt <= m["muc"]
     if dat: return "🟢"
     if truoc is not None and ((gt > truoc) if m["huong"] == "len" else (gt < truoc)): return "🟡"
@@ -130,7 +151,7 @@ def main():
     bang, do = [], []
     for ma, gt in kq.items():
         tr = (truoc or {}).get("so", {}).get(ma)
-        d = den(ma, gt, tr)
+        d = den(ma, gt, tr, ct.get("mau", {}).get(ma))
         chuoi_do = ((truoc or {}).get("chuoi_do", {}).get(ma, 0) + 1) if d == "🔴" else 0
         bang.append({"ma": ma, "gt": gt, "truoc": tr, "den": d, "chuoi_do": chuoi_do})
         if chuoi_do >= 2: do.append(ma)
@@ -140,7 +161,9 @@ def main():
     print(f"BẢNG TRÁCH NHIỆM {HOM_NAY:%d/%m %H:%M} (quét {ct['ngay_quet']}, {ct['nick_truong_thanh']} nick ≥7 ngày)")
     for b in bang:
         m = CHI_SO[b["ma"]]
-        print(f"  {b['den']} {m['ten']}: {b['gt']} (mục tiêu {'≥' if m['huong'] == 'len' else '≤'}{m['muc']}; lần trước {b['truoc']})"
+        ghi_mau = (f" [mẫu {ct['mau'][b['ma']]}" + (f", cửa sổ {ct['cua_so_gio'][b['ma']]}h" if b["ma"] in ct.get("cua_so_gio", {}) else "") + "]") if b["ma"] in ct.get("mau", {}) else ""
+        muc_t = muc_may(b["ma"], m["muc"])
+        print(f"  {b['den']} {m['ten']}: {b['gt']}{ghi_mau} (mục tiêu {'chỉ THEO DÕI (máy lab)' if muc_t is None else ('≥' if m['huong'] == 'len' else '≤') + str(muc_t)}; lần trước {b['truoc']})"
               f" — chủ: {m['chu']}" + (f" — 🔴 {b['chuoi_do']} lần liền → PHẢI KHẮC PHỤC" if b["chuoi_do"] >= 2 else ""))
     print(f"  Nick đứng im: {len(ct['dung_im'])} · quá hạn 48h: {ct['qua_han'][:20]} · đã xử lý từ lần trước: {len(ct['da_xu_ly_tu_lan_truoc'])}")
     if not that: return
@@ -150,9 +173,13 @@ def main():
             m = CHI_SO[ma]; gt = kq[ma]
             them = f"{m['chu']} trượt chỉ số '{m['ten']}' {luu['chuoi_do'][ma]} lần chấm liền: {gt} (mục tiêu {m['muc']})."
             if ma == "qua_han": them += f" Nick quá hạn: {ct['qua_han'][:15]}"
-            subprocess.run([sys.executable, "-X", "utf8", os.path.join(S, "cho_duyet.py"), "them", ma_cd, them,
-                            "Phòng đó phiên kế phải nộp kế hoạch khắc phục (nguyên nhân + 3 việc + ngày đo lại) trước mọi việc khác; "
-                            "trượt cả tuần → giám đốc CN viết lại quy trình phòng.", "--khong-day"], cwd=DA)
+            # 10/12: trượt = việc của PHÒNG AI (nộp kế hoạch khắc phục, data/trach_nhiem/khac_phuc_<ma>_<ddmm>.md), KHÔNG đẩy người dùng.
+            # Chỉ lên "Cần bạn quyết" khi đỏ ≥ 7 lần liền (cả tuần) — lúc đó giám đốc CN viết lại quy trình phòng và cần người dùng chốt.
+            lenh = [sys.executable, "-X", "utf8", os.path.join(S, "cho_duyet.py"), "them", ma_cd, them,
+                    "Phòng đó phiên kế phải nộp kế hoạch khắc phục (nguyên nhân + 3 việc + ngày đo lại) trước mọi việc khác; "
+                    "trượt cả tuần → giám đốc CN viết lại quy trình phòng.", "--khong-day"]
+            if luu["chuoi_do"][ma] < 7: lenh.append("--theo-doi")
+            subprocess.run(lenh, cwd=DA)
         else:
             subprocess.run([sys.executable, "-X", "utf8", os.path.join(S, "cho_duyet.py"), "xong", ma_cd,
                             f"Hết trượt ({HOM_NAY:%d/%m})", "--khong-day"], cwd=DA, capture_output=True)

@@ -47,3 +47,9 @@ Thang xử lý (Chuyên gia sức khoẻ nick quyết, Phòng Nội dung làm):
 1. Nới luật tự đổi kênh: "chết view" = ≥7 ngày + view trung vị **<300** (đang <150 và 0 video ≥1k) → ~48 nick vào diện.
 2. 103 nick ≥7 ngày còn 1 bài/ngày: nick KHÔNG cờ bóp (94) lên 2 bài/ngày ngay.
 3. 16 nick có view mà không follow: Phòng Hồ sơ sửa hồ sơ + Phòng Tối ưu thêm câu mời (ngoài thí nghiệm CTA).
+
+## Sửa quy trình chấm (10/12/2026, người dùng: "xử lý hết, làm quy trình cho chuẩn")
+- **Mục tiêu theo MÁY**: `data/may.json` → `"muc_tieu": {"fl_ngay": N}` đặt riêng; máy lab (`ty_le_test` ≥ 0.5, như M2) không chấm +Follower/ngày theo mốc 1600 của M1 → hiện ⚪ THEO DÕI (mốc 1600 không bao giờ đạt được ở máy 10 nick bật lịch → đỏ vĩnh viễn, che tín hiệu thật).
+- **Mẫu tối thiểu**: % nick đứng im / ít view / fl-1k cần ≥ 20 nick trưởng thành, không thì ⚪ "mẫu nhỏ" (6 nick: 4 im = 66,7% chỉ là nhiễu). % lỗi đăng cần ≥ 50 bài: 24h không đủ → mở 72h → 7 ngày (M2 ~20 bài/ngày: 2 lỗi = 10%; 72h thực tế 6/103 = 5,8%; 7 ngày 14/425 = 3,3%).
+- **Trượt ≠ việc của người dùng**: 🔴 2 lần liền → mục `truot_<chỉ số>` loại **theo_doi** (phòng AI tự nộp kế hoạch khắc phục `data/trach_nhiem/khac_phuc_*.md`); chỉ lên "Cần bạn quyết" khi 🔴 ≥ 7 lần liền (cả tuần → giám đốc CN viết lại quy trình phòng, cần người dùng chốt).
+- Nick đứng im vẫn bị bắt bằng SLA 48 giờ (`qua_han`) — không phụ thuộc cỡ mẫu.

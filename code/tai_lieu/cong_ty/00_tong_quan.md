@@ -89,3 +89,4 @@ Mọi đề xuất phải nói nó đẩy chỉ số nào.
 - Creator Rewards cần video >1 phút + nguyên bản → thí nghiệm Short 61–120s (chờ chỗ sau 11/12).
 - 130 nick đứng yên ≥7 ngày; nấu ăn/thú cưng/thể hình +fl thấp → Phòng Nội dung đề xuất đổi kênh, giám đốc chốt.
 - 141 dồn quân sự (6 nick gõ lặp) → theo dõi, đúng chốt 04/12 (không đổi hàng loạt).
+- (10/12 Phòng Nội dung) KHO CẠN chủ đề thắng: quân sự 0, hài 0, thiên nhiên 0 kênh dùng được (đã gán hết; kênh còn lại bị bỏ vì súng/reup/lệch nhãn) → nick mới đang rơi vào vẽ/nhà cửa/thể thao (+fl thấp). Đã thêm 30 từ khoá; nếu tìm kênh 23:00 vẫn ra 0 → cần đổi cách tìm (kênh nhỏ <50k theo kênh mẫu đang thắng).

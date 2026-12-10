@@ -105,16 +105,18 @@
    "ly_do": "nguoi dung 05/12 tranh cai vo hai: cau hoi dao duc hoat hinh, khong nguoi that"
   },
   "su that gay soc - lam tuong": {
-   "trang_thai": "tim_kenh",
+   "trang_thai": "dang_thu",
    "bat_dau": "2026-12-05",
    "so_nick_muc": 6,
-   "ly_do": "nguoi dung 05/12 tranh cai vo hai: lam tuong lich su/khoa hoc/doi song; TRANH y te, chinh tri, ton giao"
+   "ly_do": "nguoi dung 05/12 tranh cai vo hai: lam tuong lich su/khoa hoc/doi song; TRANH y te, chinh tri, ton giao",
+   "bat_dau_thu": "2026-12-10"
   },
   "dong vat hoang da - san moi": {
-   "trang_thai": "tim_kenh",
+   "trang_thai": "dang_thu",
    "bat_dau": "2026-12-08",
    "so_nick_muc": 6,
-   "ly_do": "ho hang thien nhien (nick moi view48 683, 1,9x); dong vat hoang da/nguy hiem My, ca map, ran, gau; KHONG san ban, KHONG mau me"
+   "ly_do": "ho hang thien nhien (nick moi view48 683, 1,9x); dong vat hoang da/nguy hiem My, ca map, ran, gau; KHONG san ban, KHONG mau me",
+   "bat_dau_thu": "2026-12-10"
   },
   "cong viec nguy hiem - nghe la": {
    "trang_thai": "tim_kenh",
@@ -332,6 +334,20 @@
    "tu": "-",
    "toi": "tim_kenh",
    "so_lieu": "mo moi: 15 -> 16 chu de thu; 12 tu khoa."
+  },
+  {
+   "ngay": "2026-12-10",
+   "chu_de": "su that gay soc - lam tuong",
+   "tu": "tim_kenh",
+   "toi": "dang_thu",
+   "so_lieu": "da gan 1 nick (cong_ty.py tu chuyen)"
+  },
+  {
+   "ngay": "2026-12-10",
+   "chu_de": "dong vat hoang da - san moi",
+   "tu": "tim_kenh",
+   "toi": "dang_thu",
+   "so_lieu": "da gan 3 nick (cong_ty.py tu chuyen)"
   }
  ]
 }

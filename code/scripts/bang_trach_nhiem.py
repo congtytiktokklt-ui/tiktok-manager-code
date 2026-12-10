@@ -43,7 +43,8 @@ def muc_may(ma, mac_dinh):
     +Follower/ngay theo moc 1600 cua M1 (khong bao gio dat → do vinh vien, che tin hieu that) → None = chi THEO DOI."""
     try: m = json.load(open(os.path.join(DA, "data", "may.json"), encoding="utf-8"))
     except (OSError, ValueError): return mac_dinh
-    if (m.get("muc_tieu") or {}).get(ma) is not None: return m["muc_tieu"][ma]
+    mt = m.get("muc_tieu")   # may.json con dung "muc_tieu": "fl"|"view" (so_cum.py) → chi doc khi la bang so
+    if isinstance(mt, dict) and mt.get(ma) is not None: return mt[ma]
     if ma == "fl_ngay" and (m.get("ty_le_test") or 0) >= 0.5: return None
     return mac_dinh
 

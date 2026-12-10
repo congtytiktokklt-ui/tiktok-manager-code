@@ -63,10 +63,9 @@ def db(sql, *a):
     c = sqlite3.connect(f"file:{DB}?mode=ro", uri=True); r = c.execute(sql, a).fetchall(); c.close(); return r
 
 def da_dung():
-    """Server đã có profile dùng: ở máy này + ở máy khác (data/server_may_khac.json, do trao_doi_may.py nhap ghi)."""
-    tep = os.path.join(DU_AN, "data", "server_may_khac.json")
-    may_khac = {h for ds in json.load(open(tep, encoding="utf-8")).values() for h in ds} if os.path.exists(tep) else set()
-    return {r[0] for r in db("select proxy_host from profiles where proxy_host<>''")} | may_khac
+    """Server đã có profile dùng: ở máy này + ở máy khác (data/server_may_khac.json, do trao_doi_may.py nhập ghi)."""
+    import nord_chung
+    return {r[0] for r in db("select proxy_host from profiles where proxy_host<>''")} | nord_chung.host_may_khac()
 
 def server_trong(city, dung):
     sv = J(call("nord_servers", {"country": "US", "city": city, "limit": 30})).get("servers") or []
@@ -178,6 +177,11 @@ if __name__ == "__main__":
     tu, den = int(so[0]), int(so[1]); vi_tri = int(so[2]) if len(so) > 2 else 0
     if "--doi-ve-acc-dich" in sys.argv:
         doi_ve_acc_dich(f"ket_qua_tao_{tu}.jsonl", "--that" in sys.argv); sys.exit(0)
+    try:   # 10/12: cap nhat server cac may khac da dung truoc khi chon server (toi da 10 phut/lan)
+        import trao_doi_may
+        trao_doi_may.cap_nhat(im_lang=True, toi_thieu_giay=600)
+    except Exception as loi:
+        print(f"{now()} [nord] khong cap nhat server may khac ({type(loi).__name__}) — dung ban cu")
     thanh_pho, dem = thu_tu_thanh_pho()
     print(f"{now()} Thành phố còn server trống, ít profile trước ({len(thanh_pho)}):", ", ".join(f"{c} {dem[c]}" for c in thanh_pho))
     print(f"{now()} Acc Nord đang bị từ chối:", [nhan(a) for a in sorted(set(ACC_THEO_DU.values())) if acc_bi_chan(a)] or "không")

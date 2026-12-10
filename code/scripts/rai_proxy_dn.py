@@ -12,6 +12,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 DA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(DA, "scripts"))
 from mcp import call
+import nord_chung
 DB = __import__("db_app").DB.replace(chr(92), "/")
 LOAD_MAX = 50
 J = lambda r: json.loads(r["result"]["content"][0]["text"])
@@ -56,7 +57,7 @@ for pid in ids:
 for pid, ly in bo: print(f"BO #{pid}: {ly}")
 assert can, "Khong nick nao du dieu kien."
 
-dang_dung = set(dem_host)
+dang_dung = set(dem_host) | nord_chung.host_may_khac()
 thay = set()
 
 

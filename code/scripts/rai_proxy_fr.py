@@ -11,6 +11,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 DA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(DA, "scripts"))
 from mcp import call
+import nord_chung
 DB = __import__("db_app").DB.replace(chr(92), "/")
 LOAD_MAX = 50
 J = lambda r: json.loads(r["result"]["content"][0]["text"])
@@ -48,7 +49,7 @@ can = [x for x in can if dem_host[x[2]] >= 2]
 assert can, "Khong co nick nao bi don IP — tat ca da moi nick mot server rieng."
 
 # --- Pool server Phap, loai server dang dung ---
-dang_dung = {h for h, in db("select proxy_host from profiles where deleted_at is null and proxy_host<>''")}
+dang_dung = {h for h, in db("select proxy_host from profiles where deleted_at is null and proxy_host<>''")} | nord_chung.host_may_khac()
 pool, thay = [], set()
 for city in ("Paris", "Marseille"):
     for s in (J(call("nord_servers", {"country": "FR", "city": city, "limit": 30})).get("servers") or []):

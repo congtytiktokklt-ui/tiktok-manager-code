@@ -24,7 +24,7 @@ python -X utf8 scripts/doc_may.py                 # tóm tắt máy (chỉ đọ
 ## C. Thiết lập theo người dùng → MÀN HỎI ĐÁP
 Folder, profile đọc, kiểu tên profile, proxy, các trường khi bán acc… đều lấy từ người dùng: làm `00_hoi_dap.md`. Script đọc các lựa chọn này từ `data/cau_hinh.json` (`scripts/cau_hinh.py`).
 - Script nhận folder theo TÊN: folder acc bán có chữ **"BÁN"**, folder tắt lịch có chữ **"tắt lịch"**.
-- Proxy Nord: id tài khoản Nord xem bằng `doc_may.py`; sửa `ACC_THEO_DU` trong `scripts/tao_lo_3acc.py` khi tạo profile hàng loạt. Mỗi tài khoản Nord chịu ~8–10 phiên cùng lúc.
+- Proxy Nord: xem pool bằng `scripts/mcp.py nord_accounts`; chia lại bằng `scripts/chia_acc_nord.py` (`id % số acc`, giữ nguyên server) — đọc `06_nord.md` trước. `ACC_THEO_DU` trong `tao_lo_3acc.py` tự đọc DB, không sửa tay. Trần tự đặt 250 profile/acc; Nord thật cho 10 thiết bị/acc và 1 server chỉ 1 kết nối HTTPS proxy.
 - Proxy YouTube (trang Proxy YouTube trong app): app tải video nguồn qua đây. Lỗi tải hàng loạt → `05_su_co.md`.
 
 ## D. Thử 1 vòng nhỏ trước khi chạy lớn

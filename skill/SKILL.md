@@ -62,6 +62,7 @@ Mỗi máy 1 Tiktok Manager + nick + acc Nord riêng, chung 1 bộ code. `data/m
 | 3. Việc hằng ngày: "QUÉT HẰNG NGÀY", follower, video hụt, soi vi phạm, tình hình đăng bài | [references/03_hang_ngay.md](references/03_hang_ngay.md) |
 | 4. Lưu/cập nhật dữ liệu, lấy acc để bán, chọn nick cho khách xem | [references/04_du_lieu_ban_acc.md](references/04_du_lieu_ban_acc.md) |
 | Có lỗi lạ (407, Login expired, không tải được video, bị khoá…) | [references/05_su_co.md](references/05_su_co.md) |
+| Chia acc Nord / kiểm pool Nord / máy khác chia Nord | [references/06_nord.md](references/06_nord.md) |
 
 Đọc ĐÚNG file của việc đang làm trước khi chạy lệnh đầu tiên. Không nhớ chắc thì đọc lại — đừng đoán.
 

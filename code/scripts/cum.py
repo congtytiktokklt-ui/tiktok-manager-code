@@ -264,6 +264,15 @@ def kenh_cua_may_nay() -> list[str]:
     return sorted(ra)
 
 
+def host_nord_cua_may_nay() -> list[str]:
+    """Server Nord da tung dung o may nay (ke ca profile da xoa) — may khac hoi de khong chon trung server/IP."""
+    import db_app
+    c = db_app.ket_noi()
+    return sorted({r[0].strip().lower() for r in c.execute(
+        "select distinct proxy_host from profiles where proxy_host is not null and proxy_host != '' "
+        "and proxy_host like '%nordvpn.com'")})
+
+
 def tong_quan_may_nay() -> dict:
     chi = {}
     try:

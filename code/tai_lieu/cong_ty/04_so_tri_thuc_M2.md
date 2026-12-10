@@ -3,6 +3,8 @@
 
 | | Luật | Bằng chứng | Ngày |
 |---|---|---|---|
+| 🔶 | [FR→IP Mỹ] SOI SỚM 10/12: 10 nick đổi IP 08/12 18h, mới 18 bài ≥24h tuổi: TV 157,5 vs trước 230 (102 bài); 7/10 nick TV sau thấp hơn trước, 1 nick (#79) 1542 nhờ 1 bài 2258 view (kinetic sand/slime) → CHƯA thấy IP Mỹ phá trần, bài chưa đủ 48h, chưa kết luận; soi chính 11/12, chốt 15/12 | soi_ip scratchpad, luot_xem 1012 | 10/12 |
+| 🔶 | Mọi nguồn về lô test đầu (~150–500 view) và 'unoriginal content' của TikTok là blog bên thứ ba, KHÔNG có số chính thức [PH]; trần ~230 view khớp cỡ lô test nhưng chưa chứng minh | web 10/12 | 10/12 |
 | 🔶 | [FR] Trần ~200–250 view: 7 ngày 152 bài/28 nick, MỌI đòn bẩy (giờ, độ dài, hashtag, emoji, cỡ kênh, chủ đề) đều TV 208–254, 0% bài ≥1k; +fl 0,20/nick/ngày → chỗ nghẽn ở nick/nước/nguồn cắt khúc, không ở caption/hashtag (đẩy chỉ số: % bài ≥10k, +fl/ngày) | phan_tich_don_bay 08/12; fl_don_bay_0812 | 08/12 |
 | 🔶 | [FR] Hashtag 4 tag chủ đề + #shorts #fyp (A/B 20 THỬ/19 ĐC): giữa kỳ view 24h TV THỬ 233 vs ĐC 188 (trước áp 226 vs 206 → chênh tăng +11 điểm); cùng nick trước→sau: THỬ 7 lên/5 xuống, ĐC 3 lên/10 xuống; 0-view 0% vs 7% — SƠ BỘ (15/14 bài, 1 ngày), kết luận 13/12 | kho_video 08/12 | 08/12 |
 | 🔶 | [FR] Giờ đăng KHÔNG đổi view: 28 nick sống, khung ET 06–08/09–11/18–20/21–23h TV 231/217/238/213; cùng nick tối ET vs sáng ET 6 cao/6 thấp/16 hoà → không đáng đổi giờ trên nick FR (đẩy: không chỉ số nào) | 246 video đo 20–96h, luot_xem 03–09/12 | 09/12 |

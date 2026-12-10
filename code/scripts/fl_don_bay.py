@@ -48,7 +48,14 @@ for pid, rs in V.items():
         dang=collections.Counter(r["nguon_dang"] for r in rs).most_common(1)[0][0] or "?", giay=int(S.median(gia)) if gia else None,
         bai_ngay=round(len(rs) / max(ngay, 1), 1), tv=int(S.median(v)) if v else None, hashtag=round(S.mean(r["so_hashtag"] or 0 for r in rs), 1),
         sub=rs[0].get("kenh_sub"), fl0=rs[0].get("fl_nick"), kenh=rs[0]["kenh"], tuoi=rs[0].get("tuoi_nick_luc_dang"),
-        cap=rs[0].get("post_order"))
+        cap=rs[0].get("post_order"),
+        # 10/12 them cac "don bay" giong ben view (ty le bai co dac diem) + follower/1k view
+        pt_ht3=sum(1 for r in rs if (r.get("so_hashtag") or 0) >= 3) / len(rs), pt_yt=sum(1 for r in rs if r.get("hashtag_yt")) / len(rs),
+        pt_emoji=sum(1 for r in rs if r.get("emoji")) / len(rs), pt_ai=sum(1 for r in rs if r.get("ai_caption")) / len(rs),
+        pt_part=sum(1 for r in rs if r.get("co_part")) / len(rs), so_chu=int(S.median([r.get("so_chu") or 0 for r in rs])),
+        tuoi_nick=max([r.get("tuoi_nick_luc_dang") or 0 for r in rs]),
+        view_ngay=sum((r["play"] or 0) for r in rs if (r.get("tuoi_video_h") or 0) >= 24) / max(ngay, 1))
+    N[pid]["fl_1k"] = round(fl_ngay[pid] / (N[pid]["view_ngay"] / 1000), 2) if N[pid]["view_ngay"] >= 500 else None   # < 500 view/ngay: so qua nho, bo
 L = list(N.values())
 def nhom(key, f=lambda x: x, toi_thieu=8):
     g = collections.defaultdict(list)
@@ -60,12 +67,17 @@ def b_giay(g): return None if g is None else "<=30s" if g <= 30 else "31-60s" if
 def b_sub(s): return None if not s else "<20k" if s < 20000 else "20k-100k" if s < 100000 else ">=100k"
 def b_tv(v): return None if v is None else "<100" if v < 100 else "100-500" if v < 500 else "500-2k" if v < 2000 else ">=2k"
 def b_bai(b): return "<=1/ngay" if b <= 1.2 else "~2/ngay" if b <= 2.5 else ">2.5/ngay"
+def b_pt(p): return "nua so bai tro len" if p >= 0.5 else "it hon nua"
+def b_chu(c): return "<=40 ky tu" if c <= 40 else "41-80" if c <= 80 else ">80 ky tu"
+def b_tuoi(t): return "0-7 ngay" if t <= 7 else "8-14 ngay" if t <= 14 else ">=15 ngay"
 tong = [x["fl"] for x in L]
 out = [f"# +FL/nick/ngay theo don bay ({dt.datetime.now():%d/%m %H:%M})", "",
        f"{len(L)} nick folder nuoi, >=3 lan quet / >=48h trong 7 ngay. TB {S.mean(tong):.2f}, trung vi {S.median(tong):.2f} fl/nick/ngay. Moi dong: (so nick, TB, trung vi). Tuong quan, CHUA phai nhan qua.", ""]
 res = {}
 for ten, key, f in [("Chu de", "chu_de", lambda x: x), ("Dang nguon", "dang", lambda x: x), ("Do dai video TB", "giay", b_giay), ("Bai/ngay", "bai_ngay", b_bai),
-                    ("Sub kenh nguon", "sub", b_sub), ("View trung vi nick", "tv", b_tv), ("Chrome", "chrome", lambda x: x), ("Nuoi", "nuoi", lambda x: x), ("Thu tu lay video", "cap", lambda x: x)]:
+                    ("Sub kenh nguon", "sub", b_sub), ("View trung vi nick", "tv", b_tv), ("Chrome", "chrome", lambda x: x), ("Nuoi", "nuoi", lambda x: x), ("Thu tu lay video", "cap", lambda x: x),
+                    ("Hashtag >=3 / bai", "pt_ht3", b_pt), ("Hashtag kieu YouTube", "pt_yt", b_pt), ("Emoji trong caption", "pt_emoji", b_pt), ("Caption do AI viet", "pt_ai", b_pt),
+                    ("Bai co 'Part N'", "pt_part", b_pt), ("Do dai caption", "so_chu", b_chu), ("Tuoi nick", "tuoi_nick", b_tuoi)]:
     r = nhom(key, f); res[ten] = r
     out.append(f"## {ten}"); out += [f"- {k}: {n} nick | TB {m} | TV {md}" for k, (n, m, md) in sorted(r.items(), key=lambda z: -z[1][1])]; out.append("")
 top = sorted(L, key=lambda x: -x["fl"])[:15]
@@ -74,4 +86,37 @@ dich = [x for x in L if x["fl"] <= 0.05]
 out.append(f"\n## {len(dich)}/{len(L)} nick gan nhu KHONG len FL (<=0.05/ngay); theo chu de: " + str(dict(collections.Counter(x['chu_de'] for x in dich).most_common(8))))
 open(os.path.join(DA, "data/nghien_cuu", f"fl_don_bay_{DD}.md"), "w", encoding="utf-8").write("\n".join(out))
 json.dump(dict(nick=L, nhom=res), open(os.path.join(DA, "data/nghien_cuu", f"fl_don_bay_{DD}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
+
+# 10/12 ban cho WEB (giong don_bay_moi_nhat.json ben view): nhom lech >= 1,5 lan so voi ca may, ghi do tin theo so nick
+def _ban_web():
+    n = len(L); tb = S.mean(tong) if tong else 0
+    dung_im = sum(1 for x in L if x["fl"] <= 0.05)
+    f1k = [x["fl_1k"] for x in L if x.get("fl_1k") is not None]
+    bang, noi_bat = [], []
+    for ten, key, f in [t for t in CAC_NHOM]:
+        g = collections.defaultdict(list)
+        for x in L:
+            k = f(x[key])
+            if k is not None: g[k].append(x)
+        for k, xs in g.items():
+            if len(xs) < 5: continue
+            fl = [x["fl"] for x in xs]; tbn = S.mean(fl)
+            dt_ = "đủ" if len(xs) >= 15 else "sơ bộ" if len(xs) >= 8 else "ít"
+            f1 = [x["fl_1k"] for x in xs if x.get("fl_1k") is not None]
+            r = dict(don_bay=ten, nhom=str(k), n=len(xs), tb=round(tbn, 2), tv=round(S.median(fl), 2), dung_im=round(100 * sum(1 for v in fl if v <= 0.05) / len(xs)),
+                     fl_1k=round(S.median(f1), 2) if len(f1) >= 3 else None, lech=round(tbn / tb, 2) if tb > 0 else None, do_tin=dt_)
+            bang.append(r)
+            if r["lech"] and (r["lech"] >= 1.5 or r["lech"] <= 0.67) and dt_ != "ít":
+                noi_bat.append(f"{ten} = {k}: {len(xs)} nick, +{tbn:.2f} fl/nick/ngày ({'gấp ' + str(r['lech']) if r['lech'] >= 1 else 'chỉ ' + str(r['lech'])} lần cả máy) — {dt_}")
+    noi_bat.sort(key=lambda s: 0 if s.endswith("đủ") else 1)
+    top = sorted(L, key=lambda x: -x["fl"])[:5]
+    return dict(luc=dt.datetime.now().strftime("%Y-%m-%d %H:%M"), n_nick=n, tb=round(tb, 2), tv=round(S.median(tong), 2) if tong else 0, dung_im=dung_im,
+                pt_dung_im=round(100 * dung_im / n) if n else 0, fl_1k=round(S.median(f1k), 2) if f1k else None, n_fl_1k=len(f1k),
+                top=[dict(pid=x["pid"], fl=round(x["fl"], 1), chu_de=x["chu_de"], tv=x["tv"], bai_ngay=x["bai_ngay"]) for x in top], noi_bat=noi_bat[:10], bang=bang)
+CAC_NHOM = [("Chủ đề", "chu_de", lambda x: x), ("Dạng nguồn", "dang", lambda x: x), ("Độ dài video TB", "giay", b_giay), ("Bài/ngày", "bai_ngay", b_bai),
+            ("Sub kênh nguồn", "sub", b_sub), ("View trung vị của nick", "tv", b_tv), ("Chrome", "chrome", lambda x: x), ("Hashtag ≥3 / bài", "pt_ht3", b_pt),
+            ("Hashtag kiểu YouTube", "pt_yt", b_pt), ("Emoji trong caption", "pt_emoji", b_pt), ("Caption do AI viết", "pt_ai", b_pt), ("Bài có 'Part N'", "pt_part", b_pt),
+            ("Độ dài caption", "so_chu", b_chu), ("Tuổi nick", "tuoi_nick", b_tuoi)]
+if L:
+    json.dump(_ban_web(), open(os.path.join(DA, "data/nghien_cuu", "fl_don_bay_moi_nhat.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 print("\n".join(out))

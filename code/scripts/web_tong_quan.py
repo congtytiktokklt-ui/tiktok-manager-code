@@ -293,6 +293,23 @@ def tab_tong_quan(cho: dict | None = None) -> str | None:
               f'<small class="mo">Máy tự soi mỗi giờ: quét có đủ nick không, cảnh báo có gây lỗi thật không, việc đêm có hỏng không, '
               f'đề xuất có nhắc nick đã chết không, thí nghiệm đủ nick để kết luận chưa.</small></div>')
     except (OSError, ValueError): pass
+    # 10/12 nguoi dung: "them don bay FL giong don bay view, uu tien FL hon" — tu data/nghien_cuu/fl_don_bay_moi_nhat.json (fl_don_bay.py, chay sau quet follower moi sang)
+    fb = ""
+    try:
+        with open(os.path.join(DA, "data", "nghien_cuu", "fl_don_bay_moi_nhat.json"), encoding="utf-8") as f_: c_ = json.load(f_)
+        nb_f = "".join(f"<li>{e(x)}</li>" for x in (c_.get("noi_bat") or [])[:10]) or "<li>Chưa nhóm nào lệch rõ so với cả máy.</li>"
+        top_f = "".join(f'<li>{nick({"pid": x["pid"]})}: <b>+{so(x["fl"])}</b> fl/ngày · {e(x["chu_de"])} · view TV {so(x["tv"])} · {so(x["bai_ngay"])} bài/ngày</li>' for x in c_.get("top", []))
+        hang_f = [[e(x["don_bay"]), e(x["nhom"]), so(x["n"]), so(x["tb"]), so(x["dung_im"]) + "%", so(x["fl_1k"]) if x.get("fl_1k") is not None else "–", e(x["do_tin"])]
+                  for x in sorted(c_.get("bang", []), key=lambda r: -(r.get("lech") or 0)) if x["do_tin"] != "ít"][:14]
+        fb = (f'<details class="khoi gap" open><summary><h2>🧬 Đòn bẩy follower <small>(cái gì làm nick lên follower · ưu tiên số 1 · tính lúc {e(c_.get("luc", "")[11:])} {e(c_.get("luc", "")[8:10])}/{e(c_.get("luc", "")[5:7])})</small></h2></summary>'
+              f'<p>{so(c_.get("n_nick"))} nick đang nuôi có đủ lần quét: tăng trung bình <b>+{so(c_.get("tb"))}</b> fl/nick/ngày (nick ở giữa +{so(c_.get("tv"))}) · '
+              f'<b>{so(c_.get("pt_dung_im"))}%</b> đứng im (≤0,05/ngày) · follower / 1.000 view ≈ <b>{so(c_.get("fl_1k"))}</b> (mẫu {so(c_.get("n_fl_1k"))} nick).</p>'
+              f'<h3>Nhóm lệch nhiều so với cả máy</h3><ul class="cau">{nb_f}</ul>'
+              f'<h3>Nick lên nhanh nhất</h3><ul class="cau">{top_f or "<li>Chưa có</li>"}</ul>'
+              + (bang(["Đòn bẩy", "Nhóm", "Nick", "+fl/nick/ngày", "Đứng im", "fl/1k view", "Độ tin"], hang_f, {2, 3, 4, 5}) if hang_f else "")
+              + '<small class="mo">Đây là tương quan giữa các nick (mỗi nick 1 dòng), chưa phải nguyên nhân. Mẫu càng nhỏ càng dễ nhiễu: "sơ bộ" = 8–14 nick, "đủ" = ≥15 nick. '
+                'Muốn chắc phải làm thí nghiệm A/B hoặc so trong cùng nick.</small></details>')
+    except (OSError, ValueError, KeyError): pass
     # 05/12: "Don bay hom nay" — tu data/nghien_cuu/don_bay_moi_nhat.json (phan_tich_don_bay.py, chay lai moi lan do view moi)
     db = ""
     try:

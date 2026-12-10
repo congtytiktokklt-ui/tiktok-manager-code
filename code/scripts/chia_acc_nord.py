@@ -12,6 +12,7 @@ def db(sql, *a):
     c = sqlite3.connect(f"file:{DB}?mode=ro", uri=True); r = c.execute(sql, a).fetchall(); c.close(); return r
 J = lambda r: json.loads(r["result"]["content"][0]["text"])
 tk = {r[0]: (r[1], r[2], r[3]) for r in db("select id, username, password, label from nord_accounts")}
+if not ACC_THEO_DU: sys.exit("Chưa có acc Nord trong app (nord_accounts = 0) — thêm acc trong tab Nord Proxy rồi chạy lại.")
 ten_acc = {v[0]: v[2] for v in tk.values()}
 dang_mo = {(x.get("id") if isinstance(x, dict) else x) for x in J(call("browser_running", {})).get("running", [])}
 gio = dt.datetime.now()

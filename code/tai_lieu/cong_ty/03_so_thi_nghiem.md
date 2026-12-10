@@ -69,3 +69,8 @@ Phát hiện đúng trong cùng nick + lô ngày ≥3 ngày và hoàn tác đư�
 - PHÁT HIỆN: từ ~11h VN 09/12 (token DeepSeek), mọi lịch `useAiContent=1` (M1 566/566, M2 70/70) → app viết lại caption VÀ THAY ô hashtag (6 tag AI, mất "Follow for daily…", mất #shorts #fyp). cta1208, câu mời 16 nick (luật 3), hashtag_cu_0612, tran75 bị đè ở CẢ 2 nhánh từ 09/12 11h.
 | 09/12 | Caption + hashtag AI vs tiêu đề YouTube + hashtag lịch — 50/50 | 272 nick: GIỮ AI 123 / TẮT AI 149 (`thi_nghiem.nhom("ai0912")`), `scripts/thi_nghiem_ai_0912.py`; + 74 nick thí nghiệm hashtag tắt AI hết (trả đúng thiết kế) | đọc sớm 12/12, chốt 19/12 (tự tính) | ĐANG CHẠY — chỉ số view 48h, fl/1k view; an toàn: AI tụt >15% view → tắt AI cả máy; hoàn tác `--hoan-tac` |
 - cta1208: LÀM LẠI CÓ LÝ DO — chỉ tính bài 08/12 tối→09/12 11h + từ 09/12 tối ở nửa TẮT AI; chưa đủ bài 15/12 thì chốt cùng 19/12. hashtag_cu (11/12), tran75 (14/12): bỏ bài 09/12 11h→lúc tắt AI khi so.
+
+## Cập nhật 10/12 (Phòng Nghiên cứu)
+- Chrome 158 vs 150 lô 6t0 (hẹn 10/12 view 48h): NGANG 82,5 vs 82,0 (27/29 nick) → ❌ trong sổ tri thức; +fl lô này vẫn so 14/12 cho đủ.
+- Câu mời theo dõi (nc_0812_cta_follow) đọc sớm nick ≥7 ngày (ĐC tính lại bằng md5, gần đúng): THỬ +fl/ngày 3,41→3,01 (83 nick) vs ĐC 2,67→2,50 (59); view 24h bài 09/12 THỬ −10% vs ĐC +12%. CHƯA kết luận (fl trễ 24–48h) — soi đúng 12/12, chốt 15/12; nếu 12/12 THỬ vẫn kém ĐC cả fl lẫn view → đề xuất gỡ.
+- Không thí nghiệm mới: độ dài/định dạng không phải nút bấm (do kênh). Theo dõi 18 nick đổi kênh Shorts 08/12 (≥7 ngày) 12/12 + 15/12 trước khi đổi 45 nick còn đăng video >120s.

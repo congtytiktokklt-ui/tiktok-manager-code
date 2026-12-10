@@ -124,7 +124,7 @@ def chay_mot(
             time.sleep(nghi)  # giãn số lần mở qua Nord
     # Lưu được một phần (ô bị khoá) hoặc TikTok từ chối sau khi đã lưu @ (444, 23/10) thì @ trên TikTok có thể đã đổi
     # → vẫn check_info để app không còn hiện @ cũ.
-    da_luu = kq.ok or kq.chu.startswith("Đã đổi") or "từ chối lưu" in kq.chu
+    da_luu = kq.ok or kq.chu.startswith("Đã đổi") or "từ chối lưu" in kq.chu or "TikTok chưa nhận" in kq.chu
     if da_luu and not chi_kiem and not giu_mo:
         song, handle = may.luu_tiktok(ho_so.profile_id)
         if song is None:

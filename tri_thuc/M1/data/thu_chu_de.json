@@ -348,6 +348,20 @@
    "tu": "tim_kenh",
    "toi": "dang_thu",
    "so_lieu": "da gan 3 nick (cong_ty.py tu chuyen)"
+  },
+  {
+   "ngay": "2026-12-10",
+   "chu_de": "tau bien - dai duong",
+   "tu": "dang_thu",
+   "toi": "dang_thu",
+   "so_lieu": "6 nick, 6 ngay: +fl TB 3,07 (1,03x) nhung trung vi 0, view48 210 (0,37x may; 1,0x nick moi 206), bop 9% -> giu, ket luan chac 15/12."
+  },
+  {
+   "ngay": "2026-12-10",
+   "chu_de": "(12 chu de dang_thu/tim_kenh con lai)",
+   "tu": "-",
+   "toi": "-",
+   "so_lieu": "nick dau <=3 ngay hoac <5 nick (hoat hinh x2: 3/7 nick, view48 67/200 tren 3 video) -> chua cham. Du 16 chu de, khong mo them."
   }
  ]
 }

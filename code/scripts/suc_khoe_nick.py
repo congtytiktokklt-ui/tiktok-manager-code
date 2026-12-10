@@ -56,7 +56,7 @@ LUAT_MAC_DINH = {
 # Tinh trang → (thu tu hien, nhom den, nhan)
 NHAN = {
     "thanh_pham": (1, "🟢", "Thành phẩm ≥1k fl"), "sap_dat": (2, "🟢", "Sắp đạt"), "sao": (3, "🟢", "Ngôi sao (tăng nhanh)"),
-    "khoe": (4, "🟢", "Khoẻ"), "cho_bat": (5, "⚪", "Nick mới chờ bật"), "soft_start": (6, "⚪", "Tuần đầu (1 bài/ngày)"),
+    "khoe": (4, "🟢", "Khoẻ"), "cho_bat": (5, "⚪", "Nick mới chờ bật"), "soft_start": (6, "⚪", "Tuần đầu"),
     "chua_do": (7, "⚪", "Chưa đủ số đo"), "cham": (8, "🟡", "Chậm (view thấp)"), "bop": (9, "🟡", "Bị bóp — giảm 1 bài/ngày"),
     "jail": (10, "🟠", "0-view jail — đang ngâm ngắn"), "ngam": (11, "🔴", "Đang ngâm (shadowban/tắt lịch)"),
     "chet": (12, "🔴", "Nick chết — đang ngâm"), "tat_khong_ro": (13, "❓", "Tắt lịch không rõ lý do"),
@@ -322,7 +322,8 @@ def buoc_tiep(x, L, do_lai):
     if tt == "sao": return "Giữ kênh; đủ 7 ngày sạch → 2–3 bài/ngày", "script (tang_bai / thí nghiệm 3 bài)"
     if tt == "khoe": return "Giữ nguyên", "—"
     if tt == "cho_bat": return f"Chờ bật (hẹn {L['cho_bat_ngay']} ngày sau gắn kênh)", "script (hen_bat_lich)"
-    if tt == "soft_start": return f"1 bài/ngày tới ngày {L['soft_start_ngay']}, theo dõi bài đầu", "script (dieu_tiet_bai)"
+    if tt == "soft_start":   # 10/12: so bai lay theo lich that (co nick duoc 2 bai tu dau — mien_soft_start)
+        return f"{x['slot'] or 1} bài/ngày tới ngày {L['soft_start_ngay']}, theo dõi bài đầu", "script (dieu_tiet_bai)"
     if tt == "chua_do": return "Chờ lượt đo view 07:00", "script (do_luot_xem)"
     if tt == "chua_dang": return "Bật mà chưa đăng được bài nào → xem lỗi đăng", "Phòng Kỹ thuật"
     if tt == "cham": return "Đổi kênh (luật thường trực ≤25/ngày)" if not x["bao_ve"] else "Nick bảo vệ: không đổi kênh, xem lại", "script (doi_kenh_tu_dong)"

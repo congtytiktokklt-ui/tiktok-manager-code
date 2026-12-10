@@ -218,6 +218,8 @@ def main():
                     + (f", **thiếu kênh đã duyệt {len(kq.get('thieu_kenh', []))}** (chờ Claude duyệt kênh tối nay)" if kq.get("thieu_kenh") else "")])
         # 04/12: lich da hen "chua dang voi" (gan_kenh_moi --hen-bat-ngay) -> toi han thi bat (scripts/hen_bat_lich.py)
         subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "hen_bat_lich.py"), "--that"], cwd=DA)
+        # 10/12: lo nguoi dung cho bat luon 2 bai/ngay (cau_hinh.json "lo_bat_ngay")
+        subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "bat_lo_ngay.py"), "--that"], cwd=DA)
         # 09/12 nguoi dung: "nhieu cai khong co ghi chu, toi chang nam duoc tinh hinh" -> moi gio cham lai suc khoe (chi doc)
         # + cap nhat o GHI CHU profile (chi ghi nick doi tinh hinh; giu ghi tay sau '‖'). Loi o day khong lam hong luot.
         try:

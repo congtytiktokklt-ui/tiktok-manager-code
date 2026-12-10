@@ -910,6 +910,8 @@ class XuLy(BaseHTTPRequestHandler):
                     return self._gui(200, json.dumps(cum.tong_quan_may_nay(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
                 if u.path == "/api/kenh":
                     return self._gui(200, json.dumps({"ma_may": cum.may_nay()["ma_may"], "kenh": cum.kenh_cua_may_nay()}).encode(), "application/json; charset=utf-8")
+                if u.path == "/api/nord-server":   # 10/12: server Nord da tung dung — may khac doc de khong chon trung
+                    return self._gui(200, json.dumps({"ma_may": cum.may_nay()["ma_may"], "hosts": cum.host_nord_cua_may_nay()}).encode(), "application/json; charset=utf-8")
                 if u.path == "/api/cum":
                     return self._gui(200, json.dumps(cum._json(cum.TEP_CUM, {}), ensure_ascii=False).encode(), "application/json; charset=utf-8")
                 if u.path == "/api/dang-ky":   # 06/12: may nao cung nhan bao danh (ngang hang)

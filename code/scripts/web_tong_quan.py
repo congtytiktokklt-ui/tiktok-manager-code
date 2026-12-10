@@ -80,6 +80,11 @@ def de_hieu(s) -> str:
     return _re.sub(r"\s{2,}", " ", s).strip(" ;,")
 
 
+def so2(n) -> str:
+    """2 so le (follower/nick/ngay, fl/1k view thuong < 1 nen so() 1 so le lam mat y nghia)."""
+    return "–" if n is None else f"{n:.2f}".replace(".", ",")
+
+
 def so(n, dau=False) -> str:
     """4800 → '4.800' (kieu Viet); dau=True → '+1.103'."""
     if n is None: return "—"
@@ -234,9 +239,19 @@ def tab_tong_quan(cho: dict | None = None) -> str | None:
     truoc = ls[-2] if len(ls) >= 2 else {}
     d_fl = h.get("tong_fl", 0) - truoc.get("tong_fl", h.get("tong_fl", 0))
     tl_ok = 100 - pct(h.get("loi24") or 0, (h.get("ok24") or 0) + (h.get("loi24") or 0))
+    # 10/12: follower / 1.000 view (bang_trach_nhiem.py ghi data/trach_nhiem/<ddmm>.json) — chi so FL thu 2 sau +fl/ngay
+    fl1k_txt, fl1k_phu = "–", "chưa có bảng chấm hôm nay"
+    try:
+        import glob as _g
+        _f = max(_g.glob(os.path.join(DA, "data", "trach_nhiem", "[0-9][0-9][0-9][0-9].json")), key=os.path.getmtime)
+        with open(_f, encoding="utf-8") as f_: tn_ = json.load(f_)
+        if (tn_.get("so") or {}).get("fl_1k") is not None:
+            fl1k_txt = so2(tn_["so"]["fl_1k"]); fl1k_phu = f'mục tiêu ≥0,35 · mẫu {so(((tn_.get("chi_tiet") or {}).get("mau") or {}).get("fl_1k"))} nick trưởng thành'
+    except (OSError, ValueError, KeyError): pass
     the = "".join([
         the_so("👥 Tổng follower", so(h.get("tong_fl")), f"{so(d_fl, True)} so với lần quét trước (cả nick mới/bỏ)", "Cộng follower của mọi nick đang nuôi (không tính nick đã bán)."),
         the_so("📈 Tăng hôm qua", so(h.get("tang_fl_1n"), True), f"TB {so(h.get('tang_fl_tb_nick'))}/nick · tuần trước {so(s.get('tb_truoc'))}", "Follower mới trong 1 ngày, giữa 2 lần quét sáng."),
+        the_so("💬 Follower / 1.000 view", fl1k_txt, fl1k_phu, "Cứ 1.000 lượt xem thì được bao nhiêu follower. Mục tiêu ≥0,35. Số này cho biết video có làm người xem muốn theo dõi không, khác với việc có nhiều view."),
         the_so("🏆 Nick đủ 1.000 fl", so(h.get("du_gio_hang")), f"{so(h.get('sap_1k_30n'))} nick sắp đủ (≤30 ngày)", "Đủ 1k follower = mở giỏ hàng / bán được. Đây là thành phẩm của công ty.", "noi"),
         the_so("📤 Đăng bài 24h", f"{tl_ok:.0f}% OK", f"{so(h.get('ok24'))} thành công · {so(h.get('loi24'))} lỗi" + (f" · 3h: {so(h.get('loi3'))} lỗi" if h.get('ok3') is not None else ""), "Tỷ lệ bài đăng thành công. Trên 92% là tốt."),
         the_so("👁 View trung vị", so(h.get("view_tv")), f"{so(h.get('viral_7n'))} video ≥10k view (7 ngày)", "Một video ở giữa (sau ≥24h) có bao nhiêu view. Viral = video từ 10.000 view."),
@@ -298,12 +313,12 @@ def tab_tong_quan(cho: dict | None = None) -> str | None:
     try:
         with open(os.path.join(DA, "data", "nghien_cuu", "fl_don_bay_moi_nhat.json"), encoding="utf-8") as f_: c_ = json.load(f_)
         nb_f = "".join(f"<li>{e(x)}</li>" for x in (c_.get("noi_bat") or [])[:10]) or "<li>Chưa nhóm nào lệch rõ so với cả máy.</li>"
-        top_f = "".join(f'<li>{nick({"pid": x["pid"]})}: <b>+{so(x["fl"])}</b> fl/ngày · {e(x["chu_de"])} · view TV {so(x["tv"])} · {so(x["bai_ngay"])} bài/ngày</li>' for x in c_.get("top", []))
-        hang_f = [[e(x["don_bay"]), e(x["nhom"]), so(x["n"]), so(x["tb"]), so(x["dung_im"]) + "%", so(x["fl_1k"]) if x.get("fl_1k") is not None else "–", e(x["do_tin"])]
+        top_f = "".join(f'<li>{nick({"pid": x["pid"]})}: <b>+{so2(x["fl"])}</b> fl/ngày · {e(x["chu_de"])} · view TV {so(x["tv"])} · {so(x["bai_ngay"])} bài/ngày</li>' for x in c_.get("top", []))
+        hang_f = [[e(x["don_bay"]), e(x["nhom"]), so(x["n"]), so2(x["tb"]), so(x["dung_im"]) + "%", so2(x["fl_1k"]) if x.get("fl_1k") is not None else "–", e(x["do_tin"])]
                   for x in sorted(c_.get("bang", []), key=lambda r: -(r.get("lech") or 0)) if x["do_tin"] != "ít"][:14]
         fb = (f'<details class="khoi gap" open><summary><h2>🧬 Đòn bẩy follower <small>(cái gì làm nick lên follower · ưu tiên số 1 · tính lúc {e(c_.get("luc", "")[11:])} {e(c_.get("luc", "")[8:10])}/{e(c_.get("luc", "")[5:7])})</small></h2></summary>'
-              f'<p>{so(c_.get("n_nick"))} nick đang nuôi có đủ lần quét: tăng trung bình <b>+{so(c_.get("tb"))}</b> fl/nick/ngày (nick ở giữa +{so(c_.get("tv"))}) · '
-              f'<b>{so(c_.get("pt_dung_im"))}%</b> đứng im (≤0,05/ngày) · follower / 1.000 view ≈ <b>{so(c_.get("fl_1k"))}</b> (mẫu {so(c_.get("n_fl_1k"))} nick).</p>'
+              f'<p>{so(c_.get("n_nick"))} nick đang nuôi có đủ lần quét: tăng trung bình <b>+{so2(c_.get("tb"))}</b> fl/nick/ngày (nick ở giữa +{so2(c_.get("tv"))}) · '
+              f'<b>{so(c_.get("pt_dung_im"))}%</b> đứng im (≤0,05/ngày) · follower / 1.000 view ≈ <b>{so2(c_.get("fl_1k"))}</b> (mẫu {so(c_.get("n_fl_1k"))} nick).</p>'
               f'<h3>Nhóm lệch nhiều so với cả máy</h3><ul class="cau">{nb_f}</ul>'
               f'<h3>Nick lên nhanh nhất</h3><ul class="cau">{top_f or "<li>Chưa có</li>"}</ul>'
               + (bang(["Đòn bẩy", "Nhóm", "Nick", "+fl/nick/ngày", "Đứng im", "fl/1k view", "Độ tin"], hang_f, {2, 3, 4, 5}) if hang_f else "")
@@ -327,6 +342,7 @@ def tab_tong_quan(cho: dict | None = None) -> str | None:
     return f"""{hero}
 <div class="luoi-so">{the}</div>
 {bd}
+{fb}
 {tk}
 <div class="luoi2"><div class="khoi"><h2>🚦 Đèn các phòng <small>(xanh ổn · vàng để ý · đỏ cần xử lý)</small></h2>{phong}</div>
 <div>{muc_tieu}<div class="khoi"><h2>📶 Phễu follower <small>(số nick theo mức follower)</small></h2>{the_pheu}</div></div></div>
@@ -343,6 +359,8 @@ THUAT_NGU = [
     ("fl / follower", "Người theo dõi nick. Mục tiêu chính để bán acc hoặc kiếm tiền."),
     ("Đủ giỏ hàng (≥1k)", "Nick có từ 1.000 follower — mở được giỏ hàng TikTok Shop, bán được giá. Đây là \"thành phẩm\"."),
     ("Creator Rewards (≥10k)", "Chương trình TikTok trả tiền cho video >1 phút; cần 10.000 follower."),
+    ("Đòn bẩy", "Một yếu tố có thể chỉnh (số hashtag, độ dài video, kênh nguồn, giờ đăng…) mà số liệu cho thấy nick/video làm yếu tố đó đang lên hoặc xuống hơn mặt bằng. Có 2 bảng: Đòn bẩy follower (ưu tiên) và Đòn bẩy view. Cả hai chỉ là tương quan, muốn chắc phải thí nghiệm A/B."),
+    ("Follower / 1.000 view", "Cứ 1.000 lượt xem thì kéo được bao nhiêu follower. Cao = video làm người xem muốn theo dõi. Mục tiêu ≥0,35."),
     ("Trung vị (TV)", "Xếp các nick từ thấp đến cao, lấy nick ở giữa. Đáng tin hơn trung bình vì không bị vài nick quá to kéo lệch."),
     ("Bị bóp", "TikTok giới hạn lượt xem của video/nick. Nick bị bóp được tự giảm còn 1 bài/ngày."),
     ("Nick chết", "Acc bị TikTok khoá/xoá. Máy tự tắt lịch đăng của nick đó."),

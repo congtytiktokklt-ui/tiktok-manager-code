@@ -13,6 +13,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 DA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(DA, "scripts"))
 from mcp import call, may
+import nord_chung
 
 DB = __import__("db_app").DB.replace(chr(92), "/")
 LOAD_MAX = 50
@@ -41,7 +42,7 @@ thanh_pho = {s["hostname"]: city for city, ds in ban_do.items() for s in ds}
 for tep in glob.glob(os.path.join(DA, "data", "ket_qua_tao_*.jsonl")) + glob.glob(os.path.join(DA, "scripts", "ket_qua_tao_*.jsonl")):
     for x in map(json.loads, open(tep, encoding="utf-8")):
         thanh_pho.setdefault(x["host"], x["city"])
-dung ={h for h, in db("select proxy_host from profiles where proxy_host<>''")}
+dung ={h for h, in db("select proxy_host from profiles where proxy_host<>''")} | nord_chung.host_may_khac()
 # Server cũ của các lần đổi trước: Microsoft đã chặn IP đó, không chọn lại dù nay đang trống.
 for tep in glob.glob(os.path.join(DA, "data", "doi_server_chan_ip_*.json")) + glob.glob(os.path.join(DA, "scripts", "doi_server_16-10*.json")):
     dung |= {k["host_cu"] for k in json.load(open(tep, encoding="utf-8")).values()}

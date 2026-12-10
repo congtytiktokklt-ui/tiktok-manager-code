@@ -16,7 +16,7 @@
 6. Cột `profiles.nord_account_id` **luôn NULL** (122/122 ở M2, 676/676 ở M1). Quan hệ thật là `profiles.proxy_username = nord_accounts.username`. Code nào tin `nord_account_id` là sai.
 7. Giới hạn thật của Nord (theo tài liệu chính thức): **10 thiết bị / tài khoản**; trên **cùng một server** chỉ được **1 kết nối cho mỗi giao thức** (HTTP proxy là 1 giao thức) → cùng acc + cùng server + cùng HTTP proxy = dễ 407. Vì vậy mới có luật "1 server riêng cho mỗi profile".
 8. Khi gặp **407 / "Proxy die" / "stream has been aborted"**, bộ script cho **cả máy nghỉ 15 phút**, không dò proxy hàng loạt. Một số script còn theo dõi riêng từng tài khoản (nghỉ 15 phút, tạm chuyển sang acc còn sống rồi đổi lại sau).
-9. Mỗi tài khoản Nord chỉ thuộc **1 máy**. Hiện **chưa có** cơ chế chống trùng server giữa 2 máy (`data/server_may_khac.json` và `trao_doi_may.py` không tồn tại) — đây là lỗ hổng thật.
+9. Mỗi tài khoản Nord chỉ thuộc **1 máy**. Chống trùng server giữa các máy **đã bổ sung 10/12**: `scripts/trao_doi_may.py` + API `/api/nord-server` (xem mục 9.3).
 10. Bản đồ thành phố `data/nord_thanh_pho_us.json` chỉ có **55 thành phố / 2.444 server Mỹ**; FR/UK/JP/KR không có bản đồ tĩnh, phải gọi API hoặc dùng tên thành phố truyền tay.
 
 ---
@@ -487,7 +487,7 @@ Suy ra cho hệ này:
 
 1. **`nord_account_id` luôn NULL** — dùng `proxy_username`.
 2. **Không có MCP CRUD/test tài khoản Nord** — thêm acc phải làm trong UI app.
-3. **Không có chống trùng server giữa 2 máy**: `data/server_may_khac.json` và `trao_doi_may.py` không tồn tại. Hai máy có thể chọn cùng server (khác acc) → TikTok thấy cùng IP.
+3. ~~**Không có chống trùng server giữa 2 máy**~~ — **đã bổ sung 10/12**: `scripts/trao_doi_may.py` hỏi `/api/nord-server` của các máy trong `data/cum.json`, ghi `data/server_may_khac.json`; `tao_lo_3acc.py`, `doi_server_chan_ip.py`, `rai_proxy_fr.py`, `rai_proxy_dn.py` đọc file này. Máy tắt/không mạng → dùng bản nhớ lần cuối.
 4. **Bản đồ thành phố chỉ có US** (55 thành phố/2.444 server); FR/UK/JP/KR không có. Các luật "cùng thành phố" bỏ sót các nước này.
 5. **`nord_servers` tối đa 30 server/lần**; US `total=500` (theo app), không phải 2.444. Thành phố đông có thể "hết server trống" trong 30 kết quả đầu.
 6. **Config chết**: `loai_proxy`, `muc_kho_profile`, `toi_da_profile_moi_acc_nord` trong `data/cau_hinh.json` không được đọc; code hardcode.
@@ -524,6 +524,10 @@ py -X utf8 -c "import sys; sys.path.insert(0,'scripts'); import db_app; c=db_app
 
 # 6. Đang giữ chỗ mở trình duyệt
 py -X utf8 -m tool_profile.dieu_phoi
+
+# 7. Server Nord các máy khác đã dùng (chống trùng IP)
+py -X utf8 scripts/trao_doi_may.py
+py -X utf8 scripts/kiem_trung_nord.py
 ```
 
 > Chạy chia ở **máy nào thì đứng ở máy đó** (mỗi máy pool Nord riêng). Quy trình ngắn + cách kiểm máy khác: skill `references/06_nord.md`. `chia_acc_nord.py` đã hiểu cả 2 dạng `browser_running` (danh sách id số hoặc dict) — bản cũ crash trên M1.

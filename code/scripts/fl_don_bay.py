@@ -67,9 +67,9 @@ def b_giay(g): return None if g is None else "<=30s" if g <= 30 else "31-60s" if
 def b_sub(s): return None if not s else "<20k" if s < 20000 else "20k-100k" if s < 100000 else ">=100k"
 def b_tv(v): return None if v is None else "<100" if v < 100 else "100-500" if v < 500 else "500-2k" if v < 2000 else ">=2k"
 def b_bai(b): return "<=1/ngay" if b <= 1.2 else "~2/ngay" if b <= 2.5 else ">2.5/ngay"
-def b_pt(p): return "nua so bai tro len" if p >= 0.5 else "it hon nua"
-def b_chu(c): return "<=40 ky tu" if c <= 40 else "41-80" if c <= 80 else ">80 ky tu"
-def b_tuoi(t): return "0-7 ngay" if t <= 7 else "8-14 ngay" if t <= 14 else ">=15 ngay"
+def b_pt(p): return "từ nửa số bài trở lên" if p >= 0.5 else "ít hơn nửa số bài"
+def b_chu(c): return "≤40 ký tự" if c <= 40 else "41–80 ký tự" if c <= 80 else ">80 ký tự"
+def b_tuoi(t): return "0–7 ngày" if t <= 7 else "8–14 ngày" if t <= 14 else "≥15 ngày"
 tong = [x["fl"] for x in L]
 out = [f"# +FL/nick/ngay theo don bay ({dt.datetime.now():%d/%m %H:%M})", "",
        f"{len(L)} nick folder nuoi, >=3 lan quet / >=48h trong 7 ngay. TB {S.mean(tong):.2f}, trung vi {S.median(tong):.2f} fl/nick/ngay. Moi dong: (so nick, TB, trung vi). Tuong quan, CHUA phai nhan qua.", ""]

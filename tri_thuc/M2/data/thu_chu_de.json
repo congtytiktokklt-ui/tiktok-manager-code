@@ -1,104 +1,134 @@
 {
  "ghi_chu": "VONG THU CHU DE MOI (01/12/2026, nguoi dung: thu chu de moi lien tuc). trang_thai: tim_kenh (dem 23:00 tim kenh, Claude duyet) -> dang_thu (gan_kenh_moi giu toi da ty_le_kham_pha so nick moi moi lo toi khi du so_nick_muc) -> dat (dua vao danh_gia_chu_de.json trong so) | bo (them vao 'cam'). Danh gia: >=7 ngay, >=5 nick, so +fl/nick/ngay va view voi trung vi may (tom_tat.md). Nhan vien AI 'nghien-cuu-chu-de' quan ly file nay.",
- "ty_le_kham_pha": 1.0,
+ "ty_le_kham_pha": 0.5,
  "chu_de": {
-  "hai - fail": {
-   "trang_thai": "dang_thu",
-   "so_nick_muc": 5,
-   "tu_ngay": "2026-12-06",
-   "nguon": "M2 phong thi nghiem"
+  "hang khong - may bay": {
+   "trang_thai": "bo",
+   "bat_dau": "2026-12-01",
+   "so_nick_muc": 6,
+   "ly_do": "gan quan su (tang fl nhanh nhat), nguoi My thich may bay/phi cong",
+   "bat_dau_thu": "2026-12-04"
   },
-  "hoat hinh 3D ke chuyen": {
-   "trang_thai": "dang_thu",
-   "so_nick_muc": 5,
-   "tu_ngay": "2026-12-06",
-   "nguon": "M2 phong thi nghiem"
+  "ren - thu cong": {
+   "trang_thai": "bo",
+   "bat_dau": "2026-12-01",
+   "so_nick_muc": 6,
+   "ly_do": "ren dao, tien go, gom: giong satisfying nhung co cau chuyen lam ra san pham",
+   "bat_dau_thu": "2026-12-04"
   },
   "trang trai - nong trai": {
-   "trang_thai": "dang_thu",
-   "so_nick_muc": 5,
-   "tu_ngay": "2026-12-06",
-   "nguon": "M2 phong thi nghiem"
-  },
-  "in 3D - che tao": {
-   "trang_thai": "dang_thu",
-   "so_nick_muc": 5,
-   "tu_ngay": "2026-12-06",
-   "nguon": "M2 phong thi nghiem"
+   "trang_thai": "bo",
+   "bat_dau": "2026-12-01",
+   "so_nick_muc": 6,
+   "ly_do": "doi song trang trai My, may keo, thu nuoi — khan gia nong thon My lon",
+   "bat_dau_thu": "2026-12-04"
   },
   "tau bien - dai duong": {
    "trang_thai": "dang_thu",
-   "so_nick_muc": 5,
-   "tu_ngay": "2026-12-06",
-   "nguon": "M2 phong thi nghiem"
-  },
-  "xep hang - quiz": {
-   "trang_thai": "dang_thu",
-   "so_nick_muc": 5,
-   "tu_ngay": "2026-12-06",
-   "nguon": "M2 phong thi nghiem"
-  },
-  "hang khong - may bay": {
-   "trang_thai": "dang_thu",
-   "so_nick_muc": 5,
-   "tu_ngay": "2026-12-06",
-   "nguon": "M2 phong thi nghiem"
-  },
-  "ren - thu cong": {
-   "trang_thai": "dang_thu",
-   "so_nick_muc": 5,
-   "tu_ngay": "2026-12-06",
-   "nguon": "M2 phong thi nghiem"
-  },
-  "may cong trinh - xay dung": {
-   "trang_thai": "dang_thu",
-   "so_nick_muc": 5,
-   "tu_ngay": "2026-12-06",
-   "nguon": "M2 phong thi nghiem"
+   "bat_dau": "2026-12-01",
+   "so_nick_muc": 6,
+   "ly_do": "tau lon, song du, tau hang — kieu video 'wow' de viral",
+   "bat_dau_thu": "2026-12-04"
   },
   "hoat hinh giai thich": {
    "trang_thai": "dang_thu",
-   "so_nick_muc": 5,
-   "tu_ngay": "2026-12-06",
-   "nguon": "M2 phong thi nghiem"
+   "bat_dau": "2026-12-04",
+   "so_nick_muc": 6,
+   "ly_do": "nguoi dung 04/12 chon (mau @AxenCool): hoat hinh giai thich tieng Anh - nguoi tien su, tam ly, dai duong, what if; video dai 5-14p -> cat khuc 3p; khong can nhan AI (hoat hinh, khong gia nguoi that)",
+   "bat_dau_thu": "2026-12-04"
+  },
+  "hoat hinh 3D ke chuyen": {
+   "trang_thai": "dang_thu",
+   "bat_dau": "2026-12-04",
+   "so_nick_muc": 6,
+   "ly_do": "nguoi dung 04/12 (mau @RicksClips3000): short hoat hinh 3D/AI ke chuyen-su that 'why/how' co long tieng, dang hot (nhieu video 10-36tr view). Bo: hoat hinh tre em + nhan vat ban quyen + long tieng len clip nguoi khac",
+   "bat_dau_thu": "2026-12-04"
+  },
+  "in 3D - che tao": {
+   "trang_thai": "dang_thu",
+   "bat_dau": "2026-12-04",
+   "so_nick_muc": 6,
+   "ly_do": "ho hang 'ao thuat - mo hinh' (+16.5 fl/nick/ngay cao nhat); video 3D print #207 dat 262k view; nguoi that quay may in, khong ban quyen",
+   "bat_dau_thu": "2026-12-06"
+  },
+  "may cong trinh - xay dung": {
+   "trang_thai": "dang_thu",
+   "bat_dau": "2026-12-04",
+   "so_nick_muc": 6,
+   "ly_do": "ho hang xe - may moc + trang trai (+12 fl): may xuc, cau, do be tong, cong truong My; quay that, de viral, an toan noi dung",
+   "bat_dau_thu": "2026-12-06"
   },
   "nau an short - asmr": {
    "trang_thai": "dang_thu",
-   "so_nick_muc": 5,
-   "tu_ngay": "2026-12-06",
-   "nguon": "M2 phong thi nghiem"
+   "bat_dau": "2026-12-05",
+   "so_nick_muc": 6,
+   "ly_do": "nguoi dung 05/12: nau an CHI short (<=60s, khong video dai). Nick nau an manh nhat la ASMR/burger/recipe nhanh (#191 asmrcookingbya max 157k, #71 SavageMeal, #90, #14, #18 view 1.7-3k); nau an BBQ/pitmaster dai va street food yeu (view<110). Chon kenh Shorts goc tay-chi/ASMR, bo BBQ dai, bo nau an co mat nguoi tre em",
+   "bat_dau_thu": "2026-12-09"
+  },
+  "pov - goc nhin thu nhat": {
+   "trang_thai": "dang_thu",
+   "bat_dau": "2026-12-05",
+   "so_nick_muc": 6,
+   "ly_do": "nguoi dung 05/12: thu ngach POV. Chi lay POV QUAY THAT goc nhin thu nhat (nghe nghiep, nau an, cau ca, cam trai, tau/may bay) hoac POV hoat hinh 3D; BO POV skit/dien vien hai (co mat nguoi, tre em, kho do trung, tung bi loai o kho)",
+   "bat_dau_thu": "2026-12-07"
+  },
+  "an uong - y kien gay soc": {
+   "trang_thai": "tim_kenh",
+   "bat_dau": "2026-12-05",
+   "so_nick_muc": 6,
+   "ly_do": "nguoi dung 05/12 tranh cai vo hai: dua tren pizza, buoc steak, xep hang do an. Kenh Shorts, khong tre em"
   },
   "xep hang - ai hon ai": {
    "trang_thai": "dang_thu",
-   "so_nick_muc": 5,
-   "tu_ngay": "2026-12-06",
-   "nguon": "M2 phong thi nghiem"
+   "bat_dau": "2026-12-05",
+   "so_nick_muc": 6,
+   "ly_do": "nguoi dung 05/12 tranh cai vo hai: xep hang xe/may bay/tank/dao; tan dung nguon xe, hang khong, quan su",
+   "bat_dau_thu": "2026-12-06"
   },
-  "pov - goc nhin thu nhat": {
+  "dung hay sai - ung xu": {
    "trang_thai": "tim_kenh",
-   "so_nick_muc": 5,
-   "tu_ngay": "2026-12-06",
-   "nguon": "M2 phong thi nghiem",
-   "ly_do": "POV duoc lam tu 06/12; ho hang meme, keyword san co 28"
+   "bat_dau": "2026-12-05",
+   "so_nick_muc": 6,
+   "ly_do": "nguoi dung 05/12 tranh cai vo hai: ung xu, tip, cho nguoi xem cai nhau; chi kenh quay that, KHONG tre em, KHONG nguoi trung"
   },
   "thi nghiem - cai nao thang": {
-   "trang_thai": "tim_kenh",
-   "so_nick_muc": 5,
-   "tu_ngay": "2026-12-06",
-   "nguon": "M2 phong thi nghiem",
-   "ly_do": "ho hang xep hang/so sanh (dang thu), keyword san co 10"
-  },
-  "trick shot - kheo tay": {
-   "trang_thai": "tim_kenh",
+   "trang_thai": "dang_thu",
+   "bat_dau": "2026-12-05",
    "so_nick_muc": 6,
-   "ngay_mo": "2026-12-07",
-   "ly_do": "Short nhieu view nhat YouTube la trick shot doi (Guinness 03/2026, 4,66 ty); ho hang satisfying (dang dan dau view FR). Khong sung, khong the thao ban quyen"
+   "ly_do": "nguoi dung 05/12 tranh cai vo hai: dau 2 cach/2 mon, hop meo vat DIY",
+   "bat_dau_thu": "2026-12-07"
   },
-  "cuu ho dong vat": {
+  "dao duc - ban chon gi": {
    "trang_thai": "tim_kenh",
+   "bat_dau": "2026-12-05",
    "so_nick_muc": 6,
-   "ngay_mo": "2026-12-07",
-   "ly_do": "Ho hang thu cung (FR 1.2x fl, 1.4x view); top video may la cuu ho (#55 774/744 view); Short chó hoang top 26 the gioi 394tr view"
+   "ly_do": "nguoi dung 05/12 tranh cai vo hai: cau hoi dao duc hoat hinh, khong nguoi that"
+  },
+  "su that gay soc - lam tuong": {
+   "trang_thai": "dang_thu",
+   "bat_dau": "2026-12-05",
+   "so_nick_muc": 6,
+   "ly_do": "nguoi dung 05/12 tranh cai vo hai: lam tuong lich su/khoa hoc/doi song; TRANH y te, chinh tri, ton giao",
+   "bat_dau_thu": "2026-12-10"
+  },
+  "dong vat hoang da - san moi": {
+   "trang_thai": "dang_thu",
+   "bat_dau": "2026-12-08",
+   "so_nick_muc": 6,
+   "ly_do": "ho hang thien nhien (nick moi view48 683, 1,9x); dong vat hoang da/nguy hiem My, ca map, ran, gau; KHONG san ban, KHONG mau me",
+   "bat_dau_thu": "2026-12-10"
+  },
+  "cong viec nguy hiem - nghe la": {
+   "trang_thai": "tim_kenh",
+   "bat_dau": "2026-12-08",
+   "so_nick_muc": 6,
+   "ly_do": "ho hang quan su + may moc + hai: tho dien cao the, danh bat cua, khai thac go, cong nhan thap; nguoi My thich 'dirty jobs'"
+  },
+  "do kim loai - san kho bau": {
+   "trang_thai": "tim_kenh",
+   "bat_dau": "2026-12-09",
+   "so_nick_muc": 6,
+   "ly_do": "ho hang thien nhien - sinh ton (1,76x fl, view48 1,28x): do kim loai, cau nam cham, san kho bau song/bien; kenh My nho nhieu (soat 09/12 gap 6 kenh), khong mat cung lam duoc"
   }
  },
  "lich_su": [
@@ -195,58 +225,143 @@
   },
   {
    "ngay": "2026-12-06",
-   "viec": "M2 tach chu de rieng: bo cac chu de thu cua M1 khoi file may nay; Phong Noi dung M2 tu mo chu de thu moi, KHONG trung chu de cua M1"
+   "chu_de": "in 3D - che tao",
+   "tu": "tim_kenh",
+   "toi": "dang_thu",
+   "so_lieu": "da gan 7 nick (cong_ty.py tu chuyen)"
   },
   {
    "ngay": "2026-12-06",
-   "chu_de": "pov + thi nghiem",
-   "tu": "-",
-   "toi": "tim_kenh",
-   "so_lieu": "mo them 2 chu de de du 14 (12 dang_thu + 2); chua co so lieu cham"
-  },
-  {
-   "ngay": "2026-12-07",
-   "chu_de": "trick shot - kheo tay",
-   "tu": "moi",
-   "toi": "tim_kenh",
-   "so_lieu": "du 16 chu de thu (14 → 16); Short nhieu view nhat YouTube la trick shot doi (Guinness 03"
-  },
-  {
-   "ngay": "2026-12-07",
-   "chu_de": "cuu ho dong vat",
-   "tu": "moi",
-   "toi": "tim_kenh",
-   "so_lieu": "du 16 chu de thu (14 → 16); Ho hang thu cung (FR 1.2x fl, 1.4x view); top video may la c"
-  },
-  {
-   "ngay": "2026-12-07",
-   "chu_de": "trang trai - nong trai",
-   "tu": "dang_thu",
+   "chu_de": "may cong trinh - xay dung",
+   "tu": "tim_kenh",
    "toi": "dang_thu",
-   "so_lieu": "FR 5 nick gan nhung 2 tat lich; 3 nick bat +0.25 fl/ngay (0.7x), view max TV 239 (0.8x) → o giua, giu them; chua du 5 nick song"
+   "so_lieu": "da gan 5 nick (cong_ty.py tu chuyen)"
   },
   {
-   "ngay": "2026-12-08",
-   "chu_de": "trang trai - nong trai",
-   "tu": "dang_thu",
+   "ngay": "2026-12-06",
+   "chu_de": "xep hang - ai hon ai",
+   "tu": "tim_kenh",
    "toi": "dang_thu",
-   "so_lieu": "FR cuoi 5 ngay 5 nick: +0.20 fl/nick/ngay (1.0x may), view max TV 239 (~0.9x) → o giua, giu; chi con #71 chay (IP My)"
+   "so_lieu": "da gan 3 nick (cong_ty.py tu chuyen)"
   },
   {
-   "ngay": "2026-12-08",
+   "ngay": "2026-12-07",
+   "chu_de": "pov - goc nhin thu nhat",
+   "tu": "tim_kenh",
+   "toi": "dang_thu",
+   "so_lieu": "da gan 2 nick (cong_ty.py tu chuyen)"
+  },
+  {
+   "ngay": "2026-12-07",
+   "chu_de": "thi nghiem - cai nao thang",
+   "tu": "tim_kenh",
+   "toi": "dang_thu",
+   "so_lieu": "da gan 1 nick (cong_ty.py tu chuyen)"
+  },
+  {
+   "ngay": "2026-12-07",
    "chu_de": "(tat ca)",
    "tu": "-",
    "toi": "-",
-   "so_lieu": "du 16 chu de thu → khong mo them; 11 dang_thu van 0 nick (thieu nick moi). pov 19 kenh, trick shot 19 kenh → gan som khi co nick; cuu ho con 3 kenh sau soat, thi nghiem 0 kenh → them tu khoa"
+   "so_lieu": "chua chu de nao du dieu kien cham (trang trai 13/15 video 48h; hang khong, ren, tau bien du 4 ngay tu 08/12); du 16 chu de thu -> khong mo them"
+  },
+  {
+   "ngay": "2026-12-08",
+   "chu_de": "hang khong - may bay",
+   "tu": "dang_thu",
+   "toi": "bo",
+   "so_lieu": "15 nick, nick dau 8 ngay, 35 video: view48 TV 0 (nick moi cung tuoi 355), bop 57% (8/15 nick >30%), +fl 0,23 (0,07x). Nick da gan giu nguyen."
+  },
+  {
+   "ngay": "2026-12-08",
+   "chu_de": "trang trai - nong trai",
+   "tu": "dang_thu",
+   "toi": "bo",
+   "so_lieu": "7 nick, 6 ngay: +fl 0,87 (0,25x), view48 155 (0,44x nick moi cung tuoi), bop 42%. Nick da gan giu (#104 Tractorfails van tot)."
+  },
+  {
+   "ngay": "2026-12-08",
+   "chu_de": "ren - thu cong",
+   "tu": "dang_thu",
+   "toi": "bo",
+   "so_lieu": "15 nick, >=7 ngay (ket luan chac): +fl 0,92 (0,26x), trung vi 0,33; view48 384 (0,79x). Nick da gan giu nguyen."
+  },
+  {
+   "ngay": "2026-12-08",
+   "chu_de": "tau bien - dai duong",
+   "tu": "dang_thu",
+   "toi": "dang_thu",
+   "so_lieu": "5-6 nick, 4 ngay: +fl 9,0 do 1 nick (#384), trung vi 0,33, view48 107, bop 55% -> giu them 1 tuan."
+  },
+  {
+   "ngay": "2026-12-08",
+   "chu_de": "dong vat hoang da - san moi",
+   "tu": "-",
+   "toi": "tim_kenh",
+   "so_lieu": "mo moi: 13 chu de thu sau khi bo 3 -> them 2 (=15)"
+  },
+  {
+   "ngay": "2026-12-08",
+   "chu_de": "cong viec nguy hiem - nghe la",
+   "tu": "-",
+   "toi": "tim_kenh",
+   "so_lieu": "mo moi: 13 chu de thu sau khi bo 3 -> them 2 (=15)"
   },
   {
    "ngay": "2026-12-09",
-   "chu_de": "(soat phien 20:00)",
+   "chu_de": "nau an short - asmr",
+   "tu": "tim_kenh",
+   "toi": "dang_thu",
+   "so_lieu": "da gan 1 nick (cong_ty.py tu chuyen)"
+  },
+  {
+   "ngay": "2026-12-09",
+   "chu_de": "tau bien - dai duong",
+   "tu": "dang_thu",
+   "toi": "dang_thu",
+   "so_lieu": "6 nick, 5 ngay: +fl TB 10,0 chi do 1 nick, trung vi 0, view48 110 (0,21x may; 0,7x nick moi cung tuoi 158), bop 50% -> giu (o giua, hen 15/12 ket luan chac)."
+  },
+  {
+   "ngay": "2026-12-09",
+   "chu_de": "(7 chu de dang_thu moi gan)",
+   "tu": "dang_thu",
+   "toi": "dang_thu",
+   "so_lieu": "in 3D, may cong trinh, hoat hinh x2, POV, xep hang, thi nghiem, nau an short: nick dau <=2 ngay, chua co view48 -> chua cham."
+  },
+  {
+   "ngay": "2026-12-09",
+   "chu_de": "do kim loai - san kho bau",
+   "tu": "-",
+   "toi": "tim_kenh",
+   "so_lieu": "mo moi: 15 -> 16 chu de thu; 12 tu khoa."
+  },
+  {
+   "ngay": "2026-12-10",
+   "chu_de": "su that gay soc - lam tuong",
+   "tu": "tim_kenh",
+   "toi": "dang_thu",
+   "so_lieu": "da gan 1 nick (cong_ty.py tu chuyen)"
+  },
+  {
+   "ngay": "2026-12-10",
+   "chu_de": "dong vat hoang da - san moi",
+   "tu": "tim_kenh",
+   "toi": "dang_thu",
+   "so_lieu": "da gan 3 nick (cong_ty.py tu chuyen)"
+  },
+  {
+   "ngay": "2026-12-10",
+   "chu_de": "tau bien - dai duong",
+   "tu": "dang_thu",
+   "toi": "dang_thu",
+   "so_lieu": "6 nick, 6 ngay: +fl TB 3,07 (1,03x) nhung trung vi 0, view48 210 (0,37x may; 1,0x nick moi 206), bop 9% -> giu, ket luan chac 15/12."
+  },
+  {
+   "ngay": "2026-12-10",
+   "chu_de": "(12 chu de dang_thu/tim_kenh con lai)",
    "tu": "-",
    "toi": "-",
-   "so_lieu": "M2 da chuyen huong My/Nhat/Han 08/12 (nuoc_nham=US), FR la so cuoi. US moi ~1 ngay du lieu -> chua ket luan chu de thu nao; giu 16 chu de, trong so deu 1.0. 4 tim_kenh du >=6 kenh san sang gan: pov 17, thi nghiem 16, cuu ho 19, trick shot 14. Them tu khoa cho xep hang-quiz (null->13) + ve-nghe thuat (null->12)."
-  },
-  "10/12 M2 Phong Noi dung: khong doi trong so/trang thai - chi 10 nick bat lich (US moi 2 ngay, +0.03 fl/nick/ngay, view TV 226); giu 16 chu de (12 dang_thu+4 tim_kenh); kho cho-duyet khong soat tay."
- ],
- "ghi_chu_m2": "06/12 M2 PHONG THI NGHIEM: 100% nick moi vao chu de thu (moi chu de 5 nick), tim key thang cho nuoc ngoai My."
+   "so_lieu": "nick dau <=3 ngay hoac <5 nick (hoat hinh x2: 3/7 nick, view48 67/200 tren 3 video) -> chua cham. Du 16 chu de, khong mo them."
+  }
+ ]
 }

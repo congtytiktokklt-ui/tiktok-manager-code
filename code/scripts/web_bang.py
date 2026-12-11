@@ -857,9 +857,43 @@ def trang_xem(rel: str) -> bytes | None:
     return trang(than, ten)
 
 
+# ---------- 11/12: WEB QUA INTERNET (Cloudflare Tunnel, domain rieng, nhieu may cung 1 duong ham) ----------
+# Yeu cau qua duong ham co header Cf-Connecting-Ip (cloudflared o chinh may nay → IP 127.0.0.1).
+# Luat: BAT BUOC da dang nhap Cloudflare Access (header Cf-Access-Authenticated-User-Email, + nam trong
+# cau_hinh "web_email_cho_phep" neu co); CHAN /api/* va /tom-tat; "/" → Ca cum; trang tung may o /may/<ma>/...
+# (may khac → chuyen tiep qua Tailscale). Link tuyet doi trong HTML duoc viet lai cho dung tien to /may/<ma>/.
+import re as _re
+
+
+def _may_cum() -> dict:
+    try:
+        import cum
+        return {x["ma"]: x.get("dia_chi", "") for x in cum.ds_may(ca_may_nay=True)}
+    except Exception: return {}
+
+
+def viet_lai_link(b: bytes, ma_trang: str) -> bytes:
+    """Doi link tuyet doi cua trang may `ma_trang` sang dang /may/<ma>/... (giu /ca-cum, /may/)."""
+    t = b.decode("utf-8", "replace")
+    for ma, dc in _may_cum().items():
+        if dc: t = t.replace(f"http://{dc}/", f"/may/{ma}/")
+    t = _re.sub(r'((?:href|src|data-luoi)=["\'])/(?!may/|ca-cum)', lambda m: f"{m.group(1)}/may/{ma_trang}/", t)
+    return t.encode("utf-8")
+
+
+def email_duoc_xem(email: str) -> bool:
+    if not email: return False
+    try:
+        from cau_hinh import doc as _ch
+        ds = [x.strip().lower() for x in (_ch().get("web_email_cho_phep") or []) if x.strip()]
+    except Exception: ds = []
+    return not ds or email.strip().lower() in ds
+
+
 class XuLy(BaseHTTPRequestHandler):
     def _gui(self, ma: int, noi_dung: bytes, kieu: str = "text/html; charset=utf-8") -> None:
         # 06/12: nen gzip (trang chinh ~215 KB → ~40 KB) cho dien thoai / may xa qua Tailscale mo nhanh
+        if getattr(self, "_ma_trang", None) and kieu.startswith("text/html"): noi_dung = viet_lai_link(noi_dung, self._ma_trang)
         nen = len(noi_dung) > 2048 and "gzip" in (self.headers.get("Accept-Encoding") or "") and not kieu.startswith("application/zip")
         # 07/12: ETag — tu cap nhat 5 phut / bam ↻ ma trang khong doi thi tra 304 (khong gui lai ~40 KB)
         tag = '"' + hashlib.md5(noi_dung).hexdigest()[:20] + '"' if ma == 200 else ""
@@ -883,7 +917,38 @@ class XuLy(BaseHTTPRequestHandler):
             if not (ip.is_private or ip.is_loopback or ip in ipaddress.ip_network("100.64.0.0/10")):
                 return self._gui(403, b"Chi xem trong mang nha / Tailscale", "text/plain")
         except ValueError: return self._gui(403, b"403", "text/plain")
+        self._ma_trang = None
         u = urlparse(self.path)
+        if self.headers.get("Cf-Connecting-Ip"):   # 11/12: vao tu Internet qua duong ham Cloudflare
+            if not email_duoc_xem(self.headers.get("Cf-Access-Authenticated-User-Email", "")):
+                return self._gui(403, "Cần đăng nhập (Cloudflare Access) bằng email được phép.".encode(), "text/plain; charset=utf-8")
+            if u.path.startswith("/api/") or u.path == "/tom-tat":
+                return self._gui(403, b"403", "text/plain")
+            try:
+                import cum
+                toi = cum.may_nay()["ma_may"]
+            except Exception: toi = ""
+            if u.path in ("/", "/index.html"):
+                self.send_response(302); self.send_header("Location", "/ca-cum"); self.end_headers(); return
+            if u.path == "/ca-cum": self._ma_trang = toi
+            elif u.path.startswith("/may/"):
+                phan = u.path[5:].split("/", 1); ma = phan[0]; con = "/" + (phan[1] if len(phan) > 1 else "")
+                con += ("?" + u.query) if u.query else ""
+                if ma != toi:
+                    dc = _may_cum().get(ma)
+                    if not dc: return self._gui(404, f"Không có máy {ma}".encode(), "text/plain; charset=utf-8")
+                    try:
+                        import urllib.request as _ur
+                        with _ur.urlopen(f"http://{dc}{con}", timeout=25) as r:
+                            b, kieu = r.read(), r.headers.get("Content-Type", "text/html; charset=utf-8")
+                    except Exception as loi:
+                        return self._gui(502, f"Máy {ma} không trả lời ({type(loi).__name__}) — có thể đang tắt.".encode(), "text/plain; charset=utf-8")
+                    self._ma_trang = ma
+                    return self._gui(200, b, kieu)
+                self._ma_trang = toi
+                u = urlparse(con)
+            else:
+                self._ma_trang = toi
         if u.path in ("/", "/index.html"):
             lam_moi_neu_cu(); return self._gui(200, nho_tam("trang_chinh", 20, trang_chinh))
         if u.path.startswith("/tab/"):

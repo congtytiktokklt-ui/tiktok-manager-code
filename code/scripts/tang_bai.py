@@ -8,6 +8,8 @@ LUAT 1 — nick qua 7 ngay sach → 2 bai/ngay:
 LUAT 2 — nhom NGOI SAO (thi nghiem 3 bai/ngay, data/thi_nghiem_3bai_0812.json, chon 1 lan 08/12):
   co video >= 10k view (lan do moi nhat) HOAC +>= 10 fl/ngay (7 ngay); xep theo fl, xen ke T/C:
   T = 3 bai/ngay, C = 2 bai/ngay. So 15/12: +fl/ngay, view TV 48h, % bop (T vs C).
+  11/12 GIAI DOAN 2: doc som T x1,56 vs C x0,59 → T 4 bai, C 3 bai, ngoi sao moi (video >=10k / +>=10 fl/ngay 3 hoac 7 ngay) 3 bai.
+  Muc tung nick: data/ngoi_sao_muc.json. So 4 vs 3 ngay 18/12.
 Loai: acc ban/BETA, folder khac "Acc đang nuôi", nick 5 thi nghiem dang chay (khong doi so bai giua chung), nick dang trong dieu_tiet.
     py -X utf8 scripts/tang_bai.py            # THU
     py -X utf8 scripts/tang_bai.py --that
@@ -87,12 +89,23 @@ def main(that=None):
         return (dau.get(p) or "9") <= moc7 and len(v) >= 3 and sum(1 for a in v[:6] if co_bop(a)) <= 1 and p not in go
 
     g = nhom_sao(c, [p for p in ung if sach(p)], vids, luu=that)
-    muc = {x["pid"]: (3 if x["nhom"] == "T" else 2) for x in g["nick"]}
+    # 11/12 GIAI DOAN 2 (nguoi dung duyet "ngoi sao 3-4 bai"): doc som 11/12 T 3 bai sau/truoc x1,56 vs C 2 bai x0,59, bop 5 vs 5
+    # → T cu len 4 bai, C cu len 3 bai (thi nghiem moi: 4 vs 3, so 18/12); ngoi sao MOI (tinh lai moi luot) → 3 bai.
+    muc = {x["pid"]: (4 if x["nhom"] == "T" else 3) for x in g["nick"]}
+    f0, f3, f7 = quet(0), quet(3), quet(7)
+    for p in ung:
+        if p in muc or not sach(p): continue
+        hit = max([a.get("play") or 0 for a in vids.get(p, [])] or [0])
+        t7 = (f0.get(p, 0) - f7.get(p, f0.get(p, 0))) / 7; t3 = (f0.get(p, 0) - f3.get(p, f0.get(p, 0))) / 3
+        if hit >= 10000 or t7 >= 10 or t3 >= 10: muc[p] = 3
+    if that:
+        json.dump({"cap_nhat": f"{dt.datetime.now():%Y-%m-%dT%H:%M}", "muc": {str(k): v for k, v in sorted(muc.items())}},
+                  open(os.path.join(DA, "data", "ngoi_sao_muc.json"), "w", encoding="utf-8"), indent=0)
     viec = []
     for p in ung:
         n = len(lich[p])
         if p in muc:
-            if n < muc[p] and sach(p): viec.append((p, muc[p], "ngôi sao " + ("T 3 bài" if muc[p] == 3 else "C 2 bài")))
+            if n < muc[p] and sach(p): viec.append((p, muc[p], f"ngôi sao {muc[p]} bài"))
         elif n == 1 and sach(p): viec.append((p, 2, "qua 7 ngày sạch"))
     print(f"Nguồn {tep}. Ngôi sao: {len(g['nick'])} (T {sum(1 for x in g['nick'] if x['nhom'] == 'T')}). Sẽ thêm khung: {len(viec)} nick")
     host, cu = them_gio.du_lieu(); hs = xep_gio.he_so_gio()[0]

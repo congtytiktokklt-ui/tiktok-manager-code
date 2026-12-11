@@ -11,7 +11,7 @@ import json, os, glob, datetime as dt, sys
 sys.stdout.reconfigure(encoding="utf-8")
 DA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEP = os.path.join(DA, "data", "nick_bao_ve.json")
-fb = sorted(glob.glob(os.path.join(DA, "data/nghien_cuu/fl_don_bay_*.json")), key=os.path.getmtime)[-1]
+fb = sorted(glob.glob(os.path.join(DA, "data/nghien_cuu/fl_don_bay_[0-9]*.json")), key=os.path.getmtime)[-1]  # 11/12: bo fl_don_bay_moi_nhat.json (ban web, khong co "nick")
 nick = json.load(open(fb, encoding="utf-8"))["nick"]
 # tong fl tu file quet moi nhat
 q = sorted(glob.glob(os.path.join(DA, "data/sheet_tt_us/quet_*.jsonl")), key=os.path.getmtime)[-1]

@@ -220,6 +220,13 @@ def main():
         subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "hen_bat_lich.py"), "--that"], cwd=DA)
         # 10/12: lo nguoi dung cho bat luon 2 bai/ngay (cau_hinh.json "lo_bat_ngay")
         subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "bat_lo_ngay.py"), "--that"], cwd=DA)
+        # 11/12: bai lich dang LOI (tai video, service ky...) → dang bu 1 lan (scripts/dang_bu.py). Chay tach rieng, co khoa rieng,
+        # khong giu luot nick_moi. Loi o day khong lam hong luot.
+        try:
+            subprocess.Popen([sys.executable, "-X", "utf8", "-u", os.path.join(S, "dang_bu.py"), "--that"], cwd=DA,
+                             stdout=open(os.path.join(DA, "data", "dang_bu", "chay.log"), "a", encoding="utf-8"), stderr=subprocess.STDOUT)
+        except Exception as e:
+            print("dang_bu lỗi:", e)
         # 09/12 nguoi dung: "nhieu cai khong co ghi chu, toi chang nam duoc tinh hinh" -> moi gio cham lai suc khoe (chi doc)
         # + cap nhat o GHI CHU profile (chi ghi nick doi tinh hinh; giu ghi tay sau '‖'). Loi o day khong lam hong luot.
         try:

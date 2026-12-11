@@ -36,7 +36,7 @@ def task_thieu(bay_gio: dt.datetime | None = None) -> list[str]:
     ma_may, thieu = None, []
     for t in ds:
         tep, han = t.get("tep_ket_qua"), t.get("han")
-        if not tep or not han: continue
+        if not tep or not han or t.get("tam_dung"): continue   # 11/12: task da gop/tam dung → khong bao thieu
         if t["taskId"] == "bao-cao-tuan" and bg.weekday() != 6: continue
         h, m = map(int, han.split(":"))
         if bg < bg.replace(hour=h, minute=m, second=0) + dt.timedelta(minutes=GIO_TRE): continue

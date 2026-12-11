@@ -231,7 +231,7 @@ def main():
                  "- Acc Nord (đang dùng / tối đa): " + ", ".join(f"{nhan} {so}/{TOI_DA_MOI_ACC}" for _, nhan, so in nord) + f" — còn chỗ {tong_cho}",
                  *canh_bao, "",
                  "## 3. NHẮC MUA NICK",
-                 f"- Hôm nay nên mua **{len(kho) + se_tao} nick TikTok** (= số profile sẽ sẵn sàng, đã nuôi xong khoảng 3 giờ sau khi tạo).", ""]
+                 f"- Hôm nay nên mua **{len(kho) + se_tao} nick TikTok** (= số profile sẽ sẵn sàng gắn nick ngay sau khi tạo, ~1 giờ).", ""]
         if khac: phan2 += [f"- KHÔNG tạo/nuôi: đang có việc mở profile khác chạy: {khac}", ""]
         log_lm = os.path.join(DA, "data", "lam_moi_app", "log.txt")   # ket qua tat/mo app luc 06:40
         if os.path.exists(log_lm):
@@ -253,15 +253,20 @@ def main():
         kho2, _, _, _ = kho_va_nord()
         chua = [p for p in kho2 if p not in da_nuoi]
         # A/B test nuoi (30/11): nhom A nuoi, nhom B khong nuoi. Loi gi -> nuoi het nhu cu.
-        try:
-            import ab_nuoi
-            can_nuoi, nhomB = ab_nuoi.chia(chua)
-        except Exception as e:
-            print("ab_nuoi loi, nuoi het nhu cu:", repr(e)[:150]); can_nuoi, nhomB = chua, []
+        # 11/12 nguoi dung duyet BO NUOI (A/B 09/12: khong nuoi ngang/nhinh hon) → cau_hinh "nuoi_profile_moi": false
+        # = moi profile moi san sang gan nick ngay sau khi tao (khong chiem may 3 tieng nuoi).
+        if not doc_cau_hinh().get("nuoi_profile_moi", True):
+            can_nuoi, nhomB = [], chua
+        else:
+            try:
+                import ab_nuoi
+                can_nuoi, nhomB = ab_nuoi.chia(chua)
+            except Exception as e:
+                print("ab_nuoi loi, nuoi het nhu cu:", repr(e)[:150]); can_nuoi, nhomB = chua, []
         if nhomB:   # nhom B: khong nuoi, danh dau san sang luon (van dang nhap binh thuong)
             da_nuoi = da_nuoi | set(nhomB)
             json.dump(sorted(da_nuoi), open(DA_NUOI, "w", encoding="utf-8"))
-            ghi_bao_cao(["## 5b. A/B — nhóm KHÔNG nuôi (B)", f"- {len(nhomB)} profile bỏ qua nuôi (đăng nhập thẳng): {sorted(nhomB)}", ""])
+            ghi_bao_cao(["## 5b. Không nuôi" + ("" if doc_cau_hinh().get("nuoi_profile_moi", True) else " (đã bỏ nuôi từ 11/12)"), f"- {len(nhomB)} profile bỏ qua nuôi (đăng nhập thẳng): {sorted(nhomB)}", ""])
         ok = []
         if can_nuoi:
             tep = os.path.join(BS, f"nuoi_{DDMM}.json")

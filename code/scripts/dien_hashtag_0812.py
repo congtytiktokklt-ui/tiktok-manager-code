@@ -6,6 +6,7 @@ Lam: lich BAT, folder "Acc đang nuôi", o hashtag TRONG, khong acc ban, KHONG n
 Hoan tac: o hashtag ve rong (sao luu cau hinh tung nick o data/sao_luu_0812_hashtag/).
     py -X utf8 scripts/dien_hashtag_0812.py                 # THU: in danh sach
     py -X utf8 scripts/dien_hashtag_0812.py --that [--chi 5] # lam that (--chi N: chi N nick dau)
+    py -X utf8 scripts/dien_hashtag_0812.py --ca-tat [--that]   # ca nick lich TAT (nick moi cho hen bat)
     py -X utf8 scripts/dien_hashtag_0812.py --hoan-tac       # tra o hashtag ve nhu truoc
 """
 import collections, json, os, re, sys, time
@@ -26,6 +27,7 @@ HT.update({
     "may cong trinh - xay dung": "#construction #heavyequipment #excavator #machines",
     "pov - goc nhin thu nhat": "#pov #relatable #storytime #viral",
     "xep hang - ai hon ai": "#comparison #ranking #facts #top",
+    "xep hang - quiz": "#quiz #ranking #trivia #challenge",   # 11/12: nick My moi 226-250 chu de xep hang-quiz
     "the thao - ky nang": "#sports #skills #athlete #highlights",
     "lich su - chuyen xua": "#history #historyfacts #past #story",
     "nha cua - xay dung": "#home #building #construction #renovation",
@@ -35,6 +37,7 @@ HT.update({
 })
 SAO = os.path.join(DA, "data", "sao_luu_0812_hashtag")
 KQ = os.path.join(DA, "data", "dien_hashtag_0812.json")
+CA_TAT = "--ca-tat" in sys.argv   # 11/12: dien ca nick dang CHO HEN BAT (lich tat), de khi bat da co hashtag giong M1
 
 
 def jl(p, mac=None):
@@ -52,14 +55,16 @@ def ke_hoach():
                 if isinstance(x, dict) and "pid" in x: tn.add(int(x["pid"]))
     ban = {int(k) for k in (jl(os.path.join(DA, "data", "da_ban.json"), {}) or {})}
     cd = {e["profile_id"]: e.get("chu_de") for e in jl(os.path.join(DA, "data", "kenh_youtube.json"))["phan_cong"] if e.get("profile_id")}
+    chet = {int(k) for k in (jl(os.path.join(DA, "data", "nick_chet", "trang_thai.json"), {}) or {})}
     c = db_app.ket_noi()
     nuoi = c.execute("select id from folders where name='Acc đang nuôi'").fetchone()[0]
     ds, bo = [], collections.Counter()
     for p, ht in c.execute("select p.id, s.hashtags from profiles p join profile_schedules s on s.profile_id=p.id "
-                           "where p.deleted_at is null and s.enabled=1 and p.folder_id=? order by p.id", (nuoi,)):
+                           "where p.deleted_at is null and (s.enabled=1 or ?) and p.folder_id=? order by p.id", (1 if CA_TAT else 0, nuoi)):
         if (ht or "").strip(): bo["đã có hashtag"] += 1; continue
         if p in tn: bo["thuộc thí nghiệm hashtag"] += 1; continue
         if p in ban: bo["acc bán"] += 1; continue
+        if CA_TAT and p in chet: bo["nick chết (đã tắt lịch)"] += 1; continue
         if cd.get(p) not in HT: bo[f"chủ đề không có bộ tag: {cd.get(p)}"] += 1; continue
         ds.append({"pid": p, "chu_de": cd[p], "hashtags": HT[cd[p]] + " #shorts #fyp"})
     return ds, bo, len(tn)

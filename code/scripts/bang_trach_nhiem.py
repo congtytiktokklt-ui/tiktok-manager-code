@@ -39,6 +39,9 @@ MAU_TOI_THIEU = {"fl_nick": 20, "dung_im": 20, "it_view": 20, "fl_1k": 20}   # 1
 BAI_TOI_THIEU = 50                                              # 10/12: loi_dang can >= 50 bai (M2 chi ~20 bai/ngay: 2 loi = 10%)
 
 
+NICK_DOC = None   # dat trong cham() = so nick doc duoc follower hom nay
+
+
 def muc_may(ma, mac_dinh):
     """10/12: muc tieu theo MAY. data/may.json "muc_tieu": {"fl_ngay": 10} dat rieng; may lab (ty_le_test >= 0.5) khong cham
     +Follower/ngay theo moc 1600 cua M1 (khong bao gio dat → do vinh vien, che tin hieu that) → None = chi THEO DOI."""
@@ -47,6 +50,7 @@ def muc_may(ma, mac_dinh):
     mt = m.get("muc_tieu")   # may.json con dung "muc_tieu": "fl"|"view" (so_cum.py) → chi doc khi la bang so
     if isinstance(mt, dict) and mt.get(ma) is not None: return mt[ma]
     if ma == "fl_ngay" and (m.get("ty_le_test") or 0) >= 0.5: return None
+    if ma == "fl_ngay" and NICK_DOC is not None and NICK_DOC < 300: return None   # 11/12: moc 1600 la quy mo M1 (~650 nick); may < 300 nick do bang fl_nick
     return mac_dinh
 
 
@@ -67,6 +71,7 @@ def cham():
     c = db_app.ket_noi()
     ngay, q0 = moi_nhat_quet()
     if not q0: return None, "không có file quét follower 4 ngày qua"
+    global NICK_DOC; NICK_DOC = len(q0)
     q1, q3 = quet(ngay - dt.timedelta(days=1)), quet(ngay - dt.timedelta(days=3))
     lx = os.path.join(DA, "data", "luot_xem", f"{ngay:%d%m}.jsonl")
     vid = {}
@@ -166,7 +171,7 @@ def main():
         m = CHI_SO[b["ma"]]
         ghi_mau = (f" [mẫu {ct['mau'][b['ma']]}" + (f", cửa sổ {ct['cua_so_gio'][b['ma']]}h" if b["ma"] in ct.get("cua_so_gio", {}) else "") + "]") if b["ma"] in ct.get("mau", {}) else ""
         muc_t = muc_may(b["ma"], m["muc"])
-        print(f"  {b['den']} {m['ten']}: {b['gt']}{ghi_mau} (mục tiêu {'chỉ THEO DÕI (máy lab)' if muc_t is None else ('≥' if m['huong'] == 'len' else '≤') + str(muc_t)}; lần trước {b['truoc']})"
+        print(f"  {b['den']} {m['ten']}: {b['gt']}{ghi_mau} (mục tiêu {'chỉ THEO DÕI (máy nhỏ, đo bằng fl/nick)' if muc_t is None else ('≥' if m['huong'] == 'len' else '≤') + str(muc_t)}; lần trước {b['truoc']})"
               f" — chủ: {m['chu']}" + (f" — 🔴 {b['chuoi_do']} lần liền → PHẢI KHẮC PHỤC" if b["chuoi_do"] >= 2 else ""))
     print(f"  Nick đứng im: {len(ct['dung_im'])} · quá hạn 48h: {ct['qua_han'][:20]} · đã xử lý từ lần trước: {len(ct['da_xu_ly_tu_lan_truoc'])}")
     if not that: return

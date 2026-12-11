@@ -56,6 +56,12 @@ GIOI_HAN = 2 * 1024 * 1024
 BO_QUA = (".bak", ".pyc", ".log", ".tam")
 
 
+def la_tep_bo_qua(ten: str) -> bool:
+    """11/12: tep sao luu kieu `x.py.bak_1012_nord` / `.bak_0712` (khong ket thuc bang .bak) cung khong dong bo — truoc day
+    chia_acc_nord.py.bak_1012_nord, SKILL.md.bak_1012_nord bi day sang may kia lam day kho."""
+    return ten.endswith(BO_QUA) or ".bak_" in os.path.basename(ten) or ".bak." in os.path.basename(ten)
+
+
 def ma_may() -> str:
     return cum.may_nay()["ma_may"]
 
@@ -84,11 +90,11 @@ def tep_may_nay() -> dict[str, str | bytes]:
     """{duong trong nhanh: duong tuyet doi o may nay (hoac noi dung bytes)}"""
     ma = ma_may(); ra = {}
     for rel in cum._tep_code():
-        if not rel.endswith(BO_QUA): ra["code/" + rel] = os.path.join(DA, rel)
+        if not la_tep_bo_qua(rel): ra["code/" + rel] = os.path.join(DA, rel)
     for r, ds_tm, ds_tep in os.walk(cum.SKILL):
         ds_tm[:] = [d for d in ds_tm if d != "__pycache__"]
         for t in ds_tep:
-            if t.endswith(BO_QUA): continue
+            if la_tep_bo_qua(t): continue
             f = os.path.join(r, t); ra["skill/" + os.path.relpath(f, cum.SKILL).replace("\\", "/")] = f
     bh = os.path.join(DA, "tasks", "lessons.md")
     if os.path.exists(bh): ra[f"bai_hoc/{ma}.md"] = bh
@@ -310,7 +316,13 @@ def chay(that=False) -> int:
     except Exception as loi: print(f"  [!] khong hop duoc danh sach may: {loi}")
     if not os.path.isdir(os.path.join(GIT_DIR, ".git")):
         subprocess.run(["git", "clone", "--quiet", KHO, GIT_DIR], check=True)
-    git("fetch", "--quiet", "--prune", "--prune-tags", "--tags", "--force", "origin")
+    for lan_f in range(4):   # 11/12: 10/12 + 11/12 luc 06:00/06:15 ca 2 may sap o buoc nay (nghi mang/GitHub chap chon) → thu lai, khong bo cuoc ngay
+        try:
+            git("fetch", "--quiet", "--prune", "--prune-tags", "--tags", "--force", "origin"); break
+        except RuntimeError as loi:
+            print(f"  [!] fetch loi lan {lan_f + 1}/4: {str(loi)[:300]}", flush=True)
+            if lan_f == 3: raise
+            time.sleep(90)
     git("reset", "--quiet", "--hard"); git("clean", "-fdq")
     git("checkout", "--quiet", "--detach", ok=False)           # bo nhanh cuc bo cu (ban THU lan truoc)
     for nh in (rieng, CHUNG): git("branch", "-D", nh, ok=False)
@@ -373,4 +385,10 @@ def chay(that=False) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(chay("--that" in sys.argv[1:]))
+    try:
+        sys.exit(chay("--that" in sys.argv[1:]))
+    except SystemExit: raise
+    except BaseException:
+        import traceback
+        print("  [LOI] kho_chung sap:\n" + traceback.format_exc(), flush=True)   # 11/12: ghi ca nguyen nhan vao log de lan sau tra duoc
+        sys.exit(1)

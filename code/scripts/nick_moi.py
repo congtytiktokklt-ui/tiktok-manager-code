@@ -6,6 +6,7 @@ Windows task chay moi gio 08:00–22:00. Nguoi dung 29/11: "giai quyet nhanh tro
 
 HOP THU: Downloads\\Acc tik tok\\*.txt — moi dong 1 nick, cot cach nhau "|": user|mat khau|email|mat khau email|... (nhu file shop ban).
   File da nhan → chuyen sang Downloads\\Acc tik tok\\da_nhan\\. Nick trung (da co trong data/lo_*.json) → bo qua, ghi bao cao.
+  11/12: hoi ca may khac qua SSH; acc da o may khac → KHONG nhan, de rieng o trung_may_khac\\. Khong bao gio ghi de file.
 GAN: profile trong da nuoi (cung dinh nghia kho cua buoi_sang.py), xoay vong theo acc Nord. Thieu profile → nick cho lan sau.
 DANG NHAP: chay.py --phase 12, moi acc Nord 1 luong (1 profile mo/acc), --dong-sau --thu-lai-proxy 2. XAC NHAN bang DB
   (co @ + cookie + sec_uid), khong tin chu "Xong" trong log.
@@ -17,7 +18,7 @@ GAN KENH: gan_kenh_moi.py <pid dang nhap OK> --that (chi kenh Claude da duyet). 
 Bo qua ca luot neu dang co viec mo profile hang loat khac (buoi_sang, nuoi, soi Studio, doi ho so...).
 Bao cao: data/nick_moi/bao_cao_<ddmm>.md (Claude doc luc 21:30).
 """
-import glob, json, os, re, shutil, subprocess, sys, time
+import glob, hashlib, json, os, re, shutil, subprocess, sys, time
 import datetime as dt
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
@@ -27,6 +28,7 @@ import buoi_sang as bs
 HOP_THU = os.path.join(os.path.expanduser("~"), "Downloads", "Acc tik tok")   # người dùng chọn 29/11
 OUT = os.path.join(DA, "data", "nick_moi"); os.makedirs(OUT, exist_ok=True)
 TT = os.path.join(OUT, "trang_thai.json")
+NHO_MAY_KHAC = os.path.join(OUT, "acc_may_khac.json")   # ma bam ten dang nhap cua may khac (khong co mat khau)
 KHOA = os.path.join(OUT, "dang_chay.lock")
 DDMM = dt.datetime.now().strftime("%d%m")
 BAO_CAO = os.path.join(OUT, f"bao_cao_{DDMM}.md")
@@ -50,6 +52,67 @@ def da_co_nick():
     """Ten dang nhap da co trong cac file lo (chu thuong) — de khong nhap trung."""
     return {str(x.get("ten_dang_nhap", "")).lower() for f in glob.glob(os.path.join(DA, "data", "lo_*.json"))
             for d in [doc(f, [])] for x in (d.values() if isinstance(d, dict) else d) if isinstance(x, dict)}   # lo dang dict {"1": {...}} cung doc
+
+
+def duong_moi(tep):
+    """Duong dan chua co tep nao: them _2, _3... — KHONG BAO GIO ghi de (11/12: 2 file giong 30 ky tu dau ghi de danh sach con_lai)."""
+    goc, duoi = os.path.splitext(tep)
+    i = 2
+    while os.path.exists(tep): tep = f"{goc}_{i}{duoi}"; i += 1
+    return tep
+
+
+def dong_nick(n):
+    return f"{n['ten_dang_nhap']}|{n['mat_khau']}|{n['email']}|{n['mat_khau_outlook']}|||{n.get('email_khoi_phuc', '')}\n"
+
+
+def bam(ten):
+    return hashlib.sha256(ten.strip().lstrip("@").lower().encode()).hexdigest()[:20]
+
+
+# Chay O MAY KIA qua SSH (gui ca doan, khong can may kia co ban code moi). Chi tra ve ma BAM cua ten dang nhap.
+#   gan = acc da gan vao profile (lo_*.json co profile_id) hoac dang dang nhap trong app; cho = con nam trong hop thu.
+HOI_ACC = r"""
+import glob,json,os,sys,hashlib
+sys.path.insert(0,'scripts')
+import db_app
+b=lambda t:hashlib.sha256(t.strip().lstrip('@').lower().encode()).hexdigest()[:20]
+gan,cho=set(),set()
+for f in glob.glob('data/lo_*.json'):
+    try: d=json.load(open(f,encoding='utf-8'))
+    except Exception: continue
+    for x in (d.values() if isinstance(d,dict) else d):
+        if isinstance(x,dict) and str(x.get('profile_id','')).isdigit() and x.get('ten_dang_nhap'): gan.add(b(str(x['ten_dang_nhap'])))
+for (a,) in db_app.ket_noi().execute('select tiktok_account from profiles where deleted_at is null'):
+    try: gan.add(b(json.loads(a)['user']['uniqueId']))
+    except Exception: pass
+for f in glob.glob(os.path.join(os.path.expanduser('~'),'Downloads','Acc tik tok','*.txt')):
+    for d in open(f,encoding='utf-8-sig',errors='replace'):
+        if '|' in d: cho.add(b(d.split('|')[0]))
+print('ACC_JSON'+json.dumps({'gan':sorted(gan),'cho':sorted(cho)}))
+"""
+
+
+def acc_may_khac():
+    """→ ({ma bam: ma may}, [canh bao]). Moi may khac trong cum: hoi qua SSH; khong hoi duoc thi dung danh sach 'gan' lan truoc."""
+    import base64, zlib
+    import cum, may_kia
+    co, canh_bao = {}, []
+    nho = doc(NHO_MAY_KHAC, {})
+    goi = base64.b64encode(zlib.compress(HOI_ACC.encode(), 9)).decode()
+    lenh = f"py -X utf8 -c 'import base64,zlib;exec(zlib.decompress(base64.b64decode(''{goi}'')))'"
+    toi = doc(os.path.join(DA, "data", "may.json"), {}).get("ma_may")
+    for ma in sorted({m.get("ma") for m in cum.ds_may(ca_may_nay=True)} - {toi, None}):
+        try:
+            _, ra = may_kia.chay(ma, lenh, 90)
+            kq = json.loads(next(d for d in ra.splitlines() if d.startswith("ACC_JSON"))[8:])
+            nho[ma] = sorted(set(nho.get(ma, [])) | set(kq["gan"]))
+            for h in kq["cho"]: co[h] = ma
+        except (Exception, SystemExit) as e:
+            canh_bao.append(f"- ⚠ Không hỏi được {ma} ({type(e).__name__}) → chỉ dùng danh sách lưu lần trước ({len(nho.get(ma, []))} acc)")
+        for h in nho.get(ma, []): co[h] = ma
+    json.dump(nho, open(NHO_MAY_KHAC, "w", encoding="utf-8"))
+    return co, canh_bao
 
 
 def doc_file_nick(tep):
@@ -87,30 +150,43 @@ def nhan_file(that, tt):
     os.makedirs(HOP_THU, exist_ok=True)
     teps = sorted(glob.glob(os.path.join(HOP_THU, "*.txt")))
     if not teps: return []
-    trong, co, bc = kho_san_sang(), da_co_nick(), []
+    trong, co = kho_san_sang(), da_co_nick()
+    may_khac, bc = acc_may_khac()
     for tep in teps:
         nick, loi = doc_file_nick(tep)
-        moi = [n for n in nick if n["ten_dang_nhap"].lower() not in co]
-        trung = len(nick) - len(moi)
+        moi, o_may_khac, trung = [], [], 0
+        for n in nick:
+            u = n["ten_dang_nhap"].lower()
+            if u in co: trung += 1; continue
+            co.add(u)   # 11/12: cung 1 acc nam trong 2 file cua 1 luot -> chi gan 1 lan
+            if bam(u) in may_khac: o_may_khac.append(n)
+            else: moi.append(n)
         gan = list(zip(trong, moi)); trong = trong[len(gan):]
         thieu = moi[len(gan):]
         ten = re.sub(r"[^a-zA-Z0-9]+", "_", os.path.splitext(os.path.basename(tep))[0]).strip("_")[:30] or "nick"
         bc.append(f"- File `{os.path.basename(tep)}`: {len(nick)} nick hợp lệ, {loi} dòng lỗi, {trung} trùng → gán {len(gan)} vào profile"
                   + (f", **thiếu {len(thieu)} profile trống** (chờ lượt tạo/nuôi sau)" if thieu else ""))
+        if o_may_khac:
+            ds_may = ", ".join(sorted({may_khac[bam(n["ten_dang_nhap"])] for n in o_may_khac}))
+            bc.append(f"  - ⚠ **{len(o_may_khac)} acc đang ở máy khác ({ds_may}) → KHÔNG nhận**, để riêng ở `trung_may_khac`")
         if not that: continue
+        if o_may_khac:
+            os.makedirs(os.path.join(HOP_THU, "trung_may_khac"), exist_ok=True)
+            with open(duong_moi(os.path.join(HOP_THU, "trung_may_khac", f"{dt.datetime.now():%d%m_%H%M}_{os.path.basename(tep)}")), "w", encoding="utf-8") as f:
+                f.writelines(map(dong_nick, o_may_khac))
         if gan:
             lo = os.path.join(DA, "data", f"lo_{ten}_{DDMM}.json")
-            if os.path.exists(lo): lo = lo.replace(".json", f"_{dt.datetime.now():%H%M}.json")
+            if os.path.exists(lo): lo = duong_moi(lo.replace(".json", f"_{dt.datetime.now():%H%M}.json"))
             json.dump([{"profile_id": p, **n} for p, n in gan], open(lo, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             shutil.copy2(lo, os.path.join(DA, "data", "sao_luu", os.path.basename(lo)))
             for p, n in gan:
                 tt[str(p)] = {"lo": os.path.relpath(lo, DA), "nhan_luc": dt.datetime.now().isoformat(timespec="minutes"),
                               "trang_thai": "cho_dang_nhap", "lan": 0, "phase": 12}
         os.makedirs(os.path.join(HOP_THU, "da_nhan"), exist_ok=True)
-        shutil.move(tep, os.path.join(HOP_THU, "da_nhan", f"{dt.datetime.now():%d%m_%H%M}_{os.path.basename(tep)}"))
+        shutil.move(tep, duong_moi(os.path.join(HOP_THU, "da_nhan", f"{dt.datetime.now():%d%m_%H%M}_{os.path.basename(tep)}")))
         if thieu:   # nick chua co cho → tra lai hop thu de lan sau gan tiep
-            with open(os.path.join(HOP_THU, f"{ten}_con_lai_{dt.datetime.now():%d%m_%H%M}.txt"), "w", encoding="utf-8") as f:
-                for n in thieu: f.write(f"{n['ten_dang_nhap']}|{n['mat_khau']}|{n['email']}|{n['mat_khau_outlook']}|||{n.get('email_khoi_phuc', '')}\n")
+            with open(duong_moi(os.path.join(HOP_THU, f"{ten}_con_lai_{dt.datetime.now():%d%m_%H%M}.txt")), "w", encoding="utf-8") as f:
+                f.writelines(map(dong_nick, thieu))
     return bc
 
 
@@ -214,7 +290,7 @@ def main():
             for p, ly in kq.get("bo", {}).items():
                 if ly == "đã có kênh": tt[p]["trang_thai"] = "xong_bat_lich"
             json.dump(tt, open(TT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-            ghi_bc([f"## {now()} Gắn kênh {len(can_kenh)} nick: BẬT lịch {len(kq.get('bat', []))}, HẸN bật sau 2 ngày {len(kq.get('hen_bat', []))}, để TẮT (cảnh báo) {len(kq.get('de_tat', {}))}"
+            ghi_bc([f"## {now()} Gắn kênh {len(can_kenh)} nick: BẬT lịch {len(kq.get('bat', []))}, HẸN bật sau {bs.doc_cau_hinh().get('nick_moi_cho_ngay', 0)} ngày {len(kq.get('hen_bat', []))}, để TẮT (cảnh báo) {len(kq.get('de_tat', {}))}"
                     + (f", **thiếu kênh đã duyệt {len(kq.get('thieu_kenh', []))}** (chờ Claude duyệt kênh tối nay)" if kq.get("thieu_kenh") else "")])
         # 04/12: lich da hen "chua dang voi" (gan_kenh_moi --hen-bat-ngay) -> toi han thi bat (scripts/hen_bat_lich.py)
         subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "hen_bat_lich.py"), "--that"], cwd=DA)

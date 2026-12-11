@@ -74,3 +74,8 @@ Phát hiện đúng trong cùng nick + lô ngày ≥3 ngày và hoàn tác đư�
 - Chrome 158 vs 150 lô 6t0 (hẹn 10/12 view 48h): NGANG 82,5 vs 82,0 (27/29 nick) → ❌ trong sổ tri thức; +fl lô này vẫn so 14/12 cho đủ.
 - Câu mời theo dõi (nc_0812_cta_follow) đọc sớm nick ≥7 ngày (ĐC tính lại bằng md5, gần đúng): THỬ +fl/ngày 3,41→3,01 (83 nick) vs ĐC 2,67→2,50 (59); view 24h bài 09/12 THỬ −10% vs ĐC +12%. CHƯA kết luận (fl trễ 24–48h) — soi đúng 12/12, chốt 15/12; nếu 12/12 THỬ vẫn kém ĐC cả fl lẫn view → đề xuất gỡ.
 - Không thí nghiệm mới: độ dài/định dạng không phải nút bấm (do kênh). Theo dõi 18 nick đổi kênh Shorts 08/12 (≥7 ngày) 12/12 + 15/12 trước khi đổi 45 nick còn đăng video >120s.
+
+## Cập nhật 11/12 (Tăng trưởng — gộp 3 phòng, luật mới: tối đa 2 thí nghiệm, hết hạn chốt không dời)
+- ĐÓNG hashtag nick cũ (0612, hạn 11/12): NGANG — +fl T 0,99 vs C 0,87, 11/20 cặp; giữ hashtag đã áp, không nhân thêm. Dòng sổ tri thức 11/12.
+- 2 thí nghiệm CHÍNH từ nay (đo bằng +fl/ngày): (1) ngôi sao 4 vs 3 bài (18/12); (2) Series Part 1/2/3 ngách dự án dài (bắt đầu 14/12, chốt 24/12; ứng viên data/tang_truong/series_part_ung_vien_1112.json — 18 nick, bằng chứng yếu: TV 0,8, 2 nick kéo TB).
+- Các thí nghiệm cũ còn chạy (cta1208, ai0912, giờ lô 1+2, tran75, kênh nhỏ, A/B nuôi) KHÔNG mở rộng, KHÔNG dời: chốt đúng hạn (14/12 tran75 + kênh nhỏ, 15/12 cta, 16/12 nuôi — nuôi đã bỏ 11/12 nên chỉ ghi số, 18–20/12 giờ, 19/12 ai0912). Không mở thí nghiệm mới khác tới khi còn ≤2.

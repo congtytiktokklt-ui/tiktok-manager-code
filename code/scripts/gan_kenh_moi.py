@@ -110,7 +110,9 @@ def lap_ke_hoach(pids, thu_muc, bai_ngay=2):
     gan = list(zip(prod, kenh_prod)) + gan_tn + list(zip(test, kenh_test))
     thieu = prod[len(kenh_prod):] + test[len(kenh_test):]
     import xep_gio   # 29/11: xep gio theo diem (gio dep + rai tai), thay chuoi_89.xep_gio
-    gio = xep_gio.xep([p for p, _ in gan], {p: bool(k.get("chia_phan")) for p, k in gan}, host, cu) if gan else {}
+    gio = xep_gio.xep([p for p, _ in gan], {p: bool(k.get("chia_phan")) for p, k in gan}, host, cu, bo_qua=True) if gan else {}
+    ket = [p for p, _ in gan if p not in gio]   # 11/12: het khung gio (thuong do kenh chia phan can 25') → de lai, khong dung ca lo
+    gan = [(p, k) for p, k in gan if p in gio]; thieu = thieu + ket
     if bai_ngay == 1 and gio:   # 05/12: 1 bai/ngay -> giu khung gio diem cao nhat (cung cach dieu_tiet_bai chon)
         hs, _, _ = xep_gio.he_so_gio()
         diem = lambda s: hs[xep_gio.gio_et_cua_phut_vn(int(s[:2]) * 60 + int(s[3:5]))]

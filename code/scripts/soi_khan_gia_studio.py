@@ -57,7 +57,7 @@ def tom_tat(pid, v):
     tb_vn = [0] * 24; tb_et = [0] * 24
     for h, x in enumerate(tb): tb_vn[doi(h, 7)] = x; tb_et[doi(h, -5)] = x
     vang_vn = sorted(range(24), key=lambda h: -tb_vn[h])[:3] if tb else []
-    qg = [(c.get("country_name"), round(c.get("country_vv_percent") or 0, 3)) for c in (d.get("follower_location_percent") or {}).get("country_percent_list", [])]
+    qg = [(c.get("country_name"), round(c.get("country_vv_percent") or 0, 3)) for c in (d.get("follower_location_percent") or {}).get("country_percent_list") or []]   # 11/12: Studio co the tra None
     lay = lambda k: {a["key"]: round(a["value"], 3) for a in ((d.get(k) or {}).get("value") or [])}
     return {"pid": pid, "luc": dt.datetime.now().isoformat(timespec="minutes"), "tz_nguon": v.get("tz"),
             "follower": (d.get("follower_num") or {}).get("value"), "nguoi_xem_7n": (d.get("unique_viewer_num") or {}).get("value"),

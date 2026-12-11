@@ -1,0 +1,151 @@
+"""DANG BU (11/12/2026) — bai lich dang LOI thi dang bu 1 lan, thay vi mat han bai do.
+
+Vi sao: 10–11/12 moi ngay ~40–45 bai lich dang loi (tai video hong ~40%, "Service ky web" 530/502 ~35%...) va
+KHONG bai nao duoc dang lai → nick do mat 1 bai/ngay. Nghien cuu 09/12: ngay 2 bai hon ngay 1 bai ~+1,7 fl/nick.
+(Do lai 11/12: "khung khong chay" cua nick cu ~0% tu 10/12; con so 220 khung hut 08/12 phan lon la dem lech do
+nick moi bat giua ngay / nang 1→2 khung. Cho mat that la bai LOI.)
+
+    py -X utf8 scripts/dang_bu.py           # THU: in nick se dang bu, KHONG dang
+    py -X utf8 scripts/dang_bu.py --that    # dang bu that (schedule_trigger = dang video ke tiep cua lich nick)
+
+Dieu kien dang bu 1 bai loi:
+- bai loi trong hom nay (gio may), cach day <= 10 tieng, sau do nick CHUA co bai thanh cong nao;
+- loi tam thoi (tai video, service ky, upload huy, phan hoi hong). BO QUA loi phien/dang nhap/407/proxy/ban — can nguoi;
+- lich nick dang BAT, profile chua xoa, khong o da_ban.json;
+- so bai thanh cong hom nay < so khung lich (khong vuot so bai/ngay — nick bi bop 1 bai van 1 bai);
+- khong sat khung lich: khung ke tiep > 45 phut nua va khung vua qua > 20 phut (tranh dang trung voi bo lich);
+- moi nick toi da 1 lan bu/ngay; bu ma loi tiep → thoi, hom sau tinh lai.
+Moi lan toi da 15 nick, lan luot tung nick (cho ket qua o post_history). Gap 407/Proxy die → DUNG ca luot.
+Trang thai: data/dang_bu/<ddmm>.json · nhat ky data/dang_bu/log.txt. Chay moi gio qua nick_moi.py (08–22h).
+"""
+import datetime as dt
+import json
+import os
+import re
+import sys
+import time
+
+S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
+sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
+import db_app  # noqa: E402
+
+OUT = os.path.join(DA, "data", "dang_bu"); os.makedirs(OUT, exist_ok=True)
+LOG = os.path.join(OUT, "log.txt")
+KHOA = os.path.join(OUT, "dang_chay.lock")
+TOI_DA_LUOT = 15
+TRONG_GIO = 10         # chi bu bai loi trong 10 tieng qua (luot 08:00 con bat duoc bai loi khung nua dem)
+CACH_KHUNG_SAU = 45    # phut toi khung ke tiep
+CACH_KHUNG_TRUOC = 20  # phut tu khung vua qua
+CHO_KET_QUA_PHUT = 12
+LOI_BO_QUA = re.compile(r"Kiểm tra phiên|Login expired|đăng nhập|\b407\b|Proxy die|banned|bị cấm|khoá|suspend", re.I)
+LOI_TAM = re.compile(r"tải video|Service ký web|ERR_CANCELED|error decoding|Chuẩn bị upload|không phải JSON|Internal Server Error|"
+                     r"Xử lý video|timed out|timeout", re.I)
+STOP = re.compile(r"\b407\b|Proxy die|aborted")
+
+
+def ghi(s):
+    dong = f"[{dt.datetime.now():%d/%m %H:%M}] {s}"
+    print(dong)
+    with open(LOG, "a", encoding="utf-8") as f: f.write(dong + "\n")
+
+
+def doc(p, md):
+    try: return json.load(open(p, encoding="utf-8"))
+    except (OSError, ValueError): return md
+
+
+def gio_may(t):
+    return dt.datetime.fromisoformat(t.replace("Z", "+00:00")).astimezone().replace(tzinfo=None)
+
+
+def phut_toi_khung(slots, now):
+    """(phut toi khung ke tiep, phut tu khung vua qua) — tinh vong qua nua dem."""
+    sau, truoc = 10 ** 6, 10 ** 6
+    for s in slots:
+        try: h, m = map(int, s.split(":"))
+        except ValueError: continue
+        for ngay in (-1, 0, 1):
+            k = now.replace(hour=h, minute=m, second=0, microsecond=0) + dt.timedelta(days=ngay)
+            d = (k - now).total_seconds() / 60
+            if d >= 0: sau = min(sau, d)
+            else: truoc = min(truoc, -d)
+    return sau, truoc
+
+
+def ung_vien(c, tt):
+    now = dt.datetime.now()
+    hom_nay = now.date()
+    da_ban = {int(x) for x in doc(os.path.join(DA, "data", "da_ban.json"), []) if str(x).isdigit()}
+    lich = {p: (json.loads(ts or "[]"), ai, lang) for p, ts, ai, lang in c.execute(
+        "select s.profile_id, s.time_slots, s.use_ai_content, s.ai_target_lang from profile_schedules s "
+        "join profiles p on p.id = s.profile_id where s.enabled = 1 and p.deleted_at is null")}
+    tu = (now - dt.timedelta(hours=24)).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M")
+    ls = {}
+    for i, p, r, e, t in c.execute("select id, profile_id, result, coalesce(error,''), posted_at from post_history "
+                                   "where posted_at >= ? order by posted_at", (tu,)):
+        g = gio_may(t)
+        if g.date() == hom_nay: ls.setdefault(p, []).append((i, r, e, g))
+    chon, bo = [], {}
+    for p, v in ls.items():
+        if p not in lich or p in da_ban or str(p) in tt: continue
+        loi = [x for x in v if x[1] != "success"]
+        if not loi: continue
+        cuoi = loi[-1]
+        if any(x[1] == "success" and x[3] > cuoi[3] for x in v): continue          # da co bai thanh cong sau loi
+        if (now - cuoi[3]).total_seconds() > TRONG_GIO * 3600: bo[p] = "lỗi quá 10 tiếng"; continue
+        if LOI_BO_QUA.search(cuoi[2]) or not LOI_TAM.search(cuoi[2]): bo[p] = "lỗi cần người/không rõ: " + cuoi[2][:60]; continue
+        slots, ai, lang = lich[p]
+        ok = sum(1 for x in v if x[1] == "success")
+        if ok >= len(slots): bo[p] = f"đủ bài hôm nay ({ok}/{len(slots)})"; continue
+        sau, truoc = phut_toi_khung(slots, now)
+        if sau <= CACH_KHUNG_SAU or truoc <= CACH_KHUNG_TRUOC: bo[p] = f"sát khung lịch (còn {sau:.0f}′ / qua {truoc:.0f}′) → lượt sau"; continue
+        chon.append({"pid": p, "loi_id": cuoi[0], "loi": cuoi[2][:120], "luc_loi": cuoi[3].strftime("%H:%M"),
+                     "ai": bool(ai), "lang": lang or "en"})
+    return chon[:TOI_DA_LUOT], bo
+
+
+def main():
+    that = "--that" in sys.argv
+    tep_tt = os.path.join(OUT, dt.datetime.now().strftime("%d%m") + ".json")
+    tt = doc(tep_tt, {})
+    if that and os.path.exists(KHOA):
+        cu = open(KHOA).read().strip()
+        import subprocess
+        if cu.isdigit() and cu in subprocess.run(["tasklist", "/FI", f"PID eq {cu}"], capture_output=True, text=True).stdout:
+            print("Lượt dang_bu khác đang chạy → thoát"); return
+    chon, bo = ung_vien(db_app.ket_noi(), tt)
+    print(f"Sẽ đăng bù {len(chon)} nick:", [(x['pid'], x['luc_loi'], x['loi'][:40]) for x in chon])
+    if bo: print(f"Bỏ qua {len(bo)}:", "; ".join(f"#{p} {ly}" for p, ly in list(bo.items())[:20]))
+    if not that: print("(THỬ — chưa đăng. Thêm --that.)"); return
+    if not chon: return
+    open(KHOA, "w").write(str(os.getpid()))
+    from mcp import call
+    try:
+        for i, x in enumerate(chon, 1):
+            pid = x["pid"]; luc = dt.datetime.now(dt.timezone.utc).isoformat()
+            try: t = json.dumps(call("schedule_trigger", {"profile": pid, "useAiContent": x["ai"], "aiTargetLang": x["lang"]},
+                                     timeout=180), ensure_ascii=False)
+            except Exception as e: t = f"loi {e!r}"
+            if STOP.search(t):
+                ghi(f"#{pid}: 407/Proxy die khi kích đăng bù → DỪNG lượt"); return
+            kq, loi = "", ""
+            for _ in range(CHO_KET_QUA_PHUT * 6):
+                r = db_app.ket_noi().execute("select result, coalesce(error,'') from post_history where profile_id=? and posted_at>=? "
+                                             "order by posted_at desc limit 1", (pid, luc[:19])).fetchone()
+                if r: kq, loi = r; break
+                time.sleep(10)
+            tt[str(pid)] = {**x, "bu_luc": dt.datetime.now().strftime("%H:%M"), "ket_qua": kq or "chua_ro", "loi_bu": loi[:200],
+                            "trigger": t[:200]}
+            json.dump(tt, open(tep_tt, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            ghi(f"{i}/{len(chon)} #{pid} (lỗi {x['luc_loi']}: {x['loi'][:50]}) → bù: {kq or 'chưa thấy kết quả'}"
+                + (f" — {loi[:80]}" if loi else ""))
+            if STOP.search(loi): ghi("Gặp 407/Proxy die → DỪNG lượt"); return
+            time.sleep(15)
+    finally:
+        if os.path.exists(KHOA): os.remove(KHOA)
+        ok = sum(1 for v in tt.values() if v.get("ket_qua") == "success")
+        if chon: ghi(f"Hôm nay đã bù thành công {ok}/{len(tt)} bài")
+
+
+if __name__ == "__main__":
+    main()

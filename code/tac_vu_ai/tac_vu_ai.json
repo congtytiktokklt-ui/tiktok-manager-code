@@ -10,7 +10,9 @@
    "prompt_file": "tac_vu_ai/bao-cao-buoi-sang.md",
    "model": "claude-sonnet-5-5",
    "tep_ket_qua": "data/buoi_sang/bao_cao_chat_{ddmm}.md",
-   "han": "09:30"
+   "han": "09:30",
+   "tam_dung": true,
+   "gop_vao": "phong-ky-thuat"
   },
   {
    "taskId": "chuyen-gia-suc-khoe-nick",
@@ -22,7 +24,9 @@
    "prompt_file": "tac_vu_ai/chuyen-gia-suc-khoe-nick.md",
    "model": "claude-opus-5-5",
    "tep_ket_qua": "data/suc_khoe_nick/chuyen_gia_{ddmm}.md",
-   "han": "12:30"
+   "han": "12:30",
+   "tam_dung": true,
+   "gop_vao": "phong-ky-thuat"
   },
   {
    "taskId": "bac-si-dien-thoai",
@@ -38,25 +42,25 @@
   {
    "taskId": "phong-ky-thuat",
    "may": "ca",
-   "cron": "0 14 * * *",
-   "title": "【Mỗi ngày 14:00】Phòng Kỹ thuật — lỗi, bóp, Trùng, 0 view, xu hướng",
-   "description": "Mỗi ngày 14:00: đo sức khoẻ kỹ thuật (lỗi đăng, Trùng/hạn đề xuất, bóp, 0-view jail, 141), so 7 ngày, tìm nguyên nhân, xử lý việc mở. Chỉ nhắn khi ĐỎ.",
+   "cron": "0 12 * * *",
+   "title": "【Mỗi ngày 12:00】Vận hành — máy chạy khoẻ (gộp Trưởng ca sáng + Kỹ thuật + Sức khoẻ nick)",
+   "description": "Mỗi ngày 12:00: kiểm máy chạy đủ, xử lý lỗi đăng/bù, nick hỏng/đứng im, ổ đĩa. Ghi data/van_hanh/<ddmm>.md. Chỉ nhắn khi ĐỎ.",
    "prompt_file": "tac_vu_ai/phong-ky-thuat.md",
    "model": "claude-sonnet-5-5",
-   "tep_ket_qua": "data/ky_thuat/bao_cao_{ddmm}.md",
-   "han": "15:30"
+   "tep_ket_qua": "data/van_hanh/{ddmm}.md",
+   "han": "14:00"
   },
   {
    "taskId": "phong-nghien-cuu",
    "may": "mot",
    "viec": "phong_nghien_cuu",
    "cron": "30 15 * * *",
-   "title": "【Mỗi ngày 15:30】Phòng Nghiên cứu — đòn bẩy view, tìm kiếm, thí nghiệm, sổ tri thức",
-   "description": "Mỗi ngày 15:30: (A) phân tích đòn bẩy theo lịch thứ (tiêu đề, hashtag, giờ, độ dài, kênh, tài khoản), (B) trả lời 1 câu hỏi bằng web + số liệu, (C) thiết kế thí nghiệm, giữ sổ tri thức. Không nhắn chat.",
+   "title": "【Mỗi ngày 15:30】Tăng trưởng — đẩy follower (gộp Nghiên cứu + Tối ưu + Nội dung)",
+   "description": "Mỗi ngày 15:30: +fl/ngày, ngôi sao 3–4 bài, ngách thắng → kho kênh, tỷ lệ follow; được ÁP nửa máy. Ghi data/tang_truong/<ddmm>.md.",
    "prompt_file": "tac_vu_ai/phong-nghien-cuu.md",
    "model": "claude-opus-5-5",
-   "tep_ket_qua": "data/nghien_cuu/{iso}.md",
-   "han": "17:00"
+   "tep_ket_qua": "data/tang_truong/{ddmm}.md",
+   "han": "18:00"
   },
   {
    "taskId": "doi-ho-so-nick-moi",
@@ -79,7 +83,9 @@
    "prompt_file": "tac_vu_ai/phong-toi-uu-tieu-de-lich-dang.md",
    "model": "claude-opus-5-5",
    "tep_ket_qua": "data/toi_uu/{ddmm}.md",
-   "han": "18:30"
+   "han": "18:30",
+   "tam_dung": true,
+   "gop_vao": "phong-nghien-cuu"
   },
   {
    "taskId": "nghien-cuu-chu-de",
@@ -91,7 +97,9 @@
    "prompt_file": "tac_vu_ai/nghien-cuu-chu-de.md",
    "model": "claude-opus-5-5",
    "tep_ket_qua": "data/nghien_cuu_chu_de/{iso}.md",
-   "han": "21:30"
+   "han": "21:30",
+   "tam_dung": true,
+   "gop_vao": "phong-nghien-cuu"
   },
   {
    "taskId": "danh-gia-cuoi-ngay",
@@ -100,7 +108,7 @@
    "title": "【Mỗi ngày 21:30】Trưởng ca tối — tự kiểm, sự cố, chốt ngày",
    "description": "Mỗi tối 21:30: tự kiểm, sự cố chiều/tối, chốt ngày (gộp kết quả 4 phòng). Đổi hồ sơ đã tách sang Phòng Hồ sơ 16:30. Chỉ nhắn chat khi VÀNG/ĐỎ hoặc có việc cần bạn.",
    "prompt_file": "tac_vu_ai/danh-gia-cuoi-ngay.md",
-   "model": "claude-opus-5-5",
+   "model": "claude-sonnet-5-5",
    "tep_ket_qua": "data/danh_gia_ngay/{ddmm}.md",
    "han": "23:00"
   },
@@ -127,5 +135,6 @@
   }
  ],
  "ghi_chu_model": "08/12 nguoi dung: Opus = dau oc (nghien cuu, danh gia, quyet dinh, thi nghiem so ket qua); Sonnet/Haiku = tay chan (doc so, bao cao theo mau, chay script). KHONG dung Fable. Task moi: chon model theo luat nay. Dat model: cong cu scheduled-tasks update_scheduled_task (model) — model luu trong app, KHONG trong SKILL.md, nen moi may tu dat.",
- "ghi_chu_canh": "08/12: scripts/canh_ai.py (canh_app goi moi gio) — qua 'han' ma chua co 'tep_ket_qua' hom nay → bao 'nhan vien AI khong chay' len web. Task 'mot' chi kiem o may dang phu trach. bao-cao-tuan chi CN."
+ "ghi_chu_canh": "08/12: scripts/canh_ai.py (canh_app goi moi gio) — qua 'han' ma chua co 'tep_ket_qua' hom nay → bao 'nhan vien AI khong chay' len web. Task 'mot' chi kiem o may dang phu trach. bao-cao-tuan chi CN.",
+ "ghi_chu_gon_1112": "11/12 nguoi dung duyet gon nhan vien AI 10->4 (tai_lieu/cong_ty/08_ke_hoach_toi_uu_1112.md). tam_dung=true: may nao co task do thi TAT (update_scheduled_task enabled=false). Loi dan cu: tac_vu_ai/cu_1112/."
 }

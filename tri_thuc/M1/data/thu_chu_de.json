@@ -119,10 +119,11 @@
    "bat_dau_thu": "2026-12-10"
   },
   "cong viec nguy hiem - nghe la": {
-   "trang_thai": "tim_kenh",
+   "trang_thai": "dang_thu",
    "bat_dau": "2026-12-08",
    "so_nick_muc": 6,
-   "ly_do": "ho hang quan su + may moc + hai: tho dien cao the, danh bat cua, khai thac go, cong nhan thap; nguoi My thich 'dirty jobs'"
+   "ly_do": "ho hang quan su + may moc + hai: tho dien cao the, danh bat cua, khai thac go, cong nhan thap; nguoi My thich 'dirty jobs'",
+   "bat_dau_thu": "2026-12-11"
   },
   "do kim loai - san kho bau": {
    "trang_thai": "tim_kenh",
@@ -362,6 +363,13 @@
    "tu": "-",
    "toi": "-",
    "so_lieu": "nick dau <=3 ngay hoac <5 nick (hoat hinh x2: 3/7 nick, view48 67/200 tren 3 video) -> chua cham. Du 16 chu de, khong mo them."
+  },
+  {
+   "ngay": "2026-12-11",
+   "chu_de": "cong viec nguy hiem - nghe la",
+   "tu": "tim_kenh",
+   "toi": "dang_thu",
+   "so_lieu": "da gan 2 nick (cong_ty.py tu chuyen)"
   }
  ]
 }

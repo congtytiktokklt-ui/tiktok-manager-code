@@ -177,7 +177,10 @@ def main():
     if not that: return
     for ma in CHI_SO:
         ma_cd = f"truot_{ma}"
-        if ma in do:
+        # 11/12 nguoi dung duyet gon bo may: BO bao dong "truot chi so → nop file khac phuc" (dot phien AI viet file, khong doi nick).
+        # Bang cham van tinh + hien tren web. Bat lai: data/cau_hinh.json "bao_dong_truot": true.
+        from cau_hinh import doc as _ch
+        if ma in do and _ch().get("bao_dong_truot", False):
             m = CHI_SO[ma]; gt = kq[ma]
             them = f"{m['chu']} trượt chỉ số '{m['ten']}' {luu['chuoi_do'][ma]} lần chấm liền: {gt} (mục tiêu {m['muc']})."
             if ma == "qua_han": them += f" Nick quá hạn: {ct['qua_han'][:15]}"

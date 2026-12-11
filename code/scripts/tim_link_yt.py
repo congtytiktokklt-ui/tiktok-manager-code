@@ -196,6 +196,24 @@ class _Im:   # yt-dlp: không in lỗi ra màn hình, lỗi vẫn raise về ch�
     warning = info = error = debug
 
 
+# 11/12: YouTube bo o luot xem cu cua Shorts → yt-dlp tra view_count=None, moi kenh moi bi loai oan.
+# Lay lai tu accessibilityText ("..., 2.6 thousand views - play Short") roi de yt-dlp doc nhu cu.
+_rich_goc = yt_dlp.extractor.youtube._tab.YoutubeTabIE._rich_entries
+
+
+def _rich_co_view(self, muc):
+    r = ((muc or {}).get('content') or {}).get('shortsLockupViewModel')
+    if r and not (r.get('overlayMetadata') or {}).get('secondaryText'):
+        m = re.search(r', (No|[\d,.]+)(?: (thousand|million|billion))? views? - play Short$', r.get('accessibilityText') or '')
+        if m:
+            so = '0' if m[1] == 'No' else m[1] + {'thousand': 'K', 'million': 'M', 'billion': 'B', None: ''}[m[2]]
+            r.setdefault('overlayMetadata', {})['secondaryText'] = {'content': so + ' views'}
+    yield from _rich_goc(self, muc)
+
+
+yt_dlp.extractor.youtube._tab.YoutubeTabIE._rich_entries = _rich_co_view
+
+
 def doc_tab(cid, tab):
     """60 video mới nhất của tab 'shorts' / 'videos' → [(view, tiêu đề)]; kênh không có tab đó → []."""
     cho_yt()
@@ -209,7 +227,10 @@ def doc_tab(cid, tab):
         if 'not a bot' in s or '429' in s: bi_chan(s[:80]); raise
         if f'does not have a {tab} tab' in s: return []
         raise
-    return [(e.get('view_count'), e.get('title') or '') for e in (d.get('entries') or [])]
+    kq = [(e.get('view_count'), e.get('title') or '') for e in (d.get('entries') or [])]
+    if tab == 'shorts' and kq and all(v is None for v, _ in kq):   # 11/12: thay vi loai oan → bao loi, lan sau doc lai
+        raise RuntimeError(f'khong doc duoc luot xem Shorts cua {cid} (YouTube doi giao dien?)')
+    return kq
 
 
 def tim_kenh(key):
@@ -627,6 +648,8 @@ def chay(muc_tieu, so_luong, kiem_lai=False, tich_xanh=True, chi_key=None):
         if k['cid'] in dd or k['cid'] in bo: return False   # đã giao cho profile / máy khác / đã bỏ sau khi xuất
         if 'loi' in k or (k.get('dat') and 'mau' not in k): return True
         if k.get('dat'): return kiem_lai or k.get('pb', 1) < PHIEN_BAN
+        if not kiem_lai and k.get('bo', '').startswith('ít video >=') and k.get('trung_vi') == 0 and k.get('shorts_1k') == 0:
+            return True   # 11/12: bi loai oan vi khong doc duoc luot xem Shorts (moi view = 0) → xet lai
         if not kiem_lai and k.get('bo', '').startswith('không phải tiếng Anh') and 'khong_loi' not in k:
             return True   # bị loại vì ngôn ngữ trước 24/10: xét lại cho luật không lời
         return not kiem_lai and k.get('pb', 1) < PHIEN_BAN and k.get('bo', '').startswith('ít Shorts')   # chưa tính video dài

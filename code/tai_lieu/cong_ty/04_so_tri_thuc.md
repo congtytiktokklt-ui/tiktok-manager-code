@@ -3,6 +3,7 @@
 
 | | Luật | Bằng chứng | Ngày |
 |---|---|---|---|
+| 🔶 | Hashtag chủ đề trên nick CŨ không kéo thêm follower rõ: chốt A/B 20 cặp — +fl/ngày T 0,99 vs C 0,87 (TV ngang 0,25), view TV T 301 vs C 220 nhưng TB thấp hơn, thắng 11/20 cặp → giữ áp (không hại), KHÔNG coi là đòn bẩy fl | so_ket_qua_hashtag_cu.py 11/12 (bẩn: AI đè caption cả 2 nhánh từ 09/12 11h) | 11/12 |
 | ❌ | Nguồn Shorts tự nó làm +fl cao hơn video dài cắt khúc (bảng fl_don_bay 4,13 vs 2,02 là do nick non) | nick ≥7 ngày: Shorts +3,9→4,8 fl/ngày (203 nick) vs cắt khúc 5,8→3,5 (54); fl/1k view TV 0,61 vs 0,60; trong cùng chủ đề Shorts chỉ thắng 3/8 | 10/12 |
 | 🔶 | Nick có video TV >120s lên fl rất chậm (+0,77/ngày vs ~4,2 nick ≤120s, 33 nick ≥7 ngày) nhưng do KÊNH dài, không do nút độ dài: trong cùng nick video >120s chỉ kém 7% view (18/29) → sửa = đổi kênh Shorts, không phải cắt ngắn | kho_video 01–08/12 + quét fl 03→10/12; 45 nick bật lịch còn loại này | 10/12 |
 | ✅ | Đăng 2 bài/ngày thay 1 → +fl/ngày cao hơn rõ dù view/bài giảm ~15% (tổng view ~1,7×) → giữ luật 2 bài; bài hụt (khung không chạy) là mất fl thật | cùng nick: ngày 2 bài vs 1 bài 126 cao/62 thấp (237 nick, TB +1,7 fl/ngày); nick ≥8 ngày tuổi 44/18 (+1,8); lặp 2 đợt: 03–06/12 64/40 (+1,9), 06–09/12 56/18 (+0,9). 3 vs 2 bài: 8/7 (15 nick, chưa rõ — chờ thí nghiệm 15/12) | 09/12 |

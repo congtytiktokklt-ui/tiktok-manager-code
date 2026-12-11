@@ -63,7 +63,7 @@ def he_so_gio():
     return hs, len(tat_ca), bang
 
 
-def xep(pids, chia, host, cu):
+def xep(pids, chia, host, cu, bo_qua=False):
     """Nhu chuoi_89.xep_gio nhung chon gio theo DIEM. pids: profile can xep; chia: {pid: chia_phan}; host: {pid: server};
     cu: [(pid, [phut...]) hoac (pid, [phut...], chia_phan)] lich dang BAT. → {pid: ["HH:MM", "HH:MM"]}
     29/11: nick CU chia phan cung chiem 25' (truoc day bo qua → 3 cap vi pham 14-16' cung thanh pho)."""
@@ -109,7 +109,9 @@ def xep(pids, chia, host, cu):
             if not (hop_le(x, pid, lien_quan) and hop_le(y, pid, lien_quan)): continue
             diem = hs[gio_et_cua_phut_vn(x)] + hs[gio_et_cua_phut_vn(y)] - PHAT_TAI * (tai(x) + tai(y))
             if tot is None or diem > tot: tot, x_tot = diem, x
-        if x_tot is None: raise RuntimeError(f"khong xep duoc gio cho profile {pid}")
+        if x_tot is None:
+            if bo_qua: print(f"  khong xep duoc gio cho profile {pid} → bo qua, luot sau thu lai"); continue   # 11/12: 1 nick ket khong duoc lam hong ca lo
+            raise RuntimeError(f"khong xep duoc gio cho profile {pid}")
         for y in (x_tot, x_tot + 720): dat.append((y, pid)); dem[y] += 1
         ra[pid] = [f"{x_tot // 60:02d}:{x_tot % 60:02d}", f"{(x_tot + 720) // 60:02d}:{(x_tot + 720) % 60:02d}"]
     return ra

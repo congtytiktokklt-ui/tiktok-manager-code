@@ -126,10 +126,11 @@
    "bat_dau_thu": "2026-12-11"
   },
   "do kim loai - san kho bau": {
-   "trang_thai": "tim_kenh",
+   "trang_thai": "dang_thu",
    "bat_dau": "2026-12-09",
    "so_nick_muc": 6,
-   "ly_do": "ho hang thien nhien - sinh ton (1,76x fl, view48 1,28x): do kim loai, cau nam cham, san kho bau song/bien; kenh My nho nhieu (soat 09/12 gap 6 kenh), khong mat cung lam duoc"
+   "ly_do": "ho hang thien nhien - sinh ton (1,76x fl, view48 1,28x): do kim loai, cau nam cham, san kho bau song/bien; kenh My nho nhieu (soat 09/12 gap 6 kenh), khong mat cung lam duoc",
+   "bat_dau_thu": "2026-12-11"
   }
  },
  "lich_su": [
@@ -370,6 +371,13 @@
    "tu": "tim_kenh",
    "toi": "dang_thu",
    "so_lieu": "da gan 2 nick (cong_ty.py tu chuyen)"
+  },
+  {
+   "ngay": "2026-12-11",
+   "chu_de": "do kim loai - san kho bau",
+   "tu": "tim_kenh",
+   "toi": "dang_thu",
+   "so_lieu": "da gan 4 nick (cong_ty.py tu chuyen)"
   }
  ]
 }

@@ -501,12 +501,7 @@ ul{{margin:0;padding-left:18px}} li{{margin:4px 0}} small{{color:var(--mo)}} .ro
     try: subprocess.run([sys.executable, "-X", "utf8", os.path.join(DA, "scripts", "tu_kiem.py")], cwd=DA, capture_output=True, timeout=120,
                         creationflags=0x08000000)
     except (OSError, subprocess.SubprocessError) as ex: print("tu_kiem lỗi:", ex)
-    # 04/12: day ban web len Cloudflare (chi khi data/cloudflare.json "bat": true, may chinh, 2 tieng/lan) — chay nen
-    try:
-        subprocess.Popen([sys.executable, "-X", "utf8", os.path.join(DA, "scripts", "xuat_web_tinh.py"), "--tu-dong"], cwd=DA,
-                         stdout=open(os.path.join(RA, "log_cloudflare.txt"), "w", encoding="utf-8"), stderr=subprocess.STDOUT,
-                         creationflags=0x08000000)
-    except OSError as ex: print("Không gọi được xuat_web_tinh:", ex)
+    # 12/12: BO day web len Cloudflare Pages (nguoi dung: 'khong can day len web nua') — web song qua duong ham congty.kienhieu.id.vn
 
 
 if __name__ == "__main__":

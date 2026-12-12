@@ -893,16 +893,19 @@ def email_duoc_xem(email: str) -> bool:
 class XuLy(BaseHTTPRequestHandler):
     def _gui(self, ma: int, noi_dung: bytes, kieu: str = "text/html; charset=utf-8") -> None:
         # 06/12: nen gzip (trang chinh ~215 KB → ~40 KB) cho dien thoai / may xa qua Tailscale mo nhanh
-        if getattr(self, "_ma_trang", None) and kieu.startswith("text/html"): noi_dung = viet_lai_link(noi_dung, self._ma_trang)
-        if getattr(self, "_vai", None) == "chu" and kieu.startswith("text/html") and b"</body>" in noi_dung:   # 12/12: chu thay nut duyet quyen
+        app_moi = kieu.startswith("text/html") and b'<nav class="tab">' in noi_dung and b"data-viet-lai" not in noi_dung   # 12/12: trang khung app moi — link da dung, khong viet lai (tru /muc/: noi dung bang cu)
+        if getattr(self, "_ma_trang", None) and kieu.startswith("text/html") and not app_moi: noi_dung = viet_lai_link(noi_dung, self._ma_trang)
+        if getattr(self, "_ma_trang", None) and kieu.startswith("text/html") and not app_moi and b"<body" in noi_dung:
+            # 12/12: bo het nut noi (che bam tren iPhone) — trang cu qua Internet chi them 1 thanh tinh "← Về app" o dau trang
+            i = noi_dung.find(b">", noi_dung.find(b"<body")) + 1
+            noi_dung = (noi_dung[:i] + '<div style="padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:#2563eb"><a href="/app" '
+                        'style="color:#fff;font:600 15px system-ui;text-decoration:none">← Về app</a></div>'.encode() + noi_dung[i:])
+        if kieu.startswith("text/html") and b"</head>" in noi_dung and b'rel="manifest"' not in noi_dung:   # 12/12: cai web nhu app
             try:
-                import web_quyen
-                n = web_quyen.so_cho()
-                nut = (f'<a href="/quyen" style="position:fixed;right:12px;bottom:12px;z-index:9999;background:{"#dc2626" if n else "#334155"};color:#fff;'
-                       f'padding:9px 13px;border-radius:20px;text-decoration:none;font:600 13px system-ui">👥 {f"{n} yêu cầu vào web" if n else "Quyền vào web"}</a>')
-                noi_dung = noi_dung.replace(b"</body>", nut.encode("utf-8") + b"</body>", 1)
+                import web_man_hinh
+                noi_dung = noi_dung.replace(b"</head>", web_man_hinh.DAU_TRANG.encode() + b"</head>", 1)
             except Exception: pass
-        nen = len(noi_dung) > 2048 and "gzip" in (self.headers.get("Accept-Encoding") or "") and not kieu.startswith("application/zip")
+        nen = len(noi_dung) > 2048 and "gzip" in (self.headers.get("Accept-Encoding") or "") and not kieu.startswith(("application/zip", "image/"))
         # 07/12: ETag — tu cap nhat 5 phut / bam ↻ ma trang khong doi thi tra 304 (khong gui lai ~40 KB)
         tag = '"' + hashlib.md5(noi_dung).hexdigest()[:20] + '"' if ma == 200 else ""
         if tag and self.headers.get("If-None-Match") == tag:
@@ -949,7 +952,40 @@ class XuLy(BaseHTTPRequestHandler):
             try: web_quyen.hop_nhat(json.loads(than))
             except ValueError: return self._gui(400, b"400", "text/plain")
             return self._gui(200, b"ok", "text/plain")
+        if net and (u.path.startswith("/may/") or u.path.startswith("/chat")):   # 12/12: chat — chi admin, chuyen tiep sang may duoc chon
+            x = web_quyen.tra(self._cookie())
+            if not (x and x.get("trang_thai") == "duyet" and x.get("vai") == "chu"):
+                return self._gui(403, "Chỉ admin.".encode(), "text/plain; charset=utf-8")
+            if u.path.startswith("/may/"):
+                phan = u.path[5:].split("/", 1); ma = phan[0]; con = "/" + (phan[1] if len(phan) > 1 else "")
+                import cum
+                if ma != cum.may_nay()["ma_may"]:
+                    dc = _may_cum().get(ma)
+                    if not dc: return self._gui(404, b"404", "text/plain")
+                    try:
+                        import urllib.request as _ur
+                        rq = _ur.Request(f"http://{dc}{con}", data=than, method="POST",
+                                         headers={"Content-Type": self.headers.get("Content-Type", "application/x-www-form-urlencoded")})
+                        with _ur.urlopen(rq, timeout=30) as r: return self._gui(200, r.read(), r.headers.get("Content-Type", "application/json"))
+                    except Exception as loi: return self._gui(502, json.dumps({"tb": f"Máy {ma} không trả lời ({type(loi).__name__})"}).encode(), "application/json")
+                u = urlparse(con)
         f = {k: v[0] for k, v in parse_qs(than.decode("utf-8", "replace")).items()}
+        if u.path in ("/app/api/quyet", "/app/api/lenh"):   # 12/12: web nhieu quyen — CHI ADMIN (noi bo = tin cay)
+            ai = "noi_bo"
+            if net:
+                x = web_quyen.tra(self._cookie())
+                if not (x and x.get("trang_thai") == "duyet" and x.get("vai") == "chu"):
+                    return self._gui(403, "Chỉ admin.".encode(), "text/plain; charset=utf-8")
+                ai = x.get("ten") or x.get("ma") or "admin"
+            import web_lenh
+            r = (web_lenh.quyet(f.get("ma", ""), f.get("y", ""), f.get("ghi", "")[:500], ai) if u.path == "/app/api/quyet"
+                 else web_lenh.chay(f.get("ma", ""), ai))
+            return self._gui(200, json.dumps(r, ensure_ascii=False).encode(), "application/json; charset=utf-8")
+        if u.path in ("/chat/api/gui", "/chat/api/dung"):
+            import web_chat as wc
+            if u.path == "/chat/api/dung": return self._gui(200, json.dumps({"tb": wc.dung(f.get("id", ""))}).encode(), "application/json")
+            cid, tb = wc.gui(f.get("id") or None, f.get("chu", ""), f.get("mo", "sonnet"), f.get("nghi", "medium"))
+            return self._gui(200, json.dumps({"id": cid if tb == "ok" else None, "tb": tb}, ensure_ascii=False).encode(), "application/json; charset=utf-8")
         if u.path == "/xin-vao" and net:
             if web_quyen.tra(self._cookie()): return self._chuyen("/")
             tk = web_quyen.xin(f.get("ten", ""), self.headers.get("Cf-Connecting-Ip", ""), self.headers.get("User-Agent", ""))
@@ -974,12 +1010,20 @@ class XuLy(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         if self.headers.get("Cf-Connecting-Ip"):   # 11/12: vao tu Internet qua duong ham Cloudflare
             # 12/12: thiet bi phai duoc chu duyet (scripts/web_quyen.py) — khong dung ma email Cloudflare nua
-            import web_quyen
+            import web_quyen, web_man_hinh
+            if u.path in web_man_hinh.DUONG_PWA:   # 12/12: tep cai web nhu app — cong khai, vo hai
+                return self._gui(200, web_man_hinh.tep_pwa(u.path), web_man_hinh.DUONG_PWA[u.path])
             x = web_quyen.tra(self._cookie())
+            if u.path == "/quyen-trang-thai":   # 12/12: trang cho hoi 2 giay/lan
+                return self._gui(200, json.dumps({"tt": (x or {}).get("trang_thai")}).encode(), "application/json")
             if not x or x.get("trang_thai") != "duyet":
                 if u.path != "/": return self._chuyen("/")
                 return self._gui(200, web_quyen.trang_cho(x) if x else web_quyen.trang_xin())
             self._vai = x.get("vai")
+            if ("man-hinh" in u.path or "/chat" in u.path or u.path.endswith("/lenh") or "/app/api/lenh" in u.path) and self._vai != "chu":
+                return self._gui(403, "Chỉ admin được xem màn hình.".encode(), "text/plain; charset=utf-8")
+            if u.path == "/quyen-so":
+                return self._gui(200, json.dumps({"n": web_quyen.so_cho() if self._vai == "chu" else 0}).encode(), "application/json")
             if u.path == "/quyen":
                 return self._gui(200, web_quyen.trang_quyen()) if self._vai == "chu" else self._gui(403, "Chỉ admin được đồng ý / thu hồi quyền.".encode(), "text/plain; charset=utf-8")
             if u.path.startswith("/api/") or u.path == "/tom-tat":
@@ -989,7 +1033,7 @@ class XuLy(BaseHTTPRequestHandler):
                 toi = cum.may_nay()["ma_may"]
             except Exception: toi = ""
             if u.path in ("/", "/index.html"):
-                self.send_response(302); self.send_header("Location", "/ca-cum"); self.end_headers(); return
+                self.send_response(302); self.send_header("Location", "/app"); self.end_headers(); return
             if u.path == "/ca-cum": self._ma_trang = toi
             elif u.path.startswith("/may/"):
                 phan = u.path[5:].split("/", 1); ma = phan[0]; con = "/" + (phan[1] if len(phan) > 1 else "")
@@ -1019,6 +1063,48 @@ class XuLy(BaseHTTPRequestHandler):
             try:
                 with open(BANG, "rb") as f: return self._gui(200, f.read().replace(b'<meta http-equiv="refresh" content="600">', b""))
             except OSError: return self._gui(503, "Đang tạo bảng lần đầu, chờ 1 phút rồi tải lại...".encode())
+        if u.path in ("/app", "/can-quyet", "/them", "/app/api/live", "/app/api/do", "/nghien-cuu",
+                      "/app/api/thi-nghiem", "/app/api/chu-de", "/app/api/nghien-cuu", "/app/api/lo", "/app/api/luot-ai"):   # 12/12: app dien thoai
+            import web_app as wa
+            net = bool(self.headers.get("Cf-Connecting-Ip")); ad = (not net) or getattr(self, "_vai", None) == "chu"
+            if u.path == "/app/api/live": return self._gui(200, json.dumps(wa.live(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
+            if u.path in ("/app/api/thi-nghiem", "/app/api/chu-de", "/app/api/nghien-cuu", "/app/api/lo"):
+                import web_do
+                ham = {"/app/api/thi-nghiem": web_do.thi_nghiem, "/app/api/chu-de": web_do.chu_de, "/app/api/nghien-cuu": web_do.nghien_cuu,
+                       "/app/api/lo": web_do.lo_nick}[u.path]
+                return self._gui(200, json.dumps(ham(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
+            if u.path == "/app/api/luot-ai": return self._gui(200, json.dumps(wa.luot_ai(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
+            if u.path == "/nghien-cuu": return self._gui(200, wa.trang_nghien_cuu(ad, net), "text/html; charset=utf-8")
+            if u.path == "/app/api/do": return self._gui(200, json.dumps(wa.chuoi_do(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
+            return self._gui(200, {"/app": wa.trang_hom_nay, "/can-quyet": wa.trang_can_quyet, "/them": wa.trang_them}[u.path](ad, net))
+        if u.path == "/lenh":   # 12/12: lenh nhanh (admin — cong Internet da chan vai xem)
+            import web_app as wa
+            net = bool(self.headers.get("Cf-Connecting-Ip"))
+            return self._gui(200, wa.trang_lenh(net))
+        if u.path.startswith("/muc/"):   # 12/12: muc bang cu trong khung app
+            import web_app as wa
+            net = bool(self.headers.get("Cf-Connecting-Ip")); ad = (not net) or getattr(self, "_vai", None) == "chu"
+            b = wa.trang_muc(u.path[5:], ad, net)
+            return self._gui(200, b) if b else self._gui(404, "Không có mục này".encode())
+        if u.path in ("/chat", "/chat/api/ds", "/chat/api/cuoc"):   # 12/12: chat voi Claude cua may nay
+            import web_chat as wc
+            if u.path == "/chat": return self._gui(200, wc.trang(bool(self.headers.get("Cf-Connecting-Ip"))))
+            if u.path == "/chat/api/ds": return self._gui(200, json.dumps(wc.danh_sach(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
+            return self._gui(200, json.dumps(wc.tra_cuoc(parse_qs(u.query).get("id", [""])[0]), ensure_ascii=False).encode(), "application/json; charset=utf-8")
+        if u.path in ("/man-hinh", "/man-hinh.jpg", "/man-hinh/ds-profile", "/man-hinh/profile.jpg", "/man-hinh/so-man") or u.path in __import__("web_man_hinh").DUONG_PWA:
+            import web_man_hinh as wm
+            if u.path in wm.DUONG_PWA: return self._gui(200, wm.tep_pwa(u.path), wm.DUONG_PWA[u.path])
+            if u.path == "/man-hinh": return self._gui(200, wm.trang(bool(self.headers.get("Cf-Connecting-Ip")), True))
+            if u.path == "/man-hinh/so-man": return self._gui(200, json.dumps(wm.so_man_hinh()).encode(), "application/json")
+            if u.path == "/man-hinh/ds-profile": return self._gui(200, json.dumps(wm.ds_profile()).encode(), "application/json")
+            if u.path == "/man-hinh.jpg":
+                try: return self._gui(200, wm.chup_man_hinh(int((parse_qs(u.query).get("mh", ["1"])[0] or "1")[:2]) if (parse_qs(u.query).get("mh", ["1"])[0] or "1")[:2].isdigit() else 1), "image/jpeg")
+                except Exception as loi: return self._gui(500, f"Không chụp được: {loi}".encode(), "text/plain; charset=utf-8")
+            b = wm.chup_profile(parse_qs(u.query).get("id", [""])[0])
+            return self._gui(200, b, "image/jpeg") if b else self._gui(404, "Không chụp được profile này".encode(), "text/plain; charset=utf-8")
+        if u.path == "/quyen-so" and not self.headers.get("Cf-Connecting-Ip"):
+            import web_quyen
+            return self._gui(200, json.dumps({"n": web_quyen.so_cho()}).encode(), "application/json")
         if u.path == "/quyen" and not self.headers.get("Cf-Connecting-Ip"):   # mang noi bo = tin cay
             import web_quyen
             return self._gui(200, web_quyen.trang_quyen())

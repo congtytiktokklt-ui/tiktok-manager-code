@@ -299,6 +299,7 @@ def main():
         # 11/12: bai lich dang LOI (tai video, service ky...) → dang bu 1 lan (scripts/dang_bu.py). Chay tach rieng, co khoa rieng,
         # khong giu luot nick_moi. Loi o day khong lam hong luot.
         try:
+            os.makedirs(os.path.join(DA, "data", "dang_bu"), exist_ok=True)   # 12/12: M2 chua co thu muc → loi ca ngay
             subprocess.Popen([sys.executable, "-X", "utf8", "-u", os.path.join(S, "dang_bu.py"), "--that"], cwd=DA,
                              stdout=open(os.path.join(DA, "data", "dang_bu", "chay.log"), "a", encoding="utf-8"), stderr=subprocess.STDOUT)
         except Exception as e:

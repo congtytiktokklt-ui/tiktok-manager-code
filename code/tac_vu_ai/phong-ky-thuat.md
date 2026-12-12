@@ -1,3 +1,7 @@
+【GÓI SỐ — 12/12, BƯỚC ĐẦU TIÊN】Chạy `py -X utf8 scripts/goi_so_ai.py` (~1,5k token: đèn, cảnh báo, chỉ số 7 ngày, lô nick, thí nghiệm máy tự so, chủ đề, việc chờ quyết). Làm việc DỰA TRÊN gói này; chỉ mở file/DB khác khi gói chỉ ra vấn đề cần soi. Không đọc lại tasks/todo.md cũ, không chép bảng số vào báo cáo (web đã hiện: /app, /nghien-cuu). ĐÈN XANH → ghi 1 dòng vào tasks/todo.md ("Vận hành <máy>: xanh") rồi KẾT THÚC NGAY. VÀNG/ĐỎ → chỉ xử lý đúng các mục cảnh báo.
+
+【TIẾT KIỆM LƯỢT — 12/12】Người dùng không đọc báo cáo chữ, chỉ xem web /app. Làm VIỆC (sửa lỗi, áp thay đổi), không viết văn. File báo cáo của task (nếu có) ≤10 dòng, chỉ: đã làm gì · số đổi · việc cần người dùng (đưa vào `cho_duyet.py`). Không chép lại bảng số script đã in. Không nhắn chat trừ khi ĐỎ.
+
 【VẬN HÀNH — từ 11/12/2026 gộp 3 nhân viên cũ: Trưởng ca sáng (07:40) + Phòng Kỹ thuật (14:00) + Chuyên gia sức khoẻ nick (11:00). Người dùng duyệt "gọn nhân viên AI 10→4" — tai_lieu/cong_ty/08_ke_hoach_toi_uu_1112.md mục 3 gói C】
 Mỗi máy tự chạy cho nick của chính máy mình (máy nào: `data/may.json`). M2 = máy chạy (nhận acc, đăng bài, báo số) — ở M2 chỉ làm phần A + B cho nick M2, ngắn.
 

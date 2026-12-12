@@ -98,7 +98,20 @@ def icon(co: int) -> bytes:
     return _nho_tam(f"icon{co}", 10 ** 9, ve)
 
 
-SW = b"self.addEventListener('install',e=>self.skipWaiting());self.addEventListener('activate',e=>self.clients.claim());"
+# 12/12 nhanh: bam tab hien NGAY trang da luu (khung app, so tai bang JS sau), roi lay ban moi cho lan sau.
+# Trang co so lieu nam san trong HTML (/muc, /lenh...) thi lay mang truoc, mang hong moi dung ban luu.
+# Bi chuyen ve trang dang nhap (thiet bi bi xoa) → xoa het ban luu.
+SW = br"""const C='app-v2',NHANH=/^\/(app|nghien-cuu|can-quyet|them|chat|man-hinh)\/?$/;
+self.addEventListener('install',e=>self.skipWaiting());
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+function luu(rq,r){if(r.redirected||r.type==='opaqueredirect'||!r.ok||!(r.headers.get('content-type')||'').includes('text/html')){
+  if((r.redirected||r.type==='opaqueredirect')&&NHANH.test(new URL(rq.url).pathname))caches.delete(C);return r}
+ const r2=r.clone();caches.open(C).then(c=>c.put(rq,r2));return r}
+self.addEventListener('fetch',e=>{const rq=e.request,u=new URL(rq.url);
+ if(rq.method!=='GET'||rq.mode!=='navigate'||u.origin!==location.origin)return;
+ const mang=fetch(rq).then(r=>luu(rq,r));
+ if(NHANH.test(u.pathname)){e.respondWith(caches.match(rq).then(c=>{if(c){e.waitUntil(mang.catch(()=>{}));return c}return mang}));return}
+ e.respondWith(mang.catch(()=>caches.match(rq).then(c=>c||Response.error())))});"""
 DAU_TRANG = ('<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2563eb">'
              '<link rel="apple-touch-icon" href="/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">'
              '<meta name="mobile-web-app-capable" content="yes">'

@@ -222,12 +222,13 @@ def trang_xin() -> bytes:
 
 
 def trang_cho(x: dict) -> bytes:
+    if x.get("trang_thai") == "xoa": return trang_xin()   # 12/12: thiet bi da xoa → xin lai (truoc: trang cho tu tai lai 2s/lan mai mai)
     if x.get("trang_thai") == "tu_choi":
         return _trang("<h1>⛔ Thiết bị này không được vào</h1><p>Admin đã từ chối hoặc thu hồi quyền.</p>", "Không được vào")
     return _trang(f'<h1>⏳ Đã gửi yêu cầu</h1><p>Thiết bị <b>{e(x.get("ten", ""))}</b> đang chờ admin đồng ý.</p>'
                   '<p><small>Admin bấm đồng ý là trang tự vào (kiểm 2 giây/lần).</small></p>'
                   "<script>setInterval(()=>fetch('/quyen-trang-thai',{cache:'no-store'}).then(r=>r.json()).then(j=>{"
-                  "if(j.tt==='duyet')location.href='/';else if(j.tt!=='cho')location.reload()}).catch(()=>{}),2000)</script>", "Chờ đồng ý")
+                  "if(j.tt==='duyet')location.href='/';else if(j.tt==='tu_choi'||j.tt==='xoa')location.reload()}).catch(()=>{}),2000)</script>", "Chờ đồng ý")
 
 
 def _gio(t: float) -> str:

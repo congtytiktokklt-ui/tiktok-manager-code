@@ -481,7 +481,9 @@ def chay(that=False) -> int:
     # nhanh rieng theo kip chung (lan sau chi tinh phan may nay MOI sua)
     git("checkout", "--quiet", rieng); git("merge", "--quiet", "--ff-only", CHUNG)
     git("push", "--quiet", "origin", rieng)
-    if any(os.path.relpath(d, DA).replace("\\", "/") in CODE_WEB for d, _ in doi if d.startswith(DA)):
+    # 12/12: moi scripts/web_*.py (web_app, web_quyen, web_chat…) cung can khoi dong lai, khong chi CODE_WEB
+    if any((r := os.path.relpath(d, DA).replace("\\", "/")) in CODE_WEB or r.startswith("scripts/web_")
+           for d, _ in doi if d.startswith(DA)):
         print("  " + cum.khoi_dong_lai_web())
     print("  XONG.")
     return 0

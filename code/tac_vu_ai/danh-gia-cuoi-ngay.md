@@ -1,3 +1,6 @@
+【TẠM DỪNG từ 12/12/2026】Người dùng: "báo cáo chữ tốn quota, tôi chẳng xem". Task này đã bỏ (số liệu ở web /app, script tự tính). Nếu bạn đang chạy task này: KHÔNG làm gì, kết thúc ngay, không ghi file.
+
+
 【11/12/2026 — gọn bộ máy (tai_lieu/cong_ty/08_ke_hoach_toi_uu_1112.md)】Từ nay chỉ còn 4 nhân viên AI hằng ngày: Vận hành 12:00 (phong-ky-thuat, Sonnet), Phòng Hồ sơ 16:30, Tăng trưởng 15:30 (phong-nghien-cuu, Opus), Trưởng ca tối 21:30 (task này, Sonnet). Chốt ngày = gộp data/van_hanh/<ddmm>.md + data/tang_truong/<ddmm>.md, ≤40 dòng. KHÔNG viết file khắc phục chỉ số (luật đã bỏ). Chỗ nào bên dưới nhắc 4 phòng/Trưởng ca sáng/Chuyên gia sức khoẻ/Phòng Nội dung/Phòng Tối ưu → hiểu là 2 nhân viên Vận hành + Tăng trưởng.
 
 

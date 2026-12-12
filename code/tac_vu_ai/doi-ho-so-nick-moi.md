@@ -1,3 +1,10 @@
+【TẠM DỪNG từ 12/12 — Phòng Hồ sơ đã chuyển sang script ho_so_tu_dong.py (Windows task 16:30, DeepSeek, không tốn lượt Claude)】Nếu bạn đang chạy task này: KHÔNG làm gì, kết thúc ngay.
+
+
+【GÓI SỐ — 12/12, BƯỚC ĐẦU TIÊN】Chạy `py -X utf8 scripts/goi_so_ai.py` (~1,5k token: đèn, cảnh báo, chỉ số 7 ngày, lô nick, thí nghiệm máy tự so, chủ đề, việc chờ quyết). Làm việc DỰA TRÊN gói này; chỉ mở file/DB khác khi gói chỉ ra vấn đề cần soi. Không đọc lại tasks/todo.md cũ, không chép bảng số vào báo cáo (web đã hiện: /app, /nghien-cuu).
+
+【TIẾT KIỆM LƯỢT — 12/12】Người dùng không đọc báo cáo chữ, chỉ xem web /app. Làm VIỆC (sửa lỗi, áp thay đổi), không viết văn. File báo cáo của task (nếu có) ≤10 dòng, chỉ: đã làm gì · số đổi · việc cần người dùng (đưa vào `cho_duyet.py`). Không chép lại bảng số script đã in. Không nhắn chat trừ khi ĐỎ.
+
 【Cụm nhiều máy】Việc này MỖI MÁY tự làm cho nick của chính máy mình (máy nào: `data/may.json`). Các máy NGANG HÀNG, học hỏi nhau: bài học máy khác ở `tasks/lessons_<mã>.md` — đọc khi liên quan; số cả cụm: `py -X utf8 scripts/cum.py`. Báo cáo ghi rõ mã máy.
 
 【Web cho người dùng — từ 08/12】Người dùng xem mọi thứ qua WEB CLOUDFLARE CHUNG (mở ở đâu cũng được, cả điện thoại; trang Cả cụm + bảng từng máy). localhost:8686 chỉ là máy chủ nội bộ — KHÔNG đưa link localhost cho người dùng. Lấy link đúng: `py -X utf8 scripts/link_web.py <tệp báo cáo vừa ghi>` → dán dòng "Link báo cáo" vào tin nhắn (khi có nhắn). Web tự đẩy ~2 tiếng/lần; link chỉ nằm ở WEB_CHUNG trong scripts/link_web.py, chung mọi máy (đổi tên miền sau này không phải sửa task). Cần số/tệp máy kia: `py -X utf8 scripts/cum.py` hoặc `py -X utf8 scripts/may_kia.py <M1|M2> "<lệnh ngắn>"` (SSH, chỉ đọc; ghi ở máy kia vẫn hỏi trước). Việc chờ người dùng: CHỈ qua `py -X utf8 scripts/cho_duyet.py` (`them … [--theo-doi]`, `xong <ma> "<kết quả>"`) — việc AI tự lo/thí nghiệm = --theo-doi; thấy việc đã hết/đã xử lý → `xong` ngay (web tự cập nhật).

@@ -1,0 +1,93 @@
+"""GOI SO CHO AI (12/12/2026) — 1 lenh in TAT CA so nhan vien AI can, gon (~2-3k token), de AI KHONG phai tu luc file/DB.
+Nguoi dung: "1 ngay ke ca toi khong lam gi AI cung ton qua nhieu quota". Task AI (Van hanh, Tang truong, Ho so, Giam doc tuan)
+chay lenh nay DAU TIEN; chi soi sau khi goi so chi ra van de (muc DO / VANG).
+
+  py -X utf8 scripts/goi_so_ai.py          # in goi so (chu gon) — may nay
+  py -X utf8 scripts/goi_so_ai.py --json   # JSON
+
+Den: DO = can AI xu ly ngay; VANG = xem; XANH = khong co gi → task Van hanh ghi 1 dong roi ket thuc.
+Chi doc. Nguon: data/cong_ty/chi_so.jsonl, web_do (thi nghiem, chu de, lo nick), data/cho_duyet.json, data/tu_kiem/tu_kiem.json.
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+
+SC = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(SC); sys.path.insert(0, SC)
+sys.stdout.reconfigure(encoding="utf-8")
+import web_do  # noqa: E402
+
+
+def _j(p, mac=None):
+    try:
+        with open(os.path.join(DA, p), encoding="utf-8-sig") as f: return json.load(f)
+    except (OSError, ValueError): return mac
+
+
+def goi() -> dict:
+    import web_app
+    chuoi = web_app.chuoi_do(8)
+    hom = chuoi[-1] if chuoi else {}
+    canh = []   # (muc, chu)
+    if hom:
+        n = (hom.get("ok24") or 0) + (hom.get("loi24") or 0)
+        pl = 100 * (hom.get("loi24") or 0) / n if n else 0
+        if pl >= 15: canh.append(("DO", f"lỗi đăng 24h {pl:.0f}%"))
+        elif pl >= 8: canh.append(("VANG", f"lỗi đăng 24h {pl:.0f}%"))
+        if len(chuoi) >= 4:
+            tb3 = sum((x.get("tang_fl_1n") or 0) for x in chuoi[-4:-1]) / 3
+            if tb3 and (hom.get("tang_fl_1n") or 0) < 0.6 * tb3: canh.append(("VANG", f"+fl hôm nay {hom.get('tang_fl_1n')} < 60% TB 3 ngày ({tb3:.0f})"))
+        nk = hom.get("nick_doc") or 0
+        if nk and (hom.get("dung_yen") or 0) > 0.3 * nk: canh.append(("VANG", f"đứng im {hom.get('dung_yen')}/{nk} nick"))
+    try:
+        import shutil
+        gb = shutil.disk_usage(DA).free / 1e9
+        if gb < 20: canh.append(("DO", f"ổ trống {gb:.0f} GB"))
+    except OSError: pass
+    tk = _j("data/tu_kiem/tu_kiem.json", {}) or {}
+    for x in (tk.get("nghi_loi") or tk.get("loi") or [])[:5]:
+        canh.append(("VANG", "tự kiểm: " + (x if isinstance(x, str) else json.dumps(x, ensure_ascii=False))[:120]))
+    try:   # canh_app moi gio (app tat / lich dung / proxy YT) — dong canh bao hom nay
+        import datetime as dt
+        cb = open(os.path.join(DA, "data", "canh_app", f"canh_bao_{dt.date.today():%d%m}.md"), encoding="utf-8").read().splitlines()
+        cb = [x.strip("-• ") for x in cb if x.strip() and not x.startswith("#")]
+        if cb: canh.append(("VANG", f"canh app hôm nay {len(cb)} dòng, mới nhất: {cb[-1][:110]}"))
+    except OSError: pass
+    lo = web_do.lo_nick()["ds"][:8]
+    for x in lo:
+        n = x["bai_ok"] + x["bai_loi"]
+        if n >= 20 and x["bai_loi"] / n >= 0.2: canh.append(("DO", f"lô {x['lo']} lỗi đăng {100 * x['bai_loi'] // n}%"))
+        if (x.get("pt_0view") or 0) >= 15: canh.append(("VANG", f"lô {x['lo']} 0 view {x['pt_0view']}%"))
+    tn = web_do.thi_nghiem()["ds"]
+    tn_gon = [{"ma": x["ma"], "kl": x["ket_luan"], "so": x["ngay_so"], "view": [x["T"]["view_tv"], x["C"]["view_tv"], x["t_view"]],
+               "fl": [x["T"]["fl_ngay"], x["C"]["fl_ngay"], x["t_fl"]]} for x in tn]
+    for x in tn:
+        if x["ket_luan"] in ("thang", "thua", "trai_chieu", "ngang"): canh.append(("VANG", f"thí nghiệm {x['ma']} đã {x['ket_luan']} — cần quyết áp/bỏ"))
+    cd = web_do.chu_de()["ds"]
+    cd_gon = [{"cd": x["chu_de"], "nick": x["nick"], "fl": x["fl_ngay"], "tv": x["view_tv"], "1k": x["pt_1k"], "xu": x["xu_huong_pt"],
+               "ts": x["trong_so"], "thu": x["thu"]} for x in cd if x["nick"] >= 3]
+    cho = {k: (v.get("viec") or k)[:90] for k, v in (_j("data/cho_duyet.json", {}) or {}).items() if isinstance(v, dict)}
+    den = "DO" if any(m == "DO" for m, _ in canh) else "VANG" if canh else "XANH"
+    return {"may": (_j("data/may.json", {}) or {}).get("ma_may"), "den": den, "canh": [f"{m}: {c}" for m, c in canh],
+            "chi_so_7n": [{k: x.get(k) for k in ("ngay", "tong_fl", "tang_fl_1n", "tang_fl_tb_nick", "ok24", "loi24", "nick_doc", "bat_lich", "view_tv", "dung_yen")}
+                          for x in chuoi],
+            "lo_nick": [{k: x[k] for k in ("lo", "nick", "bat_lich", "bai_ok", "bai_loi", "view_tv", "pt_0view", "co_fl", "fl_ngay")} for x in lo],
+            "thi_nghiem": tn_gon, "chu_de": cd_gon, "cho_duyet": cho}
+
+
+if __name__ == "__main__":
+    g = goi()
+    if "--json" in sys.argv: print(json.dumps(g, ensure_ascii=False)); sys.exit(0)
+    print(f"GÓI SỐ {g['may']} — ĐÈN {g['den']}")
+    print("Cảnh báo:", "; ".join(g["canh"]) or "không")
+    print("Chỉ số 7 ngày (ngày tong_fl +fl +fl/nick ok/lỗi nick bật view_tv đứng_im):")
+    for x in g["chi_so_7n"]:
+        print(f"  {x['ngay']} {x['tong_fl']} +{x['tang_fl_1n']} {x['tang_fl_tb_nick']} {x['ok24']}/{x['loi24']} {x['nick_doc']} {x['bat_lich']} {x['view_tv']} {x['dung_yen']}")
+    print("Lô nick (lô nick bật ok/lỗi view_tv %0v có_fl +fl/ngày):")
+    for x in g["lo_nick"]: print(f"  {x['lo']} {x['nick']} {x['bat_lich']} {x['bai_ok']}/{x['bai_loi']} {x['view_tv']} {x['pt_0view']} {x['co_fl']} {x['fl_ngay']}")
+    print("Thí nghiệm (mã kết_luận ngày_so | view T/C/t | fl T/C/t):")
+    for x in g["thi_nghiem"]: print(f"  {x['ma']} {x['kl']} {x['so']} | {x['view']} | {x['fl']}")
+    print("Chủ đề (chủ_đề nick +fl/nick tv %1k xu% trọng_số thử):")
+    for x in g["chu_de"]: print(f"  {x['cd']} {x['nick']} {x['fl']} {x['tv']} {x['1k']} {x['xu']} {x['ts']} {x['thu'] or ''}")
+    print("Chờ người dùng quyết:", "; ".join(f"{k}: {v}" for k, v in g["cho_duyet"].items()) or "không")

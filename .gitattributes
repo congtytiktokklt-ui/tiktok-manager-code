@@ -6,4 +6,5 @@
 code/tai_lieu/cong_ty/03_so_thi_nghiem.md merge=union
 code/tai_lieu/cong_ty/04_so_tri_thuc*.md merge=union
 bai_hoc/*.md merge=union
+bo_nho/*.md merge=union
 *.jsonl merge=union

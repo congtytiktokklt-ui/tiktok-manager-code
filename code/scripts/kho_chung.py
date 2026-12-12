@@ -15,7 +15,11 @@ Trong nhanh `chung`:
   skill/<tep>              skill tiktok-manager-van-hanh
   bai_hoc/<ma>.md          tasks/lessons.md cua tung may → may khac nhan ve tasks/lessons_<ma>.md
   tri_thuc/<ma>/<tep>      tri thuc tung may (kho kenh duyet, tu khoa...) → may khac GOP vao ban cua minh
-Khong co: data/lo_*, mat khau, cookie, may.json, cum.json, .mcp.json, nhat ky, todo.md.
+  bo_nho/<tep>             (12/12) bo nho Claude cua du an (~/.claude/projects/<du an>/memory), CHUNG moi may;
+                           tep "may-nay-*" rieng tung may. Muc moi → tu them dong tro vao MEMORY.md may nhan.
+  so_viec/<ma>.md          (12/12) ~130 dong cua tasks/todo.md tung may → may kia nhan tasks/todo_<ma>.md
+Khong co: data/lo_*, mat khau, cookie, may.json, cum.json, .mcp.json, nhat ky.
+Lich: 30 phut/lan moi may (12/12, truoc 3 tieng). KHONG chep tay tep sang may kia — sua xong chay kho_chung --that.
 
 Luat:
 - Xoa tep o 1 may KHONG lan sang may khac (chi them/sua). Muon xoa han: xoa tay trong nhanh chung.
@@ -102,6 +106,16 @@ def tep_may_nay() -> dict[str, str | bytes]:
         f = os.path.join(DA, rel)
         if os.path.isfile(f) and os.path.getsize(f) <= GIOI_HAN: ra[f"tri_thuc/{ma}/{rel}"] = f
     ra.update(ai_xuat())   # prompt nhan vien AI vua sua o may nay (bytes, chua ghi vao du an)
+    # 12/12: bo nho Claude CHUNG (truoc: M1 31 muc, M2 5 muc → phien may nay khong biet nguoi dung da dan gi o may kia)
+    if os.path.isdir(BO_NHO):
+        for t in os.listdir(BO_NHO):
+            if t.endswith(".md") and t != "MEMORY.md" and not t.startswith(BO_NHO_RIENG) and not la_tep_bo_qua(t):
+                ra["bo_nho/" + t] = os.path.join(BO_NHO, t)
+    # 12/12: so viec (todo) moi may → may kia doc tai cho tasks/todo_<ma>.md (khong phai SSH). Chi ~120 dong cuoi.
+    td = os.path.join(DA, "tasks", "todo.md")
+    if os.path.exists(td):
+        dong = open(td, encoding="utf-8", errors="replace").read().splitlines()
+        ra[f"so_viec/{ma}.md"] = ("\n".join(dong[:12] + ["…"] + dong[-120:]) + "\n").encode("utf-8")
     return ra
 
 
@@ -112,6 +126,10 @@ def doc(f):
 
 # ---------- nhan vien AI: tac_vu_ai/<id>.md <-> ~/.claude/scheduled-tasks/<id>/SKILL.md ----------
 TASK_AI = os.path.join(os.path.expanduser("~"), ".claude", "scheduled-tasks")
+# bo nho Claude cua du an nay (ten thu muc = duong dan du an, ':' '\' ' ' → '-'); tep "may-nay-*" la rieng tung may
+BO_NHO = os.path.join(os.path.expanduser("~"), ".claude", "projects",
+                      DA.replace(":", "-").replace("\\", "-").replace("/", "-").replace(" ", "-"), "memory")
+BO_NHO_RIENG = ("may-nay-",)
 TV_AI = os.path.join(DA, "tac_vu_ai")
 NHA = os.path.expanduser("~")
 
@@ -185,6 +203,7 @@ THUOC_TINH_GIT = (b"# 07/12: luu LF trong kho (M1 CRLF / M2 LF tung lam xung dot
                   b"code/tai_lieu/cong_ty/03_so_thi_nghiem.md merge=union\n"
                   b"code/tai_lieu/cong_ty/04_so_tri_thuc*.md merge=union\n"
                   b"bai_hoc/*.md merge=union\n"
+                  b"bo_nho/*.md merge=union\n"   # 12/12: 2 may cung sua 1 muc nho → giu ca hai, khong ket dong bo
                   b"*.jsonl merge=union\n")
 
 
@@ -264,6 +283,13 @@ def thay_doi_ve_may(goc_nhanh: str | None = None) -> list[tuple[str, bytes]]:
                 khac = con[:-3]
                 if khac == ma: continue
                 dich = os.path.join(DA, "tasks", f"lessons_{khac}.md")
+            elif loai == "so_viec":
+                khac = con[:-3]
+                if khac == ma: continue
+                dich = os.path.join(DA, "tasks", f"todo_{khac}.md")
+            elif loai == "bo_nho":
+                if con.startswith(BO_NHO_RIENG): continue
+                dich = os.path.join(BO_NHO, con)
             elif loai == "tri_thuc":
                 khac, _, tep = con.partition("/")
                 if khac == ma or tep not in cum.TRI_THUC + cum.GOP: continue
@@ -281,11 +307,30 @@ def thay_doi_ve_may(goc_nhanh: str | None = None) -> list[tuple[str, bytes]]:
     return list(doi.items())
 
 
+def muc_luc_bo_nho() -> list[str]:
+    """Muc nho moi nhan tu may kia ma MEMORY.md may nay chua tro toi → them 1 dong tro (ten + description)."""
+    ml = os.path.join(BO_NHO, "MEMORY.md")
+    if not os.path.isdir(BO_NHO): return []
+    cu = open(ml, encoding="utf-8").read() if os.path.exists(ml) else ""
+    them = []
+    for t in sorted(os.listdir(BO_NHO)):
+        if not t.endswith(".md") or t == "MEMORY.md" or f"({t})" in cu: continue
+        nd = open(os.path.join(BO_NHO, t), encoding="utf-8", errors="replace").read()
+        ten = next((d.split(":", 1)[1].strip() for d in nd.splitlines() if d.startswith("name:")), t[:-3])
+        mo_ta = next((d.split(":", 1)[1].strip() for d in nd.splitlines() if d.startswith("description:")), "")
+        them.append(f"- [{ten}]({t}) — {mo_ta}")
+    if them:
+        with open(ml, "a", encoding="utf-8") as f: f.write(("" if cu.endswith("\n") or not cu else "\n") + "\n".join(them) + "\n")
+    return them
+
+
 def ghi_ve_may(doi) -> str:
     moc = os.path.join(DA, "data", "sao_luu_code", "kho_chung_" + time.strftime("%Y%m%d_%H%M%S"))
     for d, moi in doi:
         if os.path.exists(d):
-            sl = os.path.join(moc, os.path.relpath(d, DA) if d.startswith(DA) else os.path.join("_skill", os.path.relpath(d, cum.SKILL)))
+            if d.startswith(DA): sl = os.path.join(moc, os.path.relpath(d, DA))
+            elif d.startswith(BO_NHO): sl = os.path.join(moc, "_bo_nho", os.path.basename(d))
+            else: sl = os.path.join(moc, "_skill", os.path.relpath(d, cum.SKILL))
             os.makedirs(os.path.dirname(sl), exist_ok=True); shutil.copy2(d, sl)
         os.makedirs(os.path.dirname(d), exist_ok=True)
         tam = d + ".tam"; open(tam, "wb").write(moi); os.replace(tam, d)
@@ -373,6 +418,8 @@ def chay(that=False) -> int:
         print("  (THU) chua day GitHub, chua ghi gi. Them --that de lam that.")
         return 0
     if doi: print(f"  Da ghi {len(doi)} tep. Ban cu: {ghi_ve_may(doi)}")
+    ml = muc_luc_bo_nho()
+    if ml: print(f"  Bo nho Claude: them {len(ml)} muc vao MEMORY.md")
     ai = ai_nhap(True)
     if ai: print(f"  Da cap nhat loi dan nhan vien AI: {ai}")
     thieu = ai_thieu()

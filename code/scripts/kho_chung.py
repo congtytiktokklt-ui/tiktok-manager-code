@@ -22,7 +22,8 @@ Khong co: data/lo_*, mat khau, cookie, may.json, cum.json, .mcp.json, nhat ky.
 Lich: 30 phut/lan moi may (12/12, truoc 3 tieng). KHONG chep tay tep sang may kia — sua xong chay kho_chung --that.
 
 Luat:
-- Xoa tep o 1 may KHONG lan sang may khac (chi them/sua). Muon xoa han: xoa tay trong nhanh chung.
+- Xoa tep o 1 may KHONG lan sang may khac (chi them/sua). Muon bo tep: ghi duong vao scripts/luu_tru.txt (12/12)
+  → moi may tu chuyen vao data/luu_tru/ + go khoi nhanh chung.
 - Tep tri thuc > 2 MB khong dua len (vd tim_link_99/danh_gia.jsonl 36 MB) — chong trung kenh da co /api/kenh cua cum.py.
 - Lan dau cua 1 may moi: nhanh rieng bat dau tu the `goc` (moc code chung 06/12 00:51) de chi tinh phan may do sua SAU moc.
 - Tri thuc CO CHU (cum.CHU_TRI_THUC: chu de thu, diem chu de, tu khoa): may khac nhan NGUYEN BAN cua may dang phu trach
@@ -90,16 +91,55 @@ def co_the(ten: str) -> bool:
 
 
 # ---------- tep cua may nay → cay git ----------
+# ---------- 12/12: LUU TRU chung (thay cho xoa) ----------
+# scripts/luu_tru.txt (code chung): moi dong 1 duong (tu thu muc du an; skill → "skill/<tep>").
+# Moi may: tep co ten trong do → chuyen vao data/luu_tru/<duong> (khong mat, lay lai duoc) + go khoi nhanh chung.
+# Truoc day "xoa o 1 may khong lan sang may kia" → tep cu bi chep nguoc lai mai.
+TEP_LUU_TRU = os.path.join(DA, "scripts", "luu_tru.txt")
+THU_MUC_LUU_TRU = os.path.join(DA, "data", "luu_tru")
+
+
+def ds_luu_tru() -> set[str]:
+    try:
+        return {d.strip().replace("\\", "/") for d in open(TEP_LUU_TRU, encoding="utf-8")
+                if d.strip() and not d.lstrip().startswith("#")}
+    except OSError: return set()
+
+
+def _duong_that(rel: str) -> str:
+    return os.path.join(cum.SKILL, rel[6:]) if rel.startswith("skill/") else os.path.join(DA, rel)
+
+
+def _nhanh_cua(rel: str) -> str:
+    return rel if rel.startswith("skill/") else "code/" + rel
+
+
+def luu_tru_cuc_bo(that: bool) -> list[str]:
+    """Chuyen tep trong danh sach luu tru vao data/luu_tru/ (chi khi --that)."""
+    da = []
+    for rel in sorted(ds_luu_tru()):
+        f = _duong_that(rel)
+        if not os.path.isfile(f): continue
+        da.append(rel)
+        if that:
+            dich = os.path.join(THU_MUC_LUU_TRU, rel)
+            os.makedirs(os.path.dirname(dich), exist_ok=True)
+            if os.path.exists(dich): os.remove(dich)
+            shutil.move(f, dich)
+    return da
+
+
 def tep_may_nay() -> dict[str, str | bytes]:
     """{duong trong nhanh: duong tuyet doi o may nay (hoac noi dung bytes)}"""
-    ma = ma_may(); ra = {}
+    ma = ma_may(); ra = {}; bo = ds_luu_tru()
     for rel in cum._tep_code():
-        if not la_tep_bo_qua(rel): ra["code/" + rel] = os.path.join(DA, rel)
+        if not la_tep_bo_qua(rel) and rel not in bo: ra["code/" + rel] = os.path.join(DA, rel)
     for r, ds_tm, ds_tep in os.walk(cum.SKILL):
         ds_tm[:] = [d for d in ds_tm if d != "__pycache__"]
         for t in ds_tep:
             if la_tep_bo_qua(t): continue
-            f = os.path.join(r, t); ra["skill/" + os.path.relpath(f, cum.SKILL).replace("\\", "/")] = f
+            f = os.path.join(r, t); k = "skill/" + os.path.relpath(f, cum.SKILL).replace("\\", "/")
+            if k not in bo: ra[k] = f
     bh = os.path.join(DA, "tasks", "lessons.md")
     if os.path.exists(bh): ra[f"bai_hoc/{ma}.md"] = bh
     for rel in cum.TRI_THUC + cum.GOP:
@@ -270,11 +310,12 @@ def _ban_goc(nhanh: str, rel: str) -> bytes | None:
 def thay_doi_ve_may(goc_nhanh: str | None = None) -> list[tuple[str, bytes]]:
     """Doc cay `chung` dang checkout, tra [(duong tuyet doi o may nay, du lieu moi)].
     goc_nhanh: commit cua lan dong bo truoc (de gop tri thuc 3 chieu)."""
-    ma = ma_may(); doi = {}
+    ma = ma_may(); doi = {}; bo = {_nhanh_cua(x) for x in ds_luu_tru()}
     for r, ds_tm, ds_tep in os.walk(GIT_DIR):
         ds_tm[:] = [d for d in ds_tm if d != ".git"]
         for t in ds_tep:
             f = os.path.join(r, t); rel = os.path.relpath(f, GIT_DIR).replace("\\", "/")
+            if rel in bo: continue
             loai, _, con = rel.partition("/")
             moi = doc(f)
             if loai == "code": dich = os.path.join(DA, con)
@@ -383,7 +424,17 @@ def chay(that=False) -> int:
     elif lan_dau_ca_kho: git("checkout", "--quiet", "--orphan", rieng); git("rm", "-rfq", "--ignore-unmatch", ".")
     else: git("checkout", "--quiet", "-B", rieng, GOC if co_the(GOC) else f"origin/{CHUNG}")
     goc_nhanh = git("rev-parse", "HEAD", ok=False) or None     # = ban chung lan dong bo truoc (goc gop 3 chieu)
+    try:   # 12/12: so viec > 25 KB → tu chuyen phan cu sang tasks/cu/ (phien AI doc it hon)
+        import gon_so
+        g = gon_so.gon(that)
+        if g: print(f"  Gon so viec: {g} dong cu → tasks/cu/")
+    except Exception as loi: print(f"  [!] gon so loi: {loi}")
+    lt = luu_tru_cuc_bo(that)
+    if lt: print(f"  Luu tru (data/luu_tru/): {len(lt)} tep{'' if that else ' (THU: chua chuyen)'}")
     n = ghi_vao_cay(tep_may_nay())
+    for rel in ds_luu_tru():   # go khoi nhanh → gop vao chung = xoa o chung → may kia cung luu tru
+        if os.path.isfile(os.path.join(GIT_DIR, _nhanh_cua(rel))):
+            git("rm", "-q", "--cached", "--ignore-unmatch", _nhanh_cua(rel)); os.remove(os.path.join(GIT_DIR, _nhanh_cua(rel))); n += 1
     # 07/12: M1 commit CRLF, M2 commit LF → git thay ca tep bi sua → xung dot moi sang. Chuan hoa: luu LF trong kho.
     ga = os.path.join(GIT_DIR, ".gitattributes")
     if doc(ga) != THUOC_TINH_GIT:

@@ -45,9 +45,9 @@ Máy giống một khu chợ hàng trăm sạp mở 24 giờ. Mỗi sạp là 1 
 
 ## Cụm nhiều máy (từ 02/12/2026)
 Mỗi máy 1 Tiktok Manager + nick + acc Nord riêng, chung 1 bộ code. `data/may.json` = máy này là ai (M1, M2…); danh sách máy `data/cum.json` (tự lan truyền giữa các máy). **Từ 06/12 các máy NGANG HÀNG, như nhau, học hỏi nhau, chung 1 web** — không có máy chính/phụ.
-- **Học hỏi nhau**: máy nào cũng được sửa code / skill / lời dặn nhân viên AI (`tac_vu_ai/`). Mỗi sáng `scripts/kho_chung.py --that` (M1 6:00, M2 6:15, M3 6:30…) gộp 3 chiều qua GitHub nhánh `chung`; xung đột → dừng, xem `data/kho_chung/xung_dot.txt`; bản cũ ở `data/sao_luu_code/kho_chung_*`. Bài học máy khác: `tasks/lessons_<mã>.md` — đọc cả. Tri thức chung gộp theo từng khoá; tri thức có chủ (chủ đề thử, điểm chủ đề, từ khoá) lấy nguyên bản của máy phụ trách nghiên cứu chủ đề. Xoá tệp ở 1 máy không lan sang máy kia.
-- **Việc chung cả cụm** (tim_kenh, nghien_cuu_chu_de, phong_nghien_cuu, toi_uu_tieu_de, bao_cao_tuan, day_web): mọi máy có lịch, `py -X utf8 scripts/cum.py phu-trach <viec>` quyết ai làm — máy đầu đang bật (thứ tự `phan_viec` trong cum.json rồi M1, M2…), máy đó tắt thì máy sau làm thay. `py -X utf8 scripts/cum.py` in ai đang lo việc gì.
-- **Web chung**: Cloudflare — trang Cả cụm + bảng từng máy `may/<mã>/`; hoặc `http://<máy bất kỳ>:8686/ca-cum`. Đầu mỗi trang có nút 🏢 Cả cụm | 🖥 M1 | 🖥 M2. **Đưa link cho người dùng = link Cloudflare** (`py -X utf8 scripts/link_web.py [tệp.md]`, `--day` đẩy ngay), không đưa localhost (08/12).
+- **Chung não** (12/12): `scripts/kho_chung.py --that` chạy 30 phút/lần mỗi máy, gộp 3 chiều qua GitHub nhánh `chung`: code, skill, lời dặn AI (`tac_vu_ai/`), bài học (`tasks/lessons_<mã>.md`), bộ nhớ Claude (trừ `may-nay-*`), sổ việc máy kia (`tasks/todo_<mã>.md`), tri thức (gộp từng khoá; tri thức có chủ lấy bản máy phụ trách). Không chép tay tệp sang máy kia. Bỏ tệp → ghi vào `scripts/luu_tru.txt` (cả cụm chuyển vào `data/luu_tru/`). Xung đột → `data/kho_chung/xung_dot.txt`; bản cũ `data/sao_luu_code/kho_chung_*`.
+- **Việc chung cả cụm** (tim_kenh, nghien_cuu_chu_de, phong_nghien_cuu…): `py -X utf8 scripts/cum.py phu-trach <viec>` quyết ai làm — máy đầu đang bật, tắt thì máy sau thay. `py -X utf8 scripts/cum.py` in ai đang lo gì.
+- **Web chung**: https://congty.kienhieu.id.vn → /app (cả cụm + từng máy, chat, màn hình, cần quyết). Link cho người dùng = link Cloudflare (`py -X utf8 scripts/link_web.py`), không localhost.
 - Chống trùng kênh giữa các máy: `kho_kenh.kenh_trong_app()` tự cộng kênh máy khác (qua `/api/kenh`). Luật vàng 1–2 (10 profile, 407) tính riêng từng máy.
 - Thêm máy: `tai_lieu/cum/BAT_DAU_O_DAY.md` (máy BẤT KỲ chạy `scripts/dong_goi_cum.py`, máy mới chạy `scripts/vao_cum.py --noi <IP một máy>`).
 
@@ -74,9 +74,8 @@ Mỗi máy 1 Tiktok Manager + nick + acc Nord riêng, chung 1 bộ code. `data/m
 - **"TÌNH HÌNH ĐĂNG BÀI"** → `python -X utf8 scripts/tinh_hinh_dang_bai.py`, tóm tắt 5–8 dòng.
 - **"LẤY ACC @X ĐỂ BÁN"** → `04_du_lieu_ban_acc.md`.
 
-## Cách báo cáo
+## Cách báo lại (12/12: người dùng chỉ xem web + chat)
 
-- Mọi con số chép từ file kết quả/màn hình script, không ước lượng, không tự tính lại khi script đã in.
-- Mở đầu bằng 1–2 câu kết luận ("Hôm qua máy đăng bình thường, 2 nick có video mới bị ẩn"), rồi bảng ngắn, rồi việc cần người dùng quyết.
-- Nick nào không đọc được thì ghi "CHƯA KIỂM", không ghi "sạch".
-- Xong việc: ghi vào `tasks/todo.md` (ngày, lệnh, kết quả, việc để lại).
+- KHÔNG viết file báo cáo .md. Trả lời trong chat ≤5 dòng: 1 câu kết luận + việc cần người dùng quyết. Số liệu dài → để web hiện.
+- Con số chép từ kết quả script, không ước lượng. Nick không đọc được ghi "CHƯA KIỂM", không ghi "sạch".
+- Xong việc: `tasks/todo.md` ≤3 dòng (ngày, việc, kết quả, việc để lại).

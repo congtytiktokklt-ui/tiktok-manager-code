@@ -171,7 +171,12 @@ def ai_nhap(that: bool) -> list[str]:
 
 def ai_thieu() -> list[str]:
     """Task AI trong tac_vu_ai.json ma may nay chua tao (Claude can tao bang scheduled-tasks)."""
-    return [t["taskId"] for t in ds_ai() if not os.path.exists(os.path.join(TASK_AI, t["taskId"], "SKILL.md"))]
+    # 12/12: task 'may': 'dien_thoai' chi may cam dien thoai (co C:\code\phone_tiktok) tao → may khac bo qua
+    # (truoc day M1 bi nhac thieu 'bac-si-dien-thoai' moi lan chay)
+    co_dt = os.path.isdir(r"C:\code\phone_tiktok")
+    return [t["taskId"] for t in ds_ai()
+            if (co_dt or t.get("may") != "dien_thoai")
+            and not os.path.exists(os.path.join(TASK_AI, t["taskId"], "SKILL.md"))]
 
 
 THUOC_TINH_GIT = (b"# 07/12: luu LF trong kho (M1 CRLF / M2 LF tung lam xung dot ca tep)\n* text=auto\n*.bat text eol=crlf\n*.cmd text eol=crlf\n*.ps1 text eol=crlf\n"

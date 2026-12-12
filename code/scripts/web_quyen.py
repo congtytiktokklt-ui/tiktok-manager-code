@@ -225,7 +225,9 @@ def trang_cho(x: dict) -> bytes:
     if x.get("trang_thai") == "tu_choi":
         return _trang("<h1>⛔ Thiết bị này không được vào</h1><p>Admin đã từ chối hoặc thu hồi quyền.</p>", "Không được vào")
     return _trang(f'<h1>⏳ Đã gửi yêu cầu</h1><p>Thiết bị <b>{e(x.get("ten", ""))}</b> đang chờ admin đồng ý.</p>'
-                  '<p><small>Trang tự kiểm lại mỗi 15 giây — admin đồng ý xong sẽ tự vào.</small></p>', "Chờ đồng ý", lam_moi=15)
+                  '<p><small>Admin bấm đồng ý là trang tự vào (kiểm 2 giây/lần).</small></p>'
+                  "<script>setInterval(()=>fetch('/quyen-trang-thai',{cache:'no-store'}).then(r=>r.json()).then(j=>{"
+                  "if(j.tt==='duyet')location.href='/';else if(j.tt!=='cho')location.reload()}).catch(()=>{}),2000)</script>", "Chờ đồng ý")
 
 
 def _gio(t: float) -> str:
@@ -255,7 +257,8 @@ def trang_quyen() -> bytes:
             khoi += f"<h3>{tieu} ({len(hang[k])})</h3><table>{''.join(hang[k]) or '<tr><td><small>(trống)</small></td></tr>'}</table>"
     return _trang('<p><a href="/">← Về web</a></p><h1>👥 Ai được vào web</h1>'
                   '<p><small>Admin = được đồng ý / thu hồi người khác.</small></p>' + khoi,
-                  "Duyệt quyền", lam_moi=30)
+                  "<script>let n0=null;setInterval(()=>fetch('/quyen-so',{cache:'no-store'}).then(r=>r.json()).then(j=>{"
+                  "if(n0!==null&&j.n!==n0)location.reload();n0=j.n}).catch(()=>{}),3000)</script>", "Duyệt quyền")
 
 
 def main() -> None:

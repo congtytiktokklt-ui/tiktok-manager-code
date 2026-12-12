@@ -28,6 +28,19 @@ import db_app, soi_studio as ss
 OUT = os.path.join(DA, "data", "suc_khoe_nick"); os.makedirs(OUT, exist_ok=True)
 TEP_LUAT = os.path.join(OUT, "luat.json")
 BAY_GIO = time.time()
+
+def ten_nick(acc) -> str:
+    """12/12: ten @ gon. tiktok_account co the la JSON day du cua TikTok (web/bao cao tung in ca khoi JSON),
+    app dien thoai luu kem '@' (hien '@@ten'). Tra ve ten khong co '@'."""
+    s = str(acc or "").strip()
+    if s.startswith("{"):
+        try:
+            d = json.loads(s); u = d.get("user", d)
+            s = u.get("uniqueId") or u.get("unique_id") or u.get("nickName") or ""
+        except ValueError:
+            m = re.search(r'"uniqueId"\s*:\s*"([^"]+)"', s); s = m.group(1) if m else ""
+    return s.lstrip("@")
+
 DDMM = dt.datetime.now().strftime("%d%m")
 NGAY = 86400
 
@@ -166,13 +179,13 @@ def khoa_hoi_suc():
     for sr, m in may.items():
         a = m.get("acc") or {}
         if not a.get("nick"): trong += 1; continue
-        if not a.get("pid_pc"): chua_noi.append(f"{m.get('ten', sr)} @{a['nick']}"); continue
+        if not a.get("pid_pc"): chua_noi.append(f"{m.get('ten', sr)} @{ten_nick(a['nick'])}"); continue
         p = int(a["pid_pc"]); vao = ts(a.get("ngay_vao"))
         sk = [s for s in su_kien.get(p, []) if s.get("luc", "") >= (a.get("ngay_vao") or "")]
         nuoi = [s for s in sk if s.get("loai") == "nuoi"]
         n7 = [s for s in nuoi if (ts(s["luc"]) or 0) >= BAY_GIO - 7 * NGAY]
         la = [s for s in sk if s.get("loai") in ("man_la", "bi_dang_xuat", "vi_pham", "bo_luot")]
-        giuong[p] = {"may": m.get("ten", sr), "so": m.get("so"), "serial": sr, "nick": a["nick"], "che_do": a.get("che_do", ""),
+        giuong[p] = {"may": m.get("ten", sr), "so": m.get("so"), "serial": sr, "nick": ten_nick(a["nick"]), "che_do": a.get("che_do", ""),
                      "ngay_vao": ngay(vao), "vao_ts": vao, "so_ngay_vien": round((BAY_GIO - vao) / NGAY, 1) if vao else None,
                      "nuoi_7": {"luot": len(n7), "phut": round(sum(s.get("giay", 0) for s in n7) / 60, 1),
                                 "video": sum(s.get("so_video", 0) for s in n7), "tim": sum(s.get("so_tim", 0) for s in n7)},
@@ -287,7 +300,7 @@ def cham(L=None):
             tt = "cham"
         else:
             tt = "khoe"
-        x["nick"] = acc
+        x["nick"] = ten_nick(acc)
         if p in giuong:   # 08/12: dang nam vien o dien thoai — tinh trang PC giu o "tt_pc", moc tinh tu ngay vao vien
             gv = giuong[p]; x["dien_thoai"] = gv; x["tt_pc"] = tt
             tt, tu = "hoi_suc", gv.get("vao_ts") or tu

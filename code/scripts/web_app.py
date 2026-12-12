@@ -48,6 +48,27 @@ nav.tab a .so{background:#dc2626;color:#fff;border-radius:9px;font-size:10px;pad
 .dong small{color:#64748b}.nut{display:inline-block;margin-top:8px;padding:9px 14px;border-radius:10px;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;font-size:14px;border:0}
 .nut.phu{background:#e2e8f0;color:#0f172a}details summary{cursor:pointer;color:#475569;font-size:14px;padding:4px 0}
 .tai{color:#94a3b8;text-align:center;padding:30px 0}
+/* 12/12 muot: hieu ung nhe, GPU (transform/opacity), tat khi may bat "giam chuyen dong" */
+@view-transition{navigation:auto}
+.dau{view-transition-name:dau}nav.tab{view-transition-name:tab}
+::view-transition-old(root){animation:.16s ease both mo-ra}::view-transition-new(root){animation:.22s ease both mo-vao}
+@keyframes mo-ra{to{opacity:0}}@keyframes mo-vao{from{opacity:0;transform:translateY(6px)}}
+@keyframes len{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes sang{0%{background-position:-200px 0}100%{background-position:200px 0}}
+@supports not (view-transition-name:a){main{animation:len .28s ease both}}
+.hien>.the,.hien>div>.the,.hien>details{animation:len .32s cubic-bezier(.2,.7,.3,1) both}
+.hien>:nth-child(2),.hien>div:nth-child(2)>.the{animation-delay:.04s}.hien>:nth-child(3){animation-delay:.08s}
+.hien>:nth-child(4){animation-delay:.12s}.hien>:nth-child(n+5){animation-delay:.16s}
+.xong>.the,.xong>div>.the,.xong>details{animation:none}
+a.dong,.nut,nav.tab a{transition:transform .12s ease,background-color .2s}
+a.dong:active,.nut:active{transform:scale(.97)}nav.tab a:active{transform:scale(.9)}
+nav.tab a.on b{animation:nhun .3s ease}@keyframes nhun{40%{transform:scale(1.18)}}
+details summary{list-style:none;display:flex;align-items:center;gap:6px}details summary::-webkit-details-marker{display:none}
+details summary::before{content:'›';font-size:20px;line-height:1;color:#94a3b8;transition:transform .22s ease;display:inline-block;width:12px}
+details[open]>summary::before{transform:rotate(90deg)}
+details.mo>:not(summary){animation:len .26s ease both}
+.tai{background:linear-gradient(90deg,transparent,#e2e8f0aa,transparent) #f8fafc;background-size:200px 100%;background-repeat:no-repeat;animation:sang 1.2s linear infinite;border-radius:14px}
+@media (prefers-reduced-motion:reduce){*,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important}}
 """
 
 TAB = [("app", "🏠", "Hôm nay", "/app", False), ("nc", "🔬", "Nghiên cứu", "/nghien-cuu", False), ("chat", "💬", "Chat", "{may1}/chat", True),
@@ -101,6 +122,19 @@ function layMay(api,fn,ms){const K=m=>'v1|'+m.goc+'|'+api,xong=DS_MAY.map(()=>0)
 function soQuyet(ds){if(!ds)return layMay('live',soQuyet);
  let n=0;ds.forEach(d=>{if(d&&d.cho_duyet)n+=Object.values(d.cho_duyet).filter(v=>v.loai==='quyet').length});
  const b=document.getElementById('so-quyet');if(b){b.hidden=!n;b.textContent=n}}
+// 12/12 muot: chi ve lai khi noi dung DOI, giu trang thai mo/gap cua <details data-k>, hieu ung hien chi lan dau (moi=true: hien lai)
+function dat(el,h,moi){if(typeof el==='string')el=document.querySelector(el);if(!el||el._h===h)return;
+ const mo={};el.querySelectorAll('details[data-k]').forEach(d=>mo[d.dataset.k]=d.open);
+ const sy=document.querySelector('main')?.scrollTop;if(moi||!el._h){el.classList.remove('xong');el.classList.add('hien');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.add('xong'),700)}
+ el._h=h;window._datLuc=Date.now();el.innerHTML=h;el.querySelectorAll('details[data-k]').forEach(d=>{if(d.dataset.k in mo)d.open=mo[d.dataset.k]});
+ const m=document.querySelector('main');if(m&&sy!=null&&!moi)m.scrollTop=sy}
+// mo the (nguoi bam) → noi dung truot vao; mo lai do dat() ve lai thi khong
+document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS'||!d.open||Date.now()-(window._datLuc||0)<80)return;
+ d.classList.remove('mo');void d.offsetWidth;d.classList.add('mo');setTimeout(()=>d.classList.remove('mo'),320)},true);
+// cham vao link → tai truoc trang (mo tab nhanh hon)
+(()=>{const da=new Set();const t=e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.origin!==location.origin||da.has(a.href)||a.href===location.href)return;
+ da.add(a.href);const l=document.createElement('link');l.rel='prefetch';l.href=a.href;document.head.appendChild(l)};
+ document.addEventListener('touchstart',t,{passive:true});document.addEventListener('mouseover',t)})();
 """
 
 
@@ -195,9 +229,9 @@ function ve(ds){let tong={fl:0,tang:0,nick:0,ok:0,loi:0};const the=ds.map((d,i)=
  <div class="o"><div class="s">${f(c.nick_chet)}</div><div class="t">nick chết</div></div><div class="o"><div class="s">${f(c.o_trong_gb)} GB</div><div class="t">ổ trống</div></div>
  <div class="o"><div class="s">${d.tri_duyet_mo??'–'} · ${d.chat_chay||0}</div><div class="t">trình duyệt · chat AI</div></div></div></div>`}).join('');
  const bc=[];ds.forEach((d,i)=>{if(d)(d.bao_cao_hom_nay||[]).forEach(b=>bc.push({...b,ma:DS_MAY[i].ma,goc:DS_MAY[i].goc}))});
- $('#noi').innerHTML=`<div class="the"><div class="nho">Cả cụm · ${f(tong.nick)} nick</div><div class="lon">+${f(tong.tang)} fl</div>
+ dat('#noi',`<div class="the"><div class="nho">Cả cụm · ${f(tong.nick)} nick</div><div class="lon">+${f(tong.tang)} fl</div>
  <div class="nho">tổng ${f(tong.fl)} fl · đăng hôm nay ✅ ${f(tong.ok)} ❌ ${f(tong.loi)}</div></div>`+the+
- `<div id="lo">${LO_HTML}</div><div id="ai">${AI_HTML}</div><div id="do">${DO_HTML||'<div class="the tai">Đang tải biểu đồ…</div>'}</div>`;
+ `<div id="lo">${LO_HTML}</div><div id="ai">${AI_HTML}</div><div id="do">${DO_HTML||'<div class="the tai">Đang tải biểu đồ…</div>'}</div>`);
  soQuyet(ds)}
 function tai(){if(document.visibilityState!=='visible')return;layMay('live',ve)}
 // ---- bieu do (SVG tu ve, khong thu vien) ----
@@ -226,15 +260,15 @@ function veDo(ds){/* gop cac may theo ngay */
   bd('Số nick',ng,[{ten:'nick',v:c('nick_doc')},{ten:'bật lịch',v:c('bat_lich')},{ten:'đứng im',v:c('dung_yen')}],{tu0:1})+
   bd('Nick qua mốc',ng,[{ten:'≥100 fl',v:c('moc100')},{ten:'≥1k fl',v:c('moc1k')}],{tu0:1})+
   bd('View trung vị / video',ng,[{ten:'view',v:tb('view_tv').map(v=>v==null?null:Math.round(v))}],{tu0:1});
- const e=document.getElementById('do');if(e)e.innerHTML=DO_HTML}
+ dat(document.getElementById('do'),DO_HTML)}
 let LO_HTML='';
 function veLo(ds){const R=[];ds.forEach((d,i)=>(d&&d.ds||[]).forEach(x=>R.push({...x,m:DS_MAY[i].ma})));R.sort((a,b)=>a.lo<b.lo?1:-1);
  const tt=x=>!x.dang_nhap?'⏳ chưa đăng nhập':!x.bat_lich?'🛁 đang ngâm':!x.bai_ok?'⏳ chờ bài đầu':'';
- LO_HTML=`<details class="the" open><summary style="color:inherit"><b>🆕 Nick mới theo lô</b> <span class="nho">(14 ngày · chạm để gập)</span></summary>`+R.slice(0,14).map(x=>{const pl=(x.bai_ok+x.bai_loi)?Math.round(100*x.bai_loi/(x.bai_ok+x.bai_loi)):0;
+ LO_HTML=`<details class="the" data-k="lo"><summary style="color:inherit"><b>🆕 Nick mới theo lô</b> <span class="nho">(14 ngày · chạm để mở)</span></summary>`+R.slice(0,14).map(x=>{const pl=(x.bai_ok+x.bai_loi)?Math.round(100*x.bai_loi/(x.bai_ok+x.bai_loi)):0;
   return`<div class="dong"><b>${x.lo.slice(8,10)}/${x.lo.slice(5,7)}</b> · ${x.m} · ${x.nick} nick <small>#${x.id}</small> ${tt(x)?'<span class="nhan n-chay">'+tt(x)+'</span>':''}
   <div class="nho">bật ${x.bat_lich}/${x.nick} · bài ✅${f(x.bai_ok)} ❌${f(x.bai_loi)}${pl>=10?' <span class="xuong">('+pl+'% lỗi)</span>':''} · view tv ${f(x.view_tv)}${x.pt_0view>=10?' · <span class="xuong">0 view '+x.pt_0view+'%</span>':''}${x.pt_trung>=10?' · <span class="xuong">Trùng '+x.pt_trung+'%</span>':''}
   · có fl ${x.co_fl}/${x.nick} · <b>+${f(x.fl_ngay,2)}</b> fl/nick/ngày</div></div>`}).join('')+`</details>`;
- const e_=document.getElementById('lo');if(e_)e_.innerHTML=LO_HTML}
+ dat(document.getElementById('lo'),LO_HTML)}
 function taiLo(){layMay('lo',veLo)}
 let AI_HTML='';
 function veAI(ds){const t={};ds.forEach(a=>((a&&a.ds)||[]).forEach(r=>{const o=t[r.ngay]||(t[r.ngay]={ngay:r.ngay});['tu_chay','nguoi_dung','chat_web','phu'].forEach(k=>o[k]=(o[k]||0)+(r[k]||0))}));
@@ -243,7 +277,7 @@ function veAI(ds){const t={};ds.forEach(a=>((a&&a.ds)||[]).forEach(r=>{const o=t
  const tb=(a,b)=>{const x=R.slice(a,b).map(r=>r.tu_chay);return x.length?x.reduce((p,q)=>p+q,0)/x.length:0},truoc=tb(-6,-2),nay=R[R.length-1].tu_chay;
  AI_HTML=bd('🤖 Lượt AI mỗi ngày (triệu token, cả cụm)',ng,[{ten:'tự chạy',v:c('tu_chay')},{ten:'bạn hỏi',v:c('nguoi_dung'),mau:'#94a3b8'},{ten:'chat web',v:c('chat_web'),mau:'#10b981'},{ten:'phụ',v:c('phu'),mau:'#f59e0b'}],{cot:1})
   .replace('</h2>',`</h2><div class="nho">Tự chạy hôm nay <b>${f(nay,1)}</b> · TB 4 ngày trước <b>${f(truoc,1)}</b>${truoc?` → <b class="${nay<=truoc?'len':'xuong'}">${nay<=truoc?'giảm':'tăng'} ${f(Math.abs(100*(1-nay/truoc)))}%</b>`:''}</div>`);
- const e_=document.getElementById('ai');if(e_)e_.innerHTML=AI_HTML}
+ dat(document.getElementById('ai'),AI_HTML)}
 function taiAI(){layMay('luot-ai',veAI)}
 function taiDo(){layMay('do',veDo)}
 tai();taiDo();taiLo();taiAI();setInterval(tai,20000);setInterval(()=>{if(document.visibilityState==='visible'){taiDo();taiLo()}},600000);document.addEventListener('visibilitychange',tai);
@@ -317,9 +351,9 @@ function veTL(ds){
  return db.map(d=>`<div class="the"><h2>💡 Phát hiện đòn bẩy +fl — ${d.m.ma}</h2><div class="nho">${e(d.luc||'')} · ${f(d.n_nick)} nick · +fl TB ${f(d.tb,2)} · đứng im ${f(d.pt_dung_im,1)}%</div><ul style="padding-left:18px;margin:6px 0">${nb(d.noi_bat)}</ul></div>`).join('')+
   `<div class="the"><h2>📚 Tài liệu nghiên cứu</h2>${tl.map(x=>`<a class="dong" href="${x.m.goc}/xem?f=${encodeURIComponent(x.rel)}">${e(x.tieu_de)}<br><small>${x.m.ma} · ${e(x.nhom)} · ${e(x.luc)}</small></a>`).join('')||'<div class="nho">Chưa có.</div>'}</div>`}
 function ve(){const api={cd:'chu-de',tn:'thi-nghiem',tl:'nghien-cuu'}[MUC];const k=MUC;
- if(DL[k]){$('#noi').innerHTML=(k==='cd'?veCD:k==='tn'?veTN:veTL)(DL[k]);return}
+ if(DL[k]){dat('#noi',(k==='cd'?veCD:k==='tn'?veTN:veTL)(DL[k]),1);return}
  $('#noi').innerHTML='<div class="tai">Đang tính…</div>';
- layMay(api,ds=>{DL[k]=ds;if(MUC===k)$('#noi').innerHTML=(k==='cd'?veCD:k==='tn'?veTN:veTL)(ds)})}
+ layMay(api,ds=>{DL[k]=ds;if(MUC===k)dat('#noi',(k==='cd'?veCD:k==='tn'?veTN:veTL)(ds),1)})}
 document.querySelectorAll('.chon button').forEach(b=>b.onclick=()=>chon(b.dataset.m));chon(MUC);soQuyet();
 setInterval(()=>{if(document.visibilityState==='visible'){DL={};ve()}},600000);
 """
@@ -364,8 +398,8 @@ function tai(){layMay('live',ds=>{
  const the=x=>`<div class="the"><div class="nho">${x.m.ma} · từ ${e(x.tu_ngay)}</div><div style="margin:4px 0 6px"><b>${e(x.viec)}</b></div><div class="nho">Đề xuất: ${e(x.de_xuat)}</div>`+
   (ADMIN?`<div id="q-${x.k}"><button class="nut" onclick="quyet('${x.m.goc}','${x.k}','dong_y')">✅ Đồng ý</button> <button class="nut phu" onclick="quyet('${x.m.goc}','${x.k}','khong')">✖ Không</button>
    <a class="nut phu" href="${x.m.goc}/chat?nhap=${encodeURIComponent('Về việc chờ quyết "'+x.k+'" ('+x.viec+'): ')}">💬 Bàn</a></div>`:'')+`</div>`;
- $('#noi').innerHTML=(q.length?q.map(the).join(''):'<div class="the">✅ Không có việc nào cần bạn quyết.</div>')+
-  (t.length?`<details class="the"><summary>👀 Đang theo dõi (${t.length}) — không cần bạn làm gì</summary>${t.map(x=>`<div class="dong"><b>${e(x.viec)}</b><br><small>${x.m.ma} · ${e(x.de_xuat)}</small></div>`).join('')}</details>`:'');
+ dat('#noi',(q.length?q.map(the).join(''):'<div class="the">✅ Không có việc nào cần bạn quyết.</div>')+
+  (t.length?`<details class="the" data-k="td"><summary>👀 Đang theo dõi (${t.length}) — không cần bạn làm gì</summary>${t.map(x=>`<div class="dong"><b>${e(x.viec)}</b><br><small>${x.m.ma} · ${e(x.de_xuat)}</small></div>`).join('')}</details>`:''));
  const b=document.getElementById('so-quyet');if(b){b.hidden=!q.length;b.textContent=q.length}})}
 function quyet(goc,ma,y){const ghi=y==='dong_y'?prompt('Đồng ý — Claude sẽ làm theo đề xuất. Ghi thêm gì không? (để trống cũng được)',''):'';if(ghi===null)return;
  if(y==='khong'&&!confirm('Không làm việc này?'))return;const o=document.getElementById('q-'+ma);o.innerHTML='<span class="nho">⏳ Đang ghi…</span>';

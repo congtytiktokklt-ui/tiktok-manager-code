@@ -60,7 +60,9 @@ def doi(p):
                            capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=DA)
         out = r.stdout + r.stderr
         if "Đã ghi sổ" not in out:
-            if "Không có kênh" in out and not them: continue
+            # 12/12: doi_kenh_1nick bao "Het kenh cung chu de ... → khong doi" (khong phai "Khong co kenh") → truoc day KHONG thu
+            # --khac-chu-de nen 11/18 nick chet view ket lai moi sang. Ca 2 cau deu phai thu khac chu de.
+            if ("Không có kênh" in out or "Hết kênh cùng chủ đề" in out) and not them: continue
             return {"xong": False, "ghi_chu": (out.strip().splitlines() or [""])[-1][:160]}
         chon = (re.findall(r"→ chọn (\S+)", out) or [""])[-1]
         bat = bool(re.search(rf"{p} BẬT ok", out)); gc = "khác chủ đề" if them else ""

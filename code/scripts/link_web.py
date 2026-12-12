@@ -31,7 +31,10 @@ TEP_LOG = os.path.join(DA, "data", "web_tinh", "lan_day.json")
 
 # Link web chung CA CUM — nam trong CODE CHUNG (kho_chung chep sang moi may) vi may khong day web
 # (vd M2) khong co data/cloudflare.json dung. Sau nay gan ten mien rieng → CHI sua dong nay.
-WEB_CHUNG = "https://cong-ty-tiktok-a8fa17.pages.dev"
+# 12/12: WEB SONG qua Cloudflare Tunnel (scripts/duong_ham.py) — M1+M2 cung phuc vu, dang nhap email (Access).
+# Ban tinh Pages cu (du phong, se tat): https://cong-ty-tiktok-a8fa17.pages.dev
+WEB_CHUNG = "https://congty.kienhieu.id.vn"
+WEB_SONG = True
 
 
 def goc_web() -> str:
@@ -48,6 +51,9 @@ def link_tep(rel: str) -> str:
     """Link thang toi 1 tep bao cao cua MAY NAY tren web Cloudflare (giong cach web_bang.link_xem_tinh dat ten)."""
     rel = os.path.relpath(os.path.abspath(rel), DA) if os.path.isabs(rel) or os.path.exists(rel) else rel
     rel = rel.replace("\\", "/")
+    if WEB_SONG:   # web song: thay ngay, khong can day
+        from urllib.parse import quote
+        return f"{goc_web()}/may/{ma_may()}/xem?f=" + quote(rel)
     return f"{goc_web()}/may/{ma_may()}/xem/" + re.sub(r"[^A-Za-z0-9_.-]", "_", rel)   # Cloudflare tu bo duoi .html
 
 
@@ -75,10 +81,13 @@ def main() -> int:
     ai = ai_day()
     cuoi = lan_day_cuoi()
     if cuoi: print(f"Lần đẩy cuối (máy này đẩy): {time.strftime('%H:%M %d/%m', time.localtime(cuoi))}")
-    print(f"Máy đang đẩy web: {ai or '(không hỏi được cụm)'} — tự đẩy ~2 tiếng/lần")
+    if not WEB_SONG: print(f"Máy đang đẩy web: {ai or '(không hỏi được cụm)'} — tự đẩy ~2 tiếng/lần")
     for t in tep:
         co = os.path.exists(os.path.join(DA, t)) or os.path.exists(t)
         print(f"Link báo cáo: {link_tep(t)}" + ("" if co else "   [!] tệp chưa có trên máy"))
+    if day and WEB_SONG:
+        print("Web sống (đường hầm): báo cáo hiện NGAY, không cần đẩy. (Tệp chưa có trong danh sách báo cáo của web → link báo 'Không xem được'.)")
+        return 0
     if day:
         if ai and ai != toi:
             # 08/12: nho may day web day ho qua SSH (may_kia.py) — truoc chi bao "cho ≤ 2 tieng"
@@ -98,7 +107,7 @@ def main() -> int:
         dong = [x for x in (r.stdout or "").splitlines() if x.strip()]
         print(("Đã đẩy web: " if r.returncode == 0 else "Đẩy web LỖI: ") + (dong[-1] if dong else (r.stderr or "")[-300:]))
         return r.returncode
-    elif tep and cuoi:
+    elif tep and cuoi and not WEB_SONG:
         moi = [t for t in tep if os.path.exists(os.path.join(DA, t)) and os.path.getmtime(os.path.join(DA, t)) > cuoi]
         if moi: print(f"Lưu ý: {len(moi)} tệp viết sau lần đẩy cuối → lên web ở lần đẩy kế (≤ ~2 tiếng).")
     return 0

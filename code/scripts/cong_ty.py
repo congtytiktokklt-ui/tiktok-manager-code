@@ -123,12 +123,6 @@ def den(gt, xanh, vang, cao_la_tot=True):
     return "🟢" if gt <= xanh else ("🟡" if gt <= vang else "🔴")
 
 
-def viec_mot() -> set:
-    """Ten task Windows 'may': 'mot' (chi 1 may trong cum lam) trong scripts/tac_vu_cum.json."""
-    try: return {t["ten"] for t in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tac_vu_cum.json"), encoding="utf-8"))["ds"] if t.get("may") == "mot"}
-    except (OSError, ValueError, KeyError): return set()
-
-
 def _web_dang_song(cong: int = 8686) -> bool:
     """Web tra loi tren cong nay khong (task web bi ghi -1 khi bi dung de khoi dong lai)."""
     try:
@@ -152,8 +146,6 @@ def task_windows():
                 ten = p[0].replace("TiktokManager - ", "")
                 if ten == "web bang dieu khien" and ma not in (0, 267009) and _web_dang_song():
                     tt = "OK"   # 09/12: web van tra loi (task bi dung de khoi dong lai, khong phai loi)
-                if ma == 1 and ten in viec_mot():   # 12/12: viec chung ca cum, may khac phu trach → cum.py phu-trach tra 1 = BO QUA, khong phai loi
-                    tt = "bỏ qua (máy khác làm)"
                 if p[1] == "Disabled": tt = "tạm tắt"   # 04/12: task tat co chu dich (vd nick moi gac lo 03/12) khong tinh la loi
                 ds.append({"ten": ten, "lan_cuoi": p[2] if not p[2].startswith("1999") else "-", "ket_qua": tt})
         return ds
@@ -509,12 +501,7 @@ ul{{margin:0;padding-left:18px}} li{{margin:4px 0}} small{{color:var(--mo)}} .ro
     try: subprocess.run([sys.executable, "-X", "utf8", os.path.join(DA, "scripts", "tu_kiem.py")], cwd=DA, capture_output=True, timeout=120,
                         creationflags=0x08000000)
     except (OSError, subprocess.SubprocessError) as ex: print("tu_kiem lỗi:", ex)
-    # 04/12: day ban web len Cloudflare (chi khi data/cloudflare.json "bat": true, may chinh, 2 tieng/lan) — chay nen
-    try:
-        subprocess.Popen([sys.executable, "-X", "utf8", os.path.join(DA, "scripts", "xuat_web_tinh.py"), "--tu-dong"], cwd=DA,
-                         stdout=open(os.path.join(RA, "log_cloudflare.txt"), "w", encoding="utf-8"), stderr=subprocess.STDOUT,
-                         creationflags=0x08000000)
-    except OSError as ex: print("Không gọi được xuat_web_tinh:", ex)
+    # 12/12: BO day web len Cloudflare Pages (nguoi dung: 'khong can day len web nua') — web song qua duong ham congty.kienhieu.id.vn
 
 
 if __name__ == "__main__":

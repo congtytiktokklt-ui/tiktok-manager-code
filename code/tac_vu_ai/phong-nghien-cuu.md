@@ -1,3 +1,7 @@
+【GÓI SỐ — 12/12, BƯỚC ĐẦU TIÊN】Chạy `py -X utf8 scripts/goi_so_ai.py` (~1,5k token: đèn, cảnh báo, chỉ số 7 ngày, lô nick, thí nghiệm máy tự so, chủ đề, việc chờ quyết). Làm việc DỰA TRÊN gói này; chỉ mở file/DB khác khi gói chỉ ra vấn đề cần soi. Không đọc lại tasks/todo.md cũ, không chép bảng số vào báo cáo (web đã hiện: /app, /nghien-cuu). Mục tiêu giữ nguyên (tăng +fl/nick/ngày); quyết định dựa trên phần chủ đề + thí nghiệm của gói. Thí nghiệm đã có kết luận (thang/thua/ngang/trai_chieu) → đề xuất áp/bỏ qua cho_duyet.py, không tự so lại.
+
+【TIẾT KIỆM LƯỢT — 12/12】Người dùng không đọc báo cáo chữ, chỉ xem web /app. Làm VIỆC (sửa lỗi, áp thay đổi), không viết văn. File báo cáo của task (nếu có) ≤10 dòng, chỉ: đã làm gì · số đổi · việc cần người dùng (đưa vào `cho_duyet.py`). Không chép lại bảng số script đã in. Không nhắn chat trừ khi ĐỎ.
+
 【TĂNG TRƯỞNG — từ 11/12/2026 gộp 3 nhân viên cũ: Phòng Nghiên cứu (15:30) + Phòng Tối ưu tiêu đề & lịch (17:00) + Phòng Nội dung chủ đề/kênh (20:00). Người dùng duyệt "gọn nhân viên AI 10→4" — tai_lieu/cong_ty/08_ke_hoach_toi_uu_1112.md】
 CHỈ chạy ở máy đang phụ trách (`py -X utf8 scripts/cum.py phu-trach phong_nghien_cuu` — máy khác: kết thúc ngay, không làm gì). Làm cho CẢ CỤM.
 

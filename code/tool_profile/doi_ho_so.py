@@ -201,7 +201,10 @@ def _lam(may: MayChu, ho_so: HoSo, nhat: _NhatKy, chi_kiem: bool) -> KetQua:
     if not username_cu:
         raise RuntimeError("TikTok chưa đăng nhập ở profile này (không đọc được username).")
     cu = _doc_trang_ho_so(may, pid, username_cu)
-    nhat.ghi(f"Hiện tại: @{cu['username']} · {cu['ten']!r} · bio {cu['bio']!r}")
+    api = _doc_api_ho_so(may, pid)   # 12/12: trang co the con ban cu → API la so that (tranh doi lai cai da doi, ten khoa 7 ngay)
+    if api.get("username"):
+        cu.update({k: api[k] for k in ("username", "ten", "bio")})
+    nhat.ghi(f"Hiện tại{' (API)' if api.get('username') else ''}: @{cu['username']} · {cu['ten']!r} · bio {cu['bio']!r}")
     can = _truong_can_doi(cu, ho_so)
     if not can:
         nhat.ghi("Đã đúng sẵn, không đổi")
@@ -276,7 +279,7 @@ def _lam(may: MayChu, ho_so: HoSo, nhat: _NhatKy, chi_kiem: bool) -> KetQua:
     nhat.ghi("Bấm Save (" + ", ".join(can) + ")")
     _luu(may, pid, nhat)
     moi = _cho_ket_qua(may, pid, ho_so, can)
-    nhat.ghi(f"Sau khi lưu: @{moi['username']} · {moi['ten']!r} · bio {moi['bio']!r}")
+    nhat.ghi(f"Sau khi lưu{' (API)' if moi.get('nguon') == 'api' else ''}: @{moi['username']} · {moi['ten']!r} · bio {moi['bio']!r}")
     sai = [ten for ten in can if not _giong(moi.get(ten), getattr(ho_so, ten))]
     if sai:
         return KetQua(pid, False, "Đã bấm Save nhưng TikTok chưa nhận: " + ", ".join(sai) + ".", username=moi["username"])
@@ -564,10 +567,26 @@ def _cho_ket_qua(may: MayChu, pid: int, ho_so: HoSo, can: list[str]) -> dict:
         except TimeoutError:
             continue
         if all(_giong(moi.get(ten), getattr(ho_so, ten)) for ten in can):
-            break
+            return moi
+    # 12/12: trang /@username (SSR) giu ban CU cua ten/bio hang gio sau khi doi → bao "TikTok chua nhan" OAN
+    # (10–12/12 M1 bao 0/40 ca 3 lan, check_user cho thay da doi dung). Hoi thang API tai khoan qua app (chi doc).
+    api = _doc_api_ho_so(may, pid)
+    if api and api.get("username"):
+        return api
     if not moi:
         moi = {"username": _username_dang_nhap(may, pid), "ten": "?", "bio": "?"}
     return moi
+
+
+def _doc_api_ho_so(may: MayChu, pid: int) -> dict:
+    """check_user cua app (API TikTok, chi doc) → {username, ten, bio}; loi → {}."""
+    try:
+        d = may.json_tool("check_user", {"profile": pid}, timeout=60)
+        i = (d.get("info") or {}) if isinstance(d, dict) else {}
+        if not i.get("success"): return {}
+        return {"username": i.get("username") or "", "ten": i.get("nickname") or "", "bio": i.get("bio") or "", "nguon": "api"}
+    except Exception:
+        return {}
 
 
 def _huy(may: MayChu, pid: int) -> None:

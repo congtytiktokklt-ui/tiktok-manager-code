@@ -153,7 +153,7 @@ def tab_dien_thoai() -> str:
         mang = (f'{e((px.get("loai") or "").upper())} {e(px.get("nuoc", ""))}' if px else '<span style="color:var(--do)">chưa gắn proxy</span>')
         ip_nuoc = (g.get("ip_cuoi") or {}).get("nuoc")
         if ip_nuoc and px and ip_nuoc != (px.get("nuoc") or ip_nuoc): mang += f' <span style="color:var(--do)">IP ra {e(ip_nuoc)}!</span>'
-        nick = (f'@{e(a["nick"])}<small>#{e(a.get("pid_pc") or "chưa nối PC")} · vào {e(a.get("ngay_vao", ""))}</small>' if a.get("nick")
+        nick = (f'@{e(str(a["nick"]).lstrip("@"))}<small>#{e(a.get("pid_pc") or "chưa nối PC")} · vào {e(a.get("ngay_vao", ""))}</small>' if a.get("nick")
                 else '<span class="mo">(giường trống)</span>')
         suc = (f'{e(sk.get("den", ""))} {e(sk.get("nhan", ""))}<small>{e(b.get("buoc", ""))}</small>' if a.get("nick") else "")
         if g.get("serial") in ket:
@@ -166,7 +166,7 @@ def tab_dien_thoai() -> str:
     th = "<thead><tr><th>Máy</th><th>Nick</th><th>Sức khoẻ · bước tiếp</th><th>Nuôi 7 ngày</th><th>Mạng</th><th>Pin</th></tr></thead>"
     bang = f'<div class="khoi"><h2>🛏 {len(ds_g)} giường</h2><div class="cuon"><table>{th}<tbody>{"".join(hang)}</tbody></table></div></div>'
     ds_uv = uv.get("ung_vien", [])
-    li = "".join(f'<li>#{e(u["pid"])} @{e(u.get("nick", ""))} · {e(u.get("fl") if u.get("fl") is not None else "?")} fl · {e(u.get("tinh_trang", ""))} '
+    li = "".join(f'<li>#{e(u["pid"])} @{e(str(u.get("nick", "")).lstrip("@"))} · {e(u.get("fl") if u.get("fl") is not None else "?")} fl · {e(u.get("tinh_trang", ""))} '
                  f'{e(u.get("so_ngay", ""))} ngày<small> {e(u.get("ly_do", ""))}</small></li>' for u in ds_uv[:10])
     ung = (f'<div class="khoi"><h2>🚑 Nick nên vào viện <small>({len(ds_uv)} nick · chấm lúc {e(uv.get("luc", "?"))})</small></h2>'
            f'<ul>{li or "<li>Chưa có (nick ngâm/chết đủ 3 ngày, lịch PC tắt)</li>"}</ul>'

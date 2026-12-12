@@ -101,13 +101,18 @@ try:
     with open(APP_LOG, "rb") as fh:
         fh.seek(max(0, os.path.getsize(APP_LOG) - 400_000))
         doan = fh.read().decode("utf-8", "replace")
-    # 08/12: chi dem canh bao SAU lan cuoi app trich qua proxy thanh cong (canh bao cu truoc khi thay list = bao gia)
-    ip_may = doan[doan.rfind("Trích qua proxy") + 1:].count("tạm dùng IP máy")
-except OSError: pass
+    # 12/12: dem trong ca doan log cuoi (~400KB = vai gio gan day). Ban 08/12 chi dem SAU dong "Trích qua proxy" cuoi
+    # nhung dong do chi la LAN THU (khong phai thanh cong) → luon ra 0, che mat 97 lan dung IP may o M2 ngay 12/12.
+    ip_may = doan.count("tạm dùng IP máy")
+    yt_chan = doan.count("not a bot")
+except OSError: yt_chan = 0
 if cf.get("ytextract_proxy_enabled") == "1" and ds:
-    tt = "ok" if chet * 100 < len(ds) * 30 and not ip_may else ("loi" if ip_may else "nghi")
-    muc("Đăng bài", "Proxy YouTube", tt, f"app ghi {chet}/{len(ds)} chết; log app gần đây {ip_may} lần 'tạm dùng IP máy'",
-        "" if tt == "ok" else "App đang tải bằng IP máy → YouTube sẽ chặn. canh_app tự bấm 'Kiểm tra'; không được, mở trang Proxy YouTube bấm 'Kiểm tra'")
+    n_ip = len({x.strip().split("@")[-1].rsplit(":", 1)[0] for x in ds})
+    tt = "loi" if ip_may >= 3 else ("ok" if chet * 100 < len(ds) * 30 and not ip_may else "nghi")
+    muc("Đăng bài", "Proxy YouTube", tt, f"app ghi {chet}/{len(ds)} chết ({n_ip} IP khác nhau); log app gần đây "
+        f"{ip_may} lần 'tạm dùng IP máy', {yt_chan} lần YouTube chặn proxy ('not a bot')",
+        "" if tt == "ok" else ("Proxy bị YouTube chặn (bấm 'Kiểm tra' không chữa được) → cần thêm proxy khác dải IP"
+                               if yt_chan >= 10 else "App đang tải bằng IP máy → YouTube sẽ chặn. canh_app tự bấm 'Kiểm tra'; không được, mở trang Proxy YouTube bấm 'Kiểm tra'"))
 
 # ===== 2b. LICH: bai hoc lap lai bien thanh kiem tra (05/12)
 # - nap68/schedule_import_channel lat content_type → video dai lot vao nick khong chia phan (bai hoc 30/11, 01/12, 02/12)
@@ -254,9 +259,23 @@ if os.path.exists(f) and f_lx:
 
 # ===== 6. BAO CAO PHIEN: file bao cao co du khong
 hq_d = BAY.date() - dt.timedelta(days=1); hq = hq_d.strftime("%d%m")
-for ten, mau in (("Chốt ngày hôm qua", f"data/danh_gia_ngay/{hq}.md"), ("Phòng Nội dung hôm qua", f"data/nghien_cuu_chu_de/{hq_d.isoformat()}*.md"), *([("Phòng Hồ sơ hôm qua", f"data/doi_ho_so/bao_cao_{hq}.md")] if hq_d >= dt.date(2026, 12, 5) else [])):
+# 12/12: lay danh sach tu tac_vu_ai.json (truoc ghi cung 3 viec → van bao thieu Phong Noi dung da GOP vao Phong Nghien cuu
+# tu 11/12, ca 2 may bao do sai). Chi viec hang ngay, khong tam_dung; 'mot' chi o may phu trach; 'dien_thoai' chi may cam dien thoai.
+try: _ds_ai = json.load(open(os.path.join(DA, "tac_vu_ai", "tac_vu_ai.json"), encoding="utf-8"))["ds"]
+except (OSError, ValueError, KeyError): _ds_ai = []
+for t in _ds_ai:
+    tep, cron = t.get("tep_ket_qua"), (t.get("cron") or "").split()
+    if not tep or t.get("tam_dung") or len(cron) != 5 or cron[2:] != ["*", "*", "*"]: continue
+    if t.get("may") == "dien_thoai" and not os.path.isdir(r"C:\code\phone_tiktok"): continue
+    if t.get("may") == "mot":
+        try:
+            import cum
+            if cum.ai_phu_trach(t.get("viec", "")) != cum.may_nay()["ma_may"]: continue
+        except Exception: continue
+    mau = tep.replace("{ddmm}", hq).replace("{iso}", hq_d.isoformat() + "*")
     co = glob.glob(os.path.join(DA, mau))
-    muc("Phiên tự động", ten, "ok" if co else "loi", "có file" if co else f"thiếu {mau}", "" if co else "Kiểm task có chạy không (Lịch tự động)")
+    ten = re.sub(r"^【[^】]*】", "", t.get("title") or t["taskId"]).split("—")[0].strip()
+    muc("Phiên tự động", f"{ten} hôm qua", "ok" if co else "loi", "có file" if co else f"thiếu {mau}", "" if co else "Kiểm task có chạy không (Lịch tự động)")
 
 c.close()
 dem = collections.Counter(x["trang_thai"] for x in ket)

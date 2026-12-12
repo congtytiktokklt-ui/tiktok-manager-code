@@ -109,7 +109,14 @@ def main(a):
              chu_de=chon.get("chu_de"), muc="kho")
     tt = json.load(open(m.TT, encoding="utf-8")) if os.path.exists(m.TT) else {}
     tt.pop(str(pid), None)   # moi lan doi la 1 lan moi
-    m.mot_nick(x, tt, may)
+    # 12/12: PHAI chay luong diet tab /videos khi nap (nhu chay_that cua lo) — thieu luong nay video dai lot vao hang Shorts
+    # va lich bi de TAT (#59 05/12: 45 video dai; #351 12/12: 8 video dai dau hang)
+    import threading
+    th = threading.Thread(target=m.nap68.diet_videos, daemon=True); th.start()
+    try:
+        m.mot_nick(x, tt, may)
+    finally:
+        m.nap68.dung.set()
     t = tt.get(str(pid), {})
     if t.get("luu") == "ok": ghi_so(x, t, ly_do)   # da luu kenh moi vao lich (bat hay de tat) → so phai khop app
     m.luu_tt(tt)

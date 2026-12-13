@@ -23,6 +23,8 @@ import doi_kenh_2nick_0512 as m
 m.TT = os.path.join(DA, "data", "doi_kenh_1nick_tt.json")      # trang thai rieng, khong lan voi lo 0512
 m.SAO = os.path.join(DA, "data", "sao_luu_doi_kenh")
 IT_NHAT = m.IT_NHAT
+# 13/12: ngach dang thang (+fl/nick/ngay cao nhat, goi_so_ai) — nick chet view doi KHAC chu de chi nhan kenh cac ngach nay
+NGACH_THANG = {"quan su - chien tranh", "thien nhien - sinh ton", "ao thuat - mo hinh", "hai - fail"}
 
 
 def dem_shorts(handle: str) -> int:
@@ -53,7 +55,8 @@ def ung_vien(chu_de_cu, handle=None, khac_chu_de=False):
     if handle: return [x for x in ds if (x.get("handle") or "").lower() == handle.lower()]
     if chu_de_cu:
         cung = [x for x in ds if x.get("chu_de") == chu_de_cu]
-        khac = [x for x in ds if x.get("chu_de") != chu_de_cu]
+        # 13/12 (Tang truong): doi sang chu de khac CHI lay ngach dang thang — truoc day lay kenh to nhat bat ky (#67 nhan kenh Roblox)
+        khac = [x for x in ds if x.get("chu_de") != chu_de_cu and x.get("chu_de") in NGACH_THANG]
         ds = (khac or cung) if khac_chu_de else (cung or khac)
     # 08/12 de xuat D: kenh NHO < 50k sub truoc, roi trung vi view
     return sorted(ds, key=lambda x: ((x.get("sub") or 0) >= 50_000, -(x.get("trung_vi_chung") or x.get("trung_vi") or 0)))

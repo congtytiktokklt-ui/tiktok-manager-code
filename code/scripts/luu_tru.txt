@@ -36,3 +36,4 @@ tai_lieu/qtv_hub/00_nghien_cuu.md
 skill/SKILL.md.bak_1012_nord
 skill/references/00_cai_dat.md.bak_1012_nord
 tai_lieu/nord/00_REA_nord_tiktok_manager.md.bak_1012_nord
+data/thi_nghiem_hashtag_cu_0612.json

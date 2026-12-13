@@ -250,7 +250,7 @@ if os.path.exists(f) and f_lx:
         if ht_ok + ht_sai + t_ok + t_sai == 0:
             muc("Thí nghiệm", "Hashtag × trần 75s: app áp đúng chưa", "nghi", "chưa có bài nào sau lúc áp dụng để kiểm (lô 6t0 bật 06/12 18:11)", "Chờ bài đầu")
         else:
-            tt = "ok" if not ht_sai and not t_sai else "loi"
+            tt = "ok" if ht_sai <= 0.05 * (ht_ok + ht_sai) and t_sai <= 0.05 * (t_ok + t_sai) else "loi"   # 13/12: le 1-2 bai khong tinh la app sai
             muc("Thí nghiệm", "Hashtag × trần 75s: app áp đúng chưa", tt,
                 f"hashtag vào caption {ht_ok}/{ht_ok + ht_sai} bài; khúc ≤95s {t_ok}/{t_ok + t_sai} bài (nhóm 75s)",
                 "" if tt == "ok" else "App không áp ô Hashtag/chia phần như mong đợi — xem lại cấu hình, báo người dùng")

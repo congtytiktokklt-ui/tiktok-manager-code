@@ -891,6 +891,10 @@ def email_duoc_xem(email: str) -> bool:
 
 
 class XuLy(BaseHTTPRequestHandler):
+    def _qua_net(self) -> bool:
+        """Khach vao tu Internet: qua duong ham (Cf) hoac may ban chuyen tiep /may/<ma> (X-Qua-Cum). Chi de VE trang, khong de kiem quyen."""
+        return bool(self.headers.get("Cf-Connecting-Ip")) or self.headers.get("X-Qua-Cum") == "1"
+
     def _gui(self, ma: int, noi_dung: bytes, kieu: str = "text/html; charset=utf-8") -> None:
         # 06/12: nen gzip (trang chinh ~215 KB → ~40 KB) cho dien thoai / may xa qua Tailscale mo nhanh
         app_moi = kieu.startswith("text/html") and b'<nav class="tab">' in noi_dung and b"data-viet-lai" not in noi_dung   # 12/12: trang khung app moi — link da dung, khong viet lai (tru /muc/: noi dung bang cu)
@@ -1008,6 +1012,8 @@ class XuLy(BaseHTTPRequestHandler):
         except ValueError: return self._gui(403, b"403", "text/plain")
         self._ma_trang = None; self._vai = None
         u = urlparse(self.path)
+        if not self.headers.get("Cf-Connecting-Ip") and self.headers.get("X-Qua-Cum") == "1":   # 13/12: may ban chuyen tiep (da kiem quyen ben do)
+            self._vai = self.headers.get("X-Vai") or None
         if self.headers.get("Cf-Connecting-Ip"):   # 11/12: vao tu Internet qua duong ham Cloudflare
             # 12/12: thiet bi phai duoc chu duyet (scripts/web_quyen.py) — khong dung ma email Cloudflare nua
             import web_quyen, web_man_hinh
@@ -1043,7 +1049,9 @@ class XuLy(BaseHTTPRequestHandler):
                     if not dc: return self._gui(404, f"Không có máy {ma}".encode(), "text/plain; charset=utf-8")
                     try:
                         import urllib.request as _ur
-                        with _ur.urlopen(f"http://{dc}{con}", timeout=25) as r:
+                        # 13/12: bao may kia "khach vao tu Internet" de trang ve dung tien to /may/<ma> (chat M2 truoc bi lac sang M1)
+                        rq = _ur.Request(f"http://{dc}{con}", headers={"X-Qua-Cum": "1", "X-Vai": str(self._vai or "")})
+                        with _ur.urlopen(rq, timeout=25) as r:
                             b, kieu = r.read(), r.headers.get("Content-Type", "text/html; charset=utf-8")
                     except Exception as loi:
                         return self._gui(502, f"Máy {ma} không trả lời ({type(loi).__name__}) — có thể đang tắt.".encode(), "text/plain; charset=utf-8")
@@ -1066,7 +1074,7 @@ class XuLy(BaseHTTPRequestHandler):
         if u.path in ("/app", "/can-quyet", "/them", "/app/api/live", "/app/api/do", "/nghien-cuu",
                       "/app/api/thi-nghiem", "/app/api/chu-de", "/app/api/nghien-cuu", "/app/api/lo", "/app/api/luot-ai"):   # 12/12: app dien thoai
             import web_app as wa
-            net = bool(self.headers.get("Cf-Connecting-Ip")); ad = (not net) or getattr(self, "_vai", None) == "chu"
+            net = self._qua_net(); ad = (not net) or getattr(self, "_vai", None) == "chu"
             if u.path == "/app/api/live": return self._gui(200, json.dumps(wa.live(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
             if u.path in ("/app/api/thi-nghiem", "/app/api/chu-de", "/app/api/nghien-cuu", "/app/api/lo"):
                 import web_do
@@ -1079,22 +1087,21 @@ class XuLy(BaseHTTPRequestHandler):
             return self._gui(200, {"/app": wa.trang_hom_nay, "/can-quyet": wa.trang_can_quyet, "/them": wa.trang_them}[u.path](ad, net))
         if u.path == "/lenh":   # 12/12: lenh nhanh (admin — cong Internet da chan vai xem)
             import web_app as wa
-            net = bool(self.headers.get("Cf-Connecting-Ip"))
-            return self._gui(200, wa.trang_lenh(net))
+            return self._gui(200, wa.trang_lenh(self._qua_net()))
         if u.path.startswith("/muc/"):   # 12/12: muc bang cu trong khung app
             import web_app as wa
-            net = bool(self.headers.get("Cf-Connecting-Ip")); ad = (not net) or getattr(self, "_vai", None) == "chu"
+            net = self._qua_net(); ad = (not net) or getattr(self, "_vai", None) == "chu"
             b = wa.trang_muc(u.path[5:], ad, net)
             return self._gui(200, b) if b else self._gui(404, "Không có mục này".encode())
         if u.path in ("/chat", "/chat/api/ds", "/chat/api/cuoc"):   # 12/12: chat voi Claude cua may nay
             import web_chat as wc
-            if u.path == "/chat": return self._gui(200, wc.trang(bool(self.headers.get("Cf-Connecting-Ip"))))
+            if u.path == "/chat": return self._gui(200, wc.trang(self._qua_net()))
             if u.path == "/chat/api/ds": return self._gui(200, json.dumps(wc.danh_sach(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
             return self._gui(200, json.dumps(wc.tra_cuoc(parse_qs(u.query).get("id", [""])[0]), ensure_ascii=False).encode(), "application/json; charset=utf-8")
         if u.path in ("/man-hinh", "/man-hinh.jpg", "/man-hinh/ds-profile", "/man-hinh/profile.jpg", "/man-hinh/so-man") or u.path in __import__("web_man_hinh").DUONG_PWA:
             import web_man_hinh as wm
             if u.path in wm.DUONG_PWA: return self._gui(200, wm.tep_pwa(u.path), wm.DUONG_PWA[u.path])
-            if u.path == "/man-hinh": return self._gui(200, wm.trang(bool(self.headers.get("Cf-Connecting-Ip")), True))
+            if u.path == "/man-hinh": return self._gui(200, wm.trang(self._qua_net(), True))
             if u.path == "/man-hinh/so-man": return self._gui(200, json.dumps(wm.so_man_hinh()).encode(), "application/json")
             if u.path == "/man-hinh/ds-profile": return self._gui(200, json.dumps(wm.ds_profile()).encode(), "application/json")
             if u.path == "/man-hinh.jpg":

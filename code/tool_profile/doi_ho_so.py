@@ -570,8 +570,15 @@ def _cho_ket_qua(may: MayChu, pid: int, ho_so: HoSo, can: list[str]) -> dict:
             return moi
     # 12/12: trang /@username (SSR) giu ban CU cua ten/bio hang gio sau khi doi → bao "TikTok chua nhan" OAN
     # (10–12/12 M1 bao 0/40 ca 3 lan, check_user cho thay da doi dung). Hoi thang API tai khoan qua app (chi doc).
-    api = _doc_api_ho_so(may, pid)
-    if api and api.get("username"):
+    # 13/12: API cung cham — ngay sau Save tra bio cu, vai phut sau moi dung (254/255: bao 0/40 oan) → hoi lai toi ~90s
+    api: dict = {}
+    for lan in range(4):
+        if lan:
+            time.sleep(30)
+        api = _doc_api_ho_so(may, pid) or api
+        if api.get("username") and all(_giong(api.get(ten), getattr(ho_so, ten)) for ten in can):
+            return api
+    if api.get("username"):
         return api
     if not moi:
         moi = {"username": _username_dang_nhap(may, pid), "ten": "?", "bio": "?"}

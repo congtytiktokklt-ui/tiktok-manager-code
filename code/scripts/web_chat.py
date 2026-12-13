@@ -94,6 +94,11 @@ def gui(cid: str | None, chu: str, mo_hinh: str = "sonnet", nghi: str = "medium"
     if not chu: return None, "Tin trống"
     cl = tim_claude()
     if not cl: return None, "Máy chưa cài Claude Code (winget install Anthropic.ClaudeCode)"
+    if not trang_thai_dang_nhap()["dang_nhap"]:   # 13/12: truoc day van gui → tra "Not logged in" kho hieu
+        import cum
+        toi = cum.may_nay()["ma_may"]
+        return None, (f"Claude ở máy {toi} chưa đăng nhập. Bấm tab máy khác ở góc trên để chat (Claude máy kia điều khiển được cả máy {toi}). "
+                      f"Muốn dùng máy {toi}: ngồi ở máy đó, mở tệp 'Dang nhap Claude nen' trên Desktop → Authorize.")
     with _khoa:
         if cid and cid in _chay: return cid, "Claude đang trả lời tin trước — chờ xong hoặc bấm Dừng"
         if len(_chay) >= TOI_DA_CHAY: return None, f"Máy đang chạy {TOI_DA_CHAY} cuộc chat — chờ 1 cuộc xong"
@@ -135,6 +140,7 @@ def _doc_luong(cid: str, p: subprocess.Popen) -> None:
             luu()
         elif t == "result":
             if not m["chu"] and ev.get("result"): m["chu"] = ev["result"]
+            if "Not logged in" in (m["chu"] or ""): _tt_nho.clear(); m["chu"] = "⚠ Claude ở máy này chưa đăng nhập — bấm tab máy khác ở góc trên để chat."
             m["xong"] = True; m["loi"] = bool(ev.get("is_error")); m["giay"] = round((ev.get("duration_ms") or 0) / 1000)
             luu()
     p.wait()

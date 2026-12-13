@@ -991,7 +991,8 @@ class XuLy(BaseHTTPRequestHandler):
             cid, tb = wc.gui(f.get("id") or None, f.get("chu", ""), f.get("mo", "sonnet"), f.get("nghi", "medium"))
             return self._gui(200, json.dumps({"id": cid if tb == "ok" else None, "tb": tb}, ensure_ascii=False).encode(), "application/json; charset=utf-8")
         if u.path == "/xin-vao" and net:
-            if web_quyen.tra(self._cookie()): return self._chuyen("/")
+            cu = web_quyen.tra(self._cookie())
+            if cu and cu.get("trang_thai") != "xoa": return self._chuyen("/")   # 13/12: thiet bi da xoa → cho xin lai (truoc: ket mai o trang xin)
             tk = web_quyen.xin(f.get("ten", ""), self.headers.get("Cf-Connecting-Ip", ""), self.headers.get("User-Agent", ""))
             return self._chuyen("/", f"{web_quyen.COOKIE}={tk}; Max-Age=34560000; Path=/; Secure; HttpOnly; SameSite=Lax")
         if u.path == "/quyen":
@@ -1095,7 +1096,15 @@ class XuLy(BaseHTTPRequestHandler):
             return self._gui(200, b) if b else self._gui(404, "Không có mục này".encode())
         if u.path in ("/chat", "/chat/api/ds", "/chat/api/cuoc"):   # 12/12: chat voi Claude cua may nay
             import web_chat as wc
-            if u.path == "/chat": return self._gui(200, wc.trang(self._qua_net()))
+            if u.path == "/chat":
+                # 13/12: duong ham chia khach ngau nhien M1/M2 — "/chat" (khong qua /may/) roi vao may chua dang nhap Claude → chuyen sang may kia
+                if self.headers.get("Cf-Connecting-Ip") and not self.path.startswith("/may/") and not wc.trang_thai_dang_nhap()["dang_nhap"]:
+                    try:
+                        import cum
+                        khac = [x["ma"] for x in cum.ds_may() if x.get("ma")]
+                        if khac: return self._chuyen(f"/may/{khac[0]}/chat")
+                    except Exception: pass
+                return self._gui(200, wc.trang(self._qua_net()))
             if u.path == "/chat/api/ds": return self._gui(200, json.dumps(wc.danh_sach(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
             return self._gui(200, json.dumps(wc.tra_cuoc(parse_qs(u.query).get("id", [""])[0]), ensure_ascii=False).encode(), "application/json; charset=utf-8")
         if u.path in ("/man-hinh", "/man-hinh.jpg", "/man-hinh/ds-profile", "/man-hinh/profile.jpg", "/man-hinh/so-man") or u.path in __import__("web_man_hinh").DUONG_PWA:

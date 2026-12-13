@@ -1,4 +1,4 @@
-"""THEO DOI lo 70 proxy YouTube mua 13/12/2026, han 3 ngay (nguoi dung: "de y proxy moi... nho nhac de mua them").
+"""THEO DOI lo 70 (may 1) + 30 (may 2) proxy YouTube mua 13/12/2026, han 3 ngay (nguoi dung: "de y proxy moi... nho nhac de mua them").
 
 Moi 6 tieng (task "TiktokManager - theo doi proxy ytb"): thu that tung proxy moi bang yt-dlp, ghi log; tu 15/12
 (truoc han 1 ngay) hoac khi >= 30% hong → cap nhat muc "Can ban quyet" tren web. Qua han 2 ngay thi tu dung.
@@ -48,8 +48,17 @@ def main() -> None:
     with open(LOG, "a", encoding="utf-8") as f: f.write(dong + "\n")
     if not ds: return   # nguoi dung da thay lo khac → khong nhac nua
     hong = len(ds) - tot
-    if nay >= HET_HAN: moc, viec = "het_han", f"Proxy YouTube (70 cái mua 13/12) HẾT HẠN {HET_HAN:%d/%m} — mua thêm ngay"
-    elif nay >= HET_HAN - dt.timedelta(days=1): moc, viec = "mai_het", f"Mai ({HET_HAN:%d/%m}) proxy YouTube hết hạn — mua thêm hôm nay"
+    # lo 30 cai cua may 2 (cung shop, cung ngay mua): thu tu file goc, khong can ket noi may 2
+    try: m2 = [f"{u}:{p}@{ip}:{port}" for ip, port, u, p in (l.strip().split(":") for l in open(tt["tep_m2"], encoding="utf-8-sig") if l.strip())]
+    except (KeyError, OSError, ValueError): m2 = []
+    if m2:
+        with ThreadPoolExecutor(8) as ex: tot_m2 = sum(ex.map(thu, m2))
+        dong2 = f"{dt.datetime.now():%d/%m %H:%M} proxy may 2 (30 cai): {tot_m2}/{len(m2)} tot"
+        print(dong2)
+        with open(LOG, "a", encoding="utf-8") as f: f.write(dong2 + "\n")
+        ds, tot, hong = ds + m2, tot + tot_m2, hong + len(m2) - tot_m2
+    if nay >= HET_HAN: moc, viec = "het_han", f"Proxy YouTube (70 cái máy 1 + 30 cái máy 2, mua 13/12) HẾT HẠN {HET_HAN:%d/%m} — mua thêm ngay"
+    elif nay >= HET_HAN - dt.timedelta(days=1): moc, viec = "mai_het", f"Mai ({HET_HAN:%d/%m}) proxy YouTube (máy 1 + máy 2) hết hạn — mua thêm hôm nay"
     elif hong * 100 >= 30 * len(ds): moc, viec = "hong", f"Proxy YouTube mới hỏng {hong}/{len(ds)} cái — báo shop hoặc mua thêm"
     else: return
     if that and moc not in tt["da_nhac"]:

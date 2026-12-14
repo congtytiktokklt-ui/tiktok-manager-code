@@ -1,23 +1,23 @@
 {
- "ghi_chu": "VONG THU CHU DE MOI (01/12/2026, nguoi dung: thu chu de moi lien tuc). trang_thai: tim_kenh (dem 23:00 tim kenh, Claude duyet) -> dang_thu (gan_kenh_moi giu toi da ty_le_kham_pha so nick moi moi lo toi khi du so_nick_muc) -> dat (dua vao danh_gia_chu_de.json trong so) | bo (them vao 'cam'). Danh gia: >=7 ngay, >=5 nick, so +fl/nick/ngay va view voi trung vi may (tom_tat.md). Nhan vien AI 'nghien-cuu-chu-de' quan ly file nay. | 14/12 NGUOI DUNG: CHU DE LON KHONG BAO GIO BO — chi bo NGACH (kenh) xau. Trang thai 'bo' thay bang 'loc_ngach' = giu chu de, bo kenh/ngach xau, thu ngach khac trong chu de.",
+ "ghi_chu": "VONG THU CHU DE MOI (01/12/2026, nguoi dung: thu chu de moi lien tuc). trang_thai: tim_kenh (dem 23:00 tim kenh, Claude duyet) -> dang_thu (gan_kenh_moi giu toi da ty_le_kham_pha so nick moi moi lo toi khi du so_nick_muc) -> dat (dua vao danh_gia_chu_de.json trong so) | bo (them vao 'cam'). Danh gia: >=7 ngay, >=5 nick, so +fl/nick/ngay va view voi trung vi may (tom_tat.md). Nhan vien AI 'nghien-cuu-chu-de' quan ly file nay.",
  "ty_le_kham_pha": 0.5,
  "chu_de": {
   "hang khong - may bay": {
-   "trang_thai": "loc_ngach",
+   "trang_thai": "bo",
    "bat_dau": "2026-12-01",
    "so_nick_muc": 6,
    "ly_do": "gan quan su (tang fl nhanh nhat), nguoi My thich may bay/phi cong",
    "bat_dau_thu": "2026-12-04"
   },
   "ren - thu cong": {
-   "trang_thai": "loc_ngach",
+   "trang_thai": "bo",
    "bat_dau": "2026-12-01",
    "so_nick_muc": 6,
    "ly_do": "ren dao, tien go, gom: giong satisfying nhung co cau chuyen lam ra san pham",
    "bat_dau_thu": "2026-12-04"
   },
   "trang trai - nong trai": {
-   "trang_thai": "loc_ngach",
+   "trang_thai": "bo",
    "bat_dau": "2026-12-01",
    "so_nick_muc": 6,
    "ly_do": "doi song trang trai My, may keo, thu nuoi — khan gia nong thon My lon",
@@ -405,27 +405,6 @@
    "tu": "tim_kenh",
    "toi": "dang_thu",
    "so_lieu": "5 kenh duyet; #681 +373 fl/ngay"
-  },
-  {
-   "ngay": "2026-12-14",
-   "chu_de": "hang khong - may bay",
-   "tu": "bo",
-   "toi": "loc_ngach",
-   "so_lieu": "nguoi dung 14/12: chu de lon khong bo, chi bo ngach xau, thu ngach khac"
-  },
-  {
-   "ngay": "2026-12-14",
-   "chu_de": "ren - thu cong",
-   "tu": "bo",
-   "toi": "loc_ngach",
-   "so_lieu": "nguoi dung 14/12: chu de lon khong bo, chi bo ngach xau, thu ngach khac"
-  },
-  {
-   "ngay": "2026-12-14",
-   "chu_de": "trang trai - nong trai",
-   "tu": "bo",
-   "toi": "loc_ngach",
-   "so_lieu": "nguoi dung 14/12: chu de lon khong bo, chi bo ngach xau, thu ngach khac"
   }
  ]
 }

@@ -44,6 +44,23 @@ def do_dai(ms):
     return "<=30s" if s <= 30 else "31-60s" if s <= 60 else "61-120s" if s <= 120 else "121-180s" if s <= 180 else ">180s"
 
 
+def so_studio(aw_no):
+    """14/12: xem het / giu 3s / % view tu FYP / fl moi tren 1000 view — nhom video no vs thuong."""
+    nhom = {"nổ": [], "thường": []}
+    for f in glob.glob(os.path.join(DA, "data", "kho_video", "studio_*.jsonl")):
+        for d in doc_jl(f):
+            if "loi" in d or not d.get("view_studio"): continue
+            nhom["nổ" if d["aweme"] in aw_no else "thường"].append(d)
+    ra = []
+    for k, ds in nhom.items():
+        if not ds: ra.append(f"- {k}: chưa có số"); continue
+        tb = lambda f: round(statistics.mean(x for x in map(f, ds) if x is not None), 3) if any(f(d) is not None for d in ds) else None
+        ra.append(f"- {k} ({len(ds)} video): xem hết {tb(lambda d: d.get('xem_het'))} · giữ 3s {tb(lambda d: d.get('giu_3s'))}"
+                  f" · % xem TB {tb(lambda d: d.get('ti_le_xem_tb'))} · từ FYP {tb(lambda d: (d.get('nguon') or {}).get('fy'))}"
+                  f" · fl mới/1000 view {tb(lambda d: 1000 * (d.get('follow_moi') or 0) / d['view_studio'])}")
+    return ra
+
+
 def main():
     the = {x["pid"]: x for x in json.load(open(moi_nhat("data/suc_khoe_nick/[0-9]*.json")[-1], encoding="utf-8"))["the"]}
     flx = fl_theo_ngay()
@@ -113,6 +130,7 @@ def main():
     o += ["", "## Tỉ lệ video nổ theo chủ đề (nổ / tổng video đo, %)"] + [f"- {k}: {c}/{m} = {p}%" for k, c, m, p in kq["theo_chu_de"]]
     o += ["", "## Theo độ dài"] + [f"- {k}: {c}/{m} = {p}%" for k, c, m, p in kq["theo_do_dai"]]
     o += ["", "## Theo giờ đăng (giờ VN)"] + [f"- {k}h: {c}/{m} = {p}%" for k, c, m, p in kq["theo_gio_vn"][:8]]
+    o += ["", "## Số Studio: video nổ vs video thường (TB, cộng dồn từ soi_chi_so_studio)"] + so_studio(set(ls))
     o += ["", "## Hashtag hay có trong video nổ (cộng dồn)", ", ".join(f"#{t}×{n}" for t, n in kq["tag_hay_no"])]
     open(os.path.join(NC, f"bung_no_{DD}.md"), "w", encoding="utf-8").write("\n".join(o) + "\n")
     print("\n".join(o[:30]))

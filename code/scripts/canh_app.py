@@ -27,7 +27,7 @@ LOG, CB = os.path.join(OUT, "log.txt"), os.path.join(OUT, f"canh_bao_{DDMM}.md")
 DEM = os.path.join(OUT, f"dem_{DDMM}.json")
 TOI_DA_MO = 4
 PHUT_IM = 90
-PROXY_CHET_PT, LOI_TAI_GIO = 30, 8   # canh bao khi >=30% proxy YouTube bi ghi 'chet' HOAC >=8 loi tai video/60 phut
+PROXY_CHET_PT, LOI_TAI_GIO = 15, 5   # 14/12 ha 30/8 → 15/5 (lỗi tải ~12% suốt ngày, proxy thật ra sống 109/109); canh bao khi >=30% proxy YouTube bi ghi 'chet' HOAC >=8 loi tai video/60 phut
 
 
 def ghi(msg, canh_bao=False):
@@ -153,6 +153,27 @@ def main():
         ghi(f"OK: app sống, lượt đăng cuối {p:.0f} phút trước" if p is not None else "OK: app sống")
     try: kiem_proxy_yt()
     except Exception as e: ghi(f"kiem_proxy_yt lỗi: {e}")
+    try: giet_ytdlp_treo(that)
+    except Exception as e: ghi(f"giet_ytdlp_treo lỗi: {e}")
+
+
+YTDLP_TREO_PHUT = 30
+
+
+def giet_ytdlp_treo(that):
+    """14/12: yt-dlp cua app (cha = TiktokManager*.exe) chay > 30 phut = treo (thay 1 cai treo 12:07→13:20) → giu cho tai,
+    bai do loi muon. Dung CHI tien trinh yt-dlp do (+ con cua no); app tu bao loi → video ve 'pending' → thu lai slot sau."""
+    ps = r"""$n=Get-Date; Get-CimInstance Win32_Process -Filter "Name='yt-dlp.exe'" | ForEach-Object {
+      $c=Get-CimInstance Win32_Process -Filter ("ProcessId="+$_.ParentProcessId); if ($c -and $c.Name -like 'TiktokManager*') {
+      "{0} {1:N0}" -f $_.ProcessId, ($n-$_.CreationDate).TotalMinutes } }"""
+    out = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True, timeout=60).stdout
+    treo = [(int(a), float(b.replace(",", ""))) for a, b in (l.split() for l in out.splitlines() if l.strip())]
+    treo = [(i, m) for i, m in treo if m >= YTDLP_TREO_PHUT]
+    if not treo: return
+    if not that: print(f"THỬ — sẽ dừng {len(treo)} yt-dlp treo: {treo}"); return
+    for i, m in treo:
+        subprocess.run(["taskkill", "/PID", str(i), "/T", "/F"], capture_output=True)
+    ghi(f"🟡 Dừng {len(treo)} lượt tải yt-dlp của app bị treo ≥{YTDLP_TREO_PHUT} phút ({', '.join(f'{m:.0f}p' for _, m in treo)}) → app tự thử lại slot sau", True)
 
 
 if __name__ == "__main__":

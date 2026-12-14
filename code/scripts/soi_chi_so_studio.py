@@ -18,6 +18,8 @@ An toan: giong soi_studio.py — bo nick +-20 phut quanh gio dang, toi da 10 pro
     py -X utf8 scripts/soi_chi_so_studio.py --so 2          # 2 cao + 2 thap (chay thu)
     py -X utf8 scripts/soi_chi_so_studio.py --aweme 771...,772...   # dung cac video nay
     py -X utf8 scripts/soi_chi_so_studio.py --chi-chon      # khong lay them video khac cua nick
+    py -X utf8 -u scripts/soi_chi_so_studio.py --so 15 --bung-no 30   # 14/12 HANG NGAY (task 10:30): + 30 video no
+        (data/nghien_cuu/bung_no_moi_nhat.json, uu tien nick no), BO video da doc o studio_*.jsonl truoc → so tich luy dan
 Ra: data/kho_video/studio_<ddmm>.jsonl (1 dong / video, theo awemeId) — kho_video.py tu ghep cot st_*.
 """
 import sys, os, json, time, sqlite3, datetime as dt
@@ -61,11 +63,33 @@ def doc_kho():
     return [json.loads(l) for l in open(f, encoding="utf-8")]
 
 
-def chon_video(kho, so, ban, beta):
+def da_doc():
+    """14/12: awemeId da doc OK (khong doc lai, de mau tich luy)."""
+    ra = set()
+    for f in os.listdir(KHO):
+        if f.startswith("studio_") and f.endswith(".jsonl"):
+            for l in open(os.path.join(KHO, f), encoding="utf-8"):
+                try: d = json.loads(l)
+                except ValueError: continue
+                if "loi" not in d: ra.add(d["aweme"])
+    return ra
+
+
+def chon_bung_no(theo_aw, so, ban, beta, bo):
+    """14/12: video no (bung_no.py) — nick no truoc, roi view cao. Studio van tra so sau 7 ngay (sau_7_ngay)."""
+    try: bn = json.load(open(os.path.join(DA, "data", "nghien_cuu", "bung_no_moi_nhat.json"), encoding="utf-8"))
+    except Exception: return []
+    nick_no = {d["pid"] for d in bn.get("nick_no", [])}
+    ds = sorted(bn.get("video_no", []), key=lambda d: (d["pid"] not in nick_no, -d["view"]))
+    return [theo_aw[d["aweme"]] for d in ds if d["aweme"] in theo_aw and d["aweme"] not in bo
+            and d["pid"] not in ban and d["pid"] not in beta][:so]
+
+
+def chon_video(kho, so, ban, beta, bo=frozenset()):
     bay = dt.datetime.now().astimezone()
     tuoi = lambda h: (bay - dt.datetime.fromisoformat(h["tao"])).total_seconds() / 3600
     hop = [h for h in kho if 48 <= tuoi(h) <= 7 * 24 and not h["da_xoa"] and not h["rieng_tu"]
-           and h["pid"] not in ban and h["pid"] not in beta and (h["play"] or 0) >= 10]
+           and h["pid"] not in ban and h["pid"] not in beta and (h["play"] or 0) >= 10 and h["aweme"] not in bo]
     hop.sort(key=lambda h: (h["view_48h"] if h["view_48h"] is not None else h["play"]))
     chon = hop[-so:][::-1] + [h for h in hop[:so] if h not in hop[-so:]]
     return chon, hop
@@ -112,7 +136,11 @@ def main():
         chon = [theo_aw[x] for x in a[a.index("--aweme") + 1].split(",") if x in theo_aw]
         _, hop = chon_video(kho, so, ban, beta)
     else:
-        chon, hop = chon_video(kho, so, ban, beta)
+        bo = da_doc()
+        chon, hop = chon_video(kho, so, ban, beta, bo)
+        if "--bung-no" in a:
+            co = {h["aweme"] for h in chon}
+            chon += [h for h in chon_bung_no(theo_aw, int(a[a.index("--bung-no") + 1]), ban, beta, bo) if h["aweme"] not in co]
     # gom theo nick; them video khac cua nick trong cua so (tru --chi-chon)
     theo_nick = {}
     for h in chon: theo_nick.setdefault(h["pid"], []).append(h["aweme"])
@@ -124,6 +152,7 @@ def main():
     for h in chon: print(f"  #{h['pid']} {h['aweme']} {h['tao'][5:16]} view48h={h['view_48h']} play={h['play']} {h['giay']}s")
     nord = nord_cua(c); ten_acc, lich = ten_nord(c), lich_theo_nord(c, nord)
     hang, gan_day, t_bat_dau, dem = list(theo_nick), [], time.time(), 0
+    so_lan_proxy = 0
     while hang:
         chay = may.json_tool("browser_running", {}).get("running") or []
         pid = chon_nick(hang, nord, gan_day, lich, {nord.get(r) for r in chay})
@@ -144,7 +173,11 @@ def main():
         luc = dt.datetime.now().isoformat(timespec="seconds")
         if "loi" in v and isinstance(v["loi"], str):
             print(f"#{pid}: LỖI {v['loi'][:200]} | {ten_acc.get(nord.get(pid), '?')}")
-            if "Proxy die" in v["loi"] or "407" in v["loi"]: print("DỪNG: lỗi proxy — chờ đủ 15 phút rồi chạy lại."); break
+            if "Proxy die" in v["loi"] or "407" in v["loi"]:
+                # 14/12: chay hang ngay → nghi 15 phut (luat) roi doc tiep nick khac, toi da 3 lan / luot
+                so_lan_proxy += 1
+                if so_lan_proxy > 3 or "--1-lan" in a: print("DỪNG: lỗi proxy lần thứ 4 — chạy lại sau."); break
+                print(f"Lỗi proxy (lần {so_lan_proxy}/3) → nghỉ 15 phút rồi đọc tiếp nick khác"); time.sleep(900)
             continue
         with open(ra, "a", encoding="utf-8") as f:
             for aw, r in v.items():

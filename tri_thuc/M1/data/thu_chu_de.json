@@ -131,6 +131,18 @@
    "so_nick_muc": 6,
    "ly_do": "ho hang thien nhien - sinh ton (1,76x fl, view48 1,28x): do kim loai, cau nam cham, san kho bau song/bien; kenh My nho nhieu (soat 09/12 gap 6 kenh), khong mat cung lam duoc",
    "bat_dau_thu": "2026-12-11"
+  },
+  "noi that - nha nho am cung": {
+   "trang_thai": "tim_kenh",
+   "bat_dau": "2026-12-14",
+   "so_nick_muc": 10,
+   "ly_do": "14/12 nguoi dung: #681 van/nha nho am cung +373 fl/ngay (nhan cu 'du lich' sai); nghien cuu YouTube scripts/nghien_cuu_yt.py"
+  },
+  "me va be - nuoi con": {
+   "trang_thai": "tim_kenh",
+   "bat_dau": "2026-12-14",
+   "so_nick_muc": 10,
+   "ly_do": "14/12 nguoi dung yeu cau: chu de me va be (khan gia me tre My); chi kenh nguoi lon nuoi con, KHONG hoat hinh tre em"
   }
  },
  "lich_su": [
@@ -378,6 +390,13 @@
    "tu": "tim_kenh",
    "toi": "dang_thu",
    "so_lieu": "da gan 4 nick (cong_ty.py tu chuyen)"
+  },
+  {
+   "ngay": "2026-12-14",
+   "chu_de": "noi that - nha nho am cung + me va be - nuoi con",
+   "tu": "-",
+   "toi": "tim_kenh",
+   "so_lieu": "#681 +373 fl/ngay; nguoi dung yeu cau"
   }
  ]
 }

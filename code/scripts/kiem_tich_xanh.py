@@ -38,6 +38,8 @@ TU_PHU = r'\b(shorts?|official|offical|tv|channel|eng|english|fun|hub)\b'
 # Xem lại bằng mắt mọi kênh có tài khoản tích xanh (22/10, lần chạy 2): {cid: (kết luận, @ tích xanh hoặc None, ghi chú)}.
 # "Popular creator" cũng là tích xanh (trang hồ sơ @saifshawaf, @jezelle.x: user.verified = true).
 QUYET_DINH = {
+    # 14/12 noi that/van (Claude xem tay): 'Camper' tich xanh = hang giay Mallorca, khong lien quan
+    'UCvDHapz4pL4Hx1gNJWUjZRA': ('giu', None, 'tich xanh tim ra la hang giay Camper, khong lien quan'),
     # 04/12 ngach hoat hinh giai thich (Claude xem tay)
     'UC4xDcLGTEslWvwBD7HAogqQ': ('bo', 'goodenoughanimation', 'Good Enough co TikTok rieng @goodenoughanimation 369k'),
     'UC714PX-D_8k8UuN2q7fVU1Q': ('giu', None, 'tich xanh tim ra la Peppa Pig, khong lien quan'),

@@ -11,7 +11,7 @@ Giai phap: may tu kiem bang so lieu, moi phien CHAY TRUOC khi bao cao va CHEP ke
 Moi muc: trang_thai "ok" (da chuan) | "nghi" (nghi loi, can xem) | "loi" (sai ro, phai xu ly), kem chi tiet + viec nen lam.
 Cong_ty.py goi moi gio (web tab Tong quan: o "Tự kiểm").
 """
-import collections, glob, json, os, re, sqlite3, sys, datetime as dt
+import collections, csv, glob, json, os, re, sqlite3, sys, datetime as dt
 DA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(DA, "scripts"))
 sys.stdout.reconfigure(encoding="utf-8")
@@ -154,6 +154,19 @@ if f:
     cuoi = {}
     for d in rows: cuoi[d["profile_id"]] = d  # 08/12: nick lam lai thanh cong sau do → tinh lan cuoi
     rows = list(cuoi.values()); hong = [d for d in rows if not d.get("ok")]
+    # 14/12: "Da bam Save nhung TikTok chua nhan" thuong OAN (1212+1312 bao 0/40, quet sang thay 39/40 khop)
+    # → doi chieu voi lan quet follower moi nhat (ten + bio cong khai); khop thi tinh OK
+    try:
+        fq = moi_nhat("data/sheet_tt_us/quet_*.jsonl"); ftsv = f.replace(".ket_qua.jsonl", ".tsv")
+        if fq and os.path.getmtime(fq) > os.path.getmtime(f) and os.path.exists(ftsv):
+            q = {d["pid"]: d for d in jl(fq)}
+            muon = {int(r["Profile"]): r for r in csv.DictReader(open(ftsv, encoding="utf-8"), delimiter="\t")}
+            def _khop(d):
+                r, x = muon.get(d["profile_id"]), q.get(d["profile_id"], {})
+                return bool(r) and x.get("nick") == r["Tên"] and (x.get("sig") or "").strip() == r["Bio"].strip()
+            hong = [d for d in hong if not ("Đã bấm Save" in d.get("chu", "") and _khop(d))]
+    except Exception:
+        pass
     con_hong = [d["profile_id"] for d in hong if d["profile_id"] in pf and d["profile_id"] not in tat_ban]
     # da duoc lam lai thanh cong o file sau? → @ hien tai trong DB khac @ cu
     ly = collections.Counter(("@ đã có người dùng" if "isn" in d.get("chu", "") else _cat(d.get("chu", ""), 60)) for d in hong)

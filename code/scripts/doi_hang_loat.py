@@ -267,12 +267,45 @@ def main():
     for t in ds_luong:
         t.join()
     xong.set()
+    if not a.avatar:
+        kiem_lai_bao_oan(may, ds, tep_kq)
     tat_ca = {}
     for j in map(json.loads, tep_kq.read_text(encoding='utf-8').splitlines() if tep_kq.exists() else []):
         tat_ca[j['profile_id']] = j
     hu = sorted(p for p, j in tat_ca.items() if not j['ok'])
     in_(f"XONG. OK {sum(j['ok'] for j in tat_ca.values())}/{len(tat_ca)}; lỗi {len(hu)}: {hu}")
     return 0
+
+
+def kiem_lai_bao_oan(may, ds, tep_kq: Path) -> None:
+    """14/12: API TikTok tra bio cu toi vai phut sau Save → 13/12 bao 0/40 ca 2 may, hom sau check_user thay da doi dung.
+    Cuoi luot (da qua vai phut) hoi lai API cho nick 'TikTok chua nhan'; dung het (tru ten dang khoa) → ghi dong OK moi."""
+    from tool_profile.doi_ho_so import _doc_api_ho_so, _giong, ghi_ten_cho
+    if not tep_kq.exists():
+        return
+    cuoi = {}
+    for j in map(json.loads, tep_kq.read_text(encoding='utf-8').splitlines()):
+        cuoi[j['profile_id']] = j
+    theo_id = {h.profile_id: h for h in ds}
+    can_kiem = [p for p, j in cuoi.items() if not j['ok'] and 'TikTok chưa nhận' in (j.get('chu') or '') and p in theo_id]
+    if not can_kiem:
+        return
+    in_(f'Hỏi lại TikTok {len(can_kiem)} nick báo "chưa nhận" (API hay trả bản cũ vài phút)...')
+    sua = 0
+    for p in can_kiem:
+        h, api = theo_id[p], _doc_api_ho_so(may, p)
+        if not api.get('username'):
+            continue
+        h = SimpleNamespace(ten=h.ten, bio=h.bio, username=cuoi[p].get('username') or h.username)  # @ bien the (.daily…)
+        sai = [t for t in ('username', 'ten', 'bio') if not _giong(api.get(t), getattr(h, t))]
+        if sai and sai != ['ten']:
+            continue
+        if sai == ['ten']:  # @/bio da dung, ten khoa 7 ngay
+            ghi_ten_cho(p, h)
+        ghi(tep_kq, {'profile_id': p, 'ok': True, 'username': api['username'], 'luc': time.strftime('%Y-%m-%d %H:%M:%S'),
+                     'chu': 'Hỏi lại API: đã đổi đúng' + (' (tên khoá 7 ngày, đổi sau)' if sai else '') + '.'})
+        sua += 1
+    in_(f'Hỏi lại xong: {sua}/{len(can_kiem)} thật ra đã đổi đúng.')
 
 
 if __name__ == '__main__':

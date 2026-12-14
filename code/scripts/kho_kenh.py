@@ -94,6 +94,7 @@ def kenh_trong_app():
 def kho():
     """→ list kenh dung duoc (dict danh_gia + 'chu_de'), sap theo trung vi view giam dan."""
     import chuoi_89 as c
+    import loc_noi_dung
     import kiem_tich_xanh as kx
     con, _ = c.loc_so_bo()
     tx = {x["cid"]: x["ket_luan"] for x in kx.ket_qua().values()}
@@ -111,6 +112,7 @@ def kho():
         if h in trong_app or f"channel/{k['cid']}".lower() in trong_app: continue
         if (k.get("sub") or 0) >= c.SUB_TICH_XANH and tx.get(k["cid"]) != "giu": continue
         if RE_LOAI_THEM.search((k.get("ten") or "") + " " + h): continue
+        if loc_noi_dung.ly_do(k): continue   # 14/12: tre em / sung that / phim / khong phai khan gia My / phan cam
         if (k.get("so_shorts_mau") or 0) < SHORTS_TOI_THIEU: continue   # 06/12: chi lam Short, kenh < 30 Shorts trong 60 moi nhat bi loai
         mau = k.get("mau") or []
         if mau and sum(1 for s in mau if c.RE_LOAI_TIEU_DE.search(s)) >= max(2, len(mau) // 4): continue

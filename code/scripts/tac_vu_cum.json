@@ -149,6 +149,16 @@
    "gio": "09:30",
    "lech_may": 10,
    "gioi_han_phut": 10
+  },
+  {
+   "ten": "antigravity dem 22h30",
+   "may": "ca",
+   "lenh": "scripts\\antigravity.py dem --that",
+   "log": "data\\antigravity\\log_task.txt",
+   "kieu": "ngay",
+   "gio": "22:30",
+   "gioi_han_phut": 120,
+   "ghi_chu": "14/12 nguoi dung: Antigravity (Gemini, tai khoan Google o M2) soat noi dung kenh moi, thu 2 tim chu de lon moi, tim kenh Shorts cho chu de thieu — khong ton luot Claude. May chua cai agy tu bo qua."
   }
  ]
 }

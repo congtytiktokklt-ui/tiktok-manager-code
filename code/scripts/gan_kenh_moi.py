@@ -78,7 +78,7 @@ def chon_kenh(n, chi_manh=False, tru_cid=()):
         dang = collections.Counter(e.get("chu_de") for e in kho_kenh.doc_json("kenh_youtube.json", {}).get("phan_cong", []))
         suat = max(1, round(n * float(thu.get("ty_le_kham_pha", 0.15)))) if n >= 2 else 0
         for cd, tt in (thu.get("chu_de") or {}).items():
-            while suat > 0 and len(chon) < n and tt.get("trang_thai") in ("tim_kenh", "dang_thu") and nhom.get(cd) \
+            while suat > 0 and len(chon) < n and tt.get("trang_thai") in ("tim_kenh", "dang_thu", "loc_ngach") and nhom.get(cd) \
                     and dang[cd] + da.get(cd, 0) < int(tt.get("so_nick_muc", 6)):
                 chon.append(nhom[cd].pop(0)); da[cd] = da.get(cd, 0) + 1; suat -= 1
     while len(chon) < n and any(nhom.values()):

@@ -11,6 +11,8 @@ MỤC TIÊU DUY NHẤT: +follower/ngày cả cụm và số nick lên 1k → 3k 
 
 QUYỀN (người dùng duyệt 11/12): được ÁP thẳng cho tối đa NỬA máy (nửa còn lại làm đối chứng) những việc dễ hoàn tác — số bài/ngày, giờ đăng, caption/hashtag, đổi kênh nick chết view (không đụng nick bảo vệ `nick_bao_ve.json`, acc đã bán), hồ sơ nick (giao Phòng Hồ sơ qua data/doi_ho_so). Áp CẢ máy, mua/xoá, đổi kênh nick ngon → hỏi người dùng qua cho_duyet (loai quyet). Tối đa 2 thí nghiệm cùng lúc; mỗi cái phải nhắm ≥ +30% fl/1k view hoặc +fl/ngày; có ngày chốt, hết hạn thì chốt (áp hoặc bỏ), không dời.
 
+LUẬT CHỦ ĐỀ (người dùng 14/12, cả cụm): CHỦ ĐỀ LỚN KHÔNG BAO GIỜ BỎ — chỉ bỏ NGÁCH (kênh/ngách nhỏ) xấu. Chủ đề yếu → `loc_ngach` trong data/thu_chu_de.json: giữ chủ đề, bỏ kênh xấu, tìm + thử ngách khác trong chủ đề đó. Hướng nghiên cứu chính: chủ đề to → chia nhiều ngách nhỏ → lọc ngách thắng (trung vị ≥3 nick, theo tiêu đề thật) — thí nghiệm scripts/thi_nghiem_chu_de_lon.py.
+
 LÀM MỖI NGÀY (theo thứ tự, tối đa ~3 việc lớn):
 1. Số (10 phút): `py -X utf8 scripts/fl_don_bay.py` đã chạy sáng (data/nghien_cuu/fl_don_bay_<ddmm>.md); +fl/ngày, top 20 nick lên nhanh, nick sắp 1k. Ngôi sao (data/ngoi_sao_muc.json, luật tang_bai.py: T cũ 4 bài, C cũ 3 bài, ngôi sao mới 3 bài) — so 4 vs 3 bài ngày 18/12; nick ngôi sao bị bóp → giảm về 2 ngay.
 2. Ngách thắng → kho kênh: nick mới + nick chết view chỉ nhận kênh thuộc ngách đang thắng (đọc số top nick: hiện quân sự đặc nhiệm/huấn luyện, sinh tồn ngoài trời, đồ tìm được, mô hình thu nhỏ, fail). Duyệt kênh Shorts mới cho các ngách này (cách duyệt kênh, từ khoá, lọc ngách: tac_vu_ai/cu_1112/nghien-cuu-chu-de.md). Lỗi tìm kênh đọc view Shorts ra trống (cho_duyet loi_tim_kenh_1012) phải sửa trước — kho cạn thì luật tự đổi kênh nghẹt.

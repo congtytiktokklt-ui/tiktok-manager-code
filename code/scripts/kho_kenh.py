@@ -40,8 +40,8 @@ def thieu_theo_chu_de(muc_cd=20):
     ts, cam = doc_danh_gia_cd()["trong_so"], set(doc_danh_gia_cd()["cam"])
     bo = set(doc_duyet()["bo"])
     co = Counter(k["chu_de"] for k in kho() if k["cid"] not in bo)   # da duyet OK + cho duyet (kenh Claude da bo khong tinh)
-    can = {cd for cd, w in ts.items() if float(w) >= 1.0 and cd not in cam}
-    can |= {cd for cd, t in ((doc_json("thu_chu_de.json", {}) or {}).get("chu_de") or {}).items() if t.get("trang_thai") in ("tim_kenh", "dang_thu")}
+    can = {cd for cd, w in ts.items() if cd not in cam}   # 14/12 nguoi dung: chu de lon KHONG bo (ke ca trong so thap) — van tim kenh de thu ngach moi
+    can |= {cd for cd, t in ((doc_json("thu_chu_de.json", {}) or {}).get("chu_de") or {}).items() if t.get("trang_thai") in ("tim_kenh", "dang_thu", "loc_ngach")}
     return {cd: co.get(cd, 0) for cd in sorted(can) if co.get(cd, 0) < muc_cd}
 
 
@@ -60,7 +60,7 @@ def cho_duyet(n=120):
     ds = kho()
     ok_cd = Counter(k["chu_de"] for k in ds if k["cid"] in set(d["ok"]))
     ts = (doc_danh_gia_cd().get("trong_so") or {})
-    thu = {cd for cd, t in ((doc_json("thu_chu_de.json", {}) or {}).get("chu_de") or {}).items() if t.get("trang_thai") in ("tim_kenh", "dang_thu")}
+    thu = {cd for cd, t in ((doc_json("thu_chu_de.json", {}) or {}).get("chu_de") or {}).items() if t.get("trang_thai") in ("tim_kenh", "dang_thu", "loc_ngach")}
     def diem(cd):
         return (1.3 if cd in thu else float(ts.get(cd, 1.0))) + (0.5 if ok_cd[cd] < 10 else 0)
     cho = [k for k in ds if k["cid"] not in xong]

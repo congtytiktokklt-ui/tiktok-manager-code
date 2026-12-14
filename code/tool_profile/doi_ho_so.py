@@ -286,7 +286,26 @@ def _lam(may: MayChu, ho_so: HoSo, nhat: _NhatKy, chi_kiem: bool) -> KetQua:
     chu = f"Đã đổi {', '.join(can)} → @{moi['username']}."
     if ghi_chu:
         chu += " " + " ".join(ghi_chu)
-    return KetQua(pid, not ghi_chu, chu, username=moi["username"])
+    # 14/12: nick moi bi TikTok khoa ten 7 ngay (13/12: 38/40 nick) — khong phai loi; ghi ten_cho de 7 ngay sau doi tiep
+    chi_khoa_ten = bool(ghi_chu) and all(g.startswith("Tên chưa đổi") for g in ghi_chu)
+    if chi_khoa_ten:
+        ghi_ten_cho(pid, ho_so)
+    return KetQua(pid, not ghi_chu or chi_khoa_ten, chu, username=moi["username"])
+
+
+TEP_TEN_CHO = Path(__file__).resolve().parent.parent / "data" / "ho_so_tu_dong" / "ten_cho.json"
+
+
+def ghi_ten_cho(pid: int, ho_so: HoSo) -> None:
+    """Nick da doi @/bio nhung ten dang khoa 7 ngay → ho_so_tu_dong.py doi ten lai sau 7 ngay."""
+    import datetime as _dt
+    try:
+        d = json.loads(TEP_TEN_CHO.read_text(encoding="utf-8")) if TEP_TEN_CHO.exists() else {}
+        d[str(pid)] = {"ten": ho_so.ten, "username": ho_so.username, "bio": ho_so.bio, "tu": _dt.date.today().isoformat()}
+        TEP_TEN_CHO.parent.mkdir(parents=True, exist_ok=True)
+        TEP_TEN_CHO.write_text(json.dumps(d, ensure_ascii=False, indent=1), encoding="utf-8")
+    except Exception:
+        pass
 
 
 def _truong_can_doi(cu: dict, ho_so: HoSo) -> list[str]:

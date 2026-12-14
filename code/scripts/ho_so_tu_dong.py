@@ -178,19 +178,23 @@ def main(a: list[str]) -> int:
         if n >= 2 and str(p) not in bo: bo[str(p)] = f"hỏng {n} lần ({time.strftime('%d/%m')})"
     if that: json.dump(bo, open(os.path.join(OUT, "bo.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     lam_lai, moi = chon_lo(ps, k["hong"])
-    pids = lam_lai + moi
-    print(f"Lô hôm nay: làm lại {len(lam_lai)} + mới {len(moi)} = {len(pids)} nick (tối đa {TOI_DA}).")
-    ghi.update(lam_lai=len(lam_lai), moi=len(moi))
-    if not pids or not goi_ten:
+    ten_den = ten_het_khoa(ps)   # 14/12: nick da doi @/bio, ten bi khoa 7 ngay → du 7 ngay thi doi ten (khong goi DeepSeek)
+    pids = [p for p in lam_lai + moi if p not in {x["pid"] for x in ten_den}][:max(0, TOI_DA - len(ten_den))]
+    print(f"Lô hôm nay: làm lại {len(lam_lai)} + mới {len(moi)} = {len(pids)} nick (tối đa {TOI_DA}) + đổi tên hết khoá {len(ten_den)}.")
+    ghi.update(lam_lai=len(lam_lai), moi=len(moi), ten_het_khoa=len(ten_den))
+    if (not pids and not ten_den) or not goi_ten:
         if pids: print("  id:", ", ".join(map(str, pids[:40])), "\n(Chạy thử — thêm --ten để thử đặt tên, --that để làm thật.)")
         _ghi(ghi); return 0
-    da_dung = {(x["u"].get("uniqueId") or "").lower() for x in ps.values()}
-    try: tot, loai = dat_ten(pids, thong_tin_kenh(pids), da_dung)
-    except Exception as loi:
-        print("DeepSeek lỗi:", loi); ghi["loi"] = str(loi)[:200]; _ghi(ghi); return 1
-    print(f"Đặt tên được {len(tot)}, loại {len(loai)}" + (": " + "; ".join(f"#{p} {l}" for p, l in list(loai.items())[:8]) if loai else ""))
-    for x in tot[:6]: print(f"  #{x['pid']}: {x['ten']} | @{x['username']} | {x['bio']}")
-    ghi.update(dat_ten=len(tot), loai=len(loai))
+    tot = []
+    if pids:
+        da_dung = {(x["u"].get("uniqueId") or "").lower() for x in ps.values()}
+        try: tot, loai = dat_ten(pids, thong_tin_kenh(pids), da_dung)
+        except Exception as loi:
+            print("DeepSeek lỗi:", loi); ghi["loi"] = str(loi)[:200]; _ghi(ghi); return 1
+        print(f"Đặt tên được {len(tot)}, loại {len(loai)}" + (": " + "; ".join(f"#{p} {l}" for p, l in list(loai.items())[:8]) if loai else ""))
+        for x in tot[:6]: print(f"  #{x['pid']}: {x['ten']} | @{x['username']} | {x['bio']}")
+        ghi.update(dat_ten=len(tot), loai=len(loai))
+    tot += ten_den
     if not that or not tot:
         _ghi(ghi); return 0
     ddmm = time.strftime("%d%m"); tsv = os.path.join(DA, "data", f"doi_ho_so_{ddmm}.tsv")
@@ -205,6 +209,22 @@ def main(a: list[str]) -> int:
     print(f"Đã chạy nền đổi hồ sơ {len(tot)} nick → {os.path.relpath(tsv, DA)} (log {os.path.relpath(log, DA)})")
     ghi.update(tep=os.path.basename(tsv)); _ghi(ghi)
     return 0
+
+
+def ten_het_khoa(ps: dict) -> list[dict]:
+    """data/ho_so_tu_dong/ten_cho.json (doi_ho_so ghi khi ten khoa 7 ngay): du 7 ngay, nick con trong folder lam viec,
+    ten tren TikTok van khac ten muon → doi lai (giu @/bio da dung, doi_mot chi doi truong con lech)."""
+    d = _j(os.path.join(OUT, "ten_cho.json"), {}) or {}
+    moc = (dt.date.today() - dt.timedelta(days=7)).isoformat()
+    ra = []
+    for p, x in d.items():
+        p = int(p)
+        if (x.get("tu") or "9") > moc or not ps.get(p) or ps[p]["folder"] != 2:
+            continue
+        if ((ps[p].get("u") or {}).get("nickName") or "").strip() == x["ten"].strip():
+            continue
+        ra.append({"pid": p, "ten": x["ten"], "username": x["username"], "bio": x["bio"]})
+    return ra[:TOI_DA]
 
 
 def _ghi(d: dict) -> None:

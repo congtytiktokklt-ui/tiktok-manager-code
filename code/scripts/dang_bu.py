@@ -10,11 +10,18 @@ nick moi bat giua ngay / nang 1→2 khung. Cho mat that la bai LOI.)
 
 Dieu kien dang bu 1 bai loi:
 - bai loi trong hom nay (gio may), sau do nick CHUA co bai thanh cong nao;
-- loi tam thoi (tai video, service ky, upload huy, phan hoi hong, rot mang luc kiem tra phien). BO QUA dang nhap/407/proxy/ban — can nguoi;
+- loi tam thoi (tai video, service ky, upload huy, phan hoi hong, rot mang luc kiem tra phien). BO QUA dang nhap/ban — can nguoi (loi proxy: xem duoi);
 - lich nick dang BAT, profile chua xoa, khong o da_ban.json;
 - so bai thanh cong hom nay < so khung lich (khong vuot so bai/ngay — nick bi bop 1 bai van 1 bai);
 - khong sat khung lich: khung ke tiep > 45 phut nua va khung vua qua > 20 phut (tranh dang trung voi bo lich);
 - 14/12 (nguoi dung): van loi thi cach 2 tieng thu lai, moi nick toi da 3 lan bu/ngay.
+- 14/12 toi: VIDEO NGUON BI XOA — app thu lai dung 1 video chet 3 lan (≈1,5 ngay) roi moi sang video sau; kenh xoa
+  nhieu video lien tiep → nick ket nhieu ngay (#146). Bu loi tai video → yt-dlp hoi YouTube; video da xoa/rieng tu
+  thi kich tiep ngay (toi da 8 lan) cho toi khi app qua video chet va dang duoc video song. Lan kich vao video chet
+  hong o buoc tai, KHONG dang gi.
+- 14/12 toi: LOI PROXY (proxy authorization / tunnel / 407): khong bo han nua — loi da qua ≥15 phut thi proxy_lookup
+  proxy cua nick (toi da 5 nick/luot), song moi bu, chet thi de luot sau. Nick proxy de cuoi luot.
+  (Nord bao "authorization required" chap chon theo acc, doi server khong het — 59/258 14/12.)
 Moi lan toi da 15 nick, lan luot tung nick (cho ket qua o post_history). Gap 407/Proxy die → DUNG ca luot.
 Trang thai: data/dang_bu/<ddmm>.json · nhat ky data/dang_bu/log.txt. Chay moi gio qua nick_moi.py (08–22h).
 """
@@ -43,6 +50,11 @@ LOI_TAM = re.compile(r"tải video|Service ký web|ERR_CANCELED|error decoding|C
                      r"Xử lý video|timed out|timeout", re.I)
 LOI_MANG = re.compile(r"Kiểm tra phiên: (timeout|connect error)")   # rot mang, khong phai nick hong
 STOP = re.compile(r"\b407\b|Proxy die|aborted")
+LOI_PROXY = re.compile(r"proxy authori|tunnel error|\b407\b|Proxy die", re.I)
+CHET = re.compile(r"Video unavailable|removed by the uploader|Private video|has been terminated|no longer available|"
+                  r"copyright", re.I)
+TOI_DA_QUA_CHET = 8    # so lan kich qua video chet toi da / nick / luot
+TOI_DA_DO_PROXY = 5    # so proxy_lookup toi da / luot (khong do proxy hang loat)
 
 
 def ghi(s):
@@ -74,6 +86,48 @@ def phut_toi_khung(slots, now):
     return sau, truoc
 
 
+def video_chet(vid):
+    """yt-dlp hoi YouTube: video da xoa/rieng tu → True. Song, hoac khong ro (chan bot, rot mang) → False."""
+    import shutil
+    import subprocess
+    lenh = [shutil.which("yt-dlp")] if shutil.which("yt-dlp") else [sys.executable, "-m", "yt_dlp"]
+    try:
+        r = subprocess.run(lenh + ["-s", "--no-warnings", "--print", "id", f"https://www.youtube.com/watch?v={vid}"],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
+    except Exception:
+        return False
+    return r.returncode != 0 and bool(CHET.search(r.stderr or ""))
+
+
+def proxy_song(c, pid):
+    """proxy_lookup proxy cua nick (khong in user/pass). True/False/None (khong hoi duoc)."""
+    from mcp import call
+    t, h, po, u, pw = c.execute("select proxy_type, proxy_host, proxy_port, proxy_username, proxy_password from profiles "
+                                "where id=?", (pid,)).fetchone()
+    if not h: return None
+    px = f"{t or 'http'}://{u}:{pw}@{h}:{po}" if u else f"{t or 'http'}://{h}:{po}"
+    try: r = call("proxy_lookup", {"proxy": px}, timeout=60)
+    except Exception: return None
+    txt = str(r.get("result", {}).get("content", [{}])[0].get("text", "")).replace(" ", "")
+    return '"alive":true' in txt
+
+
+def kich(pid, x):
+    """schedule_trigger 1 lan + cho ket qua trong post_history → (ket qua, loi, video_id, phan hoi trigger)."""
+    from mcp import call
+    luc = dt.datetime.now(dt.timezone.utc).isoformat()
+    try: t = json.dumps(call("schedule_trigger", {"profile": pid, "useAiContent": x["ai"], "aiTargetLang": x["lang"]},
+                             timeout=180), ensure_ascii=False)
+    except Exception as e: t = f"loi {e!r}"
+    if STOP.search(t): return "", "", "", t
+    for _ in range(CHO_KET_QUA_PHUT * 6):
+        r = db_app.ket_noi().execute("select result, coalesce(error,''), coalesce(video_id,'') from post_history where "
+                                     "profile_id=? and posted_at>=? order by posted_at desc limit 1", (pid, luc[:19])).fetchone()
+        if r: return r[0], r[1], r[2], t
+        time.sleep(10)
+    return "", "", "", t
+
+
 def ung_vien(c, tt):
     now = dt.datetime.now()
     hom_nay = now.date()
@@ -100,16 +154,19 @@ def ung_vien(c, tt):
             if lan >= TOI_DA_NICK: bo[p] = f"đã thử {lan} lần hôm nay"; continue
             h, m = map(int, cu["bu_luc"].split(":"))
             if now.hour * 60 + now.minute - h * 60 - m < CACH_LAN_PHUT: bo[p] = "mới thử, chờ đủ 2 tiếng"; continue
-        mang = LOI_MANG.search(cuoi[2]) and not re.search(r"proxy authorization|\b407\b", cuoi[2], re.I)
-        if not mang and (LOI_BO_QUA.search(cuoi[2]) or not LOI_TAM.search(cuoi[2])): bo[p] = "lỗi cần người/không rõ: " + cuoi[2][:60]; continue
+        proxy = bool(LOI_PROXY.search(cuoi[2]))
+        mang = LOI_MANG.search(cuoi[2]) and not proxy
+        if proxy:
+            if (now - cuoi[3]).total_seconds() < 15 * 60: bo[p] = "lỗi proxy, chờ đủ 15 phút"; continue
+        elif not mang and (LOI_BO_QUA.search(cuoi[2]) or not LOI_TAM.search(cuoi[2])): bo[p] = "lỗi cần người/không rõ: " + cuoi[2][:60]; continue
         slots, ai, lang = lich[p]
         ok = sum(1 for x in v if x[1] == "success")
         if ok >= len(slots): bo[p] = f"đủ bài hôm nay ({ok}/{len(slots)})"; continue
         sau, truoc = phut_toi_khung(slots, now)
         if sau <= CACH_KHUNG_SAU or truoc <= CACH_KHUNG_TRUOC: bo[p] = f"sát khung lịch (còn {sau:.0f}′ / qua {truoc:.0f}′) → lượt sau"; continue
         chon.append({"pid": p, "loi_id": cuoi[0], "loi": cuoi[2][:120], "luc_loi": cuoi[3].strftime("%H:%M"),
-                     "ai": bool(ai), "lang": lang or "en", "lan": lan + 1})
-    chon.sort(key=lambda x: x["lan"])   # nick chua thu lan nao di truoc
+                     "ai": bool(ai), "lang": lang or "en", "lan": lan + 1, "proxy": proxy})
+    chon.sort(key=lambda x: (x["proxy"], x["lan"]))   # nick chua thu lan nao di truoc, nick loi proxy de cuoi
     return chon[:TOI_DA_LUOT], bo
 
 
@@ -128,23 +185,27 @@ def main():
     if not that: print("(THỬ — chưa đăng. Thêm --that.)"); return
     if not chon: return
     open(KHOA, "w").write(str(os.getpid()))
-    from mcp import call
     try:
+        do_proxy = 0
         for i, x in enumerate(chon, 1):
-            pid = x["pid"]; luc = dt.datetime.now(dt.timezone.utc).isoformat()
-            try: t = json.dumps(call("schedule_trigger", {"profile": pid, "useAiContent": x["ai"], "aiTargetLang": x["lang"]},
-                                     timeout=180), ensure_ascii=False)
-            except Exception as e: t = f"loi {e!r}"
-            if STOP.search(t):
-                ghi(f"#{pid}: 407/Proxy die khi kích đăng bù → DỪNG lượt"); return
-            kq, loi = "", ""
-            for _ in range(CHO_KET_QUA_PHUT * 6):
-                r = db_app.ket_noi().execute("select result, coalesce(error,'') from post_history where profile_id=? and posted_at>=? "
-                                             "order by posted_at desc limit 1", (pid, luc[:19])).fetchone()
-                if r: kq, loi = r; break
-                time.sleep(10)
+            pid = x["pid"]
+            if x.get("proxy"):
+                if do_proxy >= TOI_DA_DO_PROXY: continue
+                do_proxy += 1
+                song = proxy_song(db_app.ket_noi(), pid)
+                if not song:
+                    ghi(f"{i}/{len(chon)} #{pid}: proxy nick {'chưa sống' if song is False else 'không kiểm được'} → lượt sau"); continue
+            qua = 0
+            while True:
+                kq, loi, vid, t = kich(pid, x)
+                if STOP.search(t):
+                    ghi(f"#{pid}: 407/Proxy die khi kích đăng bù → DỪNG lượt"); return
+                if kq and kq != "success" and "tải video" in loi and vid and qua < TOI_DA_QUA_CHET and video_chet(vid):
+                    qua += 1; ghi(f"#{pid}: video nguồn {vid} đã bị xoá trên YouTube → kích tiếp để qua video chết ({qua})")
+                    time.sleep(5); continue
+                break
             tt[str(pid)] = {**x, "bu_luc": dt.datetime.now().strftime("%H:%M"), "ket_qua": kq or "chua_ro", "loi_bu": loi[:200],
-                            "trigger": t[:200]}
+                            "trigger": t[:200], "qua_video_chet": qua}
             json.dump(tt, open(tep_tt, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             ghi(f"{i}/{len(chon)} #{pid} (lỗi {x['luc_loi']}: {x['loi'][:50]}) → bù: {kq or 'chưa thấy kết quả'}"
                 + (f" — {loi[:80]}" if loi else ""))

@@ -485,6 +485,11 @@ def chay(that=False) -> int:
     if any((r := os.path.relpath(d, DA).replace("\\", "/")) in CODE_WEB or r.startswith("scripts/web_")
            for d, _ in doi if d.startswith(DA)):
         print("  " + cum.khoi_dong_lai_web())
+    try:   # 14/12: chu de Antigravity de xuat (o bat ky may nao) → may chu viec nghien_cuu_chu_de them vao thu_chu_de (tim_kenh)
+        import antigravity
+        n_ag = antigravity.nhan_chu_de_moi(True)
+        if n_ag: print(f"  Nhan {n_ag} chu de moi tu Antigravity → thu_chu_de.json (tim_kenh)")
+    except Exception as loi: print(f"  [!] nhan chu de Antigravity loi: {loi}")
     print("  XONG.")
     return 0
 

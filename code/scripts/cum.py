@@ -61,6 +61,7 @@ TRI_THUC = [
     "data/tim_link_2110/danh_gia.jsonl", "data/tim_link_2110/link_BO.json",
     "data/tich_xanh_2210/ket_qua.jsonl", "data/chuoi_99/ok_5cd.json",
     "data/nord_thanh_pho_us.json", "data/sheet_tt_us/nord_host_city.json",
+    "data/antigravity/chu_de_moi.json",   # 14/12: chu de Antigravity (M2) de xuat → may chu nghien_cuu_chu_de nhan (antigravity.nhan_chu_de_moi)
 ]
 GOP = ["data/kho_kenh_duyet.json"]
 # Tri thuc CO CHU: chi may phu trach viec do ghi; may khac nhan NGUYEN BAN cua may phu trach (khong gop tung khoa —

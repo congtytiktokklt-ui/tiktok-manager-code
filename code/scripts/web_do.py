@@ -143,6 +143,7 @@ def _tu_tep() -> list[dict]:
         if "sao_luu" in ten_tep or ten_tep in da_co_tep: continue
         d = _json(os.path.relpath(p, DA))
         if not isinstance(d, dict) or not isinstance(d.get("nick"), list) or not d.get("bat_dau"): continue
+        if str(d.get("trang_thai", "")).startswith("da_chot"): continue   # 14/12: da chot (ap/bo) → khong bao "can quyet" nua
         nick = [x for x in d["nick"] if isinstance(x, dict) and x.get("pid") is not None]
         chung = {"ten": d.get("ten") or ten_tep, "bat_dau": str(d["bat_dau"])[:10], "ngay_so": str(d.get("so_ket_qua") or "")[:10],
                  "trang_thai": d.get("trang_thai") or "dang_chay", "nguon": ten_tep, "loai": "nhanh",

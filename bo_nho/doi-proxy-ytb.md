@@ -1,15 +1,15 @@
 ---
 name: doi-proxy-ytb
-description: "13/12 người dùng dặn cách đổi proxy YouTube (làm ban đêm, muốn Claude làm trực tiếp); phần dán mật khẩu người dùng phải tự làm"
+description: "Proxy YouTube — bỏ chết + dán lại đã có script tự làm; thay lô proxy mới thì làm ban đêm, người dùng tự dán"
 metadata:
   node_type: memory
   type: feedback
   originSessionId: 0a1f2662-efb6-41ad-81a9-fe7199d80333
-  modified: 2026-12-13T09:55:45.514Z
+  modified: 2026-12-14T03:25:52.670Z
 ---
 
-Đổi proxy YouTube: làm **ban đêm**. Thứ tự ở trang "Proxy YouTube": copy proxy mới → bấm bỏ proxy chết → bôi đen số còn lại → dán đè danh sách đã gộp → kiểm tra lại. Người dùng muốn Claude tự làm trực tiếp.
+Người dùng dặn (13/12): đổi proxy YouTube làm **ban đêm**: copy → bỏ proxy chết → bôi đen số còn lại → dán đè → kiểm tra lại.
 
-**Why:** đổi ban ngày đụng lúc đang tải bài; họ không muốn phải làm tay.
+**Why:** đổi ban ngày đụng lúc đang tải bài.
 
-**How to apply:** Claude chuẩn bị danh sách + thử proxy + kiểm lại, hẹn làm buổi tối; riêng bước dán dòng proxy (có mật khẩu) Claude không được nhập — nói rõ và để họ dán (~1 phút).
+**How to apply:** việc làm sống lại danh sách đang có đã do `scripts/hoi_sinh_proxy_yt.py` tự chạy trên M1 (nhật ký `data/canh_app/log.txt`) — kiểm nhật ký đó trước khi bảo người dùng làm tay. Lô proxy MỚI (dòng có mật khẩu) Claude chỉ chuẩn bị file + kiểm, người dùng dán.

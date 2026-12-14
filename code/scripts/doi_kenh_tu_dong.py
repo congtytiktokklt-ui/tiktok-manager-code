@@ -85,7 +85,8 @@ def main(that=None):
         if sum(1 for v in kq.values() if v.get("xong")) >= MAX_NGAY: break
         if str(x["pid"]) in kq: continue
         kq[str(x["pid"])] = {**x, **doi(x["pid"]), "luc": f"{dt.datetime.now():%H:%M}"}
-        json.dump(kq, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        with open(f + ".tmp", "w", encoding="utf-8") as g: json.dump(kq, g, ensure_ascii=False, indent=1)
+        os.replace(f + ".tmp", f)   # 14/12: task bi cat giua luc ghi → tep ket qua rong
         print(f"#{x['pid']}: {kq[str(x['pid'])]}")
     n = sum(1 for v in kq.values() if v.get("xong"))
     try:

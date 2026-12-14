@@ -69,8 +69,13 @@ CHU_DE_LON = {
  },
  # 14/12 nguoi dung: "danh gia sai chu de nhieu, nhat la 681" — #681 bi gan 'du lich' nhung noi dung that = van/nha nho
  # am cung, cai tao noi that (+995 fl/ngay). Tach chu de rieng, dat TRUOC du lich + nha cua de khong bi cuop.
+ # 14/12 chieu (nguoi dung): #681 KHONG phai noi that nha nho ma la XE: xe/van nho bien thanh nha am cung, ngu dem/cam trai trong xe.
+ "xe nho / cam trai trong xe": {
+  "xe nho thanh nha am cung": r"(tiny|mini|small|smallest|cute|cutest|electric|pink)\b.{0,20}\b(car|cars|van|camper)\b.{0,30}\b(home|house|bedroom|interior|camper)|car (interior|home|camper)|(car|van) turned into|micro ?camper|tiny ?camper",
+  "cam trai trong xe": r"car ?camping|van ?camping|camping in (a|the|my)? ?(tiny |small |mini )?(van|car)|(sleep|sleeping|night|living) (in|inside) (a|the|my|this) (tiny |small |mini )?(car|van)|(rain|snow|storm)\b.{0,30}\b(car|van)\b",
+  "van / camper am cung": r"(tiny|mini|cozy|coziest|small|smallest|camping|camper|snow)\b.{0,25}\b(van|camper|caravan|rv)\b|camper ?van|van (build|conversion|makeover|tour|camping)|van ?life",
+ },
  "noi that / nha nho": {
-  "van / camper am cung": r"(tiny|mini|cozy|coziest|small|smallest|camping|camper|snow)\b.{0,25}\b(van|camper|caravan|rv)\b|camper ?van|van (build|conversion|makeover|tour|camping)|camping in (a|the|my)? ?(tiny |small )?(van|car)",
   "nha nho / tiny house": r"tiny (house|home|cabin|room|apartment)|\bcabin build|container (house|home)|small (house|apartment|space)",
   "cai tao phong / makeover": r"(room|bedroom|kitchen|bathroom|apartment|home|house|van) (makeover|transformation|redesign|glow ?up)|renovat|remodel|before (and|&) after|fixer ?upper|extreme makeover",
   "noi that / trang tri": r"interior|home decor|room decor|\bdecor(ating)?\b|furniture|living room|bedroom|space[- ]saving|\bcozy\b|aesthetic room|organi[sz]ation idea",
@@ -205,7 +210,8 @@ TEN_VN = {"thuy sinh": "thủy sinh", "quan su": "quân sự", "lich su": "lịc
           "nghe thuat / thu cong": "nghệ thuật/thủ công", "meo vat / DIY": "mẹo vặt/DIY", "xe / may moc": "xe/máy móc",
           "satisfying": "satisfying", "khoa hoc / su that": "khoa học/sự thật", "hai": "hài", "tre: prank / troll": "trẻ: prank/troll", "tre: thu thach": "trẻ: thử thách", "tre: phong van duong pho": "trẻ: phỏng vấn phố", "tre: gaming": "trẻ: gaming", "tre: gym / calisthenics": "trẻ: gym", "tre: nhay": "trẻ: nhảy",
           "nha may / san xuat": "nhà máy/sản xuất",   # 08/12
-          "noi that / nha nho": "nội thất/nhà nhỏ ấm cúng", "me va be": "mẹ và bé"}   # 14/12
+          "noi that / nha nho": "nội thất/nhà nhỏ ấm cúng", "me va be": "mẹ và bé",
+          "xe nho / cam trai trong xe": "xe nhỏ/cắm trại trong xe"}   # 14/12
 _RX = {lon: [(nho, re.compile(rx, re.I)) for nho, rx in ng.items()] for lon, ng in CHU_DE_LON.items()}
 
 

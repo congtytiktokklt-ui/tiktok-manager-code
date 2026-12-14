@@ -144,6 +144,33 @@
    "bat_dau": "2026-12-14",
    "so_nick_muc": 10,
    "ly_do": "14/12 nguoi dung yeu cau: chu de me va be (khan gia me tre My); chi kenh nguoi lon nuoi con, KHONG hoat hinh tre em; 14/12 YouTube: kenh lon deu da co TikTok / Nam A / hoat hinh tre em → 0 kenh dat, de dem tim tiep"
+  },
+  "tua nhanh - bien doi": {
+   "trang_thai": "tim_kenh",
+   "bat_dau": "2026-12-14",
+   "so_nick_muc": 6,
+   "nguon": "antigravity",
+   "ly_do": "2026-12-14 Antigravity (diem 10): No-words-needed visual transformations of seeds sprouting, flowers blooming, and food decaying consistently draw massive curiosity and hypnotic retention on US TikTok and YouTube Shorts.",
+   "vi_du_kenh": [
+    "@Boxlapse",
+    "@TEMP0NAUT",
+    "@GreenTimelapse",
+    "@eLapse",
+    "@rapidtimelapseshorts"
+   ]
+  },
+  "kinh hien vi - sieu nho": {
+   "trang_thai": "tim_kenh",
+   "bat_dau": "2026-12-14",
+   "so_nick_muc": 6,
+   "nguon": "antigravity",
+   "ly_do": "2026-12-14 Antigravity (diem 9): Extreme zoom-in reveals of everyday objects and microorganisms generate tens of thousands to tens of millions of views per Short with zero reliance on a personal host.",
+   "vi_du_kenh": [
+    "@macrofying",
+    "@micropeace",
+    "@MICROBEHUNTER",
+    "@journeytomicro"
+   ]
   }
  },
  "lich_su": [
@@ -405,6 +432,20 @@
    "tu": "tim_kenh",
    "toi": "dang_thu",
    "so_lieu": "5 kenh duyet; #681 +373 fl/ngay"
+  },
+  {
+   "ngay": "2026-12-14",
+   "chu_de": "tua nhanh - bien doi",
+   "tu": "-",
+   "toi": "tim_kenh",
+   "so_lieu": "Antigravity de xuat"
+  },
+  {
+   "ngay": "2026-12-14",
+   "chu_de": "kinh hien vi - sieu nho",
+   "tu": "-",
+   "toi": "tim_kenh",
+   "so_lieu": "Antigravity de xuat"
   }
  ]
 }

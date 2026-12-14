@@ -93,6 +93,8 @@ def main():
     tt = json.load(open(TT, encoding="utf-8")) if os.path.exists(TT) else {}
     ng = ngay_gan(); vids, tep = video_gan(ng)
     go = bi_go_7_ngay()
+    try: BAO_VE = set(json.load(open(os.path.join(DA, "data", "nick_bao_ve.json"), encoding="utf-8"))["nick"])
+    except Exception: BAO_VE = set()
     hs, _, _ = xep_gio.he_so_gio()
     # 09/12 (bay giu 84 nick o 1 bai): soft-start CHI cho nick that su moi (bai dau thanh cong < 7 ngay), KHONG cho nick cu vua doi kenh
     bai_dau = {p: dt.datetime.fromisoformat(t[:19]).timestamp() for p, t in c.execute("select profile_id, min(posted_at) from post_history where result='success' group by profile_id")}
@@ -110,13 +112,16 @@ def main():
         if str(pid) in tt:
             e = tt[str(pid)]
             moi = [a for a in vids.get(pid, []) if (a.get("createTime") or 0) >= e["giam_luc"]]
-            if (time.time() - e["giam_luc"] >= NGAY_GIAM_TOI_THIEU * 86400 and len(moi) >= 3
-                    and not any(co_bop(a) for a in moi) and pid not in go and not moi_toanh):
+            # 14/12 (nguoi dung: "de nick bi bop 10 ngay vay"): truoc doi 0 co tren MOI video tu luc giam + 0 video 141 → nick
+            # quan su (hay bi go 1 video) ket mai du +32 fl/ngay. Nay: 3 video gan nhat (>=24h) sach; 141 khong chan nick bao ve (dang tang)
+            moi3 = [a for a in moi if time.time() - (a.get("createTime") or 0) >= 86400][:3]
+            if (time.time() - e["giam_luc"] >= NGAY_GIAM_TOI_THIEU * 86400 and len(moi3) >= 3
+                    and not any(co_bop(a) for a in moi3) and (pid not in go or str(pid) in BAO_VE) and not moi_toanh):
                 tra.append((pid, e))
             elif str(e.get("ly_do", "")).startswith("nick mới") and not moi_toanh and n_bop < 2 and pid not in go:
                 tra.append((pid, e))   # 09/12: giam vi soft-start ma nay het moi + khong bop → tra ngay (truoc doi 0 co → ket mai)
             continue
-        if len(slots) >= 2 and (n_bop >= 2 or pid in go or moi_toanh):
+        if len(slots) >= 2 and (n_bop >= 2 or (pid in go and str(pid) not in BAO_VE) or moi_toanh):   # 14/12: nick bao ve khong giam chi vi 141
             ly = (f"{n_bop}/{len(v6)} video gần nhất bị bóp" if n_bop >= 2
                   else "có video bị gõ (141) trong 7 ngày" if pid in go
                   else "nick mới < 7 ngày (soft-start 1 bài/ngày)")

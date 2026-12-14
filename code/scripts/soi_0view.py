@@ -42,6 +42,16 @@ CO_SOM_TY_LE = 0.8       # va >= 80% video (du 6 gio tuoi, sau ngay gan kenh) bi
 CO_SOM_TUOI_GIO = 6
 DUNG_NICK_CO_SOM = False # False = CHI BAO (mac dinh, luat "tat lich thi hoi nguoi dung"); True = tu dung PAUSE_NGAY ngay nhu jail
 TRAN_DUNG = 20           # chong bat nham: 1 luot khong dung qua 20 nick
+# 14/12 nguoi dung chot "cu dang di, theo doi" cho nick co som -> MIEN tam dung (jail + co som) den ngay ghi trong file:
+# data/0view/mien_dung.json = {"<pid>": {"den": "YYYY-MM-DD", "ly_do": "..."}}
+MIEN = os.path.join(OUT, "mien_dung.json")
+
+
+def mien_dung():
+    try: d = json.load(open(MIEN, encoding="utf-8"))
+    except (OSError, ValueError): return set()
+    hom_nay = f"{dt.date.today()}"
+    return {int(p) for p, e in d.items() if e.get("den", "") >= hom_nay}
 
 
 def ghi(m):
@@ -106,13 +116,14 @@ def main():
     lich = {p: json.loads(t or "[]") for p, t in db("select profile_id, time_slots from profile_schedules where enabled=1")}
     tt = json.load(open(TT, encoding="utf-8")) if os.path.exists(TT) else {}
     plays_cua, tep = video_du_tuoi(ngay_gan())
+    mien = mien_dung()
 
     # 1) BAT LAI nick da nghi du
     bat_lai = [int(p) for p, e in tt.items() if time.time() >= e.get("mo_lai_luc", 0)]
     # 2) BAT 0-view jail moi (chua dung)
     jail = []
     for pid, slots in lich.items():
-        if pid in ban or pid in beta or str(pid) in tt: continue
+        if pid in ban or pid in beta or str(pid) in tt or pid in mien: continue
         plays = plays_cua.get(pid, [])
         if len(plays) < TOI_THIEU_BAI: continue
         near0 = sum(1 for v in plays if v < VIEW_TOI_THIEU)
@@ -123,9 +134,10 @@ def main():
     jail_ids = {j[0] for j in jail}
     co_som = []
     for pid, (n, y) in nick_co_som(ngay_gan()).items():
-        if pid in lich and pid not in ban and pid not in beta and str(pid) not in tt and pid not in jail_ids                 and y >= CO_SOM_TOI_THIEU and y / n >= CO_SOM_TY_LE:
+        if pid in lich and pid not in ban and pid not in beta and str(pid) not in tt and pid not in jail_ids and pid not in mien                 and y >= CO_SOM_TOI_THIEU and y / n >= CO_SOM_TY_LE:
             co_som.append((pid, n, y))
     print(f"Nguồn: {tep or '(không có file)'}; đang tạm dừng: {sorted(map(int, tt))}")
+    if mien: print(f"Miễn tạm dừng (người dùng giữ đăng): {sorted(mien)}")
     print(f"Sẽ BẬT LẠI (nghỉ đủ {PAUSE_NGAY} ngày): {sorted(bat_lai)}")
     print(f"Phát hiện 0-view jail (≥{TOI_THIEU_BAI} video ≥{TUOI_GIO}h, ≥{int(TY_LE_0VIEW*100)}% có <{VIEW_TOI_THIEU} view): {len(jail)} nick")
     for pid, n, med, near0 in jail: print(f"  #{pid}: {near0}/{n} video ~0 view (trung vị {med})")

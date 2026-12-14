@@ -9,12 +9,12 @@ nick moi bat giua ngay / nang 1→2 khung. Cho mat that la bai LOI.)
     py -X utf8 scripts/dang_bu.py --that    # dang bu that (schedule_trigger = dang video ke tiep cua lich nick)
 
 Dieu kien dang bu 1 bai loi:
-- bai loi trong hom nay (gio may), cach day <= 10 tieng, sau do nick CHUA co bai thanh cong nao;
-- loi tam thoi (tai video, service ky, upload huy, phan hoi hong). BO QUA loi phien/dang nhap/407/proxy/ban — can nguoi;
+- bai loi trong hom nay (gio may), sau do nick CHUA co bai thanh cong nao;
+- loi tam thoi (tai video, service ky, upload huy, phan hoi hong, rot mang luc kiem tra phien). BO QUA dang nhap/407/proxy/ban — can nguoi;
 - lich nick dang BAT, profile chua xoa, khong o da_ban.json;
 - so bai thanh cong hom nay < so khung lich (khong vuot so bai/ngay — nick bi bop 1 bai van 1 bai);
 - khong sat khung lich: khung ke tiep > 45 phut nua va khung vua qua > 20 phut (tranh dang trung voi bo lich);
-- moi nick toi da 1 lan bu/ngay; bu ma loi tiep → thoi, hom sau tinh lai.
+- 14/12 (nguoi dung): van loi thi cach 2 tieng thu lai, moi nick toi da 3 lan bu/ngay.
 Moi lan toi da 15 nick, lan luot tung nick (cho ket qua o post_history). Gap 407/Proxy die → DUNG ca luot.
 Trang thai: data/dang_bu/<ddmm>.json · nhat ky data/dang_bu/log.txt. Chay moi gio qua nick_moi.py (08–22h).
 """
@@ -33,13 +33,15 @@ OUT = os.path.join(DA, "data", "dang_bu"); os.makedirs(OUT, exist_ok=True)
 LOG = os.path.join(OUT, "log.txt")
 KHOA = os.path.join(OUT, "dang_chay.lock")
 TOI_DA_LUOT = 15
-TRONG_GIO = 10         # chi bu bai loi trong 10 tieng qua (luot 08:00 con bat duoc bai loi khung nua dem)
+CACH_LAN_PHUT = 115    # 14/12: bu chua duoc thi 2 tieng sau thu lai (115 vi task moi gio lech vai phut)
+TOI_DA_NICK = 3        # so lan bu toi da cua 1 nick trong ngay
 CACH_KHUNG_SAU = 45    # phut toi khung ke tiep
 CACH_KHUNG_TRUOC = 20  # phut tu khung vua qua
 CHO_KET_QUA_PHUT = 12
 LOI_BO_QUA = re.compile(r"Kiểm tra phiên|Login expired|đăng nhập|\b407\b|Proxy die|banned|bị cấm|khoá|suspend", re.I)
 LOI_TAM = re.compile(r"tải video|Service ký web|ERR_CANCELED|error decoding|Chuẩn bị upload|không phải JSON|Internal Server Error|"
                      r"Xử lý video|timed out|timeout", re.I)
+LOI_MANG = re.compile(r"Kiểm tra phiên: (timeout|connect error)")   # rot mang, khong phai nick hong
 STOP = re.compile(r"\b407\b|Proxy die|aborted")
 
 
@@ -87,20 +89,27 @@ def ung_vien(c, tt):
         if g.date() == hom_nay: ls.setdefault(p, []).append((i, r, e, g))
     chon, bo = [], {}
     for p, v in ls.items():
-        if p not in lich or p in da_ban or str(p) in tt: continue
+        if p not in lich or p in da_ban: continue
+        cu = tt.get(str(p))
+        lan = cu.get("lan", 1) if cu else 0
         loi = [x for x in v if x[1] != "success"]
         if not loi: continue
         cuoi = loi[-1]
         if any(x[1] == "success" and x[3] > cuoi[3] for x in v): continue          # da co bai thanh cong sau loi
-        if (now - cuoi[3]).total_seconds() > TRONG_GIO * 3600: bo[p] = "lỗi quá 10 tiếng"; continue
-        if LOI_BO_QUA.search(cuoi[2]) or not LOI_TAM.search(cuoi[2]): bo[p] = "lỗi cần người/không rõ: " + cuoi[2][:60]; continue
+        if cu:
+            if lan >= TOI_DA_NICK: bo[p] = f"đã thử {lan} lần hôm nay"; continue
+            h, m = map(int, cu["bu_luc"].split(":"))
+            if now.hour * 60 + now.minute - h * 60 - m < CACH_LAN_PHUT: bo[p] = "mới thử, chờ đủ 2 tiếng"; continue
+        mang = LOI_MANG.search(cuoi[2]) and not re.search(r"proxy authorization|\b407\b", cuoi[2], re.I)
+        if not mang and (LOI_BO_QUA.search(cuoi[2]) or not LOI_TAM.search(cuoi[2])): bo[p] = "lỗi cần người/không rõ: " + cuoi[2][:60]; continue
         slots, ai, lang = lich[p]
         ok = sum(1 for x in v if x[1] == "success")
         if ok >= len(slots): bo[p] = f"đủ bài hôm nay ({ok}/{len(slots)})"; continue
         sau, truoc = phut_toi_khung(slots, now)
         if sau <= CACH_KHUNG_SAU or truoc <= CACH_KHUNG_TRUOC: bo[p] = f"sát khung lịch (còn {sau:.0f}′ / qua {truoc:.0f}′) → lượt sau"; continue
         chon.append({"pid": p, "loi_id": cuoi[0], "loi": cuoi[2][:120], "luc_loi": cuoi[3].strftime("%H:%M"),
-                     "ai": bool(ai), "lang": lang or "en"})
+                     "ai": bool(ai), "lang": lang or "en", "lan": lan + 1})
+    chon.sort(key=lambda x: x["lan"])   # nick chua thu lan nao di truoc
     return chon[:TOI_DA_LUOT], bo
 
 

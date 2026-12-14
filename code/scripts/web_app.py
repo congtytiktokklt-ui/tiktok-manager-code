@@ -315,16 +315,24 @@ function chon(m){MUC=m;localStorage.nc_muc=m;document.querySelectorAll('.chon bu
 function veCD(ds){/* gop cac may: cong nick/bai, trung binh co trong so */
  const g={};ds.forEach((d,i)=>(d&&d.ds||[]).forEach(x=>{const o=g[x.chu_de]||(g[x.chu_de]={...x,nick:0,bai:0,_tv:0,_1k:0,_0:0,_fl:0,_nfl:0,_xu:[],may:[]});
   o.nick+=x.nick;o.bai+=x.bai;o._tv+=(x.view_tv||0)*x.bai;o._1k+=(x.pt_1k||0)*x.bai;o._0+=(x.pt_0view||0)*x.bai;if(x.fl_ngay!=null){o._fl+=x.fl_ngay*x.n_fl;o._nfl+=x.n_fl}
-  if(x.xu_huong_pt!=null)o._xu.push(x.xu_huong_pt);o.may.push(DS_MAY[i].ma);if(x.trong_so!=null)o.trong_so=x.trong_so;if(x.ly_do)o.ly_do=x.ly_do;if(x.thu)o.thu=x.thu}));
+  if(x.xu_huong_pt!=null)o._xu.push(x.xu_huong_pt);o.may.push(DS_MAY[i].ma);if(x.trong_so!=null)o.trong_so=x.trong_so;if(x.ly_do)o.ly_do=x.ly_do;if(x.thu)o.thu=x.thu;
+  (x.ngach||[]).forEach(n=>{const q=(o._ng||(o._ng={}))[n.ngach]||(o._ng[n.ngach]={ngach:n.ngach,nick:0,_f:0,_n:0});q.nick+=n.nick;if(n.fl_ngay!=null){q._f+=n.fl_ngay*n.nick;q._n+=n.nick}});
+  o._top=(o._top||[]).concat((x.top_nick||[]).map(t=>({...t,may:DS_MAY[i].ma})))}));
  const R=Object.values(g).map(o=>({...o,view_tv:o.bai?o._tv/o.bai:null,pt_1k:o.bai?o._1k/o.bai:null,fl_ngay:o._nfl?o._fl/o._nfl:null,xu:o._xu.length?o._xu.reduce((a,b)=>a+b,0)/o._xu.length:null}))
   .sort((a,b)=>(b.fl_ngay??-1)-(a.fl_ngay??-1));
  const lon=R.filter(o=>o.nick>=10),nho=R.filter(o=>o.nick<10);const mx=Math.max(...R.map(o=>o.fl_ngay||0),1);
  const dong=o=>`<details class="dong"><summary style="color:inherit"><b>${e(o.chu_de)}</b> ${o.thu==='dang_thu'?'<span class="nhan n-chay">đang thử</span>':o.thu==='bo'?'<span class="nhan n-ngang">đã bỏ</span>':''}
   <div class="nho">${o.nick} nick · +${f(o.fl_ngay,2)} fl/nick/ngày · view ${f(o.view_tv)} · ≥1k ${f(o.pt_1k,1)}% ${o.xu!=null?`· <span class="${o.xu>=0?'len':'xuong'}">${o.xu>=0?'▲':'▼'}${f(Math.abs(o.xu))}% tuần</span>`:''}</div>
   <div class="thanh"><i style="width:${Math.max(2,100*(o.fl_ngay||0)/mx)}%"></i></div></summary>
+  ${o._ng?`<div class="nho" style="margin-top:6px">Ngách: ${Object.values(o._ng).sort((a,b)=>(b._n?b._f/b._n:-1)-(a._n?a._f/a._n:-1)).map(q=>`${e(q.ngach)} <b>${q.nick}</b> nick${q._n?' · +'+f(q._f/q._n,1)+' fl':''}`).join(' | ')}</div>`:''}
+  ${o._top&&o._top.length?`<div class="nho">Nick mạnh nhất: ${o._top.sort((a,b)=>b.fl_ngay-a.fl_ngay).slice(0,3).map(t=>`#${t.pid} (${t.may}) +${f(t.fl_ngay,1)}/ngày ${e(t.kenh||'')}`).join(' · ')}</div>`:''}
+  ${o.nhan_cu?`<div class="nho">Nhãn cũ lúc gắn kênh: ${Object.entries(o.nhan_cu).map(([k,v])=>e(k)+' '+v).join(', ')}</div>`:''}
   <div class="nho" style="margin-top:6px">Trọng số đăng: <b>${o.trong_so??'–'}</b> · ${o.bai} bài/10 ngày · máy ${[...new Set(o.may)].join(', ')}${o.ly_do?'<br>📝 '+e(o.ly_do):''}</div></details>`;
  const d0=ds.find(x=>x)||{},th=[].concat(...ds.map(d=>d?d.dang_thu||[]:[])),ls=[].concat(...ds.map(d=>d?d.lich_su||[]:[])).slice(0,10);
- return `<div class="the"><h2>🎯 Chủ đề chính (≥10 nick) — xếp theo +fl/nick/ngày</h2><div class="nho" style="margin-bottom:4px">Chạm để xem lý do / trọng số. View = trung vị 48h, 10 ngày gần nhất. ▲▼ = view tuần này so tuần trước.</div>${lon.map(dong).join('')}</div>`+
+ const no=[].concat(...ds.map((d,i)=>d?(d.nick_no||[]).map(x=>({...x,may:DS_MAY[i].ma})):[])).sort((a,b)=>b.fl_ngay-a.fl_ngay).slice(0,12);
+ const lech=ds.reduce((a,d)=>a+(d?d.lech_nhan||0:0),0),tsn=ds.reduce((a,d)=>a+(d?d.so_nick||0:0),0);
+ return (no.length?`<div class="the"><h2>🔥 Nick tăng FL mạnh nhất (3 ngày)</h2>${no.map(x=>`<div class="dong"><b>#${x.pid}</b> ${x.may} · <b>+${f(x.fl_ngay,1)} fl/ngày</b> · ${e(x.chu_de||'?')} › ${e(x.ngach||'?')}<br><small>${e(x.kenh||'')}${x.nhan_cu&&x.nhan_cu!==x.chu_de?' · nhãn cũ: '+e(x.nhan_cu):''}</small></div>`).join('')}</div>`:'')+
+  `<div class="the"><h2>🎯 Chủ đề chính (≥10 nick) — xếp theo +fl/nick/ngày</h2><div class="nho" style="margin-bottom:4px">Chủ đề tính theo <b>tiêu đề video thật</b> (không theo nhãn lúc gắn kênh — ${lech}/${tsn} nick nhãn cũ sai). Chạm để xem ngách / nick mạnh nhất. View = trung vị 48h, 10 ngày gần nhất. ▲▼ = view tuần này so tuần trước.</div>${lon.map(dong).join('')}</div>`+
   `<div class="the"><h2>🧪 Chủ đề nhỏ / đang thử (${nho.length})</h2>${nho.map(dong).join('')}</div>`+
   (th.length?`<details class="the"><summary>📋 Danh sách chủ đề thử (${th.length})</summary>${th.map(x=>`<div class="dong"><b>${e(x.chu_de)}</b> <span class="nhan ${x.trang_thai==='bo'?'n-ngang':'n-chay'}">${e(x.trang_thai)}</span><br><small>từ ${e(x.bat_dau_thu||x.bat_dau||'')} · ${e(x.ly_do||'')}</small></div>`).join('')}</details>`:'')+
   (ls.length?`<details class="the"><summary>🕘 Thay đổi chủ đề gần đây</summary>${ls.map(x=>`<div class="dong"><b>${e(x.chu_de)}</b>: ${e(x.tu)} → ${e(x.toi)}<br><small>${e(x.ngay)} · ${e(x.so_lieu||'')}</small></div>`).join('')}</details>`:'')+

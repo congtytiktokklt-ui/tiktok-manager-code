@@ -203,25 +203,62 @@ def thi_nghiem() -> dict:
 
 
 # ---------- chu de ----------
+_ten_lon_cua_nhan: dict = {}
+# nhan cu (gan luc chon kenh) -> chu de lon, chi dung khi tieu de khong phan loai duoc
+NHAN_CU_SANG_LON = {
+    "quan su - chien tranh": "quân sự", "meo vat - DIY": "mẹo vặt/DIY", "thien nhien - sinh ton": "sinh tồn/câu cá", "hai - fail": "hài",
+    "xe - may moc": "xe/máy móc", "ve - nghe thuat": "nghệ thuật/thủ công", "satisfying - phuc hoi": "satisfying", "nau an - cong thuc": "đồ ăn",
+    "thu cung - dong vat": "thú cưng", "nha cua - xay dung": "nhà cửa/xây dựng", "the thao - ky nang": "thể thao", "ren - thu cong": "nghệ thuật/thủ công",
+    "the hinh - suc khoe": "trẻ: gym", "nha may - san xuat": "nhà máy/sản xuất", "in 3D - che tao": "nghệ thuật/thủ công", "lich su - chuyen xua": "lịch sử",
+    "may cong trinh - xay dung": "nhà cửa/xây dựng", "khoa hoc - su that": "khoa học/sự thật", "du lich - kham pha": "du lịch",
+    "trang trai - nong trai": "thú cưng", "tre nhay": "trẻ: nhảy", "tre gaming": "trẻ: gaming", "tre prank - troll": "trẻ: prank/troll",
+    "tre thu thach": "trẻ: thử thách", "tre gym - calisthenics": "trẻ: gym", "nau an short - asmr": "đồ ăn", "game vui": "trẻ: gaming"}
+
+
+def chu_de_that(kv: dict):
+    """14/12. {pid: chu de that (ten VN)}, {pid: ngach}, {pid: nhan cu}, {pid: kenh} — theo tieu de YouTube cac bai cua kenh hien tai."""
+    import chu_de_lon as C
+    cd, ngach, nhan, kenh, chua_ro = {}, {}, {}, {}, []
+    theo_nhan = collections.defaultdict(collections.Counter)
+    for p, rs in kv.items():
+        rs = sorted(rs, key=lambda x: x.get("ngay") or "")
+        k = rs[-1].get("kenh"); nhan[p] = rs[-1].get("chu_de"); kenh[p] = k
+        lon, nho, _ = C.phan_loai([x.get("yt_title") for x in rs if x.get("kenh") == k][-15:])
+        if lon == "?": chua_ro.append(p); continue
+        cd[p] = C.TEN_VN.get(lon, lon); ngach[p] = nho
+        if nhan[p]: theo_nhan[nhan[p]][cd[p]] += 1
+    # nhan cu -> chu de that chi khi du chac (>=3 nick phan loai duoc va >=50% cung 1 chu de); khong thi giu nhan cu
+    _ten_lon_cua_nhan.clear()
+    for n, c in theo_nhan.items():
+        lon, so = c.most_common(1)[0]
+        if sum(c.values()) >= 3 and so * 2 >= sum(c.values()): _ten_lon_cua_nhan[n] = lon
+    for p in chua_ro:
+        n = nhan.get(p)
+        if not n: continue
+        cd[p] = NHAN_CU_SANG_LON.get(n) or _ten_lon_cua_nhan.get(n) or n; ngach[p] = "?"
+    return cd, ngach, nhan, kenh
+
+
 def chu_de() -> dict:
     def lam():
         kv, fl = kho_video(), fl_theo_ngay()
         hn = HOM_NAY()
         moc10, moc7, moc14 = [(hn - dt.timedelta(days=n)).isoformat() for n in (10, 7, 14)]
-        cd_nick = {}
-        for p, rs in kv.items():
-            r = max(rs, key=lambda x: x.get("ngay") or "")
-            if r.get("chu_de"): cd_nick[p] = r["chu_de"]
+        # 14/12 nguoi dung "danh gia sai chu de nhieu, nhat la 681": nhan gan luc chon kenh sai ~1/4 nick (#681 gan 'du lich'
+        # nhung that la van/nha nho am cung). Gio chu de = phan loai TIEU DE THAT cac video kenh hien tai (chu_de_lon.phan_loai);
+        # khong ro -> chu de da so cua cac nick cung nhan cu; van khong co -> nhan cu.
+        cd_nick, ngach_nick, nhan_nick, kenh_nick = chu_de_that(kv)
         ngs = sorted(fl); fl3 = {}
         if len(ngs) >= 2:
             a, b = fl[ngs[max(0, len(ngs) - 4)]], fl[ngs[-1]]
             so = max(1, (dt.date.fromisoformat(ngs[-1]) - dt.date.fromisoformat(ngs[max(0, len(ngs) - 4)])).days)
             fl3 = {p: (b[p] - a[p]) / so for p in a.keys() & b.keys() if -50 < b[p] - a[p] < 20000}
-        tong = collections.defaultdict(lambda: {"nick": set(), "v": [], "v_tuan": [], "v_truoc": [], "trung": 0, "bai": 0})
+        tong = collections.defaultdict(lambda: {"nick": set(), "v": [], "v_tuan": [], "v_truoc": [], "trung": 0, "bai": 0, "nhan_cu": collections.Counter()})
         for p, rs in kv.items():
             cd = cd_nick.get(p)
             if not cd: continue
             o = tong[cd]
+            o["nhan_cu"][nhan_nick.get(p) or "?"] += 1
             for r in rs:
                 ng = r.get("ngay") or ""
                 v = _view48(r)
@@ -240,22 +277,35 @@ def chu_de() -> dict:
             if not o["nick"]: continue
             f = [fl3[p] for p in o["nick"] if p in fl3]
             tv_t = st.median(o["v_tuan"]) if o["v_tuan"] else None; tv_c = st.median(o["v_truoc"]) if o["v_truoc"] else None
-            nk = ntk.get(cd) or {}
-            ra.append({"chu_de": cd, "nick": len(o["nick"]), "bai": o["bai"],
+            cd_cu = o["nhan_cu"].most_common(1)[0][0]
+            nk = ntk.get(cd_cu) or {}
+            # ngach nho trong chu de: so nick + fl/ngay; nick manh nhat (de nick no khong bi trung binh lam chim)
+            ng = collections.defaultdict(list)
+            for p in o["nick"]: ng[ngach_nick.get(p) or "?"].append(fl3.get(p))
+            ngach = sorted(({"ngach": k, "nick": len(v), "fl_ngay": round(st.mean([x for x in v if x is not None]), 2) if any(x is not None for x in v) else None}
+                            for k, v in ng.items()), key=lambda x: -(x["fl_ngay"] or 0))
+            top = sorted(((fl3[p], p) for p in o["nick"] if p in fl3), reverse=True)[:3]
+            ra.append({"chu_de": cd, "ngach": ngach, "nhan_cu": dict(o["nhan_cu"].most_common(4)),
+                       "top_nick": [{"pid": p, "fl_ngay": round(v, 1), "ngach": ngach_nick.get(p), "kenh": kenh_nick.get(p)} for v, p in top],
+                       "fl_trung_vi": round(st.median(f), 2) if f else None, "nick": len(o["nick"]), "bai": o["bai"],
                        "view_tv": round(st.median(o["v"])) if o["v"] else None,
                        "pt_1k": round(100 * sum(v >= 1000 for v in o["v"]) / len(o["v"]), 1) if o["v"] else None,
                        "pt_0view": round(100 * sum(v < 1 for v in o["v"]) / len(o["v"]), 1) if o["v"] else None,
                        "pt_trung": round(100 * o["trung"] / o["bai"], 1) if o["bai"] else None,
                        "fl_ngay": round(st.mean(f), 2) if f else None, "n_fl": len(f),
                        "xu_huong_pt": round(100 * (tv_t / tv_c - 1)) if tv_t and tv_c else None,
-                       "trong_so": (dg.get("trong_so") or {}).get(cd), "ly_do": (dg.get("ly_do") or {}).get(cd, ""),
-                       "cam": cd in (dg.get("cam") or []), "thu": (thu.get(cd) or {}).get("trang_thai"),
+                       "trong_so": (dg.get("trong_so") or {}).get(cd_cu), "ly_do": (dg.get("ly_do") or {}).get(cd_cu, ""),
+                       "cam": cd_cu in (dg.get("cam") or []), "thu": (thu.get(cd_cu) or {}).get("trang_thai"),
                        "tot": len(nk.get("tot", [])), "kem": len(nk.get("kem", []))})
         ra.sort(key=lambda x: -(x["fl_ngay"] or 0))
         dang_thu = [{"chu_de": k, **{kk: v.get(kk) for kk in ("trang_thai", "bat_dau", "bat_dau_thu", "ly_do", "so_nick_muc")}}
                     for k, v in thu.items() if isinstance(v, dict)]
         lich = ((_json("data/thu_chu_de.json", {}) or {}).get("lich_su") or [])[-15:][::-1]
-        return {"luc": time.strftime("%Y-%m-%d %H:%M"), "cap_nhat_trong_so": dg.get("cap_nhat"), "ds": ra,
+        no = [{"pid": p, "fl_ngay": round(v, 1), "chu_de": cd_nick.get(p), "ngach": ngach_nick.get(p), "nhan_cu": nhan_nick.get(p), "kenh": kenh_nick.get(p)}
+              for p, v in sorted(fl3.items(), key=lambda x: -x[1])[:12] if v >= 20 and p in cd_nick]
+        lech = sum(1 for p in cd_nick if nhan_nick.get(p) and ngach_nick.get(p) != "?" and NHAN_CU_SANG_LON.get(nhan_nick[p]) not in (None, cd_nick[p]))
+        return {"luc": time.strftime("%Y-%m-%d %H:%M"), "cap_nhat_trong_so": dg.get("cap_nhat"), "ds": ra, "nick_no": no,
+                "so_nick": len(cd_nick), "lech_nhan": lech,
                 "dang_thu": dang_thu, "lich_su": lich}
     return _nho_tam("cd", 600, lam)
 

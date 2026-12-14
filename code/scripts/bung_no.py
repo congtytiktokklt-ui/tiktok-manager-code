@@ -63,6 +63,13 @@ def so_studio(aw_no):
 
 def main():
     the = {x["pid"]: x for x in json.load(open(moi_nhat("data/suc_khoe_nick/[0-9]*.json")[-1], encoding="utf-8"))["the"]}
+    # 14/12: chu de THAT theo tieu de video (nhan gan kenh sai ~1/5 nick, #681 'du lich' that ra la van/nha nho)
+    try:
+        sys.path.insert(0, S); import web_do
+        cd_that, ngach_that, _, _ = web_do.chu_de_that(web_do.kho_video())
+        for pid, x in the.items():
+            if pid in cd_that: x["chu_de"] = f"{cd_that[pid]} › {ngach_that.get(pid) or '?'}"
+    except Exception as loi: print("  khong tinh duoc chu de that:", loi)
     flx = fl_theo_ngay()
     nick_no = []
     for pid, ds in flx.items():

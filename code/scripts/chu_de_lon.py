@@ -67,6 +67,21 @@ CHU_DE_LON = {
   "bong chay / bong bau duc": r"baseball|softball|american football|quarterback",
   "the thao chung": r"\bsports?\b|athlete|\bbowling|\btennis|pickleball|ping ?pong|volleyball|archery|track and field",
  },
+ # 14/12 nguoi dung: "danh gia sai chu de nhieu, nhat la 681" — #681 bi gan 'du lich' nhung noi dung that = van/nha nho
+ # am cung, cai tao noi that (+995 fl/ngay). Tach chu de rieng, dat TRUOC du lich + nha cua de khong bi cuop.
+ "noi that / nha nho": {
+  "van / camper am cung": r"(tiny|mini|cozy|coziest|small|smallest|camping|camper|snow)\b.{0,25}\b(van|camper|caravan|rv)\b|camper ?van|van (build|conversion|makeover|tour|camping)|camping in (a|the|my)? ?(tiny |small )?(van|car)",
+  "nha nho / tiny house": r"tiny (house|home|cabin|room|apartment)|\bcabin build|container (house|home)|small (house|apartment|space)",
+  "cai tao phong / makeover": r"(room|bedroom|kitchen|bathroom|apartment|home|house|van) (makeover|transformation|redesign|glow ?up)|renovat|remodel|before (and|&) after|fixer ?upper|extreme makeover",
+  "noi that / trang tri": r"interior|home decor|room decor|\bdecor(ating)?\b|furniture|living room|bedroom|space[- ]saving|\bcozy\b|aesthetic room|organi[sz]ation idea",
+  "nha dep / tour nha": r"house tour|home tour|room tour|mansion|dream (house|home)|modern house|luxury (home|house|villa)",
+ },
+ "me va be": {
+  "bau bi / sinh con": r"pregnan|maternity|giving birth|\bbirth (story|vlog)|labor and delivery|gender reveal|baby bump|trimester",
+  "em be / so sinh": r"\bnewborns?\b|\binfants?\b|\bbab(y|ies)\b(?!.{0,15}(goat|elephant|monkey|animal|panda|otter|bear|deer|cat|dog|duck|chick|bird|shark|turtle|hippo|lion|tiger|cow|pig|horse|seal|squirrel|raccoon|fox|gorilla|orangutan|kangaroo|koala|sloth|capybara|giraffe|zebra|rhino|wolf|whale|dolphin|penguin|owl|eagle|bunny|rabbit|hamster|kitten|puppy|camel|bat|crocodile|snake))",
+  "nuoi day con / parenting": r"parenting|\bmom (hack|life|tip)|\bmommy\b|motherhood|\btoddlers?\b|\bmy (son|daughter|kids)\b|dad life|\bnanny\b|breastfeed",
+  "do dung em be": r"stroller|\bdiapers?\b|nursery (room|decor|tour|ideas|makeover)|baby (product|gear|gadget|must)",
+ },
  "du lich": {
   "khach san / bay / hang sang": r"\bhotel|\bresort\b|first class|business class|\bflights?\b|airport|airline|cruise ship|luxury (hotel|trip|travel|suite)",
   "van life / road trip": r"van ?life|road ?trip|\brv\b|\bcamper ?van",
@@ -189,7 +204,8 @@ TEN_VN = {"thuy sinh": "thủy sinh", "quan su": "quân sự", "lich su": "lịc
           "nha cua / xay dung": "nhà cửa/xây dựng", "sinh ton / cau ca": "sinh tồn/câu cá", "thu cung": "thú cưng", "do an": "đồ ăn",
           "nghe thuat / thu cong": "nghệ thuật/thủ công", "meo vat / DIY": "mẹo vặt/DIY", "xe / may moc": "xe/máy móc",
           "satisfying": "satisfying", "khoa hoc / su that": "khoa học/sự thật", "hai": "hài", "tre: prank / troll": "trẻ: prank/troll", "tre: thu thach": "trẻ: thử thách", "tre: phong van duong pho": "trẻ: phỏng vấn phố", "tre: gaming": "trẻ: gaming", "tre: gym / calisthenics": "trẻ: gym", "tre: nhay": "trẻ: nhảy",
-          "nha may / san xuat": "nhà máy/sản xuất"}   # 08/12
+          "nha may / san xuat": "nhà máy/sản xuất",   # 08/12
+          "noi that / nha nho": "nội thất/nhà nhỏ ấm cúng", "me va be": "mẹ và bé"}   # 14/12
 _RX = {lon: [(nho, re.compile(rx, re.I)) for nho, rx in ng.items()] for lon, ng in CHU_DE_LON.items()}
 
 

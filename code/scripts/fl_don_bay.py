@@ -39,12 +39,18 @@ for l in open(os.path.join(DA, "data/kho_video/kho_video.jsonl"), encoding="utf-
     if r.get("ngay", "") >= "2026-11-29": V[r["pid"]].append(r)
 
 N = {}
+# 14/12: chu de THAT theo tieu de video (nhan gan kenh sai ~1/5 nick) — web_do.chu_de_that
+try:
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import web_do
+    CD_THAT = web_do.chu_de_that(web_do.kho_video())[0]
+except Exception as _loi:
+    print("khong tinh duoc chu de that:", _loi); CD_THAT = {}
 for pid, rs in V.items():
     if pid not in fl_ngay or rs[0].get("folder") != 2: continue
     gia = [r["giay"] for r in rs if r.get("giay")]
     v = [r["play"] or 0 for r in rs if (r.get("tuoi_video_h") or 0) >= 24]
     ngay = len({r["ngay"] for r in rs})
-    N[pid] = dict(pid=pid, fl=fl_ngay[pid], fl_hom=fl_hom.get(pid), chu_de=rs[0]["chu_de"], chrome=rs[0].get("chrome"), nuoi=rs[0].get("nuoi"), lo=rs[0].get("lo"),
+    N[pid] = dict(pid=pid, fl=fl_ngay[pid], fl_hom=fl_hom.get(pid), chu_de=CD_THAT.get(pid) or rs[0]["chu_de"], chrome=rs[0].get("chrome"), nuoi=rs[0].get("nuoi"), lo=rs[0].get("lo"),
         dang=collections.Counter(r["nguon_dang"] for r in rs).most_common(1)[0][0] or "?", giay=int(S.median(gia)) if gia else None,
         bai_ngay=round(len(rs) / max(ngay, 1), 1), tv=int(S.median(v)) if v else None, hashtag=round(S.mean(r["so_hashtag"] or 0 for r in rs), 1),
         sub=rs[0].get("kenh_sub"), fl0=rs[0].get("fl_nick"), kenh=rs[0]["kenh"], tuoi=rs[0].get("tuoi_nick_luc_dang"),

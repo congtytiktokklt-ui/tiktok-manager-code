@@ -7,7 +7,7 @@ thành phố hết server trống thì lấy thành phố đang ít profile nh�
     python -X utf8 scripts/doi_server_chan_ip.py --tep=data/a.json,data/b.json --that   → proxy_set, đọc lại DB
 20/10/2026: đổi 33 acc rồi chạy lại → 33/33 vào được.
 """
-import sys, os, json, glob, sqlite3, datetime as dt
+import sys, os, json, glob, re, sqlite3, datetime as dt
 from collections import Counter
 sys.stdout.reconfigure(encoding="utf-8")
 DA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -29,7 +29,21 @@ def db(sql, *a):
 def server_trong(city, dung):
     t = call("nord_servers", {"country": "US", "city": city, "limit": 30})["result"]["content"][0]["text"]
     sv = json.loads(t).get("servers") or []
-    return [s["hostname"] for s in sorted(sv, key=lambda s: s["load"]) if s["hostname"] not in dung and s["load"] <= LOAD_MAX]
+    hop = lambda h: re.match(r"us\d+\.proxy\.nordvpn\.com$", h)   # 14/12: bo socks-usNN (profile dung https 89)
+    ra = [s["hostname"] for s in sorted(sv, key=lambda s: s["load"]) if s["hostname"] not in dung and s["load"] <= LOAD_MAX and hop(s["hostname"])]
+    return ra or [h for h in nord_chung.server_us_day_du(city, dung, LOAD_MAX) if hop(h)]   # 14/12: app chi tra 30 server/thanh pho
+
+
+# 14/12: thanh pho cu het server → uu tien thanh pho CUNG MUI GIO (truoc day nhay Omaha → Houston/McAllen bat ky)
+MUI_GIO = {}
+for _mg, _ds in {
+    "E": "Ashburn Atlanta Baltimore Boston Buffalo Burlington Charleston Charlotte Columbus Detroit Huntington Indianapolis "
+         "Louisville Miami Nashua New_Haven New_York Pittsburgh Providence Trenton Wilmington",
+    "C": "Chicago Dallas Des_Moines Fargo Houston Jackson Kansas_City Little_Rock McAllen Milwaukee Minneapolis Montgomery "
+         "Nashville New_Orleans Oklahoma_City Omaha Saint_Louis Sioux_Falls Wichita",
+    "M": "Albuquerque Billings Boise Cheyenne Denver Phoenix Salt_Lake_City",
+    "P": "Las_Vegas Los_Angeles Portland San_Francisco Seattle Lewiston"}.items():
+    for _c in _ds.split(): MUI_GIO[_c.replace("_", " ")] = _mg
 
 
 THAM = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
@@ -42,6 +56,11 @@ thanh_pho = {s["hostname"]: city for city, ds in ban_do.items() for s in ds}
 for tep in glob.glob(os.path.join(DA, "data", "ket_qua_tao_*.jsonl")) + glob.glob(os.path.join(DA, "scripts", "ket_qua_tao_*.jsonl")):
     for x in map(json.loads, open(tep, encoding="utf-8")):
         thanh_pho.setdefault(x["host"], x["city"])
+# 14/12: server moi hon ban do 02/12 (us13xxx–us14xxx) → lay thanh pho tu danh sach day du cua Nord (giu nick o thanh pho cu)
+nord_chung.server_us_day_du("", set())
+for _s in nord_chung._DAY_DU or []:
+    try: thanh_pho.setdefault(_s["hostname"].replace(".nordvpn.com", ".proxy.nordvpn.com"), _s["locations"][0]["country"]["city"]["name"])
+    except (KeyError, IndexError, TypeError): pass
 dung ={h for h, in db("select proxy_host from profiles where proxy_host<>''")} | nord_chung.host_may_khac()
 # Server cũ của các lần đổi trước: Microsoft đã chặn IP đó, không chọn lại dù nay đang trống.
 for tep in glob.glob(os.path.join(DA, "data", "doi_server_chan_ip_*.json")) + glob.glob(os.path.join(DA, "scripts", "doi_server_16-10*.json")):
@@ -72,12 +91,16 @@ for pid in ids:
     city = thanh_pho.get(host)
     moi = None
     # Dự phòng: thành phố đang ít profile nhất, đếm cả profile vừa chuyển tới để rải đều.
-    for c in ([city] if city else []) + sorted(ban_do, key=lambda c: (dem[c], c)):
+    for c in ([city] if city else []) + sorted(ban_do, key=lambda c: (MUI_GIO.get(c) != MUI_GIO.get(city), dem[c], c)):
         if TRANH and sat_gio(pid, c):
             continue
         if c not in cache:
             cache[c] = server_trong(c, dung)
         con = [h for h in cache[c] if h not in dung]
+        if not con and (c, "day_du") not in cache:   # 14/12: 30 server cua app da dung het trong luot → lay danh sach day du
+            cache[(c, "day_du")] = True
+            cache[c] = [h for h in nord_chung.server_us_day_du(c, dung, LOAD_MAX) if re.match(r"us\d+\.proxy\.nordvpn\.com$", h)]
+            con = [h for h in cache[c] if h not in dung]
         if con:
             moi, city_moi = con[0], c
             break

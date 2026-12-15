@@ -138,7 +138,13 @@ def tao_mot(n, thanh_pho, vi_tri):
     if pid != id_du_kien: print(f"  ! id thực {pid} khác dự kiến {id_du_kien} → acc theo id dự kiến")
     ghi_chu = ""
     if host in dung:                                      # trùng server có sẵn → đổi sang server trống cùng thành phố
-        moi = next(s["hostname"] for s in trong if s["hostname"] != host)
+        moi = next((s["hostname"] for s in trong if s["hostname"] != host), None)
+        if not moi:   # 15/12: thanh pho het server trong → StopIteration (loi rong), profile da tao nhung proxy trung; tim o thanh pho khac
+            for c2 in thanh_pho:
+                if c2 == city: continue
+                t2 = server_trong(c2, dung)
+                if t2: moi = t2[0]["hostname"]; city = c2; break
+        if not moi: raise RuntimeError(f"het server trong o moi thanh pho (profile {pid} da tao, proxy trung {host})")
         u, p = db("select proxy_username, proxy_password from profiles where id=?", pid)[0]
         r = J(call("proxy_set", {"items": [{"profile": pid, "proxy": f"https://{moi}:89:{u}:{p}"}]}))
         if not r.get("ok"): raise RuntimeError(f"proxy_set lỗi {r}")
@@ -197,7 +203,7 @@ if __name__ == "__main__":
             if so_song and n <= den: time.sleep(NGHI_MOT_ACC / so_song)
         except Exception as e:
             loi_lien += 1; vi_tri = VI_TRI_CUOI[0] + 1   # thử lại ở thành phố kế tiếp, không quay lại server vừa lỗi
-            print(f"{now()} {TIEN_TO}{n}: LỖI ({loi_lien}/3) {str(e)[:300]}")
+            print(f"{now()} {TIEN_TO}{n}: LỖI ({loi_lien}/3) {type(e).__name__} {str(e)[:300]}")
             if loi_lien >= 3: print(f"{now()} DỪNG"); sys.exit(1)
             time.sleep(CHO_LOI)
     print(f"{now()} XONG {tu}..{den} vi_tri={vi_tri}")

@@ -32,12 +32,13 @@
       "taskId": "bac-si-dien-thoai",
       "may": "dien_thoai",
       "cron": "45 11 * * *",
-      "title": "【Mỗi ngày 11:45】Bác sĩ điện thoại — khoa hồi sức (10 máy thật nuôi lại nick)",
-      "description": "Mỗi ngày 11:45 (chỉ máy cắm điện thoại, hiện M2): khám 10 giường — nick nằm viện được nuôi đủ/đúng ngách chưa, sự cố (đăng xuất, vi phạm, màn cần người), nuôi bù, ghi ngách; đề xuất đưa nick vào/ra viện qua cho_duyet. Không nhắn chat.",
+      "title": "【Mỗi ngày 11:45】Bác sĩ điện thoại — chỉ chuyển lệnh cho OPENCODE",
+      "description": "15/12 người dùng: toàn bộ điện thoại giao opencode thực thi; Claude chỉ chạy 1 lệnh giao (truc_opencode.py --lenh) rồi thoát.",
       "prompt_file": "tac_vu_ai/bac-si-dien-thoai.md",
       "model": "claude-sonnet-5-5",
       "tep_ket_qua": "data/dien_thoai/bac_si_{ddmm}.md",
-      "han": "13:15"
+      "han": "13:15",
+      "ghi_chu_1512": "Claude khong tu kham/sua dien thoai nua"
     },
     {
       "taskId": "phong-ky-thuat",

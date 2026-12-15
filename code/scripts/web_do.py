@@ -171,7 +171,8 @@ def thi_nghiem() -> dict:
         so = (_json("data/thi_nghiem/so_50_50.json", {}) or {}).get("thi_nghiem") or {}
         ds = [{"ma": k, "ten": v.get("mo_ta", k), "loai": v.get("loai", "nhanh"), "bat_dau": v.get("bat_dau", ""),
                "ngay_so": v.get("ngay_so", ""), "trang_thai": v.get("trang_thai", ""), "T": v.get("T", []), "C": v.get("C", []),
-               "nguon": "so_50_50", "buoc_ap": v.get("buoc_ap", "")} for k, v in so.items()] + _tu_tep()
+               "nguon": "so_50_50", "buoc_ap": v.get("buoc_ap", "")} for k, v in so.items()
+              if not str(v.get("trang_thai", "")).startswith("da_chot")] + _tu_tep()   # 15/12: so_50_50 da chot cung bo qua
         hn = HOM_NAY().isoformat()
         ra = []
         for t in ds:

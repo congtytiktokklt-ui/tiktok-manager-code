@@ -243,7 +243,7 @@ if os.path.exists(f):
 # Thi nghiem hashtag x tran 75s (05/12): app co THAT SU gan hashtag vao caption / cat ~75s khong (doc lan do view moi nhat)
 f = os.path.join(DA, "data", "thi_nghiem_hashtag_tran75.json")
 f_lx = moi_nhat("data/luot_xem/[0-9]*.jsonl")
-if os.path.exists(f) and f_lx:
+if os.path.exists(f) and f_lx and '"trang_thai": "da_chot' not in open(f, encoding="utf-8").read():   # 15/12: chot roi thi thoi kiem
     try:
         tn = json.load(open(f, encoding="utf-8")); bd = dt.datetime.fromisoformat(tn["bat_dau"]).timestamp()
         nk = {x["pid"]: x for x in tn["nick"]}

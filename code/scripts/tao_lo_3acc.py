@@ -140,10 +140,13 @@ def tao_mot(n, thanh_pho, vi_tri):
     if host in dung:                                      # trùng server có sẵn → đổi sang server trống cùng thành phố
         moi = next((s["hostname"] for s in trong if s["hostname"] != host), None)
         if not moi:   # 15/12: thanh pho het server trong → StopIteration (loi rong), profile da tao nhung proxy trung; tim o thanh pho khac
+            # nord_servers chi tra 30 server/thanh pho → lay thang tu danh sach day du data/nord_thanh_pho_us.json
+            ban2 = json.load(open(os.path.join(DU_AN, "data", "nord_thanh_pho_us.json"), encoding="utf-8"))
             for c2 in thanh_pho:
-                if c2 == city: continue
-                t2 = server_trong(c2, dung)
-                if t2: moi = t2[0]["hostname"]; city = c2; break
+                for sv2 in sorted(ban2.get(c2, []), key=lambda x: x.get("load", 0)):
+                    if sv2["hostname"] not in dung and sv2["hostname"] != host and sv2.get("load", 0) <= LOAD_MAX:
+                        moi, city = sv2["hostname"], c2; break
+                if moi: break
         if not moi: raise RuntimeError(f"het server trong o moi thanh pho (profile {pid} da tao, proxy trung {host})")
         u, p = db("select proxy_username, proxy_password from profiles where id=?", pid)[0]
         r = J(call("proxy_set", {"items": [{"profile": pid, "proxy": f"https://{moi}:89:{u}:{p}"}]}))

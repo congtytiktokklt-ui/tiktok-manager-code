@@ -130,7 +130,7 @@ def tao_mot(n, thanh_pho, vi_tri):
         trong = server_trong(city, dung)
         if trong: break
     d = J(call("profiles_create", {"name": ten, "folderId": FOLDER_ID, "chromeVersion": chrome_cho(id_du_kien),
-                                    "nordVpn": {"country": "US", "city": city, "accountId": acc}}, timeout=300))
+                                    "nordVpn": {"country": "US", "city": city, "accountId": acc}}, timeout=900))   # 15/12: app M2 tai nang → tao >300s bi coi la loi roi cho 15 phut (21 profile/3 gio)
     if not d.get("success"):
         if "aborted" in str(d.get("error")): LOI_ACC[acc] = time.time()
         raise RuntimeError(f"[{nhan(acc)}] " + json.dumps(d, ensure_ascii=False)[:300])

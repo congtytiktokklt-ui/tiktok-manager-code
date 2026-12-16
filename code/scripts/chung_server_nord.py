@@ -1,0 +1,121 @@
+"""2 NICK CHUNG 1 SERVER NORD (16/12/2026, nguoi dung chon "2 nick chung 1 server" cho viec nord_het_server_1612).
+
+Vi sao: cum da dung HET 1586 server Nord My thuong (M1 ~999, M2 ~592); 14/12 script boc nham nhom "Dedicated IP"
+(407 voi MOI acc) â†’ nick M2 dung im + ~250 profile trong lo #829â€“#1128 dang giu server hong.
+
+Lam gi: profile M2 (chua xoa, khong da ban) dang o server HONG = nhom Dedicated IP, hoac socks-us (khong phai proxy https),
+hoac nick dang BAT lich 48h khong bai OK + loi proxy â†’ chuyen sang 1 server My THUONG ma M2 dang dung cho DUNG 1 profile
+(toi da 2 profile/server). Khong lay server cua may khac / dien thoai. Giu user/pass Nord cua chinh profile, https cong 89.
+Chon ban ghep (it hai nhat truoc): profile trong â†’ nick tat lich â†’ nick bat lich IT VIEW NHAT (data/luot_xem) â€” nick ngon de sau cung.
+Hai nick co lich thi gio dang cach nhau >= 60 phut. Nick dang bat lich: bo neu sat gio dang +-15 phut (luot sau lam).
+KHONG do proxy hang loat (luat vang 2): ban ghep chi lay server co bai dang OK trong 24h (hoac profile trong);
+nick "chet" xac dinh qua post_history (48h khong bai OK + loi cuoi la loi proxy).
+
+    py -X utf8 scripts/chung_server_nord.py            # THU: in ke hoach
+    py -X utf8 scripts/chung_server_nord.py --that     # proxy_set + doc lai DB; ban cu data/chung_server_nord_<ddmm_HHMM>.json
+    [--chi-nick]  chi lam nick dang bat lich (bo profile trong)   [--toi-da N]
+"""
+import datetime as dt
+import json, os, re, sys
+from collections import Counter
+
+S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
+sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
+import db_app, nord_chung
+from mcp import may
+
+THAT = "--that" in sys.argv
+TOI_DA = int(sys.argv[sys.argv.index("--toi-da") + 1]) if "--toi-da" in sys.argv else 10000
+c = db_app.ket_noi()
+q = lambda sql, *a: c.execute(sql, a).fetchall()
+
+
+def hn(s):
+    h = s["hostname"]
+    return h if ".proxy." in h else h.replace(".nordvpn.com", ".proxy.nordvpn.com")
+
+
+ds = nord_chung.server_day_du_nuoc(228)
+assert ds, "khong lay duoc danh sach server Nord My"
+DED = {hn(s) for s in ds if any((g or {}).get("title") == "Dedicated IP" for g in s.get("groups") or [])}
+THUONG = {hn(s) for s in ds if hn(s) not in DED and s.get("status") == "online" and re.match(r"us\d+\.proxy\.nordvpn\.com$", hn(s))}
+KHAC = nord_chung.host_may_khac()
+DA_BAN = set(map(int, json.load(open(os.path.join(DA, "data", "da_ban.json"), encoding="utf-8")) or []))
+
+ds_p = q("""select p.id, p.proxy_host, p.proxy_username, p.proxy_password, coalesce(p.tiktok_account,''), coalesce(s.enabled,0),
+            coalesce(s.time_slots,'[]'), coalesce(f.name,''), p.created_at
+            from profiles p left join profile_schedules s on s.profile_id=p.id left join folders f on f.id=p.folder_id
+            where p.deleted_at is null and p.proxy_host like '%nordvpn.com'""")
+P = {r[0]: dict(id=r[0], host=r[1], u=r[2], p=r[3], acc=r[4], bat=r[5], gio=[int(t[:2]) * 60 + int(t[3:]) for t in json.loads(r[6])],
+                folder=r[7], tao=r[8] or "") for r in ds_p}
+P = {k: v for k, v in P.items() if k not in DA_BAN and "BÁN" not in v["folder"].upper()}
+dem = Counter(v["host"] for v in P.values())
+
+
+# Khong do proxy hang loat (luat vang 2): server "song" = co bai OK 24h qua; nick "chet" = doc post_history
+TU = lambda gio: (dt.datetime.utcnow() - dt.timedelta(hours=gio)).isoformat()
+OK48 = {r[0] for r in q("select distinct profile_id from post_history where result='success' and posted_at>=?", TU(48))}
+OK24 = {r[0] for r in q("select distinct profile_id from post_history where result='success' and posted_at>=?", TU(24))}
+LOI_CUOI = {r[0]: r[1] or "" for r in q("select profile_id, error from post_history where id in (select max(id) from post_history group by profile_id)")}
+LOI_PROXY = re.compile(r"tunnel|proxy|407|Proxy die", re.I)
+
+# 1) Profile can doi
+hong = []
+for v in P.values():
+    h = v["host"]
+    if h in DED or h.startswith("socks-"):
+        hong.append((v, "dedicated" if h in DED else "socks"))
+    elif v["bat"] and h not in THUONG and v["id"] not in OK48 and LOI_PROXY.search(LOI_CUOI.get(v["id"], "")):
+        hong.append((v, "chet"))   # server ngoai danh sach thuong + 48h khong bai OK + loi cuoi la loi proxy
+if "--chi-nick" in sys.argv:
+    hong = [x for x in hong if x[0]["acc"]]
+hong.sort(key=lambda x: (not x[0]["bat"], not x[0]["acc"], x[0]["id"]))   # nick dang bat lich truoc
+hong = hong[:TOI_DA]
+
+# 2) Ban ghep: server thuong, M2 dung cho dung 1 profile, khong phai server may khac / dien thoai
+ban = [v for v in P.values() if v["host"] in THUONG and dem[v["host"]] == 1 and v["host"] not in KHAC
+       and (v["id"] in OK24 or not v["acc"])]   # server dang dang bai OK 24h (hoac profile trong o server thuong)
+# view gan nhat (data/luot_xem/<ddmm>.jsonl moi nhat): nick it view ghep truoc, nick ngon de sau cung
+import glob
+VIEW = {}
+for _t in sorted(glob.glob(os.path.join(DA, "data", "luot_xem", "[0-9]*.jsonl")), key=os.path.getmtime)[-3:]:
+    for _d in open(_t, encoding="utf-8"):
+        try: _x = json.loads(_d)
+        except ValueError: continue
+        if _x.get("ok"): VIEW[_x["pid"]] = sum((v.get("play") or 0) for v in _x.get("video") or [])
+_vs = sorted(VIEW.values()); NGUONG_TOP = _vs[-max(1, len(_vs) // 10)] if _vs else 10 ** 12
+ban = [v for v in ban if VIEW.get(v["id"], 0) < NGUONG_TOP]   # 10% nick nhieu view nhat KHONG bao gio bi ghep
+ban.sort(key=lambda v: (0 if not v["acc"] else 1 if not v["bat"] else 2, VIEW.get(v["id"], 0)))
+da_lay = set()
+now = dt.datetime.now(); phut = now.hour * 60 + now.minute
+kc = lambda a, b: min(abs(a - b), 1440 - abs(a - b))
+
+ke, bo = [], []
+for v, ly_do in hong:
+    if v["bat"] and any(kc(g, phut) <= 15 for g in v["gio"]):
+        bo.append((v["id"], "sat gio dang")); continue
+    chon = None
+    for b in ban:
+        if b["id"] in da_lay or b["id"] == v["id"]: continue
+        if any(kc(x, y) < 60 for x in v["gio"] for y in b["gio"]): continue
+        chon = b; break
+    if not chon:
+        bo.append((v["id"], "het ban ghep")); continue
+    da_lay.add(chon["id"])
+    ke.append(dict(profile=v["id"], co_nick=bool(v["acc"]), bat_lich=bool(v["bat"]), ly_do=ly_do, host_cu=v["host"],
+                   host_moi=chon["host"], ghep_voi=chon["id"]))
+    print(f"#{v['id']:<5} {'nick' if v['acc'] else 'trong'} {'BAT' if v['bat'] else 'tat'} ({ly_do}) {v['host']} â†’ {chon['host']} chung #{chon['id']}")
+
+print(f"\nCan doi {len(hong)} | ke hoach {len(ke)} (nick bat lich {sum(k['bat_lich'] for k in ke)}, profile trong "
+      f"{sum(not k['co_nick'] for k in ke)}) | bo {len(bo)}: {Counter(l for _, l in bo)}")
+
+if THAT and ke:
+    tep = os.path.join(DA, "data", f"chung_server_nord_{now:%d%m_%H%M}.json")
+    json.dump(ke, open(tep, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+    items = [{"profile": k["profile"], "proxy": f"https://{k['host_moi']}:89:{P[k['profile']]['u']}:{P[k['profile']]['p']}"} for k in ke]
+    for i in range(0, len(items), 50):
+        print(str(may.json_tool("proxy_set", {"items": items[i:i + 50]}))[:200])
+    c2 = db_app.ket_noi()
+    sai = [k["profile"] for k in ke if c2.execute("select proxy_host, proxy_port from profiles where id=?", (k["profile"],)).fetchone()
+           != (k["host_moi"], 89) and c2.execute("select proxy_host from profiles where id=?", (k["profile"],)).fetchone()[0] != k["host_moi"]]
+    print("doc lai DB: dung", len(ke) - len(sai), "/", len(ke), "| sai:", sai, "| ban luu:", tep)

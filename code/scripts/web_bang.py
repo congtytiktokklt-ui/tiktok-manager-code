@@ -1061,6 +1061,9 @@ class XuLy(BaseHTTPRequestHandler):
             elif u.path.startswith("/may/"):
                 phan = u.path[5:].split("/", 1); ma = phan[0]; con = "/" + (phan[1] if len(phan) > 1 else "")
                 con += ("?" + u.query) if u.query else ""
+                cp = "/" + (phan[1] if len(phan) > 1 else "")   # 16/12 audit: kiem quyen LAI sau khi bo tien to /may/<ma>
+                if cp.startswith("/api/") or cp == "/tom-tat" or (cp in ("/quyen", "/quyen-so") and self._vai != "chu"):
+                    return self._gui(403, b"403", "text/plain")   # truoc: /may/M1/api/dang-ky, /may/M2/quyen lot qua
                 if ma != toi:
                     dc = _may_cum().get(ma)
                     if not dc: return self._gui(404, f"Không có máy {ma}".encode(), "text/plain; charset=utf-8")

@@ -24,7 +24,7 @@ TOI_DA_CHAY = 2
 GIU_NGAY = 30
 MO_DAU = ("Ban dang tra loi qua WEB tren DIEN THOAI cua nguoi dung (khong phai ngoi truoc may). "
           "Tra loi tieng Viet, ngan, de doc tren man hinh nho; viec rui ro van phai hoi truoc nhu luat CLAUDE.md.")
-MO_HINH = {"opus": "Opus", "sonnet": "Sonnet", "haiku": "Haiku", "fable": "Fable"}      # alias CLI → ten hien
+MO_HINH = {"opus": "Opus", "sonnet": "Sonnet", "haiku": "Haiku"}      # alias CLI → ten hien. 16/12: bo Fable (luat: khong dung Fable)
 MUC_NGHI = {"low": "Thấp", "medium": "Vừa", "high": "Cao", "xhigh": "Rất cao", "max": "Tối đa"}
 _khoa = threading.Lock()
 _chay: dict = {}          # id → Popen

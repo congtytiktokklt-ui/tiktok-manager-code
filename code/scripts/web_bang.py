@@ -512,15 +512,31 @@ def tab_lich() -> str:
         hang.append(f"<tr><td>{e(TEN_TASK.get(ten, ten))}</td><td>{gio_dep(t.get('cuoi'))}</td><td>{kq_html}</td><td>{gio_dep(t.get('toi'))}</td></tr>")
     may = f'<div class="cuon"><table><thead><tr><th>Việc máy</th><th>Lần cuối</th><th>Kết quả</th><th>Lần tới</th></tr></thead><tbody>{"".join(hang)}</tbody></table></div>'
     lai = jdoc("data/cong_ty/lich_ai.json", {})
-    bat, xong = [], []
-    for t in lai.get("ds", []):
+    # 16/12 audit: lich_ai.json la anh chup cu (11/12) -> viec da TAM DUNG co chu y trong nhu "ngung chay". Lay tac_vu_ai.json lam goc:
+    # gio/ten/file ket qua moi nhat; viec tam_dung -> nhom rieng; viec dang chay ma tre > 30 gio -> nhan do.
+    tv = {x["taskId"]: x for x in (jdoc("tac_vu_ai/tac_vu_ai.json", {}) or {}).get("ds", []) if x.get("taskId")}
+    ds_ai = [dict(t, **({"cron": tv[t["taskId"]].get("cron"), "title": tv[t["taskId"]].get("title")} if t.get("taskId") in tv else {}))
+             for t in lai.get("ds", [])]
+    co_ten = {t.get("taskId") for t in ds_ai}
+    ds_ai += [{"taskId": k, "title": x.get("title"), "cron": x.get("cron"), "enabled": True} for k, x in tv.items() if k not in co_ten]
+    bat, xong, dung = [], [], []
+    tre_moc = (dt.datetime.now() - dt.timedelta(hours=30)).strftime("%Y-%m-%d %H:%M")
+    for t in ds_ai:
+        x = tv.get(t.get("taskId"), {})
+        if x.get("may") == "dien_thoai" and not wdt.co_dien_thoai(): continue   # viec dien thoai chi o may cam dien thoai
+        if x.get("tep_ket_qua"): t["file"] = x["tep_ket_qua"].replace("{ddmm}", "*")
         cuoi, toi = gio_ai(t)
+        if x.get("tam_dung"):
+            dung.append(f"<tr><td>{e(t.get('title') or t.get('taskId'))}</td><td>{gio_dep(cuoi)}</td><td>⏸ tạm dừng</td></tr>"); continue
+        if t.get("enabled") and (t.get("cron") or "").endswith("* * *") and (not cuoi or cuoi < tre_moc):
+            t = dict(t, title=(t.get("title") or t.get("taskId")) + " ⚠️ TRỄ — quá 30 giờ chưa chạy")
         ai_lam = ai_lam_viec_ai(t.get("taskId", ""))
         dong = f"<tr><td>{e(t.get('title') or t.get('taskId'))}{f'<small>{e(ai_lam)}</small>' if ai_lam else ''}</td><td>{ai_lam.split(' ')[0] + ' làm' if ai_lam[:1] == 'M' else gio_dep(cuoi)}</td><td>{gio_dep(toi) if t.get('enabled') else '—'}</td></tr>"
         (bat if t.get("enabled") else xong).append((toi or "9", dong))
     th = "<thead><tr><th>Nhân viên AI</th><th>Lần cuối</th><th>Lần tới</th></tr></thead>"
     ai = f'<div class="cuon"><table>{th}<tbody>{"".join(d for _, d in sorted(bat))}</tbody></table></div>'
-    cu = f'<details><summary>Việc hẹn 1 lần đã xong / đã tắt ({len(xong)})</summary><div class="cuon"><table>{th}<tbody>{"".join(d for _, d in xong)}</tbody></table></div></details>'
+    cu = (f'<details><summary>⏸ Tạm dừng có chủ ý — tiết kiệm lượt AI, việc đã chuyển cho script ({len(dung)})</summary><div class="cuon"><table>{th}<tbody>{"".join(dung)}</tbody></table></div></details>' if dung else "")
+    cu += f'<details><summary>Việc hẹn 1 lần đã xong / đã tắt ({len(xong)})</summary><div class="cuon"><table>{th}<tbody>{"".join(d for _, d in xong)}</tbody></table></div></details>'
     return f'<div class="khoi"><h2>🤖 Nhân viên AI (Claude)</h2>{ai}{cu}<small class="mo">Giờ "lần cuối" lấy theo file báo cáo mới nhất; việc hẹn 1 lần theo danh sách lúc {e(lai.get("cap_nhat", "?"))}</small></div><div class="khoi"><h2>⚙️ Việc máy (Windows)</h2>{may}</div>'
 
 

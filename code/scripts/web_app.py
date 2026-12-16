@@ -233,7 +233,7 @@ function ve(ds){let tong={fl:0,tang:0,nick:0,ok:0,loi:0};const the=ds.map((d,i)=
  <div class="nho">tổng ${f(tong.fl)} fl · đăng hôm nay ✅ ${f(tong.ok)} ❌ ${f(tong.loi)}</div></div>`+the+
  `<div id="lo">${LO_HTML}</div><div id="ai">${AI_HTML}</div><div id="do">${DO_HTML||'<div class="the tai">Đang tải biểu đồ…</div>'}</div>`);
  soQuyet(ds)}
-function tai(){if(document.visibilityState!=='visible')return;layMay('live',ve)}
+let DAU_TIEN=1;function tai(){if(!DAU_TIEN&&document.visibilityState!=='visible')return;DAU_TIEN=0;layMay('live',ve)}/* 16/12: lan dau luon ve (mo o tab nen khong ket "Dang tai") */
 // ---- bieu do (SVG tu ve, khong thu vien) ----
 let DO_HTML='';
 const MAU=['#2563eb','#f59e0b','#10b981','#ef4444'];
@@ -491,7 +491,7 @@ def trang_muc(k: str, admin: bool, qua_internet: bool) -> bytes | None:
     except Exception as loi: nd = f'<div class="the">Mục lỗi: {e(str(loi))}</div>'
     if k == "tong": nd = _loc_tong(nd)
     ds = json.loads(ds_may_json(qua_internet))
-    chip = "".join(f'<a class="chip" href="{m["goc"]}/muc/{k}">{e(m["ma"])}</a>' for m in ds) if len(ds) > 1 else ""
+    chip = "".join(f'<a class="chip" href="{m["goc"]}/muc/{k}">{e(m["ma"])}</a>' for m in ds) if len(ds) > 1 and k != "dienthoai" else ""   # dien thoai chi 1 may co
     css = css_cu() + ".chip{padding:5px 12px;border-radius:16px;background:#e2e8f0;color:#0f172a;text-decoration:none;font-size:14px;font-weight:600}"
     goc = next((m["goc"] for m in ds if m["ma"] == __import__("cum").may_nay()["ma_may"]), "")
     js_link = ("document.querySelectorAll('.cu a[href^=\"#\"],.cu [data-t]').forEach(a=>{const k=(a.getAttribute('href')||'#'+a.dataset.t).slice(1);"
@@ -503,10 +503,17 @@ def trang_muc(k: str, admin: bool, qua_internet: bool) -> bytes | None:
 def trang_them(admin: bool, qua_internet: bool) -> bytes:
     import web_bang as wb
     co = {x[0] for x in wb.TABS}
-    goc = json.loads(ds_may_json(qua_internet))[0]["goc"]   # qua Internet luon /may/<ma> (Cloudflare co the dua sang may kia)
+    import cum, web_dien_thoai as wdt
+    dsm = json.loads(ds_may_json(qua_internet))
+    goc = dsm[0]["goc"]   # qua Internet luon /may/<ma> (Cloudflare co the dua sang may kia)
+    # 16/12 audit: link Dien thoai tro nham M1 (502). Dien thoai chi cam o 1 may: may nay co -> may nay; khong -> may kia
+    toi = cum.may_nay()["ma_may"]
+    goc_dt = next((m["goc"] for m in dsm if (m["ma"] == toi) == wdt.co_dien_thoai()), None)
+    if goc_dt is not None: co = co | {"dienthoai"}
     d = []
     for nhom, ds in MUC_CU:
-        hang = [f'<a class="dong" href="{goc}/muc/{k}">{b} <b>{e(t)}</b><br><small>{e(m)}</small></a>' for k, b, t, m in ds if k in co]
+        hang = [f'<a class="dong" href="{goc_dt if k == "dienthoai" else goc}/muc/{k}">{b} <b>{e(t)}</b><br><small>{e(m)}</small></a>'
+                for k, b, t, m in ds if k in co]
         d.append(f'<div class="the"><h2>{e(nhom)}</h2>{"".join(hang)}</div>')
     if admin:
         d.append(f'<div class="the"><h2>⚙️ Quản trị</h2><a class="dong" href="{goc}/lenh">⚡ <b>Lệnh nhanh</b><br><small>Chạy việc của máy bằng 1 nút (có hỏi lại)</small></a>'

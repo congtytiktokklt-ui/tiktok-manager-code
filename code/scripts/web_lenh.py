@@ -33,6 +33,18 @@ LENH = {
                  ["powershell", "-NoProfile", "-Command", "Start-ScheduledTask -TaskName 'TiktokManager - tim kenh dem'"]),
     "dieu_tiet": ("Làm", "⚖️ Điều tiết bài ngay", "Chạy task điều tiết số bài (bình thường 8:10, 13:10)", "nen",
                   ["powershell", "-NoProfile", "-Command", "Start-ScheduledTask -TaskName 'TiktokManager - dieu tiet bai 8h10 13h10'"]),
+    "gemini_kiem": ("Gemini + YouTube", "🤖 Kiểm khóa & quota Gemini/YT", "Kiểm tra kết nối Gemini API, YouTube API và Antigravity CLI", "doc",
+                    PY + ["scripts/gemini_youtube.py", "trang-thai"]),
+    "gemini_soat": ("Gemini + YouTube", "🎬 Gemini xem 10 kênh mới", "Cho Gemini xem video thật và lọc 10 kênh đang chờ duyệt", "nen",
+                    PY + ["scripts/gemini_youtube.py", "soat-kho", "--so", "10", "--that"]),
+    "gemini_bung_no": ("Gemini + YouTube", "🔥 Gemini phân tích video nổ", "Xem 5 video đang nổ nhất để rút hook 3s & gợi ý nhân rộng", "nen",
+                       PY + ["scripts/gemini_youtube.py", "phan-tich-bung-no", "--so", "5", "--that"]),
+    "hoi_sinh_proxy_yt": ("Vận hành", "🔌 Hồi sinh Proxy YouTube", "Bỏ dòng chết, dán lại và kiểm tra proxy YouTube trong app", "nen",
+                          PY + ["scripts/hoi_sinh_proxy_yt.py", "--that", "--ep"]),
+    "dang_bu": ("Vận hành", "🔁 Đăng bù bài lỗi ngay", "Chạy đăng bù các lượt lỗi hôm nay", "nen",
+                PY + ["scripts/dang_bu.py", "--that"]),
+    "soat_tich_xanh": ("Vận hành", "✅ Giải phóng kênh kẹt tích xanh", "Tự duyệt các ca tích xanh khác tên rõ ràng", "nen",
+                       PY + ["scripts/kiem_tich_xanh.py", "--tu-giai-xem", "--that"]),
 }
 LOG = os.path.join(DA, "data", "web_lenh", "nhat_ky.jsonl")
 
@@ -69,15 +81,23 @@ def quyet(ma: str, y: str, ghi: str = "", ai: str = "") -> dict:
     if not isinstance(v, dict): return {"ok": False, "tb": "Việc này đã được xử lý hoặc không còn."}
     luc = time.strftime("%d/%m %H:%M")
     kq = (f"Người dùng ĐỒNG Ý qua web {luc}" if y == "dong_y" else f"Người dùng KHÔNG đồng ý qua web {luc}") + (f": {ghi}" if ghi else "")
-    r = subprocess.run(PY + ["scripts/cho_duyet.py", "xong", ma, kq, "--khong-day"], cwd=DA, capture_output=True, text=True,
-                       encoding="utf-8", errors="replace", timeout=60, creationflags=KHONG_CUA_SO)
-    _ghi_log({"quyet": ma, "y": y, "ghi": ghi, "ai": ai})
-    if r.returncode: return {"ok": False, "tb": "Không ghi được: " + (r.stderr or r.stdout)[-300:]}
-    if y != "dong_y": return {"ok": True, "tb": "Đã ghi: không làm việc này."}
+    if y != "dong_y":
+        r = subprocess.run(PY + ["scripts/cho_duyet.py", "xong", ma, kq, "--khong-day"], cwd=DA, capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", timeout=60, creationflags=KHONG_CUA_SO)
+        _ghi_log({"quyet": ma, "y": y, "ghi": ghi, "ai": ai})
+        if r.returncode: return {"ok": False, "tb": "Không ghi được: " + (r.stderr or r.stdout)[-300:]}
+        return {"ok": True, "tb": "Đã ghi: không làm việc này."}
     import web_chat
     lenh = (f"Người dùng vừa bấm ĐỒNG Ý trên web cho việc chờ quyết '{ma}': {v.get('viec', '')}. Đề xuất đã duyệt: {v.get('de_xuat', '')}."
             + (f" Người dùng ghi thêm: {ghi}." if ghi else "")
             + " Hãy làm đúng đề xuất này (đọc lại DB trước khi ghi, giữ khoá khoa_viec.py, theo CLAUDE.md). Việc đã được ghi xong trong cho_duyet."
               " Xong trả lời ≤5 dòng: đã làm gì, kết quả.")
     cid, tb = web_chat.gui(None, lenh, "sonnet", "medium")
-    return {"ok": tb == "ok", "tb": "Đã giao Claude làm (Sonnet)." if tb == "ok" else f"Đã ghi đồng ý, nhưng chưa giao được Claude: {tb}", "chat": cid if tb == "ok" else None}
+    if tb != "ok":
+        _ghi_log({"quyet": ma, "y": y, "ghi": ghi, "ai": ai, "loi": tb})
+        return {"ok": False, "tb": f"Chưa giao được Claude ({tb}) — giữ nguyên mục chờ quyết để không mất việc."}
+    r = subprocess.run(PY + ["scripts/cho_duyet.py", "xong", ma, kq, "--khong-day"], cwd=DA, capture_output=True, text=True,
+                       encoding="utf-8", errors="replace", timeout=60, creationflags=KHONG_CUA_SO)
+    _ghi_log({"quyet": ma, "y": y, "ghi": ghi, "ai": ai, "chat": cid})
+    if r.returncode: return {"ok": True, "tb": "Đã giao Claude nhưng ghi cho_duyet lỗi: " + (r.stderr or r.stdout)[-200:], "chat": cid}
+    return {"ok": True, "tb": "Đã giao Claude làm (Sonnet).", "chat": cid}

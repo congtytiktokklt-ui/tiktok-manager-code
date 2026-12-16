@@ -28,6 +28,8 @@ sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 import db_app
 
 OUT = os.path.join(DA, "data", "canh_app"); os.makedirs(OUT, exist_ok=True)
+SAO_LUU_NGOAI = os.path.join(os.environ.get("LOCALAPPDATA", os.path.expanduser("~")), "tiktokmanager", "proxy_yt_backup")
+os.makedirs(SAO_LUU_NGOAI, exist_ok=True)
 DEM = os.path.join(OUT, f"hoi_sinh_yt_{dt.datetime.now():%d%m}.json")
 TOI_DA = 24   # 09/12: cach moi khong hai gi, canh_app goi toi da 1 lan/gio
 NGUONG_PT = 30
@@ -35,10 +37,13 @@ NGUONG_PT = 30
 # Ten nut tieng Viet ghep bang ma ky tu de khoi loi bang ma PowerShell 5.1.
 PS_DAU = r"""
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
+Add-Type -MemberDefinition '[DllImport("user32.dll")] public static extern bool ShowWindowAsync(IntPtr hWnd, int nCmdShow);' -Name Win32SW -Namespace P
 $A=[System.Windows.Automation.AutomationElement]; $T=[System.Windows.Automation.TreeScope]
 $IP=[System.Windows.Automation.InvokePattern]::Pattern; $VP=[System.Windows.Automation.ValuePattern]::Pattern
 $p = Get-Process TiktokManager2 -ErrorAction SilentlyContinue | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
 if (-not $p) { "LOI: khong thay cua so app"; exit 2 }
+[void][P.Win32SW]::ShowWindowAsync($p.MainWindowHandle, 9)
+Start-Sleep -Milliseconds 300
 $w = $A::FromHandle($p.MainWindowHandle)
 function Tim($ten) { $w.FindFirst($T::Descendants, (New-Object System.Windows.Automation.PropertyCondition($A::NameProperty, $ten))) }
 function TrangCu { $c=$null; foreach ($e in $w.FindAll($T::Descendants, (New-Object System.Windows.Automation.PropertyCondition($A::ClassNameProperty, "sb-item active")))) { $c = $e.Current.Name }; $c }
@@ -123,9 +128,13 @@ def lam_moi(cu_trang: str = "") -> str:
     ds_chu, chet, _ = doc_cau_hinh()
     ds = _dong(ds_chu)
     song = [x for x in ds if not _la_chet(x, chet)]
-    sl = os.path.join(OUT, f"proxy_yt_sao_luu_{dt.datetime.now():%d%m_%H%M}.txt")
-    open(sl, "w", encoding="utf-8").write(ds_chu)
-    for cu in sorted(f for f in os.listdir(OUT) if f.startswith("proxy_yt_sao_luu_"))[:-5]:   # giu 5 ban moi nhat (co mat khau proxy)
+    sl = os.path.join(SAO_LUU_NGOAI, f"proxy_yt_sao_luu_{dt.datetime.now():%d%m_%H%M}.txt")
+    with open(sl, "w", encoding="utf-8") as fp: fp.write(ds_chu)
+    for cu in sorted(f for f in os.listdir(SAO_LUU_NGOAI) if f.startswith("proxy_yt_sao_luu_"))[:-2]:   # giu toi da 2 ban ngoai repo
+        try: os.remove(os.path.join(SAO_LUU_NGOAI, cu))
+        except OSError: pass
+    # don ban cu trong repo (neu con) de khong chua mat khau proxy trong thu muc du an
+    for cu in [f for f in os.listdir(OUT) if f.startswith("proxy_yt_sao_luu_")]:
         try: os.remove(os.path.join(OUT, cu))
         except OSError: pass
     kq = []
@@ -155,15 +164,16 @@ def chay(that: bool, ep: bool = False) -> bool:
     dem["lan"] += 1; json.dump(dem, open(DEM, "w", encoding="utf-8"))
     cu = _ps(PS_DAU + "\nTrangCu").strip()
     kq = lam_moi(cu if cu and not cu.startswith("LOI") else "")
-    # 16/12: 'Kiem tra' cua app chay lau hon 40 giay — dem ngay thi thay 37 chet, 25 phut sau con 1 (bao 🔴 sai).
-    # Doi toi khi so chet dung yen 3 lan lien (moi lan 20 giay), toi da 6 phut, roi moi dem.
+    # 16/12: toi da 12x15s (3 phut), thoat som khi so chet < nguong hoac dung yen 2 lan lien
     tong_sau, chet_sau, _ = dem_chet(); yen = 0
-    for _ in range(18):
-        time.sleep(20)
+    for _ in range(12):
+        time.sleep(15)
         t2, c2, _ = dem_chet()
+        if t2 == tong and c2 * 100 < t2 * NGUONG_PT:
+            tong_sau, chet_sau = t2, c2; break
         yen = yen + 1 if (t2, c2) == (tong_sau, chet_sau) else 0
         tong_sau, chet_sau = t2, c2
-        if yen >= 3: break
+        if yen >= 2: break
     ghi_log(f"{'🟢' if chet_sau * 100 < tong_sau * NGUONG_PT and tong_sau == tong else '🔴'} Tự hồi sinh proxy YouTube "
             f"(bỏ chết → dán lại → Kiểm tra, lần {dem['lan']} hôm nay): chết {chet} → {chet_sau}/{tong_sau} [{kq}]")
     return chet_sau < chet and tong_sau == tong

@@ -70,9 +70,17 @@ def ten_gon(k):
 
 def loc_so_bo():
     """Kenh dat -> loai kenh thieu nhi, chu la, kieu An, trung chu. Tra ve (con_lai, bi_loai {cid: ly_do})."""
-    cuoi = {k['cid']: k for k in t.doc_jsonl(t.DANH_GIA)}
     dd, bo = t.da_giao(), t.doc_bo()
-    dat = [k for k in cuoi.values() if k.get('dat') and k['cid'] not in dd and k['cid'] not in bo]
+    dat = None
+    try:
+        import kho_du_lieu
+        if os.path.abspath(t.DANH_GIA) == os.path.abspath(kho_du_lieu.TEP_KENH):
+            dat = [k for k in kho_du_lieu.doc_kenh_dat() if k['cid'] not in dd and k['cid'] not in bo]
+    except Exception:
+        dat = None
+    if dat is None:
+        cuoi = {k['cid']: k for k in t.doc_jsonl(t.DANH_GIA)}
+        dat = [k for k in cuoi.values() if k.get('dat') and k['cid'] not in dd and k['cid'] not in bo]
     loai, con = {}, []
     thay_ten, thay_link = {}, {}
     for k in sorted(dat, key=lambda k: -(k.get('trung_vi_chung') or 0)):

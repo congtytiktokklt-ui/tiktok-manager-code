@@ -28,6 +28,7 @@ DA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(DA, "scripts"))
 _nho: dict = {}
 _khoa = threading.Lock()
+_khoa_moi: dict[str, threading.Lock] = {}
 HOM_NAY = lambda: dt.date.today()  # noqa: E731
 
 
@@ -38,32 +39,41 @@ def _json(p, mac=None):
 
 
 def _nho_tam(khoa, giay, ham):
-    """Nho ket qua `giay` giay (tinh nang ~1-3s)."""
+    """Nho ket qua `giay` giay (single-flight theo khoa)."""
     with _khoa:
         x = _nho.get(khoa)
+        lk = _khoa_moi.setdefault(khoa, threading.Lock())
         if x and time.time() - x[0] < giay: return x[1]
-    v = ham()
-    with _khoa: _nho[khoa] = (time.time(), v)
-    return v
+    with lk:
+        with _khoa:
+            x = _nho.get(khoa)
+            if x and time.time() - x[0] < giay: return x[1]
+        v = ham()
+        with _khoa: _nho[khoa] = (time.time(), v)
+        return v
 
 
 # ---------- nguon du lieu ----------
 def kho_video() -> dict[int, list[dict]]:
-    """{pid: [bai]} — bai trung aweme lay ban moi nhat."""
+    """{pid: [bai]} — bai trung aweme lay ban moi nhat (doc tu SQLite kho_du_lieu, nhanh hon JSONL 20MB)."""
     p = os.path.join(DA, "data", "kho_video", "kho_video.jsonl")
     try: m = os.path.getmtime(p)
     except OSError: return {}
     with _khoa:
         x = _nho.get("kv")
         if x and x[0] == m: return x[1]
-    d = {}
-    with open(p, encoding="utf-8") as f:
-        for l in f:
-            try: r = json.loads(l)
-            except ValueError: continue
-            d[(r.get("pid"), r.get("aweme"))] = r
-    theo = collections.defaultdict(list)
-    for r in d.values(): theo[r["pid"]].append(r)
+    try:
+        import kho_du_lieu
+        theo = kho_du_lieu.doc_kho_video()
+    except Exception:
+        d = {}
+        with open(p, encoding="utf-8") as f:
+            for l in f:
+                try: r = json.loads(l)
+                except ValueError: continue
+                d[(r.get("pid"), r.get("aweme"))] = r
+        theo = collections.defaultdict(list)
+        for r in d.values(): theo[r["pid"]].append(r)
     with _khoa: _nho["kv"] = (m, theo)
     return theo
 
@@ -75,13 +85,14 @@ def fl_theo_ngay() -> dict[str, dict[int, int]]:
         for p in sorted(glob.glob(os.path.join(DA, "data", "sheet_tt_us", "quet_[0-9][0-9][0-9][0-9].jsonl")), key=os.path.getmtime)[-21:]:
             m = {}
             ngay = None
-            for l in open(p, encoding="utf-8"):
-                try: d = json.loads(l)
-                except ValueError: continue
-                if d.get("fl") is not None and d.get("pid") is not None:
-                    m[int(d["pid"])] = int(d["fl"])
-                    if not ngay and d.get("luc"):
-                        ngay = (dt.datetime.fromisoformat(d["luc"].replace("Z", "+00:00")).astimezone()).date().isoformat()
+            with open(p, encoding="utf-8") as fp:
+                for l in fp:
+                    try: d = json.loads(l)
+                    except ValueError: continue
+                    if d.get("fl") is not None and d.get("pid") is not None:
+                        m[int(d["pid"])] = int(d["fl"])
+                        if not ngay and d.get("luc"):
+                            ngay = (dt.datetime.fromisoformat(d["luc"].replace("Z", "+00:00")).astimezone()).date().isoformat()
             if m and ngay: ra[ngay] = m
         return ra
     return _nho_tam("fl", 600, lam)
@@ -205,16 +216,9 @@ def thi_nghiem() -> dict:
 
 
 # ---------- chu de ----------
+import chu_de_lon as _cdl  # noqa: E402
 _ten_lon_cua_nhan: dict = {}
-# nhan cu (gan luc chon kenh) -> chu de lon, chi dung khi tieu de khong phan loai duoc
-NHAN_CU_SANG_LON = {
-    "quan su - chien tranh": "quân sự", "meo vat - DIY": "mẹo vặt/DIY", "thien nhien - sinh ton": "sinh tồn/câu cá", "hai - fail": "hài",
-    "xe - may moc": "xe/máy móc", "ve - nghe thuat": "nghệ thuật/thủ công", "satisfying - phuc hoi": "satisfying", "nau an - cong thuc": "đồ ăn",
-    "thu cung - dong vat": "thú cưng", "nha cua - xay dung": "nhà cửa/xây dựng", "the thao - ky nang": "thể thao", "ren - thu cong": "nghệ thuật/thủ công",
-    "the hinh - suc khoe": "trẻ: gym", "nha may - san xuat": "nhà máy/sản xuất", "in 3D - che tao": "nghệ thuật/thủ công", "lich su - chuyen xua": "lịch sử",
-    "may cong trinh - xay dung": "nhà cửa/xây dựng", "khoa hoc - su that": "khoa học/sự thật", "du lich - kham pha": "du lịch",
-    "trang trai - nong trai": "thú cưng", "tre nhay": "trẻ: nhảy", "tre gaming": "trẻ: gaming", "tre prank - troll": "trẻ: prank/troll",
-    "tre thu thach": "trẻ: thử thách", "tre gym - calisthenics": "trẻ: gym", "nau an short - asmr": "đồ ăn", "game vui": "trẻ: gaming"}
+NHAN_CU_SANG_LON = _cdl.NHAN_CU_SANG_LON
 
 
 def chu_de_that(kv: dict):
@@ -317,13 +321,15 @@ def lo_nick(so_ngay: int = 14) -> dict:
     def lam():
         import db_app
         c = db_app.ket_noi()
-        moc = (dt.datetime.now() - dt.timedelta(days=so_ngay)).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
-        ps = c.execute("select id, created_at, folder_id, coalesce(tiktok_account,''), coalesce(sec_uid,'') from profiles "
-                       "where deleted_at is null and created_at >= ?", (moc,)).fetchall()
-        bat = {r[0]: r[1] for r in c.execute("select profile_id, enabled from profile_schedules")}
-        dang = collections.defaultdict(lambda: [0, 0])
-        for pid, kq, n in c.execute("select profile_id, result, count(*) from post_history where posted_at >= ? group by profile_id, result", (moc,)):
-            dang[pid][0 if kq == "success" else 1] += n
+        try:
+            ps = c.execute("select id, created_at, folder_id, coalesce(tiktok_account,''), coalesce(sec_uid,'') from profiles "
+                           "where deleted_at is null and created_at >= ?", (moc,)).fetchall()
+            bat = {r[0]: r[1] for r in c.execute("select profile_id, enabled from profile_schedules")}
+            dang = collections.defaultdict(lambda: [0, 0])
+            for pid, kq, n in c.execute("select profile_id, result, count(*) from post_history where posted_at >= ? group by profile_id, result", (moc,)):
+                dang[pid][0 if kq == "success" else 1] += n
+        finally:
+            c.close()
         kv, fl = kho_video(), fl_theo_ngay()
         ngs = sorted(fl); fl_moi = fl[ngs[-1]] if ngs else {}
         lo = collections.defaultdict(list)
@@ -361,7 +367,8 @@ def nghien_cuu() -> dict:
         tl = []
         for thu_muc, nhom in (("data/nghien_cuu_chu_de", "Nghiên cứu chủ đề"), ("data/nghien_cuu", "Nghiên cứu"), ("data/tang_truong", "Tăng trưởng")):
             for p in sorted(glob.glob(os.path.join(DA, thu_muc, "*.md")), key=os.path.getmtime, reverse=True)[:8]:
-                try: dau = open(p, encoding="utf-8").read(600)
+                try:
+                    with open(p, encoding="utf-8") as fp: dau = fp.read(600)
                 except OSError: continue
                 tieu = next((x.lstrip("# ").strip() for x in dau.splitlines() if x.strip()), os.path.basename(p))
                 tl.append({"nhom": nhom, "tieu_de": tieu[:120], "rel": os.path.relpath(p, DA).replace("\\", "/"),

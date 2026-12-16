@@ -29,6 +29,8 @@ LUAT = {
 }
 # tu "gun" vo hai va game ban sung / airsoft → khong tinh la sung that
 _VO_HAI = _R(r"glue gun|nail gun|heat gun|water gun|spray gun|grease gun|airsoft|gbbr|nerf|fortnite|valorant|warzone|call of duty|gunpla|gundam|modern ?warships")
+_QUAN_SU_SACH = _R(r"\b(military|us army|navy|marines|air force|fighter jet|aircraft carrier|submarine|tank|veteran|boot camp|drill sergeant|special forces|navy seal|warship|parade|ww2|world war)\b")
+_SUNG_DAN_SU = _R(r"firearm|gunsmith|girlswithguns|glock|pistol|revolver|shotgun|\bar-?1[25]\b|\bar22\b|carry gun|\bedc\b.*(gun|pistol)|deer hunt|dove hunt|hunting in action|\b(243|300 blk|9mm|5\.56)\b")
 
 
 def ly_do(k):
@@ -39,6 +41,9 @@ def ly_do(k):
         bai = mau
         if nhom == "sung that":
             if _VO_HAI.search(ten): continue
+            if mau and sum(bool(_QUAN_SU_SACH.search(s)) for s in mau) >= max(2, len(mau) // 4):
+                if not _SUNG_DAN_SU.search(ten) and not any(_SUNG_DAN_SU.search(s) for s in mau):
+                    continue
             if re_ten.search(ten): return f"{nhom} (ten kenh)"
             if sum(bool(_VO_HAI.search(s)) for s in mau) >= max(2, len(mau) // 5): continue
             bai = [s for s in mau if not _VO_HAI.search(s)]

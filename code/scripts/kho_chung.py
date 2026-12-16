@@ -62,8 +62,11 @@ BO_QUA = (".bak", ".pyc", ".log", ".tam")
 
 
 def la_tep_bo_qua(ten: str) -> bool:
-    """11/12: tep sao luu kieu `x.py.bak_1012_nord` / `.bak_0712` (khong ket thuc bang .bak) cung khong dong bo — truoc day
-    chia_acc_nord.py.bak_1012_nord, SKILL.md.bak_1012_nord bi day sang may kia lam day kho."""
+    """11/12: tep sao luu kieu `x.py.bak_1012_nord` / `.bak_0712` (khong ket thuc bang .bak) cung khong dong bo.
+    16/12: chan tuyet doi thu muc bi_mat va tep api_keys.json."""
+    chuan = ten.replace("\\", "/").lower()
+    if "/bi_mat/" in chuan or chuan.startswith("bi_mat/") or os.path.basename(chuan) == "api_keys.json":
+        return True
     return ten.endswith(BO_QUA) or ".bak_" in os.path.basename(ten) or ".bak." in os.path.basename(ten)
 
 
@@ -107,10 +110,12 @@ def ds_luu_tru() -> set[str]:
 
 
 def _duong_that(rel: str) -> str:
+    if rel.startswith("bo_nho/"): return os.path.join(BO_NHO, rel[7:])
     return os.path.join(cum.SKILL, rel[6:]) if rel.startswith("skill/") else os.path.join(DA, rel)
 
 
 def _nhanh_cua(rel: str) -> str:
+    if rel.startswith("bo_nho/"): return rel
     return rel if rel.startswith("skill/") else "code/" + rel
 
 
@@ -142,6 +147,13 @@ def tep_may_nay() -> dict[str, str | bytes]:
             if k not in bo: ra[k] = f
     bh = os.path.join(DA, "tasks", "lessons.md")
     if os.path.exists(bh): ra[f"bai_hoc/{ma}.md"] = bh
+    try:
+        import kho_du_lieu
+        if os.path.exists(kho_du_lieu.TEP_KENH):
+            if not os.path.exists(kho_du_lieu.TEP_KENH_GON) or os.path.getmtime(kho_du_lieu.TEP_KENH) > os.path.getmtime(kho_du_lieu.TEP_KENH_GON) + 60:
+                kho_du_lieu.xuat_kenh_dat_gon()
+    except Exception:
+        pass
     for rel in cum.TRI_THUC + cum.GOP:
         f = os.path.join(DA, rel)
         if os.path.isfile(f) and os.path.getsize(f) <= GIOI_HAN: ra[f"tri_thuc/{ma}/{rel}"] = f
@@ -149,7 +161,7 @@ def tep_may_nay() -> dict[str, str | bytes]:
     # 12/12: bo nho Claude CHUNG (truoc: M1 31 muc, M2 5 muc → phien may nay khong biet nguoi dung da dan gi o may kia)
     if os.path.isdir(BO_NHO):
         for t in os.listdir(BO_NHO):
-            if t.endswith(".md") and t != "MEMORY.md" and not t.startswith(BO_NHO_RIENG) and not la_tep_bo_qua(t):
+            if t.endswith(".md") and t != "MEMORY.md" and not t.startswith(BO_NHO_RIENG) and not la_tep_bo_qua(t) and ("bo_nho/" + t) not in bo:
                 ra["bo_nho/" + t] = os.path.join(BO_NHO, t)
     # 12/12: so viec (todo) moi may → may kia doc tai cho tasks/todo_<ma>.md (khong phai SSH). Chi ~120 dong cuoi.
     td = os.path.join(DA, "tasks", "todo.md")
@@ -354,8 +366,9 @@ def muc_luc_bo_nho() -> list[str]:
     if not os.path.isdir(BO_NHO): return []
     cu = open(ml, encoding="utf-8").read() if os.path.exists(ml) else ""
     them = []
+    bo = ds_luu_tru()
     for t in sorted(os.listdir(BO_NHO)):
-        if not t.endswith(".md") or t == "MEMORY.md" or f"({t})" in cu: continue
+        if not t.endswith(".md") or t == "MEMORY.md" or f"({t})" in cu or ("bo_nho/" + t) in bo: continue
         nd = open(os.path.join(BO_NHO, t), encoding="utf-8", errors="replace").read()
         ten = next((d.split(":", 1)[1].strip() for d in nd.splitlines() if d.startswith("name:")), t[:-3])
         mo_ta = next((d.split(":", 1)[1].strip() for d in nd.splitlines() if d.startswith("description:")), "")

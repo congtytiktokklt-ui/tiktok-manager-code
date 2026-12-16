@@ -11,7 +11,8 @@ GOC =os.path.join(os.environ.get("APPDATA", ""), "tiktokmanager")
 def thu_muc_du_lieu():
     f = os.path.join(GOC, "datadir.txt")
     if os.path.exists(f):
-        d = open(f, encoding="utf-8-sig").readline().strip().strip('"').strip("'").strip()   # dòng đầu, bỏ BOM / ngoặc kép
+        with open(f, encoding="utf-8-sig") as fp:
+            d = fp.readline().strip().strip('"').strip("'").strip()   # dòng đầu, bỏ BOM / ngoặc kép
         if d: return d
     return GOC
 
@@ -21,7 +22,9 @@ DB = os.path.join(thu_muc_du_lieu(), "profiles.db")
 
 def ket_noi():
     if not os.path.exists(DB): raise SystemExit(f"KHÔNG thấy DB của app: {DB} (kiểm %APPDATA%\\tiktokmanager\\datadir.txt)")
-    return sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+    con = sqlite3.connect(f"file:{DB}?mode=ro", uri=True, timeout=15)
+    con.execute("PRAGMA busy_timeout=15000")
+    return con
 
 
 def luot_dang_thanh_cong(c):
@@ -31,8 +34,9 @@ def luot_dang_thanh_cong(c):
     f = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "tai_dung.json")
     tu = {}
     if os.path.exists(f):   # tuỳ chọn
-        for k, v in json.load(open(f, encoding="utf-8")).items():
-            if v.get("ngay"): tu[int(k)] = dt.datetime.fromisoformat(v["ngay"]).astimezone(dt.timezone.utc).isoformat()
+        with open(f, encoding="utf-8") as fp:
+            for k, v in json.load(fp).items():
+                if v.get("ngay"): tu[int(k)] = dt.datetime.fromisoformat(v["ngay"]).astimezone(dt.timezone.utc).isoformat()
     ph = collections.defaultdict(list)
     for p, t in c.execute("select profile_id, posted_at from post_history where result = 'success'"):
         t = t.replace("Z", "+00:00")

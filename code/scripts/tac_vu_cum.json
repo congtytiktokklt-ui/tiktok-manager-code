@@ -78,7 +78,7 @@
    "kieu": "lap",
    "gio": "00:25",
    "moi_phut": 60,
-   "gioi_han_phut": 10
+   "gioi_han_phut": 15
   },
   {
    "ten": "thu ky moi gio",
@@ -153,12 +153,50 @@
   {
    "ten": "antigravity dem 22h30",
    "may": "ca",
-   "lenh": "scripts\\antigravity.py dem --that",
-   "log": "data\\antigravity\\log_task.txt",
+   "lenh": "scripts\\gemini_youtube.py dem --that",
+   "log": "data\\gemini_yt\\log_task.txt",
    "kieu": "ngay",
    "gio": "22:30",
    "gioi_han_phut": 120,
-   "ghi_chu": "14/12 nguoi dung: Antigravity (Gemini, tai khoan Google o M2) soat noi dung kenh moi, thu 2 tim chu de lon moi, tim kenh Shorts cho chu de thieu — khong ton luot Claude. May chua cai agy tu bo qua."
+   "ghi_chu": "16/12: dung gemini_youtube.py (Gemini API xem video that + YouTube API, du phong agy CLI)."
+  },
+  {
+   "ten": "soat tich xanh dem 01h30",
+   "may": "mot",
+   "viec": "tim_kenh",
+   "lenh": "scripts\\kiem_tich_xanh.py --soat-kho --so 50",
+   "log": "data\\tich_xanh_2210\\log_task.txt",
+   "kieu": "ngay",
+   "gio": "01:30",
+   "gioi_han_phut": 90
+  },
+  {
+   "ten": "cap nhat trong so 20h00",
+   "may": "mot",
+   "viec": "nghien_cuu_chu_de",
+   "lenh": "scripts\\cap_nhat_trong_so.py --that",
+   "log": "data\\cong_ty\\log_trong_so.txt",
+   "kieu": "ngay",
+   "gio": "20:00",
+   "gioi_han_phut": 10
+  },
+  {
+   "ten": "ho so 16h30",
+   "may": "ca",
+   "lenh": "scripts\\ho_so_tu_dong.py --that",
+   "log": "data\\doi_ho_so\\log_task.txt",
+   "kieu": "ngay",
+   "gio": "16:30",
+   "gioi_han_phut": 60
+  },
+  {
+   "ten": "soi chi so studio 10h30",
+   "may": "ca",
+   "lenh": "scripts\\soi_chi_so_studio.py --bung-no --that",
+   "log": "data\\vi_pham_studio\\log_studio.txt",
+   "kieu": "ngay",
+   "gio": "10:30",
+   "gioi_han_phut": 60
   }
  ]
 }

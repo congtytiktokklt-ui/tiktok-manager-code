@@ -28,15 +28,26 @@ class MayChu:
         self._token = du_lieu["token"]
         self._tep_db = tep_endpoint.parent / "profiles.db"
 
+    QUA_PROXY = {"proxy_refresh", "schedule_trigger", "post_video"}
+
     def goi(self, ten: str, tham_so: dict[str, Any], timeout: float = 60) -> dict[str, Any]:
         """01/12: browser_open/browser_close di qua bo dieu phoi (tool_profile/dieu_phoi.py): xin cho theo acc proxy."""
+        from tool_profile import dieu_phoi as dp
+        ps = dp.profiles_trong(tham_so)
+        p0 = ps[0] if ps else None
         if ten not in ("browser_open", "browser_close"):
             from tool_profile.bao_ve_kenh import ly_do_chan   # 07/12: cam doi kenh nick ngon
             ld = ly_do_chan(ten, tham_so)
             if ld: raise LoiMayChu(ld)
-            return self._goi_tho(ten, tham_so, timeout)
-        from tool_profile import dieu_phoi as dp
-        ps = dp.profiles_trong(tham_so)
+            if ten not in self.QUA_PROXY:
+                return self._goi_tho(ten, tham_so, timeout)
+            dp.cho_het_nghi(ten, profile=p0)
+            try: kq = self._goi_tho(ten, tham_so, timeout)
+            except Exception as exc:
+                if dp.la_loi_407(str(exc)): dp.bao_407(profile=p0)
+                raise
+            if dp.la_loi_407(_ghep_chu(kq)): dp.bao_407(profile=p0)
+            return kq
         if ten == "browser_close":
             try: return self._goi_tho(ten, tham_so, timeout)
             finally: dp.tha(ps)
@@ -45,9 +56,9 @@ class MayChu:
         try:
             kq = self._goi_tho(ten, tham_so, timeout)
         except Exception as exc:
-            if dp.la_loi_407(str(exc)): dp.bao_407()
+            if dp.la_loi_407(str(exc)): dp.bao_407(profile=p0)
             dp.tha(ps); raise
-        if dp.la_loi_407(_ghep_chu(kq)): dp.bao_407()
+        if dp.la_loi_407(_ghep_chu(kq)): dp.bao_407(profile=p0)
         return kq
 
     def _goi_tho(self, ten: str, tham_so: dict[str, Any], timeout: float = 60) -> dict[str, Any]:

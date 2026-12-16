@@ -79,12 +79,37 @@ def khoa_cua(profile: int) -> str:
     return ("nord_" + hashlib.sha1(u.encode()).hexdigest()[:10]) if u else f"rieng_{profile}"
 
 
-def _dang_chay() -> set[int]:
+def _tep_nghi(khoa: str | None = None) -> Path:
+    return (GOC / f"nghi_den_{khoa}.txt") if khoa else TEP_NGHI
+
+
+def _doc_nghi(khoa: str | None = None) -> float:
+    """Moc thoi gian nghi (lay max giua nghi toan may va nghi rieng cua acc proxy)."""
+    moc = 0.0
+    for f in ([TEP_NGHI, _tep_nghi(khoa)] if khoa else [TEP_NGHI]):
+        try:
+            if f.exists(): moc = max(moc, float(f.read_text(encoding="utf-8").strip()))
+        except (OSError, ValueError):
+            pass
+    return moc
+
+
+def _dang_chay_va_khoa() -> dict[int, str]:
+    """{profile_id: khoa_proxy} cho moi profile dang chay trong DB — 1 cau SQL duy nhat."""
     try:
         con = _db()
-        try: return {p for (p,) in con.execute("select id from profiles where is_running=1 and deleted_at is null")}
-        finally: con.close()
-    except sqlite3.Error: return set()
+        try:
+            con.execute("PRAGMA busy_timeout=10000")
+            rows = con.execute("select id, proxy_username from profiles where is_running=1 and deleted_at is null").fetchall()
+        finally:
+            con.close()
+        return {int(p): (("nord_" + hashlib.sha1(u.encode()).hexdigest()[:10]) if u else f"rieng_{p}") for p, u in rows}
+    except sqlite3.Error:
+        return {}
+
+
+def _dang_chay() -> set[int]:
+    return set(_dang_chay_va_khoa())
 
 
 @contextmanager
@@ -126,35 +151,44 @@ def giu(profiles, viec: str | None = None, cho_toi_da: float = CHO_TOI_DA_MAC_DI
     """Xin cho cho tung profile truoc browser_open (cho neu dang ban). Profile da giu boi chinh tien trinh nay → qua luon."""
     if not bat(): return
     viec = viec or _viec()
-    for p in profiles:
-        p = int(p); k = khoa_cua(p); bat_dau = time.time(); da_bao = False
-        while True:
-            ly_do = ""
-            with _mutex():
-                nghi = float(TEP_NGHI.read_text()) if TEP_NGHI.exists() else 0
-                dang = _dang_chay(); cho = _cac_cho(dang)
-                cua_minh = cho.get(k)
-                ban_tay = {khoa_cua(x): x for x in dang - {c.get("profile") for c in cho.values()}}   # profile mo tay / app mo
-                if (cua_minh and cua_minh.get("profile") == p) or (not cua_minh and ban_tay.get(k) == p):
-                    # chinh profile nay dang giu/dang mo (tien trinh nay hoac tien trinh truoc) → nhan lai cho
-                    (GOC / f"cho_{k}.json").write_text(json.dumps({"pid": os.getpid(), "profile": p, "viec": viec, "luc": time.time()}), encoding="utf-8")
-                    return_ok = True
-                elif time.time() < nghi:
-                    return_ok, ly_do = False, f"đang nghỉ sau lỗi 407 tới {time.strftime('%H:%M', time.localtime(nghi))}"
-                elif cua_minh:
-                    return_ok, ly_do = False, f"acc proxy đang bận ({cua_minh.get('viec')} mở #{cua_minh.get('profile')})"
-                elif k in ban_tay:
-                    return_ok, ly_do = False, f"acc proxy đang bận (#{ban_tay[k]} đang mở ngoài điều phối)"
-                else:
-                    so_mo = len(cho) + len(dang - {x.get("profile") for x in cho.values()})
-                    if so_mo < toi_da():
+    da_giu: list[int] = []
+    try:
+        for p in profiles:
+            p = int(p); k = khoa_cua(p); bat_dau = time.time(); da_bao = False
+            while True:
+                ly_do = ""
+                with _mutex():
+                    nghi = _doc_nghi(k)
+                    dang_khoa = _dang_chay_va_khoa()
+                    dang = set(dang_khoa)
+                    cho = _cac_cho(dang)
+                    cua_minh = cho.get(k)
+                    trong_cho = {c.get("profile") for c in cho.values()}
+                    ban_tay = {dang_khoa[x]: x for x in dang - trong_cho}   # profile mo tay / app mo
+                    if (cua_minh and cua_minh.get("profile") == p) or (not cua_minh and ban_tay.get(k) == p):
                         (GOC / f"cho_{k}.json").write_text(json.dumps({"pid": os.getpid(), "profile": p, "viec": viec, "luc": time.time()}), encoding="utf-8")
                         return_ok = True
-                    else: return_ok, ly_do = False, f"đã mở {so_mo}/{toi_da()} trình duyệt"
-            if return_ok: break
-            if time.time() - bat_dau > cho_toi_da: raise HetCho(f"#{p}: chờ {int(cho_toi_da // 60)} phút vẫn không có chỗ ({ly_do})")
-            if not da_bao: print(f"[điều phối] #{p} chờ chỗ: {ly_do}", flush=True); da_bao = True
-            time.sleep(5)
+                    elif time.time() < nghi:
+                        return_ok, ly_do = False, f"acc {k} đang nghỉ sau lỗi 407 tới {time.strftime('%H:%M', time.localtime(nghi))}"
+                    elif cua_minh:
+                        return_ok, ly_do = False, f"acc proxy đang bận ({cua_minh.get('viec')} mở #{cua_minh.get('profile')})"
+                    elif k in ban_tay:
+                        return_ok, ly_do = False, f"acc proxy đang bận (#{ban_tay[k]} đang mở ngoài điều phối)"
+                    else:
+                        so_mo = len(cho) + len(dang - trong_cho)
+                        if so_mo < toi_da():
+                            (GOC / f"cho_{k}.json").write_text(json.dumps({"pid": os.getpid(), "profile": p, "viec": viec, "luc": time.time()}), encoding="utf-8")
+                            return_ok = True
+                        else: return_ok, ly_do = False, f"đã mở {so_mo}/{toi_da()} trình duyệt"
+                if return_ok:
+                    da_giu.append(p)
+                    break
+                if time.time() - bat_dau > cho_toi_da: raise HetCho(f"#{p}: chờ {int(cho_toi_da // 60)} phút vẫn không có chỗ ({ly_do})")
+                if not da_bao: print(f"[điều phối] #{p} chờ chỗ: {ly_do}", flush=True); da_bao = True
+                time.sleep(5)
+    except Exception:
+        if da_giu: tha(da_giu)
+        raise
 
 
 def tha(profiles) -> None:
@@ -170,21 +204,24 @@ def tha(profiles) -> None:
                 except OSError: pass
 
 
-def bao_407() -> None:
-    """Gap 407 / Proxy die → ca may nghi 15 phut (luat vang 2)."""
+def bao_407(profile=None, khoa: str | None = None) -> None:
+    """Gap 407 / Proxy die → nghi 15 phut theo acc Nord (hoac toan may neu khong ro profile)."""
     GOC.mkdir(parents=True, exist_ok=True)
-    TEP_NGHI.write_text(str(time.time() + NGHI_SAU_407))
-    print("[điều phối] Gặp lỗi proxy 407 → cả máy nghỉ mở profile 15 phút", flush=True)
+    k = khoa or (khoa_cua(profile) if profile is not None else None)
+    _tep_nghi(k).write_text(str(time.time() + NGHI_SAU_407), encoding="utf-8")
+    nhan = f"acc {k}" if k else "toàn máy"
+    print(f"[điều phối] Gặp lỗi proxy 407 → {nhan} nghỉ mở profile 15 phút", flush=True)
 
 
-def cho_het_nghi(viec: str = "") -> None:
+def cho_het_nghi(viec: str = "", profile=None) -> None:
     """16/12: lenh qua proxy (proxy_refresh, schedule_trigger, post_video) cho het 15 phut nghi sau 407 roi moi goi."""
     if not bat(): return
-    try: nghi = float(TEP_NGHI.read_text()) if TEP_NGHI.exists() else 0
-    except (OSError, ValueError): return
+    k = khoa_cua(profile) if profile is not None else None
+    nghi = _doc_nghi(k)
     con = nghi - time.time()
     if con > 0:
-        print(f"[điều phối] {viec}: đang nghỉ sau lỗi 407 tới {time.strftime('%H:%M', time.localtime(nghi))} → chờ {int(con // 60) + 1} phút", flush=True)
+        nhan = f"acc {k}" if k else "máy"
+        print(f"[điều phối] {viec}: {nhan} đang nghỉ sau lỗi 407 tới {time.strftime('%H:%M', time.localtime(nghi))} → chờ {int(con // 60) + 1} phút", flush=True)
         time.sleep(min(con, NGHI_SAU_407) + 1)
 
 
@@ -206,4 +243,8 @@ if __name__ == "__main__":
         dang = _dang_chay(); cho = _cac_cho(dang)
     print(f"Tối đa {toi_da()} trình duyệt | app báo đang chạy: {sorted(dang)}")
     for k, x in cho.items(): print(f"  {k}: #{x['profile']} — {x['viec']} (pid {x['pid']}, {int(time.time() - x['luc'])} giây)")
-    if TEP_NGHI.exists() and float(TEP_NGHI.read_text()) > time.time(): print("ĐANG NGHỈ sau 407 tới", time.strftime("%H:%M", time.localtime(float(TEP_NGHI.read_text()))))
+    for f in sorted(GOC.glob("nghi_den*.txt")):
+        try:
+            moc = float(f.read_text(encoding="utf-8").strip())
+            if moc > time.time(): print("ĐANG NGHỈ sau 407:", f.stem, "tới", time.strftime("%H:%M", time.localtime(moc)))
+        except (OSError, ValueError): pass

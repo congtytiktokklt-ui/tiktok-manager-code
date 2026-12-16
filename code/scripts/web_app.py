@@ -160,7 +160,10 @@ def live() -> dict:
         import db_app
         dau = dt.datetime.combine(dt.date.today(), dt.time()).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
         c = db_app.ket_noi()
-        d = dict(c.execute("select result, count(*) from post_history where posted_at >= ? group by result", (dau,)).fetchall())
+        try:
+            d = dict(c.execute("select result, count(*) from post_history where posted_at >= ? group by result", (dau,)).fetchall())
+        finally:
+            c.close()
         ra["dang_nay"] = {"ok": d.get("success", 0), "loi": d.get("failed", 0)}
     except Exception: ra["dang_nay"] = None
     try:
@@ -247,9 +250,9 @@ function bd(tieu,ng,dong,o={}){/* dong=[{ten,v:[...]}] ; o.cot = cot chong */
  [0,n-1].forEach(i=>g+=`<text x="${i?W-30:P}" y="${H-3}" font-size="10" fill="#888">${ng[i].slice(8,10)}/${ng[i].slice(5,7)}</text>`);
  const cuoi=dong.map((d,k)=>`<span style="color:${(d.mau||MAU[k])}">● ${d.ten} <b>${f(d.v[d.v.length-1])}</b></span>`).join(' ');
  return`<div class="the"><h2 style="font-size:15px">${tieu}</h2><div class="nho" style="margin-bottom:4px">${cuoi}</div><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">${g}</svg></div>`}
-function veDo(ds){/* gop cac may theo ngay */
- const t={};ds.forEach(a=>(a||[]).forEach(r=>{const o=t[r.ngay]||(t[r.ngay]={ngay:r.ngay,_m:0});o._m++;for(const k in r)if(k!=='ngay'&&typeof r[k]==='number'){if(['tang_fl_tb_nick','view_tv','ty_bop'].includes(k)){o['_'+k]=(o['_'+k]||[]);o['_'+k].push(r[k])}else o[k]=(o[k]||0)+r[k]}}));
- const R=Object.values(t).sort((a,b)=>a.ngay<b.ngay?-1:1).slice(-21),ng=R.map(r=>r.ngay),tb=k=>R.map(r=>r['_'+k]?r['_'+k].reduce((a,b)=>a+b,0)/r['_'+k].length:null),c=k=>R.map(r=>r[k]??null);
+function veDo(ds){/* gop cac may theo ngay (trung binh co trong so theo nick_doc cho chi so TB) */
+ const t={};ds.forEach(a=>(a||[]).forEach(r=>{const o=t[r.ngay]||(t[r.ngay]={ngay:r.ngay,_m:0});o._m++;const w=r.nick_doc||1;for(const k in r)if(k!=='ngay'&&typeof r[k]==='number'){if(['tang_fl_tb_nick','view_tv','ty_bop'].includes(k)){o['_'+k]=(o['_'+k]||0)+r[k]*w;o['_w_'+k]=(o['_w_'+k]||0)+w}else o[k]=(o[k]||0)+r[k]}}));
+ const R=Object.values(t).sort((a,b)=>a.ngay<b.ngay?-1:1).slice(-21),ng=R.map(r=>r.ngay),tb=k=>R.map(r=>r['_w_'+k]?r['_'+k]/r['_w_'+k]:null),c=k=>R.map(r=>r[k]??null);
  const pl=R.map(r=>(r.ok24||0)+(r.loi24||0)?Math.round(100*(r.loi24||0)/((r.ok24||0)+(r.loi24||0))):null);
  DO_HTML=`<div class="nho" style="margin:14px 4px 6px">📈 ĐO THEO NGÀY — cả cụm, ${ng.length} ngày, máy tự tính (không tốn lượt AI)</div>`+
   bd('Follower tăng mỗi ngày',ng,[{ten:'+fl/ngày',v:c('tang_fl_1n')}],{cot:1,tu0:1})+
@@ -358,18 +361,128 @@ function veTL(ds){
  const nb=x=>Array.isArray(x)?x.map(y=>`<li>${e(typeof y==='string'?y:JSON.stringify(y))}</li>`).join(''):`<li>${e(typeof x==='string'?x:JSON.stringify(x))}</li>`;
  return db.map(d=>`<div class="the"><h2>💡 Phát hiện đòn bẩy +fl — ${d.m.ma}</h2><div class="nho">${e(d.luc||'')} · ${f(d.n_nick)} nick · +fl TB ${f(d.tb,2)} · đứng im ${f(d.pt_dung_im,1)}%</div><ul style="padding-left:18px;margin:6px 0">${nb(d.noi_bat)}</ul></div>`).join('')+
   `<div class="the"><h2>📚 Tài liệu nghiên cứu</h2>${tl.map(x=>`<a class="dong" href="${x.m.goc}/xem?f=${encodeURIComponent(x.rel)}">${e(x.tieu_de)}<br><small>${x.m.ma} · ${e(x.nhom)} · ${e(x.luc)}</small></a>`).join('')||'<div class="nho">Chưa có.</div>'}</div>`}
-function ve(){const api={cd:'chu-de',tn:'thi-nghiem',tl:'nghien-cuu'}[MUC];const k=MUC;
- if(DL[k]){dat('#noi',(k==='cd'?veCD:k==='tn'?veTN:veTL)(DL[k]),1);return}
+function veGM(ds){
+ const d0=ds.find(x=>x&&x.trang_thai)||{},st=d0.trang_thai||{},cf=st.cau_hinh||{},qt=st.yt_quota||{};
+ const gop=k=>[].concat(...ds.map((d,i)=>d?(d[k]||[]).map(x=>({...x,may:DS_MAY[i].ma,goc:DS_MAY[i].goc})):[]));
+ const bns=gop('bung_no'),khs=gop('kenh_xem'),hds=gop('hang_doi');
+ return `<div class="the"><h2>🤖 Kết nối Gemini + YouTube</h2>
+  <div class="nho">Gemini API: <b>${cf.gemini_co?'✅ Sẵn sàng ('+e(cf.gemini_duoi)+')':'⚠ Chưa dán khóa'}</b> · YouTube API: <b>${cf.youtube_co?'✅ '+e(qt.con)+'/'+e(qt.tran)+' lượt còn':'⚠ Dùng yt-dlp dự phòng'}</b> · agy CLI: ${cf.agy_co?'✅':'–'} · Đã xem: <b>${st.da_xem||0}</b> kênh</div>
+  ${ADMIN?`<form style="display:flex;gap:6px;margin-top:10px" onsubmit="themGm(event)"><input id="gm_in" placeholder="Nhập chủ đề mới hoặc @kenh_youtube…" style="flex:1;padding:8px 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px"><button class="nut" style="margin:0">➕ Giao Gemini</button></form><div id="gm_tb" class="nho" style="margin-top:4px"></div>`:''}</div>`+
+  (bns.length?`<div class="the"><h2>🔥 Video nổ Gemini vừa xem</h2>${bns.map(x=>`<div class="dong"><b>#${x.pid}</b> (${x.may}) · ${f(x.tiktok_view)} view · ${e(x.chu_de||'')}<br><small><b>Hook 3s:</b> ${e(x.hook_3s||'')}<br><b>Vì sao viral:</b> ${e(x.vi_sao_viral||x.loi||'')}</small></div>`).join('')}</div>`:'')+
+  `<div class="the"><h2>🎬 Kênh Gemini đã xem video thật (${khs.length})</h2>${khs.map(x=>`<div class="dong" id="gm-${e(x.may)}-${e(x.cid)}"><b>${e(x.handle||x.cid)}</b> (${x.may}) · <span class="nhan ${x.dat?'n-thang':'n-thua'}">${x.dat?'Đạt '+x.diem+'/10':'Bỏ '+x.diem+'/10'}</span> · ${e(x.chu_de_lon||'')} › ${e(x.ngach_nho||'')}<br><small>${x.faceless?'🙈 Faceless':'🗣 Có mặt'}${x.co_watermark?' · ⚠ Watermark':''} · ${e(x.ly_do||'')}</small>${ADMIN&&!x.da_duyet?`<div style="margin-top:4px"><button class="nut" style="margin:0 6px 0 0;padding:5px 10px;font-size:12.5px" onclick="duyetGm('${x.goc}','${x.may}','${x.cid}','ok')">✅ Giữ</button><button class="nut phu" style="margin:0;padding:5px 10px;font-size:12.5px" onclick="duyetGm('${x.goc}','${x.may}','${x.cid}','bo')">✖ Bỏ</button></div>`:''}</div>`).join('')||'<div class="nho">Chưa có kênh nào được Gemini xem video. Vào ☰ Thêm → ⚡ Lệnh nhanh để chạy thử.</div>'}</div>`+
+  (hds.length?`<div class="the"><h2>📋 Hàng đợi giao Gemini (${hds.length})</h2>${hds.map(x=>`<div class="dong"><b>${e(x.noi_dung)}</b> (${x.may}) · <span class="nhan n-chay">${e(x.trang_thai)}</span><br><small>${e(x.ket_qua||'')}</small></div>`).join('')}</div>`:'')}
+function duyetGm(goc,may,cid,quyet){const el=document.getElementById('gm-'+may+'-'+cid);if(!el)return;
+ fetch(goc+'/app/api/gemini-duyet',{method:'POST',body:new URLSearchParams({cid,quyet})}).then(r=>r.json()).then(d=>{if(d.ok){DL.gm=null;ve()}else alert(d.tb)}).catch(x=>alert(x))}
+function themGm(ev){ev.preventDefault();const inp=$('#gm_in'),v=inp.value.trim();if(!v)return;const k=v.startsWith('@')?'kenh':'chu_de';
+ fetch(DS_MAY[0].goc+'/app/api/gemini-them-viec',{method:'POST',body:new URLSearchParams({kieu:k,noi_dung:v})}).then(r=>r.json()).then(d=>{$('#gm_tb').textContent=d.tb||'Đã thêm';if(d.ok){inp.value='';DL.gm=null}}).catch(x=>$('#gm_tb').textContent='Lỗi: '+x)}
+function ve(){const api={cd:'chu-de',tn:'thi-nghiem',tl:'nghien-cuu',gm:'gemini'}[MUC]||'chu-de';const k=MUC;
+ const fn={cd:veCD,tn:veTN,tl:veTL,gm:veGM}[k]||veCD;
+ if(DL[k]){dat('#noi',fn(DL[k]),1);return}
  $('#noi').innerHTML='<div class="tai">Đang tính…</div>';
- layMay(api,ds=>{DL[k]=ds;if(MUC===k)dat('#noi',(k==='cd'?veCD:k==='tn'?veTN:veTL)(ds),1)})}
+ layMay(api,ds=>{DL[k]=ds;if(MUC===k)dat('#noi',fn(ds),1)})}
 document.querySelectorAll('.chon button').forEach(b=>b.onclick=()=>chon(b.dataset.m));chon(MUC);soQuyet();
 setInterval(()=>{if(document.visibilityState==='visible'){DL={};ve()}},600000);
 """
 
 
+def du_lieu_gemini() -> dict:
+    try:
+        import gemini_youtube as gy
+        st = gy.trang_thai()
+    except Exception as loi:
+        st = {"loi": str(loi)}
+    da_xem = {}
+    try:
+        with open(os.path.join(DA, "data", "gemini_yt", "da_xem.json"), encoding="utf-8") as f:
+            da_xem = json.load(f) or {}
+    except (OSError, ValueError):
+        pass
+    try:
+        with open(os.path.join(DA, "data", "kho_kenh_duyet.json"), encoding="utf-8") as f:
+            kd = json.load(f) or {}
+        da_duyet_set = set(kd.get("ok") or []) | set((kd.get("bo") or {}).keys())
+    except (OSError, ValueError):
+        da_duyet_set = set()
+    kenh_xem = []
+    for cid, v in sorted(da_xem.items(), key=lambda kv: kv[1].get("luc", ""), reverse=True)[:30]:
+        kenh_xem.append({
+            "cid": cid, "handle": v.get("handle"), "dat": v.get("dat"), "diem": v.get("diem"),
+            "chu_de_lon": v.get("chu_de_lon"), "ngach_nho": v.get("ngach_nho"),
+            "faceless": v.get("faceless"), "co_watermark": v.get("co_watermark"),
+            "ly_do": v.get("ly_do"), "luc": v.get("luc"), "da_duyet": cid in da_duyet_set,
+        })
+    bn = []
+    try:
+        with open(os.path.join(DA, "data", "nghien_cuu", "gemini_bung_no_moi_nhat.json"), encoding="utf-8") as f:
+            bn = (json.load(f) or {}).get("ds") or []
+    except (OSError, ValueError):
+        pass
+    hd = []
+    try:
+        with open(os.path.join(DA, "data", "gemini_yt", "hang_doi.json"), encoding="utf-8") as f:
+            hd = (json.load(f) or {}).get("ds") or []
+    except (OSError, ValueError):
+        pass
+    return {"trang_thai": st, "kenh_xem": kenh_xem, "bung_no": bn[:8], "hang_doi": hd[-15:][::-1]}
+
+
+def gemini_duyet(cid: str, quyet: str, ai: str = "") -> dict:
+    if not cid or quyet not in ("ok", "bo"):
+        return {"ok": False, "tb": "Tham số không hợp lệ."}
+    import khoa_viec
+    if not khoa_viec.giu("web_gemini", "duyet kenh web", file=["data/kho_kenh_duyet.json"], gio=0.2):
+        return {"ok": False, "tb": "Đang có tác vụ khác sửa kho kênh, thử lại sau."}
+    try:
+        p = os.path.join(DA, "data", "kho_kenh_duyet.json")
+        try:
+            with open(p, encoding="utf-8") as f: d = json.load(f) or {}
+        except (OSError, ValueError):
+            d = {}
+        ok_ds = [x for x in (d.get("ok") or []) if x != cid]
+        bo_ds = dict(d.get("bo") or {})
+        if quyet == "ok":
+            bo_ds.pop(cid, None)
+            ok_ds.append(cid)
+        else:
+            bo_ds[cid] = f"Duyệt bỏ trên web ({ai})"
+        d["ok"] = sorted(set(ok_ds))
+        d["bo"] = bo_ds
+        tam = p + ".tmp"
+        with open(tam, "w", encoding="utf-8") as f:
+            json.dump(d, f, ensure_ascii=False, indent=1)
+        os.replace(tam, p)
+        return {"ok": True, "tb": f"Đã {'giữ' if quyet == 'ok' else 'bỏ'} {cid}"}
+    finally:
+        khoa_viec.tha("web_gemini")
+
+
+def gemini_them_viec(kieu: str, noi_dung: str, ai: str = "") -> dict:
+    nd = (noi_dung or "").strip()[:120]
+    if not nd:
+        return {"ok": False, "tb": "Nội dung trống."}
+    p = os.path.join(DA, "data", "gemini_yt", "hang_doi.json")
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    try:
+        with open(p, encoding="utf-8") as f: hd = json.load(f) or {"ds": []}
+    except (OSError, ValueError):
+        hd = {"ds": []}
+    hd.setdefault("ds", []).append({
+        "kieu": "kenh" if kieu == "kenh" or nd.startswith("@") else "chu_de",
+        "noi_dung": nd,
+        "trang_thai": "cho",
+        "nguoi_giao": ai,
+        "luc": time.strftime("%Y-%m-%d %H:%M"),
+    })
+    tam = p + ".tmp"
+    with open(tam, "w", encoding="utf-8") as f:
+        json.dump(hd, f, ensure_ascii=False, indent=1)
+    os.replace(tam, p)
+    return {"ok": True, "tb": f"Đã đưa '{nd}' vào hàng đợi Gemini."}
+
+
 def trang_nghien_cuu(admin: bool, qua_internet: bool) -> bytes:
     than = ('<div class="chon"><button data-m="cd">🎯 Chủ đề</button><button data-m="tn">🧪 Thí nghiệm</button>'
-            '<button data-m="tl">💡 Phát hiện</button></div><div id="noi"><div class="tai">Đang tải…</div></div>')
+            '<button data-m="tl">💡 Phát hiện</button><button data-m="gm">🎬 Gemini YT</button></div><div id="noi"><div class="tai">Đang tải…</div></div>')
     return khung("Nghiên cứu", than, "nc", admin, qua_internet, js=JS_NC, css_them=CSS_NC)
 
 
@@ -404,13 +517,13 @@ const $=s=>document.querySelector(s),e=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&a
 function tai(){layMay('live',ds=>{
  const q=[],t=[];ds.forEach((d,i)=>{if(!d)return;Object.entries(d.cho_duyet||{}).forEach(([k,v])=>(v.loai==='quyet'?q:t).push({k,...v,m:DS_MAY[i]}))});
  const the=x=>`<div class="the"><div class="nho">${x.m.ma} · từ ${e(x.tu_ngay)}</div><div style="margin:4px 0 6px"><b>${e(x.viec)}</b></div><div class="nho">Đề xuất: ${e(x.de_xuat)}</div>`+
-  (ADMIN?`<div id="q-${x.k}"><button class="nut" onclick="quyet('${x.m.goc}','${x.k}','dong_y')">✅ Đồng ý</button> <button class="nut phu" onclick="quyet('${x.m.goc}','${x.k}','khong')">✖ Không</button>
+  (ADMIN?`<div id="q-${e(x.m.ma)}-${e(x.k)}"><button class="nut" onclick="quyet('${x.m.goc}','${x.m.ma}','${x.k}','dong_y')">✅ Đồng ý</button> <button class="nut phu" onclick="quyet('${x.m.goc}','${x.m.ma}','${x.k}','khong')">✖ Không</button>
    <a class="nut phu" href="${x.m.goc}/chat?nhap=${encodeURIComponent('Về việc chờ quyết "'+x.k+'" ('+x.viec+'): ')}">💬 Bàn</a></div>`:'')+`</div>`;
  dat('#noi',(q.length?q.map(the).join(''):'<div class="the">✅ Không có việc nào cần bạn quyết.</div>')+
   (t.length?`<details class="the" data-k="td"><summary>👀 Đang theo dõi (${t.length}) — không cần bạn làm gì</summary>${t.map(x=>`<div class="dong"><b>${e(x.viec)}</b><br><small>${x.m.ma} · ${e(x.de_xuat)}</small></div>`).join('')}</details>`:''));
  const b=document.getElementById('so-quyet');if(b){b.hidden=!q.length;b.textContent=q.length}})}
-function quyet(goc,ma,y){const ghi=y==='dong_y'?prompt('Đồng ý — Claude sẽ làm theo đề xuất. Ghi thêm gì không? (để trống cũng được)',''):'';if(ghi===null)return;
- if(y==='khong'&&!confirm('Không làm việc này?'))return;const o=document.getElementById('q-'+ma);o.innerHTML='<span class="nho">⏳ Đang ghi…</span>';
+function quyet(goc,may,ma,y){const ghi=y==='dong_y'?prompt('Đồng ý — Claude sẽ làm theo đề xuất. Ghi thêm gì không? (để trống cũng được)',''):'';if(ghi===null)return;
+ if(y==='khong'&&!confirm('Không làm việc này?'))return;const o=document.getElementById('q-'+may+'-'+ma);o.innerHTML='<span class="nho">⏳ Đang ghi…</span>';
  fetch(goc+'/app/api/quyet',{method:'POST',body:new URLSearchParams({ma,y,ghi:ghi||''})}).then(r=>r.json()).then(d=>{o.innerHTML='<span class="nho">'+(d.ok?'✅ ':'⚠️ ')+e(d.tb)+'</span>'+(d.chat?` <a class="nut phu" href="${goc}/chat?c=${d.chat}">Xem Claude làm</a>`:'');soQuyet()}).catch(x=>o.textContent='Lỗi: '+x)}
 tai();setInterval(()=>{if(document.visibilityState==='visible')tai()},30000);
 """

@@ -32,6 +32,7 @@ COOKIE = "tt_thiet_bi"
 TOI_DA_CHO = 30          # chong spam: giu toi da 30 yeu cau dang cho (bo cai cu nhat)
 _khoa = threading.Lock()
 CHO_GUI = False          # lenh CLI: cho gui xong sang may khac roi moi thoat
+_may_tat: dict[str, float] = {}   # dia_chi -> thoi diem mat ket noi (bo qua 30s)
 e = html.escape
 
 
@@ -74,11 +75,13 @@ def _may_khac() -> list[str]:
 def _day_sang_may_khac(ds: dict) -> None:
     def chay():
         for dc in _may_khac():
+            if time.time() - _may_tat.get(dc, 0) < 30: continue
             try:
                 rq = urllib.request.Request(f"http://{dc}/api/quyen-dong-bo", data=json.dumps(ds).encode(),
                                             headers={"Content-Type": "application/json"}, method="POST")
-                urllib.request.urlopen(rq, timeout=5).read()
-            except Exception: pass
+                urllib.request.urlopen(rq, timeout=4).read()
+            except Exception:
+                _may_tat[dc] = time.time()
     t = threading.Thread(target=chay, daemon=True); t.start()
     if CHO_GUI: t.join(15)
 
@@ -86,9 +89,11 @@ def _day_sang_may_khac(ds: dict) -> None:
 def dong_bo_tu_may_khac() -> None:
     """Keo ca danh sach tu may khac (web_bang goi moi 2 phut) — may vua bat lai / lo mat lan day van khop."""
     for dc in _may_khac():
+        if time.time() - _may_tat.get(dc, 0) < 30: continue
         try:
-            with urllib.request.urlopen(f"http://{dc}/api/quyen", timeout=5) as r: hop_nhat(json.loads(r.read()) or {})
-        except Exception: pass
+            with urllib.request.urlopen(f"http://{dc}/api/quyen", timeout=4) as r: hop_nhat(json.loads(r.read()) or {})
+        except Exception:
+            _may_tat[dc] = time.time()
 
 
 def _cap_nhat(h: str, **gt) -> dict | None:
@@ -107,10 +112,12 @@ def tra(token: str) -> dict | None:
     x = _doc().get(h)
     if x is None or x.get("trang_thai") == "cho":   # dang cho → co the may kia vua duyet
         for dc in _may_khac():
+            if time.time() - _may_tat.get(dc, 0) < 30: continue
             try:
                 with urllib.request.urlopen(f"http://{dc}/api/quyen?h={h}", timeout=3) as r: y = json.loads(r.read())
                 if y: hop_nhat({h: y}); x = _doc().get(h); break
-            except Exception: pass
+            except Exception:
+                _may_tat[dc] = time.time()
     if x and x.get("trang_thai") == "duyet" and time.time() - x.get("lan_cuoi", 0) > 3600:
         with _khoa:
             d = _doc()

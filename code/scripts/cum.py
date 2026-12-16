@@ -57,11 +57,12 @@ BO_QUA = ("__pycache__", ".pyc", ".bak", ".log")
 # kho_kenh_duyet.json thi GOP rieng (hop danh sach duyet, "bo" thang).
 TRI_THUC = [
     "data/danh_gia_chu_de.json", "data/tu_khoa_tim_kenh.json", "data/thu_chu_de.json",
-    "data/tim_link_99/danh_gia.jsonl", "data/tim_link_99/key_xong.jsonl",
+    "data/tim_link_99/danh_gia.jsonl", "data/tim_link_99/kenh_dat_gon.jsonl", "data/tim_link_99/key_xong.jsonl",
     "data/tim_link_2110/danh_gia.jsonl", "data/tim_link_2110/link_BO.json",
-    "data/tich_xanh_2210/ket_qua.jsonl", "data/chuoi_99/ok_5cd.json",
+    "data/tich_xanh_2210/ket_qua.jsonl", "data/tich_xanh_2210/quyet_dinh.json", "data/chuoi_99/ok_5cd.json",
     "data/nord_thanh_pho_us.json", "data/sheet_tt_us/nord_host_city.json",
     "data/antigravity/chu_de_moi.json",   # 14/12: chu de Antigravity (M2) de xuat → may chu nghien_cuu_chu_de nhan (antigravity.nhan_chu_de_moi)
+    "data/gemini_yt/da_xem.json", "data/gemini_yt/hang_doi.json",
 ]
 GOP = ["data/kho_kenh_duyet.json"]
 # Tri thuc CO CHU: chi may phu trach viec do ghi; may khac nhan NGUYEN BAN cua may phu trach (khong gop tung khoa —

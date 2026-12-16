@@ -1,0 +1,711 @@
+"""GEMINI + YOUTUBE XEM NOI DUNG THAT (16/12/2026).
+
+Ket hop YouTube Data API v3 (du phong yt-dlp xoay proxy YT) + Gemini Multimodal xem truc tiep video YouTube
+(du phong Antigravity CLI `agy` khi het han muc/chua dan khoa).
+
+Lenh:
+  py -X utf8 scripts/gemini_youtube.py trang-thai
+  py -X utf8 scripts/gemini_youtube.py xem-kenh @handle [--so-video 2] [--that]
+  py -X utf8 scripts/gemini_youtube.py soat-kho [--so 20] [--that]
+  py -X utf8 scripts/gemini_youtube.py phan-tich-bung-no [--so 5] [--that]
+  py -X utf8 scripts/gemini_youtube.py tim-chu-de [--chu-de "ten"] [--so 15] [--that]
+  py -X utf8 scripts/gemini_youtube.py soat-tich-xanh-ai [--so 60] [--that]
+  py -X utf8 scripts/gemini_youtube.py dem [--that]
+"""
+from __future__ import annotations
+
+import collections
+import datetime as dt
+import json
+import os
+import random
+import re
+import statistics as stt
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+S = os.path.dirname(os.path.abspath(__file__))
+DA = os.path.dirname(S)
+if S not in sys.path: sys.path.insert(0, S)
+sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
+
+import cau_hinh_ai
+import chu_de_lon as cdl
+import db_app
+
+OUT = os.path.join(DA, "data", "gemini_yt")
+LOG = os.path.join(OUT, "log.jsonl")
+DA_XEM = os.path.join(OUT, "da_xem.json")
+HANG_DOI = os.path.join(OUT, "hang_doi.json")
+NC_DIR = os.path.join(DA, "data", "nghien_cuu")
+TRAN_QUOTA_YT = 8500   # tren 10.000 units/ngay cua YouTube Data API v3
+PHIEN = "gemini_yt"
+
+
+def _doc_json(path: str, mac):
+    try:
+        with open(path, encoding="utf-8-sig") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return mac
+
+
+def _ghi_json(path: str, data) -> None:
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tam = path + ".tmp"
+    with open(tam, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+    os.replace(tam, path)
+
+
+def _ghi_log(muc: dict) -> None:
+    os.makedirs(OUT, exist_ok=True)
+    with open(LOG, "a", encoding="utf-8") as f:
+        f.write(json.dumps({"luc": dt.datetime.now().isoformat(timespec="seconds"), **muc}, ensure_ascii=False) + "\n")
+
+
+# ---------- Quota YouTube Data API ----------
+def _tep_quota_yt() -> str:
+    return os.path.join(OUT, f"yt_quota_{dt.date.today():%Y%m%d}.json")
+
+
+def yt_quota_con() -> dict:
+    d = _doc_json(_tep_quota_yt(), {"da_dung": 0, "ngay": dt.date.today().isoformat()})
+    if not isinstance(d, dict): d = {"da_dung": 0}
+    dung = int(d.get("da_dung") or 0)
+    return {"ngay": dt.date.today().isoformat(), "da_dung": dung, "tran": TRAN_QUOTA_YT, "con": max(0, TRAN_QUOTA_YT - dung)}
+
+
+def _cong_quota_yt(don_vi: int) -> None:
+    q = yt_quota_con()
+    q["da_dung"] += int(don_vi)
+    q["con"] = max(0, TRAN_QUOTA_YT - q["da_dung"])
+    _ghi_json(_tep_quota_yt(), q)
+
+
+def _yt_get(endpoint: str, params: dict, cost: int = 1) -> dict | None:
+    k = cau_hinh_ai.lay_khoa().get("youtube_api_key")
+    if not k:
+        return None
+    if yt_quota_con()["con"] < cost:
+        return None
+    q = urllib.parse.urlencode({**params, "key": k})
+    url = f"https://www.googleapis.com/youtube/v3/{endpoint}?{q}"
+    try:
+        with urllib.request.urlopen(url, timeout=25) as r:
+            _cong_quota_yt(cost)
+            return json.loads(r.read().decode("utf-8"))
+    except urllib.error.HTTPError as loi:
+        _ghi_log({"nguon": "youtube_api", "viec": endpoint, "ok": False, "loi": f"HTTP {loi.code}"})
+        return None
+    except Exception as loi:
+        _ghi_log({"nguon": "youtube_api", "viec": endpoint, "ok": False, "loi": str(loi)[:120]})
+        return None
+
+
+def _iso_giay(dur: str) -> int:
+    m = re.match(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", dur or "")
+    if not m: return 0
+    return int(m.group(1) or 0) * 3600 + int(m.group(2) or 0) * 60 + int(m.group(3) or 0)
+
+
+def _proxy_yt_song() -> list[str]:
+    """Doc danh sach proxy YouTube dang song tu DB app (khong in ra)."""
+    try:
+        c = db_app.ket_noi()
+        try:
+            cf = dict(c.execute("select key, value from config where key like 'ytextract_proxy%'"))
+        finally:
+            c.close()
+        if cf.get("ytextract_proxy_enabled") != "1": return []
+        ds = [x.strip() for x in (cf.get("ytextract_proxy_list") or "").splitlines() if x.strip()]
+        try: chet = set(json.loads(cf.get("ytextract_proxy_dead") or "[]"))
+        except ValueError: chet = set()
+        return [x for x in ds if x.split("@")[-1] not in chet]
+    except Exception:
+        return []
+
+
+def _yt_api_videos_cua_kenh(uploads_pid: str, max_items: int = 30) -> list[dict]:
+    pl = _yt_get("playlistItems", {"part": "contentDetails", "playlistId": uploads_pid, "maxResults": min(50, max_items)}, cost=1)
+    vids = [x["contentDetails"]["videoId"] for x in (pl or {}).get("items", []) if (x.get("contentDetails") or {}).get("videoId")]
+    if not vids: return []
+    vd = _yt_get("videos", {"part": "snippet,statistics,contentDetails", "id": ",".join(vids[:50])}, cost=1)
+    ra = []
+    for it in (vd or {}).get("items", []):
+        giay = _iso_giay((it.get("contentDetails") or {}).get("duration", ""))
+        if giay <= 0 or giay > 180: continue
+        sn = it.get("snippet") or {}
+        st = it.get("statistics") or {}
+        vid = it.get("id")
+        ra.append({
+            "id": vid,
+            "url": f"https://www.youtube.com/watch?v={vid}",
+            "title": sn.get("title") or "",
+            "desc": (sn.get("description") or "")[:300],
+            "view": int(st.get("viewCount") or 0),
+            "giay": giay,
+            "ngay": (sn.get("publishedAt") or "")[:10],
+        })
+    return ra
+
+
+def yt_api_tim_kenh(tu_khoa: str, toi_da: int = 20) -> list[dict]:
+    """Tim kenh Shorts bang YouTube Data API v3."""
+    sr = _yt_get("search", {
+        "part": "snippet", "q": tu_khoa, "type": "video", "videoDuration": "short",
+        "order": "viewCount", "regionCode": "US", "relevanceLanguage": "en",
+        "maxResults": min(50, max(20, toi_da * 2)),
+    }, cost=100)
+    if not sr: return []
+    cids = list(dict.fromkeys((it.get("snippet") or {}).get("channelId") for it in sr.get("items", []) if (it.get("snippet") or {}).get("channelId")))
+    if not cids: return []
+    ch = _yt_get("channels", {"part": "snippet,statistics,contentDetails", "id": ",".join(cids[:50])}, cost=1)
+    if not ch: return []
+    ra = []
+    for it in ch.get("items", []):
+        sn = it.get("snippet") or {}
+        st = it.get("statistics") or {}
+        if st.get("hiddenSubscriberCount"): continue
+        vcount = int(st.get("videoCount") or 0)
+        if vcount < 30: continue
+        qg = sn.get("country") or ""
+        if qg in ("IN", "PK", "BD", "NP", "LK", "ID", "BR", "RU", "EG", "TR", "VN"): continue
+        uploads = ((it.get("contentDetails") or {}).get("relatedPlaylists") or {}).get("uploads")
+        if not uploads: continue
+        vids = _yt_api_videos_cua_kenh(uploads, 30)
+        if len(vids) < 10: continue
+        views = [v["view"] for v in vids]
+        tv = int(stt.median(views)) if views else 0
+        if tv < 3000: continue
+        handle = sn.get("customUrl") or ""
+        if handle and not handle.startswith("@"): handle = "@" + handle
+        ra.append({
+            "cid": it["id"],
+            "handle": handle,
+            "ten": sn.get("title") or "",
+            "sub": int(st.get("subscriberCount") or 0),
+            "quoc_gia": qg,
+            "so_shorts_mau": len(vids),
+            "trung_vi_chung": tv,
+            "mau": [v["title"] for v in vids[:20]],
+            "video_mau": vids[:6],
+            "key": tu_khoa,
+        })
+        if len(ra) >= toi_da: break
+    return ra
+
+
+def yt_lay_video_mau(cid_hoac_handle: str, so: int = 3) -> list[dict]:
+    """Lay `so` video Shorts tieu bieu (tu top den trung vi) cua 1 kenh. Uu tien YT API, du phong yt-dlp xoay proxy."""
+    s = (cid_hoac_handle or "").strip()
+    if not s: return []
+    if cau_hinh_ai.lay_khoa().get("youtube_api_key"):
+        params = {"part": "contentDetails"}
+        if s.startswith("UC") and len(s) == 24: params["id"] = s
+        else: params["forHandle"] = s if s.startswith("@") else "@" + s
+        ch = _yt_get("channels", params, cost=1)
+        items = (ch or {}).get("items") or []
+        if items:
+            uploads = ((items[0].get("contentDetails") or {}).get("relatedPlaylists") or {}).get("uploads")
+            if uploads:
+                vids = _yt_api_videos_cua_kenh(uploads, 30)
+                if vids:
+                    vids.sort(key=lambda x: -x["view"])
+                    chon = [vids[0]]
+                    if len(vids) >= 3 and so >= 2: chon.append(vids[len(vids) // 2])
+                    if len(vids) >= 5 and so >= 3: chon.append(vids[min(len(vids) - 1, 2)])
+                    return chon[:so]
+
+    # Du phong yt-dlp (co xoay proxy YT neu co)
+    import yt_dlp
+    import tim_link_yt as t
+    url = f"https://www.youtube.com/channel/{s}/shorts" if (s.startswith("UC") and len(s) == 24) else f"https://www.youtube.com/{s if s.startswith('@') else '@' + s}/shorts"
+    proxies = _proxy_yt_song()
+    thu_proxies = ([f"http://{random.choice(proxies)}"] if proxies else []) + [None]
+    entries = []
+    for px in thu_proxies:
+        opt = {"extract_flat": True, "playlistend": 20, "quiet": True, "no_warnings": True, "ignoreconfig": True, "logger": t._Im()}
+        if px: opt["proxy"] = px
+        try:
+            with yt_dlp.YoutubeDL(opt) as y:
+                d = y.extract_info(url, download=False)
+                entries = d.get("entries") or []
+            if entries: break
+        except Exception:
+            continue
+    vids = []
+    for e in entries:
+        vid = e.get("id")
+        if not vid: continue
+        vids.append({
+            "id": vid,
+            "url": f"https://www.youtube.com/watch?v={vid}",
+            "title": e.get("title") or "",
+            "view": int(e.get("view_count") or 0),
+            "giay": int(e.get("duration") or 0),
+        })
+    if not vids: return []
+    vids.sort(key=lambda x: -x["view"])
+    chon = [vids[0]]
+    if len(vids) >= 3 and so >= 2: chon.append(vids[len(vids) // 2])
+    if len(vids) >= 5 and so >= 3: chon.append(vids[min(len(vids) - 1, 2)])
+    return chon[:so]
+
+
+def _yt_phu_de_ngan(video_url: str) -> str:
+    """Lay mo ta/phu de ngan khi chay du phong agy CLI (khong tai file video)."""
+    try:
+        import yt_dlp
+        import tim_link_yt as t
+        opt = {"quiet": True, "no_warnings": True, "skip_download": True, "ignoreconfig": True, "logger": t._Im()}
+        with yt_dlp.YoutubeDL(opt) as y:
+            d = y.extract_info(video_url, download=False)
+        return f"Title: {d.get('title', '')}\nDuration: {d.get('duration', '?')}s\nDescription: {(d.get('description') or '')[:400]}"
+    except Exception:
+        return ""
+
+
+# ---------- Gemini Multimodal ----------
+def _tach_json(s: str):
+    m = re.search(r"```(?:json)?\s*(.*?)```", s or "", re.S)
+    s = m.group(1) if m else (s or "")
+    for mo, dong in (("{", "}"), ("[", "]")):
+        a, b = s.find(mo), s.rfind(dong)
+        if a >= 0 and b > a:
+            try: return json.loads(s[a:b + 1])
+            except ValueError: pass
+    return None
+
+
+def gemini_goi(parts: list[dict], schema_json: bool = True, model: str | None = None, timeout: int = 120, viec: str = "hoi") -> tuple[dict | list | None, str, str]:
+    """Goi Gemini API (uu tien) -> (kq_json, text_tho, nguon). Tu dong du phong `agy` CLI khi chua co khoa hoac het han muc."""
+    cfg = cau_hinh_ai.lay_khoa()
+    key = cfg["gemini_api_key"]
+    mod = model or cfg["gemini_model"]
+    if key:
+        body = {"contents": [{"parts": parts}]}
+        if schema_json:
+            body["generationConfig"] = {"responseMimeType": "application/json", "temperature": 0.2}
+        data = json.dumps(body).encode("utf-8")
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{mod}:generateContent"
+        for lan in range(3):
+            t0 = time.time()
+            rq = urllib.request.Request(url, data=data, method="POST", headers={"Content-Type": "application/json", "x-goog-api-key": key})
+            try:
+                with urllib.request.urlopen(rq, timeout=timeout) as r:
+                    j = json.loads(r.read().decode("utf-8"))
+                txt = "".join(p.get("text", "") for p in (((j.get("candidates") or [{}])[0].get("content") or {}).get("parts") or []))
+                tok = (j.get("usageMetadata") or {}).get("totalTokenCount")
+                kq = _tach_json(txt) if schema_json else None
+                _ghi_log({"nguon": "gemini_api", "viec": viec, "model": mod, "giay": round(time.time() - t0, 1), "token": tok, "ok": True})
+                return kq, txt, "gemini_api"
+            except urllib.error.HTTPError as loi:
+                err_body = ""
+                try: err_body = loi.read().decode("utf-8", "replace")[:200]
+                except Exception: pass
+                _ghi_log({"nguon": "gemini_api", "viec": viec, "model": mod, "giay": round(time.time() - t0, 1), "ok": False, "loi": f"HTTP {loi.code}: {err_body}"})
+                if loi.code in (429, 503) and lan < 2:
+                    time.sleep(3 * (lan + 1) ** 2)
+                    continue
+                break
+            except Exception as loi:
+                _ghi_log({"nguon": "gemini_api", "viec": viec, "model": mod, "giay": round(time.time() - t0, 1), "ok": False, "loi": str(loi)[:150]})
+                break
+
+    # Du phong Antigravity CLI (agy)
+    import antigravity as ag
+    if os.path.exists(ag.AGY):
+        chu_parts = []
+        for p in parts:
+            if p.get("fileData", {}).get("fileUri"):
+                u = p["fileData"]["fileUri"]
+                extra = _yt_phu_de_ngan(u)
+                chu_parts.append(f"YouTube URL: {u}\n{extra}")
+            elif p.get("text"):
+                chu_parts.append(p["text"])
+        kq, tl = ag.hoi(viec, "\n\n".join(chu_parts), gio=min(timeout, 600))
+        _ghi_log({"nguon": "agy_cli", "viec": viec, "ok": bool(kq or tl)})
+        return kq, tl, "agy_cli"
+    return None, "Chua co gemini_api_key trong data/bi_mat/api_keys.json va may chua cai agy CLI.", "none"
+
+
+def xem_video(video_url: str, muc_dich: str = "soat_kenh", tieu_de: str = "", ngu_canh: str = "") -> dict:
+    """Cho Gemini xem truc tiep 1 video YouTube qua fileData/fileUri."""
+    if muc_dich == "bung_no":
+        prompt = (
+            "Watch this YouTube Short carefully (visuals, pacing, audio, hook, on-screen text). "
+            f"Context: This video went VIRAL when reposted to our US TikTok channel. {ngu_canh}\n"
+            "Analyze WHY it retains viewers and converts followers.\n"
+            "Return ONLY JSON: {\"hook_3s\": \"what happens in first 3 seconds\", \"vi_sao_viral\": \"core psychological trigger\", "
+            "\"kieu_noi_dung\": \"short style\", \"can_nghe_loi\": false, \"goi_y_caption\": \"high-CTR US TikTok caption + 3 hashtags\", "
+            "\"goi_y_series\": \"how to turn this into Part 1/2/3 or replicate\", \"chu_de_chinh\": \"broad theme\", \"ngach_chinh\": \"specific niche\"}"
+        )
+    else:
+        prompt = (
+            "Watch this YouTube Short carefully (visuals, audio, on-screen text, watermarks, language). "
+            "We repost Shorts onto faceless US TikTok accounts to grow followers fast.\n"
+            "HARD REJECT if ANY of: kids/cartoons for children, copyrighted movie/TV/anime/pro sports/music video clips, "
+            "real civilian gun violence/gore/sexual, politics/gambling/alcohol, heavy TikTok/other watermark, "
+            "non-English spoken content required to understand, or talking-head expert/personal-brand vlog.\n"
+            f"Title: {tieu_de}\n{ngu_canh}\n"
+            "Return ONLY JSON: {\"dat\": true, \"diem_tiem_nang_fl\": 8, \"chu_de_lon\": \"one of: quan su, sinh ton / cau ca, do an, meo vat / DIY, nghe thuat / thu cong, thu cung, nha cua / xay dung, xe / may moc, xe nho / cam trai trong xe, noi that / nha nho, me va be, thuy sinh, nha may / san xuat, satisfying, khoa hoc / su that, the thao, lich su, du lich, hai\", "
+            "\"ngach_nho\": \"short sub-niche\", \"kieu_noi_dung\": \"faceless_visual|pov|asmr|compilation|talking_head|other\", "
+            "\"can_nghe_loi\": false, \"co_watermark\": false, \"vi_pham\": [], \"hook_3s\": \"\", \"goi_y_caption\": \"\", \"ly_do\": \"1 concise sentence\"}"
+        )
+    parts = [
+        {"fileData": {"mimeType": "video/*", "fileUri": video_url}},
+        {"text": prompt},
+    ]
+    kq, tl, nguon = gemini_goi(parts, schema_json=True, viec=f"xem_{muc_dich}")
+    if isinstance(kq, dict):
+        return {**kq, "url": video_url, "nguon": nguon}
+    return {"dat": None, "loi": (tl or "khong doc duoc JSON")[:200], "url": video_url, "nguon": nguon}
+
+
+# ---------- 1. Xem kenh & Soat kho ----------
+def xem_kenh(handle_hoac_cid: str, so_video: int = 2, that: bool = False, thong_tin: dict | None = None) -> dict:
+    vids = yt_lay_video_mau(handle_hoac_cid, so=so_video)
+    if not vids:
+        return {"id": handle_hoac_cid, "dat": None, "loi": "Khong lay duoc video mau"}
+    kq_vids = [xem_video(v["url"], "soat_kenh", v.get("title", ""), f"Channel: {handle_hoac_cid}") for v in vids]
+    hop_le = [x for x in kq_vids if x.get("dat") is not None]
+    if not hop_le:
+        return {"id": handle_hoac_cid, "dat": None, "loi": kq_vids[0].get("loi", "Gemini loi"), "videos": kq_vids}
+    vi_pham = sorted({vp for x in hop_le for vp in (x.get("vi_pham") or []) if vp})
+    co_wm = any(x.get("co_watermark") for x in hop_le)
+    diem = round(sum(float(x.get("diem_tiem_nang_fl") or 5) for x in hop_le) / len(hop_le), 1)
+    dat = all(x.get("dat") for x in hop_le) and not vi_pham and diem >= 6.0 and not co_wm
+    cds = collections.Counter(x.get("chu_de_lon") for x in hop_le if x.get("chu_de_lon"))
+    cd_lon = cds.most_common(1)[0][0] if cds else ""
+    ngach = next((x.get("ngach_nho") for x in hop_le if x.get("ngach_nho")), "")
+    tong = {
+        "cid": (thong_tin or {}).get("cid") or (handle_hoac_cid if handle_hoac_cid.startswith("UC") else ""),
+        "handle": (thong_tin or {}).get("handle") or (handle_hoac_cid if handle_hoac_cid.startswith("@") else ""),
+        "ten": (thong_tin or {}).get("ten") or "",
+        "dat": dat,
+        "diem": diem,
+        "chu_de_lon": cd_lon,
+        "ngach_nho": ngach,
+        "faceless": all(x.get("kieu_noi_dung") != "talking_head" for x in hop_le),
+        "co_watermark": co_wm,
+        "vi_pham": vi_pham,
+        "hook_3s": next((x.get("hook_3s") for x in hop_le if x.get("hook_3s")), ""),
+        "goi_y_caption": next((x.get("goi_y_caption") for x in hop_le if x.get("goi_y_caption")), ""),
+        "ly_do": "; ".join(str(x.get("ly_do") or "") for x in hop_le)[:220],
+        "videos": kq_vids,
+        "luc": dt.datetime.now().isoformat(timespec="seconds"),
+    }
+    if that and tong["cid"]:
+        da = _doc_json(DA_XEM, {}) or {}
+        da[tong["cid"]] = tong
+        _ghi_json(DA_XEM, da)
+    return tong
+
+
+def soat_kho(so: int = 20, that: bool = False) -> list[dict]:
+    import kho_kenh as kk
+    import khoa_viec
+    da = _doc_json(DA_XEM, {}) or {}
+    ds = [k for k in kk.cho_duyet(10 ** 6) if k["cid"] not in da][:so]
+    if not ds:
+        print("Khong con kenh moi nao can Gemini xem.")
+        return []
+    print(f"Gemini se xem video that cho {len(ds)} kenh uu tien...")
+    ket_qua = []
+    bo_moi, sua_moi = {}, {}
+    for k in ds:
+        r = xem_kenh(k["cid"], so_video=2, that=that, thong_tin=k)
+        ket_qua.append(r)
+        if r.get("dat") is None:
+            print(f"  ? {k.get('handle')}: {r.get('loi')}")
+            continue
+        tt = "DAT" if r["dat"] else "BO "
+        print(f"  {tt} {k.get('handle'):26} | diem {r['diem']} | {r['chu_de_lon']} > {r['ngach_nho']} | {r['ly_do'][:70]}")
+        if not r["dat"]:
+            bo_moi[k["cid"]] = f"Gemini xem video: {r['ly_do'][:120]}"
+        elif r["chu_de_lon"] in cdl.LON_SANG_NHAN:
+            nhan_dung = cdl.LON_SANG_NHAN[r["chu_de_lon"]]
+            if nhan_dung != k.get("chu_de"):
+                sua_moi[k["cid"]] = {"chu_de": nhan_dung, "cu": k.get("chu_de"), "handle": k.get("handle"), "nguon": "gemini_video"}
+    if that and (bo_moi or sua_moi):
+        f_duyet = os.path.join(DA, "data", "kho_kenh_duyet.json")
+        f_nhan = os.path.join(DA, "data", "kho_kenh_nhan_sua.json")
+        if khoa_viec.giu(PHIEN, "soat kho gemini", file=["data/kho_kenh_duyet.json", "data/kho_kenh_nhan_sua.json"], gio=1):
+            try:
+                if bo_moi:
+                    d = kk.doc_duyet()
+                    d["bo"].update(bo_moi)
+                    d["ok"] = [c for c in d["ok"] if c not in bo_moi]
+                    _ghi_json(f_duyet, d)
+                if sua_moi:
+                    ns = _doc_json(f_nhan, {}) or {}
+                    ns.setdefault("sua", {}).update(sua_moi)
+                    _ghi_json(f_nhan, ns)
+            finally:
+                khoa_viec.tha(PHIEN)
+        print(f"Da ghi kho: bo {len(bo_moi)}, sua nhan {len(sua_moi)}")
+    return ket_qua
+
+
+# ---------- 2. Phan tich video bung no ----------
+def _tim_yt_url_cua_video(pid: int, desc: str, ts_ngay: str = "") -> str | None:
+    """Doi chieu post_history trong profiles.db tim link YouTube goc cua bai da dang."""
+    try:
+        c = db_app.ket_noi()
+        try:
+            rows = c.execute(
+                "select video_url, title, caption from post_history where profile_id=? and result='success' and coalesce(video_url,'')!='' order by id desc limit 40",
+                (int(pid),),
+            ).fetchall()
+        finally:
+            c.close()
+        d_low = (desc or "").lower()[:40]
+        for url, tit, cap in rows:
+            if "youtube.com" in (url or "") or "youtu.be" in (url or ""):
+                if not d_low or (tit and tit.lower()[:20] in d_low) or (cap and cap.lower()[:20] in d_low):
+                    return url
+        for url, _, _ in rows:
+            if "youtube.com" in (url or "") or "youtu.be" in (url or ""):
+                return url
+    except Exception:
+        pass
+    return None
+
+
+def phan_tich_bung_no(so: int = 5, that: bool = False) -> list[dict]:
+    bn = _doc_json(os.path.join(NC_DIR, "bung_no_moi_nhat.json"), {}) or {}
+    vids = (bn.get("video_no") or [])[:25]
+    if not vids:
+        print("Chua co du lieu video bung no (data/nghien_cuu/bung_no_moi_nhat.json).")
+        return []
+    kq = []
+    da_co_url = set()
+    for v in vids:
+        if len(kq) >= so: break
+        yt_url = _tim_yt_url_cua_video(v["pid"], v.get("desc", ""), v.get("ngay_dang", ""))
+        if not yt_url or yt_url in da_co_url: continue
+        da_co_url.add(yt_url)
+        nc = f"Profile #{v['pid']} ({v.get('chu_de')}), {v.get('view'):,} TikTok views, {v.get('giay')}s, caption: {v.get('desc', '')[:100]}"
+        r = xem_video(yt_url, "bung_no", ngu_canh=nc)
+        r.update({"pid": v["pid"], "tiktok_view": v.get("view"), "chu_de": v.get("chu_de"), "kenh": v.get("kenh")})
+        kq.append(r)
+        print(f"  [BUNG NO] #{v['pid']} {v.get('view'):,} view -> {r.get('vi_sao_viral') or r.get('loi')}")
+    if that and kq:
+        dd = dt.datetime.now().strftime("%d%m")
+        out_j = {"luc": dt.datetime.now().isoformat(timespec="seconds"), "ds": kq}
+        _ghi_json(os.path.join(NC_DIR, f"gemini_bung_no_{dd}.json"), out_j)
+        _ghi_json(os.path.join(NC_DIR, "gemini_bung_no_moi_nhat.json"), out_j)
+        md_lines = [f"# Gemini phân tích Video Bùng Nổ ({dt.datetime.now():%d/%m %H:%M})", ""]
+        for x in kq:
+            md_lines.append(f"## #{x['pid']} · {x.get('tiktok_view', 0):,} view · {x.get('chu_de', '')}")
+            if x.get("loi"):
+                md_lines.append(f"- Lỗi: {x['loi']}")
+            else:
+                md_lines.append(f"- **Hook 3s:** {x.get('hook_3s', '')}")
+                md_lines.append(f"- **Vì sao viral:** {x.get('vi_sao_viral', '')}")
+                md_lines.append(f"- **Gợi ý caption:** {x.get('goi_y_caption', '')}")
+                md_lines.append(f"- **Nhân rộng series:** {x.get('goi_y_series', '')}")
+            md_lines.append("")
+        os.makedirs(NC_DIR, exist_ok=True)
+        with open(os.path.join(NC_DIR, f"gemini_bung_no_{dd}.md"), "w", encoding="utf-8") as f:
+            f.write("\n".join(md_lines))
+    return kq
+
+
+# ---------- 3. Tim & nghien cuu chu de bat ky ----------
+def tim_chu_de(chu_de: str | None = None, so: int = 12, that: bool = False) -> list[dict]:
+    import kho_kenh as kk
+    import tim_99_link as m
+    t = m.t
+    cds = [chu_de] if chu_de else list(kk.thieu_theo_chu_de().keys())[:3]
+    if not cds:
+        print("Khong chu de nao thieu kenh.")
+        return []
+    tranh = t.bo_tranh()
+    da_cham = {k["cid"] for k in t.doc_jsonl(t.DANH_GIA)}
+    kq_tong = []
+    for cd in cds:
+        keys = (m.CHU_DE.get(cd) or [cd.replace("-", " ")])[:6]
+        print(f"== Tim chu de '{cd}' ({len(keys)} tu khoa)...")
+        ung_vien = {}
+        for kw in keys:
+            api_ks = yt_api_tim_kenh(kw, toi_da=10)
+            if api_ks:
+                for k in api_ks: ung_vien.setdefault(k["cid"], k)
+            else:
+                try:
+                    for c in t.tim_kenh(kw + " shorts")[:8]:
+                        ung_vien.setdefault(c["cid"], {**c, "key": kw})
+                except Exception:
+                    pass
+        moi = [k for cid, k in ung_vien.items() if cid not in da_cham and cid not in tranh][:so]
+        for k in moi:
+            try:
+                dg = k if k.get("video_mau") and k.get("trung_vi_chung") else t.danh_gia(dict(k, nguon="gemini_yt"), tranh)
+            except Exception as loi:
+                print(f"  {k.get('handle')}: loi loc ({loi})")
+                continue
+            if not dg.get("dat") and not k.get("video_mau"):
+                continue
+            xm = xem_kenh(k["cid"], so_video=2, that=that, thong_tin=dg)
+            if xm.get("dat") is False:
+                print(f"  BO (Gemini video) {k.get('handle')}: {xm.get('ly_do')}")
+                continue
+            dg["dat"] = True
+            dg["nguon"] = "gemini_yt"
+            dg["gemini"] = {"diem": xm.get("diem"), "ngach": xm.get("ngach_nho"), "hook": xm.get("hook_3s")}
+            kq_tong.append(dg)
+            print(f"  DAT {dg.get('handle')} | sub {dg.get('sub')} | TV {dg.get('trung_vi_chung')} | diem {xm.get('diem')}")
+            if that:
+                with open(t.DANH_GIA, "a", encoding="utf-8") as f:
+                    f.write(json.dumps(dg, ensure_ascii=False) + "\n")
+                da_cham.add(k["cid"])
+    return kq_tong
+
+
+# ---------- 4. Soat tich xanh AI ----------
+def soat_tich_xanh_ai(so: int = 60, that: bool = False) -> dict:
+    import kiem_tich_xanh as kx
+    kq = kx.ket_qua()
+    xem_ds = [x for x in kq.values() if x.get("ket_luan") == "xem"][:so]
+    if not xem_ds:
+        print("Khong con kenh 'xem' nao trong kiem_tich_xanh.")
+        return {}
+    cap_nhat = {}
+    for i in range(0, len(xem_ds), 20):
+        lo = xem_ds[i:i + 20]
+        dong = []
+        for x in lo:
+            cands = [f"@{a.get('u')} (ten='{a.get('ten')}', fl={a.get('follower')}, xanh={bool(a.get('xanh'))}, bio={str(a.get('bio') or '')[:60]})"
+                     for a in (x.get("xanh") or []) + (x.get("chu") or [])[:3]]
+            dong.append(f"{x['cid']} | YT: {x.get('handle')} / '{x.get('ten')}' ({x.get('sub')} sub) | TikTok: {'; '.join(cands)}")
+        prompt = (
+            "You are verifying whether a YouTube channel already has an official TikTok account.\n"
+            "For each item: return 'bo' if the TikTok account belongs to the SAME creator/brand; "
+            "'giu' if the TikTok account is clearly a DIFFERENT person/company/unrelated brand; "
+            "'xem' if uncertain. Give confidence do_tin (0.0 to 1.0).\n"
+            "Return ONLY JSON: {\"ket_qua\": [{\"cid\": \"...\", \"kl\": \"giu|bo|xem\", \"tk\": \"@handle_if_bo\", \"do_tin\": 0.9, \"ly_do\": \"short\"}]}\n\n"
+            + "\n".join(dong)
+        )
+        res, _, _ = gemini_goi([{"text": prompt}], schema_json=True, viec="soat_tich_xanh_ai")
+        for item in (res or {}).get("ket_qua", []):
+            cid = item.get("cid")
+            kl = item.get("kl")
+            if cid and kl in ("giu", "bo") and float(item.get("do_tin") or 0) >= 0.85:
+                cap_nhat[cid] = (kl, item.get("tk") or None, f"Gemini AI ({item.get('do_tin')}): {item.get('ly_do', '')[:100]}")
+    print(f"Gemini soat {len(xem_ds)} kenh 'xem' -> chot chac chan {len(cap_nhat)} (giu {sum(1 for v in cap_nhat.values() if v[0]=='giu')}, bo {sum(1 for v in cap_nhat.values() if v[0]=='bo')})")
+    if that and cap_nhat:
+        kx.luu_quyet_dinh(cap_nhat)
+    return cap_nhat
+
+
+# ---------- 5. Hang doi & Dem & Chat ----------
+def xu_ly_hang_doi(that: bool = False) -> int:
+    hd = _doc_json(HANG_DOI, {"ds": []}) or {"ds": []}
+    ds = hd.get("ds") or []
+    xong = 0
+    for item in ds:
+        if item.get("trang_thai") != "cho": continue
+        kieu = item.get("kieu") or "chu_de"
+        muc = (item.get("noi_dung") or "").strip()
+        if not muc: continue
+        if kieu == "kenh" or muc.startswith("@"):
+            r = xem_kenh(muc, so_video=2, that=that)
+            item["ket_qua"] = r.get("ly_do") or ("DAT" if r.get("dat") else r.get("loi") or "xong")
+        else:
+            rs = tim_chu_de(muc, so=10, that=that)
+            item["ket_qua"] = f"Tim duoc {len(rs)} kenh dat cho '{muc}'"
+        item["trang_thai"] = "xong"
+        item["xong_luc"] = dt.datetime.now().isoformat(timespec="seconds")
+        xong += 1
+    if that and xong:
+        _ghi_json(HANG_DOI, hd)
+    return xong
+
+
+def dem(that: bool = False) -> dict:
+    print(f"[{dt.datetime.now():%d/%m %H:%M}] GEMINI + YOUTUBE DEM ({'THAT' if that else 'THU'})")
+    tx = soat_tich_xanh_ai(40, that)
+    sk = soat_kho(20, that)
+    bn = phan_tich_bung_no(5, that)
+    hd = xu_ly_hang_doi(that)
+    cd = tim_chu_de(None, so=10, that=that)
+    return {"tich_xanh": len(tx), "soat_kho": len(sk), "bung_no": len(bn), "hang_doi": hd, "tim_chu_de": len(cd)}
+
+
+def trang_thai() -> dict:
+    k = cau_hinh_ai.kiem(thu_ket_noi=False)
+    da = _doc_json(DA_XEM, {}) or {}
+    hd = _doc_json(HANG_DOI, {"ds": []}) or {"ds": []}
+    bn = _doc_json(os.path.join(NC_DIR, "gemini_bung_no_moi_nhat.json"), {}) or {}
+    logs = []
+    try:
+        with open(LOG, encoding="utf-8") as f:
+            for l in f.read().splitlines()[-10:]:
+                try: logs.append(json.loads(l))
+                except ValueError: pass
+    except OSError:
+        pass
+    return {
+        "cau_hinh": k,
+        "yt_quota": yt_quota_con(),
+        "da_xem": len(da),
+        "hang_doi_cho": sum(1 for x in (hd.get("ds") or []) if x.get("trang_thai") == "cho"),
+        "bung_no_luc": bn.get("luc"),
+        "log_gan_nhat": logs[-5:],
+    }
+
+
+def chat_nhanh(cau_hoi: str, lich_su: list[dict] | None = None) -> str:
+    """Tra loi chat web bang Gemini (nap san goi so + phan tich bung no moi nhat)."""
+    import goi_so_ai
+    try:
+        g = goi_so_ai.goi()
+        tom = json.dumps({k: g[k] for k in ("may", "den", "canh", "chu_de", "thi_nghiem") if k in g}, ensure_ascii=False)[:3500]
+    except Exception:
+        tom = ""
+    bn = _doc_json(os.path.join(NC_DIR, "gemini_bung_no_moi_nhat.json"), {}) or {}
+    bn_tom = json.dumps((bn.get("ds") or [])[:3], ensure_ascii=False)[:2000]
+    ls_txt = "\n".join(f"{m.get('ai')}: {m.get('chu', '')[:300]}" for m in (lich_su or [])[-4:])
+    prompt = (
+        "Ban la tro ly nghien cuu YouTube & tang truong TikTok US cua nguoi dung (tra loi tieng Viet don gian, ngan gon, de doc tren dien thoai).\n"
+        f"So lieu may hien tai: {tom}\n"
+        f"Video bung no Gemini moi xem: {bn_tom}\n"
+        f"Lich su gan day:\n{ls_txt}\n\n"
+        f"Cau hoi nguoi dung: {cau_hoi}"
+    )
+    parts = [{"text": prompt}]
+    m_url = re.search(r"https?://(?:www\.)?(?:youtube\.com/(?:watch\?v=|shorts/)|youtu\.be/)\S+", cau_hoi or "")
+    if m_url and cau_hinh_ai.lay_khoa().get("gemini_api_key"):
+        parts.insert(0, {"fileData": {"mimeType": "video/*", "fileUri": m_url.group(0)}})
+    _, txt, nguon = gemini_goi(parts, schema_json=False, viec="chat_web")
+    return txt or f"({nguon}) Khong co phan hoi."
+
+
+if __name__ == "__main__":
+    os.makedirs(OUT, exist_ok=True)
+    a = sys.argv[1:]
+    that = "--that" in a
+    def lay(ten, mac):
+        return a[a.index(ten) + 1] if ten in a and a.index(ten) + 1 < len(a) else mac
+    cmd = a[0] if a else "trang-thai"
+    if cmd == "trang-thai":
+        print(json.dumps(trang_thai(), ensure_ascii=False, indent=2))
+    elif cmd == "xem-kenh" and len(a) >= 2:
+        print(json.dumps(xem_kenh(a[1], int(lay("--so-video", 2)), that), ensure_ascii=False, indent=2))
+    elif cmd == "soat-kho":
+        soat_kho(int(lay("--so", 20)), that)
+    elif cmd == "phan-tich-bung-no":
+        phan_tich_bung_no(int(lay("--so", 5)), that)
+    elif cmd == "tim-chu-de":
+        tim_chu_de(lay("--chu-de", None), int(lay("--so", 12)), that)
+    elif cmd == "soat-tich-xanh-ai":
+        soat_tich_xanh_ai(int(lay("--so", 60)), that)
+    elif cmd == "dem":
+        print(json.dumps(dem(that), ensure_ascii=False, indent=2))
+    else:
+        sys.exit(__doc__)

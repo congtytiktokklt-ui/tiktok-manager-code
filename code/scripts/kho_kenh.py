@@ -119,11 +119,17 @@ def kho():
         # 07/12: loc NGON NGU theo tieu de mau (lot kenh Hindi/Urdu chu Latin, kenh noi dung Tho Nhi Ky...) — chu_de_lon.tieng_anh
         if mau and not chu_de_lon.tieng_anh(mau)[0]: continue
         cd = c.dung_chu_de(k) or c.m.chu_de_cua(k)
-        # 08/12: nhan tu dong = tu khoa tim kenh, hay sai (kenh o to gan 'khoa hoc'...) → nhan Claude soat tay thang
-        cd = (nhan_sua.get(k["cid"]) or {}).get("chu_de") or cd
+        # 16/12: chuan hoa nhan theo tieu de video that (tranh lech nhan tim tu khoa), uu tien nhan da sua tay
+        cd_lon, ngach_nho = chu_de_lon.NHAN_CU_SANG_LON.get(cd, cd), "?"
+        if k["cid"] in nhan_sua:
+            cd = nhan_sua[k["cid"]].get("chu_de") or cd
+            cd_lon = chu_de_lon.NHAN_CU_SANG_LON.get(cd, cd)
+        elif mau:
+            cd_moi, cd_lon, ngach_nho = chu_de_lon.chuan_hoa_nhan(mau, cd)
+            if cd_moi: cd = cd_moi
         if cd in cam: continue
         if loc_giau_mat.la_nau_an(cd) and loc_giau_mat.cham(k)[0] == "lo_mat": continue   # 06/12: nau an chi lay kenh giau mat
-        ra.append({**k, "chu_de": cd})
+        ra.append({**k, "chu_de": cd, "chu_de_lon": cd_lon, "ngach_nho": ngach_nho})
     return sorted(ra, key=lambda k: -(k.get("trung_vi_chung") or 0))
 
 
@@ -171,6 +177,11 @@ def tim(muc):
     print(f"Thieu {muc - n} kenh → tim_99_link --muc-tieu {muc_tieu} (hien dat {tong_dat})")
     subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "tim_99_link.py"), "--muc-tieu", str(muc_tieu)], cwd=DA,
                    env={**os.environ, "CHI_CHU_DE": "|".join(thieu)})   # co chu de thieu → chi tim key cua chu de do
+    # 16/12: tu dong soat tich xanh ngay cho lo kenh >=100k sub moi tim de khoi ket None
+    try:
+        subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "kiem_tich_xanh.py"), "--soat-kho", "--so", "40"], cwd=DA)
+    except Exception as loi:
+        print("  [kho_kenh] soat tich xanh loi:", loi)
     dem()
 
 

@@ -30,6 +30,7 @@ import tim_link_yt as t
 
 OUT = os.path.join(DA, 'data', 'tich_xanh_2210')
 KQ = os.path.join(OUT, 'ket_qua.jsonl')
+QUYET_DINH_JSON = os.path.join(OUT, 'quyet_dinh.json')
 LINK_BO = t.LINK_BO
 SUB_MIN = 100_000     # 22/10: 1 triệu; 23/10 người dùng chọn 100k
 SUB_DDG = 1_000_000   # chỉ kênh từ mức này mới hỏi thêm DuckDuckGo (chậm, hay bị 202)
@@ -502,14 +503,135 @@ def chay():
         tt.b.close()
 
 
+def doc_quyet_dinh():
+    """Doc quyet dinh tu JSON (bo sung cho QUYET_DINH trong code; khong can sua file .py)."""
+    if not os.path.exists(QUYET_DINH_JSON):
+        try:
+            os.makedirs(OUT, exist_ok=True)
+            tam = QUYET_DINH_JSON + '.tmp'
+            with open(tam, 'w', encoding='utf-8') as f:
+                json.dump({k: list(v) for k, v in QUYET_DINH.items()}, f, ensure_ascii=False, indent=1)
+            os.replace(tam, QUYET_DINH_JSON)
+        except OSError:
+            pass
+    try:
+        with open(QUYET_DINH_JSON, encoding='utf-8') as f:
+            d = json.load(f) or {}
+            return {k: tuple(v) for k, v in d.items() if isinstance(v, (list, tuple)) and len(v) >= 3}
+    except (OSError, ValueError):
+        return {}
+
+
+def luu_quyet_dinh(cap_nhat: dict):
+    """Gop {cid: (kl, tk_bo, ghi_chu)} vao data/tich_xanh_2210/quyet_dinh.json."""
+    os.makedirs(OUT, exist_ok=True)
+    d = {k: list(v) for k, v in QUYET_DINH.items()}
+    d.update({k: list(v) for k, v in doc_quyet_dinh().items()})
+    for cid, v in cap_nhat.items():
+        d[cid] = list(v)
+    tam = QUYET_DINH_JSON + '.tmp'
+    with open(tam, 'w', encoding='utf-8') as f:
+        json.dump(d, f, ensure_ascii=False, indent=1)
+    os.replace(tam, QUYET_DINH_JSON)
+
+
 def ket_qua():
-    """{cid: kết quả} với kết luận cuối (QUYET_DINH đè lên 'xem')."""
+    """{cid: kết quả} với kết luận cuối (QUYET_DINH + quyet_dinh.json đè lên 'xem')."""
     kq = {x['cid']: x for x in t.doc_jsonl(KQ)}
     for x in kq.values():
         if x['ket_luan'] == 'chu_lon': x['ket_luan'] = 'xem'   # 22/10 'chu_lon' = giữ; từ 23/10 phải xem lại
-    for cid, (kl, u, ghi) in QUYET_DINH.items():
+    tat_qd = {**QUYET_DINH, **doc_quyet_dinh()}
+    for cid, (kl, u, ghi) in tat_qd.items():
         if cid in kq: kq[cid].update(ket_luan=kl, tk_bo=u, ghi_chu=ghi)
     return kq
+
+
+def _an_toan_khac_chu(x):
+    """True neu cac tai khoan TikTok tim thay KHONG giong ten/handle/MXH cua kenh."""
+    if x.get('chu'):
+        return False
+    xanh = x.get('xanh') or []
+    if not xanh:
+        return True
+    if any(a.get('giong') for a in xanh):
+        return False
+    tu_goc = set(re.findall(r'[a-z]{5,}', f"{x.get('ten') or ''} {x.get('handle') or ''}".lower()))
+    tu_goc -= {'shorts', 'official', 'channel', 'videos', 'gaming', 'family', 'daily', 'world', 'story', 'facts', 'funny', 'magic', 'music', 'studio'}
+    goc = [gon(x.get('ten')), gon(ten_loi(x.get('ten'))), gon(x.get('handle'))]
+    goc = [g for g in goc if len(g) >= 4]
+    for a in xanh:
+        cand = [gon(a.get('u')), gon(a.get('ten'))]
+        for c in cand:
+            if not c: continue
+            if any(w in c for w in tu_goc): return False
+            for g in goc:
+                if len(g) >= 5 and (g in c or c in g): return False
+                if SequenceMatcher(None, g, c).ratio() >= 0.55: return False
+    return True
+
+
+def tu_giai_quyet_xem(that=False):
+    """Tu dong duyet 'giu' cho cac kenh 'xem' ro rang khong trung chu (xanh giong=False, chu=[])."""
+    kq = ket_qua()
+    xem_ds = [x for x in kq.values() if x.get('ket_luan') == 'xem']
+    giu_tu_dong = {}
+    con_lai = []
+    for x in xem_ds:
+        if _an_toan_khac_chu(x):
+            xanh_mo_ta = '; '.join(f"@{a.get('u')}" for a in (x.get('xanh') or [])[:3]) or '-'
+            giu_tu_dong[x['cid']] = ('giu', None, f'tu giai xem: tich xanh khac ten ({xanh_mo_ta})')
+        else:
+            con_lai.append(x)
+    print(f"Kenh 'xem' hien tai: {len(xem_ds)} | Du dieu kien tu dong 'giu' an toan: {len(giu_tu_dong)} | Con lai cho AI/nguoi: {len(con_lai)}")
+    for x in xem_ds:
+        if x['cid'] in giu_tu_dong:
+            print(f"  GIU {x.get('handle')} ({x.get('sub'):,} sub): {giu_tu_dong[x['cid']][2]}")
+    if that and giu_tu_dong:
+        luu_quyet_dinh(giu_tu_dong)
+        print(f"Da ghi {len(giu_tu_dong)} quyet dinh vao {QUYET_DINH_JSON}")
+    elif not that:
+        print("(THU) Them --that de ghi quyet_dinh.json")
+    return giu_tu_dong, con_lai
+
+
+def soat_kho(toi_da=60, uu_tien=None):
+    """Chay Playwright soat tich xanh cho kenh >=100k sub trong kho dang ket None, uu tien ngach thang & sub nho."""
+    from playwright.sync_api import sync_playwright
+    import chuoi_89 as c89, kho_kenh as kk
+    os.makedirs(OUT, exist_ok=True)
+    da = ket_qua()
+    trong_app = kk.kenh_trong_app()
+    con, _ = c89.loc_so_bo()
+    uu = tuple(uu_tien or ('quan su', 'sinh ton', 'do an', 'nha cua', 'meo vat', 'hai', 'ao thuat', 'nghe thuat', 'thu cung', 'satisfying'))
+    ung = []
+    for k in con:
+        if (k.get('sub') or 0) < SUB_MIN or k['cid'] in da: continue
+        h = urllib.parse.unquote(k.get('handle') or '').lower()
+        if h in trong_app or f"channel/{k['cid']}".lower() in trong_app: continue
+        cd = c89.dung_chu_de(k) or c89.m.chu_de_cua(k) or ''
+        bac = next((i for i, u in enumerate(uu) if u in cd), len(uu))
+        ung.append((bac, k.get('sub') or 0, k))
+    ung.sort(key=lambda x: (x[0], x[1]))
+    ds = [x[2] for x in ung[:toi_da]]
+    print(f"Soat kho tich xanh: {len(ung)} kenh chua soat -> chay {len(ds)} kenh uu tien")
+    if not ds: return 0
+    done = 0
+    with sync_playwright() as p:
+        tt = TikTok(p)
+        for i, k in enumerate(ds, 1):
+            for lan in range(3):
+                try:
+                    kq = kiem(tt, k); break
+                except Exception as e:
+                    print(f'  loi {k.get("handle")} lan {lan + 1}: {type(e).__name__} {str(e)[:120]} -> nghi {60 * (lan + 1)}s', flush=True)
+                    time.sleep(60 * (lan + 1)); tt.moi()
+            else:
+                print(f'!!! bo qua {k.get("handle")} (loi 3 lan)', flush=True); continue
+            with open(KQ, 'a', encoding='utf-8') as f: f.write(json.dumps(kq, ensure_ascii=False) + '\n')
+            done += 1
+            print(f"[{i}/{len(ds)}] {kq['ket_luan'].upper():4} {k.get('handle')} ({k.get('sub'):,} sub)", flush=True)
+        tt.b.close()
+    return done
 
 
 def tong_ket():
@@ -580,5 +702,13 @@ if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('--tong-ket', action='store_true')
     ap.add_argument('--ap-dung', action='store_true')
+    ap.add_argument('--tu-giai-xem', action='store_true')
+    ap.add_argument('--soat-kho', action='store_true')
+    ap.add_argument('--so', type=int, default=60)
+    ap.add_argument('--that', action='store_true')
     a = ap.parse_args()
-    tong_ket() if a.tong_ket else ap_dung() if a.ap_dung else chay()
+    if a.tu_giai_xem: tu_giai_quyet_xem(a.that)
+    elif a.soat_kho: soat_kho(a.so)
+    elif a.tong_ket: tong_ket()
+    elif a.ap_dung: ap_dung()
+    else: chay()

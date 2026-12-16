@@ -46,25 +46,37 @@ _khoa_tinh = threading.Lock()   # /api/web-tinh: 1 lan ve 1 luc
 _khoa_task = threading.Lock()   # 1 luong nen doc task Windows 1 luc
 _nho: dict = {}                 # 06/12: nho tam ket qua cham (trang chinh, hoi may khac) — xem nho_tam()
 _khoa_nho = threading.Lock()
+_khoa_moi: dict[str, threading.Lock] = {}
+WEB_LOG = os.path.join(DA, "data", "web_log", "http.log")
 
 
 def nho_tam(khoa: str, giay: int, ham):
     """Tra ket qua da nho neu con moi (< giay); cu thi tra ban cu NGAY va lam moi o luong nen;
-    chua co thi chay ham va cho. Giup trang mo tuc thi, ke ca khi may kia tat (khoi cho het thoi gian cho)."""
+    chua co thi chay ham va cho (single-flight theo khoa). Giup trang mo tuc thi."""
     with _khoa_nho:
         o = _nho.get(khoa)
+        lk = _khoa_moi.setdefault(khoa, threading.Lock())
         if o and time.time() - o["luc"] < giay: return o["gt"]
         if o and not o["dang"]:
             o["dang"] = True
             def _nen():
-                try: gt = ham(); _nho[khoa] = {"luc": time.time(), "gt": gt, "dang": False}
-                except Exception: o["dang"] = False
+                try:
+                    with lk:
+                        gt = ham()
+                        with _khoa_nho: _nho[khoa] = {"luc": time.time(), "gt": gt, "dang": False}
+                except Exception:
+                    with _khoa_nho:
+                        if khoa in _nho: _nho[khoa]["dang"] = False
             threading.Thread(target=_nen, daemon=True).start()
             return o["gt"]
         if o: return o["gt"]
-    gt = ham()
-    with _khoa_nho: _nho[khoa] = {"luc": time.time(), "gt": gt, "dang": False}
-    return gt
+    with lk:
+        with _khoa_nho:
+            o = _nho.get(khoa)
+            if o and time.time() - o["luc"] < giay: return o["gt"]
+        gt = ham()
+        with _khoa_nho: _nho[khoa] = {"luc": time.time(), "gt": gt, "dang": False}
+        return gt
 
 TEN_TASK = wtq.TEN_TASK   # 06/12: dat o web_tong_quan de Tong quan cung dung
 # Bao cao duoc phep xem (glob tu thu muc du an) — nhom → mau
@@ -907,6 +919,11 @@ def email_duoc_xem(email: str) -> bool:
 
 
 class XuLy(BaseHTTPRequestHandler):
+    def setup(self):
+        super().setup()
+        try: self.request.settimeout(30)
+        except Exception: pass
+
     def _qua_net(self) -> bool:
         """Khach vao tu Internet: qua duong ham (Cf) hoac may ban chuyen tiep /may/<ma> (X-Qua-Cum). Chi de VE trang, khong de kiem quyen."""
         return bool(self.headers.get("Cf-Connecting-Ip")) or self.headers.get("X-Qua-Cum") == "1"
@@ -990,13 +1007,19 @@ class XuLy(BaseHTTPRequestHandler):
                     except Exception as loi: return self._gui(502, json.dumps({"tb": f"Máy {ma} không trả lời ({type(loi).__name__})"}).encode(), "application/json")
                 u = urlparse(con)
         f = {k: v[0] for k, v in parse_qs(than.decode("utf-8", "replace")).items()}
-        if u.path in ("/app/api/quyet", "/app/api/lenh"):   # 12/12: web nhieu quyen — CHI ADMIN (noi bo = tin cay)
+        if u.path in ("/app/api/quyet", "/app/api/lenh", "/app/api/gemini-duyet", "/app/api/gemini-them-viec"):   # 12/12: web nhieu quyen — CHI ADMIN (noi bo = tin cay)
             ai = "noi_bo"
             if net:
                 x = web_quyen.tra(self._cookie())
                 if not (x and x.get("trang_thai") == "duyet" and x.get("vai") == "chu"):
                     return self._gui(403, "Chỉ admin.".encode(), "text/plain; charset=utf-8")
                 ai = x.get("ten") or x.get("ma") or "admin"
+            if u.path in ("/app/api/gemini-duyet", "/app/api/gemini-them-viec"):
+                import web_app as wa
+                r = (wa.gemini_duyet(f.get("cid", ""), f.get("quyet", ""), ai)
+                     if u.path == "/app/api/gemini-duyet"
+                     else wa.gemini_them_viec(f.get("kieu", "chu_de"), f.get("noi_dung", ""), ai))
+                return self._gui(200, json.dumps(r, ensure_ascii=False).encode(), "application/json; charset=utf-8")
             import web_lenh
             r = (web_lenh.quyet(f.get("ma", ""), f.get("y", ""), f.get("ghi", "")[:500], ai) if u.path == "/app/api/quyet"
                  else web_lenh.chay(f.get("ma", ""), ai))
@@ -1043,7 +1066,7 @@ class XuLy(BaseHTTPRequestHandler):
                 if u.path != "/": return self._chuyen("/")
                 return self._gui(200, web_quyen.trang_cho(x) if x else web_quyen.trang_xin())
             self._vai = x.get("vai")
-            if ("man-hinh" in u.path or "/chat" in u.path or u.path.endswith("/lenh") or "/app/api/lenh" in u.path) and self._vai != "chu":
+            if ("man-hinh" in u.path or "/chat" in u.path or u.path.endswith("/lenh") or "/app/api/lenh" in u.path or "/app/api/gemini-" in u.path) and self._vai != "chu":
                 return self._gui(403, "Chỉ admin được xem màn hình.".encode(), "text/plain; charset=utf-8")
             if u.path == "/quyen-so":
                 return self._gui(200, json.dumps({"n": web_quyen.so_cho() if self._vai == "chu" else 0}).encode(), "application/json")
@@ -1092,10 +1115,11 @@ class XuLy(BaseHTTPRequestHandler):
                 with open(BANG, "rb") as f: return self._gui(200, f.read().replace(b'<meta http-equiv="refresh" content="600">', b""))
             except OSError: return self._gui(503, "Đang tạo bảng lần đầu, chờ 1 phút rồi tải lại...".encode())
         if u.path in ("/app", "/can-quyet", "/them", "/app/api/live", "/app/api/do", "/nghien-cuu",
-                      "/app/api/thi-nghiem", "/app/api/chu-de", "/app/api/nghien-cuu", "/app/api/lo", "/app/api/luot-ai"):   # 12/12: app dien thoai
+                      "/app/api/thi-nghiem", "/app/api/chu-de", "/app/api/nghien-cuu", "/app/api/lo", "/app/api/luot-ai", "/app/api/gemini"):   # 12/12: app dien thoai
             import web_app as wa
             net = self._qua_net(); ad = (not net) or getattr(self, "_vai", None) == "chu"
             if u.path == "/app/api/live": return self._gui(200, json.dumps(wa.live(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
+            if u.path == "/app/api/gemini": return self._gui(200, json.dumps(wa.du_lieu_gemini(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
             if u.path in ("/app/api/thi-nghiem", "/app/api/chu-de", "/app/api/nghien-cuu", "/app/api/lo"):
                 import web_do
                 ham = {"/app/api/thi-nghiem": web_do.thi_nghiem, "/app/api/chu-de": web_do.chu_de, "/app/api/nghien-cuu": web_do.nghien_cuu,
@@ -1185,8 +1209,23 @@ class XuLy(BaseHTTPRequestHandler):
                 return self._gui(500, f"loi: {type(loi).__name__}".encode(), "text/plain")
         self._gui(404, b"404", "text/plain")
 
-    def log_message(self, *a):
-        pass
+    def log_message(self, fmt, *a):
+        try:
+            msg = fmt % a if a else str(fmt)
+            if not any(f" {code} " in msg for code in ("400", "401", "403", "404", "413", "500", "502", "503")) and "code " not in msg:
+                return
+            os.makedirs(os.path.dirname(WEB_LOG), exist_ok=True)
+            if os.path.exists(WEB_LOG) and os.path.getsize(WEB_LOG) > 2_000_000:
+                os.replace(WEB_LOG, WEB_LOG + ".cu")
+            with open(WEB_LOG, "a", encoding="utf-8") as f:
+                f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {self.address_string()} {msg}\n")
+        except Exception:
+            pass
+
+
+class _MayChuWeb(ThreadingHTTPServer):
+    daemon_threads = True
+    allow_reuse_address = True
 
 
 def main() -> None:
@@ -1194,18 +1233,16 @@ def main() -> None:
     ap.add_argument("--lan", action="store_true", help="cho dien thoai / may khac cung wifi xem")
     ap.add_argument("--cong", type=int, default=8686)
     a = ap.parse_args()
-    try: sv = ThreadingHTTPServer(("0.0.0.0" if a.lan else "127.0.0.1", a.cong), XuLy)
+    try: sv = _MayChuWeb(("0.0.0.0" if a.lan else "127.0.0.1", a.cong), XuLy)
     except OSError:
         if sys.stdout: print(f"Cổng {a.cong} đang có web khác chạy (có thể web bảng đã chạy rồi).")
         return
     if sys.stdout: print(f"Bảng điều khiển: http://localhost:{a.cong}", flush=True)
-    def _giu_nong():   # 06/12: lam moi ngam moi 2 phut → lau khong ai mo, lan mo dau van ra so moi (truoc: hien so cu ca may gio)
+    def _giu_nong():   # 16/12: chi dong bo quyen web; bo dung lai trang web cu moi 2 phut (dung theo yeu cau khi mo /)
         while True:
             try:
                 import web_quyen
                 web_quyen.dong_bo_tu_may_khac()   # 12/12: quyen xem web khop giua cac may
-            except Exception: pass
-            try: _doc_task_windows(); _nho["trang_chinh"] = {"luc": time.time(), "gt": trang_chinh(), "dang": False}
             except Exception: pass
             time.sleep(120)
     threading.Thread(target=_giu_nong, daemon=True).start()

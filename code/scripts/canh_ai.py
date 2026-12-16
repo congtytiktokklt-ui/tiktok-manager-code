@@ -86,13 +86,39 @@ def cap_nhat(ma: str, ds: list[str], viec: str, de_xuat: str) -> bool:
     return False
 
 
+def gemini_tre() -> list[str]:
+    """Kiem xem gemini_youtube dem co bi bo sot > 28h khi da co khoa API hoac agy CLI khong."""
+    try:
+        import cau_hinh_ai
+        k = cau_hinh_ai.kiem(thu_ket_noi=False)
+        if not (k.get("gemini_co") or k.get("agy_co")):
+            return []
+        log_p = os.path.join(DA, "data", "gemini_yt", "log.jsonl")
+        if not os.path.exists(log_p):
+            return ["Chưa chạy lần nào dù đã có Gemini/agy"]
+        import time
+        gio_cu = (time.time() - os.path.getmtime(log_p)) / 3600
+        if gio_cu > 28:
+            return [f"Quá {gio_cu:.0f} giờ chưa chạy Gemini YouTube"]
+    except Exception:
+        pass
+    return []
+
+
 def main() -> int:
-    thieu = task_thieu(); cu = lenh_cu()
+    thieu = task_thieu(); cu = lenh_cu(); gm = gemini_tre()
     doi = cap_nhat("ai_ngung", thieu, "Nhân viên AI KHÔNG chạy hôm nay (quá giờ chưa có báo cáo)",
                    "Mở app Claude máy này xem tác vụ (hết hạn mức / app tắt / máy ngủ). Nhắn Claude 'chạy bù nhân viên AI' để làm bù.")
     doi |= cap_nhat("lenh_cu_chay_ngam", [f"PID {x}" for x in cu], "Lệnh nền của phiên Claude cũ còn chạy > 24 giờ",
                     "Nhắn Claude 'kiểm lệnh chạy ngầm' — Claude đọc lệnh đó làm gì rồi xin bạn cho dừng (không tự dừng).")
-    print(f"AI thiếu: {thieu or 'không'} · lệnh cũ chạy ngầm: {cu or 'không'}")
+    if gm:
+        d = cd.doc(); cu_gm = d.get("gemini_yt_tre")
+        noi = "Gemini + YouTube đêm chưa chạy: " + "; ".join(gm)
+        if not cu_gm or cu_gm.get("viec") != noi:
+            d["gemini_yt_tre"] = {"viec": noi, "de_xuat": "Kiểm tra task 'antigravity dem 22h30' hoặc hạn mức Gemini.", "loai": "theo_doi",
+                                  "tu_ngay": dt.date.today().isoformat(), "da_nhac_qua_han": False}
+            cd.ghi(d); doi = True
+    print(f"AI thiếu: {thieu or 'không'} · lệnh cũ chạy ngầm: {cu or 'không'} · Gemini trễ: {gm or 'không'}")
     if doi: cd.day_web()
     return 0
 

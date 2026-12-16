@@ -23,8 +23,20 @@ import doi_kenh_2nick_0512 as m
 m.TT = os.path.join(DA, "data", "doi_kenh_1nick_tt.json")      # trang thai rieng, khong lan voi lo 0512
 m.SAO = os.path.join(DA, "data", "sao_luu_doi_kenh")
 IT_NHAT = m.IT_NHAT
-# 13/12: ngach dang thang (+fl/nick/ngay cao nhat, goi_so_ai) — nick chet view doi KHAC chu de chi nhan kenh cac ngach nay
-NGACH_THANG = {"quan su - chien tranh", "thien nhien - sinh ton", "ao thuat - mo hinh", "hai - fail"}
+# 16/12: ngach dang thang tu dong doc tu danh_gia_chu_de.json (trong so >= 1.2), giu mac dinh neu file trong
+_NGACH_MAC_DINH = {"quan su - chien tranh", "thien nhien - sinh ton", "ao thuat - mo hinh", "hai - fail", "meo vat - DIY"}
+
+
+def ngach_thang():
+    try:
+        ts = (json.load(open(os.path.join(DA, "data", "danh_gia_chu_de.json"), encoding="utf-8")).get("trong_so") or {})
+        ds = {k for k, v in ts.items() if float(v) >= 1.2}
+        return ds or _NGACH_MAC_DINH
+    except (OSError, ValueError, TypeError):
+        return _NGACH_MAC_DINH
+
+
+NGACH_THANG = ngach_thang()
 
 
 def dem_shorts(handle: str) -> int:

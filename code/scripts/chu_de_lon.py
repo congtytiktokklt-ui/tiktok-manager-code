@@ -212,7 +212,39 @@ TEN_VN = {"thuy sinh": "thủy sinh", "quan su": "quân sự", "lich su": "lịc
           "nha may / san xuat": "nhà máy/sản xuất",   # 08/12
           "noi that / nha nho": "nội thất/nhà nhỏ ấm cúng", "me va be": "mẹ và bé",
           "xe nho / cam trai trong xe": "xe nhỏ/cắm trại trong xe"}   # 14/12
+# 16/12: bang anh xa chuan dung chung giua web_do, kho_kenh, gemini_youtube
+NHAN_CU_SANG_LON = {
+    "quan su - chien tranh": "quân sự", "meo vat - DIY": "mẹo vặt/DIY", "thien nhien - sinh ton": "sinh tồn/câu cá", "hai - fail": "hài",
+    "xe - may moc": "xe/máy móc", "ve - nghe thuat": "nghệ thuật/thủ công", "satisfying - phuc hoi": "satisfying", "nau an - cong thuc": "đồ ăn",
+    "thu cung - dong vat": "thú cưng", "nha cua - xay dung": "nhà cửa/xây dựng", "the thao - ky nang": "thể thao", "ren - thu cong": "nghệ thuật/thủ công",
+    "the hinh - suc khoe": "trẻ: gym", "nha may - san xuat": "nhà máy/sản xuất", "in 3D - che tao": "nghệ thuật/thủ công", "lich su - chuyen xua": "lịch sử",
+    "may cong trinh - xay dung": "nhà cửa/xây dựng", "khoa hoc - su that": "khoa học/sự thật", "du lich - kham pha": "du lịch",
+    "trang trai - nong trai": "thú cưng", "tre nhay": "trẻ: nhảy", "tre gaming": "trẻ: gaming", "tre prank - troll": "trẻ: prank/troll",
+    "tre thu thach": "trẻ: thử thách", "tre gym - calisthenics": "trẻ: gym", "nau an short - asmr": "đồ ăn", "game vui": "trẻ: gaming",
+    "ao thuat - mo hinh": "ao thuat - mo hinh", "noi that - nha nho am cung": "nội thất/nhà nhỏ ấm cúng", "me va be": "mẹ và bé",
+    "xe nho - cam trai": "xe nhỏ/cắm trại trong xe", "thuy sinh": "thủy sinh",
+}
+LON_SANG_NHAN = {
+    "quan su": "quan su - chien tranh", "sinh ton / cau ca": "thien nhien - sinh ton", "do an": "nau an - cong thuc",
+    "meo vat / DIY": "meo vat - DIY", "nghe thuat / thu cong": "ve - nghe thuat", "thu cung": "thu cung - dong vat",
+    "nha cua / xay dung": "nha cua - xay dung", "xe / may moc": "xe - may moc", "satisfying": "satisfying - phuc hoi",
+    "hai": "hai - fail", "xe nho / cam trai trong xe": "xe nho - cam trai", "noi that / nha nho": "noi that - nha nho am cung",
+    "me va be": "me va be", "thuy sinh": "thuy sinh", "nha may / san xuat": "nha may - san xuat",
+    "khoa hoc / su that": "khoa hoc / su that".replace(" / ", " - "), "the thao": "the thao - ky nang",
+    "du lich": "du lich - kham pha", "lich su": "lich su - chuyen xua",
+    "tre: prank / troll": "tre prank - troll", "tre: thu thach": "tre thu thach", "tre: gaming": "tre gaming",
+    "tre: gym / calisthenics": "tre gym - calisthenics", "tre: nhay": "tre nhay",
+}
 _RX = {lon: [(nho, re.compile(rx, re.I)) for nho, rx in ng.items()] for lon, ng in CHU_DE_LON.items()}
+
+
+def chuan_hoa_nhan(titles, nhan_cu=""):
+    """Phan loai tieu de that -> (nhan_kho, chu_de_lon_vn, ngach_nho). Neu khong ro -> giu nhan_cu."""
+    lon, nho, _ = phan_loai(titles)
+    if lon == "?":
+        return nhan_cu, NHAN_CU_SANG_LON.get(nhan_cu, nhan_cu), "?"
+    nhan_kho = LON_SANG_NHAN.get(lon) or nhan_cu or lon
+    return nhan_kho, TEN_VN.get(lon, lon), nho
 
 
 def phan_loai(titles, nguong=0.34):

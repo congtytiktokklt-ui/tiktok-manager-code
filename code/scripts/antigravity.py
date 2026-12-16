@@ -12,11 +12,13 @@ Goi `agy -p` (Antigravity CLI, dang nhap chung app Antigravity). Antigravity chi
 Chay THU mac dinh (chi in, khong ghi); --that moi ghi. Han muc Gemini tuan < 25% → khong goi nua.
 Log: data/antigravity/log.jsonl (moi lan goi), ket qua tung lan: data/antigravity/<viec>_<ddmm_hhmm>.json
 """
-import datetime as dt, json, os, re, subprocess, sys, time
+import datetime as dt, json, os, re, shutil, subprocess, sys, time
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 
 def _tim_agy():
+    p_path = shutil.which("agy")
+    if p_path and os.path.isfile(p_path): return p_path
     # 16/12: agy cai tu trong app Claude (MSIX) bi ao hoa vao Packages\Claude_*\LocalCache → task dem khong thay, 2 dem bo qua
     lad = os.environ.get("LOCALAPPDATA", "")
     ung_vien = [os.path.join(lad, "agy", "bin", "agy.exe")]
@@ -327,6 +329,10 @@ def kenh(cds=None, so=15, that=False):
 
 # ---------- soat noi dung ----------
 def soat(so=40, that=False):
+    import cau_hinh_ai
+    if cau_hinh_ai.lay_khoa().get("gemini_api_key"):
+        import gemini_youtube as gy
+        return gy.soat_kho(so=so, that=that)
     import kho_kenh
     da = doc_json(DA_SOAT, {})
     ds = [k for k in kho_kenh.cho_duyet(10 ** 6) if k["cid"] not in da][:so]
@@ -369,9 +375,12 @@ def soat(so=40, that=False):
 
 
 def dem(that=False):
-    """Viec dem (task Windows): soat kenh moi → (thu 2) tim chu de lon moi → tim kenh cho chu de thieu.
-    May chua cai agy (vd M1) → thoat em (task chung cho moi may, may nao co Antigravity thi lam)."""
-    if not os.path.exists(AGY): print(f"[{bay_gio():%d/%m %H:%M}] May nay chua co Antigravity CLI → bo qua"); return
+    """Viec dem (task Windows): uu tien gemini_youtube (xem video that + bung no + tich xanh), fallback agy CLI."""
+    import cau_hinh_ai
+    if cau_hinh_ai.lay_khoa().get("gemini_api_key"):
+        import gemini_youtube as gy
+        return gy.dem(that)
+    if not os.path.exists(AGY): print(f"[{bay_gio():%d/%m %H:%M}] May nay chua co Antigravity CLI va gemini_api_key → bo qua"); return
     print(f"[{bay_gio():%d/%m %H:%M}] ANTIGRAVITY dem ({'THAT' if that else 'THU'}) — han con {han()}")
     soat(40, that)
     if bay_gio().weekday() == 0: chu_de(2, that)

@@ -18,7 +18,7 @@ GAN KENH: gan_kenh_moi.py <pid dang nhap OK> --that (chi kenh Claude da duyet). 
 Bo qua ca luot neu dang co viec mo profile hang loat khac (buoi_sang, nuoi, soi Studio, doi ho so...).
 Bao cao: data/nick_moi/bao_cao_<ddmm>.md (Claude doc luc 21:30).
 """
-import glob, hashlib, json, os, re, shutil, subprocess, sys, time
+import glob, hashlib, json, os, random, re, shutil, subprocess, sys, time
 import datetime as dt
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
@@ -235,6 +235,16 @@ def dang_nhap(pids, tt, thu_muc):
     return loi
 
 
+def dang_nhap_tu_tu(pids, tt, toi_da):
+    """Thu 1 nick ngau nhien truoc; Nord con tu choi → dung (gio sau thu 1 nick khac), vao duoc thi chay tiep ca dot."""
+    goc = os.path.join(OUT, dt.datetime.now().strftime("%d%m_%H%M"))
+    chon = random.sample(pids, min(toi_da, len(pids)))
+    loi = dang_nhap(chon[:1], tt, goc + "_thu")
+    if "Proxy die" in loi.get(chon[0], "") or len(chon) == 1: return chon[:1], loi, goc
+    loi.update(dang_nhap(chon[1:], tt, goc))
+    return chon, loi, goc
+
+
 def xac_nhan(pids):
     c = db_app.ket_noi()
     return {p for p in pids if all(c.execute("select coalesce(tiktok_account,''), coalesce(cookie,''), coalesce(sec_uid,'') "
@@ -264,8 +274,15 @@ def main():
         bc = nhan_file(True, tt); json.dump(tt, open(TT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         if bc: ghi_bc([f"## {now()} Nhận nick", *bc])
         pids = can_dang_nhap(tt)
+        # 16/12 (nguoi dung dong y): Nord tu choi proxy → data/nick_moi/han_che.json {"tu": gio bat dau lai, "toi_da": so nick/dot}
+        hc = doc(os.path.join(OUT, "han_che.json"), {})
+        if pids and hc:
+            if dt.datetime.now() < dt.datetime.fromisoformat(hc.get("tu", "2000-01-01T00:00")):
+                print(f"Tam dung dang nhap den {hc['tu']}"); pids = []
+            else:
+                pids, loi, thu_muc = dang_nhap_tu_tu(pids, tt, hc.get("toi_da", 10))
         if pids:
-            loi = dang_nhap(pids, tt, os.path.join(OUT, dt.datetime.now().strftime("%d%m_%H%M")))
+            if not hc: loi = dang_nhap(pids, tt, os.path.join(OUT, dt.datetime.now().strftime("%d%m_%H%M")))
             ok = xac_nhan(pids); dong = [f"## {now()} Đăng nhập {len(pids)} nick: vào được {len(ok)} (xác nhận bằng DB)"]
             for p in pids:
                 x = tt[str(p)]; x["lan"] += 1

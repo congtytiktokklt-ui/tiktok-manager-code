@@ -110,7 +110,7 @@ def giao(ma, viec, ghi_chu, gui):
 def main() -> int:
     with khoa_so():
         ma = xu_ly()
-    if not ma and len(sys.argv) > 1 and "--khong-day" not in sys.argv:
+    if not ma and any(not a.startswith("--") for a in sys.argv[1:]) and "--khong-day" not in sys.argv:
         day_web()
     return ma
 
@@ -137,11 +137,17 @@ def xu_ly() -> int:
         ghi(d); print(f"Đã bỏ '{ma}' khỏi danh sách (còn {len(d)}).")
     elif lenh == "them" and len(a) >= 3:
         ma = a[1]
+        if (d.get(ma) or {}).get("phien_giao"):
+            print("Việc đang chờ kết quả, giữ nguyên để tránh giao trùng.")
+            return 1
         v = {"viec": a[2], "de_xuat": a[3] if len(a) > 3 else "", "tu_ngay": dt.date.today().isoformat(),
              "loai": "theo_doi" if "--theo-doi" in sys.argv else "quyet", "da_nhac_qua_han": False}
         d[ma] = {**d.get(ma, {}), **v}; ghi(d); print(f"Đã ghi '{ma}' ({v['loai']}).")
     elif lenh == "loai" and len(a) >= 3 and a[2] in ("quyet", "theo_doi"):
         if a[1] not in d: print(f"Không có việc '{a[1]}'"); return 1
+        if a[2] == "quyet":
+            for k in ("phien_giao", "chat_giao", "giao_luc", "da_duyet"):
+                d[a[1]].pop(k, None)
         d[a[1]]["loai"] = a[2]; ghi(d); print(f"'{a[1]}' → {a[2]}")
     else:
         print(__doc__); return 2

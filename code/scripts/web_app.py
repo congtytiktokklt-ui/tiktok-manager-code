@@ -111,13 +111,13 @@ def khung(tieu_de: str, than: str, tab: str, admin: bool, qua_internet: bool, js
 JS_CHUNG = """
 // 12/12 nhanh: hien ngay so lan truoc (luu tren dien thoai) roi cap nhat; may nao qua 9s thi bo qua, khong cho
 function layMay(api,fn,ms){const K=m=>'v1|'+m.goc+'|'+api,xong=DS_MAY.map(()=>0),
- ds=DS_MAY.map(m=>{try{return JSON.parse(localStorage.getItem(K(m))||'null')}catch(e){return null}}),
- goi=()=>{if(DS_MAY.every((m,j)=>ds[j]||xong[j]))try{fn(ds.slice())}catch(e){console.error(e)}};
+ ds=DS_MAY.map(m=>{if(api==="live")return null;try{return JSON.parse(localStorage.getItem(K(m))||'null')}catch(e){return null}}),
+ goi=()=>{if(DS_MAY.every((m,j)=>ds[j]||xong[j])||(api==="live"&&ds.some(Boolean)&&!document.querySelector("#noi")?._h))try{fn(ds.slice(),xong.slice())}catch(e){console.error(e)}};
  goi();
  return Promise.all(DS_MAY.map((m,i)=>{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms||9000);
   return fetch(m.goc+'/app/api/'+api,{cache:'no-store',signal:ac.signal,redirect:'manual'}).then(r=>{if(!r.ok)throw r.status;return r.json()})
-  .then(d=>{ds[i]=d;try{localStorage.setItem(K(m),JSON.stringify(d))}catch(e){}})
-  .catch(x=>{if(x===0||x===401||x===403)Object.keys(localStorage).filter(z=>z.startsWith('v1|')).forEach(z=>localStorage.removeItem(z));if(ds[i])ds[i]={...ds[i],_cu:1}})
+  .then(d=>{ds[i]=d;if(api==="live")return;try{localStorage.setItem(K(m),JSON.stringify(d))}catch(e){}})
+  .catch(x=>{if(x===0||x===401||x===403)Object.keys(localStorage).filter(z=>z.startsWith('v1|')).forEach(z=>localStorage.removeItem(z));ds[i]=null})
   .finally(()=>{clearTimeout(t);xong[i]=1;goi()})})).then(()=>ds)}
 function soQuyet(ds){if(!ds)return layMay('live',soQuyet);
  let n=0;ds.forEach(d=>{if(d&&d.cho_duyet)n+=Object.values(d.cho_duyet).filter(v=>v.loai==='quyet').length});
@@ -163,7 +163,33 @@ def live() -> dict:
         except Exception:
             tt = dict(tt, moc_1k=None)
         with _khoa: _nho["tt"] = (time.time(), tt)
+    import cho_duyet, web_bang
+    # Doc rieng so viec nho de khong cho bo nho dem 60 giay.
+    def muc(k, v):
+        loc = web_bang.an_nhay_cam
+        return dict(viec=loc(str(v.get("viec", k))), de_xuat=loc(str(v.get("de_xuat", ""))),
+                    tu_ngay=v.get("tu_ngay", ""), loai=cho_duyet.loai(v),
+                    giao_luc=v.get("giao_luc"), chat_giao=v.get("chat_giao"))
+    tt = dict(tt, cho_duyet={k: muc(k, v) for k, v in cho_duyet.doc().items() if isinstance(v, dict)})
     ra = dict(tt)
+    # Chi lay cac viec giao tren web, gioi han du lieu doc moi lan.
+    ra["da_lam"] = []
+    try:
+        with open(cho_duyet.TEP_XONG, "rb") as f:
+            f.seek(max(0, os.fstat(f.fileno()).st_size - 65536))
+            for dong in reversed(f.readlines()):
+                try:
+                    v = json.loads(dong)
+                except ValueError:
+                    continue
+                if not isinstance(v, dict) or not v.get("phien_giao"):
+                    continue
+                ra["da_lam"].append(dict(luc=v.get("luc", ""), viec=web_bang.an_nhay_cam(str(v.get("viec", "")))[:180],
+                                         ket_qua=web_bang.an_nhay_cam(str(v.get("ket_qua", "")))[:300]))
+                if len(ra["da_lam"]) == 5:
+                    break
+    except OSError:
+        pass
     try:
         import db_app
         dau = dt.datetime.combine(dt.date.today(), dt.time()).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
@@ -249,22 +275,32 @@ function tienDo(k){
 }
 const f=n=>n==null?'–':Number(n).toLocaleString('vi-VN'),$=s=>document.querySelector(s);
 function den(c,d){if(!c)return'vang';const l=(d&&d.ok+d.loi)?d.loi/(d.ok+d.loi):0;if(c.o_trong_gb<20||l>.2)return'do';if(c.o_trong_gb<50||l>.1)return'vang';return'xanh'}
-function ve(ds){let tong={fl:0,tang:0,nick:0,ok:0,loi:0};const the=ds.map((d,i)=>{const m=DS_MAY[i];if(!d)return`<div class="the"><h2><span class="den do"></span>${m.ma}</h2><div class="nho">⚠ Máy không trả lời — có thể đang tắt</div></div>`;
- const c=(d.may||{}).chi_so||{},dn=d.dang_nay||{};tong.fl+=c.tong_fl||0;tong.tang+=c.tang_fl_1n||0;tong.nick+=c.nick_doc||0;tong.ok+=dn.ok||0;tong.loi+=dn.loi||0;
- const k=d.moc_1k, dat=k&&k.ngay?k.tren+k.dung:null;
- return`<div class="the"><h2><span class="den ${den(c,dn)}"></span>${m.ma} <span class="nho" style="margin-left:auto">fl lúc ${((d.may||{}).luc||'?').slice(11,16)} · đăng lúc ${(d.luc_live||'').slice(0,5)}</span></h2>
- <div class="luoi"><div class="o"><div class="s">+${f(c.tang_fl_1n)}</div><div class="t">fl 1 ngày</div></div><div class="o"><div class="s">${f(c.tong_fl)}</div><div class="t">tổng fl</div></div>
- <div class="o"><div class="s">${f(c.nick_doc)}</div><div class="t">nick</div></div>
- <div class="o"><div class="s">✅${f(dn.ok)} ❌${f(dn.loi)}</div><div class="t">đăng hôm nay</div></div><div class="o"><div class="s">${f(c.bat_lich)}</div><div class="t">đang bật lịch</div></div>
- <div class="o"><div class="s">${f(dat)}/${f(dat==null?null:dat+k.sat.length)}</div><div class="t">nick ≥1k / ≥500</div></div>
- <div class="o"><div class="s">${f(c.nick_chet)}</div><div class="t">nick chết</div></div><div class="o"><div class="s">${f(c.o_trong_gb)} GB</div><div class="t">ổ trống</div></div>
- <div class="o"><div class="s">${d.tri_duyet_mo??'–'} · ${d.chat_chay||0}</div><div class="t">trình duyệt · chat AI</div></div></div>${tienDo(d.moc_1k)}</div>`}).join('');
- const bc=[];ds.forEach((d,i)=>{if(d)(d.bao_cao_hom_nay||[]).forEach(b=>bc.push({...b,ma:DS_MAY[i].ma,goc:DS_MAY[i].goc}))});
- dat('#noi',`<div class="the"><div class="nho">Cả cụm · ${f(tong.nick)} nick</div><div class="lon">+${f(tong.tang)} fl</div>
- <div class="nho">tổng ${f(tong.fl)} fl · đăng hôm nay ✅ ${f(tong.ok)} ❌ ${f(tong.loi)}</div></div>`+the+
- `<div id="lo">${LO_HTML}</div><div id="ai">${AI_HTML}</div><div id="do">${DO_HTML||'<div class="the tai">Đang tải biểu đồ…</div>'}</div>`);
+function ve(ds,xong){
+ const du=ds.filter(Boolean), con=du.length, dem=d=>Object.values(d.cho_duyet||{}).filter(v=>v.loai==='quyet').length;
+ const tong=lay=>du.length&&du.every(d=>Number.isFinite(lay(d)))?du.reduce((a,d)=>a+lay(d),0):null;
+ const fl=tong(d=>d.may?.chi_so?.tang_fl_1n),nick=tong(d=>d.may?.chi_so?.nick_doc),q=tong(dem);
+ const dat1=tong(d=>d.moc_1k?.ngay?d.moc_1k.tren+d.moc_1k.dung:null);
+ const tang=n=>n>0?'+'+f(n):f(n);
+ const the=ds.map((d,i)=>{
+ const ma=DS_MAY[i].ma;
+ if(!d)return `<div class="the">${ma} · ${xong[i]?'Chưa kết nối, đã loại khỏi tổng':'Đang tải…'}</div>`;
+ const c=d.may?.chi_so||{}, dn=d.dang_nay||{}, k=d.moc_1k;
+ const n=dn.ok+dn.loi, pt=n?Math.round(1000*dn.loi/n)/10:null;
+ return `<section class="the"><h2><span class="den ${den(c,dn)}"></span>${ma}<span class="nho" style="margin-left:auto">${f(c.nick_doc)} nick · ${tang(c.tang_fl_1n)} follow</span></h2>
+ <div class="nho">Đăng hôm nay · ${f(dn.ok)} thành công · <b class="${pt>=10?'xuong':''}">${f(dn.loi)} lỗi${pt==null?'':' ('+f(pt)+'%)'}</b></div>
+ <details data-k="m-${ma}"><summary>Tăng trưởng và nick cần xem</summary>${tienDo(k)}</details>
+ <details data-k="kt-${ma}"><summary>Vận hành máy</summary><div class="nho">${f(c.tong_fl)} follow · ${f(c.bat_lich)} lịch bật · ${f(c.nick_chet)} nick chết<br>${f(c.o_trong_gb)} GB trống · ${f(d.tri_duyet_mo)} trình duyệt · ${f(d.chat_chay)} chat · ${(d.luc_live||'').slice(0,5)}</div></details></section>`}).join('');
+ dat('#noi',`<section class="the tong"><div style="font-size:13px">Đã nhận số từ ${con}/${ds.length} máy · ${f(nick)} nick</div>
+ <div class="lon">${f(dat1)} <span style="font-size:16px">nick đạt 1.000 follow</span></div>
+ <div>${tang(fl)} follow trong ngày · ${f(tong(d=>d.dang_nay?.loi))} lượt đăng lỗi</div></section>
+ <a class="the buoc" href="/can-quyet">${q?f(q)+' việc cần bạn quyết':con===ds.length?'Không có việc chờ duyệt':'Chưa đủ số từ các máy'} <span>›</span></a>`+the+
+ `<details data-k="sau" id="sau" class="the"><summary>Biểu đồ, lô nick và lượt AI</summary><div id="do">${DO_HTML||'Đang tải…'}</div><div id="lo">${LO_HTML}</div><div id="ai">${AI_HTML}</div></details>`);
  soQuyet(ds)}
-let DAU_TIEN=1;function tai(){if(!DAU_TIEN&&document.visibilityState!=='visible')return;DAU_TIEN=0;layMay('live',ve)}/* 16/12: lan dau luon ve (mo o tab nen khong ket "Dang tai") */
+let dangTai=false,lanSau=0;
+function tai(){if(dangTai||document.visibilityState==='hidden'&&document.querySelector('#noi')._h)return;
+ dangTai=true;layMay('live',ve).finally(()=>dangTai=false)}
+function taiSau(){if(!document.querySelector('#sau')?.open||Date.now()-lanSau<600000)return;lanSau=Date.now();taiDo();taiLo();taiAI()}
+document.addEventListener('toggle',e=>{if(e.target.id==='sau')taiSau()},true);
 // ---- bieu do (SVG tu ve, khong thu vien) ----
 let DO_HTML='';
 const MAU=['#2563eb','#f59e0b','#10b981','#ef4444'];
@@ -311,12 +347,18 @@ function veAI(ds){const t={};ds.forEach(a=>((a&&a.ds)||[]).forEach(r=>{const o=t
  dat(document.getElementById('ai'),AI_HTML)}
 function taiAI(){layMay('luot-ai',veAI)}
 function taiDo(){layMay('do',veDo)}
-tai();taiDo();taiLo();taiAI();setInterval(tai,20000);setInterval(()=>{if(document.visibilityState==='visible'){taiDo();taiLo()}},600000);document.addEventListener('visibilitychange',tai);
+tai();setInterval(tai,20000);setInterval(()=>{if(document.visibilityState==='visible')taiSau()},60000);document.addEventListener('visibilitychange',tai);
 """
 
 
 def trang_hom_nay(admin: bool, qua_internet: bool) -> bytes:
-    return khung("Hôm nay", '<div id="noi"><div class="tai">Đang tải…</div></div>', "app", admin, qua_internet, js=JS_HOM_NAY)
+    return khung("Hôm nay", '<div id="noi"><div class="tai">Đang tải…</div></div>', "app", admin, qua_internet, js=JS_HOM_NAY, css_them="""
+#noi{max-width:780px;margin:auto}.tong{background:#123c43;color:white;padding:18px}.tong .lon{color:#a5f3d0;margin:6px 0}
+.buoc{display:flex;justify-content:space-between;align-items:center;color:#125d55;text-decoration:none;font-weight:650}
+.buoc span{font-size:22px}section details{border-top:1px solid #e7eef1;margin-top:9px}
+details summary{padding:12px 0;min-height:44px;font-weight:600;color:#164e63}
+section.the{padding-bottom:8px}section.tong{padding-bottom:18px}
+""")
 
 
 # ---------- trang Nghien cuu (12/12): chu de · thi nghiem · tai lieu — so do web_do.py tinh, khong ton luot AI ----------
@@ -553,17 +595,22 @@ def trang_lenh(qua_internet: bool) -> bytes:
 # ---------- trang Can quyet ----------
 JS_QUYET = r"""
 const $=s=>document.querySelector(s),e=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function tai(){layMay('live',ds=>{
+let dot=0;
+function tai(){const so=++dot;layMay('live',(ds,xong)=>{
+ if(so!==dot)return;
  const q=[],t=[];ds.forEach((d,i)=>{if(!d)return;Object.entries(d.cho_duyet||{}).forEach(([k,v])=>(v.loai==='quyet'?q:t).push({k,...v,m:DS_MAY[i]}))});
  const the=x=>`<div class="the"><div class="nho">${x.m.ma} · từ ${e(x.tu_ngay)}</div><div style="margin:4px 0 6px"><b>${e(x.viec)}</b></div><div class="nho">Đề xuất: ${e(x.de_xuat)}</div>`+
   (ADMIN?`<div id="q-${e(x.m.ma)}-${e(x.k)}"><button class="nut" onclick="quyet('${x.m.goc}','${x.m.ma}','${x.k}','dong_y')">✅ Đồng ý</button> <button class="nut phu" onclick="quyet('${x.m.goc}','${x.m.ma}','${x.k}','khong')">✖ Không</button>
    <a class="nut phu" href="${x.m.goc}/chat?nhap=${encodeURIComponent('Về việc chờ quyết "'+x.k+'" ('+x.viec+'): ')}">💬 Bàn</a></div>`:'')+`</div>`;
- dat('#noi',(q.length?q.map(the).join(''):'<div class="the">✅ Không có việc nào cần bạn quyết.</div>')+
-  (t.length?`<details class="the" data-k="td"><summary>👀 Đang theo dõi (${t.length}) — không cần bạn làm gì</summary>${t.map(x=>`<div class="dong"><b>${e(x.viec)}</b><br><small>${x.m.ma} · ${e(x.de_xuat)}</small></div>`).join('')}</details>`:''));
+ const xongGan=ds.flatMap((d,i)=>(d?.da_lam||[]).map(v=>({...v,may:DS_MAY[i].ma}))).sort((a,b)=>b.luc.localeCompare(a.luc)).slice(0,5);
+ const thieu=ds.map((d,i)=>d?'':DS_MAY[i].ma+(xong[i]?' chưa kết nối':' đang tải')).filter(Boolean);
+ dat('#noi',(thieu.length?'<div class="the">'+thieu.join(' · ')+'</div>':'')+(q.length?q.map(the).join(''):thieu.length?'':'<div class="the">✅ Không có việc nào cần bạn quyết.</div>')+
+  (t.length?`<details class="the" data-k="td"><summary>Đang làm và theo dõi (${t.length})</summary>${t.map(x=>`<div class="dong"><b>${e(x.viec)}</b><br><small>${x.m.ma} · ${x.giao_luc?'Chờ kết quả từ '+e(x.giao_luc.replace('T',' ')):e(x.de_xuat)}</small>${ADMIN&&x.chat_giao?` <a href="${x.m.goc}/chat?c=${encodeURIComponent(x.chat_giao)}">Xem tiến độ</a>`:''}</div>`).join('')}</details>`:'')+
+ (xongGan.length?`<details class="the" data-k="ketqua"><summary>Kết quả gần đây</summary>${xongGan.map(x=>`<div class="dong"><small>${e(x.may)} · ${e(x.luc)}</small><br><b>${e(x.viec)}</b><div>${e(x.ket_qua)}</div></div>`).join('')}</details>`:''));
  const b=document.getElementById('so-quyet');if(b){b.hidden=!q.length;b.textContent=q.length}})}
 function quyet(goc,may,ma,y){const ghi=y==='dong_y'?prompt('Đồng ý — Claude sẽ làm theo đề xuất. Ghi thêm gì không? (để trống cũng được)',''):'';if(ghi===null)return;
- if(y==='khong'&&!confirm('Không làm việc này?'))return;const o=document.getElementById('q-'+may+'-'+ma);o.innerHTML='<span class="nho">⏳ Đang ghi…</span>';
- fetch(goc+'/app/api/quyet',{method:'POST',body:new URLSearchParams({ma,y,ghi:ghi||''})}).then(r=>r.json()).then(d=>{o.innerHTML='<span class="nho">'+(d.ok?'✅ ':'⚠️ ')+e(d.tb)+'</span>'+(d.chat?` <a class="nut phu" href="${goc}/chat?c=${d.chat}">Xem Claude làm</a>`:'');soQuyet()}).catch(x=>o.textContent='Lỗi: '+x)}
+ if(y==='khong'&&!confirm('Không làm việc này?'))return;++dot;const o=document.getElementById('q-'+may+'-'+ma);o.innerHTML='<span class="nho">⏳ Đang ghi…</span>';
+ fetch(goc+'/app/api/quyet',{method:'POST',body:new URLSearchParams({ma,y,ghi:ghi||''})}).then(r=>r.json()).then(d=>{o.innerHTML='<span class="nho">'+(d.ok?'✅ ':'⚠️ ')+e(d.tb)+'</span>'+(d.chat?` <a class="nut phu" href="${goc}/chat?c=${d.chat}">Xem Claude làm</a>`:'');setTimeout(tai,1800)}).catch(x=>{o.textContent='Chưa xác nhận được. Đang kiểm tra lại…';setTimeout(tai,2000)})}
 tai();setInterval(()=>{if(document.visibilityState==='visible')tai()},30000);
 """
 

@@ -85,6 +85,21 @@ def sat_gio(pid, c):
     return [q for m, q in lich_tp.get(c, []) if q != pid for g in gio.get(pid, []) if kc(m, g) < TRANH]
 
 
+# 16/12: nhieu server Nord (ca server trong) tra 407 cho MOI acc → thu that 1 lan truoc khi chon (bo qua: --khong-thu)
+_song = {}
+
+
+def song(h, u, p):
+    if "--khong-thu" in sys.argv:
+        return True
+    if h not in _song:
+        import subprocess
+        r = subprocess.run(["curl", "-s", "-o", "NUL", "-w", "%{http_code}", "-m", "15", "-x", f"https://{h}:89",
+                            "-U", f"{u}:{p}", "https://www.tiktok.com/robots.txt"], capture_output=True, text=True)
+        _song[h] = r.returncode == 0 and r.stdout[:1] in "23"
+    return _song[h]
+
+
 ke_hoach, cache = {}, {}
 for pid in ids:
     host = hien[pid][0]
@@ -101,6 +116,12 @@ for pid in ids:
             cache[(c, "day_du")] = True
             cache[c] = [h for h in nord_chung.server_us_day_du(c, dung, LOAD_MAX) if re.match(r"us\d+\.proxy\.nordvpn\.com$", h)]
             con = [h for h in cache[c] if h not in dung]
+        for h in con:
+            if song(h, hien[pid][1], hien[pid][2]):
+                break
+        else:
+            h = None
+        con = [h] if h else []
         if con:
             moi, city_moi = con[0], c
             break

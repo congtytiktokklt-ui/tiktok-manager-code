@@ -39,11 +39,14 @@ def main(that: bool = False) -> int:
         with open(TEP, encoding="utf-8") as f: dg = json.load(f) or {}
     except (OSError, ValueError):
         dg = {}
+    if that and dg.get("ngay_tu_cham") == dt.date.today().isoformat():
+        print("Da cham hom nay, khong nhan lap trong so.")
+        return 0
     ts = dict(dg.get("trong_so") or {})
     ly_do = dict(dg.get("ly_do") or {})
 
     cd_data = web_do.chu_de().get("ds") or []
-    fl_hop_le = [x["fl_ngay"] for x in cd_data if (x.get("n_fl") or 0) >= NICK_TOI_THIEU and x.get("fl_ngay") is not None]
+    fl_hop_le = [x["fl_on_dinh"] for x in cd_data if (x.get("n_fl") or 0) >= NICK_TOI_THIEU and x.get("fl_on_dinh") is not None]
     if not fl_hop_le:
         print("Chua du so lieu chu de de cap nhat trong so.")
         return 0
@@ -51,7 +54,7 @@ def main(that: bool = False) -> int:
     hom = dt.date.today().isoformat()
     doi = []
     for x in cd_data:
-        if (x.get("n_fl") or 0) < NICK_TOI_THIEU or x.get("fl_ngay") is None:
+        if (x.get("n_fl") or 0) < NICK_TOI_THIEU or x.get("fl_on_dinh") is None:
             continue
         lon_vn = x["chu_de"]
         lon_key = next((k for k, v in cdl.TEN_VN.items() if v == lon_vn), None)
@@ -61,17 +64,17 @@ def main(that: bool = False) -> int:
         if not nhan_kho:
             continue
         cu = float(ts.get(nhan_kho, 1.0))
-        ty_so = max(0.3, min(2.5, x["fl_ngay"] / tv_may))
+        ty_so = max(0.3, min(2.5, x["fl_on_dinh"] / tv_may))
         muc = max(SAN, min(TRAN, round(cu * (0.6 + 0.4 * ty_so), 2)))
         tran_tren = round(cu * (1 + GIOI_HAN_DOI), 2)
         tran_duoi = round(cu * (1 - GIOI_HAN_DOI), 2)
         moi = round(max(SAN, min(TRAN, max(tran_duoi, min(tran_tren, muc)))), 2)
         if abs(moi - cu) >= 0.05:
-            doi.append((nhan_kho, lon_vn, cu, moi, x["fl_ngay"], x["n_fl"]))
+            doi.append((nhan_kho, lon_vn, cu, moi, x["fl_on_dinh"], x["n_fl"]))
             ts[nhan_kho] = moi
-            ly_do[nhan_kho] = f"{hom}: +fl {x['fl_ngay']}/ngay (TV {tv_may:.2f}, {x['n_fl']} nick) -> {cu}->{moi}"
+            ly_do[nhan_kho] = f"{hom}: +fl da han che dot bien {x['fl_on_dinh']}/ngay (TV {tv_may:.2f}, {x['n_fl']} nick) -> {cu}->{moi}"
 
-    print(f"Trung vi may: {tv_may:.2f} fl/nick/ngay | Thay doi de xuat: {len(doi)} chu de")
+    print(f"Diem tang da han che dot bien, trung vi may: {tv_may:.2f} fl/nick/ngay | Thay doi de xuat: {len(doi)} chu de")
     for nk, vn, cu, moi, fln, n in doi:
         print(f"  {nk:26} ({vn}): {cu} -> {moi}  [+fl {fln}, {n} nick]")
     if not that:
@@ -83,6 +86,7 @@ def main(that: bool = False) -> int:
         dg["trong_so"] = ts
         dg["ly_do"] = ly_do
         dg["cap_nhat"] = hom
+        dg["ngay_tu_cham"] = hom
         tam = TEP + ".tmp"
         with open(tam, "w", encoding="utf-8") as f:
             json.dump(dg, f, ensure_ascii=False, indent=1)

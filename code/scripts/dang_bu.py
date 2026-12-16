@@ -131,7 +131,8 @@ def kich(pid, x):
 def ung_vien(c, tt):
     now = dt.datetime.now()
     hom_nay = now.date()
-    da_ban = {int(x) for x in doc(os.path.join(DA, "data", "da_ban.json"), []) if str(x).isdigit()}
+    from tinh_hinh_dang_bai import acc_da_ban
+    da_ban = acc_da_ban(c)
     lich = {p: (json.loads(ts or "[]"), ai, lang) for p, ts, ai, lang in c.execute(
         "select s.profile_id, s.time_slots, s.use_ai_content, s.ai_target_lang from profile_schedules s "
         "join profiles p on p.id = s.profile_id where s.enabled = 1 and p.deleted_at is null")}
@@ -166,7 +167,14 @@ def ung_vien(c, tt):
         if sau <= CACH_KHUNG_SAU or truoc <= CACH_KHUNG_TRUOC: bo[p] = f"sát khung lịch (còn {sau:.0f}′ / qua {truoc:.0f}′) → lượt sau"; continue
         chon.append({"pid": p, "loi_id": cuoi[0], "loi": cuoi[2][:120], "luc_loi": cuoi[3].strftime("%H:%M"),
                      "ai": bool(ai), "lang": lang or "en", "lan": lan + 1, "proxy": proxy})
-    chon.sort(key=lambda x: (x["proxy"], x["lan"]))   # nick chua thu lan nao di truoc, nick loi proxy de cuoi
+    uu_tien = {}
+    if len(chon) > 1:
+        try:
+            from moc_1k import do_moc
+            uu_tien = {x["pid"]: x["fl"] for x in do_moc(c)["sat"]}
+        except (OSError, ValueError, KeyError, TypeError, ImportError):
+            pass
+    chon.sort(key=lambda x: (x["proxy"], x["lan"], -uu_tien.get(x["pid"], 0)))   # nick chua thu lan nao di truoc, nick loi proxy de cuoi
     return chon[:TOI_DA_LUOT], bo
 
 

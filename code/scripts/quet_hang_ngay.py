@@ -32,19 +32,23 @@ def main():
     ds, kq = os.path.join(TM, f"ds_quet_{ddmm}.json"), os.path.join(TM, f"quet_{ddmm}.jsonl")
     if not os.path.exists(os.path.join(TM, "profile_doc.txt")):
         raise SystemExit("CHƯA có data/sheet_tt_us/profile_doc.txt → chưa chọn profile đọc → làm màn hỏi đáp (skill: references/00_hoi_dap.md, nhóm C) trước.")
+    ma_doc = 0
     if "--bo-quet" not in sys.argv:
         if chay(os.path.join(S, "lap_ds_quet_follower.py"), ds): raise SystemExit("Lỗi lập danh sách — DỪNG.")
         if chay(os.path.join(S, "doc_bio.py"), "--mo"): raise SystemExit("Không mở được profile đọc — DỪNG (app có đang mở?).")
         try:
-            chay(os.path.join(S, "doc_bio.py"), ds, kq)
+            ma_doc = chay(os.path.join(S, "doc_bio.py"), ds, kq)
         finally:
             chay(os.path.join(S, "doc_bio.py"), "--dong")
-    can = len(json.load(open(ds, encoding="utf-8"))) if os.path.exists(ds) else 0
-    co = sum(1 for d in open(kq, encoding="utf-8") if d.strip()) if os.path.exists(kq) else 0
-    print(f"\nĐã đọc {co}/{can} nick → {kq}")
-    if co < can:
-        print("CHƯA ĐỦ — có thể TikTok chặn tạm. Đợi 15 phút rồi chạy lại đúng lệnh này (nó tự đọc tiếp nick còn thiếu).")
-        if co < 0.9 * can: raise SystemExit(1)
+    from chat_luong_quet import so
+    q = so()["fl"]
+    if not q["can"] or not q["co_tep"]:
+        raise SystemExit("Thiếu danh sách hoặc kết quả quét.")
+    print(f"Đọc đúng {q['doc']}/{q['can']} nick, lỗi {q['loi']}, chưa quét {q['thieu']}, dòng hỏng {q['hong']}")
+    if q["hong"] or ma_doc or q["thieu"]:
+        raise SystemExit("Lượt quét chưa hoàn tất. Kiểm tra trước khi dùng kết quả.")
+    if q["doc"] < 0.9 * q["can"]:
+        raise SystemExit("Dưới 90% nick có số hợp lệ, không kết luận từ dữ liệu này.")
     truoc = sorted((f for f in glob.glob(os.path.join(TM, "quet_*.jsonl")) if os.path.abspath(f) != os.path.abspath(kq)),
                    key=os.path.getmtime)
     if truoc:

@@ -158,8 +158,9 @@ def live() -> dict:
             import db_app
             from contextlib import closing
             from moc_1k import do_moc
+            import chat_luong_quet
             with closing(db_app.ket_noi()) as ket:
-                tt = dict(tt, moc_1k=do_moc(ket, chi_tiet=True))
+                tt = dict(tt, moc_1k=do_moc(ket, chi_tiet=True), quet=chat_luong_quet.so())
         except Exception:
             tt = dict(tt, moc_1k=None)
         with _khoa: _nho["tt"] = (time.time(), tt)
@@ -288,6 +289,7 @@ function ve(ds,xong){
  const n=dn.ok+dn.loi, pt=n?Math.round(1000*dn.loi/n)/10:null;
  return `<section class="the"><h2><span class="den ${den(c,dn)}"></span>${ma}<span class="nho" style="margin-left:auto">${f(c.nick_doc)} nick · ${tang(c.tang_fl_1n)} follow</span></h2>
  <div class="nho">Đăng hôm nay · ${f(dn.ok)} thành công · <b class="${pt>=10?'xuong':''}">${f(dn.loi)} lỗi${pt==null?'':' ('+f(pt)+'%)'}</b></div>
+ <div class="nho">${d.quet?Object.entries(d.quet).map(([ten,z])=>(ten==='fl'?'Follow':'View')+' · '+(!z.co_tep?'chưa quét':f(z.doc)+' đọc được, '+f(z.loi)+' lỗi'+(z.thieu==null?', chưa rõ số thiếu':z.thieu?', thiếu '+f(z.thieu):'')+(z.hong?', dòng hỏng '+f(z.hong):''))).join('<br>'):'Chưa có số quét'}</div>
  <details data-k="m-${ma}"><summary>Tăng trưởng và nick cần xem</summary>${tienDo(k)}</details>
  <details data-k="kt-${ma}"><summary>Vận hành máy</summary><div class="nho">${f(c.tong_fl)} follow · ${f(c.bat_lich)} lịch bật · ${f(c.nick_chet)} nick chết<br>${f(c.o_trong_gb)} GB trống · ${f(d.tri_duyet_mo)} trình duyệt · ${f(d.chat_chay)} chat · ${(d.luc_live||'').slice(0,5)}</div></details></section>`}).join('');
  dat('#noi',`<section class="the tong"><div style="font-size:13px">Đã nhận số từ ${con}/${ds.length} máy · ${f(nick)} nick</div>
@@ -380,7 +382,7 @@ JS_NC = r"""
 const f=(n,d=0)=>n==null?'–':Number(n).toLocaleString('vi-VN',{maximumFractionDigits:d}),$=s=>document.querySelector(s),
  e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let MUC=new URLSearchParams(location.search).get('muc')||localStorage.nc_muc||'cd',DL={};
-const NHAN={thang:['✅ THẮNG','n-thang'],thua:['❌ THUA','n-thua'],trai_chieu:['↕ Trái chiều','n-ngang'],ngang:['= Ngang','n-ngang'],
+const NHAN={thang:['✅ THẮNG','n-thang'],thua:['❌ THUA','n-thua'],trai_chieu:['↕ Trái chiều','n-ngang'],ngang:['Chưa rõ khác biệt','n-ngang'],
  som_thang:['↗ Nghiêng thắng (chưa đủ ngày)','n-som'],som_thua:['↘ Nghiêng thua (chưa đủ ngày)','n-som'],som_trai_chieu:['↕ Trái chiều (sớm)','n-som'],
  dang_chay:['⏳ Đang chạy','n-chay'],thieu_so:['… Chưa đủ số','n-ngang']};
 function chon(m){MUC=m;localStorage.nc_muc=m;document.querySelectorAll('.chon button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));ve()}
@@ -423,7 +425,7 @@ function veTN(ds){
    <span>+fl/nick/ngày</span><b>${f(T.fl_ngay,2)}${t(x.t_fl)}</b><b>${f(C.fl_ngay,2)}</b>
    <span>% ≥1k view</span><b>${f(T.pt_1k,1)}</b><b>${f(C.pt_1k,1)}</b><span>% 0 view</span><b>${f(T.pt_0view,1)}</b><b>${f(C.pt_0view,1)}</b></div>
   ${x.tong_ngay?`<div class="thanh"><i style="width:${pt}%"></i></div>`:''}
-  <div class="nho" style="margin-top:6px">Độ tin: view t=${x.t_view??'–'} · fl t=${x.t_fl??'–'} (≥1,96 = chắc 95%, có ●)${x.buoc_ap?' · bước áp: '+e(x.buoc_ap):''}</div>
+  <div class="nho" style="margin-top:6px">Chỉ số chính · ${x.chi_so_chinh==='fl'?'Follow/ngày':'Lượt xem sau 48 giờ'} · view t=${x.t_view??'–'} · fl t=${x.t_fl??'–'} (● khi |t| ≥ 1,96, cần kiểm tra trước khi áp dụng)${x.buoc_ap?' · bước áp: '+e(x.buoc_ap):''}</div>
   ${ADMIN&&['thang','thua','trai_chieu','ngang'].includes(x.ket_luan)?`<a class="nut" href="${DS_MAY.find(m=>m.ma===x.may).goc}/chat?nhap=${encodeURIComponent('Thí nghiệm "'+x.ma+'" ('+x.ten+') web báo '+nh+'. Xem số rồi đề xuất áp/bỏ (ngắn): ')}">💬 Quyết với Claude</a>`:''}</div>`}).join('')+
   '<div class="nho">Máy tự so: mỗi nick 1 điểm (trung bình log view các bài từ ngày bắt đầu, ≥48h tuổi) · +fl từ quét hằng ngày. Kết luận khi 1 chỉ số chắc 95% và chỉ số kia không ngược chiều.</div>'}
 function veTL(ds){

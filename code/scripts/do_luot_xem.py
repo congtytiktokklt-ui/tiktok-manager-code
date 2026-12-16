@@ -29,11 +29,14 @@ GIU = ("awemeId", "createTime", "play", "like", "comment", "share", "save", "isP
 
 def ds_nick():
     c = db_app.ket_noi()
-    try: da_ban = {int(x) for x in json.load(open(os.path.join(DA, "data", "da_ban.json"), encoding="utf-8"))}
-    except Exception: da_ban = set()
-    ban_f = {r[0] for r in c.execute("select id from folders where upper(name) like '%BÁN%' or name like '%BÁN%'")}
-    return [r[0] for r in c.execute("""select s.profile_id, p.folder_id from profile_schedules s join profiles p on p.id=s.profile_id
-             where s.enabled=1 and p.deleted_at is null order by s.profile_id""") if r[0] not in da_ban and r[1] not in ban_f]
+    from tinh_hinh_dang_bai import acc_da_ban
+    try:
+        ban = acc_da_ban(c)
+        return [p for p, in c.execute("""select distinct s.profile_id from profile_schedules s
+                join profiles p on p.id=s.profile_id where s.enabled=1 and p.deleted_at is null
+                order by s.profile_id""") if p not in ban]
+    finally:
+        c.close()
 
 
 def co_bop(v):
@@ -145,5 +148,11 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if "--tinh" not in a:
         pids = [int(x) for x in a[a.index("--chi") + 1].split(",")] if "--chi" in a else ds_nick()
+        if "--chi" not in a:
+            ds = os.path.join(OUT, f"ds_{DDMM}.json")
+            if not os.path.exists(ds) or dt.date.fromtimestamp(os.path.getmtime(ds)).year != dt.date.today().year:
+                with open(ds + ".tmp", "w", encoding="utf-8") as f:
+                    json.dump(pids, f)
+                os.replace(ds + ".tmp", ds)
         if not do(pids): sys.exit(2)
     tinh()

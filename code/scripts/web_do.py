@@ -82,6 +82,7 @@ def fl_theo_ngay() -> dict[str, dict[int, int]]:
     """{'2026-12-12': {pid: fl}} tu data/sheet_tt_us/quet_<ddmm>.jsonl (21 tep moi nhat)."""
     def lam():
         ra = {}
+        from chat_luong_quet import hop_le
         for p in sorted(glob.glob(os.path.join(DA, "data", "sheet_tt_us", "quet_[0-9][0-9][0-9][0-9].jsonl")), key=os.path.getmtime)[-21:]:
             m = {}
             ngay = None
@@ -89,10 +90,13 @@ def fl_theo_ngay() -> dict[str, dict[int, int]]:
                 for l in fp:
                     try: d = json.loads(l)
                     except ValueError: continue
-                    if d.get("code") in (None, 0, "0") and d.get("fl") is not None and d.get("pid") is not None:
+                    if isinstance(d, dict) and hop_le(d) and str(d.get("pid", "")).isdigit():
                         m[int(d["pid"])] = int(d["fl"])
                         if not ngay and d.get("luc"):
-                            ngay = (dt.datetime.fromisoformat(d["luc"].replace("Z", "+00:00")).astimezone()).date().isoformat()
+                            try:
+                                ngay = dt.datetime.fromisoformat(str(d["luc"]).replace("Z", "+00:00")).astimezone().date().isoformat()
+                            except (ValueError, OverflowError, OSError):
+                                continue
             if m and ngay: ra[ngay] = m
         return ra
     return _nho_tam("fl", 600, lam)
@@ -101,7 +105,7 @@ def fl_theo_ngay() -> dict[str, dict[int, int]]:
 def _view48(r) -> float | None:
     if (r.get("tuoi_video_h") or 0) < 48: return None
     v = r.get("view_48h")
-    return float(v if v is not None else (r.get("play") or 0))
+    return float(v) if isinstance(v, (int, float)) and v >= 0 else None
 
 
 def _fl_ngay(pid, tu: str, fl) -> float | None:
@@ -123,9 +127,24 @@ def _welch(a: list[float], b: list[float]):
     return ma - mb, ((ma - mb) / se if se > 0 else 0.0)
 
 
+def ket_luan(chinh, tv, tf, du_ngay):
+    # Chi so phu khong duoc tu quyet dinh thang/thua.
+    t, phu = (tf, tv) if chinh == "fl" else (tv, tf)
+    if t is None:
+        return "thieu_so"
+    if abs(t) < 1.96:
+        return "ngang" if du_ngay else "dang_chay"
+    kl = "thang" if t > 0 else "thua"
+    if phu is not None and abs(phu) >= 1.96 and t * phu < 0:
+        kl = "trai_chieu"
+    return kl if du_ngay else "som_" + kl
+
+
 def _nhom_so(pids, tu: str, den: str | None, kv, fl) -> dict:
     """So lieu 1 nhom nick: bai dang tu ngay `tu` (toi `den`), >=48h tuoi."""
     log_nick, tv_nick, n_bai, n0, n1k, flv = [], [], 0, 0, 0, []
+    if den:
+        fl = {k: v for k, v in fl.items() if k <= den}
     for p in pids:
         vs = [_view48(r) for r in kv.get(p, []) if (r.get("ngay") or "") >= tu and (not den or r["ngay"] <= den)]
         vs = [v for v in vs if v is not None]
@@ -137,7 +156,7 @@ def _nhom_so(pids, tu: str, den: str | None, kv, fl) -> dict:
     return {"nick": len(pids), "nick_co_bai": len(log_nick), "bai": n_bai,
             "view_tv": round(st.median(tv_nick)) if tv_nick else None,
             "pt_0view": round(100 * n0 / n_bai, 1) if n_bai else None, "pt_1k": round(100 * n1k / n_bai, 1) if n_bai else None,
-            "fl_ngay": round(st.mean(flv), 2) if flv else None, "_log": log_nick, "_fl": [math.log1p(max(x, 0)) for x in flv]}
+            "fl_ngay": round(st.mean(flv), 2) if flv else None, "_log": log_nick, "n_fl": len(flv), "_fl": [math.copysign(math.log1p(abs(x)), x) for x in flv]}
 
 
 _NHOM_T = {"t", "thu", "co", "75s", "moi", "test", "a"}
@@ -188,20 +207,14 @@ def thi_nghiem() -> dict:
         ra = []
         for t in ds:
             if not t["bat_dau"]: continue
-            a = _nhom_so(t["T"], t["bat_dau"], None, kv, fl); b = _nhom_so(t["C"], t["bat_dau"], None, kv, fl)
+            a = _nhom_so(t["T"], t["bat_dau"], t["ngay_so"] or None, kv, fl); b = _nhom_so(t["C"], t["bat_dau"], t["ngay_so"] or None, kv, fl)
             dv, tv = _welch(a["_log"], b["_log"]); df, tf = _welch(a["_fl"], b["_fl"])
-            chinh = "fl" if t.get("loai") in ("cham", "nick_moi") else "view"
+            chinh = "fl" if (t.get("loai") in ("cham", "nick_moi") or
+                             str(t.get("cach_so") or "").lower().startswith("+fl/ngày")) else "view"
             du_ngay = bool(t["ngay_so"]) and hn >= t["ngay_so"]
-            # ket luan theo CA 2 chi so (view/bai + fl/ngay): 1 cai ro (|t|>=1.96) ma cai kia khong ro nguoc chieu
-            ro = lambda x: x is not None and abs(x) >= 1.96  # noqa: E731
-            len_ = any(ro(x) and x > 0 for x in (tv, tf)); xuong = any(ro(x) and x < 0 for x in (tv, tf))
-            if tv is None and tf is None: kl = "thieu_so"
-            elif len_ and xuong: kl = "trai_chieu"
-            elif len_: kl = "thang"
-            elif xuong: kl = "thua"
-            elif du_ngay: kl = "ngang"
-            else: kl = "dang_chay"
-            if not du_ngay and kl in ("thang", "thua", "trai_chieu"): kl = "som_" + kl     # nghieng som — chua toi ngay so
+            kl = ket_luan(chinh, tv, tf, du_ngay)
+            if set(t["T"]) & set(t["C"]) or any(len(set(t[k])) != len(t[k]) for k in ("T", "C")):
+                kl = "thieu_so"
             ngay_qua = (HOM_NAY() - dt.date.fromisoformat(t["bat_dau"])).days
             tong = (dt.date.fromisoformat(t["ngay_so"]) - dt.date.fromisoformat(t["bat_dau"])).days if t["ngay_so"] else None
             ra.append({k: t.get(k) for k in ("ma", "ten", "loai", "bat_dau", "ngay_so", "trang_thai", "nguon", "buoc_ap", "cach_so")}

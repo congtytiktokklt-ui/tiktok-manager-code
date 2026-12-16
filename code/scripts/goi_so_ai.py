@@ -26,10 +26,24 @@ def _j(p, mac=None):
 
 
 def goi() -> dict:
-    import web_app
+    import web_app, cho_duyet, chat_luong_quet, moc_1k, db_app
+    import datetime as dt
+    from contextlib import closing
+    quet = chat_luong_quet.so()
+    with closing(db_app.ket_noi()) as c:
+        moc = moc_1k.do_moc(c, chi_tiet=True)
     chuoi = web_app.chuoi_do(8)
     hom = chuoi[-1] if chuoi else {}
     canh = []   # (muc, chu)
+    if not hom or hom.get("ngay") != dt.date.today().isoformat():
+        canh.append(("DO", "Chưa có bảng chỉ số hôm nay"))
+    for ten, q in quet.items():
+        if not q["co_tep"] or not q["doc"] or q["hong"] or (ten == "fl" and not q["can"]):
+            canh.append(("DO", f"{ten} thiếu dữ liệu hoặc dòng hỏng, chưa kết luận"))
+        elif q["loi"] or q["thieu"]:
+            thieu = q["loi"] + (q["thieu"] or 0)
+            canh.append(("DO" if thieu > (q["doc"] + thieu) * .1 else "VANG",
+                         f"{ten} {thieu} nick chưa có số hợp lệ, không tính bằng 0"))
     if hom:
         n = (hom.get("ok24") or 0) + (hom.get("loi24") or 0)
         pl = 100 * (hom.get("loi24") or 0) / n if n else 0
@@ -60,16 +74,19 @@ def goi() -> dict:
         if n >= 20 and x["bai_loi"] / n >= 0.2: canh.append(("DO", f"lô {x['lo']} lỗi đăng {100 * x['bai_loi'] // n}%"))
         if (x.get("pt_0view") or 0) >= 15: canh.append(("VANG", f"lô {x['lo']} 0 view {x['pt_0view']}%"))
     tn = web_do.thi_nghiem()["ds"]
-    tn_gon = [{"ma": x["ma"], "kl": x["ket_luan"], "so": x["ngay_so"], "view": [x["T"]["view_tv"], x["C"]["view_tv"], x["t_view"]],
+    if len(tn) >= 2:
+        canh.append(("VANG", f"{len(tn)} thí nghiệm chưa chốt, chưa mở thêm"))
+    tn_gon = [{"chinh": x["chi_so_chinh"], "ma": x["ma"], "kl": x["ket_luan"], "so": x["ngay_so"], "view": [x["T"]["view_tv"], x["C"]["view_tv"], x["t_view"]],
                "fl": [x["T"]["fl_ngay"], x["C"]["fl_ngay"], x["t_fl"]]} for x in tn]
     for x in tn:
         if x["ket_luan"] in ("thang", "thua", "trai_chieu", "ngang"): canh.append(("VANG", f"thí nghiệm {x['ma']} đã {x['ket_luan']} — cần quyết áp/bỏ"))
     cd = web_do.chu_de()["ds"]
     cd_gon = [{"cd": x["chu_de"], "nick": x["nick"], "fl": x["fl_ngay"], "tv": x["view_tv"], "1k": x["pt_1k"], "xu": x["xu_huong_pt"],
                "ts": x["trong_so"], "thu": x["thu"]} for x in cd if x["nick"] >= 3]
-    cho = {k: (v.get("viec") or k)[:90] for k, v in (_j("data/cho_duyet.json", {}) or {}).items() if isinstance(v, dict)}
+    quyet, theo = cho_duyet.chia()
+    cho = {k: (v.get("viec") or k)[:90] for k, v in quyet.items()}
     den = "DO" if any(m == "DO" for m, _ in canh) else "VANG" if canh else "XANH"
-    return {"may": (_j("data/may.json", {}) or {}).get("ma_may"), "den": den, "canh": [f"{m}: {c}" for m, c in canh],
+    return {"quet": quet, "moc": moc, "theo_doi": len(theo), "may": (_j("data/may.json", {}) or {}).get("ma_may"), "den": den, "canh": [f"{m}: {c}" for m, c in canh],
             "chi_so_7n": [{k: x.get(k) for k in ("ngay", "tong_fl", "tang_fl_1n", "tang_fl_tb_nick", "ok24", "loi24", "nick_doc", "bat_lich", "view_tv", "dung_yen")}
                           for x in chuoi],
             "lo_nick": [{k: x[k] for k in ("lo", "nick", "bat_lich", "bai_ok", "bai_loi", "view_tv", "pt_0view", "co_fl", "fl_ngay")} for x in lo],
@@ -81,13 +98,18 @@ if __name__ == "__main__":
     if "--json" in sys.argv: print(json.dumps(g, ensure_ascii=False)); sys.exit(0)
     print(f"GÓI SỐ {g['may']} — ĐÈN {g['den']}")
     print("Cảnh báo:", "; ".join(g["canh"]) or "không")
+    print("Quét (đọc/lỗi/chưa quét):", " ".join(f"{k} {v['doc']}/{v['loi']}/{v['thieu'] if v['thieu'] is not None else '?'}" for k,v in g["quet"].items()))
+    m = g["moc"]
+    if m.get("ngay"):
+        n = m["nhom"]
+        print(f"{m['ngay']} ≥1k {m['tren']+m['dung']}, ngày 15 đạt {n['dat']}/{n['co_so']}, 7–14 ngày có view ít follow {n['som']}, ưu tiên", [x["pid"] for x in n["canh_bao"]])
     print("Chỉ số 7 ngày (ngày tong_fl +fl +fl/nick ok/lỗi nick bật view_tv đứng_im):")
     for x in g["chi_so_7n"]:
         print(f"  {x['ngay']} {x['tong_fl']} +{x['tang_fl_1n']} {x['tang_fl_tb_nick']} {x['ok24']}/{x['loi24']} {x['nick_doc']} {x['bat_lich']} {x['view_tv']} {x['dung_yen']}")
     print("Lô nick (lô nick bật ok/lỗi view_tv %0v có_fl +fl/ngày):")
     for x in g["lo_nick"]: print(f"  {x['lo']} {x['nick']} {x['bat_lich']} {x['bai_ok']}/{x['bai_loi']} {x['view_tv']} {x['pt_0view']} {x['co_fl']} {x['fl_ngay']}")
     print("Thí nghiệm (mã kết_luận ngày_so | view T/C/t | fl T/C/t):")
-    for x in g["thi_nghiem"]: print(f"  {x['ma']} {x['kl']} {x['so']} | {x['view']} | {x['fl']}")
+    for x in g["thi_nghiem"]: print(f"  {x['ma']} chính={x['chinh']} {x['kl']} {x['so']} | {x['view']} | {x['fl']}")
     print("Chủ đề (chủ_đề nick +fl/nick tv %1k xu% trọng_số thử):")
     for x in g["chu_de"]: print(f"  {x['cd']} {x['nick']} {x['fl']} {x['tv']} {x['1k']} {x['xu']} {x['ts']} {x['thu'] or ''}")
     print("Chờ người dùng quyết:", "; ".join(f"{k}: {v}" for k, v in g["cho_duyet"].items()) or "không")

@@ -357,16 +357,27 @@ function veTN(ds){
   ${ADMIN&&['thang','thua','trai_chieu','ngang'].includes(x.ket_luan)?`<a class="nut" href="${DS_MAY.find(m=>m.ma===x.may).goc}/chat?nhap=${encodeURIComponent('Thí nghiệm "'+x.ma+'" ('+x.ten+') web báo '+nh+'. Xem số rồi đề xuất áp/bỏ (ngắn): ')}">💬 Quyết với Claude</a>`:''}</div>`}).join('')+
   '<div class="nho">Máy tự so: mỗi nick 1 điểm (trung bình log view các bài từ ngày bắt đầu, ≥48h tuổi) · +fl từ quét hằng ngày. Kết luận khi 1 chỉ số chắc 95% và chỉ số kia không ngược chiều.</div>'}
 function veTL(ds){
- const tl=[],db=[];ds.forEach((d,i)=>{if(!d)return;(d.tai_lieu||[]).forEach(x=>tl.push({...x,m:DS_MAY[i]}));if(d.don_bay&&d.don_bay.noi_bat)db.push({...d.don_bay,m:DS_MAY[i]})});
+ const tl=[],db=[],stNg=[],ngNo=[],sk=[];
+ ds.forEach((d,i)=>{if(!d)return;const m=DS_MAY[i];
+  (d.tai_lieu||[]).forEach(x=>tl.push({...x,m}));
+  if(d.don_bay&&d.don_bay.noi_bat)db.push({...d.don_bay,m});
+  (d.studio_ngach||[]).forEach(x=>stNg.push({...x,may:m.ma}));
+  (d.ngach_dang_len||[]).forEach(x=>ngNo.push({...x,may:m.ma}));
+  if(d.san_kenh_no&&d.san_kenh_no.luc)sk.push({...d.san_kenh_no,m})});
+ stNg.sort((a,b)=>(b.fl_1k_studio||0)-(a.fl_1k_studio||0));
  const nb=x=>Array.isArray(x)?x.map(y=>`<li>${e(typeof y==='string'?y:JSON.stringify(y))}</li>`).join(''):`<li>${e(typeof x==='string'?x:JSON.stringify(x))}</li>`;
- return db.map(d=>`<div class="the"><h2>💡 Phát hiện đòn bẩy +fl — ${d.m.ma}</h2><div class="nho">${e(d.luc||'')} · ${f(d.n_nick)} nick · +fl TB ${f(d.tb,2)} · đứng im ${f(d.pt_dung_im,1)}%</div><ul style="padding-left:18px;margin:6px 0">${nb(d.noi_bat)}</ul></div>`).join('')+
+ return (stNg.length?`<div class="the"><h2>📊 Top ngách kéo follow/1k view (TikTok Studio)</h2>${stNg.slice(0,10).map(x=>`<div class="dong"><b>${e(x.chu_de)} › ${e(x.ngach)}</b> (${e(x.may)})<br><small><b>${f(x.fl_1k_studio,2)} fl/1k</b> · xem hết ${f(x.xem_het_tv,1)}% · ${f(x.xem_tb_giay_tv,1)}s · +${f(x.fl_moi_tong)} fl (${x.so_video} vid)</small></div>`).join('')}</div>`:'')+
+  ((ngNo.length||sk.length)?`<div class="the"><h2>🔥 Ngách đang nổ & Kênh anh em mới săn</h2>${ngNo.slice(0,6).map(x=>`<div class="dong"><b>${e(x.ngach)}</b> (${e(x.may)}) · ${x.so_video} vid nổ · ${f(x.view_tong)} view${x.fl_moi_studio!=null?' · +'+f(x.fl_moi_studio)+' fl Studio':''}</div>`).join('')}${sk.map(s=>`<div class="dong"><b>Săn kênh nổ (${e(s.m.ma)})</b> · ${e(s.luc)} · chấm ${s.da_cham||0} → đạt <b>${s.dat||0}</b>${(s.kenh_dat||[]).slice(0,5).map(k=>`<br><small>✅ <a href="${e(k.link)}" target="_blank">${e(k.handle||k.ten)}</a> (${f(k.trung_vi)} view TV · ${e(k.chu_de_lon||'')} › ${e(k.ngach_nho||'')})</small>`).join('')}</div>`).join('')}</div>`:'')+
+  db.map(d=>`<div class="the"><h2>💡 Phát hiện đòn bẩy +fl — ${d.m.ma}</h2><div class="nho">${e(d.luc||'')} · ${f(d.n_nick)} nick · +fl TB ${f(d.tb,2)} · đứng im ${f(d.pt_dung_im,1)}%</div><ul style="padding-left:18px;margin:6px 0">${nb(d.noi_bat)}</ul></div>`).join('')+
   `<div class="the"><h2>📚 Tài liệu nghiên cứu</h2>${tl.map(x=>`<a class="dong" href="${x.m.goc}/xem?f=${encodeURIComponent(x.rel)}">${e(x.tieu_de)}<br><small>${x.m.ma} · ${e(x.nhom)} · ${e(x.luc)}</small></a>`).join('')||'<div class="nho">Chưa có.</div>'}</div>`}
 function veGM(ds){
  const d0=ds.find(x=>x&&x.trang_thai)||{},st=d0.trang_thai||{},cf=st.cau_hinh||{},qt=st.yt_quota||{};
  const gop=k=>[].concat(...ds.map((d,i)=>d?(d[k]||[]).map(x=>({...x,may:DS_MAY[i].ma,goc:DS_MAY[i].goc})):[]));
  const bns=gop('bung_no'),khs=gop('kenh_xem'),hds=gop('hang_doi');
- return `<div class="the"><h2>🤖 Kết nối Gemini + YouTube</h2>
-  <div class="nho">Gemini API: <b>${cf.gemini_co?'✅ Sẵn sàng ('+e(cf.gemini_duoi)+')':'⚠ Chưa dán khóa'}</b> · YouTube API: <b>${cf.youtube_co?'✅ '+e(qt.con)+'/'+e(qt.tran)+' lượt còn':'⚠ Dùng yt-dlp dự phòng'}</b> · agy CLI: ${cf.agy_co?'✅':'–'} · Đã xem: <b>${st.da_xem||0}</b> kênh</div>
+ const agyOk=(cf.agy_local&&cf.agy_local.da_dang_nhap)||(cf.agy_m2&&cf.agy_m2.da_dang_nhap);
+ const gw=cf.gemini_web||{};
+ return `<div class="the"><h2>🤖 Kết nối Gemini 3 tầng + YouTube</h2>
+  <div class="nho"><b>Tầng 1 (API):</b> Gemini ${cf.gemini_co?'✅ '+e(cf.gemini_duoi):'⚠ Chưa dán khóa'} · YouTube ${cf.youtube_co?'✅ '+e(qt.con)+'/'+e(qt.tran)+' lượt còn':'⚠ yt-dlp'}<br><b>Tầng 2 (agy cụm):</b> ${agyOk?'✅ Sẵn sàng':'⚠ Cần đăng nhập agy trên M2'}<br><b>Tầng 3 (Chrome Pro):</b> ${gw.san_sang?'✅ '+e(gw.da_hoi_hom_nay)+'/'+e(gw.tran_ngay)+' câu hôm nay':(gw.da_dang_nhap?'⚠ Hết hạn mức ngày':'⚠ Chưa đăng nhập Chrome')}<br>Đã xem video thật: <b>${st.da_xem||0}</b> kênh</div>
   ${ADMIN?`<form style="display:flex;gap:6px;margin-top:10px" onsubmit="themGm(event)"><input id="gm_in" placeholder="Nhập chủ đề mới hoặc @kenh_youtube…" style="flex:1;padding:8px 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px"><button class="nut" style="margin:0">➕ Giao Gemini</button></form><div id="gm_tb" class="nho" style="margin-top:4px"></div>`:''}</div>`+
   (bns.length?`<div class="the"><h2>🔥 Video nổ Gemini vừa xem</h2>${bns.map(x=>`<div class="dong"><b>#${x.pid}</b> (${x.may}) · ${f(x.tiktok_view)} view · ${e(x.chu_de||'')}<br><small><b>Hook 3s:</b> ${e(x.hook_3s||'')}<br><b>Vì sao viral:</b> ${e(x.vi_sao_viral||x.loi||'')}</small></div>`).join('')}</div>`:'')+
   `<div class="the"><h2>🎬 Kênh Gemini đã xem video thật (${khs.length})</h2>${khs.map(x=>`<div class="dong" id="gm-${e(x.may)}-${e(x.cid)}"><b>${e(x.handle||x.cid)}</b> (${x.may}) · <span class="nhan ${x.dat?'n-thang':'n-thua'}">${x.dat?'Đạt '+x.diem+'/10':'Bỏ '+x.diem+'/10'}</span> · ${e(x.chu_de_lon||'')} › ${e(x.ngach_nho||'')}<br><small>${x.faceless?'🙈 Faceless':'🗣 Có mặt'}${x.co_watermark?' · ⚠ Watermark':''} · ${e(x.ly_do||'')}</small>${ADMIN&&!x.da_duyet?`<div style="margin-top:4px"><button class="nut" style="margin:0 6px 0 0;padding:5px 10px;font-size:12.5px" onclick="duyetGm('${x.goc}','${x.may}','${x.cid}','ok')">✅ Giữ</button><button class="nut phu" style="margin:0;padding:5px 10px;font-size:12.5px" onclick="duyetGm('${x.goc}','${x.may}','${x.cid}','bo')">✖ Bỏ</button></div>`:''}</div>`).join('')||'<div class="nho">Chưa có kênh nào được Gemini xem video. Vào ☰ Thêm → ⚡ Lệnh nhanh để chạy thử.</div>'}</div>`+

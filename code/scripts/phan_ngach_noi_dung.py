@@ -4,7 +4,7 @@ Moi nick -> chu de LON + NGACH NHO theo tieu de YouTube cac video da dang (data/
     py -X utf8 scripts/phan_ngach_noi_dung.py
 """
 import json, os, re, collections, statistics as st, datetime as dt, sys
-sys.stdout.reconfigure(encoding="utf-8")
+if sys.stdout and hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
 DA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DD = dt.datetime.now().strftime("%d%m")
 # chu de LON -> ngach NHO -> tu khoa (regex, chu thuong). Thu tu: ngach cu the truoc.

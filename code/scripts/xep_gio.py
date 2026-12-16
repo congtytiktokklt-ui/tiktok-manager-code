@@ -63,9 +63,9 @@ def he_so_gio():
     return hs, len(tat_ca), bang
 
 
-def xep(pids, chia, host, cu, bo_qua=False):
+def xep(pids, chia, host, cu, bo_qua=False, bai_ngay=2):
     """Nhu chuoi_89.xep_gio nhung chon gio theo DIEM. pids: profile can xep; chia: {pid: chia_phan}; host: {pid: server};
-    cu: [(pid, [phut...]) hoac (pid, [phut...], chia_phan)] lich dang BAT. → {pid: ["HH:MM", "HH:MM"]}
+    cu: [(pid, [phut...]) hoac (pid, [phut...], chia_phan)] lich dang BAT. bai_ngay=1 chi xep 1 khung gio tot nhat.
     29/11: nick CU chia phan cung chiem 25' (truoc day bo qua → 3 cap vi pham 14-16' cung thanh pho)."""
     chia = dict(chia)
     for e in cu:
@@ -84,36 +84,51 @@ def xep(pids, chia, host, cu, bo_qua=False):
         cho[pid] = info(pid)
         for x in ss: dat.append((x, pid)); dem[x] += 1
 
-    def can(a, b):
+    def can(a, b, kc_tp=5):
         sv = a[0] and a[0] == b[0]; ct = a[1] and a[1] == b[1]
-        return max(20 if sv else 0, 5 if ct else 0, a[2] if (sv or ct) else 0)
+        return max(20 if sv else 0, kc_tp if ct else 0, a[2] if (sv or ct) else 0)
 
-    def hop_le(x, pid, lien_quan):
+    def hop_le(x, pid, lien_quan, kc_tp=5):
         if dem[x] >= BMP: return False                # cung phut toi da BMP bai (bai_moi_phut)
         me = cho[pid]
         for y, q in lien_quan:                        # chi profile cung server / cung thanh pho moi co khoang cach toi thieu
             o = cho[q]; d = (y - x) % 1440
-            if d < can(me, o) or (1440 - d) < can(o, me): return False
+            if d < can(me, o, kc_tp) or (1440 - d) < can(o, me, kc_tp): return False
         return all(dem[(w) % 1440] + dem[(w + 1) % 1440] + dem[(w + 2) % 1440] + 1 <= max(6, 3 * BMP) for w in range(x - 2, x + 1))
 
     def tai(x): return sum(dem[(x + i) % 1440] for i in range(-7, 8))
+
+    def _tim(pid, lien_quan, kc_tp=5):
+        tot, x_tot = None, None
+        if bai_ngay == 1:
+            for x in range(1440):
+                if not hop_le(x, pid, lien_quan, kc_tp): continue
+                diem = hs[gio_et_cua_phut_vn(x)] - PHAT_TAI * tai(x)
+                if tot is None or diem > tot: tot, x_tot = diem, x
+        else:
+            for x in range(720):
+                y = x + 720
+                if not (hop_le(x, pid, lien_quan, kc_tp) and hop_le(y, pid, lien_quan, kc_tp)): continue
+                diem = hs[gio_et_cua_phut_vn(x)] + hs[gio_et_cua_phut_vn(y)] - PHAT_TAI * (tai(x) + tai(y))
+                if tot is None or diem > tot: tot, x_tot = diem, x
+        return x_tot
 
     ra = {}
     # profile chia phan (chiem 25') xep truoc vi kho xep hon
     for pid in sorted(pids, key=lambda p: not chia.get(p)):
         cho[pid] = info(pid); me = cho[pid]
         lien_quan = [(y, q) for y, q in dat if q != pid and ((me[0] and cho[q][0] == me[0]) or (me[1] and cho[q][1] == me[1]))]
-        tot, x_tot = None, None
-        for x in range(720):
-            y = x + 720
-            if not (hop_le(x, pid, lien_quan) and hop_le(y, pid, lien_quan)): continue
-            diem = hs[gio_et_cua_phut_vn(x)] + hs[gio_et_cua_phut_vn(y)] - PHAT_TAI * (tai(x) + tai(y))
-            if tot is None or diem > tot: tot, x_tot = diem, x
+        x_tot = _tim(pid, lien_quan, 5)
+        if x_tot is None:
+            x_tot = _tim(pid, lien_quan, 3)
+            if x_tot is not None:
+                print(f"  [xep_gio] noi khoang cach thanh pho 3' cho profile {pid}")
         if x_tot is None:
             if bo_qua: print(f"  khong xep duoc gio cho profile {pid} → bo qua, luot sau thu lai"); continue   # 11/12: 1 nick ket khong duoc lam hong ca lo
             raise RuntimeError(f"khong xep duoc gio cho profile {pid}")
-        for y in (x_tot, x_tot + 720): dat.append((y, pid)); dem[y] += 1
-        ra[pid] = [f"{x_tot // 60:02d}:{x_tot % 60:02d}", f"{(x_tot + 720) // 60:02d}:{(x_tot + 720) % 60:02d}"]
+        slots = [x_tot] if bai_ngay == 1 else [x_tot, x_tot + 720]
+        for y in slots: dat.append((y, pid)); dem[y] += 1
+        ra[pid] = [f"{y // 60:02d}:{y % 60:02d}" for y in slots]
     return ra
 
 

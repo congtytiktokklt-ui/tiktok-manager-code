@@ -1010,19 +1010,19 @@ class XuLy(BaseHTTPRequestHandler):
             x = web_quyen.tra(self._cookie())
             if not (x and x.get("trang_thai") == "duyet" and x.get("vai") == "chu"):
                 return self._gui(403, "Chỉ admin.".encode(), "text/plain; charset=utf-8")
-            if u.path.startswith("/may/"):
-                phan = u.path[5:].split("/", 1); ma = phan[0]; con = "/" + (phan[1] if len(phan) > 1 else "")
-                import cum
-                if ma != cum.may_nay()["ma_may"]:
-                    dc = _may_cum().get(ma)
-                    if not dc: return self._gui(404, b"404", "text/plain")
-                    try:
-                        import urllib.request as _ur
-                        rq = _ur.Request(f"http://{dc}{con}", data=than, method="POST",
-                                         headers={"Content-Type": self.headers.get("Content-Type", "application/x-www-form-urlencoded")})
-                        with _ur.urlopen(rq, timeout=30) as r: return self._gui(200, r.read(), r.headers.get("Content-Type", "application/json"))
-                    except Exception as loi: return self._gui(502, json.dumps({"tb": f"Máy {ma} không trả lời ({type(loi).__name__})"}).encode(), "application/json")
-                u = urlparse(con)
+        if u.path.startswith("/may/"):
+            phan = u.path[5:].split("/", 1); ma = phan[0]; con = "/" + (phan[1] if len(phan) > 1 else "")
+            import cum
+            if ma != cum.may_nay()["ma_may"]:
+                dc = _may_cum().get(ma)
+                if not dc: return self._gui(404, b"404", "text/plain")
+                try:
+                    import urllib.request as _ur
+                    rq = _ur.Request(f"http://{dc}{con}", data=than, method="POST",
+                                     headers={"Content-Type": self.headers.get("Content-Type", "application/x-www-form-urlencoded")})
+                    with _ur.urlopen(rq, timeout=30) as r: return self._gui(200, r.read(), r.headers.get("Content-Type", "application/json"))
+                except Exception as loi: return self._gui(502, json.dumps({"tb": f"Máy {ma} không trả lời ({type(loi).__name__})"}).encode(), "application/json")
+            u = urlparse(con)
         f = {k: v[0] for k, v in parse_qs(than.decode("utf-8", "replace")).items()}
         if u.path in ("/app/api/quyet", "/app/api/lenh", "/app/api/gemini-duyet", "/app/api/gemini-them-viec"):   # 12/12: web nhieu quyen — CHI ADMIN (noi bo = tin cay)
             ai = "noi_bo"
@@ -1121,6 +1121,26 @@ class XuLy(BaseHTTPRequestHandler):
                 u = urlparse(con)
             else:
                 self._ma_trang = toi
+        elif u.path.startswith("/may/"):
+            try:
+                import cum
+                toi = cum.may_nay()["ma_may"]
+            except Exception: toi = ""
+            phan = u.path[5:].split("/", 1); ma = phan[0]; con = "/" + (phan[1] if len(phan) > 1 else "")
+            con += ("?" + u.query) if u.query else ""
+            if ma != toi:
+                dc = _may_cum().get(ma)
+                if not dc: return self._gui(404, f"Không có máy {ma}".encode(), "text/plain; charset=utf-8")
+                try:
+                    import urllib.request as _ur
+                    rq = _ur.Request(f"http://{dc}{con}")
+                    with _ur.urlopen(rq, timeout=25) as r:
+                        b, kieu = r.read(), r.headers.get("Content-Type", "text/html; charset=utf-8")
+                except Exception as loi:
+                    return self._gui(502, f"Máy {ma} không trả lời ({type(loi).__name__}) — có thể đang tắt.".encode(), "text/plain; charset=utf-8")
+                self._ma_trang = ma
+                return self._gui(200, b, kieu)
+            u = urlparse(con)
         if u.path in ("/", "/index.html"):
             lam_moi_neu_cu(); return self._gui(200, nho_tam("trang_chinh", 20, trang_chinh))
         if u.path.startswith("/tab/"):

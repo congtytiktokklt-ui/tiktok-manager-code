@@ -17,7 +17,7 @@ from urllib.parse import unquote
 import json, os, re, subprocess, sys
 from collections import Counter
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
-sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
+if sys.stdout and hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 import db_app, loc_giau_mat, chu_de_lon
 
 DANH_GIA_CD = os.path.join(DA, "data", "danh_gia_chu_de.json")
@@ -171,21 +171,42 @@ def tim(muc):
     r = subprocess.run(["powershell", "-NoProfile", "-Command", "Get-CimInstance Win32_Process -Filter \"Name like 'py%'\" | % { $_.CommandLine }"],
                        capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
     if "tim_99_link" in r or "tim_link_yt" in r: print("Đang có lượt tìm kênh khác chạy → thoát (không chạy chồng)"); return
+    # Chang 1: san kenh anh em tu nick/video dang no
+    try:
+        subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "san_kenh_no.py"), "--that", "--so-key", "6", "--so-kenh", "15"], cwd=DA)
+    except Exception as loi:
+        print("  [kho_kenh] san_kenh_no loi:", loi)
+    # Chang 2: nghien cuu chu de YouTube -> TikTok trong -> nhap kho
+    try:
+        subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "nghien_cuu_yt.py"), "--tu-dong", "--nhap-kho"], cwd=DA)
+    except Exception as loi:
+        print("  [kho_kenh] nghien_cuu_yt loi:", loi)
+
     n, _ = dem()
     thieu = thieu_theo_chu_de()
-    if n >= muc and not thieu: print(f"Kho {n} >= {muc}, khong chu de nao thieu: khong can tim"); return
-    if thieu: print("Chu de thieu kenh (OK + cho duyet < 20): " + ", ".join(f"{cd} {v}" for cd, v in thieu.items()))
-    import tim_99_link as m
-    tong_dat = sum(1 for k in m.t.doc_jsonl(m.t.DANH_GIA) if k.get("dat"))
-    muc_tieu = tong_dat + max(int((muc - n) * 2), 20 * len(thieu))   # ~1/2 kenh dat qua duoc loc so bo + chua dung
-    print(f"Thieu {muc - n} kenh → tim_99_link --muc-tieu {muc_tieu} (hien dat {tong_dat})")
-    subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "tim_99_link.py"), "--muc-tieu", str(muc_tieu)], cwd=DA,
-                   env={**os.environ, "CHI_CHU_DE": "|".join(thieu)})   # co chu de thieu → chi tim key cua chu de do
-    # 16/12: tu dong soat tich xanh ngay cho lo kenh >=100k sub moi tim de khoi ket None
+    if n < muc or thieu:
+        if thieu: print("Chu de thieu kenh (OK + cho duyet < 20): " + ", ".join(f"{cd} {v}" for cd, v in thieu.items()))
+        import tim_99_link as m
+        tong_dat = sum(1 for k in m.t.doc_jsonl(m.t.DANH_GIA) if k.get("dat"))
+        muc_tieu = tong_dat + max(int((muc - n) * 2), 20 * len(thieu), 10)
+        print(f"Chang 3: Kho {n}/{muc} → tim_99_link --muc-tieu {muc_tieu} (hien dat {tong_dat})")
+        try:
+            subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "tim_99_link.py"), "--muc-tieu", str(muc_tieu)], cwd=DA,
+                           env={**os.environ, "CHI_CHU_DE": "|".join(thieu)})
+        except Exception as loi:
+            print("  [kho_kenh] tim_99_link loi:", loi)
+    else:
+        print(f"Kho {n} >= {muc}, khong chu de nao thieu -> bo qua Chang 3 tim_99_link")
+
+    # Chang 4: soat tich xanh HTTP + dong bo SQLite
     try:
         subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "kiem_tich_xanh.py"), "--soat-kho", "--so", "40"], cwd=DA)
     except Exception as loi:
         print("  [kho_kenh] soat tich xanh loi:", loi)
+    try:
+        subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "kho_du_lieu.py"), "dong-bo"], cwd=DA)
+    except Exception as loi:
+        print("  [kho_kenh] dong_bo SQLite loi:", loi)
     dem()
 
 

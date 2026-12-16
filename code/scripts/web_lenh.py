@@ -45,6 +45,10 @@ LENH = {
                 PY + ["scripts/dang_bu.py", "--that"]),
     "soat_tich_xanh": ("Vận hành", "✅ Giải phóng kênh kẹt tích xanh", "Tự duyệt các ca tích xanh khác tên rõ ràng", "nen",
                        PY + ["scripts/kiem_tich_xanh.py", "--tu-giai-xem", "--that"]),
+    "san_kenh_no": ("Nghiên cứu", "🎯 Săn kênh anh em từ nick nổ", "Sinh từ khoá từ video đang nổ, tìm kênh cùng công thức", "nen",
+                    PY + ["scripts/san_kenh_no.py", "--that", "--so-key", "6", "--so-kenh", "15"]),
+    "nghien_cuu_yt": ("Nghiên cứu", "🔬 Nghiên cứu ngách YouTube + TikTok trống", "Quét top Shorts 1 chủ đề đang thiếu kênh và nạp kênh trống vào kho", "nen",
+                      PY + ["scripts/nghien_cuu_yt.py", "--tu-dong", "--nhap-kho"]),
 }
 LOG = os.path.join(DA, "data", "web_lenh", "nhat_ky.jsonl")
 

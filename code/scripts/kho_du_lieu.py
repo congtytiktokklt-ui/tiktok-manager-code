@@ -92,21 +92,29 @@ def _dong_bo_file(con: sqlite3.Connection, khoa: str, path: str, xu_ly_batch) ->
 
 
 def _nap_kenh(con: sqlite3.Connection, batch: list[dict]) -> None:
-    rows = []
+    cuoi = {}
     for k in batch:
         cid = k.get("cid")
-        if not cid: continue
-        rows.append((
-            cid, k.get("handle") or "", k.get("ten") or "",
-            int(k.get("sub") or 0), k.get("quoc_gia") or "",
-            1 if k.get("dat") else 0, int(k.get("so_shorts_mau") or 0),
-            int(k.get("trung_vi_chung") or 0), 1 if k.get("chia_phan") else 0,
-            k.get("key") or "", json.dumps(k, ensure_ascii=False),
-        ))
-    con.executemany(
-        "INSERT OR REPLACE INTO kenh_yt(cid, handle, ten, sub, quoc_gia, dat, so_shorts_mau, trung_vi_chung, chia_phan, key_tim, json_raw) "
-        "VALUES (?,?,?,?,?,?,?,?,?,?,?)", rows
-    )
+        if cid: cuoi[cid] = k
+    upserts, deletes = [], []
+    for cid, k in cuoi.items():
+        if k.get("dat"):
+            upserts.append((
+                cid, k.get("handle") or "", k.get("ten") or "",
+                int(k.get("sub") or 0), k.get("quoc_gia") or "",
+                1, int(k.get("so_shorts_mau") or 0),
+                int(k.get("trung_vi_chung") or 0), 1 if k.get("chia_phan") else 0,
+                k.get("key") or "", json.dumps(k, ensure_ascii=False),
+            ))
+        else:
+            deletes.append((cid,))
+    if deletes:
+        con.executemany("DELETE FROM kenh_yt WHERE cid=?", deletes)
+    if upserts:
+        con.executemany(
+            "INSERT OR REPLACE INTO kenh_yt(cid, handle, ten, sub, quoc_gia, dat, so_shorts_mau, trung_vi_chung, chia_phan, key_tim, json_raw) "
+            "VALUES (?,?,?,?,?,?,?,?,?,?,?)", upserts
+        )
 
 
 def _nap_video(con: sqlite3.Connection, batch: list[dict]) -> None:
@@ -159,21 +167,62 @@ def doc_kho_video() -> dict[int, list[dict]]:
         con.close()
 
 
-def xuat_kenh_dat_gon(toi_da: int = 1500) -> int:
-    """Xuat ban gon kenh dat (< 1,5 MB) ra kenh_dat_gon.jsonl de kho_chung dong bo M1 <-> M2."""
-    ds = doc_kenh_dat()[:toi_da]
+def xuat_kenh_dat_gon(toi_da: int = 2500) -> int:
+    """Xuat ban gon kenh dat (< 1,8 MB) ra kenh_dat_gon.jsonl de kho_chung dong bo M1 <-> M2.
+    Uu tien kenh ngach vua (<500k sub, de khoi toan MrBeast chiem cho) va rai deu theo tu khoa/nhom."""
+    ds = doc_kenh_dat()
+    # Chia 2 tang: <500k sub (uu tien tich xanh/ngach vua) truoc, >=500k sub sau; rai vong theo key_tim
+    vua = [k for k in ds if 0 <= (k.get("sub") or 0) < 500_000]
+    lon = [k for k in ds if (k.get("sub") or 0) >= 500_000]
+    nhom = collections.defaultdict(list)
+    for k in vua:
+        nhom[(k.get("key") or "?")[:20]].append(k)
+    chon, keys = [], list(nhom)
+    while len(chon) < toi_da and keys:
+        con_keys = []
+        for ky in keys:
+            if nhom[ky]:
+                chon.append(nhom[ky].pop(0))
+                if nhom[ky]: con_keys.append(ky)
+                if len(chon) >= toi_da: break
+        keys = con_keys
+    if len(chon) < toi_da:
+        chon.extend(lon[: toi_da - len(chon)])
     os.makedirs(os.path.dirname(TEP_KENH_GON), exist_ok=True)
     tam = TEP_KENH_GON + ".tmp"
     giu_khoa = ("cid", "handle", "ten", "sub", "quoc_gia", "dat", "so_shorts_mau", "trung_vi_chung", "chia_phan", "key", "en", "hindi", "links", "nguon")
-    n = 0
+    n, tong_bytes = 0, 0
     with open(tam, "w", encoding="utf-8") as f:
-        for k in ds:
+        for k in chon:
             gon = {kk: k.get(kk) for kk in giu_khoa if kk in k}
-            gon["mau"] = (k.get("mau") or [])[:5]
-            f.write(json.dumps(gon, ensure_ascii=False) + "\n")
+            gon["mau"] = (k.get("mau") or [])[:4]
+            dong = json.dumps(gon, ensure_ascii=False) + "\n"
+            b_len = len(dong.encode("utf-8"))
+            if tong_bytes + b_len > 1_750_000 and n >= 1000:
+                break
+            f.write(dong)
             n += 1
+            tong_bytes += b_len
     os.replace(tam, TEP_KENH_GON)
     return n
+
+
+def don() -> None:
+    """Xoa cac kenh dat=0 thua trong SQLite + VACUUM de giam kich thuoc DB (~160 MB -> ~8 MB)."""
+    truoc = os.path.getsize(DB_PATH) if os.path.exists(DB_PATH) else 0
+    con = _ket_noi()
+    try:
+        _dong_bo_file(con, "kenh_99", TEP_KENH, _nap_kenh)
+        _dong_bo_file(con, "kho_video", TEP_VIDEO, _nap_video)
+        xoa = con.execute("DELETE FROM kenh_yt WHERE dat=0").rowcount
+        con.commit()
+        con.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+        con.execute("VACUUM")
+    finally:
+        con.close()
+    n_gon = xuat_kenh_dat_gon()
+    sau = os.path.getsize(DB_PATH) if os.path.exists(DB_PATH) else 0
+    print(f"Da don {xoa} dong dat=0 | DB: {truoc / 1048576:.2f} MB -> {sau / 1048576:.2f} MB | Xuat gon: {n_gon}")
 
 
 def kiem() -> None:
@@ -208,5 +257,7 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["dong-bo"]:
         print("Video moi:", dong_bo_video(), "| Kenh moi:", dong_bo_kenh(), "| Xuat gon:", xuat_kenh_dat_gon())
+    elif a[:1] == ["don"]:
+        don()
     else:
         kiem()

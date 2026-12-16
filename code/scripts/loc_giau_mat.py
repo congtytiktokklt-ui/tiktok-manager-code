@@ -11,7 +11,7 @@ Day la heuristic, co the sai: kiem lai bang so lieu thuc (view/follow) chu khong
 """
 import json, os, re, sys
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
-sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
+if sys.stdout and hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 
 RE_TEN_LO = re.compile(r"(\bchef\b|\bmom\b|\bmama\b|grandma|grandpa|\bnana\b|\bvlog|mukbang|\bwith (?!asmr)[a-z]+\b|'s (kitchen|cooking|cookin|bbq|baking)|\bfamily\b|\bcouple\b|\bshow\b)", re.I)
 RE_TIEU_LO = re.compile(r"(\bi\b|\bi'm\b|\bi've\b|\bmy\b|\bwe\b|\bour\b|\blet'?s\b|join me|come with me|today i|mukbang|reaction|review|\bvlog|\bhey guys\b|\bsubscribe\b|\bgiveaway\b|\bq&a\b|storytime)", re.I)

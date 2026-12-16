@@ -309,7 +309,8 @@ def main():
                 if ly == "đã có kênh": tt[p]["trang_thai"] = "xong_bat_lich"
             json.dump(tt, open(TT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             ghi_bc([f"## {now()} Gắn kênh {len(can_kenh)} nick: BẬT lịch {len(kq.get('bat', []))}, HẸN bật sau {bs.doc_cau_hinh().get('nick_moi_cho_ngay', 0)} ngày {len(kq.get('hen_bat', []))}, để TẮT (cảnh báo) {len(kq.get('de_tat', {}))}"
-                    + (f", **thiếu kênh đã duyệt {len(kq.get('thieu_kenh', []))}** (chờ Claude duyệt kênh tối nay)" if kq.get("thieu_kenh") else "")])
+                    + (f", **thiếu kênh đã duyệt {len(kq.get('thieu_kenh', []))}** (chờ Claude duyệt kênh tối nay)" if kq.get("thieu_kenh") else "")
+                    + (f", **kẹt giờ xếp lịch {len(kq.get('ket_gio', []))}**" if kq.get("ket_gio") else "")])
         # 04/12: lich da hen "chua dang voi" (gan_kenh_moi --hen-bat-ngay) -> toi han thi bat (scripts/hen_bat_lich.py)
         subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "hen_bat_lich.py"), "--that"], cwd=DA)
         # 10/12: lo nguoi dung cho bat luon 2 bai/ngay (cau_hinh.json "lo_bat_ngay")

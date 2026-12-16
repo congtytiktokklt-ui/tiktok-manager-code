@@ -19,7 +19,7 @@ import os
 import subprocess
 import sys
 
-sys.stdout.reconfigure(encoding="utf-8")
+if sys.stdout and hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
 S = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, S)
 import cum  # noqa: E402
 

@@ -32,7 +32,7 @@ import argparse, glob, json, os, re, sqlite3, sys, threading, time, urllib.parse
 from difflib import SequenceMatcher
 from concurrent.futures import ThreadPoolExecutor, wait, as_completed, FIRST_COMPLETED
 
-sys.stdout.reconfigure(encoding='utf-8')
+if sys.stdout and hasattr(sys.stdout, 'reconfigure'): sys.stdout.reconfigure(encoding='utf-8')
 S = os.path.dirname(os.path.abspath(__file__))
 DA = os.path.dirname(S)
 sys.path.insert(0, S)
@@ -123,7 +123,7 @@ def bo_tranh():
     biet = {}
     for f in NGUON_TRANH:
         if not os.path.exists(f):
-            print('THIẾU file tránh trùng:', f); continue
+            continue
         txt = open(f, encoding='utf-8', errors='replace').read()
         for m in re.finditer(r'youtube\.com/[^\s"\'<>]+', txt):
             if khoa(m.group(0)): biet.setdefault(khoa(m.group(0)), os.path.basename(f))

@@ -316,21 +316,56 @@ def gemini_goi(parts: list[dict], schema_json: bool = True, model: str | None = 
                 _ghi_log({"nguon": "gemini_api", "viec": viec, "model": mod, "giay": round(time.time() - t0, 1), "ok": False, "loi": str(loi)[:150]})
                 break
 
-    # Du phong Antigravity CLI (agy)
+    # Du phong Tang 2 (Antigravity CLI local hoac M2) & Tang 3 (Chrome Gemini Pro)
+    chu_parts = []
+    yt_url = ""
+    prompt_tho = []
+    for p in parts:
+        if p.get("fileData", {}).get("fileUri"):
+            u = p["fileData"]["fileUri"]
+            if not yt_url: yt_url = u
+            extra = _yt_phu_de_ngan(u)
+            chu_parts.append(f"YouTube URL: {u}\n{extra}")
+        elif p.get("text"):
+            chu_parts.append(p["text"])
+            prompt_tho.append(p["text"])
+    prompt_full = "\n\n".join(chu_parts)
+
     import antigravity as ag
-    if os.path.exists(ag.AGY):
-        chu_parts = []
-        for p in parts:
-            if p.get("fileData", {}).get("fileUri"):
-                u = p["fileData"]["fileUri"]
-                extra = _yt_phu_de_ngan(u)
-                chu_parts.append(f"YouTube URL: {u}\n{extra}")
-            elif p.get("text"):
-                chu_parts.append(p["text"])
-        kq, tl = ag.hoi(viec, "\n\n".join(chu_parts), gio=min(timeout, 600))
+    if os.path.exists(ag.AGY) and ag.trang_thai_agy().get("da_dang_nhap"):
+        kq, tl = ag.hoi(viec, prompt_full, gio=min(timeout, 600))
         _ghi_log({"nguon": "agy_cli", "viec": viec, "ok": bool(kq or tl)})
-        return kq, tl, "agy_cli"
-    return None, "Chua co gemini_api_key trong data/bi_mat/api_keys.json va may chua cai agy CLI.", "none"
+        if kq or tl:
+            return kq, tl, "agy_cli"
+    else:
+        try:
+            import cum
+            if cum.may_nay()["ma_may"] != "M2":
+                m2_st = cau_hinh_ai._agy_m2_nhanh(thu_ket_noi=False)
+                if m2_st.get("da_dang_nhap"):
+                    kq, tl = ag.hoi_tu_xa(viec, prompt_full, may="M2", gio=min(timeout, 300))
+                    _ghi_log({"nguon": "agy_m2", "viec": viec, "ok": bool(kq or tl)})
+                    if kq or tl:
+                        return kq, tl, "agy_m2"
+        except Exception:
+            pass
+
+    import gemini_web as gw
+    gw_st = gw.trang_thai()
+    if gw_st.get("san_sang"):
+        kq, tl, st = gw.hoi("\n\n".join(prompt_tho) or prompt_full, youtube_url=yt_url, timeout=max(120, timeout))
+        _ghi_log({"nguon": "gemini_web", "viec": viec, "ok": st == "ok"})
+        if st == "ok":
+            return kq, tl, "gemini_web"
+        return None, tl, "gemini_web_loi"
+
+    ly_do = (
+        "Ca 3 tang Gemini deu chua san sang: "
+        "(1) chua dan gemini_api_key; "
+        "(2) agy M2 chua dang nhap lai; "
+        "(3) Chrome Gemini Pro chua dang nhap (chay: py -X utf8 scripts/gemini_web.py dang-nhap)."
+    )
+    return None, ly_do, "none"
 
 
 def xem_video(video_url: str, muc_dich: str = "soat_kenh", tieu_de: str = "", ngu_canh: str = "") -> dict:
@@ -680,7 +715,7 @@ def chat_nhanh(cau_hoi: str, lich_su: list[dict] | None = None) -> str:
     )
     parts = [{"text": prompt}]
     m_url = re.search(r"https?://(?:www\.)?(?:youtube\.com/(?:watch\?v=|shorts/)|youtu\.be/)\S+", cau_hoi or "")
-    if m_url and cau_hinh_ai.lay_khoa().get("gemini_api_key"):
+    if m_url:
         parts.insert(0, {"fileData": {"mimeType": "video/*", "fileUri": m_url.group(0)}})
     _, txt, nguon = gemini_goi(parts, schema_json=False, viec="chat_web")
     return txt or f"({nguon}) Khong co phan hoi."

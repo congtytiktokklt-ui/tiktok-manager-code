@@ -66,16 +66,78 @@ def ghi_json(f, d):
 
 # ---------- goi Antigravity ----------
 def han():
-    """→ phan con lai han muc TUAN cua nhom Gemini (0..1), None neu khong doc duoc."""
+    """→ phan con lai han muc TUAN cua nhom Gemini (0..1), None neu khong doc duoc / chua dang nhap."""
+    if not os.path.exists(AGY):
+        return None
     try:
-        r = subprocess.run([AGY, "usage", "--json"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60)
+        r = subprocess.run([AGY, "usage", "--json"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=30)
+        tho = ((r.stdout or "") + "\n" + (r.stderr or "")).strip()
+        if "please sign in" in tho.lower() or "sign in" in tho.lower() and not tho.startswith("{"):
+            print("  [han] agy chua dang nhap (chay 'agy' de dang nhap lai)")
+            return None
+        if r.returncode != 0 or not (r.stdout or "").strip().startswith("{"):
+            print("  [han] agy khong tra JSON:", tho[:120])
+            return None
         for g in json.loads(r.stdout)["command"]["data"]["groups"]:
             if g["name"].lower().startswith("gemini"):
                 for b in g["buckets"]:
                     if b.get("window") == "weekly": return b.get("remaining_fraction")
     except Exception as loi:
-        print("  [han] khong doc duoc:", loi)
+        print("  [han] khong doc duoc:", str(loi)[:120])
     return None
+
+
+def trang_thai_agy(ep_moi: bool = False) -> dict:
+    """Trang thai agy CLI tren may nay (nho dem 30 phut de web khong cham)."""
+    tep_nho = os.path.join(OUT, "trang_thai_agy.json")
+    co_bin = os.path.exists(AGY)
+    if not co_bin:
+        return {"co_bin": False, "path": AGY, "da_dang_nhap": False, "han_con": None}
+    nho = doc_json(tep_nho, {}) or {}
+    if not ep_moi and time.time() - float(nho.get("ts") or 0) < 1800:
+        return {k: nho.get(k) for k in ("co_bin", "path", "da_dang_nhap", "han_con", "loi")}
+    con = None
+    loi = ""
+    da_dn = False
+    try:
+        r = subprocess.run([AGY, "usage", "--json"], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=20)
+        tho = ((r.stdout or "") + "\n" + (r.stderr or "")).strip()
+        if "please sign in" in tho.lower():
+            loi = "agy chua dang nhap"
+        elif r.returncode == 0 and (r.stdout or "").strip().startswith("{"):
+            da_dn = True
+            for g in json.loads(r.stdout)["command"]["data"]["groups"]:
+                if g["name"].lower().startswith("gemini"):
+                    for b in g["buckets"]:
+                        if b.get("window") == "weekly": con = b.get("remaining_fraction")
+        else:
+            loi = tho[:120] or f"rc={r.returncode}"
+    except Exception as e:
+        loi = str(e)[:120]
+    kq = {"co_bin": True, "path": AGY, "da_dang_nhap": da_dn, "han_con": con, "loi": loi, "ts": time.time()}
+    os.makedirs(OUT, exist_ok=True)
+    ghi_json(tep_nho, kq)
+    return {k: kq.get(k) for k in ("co_bin", "path", "da_dang_nhap", "han_con", "loi")}
+
+
+def hoi_tu_xa(viec: str, prompt: str, may: str = "M2", gio: int = 300):
+    """Uỷ thác agy CLI sang may khac (vd M1 -> M2) qua may_kia.py dung base64 tranh vo dau nhay."""
+    import base64
+    import may_kia
+    b64 = base64.b64encode(prompt.encode("utf-8")).decode("ascii")
+    lenh = f'py -X utf8 scripts/antigravity.py hoi-b64 {viec} {b64} {int(gio)}'
+    try:
+        _, out = may_kia.chay(may, lenh, cho=int(gio) + 40)
+    except Exception as loi:
+        return None, f"Khong goi duoc {may}: {type(loi).__name__}: {str(loi)[:120]}"
+    for dong in reversed((out or "").splitlines()):
+        if dong.startswith("AGY_JSON:"):
+            try:
+                j = json.loads(dong[9:])
+                return j.get("kq"), j.get("tho") or j.get("loi") or ""
+            except ValueError:
+                pass
+    return None, (out or "M2 khong tra AGY_JSON")[-300:]
 
 
 def tach_json(s):
@@ -398,6 +460,22 @@ if __name__ == "__main__":
     elif a[0] == "chu-de": chu_de(int(lay("--toi-da", 2)), that)
     elif a[0] == "soat": soat(int(lay("--so", 40)), that)
     elif a[0] == "dem": dem(that)
+    elif a[0] == "trang-thai":
+        print(json.dumps(trang_thai_agy(ep_moi="--ep" in a), ensure_ascii=False, indent=2))
+    elif a[0] == "hoi-b64" and len(a) >= 3:
+        import base64
+        viec_h = a[1]
+        p_txt = base64.b64decode(a[2]).decode("utf-8", "replace")
+        g_to = int(a[3]) if len(a) > 3 and a[3].isdigit() else 300
+        if not os.path.exists(AGY):
+            print("AGY_JSON:" + json.dumps({"kq": None, "loi": f"Khong co agy tren may nay ({AGY})"}, ensure_ascii=False))
+            sys.exit(0)
+        st_a = trang_thai_agy(ep_moi=True)
+        if not st_a.get("da_dang_nhap"):
+            print("AGY_JSON:" + json.dumps({"kq": None, "loi": st_a.get("loi") or "agy chua dang nhap"}, ensure_ascii=False))
+            sys.exit(0)
+        kq_h, tl_h = hoi(viec_h, p_txt, gio=g_to)
+        print("AGY_JSON:" + json.dumps({"kq": kq_h, "tho": (tl_h or "")[:6000]}, ensure_ascii=False))
     elif a[0] == "cham" and len(a) >= 3:   # cham <chu_de> @h1 @h2 ... [--that] — cham kenh cu the bang bo loc chuan, khong goi Antigravity
         danh_gia_handle([x for x in a[2:] if x.startswith("@")], a[1], that=that)
     else: sys.exit(__doc__)

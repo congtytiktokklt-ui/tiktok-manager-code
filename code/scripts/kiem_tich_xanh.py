@@ -22,7 +22,7 @@ tim_link_yt.py chạy bước này ở cuối `chay` (kể cả --kiem-lai).
 import argparse, json, os, re, sys, time, unicodedata, urllib.parse
 from difflib import SequenceMatcher
 
-sys.stdout.reconfigure(encoding='utf-8')
+if sys.stdout and hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding='utf-8')
 S = os.path.dirname(os.path.abspath(__file__))
 DA = os.path.dirname(S)
 sys.path.insert(0, S)
@@ -385,6 +385,20 @@ def giong(tk, k):
     return False
 
 
+def _mo_trinh_duyet(p, headless=True):
+    """Mo Chromium voi fallback Chrome/Edge co san tren may (tranh loi thieu headless-shell)."""
+    args = ['--disable-blink-features=AutomationControlled']
+    loi_cuoi = None
+    for kieu in ("chrome", "msedge", None):
+        try:
+            kw = {"headless": headless, "args": args}
+            if kieu: kw["channel"] = kieu
+            return p.chromium.launch(**kw)
+        except Exception as e:
+            loi_cuoi = e
+    raise loi_cuoi
+
+
 # ---------- gọi mạng ----------
 class TikTok:
     def __init__(self, p):
@@ -393,7 +407,7 @@ class TikTok:
 
     def moi(self):
         if self.b: self.b.close()
-        self.b = self.p.chromium.launch(headless=True, args=['--disable-blink-features=AutomationControlled'])
+        self.b = _mo_trinh_duyet(self.p, headless=True)
         self.pg = self.b.new_context(locale='en-US', user_agent=UA).new_page()
 
     def tim(self, q):
@@ -594,9 +608,65 @@ def tu_giai_quyet_xem(that=False):
     return giu_tu_dong, con_lai
 
 
+def kiem_http(k):
+    """Kiem tich xanh / chinh chu bang HTTP (tim_link_yt.tiktok + ddg) — khong dung Playwright headless."""
+    tk, nguon, mxh = {}, [], ten_mxh(k)
+    ung = []
+    for u in list(t.bien_the(k.get('handle'), k.get('ten'))) + mxh:
+        u = str(u or '').strip().lstrip('@')
+        if u and re.fullmatch(r'[A-Za-z0-9._]+', u) and u.lower() not in [x.lower() for x in ung]:
+            ung.append(u)
+    q = f'{ten_loi(k.get("ten")) or k.get("ten")} tiktok'
+    tu_ddg = ddg(q)
+    if tu_ddg:
+        for u in tu_ddg:
+            if u and re.fullmatch(r'[A-Za-z0-9._]+', u) and u.lower() not in [x.lower() for x in ung]:
+                ung.append(u)
+        nguon.append(f'DDG "{q}" ({len(tu_ddg)} @)')
+    else:
+        nguon.append(f'DDG "{q}" {"loi" if tu_ddg is None else "0 @"}')
+    ung = ung[:6]
+    nguon.append(f'HTTP {len(ung)} @')
+    for u in ung:
+        try:
+            co, info = t.tiktok(u)
+        except Exception as e:
+            nguon.append(f'@{u} loi:{type(e).__name__}')
+            continue
+        if not co or not info:
+            continue
+        a = dict(
+            u=info.get('u') or u,
+            ten=info.get('ten') or '',
+            follower=info.get('follower'),
+            xanh='verified' if info.get('xanh') else '',
+            bio=(info.get('bio') or '')[:150],
+            video=info.get('video'),
+            nguon=info.get('nguon') or 'http',
+        )
+        tk[a['u'].lower()] = a
+        time.sleep(0.5)
+    for x in tk.values():
+        x['giong'] = giong(x, k)
+    xanh = [x for x in tk.values() if x['xanh']]
+    chu = [x for x in tk.values() if x['giong'] and not x['xanh'] and (x['follower'] or 0) >= FL_CHU]
+    chinh_chu_nho = [
+        x for x in tk.values()
+        if x['giong'] and not x['xanh']
+        and ((x.get('follower') or 0) >= 5000
+             or ('youtube' in (x.get('bio') or '').lower() and (x.get('video') or 0) >= 3))
+    ]
+    kl = 'bo' if (any(x['giong'] for x in xanh) or chinh_chu_nho) else ('xem' if (xanh or chu) else 'giu')
+    lon = lambda ds: sorted(ds, key=lambda x: -(x['follower'] or 0))
+    return dict(
+        cid=k['cid'], handle=k.get('handle'), ten=k.get('ten'), sub=k.get('sub'), link=t.link(k),
+        ket_luan=kl, xanh=lon(xanh), chu=lon(chu), so_tk=len(tk), nguon=nguon, ddg_loi=tu_ddg is None,
+        luc=time.strftime('%Y-%m-%d %H:%M'),
+    )
+
+
 def soat_kho(toi_da=60, uu_tien=None):
-    """Chay Playwright soat tich xanh cho kenh >=100k sub trong kho dang ket None, uu tien ngach thang & sub nho."""
-    from playwright.sync_api import sync_playwright
+    """Soat tich xanh cho kenh >=100k sub trong kho dang ket None bang HTTP, uu tien ngach thang & sub nho."""
     import chuoi_89 as c89, kho_kenh as kk
     os.makedirs(OUT, exist_ok=True)
     da = ket_qua()
@@ -613,24 +683,18 @@ def soat_kho(toi_da=60, uu_tien=None):
         ung.append((bac, k.get('sub') or 0, k))
     ung.sort(key=lambda x: (x[0], x[1]))
     ds = [x[2] for x in ung[:toi_da]]
-    print(f"Soat kho tich xanh: {len(ung)} kenh chua soat -> chay {len(ds)} kenh uu tien")
+    print(f"Soat kho tich xanh (HTTP): {len(ung)} kenh chua soat -> chay {len(ds)} kenh uu tien")
     if not ds: return 0
     done = 0
-    with sync_playwright() as p:
-        tt = TikTok(p)
-        for i, k in enumerate(ds, 1):
-            for lan in range(3):
-                try:
-                    kq = kiem(tt, k); break
-                except Exception as e:
-                    print(f'  loi {k.get("handle")} lan {lan + 1}: {type(e).__name__} {str(e)[:120]} -> nghi {60 * (lan + 1)}s', flush=True)
-                    time.sleep(60 * (lan + 1)); tt.moi()
-            else:
-                print(f'!!! bo qua {k.get("handle")} (loi 3 lan)', flush=True); continue
-            with open(KQ, 'a', encoding='utf-8') as f: f.write(json.dumps(kq, ensure_ascii=False) + '\n')
-            done += 1
-            print(f"[{i}/{len(ds)}] {kq['ket_luan'].upper():4} {k.get('handle')} ({k.get('sub'):,} sub)", flush=True)
-        tt.b.close()
+    for i, k in enumerate(ds, 1):
+        try:
+            kq = kiem_http(k)
+        except Exception as e:
+            print(f'  loi {k.get("handle")}: {type(e).__name__} {str(e)[:120]}', flush=True)
+            continue
+        with open(KQ, 'a', encoding='utf-8') as f: f.write(json.dumps(kq, ensure_ascii=False) + '\n')
+        done += 1
+        print(f"[{i}/{len(ds)}] {kq['ket_luan'].upper():4} {k.get('handle')} ({k.get('sub'):,} sub) | {kq['so_tk']} tk", flush=True)
     return done
 
 

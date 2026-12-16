@@ -1,6 +1,6 @@
 """Đọc trang About 68 kênh (quốc gia, link, số video, tổng view, ngày lập, mô tả, link TikTok). Nghỉ 2 giây/kênh."""
 import json, re, sys, time, urllib.request, glob, os
-sys.stdout.reconfigure(encoding='utf-8')
+if sys.stdout and hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding='utf-8')
 S = os.path.dirname(os.path.abspath(__file__))
 UA = {'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36',
       'Accept-Language': 'en-US,en;q=0.9', 'Cookie': 'CONSENT=YES+1; PREF=hl=en&gl=US'}

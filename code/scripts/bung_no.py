@@ -10,7 +10,7 @@ Chi doc. Moi sang (buoi_sang, sau do_luot_xem + quet follower):
 """
 import collections, datetime as dt, glob, json, os, re, statistics, sys
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S)
-sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
+if sys.stdout and hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 DD = dt.datetime.now().strftime("%d%m")
 NC = os.path.join(DA, "data", "nghien_cuu")
 
@@ -87,6 +87,11 @@ def main():
     nick_no.sort(key=lambda d: -d["fl_24h"])
 
     flv = moi_nhat("data/luot_xem/[0-9]*.jsonl")[-1]
+    st_aw = {}
+    for f in sorted(glob.glob(os.path.join(DA, "data", "kho_video", "studio_*.jsonl")), key=os.path.getmtime):
+        for d in doc_jl(f):
+            aw = str(d.get("aweme") or "")
+            if aw and "loi" not in d and d.get("view_studio"): st_aw[aw] = d
     video_no = []
     for r in doc_jl(flv):
         v = [a for a in (r.get("video") or []) if not a.get("isPrivate") and not a.get("isDelete") and a.get("play") is not None]
@@ -96,11 +101,16 @@ def main():
         for a in v:
             if a["play"] >= 10000 or (a["play"] >= 3000 and a["play"] >= 10 * max(tv, 1)):
                 gio_vn = dt.datetime.fromtimestamp(a.get("createTime") or 0).hour
-                video_no.append({"pid": r["pid"], "nick": x.get("nick"), "aweme": a.get("awemeId"), "view": a["play"], "tv_nick": tv,
+                aw = str(a.get("awemeId") or "")
+                std = st_aw.get(aw) or {}
+                video_no.append({"pid": r["pid"], "nick": x.get("nick"), "aweme": aw, "view": a["play"], "tv_nick": tv,
                                  "like": a.get("like"), "share": a.get("share"), "save": a.get("save"),
                                  "do_dai": do_dai(a.get("duration")), "giay": round((a.get("duration") or 0) / 1000),
                                  "gio_vn": gio_vn, "ngay_dang": dt.datetime.fromtimestamp(a.get("createTime") or 0).strftime("%d/%m"),
                                  "chu_de": x.get("chu_de"), "kenh": x.get("kenh"),
+                                 "st_xem_het": round(100 * float(std["xem_het"]), 1) if std.get("xem_het") is not None else None,
+                                 "st_xem_tb_giay": std.get("xem_tb_giay"),
+                                 "st_follow_moi": std.get("follow_moi"),
                                  "tag": re.findall(r"#(\w+)", a.get("desc") or "")[:8], "desc": (a.get("desc") or "")[:140]})
     video_no.sort(key=lambda d: -d["view"])
 
@@ -124,16 +134,32 @@ def main():
         c = collections.Counter(key(d) for d in video_no)
         return sorted(((k, c[k], m[k], round(100 * c[k] / m[k], 2) if m[k] else 0) for k in c), key=lambda t: -t[3])
     tag = collections.Counter(t.lower() for d in ls.values() for t in d.get("tag", []))
+    # Ngach nho dang bung no (nhom theo chu_de 'lon › ngach')
+    ng_grp = collections.defaultdict(list)
+    for d in video_no:
+        ng_grp[d.get("chu_de") or "?"].append(d)
+    ngach_dang_len = []
+    for nm, ds in ng_grp.items():
+        if len(ds) < 2 or nm == "?": continue
+        fl_st = [d.get("st_follow_moi") for d in ds if d.get("st_follow_moi") is not None]
+        ngach_dang_len.append({
+            "ngach": nm, "so_video": len(ds), "view_tong": sum(d.get("view") or 0 for d in ds),
+            "view_max": max(d.get("view") or 0 for d in ds), "fl_moi_studio": sum(fl_st) if fl_st else None,
+        })
+    ngach_dang_len.sort(key=lambda x: (-x["so_video"], -x["view_tong"]))
     kq = {"luc": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "nick_no": nick_no, "video_no": video_no,
           "theo_chu_de": bang(lambda d: d["chu_de"], mau), "theo_do_dai": bang(lambda d: d["do_dai"], mau_dd),
-          "theo_gio_vn": bang(lambda d: d["gio_vn"], mau_gio), "tag_hay_no": tag.most_common(25), "tong_lich_su": len(ls)}
+          "theo_gio_vn": bang(lambda d: d["gio_vn"], mau_gio), "ngach_dang_len": ngach_dang_len[:15],
+          "tag_hay_no": tag.most_common(25), "tong_lich_su": len(ls)}
     for ten in (f"bung_no_{DD}.json", "bung_no_moi_nhat.json"):
         json.dump(kq, open(os.path.join(NC, ten), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     o = [f"# Bùng nổ {kq['luc']}", "", f"## Nick nổ (+fl 24h): {len(nick_no)}"]
     o += [f"- #{d['pid']} @{d['nick']} +{d['fl_24h']} fl (trước ~{d['tb_truoc']}/ngày) · {d['fl']} fl · {d['chu_de']} · {d['kenh']}" for d in nick_no[:20]]
     o += ["", f"## Video nổ: {len(video_no)} (lịch sử {len(ls)})"]
-    o += [f"- {d['view']:,} view (nick TV {d['tv_nick']:.0f}) · #{d['pid']} · {d['chu_de']} · {d['giay']}s · đăng {d['ngay_dang']} {d['gio_vn']}h VN · {d['desc'][:70]}" for d in video_no[:20]]
+    o += [f"- {d['view']:,} view (nick TV {d['tv_nick']:.0f}) · #{d['pid']} · {d['chu_de']} · {d['giay']}s · đăng {d['ngay_dang']} {d['gio_vn']}h VN" + (f" · +{d['st_follow_moi']} fl Studio ({d['st_xem_het']}%)" if d.get("st_follow_moi") is not None else "") + f" · {d['desc'][:70]}" for d in video_no[:20]]
+    if ngach_dang_len:
+        o += ["", "## Ngách nhỏ đang nổ nhiều"] + [f"- {x['ngach']}: {x['so_video']} video nổ, tổng {x['view_tong']:,} view" + (f", +{x['fl_moi_studio']} fl Studio" if x.get("fl_moi_studio") else "") for x in ngach_dang_len[:10]]
     o += ["", "## Tỉ lệ video nổ theo chủ đề (nổ / tổng video đo, %)"] + [f"- {k}: {c}/{m} = {p}%" for k, c, m, p in kq["theo_chu_de"]]
     o += ["", "## Theo độ dài"] + [f"- {k}: {c}/{m} = {p}%" for k, c, m, p in kq["theo_do_dai"]]
     o += ["", "## Theo giờ đăng (giờ VN)"] + [f"- {k}h: {c}/{m} = {p}%" for k, c, m, p in kq["theo_gio_vn"][:8]]

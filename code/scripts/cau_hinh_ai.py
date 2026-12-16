@@ -11,6 +11,7 @@ from __future__ import annotations
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -59,10 +60,45 @@ def an_khoa(k: str) -> str:
     return f"•••{k[-4:]}"
 
 
+def _agy_m2_nhanh(thu_ket_noi: bool = False) -> dict:
+    """Doc trang thai agy M2 (nho cache 30 phut de web nhanh)."""
+    tep = os.path.join(DA, "data", "antigravity", "trang_thai_m2.json")
+    try:
+        with open(tep, encoding="utf-8") as f: nho = json.load(f) or {}
+    except (OSError, ValueError):
+        nho = {}
+    if not thu_ket_noi and time.time() - float(nho.get("ts") or 0) < 1800 and nho:
+        return {k: nho.get(k) for k in ("co_bin", "da_dang_nhap", "han_con", "loi")}
+    try:
+        import cum, may_kia
+        toi = cum.may_nay()["ma_may"]
+        if toi == "M2":
+            import antigravity as ag
+            return ag.trang_thai_agy(ep_moi=thu_ket_noi)
+        _, out = may_kia.chay("M2", "py -X utf8 scripts/antigravity.py trang-thai", cho=15)
+        j = json.loads(out[out.find("{"):out.rfind("}") + 1])
+        kq = {**j, "ts": time.time()}
+        os.makedirs(os.path.dirname(tep), exist_ok=True)
+        with open(tep + ".tmp", "w", encoding="utf-8") as f: json.dump(kq, f, ensure_ascii=False, indent=2)
+        os.replace(tep + ".tmp", tep)
+        return j
+    except Exception as e:
+        return {"co_bin": None, "da_dang_nhap": False, "loi": f"M2 khong tra loi ({type(e).__name__})"}
+
+
 def kiem(thu_ket_noi: bool = True) -> dict:
     k = lay_khoa()
     import antigravity as ag
-    co_agy = os.path.exists(ag.AGY)
+    import gemini_web as gw
+    agy_local = ag.trang_thai_agy(ep_moi=thu_ket_noi)
+    agy_m2 = agy_local if not os.path.exists(ag.AGY) else agy_local
+    try:
+        import cum
+        if cum.may_nay()["ma_may"] != "M2":
+            agy_m2 = _agy_m2_nhanh(thu_ket_noi=thu_ket_noi)
+    except Exception:
+        pass
+    gw_st = gw.trang_thai()
     ra = {
         "tep_khoa": k["tep"],
         "gemini_co": bool(k["gemini_api_key"]),
@@ -70,8 +106,11 @@ def kiem(thu_ket_noi: bool = True) -> dict:
         "gemini_model": k["gemini_model"],
         "youtube_co": bool(k["youtube_api_key"]),
         "youtube_duoi": an_khoa(k["youtube_api_key"]),
-        "agy_co": co_agy,
-        "agy_path": ag.AGY,
+        "agy_co": agy_local["co_bin"],
+        "agy_path": agy_local["path"],
+        "agy_local": agy_local,
+        "agy_m2": agy_m2,
+        "gemini_web": gw_st,
     }
     if thu_ket_noi and k["gemini_api_key"]:
         try:

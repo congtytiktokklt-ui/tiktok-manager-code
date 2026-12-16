@@ -15,7 +15,7 @@ LUẬT CHỦ ĐỀ (người dùng 14/12, cả cụm): CHỦ ĐỀ LỚN KHÔNG 
 
 【HÀNG CÂU HỎI — 16/12】Trước bước 1: đọc `data/nghien_cuu/cau_hoi.json`, mục trang_thai "cho" + uu_tien 1 (người dùng/phòng khác giao) → làm trước, xong ghi ket_qua + trang_thai "xong", đề xuất cần người dùng quyết → cho_duyet.py (loai quyet).
 
-【PHỐI HỢP GEMINI + YOUTUBE — 16/12】Đọc kết quả Gemini đã xem video thật ở `data/nghien_cuu/gemini_bung_no_moi_nhat.json` và `data/gemini_yt/da_xem.json`. KHÔNG tốn lượt Opus tự đọc tay tiêu đề kênh hàng loạt. Cần Gemini xem/tìm kênh cho chủ đề mới → thêm mục `{"kieu": "chu_de", "noi_dung": "...", "trang_thai": "cho"}` vào `data/gemini_yt/hang_doi.json` (hoặc chạy `gemini_youtube.py`).
+【PHỐI HỢP GEMINI + YOUTUBE — 16/12】Đọc kết quả Gemini 3 tầng đã xem video thật ở `data/nghien_cuu/gemini_bung_no_moi_nhat.json` và `data/gemini_yt/da_xem.json`, kèm bảng `studio_ngach` (fl/1k view TikTok Studio) trong `data/nghien_cuu/fl_don_bay_moi_nhat.json` và kênh vừa săn ở `data/nghien_cuu/san_kenh_no_moi_nhat.json`. KHÔNG tốn lượt Opus tự đọc tay tiêu đề kênh hàng loạt. Cần Gemini xem/tìm kênh cho chủ đề mới → thêm mục `{"kieu": "chu_de", "noi_dung": "...", "trang_thai": "cho"}` vào `data/gemini_yt/hang_doi.json` (hoặc chạy `gemini_youtube.py`).
 
 LÀM MỖI NGÀY (theo thứ tự, tối đa ~3 việc lớn):
 1. Số (10 phút): `py -X utf8 scripts/fl_don_bay.py` đã chạy sáng (data/nghien_cuu/fl_don_bay_<ddmm>.md); +fl/ngày, top 20 nick lên nhanh, nick sắp 1k. Ngôi sao (data/ngoi_sao_muc.json, luật tang_bai.py: T cũ 4 bài, C cũ 3 bài, ngôi sao mới 3 bài) — so 4 vs 3 bài ngày 18/12; nick ngôi sao bị bóp → giảm về 2 ngay.

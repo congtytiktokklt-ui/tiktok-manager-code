@@ -278,13 +278,28 @@ def chu_de() -> dict:
         thu = (_json("data/thu_chu_de.json", {}) or {}).get("chu_de") or {}
         ntk_p = sorted(glob.glob(os.path.join(DA, "data", "ngach_tot_kem_[0-9]*.json")), key=os.path.getmtime)
         ntk = _json(os.path.relpath(ntk_p[-1], DA), {}) if ntk_p else {}
+        db_st = (_json("data/nghien_cuu/fl_don_bay_moi_nhat.json", {}) or {}).get("studio_chu_de") or {}
+        ts_map = dg.get("trong_so") or {}
+        ld_map = dg.get("ly_do") or {}
+
+        def _khoa_ts(cd_vn: str, cd_cu: str) -> str:
+            if cd_cu in ts_map: return cd_cu
+            lon_key = next((k for k, v in _cdl.TEN_VN.items() if v == cd_vn), None)
+            if lon_key and _cdl.LON_SANG_NHAN.get(lon_key) in ts_map:
+                return _cdl.LON_SANG_NHAN[lon_key]
+            for k_cu, v_vn in NHAN_CU_SANG_LON.items():
+                if v_vn == cd_vn and k_cu in ts_map: return k_cu
+            return cd_cu
+
         ra = []
         for cd, o in tong.items():
             if not o["nick"]: continue
             f = [fl3[p] for p in o["nick"] if p in fl3]
             tv_t = st.median(o["v_tuan"]) if o["v_tuan"] else None; tv_c = st.median(o["v_truoc"]) if o["v_truoc"] else None
             cd_cu = o["nhan_cu"].most_common(1)[0][0]
-            nk = ntk.get(cd_cu) or {}
+            k_ts = _khoa_ts(cd, cd_cu)
+            st_cd = db_st.get(cd) or {}
+            nk = ntk.get(k_ts) or ntk.get(cd_cu) or {}
             # ngach nho trong chu de: so nick + fl/ngay; nick manh nhat (de nick no khong bi trung binh lam chim)
             ng = collections.defaultdict(list)
             for p in o["nick"]: ng[ngach_nick.get(p) or "?"].append(fl3.get(p))
@@ -300,8 +315,9 @@ def chu_de() -> dict:
                        "pt_trung": round(100 * o["trung"] / o["bai"], 1) if o["bai"] else None,
                        "fl_ngay": round(st.mean(f), 2) if f else None, "n_fl": len(f),
                        "xu_huong_pt": round(100 * (tv_t / tv_c - 1)) if tv_t and tv_c else None,
-                       "trong_so": (dg.get("trong_so") or {}).get(cd_cu), "ly_do": (dg.get("ly_do") or {}).get(cd_cu, ""),
-                       "cam": cd_cu in (dg.get("cam") or []), "thu": (thu.get(cd_cu) or {}).get("trang_thai"),
+                       "xem_het_tv": st_cd.get("xem_het_tv"), "fl_1k_studio": st_cd.get("fl_1k_studio"),
+                       "trong_so": ts_map.get(k_ts), "ly_do": ld_map.get(k_ts, ""),
+                       "cam": k_ts in (dg.get("cam") or []), "thu": (thu.get(k_ts) or thu.get(cd_cu) or {}).get("trang_thai"),
                        "tot": len(nk.get("tot", [])), "kem": len(nk.get("kem", []))})
         ra.sort(key=lambda x: -(x["fl_ngay"] or 0))
         dang_thu = [{"chu_de": k, **{kk: v.get(kk) for kk in ("trang_thai", "bat_dau", "bat_dau_thu", "ly_do", "so_nick_muc")}}
@@ -379,7 +395,16 @@ def nghien_cuu() -> dict:
         bang = db.get("bang")
         if isinstance(bang, list): don_bay["bang"] = bang[:12]
         elif isinstance(bang, dict): don_bay["bang"] = dict(list(bang.items())[:12])
-        return {"luc": time.strftime("%Y-%m-%d %H:%M"), "don_bay": don_bay, "tai_lieu": tl[:20]}
+        bn = _json("data/nghien_cuu/bung_no_moi_nhat.json", {}) or {}
+        sk = _json("data/nghien_cuu/san_kenh_no_moi_nhat.json", {}) or {}
+        return {
+            "luc": time.strftime("%Y-%m-%d %H:%M"),
+            "don_bay": don_bay,
+            "studio_ngach": (db.get("studio_ngach") or [])[:10],
+            "ngach_dang_len": (bn.get("ngach_dang_len") or [])[:8],
+            "san_kenh_no": {k: sk.get(k) for k in ("luc", "da_cham", "dat", "tu_khoa", "kenh_dat") if k in sk},
+            "tai_lieu": tl[:20],
+        }
     return _nho_tam("nc", 600, lam)
 
 

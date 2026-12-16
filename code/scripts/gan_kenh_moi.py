@@ -110,15 +110,15 @@ def lap_ke_hoach(pids, thu_muc, bai_ngay=2):
     gan = list(zip(prod, kenh_prod)) + gan_tn + list(zip(test, kenh_test))
     thieu = prod[len(kenh_prod):] + test[len(kenh_test):]
     import xep_gio   # 29/11: xep gio theo diem (gio dep + rai tai), thay chuoi_89.xep_gio
-    gio = xep_gio.xep([p for p, _ in gan], {p: bool(k.get("chia_phan")) for p, k in gan}, host, cu, bo_qua=True) if gan else {}
-    ket = [p for p, _ in gan if p not in gio]   # 11/12: het khung gio (thuong do kenh chia phan can 25') → de lai, khong dung ca lo
-    gan = [(p, k) for p, k in gan if p in gio]; thieu = thieu + ket
-    if bai_ngay == 1 and gio:   # 05/12: 1 bai/ngay -> giu khung gio diem cao nhat (cung cach dieu_tiet_bai chon)
+    gio = xep_gio.xep([p for p, _ in gan], {p: bool(k.get("chia_phan")) for p, k in gan}, host, cu, bo_qua=True, bai_ngay=bai_ngay) if gan else {}
+    ket = [p for p, _ in gan if p not in gio]   # 11/12: het khung gio → tach rieng ket_gio (khong nham voi thieu_kenh)
+    gan = [(p, k) for p, k in gan if p in gio]
+    if bai_ngay == 1 and gio:   # 05/12: 1 bai/ngay -> giu khung gio diem cao nhat neu >1 slot
         hs, _, _ = xep_gio.he_so_gio()
         diem = lambda s: hs[xep_gio.gio_et_cua_phut_vn(int(s[:2]) * 60 + int(s[3:5]))]
-        gio = {p: [max(g, key=diem)] for p, g in gio.items()}
+        gio = {p: (g if len(g) <= 1 else [max(g, key=diem)]) for p, g in gio.items()}
     kh = {"tao_luc": dt.datetime.now().isoformat(timespec="seconds"), "bo": {str(k): v for k, v in bo.items()},
-          "thieu_kenh": thieu,
+          "thieu_kenh": thieu, "ket_gio": ket,
           "gan": [dict(pid=pid, handle=k.get("handle"), kenh=c.t.link(k), cid=k["cid"], ten=k.get("ten"), sub=k.get("sub"),
                        quoc_gia=k.get("quoc_gia"), chu_de=k["chu_de"], chia=bool(k.get("chia_phan")), gio=gio[pid],
                        trung_vi=k.get("trung_vi_chung"),
@@ -203,9 +203,10 @@ def ap_dung(thu_muc, chi=None, hen_bat_ngay=0):
            for x in kh["gan"] if x["pid"] not in bat}
     hen_bat = [x["pid"] for x in kh["gan"] if hen_bat_ngay and tt.get(str(x["pid"]), {}).get("bat") == "de_tat"]
     tat = {k: v for k, v in tat.items() if k not in hen_bat}   # 05/12: nick hen bat khong phai "canh bao"
-    kq = {"bat": bat, "hen_bat": hen_bat, "de_tat": {str(k): v for k, v in tat.items()}, "ghi_so": n, "thieu_kenh": kh["thieu_kenh"], "bo": kh["bo"]}
+    kq = {"bat": bat, "hen_bat": hen_bat, "de_tat": {str(k): v for k, v in tat.items()}, "ghi_so": n,
+          "thieu_kenh": kh["thieu_kenh"], "ket_gio": kh.get("ket_gio", []), "bo": kh["bo"]}
     json.dump(kq, open(os.path.join(thu_muc, "ket_qua.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(f"KET QUA gan kenh: BAT {len(bat)}/{len(kh['gan'])}, HEN BAT {len(hen_bat)}, de TAT {len(tat)} {tat}, thieu kenh {kh['thieu_kenh']}, bo {kh['bo']}")
+    print(f"KET QUA gan kenh: BAT {len(bat)}/{len(kh['gan'])}, HEN BAT {len(hen_bat)}, de TAT {len(tat)} {tat}, thieu kenh {kh['thieu_kenh']}, ket gio {kh.get('ket_gio', [])}, bo {kh['bo']}")
     return kq
 
 
@@ -222,7 +223,7 @@ if __name__ == "__main__":
     kh = lap_ke_hoach(pids, thu_muc, bai_ngay=bn)
     for x in kh["gan"]: print(f"  #{x['pid']} ← {x['handle']} [{x['chu_de']}]{' chia phần' if x['chia'] else ''} giờ {x['gio']}"
                               + (f"  ★TN chủ đề lớn: {x['lon']} / {x['ngach']}" if x.get("thi_nghiem") else ""))
-    print(f"Kế hoạch: gắn {len(kh['gan'])}, thiếu kênh {kh['thieu_kenh']}, bỏ {kh['bo']} → {thu_muc}")
+    print(f"Kế hoạch: gắn {len(kh['gan'])}, thiếu kênh {kh['thieu_kenh']}, kẹt giờ {kh.get('ket_gio', [])}, bỏ {kh['bo']} → {thu_muc}")
     print(f"({bn} bài/ngày; " + (f"HẸN: lưu lịch TẮT, tự bật sau {hb} ngày)" if hb else "bật ngay)"))
     if "--that" in sys.argv: ap_dung(thu_muc, hen_bat_ngay=hb)
     else: print("(THỬ — chưa đụng vào app)")

@@ -1,7 +1,8 @@
 """THEO DOI LO PROXY YOUTUBE CO HAN (nguoi dung 13/12 + 16/12: "han 3 ngay ... nhac mua them").
 
 Moi may tu theo doi lo cua minh: data/canh_app/proxy_lo_yt.json (chi host:port, KHONG mat khau):
-    {"ngay_mua": "2026-12-16", "het_han": "2026-12-19", "host": ["ip:port", ...], "da_nhac": []}
+    {"ngay_mua": "2026-12-16", "het_han": "2026-12-19", "host": ["ip:port", ...], "da_nhac": [], "kem": " + máy 2 100 cái"}
+16/12 nguoi dung: "nhac may 1 thoi" → chi M1 chay task; lo may 2 cung han ghi vao "kem" de 1 loi nhac cho ca 2 may.
 Moi 6 tieng (task "TiktokManager - theo doi proxy ytb"): thu that tung proxy cua lo (dong dang co trong app) bang yt-dlp,
 ghi log; truoc han 1 ngay / ngay het han / >= 30% hong → them muc "Can ban quyet" tren web. Qua han 2 ngay thi tu dung.
     py -X utf8 scripts/theo_doi_proxy_yt.py                     # THU: chi thu va in
@@ -73,7 +74,7 @@ def main() -> None:
     print(dong)
     with open(LOG, "a", encoding="utf-8") as f: f.write(dong + "\n")
     if not ds: return   # nguoi dung da thay lo khac → khong nhac nua
-    ten = f"Proxy YouTube {MAY['ten'].lower()} ({len(moi)} cái, mua {mua:%d/%m})"
+    ten = f"Proxy YouTube {MAY['ten'].lower()} ({len(moi)} cái{tt.get('kem', '')}, mua {mua:%d/%m})"   # kem: lo may kia cung han, vd " + máy 2 100 cái"
     hong = len(ds) - tot
     if nay >= han: moc, viec = "het_han", f"{ten} HẾT HẠN hôm nay {han:%d/%m} — mua thêm ngay"
     elif nay >= han - dt.timedelta(days=1): moc, viec = "mai_het", f"Mai ({han:%d/%m}) {ten} hết hạn — mua thêm hôm nay"

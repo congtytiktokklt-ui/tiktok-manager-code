@@ -14,7 +14,7 @@ Log: data/antigravity/log.jsonl (moi lan goi), ket qua tung lan: data/antigravit
 """
 import datetime as dt, json, os, re, shutil, subprocess, sys, time
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
-sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
+if sys.stdout and hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 
 def _tim_agy():
     p_path = shutil.which("agy")

@@ -180,7 +180,7 @@ def _doc_luong(cid: str, p: subprocess.Popen) -> None:
         if ev.get("session_id") and not c.get("phien"): c["phien"] = ev["session_id"]
         if t == "assistant":
             for b in (ev.get("message") or {}).get("content", []):
-                if b.get("type") == "text" and b["text"]: m["chu"] = (m["chu"] + "\n\n" if m["chu"] else "") + b["text"]
+                if b.get("type") == "text" and b.get("text"): m["chu"] = (m["chu"] + "\n\n" if m["chu"] else "") + b["text"]
                 elif b.get("type") == "tool_use": m["cong_cu"].append(_tom_cong_cu(b.get("name", ""), b.get("input") or {}))
             luu()
         elif t == "result":

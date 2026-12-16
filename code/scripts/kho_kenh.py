@@ -133,24 +133,28 @@ def kho():
     return sorted(ra, key=lambda k: -(k.get("trung_vi_chung") or 0))
 
 
-def da_duyet():
+def da_duyet(ds=None):
     """06/12 nguoi dung: KHONG can duyet tay. Moi kenh trong kho (da qua bo loc tu dong) deu gan duoc, tru kenh da danh dau 'bo'
     (data/kho_kenh_duyet.json van dung de loai tay khi can)."""
     bo = set(doc_duyet()["bo"])
     # 08/12: kenh da bi THAY khoi nick (doi kenh vi flop / 141 / het video — kenh_youtube.json "kenh_da_dung") khong quay lai kho
     try:
-        kd = json.load(open(os.path.join(DA, "data", "kenh_youtube.json"), encoding="utf-8")).get("kenh_da_dung") or []
+        with open(os.path.join(DA, "data", "kenh_youtube.json"), encoding="utf-8") as f:
+            kd = json.load(f).get("kenh_da_dung") or []
         bo |= {x.get("channel_id") for x in kd if x.get("channel_id")}
         bo_h = {unquote(str(x.get("kenh") or "")).lower().rstrip("/").split("/")[-1] for x in kd if x.get("kenh")}
     except (OSError, ValueError):
         bo_h = set()
-    return [k for k in kho() if k["cid"] not in bo and unquote(k.get("handle") or "").lower() not in bo_h]
+    nguon = kho() if ds is None else ds
+    return [k for k in nguon if k["cid"] not in bo and unquote(k.get("handle") or "").lower() not in bo_h]
 
 
 def dem():
-    ds = kho(); ok = {k["cid"] for k in da_duyet()}
+    ds = kho(); ok = {k["cid"] for k in da_duyet(ds)}
+    d_duyet = doc_duyet(); xong = set(d_duyet["ok"]) | set(d_duyet["bo"])
+    so_cho = sum(1 for k in ds if k["cid"] not in xong)
     theo = Counter(k["chu_de"] for k in ds if k["cid"] in ok)
-    print(f"KHO KENH qua loc: {len(ds)} | Claude da duyet OK (gan duoc ngay): {len(ok)} | cho duyet: {len(cho_duyet(10**6))}")
+    print(f"KHO KENH qua loc: {len(ds)} | Claude da duyet OK (gan duoc ngay): {len(ok)} | cho duyet: {so_cho}")
     for cd, n in theo.most_common(): print(f"  {cd}: {n}")
     return len(ok), dict(theo)
 

@@ -19,7 +19,7 @@ import sys
 S = os.path.dirname(os.path.abspath(__file__))
 DA = os.path.dirname(S)
 if S not in sys.path: sys.path.insert(0, S)
-sys.stdout.reconfigure(encoding="utf-8")
+if sys.stdout and hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
 
 import chu_de_lon as cdl
 import cum

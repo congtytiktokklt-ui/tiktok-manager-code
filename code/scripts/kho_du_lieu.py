@@ -19,7 +19,7 @@ import sys
 S = os.path.dirname(os.path.abspath(__file__))
 DA = os.path.dirname(S)
 if S not in sys.path: sys.path.insert(0, S)
-sys.stdout.reconfigure(encoding="utf-8")
+if sys.stdout and hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
 
 DB_PATH = os.path.join(DA, "data", "kho_du_lieu.db")
 TEP_KENH = os.path.join(DA, "data", "tim_link_99", "danh_gia.jsonl")

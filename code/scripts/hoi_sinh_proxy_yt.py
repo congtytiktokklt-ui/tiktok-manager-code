@@ -155,8 +155,15 @@ def chay(that: bool, ep: bool = False) -> bool:
     dem["lan"] += 1; json.dump(dem, open(DEM, "w", encoding="utf-8"))
     cu = _ps(PS_DAU + "\nTrangCu").strip()
     kq = lam_moi(cu if cu and not cu.startswith("LOI") else "")
-    time.sleep(3)
-    tong_sau, chet_sau, _ = dem_chet()
+    # 16/12: 'Kiem tra' cua app chay lau hon 40 giay — dem ngay thi thay 37 chet, 25 phut sau con 1 (bao 🔴 sai).
+    # Doi toi khi so chet dung yen 3 lan lien (moi lan 20 giay), toi da 6 phut, roi moi dem.
+    tong_sau, chet_sau, _ = dem_chet(); yen = 0
+    for _ in range(18):
+        time.sleep(20)
+        t2, c2, _ = dem_chet()
+        yen = yen + 1 if (t2, c2) == (tong_sau, chet_sau) else 0
+        tong_sau, chet_sau = t2, c2
+        if yen >= 3: break
     ghi_log(f"{'🟢' if chet_sau * 100 < tong_sau * NGUONG_PT and tong_sau == tong else '🔴'} Tự hồi sinh proxy YouTube "
             f"(bỏ chết → dán lại → Kiểm tra, lần {dem['lan']} hôm nay): chết {chet} → {chet_sau}/{tong_sau} [{kq}]")
     return chet_sau < chet and tong_sau == tong

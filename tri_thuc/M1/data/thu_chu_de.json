@@ -160,7 +160,7 @@
    ]
   },
   "kinh hien vi - sieu nho": {
-   "trang_thai": "tim_kenh",
+   "trang_thai": "dang_thu",
    "bat_dau": "2026-12-14",
    "so_nick_muc": 6,
    "nguon": "antigravity",
@@ -170,7 +170,8 @@
     "@micropeace",
     "@MICROBEHUNTER",
     "@journeytomicro"
-   ]
+   ],
+   "bat_dau_thu": "2026-12-16"
   }
  },
  "lich_su": [
@@ -446,6 +447,13 @@
    "tu": "-",
    "toi": "tim_kenh",
    "so_lieu": "Antigravity de xuat"
+  },
+  {
+   "ngay": "2026-12-16",
+   "chu_de": "kinh hien vi - sieu nho",
+   "tu": "tim_kenh",
+   "toi": "dang_thu",
+   "so_lieu": "da gan 1 nick (cong_ty.py tu chuyen)"
   }
  ]
 }

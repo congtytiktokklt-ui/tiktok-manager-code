@@ -154,6 +154,14 @@ def live() -> dict:
     if tt is None:
         import web_cum
         tt = web_cum.tom_tat_may_nay()
+        try:
+            import db_app
+            from contextlib import closing
+            from moc_1k import do_moc
+            with closing(db_app.ket_noi()) as ket:
+                tt = dict(tt, moc_1k=do_moc(ket))
+        except Exception:
+            tt = dict(tt, moc_1k=None)
         with _khoa: _nho["tt"] = (time.time(), tt)
     ra = dict(tt)
     try:
@@ -219,6 +227,13 @@ def luot_ai() -> dict:
 
 # ---------- trang Hom nay ----------
 JS_HOM_NAY = r"""
+function tienDo(k){
+ if(!k||!k.ngay)return '<div class="nho">Chưa có số 1.000 mới</div>';
+ return '<div class="dong"><b>Trên 1.000 · '+f(k.tren)+'</b> · đúng 1.000 · '+f(k.dung)+
+ '<div class="nho">Quét '+k.ngay+' · '+f(k.doc)+' nick · '+f(k.sat.length)+' nick từ 500 đến 999</div>'+
+ k.sat.slice(0,5).map(x=>'<div style="margin-top:7px"><b>#'+f(x.pid)+' · '+f(x.fl)+'</b> <small>thiếu '+f(1000-x.fl)+' · '+
+ (x.tang==null?'chưa đủ số':(x.tang>=0?'+':'')+f(x.tang)+' trong 3 ngày')+'</small></div>').join('')+'</div>'
+}
 const f=n=>n==null?'–':Number(n).toLocaleString('vi-VN'),$=s=>document.querySelector(s);
 function den(c,d){if(!c)return'vang';const l=(d&&d.ok+d.loi)?d.loi/(d.ok+d.loi):0;if(c.o_trong_gb<20||l>.2)return'do';if(c.o_trong_gb<50||l>.1)return'vang';return'xanh'}
 function ve(ds){let tong={fl:0,tang:0,nick:0,ok:0,loi:0};const the=ds.map((d,i)=>{const m=DS_MAY[i];if(!d)return`<div class="the"><h2><span class="den do"></span>${m.ma}</h2><div class="nho">⚠ Máy không trả lời — có thể đang tắt</div></div>`;
@@ -230,7 +245,7 @@ function ve(ds){let tong={fl:0,tang:0,nick:0,ok:0,loi:0};const the=ds.map((d,i)=
  <div class="o"><div class="s">✅${f(dn.ok)} ❌${f(dn.loi)}</div><div class="t">đăng hôm nay</div></div><div class="o"><div class="s">${f(c.bat_lich)}</div><div class="t">đang bật lịch</div></div>
  <div class="o"><div class="s">${f(mc['1000'])}/${f(mc['500'])}</div><div class="t">nick ≥1k / ≥500</div></div>
  <div class="o"><div class="s">${f(c.nick_chet)}</div><div class="t">nick chết</div></div><div class="o"><div class="s">${f(c.o_trong_gb)} GB</div><div class="t">ổ trống</div></div>
- <div class="o"><div class="s">${d.tri_duyet_mo??'–'} · ${d.chat_chay||0}</div><div class="t">trình duyệt · chat AI</div></div></div></div>`}).join('');
+ <div class="o"><div class="s">${d.tri_duyet_mo??'–'} · ${d.chat_chay||0}</div><div class="t">trình duyệt · chat AI</div></div></div>${tienDo(d.moc_1k)}</div>`}).join('');
  const bc=[];ds.forEach((d,i)=>{if(d)(d.bao_cao_hom_nay||[]).forEach(b=>bc.push({...b,ma:DS_MAY[i].ma,goc:DS_MAY[i].goc}))});
  dat('#noi',`<div class="the"><div class="nho">Cả cụm · ${f(tong.nick)} nick</div><div class="lon">+${f(tong.tang)} fl</div>
  <div class="nho">tổng ${f(tong.fl)} fl · đăng hôm nay ✅ ${f(tong.ok)} ❌ ${f(tong.loi)}</div></div>`+the+

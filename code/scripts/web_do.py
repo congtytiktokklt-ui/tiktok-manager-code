@@ -89,7 +89,7 @@ def fl_theo_ngay() -> dict[str, dict[int, int]]:
                 for l in fp:
                     try: d = json.loads(l)
                     except ValueError: continue
-                    if d.get("fl") is not None and d.get("pid") is not None:
+                    if d.get("code") in (None, 0, "0") and d.get("fl") is not None and d.get("pid") is not None:
                         m[int(d["pid"])] = int(d["fl"])
                         if not ngay and d.get("luc"):
                             ngay = (dt.datetime.fromisoformat(d["luc"].replace("Z", "+00:00")).astimezone()).date().isoformat()
@@ -308,6 +308,8 @@ def chu_de() -> dict:
             top = sorted(((fl3[p], p) for p in o["nick"] if p in fl3), reverse=True)[:3]
             ra.append({"chu_de": cd, "ngach": ngach, "nhan_cu": dict(o["nhan_cu"].most_common(4)),
                        "top_nick": [{"pid": p, "fl_ngay": round(v, 1), "ngach": ngach_nick.get(p), "kenh": kenh_nick.get(p)} for v, p in top],
+                       # Gioi han nick tang manh nhat bang nick thu hai khi cham diem.
+                       "fl_on_dinh": round(st.mean(sorted(f)[:-1] + [sorted(f)[-2]]), 2) if len(f) >= 5 else None,
                        "fl_trung_vi": round(st.median(f), 2) if f else None, "nick": len(o["nick"]), "bai": o["bai"],
                        "view_tv": round(st.median(o["v"])) if o["v"] else None,
                        "pt_1k": round(100 * sum(v >= 1000 for v in o["v"]) / len(o["v"]), 1) if o["v"] else None,

@@ -245,7 +245,7 @@ def ai_thieu() -> list[str]:
     # (truoc day M1 bi nhac thieu 'bac-si-dien-thoai' moi lan chay)
     co_dt = os.path.isdir(r"C:\code\phone_tiktok")
     return [t["taskId"] for t in ds_ai()
-            if (co_dt or t.get("may") != "dien_thoai")
+            if not t.get("tam_dung") and (co_dt or t.get("may") != "dien_thoai")
             and not os.path.exists(os.path.join(TASK_AI, t["taskId"], "SKILL.md"))]
 
 

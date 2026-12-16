@@ -321,6 +321,7 @@ def lo_nick(so_ngay: int = 14) -> dict:
     def lam():
         import db_app
         c = db_app.ket_noi()
+        moc = (dt.datetime.now() - dt.timedelta(days=so_ngay)).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
         try:
             ps = c.execute("select id, created_at, folder_id, coalesce(tiktok_account,''), coalesce(sec_uid,'') from profiles "
                            "where deleted_at is null and created_at >= ?", (moc,)).fetchall()

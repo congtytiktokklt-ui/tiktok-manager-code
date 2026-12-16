@@ -892,6 +892,21 @@ def trang_xem(rel: str) -> bytes | None:
 # (may khac → chuyen tiep qua Tailscale). Link tuyet doi trong HTML duoc viet lai cho dung tien to /may/<ma>/.
 import re as _re
 
+TEN_MIEN_WEB = "congty.kienhieu.id.vn"
+
+
+def _nguon_hop_le(origin: str | None) -> bool:
+    """16/12 phan bien: chan trang web LA (vd trang mo trong trinh duyet nick TikTok, may la trong wifi) gui POST
+    vao web nay (chat chay claude, lenh, quyen). Trinh duyet LUON gui Origin khi POST; script / may cum (urllib) khong gui → cho qua."""
+    if origin is None: return True
+    try: host = (urlparse(origin).hostname or "").lower()
+    except ValueError: return False
+    if not host: return False   # Origin "null" (iframe sandbox, file://)
+    if host == "localhost" or host == TEN_MIEN_WEB: return True
+    try: ip = ipaddress.ip_address(host)
+    except ValueError: return False
+    return ip.is_loopback or ip.is_private or ip in ipaddress.ip_network("100.64.0.0/10")
+
 
 def _may_cum() -> dict:
     try:
@@ -978,6 +993,8 @@ class XuLy(BaseHTTPRequestHandler):
             if not (ip.is_private or ip.is_loopback or ip in ipaddress.ip_network("100.64.0.0/10")):
                 return self._gui(403, b"403", "text/plain")
         except ValueError: return self._gui(403, b"403", "text/plain")
+        if not _nguon_hop_le(self.headers.get("Origin")):   # 16/12: chong trang la gui lenh (CSRF)
+            return self._gui(403, b"403 origin", "text/plain")
         self._ma_trang = None; self._vai = None
         n = int(self.headers.get("Content-Length") or 0)
         if n > 65536: return self._gui(413, b"413", "text/plain")

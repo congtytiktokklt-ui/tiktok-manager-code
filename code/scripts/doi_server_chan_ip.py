@@ -26,11 +26,23 @@ def db(sql, *a):
     return r
 
 
+def trong_dai(h):   # 16/12: --dai=13000-14999 → chi chon server trong dai so (dai nick tot dang dung; us10xxx bao Proxy die)
+    d = next((x[6:] for x in sys.argv if x.startswith("--dai=")), "")
+    if not d: return True
+    lo, hi = map(int, d.split("-"))
+    m = re.match(r"[a-z]+(\d+)\.", h)
+    return bool(m) and lo <= int(m.group(1)) <= hi
+
+
 def server_trong(city, dung):
     t = call("nord_servers", {"country": "US", "city": city, "limit": 30})["result"]["content"][0]["text"]
     sv = json.loads(t).get("servers") or []
-    hop = lambda h: re.match(r"us\d+\.proxy\.nordvpn\.com$", h)   # 14/12: bo socks-usNN (profile dung https 89)
-    ra = [s["hostname"] for s in sorted(sv, key=lambda s: s["load"]) if s["hostname"] not in dung and s["load"] <= LOAD_MAX and hop(s["hostname"])]
+    hop = lambda h: re.match(r"us\d+\.proxy\.nordvpn\.com$", h) and trong_dai(h)   # 14/12: bo socks-usNN (profile dung https 89)
+    # 16/12: app tra ca server "Dedicated IP" (load ~0 nen dung dau) → 407/Proxy die voi moi acc thuong (#524 #581 us10450/us10592). Bo.
+    dip = {x["hostname"].replace(".nordvpn.com", ".proxy.nordvpn.com") for x in nord_chung.server_day_du_nuoc(228)
+           if any((g or {}).get("title") == "Dedicated IP" for g in x.get("groups") or [])}
+    ra = [s["hostname"] for s in sorted(sv, key=lambda s: s["load"]) if s["hostname"] not in dung and s["hostname"] not in dip
+          and s["load"] <= LOAD_MAX and hop(s["hostname"])]
     return ra or [h for h in nord_chung.server_us_day_du(city, dung, LOAD_MAX) if hop(h)]   # 14/12: app chi tra 30 server/thanh pho
 
 
@@ -114,7 +126,7 @@ for pid in ids:
         con = [h for h in cache[c] if h not in dung]
         if not con and (c, "day_du") not in cache:   # 14/12: 30 server cua app da dung het trong luot → lay danh sach day du
             cache[(c, "day_du")] = True
-            cache[c] = [h for h in nord_chung.server_us_day_du(c, dung, LOAD_MAX) if re.match(r"us\d+\.proxy\.nordvpn\.com$", h)]
+            cache[c] = [h for h in nord_chung.server_us_day_du(c, dung, LOAD_MAX) if re.match(r"us\d+\.proxy\.nordvpn\.com$", h) and trong_dai(h)]
             con = [h for h in cache[c] if h not in dung]
         for h in con:
             if song(h, hien[pid][1], hien[pid][2]):

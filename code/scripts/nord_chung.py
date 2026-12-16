@@ -66,10 +66,31 @@ def cua_may_khac(host: str) -> bool:
     return bool(m) and n > 1 and int(m.group(1)) % n != i
 
 
+_DIP: dict = {}
+
+
+def la_dip(h) -> bool:
+    """16/12: server nhom "Dedicated IP" chi nhan nguoi mua IP rieng → 407/Proxy die voi moi acc thuong.
+    App nord_servers tra ca nhom nay (load ~0 nen dung dau) → #524 #581 doi sang us10450/us10592 hong. Moi script
+    loc qua CamDung (host_may_khac) nen tu bo. Khong lay duoc danh sach Nord → coi nhu khong phai (co canh bao)."""
+    import re
+    h = str(h).strip().lower()
+    m = re.match(r"([a-z]{2})\d+\.", h)
+    cid = MA_NUOC.get(m.group(1).upper()) if m else None
+    if not cid: return False
+    if cid not in _DIP:
+        ds = server_day_du_nuoc(cid)
+        if not ds: return False
+        _DIP[cid] = {x["hostname"].lower().replace(".nordvpn.com", ".proxy.nordvpn.com") for x in ds
+                     if any((g or {}).get("title") == "Dedicated IP" for g in x.get("groups") or [])}
+    return h.replace(".proxy.nordvpn.com", ".nordvpn.com").replace(".nordvpn.com", ".proxy.nordvpn.com") in _DIP[cid]
+
+
 class CamDung(set):
     """Tap server KHONG duoc chon: host trong tap + host thuoc phan may khac. `h in dung` tu ap luat chia.
     Phep | & - tren CamDung tra ve CamDung (giu luat khi script gop them host may nay)."""
-    def __contains__(self, h): return set.__contains__(self, h) or set.__contains__(self, str(h).strip().lower()) or cua_may_khac(h)
+    def __contains__(self, h):
+        return set.__contains__(self, h) or set.__contains__(self, str(h).strip().lower()) or cua_may_khac(h) or la_dip(h)
     def __or__(self, k): return CamDung(set(self) | set(k))
     __ror__ = __or__
     def __sub__(self, k): return CamDung(set(self) - set(k))

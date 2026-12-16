@@ -63,8 +63,12 @@ def db(sql, *a):
     c = sqlite3.connect(f"file:{DB}?mode=ro", uri=True); r = c.execute(sql, a).fetchall(); c.close(); return r
 
 def da_dung():
-    """Server đã có profile dùng: ở máy này + ở máy khác (data/server_may_khac.json, do trao_doi_may.py nhập ghi)."""
+    """Server đã có profile dùng: ở máy này + ở máy khác (data/server_may_khac.json, do trao_doi_may.py nhập ghi)
+    + 16/12: server thuộc phần máy khác (luật chia chẵn/lẻ trong nord_chung) — 2 máy tạo cùng lúc cũng không trùng."""
     import nord_chung
+    try:   # 16/12: hỏi lại máy khác tối đa 1 phút/lần (trước: 1 lần đầu lô → lô dài vài giờ dùng danh sách cũ)
+        import trao_doi_may; trao_doi_may.cap_nhat(im_lang=True, toi_thieu_giay=60)
+    except Exception: pass
     return {r[0] for r in db("select proxy_host from profiles where proxy_host<>''")} | nord_chung.host_may_khac()
 
 def server_trong(city, dung):
@@ -116,6 +120,9 @@ def tao_mot(n, thanh_pho, vi_tri):
     co = db("select id, length(coalesce(profile_json, '')) from profiles where name=? and deleted_at is null", ten)
     if co:   # app có thể đã tạo bản ghi nhưng sinh vân tay lỗi (timeout) → vân tay "{}", profile không mở được
         canh_bao = " — CẢNH BÁO: vân tay trống, bỏ vào thùng rác rồi tạo lại" if co[0][1] < 10 else ""
+        h = (db("select proxy_host from profiles where id=?", co[0][0]) or [("",)])[0][0] or ""
+        if h and (h in __import__("nord_chung").host_may_khac() or db("select count(*) from profiles where proxy_host=? and deleted_at is null", h)[0][0] > 1):
+            canh_bao += f" — CẢNH BÁO: proxy {h.split('.')[0]} TRÙNG máy khác/nick khác, cần đổi server"   # 16/12: trước bỏ qua im lặng
         print(f"{now()} {ten}: đã có (id={co[0][0]}), bỏ qua{canh_bao}"); return vi_tri, 0
     if shutil.disk_usage(THU_MUC_PROFILE).free < O_TOI_THIEU:
         print(f"{now()} DỪNG: ổ chứa thư mục profile còn dưới 3 GB"); sys.exit(2)

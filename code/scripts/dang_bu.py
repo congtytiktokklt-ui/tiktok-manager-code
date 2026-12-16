@@ -199,6 +199,7 @@ def main():
             while True:
                 kq, loi, vid, t = kich(pid, x)
                 if STOP.search(t):
+                    from tool_profile import dieu_phoi as _dp; _dp.bao_407()   # 16/12: ca may nghi 15 phut (truoc chi dung luot nay)
                     ghi(f"#{pid}: 407/Proxy die khi kích đăng bù → DỪNG lượt"); return
                 if kq and kq != "success" and "tải video" in loi and vid and qua < TOI_DA_QUA_CHET and video_chet(vid):
                     qua += 1; ghi(f"#{pid}: video nguồn {vid} đã bị xoá trên YouTube → kích tiếp để qua video chết ({qua})")
@@ -209,7 +210,9 @@ def main():
             json.dump(tt, open(tep_tt, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             ghi(f"{i}/{len(chon)} #{pid} (lỗi {x['luc_loi']}: {x['loi'][:50]}) → bù: {kq or 'chưa thấy kết quả'}"
                 + (f" — {loi[:80]}" if loi else ""))
-            if STOP.search(loi): ghi("Gặp 407/Proxy die → DỪNG lượt"); return
+            if STOP.search(loi):
+                from tool_profile import dieu_phoi as _dp; _dp.bao_407()   # 16/12: bao chung → job khac cung nghi 15 phut
+                ghi("Gặp 407/Proxy die → DỪNG lượt"); return
             time.sleep(15)
     finally:
         if os.path.exists(KHOA): os.remove(KHOA)

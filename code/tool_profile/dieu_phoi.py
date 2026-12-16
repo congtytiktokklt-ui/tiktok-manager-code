@@ -177,6 +177,17 @@ def bao_407() -> None:
     print("[điều phối] Gặp lỗi proxy 407 → cả máy nghỉ mở profile 15 phút", flush=True)
 
 
+def cho_het_nghi(viec: str = "") -> None:
+    """16/12: lenh qua proxy (proxy_refresh, schedule_trigger, post_video) cho het 15 phut nghi sau 407 roi moi goi."""
+    if not bat(): return
+    try: nghi = float(TEP_NGHI.read_text()) if TEP_NGHI.exists() else 0
+    except (OSError, ValueError): return
+    con = nghi - time.time()
+    if con > 0:
+        print(f"[điều phối] {viec}: đang nghỉ sau lỗi 407 tới {time.strftime('%H:%M', time.localtime(nghi))} → chờ {int(con // 60) + 1} phút", flush=True)
+        time.sleep(min(con, NGHI_SAU_407) + 1)
+
+
 def la_loi_407(chu: str) -> bool:
     """Chi bat loi proxy that (bai hoc 01/12: '407' tran trong so view/cong/id lam dung nham)."""
     c = chu or ""

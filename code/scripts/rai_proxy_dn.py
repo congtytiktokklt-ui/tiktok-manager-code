@@ -68,6 +68,8 @@ def kho_server(nuoc, tp1, tp2):
             h = s["hostname"]
             if s["load"] <= LOAD_MAX and h not in dang_dung and h not in thay:
                 thay.add(h); lst.append(h)
+        for h in nord_chung.server_day_du(nuoc, city, dang_dung | thay, LOAD_MAX):   # 16/12: app chi tra 30 server/thanh pho
+            thay.add(h); lst.append(h)
     return [h for pair in zip(a, b) for h in pair] + a[len(b):] + b[len(a):]   # xen ke 2 thanh pho
 
 

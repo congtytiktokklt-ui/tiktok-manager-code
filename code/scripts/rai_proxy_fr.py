@@ -56,6 +56,10 @@ for city in ("Paris", "Marseille"):
         h = s["hostname"]
         if s["load"] <= LOAD_MAX and h not in dang_dung and h not in thay:
             thay.add(h); pool.append(h)
+if len(pool) < len(can):   # 16/12: app chi tra 30 server/thanh pho → lay them tu danh sach day du cua Nord
+    for city in ("Paris", "Marseille"):
+        for h in nord_chung.server_day_du("FR", city, dang_dung | thay, LOAD_MAX):
+            thay.add(h); pool.append(h)
 assert len(pool) >= len(can), f"Chi co {len(pool)} server trong, can {len(can)} nick."
 
 # --- Gan 1 server / 1 nick ---

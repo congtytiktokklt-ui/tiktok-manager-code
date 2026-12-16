@@ -30,13 +30,26 @@ def rpc(method, params=None, timeout=120):
     return json.loads(txt)
 
 
+QUA_PROXY = {"proxy_refresh", "schedule_trigger", "post_video"}   # lenh app ra Internet qua proxy Nord cua profile
+
+
 def call(name, args=None, timeout=120):
     """01/12: browser_open/browser_close di qua bo dieu phoi (tool_profile/dieu_phoi.py): xin cho theo acc proxy."""
     if name not in ("browser_open", "browser_close"):
         from tool_profile.bao_ve_kenh import ly_do_chan   # 07/12: cam doi kenh nick ngon
         ld = ly_do_chan(name, args)
         if ld: return {"result": {"isError": True, "content": [{"type": "text", "text": ld}]}}
-        return rpc("tools/call", {"name": name, "arguments": args or {}}, timeout)
+        if name not in QUA_PROXY: return rpc("tools/call", {"name": name, "arguments": args or {}}, timeout)
+        # 16/12 audit: lenh di qua proxy Nord cung theo luat 407 (truoc chi browser_open → rai_proxy/dang_bu goi tiep
+        # hang tram lan vao acc Nord dang tu choi). Dang nghi → cho het nghi; gap 407 → ca may nghi 15 phut.
+        from tool_profile import dieu_phoi as dp
+        dp.cho_het_nghi(name)
+        try: kq = rpc("tools/call", {"name": name, "arguments": args or {}}, timeout)
+        except Exception as e:
+            if dp.la_loi_407(str(e)): dp.bao_407()
+            raise
+        if dp.la_loi_407(json.dumps(kq, ensure_ascii=False)): dp.bao_407()
+        return kq
     from tool_profile import dieu_phoi as dp
     ps = dp.profiles_trong(args or {})
     if name == "browser_close":

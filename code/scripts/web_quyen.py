@@ -257,7 +257,7 @@ def trang_quyen() -> bytes:
         if hang[k] or k != "tu_choi":
             khoi += f"<h3>{tieu} ({len(hang[k])})</h3><table>{''.join(hang[k]) or '<tr><td><small>(trống)</small></td></tr>'}</table>"
     return _trang('<p><a href="/">← Về web</a></p><h1>👥 Ai được vào web</h1>'
-                  '<p><small>Admin = được đồng ý / thu hồi người khác.</small></p>' + khoi,
+                  '<p><small>Admin = được đồng ý / thu hồi người khác.</small></p>' + khoi +   # 16/12: script vao than (truoc bi dua nham vao <title>)
                   "<script>let n0=null;setInterval(()=>fetch('/quyen-so',{cache:'no-store'}).then(r=>r.json()).then(j=>{"
                   "if(n0!==null&&j.n!==n0)location.reload();n0=j.n}).catch(()=>{}),3000)</script>", "Duyệt quyền")
 

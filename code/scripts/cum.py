@@ -266,12 +266,41 @@ def kenh_cua_may_nay() -> list[str]:
 
 
 def host_nord_cua_may_nay() -> list[str]:
-    """Server Nord da tung dung o may nay (ke ca profile da xoa) — may khac hoi de khong chon trung server/IP."""
+    """Server Nord da tung dung o may nay (ke ca profile da xoa) — may khac hoi de khong chon trung server/IP.
+    16/12: + server dien thoai (boxphone) cua may nay — truoc do 12/12 dien thoai M2 trung IP voi nick PC (8 voi M1, 4 voi M2)."""
     import db_app
     c = db_app.ket_noi()
     return sorted({r[0].strip().lower() for r in c.execute(
         "select distinct proxy_host from profiles where proxy_host is not null and proxy_host != '' "
-        "and proxy_host like '%nordvpn.com'")})
+        "and proxy_host like '%nordvpn.com'")} | host_nord_dien_thoai())
+
+
+# 16/12: app dien thoai (C:\code\phone_tiktok) chi co o may cam dien thoai; may khac → tap rong
+TEP_DT = os.environ.get("DT_DU_LIEU", r"C:\code\phone_tiktok\data\du_lieu.json")
+TEP_DT_DA_DUNG = os.path.join(DA, "data", "server_dien_thoai_da_dung.json")
+
+
+def host_nord_dien_thoai() -> set[str]:
+    """Server Nord dien thoai may nay DANG dung + DA TUNG dung (IP da ra ngoai thi khong cho PC dung lai).
+    Doc du_lieu.json cua app dien thoai (chi doc host, khong doc mat khau), cong don vao data/server_dien_thoai_da_dung.json."""
+    cu = set(_json(TEP_DT_DA_DUNG, []) or [])
+    moi = set()
+    try:
+        with open(TEP_DT, encoding="utf-8") as f:
+            for m in (json.load(f).get("may") or {}).values():
+                p = (m or {}).get("proxy") or {}
+                h = str(p.get("server") or p.get("host") or "").split(":")[0].strip().lower()
+                if "nordvpn.com" in h: moi.add(h)
+    except (OSError, ValueError, AttributeError):
+        pass
+    if moi - cu:
+        try:
+            tam = TEP_DT_DA_DUNG + ".tmp"
+            with open(tam, "w", encoding="utf-8") as f: json.dump(sorted(cu | moi), f, indent=1)
+            os.replace(tam, TEP_DT_DA_DUNG)
+        except OSError:
+            pass
+    return cu | moi
 
 
 def tong_quan_may_nay() -> dict:

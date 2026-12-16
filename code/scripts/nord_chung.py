@@ -14,14 +14,27 @@ TEP = os.path.join(DA, "data", "server_may_khac.json")
 def host_may_khac() -> set[str]:
     """Tap hostname server Nord cac may khac da dung + LUAT CHIA (16/12, xem `CamDung`).
     Loi doc file → van chan theo luat chia (truoc 16/12: tra rong im lang → 2 may chon trung)."""
+    dt = host_dien_thoai()
     try:
         with open(TEP, encoding="utf-8") as f:
             d = json.load(f)
-        return CamDung({str(h).strip().lower() for ds in d.values() for h in ds if h})
+        return CamDung({str(h).strip().lower() for ds in d.values() for h in ds if h} | dt)
     except (OSError, ValueError, AttributeError) as loi:
         import sys
         print(f"[nord] CANH BAO: khong doc duoc {os.path.basename(TEP)} ({type(loi).__name__}) — chi con luat chia chan/le", file=sys.stderr)
-        return CamDung()
+        return CamDung(dt)
+
+
+def host_dien_thoai() -> set[str]:
+    """16/12: server Nord dien thoai (boxphone) MAY NAY dang/da dung — PC khong duoc chon trung IP voi dien thoai.
+    (Server dien thoai may khac da nam trong server_may_khac.json qua /api/nord-server.)"""
+    try:
+        import cum
+        return cum.host_nord_dien_thoai()
+    except Exception as loi:
+        import sys
+        print(f"[nord] CANH BAO: khong doc duoc server dien thoai ({type(loi).__name__})", file=sys.stderr)
+        return set()
 
 
 # ---- 16/12 audit: CHIA server Nord co dinh theo may ----
@@ -85,7 +98,7 @@ def server_day_du_nuoc(country_id: int) -> list:
     if country_id in _THEO_NUOC: return _THEO_NUOC[country_id]
     import sys, urllib.request
     u = (f"https://api.nordvpn.com/v1/servers?limit=10000&filters[country_id]={country_id}&fields[servers.hostname]"
-         "&fields[servers.load]&fields[servers.status]&fields[servers.locations.country.city.name]")
+         "&fields[servers.load]&fields[servers.status]&fields[servers.locations.country.city.name]&fields[servers.groups.title]")
     try:
         ds = json.load(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=60))
     except Exception as loi:
@@ -107,6 +120,9 @@ def _loc(ds: list, city: str, dung: set, load_max: int) -> list[str]:
         try: tp = s["locations"][0]["country"]["city"]["name"]
         except (KeyError, IndexError, TypeError): continue
         h = s["hostname"].replace(".nordvpn.com", ".proxy.nordvpn.com") if ".proxy." not in s["hostname"] else s["hostname"]
+        # 16/12 M2: nhom "Dedicated IP" (load 0, ~690 server My) chi nhan nguoi mua IP rieng → 407 voi MOI acc (ca acc M1).
+        # Ban 14/12 chon load thap nhat nen vo trung het → 260 nick M2 hong. Bo han.
+        if any((g or {}).get("title") == "Dedicated IP" for g in s.get("groups") or []): continue
         if not re.match(r"[a-z]{2}\d+\.proxy\.nordvpn\.com$", h): continue   # 16/12: bo socks-/ca-us (khong phai proxy https thuong)
         if tp == city and s.get("status") == "online" and s.get("load", 999) <= load_max and h not in dung:
             ra.append(h)

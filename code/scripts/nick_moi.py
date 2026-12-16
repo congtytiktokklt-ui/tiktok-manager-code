@@ -271,6 +271,7 @@ def main():
                 x = tt[str(p)]; x["lan"] += 1
                 if p in ok: x["trang_thai"] = "dang_nhap_ok"; x["dang_nhap_luc"] = dt.datetime.now().isoformat(timespec="minutes"); continue
                 chu = loi.get(p, "không rõ (xem log)"); x["loi"] = chu
+                if "Proxy die" in chu: x["lan"] -= 1   # 16/12: Nord tu choi proxy, khong phai loi nick → khong tinh vao so lan thu
                 if any(k.lower() in chu.lower() for k in KHONG_THU) or x["lan"] > TOI_DA_LAN:
                     x["trang_thai"] = "can_nguoi_xem"; dong.append(f"- #{p}: **DỪNG, cần bạn xem** — {chu}")
                 else:

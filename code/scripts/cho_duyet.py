@@ -63,9 +63,60 @@ def day_web() -> None:
     except Exception as loi: print(f"[!] không đẩy được web: {loi}")
 
 
+from contextlib import contextmanager
+
+
+@contextmanager
+def khoa_so():
+    import msvcrt
+    with open(TEP + ".lock", "a+b") as f:
+        f.seek(0)
+        msvcrt.locking(f.fileno(), msvcrt.LK_LOCK, 1)
+        try:
+            yield
+        finally:
+            f.seek(0)
+            msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+
+
+def giao(ma, viec, ghi_chu, gui):
+    """Danh dau truoc khi giao. Chi xong khi co ket qua."""
+    import uuid
+    phien = uuid.uuid4().hex
+    with khoa_so():
+        d = doc()
+        if d.get(ma) != viec or loai(viec) != "quyet":
+            return {"ok": False, "tb": "Việc đã thay đổi hoặc đã được giao."}
+        d[ma].update(loai="theo_doi", phien_giao=phien, da_duyet=ghi_chu,
+                     giao_luc=dt.datetime.now().isoformat(timespec="minutes"))
+        ghi(d)
+    try:
+        cid, tb = gui()
+    except Exception:
+        return {"ok": False, "tb": "Chưa rõ kết quả giao. Kiểm tra trong Chat trước khi thử lại."}
+    with khoa_so():
+        d = doc()
+        if d.get(ma, {}).get("phien_giao") == phien:
+            if tb == "ok":
+                d[ma]["chat_giao"] = cid
+            else:
+                d[ma] = viec
+            ghi(d)
+    if tb != "ok":
+        return {"ok": False, "tb": "Chưa giao được, đã giữ việc trong danh sách cần quyết."}
+    return {"ok": True, "tb": "Đã giao, đang chờ kết quả.", "chat": cid}
+
+
 def main() -> int:
+    with khoa_so():
+        ma = xu_ly()
+    if not ma and len(sys.argv) > 1 and "--khong-day" not in sys.argv:
+        day_web()
+    return ma
+
+
+def xu_ly() -> int:
     a = [x for x in sys.argv[1:] if not x.startswith("--")]
-    co_day = "--khong-day" not in sys.argv
     d = doc()
     if not a:
         q, t = chia(d)
@@ -78,6 +129,8 @@ def main() -> int:
     if lenh == "xong" and len(a) >= 2:
         ma, kq = a[1], (a[2] if len(a) > 2 else "")
         if ma not in d: print(f"Không có việc '{ma}'. Đang có: {', '.join(d)}"); return 1
+        if "--chi-cho-quyet" in sys.argv and loai(d[ma]) != "quyet":
+            return 1
         v = d.pop(ma)
         with open(TEP_XONG, "a", encoding="utf-8") as f:
             f.write(json.dumps({"ma": ma, "luc": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "ket_qua": kq, **v}, ensure_ascii=False) + "\n")
@@ -92,7 +145,6 @@ def main() -> int:
         d[a[1]]["loai"] = a[2]; ghi(d); print(f"'{a[1]}' → {a[2]}")
     else:
         print(__doc__); return 2
-    if co_day: day_web()
     return 0
 
 

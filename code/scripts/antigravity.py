@@ -16,7 +16,21 @@ import datetime as dt, json, os, re, subprocess, sys, time
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 
-AGY = os.path.join(os.environ.get("LOCALAPPDATA", ""), "agy", "bin", "agy.exe")
+def _tim_agy():
+    # 16/12: agy cai tu trong app Claude (MSIX) bi ao hoa vao Packages\Claude_*\LocalCache → task dem khong thay, 2 dem bo qua
+    lad = os.environ.get("LOCALAPPDATA", "")
+    ung_vien = [os.path.join(lad, "agy", "bin", "agy.exe")]
+    try:
+        for g in os.listdir(os.path.join(lad, "Packages")):
+            if g.lower().startswith("claude_"):
+                ung_vien.append(os.path.join(lad, "Packages", g, "LocalCache", "Local", "agy", "bin", "agy.exe"))
+    except OSError: pass
+    for f in ung_vien:
+        if os.path.isfile(f): return f
+    return ung_vien[0]
+
+
+AGY = _tim_agy()
 MODEL = "gemini-4-hydrogen-medium"
 OUT = os.path.join(DA, "data", "antigravity")
 LAM = os.path.join(OUT, "lam_viec")          # thu muc trong cho agy chay (khong dung vao code du an)

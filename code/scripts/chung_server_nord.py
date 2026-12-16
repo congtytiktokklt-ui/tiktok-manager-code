@@ -1,12 +1,12 @@
 """2 NICK CHUNG 1 SERVER NORD (16/12/2026, nguoi dung chon "2 nick chung 1 server" cho viec nord_het_server_1612).
 
 Vi sao: cum da dung HET 1586 server Nord My thuong (M1 ~999, M2 ~592); 14/12 script boc nham nhom "Dedicated IP"
-(407 voi MOI acc) â†’ nick M2 dung im + ~250 profile trong lo #829â€“#1128 dang giu server hong.
+(407 voi MOI acc) -> nick M2 dung im + ~250 profile trong lo #829-#1128 dang giu server hong.
 
 Lam gi: profile M2 (chua xoa, khong da ban) dang o server HONG = nhom Dedicated IP, hoac socks-us (khong phai proxy https),
-hoac nick dang BAT lich 48h khong bai OK + loi proxy â†’ chuyen sang 1 server My THUONG ma M2 dang dung cho DUNG 1 profile
+hoac nick dang BAT lich 48h khong bai OK + loi proxy -> chuyen sang 1 server My THUONG ma M2 dang dung cho DUNG 1 profile
 (toi da 2 profile/server). Khong lay server cua may khac / dien thoai. Giu user/pass Nord cua chinh profile, https cong 89.
-Chon ban ghep (it hai nhat truoc): profile trong â†’ nick tat lich â†’ nick bat lich IT VIEW NHAT (data/luot_xem) â€” nick ngon de sau cung.
+Chon ban ghep (it hai nhat truoc): profile trong -> nick tat lich -> nick bat lich IT VIEW NHAT (data/luot_xem) - nick ngon de sau cung.
 Hai nick co lich thi gio dang cach nhau >= 60 phut. Nick dang bat lich: bo neu sat gio dang +-15 phut (luot sau lam).
 KHONG do proxy hang loat (luat vang 2): ban ghep chi lay server co bai dang OK trong 24h (hoac profile trong);
 nick "chet" xac dinh qua post_history (48h khong bai OK + loi cuoi la loi proxy).
@@ -104,7 +104,7 @@ for v, ly_do in hong:
     da_lay.add(chon["id"])
     ke.append(dict(profile=v["id"], co_nick=bool(v["acc"]), bat_lich=bool(v["bat"]), ly_do=ly_do, host_cu=v["host"],
                    host_moi=chon["host"], ghep_voi=chon["id"]))
-    print(f"#{v['id']:<5} {'nick' if v['acc'] else 'trong'} {'BAT' if v['bat'] else 'tat'} ({ly_do}) {v['host']} â†’ {chon['host']} chung #{chon['id']}")
+    print(f"#{v['id']:<5} {'nick' if v['acc'] else 'trong'} {'BAT' if v['bat'] else 'tat'} ({ly_do}) {v['host']} -> {chon['host']} chung #{chon['id']}")
 
 print(f"\nCan doi {len(hong)} | ke hoach {len(ke)} (nick bat lich {sum(k['bat_lich'] for k in ke)}, profile trong "
       f"{sum(not k['co_nick'] for k in ke)}) | bo {len(bo)}: {Counter(l for _, l in bo)}")

@@ -159,7 +159,7 @@ def live() -> dict:
             from contextlib import closing
             from moc_1k import do_moc
             with closing(db_app.ket_noi()) as ket:
-                tt = dict(tt, moc_1k=do_moc(ket))
+                tt = dict(tt, moc_1k=do_moc(ket, chi_tiet=True))
         except Exception:
             tt = dict(tt, moc_1k=None)
         with _khoa: _nho["tt"] = (time.time(), tt)
@@ -229,21 +229,34 @@ def luot_ai() -> dict:
 JS_HOM_NAY = r"""
 function tienDo(k){
  if(!k||!k.ngay)return '<div class="nho">Chưa có số 1.000 mới</div>';
+ const n=k.nhom;
+ const som=n&&n.som?'<div class="dong"><b>Cần xem sớm · '+f(n.som)+' nick</b>'+
+ '<div class="nho">Đang bật lịch, 7–14 ngày tuổi, dưới 10 follow, có ít nhất 3 bài đã đo. Trung vị lượt xem sau 48 giờ từ 300 trở lên.</div>'+
+ n.canh_bao.map(x=>'<div>#'+f(x.pid)+' · '+f(x.fl)+' follow · '+f(x.xem)+' lượt xem</div>').join('')+
+ (n.mau?'<div class="nho">Trong nhóm dưới 10 follow vào ngày 7, '+f(n.hoi_phuc)+'/'+f(n.mau)+' nick đạt 100 vào ngày 15.</div>':'')+'</div>':'';
+ const do15=n&&n.du?'<div class="dong"><b>Đạt 1.000 sau 15 ngày · '+
+ (n.co_so?f(n.dat)+'/'+f(n.co_so)+' ('+(100*n.dat/n.co_so).toLocaleString('vi-VN',{maximumFractionDigits:2})+'%)':'chưa có số')+
+ '</b><div class="nho">Tính từ bài đăng thành công đầu tiên · thiếu số ngày 15 của '+f(n.du-n.co_so)+' nick</div>'+
+ '<div style="margin-top:7px">Hiện có '+f(n.cham)+'/'+f(n.du)+' nick từ 15 ngày tuổi vẫn dưới 10 follow</div>'+
+ '<div class="nho">Trong số này, '+f(n.it_view+n.co_view+n.thieu)+' nick đang bật lịch và đã đăng ít nhất 15 bài.</div>'+
+ '<div style="margin-top:7px"><b>'+f(n.it_view)+'</b> ít lượt xem · Xem lại chủ đề và đoạn mở đầu</div>'+
+ '<div><b>'+f(n.co_view)+'</b> có lượt xem · Kiểm tra lý do để người xem theo dõi tiếp</div>'+
+ '<div class="nho">Chia theo trung vị 300 lượt xem sau 48 giờ, trên các bài đăng 3–9 ngày trước. '+f(n.thieu)+' nick chưa đủ 3 bài có số.</div></div>':'';
  return '<div class="dong"><b>Trên 1.000 · '+f(k.tren)+'</b> · đúng 1.000 · '+f(k.dung)+
  '<div class="nho">Quét '+k.ngay+' · '+f(k.doc)+' nick · '+f(k.sat.length)+' nick từ 500 đến 999</div>'+
  k.sat.slice(0,5).map(x=>'<div style="margin-top:7px"><b>#'+f(x.pid)+' · '+f(x.fl)+'</b> <small>thiếu '+f(1000-x.fl)+' · '+
- (x.tang==null?'chưa đủ số':(x.tang>=0?'+':'')+f(x.tang)+' trong 3 ngày')+'</small></div>').join('')+'</div>'
+ (x.tang==null?'chưa đủ số':(x.tang>=0?'+':'')+f(x.tang)+' trong 3 ngày')+'</small></div>').join('')+'</div>'+som+do15
 }
 const f=n=>n==null?'–':Number(n).toLocaleString('vi-VN'),$=s=>document.querySelector(s);
 function den(c,d){if(!c)return'vang';const l=(d&&d.ok+d.loi)?d.loi/(d.ok+d.loi):0;if(c.o_trong_gb<20||l>.2)return'do';if(c.o_trong_gb<50||l>.1)return'vang';return'xanh'}
 function ve(ds){let tong={fl:0,tang:0,nick:0,ok:0,loi:0};const the=ds.map((d,i)=>{const m=DS_MAY[i];if(!d)return`<div class="the"><h2><span class="den do"></span>${m.ma}</h2><div class="nho">⚠ Máy không trả lời — có thể đang tắt</div></div>`;
  const c=(d.may||{}).chi_so||{},dn=d.dang_nay||{};tong.fl+=c.tong_fl||0;tong.tang+=c.tang_fl_1n||0;tong.nick+=c.nick_doc||0;tong.ok+=dn.ok||0;tong.loi+=dn.loi||0;
- const mc=c.qua_moc||{};
+ const k=d.moc_1k, dat=k&&k.ngay?k.tren+k.dung:null;
  return`<div class="the"><h2><span class="den ${den(c,dn)}"></span>${m.ma} <span class="nho" style="margin-left:auto">fl lúc ${((d.may||{}).luc||'?').slice(11,16)} · đăng lúc ${(d.luc_live||'').slice(0,5)}</span></h2>
  <div class="luoi"><div class="o"><div class="s">+${f(c.tang_fl_1n)}</div><div class="t">fl 1 ngày</div></div><div class="o"><div class="s">${f(c.tong_fl)}</div><div class="t">tổng fl</div></div>
  <div class="o"><div class="s">${f(c.nick_doc)}</div><div class="t">nick</div></div>
  <div class="o"><div class="s">✅${f(dn.ok)} ❌${f(dn.loi)}</div><div class="t">đăng hôm nay</div></div><div class="o"><div class="s">${f(c.bat_lich)}</div><div class="t">đang bật lịch</div></div>
- <div class="o"><div class="s">${f(mc['1000'])}/${f(mc['500'])}</div><div class="t">nick ≥1k / ≥500</div></div>
+ <div class="o"><div class="s">${f(dat)}/${f(dat==null?null:dat+k.sat.length)}</div><div class="t">nick ≥1k / ≥500</div></div>
  <div class="o"><div class="s">${f(c.nick_chet)}</div><div class="t">nick chết</div></div><div class="o"><div class="s">${f(c.o_trong_gb)} GB</div><div class="t">ổ trống</div></div>
  <div class="o"><div class="s">${d.tri_duyet_mo??'–'} · ${d.chat_chay||0}</div><div class="t">trình duyệt · chat AI</div></div></div>${tienDo(d.moc_1k)}</div>`}).join('');
  const bc=[];ds.forEach((d,i)=>{if(d)(d.bao_cao_hom_nay||[]).forEach(b=>bc.push({...b,ma:DS_MAY[i].ma,goc:DS_MAY[i].goc}))});

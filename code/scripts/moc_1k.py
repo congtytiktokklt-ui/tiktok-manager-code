@@ -2,6 +2,17 @@
 import datetime as dt
 
 
+def so_hai_lan(fl, truoc):
+    # Chi so sanh cung profile co du so hai ngay lien tiep.
+    tang = sorted((fl[p] - truoc[p] for p in fl.keys() & truoc.keys()), reverse=True)
+    if not tang:
+        return None
+    return dict(mau=len(tang), tang=sum(x > 0 for x in tang),
+                dung=sum(x == 0 for x in tang), giam=sum(x < 0 for x in tang),
+                rong=sum(tang), dau=sum(max(0, x) for x in tang[:10]),
+                duong=sum(max(0, x) for x in tang))
+
+
 def do_moc(c, chi_tiet=False):
     from tinh_hinh_dang_bai import acc_da_ban
     from web_do import fl_theo_ngay
@@ -17,13 +28,23 @@ def do_moc(c, chi_tiet=False):
     sat = [{"pid": p, "fl": v, "tang": v - truoc[p] if p in truoc else None}
            for p, v in fl.items() if 500 <= v < 1000]
     sat.sort(key=lambda x: -x["fl"])
-    kq = {"ngay": moc.strftime("%d/%m"), "sat": sat, "doc": len(fl),
+    hom_qua = (moc - dt.timedelta(days=1)).isoformat()
+    kq = {"ngay": moc.strftime("%d/%m"), "ngay_quet": ngay, "sat": sat, "doc": len(fl),
+            "bien_dong": so_hai_lan(fl, ds.get(hom_qua, {})),
             "tren": sum(v > 1000 for v in fl.values()),
             "dung": sum(v == 1000 for v in fl.values())}
 
     if chi_tiet:
         kq["nhom"] = nhom_15(c, ds, moc, fl)
     return kq
+
+
+def ngay_dat(ds, dau, p):
+    # Chi dem lan dau quan sat duoc khi co du 15 moc ngay.
+    day = [ds.get((dau + dt.timedelta(days=i)).isoformat(), {}).get(p) for i in range(1, 16)]
+    if any(v is None for v in day):
+        return None
+    return {m: next((i for i, v in enumerate(day, 1) if v >= m), None) for m in (10, 100, 1000)}
 
 
 def nhom_15(c, ds, moc, fl):
@@ -36,27 +57,55 @@ def nhom_15(c, ds, moc, fl):
     den = (moc - dt.timedelta(days=3)).isoformat()
     k = dict(du=0, co_so=0, dat=0, cham=0, it_view=0, co_view=0, thieu=0,
              canh_bao=[], som=0, hoi_phuc=0, mau=0)
-    for p, ngay, n in c.execute("""
-            select profile_id,min(date(posted_at,'localtime')),count(*)
-            from post_history where result='success' and date(posted_at,'localtime') < ?
-            group by profile_id""", (moc.isoformat(),)):
-        if p not in fl or not ngay:
+    k["som_it"] = k["som_thieu"] = k["du_15_lan"] = k["co_studio"] = 0
+    toc_do = {10: [], 100: [], 1000: []}
+    k["ngay7"] = [dict(nhom=x, mau=0, dat=0) for x in ("Dưới 10", "10–99", "Từ 100")]
+    # Dung cung moc tai su dung profile voi bo dem bai dang.
+    from db_app import luot_dang_thanh_cong
+    truoc = dt.datetime.combine(moc, dt.time()).astimezone(dt.timezone.utc).isoformat(timespec="seconds")[:19]
+    for p, gio in luot_dang_thanh_cong(c).items():
+        if p not in fl:
             continue
-        dau = dt.date.fromisoformat(ngay)
+        bai_cu = [t for t in gio if t < truoc]
+        if not bai_cu:
+            continue
+        n = len(bai_cu)
+        dau = dt.datetime.fromisoformat(min(bai_cu)).astimezone().date()
+        ngay = dau.isoformat()
         ngay15 = dau + dt.timedelta(days=15)
         if ngay15 > moc:
             if (moc - dau).days >= 7 and p in bat and fl[p] < 10:
-                bai = [r["view_48h"] for r in kv.get(p, [])
-                       if ngay <= (r.get("ngay") or "") <= den and isinstance(r.get("view_48h"), (int, float))]
-                if len(bai) >= 3 and st.median(bai) >= 300:
-                    k["canh_bao"].append(dict(pid=p, fl=fl[p], xem=round(st.median(bai))))
+                ds_bai = [r for r in kv.get(p, [])
+                          if ngay <= (r.get("ngay") or "") <= den and
+                          type(r.get("view_48h")) in (int, float) and r["view_48h"] >= 0]
+                if len(ds_bai) < 3:
+                    k["som_thieu"] += 1
+                    continue
+                xem_tv = st.median(r["view_48h"] for r in ds_bai)
+                if xem_tv < 300:
+                    k["som_it"] += 1
+                else:
+                    so_bai = sum(type(r.get("st_follow_moi")) in (int, float)
+                                 and r["st_follow_moi"] >= 0 for r in ds_bai)
+                    k["co_studio"] += int(so_bai > 0)
+                    k["canh_bao"].append(dict(pid=p, fl=fl[p], xem=round(xem_tv), bai_studio=so_bai))
             continue
         k["du"] += 1
+        lan_dau = ngay_dat(ds, dau, p)
+        if lan_dau is not None:
+            k["du_15_lan"] += 1
+            for nguong, luc in lan_dau.items():
+                if luc is not None:
+                    toc_do[nguong].append(luc)
         v = ds.get(ngay15.isoformat(), {}).get(p)
         if v is not None and 0 <= v < 1000000:
             k["co_so"] += 1
             k["dat"] += int(v >= 1000)
             tuan = ds.get((dau + dt.timedelta(days=7)).isoformat(), {}).get(p)
+            if tuan is not None and 0 <= tuan < 1000000:
+                nhom = k["ngay7"][int(tuan >= 10) + int(tuan >= 100)]
+                nhom["mau"] += 1
+                nhom["dat"] += int(v >= 100)
             if tuan is not None and 0 <= tuan < 10:
                 k["mau"] += 1
                 k["hoi_phuc"] += int(v >= 100)
@@ -73,6 +122,8 @@ def nhom_15(c, ds, moc, fl):
             k["it_view"] += 1
         else:
             k["co_view"] += 1
+    k["toc_do"] = [dict(moc=m, dat=len(v), ngay_tv=st.median(v) if v else None)
+                    for m, v in toc_do.items()]
     k["som"] = len(k["canh_bao"])
     k["canh_bao"] = sorted(k["canh_bao"], key=lambda x: -x["xem"])[:5]
     return k

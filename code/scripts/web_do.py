@@ -15,6 +15,7 @@ from __future__ import annotations
 import collections
 import datetime as dt
 import glob
+import functools
 import json
 import math
 import os
@@ -124,7 +125,7 @@ def _welch(a: list[float], b: list[float]):
     if len(a) < 3 or len(b) < 3: return None, None
     ma, mb = st.mean(a), st.mean(b)
     se = math.sqrt(st.variance(a) / len(a) + st.variance(b) / len(b))
-    return ma - mb, ((ma - mb) / se if se > 0 else 0.0)
+    return ma - mb, ((ma - mb) / se if se > 0 else None)
 
 
 def ket_luan(chinh, tv, tf, du_ngay):
@@ -195,6 +196,11 @@ def _tu_tep() -> list[dict]:
     return ra
 
 
+def du_mau(a, b, chinh):
+    return all(x["nick_co_bai"] >= 15 and x["bai"] >= 30 and
+               (chinh != "fl" or x["n_fl"] >= 15) for x in (a, b))
+
+
 def thi_nghiem() -> dict:
     def lam():
         kv, fl = kho_video(), fl_theo_ngay()
@@ -213,6 +219,8 @@ def thi_nghiem() -> dict:
                              str(t.get("cach_so") or "").lower().startswith("+fl/ngày")) else "view"
             du_ngay = bool(t["ngay_so"]) and hn >= t["ngay_so"]
             kl = ket_luan(chinh, tv, tf, du_ngay)
+            if not du_mau(a, b, chinh):
+                kl = "thieu_so"
             if set(t["T"]) & set(t["C"]) or any(len(set(t[k])) != len(t[k]) for k in ("T", "C")):
                 kl = "thieu_so"
             ngay_qua = (HOM_NAY() - dt.date.fromisoformat(t["bat_dau"])).days
@@ -234,6 +242,12 @@ _ten_lon_cua_nhan: dict = {}
 NHAN_CU_SANG_LON = _cdl.NHAN_CU_SANG_LON
 
 
+@functools.lru_cache(maxsize=4096)
+def _nhan_tieu_de(tieu_de):
+    # Phan loai lai chi khi mau 15 tieu de cua kenh doi.
+    return _cdl.phan_loai(tieu_de)
+
+
 def chu_de_that(kv: dict):
     """14/12. {pid: chu de that (ten VN)}, {pid: ngach}, {pid: nhan cu}, {pid: kenh} — theo tieu de YouTube cac bai cua kenh hien tai."""
     import chu_de_lon as C
@@ -242,7 +256,7 @@ def chu_de_that(kv: dict):
     for p, rs in kv.items():
         rs = sorted(rs, key=lambda x: x.get("ngay") or "")
         k = rs[-1].get("kenh"); nhan[p] = rs[-1].get("chu_de"); kenh[p] = k
-        lon, nho, _ = C.phan_loai([x.get("yt_title") for x in rs if x.get("kenh") == k][-15:])
+        lon, nho, _ = _nhan_tieu_de(tuple(x.get("yt_title") for x in rs if x.get("kenh") == k)[-15:])
         if lon == "?": chua_ro.append(p); continue
         cd[p] = C.TEN_VN.get(lon, lon); ngach[p] = nho
         if nhan[p]: theo_nhan[nhan[p]][cd[p]] += 1
@@ -258,6 +272,39 @@ def chu_de_that(kv: dict):
     return cd, ngach, nhan, kenh
 
 
+def tang_ba_ngay(fl, den):
+    if not den:
+        return {}
+    tu = (dt.date.fromisoformat(den) - dt.timedelta(days=3)).isoformat()
+    a, b = fl.get(tu, {}), fl.get(den, {})
+    return {p: (b[p] - a[p]) / 3 for p in a.keys() & b.keys() if -50 < b[p] - a[p] < 20000}
+
+
+def _tuoi_nick(ngay):
+    if not ngay:
+        return {}
+    from contextlib import closing
+    from db_app import ket_noi, luot_dang_thanh_cong
+    try:
+        with closing(ket_noi()) as c:
+            bai = luot_dang_thanh_cong(c)
+    except (Exception, SystemExit):
+        return {}
+    moc = dt.date.fromisoformat(ngay)
+    return {p: (moc - dt.datetime.fromisoformat(min(ds)).astimezone().date()).days
+            for p, ds in bai.items() if ds}
+
+
+def _theo_tuoi(nick, tuoi, fl3):
+    ra = []
+    for nhan, tu, den in [("3–6", 3, 7), ("7–14", 7, 15), ("15+", 15, float("inf"))]:
+        f = [fl3[p] for p in nick if p in fl3 and tu <= tuoi.get(p, -1) < den]
+        if f:
+            ra.append(dict(nhom=nhan, mau=len(f), tang=sum(x > 0 for x in f),
+                           nhanh=sum(x >= 10 for x in f)))
+    return ra
+
+
 def chu_de() -> dict:
     def lam():
         kv, fl = kho_video(), fl_theo_ngay()
@@ -267,11 +314,9 @@ def chu_de() -> dict:
         # nhung that la van/nha nho am cung). Gio chu de = phan loai TIEU DE THAT cac video kenh hien tai (chu_de_lon.phan_loai);
         # khong ro -> chu de da so cua cac nick cung nhan cu; van khong co -> nhan cu.
         cd_nick, ngach_nick, nhan_nick, kenh_nick = chu_de_that(kv)
-        ngs = sorted(fl); fl3 = {}
-        if len(ngs) >= 2:
-            a, b = fl[ngs[max(0, len(ngs) - 4)]], fl[ngs[-1]]
-            so = max(1, (dt.date.fromisoformat(ngs[-1]) - dt.date.fromisoformat(ngs[max(0, len(ngs) - 4)])).days)
-            fl3 = {p: (b[p] - a[p]) / so for p in a.keys() & b.keys() if -50 < b[p] - a[p] < 20000}
+        ngay_cuoi = max((ng for ng in fl if ng <= hn.isoformat()), default=None)
+        fl3 = tang_ba_ngay(fl, ngay_cuoi)
+        tuoi = _tuoi_nick(ngay_cuoi)
         tong = collections.defaultdict(lambda: {"nick": set(), "v": [], "v_tuan": [], "v_truoc": [], "trung": 0, "bai": 0, "nhan_cu": collections.Counter()})
         for p, rs in kv.items():
             cd = cd_nick.get(p)
@@ -316,10 +361,11 @@ def chu_de() -> dict:
             # ngach nho trong chu de: so nick + fl/ngay; nick manh nhat (de nick no khong bi trung binh lam chim)
             ng = collections.defaultdict(list)
             for p in o["nick"]: ng[ngach_nick.get(p) or "?"].append(fl3.get(p))
-            ngach = sorted(({"ngach": k, "nick": len(v), "fl_ngay": round(st.mean([x for x in v if x is not None]), 2) if any(x is not None for x in v) else None}
+            ngach = sorted(({"ngach": k, "nick": len(v), "n_fl": sum(x is not None for x in v), "fl_ngay": round(st.mean([x for x in v if x is not None]), 2) if any(x is not None for x in v) else None}
                             for k, v in ng.items()), key=lambda x: -(x["fl_ngay"] or 0))
             top = sorted(((fl3[p], p) for p in o["nick"] if p in fl3), reverse=True)[:3]
-            ra.append({"chu_de": cd, "ngach": ngach, "nhan_cu": dict(o["nhan_cu"].most_common(4)),
+            ra.append({"chu_de": cd, "ngach": ngach, "n_tang": sum(v > 0 for v in f), "n_view": len(o["v"]), "nhan_cu": dict(o["nhan_cu"].most_common(4)),
+                       "theo_tuoi": _theo_tuoi(o["nick"], tuoi, fl3),
                        "top_nick": [{"pid": p, "fl_ngay": round(v, 1), "ngach": ngach_nick.get(p), "kenh": kenh_nick.get(p)} for v, p in top],
                        # Gioi han nick tang manh nhat bang nick thu hai khi cham diem.
                        "fl_on_dinh": round(st.mean(sorted(f)[:-1] + [sorted(f)[-2]]), 2) if len(f) >= 5 else None,
@@ -341,7 +387,7 @@ def chu_de() -> dict:
         no = [{"pid": p, "fl_ngay": round(v, 1), "chu_de": cd_nick.get(p), "ngach": ngach_nick.get(p), "nhan_cu": nhan_nick.get(p), "kenh": kenh_nick.get(p)}
               for p, v in sorted(fl3.items(), key=lambda x: -x[1])[:12] if v >= 20 and p in cd_nick]
         lech = sum(1 for p in cd_nick if nhan_nick.get(p) and ngach_nick.get(p) != "?" and NHAN_CU_SANG_LON.get(nhan_nick[p]) not in (None, cd_nick[p]))
-        return {"luc": time.strftime("%Y-%m-%d %H:%M"), "cap_nhat_trong_so": dg.get("cap_nhat"), "ds": ra, "nick_no": no,
+        return {"luc": time.strftime("%Y-%m-%d %H:%M"), "ngay_quet": ngay_cuoi, "cap_nhat_trong_so": dg.get("cap_nhat"), "ds": ra, "nick_no": no,
                 "so_nick": len(cd_nick), "lech_nhan": lech,
                 "dang_thu": dang_thu, "lich_su": lich}
     return _nho_tam("cd", 600, lam)

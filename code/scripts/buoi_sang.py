@@ -204,6 +204,7 @@ def main():
             if not ma_lx:   # 03/12 nguoi dung: nick chet (0 view tu bai dau, doi kenh van chet) → tu tat lich ngay
                 ma_nc = chay(os.path.join(S, "nick_chet.py"), "--that")
                 ghi_bao_cao(["## 1a2. Nick chết → tự tắt lịch", f"- Mã thoát {ma_nc}; chi tiết data/nick_chet/bao_cao_{DDMM}.md", ""])
+                chay(os.path.join(S, "theo_doi_thoat_shadow.py"))   # 17/12: do lai nick shadowban 7 ngay/lan, thoat → Can quyet
                 chay(os.path.join(S, "theo_doi_bai_dau.py"))   # 06/12: theo doi co shadow cua nick moi theo gio ke tu bai dau (data/bai_dau/bao_cao.md)
                 chay(os.path.join(S, "ngach_tot_kem.py"))   # 06/12: loc ngach tot/kem theo chu de moi sang (data/ngach_tot_kem_<ddmm>.md)
                 chay(os.path.join(S, "fl_don_bay.py")); chay(os.path.join(S, "lap_nick_bao_ve.py")); chay(os.path.join(S, "bung_no.py")); chay(os.path.join(S, "phan_ngach_noi_dung.py"))   # 14/12 bat nick/video no + phan ngach tieu de that (ngach_noi_dung_<ddmm>.md)   # 07/12 nick ngon cam doi kenh; 06/12 muc tieu cao nhat = tang FL: +fl/nick/ngay theo don bay (data/nghien_cuu/fl_don_bay_<ddmm>.md)

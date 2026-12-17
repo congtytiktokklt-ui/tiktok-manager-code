@@ -1,6 +1,6 @@
 {
- "luc": "2026-12-16 19:30",
- "that": false,
+ "luc": "2026-12-17 18:32",
+ "that": true,
  "tu_khoa": [
   {
    "chu_de": "thien nhien - sinh ton",
@@ -9,9 +9,52 @@
   {
    "chu_de": "nau an - cong thuc",
    "key": "baked camembert recipe shorts"
+  },
+  {
+   "chu_de": "thien nhien - sinh ton",
+   "key": "surviving night deep snow shorts"
+  },
+  {
+   "chu_de": "meo vat - DIY",
+   "key": "make xmas deer balloons shorts"
+  },
+  {
+   "chu_de": "quan su - chien tranh",
+   "key": "marine corps reality shorts"
+  },
+  {
+   "chu_de": "ve - nghe thuat",
+   "key": "sprunki retake human shorts"
+  },
+  {
+   "chu_de": "hai - fail",
+   "key": "motor mechanic funny shorts"
   }
  ],
- "da_cham": 5,
- "dat": 0,
- "kenh_dat": []
+ "da_cham": 15,
+ "dat": 2,
+ "kenh_dat": [
+  {
+   "cid": "UCnvzajWXCAOAq_Y1jNLFQXg",
+   "handle": "@JoePorterPercussion",
+   "ten": "Joe Porter",
+   "sub": null,
+   "trung_vi": 4400000,
+   "chu_de_lon": "?",
+   "ngach_nho": "?",
+   "key": "sprunki retake human shorts",
+   "link": "https://www.youtube.com/@JoePorterPercussion/shorts"
+  },
+  {
+   "cid": "UCHstNaT6R-1zA0lBU_XBr_Q",
+   "handle": "@marines",
+   "ten": "Marines",
+   "sub": null,
+   "trung_vi": 23000,
+   "chu_de_lon": "quân sự",
+   "ngach_nho": "quan doi chung",
+   "key": "marine corps reality shorts",
+   "link": "https://www.youtube.com/@marines/shorts"
+  }
+ ]
 }

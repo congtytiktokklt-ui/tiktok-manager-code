@@ -412,6 +412,26 @@ def _gop_vao_chung(ma: str, rieng: str) -> int:
     return 2
 
 
+def kiem_kho():
+    # Khong tu dong don thu muc Git: co the co tep sua tay hoac dang gop do.
+    if git("status", "--porcelain", "--untracked-files=all"):
+        print("  DUNG: kho dong bo co tep chua luu. Giu nguyen de kiem tra.")
+        return False
+    for ten in ("MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD", "rebase-apply", "rebase-merge"):
+        if os.path.exists(os.path.join(GIT_DIR, ".git", ten)):
+            print("  DUNG: Git dang xu ly", ten)
+            return False
+    return True
+
+
+def giu_nhanh(nhanh):
+    # Luu dau nhanh chua day (vd ket qua chay thu) truoc khi bat dau vong moi.
+    cu = git("rev-parse", "--verify", "--quiet", "refs/heads/" + nhanh, ok=False)
+    if cu and (not co_nhanh_xa(nhanh) or git("merge-base", "--is-ancestor", cu,
+            "origin/" + nhanh, ok=False, ra=True).returncode):
+        git("update-ref", "refs/luu-tru/" + nhanh + "/" + cu, cu)
+
+
 def chay(that=False) -> int:
     ma = ma_may(); rieng = f"may-{ma}"
     print(f"[{time.strftime('%d/%m %H:%M')}] KHO CHUNG — may {ma} ({'THAT' if that else 'THU'})")
@@ -420,21 +440,21 @@ def chay(that=False) -> int:
     except Exception as loi: print(f"  [!] khong hop duoc danh sach may: {loi}")
     if not os.path.isdir(os.path.join(GIT_DIR, ".git")):
         subprocess.run(["git", "clone", "--quiet", KHO, GIT_DIR], check=True)
+    if not kiem_kho(): return 2
     for lan_f in range(4):   # 11/12: 10/12 + 11/12 luc 06:00/06:15 ca 2 may sap o buoc nay (nghi mang/GitHub chap chon) → thu lai, khong bo cuoc ngay
         try:
-            git("fetch", "--quiet", "--prune", "--prune-tags", "--tags", "--force", "origin"); break
+            git("fetch", "--quiet", "origin"); break
         except RuntimeError as loi:
             print(f"  [!] fetch loi lan {lan_f + 1}/4: {str(loi)[:300]}", flush=True)
             if lan_f == 3: raise
             time.sleep(90)
-    git("reset", "--quiet", "--hard"); git("clean", "-fdq")
-    git("checkout", "--quiet", "--detach", ok=False)           # bo nhanh cuc bo cu (ban THU lan truoc)
-    for nh in (rieng, CHUNG): git("branch", "-D", nh, ok=False)
+    if not kiem_kho(): return 2
+    for nh in (rieng, CHUNG): giu_nhanh(nh)
 
     # 1) nhanh rieng cua may nay
     lan_dau_ca_kho = not co_nhanh_xa(CHUNG)
     if co_nhanh_xa(rieng): git("checkout", "--quiet", "-B", rieng, f"origin/{rieng}")
-    elif lan_dau_ca_kho: git("checkout", "--quiet", "--orphan", rieng); git("rm", "-rfq", "--ignore-unmatch", ".")
+    elif lan_dau_ca_kho: git("switch", "--quiet", "--orphan", rieng)
     else: git("checkout", "--quiet", "-B", rieng, GOC if co_the(GOC) else f"origin/{CHUNG}")
     goc_nhanh = git("rev-parse", "HEAD", ok=False) or None     # = ban chung lan dong bo truoc (goc gop 3 chieu)
     try:   # 12/12: so viec > 25 KB → tu chuyen phan cu sang tasks/cu/ (phien AI doc it hon)
@@ -467,7 +487,7 @@ def chay(that=False) -> int:
         r = git("push", "--quiet", "origin", rieng, CHUNG, ok=False, ra=True)
         if r.returncode == 0: break
         print(f"  Day chua duoc (may khac vua day?) → lay lai ban moi, gop lai ({lan + 1}/3)")
-        git("fetch", "--quiet", "--force", "origin")
+        git("fetch", "--quiet", "origin")
     else:
         print("  [!] Day that bai 3 lan → de lan sau."); return 1
     if that and lan_dau_ca_kho: git("push", "--quiet", "origin", f"refs/tags/{GOC}")

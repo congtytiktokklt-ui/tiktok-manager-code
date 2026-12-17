@@ -10,25 +10,24 @@ Lay duoc (1 lan goi / video, < 1 giay sau khi trang da tai):
 
 Chon video (mac dinh): trong data/kho_video/kho_video.jsonl, video da qua 48h va chua qua 7 ngay (Studio "realtime"),
   con cong khai, khong acc ban / BETA, view >= 10 (0 view thi Studio khong co so giu chan):
-  5 view_48h CAO nhat + 5 THAP nhat. Mo nick nao thi lay luon cac video KHAC cua nick do trong cua so 48h–7 ngay (gan nhu mien phi).
+  3 cao + 3 thap + 4 gan trung vi theo view 48h, moi nick 1 mau. Lay them bai cung nick trong cua so 48h–7 ngay.
 An toan: giong soi_studio.py — bo nick +-20 phut quanh gio dang, toi da 10 profile mo, 407/Proxy die -> DUNG (cho 15 phut),
   bo qua nick dang mo san, xoay vong Nord (chon_nick).
 
-    py -X utf8 scripts/soi_chi_so_studio.py                 # 5 cao + 5 thap (CHUA gan vao buoi sang)
+    py -X utf8 scripts/soi_chi_so_studio.py                 # THU. Them --that de mo nick
     py -X utf8 scripts/soi_chi_so_studio.py --so 2 --thu    # chi xem quy mo
     py -X utf8 scripts/soi_chi_so_studio.py --aweme 771...,772...   # dung cac video nay
     py -X utf8 scripts/soi_chi_so_studio.py --chi-chon      # khong lay them video khac cua nick
-    py -X utf8 -u scripts/soi_chi_so_studio.py --so 15 --bung-no 30   # 14/12 HANG NGAY (task 10:30): + 30 video no
+    py -X utf8 -u scripts/soi_chi_so_studio.py --bung-no 30 --that   # 10:30 hang ngay
         (data/nghien_cuu/bung_no_moi_nhat.json, uu tien nick no), BO video da doc o studio_*.jsonl truoc → so tich luy dan
 Ra: data/kho_video/studio_<ddmm>.jsonl (1 dong / video, theo awemeId) — kho_video.py tu ghep cot st_*.
 """
-import sys, os, json, time, sqlite3, datetime as dt
+import sys, os, json, time, datetime as dt
 if __name__ == "__main__" and hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 DA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(DA, "scripts"))
 from mcp import may
-from db_app import DB
 from soi_studio import acc_da_ban, acc_beta, gio_dang, sat_gio_dang, nord_cua, ten_nord, lich_theo_nord, chon_nick
 
 KHO = os.path.join(DA, "data", "kho_video")
@@ -101,9 +100,22 @@ def chon_video(kho, so, ban, beta, bo=frozenset()):
     tuoi = lambda h: (bay - dt.datetime.fromisoformat(h["tao"])).total_seconds() / 3600
     hop = [h for h in kho if 48 <= tuoi(h) <= 7 * 24 and not h["da_xoa"] and not h["rieng_tu"]
            and h["pid"] not in ban and h["pid"] not in beta and (h["play"] or 0) >= 10 and h["aweme"] not in bo]
-    hop.sort(key=lambda h: (h["view_48h"] if h["view_48h"] is not None else h["play"]))
+    hop = [h for h in hop if type(h.get("view_48h")) in (int, float) and h["view_48h"] >= 0]
+    hop.sort(key=lambda h: h["view_48h"])
     if so <= 0: return [], hop
-    chon = hop[-so:][::-1] + [h for h in hop[:so] if h not in hop[-so:]]
+    # Moi nick mot mau truoc. Lay ca giua phan bo de co nhom tham chieu.
+    chon, da_co = [], set()
+    def lay(ds, n):
+        for h in ds:
+            if n <= 0: break
+            if h["pid"] in da_co: continue
+            da_co.add(h["pid"])
+            chon.append(h)
+            n -= 1
+    giua = so // 2
+    lay(reversed(hop), so - giua)
+    lay(hop, so - giua)
+    lay(sorted(hop, key=lambda h: abs(h["view_48h"]-hop[len(hop)//2]["view_48h"])), 2*giua)
     return chon, hop
 
 
@@ -156,12 +168,15 @@ def main():
     a = sys.argv[1:]
     k = tham_so(a)
     so = k.so
-    c = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+    from db_app import ket_noi
+    c = ket_noi()
     ban, beta = acc_da_ban(c), acc_beta(c)
     kho = doc_kho()
     theo_aw = {h["aweme"]: h for h in kho}
     if "--aweme" in a:
-        chon = [theo_aw[x] for x in a[a.index("--aweme") + 1].split(",") if x in theo_aw]
+        chon = [theo_aw[x] for x in dict.fromkeys(k.aweme.split(",")) if x in theo_aw
+                and theo_aw[x]["pid"] not in ban and theo_aw[x]["pid"] not in beta
+                and not theo_aw[x].get("da_xoa") and not theo_aw[x].get("rieng_tu")]
         _, hop = chon_video(kho, so, ban, beta)
     else:
         bo = da_doc()
@@ -178,13 +193,13 @@ def main():
     ra = os.path.join(KHO, f"studio_{dt.datetime.now():%d%m}.jsonl")
     print(f"Soi chỉ số Studio: {len(chon)} video chọn / {len(theo_nick)} nick, tổng {sum(map(len, theo_nick.values()))} video -> {ra}")
     for h in ([] if k.thu else chon): print(f"  #{h['pid']} {h['aweme']} {h['tao'][5:16]} view48h={h['view_48h']} play={h['play']} {h['giay']}s")
-    if k.thu:
+    if k.thu or not k.that:
         c.close()
         print("THỬ · chỉ tính số video, không mở hồ sơ")
         return
     nord = nord_cua(c); ten_acc, lich = ten_nord(c), lich_theo_nord(c, nord)
     hang, gan_day, t_bat_dau, dem = list(theo_nick), [], time.time(), 0
-    so_lan_proxy = 0
+    so_lan_proxy = tot = 0
     while hang:
         chay = may.json_tool("browser_running", {}).get("running") or []
         pid = chon_nick(hang, nord, gan_day, lich, {nord.get(r) for r in chay})
@@ -219,11 +234,15 @@ def main():
                 d = gon(aw, pid, (theo_aw.get(aw) or {}).get("giay"), r); d["luc"] = luc
                 f.write(json.dumps(d, ensure_ascii=False) + "\n"); dem += 1
                 if "loi" in d: print(f"  {aw}: LỖI {d['loi']}"); continue
+                tot += 1
                 print(f"  #{pid} {aw}: xem TB {d['xem_tb_giay']}s ({d['ti_le_xem_tb']}), xem hết {d['xem_het']}, giữ 3s {d['giu_3s']}, "
                       f"FY {d['nguon'].get('fy')}, hồ sơ {d['nguon'].get('ho_so')}, tìm {d['nguon'].get('tim_kiem')}, view {d['view_studio']}")
         print(f"#{pid}: {len(v)} video trong {time.time() - t0:.0f}s" + (" (đang mở sẵn, không đóng)" if mo_san else ""))
         time.sleep(3)
-    print(f"=== XONG: {dem} video, {time.time() - t_bat_dau:.0f}s ===")
+    c.close()
+    print(f"=== Studio: {tot}/{dem} dòng hợp lệ, {time.time() - t_bat_dau:.0f}s ===")
+    if theo_nick and not tot:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

@@ -85,7 +85,7 @@ def chay(ghi=True) -> str:
             loi_vao.append(f"- {ma} có {len(kiem['loi'])} tác vụ lỗi hoặc bị dừng, thiếu {len(kiem['thieu'])} tác vụ.")
         if r.get("nick_chet"): loi_vao.append(f"- 🟡 {ma}: {r['nick_chet']} nick chết đang theo dõi.")
         if r.get("dung_yen") and r.get("nick_doc") and r["dung_yen"] / r["nick_doc"] > 0.25:
-            loi_vao.append(f"- 🟡 {ma}: {r['dung_yen']}/{r['nick_doc']} nick đứng yên (≥7 ngày +0 fl).")
+            loi_vao.append(f"- 🟡 {ma}: {r['dung_yen']}/{r['nick_doc']} nick đã từ 7 ngày tuổi và không tăng trong lần so gần nhất.")
     ls = [h for h in ls if h.get("ngay")]
     lech = len(codes) > 1
     L = [f"# Bảng điểm cả cụm — {time.strftime('%d/%m %H:%M')} (do {ma_ta})", "",

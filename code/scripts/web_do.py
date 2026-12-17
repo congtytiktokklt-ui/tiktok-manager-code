@@ -84,20 +84,30 @@ def fl_theo_ngay() -> dict[str, dict[int, int]]:
     def lam():
         ra = {}
         from chat_luong_quet import hop_le
-        for p in sorted(glob.glob(os.path.join(DA, "data", "sheet_tt_us", "quet_[0-9][0-9][0-9][0-9].jsonl")), key=os.path.getmtime)[-21:]:
+        dung_lai = {int(p): x["ngay"][:10] for p, x in (_json("data/tai_dung.json", {}) or {}).items()
+                    if str(p).isdigit() and isinstance(x, dict) and x.get("ngay")}
+        for p in sorted(glob.glob(os.path.join(DA, "data", "sheet_tt_us", "quet_[0-9][0-9][0-9][0-9].jsonl")), key=os.path.getmtime)[-90:]:
             m = {}
             ngay = None
+            tep_ds = os.path.join(os.path.dirname(p), "ds_" + os.path.basename(p)[:-6] + ".json")
+            ds = _json(os.path.relpath(tep_ds, DA))
+            ten = {int(x["pid"]): str(x["uid"]).casefold() for x in ds
+                   if isinstance(x, dict) and str(x.get("pid")).isdigit() and x.get("uid")} if isinstance(ds, list) else {}
             with open(p, encoding="utf-8") as fp:
                 for l in fp:
                     try: d = json.loads(l)
                     except ValueError: continue
                     if isinstance(d, dict) and hop_le(d) and str(d.get("pid", "")).isdigit():
-                        m[int(d["pid"])] = int(d["fl"])
+                        pid = int(d["pid"])
+                        if ten and ten.get(pid) != str(d.get("uid_db") or "").casefold():
+                            continue
                         if not ngay and d.get("luc"):
                             try:
                                 ngay = dt.datetime.fromisoformat(str(d["luc"]).replace("Z", "+00:00")).astimezone().date().isoformat()
                             except (ValueError, OverflowError, OSError):
                                 continue
+                        if ngay and ngay >= dung_lai.get(pid, ""):
+                            m[pid] = d["fl"]
             if m and ngay: ra[ngay] = m
         return ra
     return _nho_tam("fl", 600, lam)
@@ -146,13 +156,14 @@ def _nhom_so(pids, tu: str, den: str | None, kv, fl) -> dict:
     log_nick, tv_nick, n_bai, n0, n1k, flv = [], [], 0, 0, 0, []
     if den:
         fl = {k: v for k, v in fl.items() if k <= den}
+    fin = den if den and den <= HOM_NAY().isoformat() else max(fl, default=None)
     for p in pids:
         vs = [_view48(r) for r in kv.get(p, []) if (r.get("ngay") or "") >= tu and (not den or r["ngay"] <= den)]
         vs = [v for v in vs if v is not None]
         if vs:
             log_nick.append(st.mean(math.log1p(v) for v in vs)); tv_nick.append(st.median(vs))
             n_bai += len(vs); n0 += sum(v < 1 for v in vs); n1k += sum(v >= 1000 for v in vs)
-        f = _fl_ngay(p, tu, fl)
+        f = _fl_ngay(p, tu, fl) if p in fl.get(tu, {}) and p in fl.get(fin, {}) else None
         if f is not None and -50 < f < 5000: flv.append(f)
     return {"nick": len(pids), "nick_co_bai": len(log_nick), "bai": n_bai,
             "view_tv": round(st.median(tv_nick)) if tv_nick else None,
@@ -219,7 +230,8 @@ def thi_nghiem() -> dict:
                              str(t.get("cach_so") or "").lower().startswith("+fl/ngày")) else "view"
             du_ngay = bool(t["ngay_so"]) and hn >= t["ngay_so"]
             kl = ket_luan(chinh, tv, tf, du_ngay)
-            if not du_mau(a, b, chinh):
+            if not du_mau(a, b, chinh) or any(
+                    (x["n_fl"] if chinh == "fl" else x["nick_co_bai"]) < .8 * x["nick"] for x in (a, b)):
                 kl = "thieu_so"
             if set(t["T"]) & set(t["C"]) or any(len(set(t[k])) != len(t[k]) for k in ("T", "C")):
                 kl = "thieu_so"
@@ -287,12 +299,14 @@ def _tuoi_nick(ngay):
     from db_app import ket_noi, luot_dang_thanh_cong
     try:
         with closing(ket_noi()) as c:
+            from tinh_hinh_dang_bai import acc_da_ban
+            con = {p for p, in c.execute("select id from profiles where deleted_at is null")} - acc_da_ban(c)
             bai = luot_dang_thanh_cong(c)
     except (Exception, SystemExit):
         return {}
     moc = dt.date.fromisoformat(ngay)
     return {p: (moc - dt.datetime.fromisoformat(min(ds)).astimezone().date()).days
-            for p, ds in bai.items() if ds}
+            for p, ds in bai.items() if ds and p in con}
 
 
 def _theo_tuoi(nick, tuoi, fl3):
@@ -317,13 +331,20 @@ def chu_de() -> dict:
         ngay_cuoi = max((ng for ng in fl if ng <= hn.isoformat()), default=None)
         fl3 = tang_ba_ngay(fl, ngay_cuoi)
         tuoi = _tuoi_nick(ngay_cuoi)
+        import chat_luong_quet, toc_do
+        q = chat_luong_quet.so()["fl"]
+        du = bool(q["can"] and not q["thieu"] and not q["hong"] and q["doc"] >= .95*q["can"]
+                  and ngay_cuoi == hn.isoformat() and len(fl[ngay_cuoi]) >= .95*q["can"])
+        doi_chieu = toc_do.so_ngach(kv, cd_nick, ngach_nick, kenh_nick, tuoi, fl, ngay_cuoi)
+        fl3 = {p:v for p,v in fl3.items() if p in tuoi}
         tong = collections.defaultdict(lambda: {"nick": set(), "v": [], "v_tuan": [], "v_truoc": [], "trung": 0, "bai": 0, "nhan_cu": collections.Counter()})
         for p, rs in kv.items():
             cd = cd_nick.get(p)
-            if not cd: continue
+            if not cd or p not in tuoi: continue
             o = tong[cd]
             o["nhan_cu"][nhan_nick.get(p) or "?"] += 1
             for r in rs:
+                if r.get("kenh") != kenh_nick.get(p): continue
                 ng = r.get("ngay") or ""
                 v = _view48(r)
                 if ng >= moc10:
@@ -389,7 +410,9 @@ def chu_de() -> dict:
         lech = sum(1 for p in cd_nick if nhan_nick.get(p) and ngach_nick.get(p) != "?" and NHAN_CU_SANG_LON.get(nhan_nick[p]) not in (None, cd_nick[p]))
         return {"luc": time.strftime("%Y-%m-%d %H:%M"), "ngay_quet": ngay_cuoi, "cap_nhat_trong_so": dg.get("cap_nhat"), "ds": ra, "nick_no": no,
                 "so_nick": len(cd_nick), "lech_nhan": lech,
-                "dang_thu": dang_thu, "lich_su": lich}
+                "dang_thu": dang_thu, "lich_su": lich, "du_quet": du, "doi_chieu": doi_chieu,
+                "de_xuat": [x for nho in (True, False) for x in toc_do.xep({"may":doi_chieu}, nho)
+                            if x["diem"] is not None and x["diem"] >= 2] if du else []}
     return _nho_tam("cd", 600, lam)
 
 

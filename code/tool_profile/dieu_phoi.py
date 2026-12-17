@@ -33,6 +33,11 @@ TEP_NGHI = GOC / "nghi_den.txt"
 NGHI_SAU_407 = 15 * 60
 CHO_TOI_DA_MAC_DINH = 45 * 60      # cho cho toi da 45 phut roi bao loi
 TUOI_KHONG_CHAY = 180               # cho da 3 phut ma app bao profile khong chay → coi nhu da dong
+# 17/12: tien trinh mo bi giet ngang (khong kip browser_close) → trinh duyet MO COI giu cho acc Nord hang gio
+# (M2 #514 soi_chi_so_studio 2,7 gio, chan dang nhap nick moi). Chu da chet + giu > 20 phut → tu dong trinh duyet, tra cho.
+# Tru viec CO Y de mo cho tien trinh khac / nguoi dung xem (doc_bio --mo, goi tay mcp.py).
+TUOI_MO_COI = 20 * 60
+VIEC_DE_MO = {"doc_bio.py", "mcp.py"}
 
 
 class HetCho(RuntimeError):
@@ -143,6 +148,26 @@ def _cac_cho(dang: set[int]) -> dict[str, dict]:
     return ra
 
 
+def la_mo_coi(x: dict | None) -> bool:
+    """Cho do tien trinh DA CHET giu qua TUOI_MO_COI (profile van mo) — tru viec co y de mo."""
+    return bool(x) and x.get("viec") not in VIEC_DE_MO and not _song(x.get("pid", 0)) \
+        and time.time() - x.get("luc", 0) > TUOI_MO_COI
+
+
+def _dong_mo_coi(x: dict) -> None:
+    """Dong trinh duyet mo coi (goi tho, khong qua dieu phoi) roi tra cho. Goi NGOAI mutex."""
+    p = x.get("profile")
+    print(f"[điều phối] #{p} mở mồ côi {int((time.time() - x.get('luc', 0)) // 60)} phút "
+          f"({x.get('viec')} pid {x.get('pid')} đã tắt) → đóng trình duyệt, trả chỗ", flush=True)
+    try:
+        from tool_profile.mcp_client import MayChu
+        tep = Path(os.environ.get("APPDATA", "")) / "tiktokmanager" / "mcp-endpoint.json"
+        MayChu(tep)._goi_tho("browser_close", {"profiles": [p]}, 60)
+    except Exception as exc:
+        print(f"[điều phối] đóng #{p} lỗi: {exc}", flush=True)
+    tha([p])
+
+
 def _viec() -> str:
     return os.path.basename(sys.argv[0] or "?")
 
@@ -156,7 +181,7 @@ def giu(profiles, viec: str | None = None, cho_toi_da: float = CHO_TOI_DA_MAC_DI
         for p in profiles:
             p = int(p); k = khoa_cua(p); bat_dau = time.time(); da_bao = False
             while True:
-                ly_do = ""
+                ly_do = ""; mo_coi = None
                 with _mutex():
                     nghi = _doc_nghi(k)
                     dang_khoa = _dang_chay_va_khoa()
@@ -172,6 +197,7 @@ def giu(profiles, viec: str | None = None, cho_toi_da: float = CHO_TOI_DA_MAC_DI
                         return_ok, ly_do = False, f"acc {k} đang nghỉ sau lỗi 407 tới {time.strftime('%H:%M', time.localtime(nghi))}"
                     elif cua_minh:
                         return_ok, ly_do = False, f"acc proxy đang bận ({cua_minh.get('viec')} mở #{cua_minh.get('profile')})"
+                        if la_mo_coi(cua_minh): mo_coi = cua_minh
                     elif k in ban_tay:
                         return_ok, ly_do = False, f"acc proxy đang bận (#{ban_tay[k]} đang mở ngoài điều phối)"
                     else:
@@ -183,6 +209,8 @@ def giu(profiles, viec: str | None = None, cho_toi_da: float = CHO_TOI_DA_MAC_DI
                 if return_ok:
                     da_giu.append(p)
                     break
+                if mo_coi:
+                    _dong_mo_coi(mo_coi); continue
                 if time.time() - bat_dau > cho_toi_da: raise HetCho(f"#{p}: chờ {int(cho_toi_da // 60)} phút vẫn không có chỗ ({ly_do})")
                 if not da_bao: print(f"[điều phối] #{p} chờ chỗ: {ly_do}", flush=True); da_bao = True
                 time.sleep(5)
@@ -242,7 +270,9 @@ if __name__ == "__main__":
     with _mutex():
         dang = _dang_chay(); cho = _cac_cho(dang)
     print(f"Tối đa {toi_da()} trình duyệt | app báo đang chạy: {sorted(dang)}")
-    for k, x in cho.items(): print(f"  {k}: #{x['profile']} — {x['viec']} (pid {x['pid']}, {int(time.time() - x['luc'])} giây)")
+    for k, x in cho.items():
+        print(f"  {k}: #{x['profile']} — {x['viec']} (pid {x['pid']}, {int(time.time() - x['luc'])} giây)"
+              + (" — MỒ CÔI, lượt mở sau sẽ tự đóng" if la_mo_coi(x) else ""))
     for f in sorted(GOC.glob("nghi_den*.txt")):
         try:
             moc = float(f.read_text(encoding="utf-8").strip())

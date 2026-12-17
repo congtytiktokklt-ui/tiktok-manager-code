@@ -27,6 +27,19 @@ class KiemCum(unittest.TestCase):
         lenh = next(x["lenh"] for x in cfg["ds"] if "soi_chi_so_studio.py" in x.get("lenh", ""))
         self.assertEqual(studio.tham_so(lenh.split()[1:]).bung_no, 30)
 
+    def test_dieu_phoi_mo_coi(self):
+        import sys, time
+        sys.path.insert(0, str(kiem_cum.GOC))
+        from tool_profile import dieu_phoi as dp
+        cu = time.time() - dp.TUOI_MO_COI - 60
+        with patch.object(dp, "_song", return_value=False):
+            self.assertTrue(dp.la_mo_coi({"pid": 1, "profile": 514, "viec": "soi_chi_so_studio.py", "luc": cu}))
+            self.assertFalse(dp.la_mo_coi({"pid": 1, "profile": 514, "viec": "doc_bio.py", "luc": cu}))
+            self.assertFalse(dp.la_mo_coi({"pid": 1, "profile": 514, "viec": "chay.py", "luc": time.time()}))
+        with patch.object(dp, "_song", return_value=True):
+            self.assertFalse(dp.la_mo_coi({"pid": 1, "profile": 514, "viec": "chay.py", "luc": cu}))
+        self.assertFalse(dp.la_mo_coi({}))
+
     def test_studio_khong_lay_mot_bai_hai_lan(self):
         with tempfile.TemporaryDirectory() as tm, patch.object(studio,"KHO",tm):
             p = Path(tm,"kho_video.jsonl")

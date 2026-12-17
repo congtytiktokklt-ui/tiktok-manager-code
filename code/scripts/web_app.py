@@ -441,7 +441,7 @@ function veDo(ds){/* gop cac may theo ngay (trung binh co trong so theo nick_doc
   bd('Đăng bài 24 giờ',ng,[{ten:'✅ ok',v:c('ok24')},{ten:'❌ lỗi',v:c('loi24'),mau:'#ef4444'}],{cot:1})+
   bd('Tỷ lệ lỗi đăng (%)',ng,[{ten:'% lỗi',v:pl}],{tu0:1})+
   bd('Số nick',ng,[{ten:'nick',v:c('nick_doc')},{ten:'bật lịch',v:c('bat_lich')},{ten:'đứng im',v:c('dung_yen')}],{tu0:1})+
-  bd('Nick qua mốc',ng,[{ten:'≥100 fl',v:c('moc100')},{ten:'≥1k fl',v:c('moc1k')}],{tu0:1})+
+  bd('Qua mốc so với đầu kỳ 7 ngày',ng,[{ten:'≥100 fl',v:c('moc100')},{ten:'≥1k fl',v:c('moc1k')}],{tu0:1})+
   bd('View trung vị / video',ng,[{ten:'view',v:tb('view_tv').map(v=>v==null?null:Math.round(v))}],{tu0:1});
  dat(document.getElementById('do'),DO_HTML)}
 let LO_HTML='';
@@ -539,7 +539,7 @@ function chon(m){MUC=m;localStorage.nc_muc=m;document.querySelectorAll('.chon bu
 
 function deXuat(ds){
  return `<section class="the danh-sach"><h2>Tăng đều qua hai kỳ 3 ngày</h2>
- <div class="nho">So với các nick cùng tuổi trên từng máy. Chỉ gợi ý nhóm có ít nhất 15 nick mỗi kỳ và có bài từ cùng một kênh. Cần thử có đối chứng trước khi nhân rộng.</div>
+ <div class="nho">Tỷ lệ nick tăng cao hơn các nhóm cùng tuổi trên từng máy trong cả hai kỳ. Mỗi kỳ có ít nhất 15 nick giữ nguyên kênh. Cần thử có đối chứng trước khi nhân rộng.</div>
  <div class="ds-cd">${ds.map((d,i)=>{
  const nhom=d?.de_xuat||[];
  return `<div class="goiy"><h2>${e(DS_MAY[i].ma)} <small>${e(d?.ngay_quet||'')}</small></h2>
@@ -603,6 +603,8 @@ function veTN(ds){
   <div class="nho">${x.ket_luan==='thieu_so'?'Chưa thể chốt. Kiểm tra trùng nick, đủ 15 nick và 30 bài mỗi bên, ít nhất 80% có số chính.':x.ngay_qua<x.tong_ngay?'Đang theo dõi, chờ đến ngày so.':'Kiểm tra độ tuổi và mức tăng trước thử nghiệm trước khi áp dụng.'}</div>
   <div class="ss"><span></span><span>🅣 Thử</span><span>🅒 Đối chứng</span>
    <span>Nick có số follow</span><b>${T.n_fl}/${T.nick}</b><b>${C.n_fl}/${C.nick}</b><span>Nick có lượt đo</span><b>${T.nick_co_bai}/${T.nick}</b><b>${C.nick_co_bai}/${C.nick}</b>
+   <span>Tỷ lệ nick tăng</span><b>${T.n_fl&&T.ty_le_tang!=null?f(T.ty_le_tang,1)+'%':'–'}</b><b>${C.n_fl&&C.ty_le_tang!=null?f(C.ty_le_tang,1)+'%':'–'}</b>
+   <span>Từ +10 follow/ngày</span><b>${T.n_fl?f(T.nhanh):'–'}</b><b>${C.n_fl?f(C.nhanh):'–'}</b>
    <span>View 48h (tv)</span><b>${f(T.view_tv)}${t(x.t_view)}</b><b>${f(C.view_tv)}</b>
    <span>+fl/nick/ngày</span><b>${f(T.fl_ngay,2)}${t(x.t_fl)}</b><b>${f(C.fl_ngay,2)}</b>
    <span>% ≥1k view</span><b>${f(T.pt_1k,1)}</b><b>${f(C.pt_1k,1)}</b><span>% 0 view</span><b>${f(T.pt_0view,1)}</b><b>${f(C.pt_0view,1)}</b></div>

@@ -166,6 +166,8 @@ def _nhom_so(pids, tu: str, den: str | None, kv, fl) -> dict:
         f = _fl_ngay(p, tu, fl) if p in fl.get(tu, {}) and p in fl.get(fin, {}) else None
         if f is not None and -50 < f < 5000: flv.append(f)
     return {"nick": len(pids), "nick_co_bai": len(log_nick), "bai": n_bai,
+            "tang": sum(x > 0 for x in flv), "nhanh": sum(x >= 10 for x in flv),
+            "ty_le_tang": round(100*sum(x > 0 for x in flv)/len(flv),1) if flv else None,
             "view_tv": round(st.median(tv_nick)) if tv_nick else None,
             "pt_0view": round(100 * n0 / n_bai, 1) if n_bai else None, "pt_1k": round(100 * n1k / n_bai, 1) if n_bai else None,
             "fl_ngay": round(st.mean(flv), 2) if flv else None, "_log": log_nick, "n_fl": len(flv), "_fl": [math.copysign(math.log1p(abs(x)), x) for x in flv]}

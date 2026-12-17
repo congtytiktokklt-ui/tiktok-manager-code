@@ -106,7 +106,8 @@ def goi() -> dict:
     if len(tn) >= 2:
         canh.append(("VANG", f"{len(tn)} thí nghiệm chưa chốt, chưa mở thêm"))
     tn_gon = [{"chinh": x["chi_so_chinh"], "ma": x["ma"], "kl": x["ket_luan"], "so": x["ngay_so"], "view": [x["T"]["view_tv"], x["C"]["view_tv"], x["t_view"]],
-               "fl": [x["T"]["fl_ngay"], x["C"]["fl_ngay"], x["t_fl"]]} for x in tn]
+               "fl": [x["T"]["fl_ngay"], x["C"]["fl_ngay"], x["t_fl"]],
+               "nhom": [[x[k]["tang"],x[k]["nhanh"],x[k]["n_fl"]] for k in ("T","C")]} for x in tn]
     for x in tn:
         if x["ngay_so"] and x["ngay_so"] <= dt.date.today().isoformat():
             canh.append(("VANG", f"Đến hạn {x['ma']} · {x['ket_luan']} · kiểm mẫu, không nhân rộng khi thiếu số hoặc chưa rõ"))
@@ -164,7 +165,7 @@ if __name__ == "__main__":
     print("Lô nick (lô nick bật ok/lỗi view_tv %0v có_fl +fl/ngày):")
     for x in g["lo_nick"]: print(f"  {x['lo']} {x['nick']} {x['bat_lich']} {x['bai_ok']}/{x['bai_loi']} {x['view_tv']} {x['pt_0view']} {x['co_fl']} {x['fl_ngay']}")
     print("Thí nghiệm (mã kết_luận ngày_so | view T/C/t | fl T/C/t):")
-    for x in g["thi_nghiem"]: print(f"  {x['ma']} chính={x['chinh']} {x['kl']} {x['so']} | {x['view']} | {x['fl']}")
+    for x in g["thi_nghiem"]: print(f"  {x['ma']} chính={x['chinh']} {x['kl']} {x['so']} | {x['view']} | {x['fl']} | tăng, ≥10/ngày, mẫu T/C {x['nhom']}")
     print("Chủ đề 3 ngày (tăng/mẫu, follow/ngày TB và trung vị, view TV, %1k view, xu%, trọng số, thử). Tuổi từ bài đầu, tăng và tăng ≥10/ngày trên mẫu. Chỉ tham khảo.")
     for x in g["chu_de"]:
         tuoi = " ".join(f"{y['nhom']}d={y['tang']},{y['nhanh']}/{y['mau']}" for y in x["tuoi"] if y["mau"] >= 15)

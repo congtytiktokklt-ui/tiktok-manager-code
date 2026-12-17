@@ -150,6 +150,8 @@ def task_windows():
                 ma = int(p[3]) if p[3].lstrip("-").isdigit() else -1
                 tt = "chưa tới giờ" if ma == 267011 else ("OK" if ma == 0 else ("đang chạy" if ma == 267009 else ("dừng giữa chừng (quá giờ)" if ma == 267014 else f"LỖI {ma}")))
                 ten = p[0].replace("TiktokManager - ", "")
+                if p[1] == "Running":
+                    tt = "đang chạy" if ma in (0, 267009) else f"đang chạy (mã lượt gần nhất {ma})"
                 if ten == "web bang dieu khien" and ma not in (0, 267009) and _web_dang_song():
                     tt = "OK"   # 09/12: web van tra loi (task bi dung de khoi dong lai, khong phai loi)
                 if p[1] == "Disabled": tt = "tạm tắt"   # 04/12: task tat co chu dich (vd nick moi gac lo 03/12) khong tinh la loi
@@ -316,7 +318,7 @@ def main():
     dung_yen = sum(1 for p in fl if dau.get(p, 0) >= 7 and tang_1.get(p, 1) <= 0)
     # 02/12: chi so 2 — nick MOI qua moc trong tuan (so voi quet 7 ngay truoc, chua du thi quet cu nhat)
     fl_goc, ngay_goc = (fl_7, ngay_7) if fl_7 else (doc_quet(qs[0][1])[0], qs[0][0])
-    qua_moc = {m: sum(1 for p, v in fl.items() if v >= m and fl_goc.get(p, 0) < m) for m in (100, 500, 1000, 10000)}
+    qua_moc = {m: sum(1 for p, v in fl.items() if p in fl_goc and fl_goc[p] < m <= v) for m in (100, 500, 1000, 10000)}
     # 02/12: chi so 12 — RAM, o dia
     class _Mem(ctypes.Structure):
         _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong)] + [(n, ctypes.c_ulonglong) for n in ("tp", "ap", "tpf", "apf", "tv", "av", "aev")]

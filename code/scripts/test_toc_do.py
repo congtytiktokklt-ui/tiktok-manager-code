@@ -34,6 +34,7 @@ class TocDo(unittest.TestCase):
             return toc_do.xep({"M1":[a,*ds]})[0]["diem"]
         self.assertIsNone(diem())
         self.assertIsNone(diem(dict(a,cach=3,tang=1)))
+        self.assertIsNone(diem(dict(a,cach=3,tang=11,nhanh=11,nhanh_nen=0)))
         self.assertIsNone(diem(dict(a,cach=3,mau=14,tang=13)))
         self.assertGreater(diem(dict(a,cach=3)),0)
         self.assertEqual(diem(dict(a,cach=3)),diem(dict(a,cach=3),dict(a,ngach="b")))
@@ -62,6 +63,20 @@ class TocDo(unittest.TestCase):
         self.assertEqual(len(set(x["pid"] for x in chon)),10)
         self.assertTrue({1,14,15,28}.issubset(x["pid"] for x in chon))
         self.assertFalse(studio.tham_so([]).that)
+
+    def test_so_nick_tang(self):
+        fl = {"2026-12-01":{1:10,2:12,3:9},"2026-12-02":{1:10,2:32,4:1000}}
+        k = web_do._nhom_so([1,2,3,4],"2026-12-01","2026-12-02",{},fl)
+        self.assertEqual((k["n_fl"],k["tang"],k["nhanh"],k["ty_le_tang"]),(2,1,1,50.0))
+
+    def test_task_dang_chay(self):
+        import cong_ty
+        from unittest.mock import Mock
+        kq = Mock(stdout="TiktokManager - a|Running|2026-12-17 15:20|2147946720\nTiktokManager - b|Ready|2026-12-17 15:20|1", returncode=0)
+        with patch.object(cong_ty.subprocess, "run",return_value=kq):
+            ds = cong_ty.task_windows()
+        self.assertEqual(kiem_cum.so_tac_vu(ds,[])["loi"],["b"])
+        self.assertIn("2147946720",ds[0]["ket_qua"])
 
 
 if __name__ == "__main__":

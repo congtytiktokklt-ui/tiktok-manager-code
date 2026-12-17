@@ -87,7 +87,9 @@ def xep(bang, nho=False):
         def diem(v):
             return round(100 * (0.7*v["vuot"] + 0.3*v["vuot_nhanh"]) / (v["mau"] + 20), 2)
         nay, truoc = diem(o), diem(cu)
-        lap = min(o["mau"], cu["mau"]) >= 15 and nay * truoc > 0
+        # Ca hai ky phai cung chieu ve ty le nick tang, ke ca khi diem toc do cao.
+        lap = (min(o["mau"], cu["mau"]) >= 15 and nay * truoc > 0
+               and o["vuot"] * nay > 0 and cu["vuot"] * truoc > 0)
         ra.append(dict(cd=ten, ngach=ngach, mau=o["mau"], tang=o["tang"], nhanh=o["nhanh"],
                        lech=round(100*o["vuot"]/o["mau"], 1), mau_cu=cu["mau"],
                        diem=round((nay + truoc)/2, 2) if lap else None))

@@ -117,12 +117,12 @@ def khung(tieu_de: str, than: str, tab: str, admin: bool, qua_internet: bool, js
 JS_CHUNG = """
 // 12/12 nhanh: hien ngay so lan truoc (luu tren dien thoai) roi cap nhat; may nao qua 9s thi bo qua, khong cho
 function layMay(api,fn,ms){const K=m=>'v1|'+m.goc+'|'+api+(api==="chu-de"||api==="thi-nghiem"?"|2":""),xong=DS_MAY.map(()=>0),
- ds=DS_MAY.map(m=>{if(api==="live")return null;try{return JSON.parse(localStorage.getItem(K(m))||'null')}catch(e){return null}}),
+ ds=DS_MAY.map(m=>{if(["live","chu-de","thi-nghiem"].includes(api))return null;try{return JSON.parse(localStorage.getItem(K(m))||'null')}catch(e){return null}}),
  goi=()=>{if(DS_MAY.every((m,j)=>ds[j]||xong[j])||(api==="live"&&ds.some(Boolean)&&!document.querySelector("#noi")?._h))try{fn(ds.slice(),xong.slice())}catch(e){console.error(e)}};
  goi();
  return Promise.all(DS_MAY.map((m,i)=>{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms||(api==="chu-de"?25000:9000));
   return fetch(m.goc+'/app/api/'+api,{cache:'no-store',signal:ac.signal,redirect:'manual'}).then(r=>{if(!r.ok)throw r.status;return r.json()})
-  .then(d=>{ds[i]=d;if(api==="live")return;try{localStorage.setItem(K(m),JSON.stringify(d))}catch(e){}})
+  .then(d=>{ds[i]=d;if(api==="live"||api==="chu-de"||api==="thi-nghiem")return;try{localStorage.setItem(K(m),JSON.stringify(d))}catch(e){}})
   .catch(x=>{if(x===0||x===401||x===403)Object.keys(localStorage).filter(z=>z.startsWith('v1|')).forEach(z=>localStorage.removeItem(z));ds[i]=null})
   .finally(()=>{clearTimeout(t);xong[i]=1;goi()})})).then(()=>ds)}
 function soQuyet(ds){if(!ds)return layMay('live',soQuyet);
@@ -153,7 +153,17 @@ def ds_may_json(qua_internet: bool) -> str:
 
 
 # ---------- du lieu ----------
+_tinh_tom_tat = threading.Lock()
+
+
 def live() -> dict:
+    # Hai thiet bi mo cung luc chi tao mot lan tinh lon.
+    with _tinh_tom_tat:
+        tt = _tom_tat()
+    return _truc_tiep(tt)
+
+
+def _tom_tat():
     with _khoa:
         x = _nho.get("tt")
         tt = x[1] if x and time.time() - x[0] < 60 else None
@@ -172,6 +182,10 @@ def live() -> dict:
             _nho["da_chuan_bi"] = True
         if lan_dau:
             threading.Thread(target=_chuan_bi_chu_de, daemon=True).start()
+    return tt
+
+
+def _truc_tiep(tt):
     import cho_duyet, web_bang
     # Doc rieng so viec nho de khong cho bo nho dem 60 giay.
     def muc(k, v):
@@ -302,8 +316,19 @@ function thongTinMay(x){
  ${loi.length?'<div class="nho">Lỗi hoặc dừng giữa chừng · '+loi.map(sach).join(', ')+'</div>':''}
  ${thieu.length?'<div class="nho">Chưa tìm thấy · '+thieu.map(sach).join(', ')+'</div>':''}
  <div class="nho">${x.studio?'Studio · '+f(x.studio.nick)+' nick · '+f(x.studio.bai)+' video · '+f(x.studio.hong)+' dòng lỗi':'Chưa có kết quả Studio trong ngày ghi nhận'}</div>
- ${k?`<div class="nho">Kho sau lần tìm ${sach(k.luc)} · ${f(k.gan_duoc)}/${f(k.muc)} kênh · ${f(k.loi)} bước lỗi</div>`:''}
+ ${x.nhuong?.length?`<div class="nho">Máy khác phụ trách · ${x.nhuong.map(sach).join(', ')}</div>`:''}
+ ${k?`<div class="nho">Kho sau lần tìm ${sach(k.luc)} · ${f(k.gan_duoc)}/${f(k.muc)} kênh · ${f(k.loi)} bước lỗi${k.moi!=null?' · mới vào '+f(k.moi)+' · rời kho '+f(k.roi_kho):''}</div>`:''}
  ${x.cho!=null?`<div class="nho">${f(x.cho)} câu hỏi nghiên cứu còn chờ</div>`:''}</details>`
+}
+function bangTuoi(k){
+ if(!k?.tuoi?.length)return '';
+ const s=k.so_sanh, b=k.bien_dong;
+ const con=b.mau-k.tuoi.reduce((a,x)=>a+x.mau,0);
+ return `<details data-k="tuoi-${k.ma}"><summary>Tăng theo tuổi nick</summary>
+ <table class="tuoi"><thead><tr><th>Tuổi</th><th>Nick tăng</th><th>Tỷ lệ</th><th>+10 trở lên</th></tr></thead>
+ <tbody>${k.tuoi.map(x=>`<tr><td>${x.tuoi} ngày</td><td>${f(x.tang)}/${f(x.mau)}</td><td>${f(Math.round(x.tang*1000/x.mau)/10)}%</td><td>${f(x.nhanh)}</td></tr>`).join('')}</tbody></table>
+ <div class="nho">Từ bài thành công đầu tiên · ${f(con)} nick chưa đủ dữ liệu tuổi.</div>
+ ${s?.mau?`<p class="nho">Cùng ${f(s.mau)} nick qua 3 lần quét · số nick tăng kỳ trước <b>${f(s.truoc)}</b> · kỳ này <b>${f(s.nay)}</b></p>`:''}</details>`
 }
 function tienDo(k){
  if(!k||!k.ngay)return '<div class="nho">Chưa có số 1.000 mới</div>';
@@ -336,6 +361,7 @@ function ve(ds,xong){
  const tong=lay=>du.length&&du.every(d=>Number.isFinite(lay(d)))?du.reduce((a,d)=>a+lay(d),0):null;
  const fl=tong(d=>d.may?.chi_so?.tang_fl_1n),nick=tong(d=>d.may?.chi_so?.nick_doc),q=tong(dem);
  const ngay=du.map(d=>d.moc_1k?.ngay_quet).filter(Boolean).sort().pop();
+ const homNay=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'}).format(new Date());
  const coSo=ds.map((d,i)=>({k:d?.moc_1k,ma:DS_MAY[i].ma})).filter(x=>ngay&&x.k?.ngay_quet===ngay);
  const tenMay=coSo.map(x=>x.ma).join(' + ');
  const tongMoc=lay=>coSo.length&&coSo.every(x=>Number.isFinite(lay(x.k)))?coSo.reduce((a,x)=>a+lay(x.k),0):null;
@@ -343,32 +369,46 @@ function ve(ds,xong){
  const tang=n=>n>0?'+'+f(n):f(n);
  const gop=k=>tongMoc(m=>m.bien_dong?.[k]);
  const mau=gop('mau'),len=gop('tang'),pt=(x,n)=>n?f(Math.round(1000*x/n)/10)+'%':'–';
+ const mocMoi=[10,100,1000].map(n=>({n,v:tongMoc(k=>k.bien_dong?k.qua_moc?.find(m=>m.moc===n)?.dat:null)}));
+ const denHan=tongMoc(k=>k.nhom?.co_so),datHan=tongMoc(k=>k.nhom?.dat);
+ const muc15=denHan?`${f(datHan)}/${f(denHan)} đạt 1.000 ở ngày 15`:'Chưa đủ số ngày 15';
+ const moi=mocMoi.every(x=>x.v!=null)?`<div class="moi"><span>Vừa qua mốc</span>${mocMoi.map(x=>`<div><b>${f(x.v)}</b> nick <small>≥ ${f(x.n)}</small></div>`).join('')}</div>`:'';
  const the=ds.map((d,i)=>{
  const ma=DS_MAY[i].ma;
  if(!d)return `<div class="the">${ma} · ${xong[i]?'Chưa kết nối, đã loại khỏi tổng':'Đang tải…'}</div>`;
  const c=d.may?.chi_so||{}, dn=d.dang_nay||{}, k=d.moc_1k, b=k?.bien_dong, nh=k?.nhom;
  const n=dn.ok+dn.loi, loi=n?Math.round(1000*dn.loi/n)/10:null;
  const quet=d.quet?Object.entries(d.quet).map(([ten,z])=>(ten==='fl'?'Follow':'Lượt xem')+' · '+(!z.co_tep?'chưa quét hôm nay':f(z.doc)+(z.can==null?'':'/'+f(z.can))+' đọc được, '+f(z.loi)+' lỗi'+(z.thieu==null?', chưa rõ số thiếu':z.thieu?', thiếu '+f(z.thieu):'')+(z.hong?', dòng hỏng '+f(z.hong):''))).join('<br>'):'Chưa có số quét hôm nay';
- return `<section class="the may"><h2><span class="den ${den(c,dn)}"></span>${ma}<span class="nho" style="margin-left:auto">${f(k?.doc??c.nick_doc)} nick · ${tang(b?.rong??c.tang_fl_1n)} follow</span></h2>
+ const lyDoVang=[!k?.ngay_quet?'Thiếu số tăng trưởng':k.ngay_quet!==homNay?'Số quét cũ':null,
+ d.kiem?.thieu_studio?'Thiếu Studio':null,!d.kiem?.doc?'Chưa kiểm tác vụ':null,
+ (d.kiem?.loi?.length||d.kiem?.thieu?.length)?'Kiểm tra tác vụ':null,
+ d.quet?.fl?.thieu?'Đang quét hoặc còn thiếu nick':null].filter(Boolean);
+ const mauDen=den(c,dn);
+ return `<section class="the may"><h2><span class="den ${lyDoVang.length&&mauDen==='xanh'?'vang':mauDen}"></span>${ma}<span class="nho" style="margin-left:auto">${f(k?.doc??c.nick_doc)} nick · ${tang(b?.rong??c.tang_fl_1n)} follow</span></h2>
+ ${lyDoVang.length?'<div class="luuy">'+lyDoVang.join(' · ')+'</div>':''}
  ${b?`<div class="cot"><b>${f(b.tang)} tăng</b><span>${f(b.dung)} đứng yên</span><span>${f(b.giam)} giảm</span></div>
  <div class="thang" aria-hidden="true"><i style="width:${100*b.tang/b.mau}%"></i><i style="width:${100*b.dung/b.mau}%"></i></div>
  <div class="nho">So ${f(b.mau)} hồ sơ qua 2 ngày đến ${k.ngay}${b.duong&&b.mau>10?' · 10 nick dẫn đầu đóng góp '+pt(b.dau,b.duong)+' lượng tăng':''}</div>`:'<div class="nho">Chưa đủ số của hai ngày liên tiếp</div>'}
  ${k?.ngay?`<div class="moc"><b>${f(k.tren+k.dung)}</b> nick đạt 1.000 · <b>${f(k.sat.length)}</b> nick từ 500–999</div>`:'<div class="xuong">Chưa tính được mốc 1.000</div>'}
  ${nh?.co_so?`<div class="nho">Ngày thứ 15 · ${f(nh.dat)}/${f(nh.co_so)} nick đạt 1.000 (${pt(nh.dat,nh.co_so)})</div>`:''}
- ${nh?.som?`<div class="som">${f(nh.som)} nick 7–14 ngày có lượt xem nhưng dưới 10 follow</div>`:''}
+ ${nh&&(nh.som_it||nh.som||nh.som_thieu)?`<div class="som"><b>7–14 ngày · dưới 10 follow</b>
+ <div>${f(nh.som_it)} ít lượt xem · ${f(nh.som)} có lượt xem · ${f(nh.som_thieu)} thiếu số</div>
+ ${nh.som?`<div>Đã đo follow từ video ở ${f(nh.co_studio)}/${f(nh.som)} nick có lượt xem</div>`:''}</div>`:''}
+ ${bangTuoi({...k,ma})}
  <details data-k="m-${ma}"><summary>Tăng trưởng và nick cần xem</summary>${tienDo(k)}</details>
  <div class="nho">Hôm nay · ${f(dn.ok)} bài đăng thành công · <b class="${loi>=10?'xuong':''}">${f(dn.loi)} lỗi${loi==null?'':' ('+f(loi)+'%)'}</b></div>
  ${thongTinMay({...d.kiem,ma})}
  <details data-k="kt-${ma}"><summary>Kiểm tra dữ liệu và vận hành</summary><div class="nho">${quet}<br>${f(c.tong_fl)} follow · ${f(c.bat_lich)} lịch bật · ${f(c.nick_chet)} nick ngừng hoạt động<br>${f(c.o_trong_gb)} GB trống · ${f(d.tri_duyet_mo)} trình duyệt · ${f(d.chat_chay)} chat · ${(d.luc_live||'').slice(0,5)}</div></details></section>`}).join('');
  const dauSo=coSo.length?`${coSo.length<ds.length?'Chỉ tính '+tenMay+' · ':''}Quét ${coSo[0].k.ngay} · ${f(tongMoc(k=>k.doc))} nick đã đọc`:`${con}/${ds.length} máy · ${f(nick)} nick đã đọc`;
- const lyDo=coSo.length<ds.length?' · Chưa đủ số cả cụm':'';
+ const lyDo=(coSo.length<ds.length?' · Chưa đủ số cả cụm':'')+(ngay&&ngay!==homNay?' · Chưa có số hôm nay':'');
  const chiSo=mau?`<div><b>${pt(len,mau)}</b><span>Nick tăng follow</span></div><div><b>${tang(gop('rong'))}</b><span>Follow ròng</span></div>`:
    `<div><b>${f(tongMoc(k=>k.doc)??nick)}</b><span>Nick có số</span></div>`;
  dat('#noi',`<section class="the tong"><div class="dau-so">${dauSo}${lyDo}</div>
  <div class="kpi">${chiSo}${dat1!=null?`<div><b>${f(dat1)}</b><span>Nick đạt 1.000</span></div>`:`<div><b>${tang(fl)}</b><span>Follow theo báo cáo</span></div>`}</div>
- <div class="dau-so">${mau?f(len)+'/'+f(mau)+' hồ sơ tăng so với lần quét ngày trước':'Chưa đủ dữ liệu so sánh'}</div></section>
+ <div class="dau-so">${mau?f(len)+'/'+f(mau)+' nick tăng so với hôm trước':'Chưa đủ dữ liệu so sánh'} · ${muc15}</div>${moi}</section>
  <div class="viec"><a class="the buoc" href="/can-quyet">${q?f(q)+' việc cần bạn quyết':con===ds.length?'Không có việc chờ duyệt':'Chưa đủ số từ các máy'} <span>›</span></a>
- <a class="the buoc" href="/nghien-cuu?muc=cd">So sánh chủ đề và ngách <span>›</span></a></div>
+ <a class="the buoc" href="/nghien-cuu?muc=cd">Ngách tăng đều <span>›</span></a>
+ <a class="the buoc" href="/nghien-cuu?muc=tn">Kết quả thử nghiệm <span>›</span></a></div>
  <div class="may-luoi">${the}</div>
  <details data-k="sau" id="sau" class="the"><summary>Biểu đồ, lô nick và lượt AI</summary><div id="do">${DO_HTML||'Đang tải…'}</div><div id="lo">${LO_HTML}</div><div id="ai">${AI_HTML}</div></details>`);
  soQuyet(ds)}
@@ -446,6 +486,17 @@ section.the{padding-bottom:8px}section.tong{padding:clamp(14px,2vw,26px);backgro
 .may,.viec a{min-width:0}.viec a{font-size:14px;padding:8px 14px;min-height:48px}
 .may h2{font-size:18px}.may .nho{line-height:1.6}.may details[open]{padding-bottom:12px}
 @media(min-width:900px){main{padding:24px}.may{padding:20px}.kpi{max-width:850px}.viec a{font-size:16px}}
+.moi{margin-top:15px;border-top:1px solid #ffffff30;padding-top:13px;display:flex;align-items:center;gap:4px;font-size:14px}
+.moi>*{flex:1}.moi div{text-align:right}.moi span,.moi small{color:#b7ddd6}.moi small{display:block}
+.tuoi{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.tuoi td,.tuoi th{text-align:right;border-bottom:1px solid #e6eeee;padding:8px 0}
+.tuoi th{font-size:12px;color:#506470}.tuoi :first-child{text-align:left}
+.tuoi+.nho{margin-top:6px}.may details summary{font-size:14px}
+.may,.buoc{border:1px solid #dde7e8;box-shadow:none}.may h2{flex-wrap:wrap}
+.luuy{color:#995006;font-size:13px;font-weight:600;margin-bottom:8px}
+.som div{padding-top:4px}.may .som{line-height:1.5}
+@media(min-width:740px){.viec{grid-template-columns:repeat(3,1fr)}.moi{max-width:850px}.moi small{display:inline;margin-left:4px}}
+@media(max-width:739px){.viec{grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px}.viec a{font-size:13px;padding:6px 10px;margin:0;line-height:1.3}.viec a:first-child{grid-column:1/-1}.moi{font-size:12px}}
 @media(max-width:360px){main{padding:8px}.the{padding:10px}.kpi span{font-size:10.5px}}
 """)
 
@@ -454,6 +505,11 @@ section.the{padding-bottom:8px}section.tong{padding:clamp(14px,2vw,26px);backgro
 CSS_NC = """
 .chon{display:flex;gap:6px;margin:0 0 12px;overflow-x:auto;scrollbar-width:none}.chon::-webkit-scrollbar{display:none}.chon button{flex:none;border:0;border-radius:18px;padding:8px 14px;font-size:14px;background:#e2e8f0;color:#0f172a}
 .chon button.on{background:#125d55;color:#fff}
+.goiy{border:1px solid #d7e7e2;border-radius:14px;padding:14px;margin-top:12px;font-size:14px}
+.goiy h2{color:#116556}.goiy small{font-weight:400;color:#64748b}
+.goiy .dong{line-height:1.5}.goiy .dong:last-child{padding-bottom:0}
+.danh-sach summary{min-height:44px}.danh-sach .dong summary{display:block}
+.danh-sach .dong summary:before{margin-right:6px}
 main{overflow-wrap:anywhere}main>.chon,main>#noi{max-width:1180px;margin-inline:auto}
 .chon{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.chon button{min-height:44px;border-radius:10px;padding:6px;cursor:pointer}
 @media(max-width:560px){.chon{grid-template-columns:repeat(2,1fr)}}
@@ -481,6 +537,18 @@ const NHAN={thang:['✅ THẮNG','n-thang'],thua:['❌ THUA','n-thua'],trai_chie
  dang_chay:['⏳ Đang chạy','n-chay'],thieu_so:['… Chưa đủ số','n-ngang']};
 function chon(m){MUC=m;localStorage.nc_muc=m;document.querySelectorAll('.chon button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));ve()}
 
+function deXuat(ds){
+ return `<section class="the danh-sach"><h2>Tăng đều qua hai kỳ 3 ngày</h2>
+ <div class="nho">So với các nick cùng tuổi trên từng máy. Chỉ gợi ý nhóm có ít nhất 15 nick mỗi kỳ và có bài từ cùng một kênh. Cần thử có đối chứng trước khi nhân rộng.</div>
+ <div class="ds-cd">${ds.map((d,i)=>{
+ const nhom=d?.de_xuat||[];
+ return `<div class="goiy"><h2>${e(DS_MAY[i].ma)} <small>${e(d?.ngay_quet||'')}</small></h2>
+ ${!d?.du_quet?'Chưa đủ dữ liệu quét hôm nay':!nhom.length?'Chưa có nhóm đủ điều kiện':nhom.slice(0,5).map(x=>
+ `<div class="dong"><b>${e(x.ngach||x.cd)}</b>${x.ngach?' · '+e(x.cd):''}
+ <div class="nho">${f(x.tang)}/${f(x.mau)} nick tăng · ${f(x.nhanh)} tăng từ 10/ngày · ${x.lech>0?'+':''}${f(x.lech,1)} điểm % so với nhóm khác cùng tuổi</div></div>`).join('')}</div>`
+ }).join('')}</div>
+ <details data-k="tinh"><summary>Cách chọn nhóm</summary><div class="nho">Điểm mỗi kỳ lấy 70% chênh lệch tỷ lệ nick tăng và 30% chênh lệch tỷ lệ tăng từ 30 follow trong 3 ngày. Nhân với số nick chia cho số nick cộng 20 để giảm ảnh hưởng của mẫu nhỏ. Hiện tối đa 5 nhóm có điểm dương cả hai kỳ và bình quân từ 2 điểm, ưu tiên ngách cụ thể.</div></details></section>`
+}
 function veCD(ds){/* gop cac may: cong nick/bai, trung binh co trong so */
  const g=new Map(),ngay=new Set(ds.filter(Boolean).map(d=>d.ngay_quet));
  const coCu=ds.some(d=>d&&!d.ngay_quet);
@@ -517,7 +585,7 @@ function veCD(ds){/* gop cac may: cong nick/bai, trung binh co trong so */
  const d0=ds.find(x=>x)||{},th=[].concat(...ds.map(d=>d?d.dang_thu||[]:[])),ls=[].concat(...ds.map(d=>d?d.lich_su||[]:[])).slice(0,10);
  const no=[].concat(...ds.map((d,i)=>d?(d.nick_no||[]).map(x=>({...x,may:DS_MAY[i].ma})):[])).sort((a,b)=>b.fl_ngay-a.fl_ngay).slice(0,12);
  const lech=ds.reduce((a,d)=>a+(d?d.lech_nhan||0:0),0),tsn=ds.reduce((a,d)=>a+(d?d.so_nick||0:0),0);
- return `<div class="the danh-sach"><h2>Tỷ lệ nick tăng follow trong 3 ngày</h2>
+ return deXuat(ds)+`<div class="the danh-sach"><h2>Tỷ lệ nick tăng follow trong 3 ngày</h2>
  <div class="nho">${cungNgay?'Đến '+e(d0.ngay_quet):'Thiếu hoặc lệch ngày quét, xem riêng từng máy'} · ${ds.filter(Boolean).length}/${ds.length} máy. Xếp theo tỷ lệ tăng trong nhóm có từ 15 nick đủ số. Tuổi nick và lịch đăng có thể khác nhau. Chạm để xem từng máy và ngách.</div>
  <div class="ds-cd">${lon.map(dong).join('')}</div></div>`+
   `<details class="the" data-k="nho"><summary>Chưa đủ 15 nick có số (${nho.length} chủ đề)</summary>${nho.map(dong).join('')}</details>`+
@@ -532,6 +600,7 @@ function veTN(ds){
   const t=v=>v==null||Math.abs(v)<1.96?'':` <span class="${v>0?'len':'xuong'}">●</span>`;
   return `<div class="the"><div class="nho">${x.may} · ${e(x.bat_dau)} → ${e(x.ngay_so||'?')} · ${x.tong_ngay&&x.ngay_qua>=x.tong_ngay?'đã đủ ngày':'ngày '+x.ngay_qua+(x.tong_ngay?'/'+x.tong_ngay:'')}</div>
   <div style="margin:4px 0"><b>${e(x.ten)}</b></div><span class="nhan ${cl}">${nh}</span>
+  <div class="nho">${x.ket_luan==='thieu_so'?'Chưa thể chốt. Kiểm tra trùng nick, đủ 15 nick và 30 bài mỗi bên, ít nhất 80% có số chính.':x.ngay_qua<x.tong_ngay?'Đang theo dõi, chờ đến ngày so.':'Kiểm tra độ tuổi và mức tăng trước thử nghiệm trước khi áp dụng.'}</div>
   <div class="ss"><span></span><span>🅣 Thử</span><span>🅒 Đối chứng</span>
    <span>Nick có số follow</span><b>${T.n_fl}/${T.nick}</b><b>${C.n_fl}/${C.nick}</b><span>Nick có lượt đo</span><b>${T.nick_co_bai}/${T.nick}</b><b>${C.nick_co_bai}/${C.nick}</b>
    <span>View 48h (tv)</span><b>${f(T.view_tv)}${t(x.t_view)}</b><b>${f(C.view_tv)}</b>

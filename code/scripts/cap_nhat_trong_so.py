@@ -1,6 +1,6 @@
 """CAP NHAT TRONG SO CHU DE TU SO LIEU THAT (16/12/2026).
 
-Doc ket qua web_do.chu_de() -> tinh lai trong so trong data/danh_gia_chu_de.json theo +fl/nick/ngay so voi trung vi may.
+So ty le tang va tang nhanh cua nick cung tuoi tren tung may trong hai ky ba ngay.
 Luat 14/12: chu de lon KHONG BAO GIO BO (san = 0.3, tran = 2.5, moi lan doi toi da +-30%).
 Chi may phu trach 'nghien_cuu_chu_de' duoc phep ghi khi --that.
 
@@ -27,8 +27,7 @@ import web_do
 
 TEP = os.path.join(DA, "data", "danh_gia_chu_de.json")
 SAN, TRAN = 0.3, 2.5
-GIOI_HAN_DOI = 0.30
-NICK_TOI_THIEU = 5
+GIOI_HAN_DOI = 0.10
 
 
 def main(that: bool = False) -> int:
@@ -45,38 +44,41 @@ def main(that: bool = False) -> int:
     ts = dict(dg.get("trong_so") or {})
     ly_do = dict(dg.get("ly_do") or {})
 
-    cd_data = web_do.chu_de().get("ds") or []
-    fl_hop_le = [x["fl_on_dinh"] for x in cd_data if (x.get("n_fl") or 0) >= NICK_TOI_THIEU and x.get("fl_on_dinh") is not None]
-    if not fl_hop_le:
-        print("Chua du so lieu chu de de cap nhat trong so.")
-        return 0
-    tv_may = max(0.5, st.median(fl_hop_le))
+    import toc_do
+    kq = toc_do.ca_cum()
+    print("May du so:", kq["may"], "chua du:", kq["thieu"])
+    if kq["thieu"] or not kq["may"]:
+        print("Thieu so hom nay. Giu nguyen trong so.")
+        return 1 if that else 0
+    cd_data = kq["chu_de"]
     hom = dt.date.today().isoformat()
     doi = []
     for x in cd_data:
-        if (x.get("n_fl") or 0) < NICK_TOI_THIEU or x.get("fl_on_dinh") is None:
+        if x["diem"] is None or abs(x["diem"]) < 2:
             continue
-        lon_vn = x["chu_de"]
+        lon_vn = x["cd"]
         lon_key = next((k for k, v in cdl.TEN_VN.items() if v == lon_vn), None)
         nhan_kho = cdl.LON_SANG_NHAN.get(lon_key) if lon_key else None
         if not nhan_kho:
             nhan_kho = next((k for k, v in cdl.NHAN_CU_SANG_LON.items() if v == lon_vn and k in ts), None)
-        if not nhan_kho:
+        if not nhan_kho or nhan_kho in (dg.get("cam") or []) or any(h[0] == nhan_kho for h in doi):
             continue
         cu = float(ts.get(nhan_kho, 1.0))
-        ty_so = max(0.3, min(2.5, x["fl_on_dinh"] / tv_may))
-        muc = max(SAN, min(TRAN, round(cu * (0.6 + 0.4 * ty_so), 2)))
+        # Khong nhan lap lai cung tin hieu moi ngay. Dich ve muc dich, toi da 10%/lan.
+        muc = round(1 + max(-0.6, min(1.0, x["diem"]/10)), 2)
+        if (muc - cu)*x["diem"] <= 0:
+            continue
         tran_tren = round(cu * (1 + GIOI_HAN_DOI), 2)
         tran_duoi = round(cu * (1 - GIOI_HAN_DOI), 2)
         moi = round(max(SAN, min(TRAN, max(tran_duoi, min(tran_tren, muc)))), 2)
         if abs(moi - cu) >= 0.05:
-            doi.append((nhan_kho, lon_vn, cu, moi, x["fl_on_dinh"], x["n_fl"]))
+            doi.append((nhan_kho, lon_vn, cu, moi, x["diem"], x["mau"]))
             ts[nhan_kho] = moi
-            ly_do[nhan_kho] = f"{hom}: +fl da han che dot bien {x['fl_on_dinh']}/ngay (TV {tv_may:.2f}, {x['n_fl']} nick) -> {cu}->{moi}"
+            ly_do[nhan_kho] = f"{hom} · {x['tang']}/{x['mau']} tăng, {x['nhanh']} tăng nhanh, cùng chiều qua hai kỳ so với nick cùng tuổi. Điểm {x['diem']:+} · {cu} → {moi}"
 
-    print(f"Diem tang da han che dot bien, trung vi may: {tv_may:.2f} fl/nick/ngay | Thay doi de xuat: {len(doi)} chu de")
+    print(f"De xuat dieu chinh {len(doi)} chu de")
     for nk, vn, cu, moi, fln, n in doi:
-        print(f"  {nk:26} ({vn}): {cu} -> {moi}  [+fl {fln}, {n} nick]")
+        print(f"  {nk:26} ({vn}): {cu} -> {moi}  [diem {fln}, {n} nick]")
     if not that:
         print("(THU) Them --that de ghi data/danh_gia_chu_de.json")
         return 0

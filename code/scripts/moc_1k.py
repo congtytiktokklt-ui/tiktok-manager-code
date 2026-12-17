@@ -35,7 +35,10 @@ def do_moc(c, chi_tiet=False):
             "dung": sum(v == 1000 for v in fl.values())}
 
     if chi_tiet:
-        kq["nhom"] = nhom_15(c, ds, moc, fl)
+        import toc_do
+        tuoi = {}
+        kq["nhom"] = nhom_15(c, ds, moc, fl, tuoi)
+        kq.update(toc_do.tien_do(ds, moc, fl, tuoi))
     return kq
 
 
@@ -47,7 +50,7 @@ def ngay_dat(ds, dau, p):
     return {m: next((i for i, v in enumerate(day, 1) if v >= m), None) for m in (10, 100, 1000)}
 
 
-def nhom_15(c, ds, moc, fl):
+def nhom_15(c, ds, moc, fl, tuoi=None):
     import statistics as st
     from web_do import kho_video
     # Dung ngay lich dia phuong, chi tinh bai truoc ngay quet.
@@ -71,6 +74,8 @@ def nhom_15(c, ds, moc, fl):
             continue
         n = len(bai_cu)
         dau = dt.datetime.fromisoformat(min(bai_cu)).astimezone().date()
+        if tuoi is not None:
+            tuoi[p] = (moc - dau).days
         ngay = dau.isoformat()
         ngay15 = dau + dt.timedelta(days=15)
         if ngay15 > moc:
@@ -99,6 +104,7 @@ def nhom_15(c, ds, moc, fl):
                     toc_do[nguong].append(luc)
         v = ds.get(ngay15.isoformat(), {}).get(p)
         if v is not None and 0 <= v < 1000000:
+            k["dat100"] = k.get("dat100", 0) + int(v >= 100)
             k["co_so"] += 1
             k["dat"] += int(v >= 1000)
             tuan = ds.get((dau + dt.timedelta(days=7)).isoformat(), {}).get(p)

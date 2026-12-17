@@ -39,6 +39,10 @@ def goi() -> dict:
     chuoi = web_app.chuoi_do(8)
     hom = chuoi[-1] if chuoi else {}
     canh = []   # (muc, chu)
+    if viec.get("thieu_studio"):
+        canh.append(("VANG", "Sau 12 giờ, Studio chưa có bài hợp lệ. Kiểm log và lịch trước khi kết luận"))
+    if viec.get("luc", "") < (dt.datetime.now()-dt.timedelta(minutes=90)).strftime("%Y-%m-%d %H:%M"):
+        canh.append(("VANG", "Trạng thái tác vụ đã cũ hoặc chưa có, cần kiểm lại"))
     if not viec.get("doc"):
         canh.append(("VANG", "Chưa có thông tin tác vụ Windows"))
     else:
@@ -65,7 +69,9 @@ def goi() -> dict:
         pl = 100 * (hom.get("loi24") or 0) / n if n else 0
         if pl >= 15: canh.append(("DO", f"lỗi đăng 24h {pl:.0f}%"))
         elif pl >= 8: canh.append(("VANG", f"lỗi đăng 24h {pl:.0f}%"))
-        if len(chuoi) >= 4:
+        if len(chuoi) >= 4 and all(type(s.get("tang_fl_1n")) in (int, float) and
+                s["ngay"] == (dt.date.today()-dt.timedelta(days=i)).isoformat()
+                for i, s in enumerate(reversed(chuoi[-4:]))):
             tb3 = sum((x.get("tang_fl_1n") or 0) for x in chuoi[-4:-1]) / 3
             if tb3 and (hom.get("tang_fl_1n") or 0) < 0.6 * tb3: canh.append(("VANG", f"+fl hôm nay {hom.get('tang_fl_1n')} < 60% TB 3 ngày ({tb3:.0f})"))
         nk = hom.get("nick_doc") or 0
@@ -76,6 +82,13 @@ def goi() -> dict:
         if gb < 20: canh.append(("DO", f"ổ trống {gb:.0f} GB"))
     except OSError: pass
     tk = _j("data/tu_kiem/tu_kiem.json", {}) or {}
+    if str(tk.get("luc", ""))[:10] != dt.date.today().isoformat():
+        canh.append(("VANG", "Chưa có tự kiểm hôm nay"))
+    else:
+        for x in tk.get("muc", []):
+            if x.get("trang_thai") in ("nghi", "loi"):
+                canh.append(("DO" if x["trang_thai"] == "loi" else "VANG",
+                             "Tự kiểm · " + str(x.get("ten", "?"))[:110]))
     for x in (tk.get("nghi_loi") or tk.get("loi") or [])[:5]:
         canh.append(("VANG", "tự kiểm: " + (x if isinstance(x, str) else json.dumps(x, ensure_ascii=False))[:120]))
     try:   # canh_app moi gio (app tat / lich dung / proxy YT) — dong canh bao hom nay
@@ -95,7 +108,8 @@ def goi() -> dict:
     tn_gon = [{"chinh": x["chi_so_chinh"], "ma": x["ma"], "kl": x["ket_luan"], "so": x["ngay_so"], "view": [x["T"]["view_tv"], x["C"]["view_tv"], x["t_view"]],
                "fl": [x["T"]["fl_ngay"], x["C"]["fl_ngay"], x["t_fl"]]} for x in tn]
     for x in tn:
-        if x["ket_luan"] in ("thang", "thua", "trai_chieu", "ngang"): canh.append(("VANG", f"thí nghiệm {x['ma']} đã {x['ket_luan']} — cần quyết áp/bỏ"))
+        if x["ngay_so"] and x["ngay_so"] <= dt.date.today().isoformat():
+            canh.append(("VANG", f"Đến hạn {x['ma']} · {x['ket_luan']} · kiểm mẫu, không nhân rộng khi thiếu số hoặc chưa rõ"))
     bang = web_do.chu_de()
     if bang.get("ngay_quet") != dt.date.today().isoformat() or not moc.get("bien_dong"):
         canh.append(("VANG", "Chưa đủ hai ngày quét liên tiếp mới nhất, không suy diễn số tăng"))
@@ -132,6 +146,9 @@ if __name__ == "__main__":
     m = g["moc"]
     if m.get("ngay"):
         n = m["nhom"]
+        print("Qua mốc trong ngày", [(x["moc"], x["dat"]) for x in m["qua_moc"]] if m.get("bien_dong") else "?")
+        print("Cùng mẫu qua 3 lần quét", m["so_sanh"], "· tuổi, tăng, từ +10, mẫu",
+              [(x["tuoi"], x["tang"], x["nhanh"], x["mau"]) for x in m["tuoi"]])
         print(f"{m['ngay']} ≥1k {m['tren']+m['dung']}, ngày 15 đạt {n['dat']}/{n['co_so']}, 7–14 ngày có view ít follow {n['som']}, ưu tiên", [x["pid"] for x in n["canh_bao"]])
         print(f"7–14 ngày bật lịch dưới 10 follow, ít view {n['som_it']}, thiếu số {n['som_thieu']}, nhóm có view có số follow Studio {n['co_studio']}/{n['som']}")
         if n["du_15_lan"]:

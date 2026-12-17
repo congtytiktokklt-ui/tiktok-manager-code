@@ -45,7 +45,8 @@ def thieu_theo_chu_de(muc_cd=20, ds=None):
 
 
 def doc_duyet():
-    try: d = json.load(open(KHO_DUYET, encoding="utf-8"))
+    try:
+        with open(KHO_DUYET, encoding="utf-8") as f: d = json.load(f)
     except (OSError, ValueError): d = {}
     d.setdefault("ok", []); d.setdefault("bo", {})
     return d
@@ -174,6 +175,7 @@ def tim(muc):
     import datetime as dt
     import time
     ra = {"luc": dt.datetime.now().isoformat(timespec="seconds"), "muc": muc, "buoc": []}
+    truoc = {k["cid"] for k in da_duyet(kho())}
     def buoc(tep, *tham_so, env=None):
         bat_dau = time.monotonic()
         try:
@@ -203,7 +205,11 @@ def tim(muc):
         buoc("tim_99_link.py", "--muc-tieu", str(muc_tieu), env={**os.environ, "CHI_CHU_DE": "|".join(thieu)})
     buoc("kiem_tich_xanh.py", "--soat-kho", "--so", "40")
     buoc("kho_du_lieu.py", "dong-bo")
-    ra["gan_duoc"], ra["theo_chu_de"] = dem()
+    cuoi = kho()
+    sau = {k["cid"] for k in da_duyet(cuoi)}
+    ra["gan_duoc"], ra["theo_chu_de"] = dem(cuoi)
+    ra.update(moi=len(sau - truoc), roi_kho=len(truoc - sau), dau_ky=len(truoc),
+              thieu=thieu_theo_chu_de(ds=cuoi))
     ra["xong"] = dt.datetime.now().isoformat(timespec="seconds")
     tep = os.path.join(DA, "data", "gan_kenh", "lan_tim.json")
     os.makedirs(os.path.dirname(tep), exist_ok=True)

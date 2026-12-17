@@ -74,16 +74,22 @@ def cac_file(mau):
 
 
 def doc_quet(f):
+    from chat_luong_quet import hop_le
+    tep = os.path.join(os.path.dirname(f), "ds_" + os.path.basename(f)[:-6] + ".json")
+    ten = {int(x["pid"]): str(x["uid"]).casefold() for x in (jload(tep, []) or [])
+           if isinstance(x, dict) and str(x.get("pid")).isdigit() and x.get("uid")}
     fl, chet, ko_doc, nick = {}, set(), set(), {}
     for l in open(f, encoding="utf-8"):
         try: d = json.loads(l)
         except ValueError: continue
-        p = d.get("pid")
-        if d.get("code") == 0 and d.get("fl") is not None:
+        if not isinstance(d, dict) or not str(d.get("pid")).isdigit(): continue
+        p = int(d["pid"])
+        if ten and ten.get(p) != str(d.get("uid_db") or "").casefold(): continue
+        if hop_le(d):
             fl[p] = d["fl"]; nick[p] = d.get("nick") or d.get("uid") or ""
         elif d.get("code") == 10221: chet.add(p)
         else: ko_doc.add(p)
-    return fl, chet, ko_doc, nick
+    return fl, chet - fl.keys(), ko_doc - fl.keys(), nick
 
 
 def gio_quet(f):

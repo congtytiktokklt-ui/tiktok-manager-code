@@ -27,10 +27,30 @@ def so_tac_vu(ds, mau):
                 dung=sum(v == "tạm tắt" for v in neu.values()))
 
 
+def nhuong(t, mau, goc):
+    # Ma 1 cung duoc dung cho loi that. Can dong cuoi va gio log khop lan chay.
+    if t.get("ket_qua") != "LỖI 1" or mau.get("may") != "mot" or not mau.get("viec"):
+        return False
+    try:
+        tep = goc / mau["log"]
+        luc = dt.datetime.fromisoformat(t["lan_cuoi"])
+        if not 0 <= (dt.datetime.fromtimestamp(tep.stat().st_mtime) - luc).total_seconds() <= 180:
+            return False
+        with tep.open("rb") as f:
+            f.seek(max(0, tep.stat().st_size - 2048))
+            dong = f.read().decode("utf-8", "replace").strip().splitlines()[-1]
+        return dong.startswith("KHONG ") and f" {mau['viec']}: " in dong and "bỏ qua" in dong
+    except (ValueError, OSError, TypeError, KeyError, IndexError):
+        return False
+
+
 def tinh(ds, luc, goc=GOC):
     ngay = luc.date()
     mau = doc(goc / "scripts/tac_vu_cum.json").get("ds") or []
-    k = so_tac_vu(ds, mau)
+    theo_ten = {x["ten"]:x for x in mau}
+    bo = [x["ten"] for x in ds if nhuong(x, theo_ten.get(x.get("ten"), {}), goc)]
+    k = so_tac_vu([dict(x, ket_qua="máy khác phụ trách") if x.get("ten") in bo else x for x in ds], mau)
+    k["nhuong"] = bo
     k["luc"] = luc.strftime("%Y-%m-%d %H:%M")
     tep = goc / "data/kho_video" / f"studio_{ngay:%d%m}.jsonl"
     nick, bai = set(), set()
@@ -53,9 +73,11 @@ def tinh(ds, luc, goc=GOC):
     except OSError:
         pass
     k["studio"] = dict(nick=len(nick), bai=len(bai), hong=hong) if bai or hong else None
+    k["thieu_studio"] = luc.hour >= 12 and not bai
     tim = doc(goc / "data/gan_kenh/lan_tim.json")
     if tim.get("xong"):
         k["kho"] = dict(luc=tim["xong"][:16], gan_duoc=tim.get("gan_duoc"), muc=tim.get("muc"),
+                        moi=tim.get("moi"), roi_kho=tim.get("roi_kho"),
                         loi=sum(x.get("ma") != 0 for x in tim.get("buoc", [])))
     hoi = doc(goc / "data/nghien_cuu/cau_hoi.json").get("cau_hoi")
     if isinstance(hoi, dict):

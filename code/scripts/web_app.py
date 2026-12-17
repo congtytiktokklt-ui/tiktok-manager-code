@@ -161,6 +161,11 @@ def live() -> dict:
         import web_cum
         tt = web_cum.tom_tat_may_nay()
         tt = dict(tt, **so_tang_truong())
+        try:
+            import kiem_cum
+            tt["kiem"] = kiem_cum.hien_tai()
+        except Exception:
+            tt["kiem"] = None
         with _khoa:
             _nho["tt"] = (time.time(), tt)
             lan_dau = not _nho.get("da_chuan_bi")
@@ -286,6 +291,20 @@ def luot_ai() -> dict:
 
 # ---------- trang Hom nay ----------
 JS_HOM_NAY = r"""
+function thongTinMay(x){
+ const sach=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+ if(!x?.doc)return '<div class="nho">Chưa xác minh được tác vụ Windows</div>';
+ const loi=x.loi||[],thieu=x.thieu||[],k=x.kho;
+ const canh=loi.length+thieu.length;
+ return `<details data-k="tac-${sach(x.ma).replace(/[^a-z0-9]/gi,'')}">
+ <summary><span class="${canh?'xuong':''}">${canh?f(canh)+' tác vụ cần kiểm tra':'Theo dõi tác vụ'}</span></summary>
+ <div class="nho">${sach(x.luc)} · ${f(x.doc)} tác vụ Windows · ${f(x.dung)} tạm tắt</div>
+ ${loi.length?'<div class="nho">Lỗi hoặc dừng giữa chừng · '+loi.map(sach).join(', ')+'</div>':''}
+ ${thieu.length?'<div class="nho">Chưa tìm thấy · '+thieu.map(sach).join(', ')+'</div>':''}
+ <div class="nho">${x.studio?'Studio · '+f(x.studio.nick)+' nick · '+f(x.studio.bai)+' video · '+f(x.studio.hong)+' dòng lỗi':'Chưa có kết quả Studio trong ngày ghi nhận'}</div>
+ ${k?`<div class="nho">Kho sau lần tìm ${sach(k.luc)} · ${f(k.gan_duoc)}/${f(k.muc)} kênh · ${f(k.loi)} bước lỗi</div>`:''}
+ ${x.cho!=null?`<div class="nho">${f(x.cho)} câu hỏi nghiên cứu còn chờ</div>`:''}</details>`
+}
 function tienDo(k){
  if(!k||!k.ngay)return '<div class="nho">Chưa có số 1.000 mới</div>';
  const n=k.nhom;
@@ -339,6 +358,7 @@ function ve(ds,xong){
  ${nh?.som?`<div class="som">${f(nh.som)} nick 7–14 ngày có lượt xem nhưng dưới 10 follow</div>`:''}
  <details data-k="m-${ma}"><summary>Tăng trưởng và nick cần xem</summary>${tienDo(k)}</details>
  <div class="nho">Hôm nay · ${f(dn.ok)} bài đăng thành công · <b class="${loi>=10?'xuong':''}">${f(dn.loi)} lỗi${loi==null?'':' ('+f(loi)+'%)'}</b></div>
+ ${thongTinMay({...d.kiem,ma})}
  <details data-k="kt-${ma}"><summary>Kiểm tra dữ liệu và vận hành</summary><div class="nho">${quet}<br>${f(c.tong_fl)} follow · ${f(c.bat_lich)} lịch bật · ${f(c.nick_chet)} nick ngừng hoạt động<br>${f(c.o_trong_gb)} GB trống · ${f(d.tri_duyet_mo)} trình duyệt · ${f(d.chat_chay)} chat · ${(d.luc_live||'').slice(0,5)}</div></details></section>`}).join('');
  const dauSo=coSo.length?`${coSo.length<ds.length?'Chỉ tính '+tenMay+' · ':''}Quét ${coSo[0].k.ngay} · ${f(tongMoc(k=>k.doc))} nick đã đọc`:`${con}/${ds.length} máy · ${f(nick)} nick đã đọc`;
  const lyDo=coSo.length<ds.length?' · Chưa đủ số cả cụm':'';

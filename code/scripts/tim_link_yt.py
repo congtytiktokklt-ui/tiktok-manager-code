@@ -483,6 +483,15 @@ def danh_gia(c, tranh):
 
 
 # ---------- chạy ----------
+def tung_dong(f):
+    if not os.path.exists(f):
+        return
+    with open(f, encoding="utf-8-sig") as fp:
+        for dong in fp:
+            if dong.strip():
+                yield json.loads(dong)
+
+
 def doc_jsonl(f):
     if not os.path.exists(f): return []
     return [json.loads(l) for l in open(f, encoding='utf-8') if l.strip()]
@@ -641,7 +650,7 @@ def chay(muc_tieu, so_luong, kiem_lai=False, tich_xanh=True, chi_key=None):
     os.makedirs(OUT, exist_ok=True)
     tranh = bo_tranh()
     print(f'Tránh trùng: {len(tranh)} kênh', flush=True)
-    cuoi = {k['cid']: k for k in doc_jsonl(DANH_GIA)}   # dòng sau ghi đè dòng trước
+    cuoi = {k['cid']: k for k in tung_dong(DANH_GIA)}   # dòng sau ghi đè dòng trước
     dd, bo = da_giao(), doc_bo()
 
     def can_xet(k):
@@ -663,6 +672,7 @@ def chay(muc_tieu, so_luong, kiem_lai=False, tich_xanh=True, chi_key=None):
     print(f'Đã có {len(cuoi)} kênh đánh giá ({dat} đạt, kể cả {len(dd)} đã giao), xét lại {len(lai)} kênh '
           f"({sum(c['da_dat'] for c in lai)} kênh đạt chưa giao, còn lại lỗi lần trước / bị loại theo luật cũ)", flush=True)
     keys = list(chi_key) if chi_key else sorted((f'{g} {d}' for d in DUOI for g in KEY_GOC), key=thu_tu_key)   # sort ổn định: giữ thứ tự cũ trong nhóm
+    keys = list(dict.fromkeys(keys))
     if chi_key: muc_tieu = dat + 10 ** 6   # chạy hết key đã chỉ định
     bat_dau = time.time()
 

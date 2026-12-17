@@ -458,6 +458,8 @@ def nghien_cuu() -> dict:
         elif isinstance(bang, dict): don_bay["bang"] = dict(list(bang.items())[:12])
         bn = _json("data/nghien_cuu/bung_no_moi_nhat.json", {}) or {}
         sk = _json("data/nghien_cuu/san_kenh_no_moi_nhat.json", {}) or {}
+        if sk.get("that") is not True:
+            sk = {}
         return {
             "luc": time.strftime("%Y-%m-%d %H:%M"),
             "don_bay": don_bay,

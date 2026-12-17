@@ -25,17 +25,23 @@ NGUONG_DOI = 0.25   # lech >=25% so voi TB 7 ngay cua chinh may → bao
 def doc_ls():
     ra = []
     try:
-        for l in open(LS, encoding="utf-8"):
-            try: ra.append(json.loads(l))
-            except ValueError: pass
+        with open(LS, encoding="utf-8") as f:
+            for dong in f:
+                try:
+                    x = json.loads(dong)
+                    if isinstance(x, dict) and isinstance(x.get("ngay"), str):
+                        ra.append(x)
+                except ValueError:
+                    continue
     except OSError: pass
     return ra
 
 
 def rut(cs: dict) -> dict:
-    ok, loi = cs.get("ok24") or 0, cs.get("loi24") or 0
-    return {"ngay": cs.get("ngay"), "tang_fl_tb_nick": cs.get("tang_fl_tb_nick"), "view_tv": cs.get("view_tv"), "ty_bop": cs.get("ty_bop"),
-            "ty_loi": round(100 * loi / (ok + loi), 1) if ok + loi else None, "nick_doc": cs.get("nick_doc"), "tong_fl": cs.get("tong_fl"),
+    ok, loi = cs.get("ok24"), cs.get("loi24")
+    du = all(type(x) in (int, float) and x >= 0 for x in (ok, loi))
+    return {"kiem": cs.get("kiem"), "tang": cs.get("tang"), "mau": cs.get("mau"), "ngay": cs.get("ngay"), "tang_fl_tb_nick": cs.get("tang_fl_tb_nick"), "view_tv": cs.get("view_tv"), "ty_bop": cs.get("ty_bop"),
+            "ty_loi": round(100 * loi / (ok + loi), 1) if du and ok + loi else None, "nick_doc": cs.get("nick_doc"), "tong_fl": cs.get("tong_fl"),
             "bat_lich": cs.get("bat_lich"), "dung_yen": cs.get("dung_yen"), "nick_chet": cs.get("nick_chet"), "viral_7n": cs.get("viral_7n")}
 
 
@@ -57,8 +63,9 @@ def chay(ghi=True) -> str:
         r = rut(x.get("chi_so") or {})
         if r["ngay"] != hom:
             loi_vao.append(f"- 🟡 **{ma}**: số chỉ báo là của ngày {r['ngay']} (chưa cập nhật hôm nay) → chưa coi là mới.")
+            continue
         ls = [h for h in ls if not (h.get("ma") == ma and h.get("ngay") == r["ngay"])] + [{"ma": ma, **r}]
-        lich = sorted([h for h in ls if h.get("ma") == ma and h.get("ngay") != r["ngay"]], key=lambda h: h["ngay"])[-7:]
+        lich = sorted([h for h in ls if h.get("ma") == ma and (dt.date.today() - dt.timedelta(days=7)).isoformat() <= (h.get("ngay") or "") < hom], key=lambda h: h["ngay"])[-7:]
         muc_tieu = (x.get("muc_tieu") or "fl")
         o = [f"| **{ma}** ({'view nhanh' if muc_tieu == 'view' else 'follower'}) | {r['nick_doc']} nick / {r['bat_lich']} bật lịch |"]
         for k, ten, cao, xa, va in CHI_SO:
@@ -71,12 +78,18 @@ def chay(ghi=True) -> str:
                 if abs(d) >= NGUONG_DOI and len(tb) >= 2:
                     diem_hoc.append((ma, ten, v, tbv, d, tot))
         dong.append("".join(o))
+        kiem = r.get("kiem") or {}
+        if not kiem.get("doc"):
+            loi_vao.append(f"- {ma} chưa có số tác vụ Windows.")
+        elif kiem["loi"] or kiem["thieu"]:
+            loi_vao.append(f"- {ma} có {len(kiem['loi'])} tác vụ lỗi hoặc bị dừng, thiếu {len(kiem['thieu'])} tác vụ.")
         if r.get("nick_chet"): loi_vao.append(f"- 🟡 {ma}: {r['nick_chet']} nick chết đang theo dõi.")
         if r.get("dung_yen") and r.get("nick_doc") and r["dung_yen"] / r["nick_doc"] > 0.25:
             loi_vao.append(f"- 🟡 {ma}: {r['dung_yen']}/{r['nick_doc']} nick đứng yên (≥7 ngày +0 fl).")
+    ls = [h for h in ls if h.get("ngay")]
     lech = len(codes) > 1
     L = [f"# Bảng điểm cả cụm — {time.strftime('%d/%m %H:%M')} (do {ma_ta})", "",
-         f"Code: {'🟡 LỆCH ' + ', '.join(sorted(map(str, codes))) + ' (gộp kho chung mỗi 3 tiếng tự khớp)' if lech else '🟢 giống nhau'} · "
+         f"Code: {'🟡 LỆCH ' + ', '.join(sorted(map(str, codes))) + ' (kiểm tra lần đồng bộ kế tiếp)' if lech else ('🟢 giống nhau' if None not in codes and len(ds) > 1 and all(x.get('song') for x in ds) else 'chưa đủ dữ liệu')} · "
          f"Máy trả lời: {sum(1 for x in ds if x.get('song'))}/{len(ds)}", "",
          "| Máy | Quy mô | " + " | ".join(c[1] for c in CHI_SO) + " |", "|---|---|" + "---|" * len(CHI_SO)] + dong + [""]
     if loi_vao: L += ["## Cần để ý"] + loi_vao + [""]

@@ -148,9 +148,11 @@ def task_windows():
                     tt = "OK"   # 09/12: web van tra loi (task bi dung de khoi dong lai, khong phai loi)
                 if p[1] == "Disabled": tt = "tạm tắt"   # 04/12: task tat co chu dich (vd nick moi gac lo 03/12) khong tinh la loi
                 ds.append({"ten": ten, "lan_cuoi": p[2] if not p[2].startswith("1999") else "-", "ket_qua": tt})
+        if r.returncode or not ds:
+            return []
         return ds
-    except Exception as e:
-        return [{"ten": "(không đọc được Windows task)", "lan_cuoi": "-", "ket_qua": f"LỖI {e}"}]
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return []
 
 
 def main():
@@ -333,6 +335,12 @@ def main():
            "bat_lich": len(bat), "slot_ngay": slot, "ok24": ok24, "loi24": loi24, "ok3": ok3, "loi3": loi3, "view_tv": view_tv,
            "ty_bop": round(ty_bop, 1) if ty_bop is not None else None, "sap_1k_30n": len(sap_1k), "dung_yen": dung_yen,
            "viral_7n": viral, "qua_moc": qua_moc, "ram_pct": ram, "o_trong_gb": o_trong}
+    import kiem_cum
+    tasks = task_windows()
+    hom["kiem"] = kiem_cum.tinh(tasks, BAY_GIO)
+    if ngay_qua and (ngay_q - ngay_qua).days == 1 and tang_1:
+        hom["tang"] = sum(x > 0 for x in tang_1.values())
+        hom["mau"] = len(tang_1)
     lich_su = [x for x in lich_su if x.get("ngay") != hom["ngay"]] + [hom]
     co = {x["ngay"] for x in lich_su}
     truoc_do = {}
@@ -361,14 +369,15 @@ def main():
             else: l_ += 1
         if o_ + l_: x["ok24"], x["loi24"] = o_, l_
     os.makedirs(RA, exist_ok=True)
-    with open(f_cs, "w", encoding="utf-8") as f:
+    tam_cs = f_cs + f".{os.getpid()}.tmp"
+    with open(tam_cs, "w", encoding="utf-8") as f:
         for x in lich_su: f.write(json.dumps(x, ensure_ascii=False) + "\n")
+    os.replace(tam_cs, f_cs)
     truoc = [x.get("tang_fl_tb_nick") for x in lich_su[-8:-1] if x.get("tang_fl_tb_nick") is not None]
     tb_truoc = sum(truoc) / len(truoc) if truoc else None
 
     ty_loi = pct(loi24, ok24 + loi24)
-    tasks = task_windows()
-    task_loi = [t for t in tasks if t["ket_qua"].startswith("LỖI")]
+    task_loi = [t for t in tasks if t["ket_qua"].startswith(("LỖI", "dừng giữa chừng"))]
     cho = jload(os.path.join(DA, "data", "cho_duyet.json"), {}) or {}
     import cho_duyet as _cd  # 08/12: tach viec can nguoi dung quyet / AI tu theo doi
     cho, cho_theo = _cd.chia(cho)
@@ -385,7 +394,8 @@ def main():
         ("Mua hàng / Kho", den(kho, 20, 5), f"kho {kho} profile trống"),
         ("Sức chứa máy", max(den(pct(len(bat), tran) if tran else None, 70, 90, False), den(ram, 80, 92, False), den(o_trong, 60, 25), key="🟢🟡🔴".find),
          (f"{len(bat)}/{tran} nick (trần)" if tran else "chưa đặt trần") + f", RAM {ram}%, ổ trống {o_trong} GB"),
-        ("Nhân viên (script)", "🔴" if task_loi else "🟢", f"{len(tasks)} việc tự chạy, {len(task_loi)} lỗi"),
+        ("Nhân viên (script)", "🔴" if task_loi else ("🟡" if hom["kiem"]["thieu"] else "🟢") if tasks else "⚪",
+         f"{len(tasks)} tác vụ, {len(task_loi)} lỗi hoặc bị dừng, thiếu {len(hom['kiem']['thieu'])} tác vụ" if tasks else "Chưa đọc được tác vụ Windows"),
     ]
 
     # ---- 7. tom_tat.md cho AI
@@ -436,8 +446,11 @@ def main():
         "top_video": [{"pid": p, "view": v, "noi_dung": t} for v, p, t in top_vid],
         "loi_dang": nloi.most_common(8), "nhan_vien": tasks,
     }
-    with open(os.path.join(RA, "so_lieu.json"), "w", encoding="utf-8") as f:
+    tep_so = os.path.join(RA, "so_lieu.json")
+    tam_so = tep_so + f".{os.getpid()}.tmp"
+    with open(tam_so, "w", encoding="utf-8") as f:
         json.dump(so_lieu, f, ensure_ascii=False, indent=1, default=str)
+    os.replace(tam_so, tep_so)
 
     # ---- 8. bang_dieu_khien.html cho nguoi dung
     e = html.escape

@@ -34,12 +34,11 @@ def doc_json(ten, mac=None):
     except (OSError, ValueError): return mac
 
 
-def thieu_theo_chu_de(muc_cd=20):
+def thieu_theo_chu_de(muc_cd=20, ds=None):
     """01/12: chu de TOT (trong so >= 1) hoac DANG THU ma kho (qua loc, chua dung) < muc_cd kenh → {chu_de: so kenh dang co}.
     Bai hoc 01/12: tong kho 316 >= 150 nen dem nao cung bo tim, trong khi quan su (tang fl nhanh nhat) chi con 1 kenh duyet."""
     ts, cam = doc_danh_gia_cd()["trong_so"], set(doc_danh_gia_cd()["cam"])
-    bo = set(doc_duyet()["bo"])
-    co = Counter(k["chu_de"] for k in kho() if k["cid"] not in bo)   # da duyet OK + cho duyet (kenh Claude da bo khong tinh)
+    co = Counter(k["chu_de"] for k in da_duyet(ds))
     can = {cd for cd, w in ts.items() if cd not in cam}   # 14/12 nguoi dung: chu de lon KHONG bo (ke ca trong so thap) — van tim kenh de thu ngach moi
     can |= {cd for cd, t in ((doc_json("thu_chu_de.json", {}) or {}).get("chu_de") or {}).items() if t.get("trang_thai") in ("tim_kenh", "dang_thu", "loc_ngach")}
     return {cd: co.get(cd, 0) for cd in sorted(can) if co.get(cd, 0) < muc_cd}
@@ -149,12 +148,13 @@ def da_duyet(ds=None):
     return [k for k in nguon if k["cid"] not in bo and unquote(k.get("handle") or "").lower() not in bo_h]
 
 
-def dem():
-    ds = kho(); ok = {k["cid"] for k in da_duyet(ds)}
+def dem(ds=None):
+    if ds is None: ds = kho()
+    ok = {k["cid"] for k in da_duyet(ds)}
     d_duyet = doc_duyet(); xong = set(d_duyet["ok"]) | set(d_duyet["bo"])
     so_cho = sum(1 for k in ds if k["cid"] not in xong)
     theo = Counter(k["chu_de"] for k in ds if k["cid"] in ok)
-    print(f"KHO KENH qua loc: {len(ds)} | Claude da duyet OK (gan duoc ngay): {len(ok)} | cho duyet: {so_cho}")
+    print(f"KHO KENH qua loc: {len(ds)} | gan duoc sau loc: {len(ok)} | chua xem tay (co the trung nhom tren): {so_cho}")
     for cd, n in theo.most_common(): print(f"  {cd}: {n}")
     return len(ok), dict(theo)
 
@@ -171,49 +171,52 @@ def tim(muc):
     r = subprocess.run(["powershell", "-NoProfile", "-Command", "Get-CimInstance Win32_Process -Filter \"Name like 'py%'\" | % { $_.CommandLine }"],
                        capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
     if "tim_99_link" in r or "tim_link_yt" in r: print("Đang có lượt tìm kênh khác chạy → thoát (không chạy chồng)"); return
-    # Chang 1: san kenh anh em tu nick/video dang no
-    try:
-        subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "san_kenh_no.py"), "--that", "--so-key", "6", "--so-kenh", "15"], cwd=DA)
-    except Exception as loi:
-        print("  [kho_kenh] san_kenh_no loi:", loi)
-    # Chang 2: nghien cuu chu de YouTube -> TikTok trong -> nhap kho
-    try:
-        subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "nghien_cuu_yt.py"), "--tu-dong", "--nhap-kho"], cwd=DA)
-    except Exception as loi:
-        print("  [kho_kenh] nghien_cuu_yt loi:", loi)
-
-    n, _ = dem()
-    thieu = thieu_theo_chu_de()
-    if n < muc or thieu:
-        if thieu: print("Chu de thieu kenh (OK + cho duyet < 20): " + ", ".join(f"{cd} {v}" for cd, v in thieu.items()))
-        import tim_99_link as m
-        tong_dat = sum(1 for k in m.t.doc_jsonl(m.t.DANH_GIA) if k.get("dat"))
-        muc_tieu = tong_dat + max(int((muc - n) * 2), 20 * len(thieu), 10)
-        print(f"Chang 3: Kho {n}/{muc} → tim_99_link --muc-tieu {muc_tieu} (hien dat {tong_dat})")
+    import datetime as dt
+    import time
+    ra = {"luc": dt.datetime.now().isoformat(timespec="seconds"), "muc": muc, "buoc": []}
+    def buoc(tep, *tham_so, env=None):
+        bat_dau = time.monotonic()
         try:
-            subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "tim_99_link.py"), "--muc-tieu", str(muc_tieu)], cwd=DA,
-                           env={**os.environ, "CHI_CHU_DE": "|".join(thieu)})
-        except Exception as loi:
-            print("  [kho_kenh] tim_99_link loi:", loi)
-    else:
-        print(f"Kho {n} >= {muc}, khong chu de nao thieu -> bo qua Chang 3 tim_99_link")
-
-    # Chang 4: soat tich xanh HTTP + dong bo SQLite
-    try:
-        subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "kiem_tich_xanh.py"), "--soat-kho", "--so", "40"], cwd=DA)
-    except Exception as loi:
-        print("  [kho_kenh] soat tich xanh loi:", loi)
-    try:
-        subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "kho_du_lieu.py"), "dong-bo"], cwd=DA)
-    except Exception as loi:
-        print("  [kho_kenh] dong_bo SQLite loi:", loi)
-    dem()
+            lenh = [sys.executable, "-X", "utf8", "-u", os.path.join(S, tep), *tham_so]
+            ma = subprocess.run(lenh, cwd=DA, env=env).returncode
+        except OSError as loi:
+            print(tep, type(loi).__name__)
+            ma = -1
+        ra["buoc"].append(dict(tep=tep, ma=ma, giay=round(time.monotonic()-bat_dau)))
+        if ma:
+            print("Buoc loi", tep, ma)
+    buoc("san_kenh_no.py", "--that", "--so-key", "6", "--so-kenh", "15")
+    buoc("nghien_cuu_yt.py", "--tu-dong", "--nhap-kho")
+    ds = kho()
+    n, _ = dem(ds)
+    thieu = thieu_theo_chu_de(ds=ds)
+    ra["truoc_tim"] = n
+    ra["so_chu_de_thieu"] = len(thieu)
+    if n < muc or thieu:
+        import tim_99_link as m
+        dat = set()
+        for k in m.t.tung_dong(m.t.DANH_GIA):
+            if k.get("dat"): dat.add(k["cid"])
+            else: dat.discard(k["cid"])
+        muc_tieu = len(dat) + max(int((muc - n) * 2), 20 * len(thieu), 10)
+        print(f"Kho {n}/{muc}, co {len(dat)} kenh dat theo lan cham cuoi, muc tieu {muc_tieu}")
+        buoc("tim_99_link.py", "--muc-tieu", str(muc_tieu), env={**os.environ, "CHI_CHU_DE": "|".join(thieu)})
+    buoc("kiem_tich_xanh.py", "--soat-kho", "--so", "40")
+    buoc("kho_du_lieu.py", "dong-bo")
+    ra["gan_duoc"], ra["theo_chu_de"] = dem()
+    ra["xong"] = dt.datetime.now().isoformat(timespec="seconds")
+    tep = os.path.join(DA, "data", "gan_kenh", "lan_tim.json")
+    os.makedirs(os.path.dirname(tep), exist_ok=True)
+    with open(tep + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(ra, f, ensure_ascii=False)
+    os.replace(tep + ".tmp", tep)
+    return int(any(x["ma"] for x in ra["buoc"]))
 
 
 if __name__ == "__main__":
     a = sys.argv[1:]
     if not a or a[0] == "dem": dem()
-    elif a[0] == "tim": tim(int(a[a.index("--muc") + 1]) if "--muc" in a else 150)
+    elif a[0] == "tim": sys.exit(tim(int(a[a.index("--muc") + 1]) if "--muc" in a else 150))
     elif a[0] == "cho-duyet": xuat_cho_duyet(int(a[1]) if len(a) > 1 else 120)
     elif a[0] == "duyet":   # duyet <tep json {"ok":[cid], "bo":{cid: ly do}}> — gop vao kho_kenh_duyet.json
         moi = json.load(open(a[1], encoding="utf-8")); d = doc_duyet()

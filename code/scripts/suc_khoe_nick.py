@@ -155,7 +155,9 @@ def ngay_ngam_shadow():
 
 
 def thu_muc_dien_thoai():
-    """08/12: app dien thoai (khoa hoi suc) — chi co o may cam dien thoai (M2). Khong co → None (M1 bo qua)."""
+    """08/12: app dien thoai (khoa hoi suc) — chi co o may cam dien thoai (M2). Khong co → None (M1 bo qua).
+    17/12 nguoi dung bo dien thoai: data/may.json "bo_dien_thoai": true → coi nhu khong co (nick tra ve may tinh)."""
+    if (jl(os.path.join(DA, "data", "may.json"), {}) or {}).get("bo_dien_thoai"): return None
     for d in (os.environ.get("DIEN_THOAI_DIR"), r"C:\code\phone_tiktok", os.path.join(os.path.dirname(DA), "phone_tiktok")):
         if d and os.path.exists(os.path.join(d, "data", "du_lieu.json")): return d
     return None

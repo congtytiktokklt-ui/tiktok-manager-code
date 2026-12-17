@@ -12,10 +12,10 @@ Chon video (mac dinh): trong data/kho_video/kho_video.jsonl, video da qua 48h va
   con cong khai, khong acc ban / BETA, view >= 10 (0 view thi Studio khong co so giu chan):
   5 view_48h CAO nhat + 5 THAP nhat. Mo nick nao thi lay luon cac video KHAC cua nick do trong cua so 48h–7 ngay (gan nhu mien phi).
 An toan: giong soi_studio.py — bo nick +-20 phut quanh gio dang, toi da 10 profile mo, 407/Proxy die -> DUNG (cho 15 phut),
-  nick dang mo san thi doc nhung KHONG dong, xoay vong Nord (chon_nick).
+  bo qua nick dang mo san, xoay vong Nord (chon_nick).
 
     py -X utf8 scripts/soi_chi_so_studio.py                 # 5 cao + 5 thap (CHUA gan vao buoi sang)
-    py -X utf8 scripts/soi_chi_so_studio.py --so 2          # 2 cao + 2 thap (chay thu)
+    py -X utf8 scripts/soi_chi_so_studio.py --so 2 --thu    # chi xem quy mo
     py -X utf8 scripts/soi_chi_so_studio.py --aweme 771...,772...   # dung cac video nay
     py -X utf8 scripts/soi_chi_so_studio.py --chi-chon      # khong lay them video khac cua nick
     py -X utf8 -u scripts/soi_chi_so_studio.py --so 15 --bung-no 30   # 14/12 HANG NGAY (task 10:30): + 30 video no
@@ -23,7 +23,8 @@ An toan: giong soi_studio.py — bo nick +-20 phut quanh gio dang, toi da 10 pro
 Ra: data/kho_video/studio_<ddmm>.jsonl (1 dong / video, theo awemeId) — kho_video.py tu ghep cot st_*.
 """
 import sys, os, json, time, sqlite3, datetime as dt
-sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
+if __name__ == "__main__" and hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 DA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(DA, "scripts"))
 from mcp import may
@@ -60,7 +61,14 @@ return ra})(DS)"""
 
 def doc_kho():
     f = os.path.join(KHO, "kho_video.jsonl")
-    return [json.loads(l) for l in open(f, encoding="utf-8")]
+    theo_ma = {}
+    with open(f, encoding="utf-8") as fp:
+        for dong in fp:
+            if not dong.strip():
+                continue
+            x = json.loads(dong)
+            theo_ma[x["aweme"]] = x
+    return list(theo_ma.values())
 
 
 def da_doc():
@@ -82,7 +90,10 @@ def chon_bung_no(theo_aw, so, ban, beta, bo):
     nick_no = {d["pid"] for d in bn.get("nick_no", [])}
     ds = sorted(bn.get("video_no", []), key=lambda d: (d["pid"] not in nick_no, -d["view"]))
     return [theo_aw[d["aweme"]] for d in ds if d["aweme"] in theo_aw and d["aweme"] not in bo
-            and d["pid"] not in ban and d["pid"] not in beta][:so]
+            and d["pid"] not in ban and d["pid"] not in beta
+            and theo_aw[d["aweme"]]["pid"] == d["pid"]
+            and not theo_aw[d["aweme"]].get("da_xoa")
+            and not theo_aw[d["aweme"]].get("rieng_tu")][:so]
 
 
 def chon_video(kho, so, ban, beta, bo=frozenset()):
@@ -91,6 +102,7 @@ def chon_video(kho, so, ban, beta, bo=frozenset()):
     hop = [h for h in kho if 48 <= tuoi(h) <= 7 * 24 and not h["da_xoa"] and not h["rieng_tu"]
            and h["pid"] not in ban and h["pid"] not in beta and (h["play"] or 0) >= 10 and h["aweme"] not in bo]
     hop.sort(key=lambda h: (h["view_48h"] if h["view_48h"] is not None else h["play"]))
+    if so <= 0: return [], hop
     chon = hop[-so:][::-1] + [h for h in hop[:so] if h not in hop[-so:]]
     return chon, hop
 
@@ -125,9 +137,25 @@ def doc_nick(pid, mo_san, ds_aw):
     return {"loi": "trang Studio không gọi API insight (hết phiên? chưa vào được Studio?)"}
 
 
+def tham_so(a):
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--so", type=int, default=5)
+    # Ho tro ca lenh Windows da cai tu truoc khong kem so.
+    ap.add_argument("--bung-no", type=int, nargs="?", const=30, default=0)
+    ap.add_argument("--aweme")
+    for ten in ("--chi-chon", "--1-lan", "--that", "--thu"):
+        ap.add_argument(ten, action="store_true")
+    k = ap.parse_args(a)
+    if min(k.so, k.bung_no) < 0:
+        ap.error("Số video phải từ 0 trở lên")
+    return k
+
+
 def main():
     a = sys.argv[1:]
-    so = int(a[a.index("--so") + 1]) if "--so" in a else 5
+    k = tham_so(a)
+    so = k.so
     c = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
     ban, beta = acc_da_ban(c), acc_beta(c)
     kho = doc_kho()
@@ -138,9 +166,9 @@ def main():
     else:
         bo = da_doc()
         chon, hop = chon_video(kho, so, ban, beta, bo)
-        if "--bung-no" in a:
+        if k.bung_no:
             co = {h["aweme"] for h in chon}
-            chon += [h for h in chon_bung_no(theo_aw, int(a[a.index("--bung-no") + 1]), ban, beta, bo) if h["aweme"] not in co]
+            chon += [h for h in chon_bung_no(theo_aw, k.bung_no, ban, beta, bo) if h["aweme"] not in co]
     # gom theo nick; them video khac cua nick trong cua so (tru --chi-chon)
     theo_nick = {}
     for h in chon: theo_nick.setdefault(h["pid"], []).append(h["aweme"])
@@ -149,7 +177,11 @@ def main():
             if h["pid"] in theo_nick and h["aweme"] not in theo_nick[h["pid"]]: theo_nick[h["pid"]].append(h["aweme"])
     ra = os.path.join(KHO, f"studio_{dt.datetime.now():%d%m}.jsonl")
     print(f"Soi chỉ số Studio: {len(chon)} video chọn / {len(theo_nick)} nick, tổng {sum(map(len, theo_nick.values()))} video -> {ra}")
-    for h in chon: print(f"  #{h['pid']} {h['aweme']} {h['tao'][5:16]} view48h={h['view_48h']} play={h['play']} {h['giay']}s")
+    for h in ([] if k.thu else chon): print(f"  #{h['pid']} {h['aweme']} {h['tao'][5:16]} view48h={h['view_48h']} play={h['play']} {h['giay']}s")
+    if k.thu:
+        c.close()
+        print("THỬ · chỉ tính số video, không mở hồ sơ")
+        return
     nord = nord_cua(c); ten_acc, lich = ten_nord(c), lich_theo_nord(c, nord)
     hang, gan_day, t_bat_dau, dem = list(theo_nick), [], time.time(), 0
     so_lan_proxy = 0
@@ -158,7 +190,10 @@ def main():
         pid = chon_nick(hang, nord, gan_day, lich, {nord.get(r) for r in chay})
         s = sat_gio_dang(gio_dang(c, pid))
         if s: print(f"#{pid}: BỎ (sát giờ đăng {s})"); continue
-        mo_san = pid in chay
+        if pid in chay:
+            print(f"#{pid}: BỎ (hồ sơ đang được dùng)")
+            continue
+        mo_san = False
         if not mo_san and len(chay) >= 10: print("DỪNG: đã có 10 profile đang mở (luật tối đa 10)."); break
         gan_day.append(nord.get(pid))
         t0 = time.time()

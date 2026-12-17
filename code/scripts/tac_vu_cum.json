@@ -192,7 +192,7 @@
   {
    "ten": "soi chi so studio 10h30",
    "may": "ca",
-   "lenh": "scripts\\soi_chi_so_studio.py --bung-no --that",
+   "lenh": "scripts\\soi_chi_so_studio.py --bung-no 30 --that",
    "log": "data\\vi_pham_studio\\log_studio.txt",
    "kieu": "ngay",
    "gio": "10:30",

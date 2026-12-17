@@ -73,7 +73,7 @@ _thu_tu = sorted((cd for cd in CHU_DE if cd not in _cam), key=lambda cd: -float(
 _n = max(len(v) for v in CHU_DE.values())
 # chu de trong so >= 1.5 duoc 2 key moi vong, < 0.6 thi 1 key moi 2 vong
 t.KEY_GOC = []
-for i in range(_n * 2):
+for i in range(_n * 4):
     for cd in _thu_tu:
         w = float(_w.get(cd, 1.0)); j = i if w >= 1.5 else (i // 2 if w >= 0.6 else i // 4)
         if (w >= 1.5 or i % 2 == 0 or w >= 0.6) and j < len(CHU_DE[cd]) and CHU_DE[cd][j] not in t.KEY_GOC:
@@ -81,23 +81,36 @@ for i in range(_n * 2):
 # 01/12: kho_kenh.tim truyen CHI_CHU_DE="a|b" khi chu de tot/dang thu thieu kenh → chi tim key cua chu de do
 if os.environ.get('CHI_CHU_DE'):
     _chi = set(os.environ['CHI_CHU_DE'].split('|'))
-    t.KEY_GOC = [k for k in t.KEY_GOC if any(k in CHU_DE.get(cd, []) for cd in _chi)] or t.KEY_GOC
+    t.KEY_GOC = [k for k in t.KEY_GOC if any(k in CHU_DE.get(cd, []) for cd in _chi)]
 t.thu_tu_key = lambda key: 0   # giu thu tu xen ke, khong uu tien theo CHU_DE_MANH
 TEN_CHU_DE = {k: cd for cd, v in CHU_DE.items() for k in v}
 t.DUOI = ['shorts', 'compilation', 'funny shorts']
 
 
+DUOI_MO_RONG = ('viral shorts', 'shorts 2026', 'best shorts')
+DUOI_GOC = tuple(t.DUOI)
+
+
+def chon_duoi(goc, duoi, xong):
+    if any(f'{g} {d}' not in xong for d in duoi for g in goc):
+        return duoi
+    for d in DUOI_MO_RONG:
+        if any(f'{g} {d}' not in xong for g in goc):
+            return [d]
+    return []
+
+
 def chu_de_cua(k):
     g = (k.get('key') or '')
     # 04/12: --chi-chu-de tim them duoi 'videos' → them vao day, neu khong kenh tim bang 'xxx videos' bi xep nham 'khac'
-    for d in sorted(set(t.DUOI) | {'videos'}, key=len, reverse=True):
+    for d in sorted(set(t.DUOI) | set(DUOI_GOC) | set(DUOI_MO_RONG) | {'videos'}, key=len, reverse=True):
         if g.endswith(' ' + d): g = g[:-len(d) - 1]; break
     return TEN_CHU_DE.get(g, 'khac')
 
 
 def bao_cao(toi_da=99):
     """Chon toi_da kenh dat, chia deu giua cac chu de (vong tron, kenh trung vi view cao truoc)."""
-    cuoi = {k['cid']: k for k in t.doc_jsonl(t.DANH_GIA)}
+    cuoi = {k['cid']: k for k in t.tung_dong(t.DANH_GIA)}
     dat = [k for k in cuoi.values() if k.get('dat')]
     nhom = {}
     for k in sorted(dat, key=lambda k: -(k.get('trung_vi_chung') or 0)):
@@ -128,6 +141,8 @@ if __name__ == '__main__':
         raw_cd = ' '.join(a.chi_chu_de)
         chon_cd = [x.strip() for x in raw_cd.split(',') if x.strip()]
         ds = [v for cd, v in CHU_DE.items() if any(x in cd for x in chon_cd)]
+        if not ds:
+            ap.error('Khong khop chu de da chon')
         if ds:
             n2 = max(len(v) for v in ds)
             t.KEY_GOC = [v[i] for i in range(n2) for v in ds if i < len(v)]
@@ -135,11 +150,11 @@ if __name__ == '__main__':
             print('Chi tim', chon_cd, '->', len(t.KEY_GOC), 'tu khoa', flush=True)
     # 16/12: neu toan bo key trong KEY_GOC x DUOI da chay het trong key_xong.jsonl -> mo rong them hau to moi
     _kx = {k.get('key') for k in t.doc_jsonl(t.KEY_XONG)}
-    if t.KEY_GOC and all(f'{g} {d}' in _kx for d in t.DUOI for g in t.KEY_GOC):
-        _them = [d for d in ('viral shorts', 'shorts 2026', 'best shorts') if any(f'{g} {d}' not in _kx for g in t.KEY_GOC[:20])]
-        if _them:
-            t.DUOI = _them[:1]
-            print(f'Da xong het key cu -> mo rong duoi moi: {t.DUOI}', flush=True)
     if not a.bao_cao:
+        if not t.KEY_GOC:
+            sys.exit("Khong co tu khoa dung pham vi yeu cau")
+        t.DUOI = chon_duoi(t.KEY_GOC, t.DUOI, _kx)
+        if not t.DUOI:
+            print("Da het tu khoa trong pham vi nay. Chi xet lai kenh cu.")
         t.chay(a.muc_tieu, a.luong, tich_xanh=False)
     bao_cao()

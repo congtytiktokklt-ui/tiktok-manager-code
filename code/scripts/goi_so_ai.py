@@ -30,12 +30,27 @@ def goi() -> dict:
     import web_app, cho_duyet, chat_luong_quet, moc_1k, db_app
     import datetime as dt
     from contextlib import closing
+    import kiem_cum
+    cum = kiem_cum.ca_cum()
+    viec = kiem_cum.hien_tai()
     quet = chat_luong_quet.so()
     with closing(db_app.ket_noi()) as c:
         moc = moc_1k.do_moc(c, chi_tiet=True)
     chuoi = web_app.chuoi_do(8)
     hom = chuoi[-1] if chuoi else {}
     canh = []   # (muc, chu)
+    if not viec.get("doc"):
+        canh.append(("VANG", "Chưa có thông tin tác vụ Windows"))
+    else:
+        if viec["loi"]:
+            canh.append(("VANG", "Lỗi hoặc bị dừng lúc kiểm " + viec["luc"] + " · " + ", ".join(viec["loi"])))
+        if viec["thieu"]:
+            canh.append(("VANG", "Thiếu tác vụ · " + ", ".join(viec["thieu"])))
+        if (viec.get("kho") or {}).get("loi"):
+            canh.append(("VANG", "Có bước lỗi trong lần tìm kênh gần nhất"))
+    for ma, so in cum.items():
+        if not so:
+            canh.append(("VANG", ma + " chưa có số cụm hôm nay"))
     if not hom or hom.get("ngay") != dt.date.today().isoformat():
         canh.append(("DO", "Chưa có bảng chỉ số hôm nay"))
     for ten, q in quet.items():
@@ -91,7 +106,7 @@ def goi() -> dict:
     quyet, theo = cho_duyet.chia()
     cho = {k: (v.get("viec") or k)[:90] for k, v in quyet.items()}
     den = "DO" if any(m == "DO" for m, _ in canh) else "VANG" if canh else "XANH"
-    return {"quet": quet, "moc": moc, "theo_doi": len(theo), "may": (_j("data/may.json", {}) or {}).get("ma_may"), "den": den, "canh": [f"{m}: {c}" for m, c in canh],
+    return {"cum": cum, "kiem": viec, "quet": quet, "moc": moc, "theo_doi": len(theo), "may": (_j("data/may.json", {}) or {}).get("ma_may"), "den": den, "canh": [f"{m}: {c}" for m, c in canh],
             "chi_so_7n": [{k: x.get(k) for k in ("ngay", "tong_fl", "tang_fl_1n", "tang_fl_tb_nick", "ok24", "loi24", "nick_doc", "bat_lich", "view_tv", "dung_yen")}
                           for x in chuoi],
             "lo_nick": [{k: x[k] for k in ("lo", "nick", "bat_lich", "bai_ok", "bai_loi", "view_tv", "pt_0view", "co_fl", "fl_ngay")} for x in lo],
@@ -102,6 +117,16 @@ if __name__ == "__main__":
     g = goi()
     if "--json" in sys.argv: print(json.dumps(g, ensure_ascii=False)); sys.exit(0)
     print(f"GÓI SỐ {g['may']} — ĐÈN {g['den']}")
+    print("Cụm · lần tổng hợp ngày gần nhất, dữ liệu thiếu hiển thị ?")
+    for ma, so in g["cum"].items():
+        if not so:
+            print(ma, "chưa kiểm")
+            continue
+        k = so.get("kiem") or {}
+        loi = len(k["loi"]) if k.get("doc") else "?"
+        tb = so["truoc"]["tang_fl_tb_nick"]
+        print(ma, so["ngay"], so["nick_doc"], "nick, tăng/ngày", so["tang_fl_tb_nick"],
+              "TB trước", tb["tb"], "trên", tb["ngay"], "ngày, % lỗi đăng", so["ty_loi"], "tác vụ lỗi/dừng", loi)
     print("Cảnh báo:", "; ".join(g["canh"]) or "không")
     print("Quét (đọc/lỗi/chưa quét):", " ".join(f"{k} {v['doc']}/{v['loi']}/{v['thieu'] if v['thieu'] is not None else '?'}" for k,v in g["quet"].items()))
     m = g["moc"]

@@ -68,18 +68,16 @@ CHU_DE = {
 
 def _nap_chu_de_dong():
     """Doc them tu khoa tu thu_chu_de.json va antigravity/chu_de_moi.json neu co."""
-    try:
-        thu = (json.load(open(os.path.join(DA, "data", "thu_chu_de.json"), encoding="utf-8")) or {}).get("chu_de") or {}
-    except (OSError, ValueError):
-        thu = {}
-    try:
-        ag = (json.load(open(os.path.join(DA, "data", "antigravity", "chu_de_moi.json"), encoding="utf-8")) or {}).get("chu_de") or {}
-    except (OSError, ValueError):
-        ag = {}
-    try:
-        tk = json.load(open(os.path.join(DA, "data", "tu_khoa_tim_kenh.json"), encoding="utf-8")) or {}
-    except (OSError, ValueError):
-        tk = {}
+    def doc(*ten):
+        try:
+            with open(os.path.join(DA, "data", *ten), encoding="utf-8-sig") as f:
+                d = json.load(f)
+            return d if isinstance(d, dict) else {}
+        except (OSError, ValueError):
+            return {}
+    thu = doc("thu_chu_de.json").get("chu_de") or {}
+    ag = doc("antigravity", "chu_de_moi.json").get("chu_de") or {}
+    tk = doc("tu_khoa_tim_kenh.json")
     for cd, v in ag.items():
         ks = [k for k in (v.get("tu_khoa") or []) if isinstance(k, str) and k.strip()]
         if ks and cd not in CHU_DE:

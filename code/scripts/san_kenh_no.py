@@ -211,7 +211,7 @@ def chay(that: bool = False, so_key: int = 8, so_kenh: int = 20) -> dict:
 
     tranh = t.bo_tranh()
     trong_app = kho_kenh.kenh_trong_app()
-    da_co = {k.get("cid"): k for k in t.doc_jsonl(t.DANH_GIA) if k.get("cid")}
+    da_co = {k["cid"] for k in t.tung_dong(t.DANH_GIA) if k.get("cid")}
 
     ung_vien = collections.OrderedDict()
     for nhan, ky in keys:
@@ -297,6 +297,9 @@ def chay(that: bool = False, so_key: int = 8, so_kenh: int = 20) -> dict:
             for k in sorted(dat_ds, key=lambda x: -(x.get("trung_vi_chung") or 0))
         ],
     }
+    if not that:
+        print(f"THU: cham {len(ket_qua)}, DAT {len(dat_ds)}. Khong ghi de ket qua that.")
+        return tom_tat
     os.makedirs(NC_DIR, exist_ok=True)
     _ghi_json(os.path.join(NC_DIR, f"san_kenh_no_{dd}.json"), tom_tat)
     _ghi_json(os.path.join(NC_DIR, "san_kenh_no_moi_nhat.json"), tom_tat)

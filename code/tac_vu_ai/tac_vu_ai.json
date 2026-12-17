@@ -38,7 +38,8 @@
       "model": "claude-opus-5-5",
       "tep_ket_qua": "data/dien_thoai/bac_si_{ddmm}.md",
       "han": "13:15",
-      "ghi_chu_1512": "Claude khong tu kham/sua dien thoai nua"
+      "ghi_chu_1512": "Claude khong tu kham/sua dien thoai nua",
+      "tam_dung": "17/12/2026: nguoi dung bo han bac si dien thoai (prompt = thoat ngay tu 16/12). May nao con task nay thi TAT."
     },
     {
       "taskId": "phong-ky-thuat",
@@ -142,5 +143,5 @@
   "ghi_chu_model": "08/12 nguoi dung: Opus = dau oc (nghien cuu, danh gia, quyet dinh, thi nghiem so ket qua); Sonnet/Haiku = tay chan (doc so, bao cao theo mau, chay script). KHONG dung Fable. Task moi: chon model theo luat nay. Dat model: cong cu scheduled-tasks update_scheduled_task (model) — model luu trong app, KHONG trong SKILL.md, nen moi may tu dat. | 16/12: MOI task hen gio dung Opus — Sonnet trong task tu dong ket cho bam cho phep (bo_nho task-ai-sonnet-bi-ket).",
   "ghi_chu_canh": "08/12: scripts/canh_ai.py (canh_app goi moi gio) — qua 'han' ma chua co 'tep_ket_qua' hom nay → bao 'nhan vien AI khong chay' len web. Task 'mot' chi kiem o may dang phu trach. bao-cao-tuan chi CN.",
   "ghi_chu_gon_1112": "11/12 nguoi dung duyet gon nhan vien AI 10->4 (tai_lieu/cong_ty/08_ke_hoach_toi_uu_1112.md). tam_dung=true: may nao co task do thi TAT (update_scheduled_task enabled=false). Loi dan cu: tac_vu_ai/cu_1112/.",
-  "ghi_chu_gon_1212": "12/12 nguoi dung: dep bao cao chu. Con chay: phong-ky-thuat (Van hanh 12:00, Sonnet, goi_so_ai den XANH thi thoat), phong-nghien-cuu (Tang truong 15:30, 1 may), bac-si-dien-thoai (may co dien thoai). Task tam_dung: prompt = thoat ngay, may nao co thi TAT."
+  "ghi_chu_gon_1212": "12/12 nguoi dung: dep bao cao chu. Con chay: phong-ky-thuat (Van hanh 12:00, Sonnet, goi_so_ai den XANH thi thoat), phong-nghien-cuu (Tang truong 15:30, 1 may), (bac-si-dien-thoai BO 17/12). Task tam_dung: prompt = thoat ngay, may nao co thi TAT."
 }

@@ -12,6 +12,17 @@ import soi_chi_so_studio as soi
 
 
 class HieuQua(unittest.TestCase):
+    def test_khong_lan_mau(self):
+        ds = {"2026-12-14":{1:4,2:3}, "2026-12-17":{1:5,2:2,3:999},
+              "2026-12-20":{1:5,3:1000,4:90}}
+        a,b,_ = hq.sau_cai_to(ds, dt.date(2026,12,20), {1,2,3,4})
+        self.assertEqual([a[k] for k in ("mau","truoc","tang","thieu","moi","moi_tang","dat")],
+                         [1,1,0,1,1,1,1])
+        self.assertTrue(b["cho"])
+        lo = hq.mau_lo({1:[dict(tuoi_video_h=24,play=5)],2:[dict(tuoi_video_h=25,play=0)]},
+                         [1,2],{1:True,2:False})
+        self.assertEqual((lo["bai_do"],lo["khong_xem"]),(1,0))
+
     def test_cung_ten_khac_lan_gan(self):
         gan = {3: ("a", dt.datetime(2026, 12, 10, 12).astimezone())}
         r = dict(kenh="a", tao="2026-12-10T12:10")

@@ -353,6 +353,10 @@ function tienDo(k){
  '<div class="nho">Quét '+k.ngay+' · '+f(k.doc)+' nick · '+f(k.sat.length)+' nick từ 500 đến 999</div>'+
  k.sat.slice(0,5).map(x=>'<div style="margin-top:7px"><b>#'+f(x.pid)+' · '+f(x.fl)+'</b> <small>thiếu '+f(1000-x.fl)+' · '+
  (x.tang==null?'chưa đủ số':(x.tang>=0?'+':'')+f(x.tang)+' trong 3 ngày')+'</small></div>').join('')+'</div>'+som+do15+
+ (k.cai_to?.length?'<div class="dong"><b>Theo dõi từ 17/12 · '+f(k.cai_to[0].goc)+' nick có số gốc</b>'+
+ k.cai_to.map(x=>'<div class="moc">'+x.ngay+' · '+(x.cho?'Chờ đo sau '+f(x.ky)+' ngày':
+ (x.mau?'Số nick tăng trước và sau trên cùng '+f(x.mau)+' nick · '+f(x.truoc)+' → '+f(x.tang)+'. Có '+f(x.nhanh)+' nick tăng bình quân từ 10/ngày.':'Chưa đủ hai kỳ.')+
+ ' Chỉ có kỳ sau · '+f(x.moi_tang)+'/'+f(x.moi)+' tăng. Qua 1.000 trong cả nhóm · '+f(x.dat)+'. Thiếu số cuối kỳ · '+f(x.thieu))+'</div>').join('')+'</div>':'')+
  (k.sau_doi||[]).map(x=>'<div class="dong"><b>Sau đổi kênh '+f(x.ngay)+' ngày</b>'+
  (x.mau?'<div>Trên '+f(x.mau)+' nick, số nick tăng follow trước và sau đổi là '+f(x.truoc)+' → '+f(x.tang)+'. Có '+f(x.nhanh)+' nick tăng từ 10 follow. Trung vị thay đổi '+f(x.tv)+' follow.</div>':'')+
  '<div class="nho">Trong 30 ngày qua · thiếu số '+f(x.thieu)+' · không khớp lần gán '+f(x.khac)+'. Chưa đủ để kết luận do đổi kênh.</div></div>').join('')
@@ -450,10 +454,11 @@ function veDo(ds){/* gop cac may theo ngay (trung binh co trong so theo nick_doc
 let LO_HTML='';
 function veLo(ds){const R=[];ds.forEach((d,i)=>(d&&d.ds||[]).forEach(x=>R.push({...x,m:DS_MAY[i].ma})));R.sort((a,b)=>a.lo<b.lo?1:-1);
  const tt=x=>!x.dang_nhap?'⏳ chưa đăng nhập':!x.bat_lich?'🛁 đang ngâm':!x.bai_ok?'⏳ chờ bài đầu':'';
- LO_HTML=`<details class="the" data-k="lo"><summary style="color:inherit"><b>🆕 Nick mới theo lô</b> <span class="nho">(14 ngày · chạm để mở)</span></summary>`+R.slice(0,14).map(x=>{const pl=(x.bai_ok+x.bai_loi)?Math.round(100*x.bai_loi/(x.bai_ok+x.bai_loi)):0;
+ LO_HTML=`<details class="the" data-k="lo"><summary style="color:inherit"><b>🆕 Nick mới theo lô</b> <span class="nho">(14 ngày · chạm để mở)</span></summary>`+R.map(x=>{const pl=(x.bai_ok+x.bai_loi)?Math.round(100*x.bai_loi/(x.bai_ok+x.bai_loi)):0;
   return`<div class="dong"><b>${x.lo.slice(8,10)}/${x.lo.slice(5,7)}</b> · ${x.m} · ${x.nick} nick <small>#${x.id}</small> ${tt(x)?'<span class="nhan n-chay">'+tt(x)+'</span>':''}
-  <div class="nho">bật ${x.bat_lich}/${x.nick} · bài ✅${f(x.bai_ok)} ❌${f(x.bai_loi)}${pl>=10?' <span class="xuong">('+pl+'% lỗi)</span>':''} · view tv ${f(x.view_tv)}${x.pt_0view>=10?' · <span class="xuong">0 view '+x.pt_0view+'%</span>':''}${x.pt_trung>=10?' · <span class="xuong">Trùng '+x.pt_trung+'%</span>':''}
-  · có fl ${x.co_fl}/${x.nick} · <b>+${f(x.fl_ngay,2)}</b> fl/nick/ngày</div></div>`}).join('')+`</details>`;
+  <div class="nho">Cả lô · đăng thành công ${f(x.bai_ok)}, lỗi ${f(x.bai_loi)}${pl>=10?' ('+pl+'%)':''} · có follow ${x.co_fl}/${x.doc_fl??x.nick} nick đọc được · ${f(x.fl_ngay,2)} follow/nick/ngày
+  ${x.so_24h?' · '+f(x.pt_0view,1)+'% trong '+f(x.so_24h)+' bài từ 24 giờ không có lượt xem':''}</div>
+  <div class="nho">Đang bật ${x.bat_lich}/${x.nick} · ${x.bai_do?'Đo được '+f(x.nick_do)+' nick trên kênh hiện tại, '+f(x.khong_xem)+'/'+f(x.bai_do)+' bài từ 24 giờ không có lượt xem, '+f(x.han_che)+' bài bị hạn chế đề xuất':x.bat_lich?'Chưa có số bài đủ 24 giờ trên kênh hiện tại':'Chưa có nick bật lịch'}</div></div>`}).join('')+`</details>`;
  dat(document.getElementById('lo'),LO_HTML)}
 function taiLo(){layMay('lo',veLo)}
 let AI_HTML='';

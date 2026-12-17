@@ -432,6 +432,8 @@ def lo_nick(so_ngay: int = 14) -> dict:
         try:
             ps = c.execute("select id, created_at, folder_id, coalesce(tiktok_account,''), coalesce(sec_uid,'') from profiles "
                            "where deleted_at is null and created_at >= ?", (moc,)).fetchall()
+            from tinh_hinh_dang_bai import acc_da_ban
+            ban = acc_da_ban(c)
             bat = {r[0]: r[1] for r in c.execute("select profile_id, enabled from profile_schedules")}
             dang = collections.defaultdict(lambda: [0, 0])
             for pid, kq, n in c.execute("select profile_id, result, count(*) from post_history where posted_at >= ? group by profile_id, result", (moc,)):
@@ -439,9 +441,11 @@ def lo_nick(so_ngay: int = 14) -> dict:
         finally:
             c.close()
         kv, fl = kho_video(), fl_theo_ngay()
+        hien_tai = hq.loc(kv, hq.phan_cong())
         ngs = sorted(fl); fl_moi = fl[ngs[-1]] if ngs else {}
         lo = collections.defaultdict(list)
         for pid, tao, folder, tk, su in ps:
+            if pid in ban: continue
             ng = dt.datetime.fromisoformat(tao.replace("Z", "+00:00")).astimezone().date().isoformat()
             lo[ng].append((pid, folder, bool(tk or su)))
         ra = []
@@ -457,6 +461,8 @@ def lo_nick(so_ngay: int = 14) -> dict:
                     so = (dt.date.fromisoformat(ngs[-1]) - dt.date.fromisoformat(dau)).days
                     if so > 0: tang.append((fl_moi[p] - fl[dau][p]) / so)
             ra.append({"lo": ng, "nick": len(pids), "id": f"{min(pids)}–{max(pids)}",
+                       **hq.mau_lo(hien_tai, pids, bat), "so_24h": len(v24),
+                       "doc_fl": sum(p in fl_moi for p in pids),
                        "dang_nhap": sum(x[2] for x in ds), "bat_lich": sum(1 for p in pids if bat.get(p)),
                        "nuoi": sum(1 for x in ds if x[1] == 2), "tat": sum(1 for x in ds if x[1] == 4),
                        "co_bai": sum(1 for p in pids if dang[p][0]), "bai_ok": sum(dang[p][0] for p in pids), "bai_loi": sum(dang[p][1] for p in pids),

@@ -117,6 +117,37 @@ def bang(kv, cd, ngach, con):
     return ds, {ten: tong(rs) for ten, rs in lon.items()}
 
 
+def mau_lo(kv, pids, bat):
+    ds = [(p, r) for p in pids if bat.get(p) for r in kv.get(p, [])
+          if (r.get("tuoi_video_h") or 0) >= 24 and type(r.get("play")) in (int, float)
+          and r["play"] >= 0]
+    return dict(nick_do=len({p for p, _ in ds}), bai_do=len(ds),
+                khong_xem=sum(r["play"] == 0 for _, r in ds),
+                han_che=sum(bool(r.get("trung")) for _, r in ds))
+
+
+def sau_cai_to(ds, moc, con, goc=dt.date(2026, 12, 17)):
+    # Cung tap qua hai ky, tach rieng nick moi chua co ky truoc.
+    if not 0 <= (moc-goc).days <= 30:
+        return []
+    b = ds.get(goc.isoformat(), {})
+    ra = []
+    for n in (3, 7, 15):
+        den = goc + dt.timedelta(days=n)
+        a = ds.get((goc-dt.timedelta(days=n)).isoformat(), {})
+        c = ds.get(den.isoformat(), {}) if den <= moc else {}
+        nen = b.keys() & con
+        tap = nen & c.keys() & a.keys()
+        moi = (nen & c.keys()) - a.keys()
+        ra.append(dict(ngay=den.strftime("%d/%m"), ky=n, cho=den > moc, goc=len(nen),
+                       thieu=len(nen-c.keys()) if den <= moc else None, mau=len(tap),
+                       truoc=sum(b[p]>a[p] for p in tap), tang=sum(c[p]>b[p] for p in tap),
+                       nhanh=sum(c[p]-b[p]>=10*n for p in tap),
+                       dat=sum(b[p]<1000<=c[p] for p in nen & c.keys()),
+                       moi=len(moi), moi_tang=sum(c[p]>b[p] for p in moi)))
+    return ra
+
+
 def lan_doi(moc):
     # Chi lay lan doi thanh cong moi nhat cua moi nick trong 30 ngay.
     doi = {}

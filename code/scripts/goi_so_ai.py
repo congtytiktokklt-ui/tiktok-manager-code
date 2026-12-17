@@ -101,7 +101,8 @@ def goi() -> dict:
     for x in lo:
         n = x["bai_ok"] + x["bai_loi"]
         if n >= 20 and x["bai_loi"] / n >= 0.2: canh.append(("DO", f"lô {x['lo']} lỗi đăng {100 * x['bai_loi'] // n}%"))
-        if (x.get("pt_0view") or 0) >= 15: canh.append(("VANG", f"lô {x['lo']} 0 view {x['pt_0view']}%"))
+        if x["bai_do"] and x["khong_xem"] >= 0.15*x["bai_do"]:
+            canh.append(("VANG", f"lô {x['lo']} đang bật có {x['khong_xem']}/{x['bai_do']} bài từ 24h không có lượt xem trên {x['nick_do']} nick đã đo"))
     tn = web_do.thi_nghiem()["ds"]
     if len(tn) >= 2:
         canh.append(("VANG", f"{len(tn)} thí nghiệm chưa chốt, chưa mở thêm"))
@@ -124,7 +125,8 @@ def goi() -> dict:
     return {"cum": cum, "kiem": viec, "quet": quet, "moc": moc, "theo_doi": len(theo), "may": (_j("data/may.json", {}) or {}).get("ma_may"), "den": den, "canh": [f"{m}: {c}" for m, c in canh],
             "chi_so_7n": [{k: x.get(k) for k in ("ngay", "tong_fl", "tang_fl_1n", "tang_fl_tb_nick", "ok24", "loi24", "nick_doc", "bat_lich", "view_tv", "dung_yen")}
                           for x in chuoi],
-            "lo_nick": [{k: x[k] for k in ("lo", "nick", "bat_lich", "bai_ok", "bai_loi", "view_tv", "pt_0view", "co_fl", "fl_ngay")} for x in lo],
+            "lo_nick": [{k: x[k] for k in ("lo", "nick", "bat_lich", "bai_ok", "bai_loi", "view_tv", "pt_0view", "co_fl", "fl_ngay",
+                                               "nick_do", "bai_do", "khong_xem", "han_che")} for x in lo],
             "thi_nghiem": tn_gon, "chu_de": cd_gon, "cho_duyet": cho}
 
 
@@ -147,6 +149,9 @@ if __name__ == "__main__":
     m = g["moc"]
     if m.get("ngay"):
         n = m["nhom"]
+        for x in m.get("cai_to", []):
+            if not x["cho"]:
+                print("Cùng nhóm trước/sau 17/12, nhanh = bình quân từ 10/ngày, không quy nguyên nhân", x)
         for x in m.get("sau_doi", []):
             print(f"Đổi kênh tự động {x['ngay']} ngày, cùng {x['mau']} nick, số tăng trước {x['truoc']} sau {x['tang']}, từ +10 có {x['nhanh']}, trung vị {x['tv']}, thiếu {x['thieu']}, khác lần gán {x['khac']}")
         print("Qua mốc trong ngày", [(x["moc"], x["dat"]) for x in m["qua_moc"]] if m.get("bien_dong") else "?")
@@ -164,8 +169,9 @@ if __name__ == "__main__":
     print("Chỉ số 7 ngày (ngày tong_fl +fl +fl/nick ok/lỗi nick bật view_tv đứng_im):")
     for x in g["chi_so_7n"]:
         print(f"  {x['ngay']} {x['tong_fl']} +{x['tang_fl_1n']} {x['tang_fl_tb_nick']} {x['ok24']}/{x['loi24']} {x['nick_doc']} {x['bat_lich']} {x['view_tv']} {x['dung_yen']}")
-    print("Lô nick (lô nick bật ok/lỗi view_tv %0v có_fl +fl/ngày):")
-    for x in g["lo_nick"]: print(f"  {x['lo']} {x['nick']} {x['bat_lich']} {x['bai_ok']}/{x['bai_loi']} {x['view_tv']} {x['pt_0view']} {x['co_fl']} {x['fl_ngay']}")
+    print("Lô nick (lô nick bật ok/lỗi cả lô, số nick bật đã đo, bài 0 view/tổng bài 24h trên kênh đang bật, cờ hạn chế, có_fl cả lô, +fl/ngày)")
+    for x in g["lo_nick"]:
+        print(f"  {x['lo']} {x['nick']} {x['bat_lich']} {x['bai_ok']}/{x['bai_loi']} {x['nick_do']} {x['khong_xem']}/{x['bai_do']} {x['han_che']} {x['co_fl']} {x['fl_ngay']}")
     print("Thí nghiệm (mã kết_luận ngày_so | view T/C/t | fl T/C/t):")
     for x in g["thi_nghiem"]: print(f"  {x['ma']} chính={x['chinh']} {x['kl']} {x['so']} | {x['view']} | {x['fl']} | tăng, ≥10/ngày, mẫu T/C {x['nhom']}")
     print("Chủ đề 3 ngày (tăng/mẫu, follow/ngày TB và trung vị, view TV, %1k view, xu%, trọng số, thử). Tuổi từ bài đầu, tăng và tăng ≥10/ngày trên mẫu. Chỉ tham khảo.")

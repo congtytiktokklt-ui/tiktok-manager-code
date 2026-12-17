@@ -39,6 +39,7 @@ def do_moc(c, chi_tiet=False):
         tuoi = {}
         kq["nhom"] = nhom_15(c, ds, moc, fl, tuoi)
         kq["sau_doi"] = hq.sau_doi(ds, moc, hq.lan_doi(moc), con, hq.phan_cong())
+        kq["cai_to"] = hq.sau_cai_to(ds, moc, con)
         kq.update(toc_do.tien_do(ds, moc, fl, tuoi))
     return kq
 

@@ -40,7 +40,7 @@ def cho(c, p):
             "and auto=0 and status='pending' order by sort_seq,published_at,id", (p,))]
 
 
-def kiem(c, p, cu, doi_kenh):
+def kiem(c, p, cu, doi_kenh, bo_cu=0):
     from tang_bai import TN_FILES, jl
     from hen_bat_lich import con_hop_le
     can(p not in soi_studio.acc_da_ban(c) | soi_studio.acc_beta(c) and not con_hop_le([p]), "ho so khong hop le")
@@ -54,7 +54,8 @@ def kiem(c, p, cu, doi_kenh):
     can(lich(p) == cu, "lich da thay doi")
     if doi_kenh:
         can(not c.execute("select 1 from post_history where profile_id=? limit 1", (p,)).fetchone(), "da dang")
-        can(len(cho(c, p)) < 30, "da du video")
+        n = len(cho(c, p))
+        can(n == bo_cu if bo_cu else n < 30, "hang cho khong khop duyet")
     so = doc(DATA / "kenh_youtube.json")
     e, = [x for x in so["phan_cong"] if str(x.get("profile_id")) == str(p)]
     can(e["kenh"].casefold() in unquote(cu["youtubeUrl"]).casefold().split("/"), "so khong khop app")
@@ -109,7 +110,7 @@ def chay(p, ten, kho, k):
     c = db_app.ket_noi()
     cu = lich(p)
     doi_kenh = ten.startswith("@")
-    kiem(c, p, cu, doi_kenh)
+    kiem(c, p, cu, doi_kenh, k.bo_cu)
     truoc = cho(c, p)
     g = cu.copy()
     tiep = k.nap_tiep and doi_kenh
@@ -131,7 +132,7 @@ def chay(p, ten, kho, k):
         return
     if doi_kenh and not tiep:
         can(ten.lower() not in kho_kenh.kenh_trong_app(), "kenh da duoc su dung")
-    kiem(c, p, cu, doi_kenh)
+    kiem(c, p, cu, doi_kenh, k.bo_cu)
     can(truoc == cho(c,p), "hang cho thay doi")
     muc = DATA / "sao_luu_doi_kenh" / f"{dt.datetime.now():%Y%m%d_%H%M%S}_{p}"
     muc.mkdir(parents=True)
@@ -152,7 +153,7 @@ def chay(p, ten, kho, k):
         moi = dict(pid=p, tiktok=doi.nick(p)["tiktok"], handle=ten, kenh=g["youtubeUrl"], channel_id=x["cid"],
                    ten_kenh=x.get("ten"), sub=x.get("sub"), quoc_gia=x.get("quoc_gia",""),
                    chu_de=x["chu_de"])
-        doi.ghi_so(moi, {}, "nguon thieu bai, nguoi dung duyet giu tat")
+        doi.ghi_so(moi, {}, "nguon thieu bai hoac loi tai, nguoi dung duyet giu tat")
         if truoc and cho(c,p):
             can(not g["enabled"] and cho(c,p) == truoc and k.bo_cu == len(truoc), "khac duyet")
             can(c.execute("select count(*) from channel_videos where profile_id=?", (p,)).fetchone()[0] == len(truoc),
@@ -181,6 +182,8 @@ def main():
     can(k.may == doc(DATA/"may.json")["ma_may"], "sai may")
     ds = [(int(t.split("=")[0]), t.split("=")[1]) for t in k.chon.split(",")]
     can(not k.bo_cu or len(ds) == 1, "duyet hang cho tung nick")
+    can(not k.bo_cu or (k.bo_cu > 0 and ds[0][1].startswith("@") and not k.nap_tiep),
+        "chi thay dung so muc cho da duyet khi doi nguon")
     can(len({p for p,t in ds}) == len(ds), "trung nick")
     kenh = [t.casefold() for p,t in ds if t.startswith("@")]
     can(len(set(kenh)) == len(kenh), "trung kenh")

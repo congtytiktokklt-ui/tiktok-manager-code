@@ -15,7 +15,8 @@ import os
 import sys
 
 SC = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(SC); sys.path.insert(0, SC)
-sys.stdout.reconfigure(encoding="utf-8")
+if __name__ == "__main__" and hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
 import web_do  # noqa: E402
 
 
@@ -80,8 +81,12 @@ def goi() -> dict:
                "fl": [x["T"]["fl_ngay"], x["C"]["fl_ngay"], x["t_fl"]]} for x in tn]
     for x in tn:
         if x["ket_luan"] in ("thang", "thua", "trai_chieu", "ngang"): canh.append(("VANG", f"thí nghiệm {x['ma']} đã {x['ket_luan']} — cần quyết áp/bỏ"))
-    cd = web_do.chu_de()["ds"]
+    bang = web_do.chu_de()
+    if bang.get("ngay_quet") != dt.date.today().isoformat() or not moc.get("bien_dong"):
+        canh.append(("VANG", "Chưa đủ hai ngày quét liên tiếp mới nhất, không suy diễn số tăng"))
+    cd = bang["ds"]
     cd_gon = [{"cd": x["chu_de"], "nick": x["nick"], "fl": x["fl_ngay"], "tv": x["view_tv"], "1k": x["pt_1k"], "xu": x["xu_huong_pt"],
+               "tang": x["n_tang"], "mau": x["n_fl"], "fl_tv": x["fl_trung_vi"], "tuoi": x["theo_tuoi"],
                "ts": x["trong_so"], "thu": x["thu"]} for x in cd if x["nick"] >= 3]
     quyet, theo = cho_duyet.chia()
     cho = {k: (v.get("viec") or k)[:90] for k, v in quyet.items()}
@@ -103,6 +108,14 @@ if __name__ == "__main__":
     if m.get("ngay"):
         n = m["nhom"]
         print(f"{m['ngay']} ≥1k {m['tren']+m['dung']}, ngày 15 đạt {n['dat']}/{n['co_so']}, 7–14 ngày có view ít follow {n['som']}, ưu tiên", [x["pid"] for x in n["canh_bao"]])
+        print(f"7–14 ngày bật lịch dưới 10 follow, ít view {n['som_it']}, thiếu số {n['som_thieu']}, nhóm có view có số follow Studio {n['co_studio']}/{n['som']}")
+        if n["du_15_lan"]:
+            print(f"Đủ ngày 1–15, {n['du_15_lan']} nick. Mốc, số đạt, ngày đầu ghi nhận trung vị", [(x["moc"], x["dat"], x["ngay_tv"]) for x in n["toc_do"]])
+        b = m.get("bien_dong")
+        if b:
+            print(f"Hai ngày liên tiếp, cùng {b['mau']} hồ sơ, {b['tang']} tăng, {b['dung']} không đổi, {b['giam']} giảm, ròng {b['rong']}")
+        print("Đạt 100 ngày 15 theo follow ngày 7", ", ".join(
+            f"{x['nhom']} → {x['dat']}/{x['mau']}" for x in n["ngay7"] if x["mau"]))
     print("Chỉ số 7 ngày (ngày tong_fl +fl +fl/nick ok/lỗi nick bật view_tv đứng_im):")
     for x in g["chi_so_7n"]:
         print(f"  {x['ngay']} {x['tong_fl']} +{x['tang_fl_1n']} {x['tang_fl_tb_nick']} {x['ok24']}/{x['loi24']} {x['nick_doc']} {x['bat_lich']} {x['view_tv']} {x['dung_yen']}")
@@ -110,6 +123,8 @@ if __name__ == "__main__":
     for x in g["lo_nick"]: print(f"  {x['lo']} {x['nick']} {x['bat_lich']} {x['bai_ok']}/{x['bai_loi']} {x['view_tv']} {x['pt_0view']} {x['co_fl']} {x['fl_ngay']}")
     print("Thí nghiệm (mã kết_luận ngày_so | view T/C/t | fl T/C/t):")
     for x in g["thi_nghiem"]: print(f"  {x['ma']} chính={x['chinh']} {x['kl']} {x['so']} | {x['view']} | {x['fl']}")
-    print("Chủ đề (chủ_đề nick +fl/nick tv %1k xu% trọng_số thử):")
-    for x in g["chu_de"]: print(f"  {x['cd']} {x['nick']} {x['fl']} {x['tv']} {x['1k']} {x['xu']} {x['ts']} {x['thu'] or ''}")
+    print("Chủ đề 3 ngày (tăng/mẫu, follow/ngày TB và trung vị, view TV, %1k view, xu%, trọng số, thử). Tuổi từ bài đầu, tăng và tăng ≥10/ngày trên mẫu. Chỉ tham khảo.")
+    for x in g["chu_de"]:
+        tuoi = " ".join(f"{y['nhom']}d={y['tang']},{y['nhanh']}/{y['mau']}" for y in x["tuoi"] if y["mau"] >= 15)
+        print(f"  {x['cd']} {x['tang']}/{x['mau']} {x['fl']} {x['fl_tv']} {x['tv']} {x['1k']} {x['xu']} {x['ts']} {x['thu'] or ''} {tuoi}")
     print("Chờ người dùng quyết:", "; ".join(f"{k}: {v}" for k, v in g["cho_duyet"].items()) or "không")

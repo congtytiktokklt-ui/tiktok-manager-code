@@ -16,7 +16,8 @@ import argparse, json, os, re, sys, unicodedata
 import datetime as dt
 from collections import Counter, defaultdict
 
-sys.stdout.reconfigure(encoding="utf-8")
+if __name__ == "__main__" and hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from db_app import ket_noi
 

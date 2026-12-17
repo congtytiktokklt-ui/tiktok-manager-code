@@ -111,5 +111,50 @@
    }
   ],
   "luc": "2026-12-17T22:59:59"
+ },
+ "UCylgcI1N1S3zHljDO8eW-Qg": {
+  "cid": "UCylgcI1N1S3zHljDO8eW-Qg",
+  "handle": "@bussinwiththeboys",
+  "ten": "Bussin' With The Boys",
+  "dat": false,
+  "diem": 2.0,
+  "chu_de_lon": "the thao",
+  "ngach_nho": "NFL podcast / sports talk",
+  "faceless": false,
+  "co_watermark": false,
+  "vi_pham": [
+   "personal_brand",
+   "talking_head_podcast"
+  ],
+  "hook_3s": "",
+  "goi_y_caption": "",
+  "ly_do": "Clip podcast the thao dang talking-head cua Bussin' With The Boys va Greg Olsen, can nghe loi thoai tieng Anh va khong phu hop kenh faceless.",
+  "videos": [
+   {
+    "dat": null,
+    "loi": "Loi Chrome Gemini Pro: Locator.count: Unexpected token \"=\" while parsing css selector \"iframe[src*=\"recaptcha\"], text=/verify you are human/i\". Did you mean to CSS.escape it",
+    "url": "https://www.youtube.com/watch?v=c5jXAnWGaU4",
+    "nguon": "gemini_web_loi"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "NFL podcast / sports talk",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking_head_podcast",
+     "personal_brand"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Clip podcast the thao dang talking-head cua Bussin' With The Boys va Greg Olsen, can nghe loi thoai tieng Anh va khong phu hop kenh faceless.",
+    "url": "https://www.youtube.com/watch?v=L1QsNwoVQQ4",
+    "nguon": "agy_cli"
+   }
+  ],
+  "luc": "2026-12-17T23:08:17"
  }
 }

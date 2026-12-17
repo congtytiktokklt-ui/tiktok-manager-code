@@ -1,0 +1,115 @@
+{
+ "UC97bMqA6HrUEw-yNqssyBrQ": {
+  "cid": "UC97bMqA6HrUEw-yNqssyBrQ",
+  "handle": "@LeoTheWildlifeRanger",
+  "ten": "Leo the Wildlife Ranger - Official Channel",
+  "dat": false,
+  "diem": 1.0,
+  "chu_de_lon": "khoa hoc / su that",
+  "ngach_nho": "hoat hinh tre em / dong vat hoang da",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "copyrighted movie/TV/anime",
+   "copyrighted movie/TV/anime/pro sports/music video clips",
+   "kids/cartoons for children"
+  ],
+  "hook_3s": "",
+  "goi_y_caption": "",
+  "ly_do": "Video thuoc series hoat hinh thieu nhi co ban quyen Leo the Wildlife Ranger (Omens Studios, quang ba app tro choi tre em), khong phu hop de reup nuoi acc TikTok US.; Video thuoc series hoat hinh giao duc cho tre em co ba",
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 1,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "hoat hinh tre em / dong vat hoang da",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "kids/cartoons for children",
+     "copyrighted movie/TV/anime/pro sports/music video clips"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video thuoc series hoat hinh thieu nhi co ban quyen Leo the Wildlife Ranger (Omens Studios, quang ba app tro choi tre em), khong phu hop de reup nuoi acc TikTok US.",
+    "url": "https://www.youtube.com/watch?v=w-mgPEW_35o",
+    "nguon": "agy_cli"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 1,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "hoat hinh thieu nhi / dong vat",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "kids/cartoons for children",
+     "copyrighted movie/TV/anime"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video thuoc series hoat hinh giao duc cho tre em co ban quyen (Leo the Wildlife Ranger cua Omens Studios), nam trong nhom bi loai thang.",
+    "url": "https://www.youtube.com/watch?v=YcTW84Am9cU",
+    "nguon": "agy_cli"
+   }
+  ],
+  "luc": "2026-12-17T22:34:18"
+ },
+ "UCUtZaxDF3hD5VK4xRYFBePQ": {
+  "cid": "UCUtZaxDF3hD5VK4xRYFBePQ",
+  "handle": "@bgt",
+  "ten": "Britain's Got Talent",
+  "dat": false,
+  "diem": 2.0,
+  "chu_de_lon": "hai",
+  "ngach_nho": "tv talent show",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "copyrighted_tv",
+   "copyrighted_tv_clip"
+  ],
+  "hook_3s": "Ant & Dec surprised reaction on Britain's Got Talent",
+  "goi_y_caption": "",
+  "ly_do": "Clip is from the copyrighted TV show Britain's Got Talent (ITV), which violates the rule against copyrighted TV content.; Clip from the copyrighted TV show Britain's Got Talent (ITV), which violates the copyrighted TV cl",
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "chu_de_lon": "hai",
+    "ngach_nho": "tv talent show",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "copyrighted_tv"
+    ],
+    "hook_3s": "Ant & Dec surprised reaction on Britain's Got Talent",
+    "goi_y_caption": "",
+    "ly_do": "Clip is from the copyrighted TV show Britain's Got Talent (ITV), which violates the rule against copyrighted TV content.",
+    "url": "https://www.youtube.com/watch?v=dAfW8FiSNHw",
+    "nguon": "agy_cli"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "talent show footwork",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "copyrighted_tv_clip"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Clip from the copyrighted TV show Britain's Got Talent (ITV), which violates the copyrighted TV clip hard-reject rule.",
+    "url": "https://www.youtube.com/watch?v=K_LBIkz4nyk",
+    "nguon": "agy_cli"
+   }
+  ],
+  "luc": "2026-12-17T22:59:59"
+ }
+}

@@ -3,28 +3,36 @@
   {
    "kieu": "chu_de",
    "noi_dung": "xe may moc / heavy machinery, engine restoration (US audience, original or licensed)",
-   "trang_thai": "cho",
-   "ly_do": "17/12 tang truong: xe/may moc diem hai ky 5.66, +17.4 diem % tang so cung tuoi (40/58)"
+   "trang_thai": "xong",
+   "ly_do": "17/12 tang truong: xe/may moc diem hai ky 5.66, +17.4 diem % tang so cung tuoi (40/58)",
+   "ket_qua": "Tim duoc 0 kenh dat cho 'xe may moc / heavy machinery, engine restoration (US audience, original or licensed)'",
+   "xong_luc": "2026-12-17T22:46:56"
   },
   {
    "kieu": "chu_de",
    "noi_dung": "DIY repair / fix it yourself restoration (US audience, original or licensed)",
-   "trang_thai": "cho",
-   "ly_do": "17/12: ngach sua chua/tu lam 16/25 tang, diem 6.28"
+   "trang_thai": "xong",
+   "ly_do": "17/12: ngach sua chua/tu lam 16/25 tang, diem 6.28",
+   "ket_qua": "Tim duoc 0 kenh dat cho 'DIY repair / fix it yourself restoration (US audience, original or licensed)'",
+   "xong_luc": "2026-12-17T22:47:02"
   },
   {
    "kieu": "chu_de",
    "noi_dung": "chủ đề ishow speed bạn nghĩ sao?",
-   "trang_thai": "cho",
+   "trang_thai": "xong",
    "nguoi_giao": "iphone13pro",
-   "luc": "2026-12-17 16:03"
+   "luc": "2026-12-17 16:03",
+   "ket_qua": "Tim duoc 0 kenh dat cho 'chủ đề ishow speed bạn nghĩ sao?'",
+   "xong_luc": "2026-12-17T22:47:08"
   },
   {
    "kieu": "chu_de",
    "noi_dung": "người nổi tiếng và poscats",
-   "trang_thai": "cho",
+   "trang_thai": "xong",
    "nguoi_giao": "iphone13pro",
-   "luc": "2026-12-17 16:04"
+   "luc": "2026-12-17 16:04",
+   "ket_qua": "Tim duoc 2 kenh dat cho 'người nổi tiếng và poscats'",
+   "xong_luc": "2026-12-17T22:48:45"
   }
  ]
 }

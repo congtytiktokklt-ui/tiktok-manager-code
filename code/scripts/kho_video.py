@@ -101,10 +101,8 @@ def main():
                 r["snap"].append((luc, v.get("play") or 0))
 
     # ---- chi so Studio (giu chan, nguon view) — ban soi moi nhat cua tung video
-    studio = {}
-    for f in glob.glob(os.path.join(OUT, "studio_[0-9]*.jsonl")):
-        for d in jl(f):
-            if d.get("aweme") and "loi" not in d and d.get("luc", "") >= studio.get(d["aweme"], {}).get("luc", ""): studio[d["aweme"]] = d
+    import hieu_qua_kenh as hq
+    studio = hq.studio()
 
     hang = []
     for a, r in vids.items():
@@ -128,7 +126,7 @@ def main():
             sau = [pl for lu, pl in sorted(r["snap"]) if (lu - ct) / 3600 >= h]
             moc[f"view_{h}h"] = sau[0] if sau else None
         e = phan.get(p, {}); lc = lich.get(p, (None,) * 6)
-        sd = studio.get(a) or {}; ng = sd.get("nguon") or {}
+        sd = studio.get((p, str(a))) or {}; ng = sd.get("nguon") or {}
         hang.append({
             "pid": p, "aweme": a, "tao": tao.isoformat(timespec="minutes"), "ngay": tao.date().isoformat(),
             "gio_vn": tao.hour, "gio_my_et": (tao.hour - 12) % 24, "thu": THU[tao.weekday()], "tuoi_video_h": round(tuoi_h, 1),
@@ -150,7 +148,7 @@ def main():
             "st_xem_tb": sd.get("xem_tb_giay"), "st_tl_xem_tb": sd.get("ti_le_xem_tb"), "st_xem_het": sd.get("xem_het"),
             "st_giu_3s": sd.get("giu_3s"), "st_giu_giua": sd.get("giu_50pt"), "st_fy": ng.get("fy"), "st_ho_so": ng.get("ho_so"),
             "st_tim_kiem": ng.get("tim_kiem"), "st_theo_doi": ng.get("theo_doi"), "st_follow_moi": sd.get("follow_moi"),
-            "st_luc": sd.get("luc"),
+            "st_luc": sd.get("luc"), "st_view": sd.get("view_studio"),
         })
     f_out = os.path.join(OUT, "kho_video.jsonl")
     with open(f_out, "w", encoding="utf-8") as fo:

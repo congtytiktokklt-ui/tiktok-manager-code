@@ -63,11 +63,12 @@ class KiemTraTangTruong(unittest.TestCase):
         c = Mock()
         c.execute.return_value = [(i,) for i in range(1, 5)]
         gio = {i: ["2026-12-01T05:00:00+00:00"] for i in range(1, 5)}
-        bai = {"ngay": "2026-12-03", "view_48h": 300}
-        kv = {1: [bai]*3, 2: [dict(bai, st_follow_moi=0)]*3,
+        bai = {"ngay": "2026-12-03", "view_48h": 300, "kenh": "a", "tao": "2026-12-03T08:00"}
+        kv = {1: [bai]*3, 2: [dict(bai, st_follow_moi=0, st_view=300)]*3,
               3: [dict(bai, view_48h=0)]*3, 4: [bai]*2}
         with patch("db_app.luot_dang_thanh_cong", return_value=gio), patch(
-                "web_do.kho_video", return_value=kv):
+                "web_do.kho_video", return_value=kv), patch("hieu_qua_kenh.phan_cong",
+                return_value=dict.fromkeys(gio, ("a", dt.datetime(2026,12,1).astimezone()))):
             k = moc_1k.nhom_15(c, {}, dt.date(2026, 12, 10), dict.fromkeys(gio, 3))
         self.assertEqual((k["som"], k["co_studio"], k["som_it"], k["som_thieu"]), (2, 1, 1, 1))
 

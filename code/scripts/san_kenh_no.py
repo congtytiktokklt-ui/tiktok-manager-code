@@ -93,7 +93,47 @@ def _gemini_goi_y_key(top_vids: list[dict]) -> dict[str, list[str]]:
         return {}
 
 
-def sinh_tu_khoa(so_key: int = 8) -> tuple[list[tuple[str, str]], list[dict]]:
+def mau_keo_follow():
+    import web_do, hieu_qua_kenh as hq
+    kv = hq.loc(web_do.kho_video(), hq.phan_cong())
+    cd, ng, _, _ = web_do.chu_de_that(kv)
+    con = set(web_do._tuoi_nick(dt.date.today().isoformat()))
+    bang, _ = hq.bang(kv, cd, ng, con)
+    # Ca hai ky deu co nhieu nick tang hon nen cung tuoi. Phai co follow that tren Studio.
+    tot = {(x["cd"], x["ngach"]) for x in web_do.chu_de()["de_xuat"] if x["ngach"]}
+    diem = {(x["chu_de"], x["ngach"]): x["fl_1k_tv"] for x in bang
+            if (x["chu_de"], x["ngach"]) in tot and x["fl_1k_tv"] > 0 and x["co_follow"] >= 3}
+    return chon_mau(kv, cd, ng, diem, con)
+
+
+def chon_mau(kv, cd, ng, diem, con):
+    ds = []
+    for p in con:
+        nhom = cd.get(p), ng.get(p)
+        if nhom not in diem:
+            continue
+        for r in kv.get(p, []):
+            if (r.get("risk") or r.get("penalty") or r.get("trung") or not r.get("yt_title")
+                    or (r.get("st_view") or 0) < 1000 or (r.get("st_follow_moi") or 0) < 3):
+                continue
+            ty_le = 1000 * r["st_follow_moi"] / r["st_view"]
+            if ty_le >= diem[nhom]:
+                ds.append(dict(pid=p, chu_de=nhom[0], ngach=nhom[1], tieu_de=r["yt_title"],
+                               view=r["st_view"], st_follow_moi=r["st_follow_moi"], ty_le=ty_le,
+                               diem=diem[nhom]))
+    ds.sort(key=lambda x: (-x["diem"], -x["st_follow_moi"], -x["ty_le"], x["pid"]))
+    return ds
+
+
+def chia_deu(ds, so):
+    # Moi tu khoa co co hoi duoc cham, tranh tu dau chiem het 15 cho.
+    nhom = {}
+    for x in ds:
+        nhom.setdefault(x["key"], []).append(x)
+    return [v[i] for i in range(so) for v in nhom.values() if i < len(v)][:so]
+
+
+def sinh_tu_khoa(so_key: int = 8, that=False) -> tuple[list[tuple[str, str]], list[dict]]:
     """-> ([(nhan_kho, key)], top_vids_dung_lam_mau)."""
     import chu_de_lon as cdl
     bn = _doc_json(os.path.join(NC_DIR, "bung_no_moi_nhat.json"), {}) or {}
@@ -145,6 +185,18 @@ def sinh_tu_khoa(so_key: int = 8) -> tuple[list[tuple[str, str]], list[dict]]:
                 return nhan
         return cdl.NHAN_CU_SANG_LON.get(t, t) if t in cdl.NHAN_CU_SANG_LON else "meo vat - DIY"
 
+    # Giu it nhat nua luot cho kham pha. Moi ngach da co bang chung lay mot tu khoa.
+    da_chon = set()
+    for v in mau_keo_follow():
+        if len(de_xuat) >= so_key // 2:
+            break
+        tu = _sach_tu(v["tieu_de"])
+        k = " ".join(tu[:4]) + " shorts"
+        if len(tu) < 2 or k in bo_key or v["ngach"] in da_chon:
+            continue
+        de_xuat.append((map_nhan(v["chu_de"]), k))
+        da_chon.add(v["ngach"])
+        print(f"Mau Studio {v['ngach']} #{v['pid']} +{v['st_follow_moi']} / {v['view']} view")
     for v in top_vids:
         td = v.get("tieu_de") or v.get("desc") or ""
         cd = v.get("chu_de") or v.get("chu_de_lon") or ""
@@ -166,7 +218,7 @@ def sinh_tu_khoa(so_key: int = 8) -> tuple[list[tuple[str, str]], list[dict]]:
                     de_xuat.append((nhan, goi))
 
     # Gemini bo sung neu san sang
-    gm_keys = _gemini_goi_y_key(top_vids)
+    gm_keys = _gemini_goi_y_key(top_vids) if that else {}
     for cd_g, ks in gm_keys.items():
         nhan = map_nhan(cd_g)
         for k in ks:
@@ -175,7 +227,10 @@ def sinh_tu_khoa(so_key: int = 8) -> tuple[list[tuple[str, str]], list[dict]]:
     # Luu vao tu_khoa_tim_kenh.json & loc trung 14 ngay
     tk_file = _doc_json(TU_KHOA_FILE, {}) or {}
     chon, thay = [], set()
-    for nhan, k in de_xuat:
+    # Moi chu de mot tu khoa truoc khi lay luot thu hai.
+    de_xuat = chia_deu([dict(key=n, tu=k) for n,k in de_xuat if k.lower().strip() not in bo_key], len(de_xuat))
+    for x in de_xuat:
+        nhan, k = x["key"], x["tu"]
         k = re.sub(r"\s+", " ", k.strip().lower())
         if len(k) < 5 or k in thay or k in bo_key:
             continue
@@ -186,7 +241,7 @@ def sinh_tu_khoa(so_key: int = 8) -> tuple[list[tuple[str, str]], list[dict]]:
             tk_file[nhan].append(k)
         if len(chon) >= so_key:
             break
-    if chon:
+    if chon and that:
         _ghi_json(TU_KHOA_FILE, tk_file)
     return chon, top_vids
 
@@ -204,7 +259,7 @@ def chay(that: bool = False, so_key: int = 8, so_kenh: int = 20) -> dict:
     t.VIEW_TOI_THIEU = 5000
     t.TRUNG_VI_TOI_THIEU = 5000
 
-    keys, mau_no = sinh_tu_khoa(so_key=so_key)
+    keys, mau_no = sinh_tu_khoa(so_key=so_key, that=that)
     print(f"SAN KENH NO ({'THAT' if that else 'THU'}): {len(keys)} tu khoa tu {len(mau_no)} video no")
     for nhan, ky in keys:
         print(f"  + [{nhan}] {ky}")
@@ -233,7 +288,9 @@ def chay(that: bool = False, so_key: int = 8, so_kenh: int = 20) -> dict:
         except Exception as e:
             print(f"  loi tim kenh '{ky}': {type(e).__name__} {str(e)[:80]}")
 
-    ds_check = list(ung_vien.values())[:so_kenh]
+    ds_check = chia_deu([c for c in ung_vien.values()
+                         if (c.get("handle") or "").lower() not in trong_app
+                         and f"channel/{c['cid']}".lower() not in trong_app], so_kenh)
     print(f"Tim thay {len(ung_vien)} kenh moi chua co trong danh_gia -> cham {len(ds_check)} kenh")
 
     ket_qua, dat_ds = [], []

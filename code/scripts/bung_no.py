@@ -47,10 +47,9 @@ def do_dai(ms):
 def so_studio(aw_no):
     """14/12: xem het / giu 3s / % view tu FYP / fl moi tren 1000 view — nhom video no vs thuong."""
     nhom = {"nổ": [], "thường": []}
-    for f in glob.glob(os.path.join(DA, "data", "kho_video", "studio_*.jsonl")):
-        for d in doc_jl(f):
-            if "loi" in d or not d.get("view_studio"): continue
-            nhom["nổ" if d["aweme"] in aw_no else "thường"].append(d)
+    import hieu_qua_kenh as hq
+    for (_, aw), d in hq.studio().items():
+        nhom["nổ" if aw in aw_no else "thường"].append(d)
     ra = []
     for k, ds in nhom.items():
         if not ds: ra.append(f"- {k}: chưa có số"); continue
@@ -62,17 +61,28 @@ def so_studio(aw_no):
 
 
 def main():
+    import hieu_qua_kenh as hq, web_do
+    gan = hq.phan_cong()
+    con = set(web_do._tuoi_nick(dt.date.today().isoformat()))
+    def dung(p, a):
+        return (p in con and p in gan and (a.get("createTime") or 0) >= gan[p][1].timestamp()
+                and not a.get("isPrivate") and not a.get("isDelete") and a.get("play") is not None)
+
     the = {x["pid"]: x for x in json.load(open(moi_nhat("data/suc_khoe_nick/[0-9]*.json")[-1], encoding="utf-8"))["the"]}
     # 14/12: chu de THAT theo tieu de video (nhan gan kenh sai ~1/5 nick, #681 'du lich' that ra la van/nha nho)
     try:
         sys.path.insert(0, S); import web_do
-        cd_that, ngach_that, _, _ = web_do.chu_de_that(web_do.kho_video())
+        cd_that, ngach_that, _, _ = web_do.chu_de_that(hq.loc(web_do.kho_video(), gan))
         for pid, x in the.items():
             if pid in cd_that: x["chu_de"] = f"{cd_that[pid]} › {ngach_that.get(pid) or '?'}"
     except Exception as loi: print("  khong tinh duoc chu de that:", loi)
     flx = fl_theo_ngay()
     nick_no = []
+    hop_le = web_do.fl_theo_ngay()
     for pid, ds in flx.items():
+        if pid not in con or pid not in gan: continue
+        ds = [(t, fl) for t, fl in ds if t >= gan[pid][1].timestamp()
+              and hop_le.get(dt.date.fromtimestamp(t).isoformat(), {}).get(pid) == fl]
         if len(ds) < 2: continue
         t1, f1 = ds[-1]
         truoc = [x for x in ds if x[0] <= t1 - 20 * 3600]
@@ -87,14 +97,10 @@ def main():
     nick_no.sort(key=lambda d: -d["fl_24h"])
 
     flv = moi_nhat("data/luot_xem/[0-9]*.jsonl")[-1]
-    st_aw = {}
-    for f in sorted(glob.glob(os.path.join(DA, "data", "kho_video", "studio_*.jsonl")), key=os.path.getmtime):
-        for d in doc_jl(f):
-            aw = str(d.get("aweme") or "")
-            if aw and "loi" not in d and d.get("view_studio"): st_aw[aw] = d
+    st_aw = hq.studio()
     video_no = []
     for r in doc_jl(flv):
-        v = [a for a in (r.get("video") or []) if not a.get("isPrivate") and not a.get("isDelete") and a.get("play") is not None]
+        v = [a for a in (r.get("video") or []) if dung(r["pid"], a)]
         if not v: continue
         tv = statistics.median(a["play"] for a in v)
         x = the.get(r["pid"], {})
@@ -102,7 +108,7 @@ def main():
             if a["play"] >= 10000 or (a["play"] >= 3000 and a["play"] >= 10 * max(tv, 1)):
                 gio_vn = dt.datetime.fromtimestamp(a.get("createTime") or 0).hour
                 aw = str(a.get("awemeId") or "")
-                std = st_aw.get(aw) or {}
+                std = st_aw.get((r["pid"], aw)) or {}
                 video_no.append({"pid": r["pid"], "nick": x.get("nick"), "aweme": aw, "view": a["play"], "tv_nick": tv,
                                  "like": a.get("like"), "share": a.get("share"), "save": a.get("save"),
                                  "do_dai": do_dai(a.get("duration")), "giay": round((a.get("duration") or 0) / 1000),
@@ -127,7 +133,7 @@ def main():
     for r in doc_jl(flv):
         x = the.get(r["pid"], {})
         for a in (r.get("video") or []):
-            if a.get("play") is None: continue
+            if not dung(r["pid"], a): continue
             mau[x.get("chu_de")] += 1; mau_dd[do_dai(a.get("duration"))] += 1
             mau_gio[dt.datetime.fromtimestamp(a.get("createTime") or 0).hour] += 1
     def bang(key, m):

@@ -128,7 +128,7 @@ def kich(pid, x):
     return "", "", "", t
 
 
-def ung_vien(c, tt):
+def ung_vien(c, tt, chi_pid=None):
     now = dt.datetime.now()
     hom_nay = now.date()
     from tinh_hinh_dang_bai import acc_da_ban
@@ -144,10 +144,12 @@ def ung_vien(c, tt):
         if g.date() == hom_nay: ls.setdefault(p, []).append((i, r, e, g))
     chon, bo = [], {}
     for p, v in ls.items():
+        if chi_pid is not None and p != chi_pid: continue
         if p not in lich or p in da_ban: continue
         cu = tt.get(str(p))
         lan = cu.get("lan", 1) if cu else 0
-        loi = [x for x in v if x[1] != "success"]
+        if any(x[1] not in ("success", "failed") for x in v): continue
+        loi = [x for x in v if x[1] == "failed"]
         if not loi: continue
         cuoi = loi[-1]
         if any(x[1] == "success" and x[3] > cuoi[3] for x in v): continue          # da co bai thanh cong sau loi
@@ -178,6 +180,22 @@ def ung_vien(c, tt):
     return chon[:TOI_DA_LUOT], bo
 
 
+def con_thieu(c, tt, x, qua):
+    # Danh sach dau luot co the da cu vi cho bai truoc toi 12 phut.
+    ds, _ = ung_vien(c, tt, x["pid"])
+    if not ds:
+        return False
+    moi = ds[0]
+    if any(moi[k] != x[k] for k in ("lan", "ai", "lang", "proxy")):
+        return False
+    if not qua:
+        return moi["loi_id"] == x["loi_id"]
+    # Sau khi gap video da xoa, khong kich neu trong luc cho da co bai thanh cong.
+    return "tải video" in moi["loi"] and not c.execute(
+        "select 1 from post_history where profile_id=? and result='success' and id>? limit 1",
+        (x["pid"], x["loi_id"])).fetchone()
+
+
 def main():
     that = "--that" in sys.argv
     tep_tt = os.path.join(OUT, dt.datetime.now().strftime("%d%m") + ".json")
@@ -205,6 +223,13 @@ def main():
                     ghi(f"{i}/{len(chon)} #{pid}: proxy nick {'chưa sống' if song is False else 'không kiểm được'} → lượt sau"); continue
             qua = 0
             while True:
+                from contextlib import closing
+                with closing(db_app.ket_noi()) as c:
+                    if not con_thieu(c, tt, x, qua):
+                        ghi(f"#{pid}: bỏ vì lịch hoặc lịch sử đăng đã thay đổi")
+                        if not qua:
+                            qua = -1
+                        break
                 kq, loi, vid, t = kich(pid, x)
                 if STOP.search(t):
                     from tool_profile import dieu_phoi as _dp; _dp.bao_407()   # 16/12: ca may nghi 15 phut (truoc chi dung luot nay)
@@ -213,6 +238,7 @@ def main():
                     qua += 1; ghi(f"#{pid}: video nguồn {vid} đã bị xoá trên YouTube → kích tiếp để qua video chết ({qua})")
                     time.sleep(5); continue
                 break
+            if qua < 0: continue
             tt[str(pid)] = {**x, "bu_luc": dt.datetime.now().strftime("%H:%M"), "ket_qua": kq or "chua_ro", "loi_bu": loi[:200],
                             "trigger": t[:200], "qua_video_chet": qua}
             json.dump(tt, open(tep_tt, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

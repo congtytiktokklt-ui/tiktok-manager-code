@@ -28,6 +28,7 @@ if __name__ == "__main__" and hasattr(sys.stdout, "reconfigure"):
 DA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(DA, "scripts"))
 from mcp import may
+import hieu_qua_kenh as hq
 from soi_studio import acc_da_ban, acc_beta, gio_dang, sat_gio_dang, nord_cua, ten_nord, lich_theo_nord, chon_nick
 
 KHO = os.path.join(DA, "data", "kho_video")
@@ -78,7 +79,7 @@ def da_doc():
             for l in open(os.path.join(KHO, f), encoding="utf-8"):
                 try: d = json.loads(l)
                 except ValueError: continue
-                if "loi" not in d: ra.add(d["aweme"])
+                if hq.du_so(d) and d.get("aweme"): ra.add(d["aweme"])
     return ra
 
 
@@ -95,7 +96,18 @@ def chon_bung_no(theo_aw, so, ban, beta, bo):
             and not theo_aw[d["aweme"]].get("rieng_tu")][:so]
 
 
-def chon_video(kho, so, ban, beta, bo=frozenset()):
+def can_soi(c):
+    from moc_1k import nhom_15
+    from web_do import fl_theo_ngay
+    ds = fl_theo_ngay()
+    hom = dt.date.today()
+    ra = {}
+    if hom.isoformat() in ds:
+        nhom_15(c, ds, hom, ds[hom.isoformat()], can_soi=ra)
+    return ra
+
+
+def chon_video(kho, so, ban, beta, bo=frozenset(), uu_tien=None):
     bay = dt.datetime.now().astimezone()
     tuoi = lambda h: (bay - dt.datetime.fromisoformat(h["tao"])).total_seconds() / 3600
     hop = [h for h in kho if 48 <= tuoi(h) <= 7 * 24 and not h["da_xoa"] and not h["rieng_tu"]
@@ -115,7 +127,11 @@ def chon_video(kho, so, ban, beta, bo=frozenset()):
     giua = so // 2
     lay(reversed(hop), so - giua)
     lay(hop, so - giua)
-    lay(sorted(hop, key=lambda h: abs(h["view_48h"]-hop[len(hop)//2]["view_48h"])), 2*giua)
+    # Danh toi da nua nhom giua cho nick nhieu view chua ro ly do it follow.
+    if uu_tien:
+        lay(sorted((h for h in hop if h["pid"] in uu_tien),
+                   key=lambda h: (-uu_tien[h["pid"]], -h["view_48h"])), giua)
+    lay(sorted(hop, key=lambda h: abs(h["view_48h"]-hop[len(hop)//2]["view_48h"])), 2*so-len(chon))
     return chon, hop
 
 
@@ -171,7 +187,9 @@ def main():
     from db_app import ket_noi
     c = ket_noi()
     ban, beta = acc_da_ban(c), acc_beta(c)
-    kho = doc_kho()
+    gan = hq.phan_cong()
+    con = {p for p, in c.execute("select id from profiles where deleted_at is null")}
+    kho = [h for h in doc_kho() if h["pid"] in con and hq.hien_tai(h, gan.get(h["pid"]))]
     theo_aw = {h["aweme"]: h for h in kho}
     if "--aweme" in a:
         chon = [theo_aw[x] for x in dict.fromkeys(k.aweme.split(",")) if x in theo_aw
@@ -180,7 +198,9 @@ def main():
         _, hop = chon_video(kho, so, ban, beta)
     else:
         bo = da_doc()
-        chon, hop = chon_video(kho, so, ban, beta, bo)
+        uu_tien = can_soi(c)
+        chon, hop = chon_video(kho, so, ban, beta, bo, uu_tien)
+        chon.sort(key=lambda h: -uu_tien.get(h["pid"], 0))
         if k.bung_no:
             co = {h["aweme"] for h in chon}
             chon += [h for h in chon_bung_no(theo_aw, k.bung_no, ban, beta, bo) if h["aweme"] not in co]
@@ -203,6 +223,11 @@ def main():
     while hang:
         chay = may.json_tool("browser_running", {}).get("running") or []
         pid = chon_nick(hang, nord, gan_day, lich, {nord.get(r) for r in chay})
+        if (pid in acc_da_ban(c) | acc_beta(c) or not c.execute(
+                "select 1 from profiles where id=? and deleted_at is null", (pid,)).fetchone()
+                or hq.phan_cong().get(pid) != gan.get(pid)):
+            print(f"#{pid}: BỎ (hồ sơ thay đổi)")
+            continue
         s = sat_gio_dang(gio_dang(c, pid))
         if s: print(f"#{pid}: BỎ (sát giờ đăng {s})"); continue
         if pid in chay:
@@ -234,6 +259,9 @@ def main():
                 d = gon(aw, pid, (theo_aw.get(aw) or {}).get("giay"), r); d["luc"] = luc
                 f.write(json.dumps(d, ensure_ascii=False) + "\n"); dem += 1
                 if "loi" in d: print(f"  {aw}: LỖI {d['loi']}"); continue
+                if not hq.du_so(d):
+                    print(f"  {aw}: chưa đủ số view và follow")
+                    continue
                 tot += 1
                 print(f"  #{pid} {aw}: xem TB {d['xem_tb_giay']}s ({d['ti_le_xem_tb']}), xem hết {d['xem_het']}, giữ 3s {d['giu_3s']}, "
                       f"FY {d['nguon'].get('fy')}, hồ sơ {d['nguon'].get('ho_so')}, tìm {d['nguon'].get('tim_kiem')}, view {d['view_studio']}")

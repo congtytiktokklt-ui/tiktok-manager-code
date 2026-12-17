@@ -147,6 +147,8 @@ if __name__ == "__main__":
     m = g["moc"]
     if m.get("ngay"):
         n = m["nhom"]
+        for x in m.get("sau_doi", []):
+            print(f"Đổi kênh tự động {x['ngay']} ngày, cùng {x['mau']} nick, số tăng trước {x['truoc']} sau {x['tang']}, từ +10 có {x['nhanh']}, trung vị {x['tv']}, thiếu {x['thieu']}, khác lần gán {x['khac']}")
         print("Qua mốc trong ngày", [(x["moc"], x["dat"]) for x in m["qua_moc"]] if m.get("bien_dong") else "?")
         print("Cùng mẫu qua 3 lần quét", m["so_sanh"], "· tuổi, tăng, từ +10, mẫu",
               [(x["tuoi"], x["tang"], x["nhanh"], x["mau"]) for x in m["tuoi"]])

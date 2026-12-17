@@ -16,6 +16,7 @@ import collections
 import datetime as dt
 import glob
 import functools
+import hieu_qua_kenh as hq
 import json
 import math
 import os
@@ -58,7 +59,8 @@ def _nho_tam(khoa, giay, ham):
 def kho_video() -> dict[int, list[dict]]:
     """{pid: [bai]} — bai trung aweme lay ban moi nhat (doc tu SQLite kho_du_lieu, nhanh hon JSONL 20MB)."""
     p = os.path.join(DA, "data", "kho_video", "kho_video.jsonl")
-    try: m = os.path.getmtime(p)
+    tep = hq.tep_studio()
+    try: m = (os.path.getmtime(p), tuple((x.name, x.stat().st_mtime_ns) for x in tep))
     except OSError: return {}
     with _khoa:
         x = _nho.get("kv")
@@ -75,6 +77,7 @@ def kho_video() -> dict[int, list[dict]]:
                 d[(r.get("pid"), r.get("aweme"))] = r
         theo = collections.defaultdict(list)
         for r in d.values(): theo[r["pid"]].append(r)
+    hq.ghep(theo, hq.studio(tep))
     with _khoa: _nho["kv"] = (m, theo)
     return theo
 
@@ -323,7 +326,8 @@ def _theo_tuoi(nick, tuoi, fl3):
 
 def chu_de() -> dict:
     def lam():
-        kv, fl = kho_video(), fl_theo_ngay()
+        gan = hq.phan_cong()
+        kv, fl = hq.loc(kho_video(), gan), fl_theo_ngay()
         hn = HOM_NAY()
         moc10, moc7, moc14 = [(hn - dt.timedelta(days=n)).isoformat() for n in (10, 7, 14)]
         # 14/12 nguoi dung "danh gia sai chu de nhieu, nhat la 681": nhan gan luc chon kenh sai ~1/4 nick (#681 gan 'du lich'
@@ -338,7 +342,8 @@ def chu_de() -> dict:
         du = bool(q["can"] and not q["thieu"] and not q["hong"] and q["doc"] >= .95*q["can"]
                   and ngay_cuoi == hn.isoformat() and len(fl[ngay_cuoi]) >= .95*q["can"])
         doi_chieu = toc_do.so_ngach(kv, cd_nick, ngach_nick, kenh_nick, tuoi, fl, ngay_cuoi)
-        fl3 = {p:v for p,v in fl3.items() if p in tuoi}
+        fl3 = {p:v for p,v in fl3.items() if p in tuoi and p in gan
+               and (dt.date.fromisoformat(ngay_cuoi) - gan[p][1].date()).days > 3}
         tong = collections.defaultdict(lambda: {"nick": set(), "v": [], "v_tuan": [], "v_truoc": [], "trung": 0, "bai": 0, "nhan_cu": collections.Counter()})
         for p, rs in kv.items():
             cd = cd_nick.get(p)
@@ -359,7 +364,7 @@ def chu_de() -> dict:
         thu = (_json("data/thu_chu_de.json", {}) or {}).get("chu_de") or {}
         ntk_p = sorted(glob.glob(os.path.join(DA, "data", "ngach_tot_kem_[0-9]*.json")), key=os.path.getmtime)
         ntk = _json(os.path.relpath(ntk_p[-1], DA), {}) if ntk_p else {}
-        db_st = (_json("data/nghien_cuu/fl_don_bay_moi_nhat.json", {}) or {}).get("studio_chu_de") or {}
+        _, db_st = hq.bang(kv, cd_nick, ngach_nick, set(tuoi))
         ts_map = dg.get("trong_so") or {}
         ld_map = dg.get("ly_do") or {}
 
@@ -467,6 +472,9 @@ def lo_nick(so_ngay: int = 14) -> dict:
 def nghien_cuu() -> dict:
     def lam():
         db = _json("data/nghien_cuu/fl_don_bay_moi_nhat.json", {}) or {}
+        kv = hq.loc(kho_video(), hq.phan_cong())
+        cd, ng, _, _ = chu_de_that(kv)
+        bang_st, _ = hq.bang(kv, cd, ng, set(_tuoi_nick(HOM_NAY().isoformat())))
         tl = []
         for thu_muc, nhom in (("data/nghien_cuu_chu_de", "Nghiên cứu chủ đề"), ("data/nghien_cuu", "Nghiên cứu"), ("data/tang_truong", "Tăng trưởng")):
             for p in sorted(glob.glob(os.path.join(DA, thu_muc, "*.md")), key=os.path.getmtime, reverse=True)[:8]:
@@ -488,7 +496,7 @@ def nghien_cuu() -> dict:
         return {
             "luc": time.strftime("%Y-%m-%d %H:%M"),
             "don_bay": don_bay,
-            "studio_ngach": (db.get("studio_ngach") or [])[:10],
+            "studio_ngach": bang_st[:10],
             "ngach_dang_len": (bn.get("ngach_dang_len") or [])[:8],
             "san_kenh_no": {k: sk.get(k) for k in ("luc", "da_cham", "dat", "tu_khoa", "kenh_dat") if k in sk},
             "tai_lieu": tl[:20],

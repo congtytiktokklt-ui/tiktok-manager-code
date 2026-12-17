@@ -18,32 +18,28 @@ def quet():
         if d: ra.append(d)
     return sorted(ra, key=lambda d: min(v[0] for v in d.values()))
 
+import hieu_qua_kenh as hq, web_do
+gan = hq.phan_cong()
+hop_le = web_do.fl_theo_ngay()
 Q = quet()
 fl_ngay = {}   # pid -> +fl/ngay trung binh 7 ngay (diem dau .. diem cuoi), >=3 ngay
 fl_hom = {}
 for pid in Q[-1]:
-    pts = sorted((d[pid] for d in Q if pid in d))
+    if pid not in gan: continue
+    pts = sorted((d[pid] for d in Q if pid in d and d[pid][0].astimezone() >= gan[pid][1]
+                  and hop_le.get(d[pid][0].astimezone().date().isoformat(), {}).get(pid) == d[pid][1]))
+    if not pts: continue
     pts = [p for p in pts if p[0] >= pts[-1][0] - dt.timedelta(days=7)]
     if len(pts) >= 3:
         gio = (pts[-1][0] - pts[0][0]).total_seconds() / 3600
         if gio >= 48: fl_ngay[pid] = (pts[-1][1] - pts[0][1]) / gio * 24
-    if len([d for d in Q if pid in d]) >= 2:
-        a, b = [d[pid] for d in Q if pid in d][-2:]
+    if len(pts) >= 2:
+        b, a = pts[-2:]
         gio = (a[0] - b[0]).total_seconds() / 3600
         if gio >= 6: fl_hom[pid] = (a[1] - b[1]) / gio * 24
 
-V = collections.defaultdict(list)
-try:
-    import kho_du_lieu
-    _kv_sql = kho_du_lieu.doc_kho_video()
-    for _pid, _rs in _kv_sql.items():
-        _rs_loc = [r for r in _rs if r.get("ngay", "") >= "2026-11-29"]
-        if _rs_loc: V[_pid] = _rs_loc
-except Exception:
-    for l in open(os.path.join(DA, "data/kho_video/kho_video.jsonl"), encoding="utf-8"):
-        try: r = json.loads(l)
-        except ValueError: continue
-        if r.get("ngay", "") >= "2026-11-29": V[r["pid"]].append(r)
+V = hq.loc(web_do.kho_video(), gan)
+con = set(web_do._tuoi_nick(dt.date.today().isoformat()))
 
 N = {}
 # 14/12: chu de THAT theo tieu de video (nhan gan kenh sai ~1/5 nick) — web_do.chu_de_that
@@ -53,7 +49,7 @@ try:
 except Exception as _loi:
     print("khong tinh duoc chu de that:", _loi); CD_THAT, NGACH_THAT = {}, {}
 for pid, rs in V.items():
-    if pid not in fl_ngay or rs[0].get("folder") != 2: continue
+    if pid not in con or pid not in fl_ngay or rs[0].get("folder") != 2: continue
     gia = [r["giay"] for r in rs if r.get("giay")]
     v = [r["play"] or 0 for r in rs if (r.get("tuoi_video_h") or 0) >= 24]
     ngay = len({r["ngay"] for r in rs})
@@ -86,67 +82,8 @@ def b_chu(c): return "≤40 ký tự" if c <= 40 else "41–80 ký tự" if c <=
 def b_tuoi(t): return "0–6 ngày" if t <= 6 else "7–14 ngày" if t <= 14 else "≥15 ngày"
 
 
-def _ghep_studio():
-    """Doc data/kho_video/studio_*.jsonl (ban moi nhat theo aweme) -> (studio_ngach, studio_chu_de)."""
-    st_aw = {}
-    for f in sorted(glob.glob(os.path.join(DA, "data/kho_video/studio_*.jsonl")), key=os.path.getmtime):
-        try:
-            with open(f, encoding="utf-8") as fp:
-                for l in fp:
-                    try: d = json.loads(l)
-                    except ValueError: continue
-                    aw = str(d.get("aweme") or "")
-                    if not aw or "loi" in d or not d.get("view_studio"): continue
-                    st_aw[aw] = d
-        except OSError:
-            continue
-    aw_pid = {}
-    for pid, rs in V.items():
-        for r in rs:
-            aw = str(r.get("aweme") or "")
-            if aw: aw_pid[aw] = pid
-    by_ngach = collections.defaultdict(list)
-    by_cd = collections.defaultdict(list)
-    for aw, d in st_aw.items():
-        pid = d.get("pid") or aw_pid.get(aw)
-        if pid is None: continue
-        cd = CD_THAT.get(pid) or (V.get(pid, [{}])[0].get("chu_de")) or "?"
-        ng = NGACH_THAT.get(pid) or "?"
-        by_ngach[(cd, ng)].append(d)
-        by_cd[cd].append(d)
+STUDIO_NGACH, STUDIO_CHU_DE = hq.bang(V, CD_THAT, NGACH_THAT, con)
 
-    def tong_hop(ds):
-        xh = [float(x["xem_het"]) for x in ds if x.get("xem_het") is not None]
-        xtb = [float(x["xem_tb_giay"]) for x in ds if x.get("xem_tb_giay") is not None]
-        fy = [float((x.get("nguon") or {}).get("fy")) for x in ds if (x.get("nguon") or {}).get("fy") is not None]
-        vs_sum = sum(float(x.get("view_studio") or 0) for x in ds)
-        fl_sum = sum(float(x.get("follow_moi") or 0) for x in ds)
-        return {
-            "so_video": len(ds),
-            "xem_het_tv": round(100 * S.median(xh), 1) if xh else None,
-            "xem_tb_giay_tv": round(S.median(xtb), 1) if xtb else None,
-            "fl_moi_tong": int(fl_sum),
-            "view_studio_tong": int(vs_sum),
-            "fl_1k_studio": round(1000 * fl_sum / vs_sum, 2) if vs_sum >= 1000 else None,
-            "ty_le_fy": round(100 * S.median(fy), 1) if fy else None,
-        }
-
-    studio_ngach = []
-    for (cd, ng), ds in by_ngach.items():
-        if len(ds) < 3: continue
-        r = tong_hop(ds)
-        if r["fl_1k_studio"] is None: continue
-        studio_ngach.append({"chu_de": cd, "ngach": ng, **r})
-    studio_ngach.sort(key=lambda x: (-(x["fl_1k_studio"] or 0), -x["so_video"]))
-
-    studio_cd = {}
-    for cd, ds in by_cd.items():
-        if len(ds) < 3: continue
-        studio_cd[cd] = tong_hop(ds)
-    return studio_ngach, studio_cd
-
-
-STUDIO_NGACH, STUDIO_CHU_DE = _ghep_studio()
 
 def _theo_tuoi():
     """Tach nhom theo tuoi_nick cho cac don bay de nhieu tuoi (dang, chrome, bai_ngay)."""

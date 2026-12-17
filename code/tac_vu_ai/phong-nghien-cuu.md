@@ -1,4 +1,5 @@
 【17/12 · Tăng trưởng toàn cụm】
+Kiểm tra hiệu quả đổi kênh sau 3 và 7 ngày trong goi_so_ai.py. So số nick tăng, số đạt thêm 10 follow và trung vị trên cùng nhóm. Đọc Studio mới bằng web_do.nghien_cuu()["studio_ngach"], ưu tiên ngách có nhiều nick cùng tăng qua hai kỳ trong toc_do.py. Số trước và sau đổi kênh chỉ là quan sát, không đủ để tự mở rộng.
 Đầu tiên chạy `py -X utf8 scripts/cum.py phu-trach phong_nghien_cuu`. Nếu máy khác phụ trách thì dừng. Nếu đến lượt, chạy `py -X utf8 scripts/tu_kiem.py --gon`, `py -X utf8 scripts/goi_so_ai.py` và `py -X utf8 scripts/toc_do.py`. Qua may_kia.py đọc gói số từng máy còn lại. Tách theo máy, ngày, tuổi nick tính từ bài đầu. Máy thiếu số thì ghi chưa kiểm, chưa đổi trọng số chung.
 【TIẾT KIỆM LƯỢT — 12/12】Người dùng không đọc báo cáo chữ, chỉ xem web /app. Làm VIỆC (sửa lỗi, áp thay đổi), không viết văn. File báo cáo của task (nếu có) ≤10 dòng, chỉ: đã làm gì · số đổi · việc cần người dùng (đưa vào `cho_duyet.py`). Không chép lại bảng số script đã in. Không nhắn chat trừ khi ĐỎ.
 

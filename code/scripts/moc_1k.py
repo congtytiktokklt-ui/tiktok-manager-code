@@ -35,9 +35,10 @@ def do_moc(c, chi_tiet=False):
             "dung": sum(v == 1000 for v in fl.values())}
 
     if chi_tiet:
-        import toc_do
+        import toc_do, hieu_qua_kenh as hq
         tuoi = {}
         kq["nhom"] = nhom_15(c, ds, moc, fl, tuoi)
+        kq["sau_doi"] = hq.sau_doi(ds, moc, hq.lan_doi(moc), con, hq.phan_cong())
         kq.update(toc_do.tien_do(ds, moc, fl, tuoi))
     return kq
 
@@ -50,12 +51,13 @@ def ngay_dat(ds, dau, p):
     return {m: next((i for i, v in enumerate(day, 1) if v >= m), None) for m in (10, 100, 1000)}
 
 
-def nhom_15(c, ds, moc, fl, tuoi=None):
+def nhom_15(c, ds, moc, fl, tuoi=None, can_soi=None):
     import statistics as st
     from web_do import kho_video
     # Dung ngay lich dia phuong, chi tinh bai truoc ngay quet.
     bat = {p for p, in c.execute("select distinct profile_id from profile_schedules where enabled=1")}
-    kv = kho_video()
+    import hieu_qua_kenh as hq
+    kv = hq.loc(kho_video(), hq.phan_cong())
     tu = (moc - dt.timedelta(days=9)).isoformat()
     den = (moc - dt.timedelta(days=3)).isoformat()
     k = dict(du=0, co_so=0, dat=0, cham=0, it_view=0, co_view=0, thieu=0,
@@ -90,10 +92,14 @@ def nhom_15(c, ds, moc, fl, tuoi=None):
                 if xem_tv < 300:
                     k["som_it"] += 1
                 else:
-                    so_bai = sum(type(r.get("st_follow_moi")) in (int, float)
-                                 and r["st_follow_moi"] >= 0 for r in ds_bai)
+                    do = [r for r in ds_bai if r.get("st_view") and r.get("st_follow_moi") is not None]
+                    so_bai = len(do)
+                    if can_soi is not None and not so_bai:
+                        can_soi[p] = xem_tv
                     k["co_studio"] += int(so_bai > 0)
-                    k["canh_bao"].append(dict(pid=p, fl=fl[p], xem=round(xem_tv), bai_studio=so_bai))
+                    k["canh_bao"].append(dict(pid=p, fl=fl[p], xem=round(xem_tv), bai_studio=so_bai,
+                                               view=sum(r["st_view"] for r in do),
+                                               moi=sum(r["st_follow_moi"] for r in do)))
             continue
         k["du"] += 1
         lan_dau = ngay_dat(ds, dau, p)

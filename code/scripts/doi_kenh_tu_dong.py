@@ -18,7 +18,7 @@ S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.pat
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 import db_app, soi_studio as ss
 import dieu_tiet_bai as dtb
-from tang_bai import TN_FILES, jl, quet
+from tang_bai import TN_FILES, jl
 
 MAX_NGAY = 25
 TANG_GIU = 3   # 09/12: nick tang >= 3 follower trong 3 lan quet gan nhat = dang len, giu kenh
@@ -36,17 +36,26 @@ def danh_sach():
     for f in TN_FILES: tn |= {int(x) for x in re.findall(r'"pid": (\d+)', json.dumps(jl(os.path.join(DA, "data", f), {})))}
     bv = {int(k) for k in (jl(os.path.join(DA, "data", "nick_bao_ve.json"), {}) or {}).get("nick", {})}
     tt = jl(dtb.TT, {}) or {}
-    fl = quet(0); fl3 = quet(3); ng = dtb.ngay_gan(); vids, tep = dtb.video_gan(ng)
+    from web_do import fl_theo_ngay
+    ds = fl_theo_ngay()
+    hom = dt.date.today()
+    fl = ds.get(hom.isoformat(), {})
+    fl3 = ds.get((hom - dt.timedelta(days=3)).isoformat(), {})
+    ng = dtb.ngay_gan()
+    vids, tep = dtb.video_gan(ng)
+    if tep != hom.strftime("%d%m.jsonl"):
+        print("Chưa có lượt xem hôm nay, giữ nguyên kênh")
+        return [], tep
     ra = []
     for p in bat:
-        if p in ban | beta | tn | bv or fl.get(p, 0) >= 100: continue
+        if p not in fl or p not in fl3 or p in ban | beta | tn | bv or fl[p] >= 100: continue
         if "141" in (tt.get(str(p), {}).get("ly_do") or ""): continue
         if time.time() - ng.get(p, time.time()) < 7 * 86400: continue
-        v = [a for a in vids.get(p, []) if time.time() - (a.get("createTime") or 0) >= 86400]
+        v = [a for a in vids.get(p, []) if not a.get("isDelete") and a.get("play") is not None and time.time() - (a.get("createTime") or 0) >= 86400]
         if len(v) < 6: continue
         play = [a.get("play") or 0 for a in v]
         if st.median(play) >= NGUONG_VIEW: continue   # 09/12 nguoi dung duyet: nguong 150 + '0 video >=1k' -> view trung vi < 300
-        if p in fl3 and fl.get(p, 0) - fl3[p] >= TANG_GIU: continue   # 09/12: dang len (>= 3 fl / 3 lan quet) -> khong doi kenh
+        if fl[p] - fl3[p] >= TANG_GIU: continue   # 09/12: dang len (>= 3 fl / 3 lan quet) -> khong doi kenh
         ra.append({"pid": p, "video": len(v), "view_max": max(play), "view_tv": st.median(play), "fl": fl.get(p, 0)})
     ra.sort(key=lambda x: (x["view_tv"], x["view_max"]))
     return ra, tep

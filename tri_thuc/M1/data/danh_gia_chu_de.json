@@ -1,11 +1,11 @@
 {
- "cap_nhat": "2026-12-16",
+ "cap_nhat": "2026-12-17",
  "ghi_chu": "10/12 20:00: fl 3 ngay (0712->1012, nick dang bai <=07/12, 429 nick, TB 2,99 TV 0,33) + view48 video 05-08/12 (2238 video, TV 562) + nick moi (TV 206). Toi da +-50%/toi.",
  "trong_so": {
   "quan su - chien tranh": 2.5,
   "nau an - cong thuc": 1.01,
   "meo vat - DIY": 2.02,
-  "satisfying - phuc hoi": 0.72,
+  "satisfying - phuc hoi": 0.65,
   "thu cung - dong vat": 1.2,
   "thien nhien - sinh ton": 2.5,
   "khoa hoc - su that": 0.3,
@@ -20,7 +20,7 @@
   "noi that - nha nho am cung": 0.74,
   "nha may - san xuat": 0.58,
   "the thao - ky nang": 0.55,
-  "du lich - kham pha": 0.52,
+  "du lich - kham pha": 0.47,
   "tre gaming": 0.52,
   "lich su - chuyen xua": 0.52,
   "tre nhay": 0.52
@@ -32,7 +32,7 @@
   "quan su - chien tranh": "2026-12-16: +fl 4.79/ngay (TV 2.12, 123 nick) -> 2.08->2.5",
   "nau an - cong thuc": "2026-12-16: +fl 8.22/ngay (TV 2.12, 45 nick) -> 0.78->1.01",
   "meo vat - DIY": "2026-12-16: +fl 3.45/ngay (TV 2.12, 82 nick) -> 1.62->2.02",
-  "satisfying - phuc hoi": "2026-12-16: +fl 2.89/ngay (TV 2.12, 44 nick) -> 0.63->0.72",
+  "satisfying - phuc hoi": "2026-12-17 · 19/37 tăng, 4 tăng nhanh, cùng chiều qua hai kỳ so với nick cùng tuổi. Điểm -4.71 · 0.72 → 0.65",
   "thu cung - dong vat": "2026-12-16: +fl 2.95/ngay (TV 2.12, 57 nick) -> 1.04->1.2",
   "thien nhien - sinh ton": "2026-12-16: +fl 2.98/ngay (TV 2.12, 108 nick) -> 2.44->2.5",
   "khoa hoc - su that": "10/12: +fl 1,40 (0,47x), view48 295 (0,52x), 5 nick -> giu 0.3 (san).",
@@ -48,9 +48,10 @@
   "noi that - nha nho am cung": "2026-12-16: +fl 1.36/ngay (TV 2.12, 14 nick) -> 0.86->0.74",
   "nha may - san xuat": "2026-12-16: +fl 0.85/ngay (TV 2.12, 11 nick) -> 0.76->0.58",
   "the thao - ky nang": "2026-12-16: +fl 0.75/ngay (TV 2.12, 21 nick) -> 0.74->0.55",
-  "du lich - kham pha": "2026-12-16: +fl 0.35/ngay (TV 2.12, 18 nick) -> 0.72->0.52",
+  "du lich - kham pha": "2026-12-17 · 11/33 tăng, 1 tăng nhanh, cùng chiều qua hai kỳ so với nick cùng tuổi. Điểm -9.38 · 0.52 → 0.47",
   "tre gaming": "2026-12-16: +fl 0.33/ngay (TV 2.12, 11 nick) -> 0.72->0.52",
   "lich su - chuyen xua": "2026-12-16: +fl 0.11/ngay (TV 2.12, 15 nick) -> 0.72->0.52",
   "tre nhay": "2026-12-16: +fl 0.04/ngay (TV 2.12, 8 nick) -> 0.72->0.52"
- }
+ },
+ "ngay_tu_cham": "2026-12-17"
 }

@@ -154,12 +154,19 @@ def main():
     def nhan(p): return f"#{p} @{uid.get(p) or '?'} ({ten.get(p, '')})"
 
     w("\n## 5. Profile cần xem (chỉ profile đang BẬT lịch)\n")
-    im = sorted(p for p in bat if ok_cuoi.get(p, dt.datetime.min.replace(tzinfo=bay_gio.tzinfo)) < moc48)
-    w(f"**Lịch bật mà 48 giờ không có bài OK: {len(im)}**")
+    im_tat_ca = sorted(p for p in bat if ok_cuoi.get(p, dt.datetime.min.replace(tzinfo=bay_gio.tzinfo)) < moc48)
+    # 17/12: nick 48h khong co LUOT nao (ca OK lan loi) = thuong do moi bat lich, chua toi gio dang dau -> tach rieng, khoi bao dong nham
+    co_luot48 = {x[1] for x in luot if x[0] >= moc48}
+    chua_toi = [p for p in im_tat_ca if p not in co_luot48]
+    im = [p for p in im_tat_ca if p in co_luot48]
+    w(f"**Lịch bật mà 48 giờ không có bài OK (có thử mà lỗi): {len(im)}**")
     for p in im:
         e = next((x[2] for x in cuoi[p] if not x[1]), "")
         w(f"- {nhan(p)} — OK cuối: {ok_cuoi[p]:%d/%m %H:%M}" if p in ok_cuoi else f"- {nhan(p)} — chưa từng có bài OK")
         if e: out[-1] += f" — lỗi gần nhất: {nhom_loi(e)}"
+    if chua_toi:
+        w(f"\n_48 giờ chưa có lượt đăng nào (thường do mới bật lịch, chưa tới giờ đăng đầu — chỉ đáng lo nếu kéo quá 2 ngày): "
+          f"{len(chua_toi)} — " + ", ".join(f"#{p}" for p in chua_toi) + "_")
     lien = []
     for p in sorted(bat):
         k = 0

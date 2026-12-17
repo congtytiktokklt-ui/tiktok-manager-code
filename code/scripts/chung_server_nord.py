@@ -13,7 +13,7 @@ nick "chet" xac dinh qua post_history (48h khong bai OK + loi cuoi la loi proxy)
 
     py -X utf8 scripts/chung_server_nord.py            # THU: in ke hoach
     py -X utf8 scripts/chung_server_nord.py --that     # proxy_set + doc lai DB; ban cu data/chung_server_nord_<ddmm_HHMM>.json
-    [--chi-nick]  chi lam nick dang bat lich (bo profile trong)   [--toi-da N]
+    [--chi-nick]  chi lam nick dang bat lich (bo profile trong)   [--toi-da N]   [--id=822,843]  chi dinh profile
 """
 import datetime as dt
 import json, os, re, sys
@@ -69,6 +69,10 @@ for v in P.values():
         hong.append((v, "chet"))   # server ngoai danh sach thuong + 48h khong bai OK + loi cuoi la loi proxy
 if "--chi-nick" in sys.argv:
     hong = [x for x in hong if x[0]["acc"]]
+# 17/12: --id=822,843 → chi dinh profile (vd nick US dang o server nuoc khac), bo qua dieu kien "hong"
+CHI_ID = next((x[5:] for x in sys.argv if x.startswith("--id=")), "")
+if CHI_ID:
+    hong = [(P[int(i)], "chi dinh") for i in CHI_ID.split(",") if int(i) in P]
 hong.sort(key=lambda x: (not x[0]["bat"], not x[0]["acc"], x[0]["id"]))   # nick dang bat lich truoc
 hong = hong[:TOI_DA]
 

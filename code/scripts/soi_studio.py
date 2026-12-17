@@ -116,17 +116,45 @@ def an(b):   # bài bị ẩn / bất thường
     return b["vis"] != 1 or b["status"] != 102 or b["in_review"]
 
 
+def doc_trang(pid):
+    # Page.goto co the qua 30 giay trong khi trang van dang tai.
+    # Chi doi them neu con tren dung Studio. Khong tu dang nhap hay xu ly xac minh.
+    url = "https://www.tiktok.com/tiktokstudio/content"
+    js = """(()=>{const t=document.body?.innerText||'';
+    if(/captcha|security check|verify to continue|xác minh để tiếp tục/i.test(t))return 'xac_minh';
+    if(location.pathname.includes('/login')||/log in to tiktok|đăng nhập vào tiktok/i.test(t))return 'dang_nhap';
+    return location.origin==='https://www.tiktok.com' && location.pathname.startsWith('/tiktokstudio/')?'studio':'khac'})()"""
+    for _ in range(2):
+        try:
+            may.json_tool("browser_goto", {"profile": pid, "url": url, "waitUntil": "domcontentloaded"}, timeout=150)
+        except Exception as e:
+            chu = str(e).lower()
+            if "timeout" not in chu or "407" in chu or "proxy die" in chu:
+                raise
+        for i in range(12):
+            time.sleep(3)
+            if i in (0, 5, 11):
+                tt = may.json_tool("browser_eval", {"profile": pid, "script": js}, timeout=30).get("value")
+                if tt == "dang_nhap":
+                    return {"loi": "Studio yêu cầu đăng nhập"}
+                if tt == "xac_minh":
+                    return {"loi": "Studio yêu cầu xác minh"}
+            if tt != "studio":
+                continue
+            v = may.json_tool("browser_eval", {"profile": pid, "script": JS, "awaitPromise": True}, timeout=120).get("value")
+            if isinstance(v, dict) and v.get("loi") != "chua_co_api":
+                return v
+        if tt != "studio":
+            return {"loi": "Không tới được trang nội dung Studio"}
+    return {"loi": "Studio không trả danh sách bài sau hai lần tải"}
+
+
 def doc_nick(pid, mo_san):
     if not mo_san:
         kq = may.json_tool("browser_open", {"profiles": [pid]}, timeout=240)
         if kq.get("failed"): return {"loi": "không mở được: " + json.dumps(kq, ensure_ascii=False)[:300]}
         time.sleep(4)
-    may.json_tool("browser_goto", {"profile": pid, "url": "https://www.tiktok.com/tiktokstudio/content", "waitUntil": "domcontentloaded"}, timeout=150)
-    for _ in range(12):   # chờ trang tự gọi API danh sách bài (để có URL đã ký)
-        time.sleep(3)
-        v = may.json_tool("browser_eval", {"profile": pid, "script": JS, "awaitPromise": True}, timeout=120).get("value")
-        if isinstance(v, dict) and v.get("loi") != "chua_co_api": return v
-    return {"loi": "trang Studio không gọi API danh sách bài (hết phiên? chưa vào Studio?)"}
+    return doc_trang(pid)
 
 
 def main():

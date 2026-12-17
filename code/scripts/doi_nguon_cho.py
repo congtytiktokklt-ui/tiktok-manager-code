@@ -112,7 +112,10 @@ def chay(p, ten, kho, k):
     kiem(c, p, cu, doi_kenh)
     truoc = cho(c, p)
     g = cu.copy()
-    if doi_kenh:
+    tiep = k.nap_tiep and doi_kenh
+    if tiep:
+        can(not truoc and cu["youtubeUrl"] == "https://www.youtube.com/"+ten+"/shorts", "nguon hoac hang doi da doi")
+    elif doi_kenh:
         can(ten in kho, "khong co trong kho da duyet")
         x = kho[ten]
         g["youtubeUrl"] = "https://www.youtube.com/"+ten+"/shorts"
@@ -126,7 +129,7 @@ def chay(p, ten, kho, k):
     print(p, ten, "Shorts", len(ids), "cho cu", len(truoc), "bat", cu["enabled"], "mau", dau, flush=True)
     if not k.that:
         return
-    if doi_kenh:
+    if doi_kenh and not tiep:
         can(ten.lower() not in kho_kenh.kenh_trong_app(), "kenh da duoc su dung")
     kiem(c, p, cu, doi_kenh)
     can(truoc == cho(c,p), "hang cho thay doi")
@@ -137,9 +140,16 @@ def chay(p, ten, kho, k):
         for f in [DATA/"kenh_youtube.json", DATA/"tim_link_2110/link_DA_DUNG.txt"]:
             if f.exists():
                 shutil.copy2(f, muc/f.name)
-    luu(p, g)
-    if doi_kenh:
-        moi = dict(pid=p, handle=ten, kenh=g["youtubeUrl"], channel_id=x["cid"],
+    if tiep:
+        tep = DATA / "tim_link_2110/link_DA_DUNG.txt"
+        dau_dong = f"{g['youtubeUrl']}\tprofile {p}\t"
+        if not any(l.startswith(dau_dong) for l in tep.read_text(encoding="utf8").splitlines()):
+            with tep.open("a",encoding="utf8") as f:
+                f.write(dau_dong+doi.nick(p)["tiktok"]+f"\tlấy {dt.date.today()} (nguon thieu bai)\n")
+    else:
+        luu(p, g)
+    if doi_kenh and not tiep:
+        moi = dict(pid=p, tiktok=doi.nick(p)["tiktok"], handle=ten, kenh=g["youtubeUrl"], channel_id=x["cid"],
                    ten_kenh=x.get("ten"), sub=x.get("sub"), quoc_gia=x.get("quoc_gia",""),
                    chu_de=x["chu_de"])
         doi.ghi_so(moi, {}, "nguon thieu bai, nguoi dung duyet giu tat")
@@ -165,6 +175,7 @@ def main():
     a.add_argument("may")
     a.add_argument("chon", help="pid=@kenh hoac pid=newest, ...")
     a.add_argument("--that", action="store_true")
+    a.add_argument("--nap-tiep", action="store_true")
     a.add_argument("--bo-cu", type=int, default=0)
     k = a.parse_args()
     can(k.may == doc(DATA/"may.json")["ma_may"], "sai may")
@@ -173,7 +184,7 @@ def main():
     can(len({p for p,t in ds}) == len(ds), "trung nick")
     kenh = [t.casefold() for p,t in ds if t.startswith("@")]
     can(len(set(kenh)) == len(kenh), "trung kenh")
-    kho = {x["handle"]: x for x in doi.ung_vien(None)} if kenh else {}
+    kho = {x["handle"]: x for x in doi.ung_vien(None)} if kenh and not k.nap_tiep else {}
     loi = 0
     for p,t in ds:
         try:

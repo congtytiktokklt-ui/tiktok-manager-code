@@ -281,18 +281,73 @@ def _tach_json(s: str):
     return None
 
 
+# ---------- 18/12: tu ve sinh model + cau dao ----------
+MODEL_TU_TIM = os.path.join(OUT, "model_tu_tim.json")   # {"tat": [model bi 404], "them": [model moi tu tim]}
+CAU_DAO_LAN = 5          # hong lien tiep tung ay lan → dung ca lo (khong dot 100 luot vo ich nhu 17/12)
+_loi_lien_tiep = 0
+
+
+def _tim_model_moi(key: str, bo: set) -> list[str]:
+    """Hoi Google danh sach model, lay flash/flash-lite ban so moi nhat chua bi 404. Danh sach Google tra van co model da tat → loc bang `bo`."""
+    try:
+        rq = urllib.request.Request("https://generativelanguage.googleapis.com/v1beta/models?pageSize=200", headers={"x-goog-api-key": key})
+        with urllib.request.urlopen(rq, timeout=30) as r:
+            j = json.loads(r.read().decode("utf-8"))
+    except Exception:
+        return []
+    ung = []
+    for m in j.get("models") or []:
+        ten = (m.get("name") or "").replace("models/", "")
+        km = re.fullmatch(r"gemini-(\d+(?:\.\d+)?)-flash(-lite)?", ten)
+        if km and "generateContent" in (m.get("supportedGenerationMethods") or []) and ten not in bo:
+            ung.append((float(km.group(1)), not km.group(2), ten))   # so moi truoc, flash truoc lite
+    return [t for _, _, t in sorted(ung, reverse=True)][:3]
+
+
 def gemini_goi(parts: list[dict], schema_json: bool = True, model: str | None = None, timeout: int = 120, viec: str = "hoi") -> tuple[dict | list | None, str, str]:
+    """Goi Gemini (API → agy (chi viec khong co video) → Chrome Gemini Pro) + cau dao: hong lien tiep CAU_DAO_LAN lan → tra loi ngay."""
+    global _loi_lien_tiep
+    if _loi_lien_tiep >= CAU_DAO_LAN:
+        return None, f"CAU DAO: Gemini hong {_loi_lien_tiep} lan lien tiep → dung lo nay, lan sau chay lai", "cau_dao"
+    kq, tl, nguon = _gemini_goi_1(parts, schema_json, model, timeout, viec)
+    ok = (kq is not None) if schema_json else bool((tl or "").strip()) and nguon not in ("none", "gemini_web_loi")
+    _loi_lien_tiep = 0 if ok else _loi_lien_tiep + 1
+    if _loi_lien_tiep == CAU_DAO_LAN:
+        print(f"  !! CAU DAO Gemini: hong {CAU_DAO_LAN} lan lien tiep ({str(tl)[:120]}) → bo qua phan con lai cua lo")
+        _ghi_log({"nguon": "cau_dao", "viec": viec, "ok": False, "loi": str(tl)[:200]})
+    return kq, tl, nguon
+
+
+def _gemini_goi_1(parts: list[dict], schema_json: bool = True, model: str | None = None, timeout: int = 120, viec: str = "hoi") -> tuple[dict | list | None, str, str]:
     """Goi Gemini API (uu tien) -> (kq_json, text_tho, nguon). Tu dong du phong `agy` CLI khi chua co khoa hoac het han muc."""
     cfg = cau_hinh_ai.lay_khoa()
     key = cfg["gemini_api_key"]
     # 18/12: thu lan luot model chinh → du phong; model bi tat (404) / qua tai (429, 503) / het gio → sang model sau
-    ds_model = list(dict.fromkeys([model or cfg["gemini_model"], *cfg.get("gemini_model_du_phong", [])]))
+    tu_tim = _doc_json(MODEL_TU_TIM, {}) or {}
+    tat = set(tu_tim.get("tat") or []) | set(cau_hinh_ai.MODEL_DA_TAT)
+    ds_model = [m for m in dict.fromkeys([model or cfg["gemini_model"], *cfg.get("gemini_model_du_phong", []), *(tu_tim.get("them") or [])]) if m not in tat]
+    da_tim = co_404 = False
     if key:
         body = {"contents": [{"parts": parts}]}
         if schema_json:
             body["generationConfig"] = {"responseMimeType": "application/json", "temperature": 0.2}
         data = json.dumps(body).encode("utf-8")
-        for mod in ds_model:
+        i = 0
+        while True:
+            if i >= len(ds_model):
+                # het model ma co model bi 404 (hoac danh sach rong) → hoi Google model moi 1 lan, nho lai cho lan sau
+                if da_tim or not (co_404 or not ds_model):
+                    break
+                da_tim = True
+                moi = [m for m in _tim_model_moi(key, tat | set(ds_model))]
+                if not moi:
+                    break
+                tu_tim["them"] = list(dict.fromkeys([*(tu_tim.get("them") or []), *moi]))
+                _ghi_json(MODEL_TU_TIM, tu_tim)
+                _ghi_log({"nguon": "gemini_api", "viec": "tu_tim_model", "ok": True, "loi": f"them {moi}"})
+                ds_model += moi
+            mod = ds_model[i]
+            i += 1
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{mod}:generateContent"
             for lan in range(2):
                 t0 = time.time()
@@ -316,6 +371,13 @@ def gemini_goi(parts: list[dict], schema_json: bool = True, model: str | None = 
                     try: err_body = loi.read().decode("utf-8", "replace")[:300]
                     except Exception: pass
                     _ghi_log({"nguon": "gemini_api", "viec": viec, "model": mod, "giay": round(time.time() - t0, 1), "ok": False, "loi": f"HTTP {loi.code}: {err_body}"})
+                    if loi.code == 404:
+                        # model bi Google tat → ghi nho, lan sau khoi thu
+                        tat.add(mod)
+                        co_404 = True
+                        tu_tim["tat"] = sorted(set(tu_tim.get("tat") or []) | {mod})
+                        tu_tim["them"] = [m for m in (tu_tim.get("them") or []) if m != mod]
+                        _ghi_json(MODEL_TU_TIM, tu_tim)
                     if loi.code in (429, 500, 503) and lan == 0:
                         time.sleep(4)
                         continue
@@ -343,7 +405,10 @@ def gemini_goi(parts: list[dict], schema_json: bool = True, model: str | None = 
                   "(you may use web search only). Reply with the final answer only.\n\n" + prompt_full)
 
     import antigravity as ag
-    if os.path.exists(ag.AGY) and ag.trang_thai_agy().get("da_dang_nhap"):
+    # 18/12: agy KHONG xem duoc video (chi doc tieu de/mo ta) va 17/12 tra rong 97/102 lan → viec co video bo qua agy, sang Chrome Gemini Pro
+    if yt_url:
+        pass
+    elif os.path.exists(ag.AGY) and ag.trang_thai_agy().get("da_dang_nhap"):
         kq, tl = ag.hoi(viec, prompt_agy, gio=min(timeout, 600))
         _ghi_log({"nguon": "agy_cli", "viec": viec, "ok": bool(kq or tl)})
         if kq or tl:
@@ -598,6 +663,10 @@ def tim_chu_de(chu_de: str | None = None, so: int = 12, that: bool = False) -> l
             if not dg.get("dat") and not k.get("video_mau"):
                 continue
             xm = xem_kenh(k["cid"], so_video=2, that=that, thong_tin=dg)
+            if xm.get("dat") is None:
+                # 18/12: Gemini loi → KHONG duyet (17/12 lot 31 kenh chua xem), de lan sau xem lai
+                print(f"  HOAN (Gemini loi) {k.get('handle')}: {str(xm.get('loi'))[:120]}")
+                continue
             if xm.get("dat") is False:
                 print(f"  BO (Gemini video) {k.get('handle')}: {xm.get('ly_do')}")
                 continue

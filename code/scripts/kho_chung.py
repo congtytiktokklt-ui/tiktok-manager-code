@@ -58,6 +58,9 @@ TEP_XUNG_DOT = os.path.join(THU_MUC, "xung_dot.txt")
 CHUNG = "chung"
 GOC = "goc"
 GIOI_HAN = 2 * 1024 * 1024
+# 18/12: kho kenh dung chung (kenh_dat_gon.jsonl = kenh dat ca cum) gop theo cid, tran rieng 8 MB (2 may ~5000 kenh ~4 MB)
+GOP_THEO_CID = ("data/tim_link_99/kenh_dat_gon.jsonl",)
+GIOI_HAN_KHO_KENH = 8 * 1024 * 1024
 BO_QUA = (".bak", ".pyc", ".log", ".tam")
 
 
@@ -156,7 +159,7 @@ def tep_may_nay() -> dict[str, str | bytes]:
         pass
     for rel in cum.TRI_THUC + cum.GOP:
         f = os.path.join(DA, rel)
-        if os.path.isfile(f) and os.path.getsize(f) <= GIOI_HAN: ra[f"tri_thuc/{ma}/{rel}"] = f
+        if os.path.isfile(f) and os.path.getsize(f) <= (GIOI_HAN_KHO_KENH if rel in GOP_THEO_CID else GIOI_HAN): ra[f"tri_thuc/{ma}/{rel}"] = f
     ra.update(ai_xuat())   # prompt nhan vien AI vua sua o may nay (bytes, chua ghi vao du an)
     # 12/12: bo nho Claude CHUNG (truoc: M1 31 muc, M2 5 muc → phien may nay khong biet nguoi dung da dan gi o may kia)
     if os.path.isdir(BO_NHO):
@@ -297,6 +300,17 @@ def _gop_tri_thuc(rel: str, cua_toi: bytes | None, cua_ho: bytes, goc: bytes | N
         if rel in cum.GOP:
             moi = cum._gop_duyet(json.loads(cua_toi), json.loads(cua_ho))
             return json.dumps(moi, ensure_ascii=False, indent=1).encode("utf-8")
+        if rel in GOP_THEO_CID:   # 18/12: gop theo cid (truoc gop theo dong → trung cid, tep phinh qua 2 MB, ngung dong bo)
+            dong = [d for d in cua_toi.decode("utf-8").splitlines() if d.strip()]; co = set()
+            for d in dong:
+                try: co.add(json.loads(d).get("cid"))
+                except ValueError: pass
+            them = {}
+            for d in cua_ho.decode("utf-8").splitlines():
+                try: cid = json.loads(d).get("cid")
+                except ValueError: continue
+                if cid and cid not in co: them[cid] = d
+            return ("\n".join(dong + list(them.values())) + "\n").encode("utf-8") if them else None
         if rel.endswith(".jsonl"):
             dong = cua_toi.decode("utf-8").splitlines(); co = set(dong)
             them = [d for d in cua_ho.decode("utf-8").splitlines() if d.strip() and d not in co]

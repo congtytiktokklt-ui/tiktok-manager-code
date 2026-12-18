@@ -142,15 +142,35 @@ def dong_bo_video() -> int:
     finally: con.close()
 
 
-def doc_kenh_dat() -> list[dict]:
-    """Tra danh sach kenh dat=True tu SQLite (dong bo incremental truoc khi doc)."""
+def doc_kenh_dat(ca_cum: bool = True) -> list[dict]:
+    """Tra danh sach kenh dat=True tu SQLite (dong bo incremental truoc khi doc).
+    18/12 nguoi dung "dung chung kho kenh, lam nhu nhau": ca_cum=True → cong them kenh may khac tim (kenh_dat_gon.jsonl,
+    kho_chung gop ve). Truoc do M2 chi doc danh_gia.jsonl cua chinh no (ngung tim tu 16/12) → kho 608 kenh, M1 1052.
+    Chong trung kenh dang dung giua cac may van do kho_kenh.kenh_trong_app() (/api/kenh) lo."""
     con = _ket_noi()
     try:
         _dong_bo_file(con, "kenh_99", TEP_KENH, _nap_kenh)
         rows = con.execute("SELECT json_raw FROM kenh_yt WHERE dat=1 ORDER BY trung_vi_chung DESC").fetchall()
-        return [json.loads(r[0]) for r in rows]
+        ds = [json.loads(r[0]) for r in rows]
+        if ca_cum: ds += _kenh_may_khac({k.get("cid") for k in ds}, con)
+        return ds
     finally:
         con.close()
+
+
+def _kenh_may_khac(da_co: set, con: sqlite3.Connection) -> list[dict]:
+    """Kenh dat trong kenh_dat_gon.jsonl ma may nay chua co. Kenh may nay da danh gia TRUOT (dat=0) thi khong lay."""
+    if not os.path.exists(TEP_KENH_GON): return []
+    truot = {r[0] for r in con.execute("SELECT cid FROM kenh_yt WHERE dat=0")}
+    ra = {}
+    with open(TEP_KENH_GON, encoding="utf-8") as f:
+        for dong in f:
+            try: k = json.loads(dong)
+            except ValueError: continue
+            cid = k.get("cid")
+            if not cid or cid in da_co or cid in truot or k.get("dat") is False: continue
+            ra[cid] = {**k, "dat": True, "nguon_may_khac": True}   # trung cid → giu dong sau (moi hon)
+    return sorted(ra.values(), key=lambda k: -(k.get("trung_vi_chung") or 0))
 
 
 def doc_kho_video() -> dict[int, list[dict]]:
@@ -170,7 +190,7 @@ def doc_kho_video() -> dict[int, list[dict]]:
 def xuat_kenh_dat_gon(toi_da: int = 2500) -> int:
     """Xuat ban gon kenh dat (< 1,8 MB) ra kenh_dat_gon.jsonl de kho_chung dong bo M1 <-> M2.
     Uu tien kenh ngach vua (<500k sub, de khoi toan MrBeast chiem cho) va rai deu theo tu khoa/nhom."""
-    ds = doc_kenh_dat()
+    ds = doc_kenh_dat(ca_cum=False)   # chi kenh may nay tim (khong xuat lai kenh may khac → tep khong phinh)
     # Chia 2 tang: <500k sub (uu tien tich xanh/ngach vua) truoc, >=500k sub sau; rai vong theo key_tim
     vua = [k for k in ds if 0 <= (k.get("sub") or 0) < 500_000]
     lon = [k for k in ds if (k.get("sub") or 0) >= 500_000]
@@ -203,8 +223,26 @@ def xuat_kenh_dat_gon(toi_da: int = 2500) -> int:
             f.write(dong)
             n += 1
             tong_bytes += b_len
+        # 18/12: giu kenh MAY KHAC da gop ve (cid may nay chua tung danh gia) — truoc day xuat lai la xoa mat, 30 phut sau moi gop lai
+        for dong in _dong_may_khac():
+            f.write(dong)
     os.replace(tam, TEP_KENH_GON)
     return n
+
+
+def _dong_may_khac() -> list[str]:
+    """Dong trong kenh_dat_gon.jsonl hien tai ma cid khong co trong SQLite may nay (kenh may khac tim), moi cid 1 dong."""
+    if not os.path.exists(TEP_KENH_GON): return []
+    con = _ket_noi()
+    try: cua_toi = {r[0] for r in con.execute("SELECT cid FROM kenh_yt")}
+    finally: con.close()
+    ra = {}
+    with open(TEP_KENH_GON, encoding="utf-8") as f:
+        for dong in f:
+            try: cid = json.loads(dong).get("cid")
+            except ValueError: continue
+            if cid and cid not in cua_toi: ra[cid] = dong if dong.endswith("\n") else dong + "\n"
+    return list(ra.values())
 
 
 def don() -> None:

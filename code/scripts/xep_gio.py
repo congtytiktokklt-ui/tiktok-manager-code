@@ -86,7 +86,8 @@ def xep(pids, chia, host, cu, bo_qua=False, bai_ngay=2):
 
     def can(a, b, kc_tp=5):
         sv = a[0] and a[0] == b[0]; ct = a[1] and a[1] == b[1]
-        return max(20 if sv else 0, kc_tp if ct else 0, a[2] if (sv or ct) else 0)
+        # 18/12: 2 nick chung 1 server (chung_server_nord / tao_lo_3acc --chung-server) → gio dang cach >= 60' (luat 16/12)
+        return max(60 if sv else 0, kc_tp if ct else 0, a[2] if (sv or ct) else 0)
 
     def hop_le(x, pid, lien_quan, kc_tp=5):
         if dem[x] >= BMP: return False                # cung phut toi da BMP bai (bai_moi_phut)

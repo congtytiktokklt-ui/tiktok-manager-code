@@ -115,6 +115,38 @@ def chon_acc(pid):
     if dich in song or not song: return (dich if song else None), dich, len(song)
     return song[(pid // len(ACC_THEO_DU)) % len(song)], dich, len(song)
 
+CHUNG_SERVER = "--chung-server" in sys.argv   # 18/12 nguoi dung "Dong y chung server": het server trong → 2 profile/server
+TEP_CAP = os.path.join(DU_AN, "data", "chung_server_cap.jsonl")
+
+def server_ghep(u_moi):
+    """18/12: het server trong → server thuong may nay dang dung cho DUNG 1 profile (luat chung_server_nord.py 16/12):
+    khong DIP / khong phan may khac / khong dien thoai; ban ghep co bai OK 24h (server con song), khac acc Nord, khong da ban,
+    khong thuoc 10% nick nhieu view. Uu tien ban ghep tat lich roi it view. → (host, id ban ghep) hoac (None, None)."""
+    import nord_chung, glob
+    cam = nord_chung.host_may_khac()
+    ds = db("""select p.id, p.proxy_host, p.proxy_username, coalesce(s.enabled,0), coalesce(f.name,'') from profiles p
+               left join profile_schedules s on s.profile_id=p.id left join folders f on f.id=p.folder_id
+               where p.deleted_at is null and p.proxy_host like 'us%.proxy.nordvpn.com'""")
+    dem = Counter(r[1] for r in ds)
+    try: da_ban = set(map(int, json.load(open(os.path.join(DU_AN, "data", "da_ban.json"), encoding="utf-8")) or []))
+    except (OSError, ValueError): da_ban = set()
+    moc = (dt.datetime.utcnow() - dt.timedelta(hours=24)).isoformat()
+    ok24 = {r[0] for r in db("select distinct profile_id from post_history where result='success' and posted_at>=?", moc)}
+    view = {}
+    for t in sorted(glob.glob(os.path.join(DU_AN, "data", "luot_xem", "[0-9]*.jsonl")), key=os.path.getmtime)[-3:]:
+        for d in open(t, encoding="utf-8"):
+            try: x = json.loads(d)
+            except ValueError: continue
+            if x.get("ok"): view[x["pid"]] = sum((v.get("play") or 0) for v in x.get("video") or [])
+    vs = sorted(view.values()); top = vs[-max(1, len(vs) // 10)] if vs else 10 ** 12
+    ban = [(bat, view.get(pid, 0), pid, h) for pid, h, u, bat, fol in ds
+           # luat chia chan/le (CamDung) chi de 2 may khong boc trung server MOI; server may nay DA dung thi ghep duoc
+           if dem[h] == 1 and not set.__contains__(cam, h) and not nord_chung.la_dip(h) and pid in ok24 and u != u_moi and pid not in da_ban
+           and "BÁN" not in fol.upper() and view.get(pid, 0) < top]
+    if not ban: return None, None
+    _, _, pid, h = min(ban)
+    return h, pid
+
 def tao_mot(n, thanh_pho, vi_tri):
     ten = f"{TIEN_TO}{n}"
     co = db("select id, length(coalesce(profile_json, '')) from profiles where name=? and deleted_at is null", ten)
@@ -131,7 +163,8 @@ def tao_mot(n, thanh_pho, vi_tri):
     if acc is None:
         print(f"{now()} {ten}: cả 3 acc Nord đang bị từ chối → chờ {CHO_LOI // 60} phút"); time.sleep(CHO_LOI)
         return vi_tri, 0
-    dung = da_dung()
+    dung = da_dung(); trong = []
+    city = thanh_pho[vi_tri % len(thanh_pho)] if thanh_pho else "Ashburn"   # 18/12: het thanh pho trong (che do chung server)
     for _ in range(len(thanh_pho)):                      # tìm thành phố còn server trống
         city = thanh_pho[vi_tri % len(thanh_pho)]; VI_TRI_CUOI[0] = vi_tri; vi_tri += 1
         trong = server_trong(city, dung)
@@ -154,11 +187,20 @@ def tao_mot(n, thanh_pho, vi_tri):
                     if sv2["hostname"] not in dung and sv2["hostname"] != host and sv2.get("load", 0) <= LOAD_MAX:
                         moi, city = sv2["hostname"], c2; break
                 if moi: break
-        if not moi: raise RuntimeError(f"het server trong o moi thanh pho (profile {pid} da tao, proxy trung {host})")
         u, p = db("select proxy_username, proxy_password from profiles where id=?", pid)[0]
+        ghep = None
+        if not moi and CHUNG_SERVER:
+            moi, ghep = server_ghep(u)
+            if not moi: print(f"{now()} DỪNG: hết server trống và hết server ghép được (profile {pid} đã tạo, proxy trùng {host} — đổi tay)"); sys.exit(4)
+            city = "chung"
+        if not moi: raise RuntimeError(f"het server trong o moi thanh pho (profile {pid} da tao, proxy trung {host})")
         r = J(call("proxy_set", {"items": [{"profile": pid, "proxy": f"https://{moi}:89:{u}:{p}"}]}))
         if not r.get("ok"): raise RuntimeError(f"proxy_set lỗi {r}")
         ghi_chu, host = f" (app chọn {host.split('.')[0]} đã có người dùng → đổi sang {moi.split('.')[0]})", moi
+        if ghep:
+            ghi_chu += f" CHUNG server với #{ghep}"
+            with open(TEP_CAP, "a", encoding="utf-8") as f:
+                f.write(json.dumps({"luc": dt.datetime.now().isoformat(timespec="seconds"), "profile": pid, "ghep_voi": ghep, "host": moi}) + "\n")
     na, u = db("select nord_account_id, proxy_username from profiles where id=?", pid)[0]
     acc_that = {r[0]: r[1] for r in db("select username, label from nord_accounts")}.get(u)
     tam = "" if acc == dich else f" (tạm thay {nhan(dich)} đang bị chặn)"

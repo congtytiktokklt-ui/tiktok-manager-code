@@ -98,12 +98,15 @@ def chon_bung_no(theo_aw, so, ban, beta, bo):
 
 def can_soi(c):
     from moc_1k import nhom_15
-    from web_do import fl_theo_ngay
+    from web_do import fl_theo_ngay, kho_video
     ds = fl_theo_ngay()
     hom = dt.date.today()
     ra = {}
     if hom.isoformat() in ds:
         nhom_15(c, ds, hom, ds[hom.isoformat()], can_soi=ra)
+        # Bo sung nick lon tuoi dung 3 ngay co luot xem. Giu nguyen so mau va gio.
+        import dieu_hanh
+        dieu_hanh.tinh(c, ds, hq.loc(kho_video(), hq.phan_cong()), dt.datetime.now().astimezone(), ra)
     return ra
 
 

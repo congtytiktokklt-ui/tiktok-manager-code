@@ -110,6 +110,11 @@ def kiem_proxy_yt():
     if not ds: return
     if len(ds_chet) * 100 < len(ds) * PROXY_CHET_PT and loi_tai < LOI_TAI_GIO:
         ghi(f"OK proxy YouTube: {len(ds) - len(ds_chet)}/{len(ds)} sống, lỗi tải 60' = {loi_tai}"); return
+    if not ds_chet:
+        from dieu_hanh import tin_hieu_tai
+        ghi(f"🟡 Lỗi tải 60 phút = {loi_tai}, app không báo proxy chết. "
+            f"Kiểm dịch vụ tải, dấu hiệu trong phần cuối nhật ký: {tin_hieu_tai()}", True)
+        return
     song_that = 0
     for x in ds_chet[:10]:
         try:

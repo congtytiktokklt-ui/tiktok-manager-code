@@ -1,0 +1,114 @@
+"""Tinh tu so dang va so quet. Khong mo profile, khong thay lich."""
+import datetime as dt
+import json
+import os
+import statistics
+from collections import Counter, defaultdict
+from contextlib import closing
+
+import db_app
+from tinh_hinh_dang_bai import acc_da_ban, gio, nhom_loi
+
+
+def tin_hieu_tai():
+    tep = os.path.join(os.environ.get("APPDATA", ""), "TiktokManager", "logs", "app.log")
+    try:
+        with open(tep, "rb") as f:
+            f.seek(max(0, os.fstat(f.fileno()).st_size - 400000))
+            doan = f.read()
+        return {k: doan.count(k.encode()) for k in ("DAILY_LIMIT", "SESSION_NOT_READY", "not a bot")}
+    except OSError:
+        return {}
+
+
+def nhom_dung(day, bai, xem):
+    if not bai:
+        return "chua_dang"
+    if any(type(n) is not int or n < 0 for n in day):
+        return "thieu"
+    if len(set(day)) != 1:
+        return "bien_dong"
+    if len(xem) < 3:
+        return "thieu_view"
+    return "it_view" if statistics.median(xem) < 300 else "co_view"
+
+
+def so_khung(raw):
+    try:
+        ds = json.loads(raw)
+        if isinstance(ds, list):
+            return len({x for x in ds if isinstance(x, str) and dt.time.fromisoformat(x)})
+    except (ValueError, TypeError):
+        pass
+    return 0
+
+
+def tinh(c, fl, kv, nay, can_soi=None):
+    ngay = nay.date()
+    ban = acc_da_ban(c)
+    lich = {p: so_khung(raw) for p, raw in c.execute(
+        "select s.profile_id,s.time_slots from profile_schedules s join profiles p on s.profile_id=p.id "
+        "where s.enabled=1 and p.deleted_at is null") if p not in ban}
+    kho = dict(c.execute("select profile_id,count(*) from channel_videos where status='pending' group by profile_id"))
+    can = sorted((p for p, n in lich.items() if n and kho.get(p, 0) < n * 3),
+                 key=lambda p: (kho.get(p, 0) / lich[p], p))
+    moc = [(ngay-dt.timedelta(days=i)).isoformat() for i in range(4)]
+    tu, den = (ngay-dt.timedelta(days=9)).isoformat(), moc[3]
+    luot = db_app.luot_dang_thanh_cong(c)
+    nhom = defaultdict(list)
+    loi = Counter()
+    cuoi = {}
+    dem = 0
+    dau = nay - dt.timedelta(days=1)
+    for p, luc, kq, e in c.execute(
+            "select profile_id,posted_at,result,error from post_history where posted_at>=? order by posted_at,id",
+            (dau.astimezone(dt.timezone.utc).isoformat()[:19],)):
+        if p in ban or kq not in ("success","failed") or not dau <= gio(luc) <= nay:
+            continue
+        dem += 1
+        ten = nhom_loi(e).split(" (")[0] if kq == "failed" else ""
+        if ten.startswith("Khác"):
+            ten = "Khác"
+        if ten:
+            loi[ten] += 1
+        if p in lich:
+            cuoi[p] = ten
+    ket = [p for p, ten in cuoi.items() if ten == "Lỗi tải video"]
+    for p in sorted(lich):
+        ngay_dang = [gio(t).date().isoformat() for t in luot.get(p, [])]
+        if not ngay_dang or min(ngay_dang) > (ngay-dt.timedelta(days=7)).isoformat():
+            nhom["non"].append(p)
+            continue
+        day = [fl.get(k, {}).get(p) for k in moc]
+        xem = [r["view_48h"] for r in kv.get(p, []) if tu <= (r.get("ngay") or "") <= den
+               and type(r.get("view_48h")) in (int,float) and r["view_48h"] >= 0]
+        nhan = nhom_dung(day, any(moc[3] <= n < moc[0] for n in ngay_dang), xem)
+        nhom[nhan].append(p)
+        if can_soi is not None and nhan == "co_view" and not any(
+                tu <= (r.get("ngay") or "") <= den and r.get("st_view") and r.get("st_follow_moi") is not None
+                for r in kv.get(p, [])):
+            can_soi[p] = statistics.median(xem)
+    def gon(ds):
+        return dict(so=len(ds), mau=ds[:8])
+    hom = fl.get(moc[0], {})
+    gia = [hom[p] for p in lich if p in hom]
+    ds = c.execute("select value from config where key='ytextract_proxy_list'").fetchone()
+    proxy = sum(bool(x.strip()) for x in ds[0].splitlines()) if ds and ds[0] else None
+    nord = c.execute("select count(*) from nord_accounts").fetchone()[0]
+    return dict(ngay=moc[0], bat=len(lich), da_do=len(gia), tu_1k=sum(1000<=x<10000 for x in gia),
+                proxy=proxy, nord=nord,
+                tu_10k=sum(x>=10000 for x in gia), khung=sum(lich.values()), thieu_gio=list(lich.values()).count(0),
+                sap_het=gon(can), het=sum(kho.get(p,0)==0 for p in can),
+                nhom={k:gon(v) for k,v in nhom.items()}, luot=dem, loi=sum(loi.values()),
+                top=loi.most_common(3), ket=gon(ket), tin_hieu=tin_hieu_tai())
+
+
+def doc():
+    import web_do, hieu_qua_kenh as hq
+    kv = hq.loc(web_do.kho_video(), hq.phan_cong())
+    with closing(db_app.ket_noi()) as c:
+        return tinh(c, web_do.fl_theo_ngay(), kv, dt.datetime.now().astimezone())
+
+
+if __name__ == "__main__":
+    print(json.dumps(doc(),ensure_ascii=False))

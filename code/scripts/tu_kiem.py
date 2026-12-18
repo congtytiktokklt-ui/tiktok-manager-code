@@ -47,9 +47,8 @@ def utc(h):
 
 
 c = db_app.ket_noi()
-ban = set()
-try: ban = {int(k) for k in json.load(open(os.path.join(DA, "data", "da_ban.json"), encoding="utf-8"))}
-except (OSError, ValueError): pass
+from tinh_hinh_dang_bai import acc_da_ban
+ban = acc_da_ban(c)
 pf = {}
 for p, fo, ta, ck in c.execute("select id, folder_id, tiktok_account, cookie from profiles where deleted_at is null"):
     try: u = json.loads(ta)["user"]["uniqueId"]
@@ -73,19 +72,23 @@ if f:
         "" if tt == "ok" else ("Quét lại nick thiếu / xem acc còn sống không" if thieu else "File quét cũ > 30 giờ: kiểm task quét sáng"))
 f = moi_nhat("data/luot_xem/[0-9]*.jsonl")
 if f:
-    ok = {d["pid"] for d in jl(f) if d.get("video")}
+    ok = {d["pid"] for d in jl(f) if d.get("ok") is True and isinstance(d.get("video"),list) and "pid" in d}
     # 08/12: nick chua co bai dang nao truoc luc do (lo vua bat) thi chua the do → khong tinh thieu
     luc_do = dt.datetime.fromtimestamp(os.path.getmtime(f)).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M")
     co_bai = {p for (p,) in c.execute("select distinct profile_id from post_history where result='success' and posted_at < ?", (luc_do,))}
     thieu = sorted((bat & co_bai) - ok)
-    tuoi = (BAY.timestamp() - os.path.getmtime(f)) / 3600
-    tt = "ok" if len(thieu) <= 5 and tuoi < 30 else ("nghi" if len(thieu) <= 30 else "loi")
+    tuoi = max(0, (dt.datetime.now().timestamp() - os.path.getmtime(f)) / 3600)
+    dang_do = (0 <= tuoi < 90/3600 and os.path.basename(f) == BAY.strftime("%d%m.jsonl")
+               and not os.path.exists(os.path.join(DA, "data", "luot_xem", BAY.strftime("diem_%d%m.json"))))
+    tt = "nghi" if dang_do else ("ok" if len(thieu) <= 5 and tuoi < 30 else ("nghi" if len(thieu) <= 30 else "loi"))
     muc("Quét", "Lượt xem", tt, f"đo được {len(bat & ok)}/{len(bat)} nick bật lịch ({tuoi:.0f} giờ trước)"
-        + (f"; thiếu {len(thieu)}: {thieu[:10]}" if thieu else ""), "" if tt == "ok" else "Chạy lại do_luot_xem cho nick thiếu")
+        + (f"; còn {len(thieu)}: {thieu[:10]}" if thieu else ""),
+        "Lượt đo vừa ghi thêm dữ liệu, chờ kết thúc rồi kiểm lại" if dang_do else ("" if tt == "ok" else "Chạy lại do_luot_xem cho nick thiếu"))
 
 # ===== 2. DANG BAI + CANH BAO: canh bao co hau qua that khong
 o3 = l3 = 0
-for (kq,) in c.execute("select result from post_history where posted_at >= ?", (utc(3),)):
+for p,kq in c.execute("select profile_id,result from post_history where posted_at >= ?", (utc(3),)):
+    if p in ban or kq not in ("success","failed"): continue
     if kq == "success": o3 += 1
     else: l3 += 1
 tl3 = 100 * l3 / max(1, o3 + l3)

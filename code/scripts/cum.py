@@ -104,7 +104,7 @@ _CACHE_SONG: dict = {}
 def hoi_may(m: dict, cho=4) -> dict | None:
     """/api/may cua 1 may khac (cache 3 phut). None = khong tra loi (tat / mat mang)."""
     k = m.get("dia_chi"); c = _CACHE_SONG.get(k)
-    if c and time.time() - c[0] < 180: return c[1]
+    if c and time.time() - c[0] < (180 if c[1] else 6): return c[1]
     try: tt = json.loads(_lay(k, "/api/may", cho))
     except Exception: tt = None
     _CACHE_SONG[k] = (time.time(), tt)
@@ -254,7 +254,8 @@ def hop_ds_may(that=False, cho=4) -> list[str]:
 
 
 def _lay(dia_chi: str, duong: str, cho=6) -> bytes:
-    with urllib.request.urlopen(f"http://{dia_chi}{duong}", timeout=cho) as r: return r.read()
+    from duong_noi import lay
+    return lay(dia_chi, duong, cho)[0]
 
 
 # ---------- phia may tra loi (web_bang goi) ----------

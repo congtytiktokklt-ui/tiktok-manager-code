@@ -172,6 +172,11 @@ def _tom_tat():
         tt = web_cum.tom_tat_may_nay()
         tt = dict(tt, **so_tang_truong())
         try:
+            import dieu_hanh
+            tt["dieu_hanh"] = dieu_hanh.doc()
+        except (Exception, SystemExit) as loi:
+            tt["loi_so"]["dieu_hanh"] = type(loi).__name__
+        try:
             import kiem_cum
             tt["kiem"] = kiem_cum.hien_tai()
         except Exception:
@@ -305,6 +310,31 @@ def luot_ai() -> dict:
 
 # ---------- trang Hom nay ----------
 JS_HOM_NAY = r"""
+function dieuHanh(v,ma){
+ if(!v)return '<div class="nho">Chưa đọc được tình hình đăng bài.</div>';
+ const n=k=>v.nhom[k]?.so||0;
+ const dung=n('it_view')+n('co_view')+n('thieu_view');
+ const mau=o=>o?.mau?.length?' · '+o.mau.map(p=>'#'+Number(p)).join(', '):'';
+ const dong=(o,ten,goiY)=>o?.so?'<div class="dong"><b>'+f(o.so)+' '+ten+'</b><div class="nho">'+goiY+mau(o)+'</div></div>':'';
+ const top=v.top.map(([ten,so])=>String(ten).replace(/[<>&]/g,'')+' '+f(so)).join(' · ');
+ const bao=v.tin_hieu?.DAILY_LIMIT?'Có báo hết hạn mức tải trong nhật ký gần đây. ':'';
+ const chinh=v.loi&&v.luot&&v.loi/v.luot>=.1?'xuong':'';
+ return `<details data-k="dh-${ma}" class="dh"><summary>Đứng 3 ngày · ${f(dung)} nick &nbsp; <span class="${chinh}">${f(v.loi)} lỗi đăng 24h</span></summary>
+ <div class="nho">Nick bật lịch, từ 7 ngày tuổi, có bài trong 3 ngày trước và cùng số follow qua 4 lần đo liên tiếp. Số ngày ${v.ngay}.</div>
+ ${dong(v.nhom.it_view,'ít lượt xem','Kiểm tra phân phối và nội dung')}
+ ${dong(v.nhom.co_view,'có lượt xem','Xem video nào khiến người xem theo dõi trong Studio')}
+ ${dong(v.nhom.thieu_view,'thiếu lượt xem để so','Cần ít nhất 3 video có số sau 48 giờ')}
+ <div class="nho">Tách theo trung vị 300 lượt xem sau 48 giờ, bài từ 3–9 ngày trước trên nguồn hiện tại. Mỗi nhóm hiện tối đa 8 mã.</div>
+ ${dong(v.nhom.chua_dang,'không có bài thành công trong 3 ngày trước','Kiểm tra lịch sử đăng')}
+ <div class="nho">${f(n('non'))} chưa có bài hoặc chưa đủ 7 ngày · ${f(n('thieu'))} thiếu số follow</div>
+ <h3>Đăng bài trong 24 giờ</h3>
+ <div class="nho">${f(v.loi)}/${f(v.luot)} lượt lỗi · ${top||'Chưa ghi nhận lỗi'}</div>
+ ${dong(v.ket,'có lượt gần nhất lỗi tải',bao+'Kiểm tra dịch vụ tải trước khi đổi nguồn')}
+ <h3>Nguồn video</h3>
+ <div class="nho">${f(v.bat)} lịch bật · ${f(v.khung)} khung đăng/ngày · ${f(v.thieu_gio)} lịch thiếu giờ</div>
+ ${dong(v.sap_het,'còn dưới 3 ngày video chờ',f(v.het)+' đã hết. Ước tính mỗi khung dùng 1 video')}
+ <div class="nho">Đo được ${f(v.da_do)}/${f(v.bat)} nick bật lịch · ${f(v.tu_1k)} từ 1.000–9.999 · ${f(v.tu_10k)} từ 10.000 follow</div></details>`;
+}
 function thongTinMay(x){
  const sach=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
  if(!x?.doc)return '<div class="nho">Chưa xác minh được tác vụ Windows</div>';
@@ -364,6 +394,7 @@ function tienDo(k){
 const f=n=>n==null?'–':Number(n).toLocaleString('vi-VN'),$=s=>document.querySelector(s);
 function den(c,d){if(!c)return'vang';const l=(d&&d.ok+d.loi)?d.loi/(d.ok+d.loi):0;if(c.o_trong_gb<20||l>.2)return'do';if(c.o_trong_gb<50||l>.1)return'vang';return'xanh'}
 function ve(ds,xong){
+ if(window.capNhatTien)window.capNhatTien(ds);
  const du=ds.filter(Boolean), con=du.length, dem=d=>Object.values(d.cho_duyet||{}).filter(v=>v.loai==='quyet').length;
  const tong=lay=>du.length&&du.every(d=>Number.isFinite(lay(d)))?du.reduce((a,d)=>a+lay(d),0):null;
  const fl=tong(d=>d.may?.chi_so?.tang_fl_1n),nick=tong(d=>d.may?.chi_so?.nick_doc),q=tong(dem);
@@ -402,6 +433,7 @@ function ve(ds,xong){
  <div>${f(nh.som_it)} ít lượt xem · ${f(nh.som)} có lượt xem · ${f(nh.som_thieu)} thiếu số</div>
  ${nh.som?`<div>Đã đo follow từ video ở ${f(nh.co_studio)}/${f(nh.som)} nick có lượt xem</div>`:''}</div>`:''}
  ${bangTuoi({...k,ma})}
+ ${dieuHanh(d.dieu_hanh,ma)}
  <details data-k="m-${ma}"><summary>Tăng trưởng và nick cần xem</summary>${tienDo(k)}</details>
  <div class="nho">Hôm nay · ${f(dn.ok)} bài đăng thành công · <b class="${loi>=10?'xuong':''}">${f(dn.loi)} lỗi${loi==null?'':' ('+f(loi)+'%)'}</b></div>
  ${thongTinMay({...d.kiem,ma})}
@@ -476,7 +508,12 @@ tai();setInterval(tai,20000);setInterval(()=>{if(document.visibilityState==='vis
 
 
 def trang_hom_nay(admin: bool, qua_internet: bool) -> bytes:
-    return khung("Hôm nay", '<div id="noi"><div class="tai">Đang tải…</div></div>', "app", admin, qua_internet, js=JS_HOM_NAY, css_them="""
+    import web_chi_phi as tien
+    than = '<div id="noi"><div class="tai">Đang tải…</div></div>' + (tien.HTML if admin else "")
+    return khung("Hôm nay", than, "app", admin, qua_internet,
+                 js=(tien.JS if admin else "") + JS_HOM_NAY, css_them=tien.CSS+"""
+.dh h3{font-size:15px;margin:16px 0 4px}.dh .dong{display:block;font-size:14px;padding:9px 0}
+.dh summary{line-height:1.6}.dh .nho{overflow-wrap:anywhere}
 #noi{max-width:1180px;margin:auto}.tong{background:#123c43;color:white;padding:18px}.tong .lon{color:#a5f3d0;margin:6px 0}
 .buoc{display:flex;justify-content:space-between;align-items:center;color:#125d55;text-decoration:none;font-weight:650}
 .buoc span{font-size:22px}section details{border-top:1px solid #e7eef1;margin-top:9px}

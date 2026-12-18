@@ -15,7 +15,8 @@ Ket qua:
 import glob, json, os, re, statistics, sys, time
 import datetime as dt
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
-sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 import db_app
 from mcp import call
 
@@ -47,10 +48,12 @@ def view_da_tung_doc():
     """awemeId -> view cao nhat tung doc duoc trong moi file cu."""
     co = {}
     for f in glob.glob(os.path.join(OUT, "[0-9]*.jsonl")):
-        for d in open(f, encoding="utf-8"):
+        for d in open(f, encoding="utf-8", errors="replace"):
             try: x = json.loads(d)
             except ValueError: continue
+            if not isinstance(x, dict) or not isinstance(x.get("video"), list): continue
             for a in x.get("video") or []:
+                if not isinstance(a, dict): continue
                 co[a.get("awemeId")] = max(co.get(a.get("awemeId"), 0), a.get("play") or 0)
     return co
 
@@ -61,12 +64,36 @@ def doc_sai(vids, co):
     return bool(vids) and all(not v.get("play") and not v.get("like") for v in vids) and any(co.get(v.get("awemeId"), 0) >= 20 for v in vids)
 
 
+def dong_da_do(tep):
+    # Mat dien giua dong khong duoc lam hong ca luot. Giu ban tot neu co.
+    ds = {}
+    with open(tep, encoding="utf-8", errors="replace") as f:
+        for dong in f:
+            try:
+                x = json.loads(dong)
+            except ValueError:
+                continue
+            if not isinstance(x, dict) or type(x.get("pid")) is not int or type(x.get("ok")) is not bool:
+                continue
+            if not isinstance(x.get("video"), list) or not all(isinstance(v, dict) for v in x["video"]):
+                continue
+            p = x["pid"]
+            if x["ok"] or not ds.get(p, {}).get("ok"):
+                ds[p] = x
+    return ds
+
+
 def do(pids):
     xong = set()
     co = view_da_tung_doc()
     if os.path.exists(TEP):
         # 05/12: chi tinh "xong" nick doc DUOC — nick loi (vd reader het han bdturing, 142 nick sang 05/12) chay lai se do lai
-        xong = {x["pid"] for x in map(json.loads, open(TEP, encoding="utf-8")) if x.get("ok")}
+        xong = {p for p, x in dong_da_do(TEP).items() if x["ok"]}
+        if os.path.getsize(TEP):
+            with open(TEP, "rb+") as f:
+                f.seek(-1, 2)
+                if f.read() != b"\n":
+                    f.write(b"\n")
     con = [p for p in pids if p not in xong]
     print(f"Đo lượt xem {len(con)} nick (đã có {len(xong)})")
     with open(TEP, "a", encoding="utf-8") as f:
@@ -109,9 +136,8 @@ def tinh():
                 tu_ngay[int(e["profile_id"])] = dt.datetime.fromisoformat(e["ngay_gan"]).timestamp()
     gio_moc = time.time() - 36 * 3600
     nick, bop = {}, []
-    for d in open(TEP, encoding="utf-8"):
-        x = json.loads(d)
-        if not x["ok"]: nick[x["pid"]] = {"doc_duoc": False, "loi": x["loi"]}; continue
+    for x in dong_da_do(TEP).values():
+        if not x["ok"]: nick[x["pid"]] = {"doc_duoc": False, "loi": x.get("loi", "")}; continue
         tat_ca = sorted(x["video"], key=lambda v: -(v.get("createTime") or 0))
         if any(co_bop(a) for a in tat_ca): bop.append(x["pid"])            # danh sach soi: moi co (buoi_sang chi lay nick MOI bi co)
         v = [a for a in tat_ca if (a.get("createTime") or 0) >= tu_ngay.get(x["pid"], 0)]   # cham diem: chi video sau ngay gan kenh
@@ -136,7 +162,10 @@ def tinh():
         tong[cd] = {"so_nick": len(ds), "view_tv6_tv": tv, "ty_le_co_bop": round(ty_le_bop, 2), "trong_so_de_xuat": round(w, 2) if len(ds) >= 5 else None}
     kq = {"ngay": DDMM, "view_tv6_chung": tv_all, "theo_chu_de": tong, "nick": {str(k): v for k, v in nick.items()},
           "nick_co_bop": bop, "khong_doc_duoc": [p for p, n in nick.items() if not n.get("doc_duoc")]}
-    json.dump(kq, open(os.path.join(OUT, f"diem_{DDMM}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    dich = os.path.join(OUT, f"diem_{DDMM}.json")
+    with open(dich+".tmp", "w", encoding="utf-8") as f:
+        json.dump(kq, f, ensure_ascii=False, indent=1)
+    os.replace(dich+".tmp", dich)
     with open(os.path.join(DA, "data", "vi_pham_studio", f"ds_co_bop_{DDMM}.txt"), "w", encoding="utf-8") as f: f.write(",".join(map(str, bop)))
     print(f"Đọc được {sum(1 for n in nick.values() if n.get('doc_duoc'))}/{len(nick)} nick; view trung vị chung {tv_all}; nick có cờ bóp: {len(bop)} {bop[:20]}")
     for cd, t in sorted(tong.items(), key=lambda x: -x[1]["view_tv6_tv"]):
@@ -145,6 +174,14 @@ def tinh():
 
 
 if __name__ == "__main__":
+    # Windows tu nha khoa neu tien trinh bi tat ngang.
+    import msvcrt
+    khoa = open(os.path.join(OUT, "do_luot_xem.lock"), "a+b")
+    khoa.seek(0)
+    try:
+        msvcrt.locking(khoa.fileno(), msvcrt.LK_NBLCK, 1)
+    except OSError:
+        sys.exit("Đã có lượt đo đang chạy hoặc chưa lấy được khóa.")
     a = sys.argv[1:]
     if "--tinh" not in a:
         pids = [int(x) for x in a[a.index("--chi") + 1].split(",")] if "--chi" in a else ds_nick()

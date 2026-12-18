@@ -34,6 +34,11 @@ def goi() -> dict:
     cum = kiem_cum.ca_cum()
     viec = kiem_cum.hien_tai()
     quet = chat_luong_quet.so()
+    try:
+        import dieu_hanh
+        van_hanh = dieu_hanh.doc()
+    except (Exception, SystemExit):
+        van_hanh = None
     with closing(db_app.ket_noi()) as c:
         moc = moc_1k.do_moc(c, chi_tiet=True)
     chuoi = web_app.chuoi_do(8)
@@ -62,7 +67,10 @@ def goi() -> dict:
             canh.append(("DO", f"{ten} thiếu dữ liệu hoặc dòng hỏng, chưa kết luận"))
         elif q["loi"] or q["thieu"]:
             thieu = q["loi"] + (q["thieu"] or 0)
-            canh.append(("DO" if thieu > (q["doc"] + thieu) * .1 else "VANG",
+            tep = os.path.join(DA, "data", "luot_xem", dt.date.today().strftime("%d%m.jsonl"))
+            dang_do = (ten == "view" and q["thieu"] and os.path.isfile(tep)
+                       and 0 <= dt.datetime.now().timestamp()-os.path.getmtime(tep) < 90)
+            canh.append(("DO" if not dang_do and thieu > (q["doc"] + thieu) * .1 else "VANG",
                          f"{ten} {thieu} nick chưa có số hợp lệ, không tính bằng 0"))
     if hom:
         n = (hom.get("ok24") or 0) + (hom.get("loi24") or 0)
@@ -122,7 +130,7 @@ def goi() -> dict:
     quyet, theo = cho_duyet.chia()
     cho = {k: (v.get("viec") or k)[:90] for k, v in quyet.items()}
     den = "DO" if any(m == "DO" for m, _ in canh) else "VANG" if canh else "XANH"
-    return {"cum": cum, "kiem": viec, "quet": quet, "moc": moc, "theo_doi": len(theo), "may": (_j("data/may.json", {}) or {}).get("ma_may"), "den": den, "canh": [f"{m}: {c}" for m, c in canh],
+    return {"cum": cum, "kiem": viec, "quet": quet, "moc": moc, "van_hanh": van_hanh, "theo_doi": len(theo), "may": (_j("data/may.json", {}) or {}).get("ma_may"), "den": den, "canh": [f"{m}: {c}" for m, c in canh],
             "chi_so_7n": [{k: x.get(k) for k in ("ngay", "tong_fl", "tang_fl_1n", "tang_fl_tb_nick", "ok24", "loi24", "nick_doc", "bat_lich", "view_tv", "dung_yen")}
                           for x in chuoi],
             "lo_nick": [{k: x[k] for k in ("lo", "nick", "bat_lich", "bai_ok", "bai_loi", "view_tv", "pt_0view", "co_fl", "fl_ngay",
@@ -145,6 +153,10 @@ if __name__ == "__main__":
         print(ma, so["ngay"], so["nick_doc"], "nick, tăng/ngày", so["tang_fl_tb_nick"],
               "TB trước", tb["tb"], "trên", tb["ngay"], "ngày, % lỗi đăng", so["ty_loi"], "tác vụ lỗi/dừng", loi)
     print("Cảnh báo:", "; ".join(g["canh"]) or "không")
+    v = g["van_hanh"]
+    if v:
+        print("Lỗi 24h", v["top"], "lượt cuối lỗi tải", v["ket"], "kho dưới 3 ngày", v["sap_het"])
+        print("Đứng 3 ngày, đã có bài, tuổi từ 7 ngày", {k:v["nhom"].get(k,{}).get("so",0) for k in ("it_view","co_view","thieu_view")})
     print("Quét (đọc/lỗi/chưa quét):", " ".join(f"{k} {v['doc']}/{v['loi']}/{v['thieu'] if v['thieu'] is not None else '?'}" for k,v in g["quet"].items()))
     m = g["moc"]
     if m.get("ngay"):

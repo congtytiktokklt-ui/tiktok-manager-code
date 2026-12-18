@@ -1110,9 +1110,8 @@ class XuLy(BaseHTTPRequestHandler):
                     try:
                         import urllib.request as _ur
                         # 13/12: bao may kia "khach vao tu Internet" de trang ve dung tien to /may/<ma> (chat M2 truoc bi lac sang M1)
-                        rq = _ur.Request(f"http://{dc}{con}", headers={"X-Qua-Cum": "1", "X-Vai": str(self._vai or "")})
-                        with _ur.urlopen(rq, timeout=25) as r:
-                            b, kieu = r.read(), r.headers.get("Content-Type", "text/html; charset=utf-8")
+                        from duong_noi import lay
+                        b, kieu = lay(dc, con, 25, {"X-Qua-Cum": "1", "X-Vai": str(self._vai or "")})
                     except Exception as loi:
                         return self._gui(502, f"Máy {ma} không trả lời ({type(loi).__name__}) — có thể đang tắt.".encode(), "text/plain; charset=utf-8")
                     self._ma_trang = ma
@@ -1133,9 +1132,8 @@ class XuLy(BaseHTTPRequestHandler):
                 if not dc: return self._gui(404, f"Không có máy {ma}".encode(), "text/plain; charset=utf-8")
                 try:
                     import urllib.request as _ur
-                    rq = _ur.Request(f"http://{dc}{con}")
-                    with _ur.urlopen(rq, timeout=25) as r:
-                        b, kieu = r.read(), r.headers.get("Content-Type", "text/html; charset=utf-8")
+                    from duong_noi import lay
+                    b, kieu = lay(dc, con, 25)
                 except Exception as loi:
                     return self._gui(502, f"Máy {ma} không trả lời ({type(loi).__name__}) — có thể đang tắt.".encode(), "text/plain; charset=utf-8")
                 self._ma_trang = ma

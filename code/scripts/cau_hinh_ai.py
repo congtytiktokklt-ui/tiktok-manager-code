@@ -24,9 +24,20 @@ TEP_KHOA = os.path.join(DA, "data", "bi_mat", "api_keys.json")
 MAU = {
     "gemini_api_key": "",
     "youtube_api_key": "",
-    "gemini_model": "gemini-2.5-flash",
+    "gemini_model": "gemini-flash-latest",
     "ghi_chu": "Khong dong bo GitHub. Dan khoa vao day.",
 }
+
+
+# 18/12: test that bang video YouTube — flash-latest ~6s chat luong tot (alias tu len doi moi); lite nhanh, re
+MODEL_CHINH = "gemini-flash-latest"
+MODEL_DU_PHONG = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-flash-lite-latest"]
+MODEL_DA_TAT = {"gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.5-pro", "gemini-2.0-flash", "gemini-1.5-flash"}
+
+
+def _sua_model_cu(m: str) -> str:
+    """Model Google da tat cho tai khoan moi → tu doi sang model chinh."""
+    return MODEL_CHINH if m in MODEL_DA_TAT else m
 
 
 def dam_bao_tep_mau() -> str:
@@ -49,7 +60,9 @@ def lay_khoa() -> dict:
     return {
         "gemini_api_key": (os.environ.get("GEMINI_API_KEY") or d.get("gemini_api_key") or "").strip(),
         "youtube_api_key": (os.environ.get("YOUTUBE_API_KEY") or d.get("youtube_api_key") or "").strip(),
-        "gemini_model": (os.environ.get("GEMINI_MODEL") or d.get("gemini_model") or "gemini-2.5-flash").strip(),
+        "gemini_model": _sua_model_cu((os.environ.get("GEMINI_MODEL") or d.get("gemini_model") or MODEL_CHINH).strip()),
+        # 18/12: Google tat dan model cu (2.5-flash bao 404 "no longer available to new users") → luon co danh sach du phong
+        "gemini_model_du_phong": list(d.get("gemini_model_du_phong") or MODEL_DU_PHONG),
         "tep": TEP_KHOA,
     }
 
@@ -114,9 +127,11 @@ def kiem(thu_ket_noi: bool = True) -> dict:
     }
     if thu_ket_noi and k["gemini_api_key"]:
         try:
+            # 18/12: GET thong tin model van 200 du model da tat → thu goi that 1 cau ngan
             rq = urllib.request.Request(
-                f"https://generativelanguage.googleapis.com/v1beta/models/{k['gemini_model']}",
-                headers={"x-goog-api-key": k["gemini_api_key"]},
+                f"https://generativelanguage.googleapis.com/v1beta/models/{k['gemini_model']}:generateContent",
+                data=json.dumps({"contents": [{"parts": [{"text": "ok"}]}], "generationConfig": {"maxOutputTokens": 5}}).encode(),
+                method="POST", headers={"x-goog-api-key": k["gemini_api_key"], "Content-Type": "application/json"},
             )
             with urllib.request.urlopen(rq, timeout=15) as r:
                 ra["gemini_ket_noi"] = r.status == 200

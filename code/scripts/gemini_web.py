@@ -188,7 +188,7 @@ def hoi(prompt: str, youtube_url: str = "", timeout: int = 150) -> tuple[dict | 
                 if "accounts.google.com" in u or pg.locator('a:has-text("Sign in"), button:has-text("Sign in")').count() > 0:
                     _ghi_log({"ok": False, "ly_do": "can_dang_nhap_hoac_xac_minh", "url": u[:120]})
                     return None, "Phien Gemini Pro can dang nhap hoac xac minh lai.", "chan"
-                if pg.locator('iframe[src*="recaptcha"], text=/verify you are human/i').count() > 0:
+                if (pg.locator('iframe[src*="recaptcha"]').count() > 0 or pg.get_by_text(re.compile("verify you are human", re.I)).count() > 0):
                     _ghi_log({"ok": False, "ly_do": "gap_captcha"})
                     return None, "Gap kiem tra chong bot/CAPTCHA — dung ngay.", "chan"
 

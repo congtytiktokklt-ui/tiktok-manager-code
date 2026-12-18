@@ -285,36 +285,44 @@ def gemini_goi(parts: list[dict], schema_json: bool = True, model: str | None = 
     """Goi Gemini API (uu tien) -> (kq_json, text_tho, nguon). Tu dong du phong `agy` CLI khi chua co khoa hoac het han muc."""
     cfg = cau_hinh_ai.lay_khoa()
     key = cfg["gemini_api_key"]
-    mod = model or cfg["gemini_model"]
+    # 18/12: thu lan luot model chinh → du phong; model bi tat (404) / qua tai (429, 503) / het gio → sang model sau
+    ds_model = list(dict.fromkeys([model or cfg["gemini_model"], *cfg.get("gemini_model_du_phong", [])]))
     if key:
         body = {"contents": [{"parts": parts}]}
         if schema_json:
             body["generationConfig"] = {"responseMimeType": "application/json", "temperature": 0.2}
         data = json.dumps(body).encode("utf-8")
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{mod}:generateContent"
-        for lan in range(3):
-            t0 = time.time()
-            rq = urllib.request.Request(url, data=data, method="POST", headers={"Content-Type": "application/json", "x-goog-api-key": key})
-            try:
-                with urllib.request.urlopen(rq, timeout=timeout) as r:
-                    j = json.loads(r.read().decode("utf-8"))
-                txt = "".join(p.get("text", "") for p in (((j.get("candidates") or [{}])[0].get("content") or {}).get("parts") or []))
-                tok = (j.get("usageMetadata") or {}).get("totalTokenCount")
-                kq = _tach_json(txt) if schema_json else None
-                _ghi_log({"nguon": "gemini_api", "viec": viec, "model": mod, "giay": round(time.time() - t0, 1), "token": tok, "ok": True})
-                return kq, txt, "gemini_api"
-            except urllib.error.HTTPError as loi:
-                err_body = ""
-                try: err_body = loi.read().decode("utf-8", "replace")[:200]
-                except Exception: pass
-                _ghi_log({"nguon": "gemini_api", "viec": viec, "model": mod, "giay": round(time.time() - t0, 1), "ok": False, "loi": f"HTTP {loi.code}: {err_body}"})
-                if loi.code in (429, 503) and lan < 2:
-                    time.sleep(3 * (lan + 1) ** 2)
-                    continue
-                break
-            except Exception as loi:
-                _ghi_log({"nguon": "gemini_api", "viec": viec, "model": mod, "giay": round(time.time() - t0, 1), "ok": False, "loi": str(loi)[:150]})
-                break
+        for mod in ds_model:
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/{mod}:generateContent"
+            for lan in range(2):
+                t0 = time.time()
+                rq = urllib.request.Request(url, data=data, method="POST", headers={"Content-Type": "application/json", "x-goog-api-key": key})
+                try:
+                    with urllib.request.urlopen(rq, timeout=timeout) as r:
+                        j = json.loads(r.read().decode("utf-8"))
+                    ung = (j.get("candidates") or [{}])[0]
+                    txt = "".join(p.get("text", "") for p in ((ung.get("content") or {}).get("parts") or []))
+                    tok = (j.get("usageMetadata") or {}).get("totalTokenCount")
+                    kq = _tach_json(txt) if schema_json else None
+                    if not txt.strip() or (schema_json and kq is None):
+                        # tra rong (bi chan an toan / video khong doc duoc) hoac JSON hong → thu model sau
+                        _ghi_log({"nguon": "gemini_api", "viec": viec, "model": mod, "giay": round(time.time() - t0, 1), "token": tok, "ok": False,
+                                  "loi": f"tra rong/JSON hong ({ung.get('finishReason') or (j.get('promptFeedback') or {}).get('blockReason') or '?'})"})
+                        break
+                    _ghi_log({"nguon": "gemini_api", "viec": viec, "model": mod, "giay": round(time.time() - t0, 1), "token": tok, "ok": True})
+                    return kq, txt, "gemini_api"
+                except urllib.error.HTTPError as loi:
+                    err_body = ""
+                    try: err_body = loi.read().decode("utf-8", "replace")[:300]
+                    except Exception: pass
+                    _ghi_log({"nguon": "gemini_api", "viec": viec, "model": mod, "giay": round(time.time() - t0, 1), "ok": False, "loi": f"HTTP {loi.code}: {err_body}"})
+                    if loi.code in (429, 500, 503) and lan == 0:
+                        time.sleep(4)
+                        continue
+                    break
+                except Exception as loi:
+                    _ghi_log({"nguon": "gemini_api", "viec": viec, "model": mod, "giay": round(time.time() - t0, 1), "ok": False, "loi": str(loi)[:150]})
+                    break
 
     # Du phong Tang 2 (Antigravity CLI local hoac M2) & Tang 3 (Chrome Gemini Pro)
     chu_parts = []
@@ -330,10 +338,13 @@ def gemini_goi(parts: list[dict], schema_json: bool = True, model: str | None = 
             chu_parts.append(p["text"])
             prompt_tho.append(p["text"])
     prompt_full = "\n\n".join(chu_parts)
+    # 18/12: agy la agent → hay tu chay lenh (yt-dlp) bi tu choi roi tra rong. Bat tra loi thang.
+    prompt_agy = ("Do NOT run commands, read files or use any tool. Answer directly from the information below "
+                  "(you may use web search only). Reply with the final answer only.\n\n" + prompt_full)
 
     import antigravity as ag
     if os.path.exists(ag.AGY) and ag.trang_thai_agy().get("da_dang_nhap"):
-        kq, tl = ag.hoi(viec, prompt_full, gio=min(timeout, 600))
+        kq, tl = ag.hoi(viec, prompt_agy, gio=min(timeout, 600))
         _ghi_log({"nguon": "agy_cli", "viec": viec, "ok": bool(kq or tl)})
         if kq or tl:
             return kq, tl, "agy_cli"
@@ -343,7 +354,7 @@ def gemini_goi(parts: list[dict], schema_json: bool = True, model: str | None = 
             if cum.may_nay()["ma_may"] != "M2":
                 m2_st = cau_hinh_ai._agy_m2_nhanh(thu_ket_noi=False)
                 if m2_st.get("da_dang_nhap"):
-                    kq, tl = ag.hoi_tu_xa(viec, prompt_full, may="M2", gio=min(timeout, 300))
+                    kq, tl = ag.hoi_tu_xa(viec, prompt_agy, may="M2", gio=min(timeout, 300))
                     _ghi_log({"nguon": "agy_m2", "viec": viec, "ok": bool(kq or tl)})
                     if kq or tl:
                         return kq, tl, "agy_m2"

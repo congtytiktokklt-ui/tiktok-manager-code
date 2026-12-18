@@ -79,8 +79,9 @@ def doc(c, nay=None, gio_xem=24):
     nay = nay or dt.datetime.now().astimezone()
     dau = (nay-dt.timedelta(hours=gio_xem)).astimezone(dt.timezone.utc).isoformat()[:19]
     ban = acc_da_ban(c)
+    # Bai dang rieng bang Chrome khong chung minh dich vu ky cua lich da phuc hoi.
     dong = c.execute("select posted_at,profile_id,result,error from post_history "
-                     "where posted_at>=? and result in ('success','failed') order by posted_at,id", (dau,))
+                     "where posted_at>=? and source='scheduler' and result in ('success','failed') order by posted_at,id", (dau,))
     tt = tinh(((gio(t), p, ma_loi(kq,e)) for t,p,kq,e in dong if p not in ban), nay)
     tt["hoc"] = hoc_bu(nay.date())
     return tt

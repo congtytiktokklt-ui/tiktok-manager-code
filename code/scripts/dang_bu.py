@@ -143,8 +143,9 @@ def ung_vien(c, tt, chi_pid=None):
         "join profiles p on p.id = s.profile_id where s.enabled = 1 and p.deleted_at is null")}
     tu = (now - dt.timedelta(hours=24)).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M")
     ls = {}
+    # Bai rieng thanh cong van tinh vao chi tieu nick, bai rieng loi khong kich hoat dang bu.
     for i, p, r, e, t in c.execute("select id, profile_id, result, coalesce(error,''), posted_at from post_history "
-                                   "where posted_at >= ? order by posted_at", (tu,)):
+                                   "where posted_at >= ? and (result != 'failed' or source='scheduler') order by posted_at,id", (tu,)):
         g = gio_may(t)
         if g.date() == hom_nay: ls.setdefault(p, []).append((i, r, e, g))
     chon, bo = [], {}
@@ -158,7 +159,7 @@ def ung_vien(c, tt, chi_pid=None):
         if not loi: continue
         cuoi = loi[-1]
         if su_co_dang.KY.search(cuoi[2] or "") and not c.execute(
-                "select 1 from post_history where result='success' and id>? and posted_at>? limit 1",
+                "select 1 from post_history where source='scheduler' and result='success' and id>? and posted_at>? limit 1",
                 (cuoi[0], cuoi[3].astimezone(dt.timezone.utc).isoformat()[:19])).fetchone():
             bo[p] = "Chờ bài thành công sau lỗi ký web"
             continue

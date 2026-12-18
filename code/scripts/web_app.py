@@ -316,7 +316,7 @@ function tinhHinh(ds){
    if(!s)return '<div class="nhac">'+ma+' · Chưa nhận được tình hình đăng bài</div>';
    const a=s.gan,b=s.truoc;
    const doi=s.cho==='ky'?'Dịch vụ ký web thiếu URL (400)':s.cho==='tai'?'Nhiều nick tải video thất bại':'';
-   const hd=doi?'Đã giữ lượt bù. Tự xét lại sau khi có bài đăng được hoặc chuỗi lỗi không còn trong 3 giờ gần đây.':
+   const hd=doi?'Đã giữ lượt bù. Tự xét lại khi lịch đăng được bài hoặc chuỗi lỗi đã qua 3 giờ. Bài đăng riêng không mở lại lượt bù.':
      s.han!=null?'Giảm lượt bù còn tối đa '+f(s.han)+' nick vì lỗi tải hoặc hiệu quả bù giảm.':
      a.tong&&!a.ok?'Chưa có bài thành công trong giờ qua. Xem lỗi bên dưới.':a.tong?'Đang theo dõi theo lịch.':'Chưa có lượt đăng trong giờ qua.';
    const dau=v.tin_hieu?.DAILY_LIMIT&&a.tai?' Nhật ký có báo hết hạn mức tải ngày.':'';
@@ -338,7 +338,7 @@ function tinhHinh(ds){
    const lech=Object.keys(ten).filter(k=>qt.some(q=>q[k]!==qt[0][k])).map(k=>ten[k]);
    so=lech.length?'Các máy khác nhau về '+lech.join(', ')+'.':'Các máy cùng quy tắc thị trường, chủ đề, nick mới và vận hành.';
  }
- return '<section class="the uu-tien"><h2>Đăng bài · 60 phút qua</h2><div class="may-luoi">'+bao+'</div><div class="nho">'+so+'</div></section>';
+ return '<section class="the uu-tien"><h2>Đăng theo lịch · 60 phút qua</h2><div class="may-luoi">'+bao+'</div><div class="nho">'+so+'</div></section>';
 }
 function dungLuong(v){
  const k=v?.kho_may;

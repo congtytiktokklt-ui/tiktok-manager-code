@@ -32,6 +32,24 @@ class TestSuCo(unittest.TestCase):
         self.assertEqual(self.do([(1,4,'ky')]*5)['cho'],'')
         self.assertEqual(self.do([(181,p,'ky') for p in range(5)])['cho'],'')
 
+    def test_bai_rieng_khong_mo_bu(self):
+        import sqlite3
+        from unittest.mock import patch
+        c = sqlite3.connect(":memory:")
+        self.addCleanup(c.close)
+        c.execute("create table post_history(id integer primary key, posted_at, profile_id, result, error, source)")
+        def ghi(phut, pid, kq, nguon):
+            luc = (self.luc-dt.timedelta(minutes=phut)).astimezone(dt.timezone.utc).isoformat()
+            c.execute("insert into post_history values(null,?,?,?,?,?)",
+                      (luc, pid, kq, "Service ký web 400 missing 'url'", nguon))
+        with patch.object(sc, "acc_da_ban", return_value=set()), patch.object(sc, "hoc_bu", return_value={}):
+            for p in range(3):
+                ghi(10+p,p,"failed","scheduler")
+            ghi(4,4,"success","manual")
+            self.assertEqual(sc.doc(c,self.luc)["cho"],"ky")
+            ghi(2,5,"success","scheduler")
+            self.assertEqual(sc.doc(c,self.luc)["cho"],"")
+
     def test_tai(self):
         self.assertEqual(sc.han_muc(self.do([(i,i,'tai') for i in range(8)])),0)
         self.assertIsNone(sc.han_muc(self.do([(1,1,'tai')]*2)))

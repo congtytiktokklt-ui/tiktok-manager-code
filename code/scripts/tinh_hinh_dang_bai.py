@@ -26,6 +26,7 @@ NGUONG_LANG = 45      # phút không có lượt đăng nào thì coi là khoả
 IT_VIDEO = 9          # còn ít hơn số này video chờ thì báo sắp hết
 
 NHOM_LOI = [  # (tên nhóm, mẫu) — xét theo thứ tự, khớp mẫu đầu tiên
+    ("Lỗi ký web (HTTP 400 thiếu url)", r"(?i)service ký web.*400.*missing\s+['\"]?url"),
     ("Lỗi tải video (YouTube / proxy YouTube / cookie)", r"Không thể tải video|dlsrv|yt-dlp"),
     ("Hết phiên đăng nhập (Login expired)", r"Login expired"),
     ("Acc bị khoá / ban", r"temporarily suspended|banned"),

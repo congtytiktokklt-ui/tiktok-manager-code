@@ -104,10 +104,19 @@ def tinh(c, fl, kv, nay, can_soi=None):
 
 
 def doc():
-    import web_do, hieu_qua_kenh as hq
+    import web_do, hieu_qua_kenh as hq, su_co_dang
     kv = hq.loc(web_do.kho_video(), hq.phan_cong())
     with closing(db_app.ket_noi()) as c:
-        return tinh(c, web_do.fl_theo_ngay(), kv, dt.datetime.now().astimezone())
+        nay = dt.datetime.now().astimezone()
+        d = tinh(c, web_do.fl_theo_ngay(), kv, nay)
+        suc = su_co_dang.doc(c, nay)
+        d["su_co"] = dict(suc, han=su_co_dang.han_muc(suc))
+        try:
+            import gon_may
+            d["kho_may"] = gon_may.hien_tai()
+        except OSError:
+            d["kho_may"] = None
+        return d
 
 
 if __name__ == "__main__":

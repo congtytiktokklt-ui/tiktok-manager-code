@@ -310,6 +310,34 @@ def luot_ai() -> dict:
 
 # ---------- trang Hom nay ----------
 JS_HOM_NAY = r"""
+function tinhHinh(ds){
+ const bao=ds.map((d,i)=>{
+   const v=d?.dieu_hanh,s=v?.su_co,ma=DS_MAY[i].ma;
+   if(!s)return '<div class="nhac">'+ma+' · Chưa nhận được tình hình đăng bài</div>';
+   const a=s.gan,b=s.truoc;
+   const doi=s.cho==='ky'?'Dịch vụ ký web thiếu URL (400)':s.cho==='tai'?'Nhiều nick tải video thất bại':'';
+   const hd=doi?'Đã giữ lượt bù. Tự xét lại sau khi có bài đăng được hoặc chuỗi lỗi không còn trong 3 giờ gần đây.':
+     s.han!=null?'Giảm lượt bù còn tối đa '+f(s.han)+' nick vì lỗi tải hoặc hiệu quả bù giảm.':
+     a.tong&&!a.ok?'Chưa có bài thành công trong giờ qua. Xem lỗi bên dưới.':a.tong?'Đang theo dõi theo lịch.':'Chưa có lượt đăng trong giờ qua.';
+   const dau=v.tin_hieu?.DAILY_LIMIT&&a.tai?' Nhật ký có báo hết hạn mức tải ngày.':'';
+   return `<div class="trangthai ${doi?'gap':!a.ok||s.han!=null?'nhac':''}">
+    <b>${ma} · ${doi|| (a.tong?f(a.ok)+'/'+f(a.tong)+' lượt thành công':'Chưa có lượt đăng')}</b>
+    <div>Đăng được gần nhất · ${s.cuoi||'Chưa thấy trong 24 giờ'}</div>
+    <div class="so-loi">Giờ qua · ${f(a.ky)} lỗi ký · ${f(a.tai)} lỗi tải · ${f(a.khac)} lỗi khác</div>
+    <div>${hd}${dau}</div>
+    <details data-k="sosanh-${ma}"><summary>So với giờ trước</summary>
+    <div>Giờ trước · ${f(b.ok)}/${f(b.tong)} lượt thành công · ${f(b.ky)} lỗi ký · ${f(b.tai)} lỗi tải</div>
+    ${s.hoc?.mau?'<div>Bù sau lỗi tải · hôm nay '+f(s.hoc.ok)+'/'+f(s.hoc.mau)+' thành công. 7 ngày trước '+(s.hoc.mau_cu?f(s.hoc.ok_cu)+'/'+f(s.hoc.mau_cu):'chưa có mẫu')+'. Mỗi nick tính lần cuối trong ngày, chỉ so thành công với lỗi tải lặp lại.</div>':''}
+    <div>${f(s.lien)} lượt lỗi liên tiếp trong 24 giờ. Lịch đăng chính giữ nguyên.</div></details>
+    </div>`;
+ }).join('');
+ return '<section class="the uu-tien"><h2>Đăng bài · 60 phút qua</h2><div class="may-luoi">'+bao+'</div></section>';
+}
+function dungLuong(v){
+ const k=v?.kho_may;
+ if(!k)return '';
+ return `<div class="nho">Dữ liệu dự án · ${f(k.mb)} MB trong ${f(k.tep)} tệp, gồm ${f(k.sao)} MB bản sao. Ổ còn ${f(k.trong)} GB · ${k.luc}</div>`;
+}
 function dieuHanh(v,ma){
  if(!v)return '<div class="nho">Chưa đọc được tình hình đăng bài.</div>';
  const n=k=>v.nhom[k]?.so||0;
@@ -437,18 +465,21 @@ function ve(ds,xong){
  <details data-k="m-${ma}"><summary>Tăng trưởng và nick cần xem</summary>${tienDo(k)}</details>
  <div class="nho">Hôm nay · ${f(dn.ok)} bài đăng thành công · <b class="${loi>=10?'xuong':''}">${f(dn.loi)} lỗi${loi==null?'':' ('+f(loi)+'%)'}</b></div>
  ${thongTinMay({...d.kiem,ma})}
+ ${dungLuong(d.dieu_hanh)}
  <details data-k="kt-${ma}"><summary>Kiểm tra dữ liệu và vận hành</summary><div class="nho">${quet}<br>${f(c.tong_fl)} follow · ${f(c.bat_lich)} lịch bật · ${f(c.nick_chet)} nick ngừng hoạt động<br>${f(c.o_trong_gb)} GB trống · ${f(d.tri_duyet_mo)} trình duyệt · ${f(d.chat_chay)} chat · ${(d.luc_live||'').slice(0,5)}</div></details></section>`}).join('');
  const dauSo=coSo.length?`${coSo.length<ds.length?'Chỉ tính '+tenMay+' · ':''}Quét ${coSo[0].k.ngay} · ${f(tongMoc(k=>k.doc))} nick đã đọc`:`${con}/${ds.length} máy · ${f(nick)} nick đã đọc`;
  const lyDo=(coSo.length<ds.length?' · Chưa đủ số cả cụm':'')+(ngay&&ngay!==homNay?' · Chưa có số hôm nay':'');
  const chiSo=mau?`<div><b>${pt(len,mau)}</b><span>Nick tăng follow</span></div><div><b>${tang(gop('rong'))}</b><span>Follow ròng</span></div>`:
    `<div><b>${f(tongMoc(k=>k.doc)??nick)}</b><span>Nick có số</span></div>`;
- dat('#noi',`<section class="the tong"><div class="dau-so">${dauSo}${lyDo}</div>
+ const canXem=ds.some(d=>d?.dieu_hanh?.su_co?.cho);
+ const dang=tinhHinh(ds);
+ dat('#noi',`${canXem?dang:''}<section class="the tong"><div class="dau-so">${dauSo}${lyDo}</div>
  <div class="kpi">${chiSo}${dat1!=null?`<div><b>${f(dat1)}</b><span>Nick đạt 1.000</span></div>`:`<div><b>${tang(fl)}</b><span>Follow theo báo cáo</span></div>`}</div>
  <div class="dau-so">${mau?f(len)+'/'+f(mau)+' nick tăng so với hôm trước':'Chưa đủ dữ liệu so sánh'} · ${muc15}</div>${moi}</section>
  <div class="viec"><a class="the buoc" href="/can-quyet">${q?f(q)+' việc cần bạn quyết':con===ds.length?'Không có việc chờ duyệt':'Chưa đủ số từ các máy'} <span>›</span></a>
  <a class="the buoc" href="/nghien-cuu?muc=cd">Ngách tăng đều <span>›</span></a>
  <a class="the buoc" href="/nghien-cuu?muc=tn">Kết quả thử nghiệm <span>›</span></a></div>
- <div class="may-luoi">${the}</div>
+ ${canXem?'':dang}<div class="may-luoi">${the}</div>
  <details data-k="sau" id="sau" class="the"><summary>Biểu đồ, lô nick và lượt AI</summary><div id="do">${DO_HTML||'Đang tải…'}</div><div id="lo">${LO_HTML}</div><div id="ai">${AI_HTML}</div></details>`);
  soQuyet(ds)}
 let dangTai=false,lanSau=0;
@@ -513,6 +544,12 @@ def trang_hom_nay(admin: bool, qua_internet: bool) -> bytes:
     return khung("Hôm nay", than, "app", admin, qua_internet,
                  js=(tien.JS if admin else "") + JS_HOM_NAY, css_them=tien.CSS+"""
 .dh h3{font-size:15px;margin:16px 0 4px}.dh .dong{display:block;font-size:14px;padding:9px 0}
+.uu-tien .may-luoi{gap:10px}.uu-tien h2{font-size:17px;margin:0 0 10px}
+.trangthai,.nhac{border-radius:12px;padding:12px;font-size:14px;background:#e9f6f1;color:#12574d;line-height:1.6;overflow-wrap:anywhere}
+.trangthai b{display:block;font-size:16px}.trangthai .so-loi{font-weight:600;margin:4px 0}
+.nhac{background:#fff6e2;color:#754100}.gap{background:#fff0ec;color:#882d1a}
+.trangthai summary{font-size:13px;color:inherit;min-height:34px;padding:7px 0 0}
+.trangthai details{border-color:currentColor;margin:9px 0 0}
 .dh summary{line-height:1.6}.dh .nho{overflow-wrap:anywhere}
 #noi{max-width:1180px;margin:auto}.tong{background:#123c43;color:white;padding:18px}.tong .lon{color:#a5f3d0;margin:6px 0}
 .buoc{display:flex;justify-content:space-between;align-items:center;color:#125d55;text-decoration:none;font-weight:650}

@@ -13,7 +13,7 @@ Lam that = doi_kenh_2nick_0512.mot_nick (sao luu lich data/sao_luu_doi_kenh/, xo
 AN TOAN: bo acc da ban / folder ban-tat / lich dang tat; ne +-15 phut gio dang (mot_nick tu cho). DOI KENH LA VIEC PHAI HOI NGUOI DUNG
   (CLAUDE.md) — chi chay --that khi nguoi dung da duyet nick do.
 """
-import json, os, shutil, subprocess, sys
+import json, os, subprocess, sys
 from datetime import datetime
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
@@ -76,7 +76,8 @@ def ung_vien(chu_de_cu, handle=None, khac_chu_de=False):
 
 def ghi_so(x, t, ly_do):
     tep = os.path.join(DA, "data", "kenh_youtube.json")
-    sao = tep.replace(".json", f"_truoc_doi_{x['pid']}_{datetime.now():%d%m_%H%M}.json"); shutil.copy2(tep, sao)
+    from gon_may import sao_kenh
+    sao = sao_kenh(tep, x["pid"])
     k = json.load(open(tep, encoding="utf-8"))
     muc = next((e for e in k["phan_cong"] if e.get("profile_id") == x["pid"]), None)
     moi = {"kenh": x["handle"], "channel_id": x["channel_id"], "ten_kenh": x["ten_kenh"], "quoc_gia": x["quoc_gia"], "sub": x["sub"],

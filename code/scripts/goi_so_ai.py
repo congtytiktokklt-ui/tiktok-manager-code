@@ -44,6 +44,9 @@ def goi() -> dict:
     chuoi = web_app.chuoi_do(8)
     hom = chuoi[-1] if chuoi else {}
     canh = []   # (muc, chu)
+    if van_hanh and van_hanh["su_co"]["cho"]:
+        from su_co_dang import bao
+        canh.append(("DO", bao(van_hanh["su_co"]) + ". Đang giữ lượt bù, kiểm tra dịch vụ trước khi xử lý từng nick."))
     if viec.get("thieu_studio"):
         canh.append(("VANG", "Sau 12 giờ, Studio chưa có bài hợp lệ. Kiểm log và lịch trước khi kết luận"))
     if viec.get("luc", "") < (dt.datetime.now()-dt.timedelta(minutes=90)).strftime("%Y-%m-%d %H:%M"):

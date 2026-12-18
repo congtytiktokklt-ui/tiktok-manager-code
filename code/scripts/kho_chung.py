@@ -379,16 +379,25 @@ def muc_luc_bo_nho() -> list[str]:
 
 
 def ghi_ve_may(doi) -> str:
-    moc = os.path.join(DA, "data", "sao_luu_code", "kho_chung_" + time.strftime("%Y%m%d_%H%M%S"))
+    import gon_may
+    moc = os.path.join(DA, "data", "sao_luu_code", "kho_chung_" + time.strftime("%Y%m%d_%H%M%S") + "_" + str(os.getpid()))
+    ds = []
     for d, moi in doi:
         if os.path.exists(d):
             if d.startswith(DA): sl = os.path.join(moc, os.path.relpath(d, DA))
             elif d.startswith(BO_NHO): sl = os.path.join(moc, "_bo_nho", os.path.basename(d))
             else: sl = os.path.join(moc, "_skill", os.path.relpath(d, cum.SKILL))
-            os.makedirs(os.path.dirname(sl), exist_ok=True); shutil.copy2(d, sl)
+            ten = os.path.relpath(sl, moc).replace(os.sep, "/")
+            if ten.startswith("../"):
+                raise ValueError("Đường dẫn bản sao nằm ngoài kho")
+            ds.append((d, ten))
+    if len({ten for _,ten in ds}) != len(ds):
+        raise ValueError("Trùng tên trong bản sao, chưa ghi tệp mới")
+    ban_cu = gon_may.sao_code(moc, ds) if ds else "không có tệp cũ"
+    for d, moi in doi:
         os.makedirs(os.path.dirname(d), exist_ok=True)
         tam = d + ".tam"; open(tam, "wb").write(moi); os.replace(tam, d)
-    return moc
+    return ban_cu
 
 
 CODE_WEB = ("scripts/web_bang.py", "scripts/cum.py", "scripts/web_tong_quan.py", "scripts/web_video.py", "scripts/xuat_web_tinh.py")
@@ -486,6 +495,9 @@ def chay(that=False) -> int:
         if not that: break
         r = git("push", "--quiet", "origin", rieng, CHUNG, ok=False, ra=True)
         if r.returncode == 0: break
+        if any(x in r.stderr.lower() for x in ("wincredman", "could not read username", "authentication failed")):
+            print("  Git chưa xác thực ở phiên này. Chạy tác vụ Windows kho chung 6h00 trong phiên của chủ máy.")
+            return 1
         print(f"  Day chua duoc (may khac vua day?) → lay lai ban moi, gop lai ({lan + 1}/3)")
         git("fetch", "--quiet", "origin")
     else:

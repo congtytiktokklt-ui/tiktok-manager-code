@@ -35,6 +35,7 @@ import time
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 import db_app  # noqa: E402
+import su_co_dang
 
 OUT = os.path.join(DA, "data", "dang_bu"); os.makedirs(OUT, exist_ok=True)
 LOG = os.path.join(OUT, "log.txt")
@@ -129,6 +130,10 @@ def kich(pid, x):
 
 
 def ung_vien(c, tt, chi_pid=None):
+    suc = su_co_dang.doc(c, gio_xem=3)
+    gioi_han = su_co_dang.han_muc(suc)
+    if gioi_han == 0:
+        return [], {"chung": su_co_dang.bao(suc) + ". Chờ lịch chính đăng được rồi xét lại."}
     now = dt.datetime.now()
     hom_nay = now.date()
     from tinh_hinh_dang_bai import acc_da_ban
@@ -152,6 +157,11 @@ def ung_vien(c, tt, chi_pid=None):
         loi = [x for x in v if x[1] == "failed"]
         if not loi: continue
         cuoi = loi[-1]
+        if su_co_dang.KY.search(cuoi[2] or "") and not c.execute(
+                "select 1 from post_history where result='success' and id>? and posted_at>? limit 1",
+                (cuoi[0], cuoi[3].astimezone(dt.timezone.utc).isoformat()[:19])).fetchone():
+            bo[p] = "Chờ bài thành công sau lỗi ký web"
+            continue
         if any(x[1] == "success" and x[3] > cuoi[3] for x in v): continue          # da co bai thanh cong sau loi
         if cu:
             if lan >= TOI_DA_NICK: bo[p] = f"đã thử {lan} lần hôm nay"; continue
@@ -177,7 +187,7 @@ def ung_vien(c, tt, chi_pid=None):
         except (OSError, ValueError, KeyError, TypeError, ImportError):
             pass
     chon.sort(key=lambda x: (x["proxy"], x["lan"], -uu_tien.get(x["pid"], 0)))   # nick chua thu lan nao di truoc, nick loi proxy de cuoi
-    return chon[:TOI_DA_LUOT], bo
+    return chon[:gioi_han or TOI_DA_LUOT], bo
 
 
 def con_thieu(c, tt, x, qua):
@@ -241,9 +251,14 @@ def main():
             if qua < 0: continue
             tt[str(pid)] = {**x, "bu_luc": dt.datetime.now().strftime("%H:%M"), "ket_qua": kq or "chua_ro", "loi_bu": loi[:200],
                             "trigger": t[:200], "qua_video_chet": qua}
-            json.dump(tt, open(tep_tt, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            with open(tep_tt+".tmp", "w", encoding="utf-8") as f:
+                json.dump(tt, f, ensure_ascii=False, indent=1)
+            os.replace(tep_tt+".tmp", tep_tt)
             ghi(f"{i}/{len(chon)} #{pid} (lỗi {x['luc_loi']}: {x['loi'][:50]}) → bù: {kq or 'chưa thấy kết quả'}"
                 + (f" — {loi[:80]}" if loi else ""))
+            if su_co_dang.KY.search(loi or ""):
+                ghi("Lỗi ký web 400 thiếu url. Dừng lượt bù để chờ lịch chính xác nhận phục hồi.")
+                return
             if STOP.search(loi):
                 from tool_profile import dieu_phoi as _dp; _dp.bao_407()   # 16/12: bao chung → job khac cung nghi 15 phut
                 ghi("Gặp 407/Proxy die → DỪNG lượt"); return

@@ -149,6 +149,14 @@ def main():
     if not api_song():
         ghi("🔴 App có chạy nhưng KHÔNG trả lời (có thể treo) — không tự giết, cần xem tay", True); return
 
+    import su_co_dang
+    from contextlib import closing
+    with closing(db_app.ket_noi()) as c:
+        suc = su_co_dang.doc(c)
+    if suc["cho"]:
+        ghi(f"🔴 {su_co_dang.bao(suc)}. Đăng được gần nhất {suc['cuoi'] or 'chưa thấy trong 24 giờ'}. "
+            "Giữ lượt đăng bù, lịch chính không đổi.", True)
+        return
     p = phut_tu_luot_cuoi()
     if p is not None and p >= PHUT_IM and not so_slot_da_toi(p):
         ghi(f"OK: app sống, {p:.0f} phút chưa đăng nhưng lịch không có giờ đăng nào trong khoảng này")

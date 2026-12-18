@@ -122,7 +122,7 @@ function layMay(api,fn,ms){const K=m=>'v1|'+m.goc+'|'+api+(api==="chu-de"||api==
  goi();
  return Promise.all(DS_MAY.map((m,i)=>{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms||(api==="chu-de"?25000:9000));
   return fetch(m.goc+'/app/api/'+api,{cache:'no-store',signal:ac.signal,redirect:'manual'}).then(r=>{if(!r.ok)throw r.status;return r.json()})
-  .then(d=>{ds[i]=d;if(api==="live"||api==="chu-de"||api==="thi-nghiem")return;try{localStorage.setItem(K(m),JSON.stringify(d))}catch(e){}})
+  .then(d=>{if(api==="live"&&d?.may?.ma_may!==m.ma)throw Error("Sai máy");ds[i]=d;if(api==="live"||api==="chu-de"||api==="thi-nghiem")return;try{localStorage.setItem(K(m),JSON.stringify(d))}catch(e){}})
   .catch(x=>{if(x===0||x===401||x===403)Object.keys(localStorage).filter(z=>z.startsWith('v1|')).forEach(z=>localStorage.removeItem(z));ds[i]=null})
   .finally(()=>{clearTimeout(t);xong[i]=1;goi()})})).then(()=>ds)}
 function soQuyet(ds){if(!ds)return layMay('live',soQuyet);
@@ -157,16 +157,40 @@ _tinh_tom_tat = threading.Lock()
 
 
 def live() -> dict:
-    # Hai thiet bi mo cung luc chi tao mot lan tinh lon.
-    with _tinh_tom_tat:
-        tt = _tom_tat()
+    # Trang dang mo tu hoi moi 20 giay. Chuan bi so moi truoc khi het han 60 giay.
+    with _khoa:
+        x = _nho.get("tt")
+    tuoi = time.time()-x[0] if x else None
+    if tuoi is not None and 0 <= tuoi < 60:
+        tt = x[1]
+        if tuoi >= 39 and _tinh_tom_tat.acquire(blocking=False):
+            try:
+                threading.Thread(target=_lam_moi_so, args=(x,), daemon=True).start()
+            except RuntimeError:
+                _tinh_tom_tat.release()
+    else:
+        with _tinh_tom_tat:
+            tt = _tom_tat()
     return _truc_tiep(tt)
 
 
-def _tom_tat():
+def _lam_moi_so(cu):
+    try:
+        with _khoa:
+            if _nho.get("tt") is not cu:
+                return
+        _tom_tat(lam_moi=True)
+    except (Exception, SystemExit) as loi:
+        with _khoa:
+            _nho["loi_tom_tat"] = type(loi).__name__
+    finally:
+        _tinh_tom_tat.release()
+
+
+def _tom_tat(lam_moi=False):
     with _khoa:
         x = _nho.get("tt")
-        tt = x[1] if x and time.time() - x[0] < 60 else None
+        tt = x[1] if not lam_moi and x and 0 <= time.time() - x[0] < 60 else None
     if tt is None:
         import web_cum
         tt = web_cum.tom_tat_may_nay()
@@ -181,7 +205,9 @@ def _tom_tat():
             tt["kiem"] = kiem_cum.hien_tai()
         except Exception:
             tt["kiem"] = None
+        tt["luc_tinh"] = time.strftime("%H:%M:%S")
         with _khoa:
+            _nho.pop("loi_tom_tat", None)
             _nho["tt"] = (time.time(), tt)
             lan_dau = not _nho.get("da_chuan_bi")
             _nho["da_chuan_bi"] = True
@@ -454,10 +480,10 @@ function ve(ds,xong){
  const n=dn.ok+dn.loi, loi=n?Math.round(1000*dn.loi/n)/10:null;
  const quet=d.quet?Object.entries(d.quet).map(([ten,z])=>(ten==='fl'?'Follow':'Lượt xem')+' · '+(!z.co_tep?'chưa quét hôm nay':f(z.doc)+(z.can==null?'':'/'+f(z.can))+' đọc được, '+f(z.loi)+' lỗi'+(z.thieu==null?', chưa rõ số thiếu':z.thieu?', thiếu '+f(z.thieu):'')+(z.hong?', dòng hỏng '+f(z.hong):''))).join('<br>'):'Chưa có số quét hôm nay';
  const lyDoVang=[!k?.ngay_quet?'Thiếu số tăng trưởng':k.ngay_quet!==homNay?'Số quét cũ':null,
- d.kiem?.thieu_studio?'Thiếu Studio':null,!d.kiem?.doc?'Chưa kiểm tác vụ':null,
+ d.kiem?.thieu_studio?'Thiếu Studio':null,!d.kiem?.doc?'Chưa kiểm tác vụ':d.kiem.cu?'Số tác vụ đã cũ':null,
  (d.kiem?.loi?.length||d.kiem?.thieu?.length)?'Kiểm tra tác vụ':null,
  d.quet?.fl?.thieu?'Đang quét hoặc còn thiếu nick':null].filter(Boolean);
- const mauDen=den(c,dn);
+ const mauDen=d.dieu_hanh?.su_co?.cho?'do':den(c,dn);
  return `<section class="the may"><h2><span class="den ${lyDoVang.length&&mauDen==='xanh'?'vang':mauDen}"></span>${ma}<span class="nho" style="margin-left:auto">${f(k?.doc??c.nick_doc)} nick · ${tang(b?.rong??c.tang_fl_1n)} follow</span></h2>
  ${lyDoVang.length?'<div class="luuy">'+lyDoVang.join(' · ')+'</div>':''}
  ${b?`<div class="cot"><b>${f(b.tang)} tăng</b><span>${f(b.dung)} đứng yên</span><span>${f(b.giam)} giảm</span></div>
@@ -479,12 +505,13 @@ function ve(ds,xong){
  const lyDo=(coSo.length<ds.length?' · Chưa đủ số cả cụm':'')+(ngay&&ngay!==homNay?' · Chưa có số hôm nay':'');
  const chiSo=mau?`<div><b>${pt(len,mau)}</b><span>Nick tăng follow</span></div><div><b>${tang(gop('rong'))}</b><span>Follow ròng</span></div>`:
    `<div><b>${f(tongMoc(k=>k.doc)??nick)}</b><span>Nick có số</span></div>`;
- const canXem=ds.some(d=>d?.dieu_hanh?.su_co?.cho);
- const dang=tinhHinh(ds);
- dat('#noi',`${canXem?dang:''}<section class="the tong"><div class="dau-so">${dauSo}${lyDo}</div>
+ const canXem=ds.some(d=>!d?.dieu_hanh?.su_co||d.dieu_hanh.su_co.cho);
+ const dang=tomTatDang(ds,xong);
+ dat('#noi',`${canXem?dang:''}<div class="dau-trang"><section class="the tong"><div class="dau-so">${dauSo}${lyDo}</div>
  <div class="kpi">${chiSo}${dat1!=null?`<div><b>${f(dat1)}</b><span>Nick đạt 1.000</span></div>`:`<div><b>${tang(fl)}</b><span>Follow theo báo cáo</span></div>`}</div>
  <div class="dau-so">${mau?f(len)+'/'+f(mau)+' nick tăng so với hôm trước':'Chưa đủ dữ liệu so sánh'} · ${muc15}</div>${moi}</section>
- <div class="viec"><a class="the buoc" href="/can-quyet">${q?f(q)+' việc cần bạn quyết':con===ds.length?'Không có việc chờ duyệt':'Chưa đủ số từ các máy'} <span>›</span></a>
+ <div>${hieuQua(ds,homNay)}</div></div>
+ <div class="viec"><a class="the buoc" href="/can-quyet">${q?(con<ds.length?'Ít nhất ':'')+f(q)+' việc cần bạn quyết':con===ds.length?'Không có việc chờ duyệt':'Chưa đủ số từ các máy'} <span>›</span></a>
  <a class="the buoc" href="/nghien-cuu?muc=cd">Ngách tăng đều <span>›</span></a>
  <a class="the buoc" href="/nghien-cuu?muc=tn">Kết quả thử nghiệm <span>›</span></a></div>
  ${canXem?'':dang}<div class="may-luoi">${the}</div>
@@ -547,10 +574,10 @@ tai();setInterval(tai,20000);setInterval(()=>{if(document.visibilityState==='vis
 
 
 def trang_hom_nay(admin: bool, qua_internet: bool) -> bytes:
-    import web_chi_phi as tien
+    import web_chi_phi as tien, web_hieu_qua as hq
     than = '<div id="noi"><div class="tai">Đang tải…</div></div>' + (tien.HTML if admin else "")
     return khung("Hôm nay", than, "app", admin, qua_internet,
-                 js=(tien.JS if admin else "") + JS_HOM_NAY, css_them=tien.CSS+"""
+                 js=(tien.JS if admin else "") + hq.JS + JS_HOM_NAY, css_them=tien.CSS+hq.CSS+"""
 .dh h3{font-size:15px;margin:16px 0 4px}.dh .dong{display:block;font-size:14px;padding:9px 0}
 .uu-tien .may-luoi{gap:10px}.uu-tien h2{font-size:17px;margin:0 0 10px}
 .trangthai,.nhac{border-radius:12px;padding:12px;font-size:14px;background:#e9f6f1;color:#12574d;line-height:1.6;overflow-wrap:anywhere}
@@ -575,7 +602,10 @@ section.the{padding-bottom:8px}section.tong{padding:clamp(14px,2vw,26px);backgro
 .may-luoi,.viec,#do{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));column-gap:16px;align-items:start}
 .may,.viec a{min-width:0}.viec a{font-size:14px;padding:8px 14px;min-height:48px}
 .may h2{font-size:18px}.may .nho{line-height:1.6}.may details[open]{padding-bottom:12px}
-@media(min-width:900px){main{padding:24px}.may{padding:20px}.kpi{max-width:850px}.viec a{font-size:16px}}
+@media(min-width:900px){main{padding:24px}.may{padding:20px}.kpi{max-width:850px}.viec a{font-size:16px}
+.dau-trang{display:grid;grid-template-columns:1fr 1fr;gap:16px}.dau-trang>div{min-width:0}
+.dau-trang .tong{display:flex;flex-direction:column;justify-content:center}.dau-trang .kpi b{font-size:clamp(23px,2.5vw,32px)}
+.dau-trang .kpi{margin:26px 0}.dau-trang .moi{margin-top:24px}.dau-trang .dau-so{line-height:1.65}}
 .moi{margin-top:15px;border-top:1px solid #ffffff30;padding-top:13px;display:flex;align-items:center;gap:4px;font-size:14px}
 .moi>*{flex:1}.moi div{text-align:right}.moi span,.moi small{color:#b7ddd6}.moi small{display:block}
 .tuoi{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}

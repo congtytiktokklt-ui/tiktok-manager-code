@@ -91,7 +91,11 @@ def hien_tai(goc=GOC):
         luc = dt.datetime.fromisoformat(d["luc"])
     except (KeyError, TypeError, ValueError):
         return {}
-    return tinh(d.get("nhan_vien") or [], luc, goc)
+    k = tinh(d.get("nhan_vien") or [], luc, goc)
+    # Tac vu thu ky 60 phut/lan. Cho them 30 phut de tranh bao nham khi may ban.
+    cach = (dt.datetime.now(tz=luc.tzinfo) - luc).total_seconds()
+    k["cu"] = cach > 5400 or cach < -300
+    return k
 
 
 def xu_huong(ds, ngay):

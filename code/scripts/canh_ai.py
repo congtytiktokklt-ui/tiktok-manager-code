@@ -15,6 +15,7 @@ Doi danh sach → day web ngay (link_web --day).
 """
 from __future__ import annotations
 
+import collections
 import datetime as dt
 import json
 import os
@@ -105,8 +106,35 @@ def gemini_tre() -> list[str]:
     return []
 
 
+def gemini_hong(gio: int = 24) -> list[str]:
+    """18/12: 17/12 Gemini hong 330/376 lan ma web khong bao (log van moi nen gemini_tre khong bat).
+    Bao khi trong `gio` gio qua co cau dao, hoac >=20 lan goi ma ti le thanh cong < 20%."""
+    try:
+        log_p = os.path.join(DA, "data", "gemini_yt", "log.jsonl")
+        moc = (dt.datetime.now() - dt.timedelta(hours=gio)).isoformat(timespec="seconds")
+        dong = []
+        with open(log_p, encoding="utf-8") as f:
+            for l in f:
+                try: r = json.loads(l)
+                except ValueError: continue
+                if str(r.get("luc", "")) >= moc and not str(r.get("viec", "")).startswith("test"):
+                    dong.append(r)
+        dong = dong[-30:]   # chi xet 30 lan goi gan nhat → sua xong la het bao ngay
+        ok = sum(1 for r in dong if r.get("ok") is True)
+        dao = sum(1 for r in dong if r.get("nguon") == "cau_dao")
+        loi = collections.Counter(" ".join(str(r.get("loi") or r.get("nguon")).split())[:70] for r in dong if r.get("ok") is not True)
+        if dao or (len(dong) >= 10 and ok / len(dong) < 0.2):
+            hay = loi.most_common(1)[0][0] if loi else "?"
+            return [f"lỗi hay gặp {gio}h qua: {hay}"]   # giu chu on dinh de khong ghi lai moi gio
+    except OSError:
+        pass
+    return []
+
+
 def main() -> int:
     thieu = task_thieu(); cu = lenh_cu(); gm = gemini_tre()
+    doi_gh = cap_nhat("gemini_hong", gemini_hong(), "Gemini xem video đang hỏng (kênh mới bị hoãn, không duyệt bừa)",
+                      "Nhắn Claude 'kiểm Gemini' — xem khoá API / model / hạn mức.")
     doi = cap_nhat("ai_ngung", thieu, "Nhân viên AI KHÔNG chạy hôm nay (quá giờ chưa có báo cáo)",
                    "Mở app Claude máy này xem tác vụ (hết hạn mức / app tắt / máy ngủ). Nhắn Claude 'chạy bù nhân viên AI' để làm bù.")
     doi |= cap_nhat("lenh_cu_chay_ngam", [f"PID {x}" for x in cu], "Lệnh nền của phiên Claude cũ còn chạy > 24 giờ",
@@ -119,6 +147,7 @@ def main() -> int:
                                   "tu_ngay": dt.date.today().isoformat(), "da_nhac_qua_han": False}
             cd.ghi(d); doi = True
     print(f"AI thiếu: {thieu or 'không'} · lệnh cũ chạy ngầm: {cu or 'không'} · Gemini trễ: {gm or 'không'}")
+    doi |= doi_gh
     if doi: cd.day_web()
     return 0
 

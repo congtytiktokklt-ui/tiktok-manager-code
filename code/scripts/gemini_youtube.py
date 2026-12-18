@@ -429,11 +429,21 @@ def _gemini_goi_1(parts: list[dict], schema_json: bool = True, model: str | None
     import gemini_web as gw
     gw_st = gw.trang_thai()
     if gw_st.get("san_sang"):
-        kq, tl, st = gw.hoi("\n\n".join(prompt_tho) or prompt_full, youtube_url=yt_url, timeout=max(120, timeout))
-        _ghi_log({"nguon": "gemini_web", "viec": viec, "ok": st == "ok"})
-        if st == "ok":
-            return kq, tl, "gemini_web"
-        return None, tl, "gemini_web_loi"
+        cau = "\n\n".join(prompt_tho) or prompt_full
+        if yt_url and schema_json:
+            # 18/12: Gemini web doi khi KHONG mo duoc video ma van doan theo tieu de → bat khai thật, khong xem duoc = loi
+            cau += ('\nAlso add field "da_xem_duoc": true ONLY if you actually watched the video frames; '
+                    'false if you could not access the video and are guessing from the title.')
+        for lan in range(2 if yt_url else 1):
+            kq, tl, st = gw.hoi(cau, youtube_url=yt_url, timeout=max(300, timeout))
+            khong_xem = bool(yt_url) and isinstance(kq, dict) and kq.get("da_xem_duoc") is not True
+            _ghi_log({"nguon": "gemini_web", "viec": viec, "ok": st == "ok" and kq is not None and not khong_xem,
+                      **({"loi": "khong xem duoc video (doan theo tieu de)"} if khong_xem else {})})
+            if st == "ok" and not khong_xem:
+                return kq, tl, "gemini_web"
+            if st != "ok" and st not in ("rong", "loi"):
+                break   # chua dang nhap / captcha / het tran → khong thu lai
+        return None, ("Gemini web khong xem duoc video" if khong_xem else tl), "gemini_web_loi"
 
     ly_do = (
         "Ca 3 tang Gemini deu chua san sang: "

@@ -101,6 +101,7 @@ for v, ly_do in hong:
     chon = None
     for b in ban:
         if b["id"] in da_lay or b["id"] == v["id"]: continue
+        if b["u"] == v["u"]: continue   # 18/12: cung acc Nord + cung server = Nord chi cho 1 ket noi → phai khac acc
         if any(kc(x, y) < 60 for x in v["gio"] for y in b["gio"]): continue
         chon = b; break
     if not chon:

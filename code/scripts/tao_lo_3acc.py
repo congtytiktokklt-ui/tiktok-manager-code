@@ -184,7 +184,8 @@ def tao_mot(n, thanh_pho, vi_tri):
             ban2 = json.load(open(os.path.join(DU_AN, "data", "nord_thanh_pho_us.json"), encoding="utf-8"))
             for c2 in thanh_pho:
                 for sv2 in sorted(ban2.get(c2, []), key=lambda x: x.get("load", 0)):
-                    if sv2["hostname"] not in dung and sv2["hostname"] != host and sv2.get("load", 0) <= LOAD_MAX:
+                    # 18/12: bo socks-us* (khong phai proxy https:89 → hong, xem chung_server_nord.py); chi lay usNNNN
+                    if sv2["hostname"].startswith("us") and sv2["hostname"] not in dung and sv2["hostname"] != host and sv2.get("load", 0) <= LOAD_MAX:
                         moi, city = sv2["hostname"], c2; break
                 if moi: break
         u, p = db("select proxy_username, proxy_password from profiles where id=?", pid)[0]

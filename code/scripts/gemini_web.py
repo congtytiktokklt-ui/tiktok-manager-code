@@ -152,6 +152,14 @@ def dang_nhap(cho_giay: int = 300) -> bool:
 
 
 def _lay_tra_loi_cuoi(pg) -> str:
+    # 18/12: JSON dai doi khi hien dang "cay" (JSON/Tree/Ma) → inner_text vo nat; lay chu goc trong code/pre neu co
+    try:
+        ma = pg.evaluate("""() => { const m=[...document.querySelectorAll('model-response message-content')].pop(); if(!m) return '';
+            return [...m.querySelectorAll('pre, code')].map(e=>e.textContent||'').sort((a,b)=>b.length-a.length)[0] || '' }""")
+        if ma and ma.strip()[:1] in "{[":
+            return ma.strip()
+    except Exception:
+        pass
     for sel in ("model-response message-content", "message-content .markdown", "model-response"):
         loc = pg.locator(sel)
         n = loc.count()
@@ -161,7 +169,30 @@ def _lay_tra_loi_cuoi(pg) -> str:
     return ""
 
 
-def hoi(prompt: str, youtube_url: str = "", timeout: int = 150) -> tuple[dict | list | None, str, str]:
+CHE_DO = "Hydrogen"   # 18/12: "Neon" (phan tich sau) mat ~150s chi de tra loi 1 cau "xin chao" → het gio, tra rong. Hydrogen = tro giup hang ngay, nhanh
+
+
+def _chon_che_do(pg) -> None:
+    """Chon che do Gemini nhanh cho cuoc tro chuyen nay (khong ep: loi thi giu che do dang co)."""
+    try:
+        for ten in (CHE_DO, "Neon", "Carbon", "Tự động", "Auto"):
+            nut = pg.locator(f'button:has-text("{ten}")').last
+            if nut.count() and nut.is_visible():
+                if CHE_DO in (nut.inner_text() or ""):
+                    return
+                nut.click(); time.sleep(1.2)
+                muc = pg.locator(f'gem-menu-item:has-text("{CHE_DO}"), [role=menuitem]:has-text("{CHE_DO}"), [role=menuitemradio]:has-text("{CHE_DO}")').first
+                if muc.count():
+                    muc.click(); time.sleep(1.0)
+                else:
+                    pg.keyboard.press("Escape")
+                return
+    except Exception:
+        try: pg.keyboard.press("Escape")
+        except Exception: pass
+
+
+def hoi(prompt: str, youtube_url: str = "", timeout: int = 300) -> tuple[dict | list | None, str, str]:
     """Hoi Gemini Pro qua Chrome rieng. -> (kq_json, text_tho, trang_thai)."""
     st = trang_thai()
     if not st["da_dang_nhap"]:
@@ -176,6 +207,8 @@ def hoi(prompt: str, youtube_url: str = "", timeout: int = 150) -> tuple[dict | 
 
     from playwright.sync_api import sync_playwright
     noi_dung = f"{youtube_url}\n\n{prompt}" if youtube_url else prompt
+    if "JSON" in prompt:
+        noi_dung += "\n\nWrite the JSON as plain text on one line. Do not use a code block, table or tree view."
     t0 = time.time()
     try:
         with sync_playwright() as p:
@@ -194,6 +227,7 @@ def hoi(prompt: str, youtube_url: str = "", timeout: int = 150) -> tuple[dict | 
 
                 o = pg.locator('rich-textarea div[contenteditable="true"], div[contenteditable="true"][role="textbox"], textarea').first
                 o.wait_for(state="visible", timeout=20000)
+                _chon_che_do(pg)
                 dem_cu = pg.locator("model-response").count()
                 o.click()
                 o.fill(noi_dung)
@@ -207,7 +241,9 @@ def hoi(prompt: str, youtube_url: str = "", timeout: int = 150) -> tuple[dict | 
                 han = time.time() + timeout
                 txt_cu, on_dinh = "", 0
                 while time.time() < han:
-                    if pg.locator("model-response").count() > dem_cu:
+                    # 18/12: "pending-response" con = Gemini dang nghi → chua doc (truoc day doc som / het gio khi chua tra loi)
+                    if (pg.locator("model-response").count() > dem_cu and pg.locator("pending-response").count() == 0
+                            and pg.locator('model-response [aria-busy="true"]').count() == 0):
                         txt = _lay_tra_loi_cuoi(pg)
                         if txt and txt == txt_cu:
                             on_dinh += 1

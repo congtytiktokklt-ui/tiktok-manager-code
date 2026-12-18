@@ -6,7 +6,7 @@ Chuyen vao data/luu_tru/<YYYY-MM>/ cac file LE nam ngay o data/ (khong dung thu 
   3. khong phai file quan trong (cau_hinh, kenh_youtube*, cho_duyet, kho_kenh_duyet, lo_* co mat khau, da_ban...);
   4. trong cung "ho" file (ten bo so, vd chay_lai_a_luong*_2911) van giu lai 3 file moi nhat.
 Them: nhat_ky/<thu muc lan chay> cu hon --ngay ngay → luu_tru/<YYYY-MM>/nhat_ky/.
-Chi XOA nhung thu tu sinh lai duoc: __pycache__, ban sao DB tam data/db_doi_hang_loat (co cookie, doi_hang_loat tu chep lai).
+Chi xoa tep .pyc va DB tam cu hon 24h khi khong co viec dang dung.
 Moi lan chuyen ghi data/don_rac/chuyen_<ngay>.json → hoan tac: py -X utf8 scripts/don_rac.py --hoan-tac data/don_rac/chuyen_<ngay>.json
 Bao cao: data/don_rac/bao_cao_<DDMM>.md (hien o tab Bao cao tren web).
 Task Windows "TiktokManager - don rac CN 4h30" (sau sao luu 3:30).
@@ -122,9 +122,8 @@ def main() -> None:
     chuyen = [f for f, ly in ket if not ly]
     thang = dt.date.today().strftime("%Y-%m")
     dich = os.path.join(DATA, "luu_tru", thang)
-    pyc = glob.glob(os.path.join(DA, "**", "__pycache__"), recursive=True)
-    db_tam = os.path.join(DATA, "db_doi_hang_loat")
-    xoa_db = os.path.isdir(db_tam) and time.time() - os.path.getmtime(db_tam) > 86400 and not dang_chay("doi_hang_loat")
+    from don_du_an import tep_tam, GOC
+    tam = tep_tam(GOC, a.that)
 
     nhat = []
     if a.that:
@@ -135,8 +134,6 @@ def main() -> None:
         for d in cu_nk:
             tu, toi = os.path.join(DA, "nhat_ky", d), os.path.join(dich, "nhat_ky", d)
             os.makedirs(os.path.dirname(toi), exist_ok=True); shutil.move(tu, toi); nhat.append({"tu": tu, "toi": toi})
-        for d in pyc: shutil.rmtree(d, ignore_errors=True)
-        if xoa_db: shutil.rmtree(db_tam, ignore_errors=True)
         os.makedirs(RA, exist_ok=True)
         if nhat:
             with open(os.path.join(RA, f"chuyen_{dt.date.today():%Y%m%d}.json"), "w", encoding="utf-8") as f:
@@ -149,7 +146,7 @@ def main() -> None:
          "", f"Chỉ CHUYỂN vào `data/luu_tru/{thang}/`, không xoá hẳn. Hoàn tác: `py -X utf8 scripts/don_rac.py --hoan-tac data/don_rac/chuyen_<ngày>.json`.", "",
          f"- File lẻ ở data/: {len(ket)} → chuyển **{len(chuyen)}**, giữ {len(giu)} (" + ", ".join(f"{k}: {v}" for k, v in dem_ly.items()) + ")",
          f"- Thư mục nhật ký cũ hơn {a.ngay} ngày: chuyển **{len(cu_nk)}**",
-         f"- Xoá thứ tự sinh lại: {len(pyc)} thư mục __pycache__" + (", bản sao DB tạm db_doi_hang_loat" if xoa_db else ""), ""]
+         f"- Tệp tạm đủ điều kiện dọn gồm {tam['pyc']} tệp Python và {tam['db']} tệp DB cũ", ""]
     if chuyen: w += ["## File chuyển"] + [f"- {f}" for f in chuyen] + [""]
     if cu_nk: w += ["## Nhật ký chuyển"] + [f"- {d}" for d in cu_nk]
     os.makedirs(RA, exist_ok=True)

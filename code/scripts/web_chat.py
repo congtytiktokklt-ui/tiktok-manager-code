@@ -23,7 +23,9 @@ THU = os.path.join(DA, "data", "web_chat")
 TOI_DA_CHAY = 2
 GIU_NGAY = 30
 MO_DAU = ("Ban dang tra loi qua WEB tren DIEN THOAI cua nguoi dung (khong phai ngoi truoc may). "
-          "Tra loi tieng Viet, ngan, de doc tren man hinh nho; viec rui ro van phai hoi truoc nhu luat CLAUDE.md.")
+          "Tra loi tieng Viet, ngan, de doc tren man hinh nho; viec rui ro van phai hoi truoc nhu luat CLAUDE.md. "
+          "Neu hoi tinh hinh hai may, doc py -X utf8 scripts/may_kia.py nhanh. May thieu so thi bao chua kiem. "
+          "Lenh o may kia di qua scripts/may_kia.py va giu khoa tai may dich. Khong tu lap lenh ghi khi mat phan hoi.")
 MO_HINH = {"opus": "Opus", "sonnet": "Sonnet", "haiku": "Haiku", "gemini": "Gemini (YT/NC)"}      # alias CLI → ten hien. 16/12: bo Fable, them Gemini
 MUC_NGHI = {"low": "Thấp", "medium": "Vừa", "high": "Cao", "xhigh": "Rất cao", "max": "Tối đa"}
 _khoa = threading.Lock()
@@ -124,7 +126,7 @@ def gui(cid: str | None, chu: str, mo_hinh: str = "sonnet", nghi: str = "medium"
         c["tin"].append({"ai": "ai", "chu": "", "cong_cu": [], "luc": time.time(), "xong": False, "mo_hinh": mo_hinh, "nghi": nghi})
         c["sua"] = time.time(); _ghi(c)
         lenh = [cl, "-p", chu, "--output-format", "stream-json", "--verbose", "--permission-mode", "auto",
-                "--model", mo_hinh, "--effort", nghi, "--append-system-prompt", MO_DAU]
+                "--model", mo_hinh, "--effort", nghi, "--append-system-prompt", loi_dan()]
         if c.get("phien"): lenh += ["--resume", c["phien"]]
         else: lenh += ["--name", "Web: " + chu[:40]]
         p = subprocess.Popen(lenh, cwd=DA, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,

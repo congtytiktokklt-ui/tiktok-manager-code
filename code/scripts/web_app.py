@@ -359,6 +359,7 @@ function dieuHanh(v,ma){
  <div class="nho">${f(v.loi)}/${f(v.luot)} lượt lỗi · ${top||'Chưa ghi nhận lỗi'}</div>
  ${dong(v.ket,'có lượt gần nhất lỗi tải',bao+'Kiểm tra dịch vụ tải trước khi đổi nguồn')}
  <h3>Nguồn video</h3>
+ ${v.mot?`<div class="nho">Một khung/ngày · ${f(v.mot.chua||0)} chưa có bài thành công · ${f(v.mot.moi||0)} chưa đủ 7 ngày · ${f(v.mot.cu||0)} từ 7 ngày</div>`:''}
  <div class="nho">${f(v.bat)} lịch bật · ${f(v.khung)} khung đăng/ngày · ${f(v.thieu_gio)} lịch thiếu giờ</div>
  ${dong(v.sap_het,'còn dưới 3 ngày video chờ',f(v.het)+' đã hết. Ước tính mỗi khung dùng 1 video')}
  <div class="nho">Đo được ${f(v.da_do)}/${f(v.bat)} nick bật lịch · ${f(v.tu_1k)} từ 1.000–9.999 · ${f(v.tu_10k)} từ 10.000 follow</div></details>`;

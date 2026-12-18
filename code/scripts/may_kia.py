@@ -15,6 +15,9 @@
 from __future__ import annotations
 
 import base64
+import json
+import time
+from concurrent.futures import ThreadPoolExecutor
 import os
 import subprocess
 import sys
@@ -37,14 +40,18 @@ def chay(ma: str, lenh: str, cho: int = 600) -> tuple[int, str]:
     """Chay `lenh` (PowerShell) o thu muc du an cua may `ma`. → (ma thoat, chu in ra)."""
     if ma not in NGUOI_DUNG: raise SystemExit(f"Chưa biết tên đăng nhập của {ma} (thêm vào NGUOI_DUNG trong scripts/may_kia.py)")
     ps = ("$ProgressPreference='SilentlyContinue'; [Console]::OutputEncoding=[Text.Encoding]::UTF8; $OutputEncoding=[Text.Encoding]::UTF8; "
-          f"Set-Location '{THU_MUC}'; {lenh}")
+          f"Set-Location -LiteralPath '{THU_MUC}' -ErrorAction Stop; "
+          f"if ((Get-Content -LiteralPath 'data/may.json' -Raw -Encoding UTF8 -ErrorAction Stop | ConvertFrom-Json -ErrorAction Stop).ma_may -ne '{ma}') "
+          "{ Write-Output 'Sai ma may, da dung'; exit 72 }; "
+          + lenh)
     ma_hoa = base64.b64encode(ps.encode("utf-16-le")).decode()
     # 06/12: ssh.exe cua Windows TREO khi stdout la pipe (gap khi phien dang chay qua SSH, vd M1 goi tiep sang M2)
     # → ghi ra tep tam roi doc lai
     import tempfile
     with tempfile.TemporaryFile() as fo, tempfile.TemporaryFile() as fe:
         r = subprocess.run(["ssh", "-n", "-o", "LogLevel=ERROR", "-o", "BatchMode=yes", "-o", "ConnectTimeout=10",
-                            "-o", "StrictHostKeyChecking=accept-new",
+                            "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=3",
+                            "-o", "StrictHostKeyChecking=yes",
                             f"{NGUOI_DUNG[ma]}@{_dia_chi(ma)}", f"powershell -NoProfile -NonInteractive -EncodedCommand {ma_hoa}"],
                            stdin=subprocess.DEVNULL, stdout=fo, stderr=fe, timeout=cho)
         fo.seek(0); fe.seek(0)
@@ -54,8 +61,44 @@ def chay(ma: str, lenh: str, cho: int = 600) -> tuple[int, str]:
     return r.returncode, ra
 
 
+def doc_nhanh(m):
+    # Chi doc. Khong bao gio tu lap lai lenh SSH khi mat phan hoi.
+    ma = m["ma"]
+    dc = "127.0.0.1:8686" if ma==cum.may_nay()["ma_may"] else m["dia_chi"]
+    t = time.monotonic()
+    try:
+        d = json.loads(cum._lay(dc, "/app/api/live", 9))
+        if d["may"]["ma_may"] != ma:
+            return dict(may=ma,loi="Sai máy")
+        q = d["dieu_hanh"]
+        s = q["su_co"]
+        return dict(may=ma,ms=round((time.monotonic()-t)*1000),luc=d["luc_live"],
+                    ban=d["may"].get("phien_ban_code"),quy_tac=q.get("quy_tac"),
+                    lich=q["bat"],mot=q.get("mot"),theo_gio=s["gan"],gan_nhat=s["cuoi"],
+                    giu_bu=s["cho"],quet=q["ngay"],doc=q["da_do"],dang_chat=d.get("chat_chay"))
+    except (OSError,ValueError,KeyError,TypeError,AttributeError) as e:
+        return dict(may=ma,loi=type(e).__name__)
+
+
+def nhanh():
+    ds=cum.ds_may(ca_may_nay=True)
+    with ThreadPoolExecutor(max_workers=4) as nhom:
+        kq=list(nhom.map(doc_nhanh,ds))
+    if len(kq)<2 or not all(x.get("quy_tac") for x in kq):
+        lech=None
+    else:
+        ten=set().union(*(x["quy_tac"] for x in kq))
+        lech=sorted(k for k in ten if len({x["quy_tac"].get(k) for x in kq})>1)
+    for x in kq:
+        x.pop("quy_tac",None)
+    return dict(may=kq,khac_quy_tac=lech)
+
+
 def main() -> None:
     toi = cum.may_nay()
+    if sys.argv[1:]==["nhanh"]:
+        print(json.dumps(nhanh(),ensure_ascii=False))
+        return
     if len(sys.argv) >= 3:
         kq, ra = chay(sys.argv[1], sys.argv[2])
         print(ra, end="")

@@ -20,7 +20,7 @@
 - Profile chưa đăng nhập / không có trong app → ghi lỗi rồi bỏ qua, không dừng cả lô.
 - Kết quả: <bảng>.ket_qua.jsonl cạnh file bảng; chạy lại thì bỏ qua profile đã OK.
 """
-import argparse, glob, json, os, re, shutil, sqlite3, sys, threading, time
+import argparse, json, os, re, sqlite3, sys, threading, time
 from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
@@ -52,13 +52,9 @@ def in_(chu):
 
 
 def doc_db():
-    """Bản sao profiles.db (+wal/shm) để đọc, không đụng DB app đang ghi."""
-    dich = DU_AN / 'data' / 'db_doi_hang_loat'
-    dich.mkdir(exist_ok=True)
-    for f in glob.glob(str(APP / 'profiles.db*')):
-        if f.endswith(('.db', '-wal', '-shm')):
-            shutil.copy2(f, dich / Path(f).name)
-    return sqlite3.connect(dich / 'profiles.db')
+    """Dùng kết nối chỉ đọc của dự án, không tạo bản sao chứa cookie."""
+    from db_app import ket_noi
+    return ket_noi()
 
 
 def sat_gio(slots, now):

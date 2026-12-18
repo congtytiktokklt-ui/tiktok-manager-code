@@ -10,6 +10,50 @@ import db_app
 from tinh_hinh_dang_bai import acc_da_ban, gio, nhom_loi
 
 
+def quy_tac():
+    # Chi doi chieu cac quy tac chung. Khong gui cau hinh ca may sang web.
+    import hashlib
+    import cum
+    from pathlib import Path
+    goc = Path(__file__).resolve().parents[1]/"data"
+    try:
+        ch = json.loads((goc/"cau_hinh.json").read_text(encoding="utf-8-sig"))
+        m = cum.may_nay()
+        def dau(v):
+            return hashlib.sha256(json.dumps(v,sort_keys=True).encode()).hexdigest()[:16]
+        def nhom(ds):
+            return dau([ch[k] for k in ds])
+        return {
+            "thi_truong":dau([ch["nuoc_khan_gia"],sorted(m.get("quoc_gia_chi") or []),sorted(m.get("quoc_gia_loai") or [])]),
+            "chu_de":dau([ch["chon_chu_de"],m.get("muc_tieu"),bool(m.get("chu_de_rieng"))]),
+            "nick_moi":nhom(["nick_moi_cho_ngay","nick_moi_bai_ngay","nuoi_profile_moi","tu_bat_lich_nick_moi","ho_so_nick_moi"]),
+            "van_hanh":nhom(["so_bai_ngay","tu_xoa_video_bi_go","muc_kho_profile","toi_da_profile_moi_acc_nord"])}
+    except (KeyError,OSError,ValueError,TypeError):
+        return None
+
+
+def quy_tac():
+    # Chi doi chieu cac quy tac chung. Khong gui cau hinh ca may sang web.
+    import hashlib
+    import cum
+    from pathlib import Path
+    goc = Path(__file__).resolve().parents[1]/"data"
+    try:
+        ch = json.loads((goc/"cau_hinh.json").read_text(encoding="utf-8-sig"))
+        m = cum.may_nay()
+        def dau(v):
+            return hashlib.sha256(json.dumps(v,sort_keys=True).encode()).hexdigest()[:16]
+        def nhom(ds):
+            return dau([ch[k] for k in ds])
+        return {
+            "thi_truong":dau([ch["nuoc_khan_gia"],sorted(m.get("quoc_gia_chi") or []),sorted(m.get("quoc_gia_loai") or [])]),
+            "chu_de":dau([ch["chon_chu_de"],m.get("muc_tieu"),bool(m.get("chu_de_rieng"))]),
+            "nick_moi":nhom(["nick_moi_cho_ngay","nick_moi_bai_ngay","nuoi_profile_moi","tu_bat_lich_nick_moi","ho_so_nick_moi"]),
+            "van_hanh":nhom(["so_bai_ngay","tu_xoa_video_bi_go","muc_kho_profile","toi_da_profile_moi_acc_nord"])}
+    except (KeyError,OSError,ValueError,TypeError):
+        return None
+
+
 def tin_hieu_tai():
     tep = os.path.join(os.environ.get("APPDATA", ""), "TiktokManager", "logs", "app.log")
     try:
@@ -56,6 +100,7 @@ def tinh(c, fl, kv, nay, can_soi=None):
     tu, den = (ngay-dt.timedelta(days=9)).isoformat(), moc[3]
     luot = db_app.luot_dang_thanh_cong(c)
     nhom = defaultdict(list)
+    mot = Counter()
     loi = Counter()
     cuoi = {}
     dem = 0
@@ -76,6 +121,9 @@ def tinh(c, fl, kv, nay, can_soi=None):
     ket = [p for p, ten in cuoi.items() if ten == "Lỗi tải video"]
     for p in sorted(lich):
         ngay_dang = [gio(t).date().isoformat() for t in luot.get(p, [])]
+        if lich[p] == 1:
+            loai = "chua" if not ngay_dang else ("moi" if min(ngay_dang) > (ngay-dt.timedelta(days=7)).isoformat() else "cu")
+            mot[loai] += 1
         if not ngay_dang or min(ngay_dang) > (ngay-dt.timedelta(days=7)).isoformat():
             nhom["non"].append(p)
             continue
@@ -96,7 +144,7 @@ def tinh(c, fl, kv, nay, can_soi=None):
     proxy = sum(bool(x.strip()) for x in ds[0].splitlines()) if ds and ds[0] else None
     nord = c.execute("select count(*) from nord_accounts").fetchone()[0]
     return dict(ngay=moc[0], bat=len(lich), da_do=len(gia), tu_1k=sum(1000<=x<10000 for x in gia),
-                proxy=proxy, nord=nord,
+                proxy=proxy, nord=nord, mot=dict(mot),
                 tu_10k=sum(x>=10000 for x in gia), khung=sum(lich.values()), thieu_gio=list(lich.values()).count(0),
                 sap_het=gon(can), het=sum(kho.get(p,0)==0 for p in can),
                 nhom={k:gon(v) for k,v in nhom.items()}, luot=dem, loi=sum(loi.values()),
@@ -111,6 +159,8 @@ def doc():
         d = tinh(c, web_do.fl_theo_ngay(), kv, nay)
         suc = su_co_dang.doc(c, nay)
         d["su_co"] = dict(suc, han=su_co_dang.han_muc(suc))
+        d["quy_tac"] = quy_tac()
+        d["quy_tac"] = quy_tac()
         try:
             import gon_may
             d["kho_may"] = gon_may.hien_tai()

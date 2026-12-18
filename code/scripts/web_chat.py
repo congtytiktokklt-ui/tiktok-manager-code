@@ -33,6 +33,11 @@ _chay: dict = {}          # id → Popen | Thread
 TIMEOUT_CHAT = 600
 
 
+def loi_dan():
+    import cum
+    return MO_DAU + f" Phien nay dang chay tren {cum.may_nay()['ma_may']}."
+
+
 def tim_claude() -> str | None:
     p = shutil.which("claude")
     if p: return p

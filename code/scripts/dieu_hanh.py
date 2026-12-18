@@ -32,28 +32,6 @@ def quy_tac():
         return None
 
 
-def quy_tac():
-    # Chi doi chieu cac quy tac chung. Khong gui cau hinh ca may sang web.
-    import hashlib
-    import cum
-    from pathlib import Path
-    goc = Path(__file__).resolve().parents[1]/"data"
-    try:
-        ch = json.loads((goc/"cau_hinh.json").read_text(encoding="utf-8-sig"))
-        m = cum.may_nay()
-        def dau(v):
-            return hashlib.sha256(json.dumps(v,sort_keys=True).encode()).hexdigest()[:16]
-        def nhom(ds):
-            return dau([ch[k] for k in ds])
-        return {
-            "thi_truong":dau([ch["nuoc_khan_gia"],sorted(m.get("quoc_gia_chi") or []),sorted(m.get("quoc_gia_loai") or [])]),
-            "chu_de":dau([ch["chon_chu_de"],m.get("muc_tieu"),bool(m.get("chu_de_rieng"))]),
-            "nick_moi":nhom(["nick_moi_cho_ngay","nick_moi_bai_ngay","nuoi_profile_moi","tu_bat_lich_nick_moi","ho_so_nick_moi"]),
-            "van_hanh":nhom(["so_bai_ngay","tu_xoa_video_bi_go","muc_kho_profile","toi_da_profile_moi_acc_nord"])}
-    except (KeyError,OSError,ValueError,TypeError):
-        return None
-
-
 def tin_hieu_tai():
     tep = os.path.join(os.environ.get("APPDATA", ""), "TiktokManager", "logs", "app.log")
     try:
@@ -159,7 +137,6 @@ def doc():
         d = tinh(c, web_do.fl_theo_ngay(), kv, nay)
         suc = su_co_dang.doc(c, nay)
         d["su_co"] = dict(suc, han=su_co_dang.han_muc(suc))
-        d["quy_tac"] = quy_tac()
         d["quy_tac"] = quy_tac()
         try:
             import gon_may

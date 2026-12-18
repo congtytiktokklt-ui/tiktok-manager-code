@@ -331,7 +331,14 @@ function tinhHinh(ds){
     <div>${f(s.lien)} lượt lỗi liên tiếp trong 24 giờ. Lịch đăng chính giữ nguyên.</div></details>
     </div>`;
  }).join('');
- return '<section class="the uu-tien"><h2>Đăng bài · 60 phút qua</h2><div class="may-luoi">'+bao+'</div></section>';
+ const ten={thi_truong:'thị trường',chu_de:'chủ đề',nick_moi:'nick mới',van_hanh:'vận hành'};
+ const qt=ds.map((d,i)=>d?.may?.ma_may===DS_MAY[i].ma?d?.dieu_hanh?.quy_tac:null);
+ let so='Chưa đủ dữ liệu để so quy tắc giữa các máy.';
+ if(qt.length===DS_MAY.length && qt.length>=2 && qt.every(q=>Object.keys(ten).every(k=>q?.[k]))){
+   const lech=Object.keys(ten).filter(k=>qt.some(q=>q[k]!==qt[0][k])).map(k=>ten[k]);
+   so=lech.length?'Các máy khác nhau về '+lech.join(', ')+'.':'Các máy cùng quy tắc thị trường, chủ đề, nick mới và vận hành.';
+ }
+ return '<section class="the uu-tien"><h2>Đăng bài · 60 phút qua</h2><div class="may-luoi">'+bao+'</div><div class="nho">'+so+'</div></section>';
 }
 function dungLuong(v){
  const k=v?.kho_may;

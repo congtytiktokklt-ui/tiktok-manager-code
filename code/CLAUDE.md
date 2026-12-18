@@ -19,7 +19,7 @@ Bộ script Python (Windows) vận hành hàng trăm profile TikTok trong app **
 - Code: comment/tên biến tiếng Việt không dấu (`chay`, `doi_ho_so`).
 
 ## Cụm nhiều máy
-- "Máy này" = `data/may.json` của máy phiên đang chạy (phiên có thể chạy qua SSH ở máy kia). Hỏi tình hình cụm → `py -X utf8 scripts/may_kia.py`; số cả cụm `scripts/cum.py`; lệnh ở máy kia `may_kia.py <M1|M2> "<PowerShell>"` (ghi vẫn hỏi trước/chạy thử). Trả lời tách số từng máy.
+- "Máy này" = `data/may.json` của máy phiên đang chạy (có thể qua SSH). Hỏi tình hình cụm → `py -X utf8 scripts/may_kia.py nhanh` (tách số từng máy, thiếu báo chưa kiểm), kiểm SSH bỏ `nhanh`; số cả cụm `scripts/cum.py`; lệnh ở máy kia `may_kia.py <M1|M2> "<PowerShell>"` (ghi vẫn hỏi trước/chạy thử, giữ khóa tại máy đích, mất phản hồi không tự lặp lệnh ghi).
 - **Chung não**: `kho_chung.py` 30 phút/lần mỗi máy, gộp 3 chiều qua GitHub nhánh `chung`: code, skill, bài học (`tasks/lessons_<mã>.md`), tri thức, lời dặn AI (`tac_vu_ai/`), bộ nhớ Claude (trừ tệp `may-nay-*`), sổ việc (`tasks/todo_<mã>.md` — máy kia đang làm gì, đọc tại chỗ). KHÔNG chép tay tệp sang máy kia — sửa xong `py -X utf8 scripts/kho_chung.py --that`. Xung đột → `data/kho_chung/xung_dot.txt`.
 - Việc chung cả cụm không gán cứng: `cum.py phu-trach <viec>` → máy đầu đang bật làm. Mỗi acc Nord / file nick chỉ ở 1 máy. Link cho người dùng luôn là Cloudflare (`scripts/link_web.py`), không localhost. Thêm máy: `tai_lieu/cum/BAT_DAU_O_DAY.md`.
 - **Điện thoại = khoa hồi sức** (M2, app `C:\code\phone_tiktok`): `py -X utf8 scripts/dien_thoai.py trang-thai | giuong 03 | nhat-ky | lenh <tên> … --that` — đọc `C:\code\phone_tiktok\HUONG_DAN_AI.md`. Máy Nord chạy so le, chung hàng chờ `data/dieu_phoi` với trình duyệt PC.

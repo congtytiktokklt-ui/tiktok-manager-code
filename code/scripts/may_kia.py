@@ -1,6 +1,7 @@
 """CHAY LENH O MAY KHAC TRONG CUM QUA SSH (06/12/2026) — de 1 phien Claude biet va lam viec tren CA 2 may.
 
     py -X utf8 scripts/may_kia.py                         # may nay la ai + thu SSH toi moi may khac
+    py -X utf8 scripts/may_kia.py nhanh                   # doc so song song, khong chay lenh SSH
     py -X utf8 scripts/may_kia.py M1 "py -X utf8 scripts/cong_ty.py"     # chay lenh trong thu muc du an cua M1
     py -X utf8 scripts/may_kia.py M2 "Get-Content data/cong_ty/tom_tat.md -Encoding utf8"
 
@@ -15,6 +16,7 @@
 from __future__ import annotations
 
 import base64
+import http.client
 import json
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -64,9 +66,9 @@ def chay(ma: str, lenh: str, cho: int = 600) -> tuple[int, str]:
 def doc_nhanh(m):
     # Chi doc. Khong bao gio tu lap lai lenh SSH khi mat phan hoi.
     ma = m["ma"]
-    dc = "127.0.0.1:8686" if ma==cum.may_nay()["ma_may"] else m["dia_chi"]
     t = time.monotonic()
     try:
+        dc = "127.0.0.1:8686" if ma==cum.may_nay()["ma_may"] else m["dia_chi"]
         d = json.loads(cum._lay(dc, "/app/api/live", 9))
         if d["may"]["ma_may"] != ma:
             return dict(may=ma,loi="Sai máy")
@@ -76,7 +78,7 @@ def doc_nhanh(m):
                     ban=d["may"].get("phien_ban_code"),quy_tac=q.get("quy_tac"),
                     lich=q["bat"],mot=q.get("mot"),theo_gio=s["gan"],gan_nhat=s["cuoi"],
                     giu_bu=s["cho"],quet=q["ngay"],doc=q["da_do"],dang_chat=d.get("chat_chay"))
-    except (OSError,ValueError,KeyError,TypeError,AttributeError) as e:
+    except (OSError,ValueError,KeyError,TypeError,AttributeError,EOFError,http.client.HTTPException) as e:
         return dict(may=ma,loi=type(e).__name__)
 
 
@@ -84,7 +86,8 @@ def nhanh():
     ds=cum.ds_may(ca_may_nay=True)
     with ThreadPoolExecutor(max_workers=4) as nhom:
         kq=list(nhom.map(doc_nhanh,ds))
-    if len(kq)<2 or not all(x.get("quy_tac") for x in kq):
+    if len(kq)<2 or not all(isinstance(x.get("quy_tac"),dict) and x["quy_tac"] and
+                            all(isinstance(v,str) and v for v in x["quy_tac"].values()) for x in kq):
         lech=None
     else:
         ten=set().union(*(x["quy_tac"] for x in kq))

@@ -56,6 +56,7 @@ dem = Counter(v["host"] for v in P.values())
 TU = lambda gio: (dt.datetime.utcnow() - dt.timedelta(hours=gio)).isoformat()
 OK48 = {r[0] for r in q("select distinct profile_id from post_history where result='success' and posted_at>=?", TU(48))}
 OK24 = {r[0] for r in q("select distinct profile_id from post_history where result='success' and posted_at>=?", TU(24))}
+OK72 = {r[0] for r in q("select distinct profile_id from post_history where result='success' and posted_at>=?", TU(72))}
 LOI_CUOI = {r[0]: r[1] or "" for r in q("select profile_id, error from post_history where id in (select max(id) from post_history group by profile_id)")}
 LOI_PROXY = re.compile(r"tunnel|proxy|407|Proxy die", re.I)
 
@@ -67,6 +68,10 @@ for v in P.values():
         hong.append((v, "dedicated" if h in DED else "socks"))
     elif v["bat"] and h not in THUONG and v["id"] not in OK48 and LOI_PROXY.search(LOI_CUOI.get(v["id"], "")):
         hong.append((v, "chet"))   # server ngoai danh sach thuong + 48h khong bai OK + loi cuoi la loi proxy
+    elif not v["acc"] and h not in THUONG and re.match(r"(ca-)?us\d+\.", h or ""):
+        # 18/12: profile CHUA dang nhap o server My da bi Nord go (khong con trong API) → dang nhap "Proxy die ... iphey" mai.
+        # Truoc chi xet nick bat lich → 35 profile cho dang nhap o M2 bi bo sot.
+        hong.append((v, "server go"))
 if "--chi-nick" in sys.argv:
     hong = [x for x in hong if x[0]["acc"]]
 # 17/12: --id=822,843 → chi dinh profile (vd nick US dang o server nuoc khac), bo qua dieu kien "hong"
@@ -77,8 +82,12 @@ hong.sort(key=lambda x: (not x[0]["bat"], not x[0]["acc"], x[0]["id"]))   # nick
 hong = hong[:TOI_DA]
 
 # 2) Ban ghep: server thuong, M2 dung cho dung 1 profile, khong phai server may khac / dien thoai
-ban = [v for v in P.values() if v["host"] in THUONG and dem[v["host"]] == 1 and v["host"] not in KHAC
-       and (v["id"] in OK24 or not v["acc"])]   # server dang dang bai OK 24h (hoac profile trong o server thuong)
+# 18/12: chi chan server may khac / dien thoai THAT SU dang dung (danh sach), KHONG ap luat chia chan/le: server M2 da dung san
+# (ca server "nua cua M1" tu truoc 16/12) van la IP cua M2 → ghep them 1 nick M2 khong trung IP voi may khac. Truoc: 307 server bi loai.
+KHAC_THAT = {str(h).strip().lower() for h in set.__iter__(KHAC)}
+ban = [v for v in P.values() if v["host"] in THUONG and dem[v["host"]] == 1 and v["host"].lower() not in KHAC_THAT
+       and (v["id"] in OK72 or not v["acc"])]   # server co bai OK 72h (hoac profile trong o server thuong)
+# 18/12: truoc la 24h → ngay dang bai loi ky (M2 0 bai OK tu 09:46) thi "het ban ghep" 56/64 du con 344 server 1 profile
 # view gan nhat (data/luot_xem/<ddmm>.jsonl moi nhat): nick it view ghep truoc, nick ngon de sau cung
 import glob
 VIEW = {}

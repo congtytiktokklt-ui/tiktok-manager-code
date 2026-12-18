@@ -147,6 +147,23 @@ def server_ghep(u_moi):
     _, _, pid, h = min(ban)
     return h, pid
 
+def dang_ky_kho(ids):
+    """18/12: profile tao TAY (khong qua buoi_sang) khong co trong kho_dang_ky.json → nick_moi.py khong bao gio gan nick
+    (M2 28 profile #753-#799 nam trong tu 13-15/12). Tao xong la dang ky kho; bo nuoi (cau_hinh nuoi_profile_moi=false)
+    thi danh dau da_nuoi luon. Tra ve so id moi them."""
+    ids = {int(i) for i in ids}
+    if not ids: return 0
+    bs_dir = os.path.join(DU_AN, "data", "buoi_sang")
+    def _them(ten):
+        tep = os.path.join(bs_dir, ten)
+        try: cu = set(json.load(open(tep, encoding="utf-8")))
+        except (OSError, ValueError): cu = set()
+        if ids - cu: json.dump(sorted(cu | ids), open(tep, "w", encoding="utf-8"))
+        return len(ids - cu)
+    n = _them("kho_dang_ky.json")
+    if not _doc_cau_hinh().get("nuoi_profile_moi", True): _them("da_nuoi.json")
+    return n
+
 def tao_mot(n, thanh_pho, vi_tri):
     ten = f"{TIEN_TO}{n}"
     co = db("select id, length(coalesce(profile_json, '')) from profiles where name=? and deleted_at is null", ten)
@@ -208,6 +225,7 @@ def tao_mot(n, thanh_pho, vi_tri):
     print(f"{now()} {ten}: OK id={pid} {host.split('.')[0]} {city} | {acc_that}{tam}{ghi_chu}")
     out.write(json.dumps({"ten": ten, "id": pid, "host": host, "city": city, "acc": acc_that, "acc_dich": nhan(dich),
                           "nord_account_id": na}, ensure_ascii=False) + "\n"); out.flush()
+    dang_ky_kho([pid])
     return vi_tri, so_song
 
 def doi_ve_acc_dich(tep, that):
@@ -234,6 +252,11 @@ def doi_ve_acc_dich(tep, that):
 if __name__ == "__main__":
     so = [a for a in sys.argv[1:] if not a.startswith("--")]
     tu, den = int(so[0]), int(so[1]); vi_tri = int(so[2]) if len(so) > 2 else 0
+    if "--dang-ky-kho" in sys.argv:   # 18/12: dang ky kho cho profile lo da tao (ket_qua_tao_<tu>.jsonl), chua dang nhap
+        tep = os.path.join(DU_AN, f"ket_qua_tao_{tu}.jsonl")
+        ids = [x["id"] for x in map(json.loads, open(tep, encoding="utf-8")) if tu <= int(str(x["ten"])[len(TIEN_TO):] or 0) <= den]
+        trong = {r[0] for r in db("select id from profiles where deleted_at is null and coalesce(tiktok_account,'')='' and coalesce(cookie,'')=''")}
+        print(f"Đăng ký kho: {dang_ky_kho([i for i in ids if i in trong])} id mới / {len(ids)} trong lô"); sys.exit(0)
     if "--doi-ve-acc-dich" in sys.argv:
         doi_ve_acc_dich(f"ket_qua_tao_{tu}.jsonl", "--that" in sys.argv); sys.exit(0)
     try:   # 10/12: cap nhat server cac may khac da dung truoc khi chon server (toi da 10 phut/lan)

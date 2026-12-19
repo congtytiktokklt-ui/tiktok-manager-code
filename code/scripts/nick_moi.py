@@ -8,7 +8,7 @@ HOP THU: Downloads\\Acc tik tok\\*.txt — moi dong 1 nick, cot cach nhau "|": u
   File da nhan → chuyen sang Downloads\\Acc tik tok\\da_nhan\\. Nick trung (da co trong data/lo_*.json) → bo qua, ghi bao cao.
   11/12: hoi ca may khac qua SSH; acc da o may khac → KHONG nhan, de rieng o trung_may_khac\\. Khong bao gio ghi de file.
 GAN: profile trong da nuoi (cung dinh nghia kho cua buoi_sang.py), xoay vong theo acc Nord. Thieu profile → nick cho lan sau.
-DANG NHAP: chay.py --phase 12, moi acc Nord 1 luong (1 profile mo/acc), --dong-sau --thu-lai-proxy 2. XAC NHAN bang DB
+DANG NHAP: chay.py --phase 12, moi acc Nord 1 luong (1 profile mo/acc), --dong-sau --thu-lai-proxy 6 (19/12: 2 vong qua it — 1 server loi thoang qua la ca luong bo do toi sang). XAC NHAN bang DB
   (co @ + cookie + sec_uid), khong tin chu "Xong" trong log.
 THU LAI (data/nick_moi/trang_thai.json): "Outlook chua co thu ma" → --phase 2 sau 6 gio; Microsoft chan (qua nhieu lan sai,
   Password sign-in isn't available, 429) → --phase 12 sau 6 gio; toi da 2 lan. "Maximum number of attempts", banned, 2FA la
@@ -243,7 +243,7 @@ def dang_nhap(pids, tt, thu_muc):
             json.dump(dong, open(tep, "w", encoding="utf-8"), ensure_ascii=False)
             with open(os.path.join(thu_muc, f"luong{i}_phase{phase}.log"), "w", encoding="utf-8") as log:
                 subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(DA, "chay.py"), tep, "--phase", str(phase),
-                                "--cung-luc", "1", "--dong-sau", "--thu-lai-proxy", "2"], cwd=DA, stdout=log, stderr=subprocess.STDOUT)
+                                "--cung-luc", "1", "--dong-sau", "--thu-lai-proxy", "6"], cwd=DA, stdout=log, stderr=subprocess.STDOUT)
 
     luong = []
     for i, (nord, theo_phase) in enumerate(nhom.items(), 1):

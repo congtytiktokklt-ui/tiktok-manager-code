@@ -41,12 +41,11 @@ def cho(c, p):
 
 
 def kiem(c, p, cu, doi_kenh, bo_cu=0):
-    from tang_bai import TN_FILES, jl
+    from tang_bai import tn_dang_chay
     from hen_bat_lich import con_hop_le
     can(p not in soi_studio.acc_da_ban(c) | soi_studio.acc_beta(c) and not con_hop_le([p]), "ho so khong hop le")
     can(p not in bao_ve_kenh.danh_sach(), "nick bao ve")
-    for f in TN_FILES:
-        can(not re.search(r'"pid":\s*'+str(p)+r'\b', json.dumps(jl(str(DATA / f), {}))), "thi nghiem")
+    can(p not in tn_dang_chay(), "thi nghiem")   # 19/12: chi thi nghiem con chay (da chot/het han thi tha)
     can(not soi_studio.sat_gio_dang(cu["timeSlots"], 15), "sat gio dang")
     can(cu["contentType"] == "short" and cu["videoSource"] == "youtube", "khong phai Shorts")
     can(not doi_kenh or not cu["enabled"], "lich da bat")

@@ -32,6 +32,21 @@ def jl(p, mac=None):
     except (OSError, ValueError): return mac
 
 
+def tn_dang_chay():
+    """19/12: pid trong thi nghiem CON CHAY (TN_FILES) — luat tang bai / doi kenh / doi nguon bo qua cac nick nay.
+    Thi nghiem DA CHOT (trang_thai da_chot*/xong*/huy*/dong*) hoac da qua ngay so_ket_qua → THA nick ve luat thuong.
+    Truoc 19/12 loai MOI pid trong tep bat ke trang thai → M1 152 nick ket 1 bai/ngay, khong doi kenh (hashtag_tran75 chot 14/12,
+    kenh_nho chot 14/12, gio_0812 xong 18/12)."""
+    hom, tn = f"{dt.date.today()}", set()
+    for f in TN_FILES:
+        d = jl(os.path.join(DA, "data", f), {}) or {}
+        if not isinstance(d, dict): continue
+        if str(d.get("trang_thai") or "").startswith(("da_chot", "xong", "huy", "dong")): continue
+        if str(d.get("so_ket_qua") or "9999")[:10] < hom: continue
+        tn |= {int(x) for x in re.findall(r'"pid": (\d+)', json.dumps(d))}
+    return tn
+
+
 def ghi(m):
     d = f"{dt.datetime.now():%d/%m %H:%M} {m}"; print(d)
     with open(LOG, "a", encoding="utf-8") as f: f.write(d + "\n")
@@ -76,8 +91,7 @@ def main(that=None):
     lich = {p: json.loads(t or "[]") for p, t, f in c.execute(
         "select s.profile_id, s.time_slots, p.folder_id from profile_schedules s join profiles p on p.id=s.profile_id "
         "where s.enabled=1 and p.deleted_at is null") if f == nuoi}
-    tn = set()
-    for f in TN_FILES: tn |= {int(x) for x in re.findall(r'"pid": (\d+)', json.dumps(jl(os.path.join(DA, "data", f), {})))}
+    tn = tn_dang_chay()
     tt = jl(dtb.TT, {}) or {}
     ng = dtb.ngay_gan(); vids, tep = dtb.video_gan(ng); go = dtb.bi_go_7_ngay()
     dau = {p: t for p, t in c.execute("select profile_id, min(posted_at) from post_history where result='success' group by profile_id")}

@@ -22,7 +22,7 @@ S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.pat
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 import db_app, soi_studio as ss
 import dieu_tiet_bai as dtb
-from tang_bai import TN_FILES, jl
+from tang_bai import jl, tn_dang_chay
 
 MAX_NGAY = 25
 TANG_GIU = 3   # 09/12: nick tang >= 3 follower trong 3 lan quet gan nhat = dang len, giu kenh
@@ -57,8 +57,7 @@ def danh_sach():
     nuoi = c.execute("select id from folders where name='Acc đang nuôi'").fetchone()[0]
     bat = [p for p, f in c.execute("select s.profile_id, p.folder_id from profile_schedules s join profiles p on p.id=s.profile_id "
                                    "where s.enabled=1 and p.deleted_at is null") if f == nuoi]
-    tn = set()
-    for f in TN_FILES: tn |= {int(x) for x in re.findall(r'"pid": (\d+)', json.dumps(jl(os.path.join(DA, "data", f), {})))}
+    tn = tn_dang_chay()   # 19/12: thi nghiem da chot/het han thi tha nick (truoc giu mai)
     bv = {int(k) for k in (jl(os.path.join(DA, "data", "nick_bao_ve.json"), {}) or {}).get("nick", {})}
     tt = jl(dtb.TT, {}) or {}
     from web_do import fl_theo_ngay

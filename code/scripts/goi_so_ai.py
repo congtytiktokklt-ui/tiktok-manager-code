@@ -123,6 +123,11 @@ def goi() -> dict:
     for x in tn:
         if x["ngay_so"] and x["ngay_so"] <= dt.date.today().isoformat():
             canh.append(("VANG", f"Đến hạn {x['ma']} · {x['ket_luan']} · kiểm mẫu, không nhân rộng khi thiếu số hoặc chưa rõ"))
+    # 19/12: luat da duyet co LAM THAT khong (scripts/soat_luat.py, task 11:30) — truoc day task bao 'chay OK' ma luat
+    # tang bai / doi kenh ket ~10 ngay khong ai thay. Moi canh bao la viec cua Van hanh: sua goc hoac dua cho_duyet.
+    sl = _j(f"data/soat_luat/{dt.date.today():%d%m}.json")
+    if sl is None: canh.append(("VANG", "Chưa có soát luật tự động hôm nay — chạy py -X utf8 scripts/soat_luat.py"))
+    for x in (sl or {}).get("canh_bao") or []: canh.append(("VANG", "luật tự động: " + x))
     bang = web_do.chu_de()
     if bang.get("ngay_quet") != dt.date.today().isoformat() or not moc.get("bien_dong"):
         canh.append(("VANG", "Chưa đủ hai ngày quét liên tiếp mới nhất, không suy diễn số tăng"))

@@ -1,61 +1,56 @@
 {
- "luc": "2026-12-18 18:32",
+ "luc": "2026-12-19 18:31",
  "that": true,
  "tu_khoa": [
   {
    "chu_de": "nha cua - xay dung",
-   "key": "tailgate secret shorts"
+   "key": "morph paper tape folder shorts"
   },
   {
    "chu_de": "meo vat - DIY",
-   "key": "heart bobo balloon learn shorts"
+   "key": "terrazzo floor repair shorts"
   },
   {
    "chu_de": "nau an - cong thuc",
-   "key": "camembert bakedcheese shorts"
-  },
-  {
-   "chu_de": "quan su - chien tranh",
-   "key": "marines militarylife shorts"
+   "key": "5 minute breakfast rolls"
   },
   {
    "chu_de": "ve - nghe thuat",
-   "key": "dollar bill origami shorts"
+   "key": "dollarorigami moneyorigami shorts"
   },
   {
-   "chu_de": "nha cua - xay dung",
-   "key": "morph tools tape shorts"
-  },
-  {
-   "chu_de": "thien nhien - sinh ton",
-   "key": "surviving night deep shorts"
-  },
-  {
-   "chu_de": "nau an - cong thuc",
-   "key": "baked camembert recipe shorts"
-  },
-  {
-   "chu_de": "thien nhien - sinh ton",
-   "key": "surviving night deep snow shorts"
+   "chu_de": "quan su - chien tranh",
+   "key": "marine corps reality"
   },
   {
    "chu_de": "meo vat - DIY",
-   "key": "make xmas deer balloons shorts"
-  },
-  {
-   "chu_de": "quan su - chien tranh",
-   "key": "marine corps reality shorts"
-  },
-  {
-   "chu_de": "ve - nghe thuat",
-   "key": "sprunki retake human shorts"
-  },
-  {
-   "chu_de": "hai - fail",
-   "key": "motor mechanic funny shorts"
+   "key": "stop scrubbing moldy shorts"
   }
  ],
  "da_cham": 15,
- "dat": 0,
- "kenh_dat": []
+ "dat": 2,
+ "kenh_dat": [
+  {
+   "cid": "UCCj956IF62FbT7Gouszaj9w",
+   "handle": "@BBC",
+   "ten": "BBC",
+   "sub": null,
+   "trung_vi": 6900,
+   "chu_de_lon": "?",
+   "ngach_nho": "?",
+   "key": "5 minute breakfast rolls",
+   "link": "https://www.youtube.com/@BBC/shorts"
+  },
+  {
+   "cid": "UC-SJ6nODDmufqBzPBwCvYvQ",
+   "handle": "@CBSMornings",
+   "ten": "CBS Mornings",
+   "sub": null,
+   "trung_vi": 5300,
+   "chu_de_lon": "?",
+   "ngach_nho": "?",
+   "key": "marine corps reality",
+   "link": "https://www.youtube.com/@CBSMornings/shorts"
+  }
+ ]
 }

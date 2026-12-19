@@ -44,9 +44,11 @@ def profile_hop_le(pids):
         elif pid in co_kenh: bo[pid] = "đã có kênh"
         else: ok.append(pid)
     host = {r[0]: (r[1] or "").split(".")[0] for r in c.execute("select id, proxy_host from profiles")}
-    cu = [(pid, [int(x[:2]) * 60 + int(x[3:]) for x in json.loads(ts)], bool(sp))
-          for pid, ts, sp in c.execute("select s.profile_id, s.time_slots, s.split_enabled from profile_schedules s join profiles p on p.id=s.profile_id "
-                                   "where s.enabled=1 and p.deleted_at is null")]
+    # 19/12: 'chiem 25 phut' chi lich chia phan khong phai 'short' (xep_gio.chiem_25)
+    import xep_gio
+    cu = [(pid, [int(x[:2]) * 60 + int(x[3:]) for x in json.loads(ts)], xep_gio.chiem_25(sp, ct))
+          for pid, ts, sp, ct in c.execute("select s.profile_id, s.time_slots, s.split_enabled, s.content_type from profile_schedules s "
+                                           "join profiles p on p.id=s.profile_id where s.enabled=1 and p.deleted_at is null")]
     return ok, bo, host, cu
 
 

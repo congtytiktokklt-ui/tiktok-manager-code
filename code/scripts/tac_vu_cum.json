@@ -58,6 +58,18 @@
    "gioi_han_phut": 20
   },
   {
+   "ten": "doi kenh nick cham 10h40 14h40",
+   "may": "ca",
+   "lenh": "scripts\\doi_kenh_tu_dong.py --that",
+   "log": "data\\doi_kenh_tu_dong\\log_task.txt",
+   "kieu": "ngay",
+   "gio": [
+    "10:40",
+    "14:40"
+   ],
+   "gioi_han_phut": 90
+  },
+  {
    "ten": "nick moi moi gio",
    "may": "ca",
    "lenh": "scripts\\nick_moi.py --that",

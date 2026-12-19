@@ -153,10 +153,10 @@ def main():
 
 if __name__ == "__main__":
     main()
-    # 08/12 (nguoi dung duyet ke hoach 10k): sau dieu tiet -> luat tang bai (qua 7 ngay sach len 2, ngoi sao T len 3)
-    # roi luat tu doi kenh nick chet view (chi luot 08:10). Loi o day khong lam hong dieu tiet.
-    for _ten in ("tang_bai", "doi_kenh_tu_dong"):
-        if _ten == "doi_kenh_tu_dong" and dt.datetime.now().hour >= 12: continue
+    # 08/12 (nguoi dung duyet ke hoach 10k): sau dieu tiet -> luat tang bai (qua 7 ngay sach len 2, ngoi sao T len 3).
+    # 19/12: BO doi_kenh_tu_dong khoi day (08:10 luot xem chua do xong → gan nhu 0 nick/ngay; task 20' cat giua chung)
+    #        → task rieng "doi kenh nick cham 10h40 14h40" (scripts/tac_vu_cum.json). Loi o day khong lam hong dieu tiet.
+    for _ten in ("tang_bai",):
         try:
             __import__(_ten).main("--that" in sys.argv)
         except Exception as _loi:

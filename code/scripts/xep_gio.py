@@ -1,7 +1,8 @@
 """XEP GIO DANG TOI UU cho nick moi (29/11) — thay chuoi_89.xep_gio (tham lam, rai deu 720/N, khong biet gio nao tot).
 
 Moi profile 2 bai/ngay cach 12 gio (x, x+720). Chon x trong 720 phut co DIEM cao nhat, trong cac x HOP LE:
-  RANG BUOC (giu nguyen kiem_gian_cach_0311 / chuoi_89): cung server >= 20', cung thanh pho >= 5', profile chia phan chiem 25',
+  RANG BUOC (giu nguyen kiem_gian_cach_0311 / chuoi_89): cung server >= 20', cung thanh pho >= 5', profile chia phan chiem 25'
+  (19/12: chi lich chia phan KHONG phai 'short' — xem chiem_25),
   khung 3 phut <= 6 bai.
   DIEM = he so gio(x) + he so gio(x+720) - PHAT_TAI * (so bai da xep trong +-7 phut quanh x va x+720)
   HE SO GIO (theo gio mien Dong My, ET = UTC-5): tron giua
@@ -26,6 +27,14 @@ K_BAYES, PHAT_TAI, LECH_ET = 40, 0.08, -5
 def bai_moi_phut():
     try: return max(1, int(json.load(open(os.path.join(DA, "data", "cong_ty", "cau_hinh.json"), encoding="utf-8")).get("bai_moi_phut", 1)))
     except (OSError, ValueError, TypeError): return 1   # ET = UTC-5 (gio mua dong); VN = UTC+7 → ET = VN - 12
+
+
+def chiem_25(split_enabled, content_type) -> bool:
+    """19/12: lich CHIEM 25' (profile cung thanh pho/server khong bat dau trong 25' do) chi khi chia phan VA lich khong phai 'short'.
+    Tu 01/12 moi lich deu split_enabled=1 + split_random_one=1 (chi cat 1 khuc 3p) → truoc day MOI nick bi tinh 25' → het khung gio:
+    tang_bai M1 'khong tim duoc khung gio hop le' 70 nick/luot (19/12), nick qua 7 ngay ket 1 bai/ngay.
+    Do 48h (19/12): lich 'short' dang xong trung vi 1', p95 4-5' (M1 1806 bai, M2 929 bai); lich 'both' p95 27' → giu 25'."""
+    return bool(split_enabled) and (content_type or "both") != "short"
 
 
 def gio_et_cua_phut_vn(m):

@@ -33,7 +33,8 @@ KHOA = os.path.join(OUT, "dang_chay.lock")
 DDMM = dt.datetime.now().strftime("%d%m")
 BAO_CAO = os.path.join(OUT, f"bao_cao_{DDMM}.md")
 CHO_THU_LAI_GIO, TOI_DA_LAN = 6, 2
-KHONG_THU = ("Maximum number of attempts", "banned", "2FA", "email lạ", "suspended")
+KHONG_THU = ("Maximum number of attempts", "banned", "2FA", "email lạ", "suspended",
+             "thiếu mail khôi phục")   # 19/12: Microsoft gui ma ve mail shop ma file khong co → thu lai vo ich, xin shop
 MS_CHAN = ("quá nhiều lần sai", "Password sign-in isn't available", "429", "too many")
 now = lambda: dt.datetime.now().strftime("%H:%M")
 
@@ -63,7 +64,14 @@ def duong_moi(tep):
 
 
 def dong_nick(n):
+    # 19/12: ghi lai NGUYEN dong goc cua shop (giu token cot 5-7, mail khoi phuc cot 8). Ban cu viet lai 7 cot → mat token + mail khoi phuc.
+    if n.get("_dong"): return n["_dong"] + "\n"
     return f"{n['ten_dang_nhap']}|{n['mat_khau']}|{n['email']}|{n['mat_khau_outlook']}|||{n.get('email_khoi_phuc', '')}\n"
+
+
+def bo_dong_goc(n):
+    """Nick ghi vao lo_*.json: bo dong goc (_dong) — cac truong can dung da tach rieng."""
+    return {k: v for k, v in n.items() if k != "_dong"}
 
 
 def bam(ten):
@@ -120,9 +128,15 @@ def doc_file_nick(tep):
     for d in open(tep, encoding="utf-8-sig", errors="replace").read().splitlines():   # -sig: bo BOM cua Notepad
         c = [x.strip() for x in d.strip().split("|")]
         if len(c) < 4 or not c[0] or not c[1] or "@" not in c[2]: loi += d.strip() != ""; continue
-        n = {"ten_dang_nhap": c[0], "mat_khau": c[1], "email": c[2], "mat_khau_outlook": c[3]}
-        # 06/12: cot 7 = mail khoi phuc shop cai san (fviainboxes) — PHAI giu, thieu thi Phase 1 doc ma o smvmail nham hop (50 nick 467-516 hong)
-        if len(c) == 7 and "@" in c[6] and c[6].lower().endswith(".com"): n["email_khoi_phuc"] = c[6]
+        n = {"ten_dang_nhap": c[0], "mat_khau": c[1], "email": c[2], "mat_khau_outlook": c[3], "_dong": d.strip()}
+        # 06/12: mail khoi phuc shop cai san (fviainboxes) — PHAI giu, thieu thi Phase 1 doc ma o smvmail nham hop (50 nick 467-516 hong)
+        # 19/12: file shop co 7 HOAC 8 cot (user|mk|mail|mk_mail|refresh_token|client_id|cookie|mail_khoi_phuc). Ban cu chi nhan
+        #   dung 7 cot → lo ukkkkkkk 359/389 nick mat mail khoi phuc, Microsoft gui ma ve fviainboxes, 0/168 vao. Nay: lay o email CUOI tu cot 5.
+        kp = next((x for x in reversed(c[4:]) if re.fullmatch(r"[^@\s]+@[^@\s]+\.[A-Za-z]{2,}", x)), "")
+        if kp and kp.lower() != c[2].lower(): n["email_khoi_phuc"] = kp
+        # Token doc hop thu Outlook (IMAP/OAuth, nhu dongvanfb): refresh_token "M.C..." + client_id dang GUID
+        if len(c) > 5 and c[4].startswith("M.") and re.fullmatch(r"[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}", c[5]):
+            n["refresh_token"], n["client_id"] = c[4], c[5]
         ra.append(n)
     return ra, loi
 
@@ -177,7 +191,7 @@ def nhan_file(that, tt):
         if gan:
             lo = os.path.join(DA, "data", f"lo_{ten}_{DDMM}.json")
             if os.path.exists(lo): lo = duong_moi(lo.replace(".json", f"_{dt.datetime.now():%H%M}.json"))
-            json.dump([{"profile_id": p, **n} for p, n in gan], open(lo, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            json.dump([{"profile_id": p, **bo_dong_goc(n)} for p, n in gan], open(lo, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             shutil.copy2(lo, os.path.join(DA, "data", "sao_luu", os.path.basename(lo)))
             for p, n in gan:
                 tt[str(p)] = {"lo": os.path.relpath(lo, DA), "nhan_luc": dt.datetime.now().isoformat(timespec="minutes"),

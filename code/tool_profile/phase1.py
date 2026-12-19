@@ -466,6 +466,7 @@ def _lam(
         tien.hop_hien_tai = mail_moi
     elif loai == "gui_ma":
         # "Almost there / Send a code to <mail đang có>" → gửi tới mail khôi phục ĐANG CÓ (fviainboxes)
+        _chan_mail_che_lech(trang, mail_cu)
         _cho_ma_moi(may, profile_id, mail_cu, nhat, tien)
         tien.hop_hien_tai = mail_cu
         nhat.ghi("Gửi mã mới tới mail khôi phục đang có")
@@ -483,6 +484,7 @@ def _lam(
         _bam_chu(may, profile_id, "Next")
     elif loai == "xac_nhan_mail":
         # "Verify your email" khi đăng nhập → XÁC MINH mail khôi phục ĐANG CÓ (fviainboxes)
+        _chan_mail_che_lech(trang, mail_cu)
         an = _mail_an_khac(trang, mail_cu)
         co_o = "proof-confirmation-email-input" in trang.ids
         if an and not co_o:   # trang hiện mail khác bị che + KHÔNG có ô nhập mail của mình → shop đã đặt sẵn mail khôi phục khác
@@ -769,6 +771,31 @@ def _bam_gui_lai_ma(may: MayChu, profile_id: int, nhat: _NhatKy) -> bool:
         return True
     nhat.ghi("Chưa có mã sau 2 lần tải — không thấy nút gửi lại mã bên Hotmail")
     return False
+
+
+def _mail_che(text: str) -> list[str]:
+    """Các email bị che trên trang Microsoft, vd "fl*****@fviainboxes.com" (bỏ dấu chấm cuối câu)."""
+    return [m.group(0).rstrip(".") for m in re.finditer(r"[A-Za-z0-9._%+\-]*[*•●]{2,}[A-Za-z0-9._%+\-*•●]*@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}", text or "")]
+
+
+def _khop_che(che: str, that: str) -> bool:
+    """Mail che "fl*****@fviainboxes.com" có thể là mail thật "flossie...@fviainboxes.com" không (cùng đuôi + cùng chữ đầu)."""
+    if "@" not in che or "@" not in that:
+        return False
+    cl, cd = che.lower().split("@", 1)
+    tl, td = that.lower().split("@", 1)
+    return cd == td and tl.startswith(re.split(r"[*•●]", cl)[0])
+
+
+def _chan_mail_che_lech(trang: Trang, mail_cu: str) -> None:
+    """19/12 (luật 04/12 chưa vào code): Microsoft gửi mã về mail bị che KHÁC mail mình sẽ chờ → mã không bao giờ về hộp mình.
+    Trước đây tool vẫn chờ ~3 phút rồi hẹn thử lại 2 lần (lô ukkkkkkk: 0/168). Nay dừng NGAY, coi là thiếu/sai mail khôi phục shop."""
+    che = _mail_che(trang.text)
+    if che and not any(_khop_che(x, mail_cu) for x in che):
+        raise BoQuaPhase1(
+            f'thiếu mail khôi phục của shop: Microsoft gửi mã về "{che[0]}", file nick không có mail này '
+            f'(đang chờ ở @{mail_cu.split("@")[-1]}) → xin shop mail khôi phục (cột cuối file)'
+        )
 
 
 def _mail_an_khac(trang: Trang, mail_ma: str) -> str:

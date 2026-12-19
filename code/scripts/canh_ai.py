@@ -120,6 +120,10 @@ def gemini_hong(gio: int = 24) -> list[str]:
                 if str(r.get("luc", "")) >= moc and not str(r.get("viec", "")).startswith("test"):
                     dong.append(r)
         dong = dong[-30:]   # chi xet 30 lan goi gan nhat → sua xong la het bao ngay
+        # 19/12: 5 lan gan nhat deu ok (bo qua lan hong trung gian khi lui model) → da het hong, khong treo bao vi cau dao cu
+        cuoi = [r for r in dong if r.get("nguon") == "cau_dao" or r.get("ok") is True][-5:]
+        if len(cuoi) >= 5 and all(r.get("ok") is True for r in cuoi):
+            return []
         ok = sum(1 for r in dong if r.get("ok") is True)
         dao = sum(1 for r in dong if r.get("nguon") == "cau_dao")
         loi = collections.Counter(" ".join(str(r.get("loi") or r.get("nguon")).split())[:70] for r in dong if r.get("ok") is not True)

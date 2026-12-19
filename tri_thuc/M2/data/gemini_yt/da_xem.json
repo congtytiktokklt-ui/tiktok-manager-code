@@ -101,6 +101,70 @@
     "ly_do": "The video features high-skill acrobatics with fire on a major talent show, highly engaging for a faceless TikTok channel.",
     "url": "https://www.youtube.com/watch?v=K_LBIkz4nyk",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "talent show magic comedy",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A magician cleverly takes a phone right out of a judge's pocket, shocking everyone on stage.",
+    "goi_y_caption": "Wait until you see how many things he actually stole from them! 😂 #BGT #BritainsGotTalent #Magic",
+    "ly_do": "The video is a funny stage magic performance from Britain's Got Talent that easily fits faceless re-posting for comedy and entertainment.",
+    "url": "https://www.youtube.com/watch?v=dAfW8FiSNHw",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "talent show stunts",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A woman balances a burning barrel on her feet while lying down on a stage.",
+    "goi_y_caption": "Wait until you see what she does with that burning barrel! 🔥😱 #BGT #BritainsGotTalent",
+    "ly_do": "The video features a high-stakes, exciting talent show performance with strong visual appeal suitable for a faceless TikTok channel.",
+    "url": "https://www.youtube.com/watch?v=K_LBIkz4nyk",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "chu_de_lon": "hai",
+    "ngach_nho": "tv talent show",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "copyrighted_tv"
+    ],
+    "hook_3s": "Ant & Dec surprised reaction on Britain's Got Talent",
+    "goi_y_caption": "",
+    "ly_do": "Clip is from the copyrighted TV show Britain's Got Talent (ITV), which violates the rule against copyrighted TV content.",
+    "url": "https://www.youtube.com/watch?v=dAfW8FiSNHw",
+    "nguon": "agy_cli"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "talent show footwork",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "copyrighted_tv_clip"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Clip from the copyrighted TV show Britain's Got Talent (ITV), which violates the copyrighted TV clip hard-reject rule.",
+    "url": "https://www.youtube.com/watch?v=K_LBIkz4nyk",
+    "nguon": "agy_cli"
    }
   ],
   "luc": "2026-12-19T22:39:29"
@@ -1152,6 +1216,36 @@
     "ly_do": "The video shows a quick humorous choice between a cheap candy and expensive items with good engagement potential.",
     "url": "https://www.youtube.com/watch?v=ZfpPIUyx7sc",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "flying car challenge",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The man rejects food and chooses a flying car in the opening.",
+    "goi_y_caption": "When you finally get the flying car!",
+    "ly_do": "The video is an engaging viral comedy sketch about a flying car challenge, perfectly suited for reposting on TikTok.",
+    "url": "https://www.youtube.com/watch?v=VSWDy_c6_8w",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "car drifting",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The man points at the car option with a dramatic 'yes' sound effect and gets excited.",
+    "goi_y_caption": "Wait for the drift! Rate this drift from 1-10 🚗💨",
+    "ly_do": "Engaging automotive short featuring cool drifting cars suitable for US TikTok audiences.",
+    "url": "https://www.youtube.com/watch?v=6XABVWCMAXo",
+    "nguon": "gemini_api"
    }
   ],
   "luc": "2026-12-19T22:36:06"
@@ -1748,6 +1842,36 @@
     "ly_do": "The video showcases visually engaging creative camera tricks suitable for a faceless TikTok channel.",
     "url": "https://www.youtube.com/watch?v=tz_RN0Ob-Zc",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "photography behind the scenes",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Creative behind-the-scenes photography utilizing special effects to recreate anime scenes.",
+    "goi_y_caption": "Bringing anime to life with some epic photography tricks! 📸✨",
+    "ly_do": "The video features high-quality behind-the-scenes photography content without any policy violations, making it ideal for a faceless TikTok channel.",
+    "url": "https://www.youtube.com/watch?v=gaofbq_8cAQ",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "creative photography and videography tricks",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video immediately shows a dog holding a camera, creating an instant visual hook that makes viewers want to see the result.",
+    "goi_y_caption": "5 creative summer filming tricks you need to try! 📸✨ Which one is your favorite? #filmmaking #creativephotography #summerhacks #insta360 #videographytricks",
+    "ly_do": "The video features high-quality, visually engaging cinematography hacks that are perfect for a faceless account focused on creative content.",
+    "url": "https://www.youtube.com/watch?v=tz_RN0Ob-Zc",
+    "nguon": "gemini_api"
    }
   ],
   "luc": "2026-12-19T22:40:13"
@@ -1798,6 +1922,36 @@
     "hook_3s": "A Minecraft character introduces a guessing game with smiley face balls.",
     "goi_y_caption": "Can he get the right word? 😅 Minecraft Animation #minecraft #funny",
     "ly_do": "The video is an engaging, humorous Minecraft animation with English audio and no prohibited content or heavy watermarks.",
+    "url": "https://www.youtube.com/watch?v=kloDz-1zxZo",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "Minecraft animation parody",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "minecraft character walking with creepy creatures appearing in the sky",
+    "goi_y_caption": "Minecraft band taking over! #minecraft #gaming #funny",
+    "ly_do": "The video is a fun, faceless Minecraft animation parody without copyrighted movie clips or heavy watermarks, suitable for a gaming audience.",
+    "url": "https://www.youtube.com/watch?v=bkQp3FwcVRE",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "Minecraft animation humor",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A character is asked 'Verity?' in a Minecraft animation setting, grabbing viewer attention with quirky gaming humor.",
+    "goi_y_caption": "When the matching game goes completely wrong! 😅 #Minecraft #Animation #GamingHumor",
+    "ly_do": "The video is a humorous faceless Minecraft animation with English dialogue and no major policy violations, suitable for a gaming-focused TikTok channel.",
     "url": "https://www.youtube.com/watch?v=kloDz-1zxZo",
     "nguon": "gemini_api"
    }
@@ -2244,6 +2398,36 @@
     "ly_do": "The video is a humorous, high-quality, and engaging skit featuring animals that is perfect for a viral faceless pet account.",
     "url": "https://www.youtube.com/watch?v=5IH92f8oJaY",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "dogs comedy sketch",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A funny dog suddenly scares people on the couch and triggers a parade of pets.",
+    "goi_y_caption": "When a simple movie night turns into a full pet invasion! 🐶😂 #DoggoParade #FunnyPets",
+    "ly_do": "The video features funny pet comedy content suitable for US TikTok audiences without copyright issues or visible watermarks.",
+    "url": "https://www.youtube.com/watch?v=yeBrIRtcOkE",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "dog comedy skit",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A girl reacts with exaggerated funny expressions looking at a cute dog.",
+    "goi_y_caption": "Wait until you see what the dog turns into! 😂🐶 #dogcomedy #funny #shorts",
+    "ly_do": "The video is a funny short comedy skit featuring a cute dog suitable for a general audience.",
+    "url": "https://www.youtube.com/watch?v=KrHvF8ZDNEE",
+    "nguon": "gemini_api"
    }
   ],
   "luc": "2026-12-19T22:40:46"
@@ -2388,6 +2572,36 @@
     "ly_do": "The video features satisfying ASMR content with a unique visual concept that fits well for faceless TikTok growth.",
     "url": "https://www.youtube.com/watch?v=vhd-1C5bvR4",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "funny animals",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A crab pinching a human toe with funny voiceover.",
+    "goi_y_caption": "This crab chose violence! 🦀😂",
+    "ly_do": "The video features a humorous animal interaction with a voiceover, perfect for a faceless TikTok pet channel.",
+    "url": "https://www.youtube.com/watch?v=iVIywglp2Y0",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "satisfying",
+    "ngach_nhoe": "animal ASMR",
+    "kieu_noi_dung": "asmr",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A small crab is shown nibbling on a human toe in close-up ASMR style.",
+    "goi_y_caption": "Unusual and oddly satisfying crab pedicure ASMR! 🦀✨",
+    "ly_do": "Video features unique animal ASMR with high engagement potential on TikTok.",
+    "url": "https://www.youtube.com/watch?v=vhd-1C5bvR4",
+    "nguon": "gemini_api"
    }
   ],
   "luc": "2026-12-19T22:43:07"
@@ -2434,6 +2648,36 @@
     "hook_3s": "The video starts instantly with tying a rope around a large water bottle handle.",
     "goi_y_caption": "How to easily secure and hang a water bottle using a simple rope trick! #diy #lifehacks",
     "ly_do": "The video shows a practical life hack for tying a water bottle without any restricted content or watermarks, making it suitable for faceless TikTok channels.",
+    "url": "https://www.youtube.com/watch?v=EcC-J-a8qvM",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "fishing knot DIY",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Demonstrates a quick, clean knot-tying technique for a fishing hook cluster.",
+    "goi_y_caption": "Master this easy fishing knot skill to secure your hooks like a pro! 🎣 #fishing #DIY #shorts",
+    "ly_do": "This is a clean, highly shareable fishing DIY short with no watermarks or policy violations.",
+    "url": "https://www.youtube.com/watch?v=9rjEgYjuIro",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "life hacks",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video immediately shows a practical, visually satisfying knot-tying technique for a water bottle.",
+    "goi_y_caption": "The easiest way to carry a water bottle hands-free! 🪢💧 #lifehacks #diy #survivaltips #camping #hacks",
+    "ly_do": "The content is a clean, non-copyrighted, and universally useful life hack that performs well on TikTok.",
     "url": "https://www.youtube.com/watch?v=EcC-J-a8qvM",
     "nguon": "gemini_api"
    }
@@ -2732,18 +2976,18 @@
   "cid": "UCmz9tCeJIU-CdfzvQ-w64mA",
   "handle": "@Usforceslife",
   "ten": "US Forces Life",
-  "dat": false,
-  "diem": 6.5,
+  "dat": true,
+  "diem": 8.0,
   "chu_de_lon": "quan su",
-  "ngach_nho": "military dog",
+  "ngach_nho": "military k9 reunion",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [
    "copyrighted movie/TV/anime/pro sports/music video clips"
   ],
-  "hook_3s": "The soldier kicks the bag and challenges the woman.",
-  "goi_y_caption": "She didn't back down! 😳🇺🇸 #usaarmy #military #respect #shorts",
-  "ly_do": "The video contains copyrighted footage from a movie or TV show.; The video features a dramatic, high-tension military interaction that is engaging and fits the requested niche.",
+  "hook_3s": "A military dog escapes its handler and sprints towards a disabled soldier, creating high suspense.",
+  "goi_y_caption": "A powerful moment when a military K9 recognizes his former handler. Pure loyalty. 🐕🇺🇸 #shorts #militaryk9 #loyalty",
+  "ly_do": "The short features a powerful emotional military K9 reunion with high engagement potential and no violations.; The video features a dramatic military-themed fiction short with English dialogue and no major policy violati",
   "videos": [
    {
     "dat": true,
@@ -2808,7 +3052,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-19T22:32:15"
+  "luc": "2026-12-19T22:30:29"
  },
  "UCs6bj7e__tT_m3s8xxhazhA": {
   "cid": "UCs6bj7e__tT_m3s8xxhazhA",
@@ -2865,13 +3109,13 @@
   "dat": false,
   "diem": 8.0,
   "chu_de_lon": "xe / may moc",
-  "ngach_nho": "car crashes and winter driving accidents",
+  "ngach_nho": "car accidents and winter driving",
   "faceless": true,
   "co_watermark": true,
   "vi_pham": [],
-  "hook_3s": "The video opens immediately with a dramatic shot of a semi-truck crashed into a snow-covered ditch.",
-  "goi_y_caption": "First snowfall of the season turning roads into a total slide-fest in Minnesota. Drive safe out there! #WinterDriving #CarCrash #SnowStorm #Minnesota",
-  "ly_do": "The video shows a compilation of weather-related car accidents during a snowstorm, which fits a viral vehicle-related compilation niche well despite a small watermark.; The video features thrilling animal encounters suit",
+  "hook_3s": "A semi-truck crashed into a snow-covered ditch on a highway.",
+  "goi_y_caption": "First winter snow brings chaos and slick roads in Minnesota! ❄️🚗 #WinterDriving #CarCrash #Minnesota",
+  "ly_do": "The video features a compilation of car accidents caused by icy winter roads in Minnesota, perfectly fitting the car/machinery niche for faceless TikTok channels.; The video features a thrilling POV of an alligator in th",
   "videos": [
    {
     "dat": true,
@@ -2934,7 +3178,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-19T22:34:10"
+  "luc": "2026-12-19T22:30:52"
  },
  "UCxknj7we7sKoSfqsHJwKAWw": {
   "cid": "UCxknj7we7sKoSfqsHJwKAWw",
@@ -3908,15 +4152,15 @@
   "dat": false,
   "diem": 5.0,
   "chu_de_lon": "hai",
-  "ngach_nho": "gaming comedy skit",
+  "ngach_nho": "comedy skit",
   "faceless": false,
-  "co_watermark": true,
+  "co_watermark": false,
   "vi_pham": [
    "talking-head expert/personal-brand vlog"
   ],
   "hook_3s": "Ripperdocs in Night City vs Doctors in Vice City",
-  "goi_y_caption": "Would you rather live in NC or VC? #gta #cyberpunk #comedy",
-  "ly_do": "The video features a talking-head format with recognizable content creators acting in a skit.; This is a talking-head personal-brand vlog where a creator shares a personal story to the camera.",
+  "goi_y_caption": "Would you rather live in NC or VC? #gta #cyberpunk #comedy #daviethegoliath #skitsinthekeyoflife",
+  "ly_do": "The video features a talking-head personal-brand vlog format which violates the hard reject policy.; Video features a talking-head personal-brand vlog format discussing celebrity gossip.",
   "videos": [
    {
     "dat": false,
@@ -3987,7 +4231,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-19T22:36:23"
+  "luc": "2026-12-19T22:37:11"
  },
  "UCRzPUBhXUZHclB7B5bURFXw": {
   "cid": "UCRzPUBhXUZHclB7B5bURFXw",

@@ -9,7 +9,7 @@ LUAT 2 — nhom NGOI SAO (thi nghiem 3 bai/ngay, data/thi_nghiem_3bai_0812.json,
   co video >= 10k view (lan do moi nhat) HOAC +>= 10 fl/ngay (7 ngay); xep theo fl, xen ke T/C:
   T = 3 bai/ngay, C = 2 bai/ngay. So 15/12: +fl/ngay, view TV 48h, % bop (T vs C).
   11/12 GIAI DOAN 2: doc som T x1,56 vs C x0,59 → T 4 bai, C 3 bai, ngoi sao moi (video >=10k / +>=10 fl/ngay 3 hoac 7 ngay) 3 bai.
-  Muc tung nick: data/ngoi_sao_muc.json. So 4 vs 3 ngay 18/12.
+  Muc tung nick: data/ngoi_sao_muc.json. So 4 vs 3 ngay 18/12 → 19/12 CHOT BO 4 bai, moi ngoi sao 3 bai.
 Loai: acc ban/BETA, folder khac "Acc đang nuôi", nick 5 thi nghiem dang chay (khong doi so bai giua chung), nick dang trong dieu_tiet.
     py -X utf8 scripts/tang_bai.py            # THU
     py -X utf8 scripts/tang_bai.py --that
@@ -91,7 +91,8 @@ def main(that=None):
     g = nhom_sao(c, [p for p in ung if sach(p)], vids, luu=that)
     # 11/12 GIAI DOAN 2 (nguoi dung duyet "ngoi sao 3-4 bai"): doc som 11/12 T 3 bai sau/truoc x1,56 vs C 2 bai x0,59, bop 5 vs 5
     # → T cu len 4 bai, C cu len 3 bai (thi nghiem moi: 4 vs 3, so 18/12); ngoi sao MOI (tinh lai moi luot) → 3 bai.
-    muc = {x["pid"]: (4 if x["nhom"] == "T" else 3) for x in g["nick"]}
+    # 19/12 nguoi dung CHOT BO 4 bai (giai doan 2 chua ro: T +3,4 vs C +1,0 fl/ngay truoc/sau) → ca T va C deu 3 bai.
+    muc = {x["pid"]: 3 for x in g["nick"]}
     f0, f3, f7 = quet(0), quet(3), quet(7)
     for p in ung:
         if p in muc or not sach(p): continue

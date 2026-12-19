@@ -60,6 +60,9 @@ GOC = "goc"
 GIOI_HAN = 2 * 1024 * 1024
 # 18/12: kho kenh dung chung (kenh_dat_gon.jsonl = kenh dat ca cum) gop theo cid, tran rieng 8 MB (2 may ~5000 kenh ~4 MB)
 GOP_THEO_CID = ("data/tim_link_99/kenh_dat_gon.jsonl",)
+# 20/12: gia tri moi khoa la 1 BAN GHI (vd quyet dinh tich xanh [kl, tk, ghi]) — KHONG noi danh sach 2 may vao nhau
+# (gop3 cu noi → 4-6 cot → kiem_tich_xanh.ket_qua vo, gan kenh nick moi dung). Ca 2 may cung sua 1 khoa: "bo" thang.
+GOP_NGUYEN_KHOA = ("data/tich_xanh_2210/quyet_dinh.json",)
 GIOI_HAN_KHO_KENH = 8 * 1024 * 1024
 BO_QUA = (".bak", ".pyc", ".log", ".tam")
 
@@ -311,6 +314,18 @@ def _gop_tri_thuc(rel: str, cua_toi: bytes | None, cua_ho: bytes, goc: bytes | N
                 except ValueError: continue
                 if cid and cid not in co: them[cid] = d
             return ("\n".join(dong + list(them.values())) + "\n").encode("utf-8") if them else None
+        if rel in GOP_NGUYEN_KHOA:
+            a, b = json.loads(cua_toi), json.loads(cua_ho)
+            if not (isinstance(a, dict) and isinstance(b, dict)): return None
+            g = json.loads(goc) if goc else {}
+            g = g if isinstance(g, dict) else {}
+            moi = dict(a)
+            for k, v in b.items():
+                if k in g and g[k] == v: continue          # may kia khong sua khoa nay
+                if k in a and a[k] != v and k in g and a[k] != g[k]:   # ca 2 may cung sua → "bo" thang
+                    if isinstance(a[k], list) and a[k][:1] == ["bo"]: continue
+                moi[k] = v
+            return None if moi == a else json.dumps(moi, ensure_ascii=False, indent=1).encode("utf-8")
         if rel.endswith(".jsonl"):
             dong = cua_toi.decode("utf-8").splitlines(); co = set(dong)
             them = [d for d in cua_ho.decode("utf-8").splitlines() if d.strip() and d not in co]

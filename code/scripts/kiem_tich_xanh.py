@@ -531,9 +531,22 @@ def doc_quyet_dinh():
     try:
         with open(QUYET_DINH_JSON, encoding='utf-8') as f:
             d = json.load(f) or {}
-            return {k: tuple(v) for k, v in d.items() if isinstance(v, (list, tuple)) and len(v) >= 3}
+            return {k: chuan_quyet_dinh(v) for k, v in d.items() if isinstance(v, (list, tuple)) and len(v) >= 3}
     except (OSError, ValueError):
         return {}
+
+
+def chuan_quyet_dinh(v) -> tuple:
+    """Dua 1 quyet dinh ve dung 3 cot (kl, tk_bo, ghi_chu).
+    20/12: kho_chung gop 2 may tung coi gia tri la danh sach → noi 2 ban vao nhau (4-6 cot) → ket_qua() vo,
+    gan kenh nick moi dung. Ban noi: may nao noi 'bo' thi 'bo' thang (an toan ban quyen), ghi chu lay cai sau cung."""
+    v = list(v)
+    if len(v) == 3:
+        return tuple(v)
+    if 'bo' in v:
+        tk = next((x for x in v[v.index('bo') + 1:] if isinstance(x, str) and x.startswith('@')), None)
+        return ('bo', tk or (v[1] if v[0] == 'bo' else None), str(v[-1]))
+    return (v[0], v[1], str(v[-1]))
 
 
 def luu_quyet_dinh(cap_nhat: dict):

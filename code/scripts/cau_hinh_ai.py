@@ -29,15 +29,17 @@ MAU = {
 }
 
 
-# 18/12: test that bang video YouTube — flash-latest ~6s chat luong tot (alias tu len doi moi); lite nhanh, re
-MODEL_CHINH = "gemini-flash-latest"
-MODEL_DU_PHONG = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-flash-lite-latest"]
+# 19/12: goi mien phi: flash-lite ~500 luot/ngay, flash chi ~20 luot/ngay (het tu sang) → lite lam CHINH
+# (1 model co dinh → diem cac kenh so sanh duoc voi nhau); flash-latest de cuoi lam du phong
+MODEL_CHINH = "gemini-3.5-flash-lite"
+MODEL_DU_PHONG = ["gemini-3.1-flash-lite", "gemini-flash-lite-latest", "gemini-flash-latest"]
+MODEL_MAC_DINH_CU = {"gemini-flash-latest"}   # gia tri mac dinh cu ghi trong api_keys.json → theo MODEL_CHINH moi
 MODEL_DA_TAT = {"gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.5-pro", "gemini-2.0-flash", "gemini-1.5-flash"}
 
 
 def _sua_model_cu(m: str) -> str:
     """Model Google da tat cho tai khoan moi → tu doi sang model chinh."""
-    return MODEL_CHINH if m in MODEL_DA_TAT else m
+    return MODEL_CHINH if (m in MODEL_DA_TAT or m in MODEL_MAC_DINH_CU) else m
 
 
 def dam_bao_tep_mau() -> str:

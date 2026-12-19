@@ -285,6 +285,8 @@ def _tach_json(s: str):
 MODEL_TU_TIM = os.path.join(OUT, "model_tu_tim.json")   # {"tat": [model bi 404], "them": [model moi tu tim]}
 CAU_DAO_LAN = 5          # hong lien tiep tung ay lan → dung ca lo (khong dot 100 luot vo ich nhu 17/12)
 _loi_lien_tiep = 0
+GIAN_CACH = 4.2          # giay giua 2 lan goi API
+_lan_goi_cuoi = [0.0]
 
 
 def _tim_model_moi(key: str, bo: set) -> list[str]:
@@ -354,6 +356,10 @@ def _gemini_goi_1(parts: list[dict], schema_json: bool = True, model: str | None
             i += 1
             url = f"https://generativelanguage.googleapis.com/v1beta/models/{mod}:generateContent"
             for lan in range(2):
+                # 19/12: goi mien phi ~15 luot/phut → giu >= GIAN_CACH giay giua 2 lan goi (trong 1 tien trinh)
+                cho = GIAN_CACH - (time.time() - _lan_goi_cuoi[0])
+                if cho > 0: time.sleep(cho)
+                _lan_goi_cuoi[0] = time.time()
                 t0 = time.time()
                 rq = urllib.request.Request(url, data=data, method="POST", headers={"Content-Type": "application/json", "x-goog-api-key": key})
                 try:

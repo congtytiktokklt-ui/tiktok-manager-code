@@ -10,6 +10,10 @@ Nick bi doi khi TAT CA:
 Kenh moi: doi_kenh_1nick (cung chu de, Shorts >= 30, uu tien < 50k sub, kenh da bi thay khong quay lai);
   khong co kenh cung chu de -> --khac-chu-de. Hang cho lot video dai -> bat voi contentType='short'.
 Ket qua: data/doi_kenh_tu_dong/<ddmm>.json + dong "AI dang theo doi" tren web (cho_duyet loai theo_doi).
+19/12: task RIENG 10:40 + 14:40 (tac_vu_cum "doi kenh nick cham"), chi chay khi luot xem hom nay DA DO XONG (diem_<ddmm>.json).
+  Truoc do moc vao luot 08:10 cua dieu_tiet_bai luc do_luot_xem chua xong → M1 16–19/12 doi 2/5/1/0 nick/ngay trong khi
+  176 nick du dieu kien; M2 chua doi nick nao.
+19/12 A/B toi AB_DEN: nick id LE doi kenh (T), id CHAN giu kenh (C, doi chung) → data/thi_nghiem_doi_kenh_1912.json (web tu so).
     py -X utf8 scripts/doi_kenh_tu_dong.py           # THU: in danh sach
     py -X utf8 scripts/doi_kenh_tu_dong.py --that
 """
@@ -24,6 +28,27 @@ MAX_NGAY = 25
 TANG_GIU = 3   # 09/12: nick tang >= 3 follower trong 3 lan quet gan nhat = dang len, giu kenh
 NGUONG_VIEW = 300   # 09/12 (dung_im_3_luat): view trung vi < 300 la 'chet view' (truoc: < 150 va 0 video >= 1k)
 OUT = os.path.join(DA, "data", "doi_kenh_tu_dong"); os.makedirs(OUT, exist_ok=True)
+# 19/12 (nguoi dung: "phai co bien phap cho toan bo nick dung im va len cham"). Do M1 09–18/12: 56 nick DA doi kenh vs 56 nick
+# du dieu kien ma khong doi duoc (het kenh): view TV 192→223 vs 207→216, +fl/ngay sau 0,93 vs 0,85 → CHUA thay doi kenh hon giu.
+# → so A/B sach: id le doi (T), id chan giu (C); ca 2 nhom van theo luat tang bai. Het AB_DEN: ca 2 nhom lai theo luat cu,
+#   phien so ket qua quyet giu/bo luat doi kenh.
+AB_TEP = os.path.join(DA, "data", "thi_nghiem_doi_kenh_1912.json")
+AB_DEN = dt.date(2026, 12, 27)
+
+
+def ab_ghi(nhom, xs):
+    """Them nick vao tep thi nghiem A/B (nick da co giu nguyen nhom + ngay vao dau tien)."""
+    if not xs: return
+    d = jl(AB_TEP, None) or {"ten": "Nick chết view ≥7 ngày: ĐỔI kênh (T, id lẻ) vs GIỮ kênh (C, id chẵn)",
+                              "bat_dau": f"{dt.date.today()}", "so_ket_qua": f"{AB_DEN}", "trang_thai": "dang_chay",
+                              "cach_so": "+fl/ngày từ lúc vào nhóm, view TV 48h — T vs C (cả 2 nhóm vẫn theo luật tăng bài)",
+                              "hoan_tac": "không cần: hết hạn thì nhóm C lại theo luật đổi kênh",
+                              "nguoi_dung": "19/12 'phải có biện pháp cho toàn bộ nick đứng im và lên chậm'", "nick": []}
+    co = {x["pid"] for x in d["nick"]}
+    d["nick"] += [{"pid": x["pid"], "nhom": nhom, "vao": f"{dt.date.today()}", "view_tv": x["view_tv"], "fl": x["fl"]}
+                  for x in xs if x["pid"] not in co]
+    with open(AB_TEP + ".tmp", "w", encoding="utf-8") as g: json.dump(d, g, ensure_ascii=False, indent=1)
+    os.replace(AB_TEP + ".tmp", AB_TEP)
 
 
 def danh_sach():
@@ -45,6 +70,10 @@ def danh_sach():
     vids, tep = dtb.video_gan(ng)
     if tep != hom.strftime("%d%m.jsonl"):
         print("Chưa có lượt xem hôm nay, giữ nguyên kênh")
+        return [], tep
+    # 19/12: tep luot xem duoc ghi dan trong luc do → chi tin khi do_luot_xem da ghi diem_<ddmm>.json (buoc CUOI)
+    if not os.path.exists(os.path.join(DA, "data", "luot_xem", f"diem_{hom:%d%m}.json")):
+        print("Lượt xem hôm nay chưa đo xong, giữ nguyên kênh (lượt sau làm)")
         return [], tep
     ra = []
     for p in bat:
@@ -86,9 +115,14 @@ def doi(p):
 def main(that=None):
     that = ("--that" in sys.argv) if that is None else that
     ds, tep = danh_sach()
-    print(f"Nguồn {tep}. Nick chết view ≥7 ngày đủ điều kiện đổi kênh: {len(ds)} (tối đa {MAX_NGAY}/ngày)")
+    doi_chung = []
+    if dt.date.today() <= AB_DEN:   # 19/12 A/B: id chan giu kenh lam doi chung
+        doi_chung = [x for x in ds if x["pid"] % 2 == 0]; ds = [x for x in ds if x["pid"] % 2 == 1]
+    print(f"Nguồn {tep}. Nick chết view ≥7 ngày đủ điều kiện đổi kênh: {len(ds)} (tối đa {MAX_NGAY}/ngày)"
+          + (f" + {len(doi_chung)} nick id chẵn GIỮ kênh làm đối chứng tới {AB_DEN:%d/%m}" if doi_chung else ""))
     for x in ds[:40]: print(f"  #{x['pid']}: {x['video']} video, view cao nhất {x['view_max']}, trung vị {x['view_tv']}, fl {x['fl']}")
     if not that: print("THỬ — thêm --that"); return
+    ab_ghi("C", doi_chung)
     f = os.path.join(OUT, f"{dt.datetime.now():%d%m}.json"); kq = jl(f, {}) or {}
     for x in ds:
         if sum(1 for v in kq.values() if v.get("xong")) >= MAX_NGAY: break
@@ -96,14 +130,16 @@ def main(that=None):
         kq[str(x["pid"])] = {**x, **doi(x["pid"]), "luc": f"{dt.datetime.now():%H:%M}"}
         with open(f + ".tmp", "w", encoding="utf-8") as g: json.dump(kq, g, ensure_ascii=False, indent=1)
         os.replace(f + ".tmp", f)   # 14/12: task bi cat giua luc ghi → tep ket qua rong
+        if kq[str(x["pid"])].get("xong") and dt.date.today() <= AB_DEN: ab_ghi("T", [x])
         print(f"#{x['pid']}: {kq[str(x['pid'])]}")
     n = sum(1 for v in kq.values() if v.get("xong"))
     try:
         import cho_duyet as cd
         d = cd.doc()
+        ab = (f" So A/B tới {AB_DEN:%d/%m}: {len(doi_chung)} nick id chẵn giữ kênh làm đối chứng." if doi_chung else "")
         d["doi_kenh_tu_dong"] = {"viec": f"Luật tự đổi kênh nick chết view: hôm nay {dt.datetime.now():%d/%m} đổi {n} nick "
-                                         f"(còn {max(0, len(ds) - n)} nick chờ lượt sau). Chi tiết data/doi_kenh_tu_dong/{dt.datetime.now():%d%m}.json",
-                                 "de_xuat": "Không cần làm gì — máy tự làm mỗi sáng 08:10, tối đa 25 nick/ngày.",
+                                         f"(còn {max(0, len(ds) - n)} nick chờ lượt sau).{ab} Chi tiết data/doi_kenh_tu_dong/{dt.datetime.now():%d%m}.json",
+                                 "de_xuat": "Không cần làm gì — máy tự làm 10:40 + 14:40 (sau khi đo view xong), tối đa 25 nick/ngày.",
                                  "tu_ngay": f"{dt.date.today()}", "loai": "theo_doi"}
         cd.ghi(d)
     except Exception as loi: print("không ghi được cho_duyet:", loi)

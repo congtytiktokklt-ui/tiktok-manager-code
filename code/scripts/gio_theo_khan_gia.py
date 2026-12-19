@@ -72,9 +72,10 @@ def rang_buoc(c):
     try: city.update(json.load(open(os.path.join(DA, "data", "sheet_tt_us", "nord_host_city.json"), encoding="utf-8")))
     except OSError: pass
     lich = {}
-    for pid, ts, sp in c.execute("select s.profile_id, s.time_slots, s.split_enabled from profile_schedules s join profiles p on p.id=s.profile_id "
-                                 "where s.enabled=1 and p.deleted_at is null"):
-        lich[pid] = ([int(x[:2]) * 60 + int(x[3:5]) for x in json.loads(ts or "[]")], bool(sp))
+    for pid, ts, sp, ct in c.execute("select s.profile_id, s.time_slots, s.split_enabled, s.content_type from profile_schedules s "
+                                     "join profiles p on p.id=s.profile_id where s.enabled=1 and p.deleted_at is null"):
+        # 19/12: 'chiem 25 phut' chi lich chia phan khong phai 'short' (xep_gio.chiem_25)
+        lich[pid] = ([int(x[:2]) * 60 + int(x[3:5]) for x in json.loads(ts or "[]")], xep_gio.chiem_25(sp, ct))
     info = {pid: (host.get(pid), city.get(host.get(pid)), 25 if sp else 0) for pid, (_, sp) in lich.items()}
     return lich, info
 

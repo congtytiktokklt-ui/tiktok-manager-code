@@ -1,5 +1,6 @@
 """Kiểm giãn cách giờ đăng (CHỈ ĐỌC): chung server >=20 phút, chung thành phố >=5 phút, khung 3 phút <=6 slot.
 Profile bật chia phần chiếm 25 phút kể từ giờ hẹn → profile cùng thành phố/server không được bắt đầu trong 25 phút đó.
+19/12: chỉ lịch chia phần KHÔNG phải 'short' mới chiếm 25' (lịch short đăng xong p95 4–5 phút; xem xep_gio.chiem_25).
     python -X utf8 scripts/kiem_gian_cach_0311.py [id,id,...]   # liệt kê chi tiết vi phạm có dính các id này"""
 import json, os, sqlite3, sys
 sys.stdout.reconfigure(encoding='utf-8')
@@ -11,10 +12,12 @@ for ct, lst in json.load(open(os.path.join(DA, 'data', 'nord_thanh_pho_us.json')
 city.update(json.load(open(os.path.join(DA, 'data', 'sheet_tt_us', 'nord_host_city.json'), encoding='utf-8')))
 c = sqlite3.connect(f"file:{__import__('db_app').DB.replace(chr(92), '/')}?mode=ro", uri=True)
 P = {}
-for pid, name, host, ts, chia in c.execute("select p.id,p.name,p.proxy_host,s.time_slots,s.split_enabled from profile_schedules s "
-                                           "join profiles p on p.id=s.profile_id where s.enabled=1 and p.deleted_at is null"):
+for pid, name, host, ts, chia, loai in c.execute("select p.id,p.name,p.proxy_host,s.time_slots,s.split_enabled,s.content_type from profile_schedules s "
+                                                 "join profiles p on p.id=s.profile_id where s.enabled=1 and p.deleted_at is null"):
     h = (host or '').split('.')[0]
-    P[pid] = dict(ten=name, sv=h, ct=city.get(h), dai=DAI if chia else 0, ss=[int(t[:2]) * 60 + int(t[3:]) for t in json.loads(ts)])
+    # 19/12: chiem 25' chi lich chia phan khong phai 'short' (xep_gio.chiem_25: Shorts dang xong p95 4-5')
+    dai = DAI if (chia and (loai or 'both') != 'short') else 0
+    P[pid] = dict(ten=name, sv=h, ct=city.get(h), dai=dai, ss=[int(t[:2]) * 60 + int(t[3:]) for t in json.loads(ts)])
 print('profile bật lịch:', len(P), '| slot:', sum(len(v['ss']) for v in P.values()), '| không rõ thành phố:', sum(1 for v in P.values() if not v['ct']))
 f = lambda m: f'{m // 60:02d}:{m % 60:02d}'
 def khoang(a, b):   # khoảng cách vòng 24h từ slot a (bắt đầu) đến b: b - a trong [0,1440)

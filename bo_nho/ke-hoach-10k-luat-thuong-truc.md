@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: 0c881604-54ca-43aa-9874-25b2139b5562
-  modified: 2026-12-08T07:13:23.820Z
+  modified: 2026-12-19T15:27:41.179Z
 ---
 
 08/12 người dùng thấy "kém thế" (view lên nhưng +fl/nick/ngày đứng yên vì đòn bẩy tìm từ 04/12 không được áp). Mục tiêu: "tăng fl lên 10k nhanh nhất có thể". Đã "duyệt hết":
@@ -16,4 +16,4 @@ metadata:
 
 **Why:** 10 ngày mở 11 thí nghiệm, đóng 2, không áp gì → mất đà; follower đến từ video hit (số vé = bài × nick).
 
-**How to apply:** đổi kênh nick có fl ≥100 / nick bảo vệ / acc bán / tiền vẫn hỏi. Việc chỉ người dùng làm: token DeepSeek, proxy YouTube, mua nick. Code: scripts/tang_bai.py, doi_kenh_tu_dong.py (hook cuối dieu_tiet_bai.py). Thay phần "1 bài/ngày giữ luôn" trong [[hen-bat-lich-nick-moi]]; cập nhật [[muc-tieu-toi-cao-tang-fl]], [[nick-ngon-cam-doi-kenh]].
+**How to apply:** 19/12: đổi kênh tự động chạy task riêng 10:40+14:40 và đang A/B tới 27/12 ([[nick-dung-im-bien-phap-1912]]). Đổi kênh nick có fl ≥100 / nick bảo vệ / acc bán / tiền vẫn hỏi. Việc chỉ người dùng làm: token DeepSeek, proxy YouTube, mua nick. Code: scripts/tang_bai.py, doi_kenh_tu_dong.py (hook cuối dieu_tiet_bai.py). Thay phần "1 bài/ngày giữ luôn" trong [[hen-bat-lich-nick-moi]]; cập nhật [[muc-tieu-toi-cao-tang-fl]], [[nick-ngon-cam-doi-kenh]].

@@ -126,18 +126,23 @@ def kiem(thu_ket_noi: bool = True) -> dict:
         "gemini_web": gw_st,
     }
     if thu_ket_noi and k["gemini_api_key"]:
-        try:
-            # 18/12: GET thong tin model van 200 du model da tat → thu goi that 1 cau ngan
-            rq = urllib.request.Request(
-                f"https://generativelanguage.googleapis.com/v1beta/models/{k['gemini_model']}:generateContent",
-                data=json.dumps({"contents": [{"parts": [{"text": "ok"}]}], "generationConfig": {"maxOutputTokens": 5}}).encode(),
-                method="POST", headers={"x-goog-api-key": k["gemini_api_key"], "Content-Type": "application/json"},
-            )
-            with urllib.request.urlopen(rq, timeout=15) as r:
-                ra["gemini_ket_noi"] = r.status == 200
-        except Exception as loi:
-            ra["gemini_ket_noi"] = False
-            ra["gemini_loi"] = str(loi)[:120]
+        # 18/12: GET thong tin model van 200 du model da tat → thu goi that 1 cau ngan
+        # 19/12: model chinh hay het han muc ngay (goi mien phi) → thu ca model du phong, cai nao chay la "ket noi duoc"
+        ra["gemini_ket_noi"], loi_ds = False, []
+        for mod in dict.fromkeys([k["gemini_model"], *k["gemini_model_du_phong"]]):
+            try:
+                rq = urllib.request.Request(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/{mod}:generateContent",
+                    data=json.dumps({"contents": [{"parts": [{"text": "ok"}]}], "generationConfig": {"maxOutputTokens": 5}}).encode(),
+                    method="POST", headers={"x-goog-api-key": k["gemini_api_key"], "Content-Type": "application/json"},
+                )
+                with urllib.request.urlopen(rq, timeout=15) as r:
+                    if r.status == 200:
+                        ra["gemini_ket_noi"], ra["gemini_model_dang_chay"] = True, mod
+                        break
+            except Exception as loi:
+                loi_ds.append(f"{mod}: {str(loi)[:60]}")
+        if loi_ds: ra["gemini_loi"] = "; ".join(loi_ds)[:240]
     if thu_ket_noi and k["youtube_api_key"]:
         try:
             url = f"https://www.googleapis.com/youtube/v3/videos?part=id&id=dQw4w9WgXcQ&key={k['youtube_api_key']}"

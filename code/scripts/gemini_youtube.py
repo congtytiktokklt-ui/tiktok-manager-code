@@ -326,6 +326,10 @@ def _gemini_goi_1(parts: list[dict], schema_json: bool = True, model: str | None
     tu_tim = _doc_json(MODEL_TU_TIM, {}) or {}
     tat = set(tu_tim.get("tat") or []) | set(cau_hinh_ai.MODEL_DA_TAT)
     ds_model = [m for m in dict.fromkeys([model or cfg["gemini_model"], *cfg.get("gemini_model_du_phong", []), *(tu_tim.get("them") or [])]) if m not in tat]
+    # 19/12: model het han muc NGAY (429 quota, goi mien phi) → day xuong cuoi danh sach toi het ngay, khoi dot 2 luot/video
+    hom_nay = dt.date.today().isoformat()
+    het_ngay = {m for m, d in (tu_tim.get("het_han_muc") or {}).items() if d == hom_nay}
+    ds_model = [m for m in ds_model if m not in het_ngay] + [m for m in ds_model if m in het_ngay]
     da_tim = co_404 = False
     if key:
         body = {"contents": [{"parts": parts}]}
@@ -378,6 +382,11 @@ def _gemini_goi_1(parts: list[dict], schema_json: bool = True, model: str | None
                         tu_tim["tat"] = sorted(set(tu_tim.get("tat") or []) | {mod})
                         tu_tim["them"] = [m for m in (tu_tim.get("them") or []) if m != mod]
                         _ghi_json(MODEL_TU_TIM, tu_tim)
+                    if loi.code == 429 and "quota" in err_body.lower():
+                        tu_tim = _doc_json(MODEL_TU_TIM, {}) or tu_tim
+                        tu_tim["het_han_muc"] = {**{m: d for m, d in (tu_tim.get("het_han_muc") or {}).items() if d == hom_nay}, mod: hom_nay}
+                        _ghi_json(MODEL_TU_TIM, tu_tim)
+                        break
                     if loi.code in (429, 500, 503) and lan == 0:
                         time.sleep(4)
                         continue

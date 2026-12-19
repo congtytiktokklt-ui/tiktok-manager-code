@@ -1807,7 +1807,8 @@
  "UCQ4AvkoyUTweQqMsMno24zA": [
   "bo",
   "@gtcarrot",
-  "Gemini AI (0.9): Matches GarrettTheCarrot handle and content."
+  "Gemini AI (0.9): Matches GarrettTheCarrot handle and content.",
+  "Gemini AI (0.9): Matches GarrettTheCarrot name."
  ],
  "UCBXRvL20nJMsgkcKKi8lS_g": [
   "giu",
@@ -1817,7 +1818,8 @@
  "UC6tuICuYS4tCg5s-7JZI4gA": [
   "bo",
   "@beamngshorts",
-  "Gemini AI (0.9): Matching name and similar subscriber/follower base"
+  "Gemini AI (0.9): Matching name and similar subscriber/follower base",
+  "Gemini AI (0.9): Matches BeamNG Shorts name and context."
  ],
  "UCrKcdCxKrMq_J75BQmvrYBQ": [
   "bo",
@@ -1827,71 +1829,165 @@
  "UCTv0MIJrSs0H4O9b9kOnBzw": [
   "bo",
   "@rlasmr_",
-  "Gemini AI (0.95): Matching handle and agency email"
+  "Gemini AI (0.95): Matching handle and agency email",
+  "Gemini AI (0.9): Matches RL ASMR explicitly."
  ],
  "UCdoC4dotsfor7tcMt4B4uWA": [
   "bo",
   "@asmr_created_in_china",
-  "Gemini AI (0.95): Explicitly mentions YouTube channel name in bio"
+  "Gemini AI (0.95): Explicitly mentions YouTube channel name in bio",
+  "Gemini AI (0.95): Bio explicitly states YouTube same name."
  ],
  "UCwG9gdRNakNLSB3xrmTxqLg": [
   "bo",
   "@asmranilcakmak",
-  "Gemini AI (0.98): Bio explicitly states 'The only Official tiktok of Anil Cakmak'"
+  "Gemini AI (0.98): Bio explicitly states 'The only Official tiktok of Anil Cakmak'",
+  "Gemini AI (0.95): Bio states 'The only Official tiktok of Anil Cakmak'."
  ],
  "UCqIAKkICjXadQ8ugo2Wm3Kw": [
   "bo",
   "@midmysticx_2.0",
-  "Gemini AI (0.9): Matching creator name and business email reference"
+  "Gemini AI (0.9): Matching creator name and business email reference",
+  "Gemini AI (0.95): Matches Midmysticx and mentions YT stats."
  ],
  "UCyQjInAV-qGk53jNtrKdsTQ": [
   "bo",
   "@worldsstrictestparents__",
-  "Gemini AI (0.95): Matching show name and content reference"
+  "Gemini AI (0.95): Matching show name and content reference",
+  "Gemini AI (0.95): Exact name and matches YouTube & Facebook bio reference."
  ],
  "UCGqh9W2KYTWbqVY1gxRAncA": [
   "bo",
   "@pintofplane",
-  "Gemini AI (0.9): Matching contact email"
+  "Gemini AI (0.9): Matching contact email",
+  "Gemini AI (0.9): Matches creator Eoin Reardon."
  ],
  "UCkozSCYe1posLlfjUhaJOkw": [
   "bo",
   "@.magic_secrets_revealed",
-  "Gemini AI (0.9): Matching name and content"
+  "Gemini AI (0.9): Matching name and content",
+  "Gemini AI (0.9): Matches Magic Secrets Revealed theme."
  ],
  "UCr5Vq4DdSj9SJal5u47Zuhg": [
   "bo",
   "@shef_phoenix",
-  "Gemini AI (0.95): Exact match for handle and name"
+  "Gemini AI (0.95): Exact match for handle and name",
+  "Gemini AI (0.99): Exact match for Shef_Phoenix."
  ],
  "UCLdVU_TRG74Kgu9FvuFEFgQ": [
   "bo",
   "@builtbyblake5",
-  "Gemini AI (0.95): Bio states 'This is my ONLY TikTok account' with matching business name"
+  "Gemini AI (0.95): Bio states 'This is my ONLY TikTok account' with matching business name",
+  "Gemini AI (0.95): Explicitly states 'This is my ONLY TikTok account'."
  ],
  "UCMVw8QtbECBcazBFdN-cZiw": [
   "bo",
   "@velcheva.vibe",
-  "Gemini AI (0.9): Cross-references Instagram account matching YouTube"
+  "Gemini AI (0.9): Cross-references Instagram account matching YouTube",
+  "Gemini AI (0.9): Matches Julia Velcheva-Lutak with reference to Instagram."
  ],
  "UC_hRRTvm7rGqfIr0W-mc9zA": [
   "bo",
   "@matt_beav",
-  "Gemini AI (0.95): Exact handle match"
+  "Gemini AI (0.95): Exact handle match",
+  "@beav_matt",
+  "Gemini AI (0.95): Cross-referenced in bio and matches Matt_Beav."
  ],
  "UCdlBNdKHU84IWWRDMRCyCGQ": [
   "bo",
   "@kikifoodieskitchen",
-  "Gemini AI (0.9): Matching name Kikifoodies"
+  "Gemini AI (0.9): Matching name Kikifoodies",
+  "Gemini AI (0.9): Matches Kikifoodies."
  ],
  "UClfLmmxQVEX8SauwFlfPpog": [
   "bo",
   "@bignibblescooks",
-  "Gemini AI (0.95): Matching name and unique brand style"
+  "Gemini AI (0.95): Matching name and unique brand style",
+  "Gemini AI (0.95): Matches Big Nibbles."
  ],
  "UCpJ1vJPFqImom-NN2fkBS0A": [
   "giu",
   "@thisoldhouse",
   "Gemini AI (0.9): This Old House is a different brand from HouseImprovements"
+ ],
+ "UCeBK_I4PIMjMxQe6zPSbibw": [
+  "giu",
+  null,
+  "Gemini AI (0.9): None of the provided TikTok accounts match the exact official channel brand."
+ ],
+ "UCIeG0-fUPCkKC96MPwl3eFw": [
+  "giu",
+  null,
+  "Gemini AI (0.9): TikTok accounts belong to other creators like DonnyDust or Shandor Larenty."
+ ],
+ "UCvNAq02Q01lwUTuhDvGZQ1w": [
+  "bo",
+  "@dorianloveseggs",
+  "Gemini AI (0.85): TikTok name matches Ben Dover."
+ ],
+ "UCNZHqKU4Gtq8r7qVMgDkwNg": [
+  "bo",
+  "@militarygirlyt",
+  "Gemini AI (0.9): Matches name and YouTube handle reference."
+ ],
+ "UC8b1d38WTBScy1_yX2nCVmw": [
+  "bo",
+  "@thegadgetgirls",
+  "Gemini AI (0.85): Matches Gadget Girl name."
+ ],
+ "UCvulgQYQPPUMwCs7tKMXO0g": [
+  "bo",
+  "@_forgottenhistory",
+  "Gemini AI (0.9): Bio explicitly states 'Parody by Adrian Gray' matching Adrian Gray Comedy."
+ ],
+ "UCRgRxaGa8Qty3V19soBX2GA": [
+  "giu",
+  "@bumble",
+  "Gemini AI (0.9): Bumble dating app, unrelated to The Bumble Nums."
+ ],
+ "UCCwUTfKeDj4p9uTNrn9U6Sw": [
+  "bo",
+  "@bbcnews",
+  "Gemini AI (0.85): BBC has multiple official channels including BBC News."
+ ],
+ "UCphtEImj6-rPM1OlZYCij8Q": [
+  "giu",
+  "@mashaandthebear_official",
+  "Gemini AI (0.9): Unrelated cartoon (Masha and the Bear), not We Bare Bears."
+ ],
+ "UCT7NogvYZh_3vWIJs_zSfTA": [
+  "bo",
+  "@jthefrog0",
+  "Gemini AI (0.9): Matches JtheSlopFrog."
+ ],
+ "UCAiBwix0E_uby7bu-ZtMPWA": [
+  "bo",
+  "@bacotesmobiledetailing",
+  "Gemini AI (0.99): Exact match for Bacotes Mobile Detailing."
+ ],
+ "UCUNYSwNARexFwxXp3oPAtvg": [
+  "bo",
+  "@horrible_histories_radio",
+  "Gemini AI (0.85): Related to Horrible Histories."
+ ],
+ "UC9Vi49xloTr1dz4ke3BxhAw": [
+  "bo",
+  "@oaklandautodetail",
+  "Gemini AI (0.99): Exact match for Oakland Auto Detail."
+ ],
+ "UCp_G-wm9u78_cqWOnckwFwQ": [
+  "bo",
+  "@protectthewild_",
+  "Gemini AI (0.99): Exact match for Protect the Wild."
+ ],
+ "UCBPc8Gt6KGIXgXOizL58UYQ": [
+  "bo",
+  "@magnusrugcleaning",
+  "Gemini AI (0.99): Exact match for Magnus Rug Cleaning."
+ ],
+ "UCYqWACuX71P3M-4BwEt5u4Q": [
+  "bo",
+  "@attaautotechnician",
+  "Gemini AI (0.9): Matches Mechanical Tricks / Classic Cars Mechanic branding."
  ]
 }

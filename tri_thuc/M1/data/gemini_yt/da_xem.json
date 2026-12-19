@@ -101,6 +101,40 @@
     "ly_do": "The video features a high-stakes, exciting talent show performance with strong visual appeal suitable for a faceless TikTok channel.",
     "url": "https://www.youtube.com/watch?v=K_LBIkz4nyk",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "chu_de_lon": "hai",
+    "ngach_nho": "tv talent show",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "copyrighted_tv"
+    ],
+    "hook_3s": "Ant & Dec surprised reaction on Britain's Got Talent",
+    "goi_y_caption": "",
+    "ly_do": "Clip is from the copyrighted TV show Britain's Got Talent (ITV), which violates the rule against copyrighted TV content.",
+    "url": "https://www.youtube.com/watch?v=dAfW8FiSNHw",
+    "nguon": "agy_cli"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "talent show footwork",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "copyrighted_tv_clip"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Clip from the copyrighted TV show Britain's Got Talent (ITV), which violates the copyrighted TV clip hard-reject rule.",
+    "url": "https://www.youtube.com/watch?v=K_LBIkz4nyk",
+    "nguon": "agy_cli"
    }
   ],
   "luc": "2026-12-18T22:50:48"

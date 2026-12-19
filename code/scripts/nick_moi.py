@@ -225,22 +225,32 @@ def can_dang_nhap(tt):
 
 
 def dang_nhap(pids, tt, thu_muc):
-    """Chia theo acc Nord + phase → moi nhom 1 tien trinh chay.py song song. → {pid: chu loi} cua nick loi."""
+    """LUONG = ACC NORD (19/12 nguoi dung: "6 luong theo so acc nord"). Moi acc Nord 1 luong; trong luong chay LAN LUOT
+    tung phase (phase 2 truoc, phase 12 sau). Truoc chia (Nord, phase) → 9 tien trinh cho 6 acc, 3 cai ngoi cho dieu phoi.
+    → {pid: chu loi} cua nick loi."""
+    import threading
     nd = nord_cua(pids); nhom = {}
-    for p in pids: nhom.setdefault((nd[p], tt[str(p)]["phase"]), []).append(p)
-    os.makedirs(thu_muc, exist_ok=True); proc = []
-    for i, ((nord, phase), ds) in enumerate(nhom.items(), 1):
-        dong = []
-        for p in ds:
-            lo = doc(os.path.join(DA, tt[str(p)]["lo"]), [])
-            dong += [x for x in lo if int(x["profile_id"]) == p]
-        tep = os.path.join(thu_muc, f"luong{i}_phase{phase}.json")
-        json.dump(dong, open(tep, "w", encoding="utf-8"), ensure_ascii=False)
-        log = open(os.path.join(thu_muc, f"luong{i}_phase{phase}.log"), "w", encoding="utf-8")
-        proc.append((subprocess.Popen([sys.executable, "-X", "utf8", "-u", os.path.join(DA, "chay.py"), tep, "--phase", str(phase),
-                                       "--cung-luc", "1", "--dong-sau", "--thu-lai-proxy", "2"], cwd=DA, stdout=log, stderr=subprocess.STDOUT), log))
-        print(f"{now()} luồng {i}: {len(ds)} nick, phase {phase}"); time.sleep(10)
-    for pr, log in proc: pr.wait(); log.close()
+    for p in pids: nhom.setdefault(nd[p], {}).setdefault(tt[str(p)]["phase"], []).append(p)
+    os.makedirs(thu_muc, exist_ok=True)
+
+    def mot_luong(i, theo_phase):
+        for phase in sorted(theo_phase):
+            dong = []
+            for p in theo_phase[phase]:
+                lo = doc(os.path.join(DA, tt[str(p)]["lo"]), [])
+                dong += [x for x in (lo.values() if isinstance(lo, dict) else lo) if int(x["profile_id"]) == p]
+            tep = os.path.join(thu_muc, f"luong{i}_phase{phase}.json")
+            json.dump(dong, open(tep, "w", encoding="utf-8"), ensure_ascii=False)
+            with open(os.path.join(thu_muc, f"luong{i}_phase{phase}.log"), "w", encoding="utf-8") as log:
+                subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(DA, "chay.py"), tep, "--phase", str(phase),
+                                "--cung-luc", "1", "--dong-sau", "--thu-lai-proxy", "2"], cwd=DA, stdout=log, stderr=subprocess.STDOUT)
+
+    luong = []
+    for i, (nord, theo_phase) in enumerate(nhom.items(), 1):
+        t = threading.Thread(target=mot_luong, args=(i, theo_phase)); t.start(); luong.append(t)
+        print(f"{now()} luồng {i} (1 acc Nord): " + ", ".join(f"{len(v)} nick phase {k}" for k, v in sorted(theo_phase.items())))
+        time.sleep(10)
+    for t in luong: t.join()
     loi = {}
     for f in glob.glob(os.path.join(thu_muc, "*.log")):
         for d in open(f, encoding="utf-8", errors="replace"):
@@ -307,7 +317,9 @@ def main():
                     x["trang_thai"] = "can_nguoi_xem"; dong.append(f"- #{p}: **DỪNG, cần bạn xem** — {chu}")
                 else:
                     x["trang_thai"] = "cho_thu_lai"; x["phase"] = 2 if "Outlook" in chu else 12
-                    x["thu_lai_luc"] = (dt.datetime.now() + dt.timedelta(hours=CHO_THU_LAI_GIO)).isoformat(timespec="minutes")
+                    # 19/12: "bo qua vi profile khac bao proxy chet" = CHUA thu nick nay → luot sau (1 gio), khong doi 6 gio
+                    gio = 1 if "bỏ qua vì profile khác" in chu else CHO_THU_LAI_GIO
+                    x["thu_lai_luc"] = (dt.datetime.now() + dt.timedelta(hours=gio)).isoformat(timespec="minutes")
                     dong.append(f"- #{p}: lỗi «{chu}» → thử lại phase {x['phase']} lúc {x['thu_lai_luc'][11:16]}")
             json.dump(tt, open(TT, "w", encoding="utf-8"), ensure_ascii=False, indent=1); ghi_bc(dong)
         can_kenh = [int(p) for p, x in tt.items() if x["trang_thai"] == "dang_nhap_ok"]

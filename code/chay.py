@@ -102,6 +102,9 @@ def main(argv: list[str] | None = None) -> int:
             flush=True,
         )
         time.sleep(tham_so.cho_proxy)
+        # 19/12: profile CHET THAT (server Nord hong) xep CUOI, profile chi bi "bo qua" len truoc. Truoc: vong sau lai mo
+        # dung profile server chet dau tien → ca luong bi bo qua lan nua (M1 13:00 + 20:00: 6 server go chan 191 nick).
+        proxy_chet.sort(key=lambda d: "bỏ qua vì profile khác" not in str(getattr(cuoi[d.profile_id], "chu", "")))
         con_lai = proxy_chet
 
     ket_qua = sorted(cuoi.values(), key=lambda kq: kq.profile_id)

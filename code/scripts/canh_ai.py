@@ -150,6 +150,12 @@ def main() -> int:
             d["gemini_yt_tre"] = {"viec": noi, "de_xuat": "Kiểm tra task 'antigravity dem 22h30' hoặc hạn mức Gemini.", "loai": "theo_doi",
                                   "tu_ngay": dt.date.today().isoformat(), "da_nhac_qua_han": False}
             cd.ghi(d); doi = True
+    elif cd.doc().get("gemini_yt_tre"):
+        # 19/12: truoc day bao "chua chay" xong khong bao gio tu xoa → chay lai roi thi bo
+        d = cd.doc(); cu_gm = d.pop("gemini_yt_tre")
+        with open(cd.TEP_XONG, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"ma": "gemini_yt_tre", "luc": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "ket_qua": "tu het (canh_ai)", **cu_gm}, ensure_ascii=False) + "\n")
+        cd.ghi(d); doi = True
     print(f"AI thiếu: {thieu or 'không'} · lệnh cũ chạy ngầm: {cu or 'không'} · Gemini trễ: {gm or 'không'}")
     doi |= doi_gh
     if doi: cd.day_web()

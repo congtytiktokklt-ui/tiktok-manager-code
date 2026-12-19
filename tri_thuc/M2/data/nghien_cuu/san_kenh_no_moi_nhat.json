@@ -1,5 +1,5 @@
 {
- "luc": "2026-12-18 18:32",
+ "luc": "2026-12-19 18:31",
  "that": true,
  "tu_khoa": [
   {
@@ -53,10 +53,34 @@
   {
    "chu_de": "nha cua - xay dung",
    "key": "morph tools tape shorts"
+  },
+  {
+   "chu_de": "nha cua - xay dung",
+   "key": "morph paper tape folder shorts"
+  },
+  {
+   "chu_de": "meo vat - DIY",
+   "key": "terrazzo floor repair shorts"
+  },
+  {
+   "chu_de": "nau an - cong thuc",
+   "key": "5 minute breakfast rolls"
+  },
+  {
+   "chu_de": "ve - nghe thuat",
+   "key": "dollarorigami moneyorigami shorts"
+  },
+  {
+   "chu_de": "quan su - chien tranh",
+   "key": "marine corps reality"
+  },
+  {
+   "chu_de": "meo vat - DIY",
+   "key": "stop scrubbing moldy shorts"
   }
  ],
  "da_cham": 15,
- "dat": 0,
+ "dat": 2,
  "kenh_dat": [
   {
    "cid": "UCnvzajWXCAOAq_Y1jNLFQXg",
@@ -79,6 +103,28 @@
    "ngach_nho": "quan doi chung",
    "key": "marine corps reality shorts",
    "link": "https://www.youtube.com/@marines/shorts"
+  },
+  {
+   "cid": "UCCj956IF62FbT7Gouszaj9w",
+   "handle": "@BBC",
+   "ten": "BBC",
+   "sub": null,
+   "trung_vi": 6900,
+   "chu_de_lon": "?",
+   "ngach_nho": "?",
+   "key": "5 minute breakfast rolls",
+   "link": "https://www.youtube.com/@BBC/shorts"
+  },
+  {
+   "cid": "UC-SJ6nODDmufqBzPBwCvYvQ",
+   "handle": "@CBSMornings",
+   "ten": "CBS Mornings",
+   "sub": null,
+   "trung_vi": 5300,
+   "chu_de_lon": "?",
+   "ngach_nho": "?",
+   "key": "marine corps reality",
+   "link": "https://www.youtube.com/@CBSMornings/shorts"
   }
  ]
 }

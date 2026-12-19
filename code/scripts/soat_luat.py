@@ -152,18 +152,21 @@ def hen_bat_qua_han(c):
     return sorted(set(ra))
 
 
-def thi_nghiem_het_han_van_giu():
-    """Nick nam trong tep thi nghiem DA CHOT/het han nhung con bi luat tang bai/doi kenh loai tru (tang_bai.TN_FILES)."""
-    try: from tang_bai import TN_FILES
-    except Exception: return {}
-    ra = {}
-    for f in TN_FILES:
-        d = jl(os.path.join(DA, "data", f), None)
-        if not isinstance(d, dict): continue
-        tt = str(d.get("trang_thai") or ""); so = str(d.get("so_ket_qua") or "9999")[:10]
-        if tt.startswith(("da_chot", "xong", "huy", "dong")) or so < f"{HOM}":
-            ra[f] = {"trang_thai": tt or "?", "so_ket_qua": so, "so_nick": len(re.findall(r'"pid": \d+', json.dumps(d)))}
-    return ra
+def thi_nghiem():
+    """(so nick dang bi thi nghiem CON CHAY giu ngoai luat tang bai/doi kenh, {tep: ...} thi nghiem QUA HAN >= 2 ngay chua chot).
+    19/12: truoc day nick o thi nghiem da chot van bi giu mai (M1 152 nick) → tang_bai.tn_dang_chay chi giu thi nghiem con chay."""
+    try:
+        from tang_bai import tn_dang_chay
+        giu = len(tn_dang_chay())
+    except Exception: giu = None
+    qua_han = {}
+    for f in glob.glob(os.path.join(DA, "data", "thi_nghiem_*.json")):
+        d = jl(f, None)
+        if not isinstance(d, dict) or "sao_luu" in f: continue
+        tt = str(d.get("trang_thai") or ""); so = str(d.get("so_ket_qua") or "")[:10]
+        if so and so <= f"{HOM - dt.timedelta(days=2)}" and not tt.startswith(("da_chot", "xong", "huy", "dong")):
+            qua_han[os.path.basename(f)] = {"trang_thai": tt or "?", "so_ket_qua": so}
+    return giu, qua_han
 
 
 def main():
@@ -193,7 +196,7 @@ def main():
     kq["ho_so"] = ho_so_ngay()
     kq["quet_do"] = quet_do_ngay(bat)
     kq["hen_bat_qua_han"] = hen_bat_qua_han(c)
-    kq["thi_nghiem_het_han_van_giu"] = thi_nghiem_het_han_van_giu()
+    kq["nick_giu_thi_nghiem"], kq["thi_nghiem_qua_han"] = thi_nghiem()
     kq["soi_0view"] = log_ngay(os.path.join(DA, "data", "0view", "log.txt"), {"tam_dung": r"T[AẠ]M D[UỪ]NG", "hoan": r"hoãn", "bat_lai": r"BẬT LẠI|bật lại"})
 
     # ---- canh bao: luat co viec ma khong lam / loi lon
@@ -214,9 +217,8 @@ def main():
         canh.append(f"{len(kq['ket_im_lang'])} nick bật lịch mà 48h không có bài OK ({dict(lydo)})")
     if kq["hang_cho"]["0"]: canh.append(f"{kq['hang_cho']['0']} nick bật lịch nhưng HẾT video chờ")
     if kq["hen_bat_qua_han"]: canh.append(f"{len(kq['hen_bat_qua_han'])} nick quá hạn hẹn bật lịch mà vẫn tắt: {kq['hen_bat_qua_han'][:10]}")
-    if kq["thi_nghiem_het_han_van_giu"]:
-        n = sum(v["so_nick"] for v in kq["thi_nghiem_het_han_van_giu"].values())
-        canh.append(f"{n} nick còn bị giữ bởi thí nghiệm đã chốt/hết hạn (không được tăng bài/đổi kênh): {list(kq['thi_nghiem_het_han_van_giu'])}")
+    if kq["thi_nghiem_qua_han"]:
+        canh.append(f"Thí nghiệm quá hạn ≥2 ngày chưa chốt: {list(kq['thi_nghiem_qua_han'])}")
     if kq["dieu_tiet_dang_giam"]["qua_14_ngay"]:
         canh.append(f"{kq['dieu_tiet_dang_giam']['qua_14_ngay']} nick bị giảm 1 bài/ngày quá 14 ngày chưa được trả")
     qd = kq["quet_do"].get(hn) or {}

@@ -58,6 +58,16 @@
    "gioi_han_phut": 20
   },
   {
+   "ten": "soat luat 11h30",
+   "may": "ca",
+   "lenh": "scripts\\soat_luat.py",
+   "log": "data\\soat_luat\\log_task.txt",
+   "ghi_de_log": true,
+   "kieu": "ngay",
+   "gio": "11:30",
+   "gioi_han_phut": 10
+  },
+  {
    "ten": "doi kenh nick cham 10h40 14h40",
    "may": "ca",
    "lenh": "scripts\\doi_kenh_tu_dong.py --that",

@@ -207,6 +207,8 @@ def _ghi_danh_sach(danh_sach: list, tep: Path) -> None:
             "mat_khau": dong.mat_khau,
             "mat_khau_outlook": getattr(dong, "mat_khau_outlook", ""),
             "email_khoi_phuc": getattr(dong, "email_khoi_phuc", ""),
+            "refresh_token": getattr(dong, "refresh_token", ""),
+            "client_id": getattr(dong, "client_id", ""),
         }
         for dong in danh_sach
     ]
@@ -256,7 +258,8 @@ def chay_mot(may, dong, phase, url_web, thu_muc, laya, kiem_proxy, dong_sau, nor
         if phase == 12:
             kq = lam_ca_hai(may, dong, url_web, thu_muc, laya)
         elif phase == 2:
-            kq = dang_nhap_web(may, dong.profile_id, _ten_tiktok(dong), dong.mat_khau, url_web, thu_muc, laya)
+            kq = dang_nhap_web(may, dong.profile_id, _ten_tiktok(dong), dong.mat_khau, url_web, thu_muc, laya,
+                               _doc_ma_token(dong))
         else:
             kq = them_email(
                 may, dong.profile_id, dong.email, thu_muc, laya,
@@ -270,6 +273,28 @@ def chay_mot(may, dong, phase, url_web, thu_muc, laya, kiem_proxy, dong_sau, nor
     if kq.ok and phase in (2, 12):
         _luu_tiktok(may, dong.profile_id, kq)
     return kq
+
+
+def _doc_ma_token(dong):
+    """19/12: nick co token mail cua shop (refresh_token + client_id) → doc ma TikTok bang IMAP, khong mo Outlook web.
+    Khong co token → None (Phase 2 doc Outlook web nhu cu)."""
+    rt, cid = getattr(dong, "refresh_token", ""), getattr(dong, "client_id", "")
+    if not (rt and cid):
+        return None
+    from tool_profile import thu_token
+    return lambda sau: thu_token.cho_ma_tiktok(dong.email, rt, cid, sau)
+
+
+def _ghi_chua_doi_mail(dong, ly_do: str) -> None:
+    """Nick vao TikTok bang token nhung Phase 1 (doi mail khoi phuc sang smvmail) CHUA xong → ghi de lam lai sau."""
+    tep = Path(__file__).resolve().parent / "data" / "phase1_chua_doi_mail.json"
+    try:
+        ds = json.loads(tep.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        ds = []
+    ds = [x for x in ds if x.get("profile_id") != dong.profile_id]
+    ds.append({"profile_id": dong.profile_id, "email": dong.email, "luc": time.strftime("%Y-%m-%d %H:%M"), "ly_do": ly_do[:200]})
+    tep.write_text(json.dumps(ds, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
 def _ten_tiktok(dong) -> str:
@@ -300,9 +325,21 @@ def lam_ca_hai(may: MayChu, dong, url: str, thu_muc: Path, laya: NhanLaya) -> ob
         may, dong.profile_id, dong.email, thu_muc, laya,
         getattr(dong, "mat_khau_outlook", ""), getattr(dong, "email_khoi_phuc", ""),
     )
+    doc_ma = _doc_ma_token(dong)
     if not kq1.ok:
-        kq1.chu = "Phase 1 lỗi: " + kq1.chu
-        return kq1
+        # 19/12: co token mail → Phase 1 hong (Microsoft khoa mat khau, Outlook cham...) van dang nhap TikTok duoc vi ma TikTok
+        # doc thang bang token. Loi proxy thi KHONG (Phase 2 cung chet). Ghi lai de doi mail khoi phuc sau.
+        if not doc_ma or getattr(kq1, "proxy_chet", False):
+            kq1.chu = "Phase 1 lỗi: " + kq1.chu
+            return kq1
+        print(f"Profile {dong.profile_id}: Phase 1 lỗi ({kq1.chu[:80]}) → vẫn đăng nhập TikTok, đọc mã bằng token", flush=True)
+        kq2 = dang_nhap_web(may, dong.profile_id, _ten_tiktok(dong), dong.mat_khau, url, thu_muc, laya, doc_ma)
+        if kq2.ok:
+            _ghi_chua_doi_mail(dong, kq1.chu)
+            kq2.chu = "Phase 1 lỗi (CHƯA đổi mail khôi phục, ghi ở data/phase1_chua_doi_mail.json). Token: " + kq2.chu
+        else:
+            kq2.chu = f"Phase 1 lỗi: {kq1.chu[:150]} | Phase 2 bằng token lỗi: " + kq2.chu
+        return kq2
     print(f"Profile {dong.profile_id}: bắt đầu Phase 2", flush=True)
     kq2 = dang_nhap_web(
         may,
@@ -312,6 +349,7 @@ def lam_ca_hai(may: MayChu, dong, url: str, thu_muc: Path, laya: NhanLaya) -> ob
         url,
         thu_muc,
         laya,
+        doc_ma,
     )
     if kq2.ok:
         kq2.chu = "Phase 1 xong. " + kq2.chu

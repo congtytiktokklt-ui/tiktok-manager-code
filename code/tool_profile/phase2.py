@@ -147,6 +147,9 @@ class _TienDo:
     da_reload: bool = False
     da_gui_sau_reload: bool = False
     chua_co_phien: int = 0
+    # 19/12: doc ma TikTok bang token mail (IMAP) thay vi mo Outlook web: ham(sau_epoch) -> ma | None. None = cach cu.
+    doc_ma: object = None
+    t_gui: float = 0.0
 
 
 def dang_nhap_web(
@@ -157,6 +160,7 @@ def dang_nhap_web(
     url: str,
     thu_muc_log: Path,
     laya: NhanLaya | None = None,
+    doc_ma=None,
 ) -> KetQua:
     thu_muc_log.mkdir(parents=True, exist_ok=True)
     nhat = _NhatKy(thu_muc_log / f"profile-{profile_id}.log")
@@ -172,7 +176,7 @@ def dang_nhap_web(
     nhat.ghi(f"Profile {profile_id} · đăng nhập {mail}")
     try:
         _mo_trang(may, profile_id, url, nhat)
-        chu = _vong_trang(may, profile_id, mail, mat_khau, url, nhat, laya)
+        chu = _vong_trang(may, profile_id, mail, mat_khau, url, nhat, laya, doc_ma)
     except (LoiMayChu, TimeoutError, RuntimeError) as exc:
         chu_loi = str(exc).replace(mat_khau, "***") if mat_khau else str(exc)
         anh = _chup_loi(may, profile_id, thu_muc_log)
@@ -217,10 +221,11 @@ def _vong_trang(
     url: str,
     nhat: _NhatKy,
     laya: NhanLaya | None,
+    doc_ma=None,
 ) -> str:
     host = _mau_host(url)
     han = time.time() + CHO_TRANG_GIAY
-    tien = _TienDo()
+    tien = _TienDo(doc_ma=doc_ma)
     lap = {"loai": "", "so": 0}
     while time.time() < han:
         _roi_outlook_neu_can(may, profile_id, host)
@@ -303,6 +308,13 @@ def _lam(
         _dien_o(may, profile_id, _JS_O_TEN, mail, "Không thấy ô email hoặc username")
         _dien_o(may, profile_id, _JS_O_MK, mat_khau, "Không thấy ô mật khẩu")
         _bam_dang_nhap(may, profile_id)
+    elif loai == "xac_thuc_cach" and tien.doc_ma:
+        # 19/12: co token mail → khong can chup ma cu trong Outlook web; loc thu theo gio gui
+        tien.ma = ""
+        tien.t_gui = time.time()
+        tien.da_chup_thu = True
+        nhat.ghi("Chọn nhận mã qua Email (sẽ đọc thư bằng token, không mở Outlook)")
+        _eval_ok(may, profile_id, _JS_EMAIL, "Không thấy cách xác minh Email")
     elif loai == "xac_thuc_cach":
         tien.ma = ""
         tien.ma_cu, tien.dong_cu = _chup_ma_cu(may, profile_id, host, nhat)
@@ -310,6 +322,20 @@ def _lam(
         nhat.ghi("Chọn nhận mã qua Email")
         _eval_ok(may, profile_id, _JS_EMAIL, "Không thấy cách xác minh Email")
     elif loai == "nhap_ma":
+        if not tien.ma and tien.doc_ma:
+            nhat.ghi("Chờ thư mã TikTok (đọc bằng token)")
+            try:
+                ma = tien.doc_ma(tien.t_gui or time.time() - 120)
+            except Exception as exc:  # noqa: BLE001 — token hong → quay ve doc Outlook web
+                ma = None
+                nhat.ghi(f"Token mail lỗi: {str(exc)[:120]}")
+            if ma:
+                tien.ma = ma
+                nhat.ghi("Đã lấy mã (token)")
+            else:
+                nhat.ghi("Token chưa thấy thư mã → đọc Outlook web như cũ")
+                tien.doc_ma = None
+                tien.da_chup_thu = False
         if not tien.da_chup_thu:
             tien.ma_cu, tien.dong_cu = _chup_ma_cu(may, profile_id, host, nhat)
             tien.da_chup_thu = True

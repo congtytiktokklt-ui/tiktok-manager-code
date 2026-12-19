@@ -15,6 +15,8 @@ class DongViec:
         mat_khau: str = "",
         mat_khau_outlook: str = "",
         email_khoi_phuc: str = "",
+        refresh_token: str = "",
+        client_id: str = "",
     ) -> None:
         self.profile_id = profile_id
         self.email = email.strip()
@@ -24,6 +26,9 @@ class DongViec:
         # Mail khôi phục có SẴN của acc (vd shop gửi kèm, đuôi ngẫu nhiên @fviainboxes.com).
         # Có thì dùng thẳng; trống thì Phase 1 tự chế mail smvmail theo đuôi máy.
         self.email_khoi_phuc = email_khoi_phuc.strip()
+        # 19/12: token shop (cot 5-6 file 8 cot) → doc thu Outlook bang IMAP, khong mo Outlook web (tool_profile/thu_token.py)
+        self.refresh_token = refresh_token.strip()
+        self.client_id = client_id.strip()
 
 
 def doc_danh_sach(tep: Path) -> list[DongViec]:
@@ -135,7 +140,8 @@ def _dong(muc: Any, so: int) -> DongViec:
     mk = str(muc.get("mat_khau") if muc.get("mat_khau") is not None else muc.get("password") or "")
     mk_outlook = str(muc.get("mat_khau_outlook") or "")
     khoi_phuc = str(muc.get("email_khoi_phuc") or muc.get("mail_khoi_phuc") or "")
-    return DongViec(int(pid), str(email), ten, mk, mk_outlook, khoi_phuc)
+    return DongViec(int(pid), str(email), ten, mk, mk_outlook, khoi_phuc,
+                    str(muc.get("refresh_token") or ""), str(muc.get("client_id") or ""))
 
 
 def _chu_o(dong: tuple, chi_so: int | None) -> str:

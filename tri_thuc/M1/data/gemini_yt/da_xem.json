@@ -1448,6 +1448,42 @@
     "ly_do": "The video features a talking-head expert (criminal psychologist) discussing true crime, which violates the hard reject rule.",
     "url": "https://www.youtube.com/watch?v=z7Xmp0DUZr8",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "me va be",
+    "ngach_nho": "pregnancy and birth facts",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": true,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog",
+     "heavy TikTok/other watermark"
+    ],
+    "hook_3s": "Will I poo myself when giving birth?",
+    "goi_y_caption": "What really happens during childbirth! 🤰✨ #birthfacts #pregnancy",
+    "ly_do": "This video features a talking-head expert (midwife) discussing personal/medical advice and includes a visible watermark.",
+    "url": "https://www.youtube.com/watch?v=yUToZoaR0lc",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "lich su",
+    "ngach_nho": "true crime",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": true,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog",
+     "real civilian gun violence/gore/sexual"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "The video features a talking-head expert discussing sensitive true crime topics and serial killers, which violates the policy against talking-head expert vlogs and gore/sensitive content.",
+    "url": "https://www.youtube.com/watch?v=z7Xmp0DUZr8",
+    "nguon": "gemini_api"
    }
   ],
   "luc": "2026-12-19T22:36:42"
@@ -1494,6 +1530,36 @@
     "hook_3s": "The video starts with someone cracking eggs and adding instant noodle seasoning into a bowl, which is a bit slow and features a talking head personal brand style.",
     "goi_y_caption": "Try this epic smoked beef instant noodle recipe! #foodie #noodles #beef",
     "ly_do": "Video is a talking-head personal brand vlog featuring a chef speaking Thai, which violates the requirement to reject personal-brand vlogs and non-English spoken content.",
+    "url": "https://www.youtube.com/watch?v=WHd4Or0tNqw",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "do an",
+    "ngach_niche": "smoked beef/steak cooking & business",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Close-up shot of seasoned steaks grilling with on-screen Thai text about fixing problems in the smoked beef business.",
+    "goi_y_caption": "We fixed all the issues: more quantity, closer delivery, and even better taste! 🥩🔥 #NerdNuea #SmokedBeef #FoodBusiness",
+    "ly_do": "Video content is about food preparation and business expansion with strong visual appeal and no policy violations, making it highly suitable for faceless reposting.",
+    "url": "https://www.youtube.com/watch?v=YVcmQ5rjujc",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 3,
+    "chu_de_lon": "do an",
+    "ngach_nwo": "food review",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video features a talking-head persona of a chef making and tasting noodles, relying heavily on Thai spoken content to understand the context.",
+    "goi_y_caption": "Try this delicious smoked beef instant noodle recipe! 🍜🔥 #foodie #noodles #recipe",
+    "ly_do": "This video is a talking-head vlog featuring a personal brand chef speaking in Thai, which violates the hard reject criteria for US faceless channels.",
     "url": "https://www.youtube.com/watch?v=WHd4Or0tNqw",
     "nguon": "gemini_api"
    }
@@ -1690,6 +1756,38 @@
     "hook_3s": "a man drinking coffee and complaining about it being too much.",
     "goi_y_caption": "Would you swap your morning coffee for matcha? 🌱🍵",
     "ly_do": "The video features a popular personal brand creator making matcha, which is engaging for food and lifestyle niches.",
+    "url": "https://www.youtube.com/watch?v=39C_4LAZqno",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "do an",
+    "ngach_nho": "instant noodle cooking experiment",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video starts by showing a rare pack of instant noodles and asking if it is better with an egg.",
+    "goi_y_caption": "Testing if rare Buldak Cream Carbonara noodles are actually better with an egg! 🍜🍳 #foodhacks #ramen #buldak",
+    "ly_do": "The video features a popular food experiment and review without any policy violations, making it suitable for reposting in the food niche.",
+    "url": "https://www.youtube.com/watch?v=XGqhYtWWtUs",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 5,
+    "chu_de_lon": "do an",
+    "ngach_nho": "matcha recipe",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking_head expert/personal-brand vlog"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video features a talking-head personal brand vlog format where the creator talks directly to the camera.",
     "url": "https://www.youtube.com/watch?v=39C_4LAZqno",
     "nguon": "gemini_api"
    }
@@ -1900,6 +1998,36 @@
     "ly_do": "The video shows a creative Lego nesting doll without copyright issues, heavy watermarks, or policy violations.",
     "url": "https://www.youtube.com/watch?v=82u8S4Jg0nk",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "lego domino chain reaction",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": true,
+    "vi_pham": [],
+    "hook_3s": "A finger topples small LEGO dominoes, triggering a giant chain reaction ending in a massive wall collapse.",
+    "goi_y_caption": "The ultimate LEGO domino chain reaction! 🧱✨ Which part was your favorite? #lego #domino #satisfying",
+    "ly_do": "Engaging satisfying LEGO chain reaction video with strong visual hook and high potential for short-form platforms.",
+    "url": "https://www.youtube.com/watch?v=DUeuxS6ZYRM",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "LEGO art and custom builds",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Revealing a smaller LEGO Darth Maul hidden inside a larger bust, creating a Russian doll effect.",
+    "goi_y_caption": "LEGO Darth Maul Russian doll! 🤯 Who else loves these hidden surprises? #LEGO #StarWars #DarthMaul",
+    "ly_do": "The video features a clever and satisfying LEGO nesting doll concept that appeals to broad pop-culture and building fans without copyright issues from actual movie footage.",
+    "url": "https://www.youtube.com/watch?v=82u8S4Jg0nk",
+    "nguon": "gemini_api"
    }
   ],
   "luc": "2026-12-19T22:38:47"
@@ -1996,6 +2124,38 @@
     "ly_do": "Engaging behind-the-scenes content demonstrating VFX tricks fits well for faceless repost channels targeting DIY/art niches.",
     "url": "https://www.youtube.com/watch?v=k4xRxrzehB4",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "hai",
+    "ngach_nho": "skits",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "copyrighted movie/TV/anime/pro sports/music video clips"
+    ],
+    "hook_3s": "The video starts with a man running away from another man, mimicking cartoon-style movements.",
+    "goi_y_caption": "When you're being chased but you didn't watch all those cartoons for nothing! 😂🏃‍♂️ #funny #skit #cartoonlogic",
+    "ly_do": "The video uses copyrighted music and references specific cartoon characters (Tom and Jerry, Bugs Bunny) which violates the copyright policy.",
+    "url": "https://www.youtube.com/watch?v=Z4aFYoTKGDo",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "VFX behind the scenes",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video shows a man dropping items in a cool Sonic-style VFX effect, followed by a behind-the-scenes reveal.",
+    "goi_y_caption": "Ever wonder how movie magic is actually made? 🎬✨ Behind the scenes of our favorite VFX drop! #behindthescenes #vfx",
+    "ly_do": "The video is an engaging, copyright-free behind-the-scenes look at visual effects creation suitable for a faceless TikTok channel.",
+    "url": "https://www.youtube.com/watch?v=k4xRxrzehB4",
+    "nguon": "gemini_api"
    }
   ],
   "luc": "2026-12-19T22:39:06"
@@ -2012,7 +2172,9 @@
   "co_watermark": false,
   "vi_pham": [
    "talking-head expert/personal-brand vlog",
-   "talking_head/personal-brand vlog"
+   "talking_head/personal-brand vlog",
+   "non-English spoken content required to understand",
+   "personal-brand vlog / talking-head creator"
   ],
   "hook_3s": "Правда ли, что внутри дамплингв можно найти настоящие деньги?",
   "goi_y_caption": "Prank gone wrong! Would you eat fake pasta?",
@@ -2049,6 +2211,41 @@
     "hook_3s": "A man in a red cap shows a plate of fake pasta to the camera.",
     "goi_y_caption": "Prank gone wrong! Would you eat fake pasta?",
     "ly_do": "The video features a clear personal brand and talking-head style vlogging, which violates the rejection criteria.",
+    "url": "https://www.youtube.com/watch?v=oKB8KgQ-dk8",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "toy unboxing",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "non-English spoken content required to understand",
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "The video features a talking-head personal brand vlog in Russian, which violates the requirement for English-only content and the prohibition against personal-brand vlogs.",
+    "url": "https://www.youtube.com/watch?v=apmXlDGr5UM",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "do an",
+    "ngach_nho": "food prank",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "personal-brand vlog / talking-head creator"
+    ],
+    "hook_3s": "A person holding a fake plate of pasta and speaking Russian directly to the camera.",
+    "goi_y_caption": "",
+    "ly_do": "This video relies heavily on Russian spoken dialogue and features a personal-brand talking head creator, which does not fit the faceless US TikTok automation criteria.",
     "url": "https://www.youtube.com/watch?v=oKB8KgQ-dk8",
     "nguon": "gemini_api"
    }
@@ -3148,18 +3345,18 @@
   "cid": "UCmz9tCeJIU-CdfzvQ-w64mA",
   "handle": "@Usforceslife",
   "ten": "US Forces Life",
-  "dat": true,
-  "diem": 8.0,
+  "dat": false,
+  "diem": 6.5,
   "chu_de_lon": "quan su",
-  "ngach_nho": "military k9 reunion",
+  "ngach_nho": "military dog",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [
    "copyrighted movie/TV/anime/pro sports/music video clips"
   ],
-  "hook_3s": "A military dog escapes its handler and sprints towards a disabled soldier, creating high suspense.",
-  "goi_y_caption": "A powerful moment when a military K9 recognizes his former handler. Pure loyalty. 🐕🇺🇸 #shorts #militaryk9 #loyalty",
-  "ly_do": "The short features a powerful emotional military K9 reunion with high engagement potential and no violations.; The video features a dramatic military-themed fiction short with English dialogue and no major policy violati",
+  "hook_3s": "The soldier kicks the bag and challenges the woman.",
+  "goi_y_caption": "She didn't back down! 😳🇺🇸 #usaarmy #military #respect #shorts",
+  "ly_do": "The video contains copyrighted footage from a movie or TV show.; The video features a dramatic, high-tension military interaction that is engaging and fits the requested niche.",
   "videos": [
    {
     "dat": false,
@@ -3224,7 +3421,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-19T22:30:29"
+  "luc": "2026-12-19T22:32:15"
  },
  "UCsE-wVkjd50mutl5O1GDyCw": {
   "cid": "UCsE-wVkjd50mutl5O1GDyCw",
@@ -3634,13 +3831,13 @@
   "dat": false,
   "diem": 8.0,
   "chu_de_lon": "xe / may moc",
-  "ngach_nho": "car accidents and winter driving",
+  "ngach_nho": "car crashes and winter driving accidents",
   "faceless": true,
   "co_watermark": true,
   "vi_pham": [],
-  "hook_3s": "A semi-truck crashed into a snow-covered ditch on a highway.",
-  "goi_y_caption": "First winter snow brings chaos and slick roads in Minnesota! ❄️🚗 #WinterDriving #CarCrash #Minnesota",
-  "ly_do": "The video features a compilation of car accidents caused by icy winter roads in Minnesota, perfectly fitting the car/machinery niche for faceless TikTok channels.; The video features a thrilling POV of an alligator in th",
+  "hook_3s": "The video opens immediately with a dramatic shot of a semi-truck crashed into a snow-covered ditch.",
+  "goi_y_caption": "First snowfall of the season turning roads into a total slide-fest in Minnesota. Drive safe out there! #WinterDriving #CarCrash #SnowStorm #Minnesota",
+  "ly_do": "The video shows a compilation of weather-related car accidents during a snowstorm, which fits a viral vehicle-related compilation niche well despite a small watermark.; The video features thrilling animal encounters suit",
   "videos": [
    {
     "dat": true,
@@ -3703,7 +3900,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-19T22:30:52"
+  "luc": "2026-12-19T22:34:10"
  },
  "UC0vhkCB-YPxM3-wuXBEy4Tg": {
   "cid": "UC0vhkCB-YPxM3-wuXBEy4Tg",
@@ -3856,15 +4053,15 @@
   "dat": false,
   "diem": 5.0,
   "chu_de_lon": "hai",
-  "ngach_nho": "comedy skit",
+  "ngach_nho": "gaming comedy skit",
   "faceless": false,
-  "co_watermark": false,
+  "co_watermark": true,
   "vi_pham": [
    "talking-head expert/personal-brand vlog"
   ],
   "hook_3s": "Ripperdocs in Night City vs Doctors in Vice City",
-  "goi_y_caption": "Would you rather live in NC or VC? #gta #cyberpunk #comedy #daviethegoliath #skitsinthekeyoflife",
-  "ly_do": "The video features a talking-head personal-brand vlog format which violates the hard reject policy.; Video features a talking-head personal-brand vlog format discussing celebrity gossip.",
+  "goi_y_caption": "Would you rather live in NC or VC? #gta #cyberpunk #comedy",
+  "ly_do": "The video features a talking-head format with recognizable content creators acting in a skit.; This is a talking-head personal-brand vlog where a creator shares a personal story to the camera.",
   "videos": [
    {
     "dat": false,
@@ -3935,7 +4132,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-19T22:37:11"
+  "luc": "2026-12-19T22:36:23"
  },
  "UCp_pJ9eFDQi2XOpHSVetftQ": {
   "cid": "UCp_pJ9eFDQi2XOpHSVetftQ",

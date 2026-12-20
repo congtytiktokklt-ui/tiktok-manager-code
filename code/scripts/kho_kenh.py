@@ -169,6 +169,9 @@ def xuat_cho_duyet(n=120):
 
 
 def tim(muc):
+    # 20/12: muc 150 qua it — luat doi kenh (25 nick/ngay/may) + nick het video + nick moi dung het kho trong 1 ngay
+    # (M1 19/12 18:30 kho 175 → 20/12 con 0, 120 nick chet view + 14 nick het video khong co kenh thay)
+    muc = max(muc, 300)
     r = subprocess.run(["powershell", "-NoProfile", "-Command", "Get-CimInstance Win32_Process -Filter \"Name like 'py%'\" | % { $_.CommandLine }"],
                        capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
     if "tim_99_link" in r or "tim_link_yt" in r: print("Đang có lượt tìm kênh khác chạy → thoát (không chạy chồng)"); return

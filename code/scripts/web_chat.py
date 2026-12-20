@@ -12,6 +12,7 @@ Chi ADMIN (vao tu Internet) — gate o web_bang.py. Luu gon: data/web_chat/<id>.
 from __future__ import annotations
 
 import glob
+import re
 import json
 import os
 import shutil
@@ -255,6 +256,10 @@ def _doc_luong(cid: str, p: subprocess.Popen) -> None:
                 ket = xong_chu[0] or khoi[0] or (ev.get("result") or "")
                 if not ket and m["cong_cu"] and m["cong_cu"][-1].startswith("💬 "): ket = m["cong_cu"].pop()[2:].strip()
                 if "Not logged in" in ket: _tt_nho.clear(); ket = "⚠ Claude ở máy này chưa đăng nhập — bấm tab máy khác ở góc trên để chat."
+                # 20/12: het han muc goi Claude → nguoi dung tuong "lai loi" (may hong). Noi ro: khong phai loi, may van chay.
+                hm = re.search(r"hit your ([\w-]+) limit.*?resets ([0-9:apm]+)", ket or "", re.I | re.S)
+                if hm: ket = (f"⏳ Claude tạm hết lượt dùng (giới hạn {hm.group(1)}), mở lại lúc {hm.group(2)}. "
+                              "Không phải máy hỏng — máy và các việc hẹn giờ vẫn chạy bình thường. Đến giờ đó nhắn \"tiếp\".")
                 m["chu"] = ket
                 m["xong"] = True; m["loi"] = bool(ev.get("is_error")); m["giay"] = round((ev.get("duration_ms") or 0) / 1000)
                 m.pop("buoc", None)

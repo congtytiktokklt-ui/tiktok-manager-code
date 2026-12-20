@@ -7212,5 +7212,105 @@
    }
   ],
   "luc": "2026-12-20T14:18:17"
+ },
+ "UCb0EBoiX_6yaIm21D8xIn2w": {
+  "cid": "UCb0EBoiX_6yaIm21D8xIn2w",
+  "handle": "@smitsmit222",
+  "ten": "smitsmit",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "the thao",
+  "ngach_nho": "Rocket League gameplay",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Funny and chaotic Rocket League gameplay highlights with comedic voice chat reactions.",
+  "goi_y_caption": "Rocket League moments when things go hilariously wrong! #rocketleague #gaming #funny",
+  "ly_do": "The video features funny gameplay moments of Rocket League with English voice reactions, perfectly fitting a gaming compilation niche with high engagement potential.; The video features fast-paced Rocket League gameplay ",
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nhor": "Rocket League funny moments",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Funny and chaotic Rocket League gameplay highlights with comedic voice chat reactions.",
+    "goi_y_caption": "Rocket League moments when things go hilariously wrong! #rocketleague #gaming #funny",
+    "ly_do": "The video features funny gameplay moments of Rocket League with English voice reactions, perfectly fitting a gaming compilation niche with high engagement potential.",
+    "url": "https://www.youtube.com/watch?v=zInz6EUqEjo",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "Rocket League gameplay",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Playing Rocket League using every car, starting with the BMW Series 1.",
+    "goi_y_caption": "Testing the BMW Series 1 in Rocket League! 🎮🚗 Would you drive this?",
+    "ly_do": "The video features fast-paced Rocket League gameplay with a car theme, suitable for gaming and car content channels without any policy violations.",
+    "url": "https://www.youtube.com/watch?v=51zfyRfIPeA",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-20T14:18:29"
+ },
+ "UCPbi-TNhbhzaPikTdq9d3Ag": {
+  "cid": "UCPbi-TNhbhzaPikTdq9d3Ag",
+  "handle": "@UnnatiSha",
+  "ten": "Unnati Sha",
+  "dat": false,
+  "diem": 6.5,
+  "chu_de_lon": "hai",
+  "ngach_nho": "comedy sketch",
+  "faceless": false,
+  "co_watermark": false,
+  "vi_pham": [
+   "talking-head expert/personal-brand vlog"
+  ],
+  "hook_3s": "A woman stands quietly next to a door with a shush gesture, teasing a prank.",
+  "goi_y_caption": "When the prank goes a little too well! 😱😂 #comedy #funny #prank",
+  "ly_do": "The video is a funny, universally relatable prank without heavy watermarks or restricted content, perfectly suited for a faceless TikTok repost.; This video is a talking-head personal-brand vlog featuring a creator speak",
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_noh": "funny pranks",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A woman stands quietly next to a door with a shush gesture, teasing a prank.",
+    "goi_y_caption": "When the prank goes a little too well! 😱😂 #comedy #funny #prank",
+    "ly_do": "The video is a funny, universally relatable prank without heavy watermarks or restricted content, perfectly suited for a faceless TikTok repost.",
+    "url": "https://www.youtube.com/watch?v=R-97Ll2GdgI",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "hai",
+    "ngach_nho": "comedy sketch",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "Emotional for 24 hour challenge",
+    "goi_y_caption": "",
+    "ly_do": "This video is a talking-head personal-brand vlog featuring a creator speaking directly to the camera in Hindi, which violates the personal-brand vlog rejection criteria and requires understanding non-English spoken content.",
+    "url": "https://www.youtube.com/watch?v=c4fP5zAMgZI",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-20T14:18:40"
  }
 }

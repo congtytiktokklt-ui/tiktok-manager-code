@@ -339,6 +339,8 @@ main{padding:10px 10px 4px;display:flex;flex-direction:column}
 .hang button{flex:none;height:40px;border:0;border-radius:20px;padding:0 16px;font:600 15px system-ui;background:#2563eb;color:#fff}
 .tabmay{display:flex;gap:6px}.tabmay a{padding:5px 12px;border-radius:14px;background:#e2e8f0;color:#334155;text-decoration:none;font-size:14px;font-weight:600}.tabmay a.on{background:#2563eb;color:#fff}
 .canh{padding:12px;background:#fef3c7;border-radius:10px;margin-bottom:8px;font-size:14px}.moi{font-size:14px;color:#2563eb;text-decoration:none;font-weight:600}
+.hm{font-size:12.5px;color:#475569;margin:0 4px 5px;line-height:1.35}.hm:empty{display:none}.hm .may{font-weight:600;color:#334155}
+.hm b.x{color:#16a34a}.hm b.v{color:#d97706}.hm b.d{color:#dc2626}.hm a{color:#2563eb;text-decoration:none}.hm .cu{color:#94a3b8}
 @media (pointer:coarse){body.go-dang nav.tab{display:none}}
 """
 
@@ -389,6 +391,7 @@ function tai(){if(!cid)return;clearTimeout(hen);const tu=Math.max(0,ds.length-1)
   if(typeof c.tu==='number'&&c.tu<=ds.length){ds.length=c.tu;ds.push(...(c.tin||[]))}else ds=c.tin||[];
   const truoc=chay;chay=!!c.dang_chay;ve(c.cho);
   o.placeholder=chay?'Nhắn thêm — tự gửi khi Claude xong':'Nhắn Claude…';
+  if(truoc&&!chay)hanMuc(1);
   if(truoc&&!chay&&document.hidden)document.title='✅ Claude xong';
   hen=setTimeout(tai,chay?1000:6000)}).catch(()=>{hen=setTimeout(tai,3000)})}
 function mo(){$('#moi').hidden=!cid;if(cid)tai();else veDs()}
@@ -409,7 +412,24 @@ const vv=window.visualViewport;if(vv&&cam){const khop=()=>{document.body.style.h
  vv.addEventListener('resize',khop);vv.addEventListener('scroll',khop)}
 o.addEventListener('focus',()=>{const cuoi=k.scrollHeight-k.scrollTop-k.clientHeight<150;document.body.classList.add('go-dang');setTimeout(()=>{if(cuoi)k.scrollTop=k.scrollHeight},350)});
 o.addEventListener('blur',()=>setTimeout(()=>document.body.classList.remove('go-dang'),350));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){document.title='Chat với Claude';if(cid)tai()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){document.title='Chat với Claude';if(cid)tai();hanMuc()}});
+// 20/12: han muc goi Claude (5 gio / tuan) tren o go tin — nguoi dung "khong biet het luc nao". So do /usage cua tung may (0 luot)
+const HM={};
+function conLai(s){s=Math.max(0,Math.round(s/60));const g=Math.floor(s/60),p=s%60;return g?g+'g'+(p<10?'0':'')+p:p+' phút'}
+function veHM(){const h=$('#hm'),d=HM[TOI];if(!h||!d)return;
+ const bay=Date.now()/1000-d.lech,mau=p=>p>=90?'d':p>=70?'v':'x',L=d.muc||[],ph=L.find(x=>x.ma==='phien'),tu=L.find(x=>x.ma==='tuan');
+ if(!ph&&!tu){h.innerHTML=`<span class="may">${e(TOI)}</span> Hạn mức Claude: chưa đọc được${d.loi?' — '+e(d.loi.slice(0,90)):''}`;return}
+ const muc=(x,ten)=>{if(x.mo_lai&&bay>=x.mo_lai)return ten+': <b class="x">đã mở lại</b>';
+  const moc=x.mo_lai?` · mở lại ${e(x.mo_lai_chu)}${x.ma==='phien'||x.dung>=100?' (còn '+conLai(x.mo_lai-bay)+')':''}`:'';
+  return x.dung>=100?`<b class="d">⛔ Hết lượt ${ten.toLowerCase()}</b>${moc}`:`${ten}: <b class="${mau(x.dung)}">${Math.round(x.dung)}%</b>${x.ma==='phien'||x.dung>=70?moc:''}`};
+ let s=`<span class="may">${e(TOI)}</span> `+[ph&&muc(ph,'5 giờ'),tu&&muc(tu,'Tuần')].filter(Boolean).join(' · ');
+ DS_MAY.forEach(m=>{const x=HM[m.ma],p=x&&(x.muc||[]).find(y=>y.ma==='phien');if(m.ma!==TOI&&p)s+=` · <a href="${m.goc}/chat">${e(m.ma)}: ${Math.round(p.dung)}%</a>`});
+ if(bay-d.luc>900)s+=` <span class="cu">(số lúc ${new Date(d.luc*1000).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})})</span>`;
+ h.innerHTML=s}
+function hanMuc(moi){(DS_MAY.length?DS_MAY:[{ma:TOI,goc:G}]).forEach(m=>{if(moi&&m.ma!==TOI)return;
+ fetch(m.goc+'/chat/api/han-muc'+(moi?'?moi=1':''),{cache:'no-store'}).then(r=>r.ok?r.json():null)
+ .then(d=>{if(d&&d.bay_gio){d.lech=Date.now()/1000-d.bay_gio;HM[m.ma]=d;veHM()}}).catch(()=>{})})}
+setInterval(()=>{if(!document.hidden)hanMuc()},180000);setInterval(veHM,30000);
 $('#f').onsubmit=ev=>{ev.preventDefault();const t=o.value.trim();if(!t)return;$('#nut').disabled=true;
  if(!cid){noi.innerHTML='';noi._chat=1}const tam=document.createElement('div');tam.innerHTML=`<div class="tin ban tam">${e(t)}</div>`;noi.appendChild(tam);k.scrollTop=k.scrollHeight;
  goi('/chat/api/gui',{id:cid||'',chu:t,mo:$('#mo').value,nghi:$('#ng').value}).then(r=>r.json()).then(j=>{$('#nut').disabled=false;
@@ -417,7 +437,7 @@ $('#f').onsubmit=ev=>{ev.preventDefault();const t=o.value.trim();if(!t)return;$(
   o.value='';LS.removeItem('chat_nhap');co();if(cam)o.blur();
   if(cid!==j.id){cid=j.id;ds=[];history.replaceState(null,'','?c='+cid)}mo()})
  .catch(()=>{tam.remove();$('#nut').disabled=false;alert('Không gửi được — kiểm mạng')})};
-mo();soQuyet();
+mo();soQuyet();hanMuc();
 """
 
 
@@ -434,9 +454,9 @@ def trang(qua_internet: bool, admin: bool = True) -> bytes:
                                      '<b>Dang nhap Claude nen</b> trên Desktop → bấm Authorize (1 lần).</div>')
     chon_mo = "".join(f'<option value="{k}"{" selected" if k == "sonnet" else ""}>{v}</option>' for k, v in MO_HINH.items())
     chon_ng = "".join(f'<option value="{k}"{" selected" if k == "medium" else ""}>Nghĩ {v.lower()}</option>' for k, v in MUC_NGHI.items())
-    go = (f'<form class="go" id="f"><div class="chon"><select id="mo" aria-label="Model">{chon_mo}</select>'
+    go = (f'<form class="go" id="f"><div class="hm" id="hm"></div><div class="chon"><select id="mo" aria-label="Model">{chon_mo}</select>'
           f'<select id="ng" aria-label="Mức suy nghĩ">{chon_ng}</select></div>'
           '<div class="hang"><textarea id="o" rows="1" placeholder="Nhắn Claude…"></textarea><button id="nut">Gửi</button></div></form>')
     return web_app.khung("Chat với Claude", canh + '<div id="noi"><div class="tai">Đang tải…</div></div>', "chat", admin, qua_internet,
-                         js=f"const GOC={json.dumps(goc)};" + JS_CHAT, css_them=CSS_CHAT,
+                         js=f"const GOC={json.dumps(goc)};const TOI={json.dumps(toi)};" + JS_CHAT, css_them=CSS_CHAT,
                          dau_phai=f'<a id="moi" class="moi" href="?" hidden>＋ Mới</a><span class="tabmay">{tabs}</span>', sau_main=go)

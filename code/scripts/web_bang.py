@@ -1173,6 +1173,10 @@ class XuLy(BaseHTTPRequestHandler):
             net = self._qua_net(); ad = (not net) or getattr(self, "_vai", None) == "chu"
             b = wa.trang_muc(u.path[5:], ad, net)
             return self._gui(200, b) if b else self._gui(404, "Không có mục này".encode())
+        if u.path == "/chat/api/han-muc":   # 20/12: % han muc goi Claude may nay (5 gio / tuan) — o go tin trang chat
+            import han_muc_claude as hm
+            moi = parse_qs(u.query).get("moi") == ["1"]   # vua chat xong → so moi (toi thieu 20 giay/lan)
+            return self._gui(200, json.dumps(hm.lay(20 if moi else hm.NHO_GIAY), ensure_ascii=False).encode(), "application/json; charset=utf-8")
         if u.path in ("/chat", "/chat/api/ds", "/chat/api/cuoc"):   # 12/12: chat voi Claude cua may nay
             import web_chat as wc
             if u.path == "/chat":

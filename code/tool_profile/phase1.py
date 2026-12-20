@@ -466,10 +466,10 @@ def _lam(
         tien.hop_hien_tai = mail_moi
     elif loai == "gui_ma":
         # "Almost there / Send a code to <mail đang có>" → gửi tới mail khôi phục ĐANG CÓ (fviainboxes)
-        _chan_mail_che_lech(trang, mail_cu)
-        _cho_ma_moi(may, profile_id, mail_cu, nhat, tien)
-        tien.hop_hien_tai = mail_cu
-        nhat.ghi("Gửi mã mới tới mail khôi phục đang có")
+        hop = _chon_hop_xac_minh(trang, mail_cu, mail_moi, nhat)
+        _cho_ma_moi(may, profile_id, hop, nhat, tien)
+        tien.hop_hien_tai = hop
+        nhat.ghi(f"Gửi mã mới tới mail khôi phục đang có ({hop.split('@')[-1]})")
         _bam_gui_ma(may, profile_id)
     elif loai == "da_co":
         nhat.ghi("Email khôi phục đã có, mở Outlook")
@@ -484,15 +484,15 @@ def _lam(
         _bam_chu(may, profile_id, "Next")
     elif loai == "xac_nhan_mail":
         # "Verify your email" khi đăng nhập → XÁC MINH mail khôi phục ĐANG CÓ (fviainboxes)
-        _chan_mail_che_lech(trang, mail_cu)
-        an = _mail_an_khac(trang, mail_cu)
+        hop = _chon_hop_xac_minh(trang, mail_cu, mail_moi, nhat)
+        an = _mail_an_khac(trang, hop)
         co_o = "proof-confirmation-email-input" in trang.ids
         if an and not co_o:   # trang hiện mail khác bị che + KHÔNG có ô nhập mail của mình → shop đã đặt sẵn mail khôi phục khác
             raise BoQuaPhase1(f'tài khoản đã có mail khôi phục khác do shop đặt ("{an}"), không có ô nhập mail của mình')
-        _cho_ma_moi(may, profile_id, mail_cu, nhat, tien)
-        tien.hop_hien_tai = mail_cu
-        nhat.ghi("Xác nhận mail khôi phục đang có và gửi mã")
-        _dien_chinh_xac(may, profile_id, "#proof-confirmation-email-input", mail_cu)
+        _cho_ma_moi(may, profile_id, hop, nhat, tien)
+        tien.hop_hien_tai = hop
+        nhat.ghi(f"Xác nhận mail khôi phục đang có ({hop.split('@')[-1]}) và gửi mã")
+        _dien_chinh_xac(may, profile_id, "#proof-confirmation-email-input", hop)
         _bam_chu(may, profile_id, "Send code")
     elif loai == "nhap_ma":
         if not tien.ma:
@@ -787,15 +787,22 @@ def _khop_che(che: str, that: str) -> bool:
     return cd == td and tl.startswith(re.split(r"[*•●]", cl)[0])
 
 
-def _chan_mail_che_lech(trang: Trang, mail_cu: str) -> None:
-    """19/12 (luật 04/12 chưa vào code): Microsoft gửi mã về mail bị che KHÁC mail mình sẽ chờ → mã không bao giờ về hộp mình.
-    Trước đây tool vẫn chờ ~3 phút rồi hẹn thử lại 2 lần (lô ukkkkkkk: 0/168). Nay dừng NGAY, coi là thiếu/sai mail khôi phục shop."""
+def _chon_hop_xac_minh(trang: Trang, mail_cu: str, mail_moi: str, nhat: _NhatKy | None = None) -> str:
+    """Mail Microsoft đang gửi mã (bị che, vd "yo*****@smvmail.com") là hộp nào của mình → trả hộp để chờ mã.
+    19/12: chỉ so với mail file (KP) → báo "thiếu mail khôi phục" NHẦM 12/12 nick M2.
+    20/12: so cả mail smvmail của mình (lần trước đã đổi mail khôi phục sang smvmail rồi → mã về smvmail).
+    Không khớp hộp nào → mã không bao giờ về hộp mình → dừng NGAY (thiếu/sai mail khôi phục shop)."""
     che = _mail_che(trang.text)
-    if che and not any(_khop_che(x, mail_cu) for x in che):
-        raise BoQuaPhase1(
-            f'thiếu mail khôi phục của shop: Microsoft gửi mã về "{che[0]}", file nick không có mail này '
-            f'(đang chờ ở @{mail_cu.split("@")[-1]}) → xin shop mail khôi phục (cột cuối file)'
-        )
+    if not che or any(_khop_che(x, mail_cu) for x in che):
+        return mail_cu
+    if mail_moi and any(_khop_che(x, mail_moi) for x in che):
+        if nhat:
+            nhat.ghi(f"Microsoft gửi mã về {che[0]} = mail smvmail của mình (đã đổi mail khôi phục lần trước) → chờ mã ở {mail_moi}")
+        return mail_moi
+    raise BoQuaPhase1(
+        f'thiếu mail khôi phục của shop: Microsoft gửi mã về "{che[0]}", không khớp mail file '
+        f'(@{mail_cu.split("@")[-1]}) lẫn smvmail của mình → xin shop mail khôi phục (cột cuối file)'
+    )
 
 
 def _mail_an_khac(trang: Trang, mail_ma: str) -> str:

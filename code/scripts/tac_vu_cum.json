@@ -186,11 +186,12 @@
    "ten": "soat tich xanh dem 01h30",
    "may": "mot",
    "viec": "tim_kenh",
-   "lenh": "scripts\\kiem_tich_xanh.py --soat-kho --so 250",
+   "lenh": "scripts\\kiem_tich_xanh.py --soat-kho --so 200",
    "log": "data\\tich_xanh_2210\\log_task.txt",
    "kieu": "ngay",
    "gio": "01:30",
-   "gioi_han_phut": 240
+   "gioi_han_phut": 300,
+   "ghi_chu": "20/12: kho kenh can vi 1964 kenh >=100k sub cho soat tich xanh (~1,2 phut/kenh, ~47% GIU) → 50 len 200/dem"
   },
   {
    "ten": "cap nhat trong so 20h00",

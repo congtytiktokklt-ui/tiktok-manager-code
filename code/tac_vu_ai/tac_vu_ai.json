@@ -57,12 +57,13 @@
       "may": "mot",
       "viec": "phong_nghien_cuu",
       "cron": "30 15 * * *",
-      "title": "【Mỗi ngày 15:30】Tăng trưởng — đẩy follower (gộp Nghiên cứu + Tối ưu + Nội dung)",
-      "description": "Mỗi ngày 15:30: +fl/ngày, ngôi sao 3–4 bài, ngách thắng → kho kênh, tỷ lệ follow; được ÁP nửa máy. Ghi data/tang_truong/<ddmm>.md.",
+      "title": "【Mỗi ngày 15:30】Nghiên cứu — đánh giá thí nghiệm M1/M2 + đề xuất 1 thử nghiệm (chỉ đọc)",
+      "description": "Mỗi ngày 15:30: đánh giá thí nghiệm đang chạy (T/C, tách máy, đủ dữ liệu, nhiễu), đề xuất 1 thử nghiệm 1 yếu tố vào cho_duyet; KHÔNG tự đổi lịch/nguồn/caption. Ghi data/tang_truong/<ddmm>.md.",
       "prompt_file": "tac_vu_ai/phong-nghien-cuu.md",
       "model": "claude-opus-5-5",
       "tep_ket_qua": "data/tang_truong/{ddmm}.md",
-      "han": "18:00"
+      "han": "18:00",
+      "sua_2012": "nguoi dung 20/12: nghien cuu + danh gia thi nghiem hang ngay, chi de xuat, khong ap"
     },
     {
       "taskId": "doi-ho-so-nick-moi",

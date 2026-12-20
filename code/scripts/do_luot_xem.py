@@ -147,10 +147,13 @@ def do(pids):
 
 def nhom_theo_proxy(pids):
     """20/12: nguoi dung "tang luong" — luot do 735 nick tuan tu mat 1,5–2 tieng, chet giua chung thi thieu ca buoi sang.
-    Nhom nick theo acc Nord (khong co thi theo proxy_host) → moi nhom 1 luong, toi da LUONG nhom chay cung luc."""
+    Nhom nick theo acc Nord / tai khoan proxy (khong co thi theo server) → moi nhom 1 luong, toi da LUONG nhom chay cung luc.
+    Thu 20/12: M2 bu 76 nick 86 giay, M1 bu 178 nick 198 giay, 0 loi proxy (tuan tu sang cung ngay ~7–10 giay/nick)."""
     c = db_app.ket_noi()
     try:
-        ma = {p: (f"nord{n}" if n else (h or f"pid{p}")) for p, n, h in c.execute("select id, nord_account_id, proxy_host from profiles")}
+        # khoa nhom: acc Nord trong app → tai khoan proxy (M1 khong ghi nord_account_id) → server → tung nick
+        ma = {p: (f"nord{n}" if n else (u or h or f"pid{p}"))
+              for p, n, u, h in c.execute("select id, nord_account_id, proxy_username, proxy_host from profiles")}
     finally:
         c.close()
     nhom = {}

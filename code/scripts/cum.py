@@ -327,8 +327,31 @@ def co_the_day_web() -> bool:
     return ld.get("ok", True) is not False or time.time() - ld.get("luc", 0) > 6 * 3600   # loi dang nhap → nhuong 6 tieng roi thu lai
 
 
-def khoi_dong_lai_web() -> str:
-    """Tat web 8686 dang chay (pythonw web_bang.py) roi bat lai task Windows — de web dung code moi sau khi kho_chung ghi."""
+TEP_CHO_RANH = os.path.join(DA, "data", "web_cho_ranh.txt")
+
+
+def chat_dang_chay() -> int:
+    """So cuoc chat web dang chay o may nay (hoi web 8686 noi bo). Web khong tra loi → 0."""
+    import urllib.request
+    try:
+        with urllib.request.urlopen("http://127.0.0.1:8686/chat/api/ds", timeout=10) as r:
+            return sum(1 for x in json.loads(r.read() or b"[]") if x.get("dang_chay"))
+    except Exception: return 0
+
+
+def khoi_dong_lai_web(cho_ranh: bool = True) -> str:
+    """Tat web 8686 dang chay (pythonw web_bang.py) roi bat lai task Windows — de web dung code moi sau khi kho_chung ghi.
+    20/12: dang co chat web chay → KHONG tat ngang (chat dut giua chung); hen tien trinh nen doi het chat roi moi khoi dong lai."""
+    if cho_ranh and chat_dang_chay():
+        try:
+            if time.time() - os.path.getmtime(TEP_CHO_RANH) < 3 * 3600: return "web đang có chat chạy → đã hẹn khởi động lại khi hết chat"
+        except OSError: pass
+        with open(TEP_CHO_RANH, "w", encoding="utf-8") as f: f.write(time.strftime("%d/%m %H:%M"))
+        py = sys.executable.replace("pythonw.exe", "python.exe")
+        lenh = [py, "-X", "utf8", os.path.join(S, "cum.py"), "web-khi-ranh"]
+        try: subprocess.Popen(lenh, cwd=DA, creationflags=0x08000000 | 0x01000000, close_fds=True)   # khong cua so + tach khoi job cua task
+        except OSError: subprocess.Popen(lenh, cwd=DA, creationflags=0x08000000, close_fds=True)
+        return "web đang có chat chạy → sẽ khởi động lại khi hết chat"
     ps = ("Get-CimInstance Win32_Process -Filter \"Name like 'python%'\" | ? { $_.CommandLine -like '*web_bang.py*' } | "
           "% { Stop-Process -Id $_.ProcessId -Force }; Start-Sleep 2; Start-ScheduledTask -TaskName 'TiktokManager - web bang dieu khien'; 'ok'")
     try:
@@ -441,6 +464,16 @@ def main(a):
         return 0 if ai == toi else MA_NHUONG
     if a and a[0] == "kenh":
         k = kenh_may_khac(); print(f"Kênh các máy khác đang dùng: {len(k)}"); return 0
+    if a and a[0] == "khoi-dong-lai-web": print(khoi_dong_lai_web()); return 0   # 20/12: co chat dang chay → tu doi
+    if a and a[0] == "web-khi-ranh":   # 20/12: tien trinh nen — doi het chat web (2 lan kiem lien, max 3 tieng) roi khoi dong lai
+        het, ranh = time.time() + 3 * 3600, 0
+        while time.time() < het and ranh < 2:
+            ranh = 0 if chat_dang_chay() else ranh + 1
+            if ranh < 2: time.sleep(20)
+        print(khoi_dong_lai_web(cho_ranh=False))
+        try: os.remove(TEP_CHO_RANH)
+        except OSError: pass
+        return 0
     m = may_nay(); print(f"Máy này: {m['ma_may']} ({m['ten']}) | code {phien_ban_code()} | các máy NGANG HÀNG")
     for x in tong_quan_ca_cum():
         cs = x.get("chi_so", {})

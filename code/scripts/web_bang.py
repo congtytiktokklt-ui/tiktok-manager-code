@@ -1151,7 +1151,7 @@ class XuLy(BaseHTTPRequestHandler):
                 with open(BANG, "rb") as f: return self._gui(200, f.read().replace(b'<meta http-equiv="refresh" content="600">', b""))
             except OSError: return self._gui(503, "Đang tạo bảng lần đầu, chờ 1 phút rồi tải lại...".encode())
         if u.path in ("/app", "/can-quyet", "/them", "/app/api/live", "/app/api/do", "/nghien-cuu",
-                      "/app/api/thi-nghiem", "/app/api/chu-de", "/app/api/nghien-cuu", "/app/api/lo", "/app/api/luot-ai", "/app/api/gemini"):   # 12/12: app dien thoai
+                      "/app/api/thi-nghiem", "/app/api/chu-de", "/app/api/nghien-cuu", "/app/api/lo", "/app/api/luot-ai", "/app/api/gemini", "/app/api/han-muc"):   # 12/12: app dien thoai
             import web_app as wa
             net = self._qua_net(); ad = (not net) or getattr(self, "_vai", None) == "chu"
             if u.path == "/app/api/live": return self._gui(200, json.dumps(wa.live(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
@@ -1161,6 +1161,10 @@ class XuLy(BaseHTTPRequestHandler):
                 ham = {"/app/api/thi-nghiem": web_do.thi_nghiem, "/app/api/chu-de": web_do.chu_de, "/app/api/nghien-cuu": web_do.nghien_cuu,
                        "/app/api/lo": web_do.lo_nick}[u.path]
                 return self._gui(200, json.dumps(ham(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
+            if u.path == "/app/api/han-muc":   # 20/12: han muc Claude may nay tren trang Hom nay (chi admin)
+                if not ad: return self._gui(403, b"403", "text/plain")
+                import han_muc_claude as hm
+                return self._gui(200, json.dumps(hm.lay(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
             if u.path == "/app/api/luot-ai": return self._gui(200, json.dumps(wa.luot_ai(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
             if u.path == "/nghien-cuu": return self._gui(200, wa.trang_nghien_cuu(ad, net), "text/html; charset=utf-8")
             if u.path == "/app/api/do": return self._gui(200, json.dumps(wa.chuoi_do(), ensure_ascii=False).encode(), "application/json; charset=utf-8")

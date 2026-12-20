@@ -94,11 +94,12 @@ def _chu_gio(ts: float | None) -> str:
     return f"{t:%H:%M} {THU[t.weekday()]} {t:%d/%m}"
 
 
-def lay(toi_da_tuoi: float = NHO_GIAY) -> dict:
-    """So han muc (nho toi_da_tuoi giay). Dang co luong khac doc /usage → tra so cu ngay, khong cho."""
+def lay(toi_da_tuoi: float = NHO_GIAY, cho: bool = False) -> dict:
+    """So han muc (nho toi_da_tuoi giay). Dang co luong khac doc /usage → tra so cu ngay, khong cho.
+    cho=True (luong nen cua chat, tinh "ton bao nhieu %"): doi khoa + bo gioi han CACH_THU."""
     cu = _doc_tep()
-    if not (cu and 0 <= time.time() - cu.get("luc", 0) < toi_da_tuoi) and time.time() - _lan_thu[0] >= CACH_THU:
-        if _khoa.acquire(blocking=False) if cu else _khoa.acquire(timeout=70):
+    if not (cu and 0 <= time.time() - cu.get("luc", 0) < toi_da_tuoi) and (cho or time.time() - _lan_thu[0] >= CACH_THU):
+        if _khoa.acquire(blocking=False) if cu and not cho else _khoa.acquire(timeout=70):
             try:
                 cu2 = _doc_tep()
                 if cu2 and 0 <= time.time() - cu2.get("luc", 0) < toi_da_tuoi: cu = cu2   # luong khac vua doc xong
@@ -117,6 +118,12 @@ def lay(toi_da_tuoi: float = NHO_GIAY) -> dict:
     d["muc"] = [dict(x, mo_lai_chu=_chu_gio(x.get("mo_lai"))) for x in d.get("muc") or []]
     d["bay_gio"] = time.time()
     return d
+
+
+def muc_5h(d: dict) -> tuple[float, float] | None:
+    """(% da dung, moc mo lai) cua phien 5 gio — de tinh 1 cau chat ton bao nhieu."""
+    x = next((x for x in d.get("muc") or [] if x.get("ma") == "phien"), None)
+    return (x["dung"], x.get("mo_lai") or 0) if x else None
 
 
 if __name__ == "__main__":

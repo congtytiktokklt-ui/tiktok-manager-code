@@ -569,15 +569,25 @@ function veAI(ds){const t={};ds.forEach(a=>((a&&a.ds)||[]).forEach(r=>{const o=t
  dat(document.getElementById('ai'),AI_HTML)}
 function taiAI(){layMay('luot-ai',veAI)}
 function taiDo(){layMay('do',veDo)}
+// 20/12: han muc Claude tung may (5 gio / tuan) — 1 dong tren cung, bam → Chat
+function veHMC(ds){const h=document.getElementById('hmc');if(!h)return;const mau=p=>p>=90?'xuong':p>=70?'vang':'len';
+ const L=DS_MAY.map((m,i)=>{const d=ds[i];if(!d||!(d.muc||[]).length)return '';const bay=Date.now()/1000,g=x=>x.mo_lai&&bay>=x.mo_lai?'đã mở lại':
+  `<b class="${mau(x.dung)}">${Math.round(x.dung)}%</b>${x.mo_lai_chu?' · mở '+x.mo_lai_chu:''}`,ph=d.muc.find(x=>x.ma==='phien'),tu=d.muc.find(x=>x.ma==='tuan');
+  return `<div><b>${m.ma}</b> 5 giờ ${ph?g(ph):'?'} · tuần ${tu?g(tu):'?'}</div>`}).filter(Boolean);
+ h.hidden=!L.length;if(L.length)h.innerHTML='<span class="nho">🔋 Lượt Claude</span>'+L.join('')}
+function taiHMC(){if(ADMIN&&document.getElementById('hmc'))layMay('han-muc',veHMC,15000)}
+taiHMC();setInterval(()=>{if(document.visibilityState==='visible')taiHMC()},180000);
 tai();setInterval(tai,20000);setInterval(()=>{if(document.visibilityState==='visible')taiSau()},60000);document.addEventListener('visibilitychange',tai);
 """
 
 
 def trang_hom_nay(admin: bool, qua_internet: bool) -> bytes:
     import web_chi_phi as tien, web_hieu_qua as hq
-    than = '<div id="noi"><div class="tai">Đang tải…</div></div>' + (tien.HTML if admin else "")
+    than = ('<a id="hmc" class="hmc" href="{may1}/chat" hidden></a>'.replace("{may1}", _may_dau(qua_internet)) if admin else "") +         '<div id="noi"><div class="tai">Đang tải…</div></div>' + (tien.HTML if admin else "")
     return khung("Hôm nay", than, "app", admin, qua_internet,
                  js=(tien.JS if admin else "") + hq.JS + JS_HOM_NAY, css_them=tien.CSS+hq.CSS+"""
+.hmc{display:block;max-width:1180px;margin:0 auto 10px;padding:9px 12px;border-radius:12px;background:#fff;border:1px solid #dde7e8;color:#334155;text-decoration:none;font-size:13.5px;line-height:1.55}
+.hmc .nho{display:block;font-weight:600}.hmc b.vang{color:#d97706}.hmc b.len{color:#16a34a}.hmc b.xuong{color:#dc2626}
 .dh h3{font-size:15px;margin:16px 0 4px}.dh .dong{display:block;font-size:14px;padding:9px 0}
 .uu-tien .may-luoi{gap:10px}.uu-tien h2{font-size:17px;margin:0 0 10px}
 .trangthai,.nhac{border-radius:12px;padding:12px;font-size:14px;background:#e9f6f1;color:#12574d;line-height:1.6;overflow-wrap:anywhere}

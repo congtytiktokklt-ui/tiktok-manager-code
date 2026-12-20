@@ -199,12 +199,32 @@ def _chay_gemini(cid: str, chu: str, ls_cu: list[dict]) -> None:
     _ket_thuc(cid)
 
 
+def _hm_truoc(truoc: list) -> None:
+    try:
+        import han_muc_claude as hm
+        truoc[0] = hm.muc_5h(hm.lay(15, cho=True))
+    except Exception: pass
+
+
+def _ton_luot(c: dict, m: dict, t0: threading.Thread, truoc: list) -> None:
+    """20/12: 1 cau chat ton ~bao nhieu % luot 5 gio = so /usage sau − truoc (viec khac chay cung luc cung bi tinh vao → uoc)."""
+    try:
+        import han_muc_claude as hm
+        t0.join(75)
+        sau = hm.muc_5h(hm.lay(0, cho=True))
+        if not truoc[0] or not sau or abs(sau[1] - truoc[0][1]) > 120: return   # cua so 5 gio doi giua chung → bo
+        m["ton"] = round(max(0.0, sau[0] - truoc[0][0]), 1)
+        with _khoa: c["sua"] = time.time(); _ghi(c)
+    except Exception: pass
+
+
 def _doc_luong(cid: str, p: subprocess.Popen) -> None:
     """Doc tung su kien cua Claude (ca tung chu), giu cuoc trong bo nho, ghi ra tep co tiet luu va watchdog timeout.
     O bong chi giu chu tu sau buoc cuoi (= cau tra loi); chu noi giua chung → "💬 ..." trong danh sach buoc."""
     with _khoa: c = _cuoc.get(cid) or doc(cid)
     m = c["tin"][-1]; loi_tho = []
     lan_luu = [0.0]
+    truoc = [None]; t0 = threading.Thread(target=_hm_truoc, args=(truoc,), daemon=True); t0.start()
     xong_chu, khoi = [""], [""]   # chu da xong tu sau buoc cuoi | khoi chu dang viet do
     def luu(ep=False):
         now = time.time()
@@ -277,6 +297,7 @@ def _doc_luong(cid: str, p: subprocess.Popen) -> None:
     m.pop("buoc", None)
     luu(True)
     _ket_thuc(cid)
+    threading.Thread(target=_ton_luot, args=(c, m, t0, truoc), daemon=True).start()
 
 
 def dung(cid: str, bo_cho: bool = False) -> str:
@@ -348,7 +369,7 @@ JS_CHAT = r"""
 const G=GOC;let cid=new URLSearchParams(location.search).get('c'),chay=false,hen,ds=[],lech=0;
 const $=s=>document.querySelector(s),e=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LS=localStorage,cam=matchMedia('(pointer:coarse)').matches,o=$('#o'),noi=$('#noi'),k=document.querySelector('main');
-['mo','ng'].forEach(x=>{const v=LS.getItem('chat_'+x);if(v)$('#'+x).value=v;$('#'+x).onchange=function(){LS.setItem('chat_'+x,this.value)}});
+['mo','ng'].forEach(x=>{const v=LS.getItem('chat_'+x);if(v&&!(x==='ng'&&/^(xhigh|max)$/.test(v)))$('#'+x).value=v;$('#'+x).onchange=function(){LS.setItem('chat_'+x,this.value)}});
 const nhap=new URLSearchParams(location.search).get('nhap');o.value=nhap||LS.getItem('chat_nhap')||'';
 // 20/12: bang | gach dau dong | tieu de | code — hien dung tren dien thoai
 function bang(L){const o=L.map(l=>l.replace(/^\s*\|/,'').replace(/\|\s*$/,'').split('|').map(x=>x.trim()));
@@ -372,7 +393,7 @@ function veTin(m,i){if(m.ai==='ban')return `<div class="tin ban">${e(m.chu)}</di
  if(m.chu)h+=md(m.chu);
  if(!m.xong)h+=`<div class="dang"><span class="cham"></span><span class="bc">${e(m.buoc||'Đang làm')}</span><span class="dh" data-luc="${m.luc||0}"></span><button type="button" class="dung">■ Dừng</button></div>`;
  if(m.xong&&m.loi)h+='<div class="loi">⚠ có lỗi</div>';
- if(m.xong)h+=`<div class="meta">${MH[m.mo_hinh]||m.mo_hinh||''}${m.nghi&&m.mo_hinh!=='gemini'?' · nghĩ '+(NG[m.nghi]||m.nghi):''}${m.giay?' · '+gio(m.giay):''}${m.chu?` · <button type="button" class="chep" data-i="${i}">📋 Chép</button>`:''}</div>`;
+ if(m.xong)h+=`<div class="meta">${MH[m.mo_hinh]||m.mo_hinh||''}${m.nghi&&m.mo_hinh!=='gemini'?' · nghĩ '+(NG[m.nghi]||m.nghi):''}${m.giay?' · '+gio(m.giay):''}${m.ton!=null?' · tốn ~'+(m.ton<1?'<1':Math.round(m.ton))+'% lượt 5 giờ':''}${m.chu?` · <button type="button" class="chep" data-i="${i}">📋 Chép</button>`:''}</div>`;
  return h+'</div>'}
 function dongHo(){document.querySelectorAll('.dh').forEach(x=>x.textContent=gio(Date.now()/1000-lech-x.dataset.luc))}setInterval(dongHo,1000);
 // chi ve lai tin nao DOI (chon/chep chu khong bi mat, khong giat)
@@ -425,12 +446,19 @@ function veHM(){const h=$('#hm'),d=HM[TOI];if(!h||!d)return;
  let s=`<span class="may">${e(TOI)}</span> `+[ph&&muc(ph,'5 giờ'),tu&&muc(tu,'Tuần')].filter(Boolean).join(' · ');
  DS_MAY.forEach(m=>{const x=HM[m.ma],p=x&&(x.muc||[]).find(y=>y.ma==='phien');if(m.ma!==TOI&&p)s+=` · <a href="${m.goc}/chat">${e(m.ma)}: ${Math.round(p.dung)}%</a>`});
  if(bay-d.luc>900)s+=` <span class="cu">(số lúc ${new Date(d.luc*1000).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})})</span>`;
+ const mk=mayKhac();if(mk)s+=` <b class="x">→ tin mới tự gửi sang ${e(mk.ma)}</b>`;
  h.innerHTML=s}
+// 20/12: may nay het luot (5 gio / tuan) → tra may con luot (<95%) de tu gui sang
+function hetLuot(d){const bay=Date.now()/1000-(d.lech||0);return (d.muc||[]).some(x=>x.dung>=100&&!(x.mo_lai&&bay>=x.mo_lai))}
+function mayKhac(){const d=HM[TOI];if(!d||!hetLuot(d))return null;
+ return DS_MAY.find(m=>{const x=HM[m.ma];return m.ma!==TOI&&x&&(x.muc||[]).length&&x.muc.every(y=>y.dung<95)})||null}
 function hanMuc(moi){(DS_MAY.length?DS_MAY:[{ma:TOI,goc:G}]).forEach(m=>{if(moi&&m.ma!==TOI)return;
  fetch(m.goc+'/chat/api/han-muc'+(moi?'?moi=1':''),{cache:'no-store'}).then(r=>r.ok?r.json():null)
  .then(d=>{if(d&&d.bay_gio){d.lech=Date.now()/1000-d.bay_gio;HM[m.ma]=d;veHM()}}).catch(()=>{})})}
 setInterval(()=>{if(!document.hidden)hanMuc()},180000);setInterval(veHM,30000);
-$('#f').onsubmit=ev=>{ev.preventDefault();const t=o.value.trim();if(!t)return;$('#nut').disabled=true;
+$('#f').onsubmit=ev=>{ev.preventDefault();const t=o.value.trim();if(!t)return;
+ const mk=$('#mo').value!=='gemini'&&mayKhac();if(mk){LS.removeItem('chat_nhap');location.href=mk.goc+'/chat?gui=1&nhap='+encodeURIComponent(t);return}
+ $('#nut').disabled=true;
  if(!cid){noi.innerHTML='';noi._chat=1}const tam=document.createElement('div');tam.innerHTML=`<div class="tin ban tam">${e(t)}</div>`;noi.appendChild(tam);k.scrollTop=k.scrollHeight;
  goi('/chat/api/gui',{id:cid||'',chu:t,mo:$('#mo').value,nghi:$('#ng').value}).then(r=>r.json()).then(j=>{$('#nut').disabled=false;
   if(!j.id){tam.remove();alert(j.tb);if(!cid)veDs();return}
@@ -438,6 +466,7 @@ $('#f').onsubmit=ev=>{ev.preventDefault();const t=o.value.trim();if(!t)return;$(
   if(cid!==j.id){cid=j.id;ds=[];history.replaceState(null,'','?c='+cid)}mo()})
  .catch(()=>{tam.remove();$('#nut').disabled=false;alert('Không gửi được — kiểm mạng')})};
 mo();soQuyet();hanMuc();
+if(new URLSearchParams(location.search).get('gui')==='1'&&o.value.trim()){history.replaceState(null,'',location.pathname);setTimeout(()=>$('#f').requestSubmit(),400)}
 """
 
 
@@ -453,7 +482,7 @@ def trang(qua_internet: bool, admin: bool = True) -> bytes:
     elif not tt["dang_nhap"]: canh = (f'<div class="canh">Máy {toi} chưa đăng nhập Claude chạy nền. Ngồi ở máy {toi}, mở tệp '
                                      '<b>Dang nhap Claude nen</b> trên Desktop → bấm Authorize (1 lần).</div>')
     chon_mo = "".join(f'<option value="{k}"{" selected" if k == "sonnet" else ""}>{v}</option>' for k, v in MO_HINH.items())
-    chon_ng = "".join(f'<option value="{k}"{" selected" if k == "medium" else ""}>Nghĩ {v.lower()}</option>' for k, v in MUC_NGHI.items())
+    chon_ng = "".join(f'<option value="{k}"{" selected" if k == "medium" else ""}>Nghĩ {v.lower()}{" (tốn lượt)" if k in ("xhigh", "max") else ""}</option>' for k, v in MUC_NGHI.items())
     go = (f'<form class="go" id="f"><div class="hm" id="hm"></div><div class="chon"><select id="mo" aria-label="Model">{chon_mo}</select>'
           f'<select id="ng" aria-label="Mức suy nghĩ">{chon_ng}</select></div>'
           '<div class="hang"><textarea id="o" rows="1" placeholder="Nhắn Claude…"></textarea><button id="nut">Gửi</button></div></form>')

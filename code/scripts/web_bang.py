@@ -1044,7 +1044,7 @@ class XuLy(BaseHTTPRequestHandler):
             return self._gui(200, json.dumps(r, ensure_ascii=False).encode(), "application/json; charset=utf-8")
         if u.path in ("/chat/api/gui", "/chat/api/dung"):
             import web_chat as wc
-            if u.path == "/chat/api/dung": return self._gui(200, json.dumps({"tb": wc.dung(f.get("id", ""))}).encode(), "application/json")
+            if u.path == "/chat/api/dung": return self._gui(200, json.dumps({"tb": wc.dung(f.get("id", ""), f.get("bo_cho") == "1")}).encode(), "application/json")   # 20/12: bo_cho = bo tin dang xep hang
             cid, tb = wc.gui(f.get("id") or None, f.get("chu", ""), f.get("mo", "sonnet"), f.get("nghi", "medium"))
             return self._gui(200, json.dumps({"id": cid if tb == "ok" else None, "tb": tb}, ensure_ascii=False).encode(), "application/json; charset=utf-8")
         if u.path == "/xin-vao" and net:
@@ -1185,7 +1185,8 @@ class XuLy(BaseHTTPRequestHandler):
                     except Exception: pass
                 return self._gui(200, wc.trang(self._qua_net()))
             if u.path == "/chat/api/ds": return self._gui(200, json.dumps(wc.danh_sach(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
-            return self._gui(200, json.dumps(wc.tra_cuoc(parse_qs(u.query).get("id", [""])[0]), ensure_ascii=False).encode(), "application/json; charset=utf-8")
+            q = parse_qs(u.query); tu = q.get("tu", [""])[0]   # 20/12: tu = dien thoai da co bao nhieu tin → chi tra phan moi
+            return self._gui(200, json.dumps(wc.tra_cuoc(q.get("id", [""])[0], int(tu) if tu.isdigit() else None), ensure_ascii=False).encode(), "application/json; charset=utf-8")
         if u.path in ("/man-hinh", "/man-hinh.jpg", "/man-hinh/ds-profile", "/man-hinh/profile.jpg", "/man-hinh/so-man") or u.path in __import__("web_man_hinh").DUONG_PWA:
             import web_man_hinh as wm
             if u.path in wm.DUONG_PWA: return self._gui(200, wm.tep_pwa(u.path), wm.DUONG_PWA[u.path])

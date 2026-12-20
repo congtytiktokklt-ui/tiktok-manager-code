@@ -24,7 +24,8 @@ CACH_THU = 20        # 2 lan chay /usage cach nhau toi thieu (ke ca khi loi)
 THANG = {m: i + 1 for i, m in enumerate("jan feb mar apr may jun jul aug sep oct nov dec".split())}
 THU = ("T2", "T3", "T4", "T5", "T6", "T7", "CN")
 # "Current session: 46% used · resets Dec 20, 7:10pm (Asia/Bangkok)" | "Current week (all models): 20% used · resets Dec 25, 11pm (...)"
-DONG = re.compile(r"^\s*Current (session|week)(?:\s*\(([^)]*)\))?\s*:\s*(\d+(?:\.\d+)?)\s*%\s*used(?:\W+resets\s+(.+?))?\s*$", re.I | re.M)
+# ban moi (2.1.34x) chen giua: "33% used · 2h 9m of 5h · resets ..." / "51% used · day 6 of 7 · resets ..." → cho phep chu bat ky truoc "resets"
+DONG = re.compile(r"^[ \t]*Current (session|week)(?:[ \t]*\(([^)\n]*)\))?[ \t]*:[ \t]*(\d+(?:\.\d+)?)[ \t]*%[ \t]*used(?:[^\n]*?\bresets[ \t]+([^\n]+))?[^\n]*$", re.I | re.M)
 _khoa = threading.Lock()
 _lan_thu = [0.0]
 

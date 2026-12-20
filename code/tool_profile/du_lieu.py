@@ -17,6 +17,7 @@ class DongViec:
         email_khoi_phuc: str = "",
         refresh_token: str = "",
         client_id: str = "",
+        cookie_tiktok: str = "",
     ) -> None:
         self.profile_id = profile_id
         self.email = email.strip()
@@ -29,6 +30,8 @@ class DongViec:
         # 19/12: token shop (cot 5-6 file 8 cot) → doc thu Outlook bang IMAP, khong mo Outlook web (tool_profile/thu_token.py)
         self.refresh_token = refresh_token.strip()
         self.client_id = client_id.strip()
+        # 20/12: cookie TikTok shop gui kem (cot 7 file 8 cot, co sessionid) → dang nhap thang, khong can ma
+        self.cookie_tiktok = cookie_tiktok.strip()
 
 
 def doc_danh_sach(tep: Path) -> list[DongViec]:
@@ -141,7 +144,8 @@ def _dong(muc: Any, so: int) -> DongViec:
     mk_outlook = str(muc.get("mat_khau_outlook") or "")
     khoi_phuc = str(muc.get("email_khoi_phuc") or muc.get("mail_khoi_phuc") or "")
     return DongViec(int(pid), str(email), ten, mk, mk_outlook, khoi_phuc,
-                    str(muc.get("refresh_token") or ""), str(muc.get("client_id") or ""))
+                    str(muc.get("refresh_token") or ""), str(muc.get("client_id") or ""),
+                    str(muc.get("cookie_tiktok") or ""))
 
 
 def _chu_o(dong: tuple, chi_so: int | None) -> str:

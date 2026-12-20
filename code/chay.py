@@ -32,7 +32,7 @@ from tool_profile.du_lieu import doc_danh_sach, doc_url_web, duoi_mail_khoi_phuc
 from tool_profile.laya_nhan import NhanLaya
 from tool_profile.mcp_client import CHO_SAU_LOI_PROXY, TOI_DA_CUNG_LUC, MayChu
 from tool_profile.phase1 import KetQua, them_email
-from tool_profile.phase2 import dang_nhap_web
+from tool_profile.phase2 import dang_nhap_cookie, dang_nhap_web
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -212,6 +212,7 @@ def _ghi_danh_sach(danh_sach: list, tep: Path) -> None:
             "email_khoi_phuc": getattr(dong, "email_khoi_phuc", ""),
             "refresh_token": getattr(dong, "refresh_token", ""),
             "client_id": getattr(dong, "client_id", ""),
+            "cookie_tiktok": getattr(dong, "cookie_tiktok", ""),
         }
         for dong in danh_sach
     ]
@@ -261,8 +262,13 @@ def chay_mot(may, dong, phase, url_web, thu_muc, laya, kiem_proxy, dong_sau, nor
         if phase == 12:
             kq = lam_ca_hai(may, dong, url_web, thu_muc, laya)
         elif phase == 2:
-            kq = dang_nhap_web(may, dong.profile_id, _ten_tiktok(dong), dong.mat_khau, url_web, thu_muc, laya,
-                               _doc_ma_token(dong))
+            kq = _thu_cookie(may, dong, thu_muc)
+            if kq is None or (not kq.ok and not kq.proxy_chet):
+                truoc = f"cookie: {kq.chu[:80]} | " if kq is not None else ""
+                kq = dang_nhap_web(may, dong.profile_id, _ten_tiktok(dong), dong.mat_khau, url_web, thu_muc, laya,
+                                   _doc_ma_token(dong))
+                if truoc and not kq.ok:
+                    kq.chu = truoc + kq.chu
         else:
             kq = them_email(
                 may, dong.profile_id, dong.email, thu_muc, laya,
@@ -321,43 +327,71 @@ def _luu_tiktok(may, profile_id, kq) -> None:
     print(f"Profile {profile_id}: {kq.chu}", flush=True)
 
 
+def _thu_cookie(may, dong, thu_muc):
+    """Cach 1: cookie TikTok shop gui kem → None neu nick khong co cookie."""
+    ck = getattr(dong, "cookie_tiktok", "")
+    if not ck:
+        return None
+    print(f"Profile {dong.profile_id}: thử đăng nhập bằng COOKIE shop", flush=True)
+    return dang_nhap_cookie(may, dong.profile_id, ck, _ten_tiktok(dong), thu_muc)
+
+
+def _phase1_sau(may, dong, thu_muc, laya, kq_tt, cach: str):
+    """TikTok da vao (cookie/token) → Phase 1 doi mail khoi phuc sang smvmail cho chac tai khoan. Loi thi nick VAN tinh la vao,
+    ghi data/phase1_chua_doi_mail.json de lam lai sau."""
+    print(f"Profile {dong.profile_id}: TikTok xong bằng {cach} → Phase 1 (đổi mail khôi phục)", flush=True)
+    kq1 = them_email(
+        may, dong.profile_id, dong.email, thu_muc, laya,
+        getattr(dong, "mat_khau_outlook", ""), getattr(dong, "email_khoi_phuc", ""),
+    )
+    if kq1.ok:
+        kq_tt.chu = f"[{cach}] {kq_tt.chu} Phase 1 xong (đã đổi mail khôi phục)."
+    else:
+        _ghi_chua_doi_mail(dong, kq1.chu)
+        kq_tt.chu = f"[{cach}] {kq_tt.chu} (CHƯA đổi mail khôi phục, ghi ở data/phase1_chua_doi_mail.json: {kq1.chu[:100]})"
+    return kq_tt
+
+
 def lam_ca_hai(may: MayChu, dong, url: str, thu_muc: Path, laya: NhanLaya) -> object:
-    """Một profile: Phase 1 xong mới tới Phase 2. Phase 1 lỗi thì không mở web."""
+    """20/12 ĐĂNG NHẬP ĐA DẠNG — vào TikTok trước bằng cách nhanh nhất có, đổi mail khôi phục sau:
+    (1) cookie TikTok shop gửi kèm (không cần mã, ~30 giây)
+    (2) mật khẩu TikTok + mã đọc bằng token mail (IMAP, không mở Outlook web)
+    (3) cách cũ: Phase 1 (đăng nhập Outlook, đổi mail khôi phục) rồi Phase 2 (mã đọc token → Outlook web).
+    (1)/(2) xong thì làm Phase 1 ngay sau (đổi mail khôi phục); Phase 1 lỗi vẫn tính nick đã vào.
+    Lỗi proxy ở bất kỳ bước nào → dừng nick này (các cách sau cũng chết theo proxy)."""
+    truoc = []
+    kq = _thu_cookie(may, dong, thu_muc)
+    if kq is not None:
+        if kq.ok:
+            return _phase1_sau(may, dong, thu_muc, laya, kq, "cookie")
+        if kq.proxy_chet:
+            return kq
+        truoc.append(f"cookie: {kq.chu[:80]}")
+    doc_ma = _doc_ma_token(dong)
+    if doc_ma:
+        print(f"Profile {dong.profile_id}: đăng nhập TikTok, đọc mã bằng token", flush=True)
+        kq = dang_nhap_web(may, dong.profile_id, _ten_tiktok(dong), dong.mat_khau, url, thu_muc, laya, doc_ma)
+        if kq.ok:
+            return _phase1_sau(may, dong, thu_muc, laya, kq, "token")
+        if kq.proxy_chet:
+            kq.chu = " | ".join(truoc + [kq.chu])
+            return kq
+        truoc.append(f"token: {kq.chu[:100]}")
+        # Ma khong ve hop (TikTok cham gui...) → thu cach cu (Outlook web) MOT lan; loi khac (bi chan, sai mat khau) thi dung
+        if not any(k in kq.chu for k in ("mã", "Outlook", "Kẹt")):
+            kq.chu = " | ".join(truoc)
+            return kq
     print(f"Profile {dong.profile_id}: bắt đầu Phase 1", flush=True)
     kq1 = them_email(
         may, dong.profile_id, dong.email, thu_muc, laya,
         getattr(dong, "mat_khau_outlook", ""), getattr(dong, "email_khoi_phuc", ""),
     )
-    doc_ma = _doc_ma_token(dong)
     if not kq1.ok:
-        # 19/12: co token mail → Phase 1 hong (Microsoft khoa mat khau, Outlook cham...) van dang nhap TikTok duoc vi ma TikTok
-        # doc thang bang token. Loi proxy thi KHONG (Phase 2 cung chet). Ghi lai de doi mail khoi phuc sau.
-        if not doc_ma or getattr(kq1, "proxy_chet", False):
-            kq1.chu = "Phase 1 lỗi: " + kq1.chu
-            return kq1
-        print(f"Profile {dong.profile_id}: Phase 1 lỗi ({kq1.chu[:80]}) → vẫn đăng nhập TikTok, đọc mã bằng token", flush=True)
-        kq2 = dang_nhap_web(may, dong.profile_id, _ten_tiktok(dong), dong.mat_khau, url, thu_muc, laya, doc_ma)
-        if kq2.ok:
-            _ghi_chua_doi_mail(dong, kq1.chu)
-            kq2.chu = "Phase 1 lỗi (CHƯA đổi mail khôi phục, ghi ở data/phase1_chua_doi_mail.json). Token: " + kq2.chu
-        else:
-            kq2.chu = f"Phase 1 lỗi: {kq1.chu[:150]} | Phase 2 bằng token lỗi: " + kq2.chu
-        return kq2
+        kq1.chu = " | ".join(truoc + ["Phase 1 lỗi: " + kq1.chu])
+        return kq1
     print(f"Profile {dong.profile_id}: bắt đầu Phase 2", flush=True)
-    kq2 = dang_nhap_web(
-        may,
-        dong.profile_id,
-        _ten_tiktok(dong),
-        dong.mat_khau,
-        url,
-        thu_muc,
-        laya,
-        doc_ma,
-    )
-    if kq2.ok:
-        kq2.chu = "Phase 1 xong. " + kq2.chu
-    else:
-        kq2.chu = "Phase 1 xong. Phase 2 lỗi: " + kq2.chu
+    kq2 = dang_nhap_web(may, dong.profile_id, _ten_tiktok(dong), dong.mat_khau, url, thu_muc, laya, doc_ma)
+    kq2.chu = ("Phase 1 xong. " if kq2.ok else " | ".join(truoc + ["Phase 1 xong. Phase 2 lỗi: "])) + kq2.chu
     return kq2
 
 

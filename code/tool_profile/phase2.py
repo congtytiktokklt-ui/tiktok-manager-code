@@ -769,24 +769,26 @@ _JS_TAI_KHOAN = r"""(() => { try {
 
 
 def _tach_cookie(chuoi: str) -> list[dict]:
-    """'a=b; c=d' (hoặc JSON kiểu Cookie-Editor) → danh sách cookie CDP cho .tiktok.com."""
+    """'a=b; c=d' (hoặc JSON kiểu Cookie-Editor) → cookie cho setCookie của app (wauto).
+    20/12 thử trên app: domain PHẢI không có dấu chấm đầu ("tiktok.com" → app lưu thành .tiktok.com; ".tiktok.com" → "Failed to
+    create cookie"). Có expires (không có = cookie phiên, mất khi đóng trình duyệt); SameSite=None thì bắt buộc secure."""
     chuoi = (chuoi or "").strip()
+    het = int(time.time()) + 180 * 86400
+    goc = []
     if chuoi.startswith("["):
         try:
-            return [{"name": c["name"], "value": str(c.get("value", "")), "domain": c.get("domain") or ".tiktok.com",
-                     "path": c.get("path") or "/", "secure": True, "httpOnly": bool(c.get("httpOnly"))}
-                    for c in json.loads(chuoi) if isinstance(c, dict) and c.get("name")]
+            goc = [(c["name"], str(c.get("value", "")), str(c.get("domain") or "tiktok.com"), bool(c.get("httpOnly")))
+                   for c in json.loads(chuoi) if isinstance(c, dict) and c.get("name")]
         except ValueError:
-            pass
-    ra = []
-    for phan in chuoi.split(";"):
-        if "=" not in phan:
-            continue
-        ten, gt = (x.strip() for x in phan.split("=", 1))
-        if ten:
-            ra.append({"name": ten, "value": gt, "domain": ".tiktok.com", "path": "/", "secure": True,
-                       "httpOnly": ten in _COOKIE_HTTP_ONLY})
-    return ra
+            goc = []
+    if not goc:
+        for phan in chuoi.split(";"):
+            if "=" in phan:
+                ten, gt = (x.strip() for x in phan.split("=", 1))
+                if ten:
+                    goc.append((ten, gt, "tiktok.com", ten in _COOKIE_HTTP_ONLY))
+    return [{"name": ten, "value": gt, "domain": dm.lstrip(".") or "tiktok.com", "path": "/", "secure": True,
+             "httpOnly": ho, "sameSite": "None", "expires": het} for ten, gt, dm, ho in goc]
 
 
 def dang_nhap_cookie(may: MayChu, profile_id: int, cookie: str, ten_mong: str, thu_muc_log: Path) -> KetQua:
@@ -801,13 +803,17 @@ def dang_nhap_cookie(may: MayChu, profile_id: int, cookie: str, ten_mong: str, t
     tk: dict = {}
     try:
         _mo_trang(may, profile_id, "https://www.tiktok.com/", nhat)
-        try:
-            may.goi("browser_call", {"profile": profile_id, "method": "send",
-                                     "args": ["Network.setCookies", {"cookies": ds}]}, timeout=60)
-        except LoiMayChu as exc:
-            nhat.ghi(f"Network.setCookies lỗi ({str(exc)[:80]}) → đặt từng cookie")
-            for c in ds:
-                may.goi("browser_call", {"profile": profile_id, "method": "setCookie", "args": [c]}, timeout=30)
+        hong = []
+        for c in ds:
+            try:
+                kq = may.json_tool("browser_call", {"profile": profile_id, "method": "setCookie", "args": [c]}, timeout=30)
+                if isinstance(kq, dict) and (kq.get("result") or {}).get("ok") is False:
+                    hong.append(c["name"])
+            except LoiMayChu:
+                hong.append(c["name"])
+        nhat.ghi(f"Nạp {len(ds) - len(hong)}/{len(ds)} cookie" + (f" (hỏng: {', '.join(hong[:6])})" if hong else ""))
+        if "sessionid" in hong:
+            raise RuntimeError("không nạp được cookie sessionid")
         _goto(may, profile_id, "https://www.tiktok.com/")
         time.sleep(4)
         for _ in range(3):

@@ -30,7 +30,7 @@ MO_HINH = {"opus": "Opus", "sonnet": "Sonnet", "haiku": "Haiku", "gemini": "Gemi
 MUC_NGHI = {"low": "Thấp", "medium": "Vừa", "high": "Cao", "xhigh": "Rất cao", "max": "Tối đa"}
 _khoa = threading.Lock()
 _chay: dict = {}          # id → Popen | Thread
-TIMEOUT_CHAT = 600
+TIMEOUT_CHAT = 1800   # 20/12: 600s cat ngang moi cau Opus nghi sau (4 lan loi 19–20/12) → 30 phut
 
 
 def loi_dan():
@@ -199,6 +199,8 @@ def _doc_luong(cid: str, p: subprocess.Popen) -> None:
     if not m.get("xong"):
         m["xong"] = True; m["loi"] = True
         if not m["chu"]: m["chu"] = "⚠ Claude dừng giữa chừng" + (": " + " | ".join(loi_tho[-3:]) if loi_tho else "")
+        elif any(x.startswith("Qua thoi gian") for x in loi_tho):   # 20/12: truoc chi hien "co loi", nguoi dung khong biet vi sao
+            m["chu"] += f"\n\n⚠ Quá {TIMEOUT_CHAT // 60} phút nên máy tự dừng câu này — nhắn \"tiếp\" để làm tiếp."
     luu(True)
     with _khoa: _chay.pop(cid, None)
 

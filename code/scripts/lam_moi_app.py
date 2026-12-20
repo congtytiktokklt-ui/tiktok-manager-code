@@ -27,7 +27,7 @@ from mcp import call
 EXE = os.path.expandvars(r"%LOCALAPPDATA%\Tiktok Manager\TiktokManager2.exe")
 TEN_TIEN_TRINH = "TiktokManager2"
 ENDPOINT = os.path.expandvars(r"%APPDATA%\tiktokmanager\mcp-endpoint.json")
-CHO_TOI_DA = 38   # phut — 06:15 + 38 = 06:53, xong truoc buoi_sang 07:00
+CHO_TOI_DA = 25   # phut — 20/12: phai < gioi han task 30 phut (38 → task bi giet 267014, M1 20/12); 06:15 + 25 = 06:40
 CHO_KHE_DEP = 10  # phut dau: doi khe khong co gio dang sat; sau do chi doi khong co bai dang chay
 THU_MUC = os.path.join(DA, "data", "lam_moi_app"); os.makedirs(THU_MUC, exist_ok=True)
 LOG = os.path.join(THU_MUC, "log.txt")

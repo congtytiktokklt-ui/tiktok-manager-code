@@ -22,6 +22,7 @@ data/cong_ty/tom_tat.md                     # tóm tắt ~50 dòng của máy (c
 py -X utf8 scripts/may_kia.py M1 "Get-Content data/cong_ty/tom_tat.md -Encoding UTF8"   # tóm tắt máy kia
 py -X utf8 scripts/cho_duyet.py             # việc chờ người dùng / AI đang theo dõi
 py -X utf8 scripts/tinh_hinh_dang_bai.py    # đăng bài 24 giờ so với 7 ngày
+py -X utf8 scripts/do_muot.py --phut 30     # máy/web lag: đo CPU, RAM, đĩa, mạng, độ trễ web/app — chạy vào GIỜ ĐĂNG DÀY (0–11h, 18–23h)
 ```
 - Con số chép từ kết quả script, không ước lượng. Nick không đọc được = "CHƯA KIỂM", không phải "sạch".
 - Nói rõ cái gì đã kiểm chuẩn, cái gì còn nghi. Tin cũ trong `cho_duyet` (số lệch hẳn tóm tắt mới) → đóng bằng `cho_duyet.py xong`.

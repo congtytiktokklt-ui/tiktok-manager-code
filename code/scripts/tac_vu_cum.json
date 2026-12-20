@@ -186,11 +186,11 @@
    "ten": "soat tich xanh dem 01h30",
    "may": "mot",
    "viec": "tim_kenh",
-   "lenh": "scripts\\kiem_tich_xanh.py --soat-kho --so 50",
+   "lenh": "scripts\\kiem_tich_xanh.py --soat-kho --so 250",
    "log": "data\\tich_xanh_2210\\log_task.txt",
    "kieu": "ngay",
    "gio": "01:30",
-   "gioi_han_phut": 90
+   "gioi_han_phut": 240
   },
   {
    "ten": "cap nhat trong so 20h00",
@@ -219,6 +219,17 @@
    "kieu": "ngay",
    "gio": "10:30",
    "gioi_han_phut": 60
+  },
+  {
+   "ten": "canh nick ket",
+   "may": "ca",
+   "lenh": "scripts\\canh_ket.py --ghi",
+   "log": "data\\canh_ket\\log_task.txt",
+   "kieu": "lap",
+   "gio": "07:05",
+   "moi_phut": 120,
+   "trong_gio": 16,
+   "gioi_han_phut": 10
   }
  ]
 }

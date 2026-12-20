@@ -21,7 +21,7 @@
 | `tasks/todo.md`, `tasks/lessons.md` | Nhật ký việc, bài học | Claude | Phiên sau đọc để biết tình hình |
 
 ## 4.2 Cập nhật dữ liệu (sau mỗi việc)
-- Sau QUÉT HẰNG NGÀY: `python -X utf8 scripts/xuat_bang_tong.py` → `Desktop\bang_tong_<ddmm>.xlsx` (follower, tăng, hụt, lịch, kênh, video chờ, đã bán). Excel đang mở file đó thì đóng trước.
+- Số hằng ngày đã lên web; chỉ khi người dùng XIN file Excel: `python -X utf8 scripts/xuat_bang_tong.py` → `Desktop\bang_tong_<ddmm>.xlsx` (Excel đang mở file đó thì đóng trước).
 - Sau khi gán/đổi kênh: ghi `data/kenh_youtube.json` + `link_DA_DUNG.txt` (file 02).
 - Sau khi xoá video: script tự ghi `xoa_tay.json`. Người dùng tự xoá tay video trong app TikTok → Claude ghi thêm vào `xoa_tay.json` (cộng dồn `so`).
 - Sau mỗi lô đăng nhập: ghi `tasks/todo.md` file lô ↔ dải profile.

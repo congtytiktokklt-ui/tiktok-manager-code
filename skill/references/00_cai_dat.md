@@ -33,5 +33,5 @@ Folder, profile đọc, kiểu tên profile, proxy, các trường khi bán acc�
 
 ## Ghi chú về bộ code
 - **Chạy ngay ở mọi máy**: `db_app`, `mcp`, `cau_hinh`, `doc_may`, `tinh_hinh_dang_bai`, `quet_hang_ngay`, `lap_ds_quet_follower`, `doc_bio`, `soi_video_an`, `lap_ds_soi_vi_pham`, `soi_studio`, `soi_studio_ca_lo`, `xoa_sau_soi`, `xoa_video_an`, `quet_vi_pham_nhanh`, `xuat_acc_ban`, `xuat_bang_tong`, `kiem_gian_cach_0311`, `doi_server_chan_ip`, `doi_hang_loat`, `kiem_at_trong`, `check_info_lai`, `tim_link_yt`, `kiem_tich_xanh`, `xuat_kho_link`, `kiem_rieng_tu`.
-- **Bản mẫu** (có hằng số phải sửa trước khi chạy): `tao_lo_3acc`, `chia_lai_acc`, `ap_dung_2411`, `ap_dung_2110`, `luu_lich68`, `nap68`, `xep_1000`, `kiem_trang_thai`. Đọc docstring đầu file, chép ra file mới, sửa, chạy thử trước.
+- **Bản mẫu** (có hằng số phải sửa trước khi chạy): `tao_lo_3acc`, `chia_lai_acc`, `ap_dung_2411`, `ap_dung_2110`, `luu_lich68`, `nap68`, `kiem_trang_thai`. Đọc docstring đầu file, chép ra file mới, sửa, chạy thử trước.
 - `data/lo_*.json`, `Desktop\da_ban\*.txt` chứa **mật khẩu**: không gửi đi đâu, không dán vào chat ngoài, không in ra khi không cần.

@@ -32,7 +32,7 @@ python -X utf8 scripts/tim_link_yt.py --kiem-lai                  # NGAY TRƯỚ
 
 ### Kênh đã chết / hết video
 - `python -X utf8 scripts/kiem_rieng_tu.py` → kênh nguồn bị riêng tư (403) / bị xoá (404) → cần thay kênh.
-- Báo cáo tình hình đăng bài (file 03) có mục "Hết video / còn < 9 video" → thay hoặc nạp thêm kênh trong ngày.
+- `tinh_hinh_dang_bai.py` có mục "Hết video / còn < 9 video" → thay hoặc nạp thêm kênh trong ngày.
 
 ---
 
@@ -65,7 +65,7 @@ may.json_tool('schedule_get', {'profile': pid})           # 3. đọc lại: so 
 - `schedule_enable` bật/tắt **cả máy hoặc cả folder**, không dùng cho từng profile. Bật cả folder phải loại acc đã bán + folder "tắt lịch", bật xong kiểm lại.
 
 ### Xếp giờ + kiểm luật
-- Bản mẫu thuật toán: `scripts/xep_1000.py` (chu kỳ 8 giờ + kiểm luật). Lô nhỏ: Claude tự chọn giờ trống rồi kiểm.
+- Xếp giờ: `scripts/xep_gio.py` (đọc docstring). Lô nhỏ: Claude tự chọn giờ trống rồi kiểm.
 - Kiểm (chỉ đọc): `python -X utf8 scripts/kiem_gian_cach_0311.py <id,id,...>` → không được có vi phạm mới. Cần `data/nord_thanh_pho_us.json` + `data/sheet_tt_us/nord_host_city.json` (bảng server Nord → thành phố; proxy không phải Nord thì thành phố để trống, chỉ kiểm chung server + khung 3 phút).
 
 ### Thay kênh cho profile đang chạy
@@ -74,7 +74,7 @@ Bản mẫu `scripts/ap_dung_2411.py` (chép ra file mới, đổi đường d�
 ### Ghi sổ (bắt buộc)
 - Sao lưu rồi ghi `data/kenh_youtube.json` mục `phan_cong`: `{profile_id, tiktok, kenh, channel_id, ten_kenh, sub, ...}` — mỗi kênh chỉ thuộc 1 profile.
 - Thêm link vào `data/tim_link_2110/link_DA_DUNG.txt`.
-- Ghi `tasks/todo.md`: lô nào, profile nào nhận kênh nào, giờ nào.
+- Ghi `tasks/todo.md` ≤ 3 dòng: lô, dải profile, kết quả (chi tiết từng nick đã nằm trong `kenh_youtube.json`).
 
 ---
 

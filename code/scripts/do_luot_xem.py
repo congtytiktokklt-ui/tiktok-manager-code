@@ -6,14 +6,16 @@
 Moi video: play, like, share, shadow/shadowReason (bi bop), penaltyFlag, riskWarn, isPrivate.
 LUU Y (luat vang 6): day chi la TIN HIEU them. Video co co bop / penalty → dua nick vao danh sach soi Studio;
   khong co co KHONG co nghia la "sach" (app tung bao sach sai).
-Nhip: 1 nick / 3 giay, tuan tu. Gap 407 / Proxy die → DUNG ngay (luat vang 2), ghi so nick con lai.
+Nhip: 1 nick / 3 giay trong moi nhom proxy (acc Nord); 20/12: cac nhom chay song song, mac dinh 4 luong (--luong N).
+Gap 407 / Proxy die → DUNG ca luot (luat vang 2), chay lai tu doc tiep nick con thieu.
 Ket qua:
   data/luot_xem/<ddmm>.jsonl          moi dong 1 nick: pid, video [...]
   data/luot_xem/diem_<ddmm>.json      theo nick (view trung vi 6 bai gan nhat, so co bop) + theo chu de + trong_so de xuat
   data/vi_pham_studio/ds_co_bop_<ddmm>.txt   pid nick co video bi gan co → buoi_sang soi Studio cung nick hut
 """
-import glob, json, os, re, statistics, sys, time
+import glob, json, os, re, statistics, sys, threading, time
 import datetime as dt
+from concurrent.futures import ThreadPoolExecutor
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
@@ -24,7 +26,8 @@ OUT = os.path.join(DA, "data", "luot_xem"); os.makedirs(OUT, exist_ok=True)
 DDMM = dt.datetime.now().strftime("%d%m")
 TEP = os.path.join(OUT, f"{DDMM}.jsonl")
 NHIP = 3
-GIU = ("awemeId", "createTime", "play", "like", "comment", "share", "save", "isPrivate", "isDelete", "shadow", "shadowReason",
+LUONG = 4   # 20/12: so nhom proxy (acc Nord) do cung luc; doi bang --luong N (1 = tuan tu nhu cu)
+GIU =("awemeId", "createTime", "play", "like", "comment", "share", "save", "isPrivate", "isDelete", "shadow", "shadowReason",
        "riskWarn", "penaltyFlag", "duration", "desc")
 
 
@@ -95,9 +98,15 @@ def do(pids):
                 if f.read() != b"\n":
                     f.write(b"\n")
     con = [p for p in pids if p not in xong]
-    print(f"Đo lượt xem {len(con)} nick (đã có {len(xong)})")
+    nhom = nhom_theo_proxy(con)
+    print(f"Đo lượt xem {len(con)} nick (đã có {len(xong)}) — {min(LUONG, len(nhom) or 1)} luồng, {len(nhom)} nhóm proxy")
+    khoa_ghi = threading.Lock(); dung = threading.Event(); dem = [0]
     with open(TEP, "a", encoding="utf-8") as f:
-        for i, pid in enumerate(con, 1):
+        def ghi(d):
+            with khoa_ghi:
+                f.write(json.dumps(d, ensure_ascii=False) + "\n"); f.flush()
+
+        def do_1(pid):
             try:
                 t = call("check_post", {"profile": pid, "count": 30}, timeout=90)["result"]["content"][0]["text"]
             except Exception as e:
@@ -107,22 +116,47 @@ def do(pids):
             try: thanh_cong = bool((json.loads(t).get("result") or {}).get("success"))
             except Exception: thanh_cong = False
             if not thanh_cong and re.search(r"\b407\b|Proxy die|aborted", t):
-                print(f"DỪNG: #{pid} gặp lỗi proxy ({t[:100]}) — chờ 15 phút rồi chạy lại lệnh này (tự đọc tiếp)"); return False
+                if not dung.is_set():
+                    dung.set(); print(f"DỪNG: #{pid} gặp lỗi proxy ({t[:100]}) — chờ 15 phút rồi chạy lại lệnh này (tự đọc tiếp)")
+                return
             try:
                 d = json.loads(t); r = d.get("result") or {}
                 vids = [{k: v.get(k) for k in GIU} for v in r.get("awemeList") or []]
                 if r.get("success") and doc_sai(vids, co):   # ok=False → moi noi bo qua, chay lai se do lai
-                    f.write(json.dumps({"pid": pid, "ok": False, "video": [], "loi": "doc loi: toan 0 view/0 like du truoc do co view"},
-                                       ensure_ascii=False) + "\n"); f.flush()
+                    ghi({"pid": pid, "ok": False, "video": [], "loi": "doc loi: toan 0 view/0 like du truoc do co view"})
                     print(f"  #{pid}: số đọc về toàn 0 dù trước đó có view → coi là ĐỌC LỖI")
                 else:
-                    f.write(json.dumps({"pid": pid, "ok": bool(r.get("success")), "video": vids,
-                                        "loi": "" if r.get("success") else str(r)[:200]}, ensure_ascii=False) + "\n"); f.flush()
+                    ghi({"pid": pid, "ok": bool(r.get("success")), "video": vids, "loi": "" if r.get("success") else str(r)[:200]})
             except ValueError:
-                f.write(json.dumps({"pid": pid, "ok": False, "video": [], "loi": t[:200]}, ensure_ascii=False) + "\n")
-            if i % 25 == 0: print(f"  {i}/{len(con)}")
-            time.sleep(NHIP)
-    return True
+                ghi({"pid": pid, "ok": False, "video": [], "loi": t[:200]})
+
+        def chay_nhom(ds):
+            # 1 nhom = 1 acc Nord / 1 proxy: do TUAN TU trong nhom (moi acc 1 ket noi mot luc), cac nhom chay song song
+            for pid in ds:
+                if dung.is_set(): return
+                do_1(pid)
+                with khoa_ghi:
+                    dem[0] += 1
+                    if dem[0] % 25 == 0: print(f"  {dem[0]}/{len(con)}")
+                time.sleep(NHIP)
+
+        with ThreadPoolExecutor(max_workers=max(1, min(LUONG, len(nhom) or 1))) as ex:
+            list(ex.map(chay_nhom, nhom))
+    return not dung.is_set()
+
+
+def nhom_theo_proxy(pids):
+    """20/12: nguoi dung "tang luong" — luot do 735 nick tuan tu mat 1,5–2 tieng, chet giua chung thi thieu ca buoi sang.
+    Nhom nick theo acc Nord (khong co thi theo proxy_host) → moi nhom 1 luong, toi da LUONG nhom chay cung luc."""
+    c = db_app.ket_noi()
+    try:
+        ma = {p: (f"nord{n}" if n else (h or f"pid{p}")) for p, n, h in c.execute("select id, nord_account_id, proxy_host from profiles")}
+    finally:
+        c.close()
+    nhom = {}
+    for p in pids:
+        nhom.setdefault(ma.get(p, f"pid{p}"), []).append(p)
+    return sorted(nhom.values(), key=len, reverse=True)
 
 
 def tinh():
@@ -183,6 +217,7 @@ if __name__ == "__main__":
     except OSError:
         sys.exit("Đã có lượt đo đang chạy hoặc chưa lấy được khóa.")
     a = sys.argv[1:]
+    if "--luong" in a: LUONG = max(1, int(a[a.index("--luong") + 1]))
     if "--tinh" not in a:
         pids = [int(x) for x in a[a.index("--chi") + 1].split(",")] if "--chi" in a else ds_nick()
         if "--chi" not in a:

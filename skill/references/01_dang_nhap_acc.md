@@ -2,7 +2,7 @@
 
 Ý tưởng: mỗi acc gồm TikTok + Hotmail. Tool làm 2 phase trên cùng profile:
 - **Phase 1**: đăng nhập Hotmail trong profile (điền mật khẩu Hotmail), thêm **email khôi phục** `<tên hotmail><đuôi riêng>@smvmail.com`, đọc mã xác minh trong hộp thư smvmail đó. Đuôi riêng = `duoi_mail_khoi_phuc` trong `data/cau_hinh.json` (chốt ở màn hỏi đáp nhóm B; chưa đặt thì tool DỪNG, không tự chọn).
-- **Phase 2**: vào trang đăng nhập TikTok (`data/web.json`), điền email Hotmail + mật khẩu TikTok, lấy mã 6 số trong hộp thư Outlook vừa đăng nhập ở Phase 1.
+- **Phase 2**: vào trang đăng nhập TikTok (`data/web.json`), điền **username TikTok** (07/12: điền email bị "Maximum number of attempts" ngay lần đầu; không có username mới dùng email) + mật khẩu TikTok, lấy mã 6 số trong hộp thư Outlook vừa đăng nhập ở Phase 1.
 Xong thì app có cookie + @ của acc. Acc mới chạy `--phase 12` (cả hai). Hotmail đã có email khôi phục và đã đăng nhập sẵn trong profile → chỉ `--phase 2`.
 
 **Điều kiện**: email của acc là **@hotmail.com** (tool kiểm khi nhập acc). Acc dùng email khác → không tự đăng nhập được, người dùng đăng nhập tay.

@@ -17,7 +17,7 @@ Tep rieng tung may (KHONG dong bo, khong mang sang may khac):
 
 Lenh:
   py -X utf8 scripts/cum.py                    # trang thai cum: may nao song, bao nhieu nick, phien ban code, ai phu trach gi
-  py -X utf8 scripts/cum.py phu-trach <viec>   # in CO/KHONG; ma thoat 0 = may nay lam viec do (dung trong task: ... && ...)
+  py -X utf8 scripts/cum.py phu-trach <viec>   # in CO/KHONG; ma thoat 0 = may nay lam viec do, 9 = may khac lam (dung trong task: ... && ...)
   py -X utf8 scripts/cum.py hop-ds [--that]    # hoi cac may khac, them may moi vao data/cum.json
   py -X utf8 scripts/cum.py kenh               # so kenh cac may khac dang dung (de chong trung kenh)
   py -X utf8 scripts/cum.py dia-chi [--that]   # cap nhat dia chi MAY NAY trong cum.json (uu tien IP Tailscale 100.x) + bao moi may
@@ -423,6 +423,9 @@ def dong_bo(that=False) -> int:
 
 
 VIEC_CHUNG = ["tim_kenh", "nghien_cuu_chu_de", "phong_nghien_cuu", "toi_uu_tieu_de", "bao_cao_tuan", "day_web"]
+# 20/12: ma thoat khi may khac phu trach. Truoc la 1 → trung loi that, web/tom tat bao "LOI 1" nham moi ngay.
+# Van khac 0 nen "phu-trach X && ..." van dung lai. cong_ty.py / web_bang.py / canh_gac.py doc 9 = nhuong, khong phai loi.
+MA_NHUONG = 9
 
 
 def main(a):
@@ -435,7 +438,7 @@ def main(a):
         ai = ai_phu_trach(a[1], can); toi = may_nay()["ma_may"]
         print(f"{'CO' if ai == toi else 'KHONG'} — việc {a[1]}: máy {ai or '(không máy nào làm được)'} phụ trách" + ("" if ai == toi else f", máy này ({toi}) bỏ qua")
               + (" (máy này TỰ LÀM RIÊNG cho nick của mình — xem lời dặn)" if a[1] in tu_lam() else ""))
-        return 0 if ai == toi else 1
+        return 0 if ai == toi else MA_NHUONG
     if a and a[0] == "kenh":
         k = kenh_may_khac(); print(f"Kênh các máy khác đang dùng: {len(k)}"); return 0
     m = may_nay(); print(f"Máy này: {m['ma_may']} ({m['ten']}) | code {phien_ban_code()} | các máy NGANG HÀNG")

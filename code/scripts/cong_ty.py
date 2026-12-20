@@ -148,7 +148,7 @@ def task_windows():
             p = l.strip().split("|")
             if len(p) == 4:
                 ma = int(p[3]) if p[3].lstrip("-").isdigit() else -1
-                tt = "chưa tới giờ" if ma == 267011 else ("OK" if ma == 0 else ("đang chạy" if ma == 267009 else ("dừng giữa chừng (quá giờ)" if ma == 267014 else f"LỖI {ma}")))
+                tt = "chưa tới giờ" if ma == 267011 else ("OK" if ma == 0 else ("đang chạy" if ma == 267009 else ("dừng giữa chừng (quá giờ)" if ma == 267014 else ("máy khác phụ trách" if ma == 9 else f"LỖI {ma}"))))   # 9 = cum.MA_NHUONG
                 ten = p[0].replace("TiktokManager - ", "")
                 if p[1] == "Running":
                     tt = "đang chạy" if ma in (0, 267009) else f"đang chạy (mã lượt gần nhất {ma})"

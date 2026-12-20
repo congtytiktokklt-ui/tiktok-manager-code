@@ -92,7 +92,8 @@ def main():
     # 4. task Windows loi
     for d in ps("Get-ScheduledTask -TaskName 'TiktokManager*' | % { $i = $_ | Get-ScheduledTaskInfo; \"$($_.TaskName)|$($i.LastTaskResult)\" }").splitlines():
         ten, _, ma = d.rpartition("|")
-        if ma.strip() not in ("0", "267009", "267011", ""): ghi(f"Task Windows '{ten}' lần chạy trước mã lỗi {ma}", canh_bao=True)
+        # 9 = cum.MA_NHUONG (may khac phu trach) — khong phai loi
+        if ma.strip() not in ("0", "267009", "267011", "9", ""): ghi(f"Task Windows '{ten}' lần chạy trước mã lỗi {ma}", canh_bao=True)
     # 5. o dia
     con = shutil.disk_usage(THU_MUC_PROFILE).free / 2**30
     if con < 5: ghi(f"Ổ chứa profile còn {con:.1f} GB (< 5 GB) — tạo profile sẽ dừng ở 3 GB", canh_bao=True)

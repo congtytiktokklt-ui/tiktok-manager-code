@@ -284,6 +284,7 @@ def kq_task(kq: int, tt: str) -> str:
     if kq == 0: return '<span class="nhan xanh">OK</span>'
     if kq == 267011: return '<span class="nhan xam">chưa chạy lần nào</span>'
     if kq == 267014: return '<span class="nhan vang">bị dừng giữa chừng (quá giờ)</span>'
+    if kq == 9: return '<span class="nhan xam">máy khác phụ trách</span>'   # cum.MA_NHUONG — khong phai loi
     return f'<span class="nhan do">lỗi ({kq})</span>'
 
 

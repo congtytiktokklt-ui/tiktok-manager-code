@@ -217,6 +217,11 @@ def du_mau(a, b, chinh):
                (chinh != "fl" or x["n_fl"] >= 15) for x in (a, b))
 
 
+def _chot_gan(v, ngay=21) -> bool:
+    try: return (HOM_NAY() - dt.date.fromisoformat(str(v.get("ngay_so") or v.get("bat_dau"))[:10])).days <= ngay
+    except ValueError: return False
+
+
 def thi_nghiem() -> dict:
     def lam():
         kv, fl = kho_video(), fl_theo_ngay()
@@ -224,15 +229,14 @@ def thi_nghiem() -> dict:
         ds = [{"ma": k, "ten": v.get("mo_ta", k), "loai": v.get("loai", "nhanh"), "bat_dau": v.get("bat_dau", ""),
                "ngay_so": v.get("ngay_so", ""), "trang_thai": v.get("trang_thai", ""), "T": v.get("T", []), "C": v.get("C", []),
                "nguon": "so_50_50", "buoc_ap": v.get("buoc_ap", "")} for k, v in so.items()
-              if not str(v.get("trang_thai", "")).startswith("da_chot")] + _tu_tep()   # 15/12: so_50_50 da chot cung bo qua
+              if not str(v.get("trang_thai", "")).startswith("da_chot") or _chot_gan(v)] + _tu_tep()   # 20/12: da chot <=21 ngay van HIEN ket qua (nguoi dung "lau chua thay nghien cuu")
         hn = HOM_NAY().isoformat()
         ra = []
         for t in ds:
             if not t["bat_dau"]: continue
             a = _nhom_so(t["T"], t["bat_dau"], t["ngay_so"] or None, kv, fl); b = _nhom_so(t["C"], t["bat_dau"], t["ngay_so"] or None, kv, fl)
             dv, tv = _welch(a["_log"], b["_log"]); df, tf = _welch(a["_fl"], b["_fl"])
-            chinh = "fl" if (t.get("loai") in ("cham", "nick_moi") or
-                             str(t.get("cach_so") or "").lower().startswith("+fl/ngày")) else "view"
+            chinh = "fl"   # 20/12: muc tieu la follower → moi thi nghiem cham bang +fl (ai0912 tung bi cham "ngang" theo view du thang fl)
             du_ngay = bool(t["ngay_so"]) and hn >= t["ngay_so"]
             kl = ket_luan(chinh, tv, tf, du_ngay)
             if not du_mau(a, b, chinh) or any(

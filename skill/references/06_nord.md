@@ -6,9 +6,11 @@
 
 ## 1. Năm điều phải thuộc (không đoán lại)
 
-1. **1 profile = 1 server Nord riêng**, giao thức `https`, cổng `89`. Không bao giờ để 2 profile dùng chung 1 server — kể cả khác acc Nord.
+1. **Ưu tiên 1 profile = 1 server Nord riêng**, `https` cổng `89`. **Từ 16/12 người dùng CHO PHÉP 2 nick chung 1 server** khi hết server Mỹ thường (tối đa 2/server, khác giờ đăng ≥60′) — dùng `scripts/chung_server_nord.py` (THỬ trước, `--id=` cho từng nick). 20/12 đo: nick chung server không kém fl hơn nick riêng.
+   - **Không dùng** server nhóm "Dedicated IP" (407 với mọi acc) và `socks-*`.
+   - **Server bị Nord GỠ khỏi danh sách** → nick báo "Kiểm tra phiên: timeout"/`Proxy die` liền nhiều lượt (20/12: 11 nick kẹt 1–4 ngày). Thấy ≥3 lỗi phiên liền → đối chiếu server với danh sách Nord rồi `chung_server_nord.py --id=<nick>` (hỏi người dùng nếu >20 nick).
 2. **Chia đều = `id profile % số acc Nord`** (acc xếp theo `id` tăng dần). Chia lại **giữ nguyên server**, chỉ đổi `proxy_username` + `proxy_password`.
-3. **Trần tự đặt: 250 profile/acc**. Giới hạn thật của Nord: **10 thiết bị/acc**; cùng server + cùng giao thức (HTTPS proxy) chỉ được **1 kết nối**. Vì vậy luật 1 server/profile quan trọng hơn con số 250.
+3. **Trần tự đặt: 250 profile/acc**. Giới hạn thật của Nord: **10 thiết bị/acc**; cùng server + cùng giao thức (HTTPS proxy) chỉ được **1 kết nối**. Vì vậy cùng server thì 2 nick không được mở/đăng cùng lúc (giờ đăng cách ≥60′).
 4. **Mỗi acc Nord chỉ thuộc 1 máy.** Không dùng chung acc giữa 2 máy, không "san acc" từ máy này sang máy kia. Mỗi máy tự chia pool của máy mình.
 5. Gặp **407 / `Proxy die` / `stream has been aborted`** → **nghỉ 15 phút cả máy**, không dò proxy hàng loạt, không đổi acc liên tục.
 

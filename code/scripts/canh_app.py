@@ -168,6 +168,28 @@ def main():
     except Exception as e: ghi(f"kiem_proxy_yt lỗi: {e}")
     try: giet_ytdlp_treo(that)
     except Exception as e: ghi(f"giet_ytdlp_treo lỗi: {e}")
+    try: chay_bu_buoi_sang(that, dem)
+    except Exception as e: ghi(f"chay_bu_buoi_sang lỗi: {e}")
+
+
+def chay_bu_buoi_sang(that, dem):
+    """20/12: mat dien 2 may cung luc (~08:1x) giet buoi_sang giua chung → ca buoi sang thieu (luot xem, nick chet, soi Studio,
+    tao/nuoi kho) ma khong ai biet. Moi gio: hom nay buoi_sang co khoa (pid da chet) + bao cao chua co BAO_CAO_XONG
+    + task khong chay → tu chay lai task (cac buoc da xong tu bo qua / doc tiep). Toi da 2 lan/ngay."""
+    bs = os.path.join(DA, "data", "buoi_sang")
+    khoa, bc = os.path.join(bs, "dang_chay.lock"), os.path.join(bs, f"bao_cao_{DDMM}.md")
+    if not (7 <= dt.datetime.now().hour < 20) or not os.path.exists(khoa) or not os.path.exists(bc): return
+    if "BAO_CAO_XONG" in open(bc, encoding="utf-8", errors="replace").read(): return
+    pid = open(khoa).read().strip()
+    if pid.isdigit() and pid in subprocess.run(["tasklist", "/FI", f"PID eq {pid}"], capture_output=True, text=True).stdout: return
+    ten = "TiktokManager - buoi sang 7h"
+    if "Running" in ps(f"(Get-ScheduledTask -TaskName '{ten}').State"): return
+    if dem.get("chay_bu_bs", 0) >= 2:
+        ghi("🔴 Buổi sáng chết ngang lần 3 trong ngày — không tự chạy lại nữa, cần xem tay", True); return
+    if not that: print("THỬ — buổi sáng hôm nay chết ngang, sẽ chạy lại task"); return
+    ps(f"Start-ScheduledTask -TaskName '{ten}'")
+    dem["chay_bu_bs"] = dem.get("chay_bu_bs", 0) + 1; json.dump(dem, open(DEM, "w", encoding="utf-8"))
+    ghi(f"🟡 Buổi sáng hôm nay chết ngang (khoá pid {pid} không còn, báo cáo chưa xong — thường do mất điện) → đã tự chạy lại (lần {dem['chay_bu_bs']})", True)
 
 
 YTDLP_TREO_PHUT = 30

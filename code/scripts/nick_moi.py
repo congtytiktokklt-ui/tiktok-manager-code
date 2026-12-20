@@ -137,6 +137,9 @@ def doc_file_nick(tep):
         # Token doc hop thu Outlook (IMAP/OAuth, nhu dongvanfb): refresh_token "M.C..." + client_id dang GUID
         if len(c) > 5 and c[4].startswith("M.") and re.fullmatch(r"[0-9a-fA-F]{8}(-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}", c[5]):
             n["refresh_token"], n["client_id"] = c[4], c[5]
+        # 20/12: cot cookie TikTok cua shop (co "sessionid=") → chay.py dang nhap bang cookie truoc (nhanh nhat, khong can ma)
+        ck = next((x for x in c[4:] if "sessionid=" in x), "")
+        if ck: n["cookie_tiktok"] = ck
         ra.append(n)
     return ra, loi
 

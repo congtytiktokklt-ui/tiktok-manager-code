@@ -751,3 +751,89 @@ class _NhatKy:
         print(dong, flush=True)
         with self._tep.open("a", encoding="utf-8") as tep:
             tep.write(dong + "\n")
+
+
+# ---------- 20/12: ĐĂNG NHẬP BẰNG COOKIE TikTok shop gửi kèm (cột 7 file 8 cột, có sessionid) ----------
+_COOKIE_HTTP_ONLY = {
+    "sessionid", "sessionid_ss", "sid_tt", "sid_guard", "uid_tt", "uid_tt_ss", "sid_ucp_v1", "ssid_ucp_v1",
+    "odin_tt", "cmpl_token", "multi_sids", "tt_chain_token", "passport_auth_status", "passport_auth_status_ss",
+}
+# Hỏi TikTok tài khoản đang đăng nhập (XHR đồng bộ: browser_eval không cần chờ Promise)
+_JS_TAI_KHOAN = r"""(() => { try {
+  const x = new XMLHttpRequest();
+  x.open('GET', '/passport/web/account/info/?aid=1459&app_name=tiktok_web', false);
+  x.withCredentials = true; x.send();
+  const j = JSON.parse(x.responseText || '{}'); const d = j.data || {};
+  return JSON.stringify({u: d.username || '', m: j.message || '', ma: d.error_code || ''});
+} catch (e) { return JSON.stringify({loi: String(e)}); } })()"""
+
+
+def _tach_cookie(chuoi: str) -> list[dict]:
+    """'a=b; c=d' (hoặc JSON kiểu Cookie-Editor) → danh sách cookie CDP cho .tiktok.com."""
+    chuoi = (chuoi or "").strip()
+    if chuoi.startswith("["):
+        try:
+            return [{"name": c["name"], "value": str(c.get("value", "")), "domain": c.get("domain") or ".tiktok.com",
+                     "path": c.get("path") or "/", "secure": True, "httpOnly": bool(c.get("httpOnly"))}
+                    for c in json.loads(chuoi) if isinstance(c, dict) and c.get("name")]
+        except ValueError:
+            pass
+    ra = []
+    for phan in chuoi.split(";"):
+        if "=" not in phan:
+            continue
+        ten, gt = (x.strip() for x in phan.split("=", 1))
+        if ten:
+            ra.append({"name": ten, "value": gt, "domain": ".tiktok.com", "path": "/", "secure": True,
+                       "httpOnly": ten in _COOKIE_HTTP_ONLY})
+    return ra
+
+
+def dang_nhap_cookie(may: MayChu, profile_id: int, cookie: str, ten_mong: str, thu_muc_log: Path) -> KetQua:
+    """Nạp cookie TikTok của shop vào trình duyệt profile → mở tiktok.com → hỏi TikTok đang đăng nhập nick nào.
+    Đúng nick = xong, KHÔNG cần mật khẩu/mã/Outlook. Cookie chết hoặc là nick khác → trả lỗi để chay.py thử cách sau."""
+    thu_muc_log.mkdir(parents=True, exist_ok=True)
+    nhat = _NhatKy(thu_muc_log / f"profile-{profile_id}.log")
+    ds = _tach_cookie(cookie)
+    if not any(c["name"] == "sessionid" for c in ds):
+        return KetQua(profile_id, ten_mong, False, "Cookie shop không có sessionid.")
+    nhat.ghi(f"Profile {profile_id} · đăng nhập bằng COOKIE shop ({len(ds)} cookie) · mong @{ten_mong}")
+    tk: dict = {}
+    try:
+        _mo_trang(may, profile_id, "https://www.tiktok.com/", nhat)
+        try:
+            may.goi("browser_call", {"profile": profile_id, "method": "send",
+                                     "args": ["Network.setCookies", {"cookies": ds}]}, timeout=60)
+        except LoiMayChu as exc:
+            nhat.ghi(f"Network.setCookies lỗi ({str(exc)[:80]}) → đặt từng cookie")
+            for c in ds:
+                may.goi("browser_call", {"profile": profile_id, "method": "setCookie", "args": [c]}, timeout=30)
+        _goto(may, profile_id, "https://www.tiktok.com/")
+        time.sleep(4)
+        for _ in range(3):
+            raw = may.eval_js(profile_id, _JS_TAI_KHOAN, timeout=40)
+            try:
+                tk = json.loads(raw) if isinstance(raw, str) else (raw if isinstance(raw, dict) else {})
+            except ValueError:
+                tk = {}
+            if tk.get("u") or tk.get("ma") or tk.get("m") == "error":
+                break
+            time.sleep(3)
+    except (LoiMayChu, TimeoutError, RuntimeError) as exc:
+        anh = _chup_loi(may, profile_id, thu_muc_log)
+        nhat.ghi(f"Lỗi: {exc}")
+        return KetQua(profile_id, ten_mong, False, f"Cookie: {exc}", str(anh or ""), la_loi_proxy(str(exc)))
+    u = str(tk.get("u") or "").lower().lstrip("@")
+    mong = (ten_mong or "").lower().lstrip("@")
+    if not u:
+        nhat.ghi(f"Cookie shop không còn đăng nhập ({json.dumps(tk, ensure_ascii=False)[:120]})")
+        return KetQua(profile_id, ten_mong, False, f"Cookie shop chết/hết hạn ({tk.get('m') or tk.get('loi') or 'không thấy tài khoản'}).")
+    if mong and "@" not in mong and u != mong:
+        nhat.ghi(f"Cookie là nick @{u}, KHÁC @{mong} → xoá cookie TikTok vừa nạp")
+        try:
+            may.goi("browser_call", {"profile": profile_id, "method": "clearCookies", "args": [".tiktok.com"]}, timeout=30)
+        except LoiMayChu:
+            pass
+        return KetQua(profile_id, ten_mong, False, f"Cookie shop là nick khác (@{u}).")
+    nhat.ghi(f"Đã đăng nhập bằng cookie shop: @{u}")
+    return KetQua(profile_id, ten_mong, True, f"Đăng nhập bằng cookie shop (@{u}), không cần mã.")

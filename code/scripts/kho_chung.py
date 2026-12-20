@@ -407,8 +407,25 @@ def muc_luc_bo_nho() -> list[str]:
     return them
 
 
+def _hong(d, moi) -> str:
+    """20/12: kiem tep nhan tu may kia TRUOC khi ghi — .py phai bien dich duoc, .json phai doc duoc (tranh 1 tep hong lam ca cum hong)."""
+    try:
+        if d.endswith(".py"): compile(moi.decode("utf-8-sig"), d, "exec")
+        elif d.endswith(".json"): json.loads(moi.decode("utf-8-sig"))
+    except Exception as loi:
+        return f"{type(loi).__name__}: {str(loi)[:120]}"
+    return ""
+
+
 def ghi_ve_may(doi) -> str:
     import gon_may
+    hong = [(d, _hong(d, moi)) for d, moi in doi]
+    hong = [(d, l) for d, l in hong if l]
+    if hong:
+        with open(os.path.join(DA, "data", "kho_chung", "xung_dot.txt"), "a", encoding="utf-8") as f:
+            for d, l in hong: f.write(f"{time.strftime('%d/%m %H:%M')} BO QUA tep hong tu may kia (giu ban cu): {d} — {l}\n")
+        print(f"  ⚠ Bo qua {len(hong)} tep hong (giu ban cu): " + ", ".join(os.path.basename(d) for d, _ in hong))
+        bo = {d for d, _ in hong}; doi = [(d, m) for d, m in doi if d not in bo]
     moc = os.path.join(DA, "data", "sao_luu_code", "kho_chung_" + time.strftime("%Y%m%d_%H%M%S") + "_" + str(os.getpid()))
     ds = []
     for d, moi in doi:

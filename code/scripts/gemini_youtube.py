@@ -770,7 +770,14 @@ def xu_ly_hang_doi(that: bool = False) -> int:
 def dem(that: bool = False) -> dict:
     print(f"[{dt.datetime.now():%d/%m %H:%M}] GEMINI + YOUTUBE DEM ({'THAT' if that else 'THU'})")
     tx = soat_tich_xanh_ai(40, that)
-    sk = soat_kho(20, that)
+    # 20/12: moi dem chi soat 20 kenh/may trong khi nick dung 25+/ngay (luat doi kenh + nick moi + nick het video) → M1 20/12
+    # kho da duyet = 0 (163 kenh cho duyet) → 120 nick chet view + 14 nick het video khong co kenh thay. Kho it thi soat nhieu.
+    try:
+        import kho_kenh as kk
+        con = len(kk.da_duyet())
+    except Exception:
+        con = 0
+    sk = soat_kho(20 if con >= 80 else 80, that)
     bn = phan_tich_bung_no(5, that)
     hd = xu_ly_hang_doi(that)
     cd = tim_chu_de(None, so=10, that=that)

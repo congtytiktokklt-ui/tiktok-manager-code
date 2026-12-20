@@ -113,6 +113,11 @@ def doi(p):
 
 def main(that=None):
     that = ("--that" in sys.argv) if that is None else that
+    if that:   # 20/12: nick HET VIDEO lam truoc (khong dang duoc gi) — chung kho kenh duyet voi nick chet view
+        try:
+            import doi_kenh_het_video
+            doi_kenh_het_video.main(True)
+        except Exception as loi: print("doi_kenh_het_video lỗi:", repr(loi)[:200])
     ds, tep = danh_sach()
     doi_chung = []
     if dt.date.today() <= AB_DEN:   # 19/12 A/B: id chan giu kenh lam doi chung

@@ -1,0 +1,131 @@
+"""THAY KENH CHO NICK HET VIDEO (20/12/2026).
+
+Truoc: buoi_sang.sua_loi_nhe nap lai kenh cu, van < 9 video thi chi GHI "⚠ kenh het video, can doi kenh" vao bao cao
+→ khong ai doc (nguoi dung chi xem web) → M1 20/12 co 14 nick sap het video (#201 con 0) nam im nhieu ngay.
+Nguoi dung duyet 20/12 ("duyet ca 2 ... dam bao nhung lan sau hoat dong muot"): nick lich BAT, folder chinh, hang cho
+< NGUONG video, nap lai kenh cu khong du → doi_kenh_1nick CUNG CHU DE (khong tu doi chu de: nick ngon cam doi chu de 07/12).
+Bo qua: acc da ban / beta / nick bao ve / thi nghiem dang chay. Nick nhom DOI CHUNG A/B doi kenh (thi_nghiem_doi_kenh_1912)
+het video van phai co kenh moi → doi + ghi 'bo' khoi A/B (de C khong bi tinh sai la nick ngung dang).
+Goi tu doi_kenh_tu_dong.py (task 10:40 + 14:40) TRUOC phan nick chet view (nick het video = khong dang duoc gi, can hon).
+    py -X utf8 scripts/doi_kenh_het_video.py          # THU: in danh sach
+    py -X utf8 scripts/doi_kenh_het_video.py --that
+Ket qua: data/doi_kenh_het_video/<ddmm>.json + dong 'theo doi' tren web (nick khong co kenh cung chu de → can them kenh kho).
+"""
+import datetime as dt, json, os, re, subprocess, sys
+S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
+if sys.stdout and hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
+import db_app, soi_studio as ss
+from tang_bai import jl, tn_dang_chay
+
+NGUONG = 9      # giong sua_loi_nhe: < 9 video cho = sap het (2 bai/ngay → < 5 ngay)
+TOI_DA = 15     # moi luot (task 90 phut con phan nick chet view)
+OUT = os.path.join(DA, "data", "doi_kenh_het_video"); os.makedirs(OUT, exist_ok=True)
+AB_TEP = os.path.join(DA, "data", "thi_nghiem_doi_kenh_1912.json")
+
+
+def danh_sach():
+    c = db_app.ket_noi()
+    ban, beta = ss.acc_da_ban(c), ss.acc_beta(c)
+    r = c.execute("select id from folders where name='Acc đang nuôi'").fetchone()
+    nuoi = r[0] if r else None
+    bv = {int(k) for k in (jl(os.path.join(DA, "data", "nick_bao_ve.json"), {}) or {}).get("nick", {})}
+    tn = tn_dang_chay()
+    ds = c.execute("""select s.profile_id, p.folder_id, coalesce(sum(v.status='pending'),0)
+                      from profile_schedules s join profiles p on p.id=s.profile_id
+                      left join channel_videos v on v.profile_id=s.profile_id and v.auto=0
+                      where s.enabled=1 and p.deleted_at is null group by 1, 2
+                      having coalesce(sum(v.status='pending'),0) < ?""", (NGUONG,)).fetchall()
+    ra, bo = [], []
+    for p, f, n in sorted(ds, key=lambda x: x[2]):
+        if f != nuoi or p in ban | beta: continue
+        if p in bv | tn: bo.append({"pid": p, "cho": n, "ly_do": "thí nghiệm/bảo vệ — không tự đổi"}); continue
+        ra.append({"pid": p, "cho": n})
+    return ra, bo
+
+
+def nap_lai(p):
+    """Thu nap them tu kenh cu (nhu sua_loi_nhe). → so video cho sau khi nap."""
+    from mcp import may
+    import nap_dung
+    ct = db_app.ket_noi().execute("select content_type from profile_schedules where profile_id=?", (p,)).fetchone()
+    ct = ct[0] if ct else "both"
+    try:
+        may.json_tool("schedule_videos", {"profile": p, "action": "reset-errored"})
+        hc = nap_dung.hang_cho(p)
+        if not (ct == "both" and sum(hc.values()) > 2 and not hc.get("video")):   # giai doan uu tien short: de yen
+            nap_dung.nap(p, "short" if ct == "short" else "both")
+    except Exception as loi:
+        print(f"  #{p}: nạp lại kênh cũ lỗi {loi!r}"[:200])
+    return db_app.ket_noi().execute("select count(*) from channel_videos where profile_id=? and auto=0 and status='pending'",
+                                    (p,)).fetchone()[0]
+
+
+def doi(p):
+    """doi_kenh_1nick CUNG chu de. → dict(xong, kenh, bat, ghi_chu)."""
+    r = subprocess.run([sys.executable, "-X", "utf8", os.path.join(S, "doi_kenh_1nick.py"), str(p), "--that",
+                        "--ly-do", "kênh cũ hết video (luật 20/12, người dùng duyệt)"],
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=DA)
+    out = r.stdout + r.stderr
+    if "Đã ghi sổ" not in out:
+        return {"xong": False, "ghi_chu": (out.strip().splitlines() or [""])[-1][:160]}
+    bat = bool(re.search(rf"{p} BẬT ok", out)); gc = ""
+    if not bat and "CHƯA BẬT" in out:
+        canh = (re.findall(r"⚠ (.*)", out) or [""])[-1].strip()
+        if re.fullmatch(r"\d+ video dài lọt", canh):
+            from doi_kenh_shorts_0812 import bat_short
+            bat = bat_short(p); gc = "bật ct=short"
+        else: gc = "để TẮT: " + canh
+    return {"xong": True, "kenh": (re.findall(r"→ chọn (\S+)", out) or [""])[-1], "bat": bat, "ghi_chu": gc}
+
+
+def ab_bo(p):
+    """Nick doi chung A/B (C) phai doi kenh vi het video → ghi 'bo' (khong tinh vao so sanh)."""
+    d = jl(AB_TEP, None)
+    if not d: return
+    for x in d.get("nick", []):
+        if x.get("pid") == p and x.get("nhom") == "C":
+            x["nhom"], x["ly_do_bo"] = "bo", f"{dt.date.today()} kênh hết video phải đổi kênh"
+            with open(AB_TEP + ".tmp", "w", encoding="utf-8") as g: json.dump(d, g, ensure_ascii=False, indent=1)
+            os.replace(AB_TEP + ".tmp", AB_TEP)
+            return
+
+
+def main(that=None):
+    that = ("--that" in sys.argv) if that is None else that
+    ds, bo = danh_sach()
+    print(f"Nick lịch bật còn < {NGUONG} video chờ: {len(ds)} (tối đa {TOI_DA}/lượt)" + (f"; bỏ qua {len(bo)} nick thí nghiệm/bảo vệ" if bo else ""))
+    for x in ds[:40]: print(f"  #{x['pid']}: còn {x['cho']} video")
+    if not that: print("THỬ — thêm --that"); return {}
+    f = os.path.join(OUT, f"{dt.datetime.now():%d%m}.json"); kq = jl(f, {}) or {}
+    lam = 0
+    for x in ds:
+        if lam >= TOI_DA: break
+        p = x["pid"]
+        if kq.get(str(p), {}).get("xong"): continue
+        sau = nap_lai(p)
+        if sau >= NGUONG: kq[str(p)] = {**x, "xong": True, "ghi_chu": f"nạp lại kênh cũ đủ: {sau} video", "luc": f"{dt.datetime.now():%H:%M}"}
+        else:
+            lam += 1
+            kq[str(p)] = {**x, **doi(p), "luc": f"{dt.datetime.now():%H:%M}"}
+            if kq[str(p)].get("xong"): ab_bo(p)
+        with open(f + ".tmp", "w", encoding="utf-8") as g: json.dump(kq, g, ensure_ascii=False, indent=1)
+        os.replace(f + ".tmp", f)
+        print(f"#{p}: {kq[str(p)]}")
+    n = sum(1 for v in kq.values() if v.get("xong")); ket = [k for k, v in kq.items() if not v.get("xong")]
+    try:
+        import cho_duyet as cd
+        d = cd.doc()
+        if ket or n:
+            d["doi_kenh_het_video"] = {"viec": f"Luật thay kênh nick hết video ({dt.datetime.now():%d/%m}): xong {n} nick"
+                                               + (f"; {len(ket)} nick chưa có kênh cùng chủ đề: #{', #'.join(ket[:15])} → kho kênh duyệt thiếu" if ket else "")
+                                               + f". Chi tiết data/doi_kenh_het_video/{dt.datetime.now():%d%m}.json",
+                                       "de_xuat": "Không cần làm gì — máy tự làm 10:40 + 14:40; kho kênh được AI duyệt thêm mỗi đêm.",
+                                       "tu_ngay": f"{dt.date.today()}", "loai": "theo_doi"}
+        else: d.pop("doi_kenh_het_video", None)
+        cd.ghi(d)
+    except Exception as loi: print("không ghi được cho_duyet:", loi)
+    return kq
+
+
+if __name__ == "__main__":
+    main()

@@ -421,7 +421,7 @@ function veHM(){const h=$('#hm'),d=HM[TOI];if(!h||!d)return;
  if(!ph&&!tu){h.innerHTML=`<span class="may">${e(TOI)}</span> Hạn mức Claude: chưa đọc được${d.loi?' — '+e(d.loi.slice(0,90)):''}`;return}
  const muc=(x,ten)=>{if(x.mo_lai&&bay>=x.mo_lai)return ten+': <b class="x">đã mở lại</b>';
   const moc=x.mo_lai?` · mở lại ${e(x.mo_lai_chu)}${x.ma==='phien'||x.dung>=100?' (còn '+conLai(x.mo_lai-bay)+')':''}`:'';
-  return x.dung>=100?`<b class="d">⛔ Hết lượt ${ten.toLowerCase()}</b>${moc}`:`${ten}: <b class="${mau(x.dung)}">${Math.round(x.dung)}%</b>${x.ma==='phien'||x.dung>=70?moc:''}`};
+  return x.dung>=100?`<b class="d">⛔ Hết lượt ${ten.toLowerCase()}</b>${moc}`:`${ten}: <b class="${mau(x.dung)}">${Math.round(x.dung)}%</b>${moc}`};
  let s=`<span class="may">${e(TOI)}</span> `+[ph&&muc(ph,'5 giờ'),tu&&muc(tu,'Tuần')].filter(Boolean).join(' · ');
  DS_MAY.forEach(m=>{const x=HM[m.ma],p=x&&(x.muc||[]).find(y=>y.ma==='phien');if(m.ma!==TOI&&p)s+=` · <a href="${m.goc}/chat">${e(m.ma)}: ${Math.round(p.dung)}%</a>`});
  if(bay-d.luc>900)s+=` <span class="cu">(số lúc ${new Date(d.luc*1000).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})})</span>`;

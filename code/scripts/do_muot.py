@@ -172,14 +172,6 @@ def chay(phut, giay):
                                 "csv": os.path.basename(tep_csv)}) + "\n")
             for i in range(so_mau):
                 time.sleep(max(0.0, moc + (i + 1) * giay - time.perf_counter()))
-                # web may nay roi API app: lan luot (khong tu lam cham nhau); cac do khac song song
-                web_app = pool.submit(lambda: (http_ms("http://127.0.0.1:8686/app/api/live"), app_ms()))
-                viec = {"tre_cf": pool.submit(http_ms, f"{WEB_CF}?t={i}"),
-                        "ping_modem": pool.submit(ping_ms, gw),
-                        "ping_net": pool.submit(ping_ms, "1.1.1.1"),
-                        "gpu": pool.submit(gpu)}
-                for ma, dc in kia:
-                    viec["tre_" + ma] = pool.submit(http_ms, f"http://{dc}/app/api/live")
                 bay = time.perf_counter(); kh = bay - t_truoc; t_truoc = bay
                 cpu = psutil.cpu_percent(None)
                 top, so_prof, so_ff = quet_tien_trinh(kh)
@@ -194,6 +186,15 @@ def chay(phut, giay):
                     dong.update(mbps_len=round(len_, 1), mbps_xuong=round(xuong, 1),
                                 mang_pt=round(100 * max(len_, xuong) / toc_do, 1) if toc_do else None)
                 d0, n0 = d1, n1
+                # Do tre SAU khi quet tien trinh xong (quet giu GIL ~0,3s — lam cung luc se cong sai vao so do).
+                # Web may nay roi API app: lan luot (khong tu lam cham nhau); cac do khac song song.
+                web_app = pool.submit(lambda: (http_ms("http://127.0.0.1:8686/app/api/live"), app_ms()))
+                viec = {"tre_cf": pool.submit(http_ms, f"{WEB_CF}?t={i}"),
+                        "ping_modem": pool.submit(ping_ms, gw),
+                        "ping_net": pool.submit(ping_ms, "1.1.1.1"),
+                        "gpu": pool.submit(gpu)}
+                for ma, dc in kia:
+                    viec["tre_" + ma] = pool.submit(http_ms, f"http://{dc}/app/api/live")
                 try:
                     (dong["tre_web"], ok1), (dong["tre_app"], ok2) = web_app.result(timeout=60)
                     for k, ok in (("tre_web", ok1), ("tre_app", ok2)):

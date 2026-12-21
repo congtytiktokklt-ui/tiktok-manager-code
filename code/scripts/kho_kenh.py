@@ -179,11 +179,14 @@ def tim(muc):
     import time
     ra = {"luc": dt.datetime.now().isoformat(timespec="seconds"), "muc": muc, "buoc": []}
     truoc = {k["cid"] for k in da_duyet(kho())}
-    def buoc(tep, *tham_so, env=None):
+    def buoc(tep, *tham_so, env=None, gioi_han=None):
         bat_dau = time.monotonic()
         try:
             lenh = [sys.executable, "-X", "utf8", "-u", os.path.join(S, tep), *tham_so]
-            ma = subprocess.run(lenh, cwd=DA, env=env).returncode
+            ma = subprocess.run(lenh, cwd=DA, env=env, timeout=gioi_han).returncode
+        except subprocess.TimeoutExpired:
+            print(tep, "het gio", gioi_han, "giay → dung buoc, chay tiep")
+            ma = 0
         except OSError as loi:
             print(tep, type(loi).__name__)
             ma = -1
@@ -191,7 +194,8 @@ def tim(muc):
         if ma:
             print("Buoc loi", tep, ma)
     buoc("san_kenh_no.py", "--that", "--so-key", "6", "--so-kenh", "15")
-    buoc("nghien_cuu_yt.py", "--tu-dong", "--nhap-kho")
+    # 21/12: nghien_cuu_yt (chu de MOI) chuyen ra SAU tim_99_link + gioi han 90 phut. Dem 20/12 no an ~6 gio, tim_99_link
+    # chay cuoi roi bi cat 420' → kho chu de dang no (DIY, nha cua, xe, quan su, nau an) = 0 kenh, luat doi kenh dung han.
     ds = kho()
     n, _ = dem(ds)
     thieu = thieu_theo_chu_de(ds=ds)
@@ -207,6 +211,7 @@ def tim(muc):
         print(f"Kho {n}/{muc}, co {len(dat)} kenh dat theo lan cham cuoi, muc tieu {muc_tieu}")
         buoc("tim_99_link.py", "--muc-tieu", str(muc_tieu), env={**os.environ, "CHI_CHU_DE": "|".join(thieu)})
     buoc("kiem_tich_xanh.py", "--soat-kho", "--so", "40")
+    buoc("nghien_cuu_yt.py", "--tu-dong", "--nhap-kho", gioi_han=90 * 60)
     buoc("kho_du_lieu.py", "dong-bo")
     cuoi = kho()
     sau = {k["cid"] for k in da_duyet(cuoi)}

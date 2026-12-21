@@ -224,8 +224,9 @@ def doc_tab(cid, tab):
             d = y.extract_info(f'https://www.youtube.com/channel/{cid}/{tab}', download=False)
     except yt_dlp.utils.DownloadError as e:
         s = str(e)
-        if 'not a bot' in s or '429' in s: bi_chan(s[:80]); raise
         if f'does not have a {tab} tab' in s: return []
+        # 21/12: '429' trong ma kenh (UCahH3l5sz429...) bi hieu nham la YouTube chan → nghi oan 10 phut moi lan, task dem bi cat
+        if 'not a bot' in s or re.search(r'HTTP Error 429|Too Many Requests', s): bi_chan(s[:80]); raise
         raise
     kq = [(e.get('view_count'), e.get('title') or '') for e in (d.get('entries') or [])]
     if tab == 'shorts' and kq and all(v is None for v, _ in kq):   # 11/12: thay vi loai oan → bao loi, lan sau doc lai

@@ -82,7 +82,10 @@ def danh_sach():
         v = [a for a in vids.get(p, []) if not a.get("isDelete") and a.get("play") is not None and time.time() - (a.get("createTime") or 0) >= 86400]
         if len(v) < 6: continue
         play = [a.get("play") or 0 for a in v]
-        if st.median(play) >= NGUONG_VIEW: continue   # 09/12 nguoi dung duyet: nguong 150 + '0 video >=1k' -> view trung vi < 300
+        # 21/12 nguoi dung "duyet het": nick >= 14 ngay tu gan kenh ma CHUA clip nao >= 1k view cung doi (nick >=14 ngay: chua clip 1k
+        # → 1% no, 56% dung; co clip >=10k → 55% no). Truoc chi bat view TV < 300 nen sot nick view TV 300+ ma khong bao gio co clip no.
+        cu_dung = time.time() - ng.get(p, time.time()) >= 14 * 86400 and max(play) < 1000
+        if st.median(play) >= NGUONG_VIEW and not cu_dung: continue   # 09/12 nguoi dung duyet: view trung vi < 300
         if fl[p] - fl3[p] >= TANG_GIU: continue   # 09/12: dang len (>= 3 fl / 3 lan quet) -> khong doi kenh
         ra.append({"pid": p, "video": len(v), "view_max": max(play), "view_tv": st.median(play), "fl": fl.get(p, 0)})
     ra.sort(key=lambda x: (x["view_tv"], x["view_max"]))

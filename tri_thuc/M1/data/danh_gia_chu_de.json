@@ -1,5 +1,5 @@
 {
- "cap_nhat": "2026-12-17",
+ "cap_nhat": "2026-12-20",
  "ghi_chu": "10/12 20:00: fl 3 ngay (0712->1012, nick dang bai <=07/12, 429 nick, TB 2,99 TV 0,33) + view48 video 05-08/12 (2238 video, TV 562) + nick moi (TV 206). Toi da +-50%/toi.",
  "trong_so": {
   "quan su - chien tranh": 2.5,
@@ -13,10 +13,10 @@
   "the hinh - suc khoe": 0.3,
   "ao thuat - mo hinh": 1.39,
   "xe - may moc": 0.35,
-  "hai - fail": 1.88,
+  "hai - fail": 1.69,
   "game vui": 1.0,
   "nha cua - xay dung": 1.69,
-  "tre gym - calisthenics": 1.67,
+  "tre gym - calisthenics": 1.5,
   "noi that - nha nho am cung": 0.74,
   "nha may - san xuat": 0.58,
   "the thao - ky nang": 0.55,
@@ -40,11 +40,11 @@
   "the hinh - suc khoe": "10/12: +fl 1,79 (0,60x), view48 274 (0,49x), 13 nick -> giu 0.3 (san).",
   "ao thuat - mo hinh": "2026-12-16: +fl 3.06/ngay (TV 2.12, 21 nick) -> 1.18->1.39",
   "xe - may moc": "10/12: +fl 1,04 (0,35x, 3 ngay lien), view48 584 (1,04x) khong ra fl, 31 nick -> 0.45->0.35.",
-  "hai - fail": "2026-12-16: +fl 1.96/ngay (TV 2.12, 62 nick) -> 1.94->1.88",
+  "hai - fail": "2026-12-20 · 35/110 tăng, 4 tăng nhanh, cùng chiều qua hai kỳ so với nick cùng tuổi. Điểm -2.71 · 1.88 → 1.69",
   "game vui": "06/12: nguoi dung cho lam game + meme → bo khoi danh sach cam, trong so 1.0 (chua co so lieu).",
   "khac": "CAM co dinh: khong ro nganh, de lot kenh sai.",
   "nha cua - xay dung": "2026-12-16: +fl 6.6/ngay (TV 2.12, 37 nick) -> 1.3->1.69",
-  "tre gym - calisthenics": "2026-12-16: +fl 3.67/ngay (TV 2.12, 19 nick) -> 1.29->1.67",
+  "tre gym - calisthenics": "2026-12-20 · 9/19 tăng, 1 tăng nhanh, cùng chiều qua hai kỳ so với nick cùng tuổi. Điểm -3.05 · 1.67 → 1.5",
   "noi that - nha nho am cung": "2026-12-16: +fl 1.36/ngay (TV 2.12, 14 nick) -> 0.86->0.74",
   "nha may - san xuat": "2026-12-16: +fl 0.85/ngay (TV 2.12, 11 nick) -> 0.76->0.58",
   "the thao - ky nang": "2026-12-16: +fl 0.75/ngay (TV 2.12, 21 nick) -> 0.74->0.55",
@@ -53,5 +53,5 @@
   "lich su - chuyen xua": "2026-12-16: +fl 0.11/ngay (TV 2.12, 15 nick) -> 0.72->0.52",
   "tre nhay": "2026-12-16: +fl 0.04/ngay (TV 2.12, 8 nick) -> 0.72->0.52"
  },
- "ngay_tu_cham": "2026-12-17"
+ "ngay_tu_cham": "2026-12-20"
 }

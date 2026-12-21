@@ -349,7 +349,7 @@ def la_gemini4(m: str) -> bool:
 # ~0,5-1% han muc TUAN/lan → tran AGY_VIDEO_TRAN_NGAY lan/ngay/may, chua lai AGY_VIDEO_HAN_SAN cho viec antigravity khac.
 AGY_VIDEO_MODEL = "gemini-4-neon-low"
 AGY_VIDEO_VIEC = {"xem_bung_no", "xem_lai_dat", "chat_web"}
-AGY_VIDEO_TRAN_NGAY = 25
+AGY_VIDEO_TRAN_NGAY = 50   # 21/12 do that: ~27 lan xem tru 4,3% han muc tuan (~0,16%/lan)
 AGY_VIDEO_HAN_SAN = 0.35
 AGY_VIDEO_DEM = os.path.join(OUT, "agy_video_dem.json")
 

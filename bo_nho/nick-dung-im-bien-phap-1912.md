@@ -1,11 +1,11 @@
 ---
 name: nick-dung-im-bien-phap-1912
-description: "19/12 người dùng: phải có biện pháp cho TOÀN BỘ nick đứng im/lên chậm — đã gỡ kẹt luật tăng bài + đổi kênh; đổi kênh đang A/B tới 27/12"
+description: "19/12 người dùng: phải có biện pháp cho TOÀN BỘ nick đứng im/lên chậm — đã gỡ kẹt luật tăng bài + đổi kênh; đổi kênh A/B, 21/12 dời ngày so về 24/12"
 metadata:
   node_type: memory
   type: project
   originSessionId: 4eba61ff-1a6d-4bda-90d0-a89e79868131
-  modified: 2026-12-21T03:40:32.122Z
+  modified: 2026-12-21T12:26:32.122Z
 ---
 
 19/12/2026 người dùng: "phải có biện pháp cho toàn bộ nick đứng im và lên chậm" (M1 591/976 nick đứng im, M2 166/760). Họ muốn biện pháp phủ HẾT các nick đó, không phải vài nick/ngày.
@@ -20,4 +20,7 @@ Người dùng thấy "quy trình hiện tại đang lỗi vô cùng" → muốn
 
 21/12 người dùng "duyệt hết làm đi" + hỏi "đội đánh giá/nghiên cứu làm kiểu gì": nick ≥14 ngày đứng thì PHẢI có luật xử lý chạy được, không chỉ báo cáo. Đã áp: đổi tên/bio theo clip nổ (A/B `data/thi_nghiem_ten_theo_clip_2112.json`, so 28/12), luật đổi kênh thêm nick ≥14 ngày chưa clip 1k, đổi kênh khác chủ đề → tự đổi tên. Nghẽn thật là kho kênh cạn (tìm kênh đêm lỗi), không phải thiếu luật → `nick_cu_dung.py` + `soat_luat.py` báo khi luật đứng.
 
-**How to apply:** A/B tới 27/12 trong data/thi_nghiem_doi_kenh_1912.json (id lẻ đổi, id chẵn giữ) — 27/12 so +fl/ngày T vs C rồi quyết giữ/bỏ luật đổi kênh. Nick đứng im mà <7 ngày từ bài đầu là bình thường (tuổi nick là yếu tố mạnh nhất), đừng tính là lỗi. Liên quan [[ke-hoach-10k-luat-thuong-truc]], [[nick-ngon-cam-doi-kenh]], [[muc-tieu-toi-cao-tang-fl]].
+21/12 chiều người dùng thấy "27/12 lâu quá" → dời so A/B về **24/12** (`AB_DEN` trong doi_kenh_tu_dong.py) và thêm 57 nick M1 ≥30 video <10 FL (lẻ đổi kênh, chẵn giữ). Bỏ ra: 3 nick bảo vệ, 1 nick tắt lịch, 4 nick đã ở nhóm C. Nổ đột ngột (+≥50 fl/1 ngày khi <20 fl, ≥20 video) chỉ 4/1.892 nick-ngày (~0,2%).
+So nhóm M1 21/12 (≥20 video): nick <10 FL chỉ 3% có clip ≥10k và 0,4 fl/1000 view; nick 100–999 FL 65% có clip ≥10k, 2,0 fl/1000 view, đăng 16 bài/tuần vs 12; tuổi nick ngang nhau, không nick nào bị bóp (shadow 0%). → Khác biệt là clip nổ + tỉ lệ chuyển view→fl, không phải tuổi hay bị khoá.
+
+**How to apply:** 24/12 so +fl/ngày T vs C trong data/thi_nghiem_doi_kenh_1912.json (id lẻ đổi, id chẵn giữ) rồi quyết giữ/bỏ luật đổi kênh. Nick đứng im mà <7 ngày từ bài đầu là bình thường (tuổi nick là yếu tố mạnh nhất), đừng tính là lỗi. Liên quan [[ke-hoach-10k-luat-thuong-truc]], [[nick-ngon-cam-doi-kenh]], [[muc-tieu-toi-cao-tang-fl]].

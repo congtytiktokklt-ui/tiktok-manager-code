@@ -1478,6 +1478,76 @@
     "ly_do": "This video features a talking-head expert discussing true crime history, which violates the hard reject criteria.",
     "url": "https://www.youtube.com/watch?v=4jYBjWpdhTA",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "me va be",
+    "ngach_nho": "pregnancy and birth facts",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": true,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog",
+     "heavy TikTok/other watermark"
+    ],
+    "hook_3s": "Will I poo myself when giving birth?",
+    "goi_y_caption": "What really happens during childbirth! 🤰✨ #birthfacts #pregnancy",
+    "ly_do": "This video features a talking-head expert (midwife) discussing personal/medical advice and includes a visible watermark.",
+    "url": "https://www.youtube.com/watch?v=yUToZoaR0lc",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "lich su",
+    "ngach_nho": "true crime",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": true,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog",
+     "real civilian gun violence/gore/sexual"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "The video features a talking-head expert discussing sensitive true crime topics and serial killers, which violates the policy against talking-head expert vlogs and gore/sensitive content.",
+    "url": "https://www.youtube.com/watch?v=z7Xmp0DUZr8",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "me va be",
+    "ngach_nho": "pregnancy and birth facts",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "Will I poo myself when giving birth?",
+    "goi_y_caption": "",
+    "ly_do": "This video features a talking-head medical expert discussing childbirth facts, which violates the talking-head personal brand vlog restriction.",
+    "url": "https://www.youtube.com/watch?v=yUToZoaR0lc",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "criminal psychology",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": true,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "Why do killers decapitate their victims?",
+    "goi_y_caption": "What drives a killer to decapitate their victims? 🧠 #criminalpsychology #truecrime",
+    "ly_do": "The video features a talking-head expert (criminal psychologist) discussing true crime, which violates the hard reject rule.",
+    "url": "https://www.youtube.com/watch?v=z7Xmp0DUZr8",
+    "nguon": "gemini_api"
    }
   ],
   "luc": "2026-12-20T22:33:34"
@@ -4777,6 +4847,38 @@
     "ly_do": "The video is a short, humorous toy animation skit that is clean, highly visual, and suitable for a faceless TikTok channel without violating any policy rules.",
     "url": "https://www.youtube.com/watch?v=BOUi9U65jAc",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "toy skits",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A unicorn magically appears and starts jumping on a bunk bed, causing chaos for the fairy.",
+    "goi_y_caption": "This unicorn has no chill! 🦄✨ #playmobil #funnytoys #unicorn #skit",
+    "ly_do": "The video is a lighthearted, non-copyrighted toy skit that is visually engaging and fits well within the 'funny' content category for social media.",
+    "url": "https://www.youtube.com/watch?v=VAIzBQV0BVE",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "hai",
+    "ngach_nho": "toy skits",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "kids/cartoons for children"
+    ],
+    "hook_3s": "A king spins a wheel of fortune and gets a pile of gold bars on his head.",
+    "goi_y_caption": "The king's luck is a bit heavy! 👑💰 #playmobil #funny #shorts",
+    "ly_do": "The content is a toy skit specifically designed for children, which violates the provided safety guidelines.",
+    "url": "https://www.youtube.com/watch?v=BOUi9U65jAc",
+    "nguon": "gemini_api"
    }
   ],
   "luc": "2026-12-20T22:36:46"
@@ -5386,6 +5488,38 @@
     "hook_3s": "Scientists just created a replacement for insulin with the help of AI.",
     "goi_y_caption": "AI is changing medicine forever! 🧬🤖 #science #health #ai #medical",
     "ly_do": "The video is an engaging, fact-based science explainer suitable for a faceless TikTok channel.",
+    "url": "https://www.youtube.com/watch?v=v-hj263M0m8",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "medical science",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "Scientists in the US have just discovered that cases of a deadly brain-eating fungus have quadrupled in the last two years.",
+    "goi_y_caption": "Scientists have discovered a rise in brain-eating fungus cases in the US. 🧠🍄 #science #health #fungus #medicalnews",
+    "ly_do": "The video features a talking-head expert, which is explicitly listed as a hard reject criterion.",
+    "url": "https://www.youtube.com/watch?v=a7vCTM8KHag",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "biotech discovery",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Scientists just created a replacement for insulin with the help of AI.",
+    "goi_y_caption": "AI just created a real insulin replacement! 🧬🤖 #science #biotech #ai #health",
+    "ly_do": "The video discusses a scientific breakthrough about insulin replacement using AI with engaging graphics and voiceover, perfectly suited for a faceless science channel.",
     "url": "https://www.youtube.com/watch?v=v-hj263M0m8",
     "nguon": "gemini_api"
    }

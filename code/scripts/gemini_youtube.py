@@ -316,10 +316,119 @@ def _ngay_google() -> str:
 _model_cuoi = [""]   # model vua tra loi thanh cong (de biet Gemini 4 hay da lui model du phong)
 
 
-def gemini4_con_luot() -> bool:
-    """Gemini 4 (goi mien phi 20 luot/ngay) hom nay chua bao het han muc."""
+def gemini4_api_con_luot() -> bool:
+    """Gemini 4 API (goi mien phi 20 luot/ngay) hom nay chua bao het han muc."""
     tu_tim = _doc_json(MODEL_TU_TIM, {}) or {}
     return (tu_tim.get("het_han_muc") or {}).get(cau_hinh_ai.MODEL_GEMINI_4) != _ngay_google()
+
+
+def gemini4_con_luot() -> bool:
+    """Con duong Gemini 4 nao xem video duoc hom nay (agy Neon tai khoan Pro, hoac API Helium)."""
+    return agy_video_con_luot() or gemini4_api_con_luot()
+
+
+def _co(x) -> bool:
+    """Gemini hay tra "false"/"none"/["none"] dang chuoi → doc dung y."""
+    if isinstance(x, str): return x.strip().lower() not in ("", "false", "no", "none", "n/a", "khong", "không", "0")
+    if isinstance(x, list): return any(_co(i) for i in x)
+    return bool(x)
+
+
+def gemini4_loai(x4: dict) -> bool:
+    """Ket luan Gemini 4 xem lai: loai neu noi khong dat / nguoi noi truoc camera / co vi pham that / dinh logo."""
+    return (not _co(x4.get("dat"))) or x4.get("kieu_noi_dung") == "talking_head" or _co(x4.get("vi_pham")) or _co(x4.get("co_watermark"))
+
+
+def la_gemini4(m: str) -> bool:
+    return bool(m) and (m.startswith("gemini-4") or m.startswith("agy:"))
+
+
+# ---------- Gemini 4 Neon qua Antigravity CLI (tai khoan Google Pro) ----------
+# 21/12: agy KHONG mo duoc link YouTube (chi doc tieu de) nhung XEM duoc file video + NGHE file am thanh tren may:
+# thu that 1 Short: Neon ta dung tung giay (tay xam, dat set vang, chu tren man), nghe ra loi hat Anh-Tay Ban Nha; ~12-25 giay/lan,
+# ~0,5-1% han muc TUAN/lan → tran AGY_VIDEO_TRAN_NGAY lan/ngay/may, chua lai AGY_VIDEO_HAN_SAN cho viec antigravity khac.
+AGY_VIDEO_MODEL = "gemini-4-neon-low"
+AGY_VIDEO_VIEC = {"xem_bung_no", "xem_lai_dat", "chat_web"}
+AGY_VIDEO_TRAN_NGAY = 25
+AGY_VIDEO_HAN_SAN = 0.35
+AGY_VIDEO_DEM = os.path.join(OUT, "agy_video_dem.json")
+
+
+def _agy_video_dem() -> dict:
+    d = _doc_json(AGY_VIDEO_DEM, {}) or {}
+    return d if d.get("ngay") == dt.date.today().isoformat() else {"ngay": dt.date.today().isoformat(), "n": 0, "hong": 0}
+
+
+def agy_video_con_luot() -> bool:
+    try:
+        import antigravity as ag
+    except Exception:
+        return False
+    if not os.path.exists(ag.AGY): return False
+    d = _agy_video_dem()
+    if d["n"] >= AGY_VIDEO_TRAN_NGAY or d.get("hong", 0) >= 5: return False
+    st = ag.trang_thai_agy()   # nho dem 30 phut
+    return bool(st.get("da_dang_nhap")) and (st.get("han_con") is None or st["han_con"] >= AGY_VIDEO_HAN_SAN)
+
+
+def _tai_short(url: str, thu_muc: str) -> tuple[str | None, str | None]:
+    """Tai video (khong tieng, <=480p) + tieng rieng ve thu_muc. May chua co ffmpeg nen khong ghep."""
+    import subprocess
+    def tai(fmt: str, ten: str, proxy: str | None) -> str | None:
+        lenh = [sys.executable, "-m", "yt_dlp", "--ignore-config", "--js-runtimes", "node", "-q", "--no-warnings",
+                "--max-filesize", "40M", "-f", fmt, "-o", os.path.join(thu_muc, ten + ".%(ext)s"), url]
+        if proxy: lenh[3:3] = ["--proxy", proxy]
+        try:
+            subprocess.run(lenh, capture_output=True, text=True, timeout=150, creationflags=0x08000000)
+        except (OSError, subprocess.SubprocessError):
+            return None
+        f = next((os.path.join(thu_muc, x) for x in os.listdir(thu_muc) if x.startswith(ten + ".") and not x.endswith(".part")), None)
+        return f
+    for proxy in [None, *(_proxy_yt_song()[:2])]:
+        v = tai("bv[height<=480][vcodec^=avc1]/bv[height<=720]/b", "video", proxy)
+        if v:
+            return v, tai("ba[ext=m4a]/ba", "am", proxy)
+    return None, None
+
+
+def _agy_xem_video(parts: list[dict], schema_json: bool, viec: str) -> tuple[dict | list | None, str, str]:
+    import shutil, subprocess
+    import antigravity as ag
+    url = next((p["fileData"]["fileUri"] for p in parts if "fileData" in p), "")
+    chu = "\n".join(p["text"] for p in parts if "text" in p)
+    thu_muc = os.path.join(ag.OUT, "lam_viec", f"vid_{os.getpid()}_{int(time.time())}")
+    os.makedirs(thu_muc, exist_ok=True)
+    t0 = time.time()
+    d = _agy_video_dem()
+    try:
+        v, am = _tai_short(url, thu_muc)
+        if not v:
+            _ghi_log({"nguon": "agy_video", "viec": viec, "ok": False, "loi": "khong tai duoc video"})
+            return None, "khong tai duoc video", "agy_video_loi"
+        mo_dau = (f"Open and WATCH the local video file {os.path.basename(v)} in the current folder (view its frames)"
+                  + (f" and LISTEN to the local audio file {os.path.basename(am)} (same video's soundtrack)" if am else " (no audio file available)")
+                  + f". They are the YouTube Short {url}. Do NOT run shell commands, do NOT write files, do NOT browse.\n\n")
+        lenh = [ag.AGY, "-p", mo_dau + chu, "--model", AGY_VIDEO_MODEL, "--output-format", "text", "--print-timeout", "240s"]
+        r = subprocess.run(lenh, cwd=thu_muc, capture_output=True, text=True, encoding="utf-8", errors="replace",
+                           timeout=330, creationflags=0x08000000)
+        tl = (r.stdout or "").strip()
+        kq = _tach_json(tl) if schema_json else None
+        ok = bool(tl) and (kq is not None or not schema_json) and "CANNOT" not in tl[:40]
+        d["n"] += 1
+        d["hong"] = 0 if ok else d.get("hong", 0) + 1
+        _ghi_json(AGY_VIDEO_DEM, d)
+        _ghi_log({"nguon": "agy_video", "viec": viec, "model": AGY_VIDEO_MODEL, "giay": round(time.time() - t0, 1), "ok": ok,
+                  "co_am": bool(am), "loi": None if ok else (tl or r.stderr or "")[-200:]})
+        if ok:
+            _model_cuoi[0] = "agy:" + AGY_VIDEO_MODEL
+            return kq, tl, "agy_neon"
+        return None, tl or (r.stderr or "")[-200:], "agy_video_loi"
+    except subprocess.TimeoutExpired:
+        d["n"] += 1; d["hong"] = d.get("hong", 0) + 1; _ghi_json(AGY_VIDEO_DEM, d)
+        _ghi_log({"nguon": "agy_video", "viec": viec, "ok": False, "loi": "het gio"})
+        return None, "agy het gio", "agy_video_loi"
+    finally:
+        shutil.rmtree(thu_muc, ignore_errors=True)
 
 
 def gemini_goi(parts: list[dict], schema_json: bool = True, model: str | None = None, timeout: int = 120, viec: str = "hoi") -> tuple[dict | list | None, str, str]:
@@ -327,6 +436,12 @@ def gemini_goi(parts: list[dict], schema_json: bool = True, model: str | None = 
     global _loi_lien_tiep
     if _loi_lien_tiep >= CAU_DAO_LAN:
         return None, f"CAU DAO: Gemini hong {_loi_lien_tiep} lan lien tiep → dung lo nay, lan sau chay lai", "cau_dao"
+    # 21/12: viec video gia tri cao → Gemini 4 Neon (agy, tai khoan Pro) truoc; hong/het luot → API nhu cu
+    if (not model and viec in AGY_VIDEO_VIEC and any("fileData" in p for p in parts) and agy_video_con_luot()):
+        kq, tl, nguon = _agy_xem_video(parts, schema_json, viec)
+        if nguon == "agy_neon" and ((kq is not None) if schema_json else bool((tl or "").strip())):
+            _loi_lien_tiep = 0
+            return kq, tl, nguon
     kq, tl, nguon = _gemini_goi_1(parts, schema_json, model, timeout, viec)
     ok = (kq is not None) if schema_json else bool((tl or "").strip()) and nguon not in ("none", "gemini_web_loi")
     _loi_lien_tiep = 0 if ok else _loi_lien_tiep + 1
@@ -510,6 +625,8 @@ def xem_video(video_url: str, muc_dich: str = "soat_kenh", tieu_de: str = "", ng
             "Return ONLY JSON: {\"dat\": true, \"diem_tiem_nang_fl\": 8, \"chu_de_lon\": \"one of: quan su, sinh ton / cau ca, do an, meo vat / DIY, nghe thuat / thu cong, thu cung, nha cua / xay dung, xe / may moc, xe nho / cam trai trong xe, noi that / nha nho, me va be, thuy sinh, nha may / san xuat, satisfying, khoa hoc / su that, the thao, lich su, du lich, hai\", "
             "\"ngach_nho\": \"short sub-niche\", \"kieu_noi_dung\": \"faceless_visual|pov|asmr|compilation|talking_head|other\", "
             "\"can_nghe_loi\": false, \"co_watermark\": false, \"vi_pham\": [], \"hook_3s\": \"\", \"goi_y_caption\": \"\", \"ly_do\": \"1 short sentence in simple Vietnamese\"}\n"
+            "co_watermark = true ONLY for a TikTok/Instagram/other-platform watermark or a big logo covering the video; "
+            "a small faint creator name/logo does NOT count. vi_pham = list of hard-reject reasons only (empty list if none).\n"
             "Be consistent: if ly_do mentions any hard-reject reason, dat MUST be false."
         )
     parts = [
@@ -542,10 +659,12 @@ def xem_kenh(handle_hoac_cid: str, so_video: int = 2, that: bool = False, thong_
     xem_lai = None
     if dat and gemini4_con_luot():
         v = vids[-1]
+        _model_cuoi[0] = ""
         x4 = xem_video(v["url"], "soat_kenh", v.get("title", ""), f"Channel: {handle_hoac_cid}", viec_rieng="xem_lai_dat")
-        if x4.get("dat") is not None and _model_cuoi[0] == cau_hinh_ai.MODEL_GEMINI_4:
-            loai4 = (not x4.get("dat")) or x4.get("kieu_noi_dung") == "talking_head" or bool(x4.get("vi_pham")) or x4.get("co_watermark")
-            xem_lai = {"dat": not loai4, "ly_do": str(x4.get("ly_do") or "")[:200], "diem": x4.get("diem_tiem_nang_fl")}
+        if x4.get("dat") is not None and la_gemini4(_model_cuoi[0]):
+            loai4 = gemini4_loai(x4)
+            xem_lai = {"dat": not loai4, "ly_do": str(x4.get("ly_do") or "")[:200], "diem": x4.get("diem_tiem_nang_fl"),
+                       "tho": {k: x4.get(k) for k in ("dat", "kieu_noi_dung", "vi_pham", "co_watermark", "can_nghe_loi")}}
             if loai4:
                 dat = False
     cds = collections.Counter(x.get("chu_de_lon") for x in hop_le if x.get("chu_de_lon"))
@@ -958,7 +1077,9 @@ def trang_thai() -> dict:
         "cau_hinh": k,
         "yt_quota": yt_quota_con(),
         "da_xem": len(da),
-        "gemini4": {"model": cau_hinh_ai.MODEL_GEMINI_4, "con_luot": gemini4_con_luot(), "da_dung": _dem_gemini4()},
+        "gemini4": {"model": cau_hinh_ai.MODEL_GEMINI_4, "con_luot": gemini4_api_con_luot(), "da_dung": _dem_gemini4(),
+                    "agy_model": AGY_VIDEO_MODEL, "agy_da_xem": _agy_video_dem()["n"], "agy_tran": AGY_VIDEO_TRAN_NGAY,
+                    "agy_con": agy_video_con_luot()},
         "hang_doi_cho": sum(1 for x in (hd.get("ds") or []) if x.get("trang_thai") == "cho"),
         "bung_no_luc": bn.get("luc"),
         "log_gan_nhat": logs[-5:],

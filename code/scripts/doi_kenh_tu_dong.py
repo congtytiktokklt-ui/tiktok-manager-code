@@ -150,6 +150,9 @@ def main(that=None):
                                  "tu_ngay": f"{dt.date.today()}", "loai": "theo_doi"}
         cd.ghi(d)
     except Exception as loi: print("không ghi được cho_duyet:", loi)
+    # 21/12: nick doi sang kenh KHAC chu de → doi ten/bio theo chu de moi (ten cu lech noi dung = co view ma khong ai theo doi)
+    if n:
+        subprocess.run([sys.executable, "-X", "utf8", os.path.join(S, "ten_theo_clip.py"), "--sau-doi-kenh", "--that"], cwd=DA)
 
 
 if __name__ == "__main__":

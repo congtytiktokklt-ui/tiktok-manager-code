@@ -6,6 +6,8 @@ GIU NGUYEN @ (khoa 30 ngay) — chi doi Ten + Bio. Ten DeepSeek dat theo tieu de
     py -X utf8 scripts/ten_theo_clip.py            # THU: goi DeepSeek, in bang, khong doi
     py -X utf8 scripts/ten_theo_clip.py --that     # ghi data/doi_ho_so_tclip_<ddmm>.tsv → chay nen doi_hang_loat.py (3 luong)
     py -X utf8 scripts/ten_theo_clip.py --chon     # THU: tu chon nick moi du dieu kien (luat thuong truc, chua bat task)
+    py -X utf8 scripts/ten_theo_clip.py --sau-doi-kenh [--that]   # nick vua doi kenh KHAC CHU DE (2 ngay) → ten/bio theo chu de moi
+      (21/12: #6 'Air Fryer Easy Bites' nhan kenh quan su → ten lech noi dung, dung loi lam nick co view ma 0 fl). doi_kenh_tu_dong goi sau moi luot.
 Tep thi nghiem: data/thi_nghiem_ten_theo_clip_2112.json (so 28/12: +fl/ngay T vs C).
 """
 import datetime as dt, glob, json, os, re, subprocess, sys, time
@@ -82,12 +84,24 @@ def main(a):
         print("Đủ điều kiện:", chon_tu_dong(q, v)); return 0
     tn = jl(TN, {})
     pids = [p for p in tn.get("thu_id_le_doi_ten_bio_theo_clip", []) if p in q and p in v]
+    sau = "--sau-doi-kenh" in a
+    if sau:   # nick doi kenh khac chu de 2 ngay qua, chua doi ten theo kenh moi
+        da = jl(os.path.join(DA, "data", "ho_so_tu_dong", "ten_sau_doi_kenh.json"), {}) or {}
+        pids = []
+        for d in (dt.date.today(), dt.date.today() - dt.timedelta(days=1)):
+            for f in (f"{d:%d%m}.json", f"lo_{d:%d%m}.json"):
+                for k, x in (jl(os.path.join(DA, "data", "doi_kenh_tu_dong", f), {}) or {}).items():
+                    if isinstance(x, dict) and x.get("xong") and "khác chủ đề" in (x.get("ghi_chu") or "") and int(k) in q \
+                            and da.get(k) != x.get("kenh"):
+                        pids.append(int(k))
+        pids = sorted(set(pids))
     kn = {x.get("profile_id"): x for x in (jl(os.path.join(DA, "data", "kenh_youtube.json"), {}) or {}).get("phan_cong", [])}
     tt, ds = {}, []
     for p in pids:
-        vs = v[p]
-        no = [x["desc"][:90] for x in sorted(vs, key=lambda x: -x["play"])[:3]]
-        gan = [x["desc"][:90] for x in sorted(vs, key=lambda x: -x["createTime"])[:5]]
+        vs = v.get(p, [])
+        no = [x["desc"][:90] for x in sorted(vs, key=lambda x: -x["play"])[:3]] if not sau else []
+        gan = [x["desc"][:90] for x in sorted(vs, key=lambda x: -x["createTime"])[:5]] if not sau else \
+            [f"NEW content from now on — topic: {(kn.get(p) or {}).get('chu_de')}; source style: {(kn.get(p) or {}).get('ten_kenh')}"]
         tt[p] = {"uid": q[p].get("uid") or q[p].get("uid_db"), "ten_kenh": (kn.get(p) or {}).get("ten_kenh") or "",
                  "kenh": (kn.get(p) or {}).get("kenh") or ""}
         ds.append({"pid": p, "ten_cu": q[p].get("nick"), "no": no, "gan": gan, "kenh_nguon_KHONG_DUNG_TU": tt[p]["ten_kenh"]})
@@ -105,6 +119,12 @@ def main(a):
     os.makedirs(os.path.dirname(log), exist_ok=True)
     subprocess.Popen([sys.executable, "-X", "utf8", "-u", os.path.join(SC, "doi_hang_loat.py"), tsv, "--luong", "3"], cwd=DA,
                      stdout=open(log, "a", encoding="utf-8"), stderr=subprocess.STDOUT, creationflags=0x08000000)
+    if sau:
+        f = os.path.join(DA, "data", "ho_so_tu_dong", "ten_sau_doi_kenh.json"); da = jl(f, {}) or {}
+        for x in tot: da[str(x["pid"])] = (kn.get(x["pid"]) or {}).get("kenh")
+        os.makedirs(os.path.dirname(f), exist_ok=True)
+        with open(f, "w", encoding="utf-8") as g: json.dump(da, g, ensure_ascii=False, indent=1)
+        print(f"Đã chạy nền đổi tên {len(tot)} nick sau đổi kênh → {os.path.relpath(tsv, DA)}"); return 0
     tn.update(trang_thai="dang_chay", bat_dau=str(dt.date.today()), so_ket_qua=str(dt.date.today() + dt.timedelta(days=7)),
               tep_doi=os.path.basename(tsv))
     with open(TN, "w", encoding="utf-8") as f: json.dump(tn, f, ensure_ascii=False, indent=1)

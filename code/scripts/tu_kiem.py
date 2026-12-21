@@ -133,8 +133,12 @@ muc("Lịch", "Nick sắp hết video chờ (<10)", "ok" if not het else "nghi",
 # >= 10 ngay = chua sach → nen doi kenh (scripts/doi_kenh_1nick.py, PHAI hoi nguoi dung). Ghi danh sach cho Phong Ky thuat.
 try:
     dtt = json.load(open(os.path.join(DA, "data", "dieu_tiet", "trang_thai.json"), encoding="utf-8"))
+    # 21/12: nick vua doi kenh < 10 ngay thi chua phai "chua sach" → khong bao lai (14 nick doi 19–20/12 van bi bao moi ngay)
+    with open(os.path.join(DA, "data", "kenh_youtube.json"), encoding="utf-8") as f:
+        moi_doi = {e.get("profile_id") for e in json.load(f).get("phan_cong", [])
+                   if str(e.get("ngay_gan") or "")[:10] > (BAY - dt.timedelta(days=10)).strftime("%Y-%m-%d")}
     lau = sorted(((int(p), round((BAY.timestamp() - v["giam_luc"]) / 86400), v.get("ly_do", "")) for p, v in dtt.items()
-                  if v.get("giam_luc") and int(p) in bat and (BAY.timestamp() - v["giam_luc"]) / 86400 >= 10), key=lambda x: -x[1])
+                  if v.get("giam_luc") and int(p) in bat and int(p) not in moi_doi and (BAY.timestamp() - v["giam_luc"]) / 86400 >= 10), key=lambda x: -x[1])
     json.dump({"luc": BAY.strftime("%Y-%m-%d %H:%M"), "cach_doi": "py -X utf8 scripts/doi_kenh_1nick.py <pid> (THU) → nguoi dung duyet → --that",
                "nick": [{"pid": p, "ngay_giam": n, "ly_do": l} for p, n, l in lau]},
               open(os.path.join(DA, "data", "dieu_tiet", "ung_vien_doi_kenh.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)

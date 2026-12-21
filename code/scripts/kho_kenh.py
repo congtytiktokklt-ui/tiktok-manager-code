@@ -14,7 +14,7 @@ Kenh DUNG DUOC = dat bo loc tim_99_link + loc so bo chuoi_89 (tre em, ban quyen,
 Trong so chu de (uu tien chu de hieu qua) doc tu data/danh_gia_chu_de.json — Claude cap nhat moi toi.
 """
 from urllib.parse import unquote
-import json, os, re, subprocess, sys
+import glob, json, os, re, subprocess, sys, time
 from collections import Counter
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
 if sys.stdout and hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
@@ -74,6 +74,21 @@ def doc_danh_gia_cd():
     return d
 
 
+def kenh_trong_ke_hoach(gio=12):
+    """21/12: kenh da chia cho nick moi trong data/gan_kenh/*/ke_hoach.json (tao trong `gio` gio) nhung CHUA luu vao app.
+    19/12 ke hoach lap 15:44, 18:00 moi luu; 16:08 doi_kenh_1nick lay dung 8 kenh do → 8 nick moi trung kenh, khong bat duoc lich."""
+    ds = []
+    for t in glob.glob(os.path.join(DA, "data", "gan_kenh", "*", "ke_hoach.json")):
+        try:
+            if time.time() - os.path.getmtime(t) > gio * 3600: continue
+            with open(t, encoding="utf-8") as f: gan = json.load(f).get("gan") or []
+            for x in gan:
+                if x.get("handle"): ds.append(f"https://www.youtube.com/{x['handle']}")
+                if x.get("cid"): ds.append(f"https://www.youtube.com/channel/{x['cid']}")
+        except (OSError, ValueError, AttributeError): continue
+    return ds
+
+
 def kenh_trong_app():
     """Tap @handle / channel/<id> (chu thuong) dang nam trong lich cua app (bat hay tat)
     + kenh cac MAY KHAC trong cum dang dung (02/12, scripts/cum.py — chua co data/cum.json thi khong co gi them)."""
@@ -83,6 +98,7 @@ def kenh_trong_app():
         if cum.ds_may(): ds += list(cum.kenh_may_khac())
     except Exception as loi:
         print(f"  [kho_kenh] khong hoi duoc cum: {loi}", file=sys.stderr)
+    ds += kenh_trong_ke_hoach()
     ra = set()
     for u in ds:
         m = re.search(r"youtube\.com/(@[^/?]+|channel/[^/?]+)", u or "", re.I)

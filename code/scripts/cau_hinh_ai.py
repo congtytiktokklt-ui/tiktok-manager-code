@@ -33,9 +33,15 @@ MAU = {
 # (1 model co dinh → diem cac kenh so sanh duoc voi nhau); flash-latest de cuoi lam du phong
 # 21/12: nguoi dung yeu cau Gemini 4. Thu that: 4-helium xem video YouTube duoc, goi mien phi chay (thinh thoang 503 qua tai
 # → tu lui 3.5-flash-lite); 4-neon/4-carbon goi mien phi = 0 luot (429 ngay cau dau); 4-argon da tat (404); 4-hydrogen 503 lien tuc.
-MODEL_CHINH = "gemini-4-helium"
-MODEL_DU_PHONG = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-flash-lite-latest", "gemini-flash-latest"]
-MODEL_MAC_DINH_CU = {"gemini-flash-latest", "gemini-3.5-flash-lite"}   # gia tri mac dinh cu ghi trong api_keys.json → theo MODEL_CHINH moi
+# → 4-helium goi mien phi CHI 20 luot/ngay (quotaValue 20, do 21/12) → khong lam model chinh (dem can 60-150 luot).
+# Dung Gemini 4 cho viec it ma can hieu sau (MODEL_THEO_VIEC); soat hang loat van 3.5-flash-lite (~500 luot/ngay).
+# Het 20 luot → gemini_youtube tu ghi het_han_muc trong ngay va lui model sau.
+MODEL_CHINH = "gemini-3.5-flash-lite"
+MODEL_DU_PHONG = ["gemini-3.1-flash-lite", "gemini-flash-lite-latest", "gemini-flash-latest"]
+MODEL_MAC_DINH_CU = {"gemini-flash-latest"}
+MODEL_GEMINI_4 = "gemini-4-helium"
+MODEL_THEO_VIEC = {"hieu_chu_de": MODEL_GEMINI_4, "xem_bung_no": MODEL_GEMINI_4, "chat_web": MODEL_GEMINI_4,
+                   "xem_lai_dat": MODEL_GEMINI_4}   # gia tri mac dinh cu ghi trong api_keys.json → theo MODEL_CHINH moi
 MODEL_DA_TAT = {"gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.5-pro", "gemini-2.0-flash", "gemini-1.5-flash"}
 
 

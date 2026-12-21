@@ -308,6 +308,20 @@ def _tim_model_moi(key: str, bo: set) -> list[str]:
     return [t for _, _, t in sorted(ung, reverse=True)][:3]
 
 
+def _ngay_google() -> str:
+    """Han muc mien phi Gemini reset luc 0h gio Thai Binh Duong (~15h VN) → tinh ngay theo UTC-8, khong theo ngay VN."""
+    return (dt.datetime.utcnow() - dt.timedelta(hours=8)).date().isoformat()
+
+
+_model_cuoi = [""]   # model vua tra loi thanh cong (de biet Gemini 4 hay da lui model du phong)
+
+
+def gemini4_con_luot() -> bool:
+    """Gemini 4 (goi mien phi 20 luot/ngay) hom nay chua bao het han muc."""
+    tu_tim = _doc_json(MODEL_TU_TIM, {}) or {}
+    return (tu_tim.get("het_han_muc") or {}).get(cau_hinh_ai.MODEL_GEMINI_4) != _ngay_google()
+
+
 def gemini_goi(parts: list[dict], schema_json: bool = True, model: str | None = None, timeout: int = 120, viec: str = "hoi") -> tuple[dict | list | None, str, str]:
     """Goi Gemini (API → agy (chi viec khong co video) → Chrome Gemini Pro) + cau dao: hong lien tiep CAU_DAO_LAN lan → tra loi ngay."""
     global _loi_lien_tiep
@@ -329,9 +343,11 @@ def _gemini_goi_1(parts: list[dict], schema_json: bool = True, model: str | None
     # 18/12: thu lan luot model chinh → du phong; model bi tat (404) / qua tai (429, 503) / het gio → sang model sau
     tu_tim = _doc_json(MODEL_TU_TIM, {}) or {}
     tat = set(tu_tim.get("tat") or []) | set(cau_hinh_ai.MODEL_DA_TAT)
-    ds_model = [m for m in dict.fromkeys([model or cfg["gemini_model"], *cfg.get("gemini_model_du_phong", []), *(tu_tim.get("them") or [])]) if m not in tat]
+    # 21/12: viec can hieu sau (chu de nguoi dung, video no, chat, xem lai kenh dat) → Gemini 4 truoc, het 20 luot/ngay thi lui
+    dau = model or cau_hinh_ai.MODEL_THEO_VIEC.get(viec) or cfg["gemini_model"]
+    ds_model = [m for m in dict.fromkeys([dau, cfg["gemini_model"], *cfg.get("gemini_model_du_phong", []), *(tu_tim.get("them") or [])]) if m not in tat]
     # 19/12: model het han muc NGAY (429 quota, goi mien phi) → day xuong cuoi danh sach toi het ngay, khoi dot 2 luot/video
-    hom_nay = dt.date.today().isoformat()
+    hom_nay = _ngay_google()
     het_ngay = {m for m, d in (tu_tim.get("het_han_muc") or {}).items() if d == hom_nay}
     ds_model = [m for m in ds_model if m not in het_ngay] + [m for m in ds_model if m in het_ngay]
     da_tim = co_404 = False
@@ -377,6 +393,7 @@ def _gemini_goi_1(parts: list[dict], schema_json: bool = True, model: str | None
                                   "loi": f"tra rong/JSON hong ({ung.get('finishReason') or (j.get('promptFeedback') or {}).get('blockReason') or '?'})"})
                         break
                     _ghi_log({"nguon": "gemini_api", "viec": viec, "model": mod, "giay": round(time.time() - t0, 1), "token": tok, "ok": True})
+                    _model_cuoi[0] = mod
                     return kq, txt, "gemini_api"
                 except urllib.error.HTTPError as loi:
                     err_body = ""
@@ -471,7 +488,7 @@ def _gemini_goi_1(parts: list[dict], schema_json: bool = True, model: str | None
     return None, ly_do, "none"
 
 
-def xem_video(video_url: str, muc_dich: str = "soat_kenh", tieu_de: str = "", ngu_canh: str = "") -> dict:
+def xem_video(video_url: str, muc_dich: str = "soat_kenh", tieu_de: str = "", ngu_canh: str = "", viec_rieng: str | None = None) -> dict:
     """Cho Gemini xem truc tiep 1 video YouTube qua fileData/fileUri."""
     if muc_dich == "bung_no":
         prompt = (
@@ -499,7 +516,7 @@ def xem_video(video_url: str, muc_dich: str = "soat_kenh", tieu_de: str = "", ng
         {"fileData": {"mimeType": "video/*", "fileUri": video_url}},
         {"text": prompt},
     ]
-    kq, tl, nguon = gemini_goi(parts, schema_json=True, viec=f"xem_{muc_dich}")
+    kq, tl, nguon = gemini_goi(parts, schema_json=True, viec=viec_rieng or f"xem_{muc_dich}")
     if isinstance(kq, dict):
         return {**kq, "url": video_url, "nguon": nguon}
     return {"dat": None, "loi": (tl or "khong doc duoc JSON")[:200], "url": video_url, "nguon": nguon}
@@ -520,6 +537,17 @@ def xem_kenh(handle_hoac_cid: str, so_video: int = 2, that: bool = False, thong_
     # 21/12: Gemini hay tra dat=true ma ly_do lai noi "talking-head ... fails" (@heybrandonb) → co video nguoi noi truoc camera la BO
     co_mat = any(x.get("kieu_noi_dung") == "talking_head" for x in hop_le)
     dat = all(x.get("dat") for x in hop_le) and not vi_pham and diem >= 6.0 and not co_wm and not co_mat
+    # 21/12: kenh model nhe cho DAT → Gemini 4 (hieu video ky hon, vd nhan ra hoat hinh tre em ma lite chi ta "nhan vat de thuong")
+    # xem lai 1 video truoc khi dua nguoi dung chon. Het 20 luot/ngay thi bo qua buoc nay.
+    xem_lai = None
+    if dat and gemini4_con_luot():
+        v = vids[-1]
+        x4 = xem_video(v["url"], "soat_kenh", v.get("title", ""), f"Channel: {handle_hoac_cid}", viec_rieng="xem_lai_dat")
+        if x4.get("dat") is not None and _model_cuoi[0] == cau_hinh_ai.MODEL_GEMINI_4:
+            loai4 = (not x4.get("dat")) or x4.get("kieu_noi_dung") == "talking_head" or bool(x4.get("vi_pham")) or x4.get("co_watermark")
+            xem_lai = {"dat": not loai4, "ly_do": str(x4.get("ly_do") or "")[:200], "diem": x4.get("diem_tiem_nang_fl")}
+            if loai4:
+                dat = False
     cds = collections.Counter(x.get("chu_de_lon") for x in hop_le if x.get("chu_de_lon"))
     cd_lon = cds.most_common(1)[0][0] if cds else ""
     ngach = next((x.get("ngach_nho") for x in hop_le if x.get("ngach_nho")), "")
@@ -537,8 +565,10 @@ def xem_kenh(handle_hoac_cid: str, so_video: int = 2, that: bool = False, thong_
         "hook_3s": next((x.get("hook_3s") for x in hop_le if x.get("hook_3s")), ""),
         "goi_y_caption": next((x.get("goi_y_caption") for x in hop_le if x.get("goi_y_caption")), ""),
         # 21/12: 1 ly do (video bi loai neu co) thay vi noi 2 cau tieng Anh mau thuan nhau
-        "ly_do": str(next((x.get("ly_do") for x in hop_le if not x.get("dat") or x.get("kieu_noi_dung") == "talking_head"),
-                          hop_le[0].get("ly_do")) or "")[:220],
+        "ly_do": (f"Gemini 4 xem lại: {xem_lai['ly_do']}" if xem_lai and not xem_lai["dat"] else
+                  str(next((x.get("ly_do") for x in hop_le if not x.get("dat") or x.get("kieu_noi_dung") == "talking_head"),
+                           hop_le[0].get("ly_do")) or "")[:220]),
+        "gemini4": xem_lai,
         "videos": kq_vids,
         "luc": dt.datetime.now().isoformat(timespec="seconds"),
     }
@@ -895,6 +925,22 @@ def dem(that: bool = False) -> dict:
     return {"tich_xanh": len(tx), "soat_kho": len(sk), "bung_no": len(bn), "hang_doi": hd, "tim_chu_de": len(cd)}
 
 
+def _dem_gemini4() -> int:
+    """So lan Gemini 4 tra loi thanh cong trong ngay Google hien tai (doc duoi log)."""
+    n, ngay = 0, _ngay_google()
+    try:
+        with open(LOG, encoding="utf-8") as f:
+            for l in f.readlines()[-800:]:
+                if cau_hinh_ai.MODEL_GEMINI_4 not in l or '"ok": true' not in l: continue
+                try: x = json.loads(l)
+                except ValueError: continue
+                t = dt.datetime.fromisoformat(x["luc"]) - dt.timedelta(hours=15)   # gio VN (UTC+7) → UTC-8
+                if t.date().isoformat() == ngay: n += 1
+    except (OSError, KeyError, ValueError):
+        pass
+    return n
+
+
 def trang_thai() -> dict:
     k = cau_hinh_ai.kiem(thu_ket_noi=False)
     da = _doc_json(DA_XEM, {}) or {}
@@ -912,6 +958,7 @@ def trang_thai() -> dict:
         "cau_hinh": k,
         "yt_quota": yt_quota_con(),
         "da_xem": len(da),
+        "gemini4": {"model": cau_hinh_ai.MODEL_GEMINI_4, "con_luot": gemini4_con_luot(), "da_dung": _dem_gemini4()},
         "hang_doi_cho": sum(1 for x in (hd.get("ds") or []) if x.get("trang_thai") == "cho"),
         "bung_no_luc": bn.get("luc"),
         "log_gan_nhat": logs[-5:],

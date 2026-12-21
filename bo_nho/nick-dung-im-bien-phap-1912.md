@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 4eba61ff-1a6d-4bda-90d0-a89e79868131
-  modified: 2026-12-19T19:33:00.530Z
+  modified: 2026-12-21T03:40:32.122Z
 ---
 
 19/12/2026 người dùng: "phải có biện pháp cho toàn bộ nick đứng im và lên chậm" (M1 591/976 nick đứng im, M2 166/760). Họ muốn biện pháp phủ HẾT các nick đó, không phải vài nick/ngày.
@@ -17,5 +17,7 @@ Người dùng thấy "quy trình hiện tại đang lỗi vô cùng" → muốn
 **Why:** Đo M1 09–18/12: 56 nick đã đổi kênh tăng ngang 56 nick không đổi được (+fl/ngày 0,93 vs 0,85) → đổi kênh chưa chứng minh có ích. Nghiên cứu nhóm 63 nick đứng im (12→19/12): nick chỉ thoát khi có video ≥1k view (41% so với 1,5%); đăng nhiều thì dễ có video đó (≥12 video/tuần: 40%); nick 7–10 ngày tuổi 0% thoát.
 
 20/12 người dùng "đồng ý" cả gói: tăng bài 2/3 bài, đổi kênh nửa số nick chết view (≤25/ngày/máy), soát luật 11:30.
+
+21/12 người dùng "duyệt hết làm đi" + hỏi "đội đánh giá/nghiên cứu làm kiểu gì": nick ≥14 ngày đứng thì PHẢI có luật xử lý chạy được, không chỉ báo cáo. Đã áp: đổi tên/bio theo clip nổ (A/B `data/thi_nghiem_ten_theo_clip_2112.json`, so 28/12), luật đổi kênh thêm nick ≥14 ngày chưa clip 1k, đổi kênh khác chủ đề → tự đổi tên. Nghẽn thật là kho kênh cạn (tìm kênh đêm lỗi), không phải thiếu luật → `nick_cu_dung.py` + `soat_luat.py` báo khi luật đứng.
 
 **How to apply:** A/B tới 27/12 trong data/thi_nghiem_doi_kenh_1912.json (id lẻ đổi, id chẵn giữ) — 27/12 so +fl/ngày T vs C rồi quyết giữ/bỏ luật đổi kênh. Nick đứng im mà <7 ngày từ bài đầu là bình thường (tuổi nick là yếu tố mạnh nhất), đừng tính là lỗi. Liên quan [[ke-hoach-10k-luat-thuong-truc]], [[nick-ngon-cam-doi-kenh]], [[muc-tieu-toi-cao-tang-fl]].

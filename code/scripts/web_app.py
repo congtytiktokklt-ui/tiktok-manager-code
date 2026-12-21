@@ -759,7 +759,7 @@ function veTL(ds){
 function veGM(ds){
  const d0=ds.find(x=>x&&x.trang_thai)||{},st=d0.trang_thai||{},cf=st.cau_hinh||{},qt=st.yt_quota||{};
  const gop=k=>[].concat(...ds.map((d,i)=>d?(d[k]||[]).map(x=>({...x,may:DS_MAY[i].ma,goc:DS_MAY[i].goc})):[]));
- const bns=gop('bung_no'),khs=gop('kenh_xem'),hds=gop('hang_doi');
+ const bns=gop('bung_no'),khs=gop('kenh_xem'),hds=(()=>{const m=new Map();gop('hang_doi').forEach(x=>{const k=x.noi_dung+'|'+(x.luc||x.ly_do||''),c=m.get(k);if(!c||(!!x.ten_gon>!!c.ten_gon)||((!!x.ten_gon===!!c.ten_gon)&&(x.xong_luc||'')>(c.xong_luc||'')))m.set(k,x)});return[...m.values()]})();
  const agyOk=(cf.agy_local&&cf.agy_local.da_dang_nhap)||(cf.agy_m2&&cf.agy_m2.da_dang_nhap);
  const gw=cf.gemini_web||{};
  return `<div class="the"><h2>🤖 Kết nối Gemini 3 tầng + YouTube</h2>
@@ -821,6 +821,13 @@ def du_lieu_gemini() -> dict:
             hd = (json.load(f) or {}).get("ds") or []
     except (OSError, ValueError):
         pass
+    # 21/12: hang_doi.json dung chung 2 may (gop 3 chieu) → trung muc; giu ban moi/day du nhat moi viec
+    tot = {}
+    for i, x in enumerate(hd):
+        k = (x.get("noi_dung"), x.get("luc") or x.get("ly_do"))
+        diem = (1 if x.get("ten_gon") else 0, x.get("xong_luc") or "", i)
+        if k not in tot or diem > tot[k][0]: tot[k] = (diem, x)
+    hd = [v[1] for v in sorted(tot.values(), key=lambda v: v[0][2])]
     return {"trang_thai": st, "kenh_xem": kenh_xem, "bung_no": bn[:8], "hang_doi": hd[-15:][::-1]}
 
 

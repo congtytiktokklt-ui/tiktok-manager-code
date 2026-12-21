@@ -326,10 +326,111 @@
   {
    "kieu": "chu_de",
    "noi_dung": "các loại phim, nhận xét phim và review phim ví dụ như mavel hoặc dc các thứ đó, phim holiwold",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "nguoi_giao": "iphone13pro",
    "luc": "2026-12-20 17:55",
-   "ket_qua": "Gemini đang xử lý…"
+   "ket_qua": "Tìm 59 kênh · đã chấm trước 6 · rớt lọc số 0 · Gemini bỏ 5 · ĐẠT 7 (chờ bạn bấm Giữ ở danh sách kênh bên trên)",
+   "ten_gon": "Review phim Hollywood",
+   "hop_luat": false,
+   "nhan_xet": "Ý tưởng review phim Marvel, DC hay Hollywood vi phạm quy tắc dùng clip phim có bản quyền. Biến thể an toàn nhất là làm video hoạt họa tóm tắt cốt truyện phim hoặc phân tích/thuyết minh hình ảnh tĩnh (animation essay) không chứa cảnh phim gốc, nhưng dạng này khó làm faceless. Do đó, nên chuyển sang phân tích kỹ xảo điện ảnh hoặc hậu trường làm phim (VFX breakdown) không dính bản quyền.",
+   "tu_khoa": [
+    "VFX breakdown shorts",
+    "how CGI is made shorts",
+    "movie CGI comparison shorts",
+    "cinema behind the scenes shorts",
+    "filmmaking techniques explained shorts",
+    "movie editing secrets shorts",
+    "stunt coordination behind the scenes shorts"
+   ],
+   "thong_ke": {
+    "ung_vien": 59,
+    "da_cham_truoc": 6,
+    "rot_loc": 0,
+    "gemini_bo": 5,
+    "gemini_loi": 0,
+    "dat": 7
+   },
+   "bo_vi": [
+    {
+     "handle": "@botana2046",
+     "ly_do": "The video features child-like Roblox characters and slapstick humor targeted heavily towards kids, making it a hard reject.; This video feat"
+    },
+    {
+     "handle": "@macfarlanebros",
+     "ly_do": "This video contains copyrighted movie and interview clips from Dune, violating the policy against using TV or movie content.; This video use"
+    },
+    {
+     "handle": "@behindthesceness1",
+     "ly_do": "Video uses copyrighted movie clips from Titanic.; The video contains copyrighted movie clips from Spider-Man, which violates the hard reject"
+    },
+    {
+     "handle": "@famefocus",
+     "ly_do": "This video contains copyrighted movie clips from Jumanji, which is a hard reject for reposting.; Educational and engaging content analyzing "
+    },
+    {
+     "handle": "@suraj_kushwaha143",
+     "ly_do": "Video mang tính chất diễn xuất cá nhân (vlog hài hước) nên không phù hợp làm kênh faceless US.; The video is a humorous short skit featuring"
+    }
+   ],
+   "kenh_dat": [
+    {
+     "handle": "@b3rniem4n",
+     "cid": "UCxaDl73vDRk5ri80BUV-OOA",
+     "sub": 149000,
+     "trung_vi": 5136,
+     "diem": 8.0,
+     "ngach": "halloween vfx edit"
+    },
+    {
+     "handle": "@crazychandan007",
+     "cid": "UChyzP2_AUS5DZA1IoW2YayA",
+     "sub": 283000,
+     "trung_vi": 19518,
+     "diem": 7.0,
+     "ngach": "vfx comedy filter dance"
+    },
+    {
+     "handle": "@heybrandonb",
+     "cid": "UCUnmH8N8k4E7y3dKfCzDKKg",
+     "sub": 16100000,
+     "trung_vi": 77285,
+     "diem": 8.0,
+     "ngach": "AI tools for costume design and styling"
+    },
+    {
+     "handle": "@cinemaslens",
+     "cid": "UCsEPNtd9NQz3hmAIc7fe3cQ",
+     "sub": 36900,
+     "trung_vi": 142019,
+     "diem": 8.0,
+     "ngach": "movie behind the scenes facts"
+    },
+    {
+     "handle": "@surpriseland",
+     "cid": "UCLnwt41S7tufo-I-7PHfw3g",
+     "sub": 2880000,
+     "trung_vi": 68572,
+     "diem": 8.0,
+     "ngach": "robot animation"
+    },
+    {
+     "handle": "@vfxhd",
+     "cid": "UCOvOXLATfCrOJmAYaO4mRBA",
+     "sub": 9380000,
+     "trung_vi": 92576,
+     "diem": 8.0,
+     "ngach": "AI CGI fruit transformation animations"
+    },
+    {
+     "handle": "@mik_eng",
+     "cid": "UCQJ0oYUd7YEnnRMd5nyUkWQ",
+     "sub": 123000,
+     "trung_vi": 512661,
+     "diem": 8.0,
+     "ngach": "movie behind the scenes facts"
+    }
+   ],
+   "xong_luc": "2026-12-21T10:41:19"
   },
   {
    "kieu": "chu_de",

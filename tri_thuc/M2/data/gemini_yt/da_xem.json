@@ -9855,7 +9855,12 @@
    }
   ],
   "luc": "2026-12-21T10:30:04",
-  "ly_do_vi": "Video hài hước về loài chó không vi phạm chính sách hay hình mờ, thích hợp đăng lại trên TikTok."
+  "ly_do_vi": "Video hài hước về loài chó không vi phạm chính sách hay hình mờ, thích hợp đăng lại trên TikTok.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video thú cưng AI hài hước, có kịch bản bất ngờ, không cần lời thoại, rất dễ kéo view và follower.",
+   "diem": 9
+  }
  },
  "UC1kgHSNh28AJemDdGjmgFiA": {
   "cid": "UC1kgHSNh28AJemDdGjmgFiA",
@@ -9904,7 +9909,12 @@
    }
   ],
   "luc": "2026-12-21T10:30:13",
-  "ly_do_vi": "Video tổng hợp thú cưng ngộ nghĩnh trượt ngã, hoàn hảo cho kênh thú cưng ẩn danh trên TikTok."
+  "ly_do_vi": "Video tổng hợp thú cưng ngộ nghĩnh trượt ngã, hoàn hảo cho kênh thú cưng ẩn danh trên TikTok.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video tổng hợp thú cưng hài hước dễ xem, không cần nghe lời và có tiềm năng kéo follow tốt.",
+   "diem": 8
+  }
  },
  "UCW5-HbIJZlVWLdkWZjA4Eww": {
   "cid": "UCW5-HbIJZlVWLdkWZjA4Eww",
@@ -10006,7 +10016,12 @@
    }
   ],
   "luc": "2026-12-21T10:30:29",
-  "ly_do_vi": "Video phản ứng hài hước của mèo với thuốc, hình ảnh sạch sẽ và thu hút người xem tốt."
+  "ly_do_vi": "Video phản ứng hài hước của mèo với thuốc, hình ảnh sạch sẽ và thu hút người xem tốt.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video tổng hợp mèo AI đánh nhau hài hước, nhịp nhanh, dễ hiểu không cần nghe lời và rất dễ viral kéo follower trên TikTok Mỹ.",
+   "diem": 9
+  }
  },
  "UCyCURcR0_Za2O3uAaGzABkg": {
   "cid": "UCyCURcR0_Za2O3uAaGzABkg",
@@ -10055,7 +10070,12 @@
    }
   ],
   "luc": "2026-12-21T10:30:38",
-  "ly_do_vi": "Video thú cưng hài hước phù hợp với kênh tổng hợp động vật ẩn danh trên TikTok."
+  "ly_do_vi": "Video thú cưng hài hước phù hợp với kênh tổng hợp động vật ẩn danh trên TikTok.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video mèo mặc đồ tuần lộc ngồi xe trượt tuyết cực dễ thương, không watermark, dễ viral và kéo follow tốt.",
+   "diem": 9
+  }
  },
  "UCzybj8GhOrPvWv_ZctJAlAw": {
   "cid": "UCzybj8GhOrPvWv_ZctJAlAw",
@@ -10104,13 +10124,18 @@
    }
   ],
   "luc": "2026-12-21T10:30:47",
-  "ly_do_vi": "Video tiểu phẩm mèo đáng yêu, hình ảnh sạch sẽ và có tiềm năng viral cao trên TikTok."
+  "ly_do_vi": "Video tiểu phẩm mèo đáng yêu, hình ảnh sạch sẽ và có tiềm năng viral cao trên TikTok.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Tieu pham meo day quy tac hen ho hai huoc, nhip nhanh, khong watermark va de hieu qua hinh anh.",
+   "diem": 8
+  }
  },
  "UCJo9mzLAGcWCt6mstC8sGOA": {
   "cid": "UCJo9mzLAGcWCt6mstC8sGOA",
   "handle": "@alanranks_574",
   "ten": "Alan ranks ",
-  "dat": true,
+  "dat": false,
   "diem": 8.0,
   "chu_de_lon": "thu cung",
   "ngach_nho": "funny dog moments",
@@ -10119,7 +10144,7 @@
   "vi_pham": [],
   "hook_3s": "Ranking Funny Dog Tail Moments",
   "goi_y_caption": "Which dog tail moment was your favorite? 🐶😂 #shorts #dogs #funny",
-  "ly_do": "Video content focuses on funny dog tail moments with high engagement potential for pet lovers on TikTok.",
+  "ly_do": "Gemini 4 xem lại: Video dính nhiều watermark TikTok rõ ràng từ các clip gốc nên bị loại.",
   "videos": [
    {
     "dat": true,
@@ -10153,7 +10178,12 @@
    }
   ],
   "luc": "2026-12-21T10:30:55",
-  "ly_do_vi": "Nội dung tập trung vào khoảnh khắc đuôi chó ngộ nghĩnh, thu hút người yêu thú cưng trên TikTok."
+  "ly_do_vi": "Gemini 4 xem lại: Video dính nhiều watermark TikTok rõ ràng từ các clip gốc nên bị loại.",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video dính nhiều watermark TikTok rõ ràng từ các clip gốc nên bị loại.",
+   "diem": 3
+  }
  },
  "UCbV60AGIHKz2xIGvbk0LLvg": {
   "cid": "UCbV60AGIHKz2xIGvbk0LLvg",
@@ -10982,7 +11012,7 @@
   "cid": "UCiTYUFWXAdIufyN2d7rXZyw",
   "handle": "@mkfray",
   "ten": "Mkfray",
-  "dat": true,
+  "dat": false,
   "diem": 7.5,
   "chu_de_lon": "hai",
   "ngach_nho": "funny language challenge",
@@ -10991,7 +11021,7 @@
   "vi_pham": [],
   "hook_3s": "Friends playing a language apology challenge with hilarious reactions.",
   "goi_y_caption": "Try not to laugh at this global apology challenge! 😂🌎 #LanguageChallenge #Comedy #Viral",
-  "ly_do": "The video features a funny group challenge with language translations suitable for entertainment on TikTok.",
+  "ly_do": "Gemini 4 xem lại: Video talking-head mang tinh thuong hieu ca nhan cua nhom creator, khong phu hop kenh faceless.",
   "videos": [
    {
     "dat": true,
@@ -11025,7 +11055,12 @@
    }
   ],
   "luc": "2026-12-21T10:35:57",
-  "ly_do_vi": "Video thử thách nhóm vui nhộn có dịch nghĩa, phù hợp giải trí trên TikTok."
+  "ly_do_vi": "Gemini 4 xem lại: Video talking-head mang tinh thuong hieu ca nhan cua nhom creator, khong phu hop kenh faceless.",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video talking-head mang tinh thuong hieu ca nhan cua nhom creator, khong phu hop kenh faceless.",
+   "diem": 2
+  }
  },
  "UCNBTflmnht6ZMRNCDNilw9g": {
   "cid": "UCNBTflmnht6ZMRNCDNilw9g",
@@ -11074,7 +11109,12 @@
    }
   ],
   "luc": "2026-12-21T10:36:05",
-  "ly_do_vi": "Video chơi khăm hài hước bằng đạo cụ, cực kỳ thu hút và an toàn cho mọi khán giả."
+  "ly_do_vi": "Video chơi khăm hài hước bằng đạo cụ, cực kỳ thu hút và an toàn cho mọi khán giả.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video troll sập ghế hài hước, dễ hiểu không cần lời nói, biểu cảm người xung quanh rất tự nhiên và dễ viral.",
+   "diem": 8
+  }
  },
  "UC_sOtcSKcivKayYiRjzYLeg": {
   "cid": "UC_sOtcSKcivKayYiRjzYLeg",
@@ -11123,7 +11163,12 @@
    }
   ],
   "luc": "2026-12-21T10:36:14",
-  "ly_do_vi": "Video POV ảo thuật hài hước phù hợp cho kênh TikTok ẩn danh."
+  "ly_do_vi": "Video POV ảo thuật hài hước phù hợp cho kênh TikTok ẩn danh.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video ao thuat hai ngan gon, co cu twist bat ngo o cuoi va de hieu bang hinh anh.",
+   "diem": 8
+  }
  },
  "UCUdKQXtKb1me2Gt1nz6tzdg": {
   "cid": "UCUdKQXtKb1me2Gt1nz6tzdg",
@@ -11172,7 +11217,12 @@
    }
   ],
   "luc": "2026-12-21T10:36:24",
-  "ly_do_vi": "Trend cử chỉ tay trực quan phù hợp cho kênh TikTok ẩn danh, không có vấn đề bản quyền."
+  "ly_do_vi": "Trend cử chỉ tay trực quan phù hợp cho kênh TikTok ẩn danh, không có vấn đề bản quyền.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video thử thách giơ chân hài hước, không cần nghe lời, nhạc bắt tai và không có vi phạm.",
+   "diem": 7
+  }
  },
  "UCVdOT34I60QfxUOtbsEvFbA": {
   "cid": "UCVdOT34I60QfxUOtbsEvFbA",
@@ -11221,7 +11271,12 @@
    }
   ],
   "luc": "2026-12-21T10:36:34",
-  "ly_do_vi": "Video thể dục có cú twist thú vị, thu hút mọi người và không vi phạm chính sách."
+  "ly_do_vi": "Video thể dục có cú twist thú vị, thu hút mọi người và không vi phạm chính sách.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Nội dung prank tập luyện có cú quay xe bất ngờ, dễ hiểu không cần lời thoại, không có watermark và tiềm năng kéo follower cao.",
+   "diem": 8
+  }
  },
  "UC39he8ro-KtBHkq0NXOFyQw": {
   "cid": "UC39he8ro-KtBHkq0NXOFyQw",
@@ -11270,7 +11325,12 @@
    }
   ],
   "luc": "2026-12-21T10:36:44",
-  "ly_do_vi": "Video phân tích kỹ xảo hậu trường hấp dẫn, không chứa nội dung hạn chế hay hình mờ."
+  "ly_do_vi": "Video phân tích kỹ xảo hậu trường hấp dẫn, không chứa nội dung hạn chế hay hình mờ.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Clip hài hước bất ngờ khi cô gái uốn dẻo đuổi ngược lại ma Ghostface, không cần nghe lời và rất dễ viral.",
+   "diem": 9
+  }
  },
  "UClTz5e_Rr5T60OK4NwX47Ag": {
   "cid": "UClTz5e_Rr5T60OK4NwX47Ag",
@@ -11319,7 +11379,12 @@
    }
   ],
   "luc": "2026-12-21T10:36:55",
-  "ly_do_vi": "Video chuẩn bị đồ ăn ASMR thư giãn, rất phù hợp để đăng lại mà không vi phạm chính sách."
+  "ly_do_vi": "Video chuẩn bị đồ ăn ASMR thư giãn, rất phù hợp để đăng lại mà không vi phạm chính sách.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video nấu mì cay Buldak phô mai kiểu ASMR không lộ mặt, hình ảnh hấp dẫn, không watermark, rất hợp kéo follow TikTok US.",
+   "diem": 9
+  }
  },
  "UC68Fxy4VrkeQJEUta0KoNeA": {
   "cid": "UC68Fxy4VrkeQJEUta0KoNeA",
@@ -11334,7 +11399,7 @@
   "vi_pham": [],
   "hook_3s": "The video starts with ASMR sand brushing sound, instantly grabbing attention.",
   "goi_y_caption": "Watch this satisfying Pepsi sand art come to life! #sandart #asmr #pepsi",
-  "ly_do": "The video features high-quality satisfying sand art making process with no copyright or policy violations.",
+  "ly_do": "Video tranh cát ASMR không lộ mặt rất mãn nhãn, âm thanh cuốn hút và không cần nghe lời.",
   "videos": [
    {
     "dat": true,
@@ -11368,7 +11433,12 @@
    }
   ],
   "luc": "2026-12-21T10:37:05",
-  "ly_do_vi": "Video quá trình làm tranh cát thỏa mãn, không vi phạm bản quyền hay chính sách."
+  "ly_do_vi": "Video tranh cát ASMR không lộ mặt rất mãn nhãn, âm thanh cuốn hút và không cần nghe lời.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video làm tranh cát ASMR chủ đề Pokemon rất cuốn, không cần nghe lời và cực kỳ dễ kéo follow.",
+   "diem": 9
+  }
  },
  "UCvFZBAcThsoAL9cqPXc1ALw": {
   "cid": "UCvFZBAcThsoAL9cqPXc1ALw",
@@ -11383,7 +11453,7 @@
   "vi_pham": [],
   "hook_3s": "The video starts with satisfying makeup peeling and scratching ASMR on a mannequin face.",
   "goi_y_caption": "Satisfying ASMR makeup removal 💄✨ #shorts #tingles #asmrsounds",
-  "ly_do": "The video features satisfying ASMR makeup removal suitable for a faceless TikTok channel.",
+  "ly_do": "Video ASMR trang điểm trên ma-nơ-canh không lộ mặt, âm thanh thư giãn và không cần nghe lời, rất hợp đăng kênh TikTok US.",
   "videos": [
    {
     "dat": true,
@@ -11417,7 +11487,12 @@
    }
   ],
   "luc": "2026-12-21T10:37:14",
-  "ly_do_vi": "Video tẩy trang ASMR thỏa mãn, phù hợp cho kênh TikTok ẩn danh."
+  "ly_do_vi": "Video ASMR trang điểm trên ma-nơ-canh không lộ mặt, âm thanh thư giãn và không cần nghe lời, rất hợp đăng kênh TikTok US.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video ASMR trang diem ma no canh khong lo mat, am thanh thu gian va hinh anh sach se de keo tuong tac.",
+   "diem": 8
+  }
  },
  "UCxaDl73vDRk5ri80BUV-OOA": {
   "cid": "UCxaDl73vDRk5ri80BUV-OOA",
@@ -11466,7 +11541,12 @@
    }
   ],
   "luc": "2026-12-21T10:38:56",
-  "ly_do_vi": "Video kỹ xảo ma quái hấp dẫn, không vi phạm chính sách, hoàn hảo cho TikTok mùa Halloween."
+  "ly_do_vi": "Video kỹ xảo ma quái hấp dẫn, không vi phạm chính sách, hoàn hảo cho TikTok mùa Halloween.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video so sánh Before/After kỹ xảo phông xanh trực quan, không cần nghe lời và không dính watermark.",
+   "diem": 6
+  }
  },
  "UC90dB1AJCA9R31I4bIG-vyQ": {
   "cid": "UC90dB1AJCA9R31I4bIG-vyQ",
@@ -11584,7 +11664,7 @@
   "cid": "UChyzP2_AUS5DZA1IoW2YayA",
   "handle": "@crazychandan007",
   "ten": "CRAZY CHANDAN",
-  "dat": true,
+  "dat": false,
   "diem": 7.0,
   "chu_de_lon": "hai",
   "ngach_nho": "vfx comedy filter dance",
@@ -11593,7 +11673,7 @@
   "vi_pham": [],
   "hook_3s": "funny green purple monster heads matching and dancing",
   "goi_y_caption": "Wait for the funny dance move! 😂",
-  "ly_do": "Visual comedy with CGI character head swaps that is universally engaging without language barriers.",
+  "ly_do": "Gemini 4 xem lại: Video noi dung thieu nhi dang dong dao tieng Hindi, khong phu hop kenh TikTok US faceless.",
   "videos": [
    {
     "dat": true,
@@ -11627,7 +11707,12 @@
    }
   ],
   "luc": "2026-12-21T10:39:30",
-  "ly_do_vi": "Video hài hước với hiệu ứng đổi đầu CGI, phù hợp với mọi người mà không rào cản ngôn ngữ."
+  "ly_do_vi": "Gemini 4 xem lại: Video noi dung thieu nhi dang dong dao tieng Hindi, khong phu hop kenh TikTok US faceless.",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video noi dung thieu nhi dang dong dao tieng Hindi, khong phu hop kenh TikTok US faceless.",
+   "diem": 2
+  }
  },
  "UCBhPpqIsFGGRizOaqFPk-Tg": {
   "cid": "UCBhPpqIsFGGRizOaqFPk-Tg",
@@ -11843,7 +11928,7 @@
   "cid": "UCsEPNtd9NQz3hmAIc7fe3cQ",
   "handle": "@cinemaslens",
   "ten": "Cinema's Lens",
-  "dat": true,
+  "dat": false,
   "diem": 8.0,
   "chu_de_lon": "khoa hoc / su that",
   "ngach_nho": "movie behind the scenes facts",
@@ -11852,7 +11937,7 @@
   "vi_pham": [],
   "hook_3s": "The video shows behind-the-scenes footage of the TV show Wednesday, revealing how CGI and practical effects are used.",
   "goi_y_caption": "Ever wonder how Wednesday creates those crazy scenes without CGI? 😱🎬 #wednesday #bts #moviefacts",
-  "ly_do": "The video breaks down behind-the-scenes facts about the show Wednesday with engaging visual comparisons.",
+  "ly_do": "Gemini 4 xem lại: Video chứa nhiều trích đoạn phim truyền hình có bản quyền (Wednesday) nên bị loại.",
   "videos": [
    {
     "dat": true,
@@ -11886,13 +11971,18 @@
    }
   ],
   "luc": "2026-12-21T10:40:43",
-  "ly_do_vi": "Video khám phá hậu trường phim Wednesday với các so sánh trực quan hấp dẫn."
+  "ly_do_vi": "Gemini 4 xem lại: Video chứa nhiều trích đoạn phim truyền hình có bản quyền (Wednesday) nên bị loại.",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video chứa nhiều trích đoạn phim truyền hình có bản quyền (Wednesday) nên bị loại.",
+   "diem": 3
+  }
  },
  "UCLnwt41S7tufo-I-7PHfw3g": {
   "cid": "UCLnwt41S7tufo-I-7PHfw3g",
   "handle": "@surpriseland",
   "ten": "StrEat",
-  "dat": true,
+  "dat": false,
   "diem": 8.0,
   "chu_de_lon": "xe / may moc",
   "ngach_nho": "robot animation",
@@ -11901,7 +11991,7 @@
   "vi_pham": [],
   "hook_3s": "Robot Pacman with tank tracks appears on the screen ready for action.",
   "goi_y_caption": "Robot Pacman's epic battle on the rotating platform! Who will keep their balance?",
-  "ly_do": "The video features cool 3D robot Pacman animations with no policy violations and high visual engagement.",
+  "ly_do": "Gemini 4 xem lại: Video la hoat hinh 3D danh cho tre em, thuoc nhom bi loai thang.",
   "videos": [
    {
     "dat": true,
@@ -11935,7 +12025,12 @@
    }
   ],
   "luc": "2026-12-21T10:40:54",
-  "ly_do_vi": "Video hoạt hình 3D Pacman đẹp mắt, không vi phạm chính sách và thu hút tốt."
+  "ly_do_vi": "Gemini 4 xem lại: Video la hoat hinh 3D danh cho tre em, thuoc nhom bi loai thang.",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video la hoat hinh 3D danh cho tre em, thuoc nhom bi loai thang.",
+   "diem": 3
+  }
  },
  "UCOvOXLATfCrOJmAYaO4mRBA": {
   "cid": "UCOvOXLATfCrOJmAYaO4mRBA",
@@ -11984,13 +12079,18 @@
    }
   ],
   "luc": "2026-12-21T10:41:03",
-  "ly_do_vi": "Hiệu ứng CGI trực quan, lôi cuốn và dễ chia sẻ cho kênh ẩn danh."
+  "ly_do_vi": "Hiệu ứng CGI trực quan, lôi cuốn và dễ chia sẻ cho kênh ẩn danh.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video VFX rau cu khong lo va cham ngan gon, khong loi thoai, khong watermark, phu hop dang kenh faceless.",
+   "diem": 7
+  }
  },
  "UCQJ0oYUd7YEnnRMd5nyUkWQ": {
   "cid": "UCQJ0oYUd7YEnnRMd5nyUkWQ",
   "handle": "@mik_eng",
   "ten": "Mik",
-  "dat": true,
+  "dat": false,
   "diem": 8.0,
   "chu_de_lon": "khoa hoc / su that",
   "ngach_nho": "movie behind the scenes facts",
@@ -11999,7 +12099,7 @@
   "vi_pham": [],
   "hook_3s": "How did they put a hole in Robert Downey Jr.'s chest for the arc reactor?",
   "goi_y_caption": "How Marvel pulled off that iconic Iron Man chest scene! 🤯 #behindthescenes #ironman #rdj #marvel",
-  "ly_do": "The video breaks down interesting behind-the-scenes movie magic without violating any hard rejection criteria.",
+  "ly_do": "Gemini 4 xem lại: Chứa cảnh phim bản quyền Iron Man và hậu trường phim điện ảnh.",
   "videos": [
    {
     "dat": true,
@@ -12033,6 +12133,11 @@
    }
   ],
   "luc": "2026-12-21T10:41:19",
-  "ly_do_vi": "Video chia sẻ hậu trường làm phim thú vị và không vi phạm quy định."
+  "ly_do_vi": "Gemini 4 xem lại: Chứa cảnh phim bản quyền Iron Man và hậu trường phim điện ảnh.",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Chứa cảnh phim bản quyền Iron Man và hậu trường phim điện ảnh.",
+   "diem": 7
+  }
  }
 }

@@ -347,9 +347,11 @@ def la_gemini4(m: str) -> bool:
 # 21/12: agy KHONG mo duoc link YouTube (chi doc tieu de) nhung XEM duoc file video + NGHE file am thanh tren may:
 # thu that 1 Short: Neon ta dung tung giay (tay xam, dat set vang, chu tren man), nghe ra loi hat Anh-Tay Ban Nha; ~12-25 giay/lan,
 # ~0,5-1% han muc TUAN/lan → tran AGY_VIDEO_TRAN_NGAY lan/ngay/may, chua lai AGY_VIDEO_HAN_SAN cho viec antigravity khac.
-AGY_VIDEO_MODEL = "gemini-4-neon-low"
+# 21/12 so tren 6 kenh Neon da loai + 2 kenh tot: helium-low dung 7/8, ~0,01% han muc tuan/video (gan nhu mien phi);
+# hydrogen-low 6/8, ~0,5%/video; neon-low bat du 8/8 nhung ton hon nhieu → dung helium-low (nguoi dung: "dung con re ma ngon")
+AGY_VIDEO_MODEL = "gemini-helium-low"
 AGY_VIDEO_VIEC = {"xem_bung_no", "xem_lai_dat", "chat_web"}
-AGY_VIDEO_TRAN_NGAY = 50   # 21/12 do that: ~27 lan xem tru 4,3% han muc tuan (~0,16%/lan)
+AGY_VIDEO_TRAN_NGAY = 40
 AGY_VIDEO_HAN_SAN = 0.35
 AGY_VIDEO_DEM = os.path.join(OUT, "agy_video_dem.json")
 

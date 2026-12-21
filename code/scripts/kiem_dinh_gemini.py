@@ -37,9 +37,11 @@ import cau_hinh_ai  # noqa: E402
 
 OUT = os.path.join(DA, "data", "gemini_yt", "kiem_dinh")
 TEP_DE = os.path.join(OUT, "de_bai.json")
-TEP_KQ = os.path.join(OUT, "ket_qua.jsonl")
-TEP_TONG = os.path.join(OUT, "tong_ket.json")
-MODEL = "gemini-3.5-flash-lite"   # co dinh 1 model de diem so sanh duoc voi nhau
+MODEL = os.environ.get("KD_MODEL") or "gemini-3.5-flash-lite"   # co dinh 1 model de diem so sanh duoc voi nhau
+# 21/12: thu model khac (KD_MODEL=gemini-4-helium) → file ket qua rieng, cung de bai → so sanh cong bang
+_DUOI = "" if MODEL == "gemini-3.5-flash-lite" else "_" + MODEL.replace("gemini-", "").replace(".", "")
+TEP_KQ = os.path.join(OUT, f"ket_qua{_DUOI}.jsonl")
+TEP_TONG = os.path.join(OUT, f"tong_ket{_DUOI}.json")
 GIAN_CACH = 4.5                   # giay giua 2 lan goi (goi mien phi ~15 lan/phut)
 NGAY_CHOT = 3                     # chi lay video dang >= 3 ngay truoc (view da on dinh)
 
@@ -127,7 +129,7 @@ def _goi(parts: list[dict], viec: str) -> tuple[dict | None, str]:
     body = json.dumps({"contents": [{"parts": parts}],
                        "generationConfig": {"responseMimeType": "application/json", "temperature": 0}}).encode()
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
-    for lan in range(4):
+    for lan in range(8):   # 21/12: gemini-4 hay 503 "high demand" chap chon → thu nhieu lan hon
         cho = GIAN_CACH - (time.time() - _lan_cuoi[0])
         if cho > 0: time.sleep(cho)
         _lan_cuoi[0] = time.time()
@@ -140,7 +142,7 @@ def _goi(parts: list[dict], viec: str) -> tuple[dict | None, str]:
         except urllib.error.HTTPError as e:
             loi = e.read().decode("utf-8", "replace")[:160]
             if e.code == 429 and "quota" in loi.lower() and "per day" in loi.lower(): return None, "HET_HAN_MUC_NGAY"
-            if e.code in (429, 500, 503): time.sleep(10 * (lan + 1)); continue
+            if e.code in (429, 500, 503): time.sleep(min(60, 8 * (lan + 1))); continue
             return None, f"HTTP {e.code}: {loi}"
         except Exception as e:
             if lan < 3: time.sleep(5); continue

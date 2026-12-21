@@ -88,6 +88,41 @@ def dong_da_do(tep):
     return ds
 
 
+_UID = {}
+_reader_hong = threading.Event()   # 21/12: reader cua app bi TikTok bat captcha → ca luot chuyen sang yt-dlp
+
+
+def uid_cua(pid):
+    if not _UID:
+        qs = sorted(glob.glob(os.path.join(DA, "data", "sheet_tt_us", "quet_*.jsonl")), key=os.path.getmtime)
+        for f in qs[-3:]:
+            for l in open(f, encoding="utf-8"):
+                try: r = json.loads(l)
+                except ValueError: continue
+                if r.get("uid"): _UID[r["pid"]] = r["uid"]
+    return _UID.get(pid)
+
+
+def doc_ytdlp(pid):
+    """21/12 DU PHONG khi check_post bao 'session reader het han' (TikTok bat tai khoan doc cua app xac minh captcha):
+    doc trang cong khai @nick bang yt-dlp (~2,6 giay/nick, thu 10/10 OK). Co play/like/comment/share/save/thoi luong;
+    KHONG co co bop (shadow/penalty = None → khong dua vao soi Studio)."""
+    import yt_dlp
+    u = uid_cua(pid)
+    if not u: return {"pid": pid, "ok": False, "video": [], "loi": "ytdlp: khong biet @"}
+    opt = {"extract_flat": True, "playlistend": 30, "quiet": True, "no_warnings": True, "skip_download": True, "ignoreconfig": True}
+    try:
+        with yt_dlp.YoutubeDL(opt) as y: d = y.extract_info(f"https://www.tiktok.com/@{u}", download=False)
+    except Exception as e:
+        return {"pid": pid, "ok": False, "video": [], "loi": f"ytdlp: {str(e)[:150]}"}
+    vids = [{"awemeId": e.get("id"), "createTime": e.get("timestamp"), "play": e.get("view_count"), "like": e.get("like_count"),
+             "comment": e.get("comment_count"), "share": e.get("repost_count"), "save": e.get("save_count"), "isPrivate": False,
+             "isDelete": False, "shadow": None, "shadowReason": "", "riskWarn": None, "penaltyFlag": None,
+             "duration": int((e.get("duration") or 0) * 1000), "desc": e.get("description") or e.get("title") or ""}
+            for e in (d.get("entries") or [])]
+    return {"pid": pid, "ok": True, "video": vids, "loi": "", "nguon": "ytdlp"}
+
+
 def do(pids):
     xong = set()
     co = view_da_tung_doc()
@@ -109,6 +144,8 @@ def do(pids):
                 f.write(json.dumps(d, ensure_ascii=False) + "\n"); f.flush()
 
         def do_1(pid):
+            if _reader_hong.is_set():
+                ghi(doc_ytdlp(pid)); return
             try:
                 t = call("check_post", {"profile": pid, "count": 30}, timeout=90)["result"]["content"][0]["text"]
             except Exception as e:
@@ -121,6 +158,9 @@ def do(pids):
                 if not dung.is_set():
                     dung.set(); print(f"DỪNG: #{pid} gặp lỗi proxy ({t[:100]}) — chờ 15 phút rồi chạy lại lệnh này (tự đọc tiếp)")
                 return
+            if "session reader" in t:   # 21/12: reader app bi TikTok chan → doc nick nay + ca luot con lai bang yt-dlp
+                if not _reader_hong.is_set(): _reader_hong.set(); print(f"  #{pid}: reader của app bị TikTok chặn → chuyển sang đọc trang công khai (yt-dlp)")
+                ghi(doc_ytdlp(pid)); return
             try:
                 d = json.loads(t); r = d.get("result") or {}
                 vids = [{k: v.get(k) for k in GIU} for v in r.get("awemeList") or []]

@@ -31,9 +31,11 @@ MAU = {
 
 # 19/12: goi mien phi: flash-lite ~500 luot/ngay, flash chi ~20 luot/ngay (het tu sang) → lite lam CHINH
 # (1 model co dinh → diem cac kenh so sanh duoc voi nhau); flash-latest de cuoi lam du phong
-MODEL_CHINH = "gemini-3.5-flash-lite"
-MODEL_DU_PHONG = ["gemini-3.1-flash-lite", "gemini-flash-lite-latest", "gemini-flash-latest"]
-MODEL_MAC_DINH_CU = {"gemini-flash-latest"}   # gia tri mac dinh cu ghi trong api_keys.json → theo MODEL_CHINH moi
+# 21/12: nguoi dung yeu cau Gemini 4. Thu that: 4-helium xem video YouTube duoc, goi mien phi chay (thinh thoang 503 qua tai
+# → tu lui 3.5-flash-lite); 4-neon/4-carbon goi mien phi = 0 luot (429 ngay cau dau); 4-argon da tat (404); 4-hydrogen 503 lien tuc.
+MODEL_CHINH = "gemini-4-helium"
+MODEL_DU_PHONG = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-flash-lite-latest", "gemini-flash-latest"]
+MODEL_MAC_DINH_CU = {"gemini-flash-latest", "gemini-3.5-flash-lite"}   # gia tri mac dinh cu ghi trong api_keys.json → theo MODEL_CHINH moi
 MODEL_DA_TAT = {"gemini-2.5-flash", "gemini-2.5-flash-lite", "gemini-2.5-pro", "gemini-2.0-flash", "gemini-1.5-flash"}
 
 

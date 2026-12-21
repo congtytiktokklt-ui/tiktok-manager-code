@@ -26,7 +26,9 @@ OUT = os.path.join(DA, "data", "luot_xem"); os.makedirs(OUT, exist_ok=True)
 DDMM = dt.datetime.now().strftime("%d%m")
 TEP = os.path.join(OUT, f"{DDMM}.jsonl")
 NHIP = 3
-LUONG = 4   # 20/12: so nhom proxy (acc Nord) do cung luc; doi bang --luong N (1 = tuan tu nhu cu)
+LUONG = 1   # 21/12 VE LAI 1: luot dau tien chay 4 luong (21/12 08:04, ca M1+M2 cung luc) → 3 nick dau OK roi TikTok bat
+            # "tai khoan doc" (reader, x-tt-token trong app, src/tiktok/reader.rs) xac minh captcha [bdturing] → 943/946 nick loi.
+            # 20/12 truoc do 1 luong: 3.419 lan doc OK. Muon tang lai: --luong N, thu nho truoc.
 GIU =("awemeId", "createTime", "play", "like", "comment", "share", "save", "isPrivate", "isDelete", "shadow", "shadowReason",
        "riskWarn", "penaltyFlag", "duration", "desc")
 

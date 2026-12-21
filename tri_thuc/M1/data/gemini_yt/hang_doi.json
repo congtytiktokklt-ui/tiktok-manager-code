@@ -1482,6 +1482,123 @@
     }
    ],
    "xong_luc": "2026-12-21T10:41:19"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "sửa chữa / tự làm",
+   "trang_thai": "xong",
+   "nguoi_giao": "noi_bo",
+   "luc": "2026-12-21 20:46",
+   "ket_qua": "Tìm 41 kênh · đã chấm trước 14 · rớt lọc số 0 · Gemini bỏ 3 · ĐẠT 9 (chờ bạn bấm “Dùng cho nick” ở mục Kênh Gemini đề xuất)",
+   "ten_gon": "Sửa chữa & tự làm (DIY)",
+   "hop_luat": true,
+   "nhan_xet": "Chủ đề này rất hợp luật nếu bạn chọn video quay cận tay, không lộ mặt và không cần lời thoại như phục chế đồ cũ, làm mộc hoặc mẹo sửa đồ tại nhà. Tiềm năng hút follower ở Mỹ rất cao vì người xem thích cảm giác thỏa mãn khi thấy đồ hỏng biến thành đồ mới chỉ trong vài chục giây. Bạn chỉ cần tránh các kênh hướng dẫn kiểu nói chuyện trực diện hoặc YouTuber lớn đã có đội ngũ tự đăng TikTok.",
+   "tu_khoa": [
+    "rusty tool restoration no talking shorts",
+    "silent woodworking DIY projects shorts",
+    "satisfying furniture restoration shorts",
+    "quick home repair hacks shorts",
+    "broken electronics repair satisfying shorts",
+    "creative welding DIY metal shorts",
+    "leather craft repair restoration shorts"
+   ],
+   "thong_ke": {
+    "ung_vien": 41,
+    "da_cham_truoc": 14,
+    "rot_loc": 0,
+    "gemini_bo": 3,
+    "gemini_loi": 0,
+    "dat": 9
+   },
+   "bo_vi": [
+    {
+     "handle": "@englishaxesandtools",
+     "ly_do": "Video phục chế dụng cụ cũ thủ công không có vi phạm."
+    },
+    {
+     "handle": "@jxmax7",
+     "ly_do": "Gemini 4 xem lại: Video ghép cảnh satisfying nhưng lồng tiếng kể chuyện hài bằng tiếng Hindi."
+    },
+    {
+     "handle": "@pinkyjoy-t1p",
+     "ly_do": "Gemini 4 xem lại: Video quay đồ chơi búp bê Barbie và chó con dành cho trẻ em nên bị loại."
+    }
+   ],
+   "kenh_dat": [
+    {
+     "handle": "@wroktopthings",
+     "cid": "UC0nXaXF52IH2iv8D6WtBYmw",
+     "sub": 13900,
+     "trung_vi": 4752,
+     "diem": 8.5,
+     "ngach": "Manufacturing process of chain sprocket"
+    },
+    {
+     "handle": "@gloriousbuild",
+     "cid": "UCzjYZ1zDCQIJAImConZmcoQ",
+     "sub": 59100,
+     "trung_vi": 127327,
+     "diem": 8.5,
+     "ngach": "car restoration"
+    },
+    {
+     "handle": "@upcyclefurniturefinds",
+     "cid": "UCjr4OhLslToNHtKyKHvE6dg",
+     "sub": 204000,
+     "trung_vi": 1771367,
+     "diem": 8.5,
+     "ngach": "furniture restoration"
+    },
+    {
+     "handle": "@furnituremakeover7814",
+     "cid": "UCpSZs8JepNwWFnvS06IpI2g",
+     "sub": 4150000,
+     "trung_vi": 13373,
+     "diem": 8.0,
+     "ngach": "toys review"
+    },
+    {
+     "handle": "@unclebobo-3112",
+     "cid": "UC5--4mwJywTaZenHV7Kp7jA",
+     "sub": 98700,
+     "trung_vi": 20063,
+     "diem": 8.0,
+     "ngach": "garden landscaping tips"
+    },
+    {
+     "handle": "@cozy_anastasia",
+     "cid": "UCYvLZ3OS2t6m-NUAv4k9kkg",
+     "sub": 117000,
+     "trung_vi": 24935,
+     "diem": 8.0,
+     "ngach": "restoration"
+    },
+    {
+     "handle": "@solsmadeeasy",
+     "cid": "UCKQmWcHMI9IoEZBvLTYCqSw",
+     "sub": 65600,
+     "trung_vi": 6797,
+     "diem": 8.0,
+     "ngach": "van conversion DIY"
+    },
+    {
+     "handle": "@mechanicallyincleyend",
+     "cid": "UCPgg9cUPr9g5dB_hb4k5cOQ",
+     "sub": 639000,
+     "trung_vi": 13628,
+     "diem": 8.0,
+     "ngach": "plumbing tips"
+    },
+    {
+     "handle": "@itsunclejhonn",
+     "cid": "UCclxm0FKyggKZhP5TWj8Wtg",
+     "sub": 3300000,
+     "trung_vi": 165389,
+     "diem": 8.0,
+     "ngach": "yard drainage fixing"
+    }
+   ],
+   "xong_luc": "2026-12-21T20:55:42"
   }
  ]
 }

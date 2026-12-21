@@ -12135,5 +12135,709 @@
    "ly_do": "Chứa cảnh phim bản quyền Iron Man và hậu trường phim điện ảnh.",
    "diem": 7
   }
+ },
+ "UC0nXaXF52IH2iv8D6WtBYmw": {
+  "cid": "UC0nXaXF52IH2iv8D6WtBYmw",
+  "handle": "@wroktopthings",
+  "ten": "Wrok Top Things",
+  "dat": true,
+  "diem": 8.5,
+  "chu_de_lon": "nha may / san xuat",
+  "ngach_nho": "Manufacturing process of chain sprocket",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Quá trình chế tạo nhông xích thủ công cực kỳ lôi cuốn từ tấm kim loại phẳng.",
+  "goi_y_caption": "Quy trình sản xuất nhông xích thủ công bằng công nghệ cũ cực kỳ mãn nhãn! #manufacturing #machining #satisfying",
+  "ly_do": "Video hiển thị quy trình sản xuất cơ khí trực quan, hấp dẫn và hoàn toàn phù hợp để phát triển kênh TikTok.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video chế tác rìu bếp từ lưỡi cưa rỉ sét không lộ mặt, hình ảnh và âm thanh ASMR rất cuốn, chỉ có logo nhỏ góc trên nên đạt chuẩn.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 9,
+    "chu_de_lon": "nha may / san xuat",
+    "ngach_nho": "Manufacturing process of chain sprocket",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Quá trình chế tạo nhông xích thủ công cực kỳ lôi cuốn từ tấm kim loại phẳng.",
+    "goi_y_caption": "Quy trình sản xuất nhông xích thủ công bằng công nghệ cũ cực kỳ mãn nhãn! #manufacturing #machining #satisfying",
+    "ly_do": "Video hiển thị quy trình sản xuất cơ khí trực quan, hấp dẫn và hoàn toàn phù hợp để phát triển kênh TikTok.",
+    "url": "https://www.youtube.com/watch?v=IGVI5EOjNmE",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "DIY, nghe thuat / thu cong",
+    "ngach_nho": "blacksmithing and knife making",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Qua trinh che tao con dao chat tu luoi cua cu duoc mo ta truc quan va cuon hut.",
+    "goi_y_caption": "Bien luoi cua cu thanh cay riu bep cuc dinh! #handmade #recycling #diy",
+    "ly_do": "Video huong dan che tao thu cong khong vi pham chinh sach va phu hop de phat trien tai khoan TikTok.",
+    "url": "https://www.youtube.com/watch?v=kiBXar1Fe9c",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-21T20:48:34"
+ },
+ "UCJF4Ny5HKO-imh-rtOC6SBQ": {
+  "cid": "UCJF4Ny5HKO-imh-rtOC6SBQ",
+  "handle": "@englishaxesandtools",
+  "ten": "James Taylor",
+  "dat": false,
+  "diem": 8.0,
+  "chu_de_lon": "DIY, nghe thuat / thu cong",
+  "ngach_nho": "tool restoration",
+  "faceless": true,
+  "co_watermark": true,
+  "vi_pham": [],
+  "hook_3s": "The video starts by showing an old, rusty hammer that is about to be restored.",
+  "goi_y_caption": "Restoring this old rusty Brades hammer to like-new condition! 🔨✨ #restoration #diy #tools",
+  "ly_do": "Video phục chế dụng cụ cũ thủ công không có vi phạm.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "DIY, nghe thuat / thu cong",
+    "ngach_nho": "tool restoration",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video starts by showing an old, rusty hammer that is about to be restored.",
+    "goi_y_caption": "Restoring this old rusty Brades hammer to like-new condition! 🔨✨ #restoration #diy #tools",
+    "ly_do": "Video phục chế dụng cụ cũ thủ công không có vi phạm.",
+    "url": "https://www.youtube.com/watch?v=qSm8vFeNYfI",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "chainsaw restoration and testing",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": true,
+    "vi_pham": [],
+    "hook_3s": "The video starts with a close-up of an old red chainsaw running on a tire, immediately grabbing the viewer's attention with its loud engine sound.",
+    "goi_y_caption": "Testing out this classic Homelite VI955 chainsaw! Listen to that engine purr. 🪵🪚 #chainsaw #homelite #tools #woodworking",
+    "ly_do": "Video review và test máy cưa xích phù hợp làm nội dung faceless cuốn hút.",
+    "url": "https://www.youtube.com/watch?v=dP90cheq9Uw",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-21T20:48:48"
+ },
+ "UCzjYZ1zDCQIJAImConZmcoQ": {
+  "cid": "UCzjYZ1zDCQIJAImConZmcoQ",
+  "handle": "@gloriousbuild",
+  "ten": "Glorious Build",
+  "dat": true,
+  "diem": 8.5,
+  "chu_de_lon": "xe / may moc",
+  "ngach_nho": "car restoration",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "A rusted, mud-covered Bugatti Chiron is being purchased and loaded onto a tow truck.",
+  "goi_y_caption": "From scrap metal to a pristine masterpiece: watching this Bugatti Chiron restoration is pure ASMR satisfaction! #restoration #diy #bugatti",
+  "ly_do": "Video phục hồi xe ô tô sang trọng cực kỳ mãn nhãn, phù hợp để phát triển kênh faceless.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video phục chế siêu xe McLaren Senna rất cuốn và mãn nhãn, không cần nghe lời và không vi phạm.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "asmr",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 9,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "car restoration",
+    "kieu_noi_dung": "asmr",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A rusted, mud-covered Bugatti Chiron is being purchased and loaded onto a tow truck.",
+    "goi_y_caption": "From scrap metal to a pristine masterpiece: watching this Bugatti Chiron restoration is pure ASMR satisfaction! #restoration #diy #bugatti",
+    "ly_do": "Video phục hồi xe ô tô sang trọng cực kỳ mãn nhãn, phù hợp để phát triển kênh faceless.",
+    "url": "https://www.youtube.com/watch?v=jA-CIHjszjY",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "car restoration",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A rusted, abandoned McLaren Senna gets bought for cash and pulled away by a tow truck, immediately sparking curiosity.",
+    "goi_y_caption": "Watch this abandoned McLaren Senna get completely rebuilt from scratch! 🚗✨ #restoration #diy #mclaren #cars",
+    "ly_do": "Video phục hồi siêu xe McLaren Senna theo phong cách ASMR trực quan rất thu hút và phù hợp để làm nội dung kênh phụ.",
+    "url": "https://www.youtube.com/watch?v=OSK8MPkn7R8",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-21T20:49:30"
+ },
+ "UCtKXW06-UtbWtwFelB4t7Bg": {
+  "cid": "UCtKXW06-UtbWtwFelB4t7Bg",
+  "handle": "@jxmax7",
+  "ten": "JX MAX",
+  "dat": false,
+  "diem": 8.0,
+  "chu_de_lon": "nghe thuat / thu cong",
+  "ngach_nho": "woodworking art and crafts",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Visual ASMR satisfying pouring and carving crafts that instantly hook viewers.",
+  "goi_y_caption": "Satisfying woodworking and crafting skills that will blow your mind! 🪵✨ #woodworking #crafts #satisfying",
+  "ly_do": "Gemini 4 xem lại: Video ghép cảnh satisfying nhưng lồng tiếng kể chuyện hài bằng tiếng Hindi.",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video ghép cảnh satisfying nhưng lồng tiếng kể chuyện hài bằng tiếng Hindi.",
+   "diem": 2,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "compilation",
+    "vi_pham": [
+     "non-English spoken content required to understand"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  },
+  "videos": [
+   {
+    "dat": null,
+    "loi": "{\"dat\": true, \"diem_tiem_nang_fl\": 8, \"chu_de_lon\": \"nghe thuat / thu cong\", \"ngach_nho\": \"woodworking and painting art\", \"kieu_noi_dung\": \"faceless_visual\", \"can_nghe_loi\": false, \"co_watermark\": fal",
+    "url": "https://www.youtube.com/watch?v=-6yMLxqfKVs",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "woodworking art and crafts",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Visual ASMR satisfying pouring and carving crafts that instantly hook viewers.",
+    "goi_y_caption": "Satisfying woodworking and crafting skills that will blow your mind! 🪵✨ #woodworking #crafts #satisfying",
+    "ly_do": "Video thoa man cac tieu chi, noi dung thu cong DIY an tuong phu hop de phat trien kenh.",
+    "url": "https://www.youtube.com/watch?v=E3WYIG5Rkgw",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-21T20:50:17"
+ },
+ "UCjr4OhLslToNHtKyKHvE6dg": {
+  "cid": "UCjr4OhLslToNHtKyKHvE6dg",
+  "handle": "@upcyclefurniturefinds",
+  "ten": "Upcycle Furniture Finds",
+  "dat": true,
+  "diem": 8.5,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "furniture restoration",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Video mở đầu bằng hình ảnh chiếc bàn gỗ cũ kỹ được mang ra và tấm biển ghi 'RESTORE ME! £30', thu hút sự tò mò của người xem.",
+  "goi_y_caption": "Biến chiếc bàn cũ giá 30 bảng Anh thành siêu phẩm như mới! #diy #restoration #furniture",
+  "ly_do": "Video phục chế đồ gỗ thủ công cực kỳ lôi cuốn và phù hợp làm nội dung reupload.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video phục hồi rương gỗ cũ rất thỏa mãn thị giác, không có lời thoại hay watermark.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 9,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "furniture restoration",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video mở đầu bằng hình ảnh chiếc bàn gỗ cũ kỹ được mang ra và tấm biển ghi 'RESTORE ME! £30', thu hút sự tò mò của người xem.",
+    "goi_y_caption": "Biến chiếc bàn cũ giá 30 bảng Anh thành siêu phẩm như mới! #diy #restoration #furniture",
+    "ly_do": "Video phục chế đồ gỗ thủ công cực kỳ lôi cuốn và phù hợp làm nội dung reupload.",
+    "url": "https://www.youtube.com/watch?v=OLRJIF9qNdY",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_niche": "woodworking restoration",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video opens with a time-lapse showing the process of restoring an old, rotten wooden chest.",
+    "goi_y_caption": "Watch this amazing transformation of an old rotten chest into a brand new piece of furniture! #diy #restoration #woodworking",
+    "ly_do": "Video phuc che do go cu thu hut nguoi xem nho qua trinh bien hoa ro ret va man nhan.",
+    "url": "https://www.youtube.com/watch?v=ymrl-TD2Jq4",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-21T20:51:13"
+ },
+ "UCpSZs8JepNwWFnvS06IpI2g": {
+  "cid": "UCpSZs8JepNwWFnvS06IpI2g",
+  "handle": "@furnituremakeover7814",
+  "ten": "Furniture Makeover",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "hai",
+  "ngach_nho": "toys review",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Video review đồ chơi bắt mắt và thú vị.",
+  "goi_y_caption": "Đồ chơi thú vị cho bé #toys #funnytoy",
+  "ly_do": "Video review đồ chơi phù hợp để đăng lại trên TikTok.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay cận cảnh tay chơi đồ chơi ảo thuật biến tiền không mặt, không lời, không watermark.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "toys review",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video review đồ chơi bắt mắt và thú vị.",
+    "goi_y_caption": "Đồ chơi thú vị cho bé #toys #funnytoy",
+    "ly_do": "Video review đồ chơi phù hợp để đăng lại trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=la-N7Cyc308",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "toys",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video sử dụng đạo cụ biến hóa tiền hài hước, thu hút sự chú ý ngay từ giây đầu.",
+    "goi_y_caption": "Xem cách ảo thuật tiền siêu thú vị này nhé! #toys #funny #shorts",
+    "ly_do": "Video đồ chơi ảo thuật hài hước, phù hợp đăng kênh TikTok faceless.",
+    "url": "https://www.youtube.com/watch?v=xPKvaNazg4M",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-21T20:51:42"
+ },
+ "UC5--4mwJywTaZenHV7Kp7jA": {
+  "cid": "UC5--4mwJywTaZenHV7Kp7jA",
+  "handle": "@unclebobo-3112",
+  "ten": "Uncle Bobo",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "nha cua / xay dung",
+  "ngach_nho": "garden landscaping tips",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Video mở đầu bằng khung cảnh ngôi nhà phong cách Anh đẹp mắt với giọng đọc hấp dẫn về cách làm vườn tiết kiệm.",
+  "goi_y_caption": "Bí quyết biến khu vườn của bạn sang trọng như quý tộc Anh mà không tốn nhiều chi phí! 🌱✨ #garden #landscaping #homeimprovement",
+  "ly_do": "Video chia sẻ mẹo làm vườn hữu ích, hình ảnh đẹp, không vi phạm chính sách.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video tổng hợp mẹo trồng cây tháng 10 ngắn gọn, không watermark, có phụ đề tiếng Anh rõ ràng và dễ hiểu.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "compilation",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "garden landscaping tips",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video mở đầu bằng khung cảnh ngôi nhà phong cách Anh đẹp mắt với giọng đọc hấp dẫn về cách làm vườn tiết kiệm.",
+    "goi_y_caption": "Bí quyết biến khu vườn của bạn sang trọng như quý tộc Anh mà không tốn nhiều chi phí! 🌱✨ #garden #landscaping #homeimprovement",
+    "ly_do": "Video chia sẻ mẹo làm vườn hữu ích, hình ảnh đẹp, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=wueHhYY9GoQ",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "gardening",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "October is actually the best month to plant these three seeds, and number 3 will definitely surprise you.",
+    "goi_y_caption": "3 plants you should definitely grow in October! 🌱 #gardening #octoberplants #plants #growyourownfood",
+    "ly_do": "Video huong dan trong cay huu ich, phu hop cho thi truong TikTok faceless.",
+    "url": "https://www.youtube.com/watch?v=8AKaoG68dKY",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-21T20:52:17"
+ },
+ "UCMU-_JfOElFCiLIJfy_PCeg": {
+  "cid": "UCMU-_JfOElFCiLIJfy_PCeg",
+  "handle": "@pinkyjoy-t1p",
+  "ten": "Pinky Joy",
+  "dat": false,
+  "diem": 8.0,
+  "chu_de_lon": "satisfying",
+  "ngach_nho": "Barbie doll unboxing and playset",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Video mở đầu với cảnh đồ chơi Barbie và âm thanh ASMR vui nhộn, thu hút người xem ngay lập tức.",
+  "goi_y_caption": "Unboxing búp bê Barbie và cảnh cưới siêu thỏa mãn! 💍💖 #Barbie #ASMR #Shorts",
+  "ly_do": "Gemini 4 xem lại: Video quay đồ chơi búp bê Barbie và chó con dành cho trẻ em nên bị loại.",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video quay đồ chơi búp bê Barbie và chó con dành cho trẻ em nên bị loại.",
+   "diem": 2,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "asmr",
+    "vi_pham": [
+     "kids/cartoons for children"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "Barbie doll unboxing and playset",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video mở đầu với cảnh đồ chơi Barbie và âm thanh ASMR vui nhộn, thu hút người xem ngay lập tức.",
+    "goi_y_caption": "Unboxing búp bê Barbie và cảnh cưới siêu thỏa mãn! 💍💖 #Barbie #ASMR #Shorts",
+    "ly_do": "Video đồ chơi Barbie ASMR không vi phạm chính sách và phù hợp phát triển kênh TikTok.",
+    "url": "https://www.youtube.com/watch?v=WJ7vyURd8KU",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "Barbie pet care cleaning asmr",
+    "kieu_noi_dung": "asmr",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Barbie cleaning a dirty toy dog in a miniature bathtub with ASMR sounds.",
+    "goi_y_caption": "Satisfying pet care routine with Barbie! 🐶🛁 #shorts #barbie #asmr",
+    "ly_do": "Video thoả mãn các tiêu chí kiểm duyệt và phù hợp với kênh nội dung satisfying.",
+    "url": "https://www.youtube.com/watch?v=pg5kU1WNYl0",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-21T20:52:58"
+ },
+ "UCYvLZ3OS2t6m-NUAv4k9kkg": {
+  "cid": "UCYvLZ3OS2t6m-NUAv4k9kkg",
+  "handle": "@cozy_anastasia",
+  "ten": "Anastasia Sliesar",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "DIY / thu cong",
+  "ngach_nho": "restoration",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Restoring a vintage cast iron bacon press",
+  "goi_y_caption": "Restoring an old pig-shaped bacon press 🐖🫧",
+  "ly_do": "Video phuc che do cu thoa man, phu hop cho kenh reup khong lo ban quyen.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video ASMR phục hồi nồi đồng cũ rất cuốn hút, hình ảnh sạch sẽ, không watermark và không cần nghe lời.",
+   "diem": 9,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "asmr",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "DIY / thu cong",
+    "ngph_nho": "restoration",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Restoring a vintage cast iron bacon press",
+    "goi_y_caption": "Restoring an old pig-shaped bacon press 🐖🫧",
+    "ly_do": "Video phuc che do cu thoa man, phu hop cho kenh reup khong lo ban quyen.",
+    "url": "https://www.youtube.com/watch?v=lmcC0BV2P-Q",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "restoration",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "cleaning an old copper pan",
+    "goi_y_caption": "Restoring an antique copper pan found at a thrift store ✨🍳🫧",
+    "ly_do": "Video phục hồi đồ vật cũ (restoration) thu hút lượng view cao và phù hợp để làm kênh TikTok không mặt.",
+    "url": "https://www.youtube.com/watch?v=gakd3nxep9w",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-21T20:53:47"
+ },
+ "UCKQmWcHMI9IoEZBvLTYCqSw": {
+  "cid": "UCKQmWcHMI9IoEZBvLTYCqSw",
+  "handle": "@solsmadeeasy",
+  "ten": "Teirnan McCorkell",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "van conversion DIY",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Hướng dẫn cách lót sàn cách nhiệt và thảm cho xe van.",
+  "goi_y_caption": "Hướng dẫn tự tay làm cách nhiệt sàn xe van cực kỳ chi tiết! 🚐✨ #diy #vanlife #howto #home",
+  "ly_do": "Video hướng dẫn DIY cải tạo sàn xe van rõ ràng, không vi phạm chính sách.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video meo do va cat san go rat huu ich, hinh anh ro rang, tieng Anh, khong co watermark hay vi pham.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "van conversion DIY",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Hướng dẫn cách lót sàn cách nhiệt và thảm cho xe van.",
+    "goi_y_caption": "Hướng dẫn tự tay làm cách nhiệt sàn xe van cực kỳ chi tiết! 🚐✨ #diy #vanlife #howto #home",
+    "ly_do": "Video hướng dẫn DIY cải tạo sàn xe van rõ ràng, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=uqFTbKuo5F0",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "flooring installation tips",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Hướng dẫn cách đo và cắt ván sàn gỗ cực kỳ đơn giản và chính xác.",
+    "goi_y_caption": "Mẹo nhỏ cực hay giúp bạn tự lắp đặt sàn gỗ tại nhà chuẩn không cần chỉnh! #diy #flooring #meovat",
+    "ly_do": "Video hướng dẫn mẹo DIY lát sàn gỗ hữu ích, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=1qQDkHII7IA",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-21T20:54:29"
+ },
+ "UCPgg9cUPr9g5dB_hb4k5cOQ": {
+  "cid": "UCPgg9cUPr9g5dB_hb4k5cOQ",
+  "handle": "@mechanicallyincleyend",
+  "ten": "Mechanicallyincleyend",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "plumbing tips",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Reviewing a clear drain trap under the sink",
+  "goi_y_caption": "Clear drain traps are pretty neat! Would you use one? #diy #handyman #plumbing",
+  "ly_do": "Video huong dan sua chua ong nuoc phu hop cho kenh DIY faceless.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video meo vat gia dinh quay POV khong lo mat, huong dan diet kien bang bay gel de hieu, hinh anh sach khong watermark.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "pov",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "plumbing tips",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Reviewing a clear drain trap under the sink",
+    "goi_y_caption": "Clear drain traps are pretty neat! Would you use one? #diy #handyman #plumbing",
+    "ly_do": "Video huong dan sua chua ong nuoc phu hop cho kenh DIY faceless.",
+    "url": "https://www.youtube.com/watch?v=LwjlfW7cp04",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "pest control tips",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Hướng dẫn cách diệt kiến tận gốc hiệu quả mà không cần giết trực tiếp.",
+    "goi_y_caption": "Mẹo diệt kiến cực kỳ hiệu quả và sạch sẽ cho nhà có thú cưng #meovat #diy #dietkien #nha",
+    "ly_do": "Video hướng dẫn mẹo vặt DIY hữu ích, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=HHBCVrPSapk",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-21T20:55:02"
+ },
+ "UCclxm0FKyggKZhP5TWj8Wtg": {
+  "cid": "UCclxm0FKyggKZhP5TWj8Wtg",
+  "handle": "@itsunclejhonn",
+  "ten": "UncleJhonn",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "nha cua / xay dung",
+  "ngach_nho": "yard drainage fixing",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "The video shows a flooded sidewalk and yard, demonstrating a relatable drainage problem right at the start.",
+  "goi_y_caption": "How to fix a flooded yard on a budget! 🛠️🌧️ #DIY #landscaping #drainage",
+  "ly_do": "Video huong dan cach lam he thong thoat nuoc san vuon rat phu hop cho kenh TikTok ve xay dung va sua chua nha cua.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quang cao xe ban tai sach se, khong vi pham va co canh rua xe thu vi.",
+   "diem": 6,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "yard drainage fixing",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video shows a flooded sidewalk and yard, demonstrating a relatable drainage problem right at the start.",
+    "goi_y_caption": "How to fix a flooded yard on a budget! 🛠️🌧️ #DIY #landscaping #drainage",
+    "ly_do": "Video huong dan cach lam he thong thoat nuoc san vuon rat phu hop cho kenh TikTok ve xay dung va sua chua nha cua.",
+    "url": "https://www.youtube.com/watch?v=NzVtFpc0vXY",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "xe tải",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "giới thiệu xe tải Chevrolet",
+    "goi_y_caption": "Chiếc xe tải tuyệt vời cho công việc!",
+    "ly_do": "Video quảng cáo xe tải hợp lệ, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=sjajOnLemuI",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-21T20:55:42"
  }
 }

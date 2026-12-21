@@ -9917,5 +9917,101 @@
    }
   ],
   "luc": "2026-12-21T10:36:55"
+ },
+ "UC68Fxy4VrkeQJEUta0KoNeA": {
+  "cid": "UC68Fxy4VrkeQJEUta0KoNeA",
+  "handle": "@daltonjamesyt",
+  "ten": "Dalton James",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "nghe thuat / thu cong",
+  "ngach_nho": "sand art",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "The video starts with ASMR sand brushing sound, instantly grabbing attention.",
+  "goi_y_caption": "Watch this satisfying Pepsi sand art come to life! #sandart #asmr #pepsi",
+  "ly_do": "The video features high-quality satisfying sand art making process with no copyright or policy violations.; The video shows a clean, highly satisfying sand art process with a strong visual hook and zero violations.",
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "sand art",
+    "kieu_noi_dung": "asmr",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video starts with ASMR sand brushing sound, instantly grabbing attention.",
+    "goi_y_caption": "Watch this satisfying Pepsi sand art come to life! #sandart #asmr #pepsi",
+    "ly_do": "The video features high-quality satisfying sand art making process with no copyright or policy violations.",
+    "url": "https://www.youtube.com/watch?v=eVj7VfR93MQ",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "sand art",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video starts with a satisfying black sand art revealing an intricate optical illusion pattern.",
+    "goi_y_caption": "This optical illusion art is so satisfying to watch! Can you stop staring at the center? #sandart #opticalillusion #satisfying",
+    "ly_do": "The video shows a clean, highly satisfying sand art process with a strong visual hook and zero violations.",
+    "url": "https://www.youtube.com/watch?v=X4mIjJRKMEI",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-21T10:37:05"
+ },
+ "UCvFZBAcThsoAL9cqPXc1ALw": {
+  "cid": "UCvFZBAcThsoAL9cqPXc1ALw",
+  "handle": "@mildreamy",
+  "ten": "Mildreamy ASMR",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "satisfying",
+  "ngach_nho": "makeup removal asmr",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "The video starts with satisfying makeup peeling and scratching ASMR on a mannequin face.",
+  "goi_y_caption": "Satisfying ASMR makeup removal 💄✨ #shorts #tingles #asmrsounds",
+  "ly_do": "The video features satisfying ASMR makeup removal suitable for a faceless TikTok channel.; The video is a satisfying, faceless ASMR lip makeup art tutorial that fits well for TikTok without any policy violations.",
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "makeup removal asmr",
+    "kieu_noi_dung": "asmr",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video starts with satisfying makeup peeling and scratching ASMR on a mannequin face.",
+    "goi_y_caption": "Satisfying ASMR makeup removal 💄✨ #shorts #tingles #asmrsounds",
+    "ly_do": "The video features satisfying ASMR makeup removal suitable for a faceless TikTok channel.",
+    "url": "https://www.youtube.com/watch?v=POqy2VTU8mk",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "lip makeup art",
+    "kieu_noi_dung": "asmr",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video opens with a close-up of silicone lips being painted with eyeshadow to create the Irish flag.",
+    "goi_y_caption": "Painting the Irish flag on silicone lips! 🇮🇪 #lipsmakeup #asmr",
+    "ly_do": "The video is a satisfying, faceless ASMR lip makeup art tutorial that fits well for TikTok without any policy violations.",
+    "url": "https://www.youtube.com/watch?v=jpskOeHuchw",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-21T10:37:14"
  }
 }

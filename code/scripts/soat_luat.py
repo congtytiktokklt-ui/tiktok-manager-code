@@ -210,6 +210,14 @@ def main():
     if len(dk) >= 3 and sum(v["xong"] for v in dk[-3:]) < 3:
         canh.append(f"Đổi kênh tự động 3 ngày gần nhất chỉ đổi {sum(v['xong'] for v in dk[-3:])} nick")
     if not dk: canh.append("Đổi kênh tự động: 7 ngày không có tệp kết quả nào (luật không chạy)")
+    # 21/12: 20/12 thu 128 nick, doi 0 vi het kenh — khong canh bao vi chua du 3 ngay tep → bao ngay khi 1 ngay thu >= 5 ma doi 0
+    if dk and dk[-1]["thu"] >= 5 and dk[-1]["xong"] == 0:
+        try:
+            import kho_kenh; n_kho = kho_kenh.dem(kho_kenh.kho())[0]
+        except Exception: n_kho = "?"
+        lt = jl(os.path.join(DA, "data", "gan_kenh", "lan_tim.json"), {}) or {}
+        canh.append(f"Đổi kênh: thử {dk[-1]['thu']} nick mà đổi 0 — kho kênh còn {n_kho}; lượt tìm kênh đêm cuối xong lúc "
+                    f"{lt.get('xong', 'KHÔNG XONG')} (luc bắt đầu {lt.get('luc', '?')}) → sửa kho/tìm kênh, không chờ")
     db = kq["dang_bai"].get(hq) or {}
     if db.get("pt_loi") and db["pt_loi"] > 10: canh.append(f"Lỗi đăng hôm qua {db['pt_loi']}% ({db['loi']})")
     if len(kq["ket_im_lang"]) > max(5, 0.03 * len(bat)):

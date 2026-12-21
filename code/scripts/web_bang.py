@@ -304,7 +304,9 @@ def cron_toi(cron: str) -> str:
     """Lan chay toi cua cron 'm h dom * dow' (du cho lich AI) → 'YYYY-MM-DD HH:MM'.
     07/12: duyet theo NGAY roi gio/phut trong tap (truoc duyet tung phut ~57.600 vong moi task)."""
     try:
-        m, h, dom, _, dow = cron.split()
+        m, h, dom, month, dow = cron.split()
+        if month != "*" or (dom != "*" and dow != "*"): return ""
+        
         tap = lambda v, n: list(range(n)) if v == "*" else sorted({int(a) for a in v.split(",")})
         ms, hs = tap(m, 60), tap(h, 24)
         bay = dt.datetime.now().replace(second=0, microsecond=0)
@@ -542,7 +544,7 @@ def tab_lich() -> str:
         if x.get("tam_dung"):
             dung.append(f"<tr><td>{e(t.get('title') or t.get('taskId'))}</td><td>{gio_dep(cuoi)}</td><td>⏸ tạm dừng</td></tr>"); continue
         if t.get("enabled") and (t.get("cron") or "").endswith("* * *") and (not cuoi or cuoi < tre_moc):
-            t = dict(t, title=(t.get("title") or t.get("taskId")) + " ⚠️ TRỄ — quá 30 giờ chưa chạy")
+            t = dict(t, title=(t.get("title") or t.get("taskId")) + " ⚠️ Chưa thấy ghi nhận chạy hoặc báo cáo trong 30 giờ")
         ai_lam = ai_lam_viec_ai(t.get("taskId", ""))
         dong = f"<tr><td>{e(t.get('title') or t.get('taskId'))}{f'<small>{e(ai_lam)}</small>' if ai_lam else ''}</td><td>{ai_lam.split(' ')[0] + ' làm' if ai_lam[:1] == 'M' else gio_dep(cuoi)}</td><td>{gio_dep(toi) if t.get('enabled') else '—'}</td></tr>"
         (bat if t.get("enabled") else xong).append((toi or "9", dong))
@@ -550,7 +552,7 @@ def tab_lich() -> str:
     ai = f'<div class="cuon"><table>{th}<tbody>{"".join(d for _, d in sorted(bat))}</tbody></table></div>'
     cu = (f'<details><summary>⏸ Tạm dừng có chủ ý — tiết kiệm lượt AI, việc đã chuyển cho script ({len(dung)})</summary><div class="cuon"><table>{th}<tbody>{"".join(dung)}</tbody></table></div></details>' if dung else "")
     cu += f'<details><summary>Việc hẹn 1 lần đã xong / đã tắt ({len(xong)})</summary><div class="cuon"><table>{th}<tbody>{"".join(d for _, d in xong)}</tbody></table></div></details>'
-    return f'<div class="khoi"><h2>🤖 Nhân viên AI (Claude)</h2>{ai}{cu}<small class="mo">Giờ "lần cuối" lấy theo file báo cáo mới nhất; việc hẹn 1 lần theo danh sách lúc {e(lai.get("cap_nhat", "?"))}</small></div><div class="khoi"><h2>⚙️ Việc máy (Windows)</h2>{may}</div>'
+    return f'<div class="khoi"><h2>🤖 Nhân viên AI (Claude)</h2>{ai}{cu}<small class="mo">Bản chụp trạng thái: {e(str(lai.get("cap_nhat") or "không rõ"))}. Giờ "lần cuối" lấy theo thời điểm file báo cáo hoặc lần chạy đã ghi, không xác nhận thành công. Lịch và trạng thái dựa trên bản ghi, có thể cũ; việc hẹn 1 lần theo danh sách lúc {e(lai.get("cap_nhat", "?"))}</small></div><div class="khoi"><h2>⚙️ Việc máy (Windows)</h2>{may}</div>'
 
 
 def tab_so_tay() -> str:

@@ -8,6 +8,11 @@ QUYỀN — CHỈ ĐỌC + GHI BÁO CÁO
 - KHÔNG gửi báo cáo ra ngoài (Telegram, email, dịch vụ ngoài). Không mở profile hàng loạt. DB app chỉ đọc (`scripts/db_app.py`).
 - Luật chủ đề (14/12): chủ đề LỚN không bỏ, chỉ bỏ ngách/kênh xấu.
 
+BƯỚC 0b — NICK CŨ ĐỨNG (người dùng 21/12: "nick lâu ngày rồi mà không lên fl phải có biện pháp xử lý và nghiên cứu xem sao nhiều nick lên, nhiều nick nổ view")
+- Chạy `py -X utf8 scripts/nick_cu_dung.py` ở M1 và M2 (máy kia qua may_kia.py). Ghi: nick ≥14 ngày, số đứng (+≤2 fl/7 ngày), số nổ (+≥50), chia theo nguyên nhân → luật đang xử lý: chưa clip 1k → `doi_kenh_tu_dong.py` · có view mà 0 fl → `ten_theo_clip.py` (A/B tới 28/12, `data/thi_nghiem_ten_theo_clip_2112.json`) · bị bóp → điều tiết.
+- Dòng CẢNH BÁO = luật đang ĐỨNG (kho kênh cạn, đổi kênh 0 nick, tìm kênh đêm không xong, đo view hỏng). Bạn không tự sửa lịch/kênh; ghi 1 dòng vào báo cáo + `cho_duyet.py` (loại quyết, nêu chỗ nghẽn + cách sửa). `soat_luat.py` 11:30 cũng báo cho Vận hành 12:00 sửa lỗi code/thứ tự task.
+- Nghiên cứu: so nick nổ vs nick đứng CÙNG tuổi, CÙNG máy (kênh nguồn sub, có clip ≥10k chưa, bài/ngày thật trên TikTok, like/view, tên/bio khớp clip nổ). Biết đã có (21/12, M1 355 nick ≥14 ngày): có clip ≥10k → 55% nổ; chưa clip 1k → 1% nổ; kênh nguồn ≥100k sub 42% đứng vs 20–100k 13%; Chrome/hashtag/độ dài KHÔNG phải nguyên nhân.
+
 BƯỚC 0 — KIỂM TRƯỚC (không chồng việc)
 - Thí nghiệm đang chạy: `data/thi_nghiem/so_50_50.json` (trang_thai không bắt đầu bằng "da_chot"), `data/thi_nghiem_*.json` có trang_thai "dang_chay" (vd `data/thi_nghiem_doi_kenh_1912.json` A/B đổi kênh tới 27/12), `data/thi_nghiem/caption_ai_2012.json` (bật caption AI M1, C 30 nick, đánh giá 30/12). Số tính sẵn: `py -X utf8 -c "import sys;sys.path.insert(0,'scripts');import web_do,json;print(json.dumps(web_do.thi_nghiem(),ensure_ascii=False)[:6000])"`. Ghi danh sách nick đang thuộc thí nghiệm nào.
 - Hàng câu hỏi `data/nghien_cuu/cau_hoi.json`: mục "cho" + uu_tien 1 làm trước.

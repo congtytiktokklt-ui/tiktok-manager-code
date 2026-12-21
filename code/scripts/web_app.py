@@ -767,7 +767,7 @@ function veGM(ds){
   ${ADMIN?`<form style="display:flex;gap:6px;margin-top:10px" onsubmit="themGm(event)"><input id="gm_in" placeholder="Nhập chủ đề mới hoặc @kenh_youtube…" style="flex:1;padding:8px 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px"><button class="nut" style="margin:0">➕ Giao Gemini</button></form><div id="gm_tb" class="nho" style="margin-top:4px"></div>`:''}</div>`+
   (bns.length?`<div class="the"><h2>🔥 Video nổ Gemini vừa xem</h2>${bns.map(x=>`<div class="dong"><b>#${x.pid}</b> (${x.may}) · ${f(x.tiktok_view)} view · ${e(x.chu_de||'')}<br><small><b>Hook 3s:</b> ${e(x.hook_3s||'')}<br><b>Vì sao viral:</b> ${e(x.vi_sao_viral||x.loi||'')}</small></div>`).join('')}</div>`:'')+
   `<div class="the"><h2>🎬 Kênh Gemini đã xem video thật (${khs.length})</h2>${khs.map(x=>`<div class="dong" id="gm-${e(x.may)}-${e(x.cid)}"><b>${e(x.handle||x.cid)}</b> (${x.may}) · <span class="nhan ${x.dat?'n-thang':'n-thua'}">${x.dat?'Đạt '+x.diem+'/10':'Bỏ '+x.diem+'/10'}</span> · ${e(x.chu_de_lon||'')} › ${e(x.ngach_nho||'')}<br><small>${x.faceless?'🙈 Faceless':'🗣 Có mặt'}${x.co_watermark?' · ⚠ Watermark':''} · ${e(x.ly_do||'')}</small>${ADMIN&&!x.da_duyet?`<div style="margin-top:4px"><button class="nut" style="margin:0 6px 0 0;padding:5px 10px;font-size:12.5px" onclick="duyetGm('${x.goc}','${x.may}','${x.cid}','ok')">✅ Giữ</button><button class="nut phu" style="margin:0;padding:5px 10px;font-size:12.5px" onclick="duyetGm('${x.goc}','${x.may}','${x.cid}','bo')">✖ Bỏ</button></div>`:''}</div>`).join('')||'<div class="nho">Chưa có kênh nào được Gemini xem video. Vào ☰ Thêm → ⚡ Lệnh nhanh để chạy thử.</div>'}</div>`+
-  (hds.length?`<div class="the"><h2>📋 Hàng đợi giao Gemini (${hds.length})</h2>${hds.map(x=>`<div class="dong"><b>${e(x.noi_dung)}</b> (${x.may}) · <span class="nhan n-chay">${e(x.trang_thai)}</span><br><small>${e(x.ket_qua||'')}</small></div>`).join('')}</div>`:'')}
+  (hds.length?`<div class="the"><h2>📋 Việc đã giao Gemini (${hds.length})</h2>${hds.map(x=>`<div class="dong"><b>${e(x.ten_gon||x.noi_dung)}</b> (${x.may}) · <span class="nhan ${x.trang_thai==='xong'?(x.kenh_dat&&x.kenh_dat.length?'n-thang':'n-thua'):'n-chay'}">${{cho:'chờ',dang_chay:'đang chạy',xong:'xong'}[x.trang_thai]||e(x.trang_thai)}</span>${x.ten_gon?`<br><small>Bạn gõ: ${e(x.noi_dung)}</small>`:''}${x.nhan_xet?`<br><small>${x.hop_luat===false?'⚠️':'💬'} <b>Gemini:</b> ${e(x.nhan_xet)}</small>`:''}${x.tu_khoa?`<br><small>🔎 Tìm bằng: ${e(x.tu_khoa.join(' · '))}</small>`:''}<br><small>${e(x.ket_qua||'')}</small>${(x.kenh_dat||[]).map(k=>`<br><small>✅ <a href="https://www.youtube.com/${k.handle&&k.handle.startsWith('@')?e(k.handle):'channel/'+e(k.cid)}" target="_blank">${e(k.handle||k.cid)}</a> · ${f(k.sub)} sub · TV ${f(k.trung_vi)} view · ${e(k.diem??'')}/10 · ${e(k.ngach||'')}</small>`).join('')}${(x.bo_vi||[]).slice(0,3).map(k=>`<br><small>✖ ${e(k.handle)}: ${e(k.ly_do)}</small>`).join('')}</div>`).join('')}</div>`:'')}
 function duyetGm(goc,may,cid,quyet){const el=document.getElementById('gm-'+may+'-'+cid);if(!el)return;
  fetch(goc+'/app/api/gemini-duyet',{method:'POST',body:new URLSearchParams({cid,quyet})}).then(r=>r.json()).then(d=>{if(d.ok){DL.gm=null;ve()}else alert(d.tb)}).catch(x=>alert(x))}
 function themGm(ev){ev.preventDefault();const inp=$('#gm_in'),v=inp.value.trim();if(!v)return;const k=v.startsWith('@')?'kenh':'chu_de';
@@ -875,7 +875,15 @@ def gemini_them_viec(kieu: str, noi_dung: str, ai: str = "") -> dict:
     with open(tam, "w", encoding="utf-8") as f:
         json.dump(hd, f, ensure_ascii=False, indent=1)
     os.replace(tam, p)
-    return {"ok": True, "tb": f"Đã đưa '{nd}' vào hàng đợi Gemini."}
+    # 21/12: chay ngay (truoc chi chay luc dem ~22:30 → nguoi dung giao xong khong thay gi). Co khoa chong chay trung.
+    try:
+        import subprocess
+        log = open(os.path.join(DA, "data", "gemini_yt", "log_hang_doi.txt"), "a", encoding="utf-8")
+        subprocess.Popen([sys.executable, "-X", "utf8", os.path.join(DA, "scripts", "gemini_youtube.py"), "hang-doi", "--that"],
+                         cwd=DA, stdout=log, stderr=subprocess.STDOUT, creationflags=0x08000000)
+    except Exception:
+        return {"ok": True, "tb": f"Đã đưa '{nd}' vào hàng đợi Gemini (chạy đêm nay)."}
+    return {"ok": True, "tb": f"Đã giao Gemini '{nd}'. Đang chạy, khoảng 5–15 phút sau mở lại mục này xem kết quả."}
 
 
 def trang_nghien_cuu(admin: bool, qua_internet: bool) -> bytes:

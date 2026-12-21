@@ -9408,7 +9408,12 @@
    }
   ],
   "luc": "2026-12-21T10:30:29",
-  "ly_do_vi": "Video phản ứng hài hước của mèo với thuốc, hình ảnh sạch sẽ và thu hút người xem tốt."
+  "ly_do_vi": "Video phản ứng hài hước của mèo với thuốc, hình ảnh sạch sẽ và thu hút người xem tốt.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video tổng hợp mèo AI đánh nhau hài hước, nhịp nhanh, dễ hiểu không cần nghe lời và rất dễ viral kéo follower trên TikTok Mỹ.",
+   "diem": 9
+  }
  },
  "UCyCURcR0_Za2O3uAaGzABkg": {
   "cid": "UCyCURcR0_Za2O3uAaGzABkg",
@@ -9457,7 +9462,12 @@
    }
   ],
   "luc": "2026-12-21T10:30:38",
-  "ly_do_vi": "Video thú cưng hài hước phù hợp với kênh tổng hợp động vật ẩn danh trên TikTok."
+  "ly_do_vi": "Video thú cưng hài hước phù hợp với kênh tổng hợp động vật ẩn danh trên TikTok.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video mèo mặc đồ tuần lộc ngồi xe trượt tuyết cực dễ thương, không watermark, dễ viral và kéo follow tốt.",
+   "diem": 9
+  }
  },
  "UCzybj8GhOrPvWv_ZctJAlAw": {
   "cid": "UCzybj8GhOrPvWv_ZctJAlAw",
@@ -9506,13 +9516,18 @@
    }
   ],
   "luc": "2026-12-21T10:30:47",
-  "ly_do_vi": "Video tiểu phẩm mèo đáng yêu, hình ảnh sạch sẽ và có tiềm năng viral cao trên TikTok."
+  "ly_do_vi": "Video tiểu phẩm mèo đáng yêu, hình ảnh sạch sẽ và có tiềm năng viral cao trên TikTok.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Tieu pham meo day quy tac hen ho hai huoc, nhip nhanh, khong watermark va de hieu qua hinh anh.",
+   "diem": 8
+  }
  },
  "UCJo9mzLAGcWCt6mstC8sGOA": {
   "cid": "UCJo9mzLAGcWCt6mstC8sGOA",
   "handle": "@alanranks_574",
   "ten": "Alan ranks ",
-  "dat": true,
+  "dat": false,
   "diem": 8.0,
   "chu_de_lon": "thu cung",
   "ngach_nho": "funny dog moments",
@@ -9521,7 +9536,7 @@
   "vi_pham": [],
   "hook_3s": "Ranking Funny Dog Tail Moments",
   "goi_y_caption": "Which dog tail moment was your favorite? 🐶😂 #shorts #dogs #funny",
-  "ly_do": "Video content focuses on funny dog tail moments with high engagement potential for pet lovers on TikTok.",
+  "ly_do": "Gemini 4 xem lại: Video dính nhiều watermark TikTok rõ ràng từ các clip gốc nên bị loại.",
   "videos": [
    {
     "dat": true,
@@ -9555,7 +9570,12 @@
    }
   ],
   "luc": "2026-12-21T10:30:55",
-  "ly_do_vi": "Nội dung tập trung vào khoảnh khắc đuôi chó ngộ nghĩnh, thu hút người yêu thú cưng trên TikTok."
+  "ly_do_vi": "Gemini 4 xem lại: Video dính nhiều watermark TikTok rõ ràng từ các clip gốc nên bị loại.",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video dính nhiều watermark TikTok rõ ràng từ các clip gốc nên bị loại.",
+   "diem": 3
+  }
  },
  "UCbV60AGIHKz2xIGvbk0LLvg": {
   "cid": "UCbV60AGIHKz2xIGvbk0LLvg",

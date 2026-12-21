@@ -146,7 +146,8 @@ def kho():
         if cd in cam: continue
         if loc_giau_mat.la_nau_an(cd) and loc_giau_mat.cham(k)[0] == "lo_mat": continue   # 06/12: nau an chi lay kenh giau mat
         ra.append({**k, "chu_de": cd, "chu_de_lon": cd_lon, "ngach_nho": ngach_nho})
-    return sorted(ra, key=lambda k: -(k.get("trung_vi_chung") or 0))
+    # 21/12 nguoi dung duyet: kenh nguon 20-100k sub len truoc (nick theo kenh >=100k dung 42%, 20-100k chi 13%; kenh nho khong cho soat tich xanh)
+    return sorted(ra, key=lambda k: (not (20_000 <= (k.get("sub") or 0) < 100_000), -(k.get("trung_vi_chung") or 0)))
 
 
 def da_duyet(ds=None):

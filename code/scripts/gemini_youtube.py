@@ -478,7 +478,7 @@ def xem_video(video_url: str, muc_dich: str = "soat_kenh", tieu_de: str = "", ng
             "Watch this YouTube Short carefully (visuals, pacing, audio, hook, on-screen text). "
             f"Context: This video went VIRAL when reposted to our US TikTok channel. {ngu_canh}\n"
             "Analyze WHY it retains viewers and converts followers.\n"
-            "Return ONLY JSON: {\"hook_3s\": \"what happens in first 3 seconds\", \"vi_sao_viral\": \"core psychological trigger\", "
+            "Return ONLY JSON: {\"hook_3s\": \"what happens in first 3 seconds (write in simple Vietnamese)\", \"vi_sao_viral\": \"core psychological trigger (simple Vietnamese)\", "
             "\"kieu_noi_dung\": \"short style\", \"can_nghe_loi\": false, \"goi_y_caption\": \"high-CTR US TikTok caption + 3 hashtags\", "
             "\"goi_y_series\": \"how to turn this into Part 1/2/3 or replicate\", \"chu_de_chinh\": \"broad theme\", \"ngach_chinh\": \"specific niche\"}"
         )
@@ -492,7 +492,8 @@ def xem_video(video_url: str, muc_dich: str = "soat_kenh", tieu_de: str = "", ng
             f"Title: {tieu_de}\n{ngu_canh}\n"
             "Return ONLY JSON: {\"dat\": true, \"diem_tiem_nang_fl\": 8, \"chu_de_lon\": \"one of: quan su, sinh ton / cau ca, do an, meo vat / DIY, nghe thuat / thu cong, thu cung, nha cua / xay dung, xe / may moc, xe nho / cam trai trong xe, noi that / nha nho, me va be, thuy sinh, nha may / san xuat, satisfying, khoa hoc / su that, the thao, lich su, du lich, hai\", "
             "\"ngach_nho\": \"short sub-niche\", \"kieu_noi_dung\": \"faceless_visual|pov|asmr|compilation|talking_head|other\", "
-            "\"can_nghe_loi\": false, \"co_watermark\": false, \"vi_pham\": [], \"hook_3s\": \"\", \"goi_y_caption\": \"\", \"ly_do\": \"1 concise sentence\"}"
+            "\"can_nghe_loi\": false, \"co_watermark\": false, \"vi_pham\": [], \"hook_3s\": \"\", \"goi_y_caption\": \"\", \"ly_do\": \"1 short sentence in simple Vietnamese\"}\n"
+            "Be consistent: if ly_do mentions any hard-reject reason, dat MUST be false."
         )
     parts = [
         {"fileData": {"mimeType": "video/*", "fileUri": video_url}},
@@ -516,7 +517,9 @@ def xem_kenh(handle_hoac_cid: str, so_video: int = 2, that: bool = False, thong_
     vi_pham = sorted({vp for x in hop_le for vp in (x.get("vi_pham") or []) if vp})
     co_wm = any(x.get("co_watermark") for x in hop_le)
     diem = round(sum(float(x.get("diem_tiem_nang_fl") or 5) for x in hop_le) / len(hop_le), 1)
-    dat = all(x.get("dat") for x in hop_le) and not vi_pham and diem >= 6.0 and not co_wm
+    # 21/12: Gemini hay tra dat=true ma ly_do lai noi "talking-head ... fails" (@heybrandonb) → co video nguoi noi truoc camera la BO
+    co_mat = any(x.get("kieu_noi_dung") == "talking_head" for x in hop_le)
+    dat = all(x.get("dat") for x in hop_le) and not vi_pham and diem >= 6.0 and not co_wm and not co_mat
     cds = collections.Counter(x.get("chu_de_lon") for x in hop_le if x.get("chu_de_lon"))
     cd_lon = cds.most_common(1)[0][0] if cds else ""
     ngach = next((x.get("ngach_nho") for x in hop_le if x.get("ngach_nho")), "")
@@ -533,7 +536,9 @@ def xem_kenh(handle_hoac_cid: str, so_video: int = 2, that: bool = False, thong_
         "vi_pham": vi_pham,
         "hook_3s": next((x.get("hook_3s") for x in hop_le if x.get("hook_3s")), ""),
         "goi_y_caption": next((x.get("goi_y_caption") for x in hop_le if x.get("goi_y_caption")), ""),
-        "ly_do": "; ".join(str(x.get("ly_do") or "") for x in hop_le)[:220],
+        # 21/12: 1 ly do (video bi loai neu co) thay vi noi 2 cau tieng Anh mau thuan nhau
+        "ly_do": str(next((x.get("ly_do") for x in hop_le if not x.get("dat") or x.get("kieu_noi_dung") == "talking_head"),
+                          hop_le[0].get("ly_do")) or "")[:220],
         "videos": kq_vids,
         "luc": dt.datetime.now().isoformat(timespec="seconds"),
     }
@@ -861,7 +866,7 @@ def _xu_ly_hang_doi(that: bool) -> int:
                               "ngach": (d.get("gemini") or {}).get("ngach")} for d in rs],
                 "ket_qua": (f"Tìm {tk.get('ung_vien', 0)} kênh · đã chấm trước {tk.get('da_cham_truoc', 0)} · rớt lọc số "
                             f"{tk.get('rot_loc', 0)} · Gemini bỏ {tk.get('gemini_bo', 0)} · ĐẠT {len(rs)}"
-                            + (" (chờ bạn bấm Giữ ở danh sách kênh bên trên)" if rs else "")),
+                            + (" (chờ bạn bấm “Dùng cho nick” ở mục Kênh Gemini đề xuất)" if rs else "")),
             })
         sua["trang_thai"] = "xong"
         sua["xong_luc"] = dt.datetime.now().isoformat(timespec="seconds")

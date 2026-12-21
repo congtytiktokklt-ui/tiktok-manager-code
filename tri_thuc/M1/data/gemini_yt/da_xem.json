@@ -2117,7 +2117,7 @@
   "vi_pham": [],
   "hook_3s": "The video starts with a man running and then performing a cartoon-style stunt, which immediately grabs attention.",
   "goi_y_caption": "POV: You grew up watching too many cartoons. 😂 #comedy #skit #cartoonlogic #funny",
-  "ly_do": "The video is a creative, original comedy skit that uses visual humor without violating any of the specified restrictions.; The video is a high-quality, engaging behind-the-scenes comedy skit that is visually appealing an",
+  "ly_do": "The video uses copyrighted music and references specific cartoon characters (Tom and Jerry, Bugs Bunny) which violates the copyright policy.",
   "videos": [
    {
     "dat": true,
@@ -2212,7 +2212,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-20T22:41:29"
+  "luc": "2026-12-20T22:41:29",
+  "ly_do_vi": "Video sử dụng âm nhạc bản quyền và nhân vật hoạt hình (Tom and Jerry, Bugs Bunny), vi phạm chính sách."
  },
  "UCXjfbWJxeEfjKwGMyz2U4xw": {
   "cid": "UCXjfbWJxeEfjKwGMyz2U4xw",
@@ -2517,7 +2518,7 @@
   "vi_pham": [],
   "hook_3s": "This hoodie went viral on Shark Tank because it has so many hidden compartments that help your ADHD.",
   "goi_y_caption": "Would you wear this ADHD-friendly hoodie? 🤯 #adhd #sharktank #innovation #fashion #gadgets",
-  "ly_do": "The video features a unique, problem-solving product that is visually engaging and fits well with viral content trends on TikTok.; The video is a short, funny, and relatable clip that is perfect for a faceless TikTok acc",
+  "ly_do": "The video showcases a viral innovative product with engaging visual hooks and satisfies all content criteria.",
   "videos": [
    {
     "dat": true,
@@ -2580,7 +2581,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-20T22:43:25"
+  "luc": "2026-12-20T22:43:25",
+  "ly_do_vi": "Video giới thiệu sản phẩm sáng tạo viral với điểm nhấn trực quan thu hút mọi tiêu chuẩn."
  },
  "UCNYxNF901FCKWV0antxzdzQ": {
   "cid": "UCNYxNF901FCKWV0antxzdzQ",
@@ -2790,7 +2792,7 @@
   "cid": "UCeykVZIuLbvlaD3PdTlOHLw",
   "handle": "@coltyy",
   "ten": "Coltyy",
-  "dat": true,
+  "dat": false,
   "diem": 7.0,
   "chu_de_lon": "thu cung",
   "ngach_nho": "exotic animals",
@@ -2799,7 +2801,7 @@
   "vi_pham": [],
   "hook_3s": "The video starts with a close-up of a large spider on a sleeping person's head, immediately grabbing attention.",
   "goi_y_caption": "Would you wake up to this? 🕷️😱 #prank #exoticpets #spider #scary #nature",
-  "ly_do": "The video features unique, high-engagement content involving exotic creatures that fits well within the 'exotic animals' sub-niche on TikTok.; The content features extreme, high-engagement wildlife interaction that perfo",
+  "ly_do": "The content features extreme, high-engagement wildlife interaction that performs well on TikTok, though it is a talking-head style video.",
   "videos": [
    {
     "dat": true,
@@ -2862,7 +2864,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-20T22:43:07"
+  "luc": "2026-12-20T22:43:07",
+  "ly_do_vi": "Nội dung tương tác với động vật hoang dã cực kỳ thu hút, dù là video dạng nói chuyện."
  },
  "UChaLuAEvpdmfGHpVt3rn4xg": {
   "cid": "UChaLuAEvpdmfGHpVt3rn4xg",
@@ -2877,7 +2880,7 @@
   "vi_pham": [],
   "hook_3s": "The video starts with a high-energy POV shot of a group of people boarding a large raft on a massive water slide, immediately establishing the thrill factor.",
   "goi_y_caption": "Would you dare to ride Malaysia's largest vortex water slide? 🌊🎢 #waterpark #thrillride #travel #sunwaylagoon #adventure",
-  "ly_do": "The video features an exciting, high-quality POV perspective of a popular tourist attraction that is visually engaging and fits perfectly for a travel-focused TikTok account.; The video features an exciting, high-quality",
+  "ly_do": "Engaging and thrilling water park attraction video with clean visuals and universal appeal suitable for faceless travel accounts.",
   "videos": [
    {
     "dat": true,
@@ -2940,7 +2943,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-20T22:43:33"
+  "luc": "2026-12-20T22:43:33",
+  "ly_do_vi": "Video công viên nước ly kỳ, hình ảnh sạch sẽ và hấp dẫn phù hợp cho kênh du lịch ẩn danh."
  },
  "UCATWUurs5SImDMX_prUtxng": {
   "cid": "UCATWUurs5SImDMX_prUtxng",
@@ -2955,7 +2959,7 @@
   "vi_pham": [],
   "hook_3s": "The lower you jump from, the higher you score.",
   "goi_y_caption": "Who do you think won this challenge? ⬇️ #challenge #stunt #jump #fun",
-  "ly_do": "The video features a fun, engaging physical challenge that is visually clear and does not require audio to understand.; The video is an engaging, high-quality stunt demonstration that fits well with viral short-form cont",
+  "ly_do": "The video is an engaging sports/challenge short with no violations, suitable for a faceless TikTok channel.",
   "videos": [
    {
     "dat": true,
@@ -3018,7 +3022,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-20T22:45:10"
+  "luc": "2026-12-20T22:45:10",
+  "ly_do_vi": "Video thử thách thể thao hấp dẫn không vi phạm, phù hợp cho kênh TikTok ẩn danh."
  },
  "UCX8IyHhBSG1qw0Kn8dHU18w": {
   "cid": "UCX8IyHhBSG1qw0Kn8dHU18w",
@@ -3033,7 +3038,7 @@
   "vi_pham": [],
   "hook_3s": "Breathtaking aerial view of thousands of traditional Miao wooden houses stacked on a misty mountain slope.",
   "goi_y_caption": "Thousands of traditional Miao homes nestled on a single mountain in Xijiang! 🌿⛰️ Would you visit this stunning village? #TravelChina #Architecture #Xijiang #MiaoVillage",
-  "ly_do": "Visually stunning and culturally unique drone footage of a massive traditional village fits travel niches well and has broad global appeal without relying on dialogue.; The video features high-quality, visually impressiv",
+  "ly_do": "Visually stunning drone footage of a unique cultural village with broad travel appeal and no rule violations.",
   "videos": [
    {
     "dat": true,
@@ -3096,7 +3101,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-20T22:47:19"
+  "luc": "2026-12-20T22:47:19",
+  "ly_do_vi": "Cảnh quay flycam tuyệt đẹp về ngôi làng văn hóa độc đáo, thu hút người yêu du lịch."
  },
  "UCzKE-cS0ySjuVftddC4aKQg": {
   "cid": "UCzKE-cS0ySjuVftddC4aKQg",
@@ -3111,7 +3117,7 @@
   "vi_pham": [],
   "hook_3s": "Could you complete this test fast enough to work at Toyota?",
   "goi_y_caption": "Think you have the hand-eye coordination to work at Toyota? 🚗💨 This 'Rope Twist' test is harder than it looks! #toyota #factory #hiring #test #coordination #skills #career",
-  "ly_do": "The video features an interesting, fast-paced factory skill test that is engaging, educational, and fits perfectly for a faceless content strategy.; The video features unique, high-interest agricultural content that is v",
+  "ly_do": "The video is engaging, informative, and fits perfectly into the manufacturing/industrial niche, which performs well on TikTok.",
   "videos": [
    {
     "dat": true,
@@ -3174,7 +3180,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-20T22:47:27"
+  "luc": "2026-12-20T22:47:27",
+  "ly_do_vi": "Video thú vị, mang tính thông tin cao và phù hợp với ngách sản xuất công nghiệp trên TikTok."
  },
  "UCvUlhPxxbR8u7gzb9C7pggw": {
   "cid": "UCvUlhPxxbR8u7gzb9C7pggw",
@@ -4874,7 +4881,7 @@
   "cid": "UCVrEHNmwOcTM85daIG6PSVg",
   "handle": "@andyyjiang",
   "ten": "Andy Jiang",
-  "dat": true,
+  "dat": false,
   "diem": 7.5,
   "chu_de_lon": "thu cung",
   "ngach_nho": "funny animal stories",
@@ -4885,7 +4892,7 @@
   ],
   "hook_3s": "This leopard in China is currently going viral for being so incredibly fat that its zookeepers literally gave up on helping it lose weight.",
   "goi_y_caption": "This leopard is living its best life! 🐆😂 #leopard #funnyanimals #zoo #viral #nature",
-  "ly_do": "The video features a viral, lighthearted story about an animal that is engaging and suitable for a general audience.; The video covers a trending and relatable topic regarding family vlogging ethics and privacy, which pe",
+  "ly_do": "The video features a viral, humorous animal story that fits well into pet/animal niches without heavy watermarks or restricted content.",
   "videos": [
    {
     "dat": true,
@@ -4950,7 +4957,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-20T22:48:09"
+  "luc": "2026-12-20T22:48:09",
+  "ly_do_vi": "Video câu chuyện động vật hài hước, viral phù hợp cho ngách thú cưng không dính hình mờ."
  },
  "UCm0k2MnMLPRwhmzrVZa8Ccw": {
   "cid": "UCm0k2MnMLPRwhmzrVZa8Ccw",
@@ -7187,7 +7195,7 @@
   ],
   "hook_3s": "The video starts with a dramatic explosion inside a tunnel construction site, immediately grabbing attention.",
   "goi_y_caption": "India's engineering marvel: The Zojila Tunnel, set to be the longest in Asia! 🇮🇳🏗️ #ZojilaTunnel #Engineering #India #Infrastructure #Construction",
-  "ly_do": "The video showcases an impressive large-scale infrastructure project with high-quality visuals that appeal to a broad audience interested in engineering and national development.; The video contains non-English audio (Ta",
+  "ly_do": "The video requires understanding Tamil voiceover and spoken content to follow the narrative about ad costs on the Burj Khalifa.",
   "videos": [
    {
     "dat": true,
@@ -7255,7 +7263,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-20T22:42:46"
+  "luc": "2026-12-20T22:42:46",
+  "ly_do_vi": "Video yêu cầu hiểu tiếng Tamil để theo dõi câu chuyện về chi phí quảng cáo trên tháp Burj Khalifa."
  },
  "UCcOf44CiixrqEHKidiRBcSA": {
   "cid": "UCcOf44CiixrqEHKidiRBcSA",
@@ -8107,7 +8116,7 @@
   "vi_pham": [],
   "hook_3s": "They won't let you eat at this restaurant until you build your meal with Legos.",
   "goi_y_caption": "Ordering food using LEGO at the coolest restaurant in Denmark! 😳🧱 #lego #travel #unique",
-  "ly_do": "The video features a fascinating and unique Lego-themed restaurant that fits the food niche well for faceless reposting.; The video is a lighthearted, non-copyrighted, and engaging DIY-style clip that appeals to a broad ",
+  "ly_do": "The video features a fascinating and unique dining experience using LEGO bricks without any policy violations or heavy watermarks.",
   "videos": [
    {
     "dat": true,
@@ -8170,7 +8179,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-20T22:41:20"
+  "luc": "2026-12-20T22:41:20",
+  "ly_do_vi": "Video trải nghiệm ăn uống độc đáo bằng gạch LEGO, không vi phạm chính sách hay hình mờ."
  },
  "UC9-OpMMVoNP5o10_Iyq7Ndw": {
   "cid": "UC9-OpMMVoNP5o10_Iyq7Ndw",
@@ -8834,7 +8844,7 @@
   "vi_pham": [],
   "hook_3s": "A funny dog wakes up disturbed in a festive pet house as a creepy toy crawls towards it.",
   "goi_y_caption": "When you try to take a nap but the weird toy wants to play 😳🐶 #googoogaga #doggy #funny",
-  "ly_do": "The video features funny dog content without any policy violations, making it great for a faceless pet channel.; The video shows a humorous skincare routine for a cute dog from a POV perspective with no heavy watermarks ",
+  "ly_do": "The video features funny dog content without any policy violations, making it great for a faceless pet channel.",
   "videos": [
    {
     "dat": true,
@@ -8867,13 +8877,14 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:29:16"
+  "luc": "2026-12-21T10:29:16",
+  "ly_do_vi": "Video chó hài hước không vi phạm chính sách, rất tuyệt cho kênh thú cưng ẩn danh."
  },
  "UC4xHcg7a7hMoHgXerjRKiyA": {
   "cid": "UC4xHcg7a7hMoHgXerjRKiyA",
   "handle": "@brennan.rogers",
   "ten": "Brennan Rogers",
-  "dat": true,
+  "dat": false,
   "diem": 8.0,
   "chu_de_lon": "sinh ton / cau ca",
   "ngach_nho": "survival stories",
@@ -8882,7 +8893,7 @@
   "vi_pham": [],
   "hook_3s": "This guy decided to chase a fish into an underwater cave, but when he turned around, the entrance had vanished.",
   "goi_y_caption": "Trapped in an underwater cave for two weeks with zero oxygen left 😳 #survival #cave",
-  "ly_do": "Engaging survival story with smooth editing, professional presentation, and high virality potential for US TikTok audiences.; Engaging survival story with strong visual elements and narration that fits well for faceless ",
+  "ly_do": "Engaging survival story with smooth editing, professional presentation, and high virality potential for US TikTok audiences.",
   "videos": [
    {
     "dat": true,
@@ -8915,7 +8926,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:29:26"
+  "luc": "2026-12-21T10:29:26",
+  "ly_do_vi": "Câu chuyện sinh tồn hấp dẫn với kỹ thuật dựng mượt mà và tiềm năng viral cao cho khán giả Mỹ."
  },
  "UC3339WgBDKIcxTfywuSmG8w": {
   "cid": "UC3339WgBDKIcxTfywuSmG8w",
@@ -8930,7 +8942,7 @@
   "vi_pham": [],
   "hook_3s": "A chamois darts down a steep cliff right past a startled hiker in the French Alps.",
   "goi_y_caption": "Talk about a close encounter on the mountain! 🏔️🐐 #hiking #frenchalps #wildlife",
-  "ly_do": "The video features a stunning high-altitude hike with an unexpected wildlife appearance, perfectly fitting faceless travel and nature content channels.; The video features a funny and unusual pet situation that is highly",
+  "ly_do": "The video features a stunning high-altitude hike with an unexpected wildlife appearance, perfectly fitting faceless travel and nature content channels.",
   "videos": [
    {
     "dat": true,
@@ -8963,7 +8975,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:29:37"
+  "luc": "2026-12-21T10:29:37",
+  "ly_do_vi": "Video chuyến leo núi cao ngoạn mục với sự xuất hiện bất ngờ của động vật hoang dã."
  },
  "UCmWUebvXf16CRe-Km9IZ4hw": {
   "cid": "UCmWUebvXf16CRe-Km9IZ4hw",
@@ -8978,7 +8991,7 @@
   "vi_pham": [],
   "hook_3s": "Mom angrily complaining about someone not bathing for 4 days.",
   "goi_y_caption": "When mom accuses someone of not bathing for 4 days, but you and your dog are both pointing fingers at each other 💀🐶 #shortsindia #puppy",
-  "ly_do": "The video features funny pet interactions that work well for faceless US TikTok pet accounts.; The video features a relatable and heartwarming POV about missing a pet dog, which fits well for pet-themed faceless channels",
+  "ly_do": "The video features funny pet interactions that work well for faceless US TikTok pet accounts.",
   "videos": [
    {
     "dat": true,
@@ -9011,7 +9024,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:29:46"
+  "luc": "2026-12-21T10:29:46",
+  "ly_do_vi": "Video tương tác thú cưng hài hước hoạt động tốt cho các tài khoản thú cưng ẩn danh ở Mỹ."
  },
  "UCgsYCEIoBAVel-xiun4RmPQ": {
   "cid": "UCgsYCEIoBAVel-xiun4RmPQ",
@@ -9026,7 +9040,7 @@
   "vi_pham": [],
   "hook_3s": "Funny angry chihuahua reacting fiercely to a hand teasing it",
   "goi_y_caption": "The Kuchi Kuci helicopter! 🚁🤣🤣 Angry chihuahua vs french bulldog",
-  "ly_do": "The video features funny dog reactions which fits well in the pet niche for viral content.; The video shows a funny and engaging interaction between a dog and its owner in a non-verbal setting, making it ideal for a face",
+  "ly_do": "The video features funny dog reactions which fits well in the pet niche for viral content.",
   "videos": [
    {
     "dat": true,
@@ -9059,7 +9073,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:29:54"
+  "luc": "2026-12-21T10:29:54",
+  "ly_do_vi": "Video phản ứng hài hước của chó, rất phù hợp cho ngách nội dung viral về thú cưng."
  },
  "UC6PtplI9Je2QyvKszYuiAMA": {
   "cid": "UC6PtplI9Je2QyvKszYuiAMA",
@@ -9074,7 +9089,7 @@
   "vi_pham": [],
   "hook_3s": "A white dog knocks down a yellow inflatable toy while a brown dog sleeps next to it.",
   "goi_y_caption": "Wait until you see how the color makeover goes wrong! 😂🐶 #dogcomedy #funnydogs #shorts",
-  "ly_do": "The video features funny dog comedy without any policy violations or watermarks, making it suitable for faceless TikTok reposts.; Cute and funny dog videos perform exceptionally well on faceless TikTok accounts for growi",
+  "ly_do": "The video features funny dog comedy without any policy violations or watermarks, making it suitable for faceless TikTok reposts.",
   "videos": [
    {
     "dat": true,
@@ -9107,7 +9122,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:30:04"
+  "luc": "2026-12-21T10:30:04",
+  "ly_do_vi": "Video hài hước về loài chó không vi phạm chính sách hay hình mờ, thích hợp đăng lại trên TikTok."
  },
  "UC1kgHSNh28AJemDdGjmgFiA": {
   "cid": "UC1kgHSNh28AJemDdGjmgFiA",
@@ -9122,7 +9138,7 @@
   "vi_pham": [],
   "hook_3s": "The video starts with a cat slipping through a door, instantly grabbing attention with funny animal action.",
   "goi_y_caption": "Pets gravity fails compilation! Which one made you laugh the most? 😂🐾",
-  "ly_do": "The video features a clean compilation of funny pets failing against gravity, perfect for a faceless TikTok pet channel.; The video is a clean, funny compilation of pets failing hilariously, which has high engagement pot",
+  "ly_do": "The video features a clean compilation of funny pets failing against gravity, perfect for a faceless TikTok pet channel.",
   "videos": [
    {
     "dat": true,
@@ -9155,7 +9171,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:30:13"
+  "luc": "2026-12-21T10:30:13",
+  "ly_do_vi": "Video tổng hợp thú cưng ngộ nghĩnh trượt ngã, hoàn hảo cho kênh thú cưng ẩn danh trên TikTok."
  },
  "UCW5-HbIJZlVWLdkWZjA4Eww": {
   "cid": "UCW5-HbIJZlVWLdkWZjA4Eww",
@@ -9172,7 +9189,7 @@
   ],
   "hook_3s": "Man acting like a dog on the beach",
   "goi_y_caption": "When you take your best friend to the beach and he goes full beast mode 🐶🏖️ #funny #beachlife",
-  "ly_do": "The video features humorous, absurd comedy suitable for a faceless viral comedy channel without major copyright or policy violations.; The video features professional football player Erling Haaland in official team gear,",
+  "ly_do": "The video features professional football player Erling Haaland in official team gear, which violates the rule against copyrighted pro sports clips.",
   "videos": [
    {
     "dat": true,
@@ -9207,7 +9224,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:30:21"
+  "luc": "2026-12-21T10:30:21",
+  "ly_do_vi": "Video cầu thủ Erling Haaland mặc đồ thi đấu chính thức, vi phạm quy định về clip thể thao bản quyền."
  },
  "UCDAatzaou9zAfaix79Z_4lw": {
   "cid": "UCDAatzaou9zAfaix79Z_4lw",
@@ -9222,7 +9240,7 @@
   "vi_pham": [],
   "hook_3s": "A funny video ranking cats reacting to taking medicine.",
   "goi_y_caption": "Which cat reacted the funniest to their medicine? 💊😂 #shorts #funnycats #catvideos",
-  "ly_do": "The video features funny cat reactions to medicine with no policy violations, clean visuals, and strong engagement potential for a pet niche.; The video is a funny compilation of cats acting like they are at the gym, whi",
+  "ly_do": "The video features funny cat reactions to medicine with no policy violations, clean visuals, and strong engagement potential for a pet niche.",
   "videos": [
    {
     "dat": true,
@@ -9255,7 +9273,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:30:29"
+  "luc": "2026-12-21T10:30:29",
+  "ly_do_vi": "Video phản ứng hài hước của mèo với thuốc, hình ảnh sạch sẽ và thu hút người xem tốt."
  },
  "UCyCURcR0_Za2O3uAaGzABkg": {
   "cid": "UCyCURcR0_Za2O3uAaGzABkg",
@@ -9270,7 +9289,7 @@
   "vi_pham": [],
   "hook_3s": "A funny video of a cat wearing a fake snake costume mimicking a snakecat hybrid.",
   "goi_y_caption": "Wait until you see this Temu snake cat hybrid! #cats #funny #pets",
-  "ly_do": "The video features funny pet content that fits well into faceless TikTok animal compilation channels without any policy violations.; The video features adorable cats dressed as reindeer sitting on a sled pulled by Santa,",
+  "ly_do": "The video features funny pet content that fits well into faceless TikTok animal compilation channels without any policy violations.",
   "videos": [
    {
     "dat": true,
@@ -9303,7 +9322,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:30:38"
+  "luc": "2026-12-21T10:30:38",
+  "ly_do_vi": "Video thú cưng hài hước phù hợp với kênh tổng hợp động vật ẩn danh trên TikTok."
  },
  "UCzybj8GhOrPvWv_ZctJAlAw": {
   "cid": "UCzybj8GhOrPvWv_ZctJAlAw",
@@ -9318,7 +9338,7 @@
   "vi_pham": [],
   "hook_3s": "A woman looks shocked as a cat vomits on a laptop, setting up a funny sketch about a mischievous toy cat.",
   "goi_y_caption": "The new friend wasn’t so friendly! 😱🐈",
-  "ly_do": "The video is an engaging cat skit with no restricted content, high viral potential for TikTok, and clean visuals.; The video features a dramatic skit about pets that is clean, engaging, and well-suited for a pet-themed T",
+  "ly_do": "The video is an engaging cat skit with no restricted content, high viral potential for TikTok, and clean visuals.",
   "videos": [
    {
     "dat": true,
@@ -9351,7 +9371,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:30:47"
+  "luc": "2026-12-21T10:30:47",
+  "ly_do_vi": "Video tiểu phẩm mèo đáng yêu, hình ảnh sạch sẽ và có tiềm năng viral cao trên TikTok."
  },
  "UCJo9mzLAGcWCt6mstC8sGOA": {
   "cid": "UCJo9mzLAGcWCt6mstC8sGOA",
@@ -9366,7 +9387,7 @@
   "vi_pham": [],
   "hook_3s": "Ranking Funny Dog Tail Moments",
   "goi_y_caption": "Which dog tail moment was your favorite? 🐶😂 #shorts #dogs #funny",
-  "ly_do": "Video content focuses on funny dog tail moments with high engagement potential for pet lovers on TikTok.; The video features funny and viral Tesla-related moments without violating any platform policies.",
+  "ly_do": "Video content focuses on funny dog tail moments with high engagement potential for pet lovers on TikTok.",
   "videos": [
    {
     "dat": true,
@@ -9399,7 +9420,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:30:55"
+  "luc": "2026-12-21T10:30:55",
+  "ly_do_vi": "Nội dung tập trung vào khoảnh khắc đuôi chó ngộ nghĩnh, thu hút người yêu thú cưng trên TikTok."
  },
  "UCbV60AGIHKz2xIGvbk0LLvg": {
   "cid": "UCbV60AGIHKz2xIGvbk0LLvg",
@@ -9416,7 +9438,7 @@
   ],
   "hook_3s": "For the past year, something has genuinely changed the quality of my life.",
   "goi_y_caption": "Small changes lead to big results! 🙏✨ #healthylifestyle #wellnessjourney #mindset",
-  "ly_do": "The video is a personal-brand vlog featuring a talking-head expert (Jay Shetty) promoting a specific brand, which violates the hard reject criteria.; This is a talking-head expert podcast clip featuring identified speake",
+  "ly_do": "The video is a personal-brand vlog featuring a talking-head expert (Jay Shetty) promoting a specific brand, which violates the hard reject criteria.",
   "videos": [
    {
     "dat": false,
@@ -9453,7 +9475,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:32:11"
+  "luc": "2026-12-21T10:32:11",
+  "ly_do_vi": "Video vlog cá nhân của chuyên gia Jay Shetty quảng bá thương hiệu, vi phạm quy định."
  },
  "UCjP13fDAzbjZIfa3ow_XcEA": {
   "cid": "UCjP13fDAzbjZIfa3ow_XcEA",
@@ -9470,7 +9493,7 @@
   ],
   "hook_3s": "What is that one advice you would give to people which is very important to maintain a love life?",
   "goi_y_caption": "Your ego shouldn't be bigger than your relationship. #relationshipadvice #love",
-  "ly_do": "The video features a talking-head expert/personal-brand vlog which is explicitly rejected.; This video is a talking-head expert vlog discussing business strategy.",
+  "ly_do": "The video features a talking-head expert/personal-brand vlog which is explicitly rejected.",
   "videos": [
    {
     "dat": false,
@@ -9507,7 +9530,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:32:23"
+  "luc": "2026-12-21T10:32:23",
+  "ly_do_vi": "Video chuyên gia hoặc vlog cá nhân bị từ chối rõ ràng theo quy định."
  },
  "UCN5bmo9sLlUJVGJe5egRI0A": {
   "cid": "UCN5bmo9sLlUJVGJe5egRI0A",
@@ -9527,7 +9551,7 @@
   ],
   "hook_3s": "The Travis Hunter Vs DK Metcalf Matchup Got HEATED",
   "goi_y_caption": "Travis Hunter vs DK Metcalf got intense on the field!",
-  "ly_do": "The video features a talking-head expert analyzing professional sports clips containing watermarks, violating multiple policy constraints.; This video features professional sports commentary and talking-head experts disc",
+  "ly_do": "The video features a talking-head expert analyzing professional sports clips containing watermarks, violating multiple policy constraints.",
   "videos": [
    {
     "dat": false,
@@ -9566,13 +9590,14 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:32:39"
+  "luc": "2026-12-21T10:32:39",
+  "ly_do_vi": "Video chuyên gia phân tích clip thể thao chuyên nghiệp có chứa hình mờ, vi phạm nhiều chính sách."
  },
  "UCS3FJXyarFUtQ0qWXzzQEBA": {
   "cid": "UCS3FJXyarFUtQ0qWXzzQEBA",
   "handle": "@best.cut01",
   "ten": "BestCut",
-  "dat": true,
+  "dat": false,
   "diem": 8.0,
   "chu_de_lon": "hai",
   "ngach_nho": "podcast highlights",
@@ -9581,7 +9606,7 @@
   "vi_pham": [],
   "hook_3s": "Joe Rogan asks Post Malone why he lives in Utah.",
   "goi_y_caption": "What makes Utah so special? 🏔️ #JoeRogan #PostMalone #Utah #Podcast",
-  "ly_do": "The clip features a popular podcast conversation between Joe Rogan and Post Malone about living in Utah, which has high viral potential.; The video features popular podcast clips discussing media bias, which can be reuse",
+  "ly_do": "The clip features a popular podcast conversation between Joe Rogan and Post Malone about living in Utah, which has high viral potential.",
   "videos": [
    {
     "dat": true,
@@ -9614,7 +9639,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:32:50"
+  "luc": "2026-12-21T10:32:50",
+  "ly_do_vi": "Clip podcast nổi tiếng giữa Joe Rogan và Post Malone về cuộc sống ở Utah có tiềm năng viral cao."
  },
  "UCxKGou6OIoV68Rw5VYV9LHg": {
   "cid": "UCxKGou6OIoV68Rw5VYV9LHg",
@@ -9631,7 +9657,7 @@
   ],
   "hook_3s": "Shane Gillis makes a funny joke about wet dreams on a podcast.",
   "goi_y_caption": "Shane Gillis and Theo Von talking about weird dreams! 😂 #shanegillis #theovon #comedy",
-  "ly_do": "The video is a talking-head personal brand vlog clip featuring Joey Diaz speaking on a podcast.; The video is a comedic podcast clip featuring famous comedians talking about a funny topic, perfect for a faceless TikTok r",
+  "ly_do": "The video is a talking-head personal brand vlog clip featuring Joey Diaz speaking on a podcast.",
   "videos": [
    {
     "dat": false,
@@ -9666,7 +9692,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:33:01"
+  "luc": "2026-12-21T10:33:01",
+  "ly_do_vi": "Video trích đoạn vlog cá nhân có sự góp mặt của Joey Diaz trên podcast."
  },
  "UCJxrbx-__lI7VIKDTdLHj7Q": {
   "cid": "UCJxrbx-__lI7VIKDTdLHj7Q",
@@ -9684,7 +9711,7 @@
   ],
   "hook_3s": "This video features a talking-head creator reacting to a DIY lifehack.",
   "goi_y_caption": "Wait, did you know about this kitchen lifehack? 🤯",
-  "ly_do": "The video includes a creator reacting in a talking-head style and features a TikTok-style watermark.; This video features a talking-head reaction in German, which violates the requirement for English spoken content and i",
+  "ly_do": "The video includes a creator reacting in a talking-head style and features a TikTok-style watermark.",
   "videos": [
    {
     "dat": false,
@@ -9721,7 +9748,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:33:10"
+  "luc": "2026-12-21T10:33:10",
+  "ly_do_vi": "Video nhà sáng tạo phản ứng phong cách vlog và có hình mờ TikTok."
  },
  "UCquBzZTlsSlXphW7z4UoVBg": {
   "cid": "UCquBzZTlsSlXphW7z4UoVBg",
@@ -9739,7 +9767,7 @@
   ],
   "hook_3s": "Spent months teaching them to say 'Amma', only to hear this 10 years later!",
   "goi_y_caption": "Never let them pick the baby names! 💀",
-  "ly_do": "This video is a personal-brand vlog featuring talking-head elements and requires understanding of non-English dialogue, making it unsuitable for a faceless US TikTok channel.; Engaging comedic skit about baby naming that",
+  "ly_do": "This video is a personal-brand vlog featuring talking-head elements and requires understanding of non-English dialogue, making it unsuitable for a faceless US TikTok channel.",
   "videos": [
    {
     "dat": false,
@@ -9775,7 +9803,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:33:21"
+  "luc": "2026-12-21T10:33:21",
+  "ly_do_vi": "Video vlog cá nhân cần hiểu đoạn hội thoại tiếng nước ngoài, không hợp kênh TikTok Mỹ ẩn danh."
  },
  "UCbk_QsfaFZG6PdQeCvaYXJQ": {
   "cid": "UCbk_QsfaFZG6PdQeCvaYXJQ",
@@ -9792,7 +9821,7 @@
   ],
   "hook_3s": "You say there's one question that might predict divorce, what is it?",
   "goi_y_caption": "The money question that reveals relationship compatibility! #relationships #marriage #money",
-  "ly_do": "This video features a talking-head expert sharing personal brand advice, which violates the hard reject criteria.; This is a talking-head expert or personal-brand vlog clip of Jay Shetty, which violates the hard reject c",
+  "ly_do": "This video features a talking-head expert sharing personal brand advice, which violates the hard reject criteria.",
   "videos": [
    {
     "dat": false,
@@ -9829,7 +9858,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:33:29"
+  "luc": "2026-12-21T10:33:29",
+  "ly_do_vi": "Video chuyên gia chia sẻ lời khuyên thương hiệu cá nhân, vi phạm tiêu chuẩn kiểm duyệt."
  },
  "UC2AHbLEqIvutOqS4UjumAHQ": {
   "cid": "UC2AHbLEqIvutOqS4UjumAHQ",
@@ -9846,7 +9876,7 @@
   ],
   "hook_3s": "",
   "goi_y_caption": "",
-  "ly_do": "This video is a talking-head personal-brand vlog where the creator discusses her personal weight loss and plastic surgery journey.; The video is a personal-brand vlog featuring a creator talking to the camera about her s",
+  "ly_do": "This video is a talking-head personal-brand vlog where the creator discusses her personal weight loss and plastic surgery journey.",
   "videos": [
    {
     "dat": false,
@@ -9883,7 +9913,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:33:40"
+  "luc": "2026-12-21T10:33:40",
+  "ly_do_vi": "Video vlog cá nhân kể về hành trình giảm cân và phẫu thuật thẩm mỹ."
  },
  "UCWRA5zs0XreK1uf2OgsEhxw": {
   "cid": "UCWRA5zs0XreK1uf2OgsEhxw",
@@ -9901,7 +9932,7 @@
   ],
   "hook_3s": "Jesy Ap 1 Jewellery Shop Mai Hai",
   "goi_y_caption": "Funny celebrity interview moment! #shorts",
-  "ly_do": "The video features a talking head celebrity interview in a language other than English with heavy on-screen text and watermarks.; The video contains copyrighted television show clips from The Kapil Sharma Show, which vio",
+  "ly_do": "The video features a talking head celebrity interview in a language other than English with heavy on-screen text and watermarks.",
   "videos": [
    {
     "dat": false,
@@ -9938,7 +9969,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:33:49"
+  "luc": "2026-12-21T10:33:49",
+  "ly_do_vi": "Video phỏng vấn người nổi tiếng bằng tiếng nước ngoài kèm nhiều chữ và hình mờ."
  },
  "UCIjlDLyhbDDqz8RwATzNerg": {
   "cid": "UCIjlDLyhbDDqz8RwATzNerg",
@@ -9956,7 +9988,7 @@
   ],
   "hook_3s": "The speaker introduces the theory that John the Disciple is still alive.",
   "goi_y_caption": "Did John the Disciple actually survive? #history #bible #mystery",
-  "ly_do": "This video discusses a historical and religious theory using AI imagery and podcast narration, which fits well on faceless TikTok channels.; The video features a talking-head podcast format and visible channel watermarks",
+  "ly_do": "The video features a talking-head podcast format and visible channel watermarks from YouTube Shorts.",
   "videos": [
    {
     "dat": true,
@@ -9992,7 +10024,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:33:59"
+  "luc": "2026-12-21T10:33:59",
+  "ly_do_vi": "Video định dạng podcast trò chuyện và dính hình mờ YouTube Shorts."
  },
  "UC8pJdGpfczUHG69bnjbX7_Q": {
   "cid": "UC8pJdGpfczUHG69bnjbX7_Q",
@@ -10012,7 +10045,7 @@
   ],
   "hook_3s": "",
   "goi_y_caption": "",
-  "ly_do": "This video features a talking-head personal brand vlog in a non-English language (Hindi), which violates the criteria for reposting on English TikTok accounts.; This is a talking-head personal brand podcast vlog in a non",
+  "ly_do": "This video features a talking-head personal brand vlog in a non-English language (Hindi), which violates the criteria for reposting on English TikTok accounts.",
   "videos": [
    {
     "dat": false,
@@ -10051,7 +10084,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:34:08"
+  "luc": "2026-12-21T10:34:08",
+  "ly_do_vi": "Video vlog cá nhân nói tiếng nước ngoài (tiếng Hindi), vi phạm tiêu chuẩn đăng lại TikTok Anh."
  },
  "UCSpCGNXlbJTgfN_YXi011Ig": {
   "cid": "UCSpCGNXlbJTgfN_YXi011Ig",
@@ -10068,7 +10102,7 @@
   ],
   "hook_3s": "Charlie Chaplin slapstick comedy scene",
   "goi_y_caption": "Timeless comedy from the legend himself! 🤣 #CharlieChaplin #ClassicComedy",
-  "ly_do": "The video contains a clip from a classic Charlie Chaplin movie which is copyrighted material.; The video features classic silent comedy slapstick from Charlie Chaplin, which is universally funny and suitable for faceless",
+  "ly_do": "The video contains a clip from a classic Charlie Chaplin movie which is copyrighted material.",
   "videos": [
    {
     "dat": false,
@@ -10103,7 +10137,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:35:21"
+  "luc": "2026-12-21T10:35:21",
+  "ly_do_vi": "Video chứa đoạn trích từ phim cổ điển của Charlie Chaplin có bản quyền."
  },
  "UCqRYYjZrLz9JfD9x_R6TvIA": {
   "cid": "UCqRYYjZrLz9JfD9x_R6TvIA",
@@ -10120,7 +10155,7 @@
   ],
   "hook_3s": "Harold Lloyd dangling from a clock face on a skyscraper.",
   "goi_y_caption": "Classic silent comedy moments from Harold Lloyd! 😂🎬 #HaroldLloyd #SilentComedy #ClassicFilm",
-  "ly_do": "Video contains copyrighted material from a historical movie clip.; The video features iconic silent comedy clips from Harold Lloyd, perfect for a faceless historical comedy compilation channel.",
+  "ly_do": "Video contains copyrighted material from a historical movie clip.",
   "videos": [
    {
     "dat": false,
@@ -10155,7 +10190,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:35:32"
+  "luc": "2026-12-21T10:35:32",
+  "ly_do_vi": "Video chứa tài liệu có bản quyền từ một đoạn phim lịch sử."
  },
  "UCe7sQfrqTHc-hWXdenf7VxQ": {
   "cid": "UCe7sQfrqTHc-hWXdenf7VxQ",
@@ -10172,7 +10208,7 @@
   ],
   "hook_3s": "Rare historical footage of Charlie Chaplin and Max Eastman interacting outdoors in 1919.",
   "goi_y_caption": "Rare 1919 archival footage of Charlie Chaplin and Max Eastman sharing a lighthearted moment.",
-  "ly_do": "The clip features public domain historical footage of Charlie Chaplin, which appeals to history enthusiasts and fits the faceless archival niche well.; This is a direct copyrighted clip from a feature film (A King in New",
+  "ly_do": "This is a direct copyrighted clip from a feature film (A King in New York by Charlie Chaplin), which violates copyright policies.",
   "videos": [
    {
     "dat": true,
@@ -10207,7 +10243,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:35:44"
+  "luc": "2026-12-21T10:35:44",
+  "ly_do_vi": "Đây là đoạn clip có bản quyền trực tiếp từ phim A King in New York của Charlie Chaplin."
  },
  "UCiTYUFWXAdIufyN2d7rXZyw": {
   "cid": "UCiTYUFWXAdIufyN2d7rXZyw",
@@ -10222,7 +10259,7 @@
   "vi_pham": [],
   "hook_3s": "Friends playing a language apology challenge with hilarious reactions.",
   "goi_y_caption": "Try not to laugh at this global apology challenge! 😂🌎 #LanguageChallenge #Comedy #Viral",
-  "ly_do": "The video features a funny group challenge with language translations suitable for entertainment on TikTok.; The video is a humorous short featuring a couple playing a funny face-filter challenge with no policy violation",
+  "ly_do": "The video features a funny group challenge with language translations suitable for entertainment on TikTok.",
   "videos": [
    {
     "dat": true,
@@ -10255,7 +10292,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:35:57"
+  "luc": "2026-12-21T10:35:57",
+  "ly_do_vi": "Video thử thách nhóm vui nhộn có dịch nghĩa, phù hợp giải trí trên TikTok."
  },
  "UCNBTflmnht6ZMRNCDNilw9g": {
   "cid": "UCNBTflmnht6ZMRNCDNilw9g",
@@ -10270,7 +10308,7 @@
   "vi_pham": [],
   "hook_3s": "Man pranks a woman with a fake guillotine finger chopper, capturing her intense fearful reaction.",
   "goi_y_caption": "Her reaction is priceless! 😱 Would you dare try this?",
-  "ly_do": "The video features a humorous prank using a prop, highly engaging and safe for general audiences on TikTok.; The video shows a quick visual life hack suitable for a faceless TikTok channel without severe policy violation",
+  "ly_do": "The video features a humorous prank using a prop, highly engaging and safe for general audiences on TikTok.",
   "videos": [
    {
     "dat": true,
@@ -10303,7 +10341,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:36:05"
+  "luc": "2026-12-21T10:36:05",
+  "ly_do_vi": "Video chơi khăm hài hước bằng đạo cụ, cực kỳ thu hút và an toàn cho mọi khán giả."
  },
  "UC_sOtcSKcivKayYiRjzYLeg": {
   "cid": "UC_sOtcSKcivKayYiRjzYLeg",
@@ -10318,7 +10357,7 @@
   "vi_pham": [],
   "hook_3s": "A person shows a magic trick transforming a red cloth into a real egg in front of a surprised woman.",
   "goi_y_caption": "Arm CHOP illusion goes wrong! 🤣",
-  "ly_do": "The video is a humorous magic trick POV suitable for a faceless TikTok channel.; The video features a compelling magic trick with strong visual reactions suitable for faceless growth channels.",
+  "ly_do": "The video is a humorous magic trick POV suitable for a faceless TikTok channel.",
   "videos": [
    {
     "dat": true,
@@ -10351,7 +10390,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:36:14"
+  "luc": "2026-12-21T10:36:14",
+  "ly_do_vi": "Video POV ảo thuật hài hước phù hợp cho kênh TikTok ẩn danh."
  },
  "UCUdKQXtKb1me2Gt1nz6tzdg": {
   "cid": "UCUdKQXtKb1me2Gt1nz6tzdg",
@@ -10366,7 +10406,7 @@
   "vi_pham": [],
   "hook_3s": "The man makes rhythmic hand gestures to the beat in front of the camera.",
   "goi_y_caption": "Wait for the drop! Can you keep up with these hand gestures? 😳🔥",
-  "ly_do": "Engaging visual hand gesture trend suitable for a faceless TikTok repost channel with no copyright issues or violations.; The video is a humorous short skit with universal appeal suitable for faceless comedy channels.",
+  "ly_do": "Engaging visual hand gesture trend suitable for a faceless TikTok repost channel with no copyright issues or violations.",
   "videos": [
    {
     "dat": true,
@@ -10399,7 +10439,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:36:24"
+  "luc": "2026-12-21T10:36:24",
+  "ly_do_vi": "Trend cử chỉ tay trực quan phù hợp cho kênh TikTok ẩn danh, không có vấn đề bản quyền."
  },
  "UCVdOT34I60QfxUOtbsEvFbA": {
   "cid": "UCVdOT34I60QfxUOtbsEvFbA",
@@ -10414,7 +10455,7 @@
   "vi_pham": [],
   "hook_3s": "Elderly man in casual clothes surprises younger fit guys at a pull-up bar.",
   "goi_y_caption": "Never judge a book by its cover! 👴🏼🔥 #calisthenics #fitness #plotwist",
-  "ly_do": "Engaging fitness plot twist video with universal appeal and no policy violations.; The video is a humorous prank featuring an old man pulling off unexpected calisthenics tricks, which fits well for faceless reposting on ",
+  "ly_do": "Engaging fitness plot twist video with universal appeal and no policy violations.",
   "videos": [
    {
     "dat": true,
@@ -10447,7 +10488,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:36:34"
+  "luc": "2026-12-21T10:36:34",
+  "ly_do_vi": "Video thể dục có cú twist thú vị, thu hút mọi người và không vi phạm chính sách."
  },
  "UC39he8ro-KtBHkq0NXOFyQw": {
   "cid": "UC39he8ro-KtBHkq0NXOFyQw",
@@ -10462,7 +10504,7 @@
   "vi_pham": [],
   "hook_3s": "Showcases a cool visual effects behind-the-scenes breakdown right from the start.",
   "goi_y_caption": "The behind the scenes for the behind the scenes! 🤯🎬 #confetti #bts #vfx #edit",
-  "ly_do": "The video shows a fascinating behind-the-scenes VFX breakdown without any restricted content or watermarks, making it great for faceless reposting.; The video demonstrates engaging VFX creation and behind-the-scenes tech",
+  "ly_do": "The video shows a fascinating behind-the-scenes VFX breakdown without any restricted content or watermarks, making it great for faceless reposting.",
   "videos": [
    {
     "dat": true,
@@ -10495,7 +10537,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:36:44"
+  "luc": "2026-12-21T10:36:44",
+  "ly_do_vi": "Video phân tích kỹ xảo hậu trường hấp dẫn, không chứa nội dung hạn chế hay hình mờ."
  },
  "UClTz5e_Rr5T60OK4NwX47Ag": {
   "cid": "UClTz5e_Rr5T60OK4NwX47Ag",
@@ -10510,7 +10553,7 @@
   "vi_pham": [],
   "hook_3s": "The video opens with a close-up of opening a freezer drawer filled with colorful frozen fruits and making an ASMR-style fruit snack.",
   "goi_y_caption": "Try making these delicious and refreshing frozen fruit treats at home! 🍉🍧🧊 #asmr #satisfying #food #fruit #icecream",
-  "ly_do": "The video is a satisfying ASMR-style food preparation clip that fits well for faceless reposting without any policy violations.; The video shows a satisfying ASMR food preparation without dialogue, which fits well for fa",
+  "ly_do": "The video is a satisfying ASMR-style food preparation clip that fits well for faceless reposting without any policy violations.",
   "videos": [
    {
     "dat": true,
@@ -10543,7 +10586,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:36:55"
+  "luc": "2026-12-21T10:36:55",
+  "ly_do_vi": "Video chuẩn bị đồ ăn ASMR thư giãn, rất phù hợp để đăng lại mà không vi phạm chính sách."
  },
  "UC68Fxy4VrkeQJEUta0KoNeA": {
   "cid": "UC68Fxy4VrkeQJEUta0KoNeA",
@@ -10558,7 +10602,7 @@
   "vi_pham": [],
   "hook_3s": "The video starts with ASMR sand brushing sound, instantly grabbing attention.",
   "goi_y_caption": "Watch this satisfying Pepsi sand art come to life! #sandart #asmr #pepsi",
-  "ly_do": "The video features high-quality satisfying sand art making process with no copyright or policy violations.; The video shows a clean, highly satisfying sand art process with a strong visual hook and zero violations.",
+  "ly_do": "The video features high-quality satisfying sand art making process with no copyright or policy violations.",
   "videos": [
    {
     "dat": true,
@@ -10591,7 +10635,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:37:05"
+  "luc": "2026-12-21T10:37:05",
+  "ly_do_vi": "Video quá trình làm tranh cát thỏa mãn, không vi phạm bản quyền hay chính sách."
  },
  "UCvFZBAcThsoAL9cqPXc1ALw": {
   "cid": "UCvFZBAcThsoAL9cqPXc1ALw",
@@ -10606,7 +10651,7 @@
   "vi_pham": [],
   "hook_3s": "The video starts with satisfying makeup peeling and scratching ASMR on a mannequin face.",
   "goi_y_caption": "Satisfying ASMR makeup removal 💄✨ #shorts #tingles #asmrsounds",
-  "ly_do": "The video features satisfying ASMR makeup removal suitable for a faceless TikTok channel.; The video is a satisfying, faceless ASMR lip makeup art tutorial that fits well for TikTok without any policy violations.",
+  "ly_do": "The video features satisfying ASMR makeup removal suitable for a faceless TikTok channel.",
   "videos": [
    {
     "dat": true,
@@ -10639,7 +10684,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:37:14"
+  "luc": "2026-12-21T10:37:14",
+  "ly_do_vi": "Video tẩy trang ASMR thỏa mãn, phù hợp cho kênh TikTok ẩn danh."
  },
  "UCxaDl73vDRk5ri80BUV-OOA": {
   "cid": "UCxaDl73vDRk5ri80BUV-OOA",
@@ -10654,7 +10700,7 @@
   "vi_pham": [],
   "hook_3s": "A man in a bathroom mirror lip-syncs to a Halloween-themed song.",
   "goi_y_caption": "Spooky season is here! 🎃👻 #vfx #edit #loop #halloween2024",
-  "ly_do": "Engaging spooky VFX edit with no policy violations, perfect for Halloween faceless TikTok growth.; The short is a clean, visually striking VFX breakdown/edit with no platform watermarks or policy violations, making it id",
+  "ly_do": "Engaging spooky VFX edit with no policy violations, perfect for Halloween faceless TikTok growth.",
   "videos": [
    {
     "dat": true,
@@ -10687,7 +10733,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:38:56"
+  "luc": "2026-12-21T10:38:56",
+  "ly_do_vi": "Video kỹ xảo ma quái hấp dẫn, không vi phạm chính sách, hoàn hảo cho TikTok mùa Halloween."
  },
  "UCC2xZiqsdhsTd9AaC0achGQ": {
   "cid": "UCC2xZiqsdhsTd9AaC0achGQ",
@@ -11198,7 +11245,7 @@
   "vi_pham": [],
   "hook_3s": "The video starts with a high-impact, aggressive football tackle that immediately grabs the viewer's attention.",
   "goi_y_caption": "Would you let your kids play against this team? 😳 North Crowley is absolutely terrifying on the field! #football #highschoolfootball #hardhits #northcrowley #sports",
-  "ly_do": "The video features exciting, high-energy American football highlights that are perfect for a sports-focused faceless account.; The video features exciting, high-energy high school football highlights that are perfect for",
+  "ly_do": "The video features exciting, high-energy American football highlights that are perfect for a sports-focused faceless account.",
   "videos": [
    {
     "dat": true,
@@ -11231,7 +11278,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-20T22:42:28"
+  "luc": "2026-12-20T22:42:28",
+  "ly_do_vi": "Video điểm nhấn bóng đá Mỹ sôi động, hoàn hảo cho tài khoản thể thao ẩn danh."
  },
  "UCyNFAadw1TALRyq_NKw32Mg": {
   "cid": "UCyNFAadw1TALRyq_NKw32Mg",
@@ -11246,7 +11294,7 @@
   "vi_pham": [],
   "hook_3s": "A close-up of a yellow moray eel being fed by tongs.",
   "goi_y_caption": "Feeding time for this beautiful yellow moray eel! 🌊🐟 #morayeel #aquarium #marinelife #feedingtime #underwater",
-  "ly_do": "The video features high-quality, engaging footage of marine life that fits well within the aquarium and nature niche.; The video features interesting underwater footage of marine life that is visually engaging and fits w",
+  "ly_do": "The video features high-quality, engaging footage of marine life that fits well within the aquarium and nature niche.",
   "videos": [
    {
     "dat": true,
@@ -11279,7 +11327,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-20T22:43:17"
+  "luc": "2026-12-20T22:43:17",
+  "ly_do_vi": "Video sinh vật biển chất lượng cao và hấp dẫn, phù hợp với ngách thủy sinh và tự nhiên."
  },
  "UC90dB1AJCA9R31I4bIG-vyQ": {
   "cid": "UC90dB1AJCA9R31I4bIG-vyQ",
@@ -11297,7 +11346,7 @@
   ],
   "hook_3s": "A funny Roblox character prank with quirky sound effects and action.",
   "goi_y_caption": "Wait for the wrong legs prank! 😂 #roblox #chucky #funny",
-  "ly_do": "The video features child-like Roblox characters and slapstick humor targeted heavily towards kids, making it a hard reject.; This video features child-oriented cartoon/VFX elements and comedic pranks that do not fit a se",
+  "ly_do": "The video features child-like Roblox characters and slapstick humor targeted heavily towards kids, making it a hard reject.",
   "videos": [
    {
     "dat": false,
@@ -11334,7 +11383,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:39:05"
+  "luc": "2026-12-21T10:39:05",
+  "ly_do_vi": "Video nhân vật Roblox và hài slapstick hướng tới trẻ em nên bị loại bỏ."
  },
  "UC4usqOoOAxc3qfxnv4yOmkQ": {
   "cid": "UC4usqOoOAxc3qfxnv4yOmkQ",
@@ -11352,7 +11402,7 @@
   ],
   "hook_3s": "",
   "goi_y_caption": "",
-  "ly_do": "This video contains copyrighted movie and interview clips from Dune, violating the policy against using TV or movie content.; This video uses copyrighted movie clips from Dune, which violates the policy against movie/TV ",
+  "ly_do": "This video contains copyrighted movie and interview clips from Dune, violating the policy against using TV or movie content.",
   "videos": [
    {
     "dat": false,
@@ -11389,7 +11439,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:39:19"
+  "luc": "2026-12-21T10:39:19",
+  "ly_do_vi": "Video chứa nội dung phim và phỏng vấn có bản quyền từ Dune, vi phạm chính sách."
  },
  "UChyzP2_AUS5DZA1IoW2YayA": {
   "cid": "UChyzP2_AUS5DZA1IoW2YayA",
@@ -11404,7 +11455,7 @@
   "vi_pham": [],
   "hook_3s": "funny green purple monster heads matching and dancing",
   "goi_y_caption": "Wait for the funny dance move! 😂",
-  "ly_do": "Visual comedy with CGI character head swaps that is universally engaging without language barriers.; The video features a funny visual magic trick with amateur VFX that fits the comedy niche without any policy violations",
+  "ly_do": "Visual comedy with CGI character head swaps that is universally engaging without language barriers.",
   "videos": [
    {
     "dat": true,
@@ -11437,7 +11488,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:39:30"
+  "luc": "2026-12-21T10:39:30",
+  "ly_do_vi": "Video hài hước với hiệu ứng đổi đầu CGI, phù hợp với mọi người mà không rào cản ngôn ngữ."
  },
  "UCBhPpqIsFGGRizOaqFPk-Tg": {
   "cid": "UCBhPpqIsFGGRizOaqFPk-Tg",
@@ -11454,7 +11506,7 @@
   ],
   "hook_3s": "Andrew Garfield and Tobey Maguire behind the scenes footage comparing raw blue screen to final movie effects.",
   "goi_y_caption": "Behind the scenes magic with Spider-Man! #SpiderMan #BTS #MovieMagic",
-  "ly_do": "Video uses copyrighted movie clips from Titanic.; The video contains copyrighted movie clips from Spider-Man, which violates the hard reject criteria.",
+  "ly_do": "Video uses copyrighted movie clips from Titanic.",
   "videos": [
    {
     "dat": false,
@@ -11491,13 +11543,14 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:39:45"
+  "luc": "2026-12-21T10:39:45",
+  "ly_do_vi": "Video sử dụng các đoạn phim có bản quyền từ Titanic."
  },
  "UCUnmH8N8k4E7y3dKfCzDKKg": {
   "cid": "UCUnmH8N8k4E7y3dKfCzDKKg",
   "handle": "@heybrandonb",
   "ten": "Brandon B",
-  "dat": true,
+  "dat": false,
   "diem": 8.0,
   "chu_de_lon": "meo vat / DIY",
   "ngach_nho": "AI tools for costume design and styling",
@@ -11506,7 +11559,7 @@
   "vi_pham": [],
   "hook_3s": "The creator uses Gemini AI to help find and style 1950s musical costumes for his dance troupe.",
   "goi_y_caption": "Styling a whole 1950s musical cast using Gemini AI! #ad #styling #costumedesign",
-  "ly_do": "The video is a personal-brand talking-head vlog, which fails the strict inclusion criteria for faceless TikTok reposting.; The video is a comedic horror-themed sketch with no policy violations, highly engaging visual nar",
+  "ly_do": "The video is a personal-brand talking-head vlog, which fails the strict inclusion criteria for faceless TikTok reposting.",
   "videos": [
    {
     "dat": true,
@@ -11539,7 +11592,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:40:01"
+  "luc": "2026-12-21T10:40:01",
+  "ly_do_vi": "Video vlog cá nhân dạng nói chuyện trực tiếp, không đạt tiêu chuẩn đăng lại TikTok ẩn danh."
  },
  "UCfzuJecdM0uhX7HfICewt3Q": {
   "cid": "UCfzuJecdM0uhX7HfICewt3Q",
@@ -11556,7 +11610,7 @@
   ],
   "hook_3s": "people talking over a movie scene",
   "goi_y_caption": "How filmmakers use the dolly zoom to manipulate your emotions without you even knowing. 🎬🎥 #filmmaking #cinematography #movietricks",
-  "ly_do": "This video contains copyrighted movie clips from Jumanji, which is a hard reject for reposting.; Educational and engaging content analyzing a famous cinematic technique suitable for a faceless TikTok channel.",
+  "ly_do": "This video contains copyrighted movie clips from Jumanji, which is a hard reject for reposting.",
   "videos": [
    {
     "dat": false,
@@ -11591,7 +11645,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:40:15"
+  "luc": "2026-12-21T10:40:15",
+  "ly_do_vi": "Video chứa cảnh phim Jumanji có bản quyền, vi phạm nghiêm trọng quy định đăng lại."
  },
  "UCEy5kwkN740IahLTYuyz5Rg": {
   "cid": "UCEy5kwkN740IahLTYuyz5Rg",
@@ -11608,7 +11663,7 @@
   ],
   "hook_3s": "Nhân vật hóa trang thành khủng long trong rừng.",
   "goi_y_caption": "Khi khủng long đi đòi nợ và cái kết #shorts #funny",
-  "ly_do": "Video mang tính chất diễn xuất cá nhân (vlog hài hước) nên không phù hợp làm kênh faceless US.; The video is a humorous short skit featuring visual effects with no policy violations or heavy watermarks, suitable for a fa",
+  "ly_do": "Video mang tính chất diễn xuất cá nhân (vlog hài hước) nên không phù hợp làm kênh faceless US.",
   "videos": [
    {
     "dat": false,
@@ -11643,7 +11698,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:40:31"
+  "luc": "2026-12-21T10:40:31",
+  "ly_do_vi": "Video diễn xuất cá nhân (vlog hài hước) nên không phù hợp làm kênh faceless US."
  },
  "UCsEPNtd9NQz3hmAIc7fe3cQ": {
   "cid": "UCsEPNtd9NQz3hmAIc7fe3cQ",
@@ -11658,7 +11714,7 @@
   "vi_pham": [],
   "hook_3s": "The video shows behind-the-scenes footage of the TV show Wednesday, revealing how CGI and practical effects are used.",
   "goi_y_caption": "Ever wonder how Wednesday creates those crazy scenes without CGI? 😱🎬 #wednesday #bts #moviefacts",
-  "ly_do": "The video breaks down behind-the-scenes facts about the show Wednesday with engaging visual comparisons.; The video uses TV show footage for a fan theory/trivia discussion, which may carry some copyright risk depending o",
+  "ly_do": "The video breaks down behind-the-scenes facts about the show Wednesday with engaging visual comparisons.",
   "videos": [
    {
     "dat": true,
@@ -11691,7 +11747,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:40:43"
+  "luc": "2026-12-21T10:40:43",
+  "ly_do_vi": "Video khám phá hậu trường phim Wednesday với các so sánh trực quan hấp dẫn."
  },
  "UCLnwt41S7tufo-I-7PHfw3g": {
   "cid": "UCLnwt41S7tufo-I-7PHfw3g",
@@ -11706,7 +11763,7 @@
   "vi_pham": [],
   "hook_3s": "Robot Pacman with tank tracks appears on the screen ready for action.",
   "goi_y_caption": "Robot Pacman's epic battle on the rotating platform! Who will keep their balance?",
-  "ly_do": "The video features cool 3D robot Pacman animations with no policy violations and high visual engagement.; The video shows a satisfying, faceless mobile game clip about robotic manufacturing and timing that fits the facto",
+  "ly_do": "The video features cool 3D robot Pacman animations with no policy violations and high visual engagement.",
   "videos": [
    {
     "dat": true,
@@ -11739,7 +11796,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:40:54"
+  "luc": "2026-12-21T10:40:54",
+  "ly_do_vi": "Video hoạt hình 3D Pacman đẹp mắt, không vi phạm chính sách và thu hút tốt."
  },
  "UCOvOXLATfCrOJmAYaO4mRBA": {
   "cid": "UCOvOXLATfCrOJmAYaO4mRBA",
@@ -11754,7 +11812,7 @@
   "vi_pham": [],
   "hook_3s": "A CGI character filled with bananas transforms when pressed.",
   "goi_y_caption": "These K-Pop characters turning into fruit robots are wild! 🍌🍇🍊",
-  "ly_do": "Engaging visual CGI transformations with strong shareable potential for faceless channels.; The video features high-quality CGI vehicle transformation effects without dialogue or watermark, perfect for a faceless car con",
+  "ly_do": "Engaging visual CGI transformations with strong shareable potential for faceless channels.",
   "videos": [
    {
     "dat": true,
@@ -11787,7 +11845,8 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:41:03"
+  "luc": "2026-12-21T10:41:03",
+  "ly_do_vi": "Hiệu ứng CGI trực quan, lôi cuốn và dễ chia sẻ cho kênh ẩn danh."
  },
  "UCQJ0oYUd7YEnnRMd5nyUkWQ": {
   "cid": "UCQJ0oYUd7YEnnRMd5nyUkWQ",
@@ -11802,7 +11861,7 @@
   "vi_pham": [],
   "hook_3s": "How did they put a hole in Robert Downey Jr.'s chest for the arc reactor?",
   "goi_y_caption": "How Marvel pulled off that iconic Iron Man chest scene! 🤯 #behindthescenes #ironman #rdj #marvel",
-  "ly_do": "The video breaks down interesting behind-the-scenes movie magic without violating any hard rejection criteria.; Engaging behind-the-scenes movie trivia with clean visuals, clear narration, and strong retention value for ",
+  "ly_do": "The video breaks down interesting behind-the-scenes movie magic without violating any hard rejection criteria.",
   "videos": [
    {
     "dat": true,
@@ -11835,6 +11894,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T10:41:19"
+  "luc": "2026-12-21T10:41:19",
+  "ly_do_vi": "Video chia sẻ hậu trường làm phim thú vị và không vi phạm quy định."
  }
 }

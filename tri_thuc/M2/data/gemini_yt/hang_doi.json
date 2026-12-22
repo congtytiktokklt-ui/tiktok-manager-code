@@ -4174,9 +4174,10 @@
   {
    "kieu": "chu_de",
    "noi_dung": "pov thú cưng",
-   "trang_thai": "cho",
+   "trang_thai": "dang_chay",
    "nguoi_giao": "máy tính",
-   "luc": "2026-12-22 22:37:53"
+   "luc": "2026-12-22 22:37:53",
+   "ket_qua": "Gemini đang xử lý…"
   },
   {
    "kieu": "chu_de",
@@ -4275,6 +4276,126 @@
    "trang_thai": "dang_chay",
    "nguoi_giao": "noi_bo",
    "luc": "2026-12-22 22:37:52",
+   "ket_qua": "Gemini đang xử lý…"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "sửa chữa / tự làm",
+   "trang_thai": "xong",
+   "nguoi_giao": "noi_bo",
+   "luc": "2026-12-22 22:37:52",
+   "ket_qua": "Tìm 109 kênh · 23 kênh đã xét trước đây (4 qua lọc) · Bỏ 52 kênh ít view/ít Shorts · 2 kênh khác kiểu · Xem video 6 · Đề xuất 2 · Chỉ tham khảo 3 · Lệch đề 1 · Chưa kiểm được 0",
+   "ten_gon": "Sửa chữa và tự làm đồ vật",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu cách quay cận cảnh thao tác tay, trình tự xử lý từ hư hỏng hoặc nguyên liệu thô đến thành phẩm, cùng nhịp cắt gọn để giữ chân người xem Mỹ. Rủi ro khi tái sử dụng trên TikTok gồm khả năng bị gắn cảnh báo an toàn với thao tác dụng cụ sắc, hàn cắt hoặc điện, cũng như rủi ro về nội dung không nguyên bản và bản quyền nếu dùng lại video gốc của kênh khác.",
+   "tu_khoa": [
+    "broken tool restoration workshop shorts",
+    "diy woodworking build step by step shorts",
+    "small engine repair troubleshooting shorts",
+    "metal welding fabrication project shorts",
+    "furniture repair wood joinery shorts",
+    "electronics soldering circuit board repair shorts"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 109,
+    "da_biet": 23,
+    "co_san": 4,
+    "it_view": 52,
+    "loai_tieu_de": 2,
+    "da_xet": 6,
+    "dat": 2,
+    "tham_khao": 3,
+    "lech": 1,
+    "gemini_loi": 0,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@Todayshomeowner",
+     "ly_do": "Người đàn ông đứng trong cửa hàng vật tư nói chuyện và review tuýp gel diệt gián Combat Max, không phải sửa chữa hay chế tạo đồ vật."
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCr6Ne7XQ1XS5GcFdS8IdjFQ",
+     "handle": "@ironweldingid",
+     "ten": "@ironweldingid",
+     "sub": null,
+     "trung_vi": 5600,
+     "diem": 8.0,
+     "ngach": "ky thuat han thep",
+     "bang_chung": [
+      "Video quay cảnh thợ hàn thực tế dùng que hàn làm thanh căn, hàn nhiều lớp nối hai tấm thép góc vuông, gõ xỉ và chải sạch mối hàn, đúng chủ đề sửa chữa / tự làm.",
+      "Video quay canh tho dung but va thuoc de danh dau, cat goc cheo 2 thanh sat hop sao cho khit voi tru vuong o giua."
+     ]
+    },
+    {
+     "cid": "UC2l75RzT-90ylk8RnkUchLg",
+     "handle": "@RonniesWorkshop",
+     "ten": "@RonniesWorkshop",
+     "sub": null,
+     "trung_vi": 7950,
+     "diem": 7.0,
+     "ngach": "meo moc / do dac",
+     "bang_chung": [
+      "Người quay dùng tay đo thanh gỗ bằng thước cuộn (canh từ vạch 2 inch) và đánh dấu bằng dao rọc giấy thay vì bút chì, đúng kỹ thuật xưởng mộc tự làm.",
+      "Video quay chiếc ghế băng gỗ tự đóng phong cách rustic trên bàn xưởng mộc kèm chữ gợi ý cách tự làm."
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UCUYMERp4s8unlN-nI1atqBw",
+     "handle": "@mechanicmia",
+     "ten": "@mechanicmia",
+     "sub": null,
+     "trung_vi": 7750,
+     "diem": 7.5,
+     "ngach": "bao duong truc xe tai",
+     "bang_chung": [
+      "Cảnh thợ xưởng tháo trống phanh xe tải 153, tra mỡ vàng vào vòng bi trục và lắp trống phanh lại, đúng chủ đề sửa chữa kỹ thuật thực tế.",
+      "Cảnh quay thực tế trong xưởng cơ khí dùng đèn khò cắt tạo răng trên bánh răng kim loại, đúng chủ đề gia công/tự làm vật lý."
+     ],
+     "ly_do": "đã có TikTok @mechanicmia (Mia, 242 follower, 11 video)"
+    },
+    {
+     "cid": "UC-47YH1aM9E3905MjMg5OCQ",
+     "handle": "@DIYCraftsTVOfficial",
+     "ten": "@DIYCraftsTVOfficial",
+     "sub": null,
+     "trung_vi": 938000,
+     "diem": 4.5,
+     "ngach": "sàn epoxy sợi quang",
+     "bang_chung": [
+      "Video quay cảnh hai người cắm sợi quang, đổ keo epoxy xanh, khò lửa và đánh bóng làm sàn nhà phát sáng, đúng chủ đề thi công/tự làm nhưng mang rõ dấu hiệu video",
+      "Video quay cảnh thi công sàn nhà bằng cách xếp iPhone, đổ keo epoxy, khò lửa và đánh bóng."
+     ],
+     "ly_do": "Video là hình ảnh AI tạo ra giả làm cảnh thật (thi công sàn sợi quang phi thực tế, bóng mờ kỳ lạ) nên bị loại."
+    },
+    {
+     "cid": "UCA80UaWHc-s8Yj_DVtS5ppw",
+     "handle": "@minajulshah",
+     "ten": "@minajulshah",
+     "sub": null,
+     "trung_vi": 50000,
+     "diem": 8.0,
+     "ngach": "micro-soldering / electronics repair",
+     "bang_chung": [
+      "Người thợ dùng dụng cụ chuyên dụng hàn nối dây đồng siêu nhỏ, phủ keo UV xanh và chiếu đèn để phục hồi đường mạch bị hỏng trên bo mạch SC6500, đúng hoàn toàn ch",
+      "Video quay can canh qua kinh hien vi canh tho thao nap kim loai, go linh kien hong, ve sinh va han thay the IC/cuon cam tren bo mach dien thoai, dung voi chu de"
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    }
+   ],
+   "xong_luc": "2026-12-22T22:43:50"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "pov thú cưng",
+   "trang_thai": "dang_chay",
+   "nguoi_giao": "máy tính",
+   "luc": "2026-12-22 22:37:53",
    "ket_qua": "Gemini đang xử lý…"
   }
  ]

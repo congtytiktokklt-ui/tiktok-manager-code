@@ -97,12 +97,13 @@ def main():
         else: ghi(f"#{x['pid']}: {kq}")
     cd = json.load(open(CHO_DUYET, encoding="utf-8")) if os.path.exists(CHO_DUYET) else {}
     tat_het = sorted(map(int, tt))
+    # 22/12 nguoi dung: shop chi bao hanh nick trong 3 ngay gan day; nick chet can >= 8 video nen da qua han → khong hoi bao hanh
     can_hoi = sorted(int(k) for k, v in tt.items() if not v.get("da_xu_ly"))   # da chuyen folder/bao hanh thi thoi hoi
     if not can_hoi: cd.pop("nick_chet", None)
     else:
         cd.setdefault("nick_chet", {"tu_ngay": f"{dt.date.today()}", "da_nhac_qua_han": False})
         cd["nick_chet"].update({"viec": f"{len(can_hoi)} nick CHẾT (0 view từ bài đầu, đổi kênh vẫn chết) — máy đã TỰ TẮT LỊCH: {can_hoi}",
-                                "de_xuat": "Chuyển sang folder 'Acc tắt lịch'? Báo shop bảo hành/đổi nick? (lịch đã tắt, chỉ còn 2 việc này)"})
+                                "de_xuat": "Chuyển sang folder 'Acc tắt lịch'? (lịch đã tắt, chỉ còn việc này)"})
     if nghi:
         cd.setdefault("nick_nghi_chet", {"tu_ngay": f"{dt.date.today()}", "da_nhac_qua_han": False})
         cd["nick_nghi_chet"].update({"viec": f"{len(nghi)} nick NGHI CHẾT (0 view, chưa đổi kênh): {[x['pid'] for x in nghi]}",

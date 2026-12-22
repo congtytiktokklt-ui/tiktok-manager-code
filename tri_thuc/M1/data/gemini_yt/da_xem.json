@@ -8803,6 +8803,70 @@
     "ly_do": "Video chứa đoạn phỏng vấn talking head của người nổi tiếng / podcast.",
     "url": "https://www.youtube.com/watch?v=2jrDLyOFnS0",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "do an",
+    "ngach_nho": "food interview",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "Wow, how did you find out about this?",
+    "goi_y_caption": "The most random food habits! 🍜🧀 #foodie #interview #funny",
+    "ly_do": "The video is a talking-head interview featuring a specific person, which violates the provided guidelines.",
+    "url": "https://www.youtube.com/watch?v=un12Hd5CKJg",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "nuclear energy commentary",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "What is one of the big reasons they don't want nuclear energy?",
+    "goi_y_caption": "Is nuclear energy actually misunderstood? ☢️🤔 #nuclearenergy #sciencefacts #history",
+    "ly_do": "The video features a talking-head expert/personal-brand vlog format which violates the specified content guidelines.",
+    "url": "https://www.youtube.com/watch?v=2jrDLyOFnS0",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "do an",
+    "ngach_nho": "food reactions and absurd stories",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The guest reacts with amazement to a box of Ritz cheese crackers shown by the host.",
+    "goi_y_caption": "When you walk two miles just for a can of soup! 🍜😂 #foodie #funny #storytime",
+    "ly_do": "The video features a popular podcast interview format discussing funny food habits without any policy violations or watermarks.",
+    "url": "https://www.youtube.com/watch?v=un12Hd5CKJg",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "nuclear energy facts",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Discussion on why people oppose nuclear energy.",
+    "goi_y_caption": "Why is nuclear power so misunderstood? 🤔 #science #history #facts",
+    "ly_do": "The video discusses the history and perception of nuclear energy using stock footage and voiceover, fitting the science/facts niche without violations.",
+    "url": "https://www.youtube.com/watch?v=2jrDLyOFnS0",
+    "nguon": "gemini_api"
    }
   ],
   "luc": "2026-12-22T21:02:10"

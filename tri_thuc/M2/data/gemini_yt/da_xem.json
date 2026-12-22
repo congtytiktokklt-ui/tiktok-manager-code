@@ -33329,19 +33329,19 @@
   "handle": "@mr.kittersthecat2307",
   "ten": "Mr. Kitters the Cat",
   "dat": true,
-  "diem": 8.0,
+  "diem": 8.5,
   "chu_de_lon": "thu cung",
-  "ngach_nho": "meo deo camera pov",
+  "ngach_nho": "cat collar cam pov snow",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Mèo đeo camera đến cửa sổ gọi bạn ra chơi kèm dòng chữ Can you come out to play?",
-  "goi_y_caption": "When you check if your friend can come out to play #catpov #cat #cutecat",
-  "ly_do": "Video góc nhìn thứ nhất của mèo đi dạo và chơi với bạn mèo khác, âm thanh tự nhiên dễ thương, không có watermark hay nội dung vi phạm.",
+  "hook_3s": "he waited all year for this",
+  "goi_y_caption": "When your cat finally sees snow again #catpov #collarcam #cats #snow",
+  "ly_do": "Video góc nhìn thứ nhất từ camera gắn cổ mèo đi dạo trong tuyết, không có watermark hay vi phạm.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video thực tế góc nhìn thứ nhất từ camera gắn cổ mèo đi dạo ngoài sân, dễ thương, không watermark và dễ thu hút người xem.",
-   "diem": 8,
+   "ly_do": "Video góc nhìn thứ nhất thực tế của mèo đi dạo, leo cây, lên mái nhà và uống nước, không vi phạm hay watermark.",
+   "diem": 9,
    "tho": {
     "dat": true,
     "kieu_noi_dung": "pov",
@@ -33424,13 +33424,13 @@
     "nguon": "agy_neon"
    }
   ],
-  "luc": "2026-12-22T22:45:53",
+  "luc": "2026-12-22T22:46:41",
   "de_bai": "pov thú cưng",
   "cho_chon": {
    "cid": "UC7_gSc2S1n0e4NCvI2zVXeA",
    "ten": "Mr. Kitters the Cat",
    "handle": "@mr.kittersthecat2307",
-   "key": "cat pov daily life camera shorts",
+   "key": "collar cam cat pov shorts",
    "sub": 309000,
    "nguon": "gemini_yt",
    "pb": 2,
@@ -33463,9 +33463,9 @@
    "tiktok": [],
    "dat": true,
    "gemini": {
-    "diem": 8.0,
-    "ngach": "meo deo camera pov",
-    "hook": "Mèo đeo camera đến cửa sổ gọi bạn ra chơi kèm dòng chữ Can you come out to play?"
+    "diem": 8.5,
+    "ngach": "cat collar cam pov snow",
+    "hook": "he waited all year for this"
    }
   }
  },

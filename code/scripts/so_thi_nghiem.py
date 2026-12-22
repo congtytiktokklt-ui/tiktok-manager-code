@@ -109,6 +109,7 @@ def doc(goc: str | None = None) -> tuple[list[dict], list[str]]:
         d = _json(p)
         if d is None: hong.append(ten); continue
         if not isinstance(d, dict) or not d.get("bat_dau") or d.get("trang_thai") in CHUA_MO: continue
+        if d.get("nick") == []: continue   # may nay khong co nick nao tham gia (vd 3bai_0812 o M2)
         r = _tu_tep(p, d)
         if r: ra += r
         elif d.get("so_ket_qua") and not da_chot(d.get("trang_thai")): hong.append(ten)

@@ -31430,13 +31430,13 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "satisfying",
-  "ngach_nho": "pipe unclogging",
+  "ngach_nho": "satisfying pipe unclogging",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Ranking satisfying pipe unclogging clips with humorous on-screen text.",
-  "goi_y_caption": "Which pipe unclogging was the most satisfying? 👷🏼‍♂️🛠️ #shorts",
-  "ly_do": "Video tổng hợp các màn thông ống nước thỏa mãn và hài hước, phù hợp đăng kênh TikTok faceless.",
+  "hook_3s": "Ranking Satisfying Pipe Unclogging",
+  "goi_y_caption": "Which pipe unclogging was the most satisfying? 👷🏼‍♂️🛠️ #satisfying #shorts",
+  "ly_do": "Video tổng hợp các màn thông ống nước thỏa mãn, nội dung hấp dẫn và không vi phạm chính sách.",
   "gemini4": {
    "dat": true,
    "ly_do": "Video tổng hợp 5 phản ứng hài hước khi hít muối ngửi, dễ xem và không vi phạm quy định.",
@@ -31511,7 +31511,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-22T22:35:27"
+  "luc": "2026-12-22T22:37:18"
  },
  "UCQa3em7deKgeVNTF6xL_Z4A": {
   "cid": "UCQa3em7deKgeVNTF6xL_Z4A",
@@ -31640,9 +31640,9 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "5 kettlebell movements you should do for life",
-  "goi_y_caption": "5 kettlebell movements you should do for life! Save this for your next workout. 💪🔥 #kettlebell #fitness #workout",
-  "ly_do": "Video huong dan tap luyen kettlebell huu ich va phu hop phat trien kenh.",
+  "hook_3s": "In the 1960s, the 8-track tape was invented...",
+  "goi_y_caption": "Are you making this mistake with your kettlebell workouts? 💪 #fitness #kettlebells #legday",
+  "ly_do": "Video huong dan tap luyen the thao phu hop cho kenh re-post.",
   "gemini4": {
    "dat": true,
    "ly_do": "Video tập tạ ấm ngoài trời rõ nét, không watermark, có chữ hướng dẫn động tác tiếng Anh và nhạc nền cuốn hút.",
@@ -31717,7 +31717,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-22T22:37:02"
+  "luc": "2026-12-22T22:37:36"
  },
  "UCmHkQan7SgG0iUmC9irK6Hg": {
   "cid": "UCmHkQan7SgG0iUmC9irK6Hg",
@@ -31730,10 +31730,21 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "A young athlete performs an impressive weighted muscle up with 57.5kg.",
-  "goi_y_caption": "Heavy weighted muscle up! 💪🔥",
-  "ly_do": "Video thể thao thực tế, tập luyện calisthenics nặng, không vi phạm chính sách.",
-  "gemini4": null,
+  "hook_3s": "Chàng trai thực hiện động tác muscle up với tạ nặng +57.5kg.",
+  "goi_y_caption": "Sức mạnh kinh khủng với tạ nặng +57.5kg! 💪🔥 #calisthenics #muscleup",
+  "ly_do": "Video thể thao, calisthenics thực tế, không vi phạm chính sách.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Clip tập gym kéo xà thêm 100kg dưới 1 giây rất ấn tượng, không có lỗi vi phạm hay watermark.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "other",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
   "videos": [
    {
     "dat": true,
@@ -31764,9 +31775,39 @@
     "ly_do": "Video thể thao thực tế, tập luyện calisthenics, không vi phạm chính sách.",
     "url": "https://www.youtube.com/watch?v=LhuOGyzUWA8",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "calisthenics",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Chàng trai thực hiện động tác muscle up với tạ nặng +57.5kg.",
+    "goi_y_caption": "Sức mạnh kinh khủng với tạ nặng +57.5kg! 💪🔥 #calisthenics #muscleup",
+    "ly_do": "Video thể thao, calisthenics thực tế, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=9JUDZUwzLec",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "fitness and calisthenics",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Never fell slow & controlled propaganda Pulling +100kg under 1s",
+    "goi_y_caption": "Pulling heavy weight with explosive power! #fitness #calisthenics",
+    "ly_do": "Video fitness tập thể hình không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=EVVtl_w2uSY",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-22T22:37:51"
+  "luc": "2026-12-22T22:38:08"
  },
  "UC15EMNqNx4wBh--qZ4K_NlQ": {
   "cid": "UC15EMNqNx4wBh--qZ4K_NlQ",
@@ -31821,16 +31862,18 @@
   "cid": "UCJ6kV3vv5Ha1CpLjybfPgxQ",
   "handle": "@DominoPulse",
   "ten": "Domino Pulse",
-  "dat": true,
-  "diem": 8.0,
+  "dat": false,
+  "diem": 4.0,
   "chu_de_lon": "satisfying",
-  "ngach_nho": "domino chain reaction",
+  "ngach_nho": "animation",
   "faceless": true,
   "co_watermark": false,
-  "vi_pham": [],
-  "hook_3s": "Hiệu ứng domino iPhone kích thích thị giác ngay từ giây đầu tiên.",
-  "goi_y_caption": "Chuỗi domino điện thoại cực kỳ thỏa mãn! Bạn có đếm kịp không? #shorts #satisfying #domino",
-  "ly_do": "Video visual thỏa mãn trực quan, phù hợp làm nội dung faceless thu hút follower.",
+  "vi_pham": [
+   "kids/cartoons for children"
+  ],
+  "hook_3s": "Hiệu ứng domino iPhone cực kỳ mãn nhãn ngay từ giây đầu tiên.",
+  "goi_y_caption": "Xem màn đổ domino iPhone đỉnh cao này nhé! #shorts #satisfying #domino",
+  "ly_do": "Video này là hoạt hình dành cho trẻ em, thuộc danh mục bị từ chối.",
   "gemini4": null,
   "videos": [
    {
@@ -31862,9 +31905,41 @@
     "ly_do": "Video thoả mãn điều kiện nội dung satisfying, không vi phạm chính sách.",
     "url": "https://www.youtube.com/watch?v=G-wNggdzVHU",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "animation",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "kids/cartoons for children"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video này là hoạt hình dành cho trẻ em, thuộc danh mục bị từ chối.",
+    "url": "https://www.youtube.com/watch?v=F7r5KCQtaJA",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "domino effect satisfying",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Hiệu ứng domino iPhone cực kỳ mãn nhãn ngay từ giây đầu tiên.",
+    "goi_y_caption": "Xem màn đổ domino iPhone đỉnh cao này nhé! #shorts #satisfying #domino",
+    "ly_do": "Video hoàn toàn phù hợp để reup với nội dung satisfying mãn nhãn, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=ivsd2g5BuCc",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-22T22:39:29"
+  "luc": "2026-12-22T22:38:31"
  },
  "UCVvE8kQTuZEykvMFZBVzftg": {
   "cid": "UCVvE8kQTuZEykvMFZBVzftg",
@@ -31986,16 +32061,18 @@
   "cid": "UCDlRSZcVu7sPQ_ZICi4Nk8w",
   "handle": "@Pytho-96",
   "ten": "PYTHO /96",
-  "dat": true,
-  "diem": 8.5,
+  "dat": false,
+  "diem": 4.5,
   "chu_de_lon": "nghe thuat / thu cong",
-  "ngach_nho": "glassblowing art",
+  "ngach_nho": "glass blowing",
   "faceless": true,
   "co_watermark": false,
-  "vi_pham": [],
-  "hook_3s": "Video shows an artisan shaping hot glowing glass in a metal mold.",
-  "goi_y_caption": "Watch molten glass transform into an incredible jaguar sculpture! 🐆✨ #glassart #crafts #satisfying",
-  "ly_do": "Video thu cong thoi thuy tinh dep mat, phu hop lam noi dung re-upload cho kenh TikTok khong lo mặt.",
+  "vi_pham": [
+   "realistic-looking AI-generated footage shown as real"
+  ],
+  "hook_3s": "The video immediately shows the molten glass being shaped into a jaguar head, which is visually engaging.",
+  "goi_y_caption": "Watch this incredible glass blowing process! 🐆✨ #glassblowing #art #craft #satisfying",
+  "ly_do": "Video la do AI tao ra duoc nhung lam giong nhu that ve viec do kim luong vao khuon hinh dan guitar.",
   "gemini4": null,
   "videos": [
    {
@@ -32027,9 +32104,41 @@
     "ly_do": "Video thu cong thuy tinh dep mat, phu hop lam noi dung faceless.",
     "url": "https://www.youtube.com/watch?v=HRmtO7wXZic",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "glass blowing",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video immediately shows the molten glass being shaped into a jaguar head, which is visually engaging.",
+    "goi_y_caption": "Watch this incredible glass blowing process! 🐆✨ #glassblowing #art #craft #satisfying",
+    "ly_do": "Video quay cận cảnh quá trình thổi thủy tinh tạo hình con báo rất bắt mắt và thu hút người xem.",
+    "url": "https://www.youtube.com/watch?v=NB5lMC6IfMU",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 1,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "metal casting art",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "realistic-looking AI-generated footage shown as real"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video la do AI tao ra duoc nhung lam giong nhu that ve viec do kim luong vao khuon hinh dan guitar.",
+    "url": "https://www.youtube.com/watch?v=sVIhwKnBTCU",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-22T22:40:03"
+  "luc": "2026-12-22T22:39:01"
  },
  "UCJ5cFr_qmmSmKh0ccBv1IBQ": {
   "cid": "UCJ5cFr_qmmSmKh0ccBv1IBQ",
@@ -32042,10 +32151,21 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Hand carving wood with a chisel creating satisfying ASMR sounds.",
-  "goi_y_caption": "Satisfying wood carving technique! #woodworking #asmr #crafts",
-  "ly_do": "Video thủ công gỗ có âm thanh ASMR rất thích hợp làm nội dung reupload cho kênh TikTok.",
-  "gemini4": null,
+  "hook_3s": "Người thợ dùng đục và búa để đục gỗ theo đường viền đã vẽ.",
+  "goi_y_caption": "Kỹ thuật đục gỗ cực đỉnh và mãn nhãn! #woodworking #diy #satisfying",
+  "ly_do": "Video thủ công gỗ sạch sẽ, thỏa mãn, không vi phạm chính sách.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video đục gỗ ASMR thật rất cuốn và thư giãn, không có lời thoại hay vi phạm.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "asmr",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
   "videos": [
    {
     "dat": true,
@@ -32076,9 +32196,39 @@
     "ly_do": "Video ASMR che tac go thu vi va thoa man, phu hop lam noi dung chia se.",
     "url": "https://www.youtube.com/watch?v=QBfeGDs3Umo",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "wood carving",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người thợ dùng đục và búa để đục gỗ theo đường viền đã vẽ.",
+    "goi_y_caption": "Kỹ thuật đục gỗ cực đỉnh và mãn nhãn! #woodworking #diy #satisfying",
+    "ly_do": "Video thủ công gỗ sạch sẽ, thỏa mãn, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=S1tkTejTeMc",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "woodworking asmr",
+    "kieu_noi_dung": "asmr",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "",
+    "goi_y_caption": "Oddly satisfying woodworking ASMR art.",
+    "ly_do": "Video thoa man tieu chi, noi dung lam do go thu cong asmr.",
+    "url": "https://www.youtube.com/watch?v=UKbdRCXskXI",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-22T22:40:23"
+  "luc": "2026-12-22T22:39:41"
  },
  "UC_4eAzO0eud9QXzvD1YvK6g": {
   "cid": "UC_4eAzO0eud9QXzvD1YvK6g",
@@ -32091,10 +32241,21 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Video nặn đất nheo thu hút ngay từ giây đầu tiên với hình ảnh biến đổi nhanh.",
-  "goi_y_caption": "Biến đổi cục đất sét thành Siren Head siêu đỉnh trong 10 giây! 🚨",
-  "ly_do": "Video thoả mãn các tiêu chí làm nội dung nghệ thuật thủ công không vi phạm bản quyền.",
-  "gemini4": null,
+  "hook_3s": "Quá trình nhào nặn cục đất sét tím thành hình Siren Head trong 10 giây.",
+  "goi_y_caption": "Sculpting Siren Head from one clay bar! 💜🚨",
+  "ly_do": "Video làm đồ thủ công từ đất sét hoàn toàn phù hợp để reup.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video nặn đất sét biến hình Siren Head thành 2 quái vật ngắn gọn, dễ hiểu, không có lỗi vi phạm hay watermark.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
   "videos": [
    {
     "dat": true,
@@ -32125,9 +32286,39 @@
     "ly_do": "Video thủ công nặn đất sét an toàn, hấp dẫn và dễ thu hút lượt xem.",
     "url": "https://www.youtube.com/watch?v=F-2OKgEdcjE",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "clay sculpting",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Quá trình nhào nặn cục đất sét tím thành hình Siren Head trong 10 giây.",
+    "goi_y_caption": "Sculpting Siren Head from one clay bar! 💜🚨",
+    "ly_do": "Video làm đồ thủ công từ đất sét hoàn toàn phù hợp để reup.",
+    "url": "https://www.youtube.com/watch?v=gn3puULuKKw",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "clay art",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Nguời dùng biến một tượng đất nặn thành hai con vật khác.",
+    "goi_y_caption": "Biến tượng đất nặn cũ thành 2 quái vật siu ngộ nghÄ©nh chỉ trong 10 giây! 💚",
+    "ly_do": "Video sáng tạo thủ công đất nặn thú vị, hợp nâng tầm tài khoản faceless.",
+    "url": "https://www.youtube.com/watch?v=nil5wQKY5t8",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-22T22:40:34"
+  "luc": "2026-12-22T22:40:14"
  },
  "UCs8aFalGsl9zNW3CEI5h3sg": {
   "cid": "UCs8aFalGsl9zNW3CEI5h3sg",
@@ -32324,5 +32515,563 @@
    }
   ],
   "luc": "2026-12-22T22:42:26"
+ },
+ "UCdiLy1VQ6lATliJT_idA2PQ": {
+  "cid": "UCdiLy1VQ6lATliJT_idA2PQ",
+  "handle": "@OceansofFear",
+  "ten": "Oceans of Fear",
+  "dat": false,
+  "diem": 4.0,
+  "chu_de_lon": "hai",
+  "ngach_nho": "AI monster shark",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "realistic-looking AI-generated footage shown as real"
+  ],
+  "hook_3s": "A woman looks terrified on a ship deck at night, claiming something is in the water.",
+  "goi_y_caption": "I swear something was following us out there... 🌊😱 #scary #thalassophobia #ocean",
+  "ly_do": "Video sử dụng hình ảnh AI tạo sinh mô tả cá mập khổng lồ nhưng mang tính chất lừa gạt là cảnh quay thật.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "hai",
+    "ngach_nho": "AI monster shark",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "realistic-looking AI-generated footage shown as real"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video sử dụng hình ảnh AI tạo sinh mô tả cá mập khổng lồ nhưng mang tính chất lừa gạt là cảnh quay thật.",
+    "url": "https://www.youtube.com/watch?v=RPHscV1FOYA",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "scary ocean encounters",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A woman looks terrified on a ship deck at night, claiming something is in the water.",
+    "goi_y_caption": "I swear something was following us out there... 🌊😱 #scary #thalassophobia #ocean",
+    "ly_do": "Video ghi lại cảnh tượng đáng sợ ngoài biển đêm, phù hợp với ngách nội dung giật gân, không vi phạm.",
+    "url": "https://www.youtube.com/watch?v=gR7bSWVPYmo",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T22:42:47"
+ },
+ "UCDyF3ZFZSe4-jRaJ-C8HOsQ": {
+  "cid": "UCDyF3ZFZSe4-jRaJ-C8HOsQ",
+  "handle": "@MMPaintingbyMahesh",
+  "ten": "MM Painting by Mahesh",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "nha cua / xay dung",
+  "ngach_nho": "wall texture painting",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Thợ sơn đang tạo hoa văn nghệ thuật cho cột nhà",
+  "goi_y_caption": "Cách tạo hiệu ứng sơn tường và cột nhà cực độc đáo! #homedecor #painting #diy",
+  "ly_do": "Video ngắn quay cận cảnh quá trình trang trí sơn cột nhà đẹp mắt, phù hợp làm nội dung DIY và trang trí nhà cửa.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay that qua trinh quet son anh dong len tuong hoa van rat bat mat, khong can nghe loi va khong co watermark.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "wall texture painting",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Thợ sơn đang tạo hoa văn nghệ thuật cho cột nhà",
+    "goi_y_caption": "Cách tạo hiệu ứng sơn tường và cột nhà cực độc đáo! #homedecor #painting #diy",
+    "ly_do": "Video ngắn quay cận cảnh quá trình trang trí sơn cột nhà đẹp mắt, phù hợp làm nội dung DIY và trang trí nhà cửa.",
+    "url": "https://www.youtube.com/watch?v=eoVsviYjB3k",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "trang trí tường",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Cận cảnh thợ sơn đang tạo hiệu ứng hoa văn ánh đồng lên tường.",
+    "goi_y_caption": "Biến bức tường nhà bạn thành tác phẩm nghệ thuật với hiệu ứng ánh đồng cực đẹp!",
+    "ly_do": "Video hướng dẫn DIY trang trí tường bằng sơn ánh đồng đẹp mắt, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=NdeMivn8nS4",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T22:40:47"
+ },
+ "UC47x9oVsxJR_t9w4H1Do74A": {
+  "cid": "UC47x9oVsxJR_t9w4H1Do74A",
+  "handle": "@gemirich",
+  "ten": "Gemyrich",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "clothing/gadgets",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "This hoodie is going viral because it's perfect for people who can't stop fidgeting.",
+  "goi_y_caption": "The ultimate anti-stress hoodie for everyone! 🤯🧥 #fidget #hoodie #viral",
+  "ly_do": "Video review san pham doc la, thu hút nguoi xem tot.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "clothing/gadgets",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "This hoodie is going viral because it's perfect for people who can't stop fidgeting.",
+    "goi_y_caption": "The ultimate anti-stress hoodie for everyone! 🤯🧥 #fidget #hoodie #viral",
+    "ly_do": "Video review san pham doc la, thu hút nguoi xem tot.",
+    "url": "https://www.youtube.com/watch?v=XpMDFM76A8o",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "science facts",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Diving head first into snow like this can seriously hurt you.",
+    "goi_y_caption": "Be careful when jumping into snow! ❄️ #sciencefacts #winter",
+    "ly_do": "Video chia sẻ kiến thức khoa học về tuyết và các tình huống thực tế, phù hợp làm nội dung faceless.",
+    "url": "https://www.youtube.com/watch?v=V8zhc6tl1Yc",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T22:43:13"
+ },
+ "UCBWEUKvUCur5NJhEOe2JYrQ": {
+  "cid": "UCBWEUKvUCur5NJhEOe2JYrQ",
+  "handle": "@otaku-editt",
+  "ten": "OTAKUEDIT",
+  "dat": false,
+  "diem": 0.0,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "movie edit",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "copyrighted movie/TV/anime/pro sports/music video clips"
+  ],
+  "hook_3s": "Dobby the house elf walking and being treated badly.",
+  "goi_y_caption": "Why Dobby chose Harry 💔 #harrypotter #dobby #shorts",
+  "ly_do": "Video chứa các đoạn clip bản quyền từ phim Harry Potter.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "movie edit",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "copyrighted movie/TV/anime/pro sports/music video clips"
+    ],
+    "hook_3s": "Dobby the house elf walking and being treated badly.",
+    "goi_y_caption": "Why Dobby chose Harry 💔 #harrypotter #dobby #shorts",
+    "ly_do": "Video chứa các đoạn clip bản quyền từ phim Harry Potter.",
+    "url": "https://www.youtube.com/watch?v=xert_WVZtTg",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "hai",
+    "ngach_nho": "Harry Potter fan edit",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "copyrighted movie/TV/anime/pro sports/music video clips"
+    ],
+    "hook_3s": "Video sử dụng đoạn cắt từ phim Harry Potter với nhân vật chính Ginny và Potter.",
+    "goi_y_caption": "A love left unspoken between Potter and Ginny... ❤️ #harrypotter #ginny #edit",
+    "ly_do": "Video vi phạm chính sách sử dụng nội dung bản quyền từ phim điện ảnh Harry Potter.",
+    "url": "https://www.youtube.com/watch?v=SxtMHeA9aTo",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T22:43:23"
+ },
+ "UCf4k8_zpeCEakOraUyNJP6w": {
+  "cid": "UCf4k8_zpeCEakOraUyNJP6w",
+  "handle": "@dailyrankshq-f2z",
+  "ten": "DailyRanksHQ",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "the thao",
+  "ngach_nho": "water slide compilation",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Tong hop cac khoanh khac truot nuoc an tuong va thu vi.",
+  "goi_y_caption": "Best water slide moments ever! 🌊 #waterslide #awesome #shorts",
+  "ly_do": "Video tong hop cac khoanh khac truot nuoc giai tri phu hop de phat trien kenh TikTok faceless.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "water slide compilation",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Tong hop cac khoanh khac truot nuoc an tuong va thu vi.",
+    "goi_y_caption": "Best water slide moments ever! 🌊 #waterslide #awesome #shorts",
+    "ly_do": "Video tong hop cac khoanh khac truot nuoc giai tri phu hop de phat trien kenh TikTok faceless.",
+    "url": "https://www.youtube.com/watch?v=1i3EZSzFhYE",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_niche": "trick shots",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video tổng hợp các khoảnh khắc có độ chính xác hoàn hảo đầy ấn tượng.",
+    "goi_y_caption": "Ranking the best perfect accuracy moments! 🎯 Which one was your favorite?",
+    "ly_do": "Video tổng hợp các pha xử lý chính xác xuất sắc, nội dung hấp dẫn và không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=InbAdyMqY4Y",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T22:43:34"
+ },
+ "UCr6Ne7XQ1XS5GcFdS8IdjFQ": {
+  "cid": "UCr6Ne7XQ1XS5GcFdS8IdjFQ",
+  "handle": "@ironweldingid",
+  "ten": "Iron Welding",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "ky thuat han thep",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Mẹo hàn góc thép vuông cực chắc với que hàn làm thanh căn",
+  "goi_y_caption": "Clean welding technique for joining thick steel plates 🔥 #welding #metalwork #diy #satisfying #craft",
+  "ly_do": "Video quay thật kỹ thuật hàn thép đẹp mắt, âm thanh ASMR rõ ràng, không lời nói và không có watermark.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video thuc te ngan gon, de hieu, khong can loi thoai va co tinh ung dung cao.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "ky thuat han thep",
+    "kieu_noi_dung": "asmr",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Mẹo hàn góc thép vuông cực chắc với que hàn làm thanh căn",
+    "goi_y_caption": "Clean welding technique for joining thick steel plates 🔥 #welding #metalwork #diy #satisfying #craft",
+    "ly_do": "Video quay thật kỹ thuật hàn thép đẹp mắt, âm thanh ASMR rõ ràng, không lời nói và không có watermark.",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Video quay cảnh thợ hàn thực tế dùng que hàn làm thanh căn, hàn nhiều lớp nối hai tấm thép góc vuông, gõ xỉ và chải sạch mối hàn, đúng chủ đề sửa chữa / tự làm.",
+    "url": "https://www.youtube.com/watch?v=ixV6Mf811Rs",
+    "nguon": "agy_neon"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "meo cat han sat hop",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Canh dau X do chi ra khe ho khi ghep sat hop vao tru vuong.",
+    "goi_y_caption": "Simple trick to cut square metal tubes for a perfect joint #welding #diy #metalwork",
+    "ly_do": "Video thuc te ngan gon, de hieu, khong can loi thoai va co tinh ung dung cao.",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Video quay canh tho dung but va thuoc de danh dau, cat goc cheo 2 thanh sat hop sao cho khit voi tru vuong o giua.",
+    "url": "https://www.youtube.com/watch?v=mEppiB-DkPc",
+    "nguon": "agy_neon"
+   }
+  ],
+  "luc": "2026-12-22T22:42:41",
+  "de_bai": "sửa chữa / tự làm",
+  "cho_chon": {
+   "cid": "UCr6Ne7XQ1XS5GcFdS8IdjFQ",
+   "ten": "Iron Welding",
+   "handle": "@ironweldingid",
+   "key": "metal welding fabrication project shorts",
+   "sub": null,
+   "nguon": "gemini_yt",
+   "pb": 2,
+   "quoc_gia": "Indonesia",
+   "so_video": 794,
+   "tong_view": 813634961,
+   "links": [],
+   "tiktok_html": [],
+   "view_tb": 1024729,
+   "so_shorts_mau": 60,
+   "shorts_1k": 40,
+   "trung_vi": 5900,
+   "so_dai_mau": 0,
+   "dai_1k": 0,
+   "chia_phan": false,
+   "mau": [
+    "professional welder",
+    "Novice welders are guaranteed to qualify after completing the large gap vertical welding t",
+    "professional welders always display the best techniques as a lesson for beginners. #iron #",
+    "best welding category iro welding training #iron #welding",
+    "When the square metal is of different sizes, it will be easy for you to find it with great",
+    "the right trick when you make a metal stair railing connection #shortvideo",
+    "Your metalworking knowledge will increase with the number of trucks you know #shortvideo",
+    "great trick when you work as a metal worker #shortvideo"
+   ],
+   "trung_vi_chung": 5900,
+   "ngon_ngu": "en",
+   "en": 1.0,
+   "hindi": 0.0,
+   "tiktok": [
+    {
+     "u": "ironweldingid",
+     "ten": "Iron Welding",
+     "follower": 7,
+     "video": 1,
+     "bio": "I hope this Profile is useful and don't forget to follow!!",
+     "xanh": false,
+     "nguon": "embed"
+    },
+    {
+     "u": "ironwelding",
+     "ten": "user7344868810224",
+     "follower": 4,
+     "video": 0,
+     "bio": "",
+     "xanh": false,
+     "nguon": "embed"
+    }
+   ],
+   "dat": true,
+   "gemini": {
+    "diem": 8.0,
+    "ngach": "ky thuat han thep",
+    "hook": "Mẹo hàn góc thép vuông cực chắc với que hàn làm thanh căn"
+   }
+  }
+ },
+ "UC2l75RzT-90ylk8RnkUchLg": {
+  "cid": "UC2l75RzT-90ylk8RnkUchLg",
+  "handle": "@RonniesWorkshop",
+  "ten": "Ronnie's Workshop",
+  "dat": true,
+  "diem": 7.0,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "meo moc / do dac",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Canh can canh moc thuoc cuon bi long tren thanh go",
+  "goi_y_caption": "Mẹo dùng thước cuộn cực chuẩn cho thợ mộc mới bắt đầu #diy #woodworking #tapemeasure",
+  "ly_do": "Video thực tế hướng dẫn mẹo đo gỗ chính xác bằng thước cuộn, không watermark, không vi phạm.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay cận cảnh thành phẩm mộc rõ nét, không lời thoại, không watermark và không vi phạm.",
+   "diem": 6,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "meo moc / do dac",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Canh can canh moc thuoc cuon bi long tren thanh go",
+    "goi_y_caption": "Mẹo dùng thước cuộn cực chuẩn cho thợ mộc mới bắt đầu #diy #woodworking #tapemeasure",
+    "ly_do": "Video thực tế hướng dẫn mẹo đo gỗ chính xác bằng thước cuộn, không watermark, không vi phạm.",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Người quay dùng tay đo thanh gỗ bằng thước cuộn (canh từ vạch 2 inch) và đánh dấu bằng dao rọc giấy thay vì bút chì, đúng kỹ thuật xưởng mộc tự làm.",
+    "url": "https://www.youtube.com/watch?v=MllrrpbKjQQ",
+    "nguon": "agy_neon"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "woodworking rustic bench",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Quay cận cảnh chiếc ghế gỗ rustic hoàn thiện trong xưởng mộc kèm nhạc nền sôi động.",
+    "goi_y_caption": "Would you build this rustic wooden bench? #woodworking #diy #rusticdecor #furniture",
+    "ly_do": "Video quay cận cảnh thành phẩm mộc rõ nét, không lời thoại, không watermark và không vi phạm.",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Video quay chiếc ghế băng gỗ tự đóng phong cách rustic trên bàn xưởng mộc kèm chữ gợi ý cách tự làm.",
+    "url": "https://www.youtube.com/watch?v=FYhD5pNTu_o",
+    "nguon": "agy_neon"
+   }
+  ],
+  "luc": "2026-12-22T22:43:13",
+  "de_bai": "sửa chữa / tự làm",
+  "cho_chon": {
+   "cid": "UC2l75RzT-90ylk8RnkUchLg",
+   "ten": "Ronnie's Workshop",
+   "handle": "@RonniesWorkshop",
+   "key": "diy woodworking build step by step shorts",
+   "sub": null,
+   "nguon": "gemini_yt",
+   "pb": 2,
+   "quoc_gia": "United States",
+   "so_video": 253,
+   "tong_view": 8094087,
+   "links": [
+    "ronniesworkshop.com/ronnies-free-members-list",
+    "etsy.com/shop/WoodworksbyRonnie",
+    "link.amazon/B0atuOwPe",
+    "apps.apple.com/us/app/miter-angle-calculator/id1591826245",
+    "play.google.com/store/apps/details?id=com.miterangle.miterangle"
+   ],
+   "tiktok_html": [],
+   "view_tb": 31992,
+   "so_shorts_mau": 60,
+   "shorts_1k": 39,
+   "trung_vi": 6100,
+   "so_dai_mau": 0,
+   "dai_1k": 0,
+   "chia_phan": false,
+   "mau": [
+    "65 or Older? Don’t Miss This 2026 Tax Break!",
+    "Struggling with X-Bracing Angles? Try This!",
+    "I Built This From Scratch",
+    "When Kids Outgrow Their First Picnic Table",
+    "When Woodworking Humbles You",
+    "You Aren’t a Diy’er Without…",
+    "These are NOT the Same Tool",
+    "Did You Really Buy a 4x4?"
+   ],
+   "trung_vi_chung": 6100,
+   "ngon_ngu": "en",
+   "en": 1.0,
+   "hindi": 0.0,
+   "tiktok": [],
+   "dat": true,
+   "gemini": {
+    "diem": 7.0,
+    "ngach": "meo moc / do dac",
+    "hook": "Canh can canh moc thuoc cuon bi long tren thanh go"
+   }
+  }
+ },
+ "UCq0iooddTCXWj9EnjVemv6w": {
+  "cid": "UCq0iooddTCXWj9EnjVemv6w",
+  "handle": "@NovaForgeFlow",
+  "ten": "Nova Forge Flow",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "nha cua / xay dung",
+  "ngach_nho": "gardening and landscaping DIY",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Woman adding soil to a pot to create a garden feature",
+  "goi_y_caption": "A small garden idea that changes everything 🌿☀️",
+  "ly_do": "Video huong dan DIY lam tieu canh cay va phun nuoc ngoai troi, phu hop de phat trien kenh TikTok.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "gardening and landscaping DIY",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Woman adding soil to a pot to create a garden feature",
+    "goi_y_caption": "A small garden idea that changes everything 🌿☀️",
+    "ly_do": "Video huong dan DIY lam tieu canh cay va phun nuoc ngoai troi, phu hop de phat trien kenh TikTok.",
+    "url": "https://www.youtube.com/watch?v=ARc6xh56rqI",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "DIY, nghe thuat / thu cong",
+    "ngach_niche": "Concrete and leaf craft",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A person pouring sand onto a table to start making a leaf-shaped sink.",
+    "goi_y_caption": "Who knew a simple leaf could turn into this luxury sink?! 🍃✨ #DIY #Craft #HomeImprovement",
+    "ly_do": "Video huong dan DIY lam chau rua tu la cay rat thu vi va phu hop de phat trien kenh.",
+    "url": "https://www.youtube.com/watch?v=SX4ioAJP0e8",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T22:43:54"
  }
 }

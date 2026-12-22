@@ -28,6 +28,9 @@ class T(unittest.TestCase):
         ds, hong = self._doc({"thi_nghiem_la.json": {"bat_dau": N(1), "so_ket_qua": N(-6), "trang_thai": "dang_chay", "x": 1}})
         self.assertEqual((ds, hong), ([], ["thi_nghiem_la.json"]))
 
+    def test_khong_nick_thi_bo_qua(self):
+        self.assertEqual(self._doc({"thi_nghiem_r.json": {"bat_dau": N(9), "so_ket_qua": N(3), "nick": []}}), ([], []))
+
     def test_da_chot(self):
         nick = [{"pid": 1, "nhom": "T"}, {"pid": 2, "nhom": "C"}]
         ds, _ = self._doc({"thi_nghiem_a.json": {"bat_dau": N(12), "so_ket_qua": N(5), "trang_thai": "xong_chua_ro", "nick": nick},

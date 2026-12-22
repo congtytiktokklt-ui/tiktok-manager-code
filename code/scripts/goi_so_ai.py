@@ -136,6 +136,9 @@ def goi() -> dict:
                "tang": x["n_tang"], "mau": x["n_fl"], "fl_tv": x["fl_trung_vi"], "tuoi": x["theo_tuoi"],
                "ts": x["trong_so"], "thu": x["thu"]} for x in cd if x["nick"] >= 3]
     quyet, theo = cho_duyet.chia()
+    # 22/12: truoc chi dua so luong → Van hanh khong biet viec nao, viec nam 13-16 ngay
+    for ma, ngay, v in cho_duyet.qua_han():
+        canh.append(("VANG", f"THEO DÕI QUÁ HẠN {ma} ({ngay} ngày): {str(v.get('viec', ''))[:140]} → {str(v.get('de_xuat', ''))[:140]} · kiểm thật rồi đóng/làm/đưa người dùng quyết HÔM NAY"))
     cho = {k: (v.get("viec") or k)[:90] for k, v in quyet.items()}
     den = "DO" if any(m == "DO" for m, _ in canh) else "VANG" if canh else "XANH"
     return {"cum": cum, "kiem": viec, "quet": quet, "moc": moc, "van_hanh": van_hanh, "theo_doi": len(theo), "may": (_j("data/may.json", {}) or {}).get("ma_may"), "den": den, "canh": [f"{m}: {c}" for m, c in canh],

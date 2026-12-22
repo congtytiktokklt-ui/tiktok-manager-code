@@ -13,6 +13,9 @@ LUAT (moi phien, moi nhan vien AI): xu ly xong / nguoi dung da quyet 1 viec → 
   py -X utf8 scripts/cho_duyet.py xong <ma> "<ket qua>"    bo khoi danh sach (luu lich su data/cho_duyet_xong.jsonl) + day web ngay
   py -X utf8 scripts/cho_duyet.py them <ma> "<viec>" "<de xuat>" [--theo-doi]
   py -X utf8 scripts/cho_duyet.py loai <ma> quyet|theo_doi
+  py -X utf8 scripts/cho_duyet.py han <ma> <yyyy-mm-dd> "<ly do>"   gia han viec theo doi (phai co ly do)
+  22/12: viec theo_doi co HAN (--han=yyyy-mm-dd khi them, mac dinh tu_ngay + 3 ngay). Qua han → goi_so_ai bao tung viec
+  cho phien Van hanh 12:00 (truoc do chi dua CON SO nen khong ai kiem, viec 09/12 nam toi 22/12).
   them --khong-day vao xong/them/loai neu khong muon day web (vd dang sua nhieu muc, day 1 lan cuoi).
 """
 from __future__ import annotations
@@ -51,6 +54,30 @@ def chia(d: dict | None = None) -> tuple[dict, dict]:
     d = doc() if d is None else d
     q = {k: v for k, v in d.items() if isinstance(v, dict) and loai(v) == "quyet"}
     return q, {k: v for k, v in d.items() if k not in q}
+
+
+NGAY_THEO_DOI = 3
+
+
+def _ngay(s) -> dt.date | None:
+    s = str(s or "").strip()
+    try: return dt.date.fromisoformat(s[:10])
+    except ValueError: pass
+    try:   # kieu cu "06/12"
+        n = dt.datetime.strptime(f"{s[:5]}/{dt.date.today().year}", "%d/%m/%Y").date()
+        return n if n <= dt.date.today() else n.replace(year=n.year - 1)
+    except ValueError: return None
+
+
+def qua_han(d: dict | None = None, nay: dt.date | None = None) -> list[tuple[str, int, dict]]:
+    """→ [(ma, so ngay da mo, viec)] viec theo_doi den/qua han, cu nhat truoc. Khong doc duoc ngay → coi la qua han."""
+    nay = nay or dt.date.today(); ra = []
+    for k, v in chia(d)[1].items():
+        if not isinstance(v, dict): continue
+        tu = _ngay(v.get("tu_ngay"))
+        han = _ngay(v.get("han")) or (tu + dt.timedelta(days=NGAY_THEO_DOI) if tu else nay)
+        if han <= nay: ra.append((k, (nay - tu).days if tu else 999, v))
+    return sorted(ra, key=lambda x: -x[1])
 
 
 def day_web() -> None:
@@ -169,7 +196,16 @@ def xu_ly() -> int:
             return 1
         v = {"viec": a[2], "de_xuat": a[3] if len(a) > 3 else "", "tu_ngay": dt.date.today().isoformat(),
              "loai": "theo_doi" if "--theo-doi" in sys.argv else "quyet", "da_nhac_qua_han": False}
+        if (d.get(ma) or {}).get("tu_ngay"): v["tu_ngay"] = d[ma]["tu_ngay"]   # 22/12: ghi de khong duoc lam viec cu thanh moi
+        han = next((x[6:] for x in sys.argv if x.startswith("--han=")), "")
+        if han:
+            if not _ngay(han): print("Hạn phải dạng yyyy-mm-dd"); return 2
+            v["han"] = han
         d[ma] = {**d.get(ma, {}), **v}; ghi(d); print(f"Đã ghi '{ma}' ({v['loai']}).")
+    elif lenh == "han" and len(a) >= 4:
+        if a[1] not in d: print(f"Không có việc '{a[1]}'"); return 1
+        if not _ngay(a[2]): print("Hạn phải dạng yyyy-mm-dd"); return 2
+        d[a[1]].update(han=a[2], ly_do_han=a[3]); ghi(d); print(f"'{a[1]}' hạn mới {a[2]}")
     elif lenh == "loai" and len(a) >= 3 and a[2] in ("quyet", "theo_doi"):
         if a[1] not in d: print(f"Không có việc '{a[1]}'"); return 1
         if a[2] == "quyet":

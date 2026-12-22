@@ -94,7 +94,9 @@ def chay():
                      "Kiểm tra lại video và kênh gốc trước khi đề xuất đổi. Phải hỏi người dùng trước khi đổi kênh.")):
                 if ds:
                     d[ma] = {"viec": f"{len(ds)} {viec}: " + " ".join(f"#{x['pid']}" for x in ds[:30]),
-                             "de_xuat": lam, "tu_ngay": f"{dt.date.today()}", "loai": "theo_doi"}
+                             "de_xuat": lam, "loai": "theo_doi",
+                             # 22/12: con ket thi giu ngay bat dau, truoc ghi lai ngay moi moi luot nen khong thay ket bao lau
+                             "tu_ngay": (d.get(ma) or {}).get("tu_ngay") or f"{dt.date.today()}"}
                 else:
                     d.pop(ma, None)   # het ket → tu dong tin
             cd.ghi(d)

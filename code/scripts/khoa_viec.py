@@ -12,20 +12,39 @@ Giu bi tu choi (thoat ma 2) neu nick/file da co phien khac giu -> phai cho, hoac
 """
 import json, os, sys
 from datetime import datetime, timedelta
+from contextlib import contextmanager
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S)
 TEP = os.path.join(DA, "data", "khoa_viec.json")
 
 
+@contextmanager
+def _khoa_so():
+    """Giu ca buoc doc, kiem tra va ghi. Hai cua so khong duoc cung nhan mot viec."""
+    import msvcrt
+    with open(TEP + ".lock", "a+b") as f:
+        f.seek(0)
+        msvcrt.locking(f.fileno(), msvcrt.LK_LOCK, 1)
+        try:
+            yield
+        finally:
+            f.seek(0)
+            msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+
+
 def _doc():
-    try: ds = json.load(open(TEP, encoding="utf-8"))
-    except (OSError, ValueError): ds = []
+    try:
+        with open(TEP, encoding="utf-8") as f:
+            ds = json.load(f)
+    except FileNotFoundError:
+        ds = []
     bay = datetime.now().isoformat(timespec="seconds")
     return [x for x in ds if x.get("het", "") > bay]   # bo cho giu da het han
 
 
 def _ghi(ds):
     tam = TEP + ".tmp"
-    json.dump(ds, open(tam, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    with open(tam, "w", encoding="utf-8") as f:
+        json.dump(ds, f, ensure_ascii=False, indent=1)
     os.replace(tam, TEP)
 
 
@@ -35,6 +54,7 @@ def ai_giu(nick=(), file=()):
     return [x for x in _doc() if nick & set(x.get("nick", [])) or file & set(x.get("file", []))]
 
 
+@_khoa_so()
 def giu(phien, viec, nick=(), file=(), gio=3.0):
     """True = giu duoc. False = phien khac dang giu (in ra ai)."""
     ds = _doc()
@@ -49,6 +69,7 @@ def giu(phien, viec, nick=(), file=(), gio=3.0):
     _ghi(ds); return True
 
 
+@_khoa_so()
 def tha(phien, viec=None):
     ds = _doc(); con = [x for x in ds if not (x["phien"] == phien and (viec is None or x["viec"] == viec))]
     _ghi(con); return len(ds) - len(con)

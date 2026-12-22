@@ -331,12 +331,17 @@ TEP_CHO_RANH = os.path.join(DA, "data", "web_cho_ranh.txt")
 
 
 def chat_dang_chay() -> int:
-    """So cuoc chat web dang chay o may nay (hoi web 8686 noi bo). Web khong tra loi → 0."""
+    """Dem ca chat dang cho. Neu khong chac web co ranh thi thu lai."""
     import urllib.request
     try:
         with urllib.request.urlopen("http://127.0.0.1:8686/chat/api/ds", timeout=10) as r:
-            return sum(1 for x in json.loads(r.read() or b"[]") if x.get("dang_chay"))
-    except Exception: return 0
+            return sum(1 for x in json.loads(r.read() or b"[]") if x.get("dang_chay") or x.get("vi_tri"))
+    except Exception as loi:
+        # Tu choi ket noi thuong do web chua bat. Timeout chua chac la web da tat.
+        import urllib.error
+        if isinstance(loi, urllib.error.URLError) and isinstance(loi.reason, ConnectionRefusedError):
+            return 0
+        return -1
 
 
 def khoi_dong_lai_web(cho_ranh: bool = True) -> str:
@@ -470,7 +475,10 @@ def main(a):
         while time.time() < het and ranh < 2:
             ranh = 0 if chat_dang_chay() else ranh + 1
             if ranh < 2: time.sleep(20)
-        print(khoi_dong_lai_web(cho_ranh=False))
+        if ranh >= 2:
+            print(khoi_dong_lai_web(cho_ranh=False))
+        else:
+            print("Web vẫn bận hoặc chưa kiểm tra được sau 3 giờ, giữ nguyên các cuộc chat.")
         try: os.remove(TEP_CHO_RANH)
         except OSError: pass
         return 0

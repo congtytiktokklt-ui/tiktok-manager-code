@@ -23,7 +23,7 @@ import uuid
 
 DA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 THU = os.path.join(DA, "data", "web_chat")
-TOI_DA_CHAY = 2
+TOI_DA_CHAY = 4  # Moi may. Cuoc thu 5 tro di doi theo thu tu gui.
 GIU_NGAY = 30
 MO_DAU = ("Ban dang tra loi qua WEB tren DIEN THOAI cua nguoi dung (khong phai ngoi truoc may). "
           "Tra loi tieng Viet, ngan, de doc tren man hinh nho; viec rui ro van phai hoi truoc nhu luat CLAUDE.md. "
@@ -39,6 +39,7 @@ TU_DONG = ("Người dùng vừa bấm", "Về việc chờ quyết", "Thí nghi
 _khoa = threading.Lock()
 _chay: dict = {}          # id → Popen | True (gemini)
 _cuoc: dict = {}          # 20/12: id → cuoc DANG CHAY (1 doi tuong chung cho luong doc + gui/xep hang → khong ghi de nhau)
+_doi: dict[str, dict] = {}  # Thu tu them vao dict la thu tu cho, moi cuoc chi co mot vi tri.
 _bi_dung: set = set()     # cuoc nguoi dung bam Dung (de bao dung ly do)
 TIMEOUT_CHAT = 1800   # 20/12: 600s cat ngang moi cau Opus nghi sau (4 lan loi 19–20/12) → 30 phut
 
@@ -94,6 +95,9 @@ def _ghi(c: dict) -> None:
 
 
 def danh_sach() -> list[dict]:
+    with _khoa:
+        chay = set(_chay)
+        vi_tri = {cid: i for i, cid in enumerate(_doi, 1)}
     ra = []
     for f in glob.glob(os.path.join(THU, "*.json")):
         try:
@@ -101,9 +105,9 @@ def danh_sach() -> list[dict]:
             with open(f, encoding="utf-8") as h: c = json.load(h)
             tin = c.get("tin") or []
             cuoi = next((m for m in reversed(tin) if m.get("ai") == "ai"), {})
-            ra.append({"id": c["id"], "tieu_de": c.get("tieu_de", ""), "sua": c.get("sua", 0), "dang_chay": c["id"] in _chay,
+            ra.append({"id": c["id"], "tieu_de": c.get("tieu_de", ""), "sua": c.get("sua", 0), "dang_chay": c["id"] in chay, "vi_tri": vi_tri.get(c["id"]),
                        "loi": bool(cuoi.get("loi")), "xem": " ".join((cuoi.get("chu") or "").split())[:100],
-                       "so_tin": sum(1 for m in tin if m.get("ai") == "ban"), "tu_dong": c.get("tieu_de", "").startswith(TU_DONG)})
+                       "so_tin": sum(1 for m in tin if m.get("ai") == "ban") + len(c.get("cho") or []), "tu_dong": c.get("tieu_de", "").startswith(TU_DONG)})
         except (OSError, ValueError, KeyError): pass
     return sorted(ra, key=lambda x: -x["sua"])
 
@@ -126,21 +130,45 @@ def gui(cid: str | None, chu: str, mo_hinh: str = "sonnet", nghi: str = "medium"
             return None, (f"Claude ở máy {toi} chưa đăng nhập. Bấm tab máy khác ở góc trên để chat (Claude máy kia điều khiển được cả máy {toi}). "
                           f"Muốn dùng máy {toi}: ngồi ở máy đó, mở tệp 'Dang nhap Claude nen' trên Desktop → Authorize.")
     with _khoa:
-        if cid and cid in _chay:   # 20/12: dang tra loi → xep hang, tu gui ngay khi xong (khong chan nua)
-            c = _cuoc.get(cid)
-            if c is None: return cid, "Claude đang trả lời tin trước — chờ xong hoặc bấm Dừng"
-            c.setdefault("cho", []).append({"chu": chu, "luc": time.time(), "mo_hinh": mo_hinh, "nghi": nghi})
-            c["sua"] = time.time(); _ghi(c)
-            return cid, "ok"
-        if len(_chay) >= TOI_DA_CHAY: return None, f"Máy đang chạy {TOI_DA_CHAY} cuộc chat — chờ 1 cuộc xong"
-        c = doc(cid) if cid else None
+        c = _cuoc.get(cid) or _doi.get(cid) or (doc(cid) if cid else None)
         if not c:
             c = {"id": uuid.uuid4().hex[:12], "tieu_de": ("Gemini: " + chu[:50]) if mo_hinh == "gemini" else chu[:60],
                  "tao": time.time(), "phien": None, "tin": []}
-        if c.get("cho"):   # tin xep hang con sot (web khoi dong lai giua chung) → gop vao tin nay
-            chu = "\n\n".join([x["chu"] for x in c["cho"]] + [chu]); c["cho"] = []
-        _bat_dau(c, chu, mo_hinh, nghi)
-    return c["id"], "ok"
+        cid = c["id"]
+        c.setdefault("cho", []).append({"chu": chu, "luc": time.time(), "mo_hinh": mo_hinh, "nghi": nghi})
+        c["sua"] = time.time()
+        _ghi(c)
+        if cid not in _chay:
+            _doi.setdefault(cid, c)
+            _chay_tiep()
+    return cid, "ok"
+
+
+def _chay_tiep() -> None:
+    """Goi trong _khoa. Cuoc vua xong co tin noi tiep se xep cuoi hang."""
+    while _doi and len(_chay) < TOI_DA_CHAY:
+        cid = next(iter(_doi))
+        c = _doi.pop(cid)
+        cho = c.get("cho") or []
+        if not cho:
+            continue
+        # Cac tin bo sung lien tiep cung cau hinh dung chung mot luot nhu truoc.
+        dau = cho[0]
+        n = 1
+        while n < len(cho) and all(cho[n].get(k) == dau.get(k) for k in ("mo_hinh", "nghi")):
+            n += 1
+        c["cho"] = cho[n:]
+        try:
+            _bat_dau(c, "\n\n".join(x["chu"] for x in cho[:n]), dau.get("mo_hinh", "sonnet"), dau.get("nghi", "medium"))
+        except Exception as loi:
+            _cuoc.pop(cid, None)
+            _chay.pop(cid, None)
+            m = c["tin"][-1]
+            m.update(chu=f"⚠ Không gửi được tin chờ: {loi}", xong=True, loi=True)
+            m.pop("buoc", None)
+            _ghi(c)
+        if cid not in _chay and c["cho"]:
+            _doi[cid] = c
 
 
 def _bat_dau(c: dict, chu: str, mo_hinh: str, nghi: str) -> None:
@@ -157,7 +185,7 @@ def _bat_dau(c: dict, chu: str, mo_hinh: str, nghi: str) -> None:
         return
     lenh = [tim_claude(), "-p", (" " + chu) if chu.startswith("-") else chu,   # tin bat dau bang "-" bi CLI hieu nham la tuy chon
             "--output-format", "stream-json", "--verbose", "--include-partial-messages", "--permission-mode", "auto",
-            "--model", MA_MO_HINH.get(mo_hinh, mo_hinh), "--effort", nghi, "--append-system-prompt", loi_dan()]
+            "--model", MA_MO_HINH.get(mo_hinh, mo_hinh), "--effort", nghi, "--append-system-prompt", loi_dan() + f" Khi sua file chung hoac ghi app, dung khoa_viec.py giu voi ten phien chat-{c['id']}, xong thi tha."]
     if c.get("phien"): lenh += ["--resume", c["phien"]]
     else: lenh += ["--name", "Web: " + chu[:40]]
     try:
@@ -172,20 +200,14 @@ def _bat_dau(c: dict, chu: str, mo_hinh: str, nghi: str) -> None:
 
 
 def _ket_thuc(cid: str) -> None:
-    """Het 1 luot tra loi: con tin xep hang → gui tiep ngay (cung phien); khong thi tha cho."""
+    """Tha cho va chuyen tin bo sung ve cuoi hang, van dung cung phien."""
     with _khoa:
         _bi_dung.discard(cid)
-        c = _cuoc.get(cid)
-        cho = (c or {}).get("cho") or []
-        if c and cho:
-            c["cho"] = []
-            try:
-                _bat_dau(c, "\n\n".join(x["chu"] for x in cho), cho[-1].get("mo_hinh", "sonnet"), cho[-1].get("nghi", "medium"))
-                return
-            except Exception as loi:
-                c["tin"].append({"ai": "ai", "chu": f"⚠ Không gửi được tin chờ: {loi}", "xong": True, "loi": True, "luc": time.time()})
-                _ghi(c)
-        _chay.pop(cid, None); _cuoc.pop(cid, None)
+        _chay.pop(cid, None)
+        c = _cuoc.pop(cid, None)
+        if c and c.get("cho"):
+            _doi[cid] = c
+        _chay_tiep()
 
 
 def _chay_gemini(cid: str, chu: str, ls_cu: list[dict]) -> None:
@@ -197,10 +219,12 @@ def _chay_gemini(cid: str, chu: str, ls_cu: list[dict]) -> None:
         kq, loi = gy.chat_nhanh(chu, ls_cu), False
     except Exception as e:
         kq, loi = f"⚠ Gemini lỗi: {e}", True
-    with _khoa:
-        m.update(chu=kq, loi=loi, xong=True, giay=round(time.time() - t0)); m.pop("buoc", None)
-        c["sua"] = time.time(); _ghi(c)
-    _ket_thuc(cid)
+    try:
+        with _khoa:
+            m.update(chu=kq, loi=loi, xong=True, giay=round(time.time() - t0)); m.pop("buoc", None)
+            c["sua"] = time.time(); _ghi(c)
+    finally:
+        _ket_thuc(cid)
 
 
 def _hm_truoc(truoc: list) -> None:
@@ -217,8 +241,17 @@ def _ton_luot(c: dict, m: dict, t0: threading.Thread, truoc: list) -> None:
         t0.join(75)
         sau = hm.muc_5h(hm.lay(0, cho=True))
         if not truoc[0] or not sau or abs(sau[1] - truoc[0][1]) > 120: return   # cua so 5 gio doi giua chung → bo
-        m["ton"] = round(max(0.0, sau[0] - truoc[0][0]), 1)
-        with _khoa: c["sua"] = time.time(); _ghi(c)
+        # Doc han muc co the mat 75s. Chi cap nhat dung tin tren ban moi nhat.
+        with _khoa:
+            cid = c["id"]
+            moi = _cuoc.get(cid) or _doi.get(cid) or doc(cid)
+            if not moi:
+                return
+            for x in reversed(moi["tin"]):
+                if x.get("ai") == "ai" and x.get("luc") == m.get("luc"):
+                    x["ton"] = round(max(0.0, sau[0] - truoc[0][0]), 1)
+                    _ghi(moi)
+                    return
     except Exception: pass
 
 
@@ -237,8 +270,9 @@ def _doc_luong(cid: str, p: subprocess.Popen) -> None:
         with _khoa: c["sua"] = now; _ghi(c)
     def ve_chu():
         m["chu"] = xong_chu[0] + ("\n\n" if xong_chu[0] and khoi[0] else "") + khoi[0]
+    da_xong = threading.Event()
     def watchdog():
-        time.sleep(TIMEOUT_CHAT)
+        if da_xong.wait(TIMEOUT_CHAT): return
         if p.poll() is None:
             try: subprocess.run(["taskkill", "/PID", str(p.pid), "/T", "/F"], capture_output=True, timeout=15)
             except Exception: p.kill()
@@ -299,17 +333,24 @@ def _doc_luong(cid: str, p: subprocess.Popen) -> None:
     except Exception as loi:   # luong doc khong duoc chet im (truoc: cuoc ket "dang chay" mai)
         m["xong"] = True; m["loi"] = True; m["chu"] = (m.get("chu") or "") + f"\n\n⚠ Web đọc trả lời bị lỗi: {loi}"
     m.pop("buoc", None)
-    luu(True)
-    _ket_thuc(cid)
+    da_xong.set()
+    try:
+        luu(True)
+    finally:
+        _ket_thuc(cid)
     threading.Thread(target=_ton_luot, args=(c, m, t0, truoc), daemon=True).start()
 
 
 def dung(cid: str, bo_cho: bool = False) -> str:
     if bo_cho:   # 20/12: bo cac tin dang xep hang (chua gui)
         with _khoa:
-            c = _cuoc.get(cid) or doc(cid)
+            c = _cuoc.get(cid) or _doi.get(cid) or doc(cid)
             if not c or not c.get("cho"): return "Không có tin chờ gửi"
-            c["cho"] = []; c["sua"] = time.time(); _ghi(c)
+            _doi.pop(cid, None)
+            c["cho"] = []
+            if not c["tin"]:
+                c["tin"].append({"ai": "ai", "chu": "Đã hủy trước khi chạy.", "luc": time.time(), "xong": True})
+            c["sua"] = time.time(); _ghi(c)
         return "ok"
     with _khoa: p = _chay.get(cid)
     if not p or p is True: return "Không dừng được hoặc không có tiến trình đang chạy"
@@ -322,17 +363,19 @@ def dung(cid: str, bo_cho: bool = False) -> str:
 def tra_cuoc(cid: str, tu: int | None = None) -> dict:
     """tu = so tin dien thoai da co (tru tin cuoi dang viet) → chi tra phan tu do (nhe hon khi cuoc dai)."""
     with _khoa:
-        c = _cuoc.get(cid)
-        c = json.loads(json.dumps(c, ensure_ascii=False)) if c is not None else None   # ban sao — doc trong bo nho, khong dung tep dang ghi
-    if c is None: c = doc(cid) or {}
-    dang = cid in _chay
-    if not dang and c.get("tin") and not c["tin"][-1].get("xong"):
-        c["tin"][-1]["xong"] = True
-        c["tin"][-1]["loi"] = True
-        c["tin"][-1].pop("buoc", None)
-        if not c["tin"][-1].get("chu"):
-            c["tin"][-1]["chu"] = "⚠ Phiên chat đã dừng do web khởi động lại."
-        with _khoa: _ghi(c)
+        dang = cid in _chay
+        c = _cuoc.get(cid) or _doi.get(cid) or doc(cid) or {}
+        if not dang and c.get("tin") and not c["tin"][-1].get("xong"):
+            m = c["tin"][-1]
+            m.update(xong=True, loi=True)
+            m.pop("buoc", None)
+            if not m.get("chu"):
+                m["chu"] = "⚠ Phiên chat đã dừng do web khởi động lại."
+            _ghi(c)
+        c = json.loads(json.dumps(c, ensure_ascii=False))
+        c["vi_tri"] = list(_doi).index(cid) + 1 if cid in _doi else None
+        c["so_chay"] = len(_chay)
+        c["toi_da"] = TOI_DA_CHAY
     tin = c.get("tin") or []
     c["dang_chay"] = dang; c["bay_gio"] = time.time(); c["tong"] = len(tin)
     if tu is not None and 0 <= tu <= len(tin): c["tu"] = tu; c["tin"] = tin[tu:]
@@ -357,7 +400,7 @@ main{padding:10px 10px 4px;display:flex;flex-direction:column}
 .cham{width:8px;height:8px;border-radius:50%;background:#2563eb;flex:none;animation:nhay 1s ease-in-out infinite}@keyframes nhay{50%{opacity:.2}}
 .dang .bc{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dung{border:0;background:#fee2e2;color:#b91c1c;border-radius:12px;padding:4px 11px;font:600 12.5px system-ui}
-.chep,.tin.cho button{border:0;background:none;color:#2563eb;font:inherit;padding:0;cursor:pointer}
+.chep{border:0;background:none;color:#2563eb;font:inherit;padding:0;cursor:pointer}
 .go{flex:none;background:#fff;border-top:1px solid #e5e7eb;padding:6px 8px}
 .chon{display:flex;gap:6px;margin-bottom:5px}.chon select{flex:1;font-size:16px;padding:3px 8px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;color:#0f172a}
 .hang{display:flex;gap:6px;align-items:flex-end}.hang textarea{flex:1;resize:none;font:16px/1.4 -apple-system,system-ui;padding:9px 12px;border:1px solid #cbd5e1;border-radius:20px;max-height:140px;min-height:40px}
@@ -374,7 +417,8 @@ const G=GOC;let cid=new URLSearchParams(location.search).get('c'),chay=false,hen
 const $=s=>document.querySelector(s),e=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const LS=localStorage,cam=matchMedia('(pointer:coarse)').matches,o=$('#o'),noi=$('#noi'),k=document.querySelector('main');
 ['mo','ng'].forEach(x=>{const v=LS.getItem('chat_'+x);if(v&&!(x==='ng'&&/^(xhigh|max)$/.test(v)))$('#'+x).value=v;$('#'+x).onchange=function(){LS.setItem('chat_'+x,this.value)}});
-const nhap=new URLSearchParams(location.search).get('nhap');o.value=nhap||LS.getItem('chat_nhap')||'';
+const khoaNhap=()=> 'chat_nhap|'+TOI+'|'+(cid||'moi');
+const nhap=new URLSearchParams(location.search).get('nhap');o.value=nhap||LS.getItem(khoaNhap())||'';
 // 20/12: bang | gach dau dong | tieu de | code — hien dung tren dien thoai
 function bang(L){const o=L.map(l=>l.replace(/^\s*\|/,'').replace(/\|\s*$/,'').split('|').map(x=>x.trim()));
  return '<div class="bang"><table><tr>'+o[0].map(x=>'<th>'+x+'</th>').join('')+'</tr>'+o.slice(2).map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div>'}
@@ -395,40 +439,47 @@ function veTin(m,i){if(m.ai==='ban')return `<div class="tin ban">${e(m.chu)}</di
  let h='<div class="tin ai">';
  if(cc.length)h+=`<details class="cc" data-k="cc${i}"><summary>🔧 ${bc} bước${gc?' · '+gc+' ghi chú':''}</summary>${cc.map(x=>'<div>'+e(x)+'</div>').join('')}</details>`;
  if(m.chu)h+=md(m.chu);
- if(!m.xong)h+=`<div class="dang"><span class="cham"></span><span class="bc">${e(m.buoc||'Đang làm')}</span><span class="dh" data-luc="${m.luc||0}"></span><button type="button" class="dung">■ Dừng</button></div>`;
+ if(!m.xong)h+=`<div class="dang"><span class="cham"></span><span class="bc">${e(m.buoc||'Đang làm')}</span><span class="dh" data-luc="${m.luc||0}"></span>${m.mo_hinh==='gemini'?'':'<button type="button" class="dung">■ Dừng</button>'}</div>`;
  if(m.xong&&m.loi)h+='<div class="loi">⚠ có lỗi</div>';
  if(m.xong)h+=`<div class="meta">${MH[m.mo_hinh]||m.mo_hinh||''}${m.nghi&&m.mo_hinh!=='gemini'?' · nghĩ '+(NG[m.nghi]||m.nghi):''}${m.giay?' · '+gio(m.giay):''}${m.ton!=null?' · tốn ~'+(m.ton<1?'<1':Math.round(m.ton))+'% lượt 5 giờ':''}${m.chu?` · <button type="button" class="chep" data-i="${i}">📋 Chép</button>`:''}</div>`;
  return h+'</div>'}
 function dongHo(){document.querySelectorAll('.dh').forEach(x=>x.textContent=gio(Date.now()/1000-lech-x.dataset.luc))}setInterval(dongHo,1000);
 // chi ve lai tin nao DOI (chon/chep chu khong bi mat, khong giat)
-function ve(cho){const cuoi=k.scrollHeight-k.scrollTop-k.clientHeight<150;
- const H=ds.map(veTin).concat((cho||[]).map(x=>`<div class="tin ban cho">${e(x.chu)}<div class="meta">⏳ tự gửi khi Claude xong · <button type="button" class="bo">Bỏ</button></div></div>`));
+function ve(cho,viTri){const cuoi=k.scrollHeight-k.scrollTop-k.clientHeight<150;
+ const trangThai=viTri?'Chờ lượt số '+viTri:chay?'Tự gửi khi đến lượt':'Web đã khởi động lại. Gửi thêm để tiếp tục';
+ const H=ds.map(veTin).concat((cho||[]).map((x,i)=>`<div class="tin ban cho">${e(x.chu)}<div class="meta">⏳ ${trangThai}${i?'':' · <button type="button" class="bo">Hủy tin chờ'+(cho.length>1?' ('+cho.length+')':'')+'</button>'}</div></div>`));
  if(!noi._chat){noi.innerHTML='';noi._chat=1}
  H.forEach((h,i)=>{let d=noi.children[i];if(!d){d=document.createElement('div');noi.appendChild(d)}if(d._h===h)return;
   const mo={};d.querySelectorAll('details[data-k]').forEach(x=>mo[x.dataset.k]=x.open);d.innerHTML=h;d._h=h;
   d.querySelectorAll('details[data-k]').forEach(x=>{if(x.dataset.k in mo)x.open=mo[x.dataset.k]})});
  while(noi.children.length>H.length)noi.lastChild.remove();
  dongHo();if(cuoi)k.scrollTop=k.scrollHeight}
-function veDs(){fetch(G+'/chat/api/ds',{cache:'no-store'}).then(r=>r.json()).then(L=>{if(cid)return;noi._chat=0;noi.innerHTML=(L.length?'':'<div class="nho" style="padding:8px 4px">Chưa có cuộc chat nào. Gõ bên dưới để bắt đầu.</div>')+
- L.map(c=>`<a class="cuoc" href="?c=${c.id}"><b>${c.tu_dong?'🤖 ':''}${e(c.tieu_de)}</b>${c.xem?`<span class="xem">${e(c.xem)}</span>`:''}<small>${new Date(c.sua*1000).toLocaleString('vi-VN')}${c.dang_chay?' · ⏳ đang chạy':c.loi?' · ⚠ lỗi':''}${c.so_tin>1?' · '+c.so_tin+' tin':''}</small></a>`).join('')})}
-function tai(){if(!cid)return;clearTimeout(hen);const tu=Math.max(0,ds.length-1);
- fetch(G+'/chat/api/cuoc?id='+cid+'&tu='+tu,{cache:'no-store'}).then(r=>r.json()).then(c=>{if(c.bay_gio)lech=Date.now()/1000-c.bay_gio;
+function veDs(){if(cid)return;clearTimeout(hen);fetch(G+'/chat/api/ds',{cache:'no-store'}).then(r=>r.json()).then(L=>{if(cid||$('#nut').disabled)return;noi._chat=0;
+ const so=L.filter(c=>c.dang_chay).length,cho=L.filter(c=>c.vi_tri).length;
+ $('#taiChat').textContent=so+'/'+TOI_DA_CHAT+' cuộc đang chạy'+(cho?' · '+cho+' đang chờ':'');
+ noi.innerHTML=(L.length?'':'<div class="nho" style="padding:8px 4px">Chưa có cuộc chat nào. Gõ bên dưới để bắt đầu.</div>')+
+ L.map(c=>`<a class="cuoc" href="?c=${c.id}"><b>${c.tu_dong?'🤖 ':''}${e(c.tieu_de)}</b>${c.xem?`<span class="xem">${e(c.xem)}</span>`:''}<small>${new Date(c.sua*1000).toLocaleString('vi-VN')}${c.vi_tri?' · ⏳ chờ lượt số '+c.vi_tri:c.dang_chay?' · ⏳ đang chạy':c.loi?' · ⚠ lỗi':''}${c.so_tin>1?' · '+c.so_tin+' tin':''}</small></a>`).join('')}).catch(()=>{if(!cid)$('#taiChat').textContent='Chưa tải được danh sách. Đang thử lại…'}).finally(()=>{if(!cid)hen=setTimeout(veDs,10000)})}
+let lanTai=0;
+function tai(){if(!cid)return;const lan=++lanTai;clearTimeout(hen);const tu=Math.max(0,ds.length-1);
+ fetch(G+'/chat/api/cuoc?id='+cid+'&tu='+tu,{cache:'no-store'}).then(r=>r.json()).then(c=>{if(lan!==lanTai)return;if(c.bay_gio)lech=Date.now()/1000-c.bay_gio;
   if(typeof c.tu==='number'&&c.tu<=ds.length){ds.length=c.tu;ds.push(...(c.tin||[]))}else ds=c.tin||[];
-  const truoc=chay;chay=!!c.dang_chay;ve(c.cho);
-  o.placeholder=chay?'Nhắn thêm — tự gửi khi Claude xong':'Nhắn Claude…';
+  const truoc=chay;chay=!!(c.dang_chay||c.vi_tri);ve(c.cho,c.vi_tri);
+  $('#taiChat').textContent=c.vi_tri?'Đang chờ lượt số '+c.vi_tri+' · '+c.so_chay+'/'+c.toi_da+' cuộc đang chạy':'';
+  o.placeholder=chay?'Nhắn thêm, tự gửi khi đến lượt':'Nhắn Claude…';
   if(truoc&&!chay)hanMuc(1);
   if(truoc&&!chay&&document.hidden)document.title='✅ Claude xong';
-  hen=setTimeout(tai,chay?1000:6000)}).catch(()=>{hen=setTimeout(tai,3000)})}
+  hen=setTimeout(tai,c.vi_tri?3000:chay?1000:6000)}).catch(()=>{if(lan===lanTai){$('#taiChat').textContent='Mất kết nối, đang thử lại…';hen=setTimeout(tai,3000)}})}
 function mo(){$('#moi').hidden=!cid;if(cid)tai();else veDs()}
 function goi(u,b){return fetch(G+u,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(b)})}
 noi.addEventListener('click',ev=>{const t=ev.target;
- if(t.closest('.dung')){t.disabled=true;t.textContent='Đang dừng…';goi('/chat/api/dung',{id:cid}).then(()=>setTimeout(tai,600));return}
- if(t.closest('.bo')){goi('/chat/api/dung',{id:cid,bo_cho:'1'}).then(tai);return}
+ if(t.closest('.dung,.bo')){const bo=t.closest('.bo');t.disabled=true;
+  goi('/chat/api/dung',{id:cid,bo_cho:bo?'1':'0'}).then(r=>r.json()).then(j=>{if(j.tb!=='ok')alert(j.tb)})
+   .catch(()=>alert('Chưa xác nhận được, đang kiểm tra lại.')).finally(()=>{t.disabled=false;tai()});return}
  const b=t.closest('.chep');if(!b)return;const x=(ds[+b.dataset.i]||{}).chu||'',ok=()=>{b.textContent='✅ Đã chép'};
  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(x).then(ok,()=>{});
  else{const a=document.createElement('textarea');a.value=x;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()}});
 const co=()=>{o.style.height='auto';o.style.height=Math.min(o.scrollHeight,140)+'px'};co();
-o.addEventListener('input',()=>{co();LS.setItem('chat_nhap',o.value)});
+o.addEventListener('input',()=>{co();LS.setItem(khoaNhap(),o.value)});
 // may tinh: Enter = gui, Shift+Enter = xuong dong. Dien thoai: Enter = xuong dong, bam nut Gui
 o.enterKeyHint=cam?'enter':'send';
 o.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey&&!cam&&!ev.isComposing){ev.preventDefault();$('#f').requestSubmit()}});
@@ -437,7 +488,7 @@ const vv=window.visualViewport;if(vv&&cam){const khop=()=>{document.body.style.h
  vv.addEventListener('resize',khop);vv.addEventListener('scroll',khop)}
 o.addEventListener('focus',()=>{const cuoi=k.scrollHeight-k.scrollTop-k.clientHeight<150;document.body.classList.add('go-dang');setTimeout(()=>{if(cuoi)k.scrollTop=k.scrollHeight},350)});
 o.addEventListener('blur',()=>setTimeout(()=>document.body.classList.remove('go-dang'),350));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){document.title='Chat với Claude';if(cid)tai();hanMuc()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){document.title='Chat với Claude';if(cid)tai();else veDs();hanMuc()}});
 // 20/12: han muc goi Claude (5 gio / tuan) tren o go tin — nguoi dung "khong biet het luc nao". So do /usage cua tung may (0 luot)
 const HM={};
 function conLai(s){s=Math.max(0,Math.round(s/60));const g=Math.floor(s/60),p=s%60;return g?g+'g'+(p<10?'0':'')+p:p+' phút'}
@@ -450,7 +501,7 @@ function veHM(){const h=$('#hm'),d=HM[TOI];if(!h||!d)return;
  let s=`<span class="may">${e(TOI)}</span> `+[ph&&muc(ph,'5 giờ'),tu&&muc(tu,'Tuần')].filter(Boolean).join(' · ');
  DS_MAY.forEach(m=>{const x=HM[m.ma],p=x&&(x.muc||[]).find(y=>y.ma==='phien');if(m.ma!==TOI&&p)s+=` · <a href="${m.goc}/chat">${e(m.ma)}: ${Math.round(p.dung)}%</a>`});
  if(bay-d.luc>900)s+=` <span class="cu">(số lúc ${new Date(d.luc*1000).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'})})</span>`;
- const mk=mayKhac();if(mk)s+=` <b class="x">→ tin mới tự gửi sang ${e(mk.ma)}</b>`;
+ const mk=!cid&&mayKhac();if(mk)s+=` <b class="x">→ tin mới tự gửi sang ${e(mk.ma)}</b>`;
  h.innerHTML=s}
 // 20/12: may nay het luot (5 gio / tuan) → tra may con luot (<95%) de tu gui sang
 function hetLuot(d){const bay=Date.now()/1000-(d.lech||0);return (d.muc||[]).some(x=>x.dung>=100&&!(x.mo_lai&&bay>=x.mo_lai))}
@@ -460,14 +511,14 @@ function hanMuc(moi){(DS_MAY.length?DS_MAY:[{ma:TOI,goc:G}]).forEach(m=>{if(moi&
  fetch(m.goc+'/chat/api/han-muc'+(moi?'?moi=1':''),{cache:'no-store'}).then(r=>r.ok?r.json():null)
  .then(d=>{if(d&&d.bay_gio){d.lech=Date.now()/1000-d.bay_gio;HM[m.ma]=d;veHM()}}).catch(()=>{})})}
 setInterval(()=>{if(!document.hidden)hanMuc()},180000);setInterval(veHM,30000);
-$('#f').onsubmit=ev=>{ev.preventDefault();const t=o.value.trim();if(!t)return;
- const mk=$('#mo').value!=='gemini'&&mayKhac();if(mk){LS.removeItem('chat_nhap');location.href=mk.goc+'/chat?gui=1&nhap='+encodeURIComponent(t);return}
+$('#f').onsubmit=ev=>{ev.preventDefault();const t=o.value.trim();if(!t||$('#nut').disabled)return;
+ const mk=!cid&&$('#mo').value!=='gemini'&&mayKhac();if(mk){LS.removeItem(khoaNhap());location.href=mk.goc+'/chat?gui=1&nhap='+encodeURIComponent(t);return}
  $('#nut').disabled=true;
  if(!cid){noi.innerHTML='';noi._chat=1}const tam=document.createElement('div');tam.innerHTML=`<div class="tin ban tam">${e(t)}</div>`;noi.appendChild(tam);k.scrollTop=k.scrollHeight;
  goi('/chat/api/gui',{id:cid||'',chu:t,mo:$('#mo').value,nghi:$('#ng').value}).then(r=>r.json()).then(j=>{$('#nut').disabled=false;
   if(!j.id){tam.remove();alert(j.tb);if(!cid)veDs();return}
-  o.value='';LS.removeItem('chat_nhap');co();if(cam)o.blur();
-  if(cid!==j.id){cid=j.id;ds=[];history.replaceState(null,'','?c='+cid)}mo()})
+  LS.removeItem(khoaNhap());if(o.value.trim()===t){o.value='';co();if(cam)o.blur()}
+  if(cid!==j.id){cid=j.id;ds=[];history.replaceState(null,'','?c='+cid)}if(o.value)LS.setItem(khoaNhap(),o.value);mo()})
  .catch(()=>{tam.remove();$('#nut').disabled=false;alert('Không gửi được — kiểm mạng')})};
 mo();soQuyet();hanMuc();
 if(new URLSearchParams(location.search).get('gui')==='1'&&o.value.trim()){history.replaceState(null,'',location.pathname);setTimeout(()=>$('#f').requestSubmit(),400)}
@@ -490,6 +541,6 @@ def trang(qua_internet: bool, admin: bool = True) -> bytes:
     go = (f'<form class="go" id="f"><div class="hm" id="hm"></div><div class="chon"><select id="mo" aria-label="Model">{chon_mo}</select>'
           f'<select id="ng" aria-label="Mức suy nghĩ">{chon_ng}</select></div>'
           '<div class="hang"><textarea id="o" rows="1" placeholder="Nhắn Claude…"></textarea><button id="nut">Gửi</button></div></form>')
-    return web_app.khung("Chat với Claude", canh + '<div id="noi"><div class="tai">Đang tải…</div></div>', "chat", admin, qua_internet,
-                         js=f"const GOC={json.dumps(goc)};const TOI={json.dumps(toi)};" + JS_CHAT, css_them=CSS_CHAT,
+    return web_app.khung("Chat với Claude", canh + '<div class="nho" role="status" id="taiChat"></div><div id="noi"><div class="tai">Đang tải…</div></div>', "chat", admin, qua_internet,
+                         js=f"const GOC={json.dumps(goc)};const TOI={json.dumps(toi)};const TOI_DA_CHAT={TOI_DA_CHAY};" + JS_CHAT, css_them=CSS_CHAT,
                          dau_phai=f'<a id="moi" class="moi" href="?" hidden>＋ Mới</a><span class="tabmay">{tabs}</span>', sau_main=go)

@@ -32,6 +32,13 @@ def quy_tac():
         return None
 
 
+def tai_lap(so_loi, cuoi):
+    """Thong ke loi tai lap lai, tach nick da dang lai duoc khoi nick con ket."""
+    ds = [(pid, so) for pid, so in so_loi.most_common() if so >= 3]
+    return dict(so=len(ds), luot=sum(so for _, so in ds),
+                mau=[dict(pid=pid, so=so, da_dang=cuoi.get(pid) == "") for pid, so in ds[:8]])
+
+
 def tin_hieu_tai():
     tep = os.path.join(os.environ.get("APPDATA", ""), "TiktokManager", "logs", "app.log")
     try:
@@ -80,6 +87,7 @@ def tinh(c, fl, kv, nay, can_soi=None):
     nhom = defaultdict(list)
     mot = Counter()
     loi = Counter()
+    loi_tai = Counter()
     cuoi = {}
     dem = 0
     dau = nay - dt.timedelta(days=1)
@@ -96,6 +104,8 @@ def tinh(c, fl, kv, nay, can_soi=None):
             loi[ten] += 1
         if p in lich:
             cuoi[p] = ten
+            if ten == "Lỗi tải video":
+                loi_tai[p] += 1
     ket = [p for p, ten in cuoi.items() if ten == "Lỗi tải video"]
     for p in sorted(lich):
         ngay_dang = [gio(t).date().isoformat() for t in luot.get(p, [])]
@@ -126,7 +136,7 @@ def tinh(c, fl, kv, nay, can_soi=None):
                 tu_10k=sum(x>=10000 for x in gia), khung=sum(lich.values()), thieu_gio=list(lich.values()).count(0),
                 sap_het=gon(can), het=sum(kho.get(p,0)==0 for p in can),
                 nhom={k:gon(v) for k,v in nhom.items()}, luot=dem, loi=sum(loi.values()),
-                top=loi.most_common(3), ket=gon(ket), tin_hieu=tin_hieu_tai())
+                top=loi.most_common(3), ket=gon(ket), tai_lap=tai_lap(loi_tai, cuoi), tin_hieu=tin_hieu_tai())
 
 
 def doc():

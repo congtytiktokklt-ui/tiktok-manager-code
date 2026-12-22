@@ -95,13 +95,16 @@ class KiemCum(unittest.TestCase):
             self.assertEqual(list(Path(tm).iterdir()),[p])
 
     def test_buoc_loi_khong_bao_ok(self):
+        import tim_99_link
         with tempfile.TemporaryDirectory() as tm, patch.object(kho_kenh,"DA",tm), patch.object(
                 kho_kenh,"dem",return_value=(160,{})), patch.object(kho_kenh,"kho",return_value=[]), patch.object(
                 kho_kenh,"thieu_theo_chu_de",return_value={}), patch.object(
-                kho_kenh.subprocess,"run",side_effect=[Mock(stdout=""),Mock(returncode=1)]+[Mock(returncode=0)]*3), redirect_stdout(io.StringIO()):
+                tim_99_link.t,"tung_dong",return_value=[]), patch.object(
+                kho_kenh.subprocess,"run",side_effect=[Mock(stdout=""),Mock(returncode=1)]+[Mock(returncode=0)]*4), redirect_stdout(io.StringIO()):
             self.assertEqual(kho_kenh.tim(150),1)
             k = kiem_cum.doc(Path(tm,"data/gan_kenh/lan_tim.json"))
-            self.assertEqual([b["ma"] for b in k["buoc"]],[1,0,0,0])
+            self.assertEqual([b["ma"] for b in k["buoc"]],[1,0,0,0,0])
+            self.assertEqual(k["buoc"][1]["tep"], "tim_99_link.py")
 
 
 if __name__ == "__main__":

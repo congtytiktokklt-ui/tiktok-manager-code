@@ -818,6 +818,8 @@ function veGM(ds){
   return `<div class="dong"><b>${e(x.ten_gon||x.noi_dung)}</b> (${e(x.may)}) · <span class="nhan ${x.trang_thai==='xong'?(dat.length||tk.length?'n-thang':'n-thua'):'n-chay'}">${{cho:'chờ',dang_chay:'đang chạy',xong:'xong'}[x.trang_thai]||e(x.trang_thai)}</span>
   ${x.ten_gon?`<br><small>Bạn gõ “${e(x.noi_dung)}”</small>`:''}
   ${cu?'<br><small>⚠ Kết quả cũ, chưa kiểm tra độ đúng đề.</small>':''}
+  ${(x.kenh_mau||[]).map(k=>`<div style="margin:6px 0"><small>📺 <b>Kênh bạn gửi:</b> <a href="https://www.youtube.com/channel/${encodeURIComponent(k.cid)}" target="_blank">${e(k.handle||k.ten)}</a>${k.sub!=null?' · '+f(k.sub)+' sub':''} · ~${f(k.trung_vi)} view/video${k.vuong?.length?'<br>⛔ Không dùng thẳng được: '+e(k.vuong.join('; ')):''}</small></div>`).join('')}
+  ${x.mo_ta_mau?`<small>${e(x.mo_ta_mau)}</small>`:''}
   ${x.nhan_xet?`<br><small>${x.hop_luat===false?'⚠️':'💬'} ${e(x.nhan_xet)}</small>`:''}
   <br><small>${e(x.ket_qua||'')}</small>
   ${dat.map(k=>dongKenh(k,cu?'•':'✅')).join('')}
@@ -958,7 +960,7 @@ def gemini_duyet(cid: str, quyet: str, ai: str = "") -> dict:
 
 
 def gemini_them_viec(kieu: str, noi_dung: str, ai: str = "") -> dict:
-    nd = (noi_dung or "").strip()[:120]
+    nd = (noi_dung or "").strip()[:300]
     if not nd:
         return {"ok": False, "tb": "Nội dung trống."}
     p = os.path.join(DA, "data", "gemini_yt", "hang_doi.json")

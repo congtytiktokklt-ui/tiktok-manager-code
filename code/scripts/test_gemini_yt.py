@@ -36,7 +36,9 @@ class ThuGemini(unittest.TestCase):
         self.chan(g, "gemini4_con_luot", lambda: False)
         self.chan(m.t, "bo_tranh", lambda: {})
         self.chan(m.t, "danh_gia", lambda k, _: dict(k, dat=True))
-        self.chan(g, "yt_api_tim_kenh", lambda kw, **_: [kenh(kw), kenh(kw+"2")])
+        self.chan(g, "yt_api_tim_kenh", lambda tu_khoa, **_: [kenh(tu_khoa), kenh(tu_khoa+"2")])
+        self.loc_that = g.loc_tieu_de
+        self.chan(g, "loc_tieu_de", lambda de, ds, xep=False: ds)
         self.chan(g, "xem_video", lambda url, *a, **k: video(url=url))
 
     def chan(self, obj, ten, gia_tri):
@@ -106,6 +108,49 @@ class ThuGemini(unittest.TestCase):
             self.assertEqual(v["trang_thai"], "xong")
             self.assertFalse(v["kenh_dat"])
             self.assertTrue(v["tham_khao"])
+
+    def test_tach_link(self):
+        f = g.tach_link_kenh
+        self.assertEqual(f("http://www.youtube.com/@TOI-Histoire hoặc các dạng kênh như này"), [{"forHandle": "@TOI-Histoire"}])
+        self.assertEqual(f("giống @abc.d và https://youtu.be/H3wFHgMrbHM?t=1"), [{"video": "H3wFHgMrbHM"}, {"forHandle": "@abc.d"}])
+        self.assertEqual(f("https://www.youtube.com/channel/UCcqqp3_AZAzB2Kj782s3_ww/shorts"), [{"id": "UCcqqp3_AZAzB2Kj782s3_ww"}])
+        self.assertEqual(f("pov thú cưng, mail a@gmail.com"), [])
+
+    def test_link_hong_khong_doan_theo_ten(self):
+        self.chan(g, "doc_kenh_mau", lambda _: None)
+        self.chan(g, "gemini_goi", lambda *a, **k: self.fail("khong duoc hoi Gemini"))
+        self.chan(g, "yt_api_tim_kenh", lambda *a, **k: self.fail("khong duoc tim mo"))
+        g._ghi_json(g.HANG_DOI, {"ds": [dict(noi_dung="youtube.com/@TOI-Histoire", trang_thai="cho", luc="1")]})
+        for _ in range(3):
+            g._xu_ly_hang_doi(True)
+        v = json.loads(Path(g.HANG_DOI).read_text(encoding="utf8"))["ds"][0]
+        self.assertEqual(v["trang_thai"], "xong")
+        self.assertIn("Không mở được kênh", v["ket_qua"])
+
+    def test_kenh_mau_video_dai(self):
+        mau = dict(cid="G", handle="@g", ten="TOI", mo_ta="", tu_khoa_kenh="", quoc_gia="FR", tieng="fr", sub=1, trung_vi=9,
+                   giay=960, so_shorts=0, so_video=1, video_mau=[dict(url="u", title="Et si tu", view=1, giay=960, the=[])])
+        self.chan(g, "doc_kenh_mau", lambda _: mau)
+        goi = []
+        self.chan(g, "gemini_goi", lambda parts, **k: goi.append(parts) or (
+            {"de_bai": "hoạt hình nếu bạn", "tu_khoa": ["what if you"], "tu_khoa_goc": ["et si tu"]}, "", "thu"))
+        h, _ = g.hieu_viec("youtube.com/@g")
+        self.assertEqual(goi[0][0]["videoMetadata"]["endOffset"], "120s")
+        self.assertEqual([k.get("do_dai", "short") for k in h["ke_hoach_tim"]], ["short", "medium", "medium"])
+        self.assertEqual(len(h["kenh_mau"][0]["vuong"]), 2)
+        de = []
+        self.chan(g, "yt_api_tim_kenh", lambda tu_khoa, **_: [kenh("G"), kenh("A")])
+        self.chan(g, "xem_video", lambda url, *a, **k: de.append(k["de_bai"]) or video(url=url))
+        r = g.nghien_cuu_chu_de("youtube.com/@g", h, 5, False)
+        self.assertEqual([k["cid"] for k in r["kenh_dat"]], ["A"])
+        self.assertEqual(set(de), {"hoạt hình nếu bạn"})
+
+    def test_loc_tieu_de(self):
+        ds = [kenh("A"), kenh("B"), kenh("C")]
+        self.chan(g, "gemini_goi", lambda *a, **k: ({"diem": [{"i": 0, "d": 6}, {"i": 1, "d": 1}, {"i": 2, "d": 9}]}, "", ""))
+        self.assertEqual([k["cid"] for k in self.loc_that("x", ds, True)], ["C", "A"])
+        self.chan(g, "gemini_goi", lambda *a, **k: (None, "", ""))
+        self.assertEqual(self.loc_that("x", ds), ds)
 
 
 if __name__ == "__main__":

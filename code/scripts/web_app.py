@@ -583,9 +583,10 @@ function taiHMC(){if(ADMIN&&document.getElementById('hmc'))layMay('han-muc',veHM
 // 22/12: tien do dang nhap nick moi tung may, 1 dong tren cung (nguoi dung phai hoi chat ~12 lan)
 function veDN(ds,xong){const h=document.getElementById('dn');if(!h)return;
  const L=DS_MAY.map((m,i)=>{const d=ds[i];if(!d)return xong&&!xong[i]?'':`<div><b>${m.ma}</b> chưa lấy được số</div>`;
-  const con=(d.ds||[]).filter(x=>x.dang_nhap<x.nick);if(!con.length)return `<div><b>${m.ma}</b> đã vào hết</div>`;
-  const a=con.reduce((s,x)=>s+x.dang_nhap,0),b=con.reduce((s,x)=>s+x.nick,0);
-  return `<div><b>${m.ma}</b> đã vào <b>${f(a)}/${f(b)}</b> · còn ${f(b-a)} <span class="nho" style="display:inline;font-weight:400">(${con.map(x=>'lô '+x.lo.slice(8,10)+'/'+x.lo.slice(5,7)+': '+f(x.dang_nhap)+'/'+f(x.nick)).join(', ')})</span></div>`}).filter(Boolean);
+  const L0=d.ds||[],tr=L0.reduce((s,x)=>s+(x.trong||0),0),duoi=tr?` · ${f(tr)} profile trống, chưa gán nick`:'';
+  const co=L0.map(x=>({...x,nick:x.nick-(x.trong||0)})),con=co.filter(x=>x.dang_nhap<x.nick),a=co.reduce((s,x)=>s+x.dang_nhap,0),b=co.reduce((s,x)=>s+x.nick,0);
+  if(!con.length)return `<div><b>${m.ma}</b> đã vào hết ${f(a)} nick${duoi}</div>`;
+  return `<div><b>${m.ma}</b> đã vào <b>${f(a)}/${f(b)}</b> · còn ${f(b-a)} <span class="nho" style="display:inline;font-weight:400">(${con.map(x=>'lô '+x.lo.slice(8,10)+'/'+x.lo.slice(5,7)+': '+f(x.dang_nhap)+'/'+f(x.nick)).join(', ')})</span>${duoi}</div>`}).filter(Boolean);
  h.hidden=!L.length;if(L.length)h.innerHTML='<span class="nho">🔑 Đăng nhập nick mới · 14 ngày</span>'+L.join('')}
 function taiDN(){layMay('lo',veDN,15000)}
 taiDN();setInterval(()=>{if(document.visibilityState==='visible')taiDN()},300000);

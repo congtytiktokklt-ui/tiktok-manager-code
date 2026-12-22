@@ -447,6 +447,7 @@ def lo_nick(so_ngay: int = 14) -> dict:
         kv, fl = kho_video(), fl_theo_ngay()
         hien_tai = hq.loc(kv, hq.phan_cong())
         ngs = sorted(fl); fl_moi = fl[ngs[-1]] if ngs else {}
+        co_acc = set((_json("data/nick_moi/trang_thai.json", {}) or {}).keys())   # 22/12: profile chua vao + khong co trong so = profile TRONG, khong phai nick cho
         lo = collections.defaultdict(list)
         for pid, tao, folder, tk, su in ps:
             if pid in ban: continue
@@ -467,7 +468,7 @@ def lo_nick(so_ngay: int = 14) -> dict:
             ra.append({"lo": ng, "nick": len(pids), "id": f"{min(pids)}–{max(pids)}",
                        **hq.mau_lo(hien_tai, pids, bat), "so_24h": len(v24),
                        "doc_fl": sum(p in fl_moi for p in pids),
-                       "dang_nhap": sum(x[2] for x in ds), "bat_lich": sum(1 for p in pids if bat.get(p)),
+                       "dang_nhap": sum(x[2] for x in ds), "trong": sum(1 for x in ds if not x[2] and str(x[0]) not in co_acc), "bat_lich": sum(1 for p in pids if bat.get(p)),
                        "nuoi": sum(1 for x in ds if x[1] == 2), "tat": sum(1 for x in ds if x[1] == 4),
                        "co_bai": sum(1 for p in pids if dang[p][0]), "bai_ok": sum(dang[p][0] for p in pids), "bai_loi": sum(dang[p][1] for p in pids),
                        "view_tv": round(st.median(v)) if v else None, "pt_0view": round(100 * sum(x < 1 for x in v24) / len(v24), 1) if v24 else None,

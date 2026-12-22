@@ -1333,15 +1333,15 @@
   "handle": "@treeaya",
   "ten": "TreeAya Podcast",
   "dat": false,
-  "diem": 5.0,
+  "diem": 8.0,
   "chu_de_lon": "thu cung",
-  "ngach_nho": "pet facts",
+  "ngach_nho": "meo",
   "faceless": false,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "I have a question for you about cats.",
-  "goi_y_caption": "Did you know this about your cat's water? 🐱💧 #catfacts #petcare #catsoftiktok",
-  "ly_do": "Video là dạng talking-head của những người nổi tiếng/chuyên gia, không phù hợp với tiêu chí kênh faceless.",
+  "hook_3s": "Do cats always stay dehydrated because of their water drinking habits?",
+  "goi_y_caption": "Did you know this about cats and water? 🐱💧 #cats #petfacts #animals",
+  "ly_do": "Video noi ve meo va thuc te uong nuoc, phu hop lam noi dung thu cung tren TikTok.",
   "gemini4": null,
   "videos": [
    {
@@ -1409,7 +1409,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T23:01:12"
+  "luc": "2026-12-21T22:51:00"
  },
  "UCnQWRzqPuCpOw0aJ4HwQjIQ": {
   "cid": "UCnQWRzqPuCpOw0aJ4HwQjIQ",
@@ -4780,15 +4780,15 @@
   "dat": false,
   "diem": 5.0,
   "chu_de_lon": "hai",
-  "ngach_nho": "gaming sketch",
+  "ngach_nho": "gaming comedy skit",
   "faceless": false,
   "co_watermark": false,
   "vi_pham": [
    "talking-head expert/personal-brand vlog"
   ],
-  "hook_3s": "",
-  "goi_y_caption": "",
-  "ly_do": "Video la kenh ca nhan/vlog dien hai talking-head khong phu hop reup.",
+  "hook_3s": "Guardia brother's son or Kingfisher's daughter?",
+  "goi_y_caption": "What's your Vice City hot take? #gta6",
+  "ly_do": "Video la talking-head vlog hai huoc, khong phai noi dung faceless.",
   "gemini4": null,
   "videos": [
    {
@@ -4860,7 +4860,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T23:00:23"
+  "luc": "2026-12-21T22:49:19"
  },
  "UCRzPUBhXUZHclB7B5bURFXw": {
   "cid": "UCRzPUBhXUZHclB7B5bURFXw",
@@ -15382,8 +15382,8 @@
   "ten": "Prateek Kaushik shorts",
   "dat": false,
   "diem": 3.5,
-  "chu_de_lon": "me va be",
-  "ngach_nho": "religion",
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "religious worship",
   "faceless": false,
   "co_watermark": false,
   "vi_pham": [
@@ -15392,8 +15392,8 @@
    "non-English spoken content required to understand"
   ],
   "hook_3s": "Bhagwan maine faisla kar liya hai",
-  "goi_y_caption": "When you try to negotiate your grades with God 😂 #shorts #trending",
-  "ly_do": "Video co noi dung ton giao va nhac nuoc ngoai khong phu hop voi tieu chi noi dung khong loi.",
+  "goi_y_caption": "When you try to negotiate your grades with God 😂 #shorts #comedy",
+  "ly_do": "Video sử dụng nhạc bản quyền và nội dung tôn giáo cá nhân không phù hợp để reup.",
   "gemini4": null,
   "videos": [
    {
@@ -15465,7 +15465,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T22:51:58"
+  "luc": "2026-12-21T22:45:11"
  },
  "UCjUQXtbPulc19SkN16UbItQ": {
   "cid": "UCjUQXtbPulc19SkN16UbItQ",
@@ -15480,9 +15480,9 @@
   "vi_pham": [
    "real civilian gun violence/gore/sexual"
   ],
-  "hook_3s": "Người chơi vừa chạy vừa đấu súng căng thẳng trong Call of Duty Rebirth Island.",
-  "goi_y_caption": "Cố gắng trade mạng bằng mọi giá! #cod #warzone #rebirthisland",
-  "ly_do": "Video chứa nội dung bạo lực súng đạn từ trò chơi điện tử bạo lực.",
+  "hook_3s": "This jump spot is far from easy, but just listen to this guy's reaction.",
+  "goi_y_caption": "How did he get up there? 🤯 #rebirthisland #codwarzone #gaming",
+  "ly_do": "Video chứa nội dung bạo lực súng đạn thực tế trong game, vi phạm chính sách nội dung.",
   "gemini4": null,
   "videos": [
    {
@@ -15550,7 +15550,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T22:52:12"
+  "luc": "2026-12-21T22:45:42"
  },
  "UCASZsmTeVdYZiPm3omEImbQ": {
   "cid": "UCASZsmTeVdYZiPm3omEImbQ",
@@ -15563,9 +15563,9 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Người dùng cầm vòi xịt nước áp lực cao để rửa sạch mâm xe ô tô màu vàng một cách thỏa mãn.",
-  "goi_y_caption": "Góc nhìn POV rửa mâm xe siêu đã mắt và thỏa mãn! 👀✨ #wheelcleaning #satisfying #carwash",
-  "ly_do": "Video ngắn góc nhìn POV rửa xe thỏa mãn, không vi phạm chính sách bản quyền hay nội dung nhạy cảm.",
+  "hook_3s": "Xịt rửa và làm sạch mâm xe ô tô cực kỳ đã mắt.",
+  "goi_y_caption": "Góc nhìn POV quá đỗi mãn nhãn khi rửa sạch bộ mâm xe vàng óng! 👀✨ #satisfying #carwash #detailing",
+  "ly_do": "Video ngắn góc nhìn POV rửa bánh xe mang lại cảm giác thỏa mãn, thu hút lượt xem tốt trên TikTok.",
   "gemini4": {
    "dat": true,
    "ly_do": "Video goc POV xit rua mam xe sach se, am thanh ASMR de chiu, khong co watermark hay vi pham.",
@@ -15610,7 +15610,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T22:52:37"
+  "luc": "2026-12-21T22:46:15"
  },
  "UC523GIiSr5L48lBSTB1nubg": {
   "cid": "UC523GIiSr5L48lBSTB1nubg",
@@ -15827,9 +15827,9 @@
   "vi_pham": [
    "copyrighted movie/TV/anime/pro sports/music video clips"
   ],
-  "hook_3s": "Video sử dụng đoạn trailer phim bản quyền nổi tiếng.",
-  "goi_y_caption": "The Lord of the Rings: The Hunt for Gollum official teaser trailer.",
-  "ly_do": "Video chứa nội dung từ đoạn trailer phim điện ảnh có bản quyền, thuộc diện hard reject.",
+  "hook_3s": "",
+  "goi_y_caption": "",
+  "ly_do": "Video chứa nội dung clip phim có bản quyền từ Hollywood.",
   "gemini4": null,
   "videos": [
    {
@@ -15901,7 +15901,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T23:11:54"
+  "luc": "2026-12-21T22:54:00"
  },
  "UCTBqn1cbGp-h9qywxErwg1w": {
   "cid": "UCTBqn1cbGp-h9qywxErwg1w",
@@ -15910,13 +15910,13 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "do an",
-  "ngach_nho": "Japanese food culture",
+  "ngach_nho": "Japanese food challenge",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Video mở đầu bằng cảnh phục vụ liên tục đổ mì vào bát của khách với nhịp độ nhanh, thu hút sự tò mò ngay lập tức.",
-  "goi_y_caption": "Ăn không ngừng nghỉ ở Nhật Bản cho đến khi bạn đậy nắp lại! 🍜🇯🇵 #amthuc #nhatban #dulich",
-  "ly_do": "Video giới thiệu văn hóa ẩm thực độc đáo tại Nhật Bản với hình ảnh rõ nét, không vi phạm chính sách.",
+  "hook_3s": "Video chia sẻ về truyền thống ăn mỳ soba thú vị ở Nhật Bản.",
+  "goi_y_caption": "Bạn có dám thử thách ăn hết bao nhiêu bát mì này không? 🍜🇯🇵 #food #japan #challenge",
+  "ly_do": "Video về ẩm thực Nhật Bản hấp dẫn, sạch sẽ và phù hợp phát triển kênh TikTok faceless.",
   "gemini4": null,
   "videos": [
    {
@@ -15980,17 +15980,17 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T23:11:37"
+  "luc": "2026-12-21T22:54:46"
  },
  "UCXz_LmAJzOS7487AHXp-rVw": {
   "cid": "UCXz_LmAJzOS7487AHXp-rVw",
   "handle": "@camdye",
   "ten": "Cam Dye",
   "dat": false,
-  "diem": 5.0,
-  "chu_de_lon": "the thao",
-  "ngach_nho": "madden gaming",
-  "faceless": false,
+  "diem": 8.0,
+  "chu_de_lon": "xe / may moc",
+  "ngach_nho": "gaming",
+  "faceless": true,
   "co_watermark": false,
   "vi_pham": [
    "copyrighted movie/TV/anime/pro sports/music video clips",
@@ -15998,7 +15998,7 @@
   ],
   "hook_3s": "",
   "goi_y_caption": "",
-  "ly_do": "Video la vlog co streamer noi chuyen truc tiep (talking-head).",
+  "ly_do": "Gemini 4 xem lại: Bi loai vi co watermark Twitch Surexii o giua man hinh va nua tren la mat streamer.",
   "gemini4": {
    "dat": false,
    "ly_do": "Bi loai vi co watermark Twitch Surexii o giua man hinh va nua tren la mat streamer.",
@@ -16071,7 +16071,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-21T23:18:13"
+  "luc": "2026-12-21T23:03:13"
  },
  "UCgckD_8DMIeApDD5xJ0lxdQ": {
   "cid": "UCgckD_8DMIeApDD5xJ0lxdQ",

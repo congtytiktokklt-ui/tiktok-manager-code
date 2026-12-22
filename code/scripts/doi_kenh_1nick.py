@@ -49,6 +49,20 @@ def dem_shorts(handle: str) -> int:
         return 0
 
 
+def thu_truoc(handle: str):
+    """Thu tai toi da 3 Shorts dau cua kenh moi; 1 cai duoc la dat. → (ok, loi)."""
+    try:
+        p = subprocess.run([m.YT, "--flat-playlist", "--print", "id", "--no-warnings", "-q", "--playlist-end", "3", f"https://www.youtube.com/{handle}/shorts"],
+                           capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120)
+        ids = [l.strip() for l in p.stdout.splitlines() if l.strip()]
+        loi = "không đọc được danh sách Shorts"
+        for i in ids:
+            ok, loi = m.thu_tai(f"https://www.youtube.com/watch?v={i}")
+            if ok: return True, ""
+        return False, loi
+    except Exception as e: return False, repr(e)[:120]
+
+
 def nick(pid: int):
     c = db_app.ket_noi()
     r = c.execute("select p.tiktok_account, s.youtube_url from profiles p join profile_schedules s on s.profile_id = p.id "
@@ -119,6 +133,9 @@ def main(a):
         print(f"Hết kênh cùng chủ đề {n['chu_de_cu']} (kênh tốt nhất là {chon.get('chu_de')}) → không đổi; thêm --khac-chu-de nếu muốn."); return 1
     print(f"→ chọn {chon['handle']}")
     if not that: print("THỬ — thêm --that để làm thật (chỉ khi người dùng đã duyệt đổi kênh nick này)"); return 0
+    # 22/12: thu tai TRUOC khi doi. Truoc: doi kenh + xoa hang cho xong moi thu → YouTube chan la nick bi de TAT lich (11 nick 22/12)
+    ok, loi = thu_truoc(chon["handle"])
+    if not ok: print(f"Thử tải trước khi đổi bị LỖI ({loi}) → giữ nguyên kênh và lịch cũ, lượt sau thử lại."); return 1
     from mcp import may
     x = dict(pid=pid, tiktok=n["tiktok"], handle=chon["handle"], kenh=f"https://www.youtube.com/{chon['handle']}/shorts", chia=False,
              channel_id=chon["cid"], ten_kenh=chon.get("ten"), sub=chon.get("sub"), quoc_gia=chon.get("quoc_gia") or "",

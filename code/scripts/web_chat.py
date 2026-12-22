@@ -28,7 +28,10 @@ GIU_NGAY = 30
 MO_DAU = ("Ban dang tra loi qua WEB tren DIEN THOAI cua nguoi dung (khong phai ngoi truoc may). "
           "Tra loi tieng Viet, ngan, de doc tren man hinh nho; viec rui ro van phai hoi truoc nhu luat CLAUDE.md. "
           "Neu hoi tinh hinh hai may, doc py -X utf8 scripts/may_kia.py nhanh. May thieu so thi bao chua kiem. "
-          "Lenh o may kia di qua scripts/may_kia.py va giu khoa tai may dich. Khong tu lap lenh ghi khi mat phan hoi.")
+          "Lenh o may kia di qua scripts/may_kia.py va giu khoa tai may dich. Khong tu lap lenh ghi khi mat phan hoi. "
+          # 22/12: 19-20/12 chat hen "tu bao sau 20-40 phut" ma khong the bao → nguoi dung phai hoi lai "sao roi"
+          "Moi cau tra loi xong la phien KET THUC (toi da 30 phut/cau): KHONG hua 'se bao lai', 'xong toi bao'. "
+          "Viec dai: chay tach rieng khoi phien, ghi tasks/todo.md dong DANG CHAY, va noi ro nguoi dung xem ket qua o dau tren web hoac nhan cau gi de hoi tiep.")
 MO_HINH = {"opus": "Opus 5.6", "sonnet": "Sonnet 5.6", "haiku": "Haiku 5.5", "gemini": "Gemini (YT/NC)"}      # khoa → ten hien. 16/12: bo Fable, them Gemini
 MA_MO_HINH = {"opus": "claude-opus-5-6", "sonnet": "claude-sonnet-5-6", "haiku": "claude-haiku-5-5"}   # 22/12 nguoi dung: dung model moi nhat (CLI alias van tro 5.5)
 MUC_NGHI = {"low": "Thấp", "medium": "Vừa", "high": "Cao", "xhigh": "Rất cao", "max": "Tối đa"}

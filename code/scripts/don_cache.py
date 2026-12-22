@@ -38,6 +38,17 @@ def sz(p):
     return t
 
 
+def mo_theo_tien_trinh():
+    """22/12: thu muc profile ma trinh duyet dang chay that su dung (app co the chua bao)."""
+    import psutil
+    ra = set()
+    for p in psutil.process_iter(["name"]):
+        try: c = " ".join(p.cmdline())
+        except Exception: continue
+        ra |= set(re.findall(r"tiktokmanager[\\/]+profiles[\\/]+([^\\/\" ]+)", c, re.I))
+    return ra
+
+
 def dang_mo():
     """profile_dir_id cac profile dang mo (theo app)."""
     try:
@@ -48,7 +59,7 @@ def dang_mo():
     try: ids = {int(x) for x in json.loads(t).get("running", [])}
     except (ValueError, AttributeError): ids = {int(x) for x in re.findall(r"\d+", t)}
     c = db_app.ket_noi()
-    return {str(c.execute("select profile_dir_id from profiles where id=?", (i,)).fetchone()[0]) for i in ids
+    return mo_theo_tien_trinh() | {str(c.execute("select profile_dir_id from profiles where id=?", (i,)).fetchone()[0]) for i in ids
             if c.execute("select 1 from profiles where id=?", (i,)).fetchone()}
 
 

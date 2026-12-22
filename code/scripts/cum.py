@@ -352,7 +352,7 @@ def khoi_dong_lai_web(cho_ranh: bool = True) -> str:
         try: subprocess.Popen(lenh, cwd=DA, creationflags=0x08000000 | 0x01000000, close_fds=True)   # khong cua so + tach khoi job cua task
         except OSError: subprocess.Popen(lenh, cwd=DA, creationflags=0x08000000, close_fds=True)
         return "web đang có chat chạy → sẽ khởi động lại khi hết chat"
-    ps = ("Get-CimInstance Win32_Process -Filter \"Name like 'python%'\" | ? { $_.CommandLine -like '*web_bang.py*' } | "
+    ps = ("Get-CimInstance Win32_Process -Filter \"Name like 'python%'\" | ? { $_.CommandLine -like '*web_bang.py*' -and $_.CommandLine -notlike '*idlelib*' } | "
           "% { Stop-Process -Id $_.ProcessId -Force }; Start-Sleep 2; Start-ScheduledTask -TaskName 'TiktokManager - web bang dieu khien'; 'ok'")
     try:
         r = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", ps], capture_output=True, text=True,

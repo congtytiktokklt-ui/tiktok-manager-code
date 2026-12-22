@@ -28,6 +28,7 @@ MAX_NGAY = 25
 TANG_GIU = 3   # 09/12: nick tang >= 3 follower trong 3 lan quet gan nhat = dang len, giu kenh
 NGUONG_VIEW = 300   # 09/12 (dung_im_3_luat): view trung vi < 300 la 'chet view' (truoc: < 150 va 0 video >= 1k)
 OUT = os.path.join(DA, "data", "doi_kenh_tu_dong"); os.makedirs(OUT, exist_ok=True)
+TAM_DUNG = os.path.join(OUT, "TAM_DUNG.txt")
 # 19/12 (nguoi dung: "phai co bien phap cho toan bo nick dung im va len cham"). Do M1 09–18/12: 56 nick DA doi kenh vs 56 nick
 # du dieu kien ma khong doi duoc (het kenh): view TV 192→223 vs 207→216, +fl/ngay sau 0,93 vs 0,85 → CHUA thay doi kenh hon giu.
 # → so A/B sach: id le doi (T), id chan giu (C); ca 2 nhom van theo luat tang bai. Het AB_DEN: ca 2 nhom lai theo luat cu,
@@ -116,6 +117,8 @@ def doi(p):
 
 def main(that=None):
     that = ("--that" in sys.argv) if that is None else that
+    if that and os.path.exists(TAM_DUNG):   # 22/12: chot tam dung bang tep (xoa tep la chay lai)
+        print(f"{dt.datetime.now():%d/%m %H:%M} TẠM DỪNG:", open(TAM_DUNG, encoding="utf-8").read().strip()[:200]); return
     if that:   # 20/12: nick HET VIDEO lam truoc (khong dang duoc gi) — chung kho kenh duyet voi nick chet view
         try:
             import doi_kenh_het_video

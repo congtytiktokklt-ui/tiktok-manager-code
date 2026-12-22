@@ -107,6 +107,33 @@ def giao(ma, viec, ghi_chu, gui):
     return {"ok": True, "tb": "Đã giao, đang chờ kết quả.", "chat": cid}
 
 
+def nha_viec_ket(gio: float = 2.0) -> list[str]:
+    """22/12: bam Dong y → giao chat; chat tra loi xong ma viec chua dong sau `gio` gio (AI bi ket / hoi lai) → tra ve Can quyet
+    kem cau tra loi cua AI. Truoc: nam im trong 'theo doi' (kho_3ngay_m1_1812 ket 4 ngay, web van bao 0 viec)."""
+    import time
+    def cau_cuoi(v):
+        cid = str(v.get("chat_giao") or "")
+        if not v.get("phien_giao") or not cid.isalnum(): return None
+        try:
+            with open(os.path.join(DA, "data", "web_chat", cid + ".json"), encoding="utf-8") as f: c = json.load(f)
+        except (OSError, ValueError): return None
+        m = next((x for x in reversed(c.get("tin") or []) if x.get("ai") == "ai"), None)
+        if not m or not m.get("xong") or c.get("cho") or time.time() - (c.get("sua") or time.time()) < gio * 3600: return None
+        return " ".join((m.get("chu") or "").split())[:400] or "(không có câu trả lời)"
+    if not any(isinstance(v, dict) and cau_cuoi(v) for v in doc().values()): return []
+    ra = []
+    with khoa_so():
+        d = doc()
+        for ma, v in d.items():
+            tl = cau_cuoi(v) if isinstance(v, dict) else None
+            if not tl: continue
+            v.update(loai="quyet", ai_tra_loi=tl, chat_cu=v.get("chat_giao"))
+            for k in ("phien_giao", "chat_giao", "giao_luc", "da_duyet"): v.pop(k, None)
+            ra.append(ma)
+        if ra: ghi(d)
+    return ra
+
+
 def main() -> int:
     with khoa_so():
         ma = xu_ly()

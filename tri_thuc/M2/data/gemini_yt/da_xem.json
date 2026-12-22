@@ -30957,5 +30957,176 @@
     "hook": "Foods that keep you strong after 60"
    }
   }
+ },
+ "UCfpCQ89W9wjkHc8J_6eTbBg": {
+  "cid": "UCfpCQ89W9wjkHc8J_6eTbBg",
+  "handle": "@OutdoorBoys",
+  "ten": "Outdoor Boys",
+  "dat": false,
+  "diem": 5.5,
+  "chu_de_lon": "du lich",
+  "ngach_nho": "hiking vlogging",
+  "faceless": false,
+  "co_watermark": false,
+  "vi_pham": [
+   "talking-head expert/personal-brand vlog"
+  ],
+  "hook_3s": "Luke here from the Outdoor Boys YouTube channel.",
+  "goi_y_caption": "Outdoor Boys vlogger returns with new videos!",
+  "ly_do": "Video chủ yếu có người nói trước máy quay.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "chu_de_lon": "du lich",
+    "ngach_nho": "hiking vlogging",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "Luke here from the Outdoor Boys YouTube channel.",
+    "goi_y_caption": "Outdoor Boys vlogger returns with new videos!",
+    "ly_do": "Video nay la talking-head vlog ca nhan cua mot YouTuber nen bi tu choi.",
+    "url": "https://www.youtube.com/watch?v=ImEBsu-km6c",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 9,
+    "chu_de_lon": "cam trai trong xe",
+    "ngach_nho": "miniature camping",
+    "kieu_noi_dung": "asmr",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video mở đầu với cảnh dựng lều và đồ cắm trại thu nhỏ cực kỳ tỉ mỉ và thu hút.",
+    "goi_y_caption": "Mô hình cắm trại siêu mini nhưng chân thực đến từng chi tiết! Bạn thích món đồ nào nhất?",
+    "ly_do": "Video dựng cảnh cắm trại thu nhỏ theo phong cách ASMR trực quan, hấp dẫn và hoàn toàn phù hợp để reup.",
+    "url": "https://www.youtube.com/watch?v=L2hhfu5SKsI",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T22:30:56"
+ },
+ "UCpZ88DWlKW0H_AYDaUZptcw": {
+  "cid": "UCpZ88DWlKW0H_AYDaUZptcw",
+  "handle": "@NinjaKidz",
+  "ten": "Ninja Kidz TV",
+  "dat": false,
+  "diem": 1.5,
+  "chu_de_lon": "hai",
+  "ngach_nho": "challenge",
+  "faceless": false,
+  "co_watermark": false,
+  "vi_pham": [
+   "personal-brand vlog",
+   "talking-head expert/personal-brand vlog"
+  ],
+  "hook_3s": "A young man talking on the phone saying he is busy",
+  "goi_y_caption": "When you're 'too busy' for plans 💀 #funny #sketch",
+  "ly_do": "Video thuoc the loai personal-brand vlog cua nhom creator Ninja Kidz, khong phai noi dung re-upload phu hop cho kenh faceless.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 1,
+    "chu_de_lon": "hai",
+    "ngach_nho": "challenge",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "personal-brand vlog"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video thuoc the loai personal-brand vlog cua nhom creator Ninja Kidz, khong phai noi dung re-upload phu hop cho kenh faceless.",
+    "url": "https://www.youtube.com/watch?v=y5b_cnX8IZ4",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "chu_de_lon": "hai",
+    "ngach_nho": "comedy sketch",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "A young man talking on the phone saying he is busy",
+    "goi_y_caption": "When you're 'too busy' for plans 💀 #funny #sketch",
+    "ly_do": "Video thuộc dạng vlog cá nhân/kênh cá nhân (personal brand) của một nhóm creator.",
+    "url": "https://www.youtube.com/watch?v=npHbsF1miuI",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T22:31:10"
+ },
+ "UCc7sfrXYtgKD4uO3T7j96vw": {
+  "cid": "UCc7sfrXYtgKD4uO3T7j96vw",
+  "handle": "@SurvivalProMax1",
+  "ten": "Survival Pro Max",
+  "dat": false,
+  "diem": 8.0,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "life hack",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Video mở đầu với hình ảnh một thanh niên đang ngủ dưới gốc cây thì có côn trùng và bò sát giả bám trên tay gây chú ý.",
+  "goi_y_caption": "Mẹo làm dung dịch chăm sóc da từ thiên cực kỳ độc đáo và hài hước! #survival #DIY #shorts",
+  "ly_do": "Xem lại: Video dien hai kieu tre con voi Spider-Man va hieu ung con trung gia, khong phu hop kenh sinh ton.",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video dien hai kieu tre con voi Spider-Man va hieu ung con trung gia, khong phu hop kenh sinh ton.",
+   "diem": 2,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "other",
+    "vi_pham": [
+     "kids/cartoons for children"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "nggh_nho": "mẹo vặt sinh tồn",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video mở đầu với hình ảnh một thanh niên đang ngủ dưới gốc cây thì có côn trùng và bò sát giả bám trên tay gây chú ý.",
+    "goi_y_caption": "Mẹo làm dung dịch chăm sóc da từ thiên cực kỳ độc đáo và hài hước! #survival #DIY #shorts",
+    "ly_do": "Video hướng dẫn làm sản phẩm tự chế giải trí mang tính hài hước, phù hợp đăng kênh TikTok faceless.",
+    "url": "https://www.youtube.com/watch?v=Bq-6exfXtDw",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "life hack",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người đàn ông gỡ các con vật đồ chơi trên tay",
+    "goi_y_caption": "Mẹo vặt sinh tồn thú vị từ thiên nhiên #survival #shorts",
+    "ly_do": "Video ngắn chia sẻ mẹo vặt thủ công thú vị, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=jtg3DcdoNbQ",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T22:32:08"
  }
 }

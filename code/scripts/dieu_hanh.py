@@ -68,7 +68,7 @@ def tai_lap(so_loi, cuoi, loi_luc=None, nguon=None):
         nhom[loai].append(dict(pid=pid, so=so, da_dang=loai == "da_dang"))
     return dict(so=len(ds), luot=sum(so for _, so in ds),
                 nhom={k: dict(so=len(v), mau=v[:8]) for k, v in nhom.items()},
-                mau=[x for v in nhom.values() for x in v][:8])
+                mau=sorted((x for v in nhom.values() for x in v), key=lambda x: -x["so"])[:8])   # web ghi 'nhieu loi nhat': truoc day xep theo nhom nen nick da dang lai che nick con ket
 
 
 def tin_hieu_tai():

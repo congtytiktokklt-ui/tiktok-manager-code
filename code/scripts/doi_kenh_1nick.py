@@ -79,13 +79,18 @@ def ung_vien(chu_de_cu, handle=None, khac_chu_de=False):
     ds = [x for x in kho_kenh.da_duyet() if not x.get("chia_phan") and (x.get("en") or 0) >= 0.9 and not x.get("hindi")
           and (x.get("so_shorts_mau") or 0) >= 30]
     if handle: return [x for x in ds if (x.get("handle") or "").lower() == handle.lower()]
+    import lua_chu_de
+    so = lua_chu_de.so_moi()
+    ts = lua_chu_de.uu_tien(kho_kenh.doc_danh_gia_cd()["trong_so"],so)
     if chu_de_cu:
         cung = [x for x in ds if x.get("chu_de") == chu_de_cu]
         # 13/12 (Tang truong): doi sang chu de khac CHI lay ngach dang thang — truoc day lay kenh to nhat bat ky (#67 nhan kenh Roblox)
-        khac = [x for x in ds if x.get("chu_de") != chu_de_cu and x.get("chu_de") in NGACH_THANG]
+        khac = [x for x in ds if lua_chu_de.ten(x.get("chu_de")) != lua_chu_de.ten(chu_de_cu)
+                and float(ts.get(x.get("chu_de"),1.2 if x.get("chu_de") in NGACH_THANG else 0))>=1.2]
         ds = (khac or cung) if khac_chu_de else (cung or khac)
     # 08/12 de xuat D: kenh NHO < 50k sub truoc, roi trung vi view
-    return sorted(ds, key=lambda x: ((x.get("sub") or 0) >= 50_000, -(x.get("trung_vi_chung") or x.get("trung_vi") or 0)))
+    tot = {x["cd"]:x["diem"] for x in so.get("manh", [])}
+    return sorted(ds,key=lambda x:(-tot.get(lua_chu_de.ten(x.get("chu_de")),0),lua_chu_de.thu_tu(x,so)))
 
 
 def ghi_so(x, t, ly_do):

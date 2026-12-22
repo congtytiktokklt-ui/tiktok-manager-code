@@ -2,7 +2,7 @@
 Nguoi dung 10/12: "lo 131 tai khoan ngay hom qua deu co the bat lich luon va dang 2 bai/ngay".
 
     py -X utf8 -u scripts/bat_lo_ngay.py              # THU: in se bat nick nao, KHONG ghi
-    py -X utf8 -u scripts/bat_lo_ngay.py --that       # bat that (nick_moi.py goi moi gio); sat gio dang → de luot sau
+    py -X utf8 -u scripts/bat_lo_ngay.py --that       # bat that (task 'dang bu bai loi' goi moi gio); sat gio dang → de luot sau
     them --cho : cho qua gio dang roi bat het trong luot nay
 
 Lo nao ap dung: data/cau_hinh.json "lo_bat_ngay": [{"mau": "<chu co trong ten file lo>", "bai_ngay": 2}]. Khong co → khong lam gi.

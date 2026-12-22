@@ -1,5 +1,5 @@
 ﻿"""NICK MOI: nhan file nick → gan vao profile trong da nuoi → dang nhap → kiem DB → gan kenh + BAT lich (trong ngay).
-Windows task chay moi gio 08:00–22:00. Nguoi dung 29/11: "giai quyet nhanh trong ngay", "tu bat" lich khi du dieu kien.
+Windows task chay 08:00 va 20:00 (22/12 nguoi dung: 2 lan/ngay, truoc moi gio); --viec-nhe = dang bu + bat lich toi han, moi gio. Nguoi dung 29/11: "giai quyet nhanh trong ngay", "tu bat" lich khi du dieu kien.
 
     py -X utf8 -u scripts/nick_moi.py            # THU: chi in se lam gi (file moi, profile trong, nick can thu lai)
     py -X utf8 -u scripts/nick_moi.py --that     # lam that
@@ -321,8 +321,28 @@ def gan_kenh(tt):
             + (f", **kẹt giờ xếp lịch {len(kq.get('ket_gio', []))}**" if kq.get("ket_gio") else "")])
 
 
+def khoa_song() -> bool:
+    try: cu = open(KHOA).read().strip()
+    except OSError: return False
+    return cu.isdigit() and cu in subprocess.run(["tasklist", "/FI", f"PID eq {cu}"], capture_output=True, text=True).stdout
+
+
+def viec_nhe() -> int:
+    """22/12: tach khoi luot nhap nick (chi con 2 lan/ngay, moi luot co the vai tieng) → bai loi van duoc bu, lich toi han van bat dung gio."""
+    if any("lam_moi_app" in x for x in bs.viec_khac_dang_chay()): print("Bỏ qua: đang làm mới app"); return 0
+    ma = 0
+    if khoa_song(): print("Lượt nhập nick đang chạy → nó tự bật lịch đến hạn ở cuối; ở đây chỉ đăng bù")
+    else:
+        for tep in ("hen_bat_lich.py", "bat_lo_ngay.py"):
+            ma |= subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, tep), "--that"], cwd=DA).returncode
+    return ma | subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "dang_bu.py"), "--that"], cwd=DA).returncode
+
+
 def main():
     that = "--that" in sys.argv
+    if "--viec-nhe" in sys.argv:
+        if not that: print("THỬ — sẽ bật lịch đến hạn + đăng bù; thêm --that"); return
+        sys.exit(viec_nhe())
     tt = doc(TT, {})
     if "--chi-gan-kenh" in sys.argv:   # 20/12: chi gan kenh cho nick 'dang_nhap_ok' (vd luot truoc gan_kenh_moi vo)
         print("Cần gắn kênh:", [p for p, x in tt.items() if x["trang_thai"] == "dang_nhap_ok"])
@@ -385,15 +405,8 @@ def main():
         subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "hen_bat_lich.py"), "--that"], cwd=DA)
         # 10/12: lo nguoi dung cho bat luon 2 bai/ngay (cau_hinh.json "lo_bat_ngay")
         subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "bat_lo_ngay.py"), "--that"], cwd=DA)
-        # 11/12: bai lich dang LOI (tai video, service ky...) → dang bu 1 lan (scripts/dang_bu.py). Chay tach rieng, co khoa rieng,
-        # khong giu luot nick_moi. Loi o day khong lam hong luot.
-        try:
-            os.makedirs(os.path.join(DA, "data", "dang_bu"), exist_ok=True)   # 12/12: M2 chua co thu muc → loi ca ngay
-            subprocess.Popen([sys.executable, "-X", "utf8", "-u", os.path.join(S, "dang_bu.py"), "--that"], cwd=DA,
-                             stdout=open(os.path.join(DA, "data", "dang_bu", "chay.log"), "a", encoding="utf-8"), stderr=subprocess.STDOUT)
-        except Exception as e:
-            print("dang_bu lỗi:", e)
-        # 09/12 nguoi dung: "nhieu cai khong co ghi chu, toi chang nam duoc tinh hinh" -> moi gio cham lai suc khoe (chi doc)
+        # dang bu bai loi: tu 22/12 la task rieng 'dang bu bai loi' (--viec-nhe), khong cho luot nhap nick nua
+        # 09/12 nguoi dung: "nhieu cai khong co ghi chu, toi chang nam duoc tinh hinh" -> moi luot cham lai suc khoe (chi doc)
         # + cap nhat o GHI CHU profile (chi ghi nick doi tinh hinh; giu ghi tay sau '‖'). Loi o day khong lam hong luot.
         try:
             subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "ghi_chu_tu_dong.py"), "--that"], cwd=DA,

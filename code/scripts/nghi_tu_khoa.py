@@ -67,7 +67,8 @@ def hoi_nhom(nhom, can, mau, da_dung, bo):
 
 def tu_khoa(that=False, so_chu_de=60) -> dict[str, list[str]]:
     import kho_kenh as kk, tim_99_link as m, gemini_youtube as g
-    ts = kk.doc_danh_gia_cd()["trong_so"]
+    import lua_chu_de
+    ts = lua_chu_de.uu_tien(kk.doc_danh_gia_cd()["trong_so"], lua_chu_de.so_moi())
     thieu = sorted(kk.thieu_theo_chu_de(), key=lambda cd: -float(ts.get(cd, 1.0)))[:so_chu_de]
     if not thieu: print("Khong chu de nao thieu kenh."); return {}
     bo = key_da_tim() | {chuan_key(k) for ks in m.CHU_DE.values() for k in ks}

@@ -2,7 +2,7 @@
 Nguoi dung 04/12: "dat lich 2 ngay da chua dang voi" -> nick moi gan kenh + nap video xong de TAT, 2 ngay sau moi bat.
 
     py -X utf8 -u scripts/hen_bat_lich.py            # THU: in hen nao toi han, KHONG bat
-    py -X utf8 -u scripts/hen_bat_lich.py --that     # lam that (nick_moi.py goi moi gio 08-22)
+    py -X utf8 -u scripts/hen_bat_lich.py --that     # lam that (task 'dang bu bai loi' goi moi gio 08-22)
 
 Hen ghi o data/hen_bat_lich.json (gan_kenh_moi.py --hen-bat-ngay N tu them). Toi han: bat bang chuoi_89.bat() voi dung
 ke hoach cua lan gan kenh do -> ne +-15' quanh gio dang, khong bat neu trung kenh / kenh trong app khac ke hoach.
@@ -106,7 +106,9 @@ def main():
             ghi(f"Chưa bật được {chua} → thử lại lượt sau")
     for h in toi:
         if set(h["da_bat"]) | {int(p) for p in h["can_xem"]} >= set(h["pids"]): h["xong"] = True
-    if that: luu(ds)
+    if that:   # 22/12: doc lai roi moi ghi — luot nhap nick co the them hen moi trong luc dang bat
+        xong = {(h["thu_muc"], h["tao_luc"]): h for h in toi}
+        luu([xong.get((h["thu_muc"], h["tao_luc"]), h) for h in doc()])
 
 
 if __name__ == "__main__":

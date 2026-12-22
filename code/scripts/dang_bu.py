@@ -23,7 +23,7 @@ Dieu kien dang bu 1 bai loi:
   proxy cua nick (toi da 5 nick/luot), song moi bu, chet thi de luot sau. Nick proxy de cuoi luot.
   (Nord bao "authorization required" chap chon theo acc, doi server khong het — 59/258 14/12.)
 Moi lan toi da 25 nick, lan luot tung nick (cho ket qua o post_history). Gap 407/Proxy die → DUNG ca luot.
-Trang thai: data/dang_bu/<ddmm>.json · nhat ky data/dang_bu/log.txt. Chay moi gio qua nick_moi.py (08–22h).
+Trang thai: data/dang_bu/<ddmm>.json · nhat ky data/dang_bu/log.txt. Chay moi gio qua task 'dang bu bai loi' (08–22h).
 """
 import datetime as dt
 import json

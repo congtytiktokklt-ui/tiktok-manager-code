@@ -33,5 +33,21 @@ class Kiem(unittest.TestCase):
         self.assertEqual(g["Proxy của nick từ chối kết nối (lỗi 407)"], 15); self.assertEqual(len(g), 2)
         self.assertEqual(t.chu_de_dep("meo vat - DIY (thử: dang_thu)"), "mẹo vặt, DIY (đang thử)"); self.assertEqual(t.chu_de_dep("la hoac"), "la hoac")
 
+    def test_nhap_nick_va_dang_bu(self):
+        m = w.mau_task(); self.assertEqual(w.gio_chay(m["nick moi moi gio"], 1)[1], "08:00\n20:00")   # nguoi dung chot 22/12
+        self.assertIn("--viec-nhe", m["dang bu bai loi"]["lenh"])
+
+    def test_hen_khong_mat_khi_ghi_xen(self):
+        """Luot nhap nick them hen moi trong luc hen_bat_lich dang bat → hen moi khong bi ghi de."""
+        import os, sys, tempfile, hen_bat_lich as hb
+        from unittest import mock
+        a = {"thu_muc": "a", "pids": [1], "bat_tu": "2026-01-01T00:00", "tao_luc": "1", "da_bat": [], "can_xem": {}, "xong": False}
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(hb, "TEP", os.path.join(d, "h.json")), mock.patch.object(hb, "ghi", print), \
+                mock.patch.object(sys, "argv", ["x", "--that"]):
+            hb.luu([a])
+            def chen(pids): hb.luu([a, {**a, "tao_luc": "2", "bat_tu": "2099-01-01T00:00"}]); return {1: "mất đăng nhập"}
+            with mock.patch.object(hb, "con_hop_le", chen): hb.main()
+            self.assertEqual([(h["tao_luc"], h["xong"]) for h in hb.doc()], [("1", True), ("2", False)])
+
 
 if __name__ == "__main__": unittest.main()

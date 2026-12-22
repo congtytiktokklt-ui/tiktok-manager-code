@@ -28,6 +28,7 @@ NGUONG_PT = 10      # >= 10% bi ghi chet thi bam
 SO_LAN = 3          # con >= nguong thi bam lai
 NGHI_GIAY = 45      # nghi giua 2 lan bam
 CHO_GIAY = 45       # cho app ghi ket qua toi da moi lan
+HONG = False        # 22/12: bam roi van con nhieu proxy chet → ma thoat 1, web bao do (truoc hong van xanh)
 KHOA_CU_GIAY = 600  # khoa cu hon 10 phut = phien truoc chet giua chung
 
 # Mo trang → bam nut → doi tep co hieu (python thay ket qua trong DB thi tao) → tra lai trang cu + thu nho nhu cu.
@@ -185,6 +186,7 @@ def chay(that: bool, ep: bool = False) -> bool:
         ds_chu, tap, _ = doc_cau_hinh()
         con = [x for x in _dong(ds_chu) if _la_chet(x, tap)]
         dat = not loi and len(con) * 100 < tong * NGUONG_PT
+        global HONG; HONG = not dat
         them = ""
         if con and not dat:
             with ThreadPoolExecutor(5) as ex: song = sum(ex.map(thu_song, con))
@@ -197,4 +199,4 @@ def chay(that: bool, ep: bool = False) -> bool:
 
 
 if __name__ == "__main__":
-    chay("--that" in sys.argv, "--ep" in sys.argv)
+    chay("--that" in sys.argv, "--ep" in sys.argv); sys.exit(int(HONG))

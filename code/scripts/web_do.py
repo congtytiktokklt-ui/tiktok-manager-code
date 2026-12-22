@@ -341,7 +341,7 @@ def chu_de() -> dict:
         ngay_cuoi = max((ng for ng in fl if ng <= hn.isoformat()), default=None)
         fl3 = tang_ba_ngay(fl, ngay_cuoi)
         tuoi = _tuoi_nick(ngay_cuoi)
-        import chat_luong_quet, toc_do
+        import chat_luong_quet, toc_do, lua_chu_de
         q = chat_luong_quet.so()["fl"]
         du = bool(q["can"] and not q["thieu"] and not q["hong"] and q["doc"] >= .95*q["can"]
                   and ngay_cuoi == hn.isoformat() and len(fl[ngay_cuoi]) >= .95*q["can"])
@@ -422,6 +422,7 @@ def chu_de() -> dict:
         return {"luc": time.strftime("%Y-%m-%d %H:%M"), "ngay_quet": ngay_cuoi, "cap_nhat_trong_so": dg.get("cap_nhat"), "ds": ra, "nick_no": no,
                 "so_nick": len(cd_nick), "lech_nhan": lech,
                 "dang_thu": dang_thu, "lich_su": lich, "du_quet": du, "doi_chieu": doi_chieu,
+                "ra_soat": lua_chu_de.doc(fl,kv,gan,tuoi,ngay_cuoi,du),
                 "de_xuat": [x for nho in (True, False) for x in toc_do.xep({"may":doi_chieu}, nho)
                             if x["diem"] is not None and x["diem"] >= 2] if du else []}
     return _nho_tam("cd", 600, lam)

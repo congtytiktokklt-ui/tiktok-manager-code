@@ -10,6 +10,7 @@ import glob
 import html
 import json
 import os
+import re
 
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S)
 CHUA_CHAY, DANG_CHAY, BI_CAT, NHUONG, BO_LUOT = 267011, 267009, 267014, 9, 2147946720   # BO_LUOT: luot truoc con chay nen bo luot nay
@@ -52,6 +53,24 @@ def gio_chay(t: dict, so_may: int) -> tuple[str, str, str]:
         return "lap", f"{nhip}\n{khung}", f"{n:05d}"
     if t.get("kieu") == "tuan": return "tuan", ds[0], ds[0]
     h = int(ds[0][:2]); return ("dem" if h < 7 else "sang" if h < 12 else "chieu"), "\n".join(ds), ds[0]
+
+
+def so_that(ten: str, bay_gio: dt.datetime) -> str:
+    """22/12: ket qua THAT cua viec (doc tep no ghi ra), vi ma thoat 0 chi noi la script chay het."""
+    if ten == "nick moi moi gio":
+        ds = [x.get("trang_thai") for x in _doc("data/nick_moi/trang_thai.json", {}).values()]
+        n = {k: ds.count(k) for k in ("dang_nhap_ok", "cho_thu_lai", "can_nguoi_xem")}
+        chu = [f"{n[k]} nick {c}" for k, c in (("dang_nhap_ok", "đang gắn kênh"), ("cho_thu_lai", "chờ đăng nhập lại"), ("can_nguoi_xem", "đăng nhập hỏng hẳn")) if n[k]]
+        return "Còn " + ", ".join(chu) if chu else ""
+    if ten == "dang bu bai loi":
+        d = _doc(f"data/dang_bu/{bay_gio:%d%m}.json", {})
+        return f"Hôm nay bù được {sum(1 for x in d.values() if x.get('ket_qua') == 'success')}/{len(d)} bài" if d else ""
+    if ten == "cuu proxy ytb":
+        try:
+            with open(os.path.join(DA, "data/canh_app/log.txt"), encoding="utf-8", errors="replace") as f: dong = [x for x in f if "Hồi sinh proxy YouTube: chết" in x]
+            so = re.findall(r"\d+", dong[-1].split("chết", 1)[1].split("·")[0]); return f"Lần gỡ {dong[-1][6:11]}: hỏng {so[0]} còn {so[-2]}, tổng {so[-1]} proxy"
+        except (OSError, IndexError): return ""
+    return ""
 
 
 def trang_thai(t: dict, kieu: str, bay_gio: dt.datetime) -> tuple[str, str, str]:
@@ -100,7 +119,7 @@ def gom(tasks: list[dict], so_may: int, bay_gio: dt.datetime, web_song: bool = T
             nhom, gio = ("luon", "") if ten == "duong ham web" else ("khac", (t.get("toi") or "")[11:16])
         if nhom == "luon" and ten == "web bang dieu khien" and web_song: muc, nhan, cau = "chay", "đang chạy", ""
         else: muc, nhan, cau = trang_thai(t, kieu, bay_gio)
-        ra.append(dict(nhom=nhom, gio=gio, khoa=khoa, ten=hien, mo_ta=mo_ta, muc=muc, nhan=nhan, cau=cau, cuoi=t.get("cuoi", ""), toi=t.get("toi", "")))
+        ra.append(dict(nhom=nhom, gio=gio, khoa=khoa, ten=hien, mo_ta=mo_ta, muc=muc, nhan=nhan, cau=cau, cuoi=t.get("cuoi", ""), toi=t.get("toi", ""), so=so_that(ten, bay_gio)))
     for ten in (mau.keys() - co) if tasks else ():
         nhom, gio, khoa = gio_chay(mau[ten], so_may)
         ra.append(dict(nhom=nhom, gio=gio, khoa=khoa, ten=mau[ten].get("hien") or ten, mo_ta=mau[ten].get("mo_ta", ""), muc="loi", nhan="chưa cài",
@@ -110,7 +129,7 @@ def gom(tasks: list[dict], so_may: int, bay_gio: dt.datetime, web_song: bool = T
 
 CSS = """<style>.lt .khoi{padding:14px 14px 6px}.lt h2{font-size:16px;margin:0 0 6px}.lt .v{display:grid;grid-template-columns:62px 1fr auto;gap:10px;padding:9px 0;border-top:1px solid var(--vien);align-items:start}
 .lt .v:first-of-type{border-top:0}.lt .g{font-variant-numeric:tabular-nums;font-weight:600;font-size:14px;line-height:1.35;white-space:pre-line}.lt .g.nho-g{font-size:12.5px}.lt .t b{display:block;font-size:15px;line-height:1.35}
-.lt .t small{display:block;color:var(--mo);font-size:13px;line-height:1.4}.lt .t .cau{color:#92400e}.lt .n{text-align:right;font-size:12.5px;color:var(--mo);white-space:nowrap}.lt .n .nhan{display:inline-block;margin-bottom:2px}
+.lt .t small{display:block;color:var(--mo);font-size:13px;line-height:1.4}.lt .t .cau{color:#92400e}.lt .t .so{color:inherit}.lt .n{text-align:right;font-size:12.5px;color:var(--mo);white-space:nowrap}.lt .n .nhan{display:inline-block;margin-bottom:2px}
 .lt .tong{font-size:17px;font-weight:700;margin:0 0 4px}.lt .tong+p{margin:0 0 8px;color:var(--mo);font-size:14px}</style>"""
 MAU_NHAN = {"ok": "xanh", "chay": "xanh-d", "cho": "xam", "canh": "vang", "loi": "do"}
 
@@ -118,6 +137,7 @@ MAU_NHAN = {"ok": "xanh", "chay": "xanh-d", "cho": "xam", "canh": "vang", "loi":
 def _dong(x: dict, gio_dep) -> str:
     luc = "" if x["nhom"] == "luon" or not x.get("cuoi") else f'<br>{e(gio_dep(x["cuoi"]))}'
     return (f'<div class="v"><div class="g{" nho-g" if x["nhom"] == "lap" else ""}">{e(x["gio"])}</div><div class="t"><b>{e(x["ten"])}</b><small>{e(x["mo_ta"])}</small>'
+            + (f'<small class="so">{e(x["so"])}</small>' if x.get("so") else "")
             + (f'<small class="cau">{e(x["cau"])}{". Chạy lại " + e(gio_dep(x["toi"])) if x.get("toi") else ""}</small>' if x["cau"] else "")
             + f'</div><div class="n"><span class="nhan {MAU_NHAN[x["muc"]]}">{e(x["nhan"])}</span>{luc}</div></div>')
 

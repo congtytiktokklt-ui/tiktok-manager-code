@@ -732,6 +732,41 @@ function deXuat(ds){
  }).join('')}</div>
  <details data-k="tinh"><summary>Cách chọn nhóm</summary><div class="nho">Điểm mỗi kỳ lấy 70% chênh lệch tỷ lệ nick tăng và 30% chênh lệch tỷ lệ tăng từ 30 follow trong 3 ngày. Nhân với số nick chia cho số nick cộng 20 để giảm ảnh hưởng của mẫu nhỏ. Hiện tối đa 5 nhóm có điểm dương cả hai kỳ và bình quân từ 2 điểm, ưu tiên ngách cụ thể.</div></details></section>`
 }
+let locRaSoat='',raSoatGan=[];
+function raSoatHTML(ds){
+ raSoatGan=ds;
+ const tim=locRaSoat.trim().replace(/^#/,'').toLowerCase();
+ const dong=(x)=>`<div class="dong"><b>#${e(x.pid)} · ${e(x.cd||'Chưa rõ chủ đề')}</b>
+  <div class="nho">${e(x.ngach||'Chưa rõ ngách')} · ${f(x.fl)} follow · ${x.tang==null?'chưa đủ 7 ngày':(x.tang>0?'+':'')+f(x.tang)+' follow/7 ngày'}</div>
+  <div class="nho">${f(x.bai)} bài · ${f(x.xem)} lượt xem · ${e(x.kenh||'')}</div>
+  <div>${e(x.ly_do||'')}</div>
+  <div class="nho">${x.doi?'Đề xuất: '+e(x.doi)+' · '+f(x.mau)+' nick, trung vị +'+f(x.tv,1)+'/7 ngày':'Chưa có chủ đề đích đủ số'}</div></div>`;
+ const may=ds.map((d,i)=>{
+  const r=d?.ra_soat,ma=DS_MAY[i].ma;
+  if(!r||r.loi_doc)return `<div class="the"><b>${e(ma)}</b><div class="nho">Chưa đủ dữ liệu rà soát${r?.loi_doc?' · '+e(r.loi_doc):''}</div></div>`;
+  const dsNick=r.ds||[], uu=dsNick.filter(x=>x.uu_tien), theo=dsNick.filter(x=>!x.uu_tien);
+  const khop=x=>!tim||String(x.pid).includes(tim);
+  const hien=(a)=>a.filter(khop).map(dong).join('')||'<div class="nho">Không có nick phù hợp.</div>';
+  const nhom=(a)=>a.map(x=>`${e(x.cd)} (${f(x.mau)} nick · trung vị ${f(x.tv,1)}/7 ngày)`).join(' · ');
+  return `<section class="the danh-sach"><h3>${e(ma)} · ${e(r.tu)} đến ${e(r.den)}</h3>
+   <div><b class="xuong">${f(uu.length)} ưu tiên xem đổi chủ đề</b> · ${f(theo.length)} theo dõi thêm</div>
+   <div class="nho">${f(r.du)}/${f(r.tong)} nick đủ số · ${f(r.giu)} bảo vệ/thử nghiệm · ${f(r.thieu)} thiếu số · ${f(r.loi)} nghi lỗi vận hành</div>
+   <details ${uu.length&&(!tim||uu.some(khop))?'open':''}><summary>Ưu tiên xem đổi (${f(uu.length)})</summary>${hien(uu)}</details>
+   <details ${tim&&theo.some(khop)?'open':''}><summary>Theo dõi thêm (${f(theo.length)})</summary>${hien(theo)}</details>
+   <details ${tim&&(r.loi_ids||[]).some(p=>String(p).includes(tim))?'open':''}><summary>Lỗi vận hành và nhóm chủ đề</summary>
+    <div class="nho">Nghi lỗi vận hành: ${(r.loi_ids||[]).filter(p=>!tim||String(p).includes(tim)).map(p=>'#'+e(p)).join(', ')||'chưa có'}</div>
+    <div class="nho">Chủ đề mạnh · ${nhom(r.manh||[])||'chưa đủ số'}</div>
+    <div class="nho">Chủ đề yếu · ${nhom(r.yeu||[])||'chưa đủ số'}</div>
+   </details><div class="nho">${e(r.ghi_chu||'')}</div></section>`;
+ });
+ return `<section class="the danh-sach"><h2>Rà soát follow thấp</h2>
+  <div class="nho">Chỉ đề xuất, chưa đổi kênh hay lịch. Kết quả quá khứ không bảo đảm tăng trưởng.</div>
+  <form id="form-ra-soat"><label class="nho">Tra mã nick <input id="tim-ra-soat" inputmode="numeric" placeholder="Ví dụ 369" value="${e(locRaSoat)}" style="display:block;width:100%;max-width:260px;padding:8px;margin:5px 0"></label>
+   <button type="submit" class="nut phu">Tra nick</button></form>
+  ${may.join('')}</section>`;
+}
+document.addEventListener('input',ev=>{if(ev.target.id==='tim-ra-soat')locRaSoat=ev.target.value});
+document.addEventListener('submit',ev=>{if(ev.target.id==='form-ra-soat'){ev.preventDefault();locRaSoat=ev.target.querySelector('input').value;const a=ev.target.closest('section');if(a)a.outerHTML=raSoatHTML(raSoatGan)}});
 function veCD(ds){/* gop cac may: cong nick/bai, trung binh co trong so */
  const g=new Map(),ngay=new Set(ds.filter(Boolean).map(d=>d.ngay_quet));
  const coCu=ds.some(d=>d&&!d.ngay_quet);
@@ -768,7 +803,7 @@ function veCD(ds){/* gop cac may: cong nick/bai, trung binh co trong so */
  const d0=ds.find(x=>x)||{},th=[].concat(...ds.map(d=>d?d.dang_thu||[]:[])),ls=[].concat(...ds.map(d=>d?d.lich_su||[]:[])).slice(0,10);
  const no=[].concat(...ds.map((d,i)=>d?(d.nick_no||[]).map(x=>({...x,may:DS_MAY[i].ma})):[])).sort((a,b)=>b.fl_ngay-a.fl_ngay).slice(0,12);
  const lech=ds.reduce((a,d)=>a+(d?d.lech_nhan||0:0),0),tsn=ds.reduce((a,d)=>a+(d?d.so_nick||0:0),0);
- return deXuat(ds)+`<div class="the danh-sach"><h2>Tỷ lệ nick tăng follow trong 3 ngày</h2>
+ return raSoatHTML(ds)+deXuat(ds)+`<div class="the danh-sach"><h2>Tỷ lệ nick tăng follow trong 3 ngày</h2>
  <div class="nho">${cungNgay?'Đến '+e(d0.ngay_quet):'Thiếu hoặc lệch ngày quét, xem riêng từng máy'} · ${ds.filter(Boolean).length}/${ds.length} máy. Xếp theo tỷ lệ tăng trong nhóm có từ 15 nick đủ số. Tuổi nick và lịch đăng có thể khác nhau. Chạm để xem từng máy và ngách.</div>
  <div class="ds-cd">${lon.map(dong).join('')}</div></div>`+
   `<details class="the" data-k="nho"><summary>Chưa đủ 15 nick có số (${nho.length} chủ đề)</summary>${nho.map(dong).join('')}</details>`+

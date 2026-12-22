@@ -101,15 +101,32 @@
    "may": "ca",
    "lenh": "scripts\\nick_moi.py --that",
    "log": "data\\nick_moi\\log.txt",
-   "kieu": "lap",
-   "gio": "08:00",
-   "moi_phut": 60,
-   "trong_gio": 14,
+   "kieu": "ngay",
+   "gio": [
+    "08:00",
+    "20:00"
+   ],
    "gioi_han_phut": 300,
    "danh_thuc": true,
    "lech_may": 20,
+   "ghi_chu": "22/12 nguoi dung: 2 lan/ngay sang + toi (truoc moi gio). Dang bu + bat lich toi han tach sang 'dang bu bai loi'.",
    "hien": "Nhập nick mới",
-   "mo_ta": "Đăng nhập, gắn kênh, hẹn bật lịch; đăng bù bài lỗi"
+   "mo_ta": "Đăng nhập, gắn kênh và hẹn bật lịch cho nick mới"
+  },
+  {
+   "ten": "dang bu bai loi",
+   "may": "ca",
+   "lenh": "scripts\\nick_moi.py --viec-nhe --that",
+   "log": "data\\dang_bu\\chay.log",
+   "kieu": "lap",
+   "gio": "08:30",
+   "moi_phut": 60,
+   "trong_gio": 14,
+   "gioi_han_phut": 110,
+   "lech_may": 20,
+   "ghi_chu": "22/12 tach khoi 'nick moi moi gio': luot nhap nick dai lam dang bu dung (22/12 tu 20:59).",
+   "hien": "Đăng bù bài lỗi",
+   "mo_ta": "Đăng lại bài lỗi trong ngày, bật lịch nick mới đến hạn"
   },
   {
    "ten": "cuu proxy ytb",

@@ -18772,5 +18772,979 @@
    }
   ],
   "luc": "2026-12-22T12:17:14"
+ },
+ "UCXemjF1MZJhjshBeFdlU4ug": {
+  "cid": "UCXemjF1MZJhjshBeFdlU4ug",
+  "handle": "@DannysAquariums",
+  "ten": "Danny's Aquariums",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "thuy sinh",
+  "ngach_nho": "saltwater aquarium",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Bể cá cảnh nước mặn với san hô đầy màu sắc vô cùng ấn tượng",
+  "goi_y_caption": "Incredible Drop-Off Saltwater Aquarium Setup 🪸 #aquarium #saltwater #fish",
+  "ly_do": "Video quay bể cá cảnh nước mặn đẹp mắt, phù hợp làm nội dung phát lại không vi phạm.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay bể cá san hô rực rỡ với nhạc nền thư giãn, không có lời nói hay watermark nền tảng khác.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thuy sinh",
+    "ngach_nho": "saltwater aquarium",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Bể cá cảnh nước mặn với san hô đầy màu sắc vô cùng ấn tượng",
+    "goi_y_caption": "Incredible Drop-Off Saltwater Aquarium Setup 🪸 #aquarium #saltwater #fish",
+    "ly_do": "Video quay bể cá cảnh nước mặn đẹp mắt, phù hợp làm nội dung phát lại không vi phạm.",
+    "url": "https://www.youtube.com/watch?v=-8iSqqpJFlE",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thuy sinh",
+    "ngach_nho": "marine reef aquarium",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "beautiful reef tank with colorful fish and corals",
+    "goi_y_caption": "Amazing reef tank setup! 🪸✨ #aquarium #reeftank #coral",
+    "ly_do": "Video bể cá cảnh biển đẹp, phù hợp đăng kênh TikTok chủ đề thủy sinh.",
+    "url": "https://www.youtube.com/watch?v=9eManH1Srnc",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T18:28:18"
+ },
+ "UCT6shFCyoIC2bnigyj2S8sg": {
+  "cid": "UCT6shFCyoIC2bnigyj2S8sg",
+  "handle": "@SilentShotz-x1t",
+  "ten": "Silent Shotz",
+  "dat": false,
+  "diem": 8.5,
+  "chu_de_lon": "sinh ton / cau ca",
+  "ngach_nho": "primitive survival shelter building",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Người đàn ông quay trở lại khu trú ẩn dưới lòng đất trong rừng và bắt đầu dọn dẹp.",
+  "goi_y_caption": "3 ngày sống sót một mình trong rừng sâu và cải tạo căn cứ ngầm cực đỉnh! 🏕️😱 #survival #bushcraft #viralvideo",
+  "ly_do": "Xem lại: Video co giong thuyet minh tieng Hindi xuyen suot, khong phu hop kenh US va co vach mo che noi dung cu o duoi.",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video co giong thuyet minh tieng Hindi xuyen suot, khong phu hop kenh US va co vach mo che noi dung cu o duoi.",
+   "diem": 4,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [
+     "non-English spoken content"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 9,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "primitive survival shelter building",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người đàn ông quay trở lại khu trú ẩn dưới lòng đất trong rừng và bắt đầu dọn dẹp.",
+    "goi_y_caption": "3 ngày sống sót một mình trong rừng sâu và cải tạo căn cứ ngầm cực đỉnh! 🏕️😱 #survival #bushcraft #viralvideo",
+    "ly_do": "Video nội dung sinh tồn khéo léo, hấp dẫn, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=fsilkTxEZjM",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "underground house building",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người đàn ông bắt đầu đào đất để xây một ngôi nhà bí mật dưới lòng đất.",
+    "goi_y_caption": "He built an amazing secret underground house! 😱 #UndergroundHouse #Survival",
+    "ly_do": "Video sáng tạo nội dung xây dựng nhà dưới lòng đất không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=hAKNXbao-_Y",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T18:28:59"
+ },
+ "UCFzDoKVAe4txcmn7fnUjg4w": {
+  "cid": "UCFzDoKVAe4txcmn7fnUjg4w",
+  "handle": "@epoxyresinprojects100",
+  "ten": "Epoxy Resin Projects",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "DIY, nghe thuat / thu cong",
+  "ngach_nho": "handmade sword from old band saw",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Video mở đầu với cảnh cưa sắt và làm kiếm thủ công rất lôi cuốn.",
+  "goi_y_caption": "Tự tay làm một thanh kiếm từ lưỡi cưa cũ cực đỉnh 😍 #diy #handmade #sword",
+  "ly_do": "Video sáng tạo thủ công độc đáo, không vi phạm chính sách và rất phù hợp để làm nội dung tự động.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video mẹo vặt DIY không lộ mặt, dễ hiểu không cần nghe lời, không có watermark hay nội dung vi phạm.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "DIY, nghe thuat / thu cong",
+    "ngach_nho": "handmade sword from old band saw",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video mở đầu với cảnh cưa sắt và làm kiếm thủ công rất lôi cuốn.",
+    "goi_y_caption": "Tự tay làm một thanh kiếm từ lưỡi cưa cũ cực đỉnh 😍 #diy #handmade #sword",
+    "ly_do": "Video sáng tạo thủ công độc đáo, không vi phạm chính sách và rất phù hợp để làm nội dung tự động.",
+    "url": "https://www.youtube.com/watch?v=cCk_jGrXOuM",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "candle making at home",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Khoan va lam nen tu xa phong.",
+    "goi_y_caption": "Huong dan cach lam nen don gian tai nha voi xa phong va tam bong! #diy #meovat #candlemaking",
+    "ly_do": "Video huong dan DIY lam nen don gian, thu hut nguoi xem TikTok.",
+    "url": "https://www.youtube.com/watch?v=tmCmuG_kQbE",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T18:29:40"
+ },
+ "UCtOlGa1QLULKEWTWZw4YpDA": {
+  "cid": "UCtOlGa1QLULKEWTWZw4YpDA",
+  "handle": "@colourbb",
+  "ten": "COLOUR BB",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "satisfying",
+  "ngach_nho": "color mixing",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Mixing red and white paint to create different shades.",
+  "goi_y_caption": "Red and white color mixing! Which shade is your favorite? ❤️🤍 #colormixing #satisfying #art",
+  "ly_do": "Video pha màu thỏa mãn, không vi phạm chính sách.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video trộn màu đỏ và xanh lá ra màu nâu sô-cô-la kèm âm thanh ASMR thư giãn, không có logo hay vi phạm.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "asmr",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "color mixing",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Mixing red and white paint to create different shades.",
+    "goi_y_caption": "Red and white color mixing! Which shade is your favorite? ❤️🤍 #colormixing #satisfying #art",
+    "ly_do": "Video pha màu thỏa mãn, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=PPDCtzwJ-JI",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "color mixing",
+    "kieu_noi_dung": "asmr",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video trộn màu đỏ và xanh lá cây tạo thành màu chocolate mang tính giải trí cao.",
+    "goi_y_caption": "Trộn màu đỏ và xanh lá xem thành màu gì nhé! #colors #colormixing #satisfying #asmr",
+    "ly_do": "Video trộn màu sắc thỏa mãn giác quan, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=lof1mvml8eQ",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T18:30:14"
+ },
+ "UCMhUI7tI4RqyDqh5QdxQGWw": {
+  "cid": "UCMhUI7tI4RqyDqh5QdxQGWw",
+  "handle": "@BrunoThe3LeggedStreetDog",
+  "ten": "Bruno the 3-Legged Street Dog",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "thu cung",
+  "ngach_nho": "dog rescue and emotional story",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "A three-legged dog standing on a log with touching on-screen text about its difficult past.",
+  "goi_y_caption": "Every rescue dog deserves a second chance at happiness ❤️🐾 #dogrescue #dogstory #unconditionallove",
+  "ly_do": "Video cảm động về chú chó ba chân vượt qua quá khứ khó khăn, rất phù hợp làm nội dung thu hút trên kênh thú cưng.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video chu cho 3 chan truyen cam hung, khong vi pham hay watermark, duoc nhieu nguoi yeu thich.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "dog rescue and emotional story",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A three-legged dog standing on a log with touching on-screen text about its difficult past.",
+    "goi_y_caption": "Every rescue dog deserves a second chance at happiness ❤️🐾 #dogrescue #dogstory #unconditionallove",
+    "ly_do": "Video cảm động về chú chó ba chân vượt qua quá khứ khó khăn, rất phù hợp làm nội dung thu hút trên kênh thú cưng.",
+    "url": "https://www.youtube.com/watch?v=WwQ9Oy8egPk",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "dogs",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Chú chó khuyết tật thể hiện sự mạnh mẽ khi di chuyển tự nhiên.",
+    "goi_y_caption": "Chú chó Bruno truyền cảm hứng mạnh mẽ về nghị lực sống!",
+    "ly_do": "Video thú cưng nội dung cảm động, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=nBACuaAMvxI",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T18:30:45"
+ },
+ "UCPNM6fU-LT3F4MS8KhykD7w": {
+  "cid": "UCPNM6fU-LT3F4MS8KhykD7w",
+  "handle": "@FunnyAnimalsHealing",
+  "ten": "Funny Animals Healing",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "thu cung",
+  "ngach_nho": "kitten and chicks",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Chú mèo con ngủ gật cạnh bầy gà con siêu đáng yêu.",
+  "goi_y_caption": "Khoảnh khắc bầy gà con đánh thức chú mèo con ngủ gật vô cùng dễ thương!",
+  "ly_do": "Video ngắn về thú cưng đáng yêu, không vi phạm chính sách và phù hợp để phát triển kênh.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Clip thú cưng dễ thương, hài hước, không có watermark hay nội dung vi phạm.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "kitten and chicks",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Chú mèo con ngủ gật cạnh bầy gà con siêu đáng yêu.",
+    "goi_y_caption": "Khoảnh khắc bầy gà con đánh thức chú mèo con ngủ gật vô cùng dễ thương!",
+    "ly_do": "Video ngắn về thú cưng đáng yêu, không vi phạm chính sách và phù hợp để phát triển kênh.",
+    "url": "https://www.youtube.com/watch?v=mAyB-pT2RDY",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "cute pets",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Chú vịt con đi đến gần chú thỏ đáng yêu",
+    "goi_y_caption": "Duckling tells rabbit a secret 😂 #cuteanimals #funnyanimals #pets",
+    "ly_do": "Video thú cưng đáng yêu, phù hợp reup kênh faceless.",
+    "url": "https://www.youtube.com/watch?v=pPkH4id3Twk",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T18:31:17"
+ },
+ "UCLxL-cUlGs3nyE3Fh-ugykw": {
+  "cid": "UCLxL-cUlGs3nyE3Fh-ugykw",
+  "handle": "@Funwithacat",
+  "ten": "Fun with a cat",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "thu cung",
+  "ngach_nho": "meo",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "One day a girl saw two cats in her neighbourhood arguing",
+  "goi_y_caption": "Now they never fight anymore—because they don't even want to look at each other anymore😂 #cats #cat",
+  "ly_do": "Video thu cưng hài hước, nội dung hấp dẫn, không vi phạm quy định.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video cuu ho thu cung cam dong, co hook manh, phu de tieng Anh ro rang, khong vi pham va khong co watermark.",
+   "diem": 9,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "meo",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "One day a girl saw two cats in her neighbourhood arguing",
+    "goi_y_caption": "Now they never fight anymore—because they don't even want to look at each other anymore😂 #cats #cat",
+    "ly_do": "Video thu cưng hài hước, nội dung hấp dẫn, không vi phạm quy định.",
+    "url": "https://www.youtube.com/watch?v=diY2jXkBE6k",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "dog rescue and adoption story",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Chú chó hoang đang đào đất để cứu một chú mèo con.",
+    "goi_y_caption": "Câu chuyện cảm động về chú chó hoang dũng cảm cứu mèo con và nhận được sự yêu thương xứng đáng. ❤️🐶 #thucung #chó #mèo",
+    "ly_do": "Video nội dung về thú cưng cứu hộ cảm động, phù hợp để phát triển kênh TikTok faceless.",
+    "url": "https://www.youtube.com/watch?v=yAUl31ilUBQ",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T18:32:03"
+ },
+ "UCgzsFEzbxHA9WQbiPfs09Kg": {
+  "cid": "UCgzsFEzbxHA9WQbiPfs09Kg",
+  "handle": "@funnytitidogcat",
+  "ten": "Funny TiTi Dog & Cat",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "thu cung",
+  "ngach_nho": "funny animals compilation",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Video opens with a funny clip of a puppy lying down and wagging its tail on the ground.",
+  "goi_y_caption": "Try not to laugh at these funny animals! 😂🐾 #funnyanimals #cute #pets",
+  "ly_do": "Video tổng hợp các khoảnh khắc hài hước của thú cưng, phù hợp làm nội dung giải trí không vi phạm.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video tổng hợp khoảnh khắc hài hước của chó, mèo và động vật, chỉ có nhạc nền vui nhộn và không có watermark nền tảng khác.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "compilation",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "funny animals compilation",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video opens with a funny clip of a puppy lying down and wagging its tail on the ground.",
+    "goi_y_caption": "Try not to laugh at these funny animals! 😂🐾 #funnyanimals #cute #pets",
+    "ly_do": "Video tổng hợp các khoảnh khắc hài hước của thú cưng, phù hợp làm nội dung giải trí không vi phạm.",
+    "url": "https://www.youtube.com/watch?v=V0DwWoIBKhw",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T18:32:39"
+ },
+ "UCMYDS57wKgx4J1d6CymFAkA": {
+  "cid": "UCMYDS57wKgx4J1d6CymFAkA",
+  "handle": "@GamesGalataShortsOfficial",
+  "ten": "GamesGalata",
+  "dat": false,
+  "diem": 4.0,
+  "chu_de_lon": "hai",
+  "ngach_nho": "challenge",
+  "faceless": false,
+  "co_watermark": false,
+  "vi_pham": [
+   "talking-head expert/personal-brand vlog"
+  ],
+  "hook_3s": "Hai vợ chồng đang chơi trò chơi đếm thời gian và xếp đồ trên bàn.",
+  "goi_y_caption": "Trò chơi thú vị giữa hai vợ chồng, ai sẽ là người chiến thắng? #trending #viralvideo #challenge #shorts",
+  "ly_do": "Video chủ yếu có người nói trước máy quay.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "hai",
+    "ngach_nho": "challenge",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video la vlog ca nhan cua nguoi noi tieng / gia dinh (talking-head vlog) khong phu hop.",
+    "url": "https://www.youtube.com/watch?v=YYd97nZBn9w",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "couple game challenge",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Hai vợ chồng đang chơi trò chơi đếm thời gian và xếp đồ trên bàn.",
+    "goi_y_caption": "Trò chơi thú vị giữa hai vợ chồng, ai sẽ là người chiến thắng? #trending #viralvideo #challenge #shorts",
+    "ly_do": "Video giải trí vui nhộn, không vi phạm tiêu chuẩn và phù hợp để làm lại kênh faceless.",
+    "url": "https://www.youtube.com/watch?v=HP85Dqv5Iuo",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T18:32:49"
+ },
+ "UCasG9kJWi1eVxM0QkyqKVJQ": {
+  "cid": "UCasG9kJWi1eVxM0QkyqKVJQ",
+  "handle": "@HandToolRescue",
+  "ten": "Hand Tool Rescue",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "xe / may moc",
+  "ngach_nho": "vintage tools restoration and testing",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "A person starts up a vintage gas-powered circular saw and begins cutting a piece of wood.",
+  "goi_y_caption": "Testing out a crazy 1960s gas-powered circular saw! #vintage #tools #woodworking",
+  "ly_do": "Video test may cua xang co thich hop cho kenh ve may moc va cong cu.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video khong mat, khong loi thoai, am thanh co khi ASMR ro net, khong watermark va khong vi pham.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "asmr",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "vintage tools restoration and testing",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A person starts up a vintage gas-powered circular saw and begins cutting a piece of wood.",
+    "goi_y_caption": "Testing out a crazy 1960s gas-powered circular saw! #vintage #tools #woodworking",
+    "ly_do": "Video test may cua xang co thich hop cho kenh ve may moc va cong cu.",
+    "url": "https://www.youtube.com/watch?v=5kx6yxZZNpQ",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "DIY, nghe thuat / thu cong",
+    "ngach_nho": "hand tool usage",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người dùng đang thao tác lắp ráp các mắt xích kim loại bằng dụng cụ chuyên dụng trên bàn làm việc.",
+    "goi_y_caption": "Cách sử dụng dụng cụ vặn ốc và lắp ráp xích kim loại thủ công cực hay!",
+    "ly_do": "Video ngắn hướng dẫn thao tác cơ khí thủ công, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=4IERBHNsECA",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T18:33:29"
+ },
+ "UCmJ5a16-2dJ8uvAA-1aj-hg": {
+  "cid": "UCmJ5a16-2dJ8uvAA-1aj-hg",
+  "handle": "@RestoreTechnique",
+  "ten": "Restore Technique",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "3D printing DIY",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Người sáng tạo nói về việc thiết kế lại móc treo tai nghe gắn nam châm cho máy tính.",
+  "goi_y_caption": "Tự tay thiết kế và in 3D móc treo tai nghe tích hợp nam châm cực thông minh! 🎧✨ #DIY #3Dprinting #shorts",
+  "ly_do": "Video hướng dẫn DIY in 3D thú vị, phù hợp để phát triển kênh TikTok faceless.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video DIY độ chế máy PS4 cầm tay quay cận cảnh đôi tay, không có mặt người, không watermark vi phạm và tiếng Anh dễ hiểu.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "3D printing DIY",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người sáng tạo nói về việc thiết kế lại móc treo tai nghe gắn nam châm cho máy tính.",
+    "goi_y_caption": "Tự tay thiết kế và in 3D móc treo tai nghe tích hợp nam châm cực thông minh! 🎧✨ #DIY #3Dprinting #shorts",
+    "ly_do": "Video hướng dẫn DIY in 3D thú vị, phù hợp để phát triển kênh TikTok faceless.",
+    "url": "https://www.youtube.com/watch?v=JYSJxCNuSoE",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "DIY console modding",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video shows parts of a portable PS4 being assembled using 3D printed components and epoxy glue.",
+    "goi_y_caption": "Building a portable PS4, part 18! 🎮✨ #DIY #PlayStation",
+    "ly_do": "Video huong dan DIY che tao may PS4 cam tay phu hop lam noi dung faceless.",
+    "url": "https://www.youtube.com/watch?v=fFkdvSBJIaI",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T18:34:11"
+ },
+ "UCJDdR1_qAWUZ1PSm_md9g9w": {
+  "cid": "UCJDdR1_qAWUZ1PSm_md9g9w",
+  "handle": "@asmr-satisfying-videos",
+  "ten": "My ASMR Satisfying Videos",
+  "dat": false,
+  "diem": 1.5,
+  "chu_de_lon": "me va be",
+  "ngach_nho": "toy unboxing",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "kids/cartoons for children"
+  ],
+  "hook_3s": "Unboxing Paw Patrol toys with ASMR sounds",
+  "goi_y_caption": "Paw Patrol toys unboxing ASMR collection! #pawpatrol #toys #asmr",
+  "ly_do": "Video chứa nội dung đồ chơi trẻ em Paw Patrol, thuộc diện kids/cartoons for children nên không phù hợp.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "chu_de_lon": "me va be",
+    "ngach_nho": "toy unboxing",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "kids/cartoons for children"
+    ],
+    "hook_3s": "Unboxing Paw Patrol toys with ASMR sounds",
+    "goi_y_caption": "Paw Patrol toys unboxing ASMR collection! #pawpatrol #toys #asmr",
+    "ly_do": "Video chứa nội dung đồ chơi trẻ em Paw Patrol, thuộc diện kids/cartoons for children nên không phù hợp.",
+    "url": "https://www.youtube.com/watch?v=E2U7dOBunq4",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 1,
+    "chu_de_lon": "me va be",
+    "ngach_nho": "toy unboxing",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "kids/cartoons for children"
+    ],
+    "hook_3s": "unboxing toy cars from a box",
+    "goi_y_caption": "Disney Pixar Cars toy unboxing ASMR",
+    "ly_do": "Video chứa nội dung đồ chơi và hoạt hình dành cho trẻ em, thuộc danh mục bị từ chối.",
+    "url": "https://www.youtube.com/watch?v=7hZ_oy4aPJg",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T18:34:29"
+ },
+ "UCQNDbo3DnvKFTekjCoeLNqA": {
+  "cid": "UCQNDbo3DnvKFTekjCoeLNqA",
+  "handle": "@chateaudelalacelle",
+  "ten": "Escape To The Dream, Restoring The Château.",
+  "dat": false,
+  "diem": 4.0,
+  "chu_de_lon": "nha cua / xay dung",
+  "ngach_nho": "trang tri nha cua",
+  "faceless": false,
+  "co_watermark": false,
+  "vi_pham": [
+   "talking-head expert/personal-brand vlog"
+  ],
+  "hook_3s": "Nguoi phu nu gioi thieu cay thong Noel duoc trang tri hoan hao.",
+  "goi_y_caption": "Ngap tran khong khí giáng sinh tai Lalacelle! #christmas #decors",
+  "ly_do": "Video chủ yếu có người nói trước máy quay.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "trang tri nha cua",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Nguoi phu nu gioi thieu cay thong Noel duoc trang tri hoan hao.",
+    "goi_y_caption": "Ngap tran khong khí giáng sinh tai Lalacelle! #christmas #decors",
+    "ly_do": "Video phu hop de dang tai len TikTok ma khong vi pham chinh sach.",
+    "url": "https://www.youtube.com/watch?v=8-p7YhbLqcY",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "house renovation vlog",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "Well, the fountains are in, look absolutely stunning!",
+    "goi_y_caption": "Fountains finally looking stunning in the sun! 😍✨",
+    "ly_do": "Video la talking-head vlog cua ca nhan noi chuyen truong may quay.",
+    "url": "https://www.youtube.com/watch?v=cHXg3tzOOOA",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T18:34:44"
+ },
+ "UCtUQRGvVq2Ku_mFEISp4srQ": {
+  "cid": "UCtUQRGvVq2Ku_mFEISp4srQ",
+  "handle": "@ASMR-BEADS7",
+  "ten": "ASMR BEADS",
+  "dat": false,
+  "diem": 8.0,
+  "chu_de_lon": "satisfying",
+  "ngach_nho": "satisfying colorful beads sorting",
+  "faceless": true,
+  "co_watermark": true,
+  "vi_pham": [],
+  "hook_3s": "Người dùng nhặt các viên đá màu sắc bỏ vào lọ thủy tinh một cách khéo léo.",
+  "goi_y_caption": "Trò chơi sắp xếp các viên đá màu sắc siêu thỏa mãn! 🎨✨ #satisfying #asmr",
+  "ly_do": "Video có logo hoặc dấu của nền tảng khác.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "satisfying colorful beads sorting",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người dùng nhặt các viên đá màu sắc bỏ vào lọ thủy tinh một cách khéo léo.",
+    "goi_y_caption": "Trò chơi sắp xếp các viên đá màu sắc siêu thỏa mãn! 🎨✨ #satisfying #asmr",
+    "ly_do": "Video ngắn hoàn toàn thỏa mãn thị giác, không có vi phạm bản quyền hay nội dung nhạy cảm.",
+    "url": "https://www.youtube.com/watch?v=7DJ2uz_TVHo",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "beads organizing satisfying",
+    "kieu_noi_dung": "asmr",
+    "can_nghe_loi": false,
+    "co_watermark": true,
+    "vi_pham": [],
+    "hook_3s": "Hand picking up a glass wine glass filled with beads from a tray filled with more beads.",
+    "goi_y_caption": "Satisfying bead arrangement! 🔴🟢 #asmr #satisfying",
+    "ly_do": "Video thoa mãn điều kiện, không có vi phạm, có watermark InShot nhỏ ở góc.",
+    "url": "https://www.youtube.com/watch?v=GVLZOCNHCXQ",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T18:35:00"
+ },
+ "UC_xSMkbWWwHoKyNR6UuVulA": {
+  "cid": "UC_xSMkbWWwHoKyNR6UuVulA",
+  "handle": "@BeadMotionASMR",
+  "ten": "Bead Motion ASMR",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "satisfying",
+  "ngach_nho": "bead sorting ASMR",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Người dùng nhặt hạt cườm xanh đen xếp vào ống nghiệm tạo âm thanh ASMR thư giãn.",
+  "goi_y_caption": "Xem âm thanh sắp xếp hạt cườm xanh đen này cực kỳ thư giãn luôn! 💚🖤 #ASMR #satisfying #beads",
+  "ly_do": "Video ASMR sắp xếp hạt cườm thỏa mãn, không vi phạm chính sách.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video ASMR tua ngược hạt màu hồng và xanh lá khá đẹp mắt, không có watermark hay vi phạm.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "asmr",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "bead sorting ASMR",
+    "kieu_noi_dung": "asmr",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người dùng nhặt hạt cườm xanh đen xếp vào ống nghiệm tạo âm thanh ASMR thư giãn.",
+    "goi_y_caption": "Xem âm thanh sắp xếp hạt cườm xanh đen này cực kỳ thư giãn luôn! 💚🖤 #ASMR #satisfying #beads",
+    "ly_do": "Video ASMR sắp xếp hạt cườm thỏa mãn, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=Dqx8mSolAfU",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "bead sorting satisfying ASMR",
+    "kieu_noi_dung": "asmr",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Hand picking up a glass and collecting scattered beads from the table.",
+    "goi_y_caption": "Satisfying bead sorting with hot pink and green! 💗💚 #satisfying #asrm #beads",
+    "ly_do": "Video thoả mãn các tiêu chí sạch bản quyền, không watermark và phù hợp làm nội dung ASMR satisfying.",
+    "url": "https://www.youtube.com/watch?v=Zk6JzSBWgpw",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T18:35:31"
+ },
+ "UCCaTYNrPRsXuiTuBLEu_nFw": {
+  "cid": "UCCaTYNrPRsXuiTuBLEu_nFw",
+  "handle": "@ExtremeGrandpa0",
+  "ten": "Extreme Grandpa",
+  "dat": true,
+  "diem": 8.5,
+  "chu_de_lon": "the thao",
+  "ngach_nho": "bmx stunts",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "An elderly man rides a BMX bike and performs a smooth wheelie, surprising everyone.",
+  "goi_y_caption": "Age is just a number! This 95-year-old grandpa shredding on a BMX will blow your mind! 🚴🔥 #Grandpa #BMX #NeverTooOld #ViralShorts",
+  "ly_do": "Video thoả mãn các tiêu chuẩn về nội dung thể thao giải trí độc đáo, không vi phạm chính sách bản quyền hay bạo lực.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Cụ ông 95 tuổi đấu tập boxing rất ấn tượng, không watermark, không cần nghe lời vẫn hiểu.",
+   "diem": 9,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 9,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "bmx stunts",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "An elderly man rides a BMX bike and performs a smooth wheelie, surprising everyone.",
+    "goi_y_caption": "Age is just a number! This 95-year-old grandpa shredding on a BMX will blow your mind! 🚴🔥 #Grandpa #BMX #NeverTooOld #ViralShorts",
+    "ly_do": "Video thoả mãn các tiêu chuẩn về nội dung thể thao giải trí độc đáo, không vi phạm chính sách bản quyền hay bạo lực.",
+    "url": "https://www.youtube.com/watch?v=WsitlmRJuQ8",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "boxing",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "95-year-old man boxing",
+    "goi_y_caption": "Age is just a number! 🥊🔥 #boxing #legend #inspiration #fitness #nevertooold",
+    "ly_do": "Video thể hiện kỹ năng boxing ấn tượng của một cụ ông, nội dung tích cực và thu hút người xem.",
+    "url": "https://www.youtube.com/watch?v=jC0jdjswSdA",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T18:36:13"
+ },
+ "UC9KQpHwl9TYs1SKlxS2SG3g": {
+  "cid": "UC9KQpHwl9TYs1SKlxS2SG3g",
+  "handle": "@garageboyzdetailing",
+  "ten": "Garage Boyz Detailing",
+  "dat": false,
+  "diem": 2.5,
+  "chu_de_lon": "hai",
+  "ngach_nho": "sketch hài hước",
+  "faceless": false,
+  "co_watermark": false,
+  "vi_pham": [
+   "non-English spoken content required to understand",
+   "talking-head expert/personal-brand vlog"
+  ],
+  "hook_3s": "Nhóm nam thanh niên đang bàn về mùi hương ngày lễ trong gara.",
+  "goi_y_caption": "Không khí ngày lễ bắt đầu từ mùi hương độc lạ này đây!",
+  "ly_do": "Video chủ yếu có người nói trước máy quay.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "hai",
+    "ngach_nho": "sketch hài hước",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "non-English spoken content required to understand",
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video sử dụng tiếng nước ngoài (tiếng Ba Lan) và là tiểu phẩm hội thoại có hình thức talking-head cá nhân.",
+    "url": "https://www.youtube.com/watch?v=gmTchuvb_8A",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 5,
+    "chu_de_lon": "hai",
+    "ngach_nho": "sketch hài hước",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "non-English spoken content required to understand"
+    ],
+    "hook_3s": "Nhóm nam thanh niên đang bàn về mùi hương ngày lễ trong gara.",
+    "goi_y_caption": "Không khí ngày lễ bắt đầu từ mùi hương độc lạ này đây!",
+    "ly_do": "Video sử dụng tiếng Ba Lan làm ngôn ngữ chính xuyên suốt để truyền tải nội dung câu chuyện.",
+    "url": "https://www.youtube.com/watch?v=myiz2COYNLw",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T18:36:27"
  }
 }

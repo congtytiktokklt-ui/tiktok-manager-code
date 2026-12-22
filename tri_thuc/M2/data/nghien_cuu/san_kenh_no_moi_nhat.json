@@ -1,5 +1,5 @@
 {
- "luc": "2026-12-21 18:31",
+ "luc": "2026-12-22 18:31",
  "that": true,
  "tu_khoa": [
   {
@@ -125,10 +125,34 @@
   {
    "chu_de": "quan su - chien tranh",
    "key": "paddymayne sas shorts"
+  },
+  {
+   "chu_de": "quan su - chien tranh",
+   "key": "fearless paddy mayne sas shorts"
+  },
+  {
+   "chu_de": "meo vat - DIY",
+   "key": "bamboo creations new mini shorts"
+  },
+  {
+   "chu_de": "nha cua - xay dung",
+   "key": "new kind hitch gen shorts"
+  },
+  {
+   "chu_de": "nau an - cong thuc",
+   "key": "quick baking hacks"
+  },
+  {
+   "chu_de": "ve - nghe thuat",
+   "key": "origami money shirt shorts"
+  },
+  {
+   "chu_de": "quan su - chien tranh",
+   "key": "fighter jet cockpit shorts"
   }
  ],
  "da_cham": 15,
- "dat": 0,
+ "dat": 1,
  "kenh_dat": [
   {
    "cid": "UCnvzajWXCAOAq_Y1jNLFQXg",
@@ -173,6 +197,17 @@
    "ngach_nho": "?",
    "key": "marine corps reality",
    "link": "https://www.youtube.com/@CBSMornings/shorts"
+  },
+  {
+   "cid": "UC2xj044cgBpoXOnfQZhO5Yg",
+   "handle": "@BambooPandaOfficial",
+   "ten": "Bamboo Panda熊猫班卜",
+   "sub": null,
+   "trung_vi": 620000,
+   "chu_de_lon": "?",
+   "ngach_nho": "?",
+   "key": "bamboo creations new mini shorts",
+   "link": "https://www.youtube.com/@BambooPandaOfficial/shorts"
   }
  ]
 }

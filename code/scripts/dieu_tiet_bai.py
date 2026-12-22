@@ -1,5 +1,5 @@
 """DIEU TIET SO BAI — nguoi dung chot 01/12: "nick nao dang bi chu y, bi bop thi up it video thoi, 1 ngay 1, con lai toi uu".
-Windows task 08:10 + 13:10 moi ngay (sau buoi_sang do luot xem + soi Studio). Chi doi KHUNG GIO (timeSlots), giu nguyen moi field khac.
+Windows task 10:45 + 13:10 moi ngay (sau buoi_sang do luot xem + soi Studio). Chi doi KHUNG GIO (timeSlots), giu nguyen moi field khac.
 
     py -X utf8 -u scripts/dieu_tiet_bai.py          # THU: in nick se giam / tra lai
     py -X utf8 -u scripts/dieu_tiet_bai.py --that   # lam that
@@ -20,7 +20,7 @@ S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.pat
 from mcp import call
 from db_app import DB
 import soi_studio as ss
-from do_luot_xem import co_bop
+from do_luot_xem import co_bop, chua_ro_bop, tep_do_xong
 import xep_gio
 
 OUT = os.path.join(DA, "data", "dieu_tiet"); os.makedirs(OUT, exist_ok=True)
@@ -47,9 +47,9 @@ def ngay_gan():
 
 
 def video_gan(tu):
-    """pid -> danh sach video cong khai sau ngay gan kenh, moi nhat truoc (tu lan do luot xem moi nhat)."""
-    f = sorted(glob.glob(os.path.join(DA, "data", "luot_xem", "[0-9]*.jsonl")), key=os.path.getmtime)[-1]
-    ra = {}
+    """pid -> danh sach video cong khai sau ngay gan kenh, moi nhat truoc (tu lan do luot xem moi nhat DA XONG)."""
+    f = tep_do_xong(); ra = {}
+    if not f: return ra, "(chưa có lượt đo xong trong 2 ngày)"
     for d in open(f, encoding="utf-8"):
         x = json.loads(d)
         if x.get("ok"):
@@ -104,7 +104,7 @@ def main():
         if pid in ban or pid in beta: continue
         # chi xet video >= 24 gio tuoi (bai hoc 29/11: video moi / nick vua doi kenh hay bi gan co tam "khong len FYP")
         v6 = [a for a in vids.get(pid, []) if time.time() - (a.get("createTime") or 0) >= 86400][:6]
-        n_bop = sum(1 for a in v6 if co_bop(a))
+        n_bop = sum(1 for a in v6 if co_bop(a)); n_ngo = n_bop + sum(1 for a in v6 if chua_ro_bop(a))   # 22/12: mat co + it view = chua ro
         g_ts = ng.get(pid, 0)
         moi_toanh = g_ts >= SOFT_START_TU and (time.time() - g_ts) < SOFT_START_NGAY * 86400   # nick gán từ 04/12 & < 7 ngày
         if pid in bai_dau and time.time() - bai_dau[pid] >= SOFT_START_NGAY * 86400: moi_toanh = False   # 09/12: nick cu doi kenh khong phai nick moi
@@ -116,9 +116,9 @@ def main():
             # quan su (hay bi go 1 video) ket mai du +32 fl/ngay. Nay: 3 video gan nhat (>=24h) sach; 141 khong chan nick bao ve (dang tang)
             moi3 = [a for a in moi if time.time() - (a.get("createTime") or 0) >= 86400][:3]
             if (time.time() - e["giam_luc"] >= NGAY_GIAM_TOI_THIEU * 86400 and len(moi3) >= 3
-                    and not any(co_bop(a) for a in moi3) and (pid not in go or str(pid) in BAO_VE) and not moi_toanh):
+                    and not any(co_bop(a) or chua_ro_bop(a) for a in moi3) and (pid not in go or str(pid) in BAO_VE) and not moi_toanh):
                 tra.append((pid, e))
-            elif str(e.get("ly_do", "")).startswith("nick mới") and not moi_toanh and n_bop < 2 and pid not in go:
+            elif str(e.get("ly_do", "")).startswith("nick mới") and not moi_toanh and v6 and n_ngo < 2 and pid not in go:
                 tra.append((pid, e))   # 09/12: giam vi soft-start ma nay het moi + khong bop → tra ngay (truoc doi 0 co → ket mai)
             continue
         if len(slots) >= 2 and (n_bop >= 2 or (pid in go and str(pid) not in BAO_VE) or moi_toanh):   # 14/12: nick bao ve khong giam chi vi 141

@@ -204,7 +204,7 @@ def main():
             if ma_lx: time.sleep(900); ma_lx = chay(os.path.join(S, "do_luot_xem.py"))   # loi proxy → cho 15 phut, doc tiep
             dlx = doc_json(os.path.join(DA, "data", "luot_xem", f"diem_{DDMM}.json"), {})
             ghi_bao_cao(["## 1a. Lượt xem + cờ bị bóp (check_post)", f"- Mã thoát {ma_lx}" + (" (DỪNG vì lỗi proxy, đo chưa đủ)" if ma_lx else ""),
-                         f"- Nick có video bị gắn cờ (không lên FYP / penalty): {len(dlx.get('nick_co_bop', []))}; không đọc được: {len(dlx.get('khong_doc_duoc', []))}",
+                         f"- Nick có video bị gắn cờ (không lên FYP / penalty): {len(dlx.get('nick_co_bop', []))}; không đọc được cờ (CHƯA RÕ, không phải sạch): {dlx.get('nick_mat_co', '?')}; không đọc được nick: {len(dlx.get('khong_doc_duoc', []))}",
                          f"- Chi tiết + điểm chủ đề: data/luot_xem/diem_{DDMM}.json", ""])
             chay(os.path.join(S, "nick_rieng_tu.py"), "--bao")   # 22/12: do nick de Private account (0 view vi nguoi la khong xem duoc) → Can quyet
             if not ma_lx:   # 03/12 nguoi dung: nick chet (0 view tu bai dau, doi kenh van chet) → tu tat lich ngay

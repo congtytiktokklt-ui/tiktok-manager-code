@@ -25,7 +25,7 @@ Quy mô: hết 12/2026 khoảng 2.000–3.000 nick là trần cao; 10.000 là m�
 | Phòng Hồ sơ (AI) | Kiểm + làm lại đổi hồ sơ lần trước, đổi tên/@/bio lô nick mới | task `doi-ho-so-nick-moi` | 16:30 |
 | Thư ký (script) | Gom số liệu → `tom_tat.md`, bảng điều khiển, tự chuyển chủ đề thử sang "đang thử" | `cong_ty.py` | mỗi giờ |
 | Kho / Sản xuất (script) | Nhận acc, tạo/nuôi profile, đăng nhập, gắn kênh, bật lịch | `buoi_sang.py`, `nick_moi.py`, `gan_kenh_moi.py`, `chay.py` | 07:00, mỗi giờ 08–22 |
-| Vận hành đăng (script) | Giữ app sống, điều tiết số bài | `lam_moi_app.py`, `canh_app.py`, `dieu_tiet_bai.py` | 06:15, mỗi giờ, 08:10+13:10 |
+| Vận hành đăng (script) | Giữ app sống, điều tiết số bài | `lam_moi_app.py`, `canh_app.py`, `dieu_tiet_bai.py` | 06:15, mỗi giờ, 10:45+13:10 |
 | Kiểm định (script) | Quét follower, đo view/bóp, soi Studio (video 141 GIỮ "Only me", không xoá — người dùng chốt 03/12) | `quet_hang_ngay.py` (trong buổi sáng), `soi_toan_bo.py` | 07:00, CN 00:30 |
 | Tìm kênh (script) | Tìm kênh YouTube cho chủ đề thiếu | `kho_kenh.py tim` | 18:30 |
 | Lính gác AI (script, 08/12) | Nhân viên AI quá giờ chưa có báo cáo (hết hạn mức / app tắt) + lệnh nền phiên cũ chạy > 24h → "Cần bạn quyết" trên web, tự bỏ khi hết | `canh_ai.py` (trong `canh_app.py`) | mỗi giờ |

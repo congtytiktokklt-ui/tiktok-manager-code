@@ -255,7 +255,7 @@ def tab_tong_quan(cho: dict | None = None) -> str | None:
         the_so("🏆 Nick đủ 1.000 fl", so(h.get("du_gio_hang")), f"{so(h.get('sap_1k_30n'))} nick sắp đủ (≤30 ngày)", "Đủ 1k follower = mở giỏ hàng / bán được. Đây là thành phẩm của công ty.", "noi"),
         the_so("📤 Đăng bài 24h", f"{tl_ok:.0f}% OK", f"{so(h.get('ok24'))} thành công · {so(h.get('loi24'))} lỗi" + (f" · 3h: {so(h.get('loi3'))} lỗi" if h.get('ok3') is not None else ""), "Tỷ lệ bài đăng thành công. Trên 92% là tốt."),
         the_so("👁 View trung vị", so(h.get("view_tv")), f"{so(h.get('viral_7n'))} video ≥10k view (7 ngày)", "Một video ở giữa (sau ≥24h) có bao nhiêu view. Viral = video từ 10.000 view."),
-        the_so("🚫 Video bị bóp", f"{so(h.get('ty_bop'))}%", f"{so(h.get('nick_chet'))} nick chết · {so(h.get('dung_yen'))} nick đứng yên", "TikTok giới hạn view. Dưới 15% là bình thường."),
+        the_so("🚫 Video bị bóp", f"{so(h.get('ty_bop'))}%" if h.get("ty_bop") is not None else "chưa rõ", f"{so(h.get('nick_chet'))} nick chết · {so(h.get('dung_yen'))} nick đứng yên", "TikTok giới hạn view. Dưới 15% là bình thường."),
     ])
     # muc tieu
     bl = h.get("bat_lich") or 0; tran = s.get("tran") or 0

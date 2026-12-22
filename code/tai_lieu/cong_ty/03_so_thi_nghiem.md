@@ -6,7 +6,7 @@
 | 30/11 | post_order newest vs popular (chống "Trùng") | 25 nick newest | 05/12 (task `so-ket-qua-newest`) | đang chạy — chưa nhân ra máy |
 | 01/12 | Chrome 158 vs 150 | id ≥ 398 theo (id//4)%2 | 06/12 (task `so-chrome-158-150`) | ĐÓNG 06/12: 158 thắng (view TV 622 vs 246, 0-view 1% vs 6%, bóp 2,2% vs 7%) → người dùng chốt mọi profile MỚI dùng 158 (CHROME_MOI) |
 | 01/12 | Vòng thử chủ đề mới (hàng không, rèn, trang trại, tàu biển) | ~15% nick mới, 6 nick/chủ đề | ~11/12 (Phòng Nội dung chấm) | đang thử — trang trại, rèn khởi đầu tốt |
-| 04/12 | Soft-start nick mới + bắt 0-view jail | nick mới | theo dõi tuần | soft-start đã chạy; soi_0view BẬT 04/12 (08:20 mỗi ngày) |
+| 04/12 | Soft-start nick mới + bắt 0-view jail | nick mới | theo dõi tuần | soft-start đã chạy; soi_0view BẬT 04/12 (10:55 + 13:20 mỗi ngày) |
 | 04/12 | Chia lô nick mới 30% TEST / 70% ngách mạnh | `scripts/phan_lo.py` TY_LE_TEST | theo dõi tuần | đang chạy |
 | 04/12 | ĐỀ XUẤT: cắt khúc 60–90s thay vì 3 phút | 20 thử / 20 đối chứng | 7 ngày | đề xuất — chờ chỗ (sau 06/12) + duyệt |
 | 04/12 | ĐỀ XUẤT: điền 3–4 hashtag chủ đề cho nick nguồn ít hashtag | 20 nick | 7 ngày | đề xuất — hoặc bật AI caption (cần token DeepSeek) |

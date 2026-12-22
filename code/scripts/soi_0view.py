@@ -22,6 +22,7 @@ S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.pat
 from mcp import call
 from db_app import DB
 import soi_studio as ss
+from do_luot_xem import tep_do_xong, mat_co
 
 OUT = os.path.join(DA, "data", "0view"); os.makedirs(OUT, exist_ok=True)
 TT, LOG = os.path.join(OUT, "trang_thai.json"), os.path.join(OUT, "log.txt")
@@ -74,9 +75,9 @@ def ngay_gan():
 
 def video_du_tuoi(tu):
     """pid -> list play (view) cua video cong khai, chua xoa, sau ngay gan, tuoi >= TUOI_GIO, co so play."""
-    teps = sorted(glob.glob(os.path.join(DA, "data", "luot_xem", "[0-9]*.jsonl")), key=os.path.getmtime)
-    if not teps: return {}, ""
-    f = teps[-1]; moc = time.time() - TUOI_GIO * 3600; ra = {}
+    f = tep_do_xong()   # 22/12: chi tin tep da do XONG (truoc doc nham tep dang do do)
+    if not f: return {}, ""
+    moc = time.time() - TUOI_GIO * 3600; ra = {}
     for d in open(f, encoding="utf-8"):
         x = json.loads(d)
         if not x.get("ok"): continue   # proxy loi / khong doc duoc -> bo qua, khong bat nham
@@ -89,16 +90,26 @@ def video_du_tuoi(tu):
 
 def nick_co_som(tu):
     """pid -> (so video xet, so video bi co shadow). Chi video cong khai, chua xoa, sau ngay gan kenh, tuoi >= CO_SOM_TUOI_GIO."""
-    teps = sorted(glob.glob(os.path.join(DA, "data", "luot_xem", "[0-9]*.jsonl")), key=os.path.getmtime)
-    if not teps: return {}
+    f = tep_do_xong()
+    if not f: return {}
     moc = time.time() - CO_SOM_TUOI_GIO * 3600; ra = {}
-    for d in open(teps[-1], encoding="utf-8"):
+    for d in open(f, encoding="utf-8"):
         x = json.loads(d)
         if not x.get("ok"): continue
         vs = [a for a in x["video"] if not a.get("isPrivate") and not a.get("isDelete")
               and tu.get(x["pid"], 0) <= (a.get("createTime") or 0) <= moc]
         if vs: ra[x["pid"]] = (len(vs), sum(1 for a in vs if a.get("shadow") == "yes"))
     return ra
+
+
+def co_doc_duoc():
+    """Tep do gan nhat co it nhat 1 video mang co bop that (app doc)? Doc trang cong khai thi khong co."""
+    f = tep_do_xong()
+    if not f: return False
+    for d in open(f, encoding="utf-8"):
+        x = json.loads(d)
+        if x.get("ok") and any(not mat_co(a) for a in x["video"]): return True
+    return False
 
 
 def dat_bat(pid, bat):
@@ -133,6 +144,7 @@ def main():
     # 2b) CO SOM (chua bi bat boi jail)
     jail_ids = {j[0] for j in jail}
     co_som = []
+    if tep and not co_doc_duoc(): print("⚪ Lượt đo này KHÔNG có cờ bóp (đọc trang công khai) → cờ sớm: CHƯA RÕ, không phải 'sạch'")
     for pid, (n, y) in nick_co_som(ngay_gan()).items():
         if pid in lich and pid not in ban and pid not in beta and str(pid) not in tt and pid not in jail_ids and pid not in mien                 and y >= CO_SOM_TOI_THIEU and y / n >= CO_SOM_TY_LE:
             co_som.append((pid, n, y))

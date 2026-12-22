@@ -49,6 +49,30 @@ def co_bop(v):
     return (v.get("shadow") not in (None, "", "no")) or v.get("penaltyFlag") or v.get("riskWarn")
 
 
+# 22/12: tu 21/12 TikTok chan reader cua app → doc trang cong khai, KHONG co co bop. Truoc day mat co = "sach" → tra/tang bai oan.
+# So tren 18.904 video >= 24h co co that (toi 20/12): >= 50 view chi 0,4% bi bop; 5–49 view 16%; 0–4 view 70%.
+# → mat co ma >= 50 view = sach; duoi 50 view = CHUA RO (khong giam bai, cung khong duoc tinh la sach de tra/tang bai).
+VIEW_CHAC_SACH = 50
+
+
+def mat_co(v):
+    return v.get("shadow") in (None, "")
+
+
+def chua_ro_bop(v):
+    return mat_co(v) and not co_bop(v) and (v.get("play") or 0) < VIEW_CHAC_SACH
+
+
+def tep_do_xong(toi_da_ngay=2):
+    """Tep luot xem MOI NHAT da do XONG (co diem_<ddmm>.json, buoc cuoi cua lan do), khong cu qua `toi_da_ngay` ngay; khong co → None.
+    22/12: 08:10/08:20 doc nham tep hom nay moi do duoc ~15% nick."""
+    for f in sorted(glob.glob(os.path.join(OUT, "[0-9]*.jsonl")), key=os.path.getmtime, reverse=True):
+        diem = os.path.join(OUT, f"diem_{os.path.basename(f)[:-6]}.json")
+        if time.time() - os.path.getmtime(f) > toi_da_ngay * 86400: return None
+        if os.path.exists(diem) and abs(os.path.getmtime(diem) - os.path.getmtime(f)) < 2 * 86400: return f
+    return None
+
+
 def view_da_tung_doc():
     """awemeId -> view cao nhat tung doc duoc trong moi file cu."""
     co = {}
@@ -240,13 +264,14 @@ def tinh():
         w = max(0.3, min(3.0, (tv / tv_all if tv_all else 1.0) * (1 - min(0.7, ty_le_bop))))
         tong[cd] = {"so_nick": len(ds), "view_tv6_tv": tv, "ty_le_co_bop": round(ty_le_bop, 2), "trong_so_de_xuat": round(w, 2) if len(ds) >= 5 else None}
     kq = {"ngay": DDMM, "view_tv6_chung": tv_all, "theo_chu_de": tong, "nick": {str(k): v for k, v in nick.items()},
-          "nick_co_bop": bop, "khong_doc_duoc": [p for p, n in nick.items() if not n.get("doc_duoc")]}
+          "nick_co_bop": bop,
+          "nick_mat_co": sum(1 for x in dong_da_do(TEP).values() if x["ok"] and x["video"] and all(mat_co(a) for a in x["video"])), "khong_doc_duoc": [p for p, n in nick.items() if not n.get("doc_duoc")]}
     dich = os.path.join(OUT, f"diem_{DDMM}.json")
     with open(dich+".tmp", "w", encoding="utf-8") as f:
         json.dump(kq, f, ensure_ascii=False, indent=1)
     os.replace(dich+".tmp", dich)
     with open(os.path.join(DA, "data", "vi_pham_studio", f"ds_co_bop_{DDMM}.txt"), "w", encoding="utf-8") as f: f.write(",".join(map(str, bop)))
-    print(f"Đọc được {sum(1 for n in nick.values() if n.get('doc_duoc'))}/{len(nick)} nick; view trung vị chung {tv_all}; nick có cờ bóp: {len(bop)} {bop[:20]}")
+    print(f"Đọc được {sum(1 for n in nick.values() if n.get('doc_duoc'))}/{len(nick)} nick; view trung vị chung {tv_all}; nick có cờ bóp: {len(bop)} {bop[:20]}; nick KHÔNG đọc được cờ (chưa rõ): {kq['nick_mat_co']}")
     for cd, t in sorted(tong.items(), key=lambda x: -x[1]["view_tv6_tv"]):
         print(f"  {cd}: {t['so_nick']} nick, view TV {t['view_tv6_tv']}, cờ bóp {t['ty_le_co_bop']:.0%}, trọng số đề xuất {t['trong_so_de_xuat']}")
     return kq

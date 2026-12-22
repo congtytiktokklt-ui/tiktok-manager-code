@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """TANG SO BAI/NGAY (08/12/2026, nguoi dung "duyet het" ke hoach data/nghien_cuu/ke_hoach_10k_0812.md, viec 1 + 2).
-Chay kem dieu_tiet_bai.py (08:10, 13:10) — luat THUONG TRUC. Chi them khung gio (timeSlots), giu moi field khac.
+Chay kem dieu_tiet_bai.py (10:45, 13:10) — luat THUONG TRUC. Chi them khung gio (timeSlots), giu moi field khac.
 
 LUAT 1 — nick qua 7 ngay sach → 2 bai/ngay:
   lich BAT, dang 1 khung, KHONG nam trong dieu_tiet (dang bi giam vi bop/141), bai dau thanh cong >= 7 ngay,
@@ -19,7 +19,7 @@ S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.pat
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 import db_app, soi_studio as ss, them_gio, xep_gio
 import dieu_tiet_bai as dtb
-from do_luot_xem import co_bop
+from do_luot_xem import co_bop, chua_ro_bop
 
 TN_FILES = ["thi_nghiem_hashtag_cu_0612.json", "thi_nghiem_hashtag_tran75.json", "thi_nghiem_kenh_nho.json",
             "thi_nghiem_gio_0812.json", "thi_nghiem_chu_de_lon_0712.json"]
@@ -100,7 +100,7 @@ def main(that=None):
 
     def sach(p):
         v = [a for a in vids.get(p, []) if time.time() - (a.get("createTime") or 0) >= 86400]
-        return (dau.get(p) or "9") <= moc7 and len(v) >= 3 and sum(1 for a in v[:6] if co_bop(a)) <= 1 and p not in go
+        return (dau.get(p) or "9") <= moc7 and len(v) >= 3 and sum(1 for a in v[:6] if co_bop(a) or chua_ro_bop(a)) <= 1 and p not in go
 
     g = nhom_sao(c, [p for p in ung if sach(p)], vids, luu=that)
     # 11/12 GIAI DOAN 2 (nguoi dung duyet "ngoi sao 3-4 bai"): doc som 11/12 T 3 bai sau/truoc x1,56 vs C 2 bai x0,59, bop 5 vs 5

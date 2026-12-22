@@ -238,7 +238,7 @@ def main():
     viral = 0   # 02/12: video >= 10k view dang trong 7 ngay (chi so 8)
     if lx:
         ngay_lx, f_lx = lx[-1]
-        plays, bop = [], 0
+        plays, bop, co_co = [], 0, 0
         moi_nick = {}   # 06/12: moi nick CHI LAY dong doc duoc moi nhat (chay lai/do lai khong tinh 2 lan)
         for l in open(f_lx, encoding="utf-8"):
             try: d = json.loads(l)
@@ -251,11 +251,12 @@ def main():
             gia = [v for v in vs if 86400 <= BAY_GIO.timestamp() - (v.get("createTime") or 0) <= 7 * 86400]
             for v in gia:
                 plays.append(v.get("play") or 0)
+                if v.get("shadow") not in (None, ""): co_co += 1   # 22/12: doc trang cong khai khong co co → khong tinh la "0% bi bop"
                 if v.get("shadow") == "yes" or v.get("penaltyFlag"): bop += 1
             if gia: view_nick[p] = max(v.get("play") or 0 for v in gia)
             for v in vs: top_vid.append((v.get("play") or 0, p, (v.get("desc") or "")[:50]))
             viral += sum(1 for v in vs if (v.get("play") or 0) >= 10000 and BAY_GIO.timestamp() - (v.get("createTime") or 0) <= 7 * 86400)
-        so_vid = len(plays); view_tv = trung_vi(plays); ty_bop = pct(bop, so_vid)
+        so_vid = len(plays); view_tv = trung_vi(plays); ty_bop = pct(bop, co_co) if co_co >= 0.5 * so_vid and so_vid else None   # chua ro khi hon nua video mat co
         top_vid = sorted(top_vid, reverse=True)[:5]
 
     # ---- 4. Chu de (ngach) tu loc_ngach moi nhat
@@ -400,7 +401,7 @@ def main():
          f"{hom['du_gio_hang']} nick đủ giỏ hàng, {len(sap_1k)} nick dự kiến chạm 1k trong 30 ngày; từ {ngay_goc:%d/%m} qua mốc 100: {qua_moc[100]}, 500: {qua_moc[500]}, 1k: {qua_moc[1000]}"),
         ("Vận hành đăng", den(ty_loi, 8, 15, False), f"24h: {ok24} OK / {loi24} lỗi ({ty_loi:.1f}%)"),
         ("Kiểm định", den(ty_bop, 15, 25, False) if ty_bop is not None else "⚪",
-         f"{ty_bop:.0f}% video bị bóp, {viral} video viral ≥10k (7 ngày), {len(chet)} nick chết, {dt_giam} nick đang giảm bài" if ty_bop is not None else "chưa có số đo view"),
+         f"{ty_bop:.0f}% video bị bóp, {viral} video viral ≥10k (7 ngày), {len(chet)} nick chết, {dt_giam} nick đang giảm bài" if ty_bop is not None else f"bóp: chưa rõ (TikTok không cho đọc cờ), {viral} video viral ≥10k (7 ngày), {len(chet)} nick chết, {dt_giam} nick đang giảm bài" if so_vid else "chưa có số đo view"),
         ("Mua hàng / Kho", den(kho, 20, 5), f"kho {kho} profile trống"),
         ("Sức chứa máy", max(den(pct(len(bat), tran) if tran else None, 70, 90, False), den(ram, 80, 92, False), den(o_trong, 60, 25), key="🟢🟡🔴".find),
          (f"{len(bat)}/{tran} nick (trần)" if tran else "chưa đặt trần") + f", RAM {ram}%, ổ trống {o_trong} GB"),
@@ -427,7 +428,7 @@ def main():
     a("## Top tăng fl 1 ngày: " + ", ".join(f"#{p} +{t} (={fl[p]}, {cd.get(p,'?')})" for p, t in top_tang))
     a("## Sắp chạm 1k (ngày còn lại): " + (", ".join(f"#{p} {v}fl ~{n}n" for n, p, v, _ in sap_1k[:10]) or "chưa có"))
     a("## Top video: " + "; ".join(f"#{p} {v:,} view '{t}'" for v, p, t in top_vid))
-    a(f"## Chất lượng: view TV video≥24h {view_tv} ({so_vid} video), bóp {ty_bop:.1f}%, nick đứng yên (≥7 ngày, +0 fl) {dung_yen}" if ty_bop is not None else "## Chất lượng: chưa có")
+    a(f"## Chất lượng: view TV video≥24h {view_tv} ({so_vid} video), bóp {f'{ty_bop:.1f}%' if ty_bop is not None else 'chưa rõ'}, nick đứng yên (≥7 ngày, +0 fl) {dung_yen}" if so_vid else "## Chất lượng: chưa có")
     a("## Lỗi đăng 24h: " + (", ".join(f"{k} {v}" for k, v in nloi.most_common(4)) or "không"))
     a(f"## Máy: {len(bat)} nick bật lịch, {slot} slot/ngày, trần {tran}, RAM {ram}%, ổ trống {o_trong} GB")
     a(f"## Qua mốc từ {ngay_goc:%d/%m}: " + ", ".join(f"≥{m:,}: {n}" for m, n in qua_moc.items()) + f" | video viral ≥10k (7 ngày): {viral}")

@@ -43,7 +43,7 @@
    "log": "data\\dieu_tiet\\log_task.txt",
    "kieu": "ngay",
    "gio": [
-    "08:10",
+    "10:45",
     "13:10"
    ],
    "gioi_han_phut": 20
@@ -54,7 +54,10 @@
    "lenh": "scripts\\soi_0view.py --that",
    "log": "data\\0view\\log_task.txt",
    "kieu": "ngay",
-   "gio": "08:20",
+   "gio": [
+    "10:55",
+    "13:20"
+   ],
    "gioi_han_phut": 20
   },
   {

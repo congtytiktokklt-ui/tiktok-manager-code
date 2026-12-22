@@ -1064,7 +1064,7 @@ def _doc_kenh_mau_web(tham_so: dict) -> dict | None:
     if not d: return None
     # tab shorts khong cho do dai → coi la 30 giay
     vids = [{"id": e["id"], "url": f"https://www.youtube.com/watch?v={e['id']}", "title": e.get("title") or "", "view": int(e.get("view_count") or 0),
-             "giay": int(e.get("duration") or (30 if tab == "shorts" else 600)), "tieng": ""}
+             "giay": int(e.get("duration") or (30 if tab == "shorts" else 600)), "tieng": "", "the": []}
             for tab, x in trang.items() for e in x.get("entries") or [] if e.get("id")]
     if not vids: return None
     try: about = t.doc_about(d["channel_id"])
@@ -1102,7 +1102,7 @@ def _doc_kenh_mau_api(tham_so: dict) -> dict | None:
 def hieu_kenh_mau(muc: str, ds_mau: list[dict]) -> dict | None:
     """Xem that kenh nguoi dung gui → mo ta dung kieu noi dung + tu khoa tim kenh giong."""
     ho_so = [{**{a: k[a] for a in ("handle", "ten", "mo_ta", "tu_khoa_kenh", "quoc_gia", "tieng", "giay")},
-              "video": [{"title": v["title"], "view": v["view"], "tags": v["the"]} for v in sorted(k["video_mau"], key=lambda v: -v["view"])[:20]]}
+              "video": [{"title": v["title"], "view": v["view"], "tags": v.get("the") or []} for v in sorted(k["video_mau"], key=lambda v: -v["view"])[:20]]}
              for k in ds_mau]
     prompt = (
         "A user sent YouTube channel(s) and wants to understand them and find MORE CHANNELS OF THE SAME KIND. "
@@ -1477,7 +1477,11 @@ def _xu_ly_hang_doi(that: bool) -> int:
             sua["ket_qua"] = (f"{'✅ ĐẠT' if r.get('dat') else '✖ BỎ'} {r.get('diem')}/10 · {r.get('chu_de_lon') or ''} › "
                               f"{r.get('ngach_nho') or ''} · {str(r.get('ly_do') or '')[:160]}")
         else:
-            hieu, loi = hieu_viec(muc)
+            try:
+                hieu, loi = hieu_viec(muc)
+            except Exception as l_:    # 1 viec loi khong lam dung ca hang doi
+                print(f"  loi hieu viec: {type(l_).__name__}: {l_}")
+                hieu, loi = None, "Máy gặp lỗi khi đọc yêu cầu, sẽ thử lại."
             if not hieu:
                 lan = int(item.get("lan_thu") or 0) + 1
                 if lan < 3:

@@ -196,6 +196,25 @@ class ThuGemini(unittest.TestCase):
         self.assertEqual([k["cid"] for k in r["kenh_dat"]], ["B2"])
         self.assertEqual((r["thong_ke"]["da_biet"], r["thong_ke"]["co_san"]), (3, 1))
 
+    def test_kenh_mau_khong_co_api(self):
+        """Het luot API: ban doc qua yt-dlp phai du truong cho hieu_kenh_mau."""
+        import yt_dlp, tim_link_yt as t
+        class Y:
+            def __init__(self, *_): pass
+            def __enter__(self): return self
+            def __exit__(self, *_): pass
+            def extract_info(self, url, download=False):
+                if url.endswith("/shorts"): raise RuntimeError("no shorts tab")
+                return {"channel_id": "UCx", "channel": "TOI", "uploader_id": "@TOI", "entries": [{"id": "v1", "title": "What if", "view_count": 9000, "duration": 1200}]}
+        self.chan(yt_dlp, "YoutubeDL", Y)
+        self.chan(t, "cho_yt", lambda: None)
+        self.chan(t, "doc_about", lambda c: {"quoc_gia": "France"})
+        self.chan(g, "_sub_web", lambda c: 287000)
+        k = g._doc_kenh_mau_web({"forHandle": "@TOI"})
+        self.assertEqual((k["sub"], k["so_shorts"], k["trung_vi"]), (287000, 0, 9000))
+        self.chan(g, "gemini_goi", lambda *a, **b: (None, "", ""))
+        g.hieu_kenh_mau("kenh nhu nay", [k])    # khong duoc KeyError
+
     def test_gon_hang_doi(self):
         v = lambda t, x="": dict(noi_dung="a", luc="1", trang_thai=t, xong_luc=x)
         g._ghi_json(g.HANG_DOI, {"ds": [v("xong", "1"), v("dang_chay"), dict(noi_dung="b", luc="2", trang_thai="cho"), v("xong", "2"), v("cho")]})

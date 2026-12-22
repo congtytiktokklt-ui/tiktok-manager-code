@@ -4,9 +4,10 @@ Nick moi gan kenh xong luu TAT, hen 2 ngay moi bat (data/hen_bat_lich.json). doi
 → o day chan buoc bat (giu TAT) roi sua ke_hoach.json cua lan gan kenh (hen_bat_lich chi bat neu kenh trong app khop ke hoach).
     py -X utf8 scripts/doi_kenh_lech_chua_bat_0812.py 569,588 [--that]
     py -X utf8 scripts/doi_kenh_lech_chua_bat_0812.py 1224=@KenhA,1257=@KenhB --ly-do "..." [--that]   # 22/12: moi nick 1 kenh chi dinh
+    py -X utf8 scripts/doi_kenh_lech_chua_bat_0812.py 1257,1324 --nap-lai [--that]   # giu kenh, xoa hang cho roi nap lai chi Shorts
 Nick dang BAT lich hoac da dang bai → bo qua (dung doi_kenh_1nick).
 """
-import json, os, sys
+import json, os, sys, threading
 SC = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(SC); sys.path.insert(0, SC)
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 import doi_kenh_1nick as d1
@@ -16,6 +17,22 @@ _goc = may.json_tool
 def _giu_tat(ten, tham=None, *a, **k):
     if ten == "schedule_save" and tham and tham.get("enabled"): tham = {**tham, "enabled": False}
     return _goc(ten, tham, *a, **k)
+
+
+def ep_short(pid):
+    """schedule_import_channel lat contentType -> 'both'; mot_nick chi ep lai khi BAT → nick giu TAT phai ep o day (23/12: #1257 #1324 #1402)."""
+    cf = _goc("schedule_get", {"profile": pid})["config"]
+    _goc("schedule_save", {"profile": pid, "enabled": False, **{k: cf[k] for k in d1.m.KHOA}, "contentType": "short"})
+    g = _goc("schedule_get", {"profile": pid})["config"]
+    c = d1.db_app.ket_noi(); rows, loai = d1.m.hang_doi(c, pid); c.close()
+    print(f"  #{pid} trong app: {g['youtubeUrl']} | kiểu {g['contentType']} | bật={g['enabled']} | giờ {g['timeSlots']} | chờ {loai}")
+    return g["contentType"] == "short" and not g["enabled"] and len(rows) >= d1.m.IT_NHAT and not loai.get("video")
+
+
+def nap_lai(pid):
+    _goc("schedule_videos", {"profile": pid, "action": "clear"})
+    d1.m.nap68.nap(may, pid)
+    print(f"  #{pid}: nạp lại {'ĐẠT' if ep_short(pid) else 'CHƯA ĐẠT'}")
 
 
 def sua_ke_hoach(pid, x):
@@ -35,6 +52,8 @@ def main():
     cap = [p.split("=") for p in sys.argv[1].split(",")]; that = "--that" in sys.argv
     ly_do = sys.argv[sys.argv.index("--ly-do") + 1] if "--ly-do" in sys.argv else "kênh cũ lệch chủ đề (nick mới chờ hẹn bật)"
     chung = sys.argv[sys.argv.index("--kenh") + 1] if "--kenh" in sys.argv else None
+    # PHAI chay luong diet tab /videos khi nap (nhu doi_kenh_1nick) — thieu thi video dai lot vao hang Shorts
+    if that: threading.Thread(target=d1.m.nap68.diet_videos, daemon=True).start()
     for p in cap:
         pid = int(p[0]); n = d1.nick(pid)
         c = d1.db_app.ket_noi()
@@ -42,6 +61,10 @@ def main():
         dang = c.execute("select count(*) from post_history where profile_id=? and result='success'", (pid,)).fetchone()[0]
         c.close()
         if not n or not bat or bat[0] or dang: print(f"#{pid}: BỎ QUA (lịch={bat and bat[0]}, đã đăng {dang} bài)"); continue
+        if "--nap-lai" in sys.argv:
+            print(f"#{pid} nạp lại {n['url_cu']}")
+            if that: nap_lai(pid)
+            continue
         ds = d1.ung_vien(n["chu_de_cu"], p[1] if len(p) > 1 else chung)
         chon = next((x for x in ds[:6] if d1.dem_shorts(x["handle"]) >= d1.IT_NHAT), None)
         print(f"#{pid} {n['chu_de_cu']} | cũ {n['url_cu']} → {chon and chon['handle']}")
@@ -59,6 +82,7 @@ def main():
         if t.get("luu") == "ok":
             d1.ghi_so(x, t, ly_do)
             print(f"  lưu ok, nạp {t.get('nap')}, lịch enabled={en.get('enabled', en.get('config', {}).get('enabled'))}, kế hoạch: {sua_ke_hoach(pid, x)}")
+            ep_short(pid)
         else: print("  LỖI:", t)
 
 

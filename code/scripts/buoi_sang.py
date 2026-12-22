@@ -102,10 +102,15 @@ def sua_loi_nhe():
     # 01/12: nap qua nap_dung (dung cach nap short + tra lai cau hinh — import tran lam lat content_type / ra 0 short).
     # Nick 'both' ma hang cho TOAN SHORT = dang giai doan "uu tien short" (uu_tien_short.py) → chi nap them khi con <= 2.
     import nap_dung
+    from chan_reset_video import video_chan
     loai = dict(c.execute("select profile_id, content_type from profile_schedules where enabled=1"))
     dong = []
     for pid, cho, loi in ds:
         try:
+            chan = video_chan(c, pid)
+            if chan:
+                dong.append(f"- #{pid}: giữ nguyên video lỗi đã đánh dấu ({len(chan)}); bỏ lượt tự sửa")
+                continue
             if loi: may.json_tool("schedule_videos", {"profile": pid, "action": "reset-errored"})
             hc = nap_dung.hang_cho(pid); con = sum(hc.values())
             giai_doan_short = loai.get(pid) == "both" and con > 0 and not hc.get("video")

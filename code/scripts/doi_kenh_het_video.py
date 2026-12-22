@@ -47,6 +47,15 @@ def nap_lai(p):
     """Thu nap them tu kenh cu (nhu sua_loi_nhe). → so video cho sau khi nap."""
     from mcp import may
     import nap_dung
+    from chan_reset_video import video_chan
+    c = db_app.ket_noi()
+    try:
+        chan = video_chan(c, p)
+    finally:
+        c.close()
+    if chan:
+        print(f"  #{p}: giữ nguyên video lỗi đã đánh dấu ({len(chan)}), bỏ lượt tự sửa")
+        return None
     ct = db_app.ket_noi().execute("select content_type from profile_schedules where profile_id=?", (p,)).fetchone()
     ct = ct[0] if ct else "both"
     try:
@@ -103,6 +112,7 @@ def main(that=None):
         p = x["pid"]
         if kq.get(str(p), {}).get("xong"): continue
         sau = nap_lai(p)
+        if sau is None: continue
         if sau >= NGUONG: kq[str(p)] = {**x, "xong": True, "ghi_chu": f"nạp lại kênh cũ đủ: {sau} video", "luc": f"{dt.datetime.now():%H:%M}"}
         else:
             lam += 1

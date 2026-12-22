@@ -32,11 +32,43 @@ def quy_tac():
         return None
 
 
-def tai_lap(so_loi, cuoi):
+def nguon_da_doi():
+    """Chi nhan doi nguon khi co ca ID cu, ID moi va gio gan."""
+    try:
+        with open(os.path.join(os.path.dirname(__file__), "..", "data", "kenh_youtube.json"), encoding="utf-8-sig") as f:
+            k = json.load(f)
+        cu = {(x.get("profile_id"), x.get("channel_id")) for x in k.get("kenh_da_dung", []) if x.get("channel_id")}
+        ra = {}
+        for x in k.get("phan_cong", []):
+            p, moi, luc = x.get("profile_id"), x.get("channel_id"), x.get("ngay_gan")
+            if p is not None and moi and luc and any(q == p and cid != moi for q, cid in cu):
+                try:
+                    ra[p] = dt.datetime.fromisoformat(luc).astimezone()
+                except (ValueError, TypeError):
+                    pass
+        return ra
+    except (OSError, ValueError, TypeError):
+        return {}
+
+
+def tai_lap(so_loi, cuoi, loi_luc=None, nguon=None):
     """Thong ke loi tai lap lai, tach nick da dang lai duoc khoi nick con ket."""
     ds = [(pid, so) for pid, so in so_loi.most_common() if so >= 3]
+    loi_luc, nguon = loi_luc or {}, nguon or {}
+    nhom = {"da_dang": [], "doi_nguon": [], "con_loi": [], "chua_ro": []}
+    for pid, so in ds:
+        if cuoi.get(pid) == "":
+            loai = "da_dang"
+        elif pid in nguon and pid in loi_luc and nguon[pid] > loi_luc[pid]:
+            loai = "doi_nguon"
+        elif pid not in cuoi:
+            loai = "chua_ro"
+        else:
+            loai = "con_loi"
+        nhom[loai].append(dict(pid=pid, so=so, da_dang=loai == "da_dang"))
     return dict(so=len(ds), luot=sum(so for _, so in ds),
-                mau=[dict(pid=pid, so=so, da_dang=cuoi.get(pid) == "") for pid, so in ds[:8]])
+                nhom={k: dict(so=len(v), mau=v[:8]) for k, v in nhom.items()},
+                mau=[x for v in nhom.values() for x in v][:8])
 
 
 def tin_hieu_tai():
@@ -88,6 +120,7 @@ def tinh(c, fl, kv, nay, can_soi=None):
     mot = Counter()
     loi = Counter()
     loi_tai = Counter()
+    loi_luc = {}
     cuoi = {}
     dem = 0
     dau = nay - dt.timedelta(days=1)
@@ -106,6 +139,7 @@ def tinh(c, fl, kv, nay, can_soi=None):
             cuoi[p] = ten
             if ten == "Lỗi tải video":
                 loi_tai[p] += 1
+                loi_luc[p] = gio(luc)
     ket = [p for p, ten in cuoi.items() if ten == "Lỗi tải video"]
     for p in sorted(lich):
         ngay_dang = [gio(t).date().isoformat() for t in luot.get(p, [])]
@@ -136,7 +170,7 @@ def tinh(c, fl, kv, nay, can_soi=None):
                 tu_10k=sum(x>=10000 for x in gia), khung=sum(lich.values()), thieu_gio=list(lich.values()).count(0),
                 sap_het=gon(can), het=sum(kho.get(p,0)==0 for p in can),
                 nhom={k:gon(v) for k,v in nhom.items()}, luot=dem, loi=sum(loi.values()),
-                top=loi.most_common(3), ket=gon(ket), tai_lap=tai_lap(loi_tai, cuoi), tin_hieu=tin_hieu_tai())
+                top=loi.most_common(3), ket=gon(ket), tai_lap=tai_lap(loi_tai, cuoi, loi_luc, nguon_da_doi()), tin_hieu=tin_hieu_tai())
 
 
 def doc():

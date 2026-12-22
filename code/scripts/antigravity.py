@@ -114,6 +114,10 @@ def trang_thai_agy(ep_moi: bool = False) -> dict:
             loi = tho[:120] or f"rc={r.returncode}"
     except Exception as e:
         loi = str(e)[:120]
+    # 22/12: goi qua SSH thi agy KHONG doc duoc dang nhap (M2 bao "chua dang nhap" oan, ghi de ban dung → may bo qua Gemini Pro 30 phut)
+    if not da_dn and os.environ.get("SSH_CONNECTION"):
+        if nho: return {k: nho.get(k) for k in ("co_bin", "path", "da_dang_nhap", "han_con", "loi")}
+        return {"co_bin": True, "path": AGY, "da_dang_nhap": False, "han_con": None, "loi": "khong kiem duoc qua SSH"}
     kq = {"co_bin": True, "path": AGY, "da_dang_nhap": da_dn, "han_con": con, "loi": loi, "ts": time.time()}
     os.makedirs(OUT, exist_ok=True)
     ghi_json(tep_nho, kq)

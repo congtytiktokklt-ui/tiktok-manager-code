@@ -3,6 +3,8 @@
 Nick moi gan kenh xong luu TAT, hen 2 ngay moi bat (data/hen_bat_lich.json). doi_kenh_1nick (mot_nick) se BAT lich khi xong
 → o day chan buoc bat (giu TAT) roi sua ke_hoach.json cua lan gan kenh (hen_bat_lich chi bat neu kenh trong app khop ke hoach).
     py -X utf8 scripts/doi_kenh_lech_chua_bat_0812.py 569,588 [--that]
+    py -X utf8 scripts/doi_kenh_lech_chua_bat_0812.py 1224=@KenhA,1257=@KenhB --ly-do "..." [--that]   # 22/12: moi nick 1 kenh chi dinh
+Nick dang BAT lich hoac da dang bai → bo qua (dung doi_kenh_1nick).
 """
 import json, os, sys
 SC = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(SC); sys.path.insert(0, SC)
@@ -23,16 +25,24 @@ def sua_ke_hoach(pid, x):
         for g in kh["gan"]:
             if g.get("pid") == pid:
                 g["cu_lech"] = g.get("handle"); g.update(handle=x["handle"], kenh=x["kenh"], cid=x["channel_id"], ten=x["ten_kenh"],
-                                                         sub=x["sub"], chu_de=x["chu_de"], sua_luc="08/12 soat nhan kho kenh")
+                                                         sub=x["sub"], chu_de=x["chu_de"], sua_luc=f"{__import__('datetime').datetime.now():%d/%m %H:%M} doi kenh truoc khi bat")
         json.dump(kh, open(f, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         return f
     return None
 
 
 def main():
-    pids = [int(p) for p in sys.argv[1].split(",")]; that = "--that" in sys.argv
-    for pid in pids:
-        n = d1.nick(pid); ds = d1.ung_vien(n["chu_de_cu"], sys.argv[sys.argv.index("--kenh") + 1] if "--kenh" in sys.argv else None)
+    cap = [p.split("=") for p in sys.argv[1].split(",")]; that = "--that" in sys.argv
+    ly_do = sys.argv[sys.argv.index("--ly-do") + 1] if "--ly-do" in sys.argv else "kênh cũ lệch chủ đề (nick mới chờ hẹn bật)"
+    chung = sys.argv[sys.argv.index("--kenh") + 1] if "--kenh" in sys.argv else None
+    for p in cap:
+        pid = int(p[0]); n = d1.nick(pid)
+        c = d1.db_app.ket_noi()
+        bat = c.execute("select enabled from profile_schedules where profile_id=?", (pid,)).fetchone()
+        dang = c.execute("select count(*) from post_history where profile_id=? and result='success'", (pid,)).fetchone()[0]
+        c.close()
+        if not n or not bat or bat[0] or dang: print(f"#{pid}: BỎ QUA (lịch={bat and bat[0]}, đã đăng {dang} bài)"); continue
+        ds = d1.ung_vien(n["chu_de_cu"], p[1] if len(p) > 1 else chung)
         chon = next((x for x in ds[:6] if d1.dem_shorts(x["handle"]) >= d1.IT_NHAT), None)
         print(f"#{pid} {n['chu_de_cu']} | cũ {n['url_cu']} → {chon and chon['handle']}")
         if not chon or not that: continue
@@ -47,7 +57,7 @@ def main():
         t = tt.get(str(pid), {}); d1.m.luu_tt(tt)
         en = _goc("schedule_get", {"profile": pid})
         if t.get("luu") == "ok":
-            d1.ghi_so(x, t, "08/12 soát nhãn: kênh cũ lệch chủ đề (nick mới chờ hẹn bật)")
+            d1.ghi_so(x, t, ly_do)
             print(f"  lưu ok, nạp {t.get('nap')}, lịch enabled={en.get('enabled', en.get('config', {}).get('enabled'))}, kế hoạch: {sua_ke_hoach(pid, x)}")
         else: print("  LỖI:", t)
 

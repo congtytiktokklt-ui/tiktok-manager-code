@@ -327,7 +327,9 @@ def ap_dung(chi=None):
 
 def mot(x, r, may, ad, nap68):
     pid = x['pid']
-    while ad.gan_gio(x['gio']):   # luat vang 4: khong sua lich trong +-15 phut quanh gio dang
+    # 22/12: nick chua bat lich thi khong co bai nao sap dang → khong phai cho (dem 22/12 #1328, #1336 lam dung ca lo ~45 phut)
+    dang_bat = (ad.db().execute('select enabled from profile_schedules where profile_id=?', (pid,)).fetchone() or [0])[0]
+    while dang_bat and ad.gan_gio(x['gio']):   # luat vang 4: khong sua lich trong +-15 phut quanh gio dang
         print(f'  {pid}: trong +-15 phut quanh gio dang {ad.gan_gio(x["gio"])} -> cho 60 s', flush=True); time.sleep(60)
     c = ad.db()
     p = c.execute('select folder_id, is_running, tiktok_account from profiles where id=? and deleted_at is null', (pid,)).fetchone()

@@ -45,6 +45,21 @@ def nguon_chet(c, pid):
     return sum(k is True for k in kq), len(kq)  # mau chua ro van nam trong mau so
 
 
+def sap_gap_video_loi(c, bat, danh_dau):
+    """Canh bao truoc khi clip tung mat, gioi han tuoi hoac trung bai toi dau hang."""
+    ra = []
+    for pid, ids in danh_dau.items():
+        if pid not in bat or not ids:
+            continue
+        hang = c.execute("select video_id from channel_videos where profile_id=? and auto=0 "
+                         "and status='pending' order by sort_seq,published_at,id limit 9", (pid,))
+        for vi_tri, (vid,) in enumerate(hang, 1):
+            if vid in ids:
+                ra.append(dict(pid=pid, video=vid, vi_tri=vi_tri))
+                break
+    return ra
+
+
 def chay():
     import db_app
     c = db_app.ket_noi()
@@ -70,7 +85,11 @@ def chay():
             if du_bang_chung_nguon_chet(chet, hoi): nguon.append({"pid": pid, "chet": chet, "hoi": hoi, "ok_cuoi": ok_cuoi})
             elif len({v for _, _, v, _ in gan}) == 1: video.append({"pid": pid, "video": gan[0][2], "ok_cuoi": ok_cuoi})
 
+    from chan_reset_video import danh_dau
+    sap_gap = sap_gap_video_loi(c, bat, danh_dau())
     c.close()
+    for x in sap_gap:
+        print(f"#{x['pid']} cần kiểm tra lại video thứ {x['vi_tri']} trong hàng chờ")
     print(f"Nick bật lịch kẹt lỗi phiên/proxy ≥{LIEN} lượt liền: {len(phien)}")
     for x in phien: print(f"  #{x['pid']} {x['server']} — {x['loi_lien']} lượt lỗi liền, OK cuối {x['ok_cuoi']}")
     print(f"Nick kẹt 1 video không tải được ≥{LIEN} lượt liền: {len(video)}")
@@ -81,11 +100,13 @@ def chay():
     if "--ghi" in sys.argv:
         out = os.path.join(DA, "data", "canh_ket"); os.makedirs(out, exist_ok=True)
         with open(os.path.join(out, f"{dt.datetime.now():%d%m}.json"), "w", encoding="utf-8") as f:
-            json.dump({"luc": f"{dt.datetime.now():%Y-%m-%d %H:%M}", "phien": phien, "video": video, "nguon": nguon}, f, ensure_ascii=False, indent=1)
+            json.dump({"luc": f"{dt.datetime.now():%Y-%m-%d %H:%M}", "phien": phien, "video": video, "nguon": nguon, "sap_gap": sap_gap}, f, ensure_ascii=False, indent=1)
         import cho_duyet as cd
         with cd.khoa_so():
             d = cd.doc()
             for ma, ds, viec, lam in (
+                    ("canh_ket_sap_gap", sap_gap, "nick có video từng lỗi hoặc trùng trong 9 bài sắp tới",
+                     "Kiểm tra lại video và lịch sử đã đăng trước khi nạp thêm cùng kênh. Giữ lịch cũ."),
                     ("canh_ket_server", phien, "nick kẹt lỗi phiên/proxy (nghi server Nord bị gỡ)",
                      "THỬ `chung_server_nord.py --id=<nick>` rồi --that (≤20 nick tự làm, >20 hỏi người dùng)"),
                     ("canh_ket_video", video, "nick kẹt 1 video nguồn không tải được",

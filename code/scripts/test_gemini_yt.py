@@ -152,6 +152,24 @@ class ThuGemini(unittest.TestCase):
         self.chan(g, "gemini_goi", lambda *a, **k: (None, "", ""))
         self.assertEqual(self.loc_that("x", ds), ds)
 
+    def test_viec_giao_co_luot_rieng(self):
+        import antigravity as ag
+        self.chan(g, "AGY_VIDEO_DEM", str(self.goc / "dem.json"))
+        self.chan(ag, "AGY", __file__)
+        self.chan(ag, "trang_thai_agy", lambda *a: {"da_dang_nhap": True, "han_con": 0.2})
+        self.chan(g, "_loi_lien_tiep", 0)
+        g._ghi_json(g.AGY_VIDEO_DEM, {"ngay": g.dt.date.today().isoformat(), "n": 40, "hong": 0})
+        self.assertFalse(g.agy_video_con_luot())
+        self.assertTrue(g.agy_video_con_luot(True))
+        goi = []
+        self.chan(g, "_agy_xem_video", lambda p, s, v: goi.append(v) or ({"a": 1}, "x", "agy_neon"))
+        self.chan(g, "_gemini_goi_1", lambda *a: ({"b": 1}, "y", "gemini_api"))
+        chu = [{"text": "x"}]
+        self.assertEqual(g.gemini_goi(chu, viec="loc_tieu_de")[2], "gemini_api")
+        self.chan(g, "_viec_giao", [True])
+        self.assertEqual(g.gemini_goi(chu, viec="loc_tieu_de", model="m")[2], "agy_neon")
+        self.assertEqual(goi, ["loc_tieu_de"])
+
 
 if __name__ == "__main__":
     unittest.main()

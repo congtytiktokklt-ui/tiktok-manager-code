@@ -1714,195 +1714,173 @@
    "noi_dung": "http://www.youtube.com/@TOI-Histoire hoặc các dạng kênh như này",
    "nguoi_giao": "noi_bo",
    "luc": "2026-12-22 18:25:45",
-   "trang_thai": "xong",
-   "ket_qua": "Tìm 46 kênh · Loại 15 vì tiêu đề không đúng kiểu · Xem video 12 · Đề xuất 0 · Chỉ tham khảo 9 · Lệch đề 3 · Chưa kiểm được 0",
-   "ten_gon": "Hoạt hình kể chuyện giả tưởng",
-   "hop_luat": true,
-   "nhan_xet": "Việc reup nội dung này lên TikTok có rủi ro cao bị đánh bản quyền hoặc bị hạn chế do nội dung không phải là sáng tạo gốc của người đăng.",
-   "mo_ta_mau": "Kênh này cung cấp các video hoạt hình 2D ngắn với phong cách vẽ đơn giản, tập trung vào các tình huống giả định 'Điều gì sẽ xảy ra nếu...'. Người dẫn chuyện kể lại các câu chuyện mang tính giải trí, hài hước hoặc kỳ quặc, thu hút người xem nhờ cốt truyện sáng tạo và tình tiết bất ngờ.",
-   "de_bai": "Các kênh thuộc loại này phải là kênh hoạt hình 2D kể chuyện dựa trên các kịch bản giả định (what-if scenarios) hoặc các tình huống đời thường được cường điệu hóa.",
-   "tu_khoa": [
-    "What if you were born with superpowers",
-    "What if you could stop time for everyone",
-    "What if you lived in a world without gravity",
-    "What if you were the only person on earth",
-    "What if you could read everyone's mind"
-   ],
-   "kenh_mau": [
-    {
-     "cid": "UCcqqp3_AZAzB2Kj782s3_ww",
-     "handle": "@toi-histoire",
-     "ten": "TOI",
-     "sub": 277000,
-     "trung_vi": 1191793,
-     "vuong": [
-      "chủ yếu video dài (~16 phút), nick chỉ đăng Shorts",
-      "nói tiếng nước ngoài (fr), khách Mỹ không hiểu"
-     ]
-    }
-   ],
-   "nguon": "gemini_api",
-   "thong_ke": {
-    "ung_vien": 46,
-    "loai_tieu_de": 15,
-    "da_xet": 12,
-    "dat": 0,
-    "tham_khao": 9,
-    "lech": 3,
-    "gemini_loi": 0,
-    "loi_tim": 0
-   },
-   "bo_vi": [
-    {
-     "handle": "@saiceroblox",
-     "ly_do": "Video là hướng dẫn chơi game Roblox, không phải hoạt hình 2D kể chuyện giả định hay đời thường."
-    },
-    {
-     "handle": "@_shail",
-     "ly_do": "Video là một người đàn ông đang dẫn dắt một câu đố logic với các khách mời, không phải là hoạt hình 2D kể chuyện giả định."
-    },
-    {
-     "handle": "@whatifscienceshow",
-     "ly_do": "Video sử dụng người dẫn chương trình thật để giải thích các kịch bản khoa học, thay vì sử dụng hoạt hình 2D như yêu cầu."
-    }
-   ],
-   "kenh_dat": [],
-   "tham_khao": [
-    {
-     "cid": "UCOWVxbCvjn_YiYF4o2ySrTg",
-     "handle": "@sphinxrblx",
-     "ten": "@sphinxrblx",
-     "sub": 613000,
-     "trung_vi": 2409876,
-     "diem": 8.0,
-     "ngach": "animated storytelling",
-     "bang_chung": [
-      "Video là hoạt hình 3D kể về một tình huống giả định hài hước giữa một chàng trai và một cô gái quỷ, đúng với yêu cầu về nội dung kể chuyện cường điệu hóa.",
-      "Video là hoạt hình 3D kể về một tình huống giả định hài hước giữa hai nhân vật Roblox, phù hợp với yêu cầu về nội dung kể chuyện cường điệu hóa."
-     ],
-     "ly_do": "ít video (32)"
-    },
-    {
-     "cid": "UC725RW3Vr69Z9VpCqFT1Ujw",
-     "handle": "@ifhumans",
-     "ten": "@ifhumans",
-     "sub": 139000,
-     "trung_vi": 172725,
-     "diem": 8.0,
-     "ngach": "hoạt hình hài hước",
-     "bang_chung": [
-      "Video là hoạt hình 2D kể chuyện về tình huống giả định con người sống về đêm, hoàn toàn khớp với yêu cầu.",
-      "Video là hoạt hình 2D kể chuyện về các tình huống đời thường được cường điệu hóa với chủ đề quảng cáo tràn lan."
-     ],
-     "ly_do": "ít video (39)"
-    },
-    {
-     "cid": "UChIPJFsotELxfbCIAwo-dmw",
-     "handle": "@aworldwithout_",
-     "ten": "@aworldwithout_",
-     "sub": 909000,
-     "trung_vi": 946703,
-     "diem": 8.0,
-     "ngach": "animated what-if scenarios",
-     "bang_chung": [
-      "Video là phim hoạt hình 2D kể về một kịch bản giả định 'Thế giới không có ban đêm' với các tình huống đời thường được cường điệu hóa.",
-      "Video là một bộ phim hoạt hình 2D kể về các tình huống giả định hài hước khi con người không có miệng, hoàn toàn phù hợp với chủ đề yêu cầu."
-     ],
-     "ly_do": "Kênh đã có trong dữ liệu. Video là phim hoạt hình 2D kể chuyện hài hước về một kịch bản giả định, phù hợp với yêu cầu nội dung."
-    },
-    {
-     "cid": "UCfzL89b-Tz_fhfvm7eQZDDg",
-     "handle": "@jiegamingstudio",
-     "ten": "@jiegamingstudio",
-     "sub": 4370000,
-     "trung_vi": 1080693,
-     "diem": 8.0,
-     "ngach": "animation comedy",
-     "bang_chung": [
-      "Video sử dụng nhân vật hoạt hình 3D để kể chuyện về các tình huống đời thường được cường điệu hóa, đúng với yêu cầu về nội dung hoạt hình kể chuyện.",
-      "Video sử dụng đồ họa Roblox để kể một câu chuyện hài hước về việc các thành viên trong gia đình tranh giành quyền sử dụng một tài khoản chung, đúng với yêu cầu "
-     ],
-     "ly_do": "Kênh đã có trong dữ liệu. Video là hoạt hình 3D hài hước về sự khác biệt giữa nam và nữ trong ngày Giáng sinh, phù hợp với tiêu chí nội dung giải trí."
-    },
-    {
-     "cid": "UCpHpLD-URpThtttHTxefZ4A",
-     "handle": "@herytstory",
-     "ten": "@herytstory",
-     "sub": 3770000,
-     "trung_vi": 613849,
-     "diem": 8.0,
-     "ngach": "storytelling animation",
-     "bang_chung": [
-      "Video là một câu chuyện hoạt hình 3D về một cô gái mắc hội chứng người sói, phù hợp với yêu cầu về kịch bản giả định/đời thường cường điệu hóa.",
-      "Video là hoạt hình 3D kể về một câu chuyện kịch tính tại bệnh viện, đúng với yêu cầu về nội dung hoạt hình kể chuyện."
-     ],
-     "ly_do": "Kênh đã có trong dữ liệu. Video sử dụng hình ảnh hoạt hình 3D có phong cách giống AI, vi phạm tiêu chuẩn về nội dung AI-generated."
-    },
-    {
-     "cid": "UCwZpge1dSr2DJ2oQqj-h1vA",
-     "handle": "@gogglesup",
-     "ten": "@gogglesup",
-     "sub": 185,
-     "trung_vi": 1798,
-     "diem": 8.5,
-     "ngach": "what-if scenarios",
-     "bang_chung": [
-      "Video sử dụng hoạt hình 3D để dẫn dắt người xem qua các mốc thời gian giả định về sự bất tử.",
-      "Video là hoạt hình 3D kể về một kịch bản giả định (thử thách nhắm mắt 24 giờ) đúng với yêu cầu về nội dung hoạt hình kể chuyện."
-     ],
-     "ly_do": "ít video (19)"
-    },
-    {
-     "cid": "UCn-zfg7zWB0_3x8vPPooZXw",
-     "handle": "@whatifandfriends",
-     "ten": "@whatifandfriends",
-     "sub": 6770,
-     "trung_vi": 16624,
-     "diem": 8.0,
-     "ngach": "what-if scenarios",
-     "bang_chung": [
-      "Video sử dụng hoạt hình 3D để kể một câu chuyện giả định về việc con người sinh ra cùng rồng, khớp với yêu cầu về nội dung kể chuyện giả định.",
-      "Video là hoạt hình 3D kể chuyện về kịch bản giả định 'nếu mọi người đều có phép thuật', hoàn toàn khớp với yêu cầu về nội dung hoạt hình kể chuyện."
-     ],
-     "ly_do": "ít video (37)"
-    },
-    {
-     "cid": "UCLSZ9gGZkwioZMDSBClwxgg",
-     "handle": "@onesmallif",
-     "ten": "@onesmallif",
-     "sub": 10600,
-     "trung_vi": 12565,
-     "diem": 8.0,
-     "ngach": "educational animation",
-     "bang_chung": [
-      "Video là hoạt hình 2D kể về một nhân vật có khả năng thở dưới nước và hành trình tìm kiếm âm thanh lạ dưới đại dương.",
-      "Video là hoạt hình 2D kể về kịch bản giả định một người biến thành zombie nhưng không ai nhận ra, hoàn toàn khớp với yêu cầu."
-     ],
-     "ly_do": "ít Shorts (20/60, cần >= 30)"
-    },
-    {
-     "cid": "UCDbrflSHjON3LYHmLu0wChQ",
-     "handle": "@ifyonder",
-     "ten": "@ifyonder",
-     "sub": 2810,
-     "trung_vi": 6316,
-     "diem": 8.0,
-     "ngach": "what-if scenarios",
-     "bang_chung": [
-      "Video là hoạt hình 3D kể chuyện về một nhân vật nâng cấp các bộ phận cơ thể mỗi ngày, khớp với yêu cầu về kịch bản giả định.",
-      "Video là hoạt hình 3D kể về một kịch bản giả định về tình bạn và tình yêu tuổi học trò."
-     ],
-     "ly_do": "ít video (19)"
-    }
-   ],
-   "xong_luc": "2026-12-22T20:35:54"
+   "trang_thai": "dang_chay",
+   "ket_qua": "Gemini đang xử lý…"
   },
   {
    "kieu": "chu_de",
    "noi_dung": "chủ đề cho người già",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "nguoi_giao": "noi_bo",
    "luc": "2026-12-22 21:29:38",
+   "ket_qua": "Tìm 30 kênh · Loại 17 vì tiêu đề không đúng kiểu · Xem video 12 · Đề xuất 2 · Chỉ tham khảo 6 · Lệch đề 3 · Chưa kiểm được 1",
+   "ten_gon": "Chủ đề YouTube Shorts cho người già",
+   "hop_luat": true,
+   "nhan_xet": "Cần nghiên cứu các thói quen tiêu dùng nội dung, sở thích về sức khỏe, hồi ức và giải trí nhẹ nhàng của khán giả lớn tuổi tại Mỹ. Rủi ro khi tái sử dụng trên TikTok bao gồm việc nền tảng này ưu tiên đối tượng trẻ hơn, đòi hỏi cách biên tập hình ảnh tốc độ chậm, rõ ràng và có phụ đề lớn để giữ chân người xem.",
+   "tu_khoa": [
+    "senior friendly youtube shorts",
+    "elderly hobbies and crafts shorts",
+    "gentle senior exercise routines",
+    "nostalgia and history for seniors",
+    "easy recipes for older adults"
+   ],
+   "nguon": "gemini_api",
+   "thong_ke": {
+    "ung_vien": 30,
+    "loai_tieu_de": 17,
+    "da_xet": 12,
+    "dat": 2,
+    "tham_khao": 6,
+    "lech": 3,
+    "gemini_loi": 1,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@justinagustin",
+     "ly_do": "Video hướng dẫn thể dục buổi sáng cho người trẻ tuổi, không phải chủ đề cho người già."
+    },
+    {
+     "handle": "@weshape",
+     "ly_do": "Video có sự xuất hiện của một chuyên gia nam giới hướng dẫn các bài tập cho người đau thần kinh tọa, không phải chủ đề chuyên sâu dành riêng cho người già."
+    },
+    {
+     "handle": "@littlelanterncozyart",
+     "ly_do": "Video hiển thị sách tô màu chủ đề mèo và đan len cozy, phù hợp với người trẻ yêu nghệ thuật thủ công chứ không phải chủ đề chuyên biệt dành cho người già."
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCyL7dIGmVfZIi7KaCW179tg",
+     "handle": "@taichiactivefreshfieldfitness",
+     "ten": "@taichiactivefreshfieldfitness",
+     "sub": 266000,
+     "trung_vi": 2864,
+     "diem": 8.0,
+     "ngach": "tai chi for seniors",
+     "bang_chung": [
+      "Video hiển thị một phụ nữ đang hướng dẫn tập thái cực quyền với tiêu đề 'Tai Chi Seniors & Beginners'.",
+      "Video quay mot phu nu dang huong dan cac dong tac the duc tai chi ngoi ghe thich hop cho nguoi lon tuoi."
+     ]
+    },
+    {
+     "cid": "UC39_NEXWEK2Ph5aABvZVaXQ",
+     "handle": "@healthyseniors-7",
+     "ten": "@healthyseniors-7",
+     "sub": 27900,
+     "trung_vi": 26918,
+     "diem": 8.0,
+     "ngach": "healthy food for seniors",
+     "bang_chung": [
+      "Video hiển thị đồ họa liệt kê các thực phẩm tốt cho sức khỏe người lớn tuổi như khớp, tim, huyết áp và trí nhớ.",
+      "Video hiển thị danh sách các loại trái cây tốt cho tiêu hóa phù hợp với chủ đề sức khỏe người cao tuổi."
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UCAspRxQp-hbVTTrM183eMIQ",
+     "handle": "@seniorstrengthsolutions",
+     "ten": "@seniorstrengthsolutions",
+     "sub": 19200,
+     "trung_vi": 1677,
+     "diem": 8.0,
+     "ngach": "senior fitness",
+     "bang_chung": [
+      "Toi da xem video va thay mot phu nu huong dan bai tap the luc danh cho nguoi cao tuoi, dung voi chu de cho nguoi gia.",
+      "Video co hinh anh mot nguoi huong dan bai tap tay voi ta don cho nguoi cao tuoi, dung voi chu de cho nguoi gia."
+     ],
+     "ly_do": "ít video >=5000 view (9/60 Shorts + 0/0 dài)"
+    },
+    {
+     "cid": "UCrWjgOVEKwFBT12bjA2cUww",
+     "handle": "@oliveyousomatcha",
+     "ten": "@oliveyousomatcha",
+     "sub": 56100,
+     "trung_vi": 10475,
+     "diem": 6.5,
+     "ngach": "cooking for elderly",
+     "bang_chung": [
+      "Tôi thấy người phụ nữ đứng trong bếp làm món ăn sáng giàu dinh dưỡng cho người mẹ 86 tuổi, rất khớp với chủ đề chăm sóc người già.",
+      "Toi thay nguoi phu nu chia se cach nau sup bi ngo tot cho nguoi cao tuoi, dung voi chu de cham soc nguoi gia."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCZDAfJ-5dINAxPA0vboRPzw",
+     "handle": "@athulyaseniorcare",
+     "ten": "@athulyaseniorcare",
+     "sub": 6660,
+     "trung_vi": 211,
+     "diem": 4.0,
+     "ngach": "elderly care activity",
+     "bang_chung": [
+      "Video ghi lại hoạt động đưa người cao tuổi đi xem phim tại rạp của một trung tâm dưỡng lão.",
+      "Video ghi lại cảnh một cụ bà 77 tuổi chia sẻ câu chuyện hồi phục và cuộc sống hạnh phúc tại trung tâm dưỡng lão Athulya Senior Care."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCS5GTmMkpr5c-ouVRKeBNNw",
+     "handle": "@orethaseniorcare",
+     "ten": "@orethaseniorcare",
+     "sub": 14,
+     "trung_vi": 134,
+     "diem": 5.0,
+     "ngach": "elderly care service",
+     "bang_chung": [
+      "Tôi đã xem video giới thiệu dịch vụ chăm sóc người cao tuổi của Oretha's Senior Care, nội dung hoàn toàn xoay quanh việc chăm sóc người già.",
+      "Tôi đã xem video giới thiệu về các địa điểm chăm sóc người cao tuổi, rất phù hợp với chủ đề cho người già."
+     ],
+     "ly_do": "Video quảng cáo dịch vụ chăm sóc người cao tuổi, không phù hợp với chuẩn nội dung phát triển kênh."
+    },
+    {
+     "cid": "UCfy7gL-WKzoQ90s2Jn55xrA",
+     "handle": "@lifeover60guide",
+     "ten": "@lifeover60guide",
+     "sub": 12,
+     "trung_vi": 261,
+     "diem": 4.0,
+     "ngach": "AI-generated video",
+     "bang_chung": [
+      "Video hiển thị hai người lớn tuổi mặc đồ Halloween có gắn watermark Sora của OpenAI.",
+      "Video quay một bộ xương mặc đồ tử thần ngồi ở phòng tập thể dục dành cho người lớn tuổi, rất phù hợp với chủ đề."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UCS2ehLXoIMOMss_bglvWHgw",
+     "handle": "@gentleseniordance",
+     "ten": "@gentleseniordance",
+     "sub": 13800,
+     "trung_vi": 726,
+     "diem": 8.0,
+     "ngach": "senior square dance",
+     "bang_chung": [
+      "Video hiển thị một người phụ nữ đang tập các động tác nhảy dưỡng sinh đơn giản, hoàn toàn phù hợp với chủ đề thể dục thể thao cho người lớn tuổi.",
+      "Video hiển thị một phụ nữ đang thực hiện các động tác thể dục nhịp điệu đơn giản, đúng với chủ đề sức khỏe người già."
+     ],
+     "ly_do": "ít video >=5000 view (1/60 Shorts + 0/0 dài)"
+    }
+   ],
+   "xong_luc": "2026-12-22T21:35:22"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "http://www.youtube.com/@TOI-Histoire hoặc các dạng kênh như này",
+   "nguoi_giao": "noi_bo",
+   "luc": "2026-12-22 18:25:45",
+   "trang_thai": "dang_chay",
    "ket_qua": "Gemini đang xử lý…"
   }
  ]

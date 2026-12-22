@@ -25,6 +25,9 @@ import dieu_tiet_bai as dtb
 from tang_bai import jl, tn_dang_chay
 
 MAX_NGAY = 25
+# 22/12: task bi cat o phut 90 (kho kenh can, ~35 giay/nick thu khong ra kenh) → mat so nick cuoi, khong cap nhat web, khong doi ten nick
+# vua doi kenh. Tu dung o phut 70, luot sau (14:40 / hom sau) lam tiep nick chua thu.
+PHUT_TOI_DA = 70
 TANG_GIU = 3   # 09/12: nick tang >= 3 follower trong 3 lan quet gan nhat = dang len, giu kenh
 NGUONG_VIEW = 300   # 09/12 (dung_im_3_luat): view trung vi < 300 la 'chet view' (truoc: < 150 va 0 video >= 1k)
 OUT = os.path.join(DA, "data", "doi_kenh_tu_dong"); os.makedirs(OUT, exist_ok=True)
@@ -117,6 +120,7 @@ def doi(p):
 
 def main(that=None):
     that = ("--that" in sys.argv) if that is None else that
+    bat_dau = time.time()
     if that and os.path.exists(TAM_DUNG):   # 22/12: chot tam dung bang tep (xoa tep la chay lai)
         print(f"{dt.datetime.now():%d/%m %H:%M} TẠM DỪNG:", open(TAM_DUNG, encoding="utf-8").read().strip()[:200]); return
     if that:   # 20/12: nick HET VIDEO lam truoc (khong dang duoc gi) — chung kho kenh duyet voi nick chet view
@@ -137,6 +141,8 @@ def main(that=None):
     for x in ds:
         if sum(1 for v in kq.values() if v.get("xong")) >= MAX_NGAY: break
         if str(x["pid"]) in kq: continue
+        if time.time() - bat_dau > PHUT_TOI_DA * 60:
+            print(f"Đủ {PHUT_TOI_DA} phút → dừng êm, nick còn lại để lượt sau"); break
         kq[str(x["pid"])] = {**x, **doi(x["pid"]), "luc": f"{dt.datetime.now():%H:%M}"}
         with open(f + ".tmp", "w", encoding="utf-8") as g: json.dump(kq, g, ensure_ascii=False, indent=1)
         os.replace(f + ".tmp", f)   # 14/12: task bi cat giua luc ghi → tep ket qua rong

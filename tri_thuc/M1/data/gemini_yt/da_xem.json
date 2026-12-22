@@ -18773,5 +18773,187 @@
    }
   ],
   "luc": "2026-12-22T12:17:14"
+ },
+ "UCXemjF1MZJhjshBeFdlU4ug": {
+  "cid": "UCXemjF1MZJhjshBeFdlU4ug",
+  "handle": "@DannysAquariums",
+  "ten": "Danny's Aquariums",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "thuy sinh",
+  "ngach_nho": "saltwater aquarium",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Bể cá cảnh nước mặn với san hô đầy màu sắc vô cùng ấn tượng",
+  "goi_y_caption": "Incredible Drop-Off Saltwater Aquarium Setup 🪸 #aquarium #saltwater #fish",
+  "ly_do": "Video quay bể cá cảnh nước mặn đẹp mắt, phù hợp làm nội dung phát lại không vi phạm.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay bể cá san hô rực rỡ với nhạc nền thư giãn, không có lời nói hay watermark nền tảng khác.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thuy sinh",
+    "ngach_nho": "saltwater aquarium",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Bể cá cảnh nước mặn với san hô đầy màu sắc vô cùng ấn tượng",
+    "goi_y_caption": "Incredible Drop-Off Saltwater Aquarium Setup 🪸 #aquarium #saltwater #fish",
+    "ly_do": "Video quay bể cá cảnh nước mặn đẹp mắt, phù hợp làm nội dung phát lại không vi phạm.",
+    "url": "https://www.youtube.com/watch?v=-8iSqqpJFlE",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thuy sinh",
+    "ngach_nho": "marine reef aquarium",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "beautiful reef tank with colorful fish and corals",
+    "goi_y_caption": "Amazing reef tank setup! 🪸✨ #aquarium #reeftank #coral",
+    "ly_do": "Video bể cá cảnh biển đẹp, phù hợp đăng kênh TikTok chủ đề thủy sinh.",
+    "url": "https://www.youtube.com/watch?v=9eManH1Srnc",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T18:28:18"
+ },
+ "UCT6shFCyoIC2bnigyj2S8sg": {
+  "cid": "UCT6shFCyoIC2bnigyj2S8sg",
+  "handle": "@SilentShotz-x1t",
+  "ten": "Silent Shotz",
+  "dat": false,
+  "diem": 8.5,
+  "chu_de_lon": "sinh ton / cau ca",
+  "ngach_nho": "primitive survival shelter building",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Người đàn ông quay trở lại khu trú ẩn dưới lòng đất trong rừng và bắt đầu dọn dẹp.",
+  "goi_y_caption": "3 ngày sống sót một mình trong rừng sâu và cải tạo căn cứ ngầm cực đỉnh! 🏕️😱 #survival #bushcraft #viralvideo",
+  "ly_do": "Xem lại: Video co giong thuyet minh tieng Hindi xuyen suot, khong phu hop kenh US va co vach mo che noi dung cu o duoi.",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video co giong thuyet minh tieng Hindi xuyen suot, khong phu hop kenh US va co vach mo che noi dung cu o duoi.",
+   "diem": 4,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [
+     "non-English spoken content"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 9,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "primitive survival shelter building",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người đàn ông quay trở lại khu trú ẩn dưới lòng đất trong rừng và bắt đầu dọn dẹp.",
+    "goi_y_caption": "3 ngày sống sót một mình trong rừng sâu và cải tạo căn cứ ngầm cực đỉnh! 🏕️😱 #survival #bushcraft #viralvideo",
+    "ly_do": "Video nội dung sinh tồn khéo léo, hấp dẫn, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=fsilkTxEZjM",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "underground house building",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người đàn ông bắt đầu đào đất để xây một ngôi nhà bí mật dưới lòng đất.",
+    "goi_y_caption": "He built an amazing secret underground house! 😱 #UndergroundHouse #Survival",
+    "ly_do": "Video sáng tạo nội dung xây dựng nhà dưới lòng đất không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=hAKNXbao-_Y",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T18:28:59"
+ },
+ "UCFzDoKVAe4txcmn7fnUjg4w": {
+  "cid": "UCFzDoKVAe4txcmn7fnUjg4w",
+  "handle": "@epoxyresinprojects100",
+  "ten": "Epoxy Resin Projects",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "DIY, nghe thuat / thu cong",
+  "ngach_nho": "handmade sword from old band saw",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Video mở đầu với cảnh cưa sắt và làm kiếm thủ công rất lôi cuốn.",
+  "goi_y_caption": "Tự tay làm một thanh kiếm từ lưỡi cưa cũ cực đỉnh 😍 #diy #handmade #sword",
+  "ly_do": "Video sáng tạo thủ công độc đáo, không vi phạm chính sách và rất phù hợp để làm nội dung tự động.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video mẹo vặt DIY không lộ mặt, dễ hiểu không cần nghe lời, không có watermark hay nội dung vi phạm.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "DIY, nghe thuat / thu cong",
+    "ngach_nho": "handmade sword from old band saw",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video mở đầu với cảnh cưa sắt và làm kiếm thủ công rất lôi cuốn.",
+    "goi_y_caption": "Tự tay làm một thanh kiếm từ lưỡi cưa cũ cực đỉnh 😍 #diy #handmade #sword",
+    "ly_do": "Video sáng tạo thủ công độc đáo, không vi phạm chính sách và rất phù hợp để làm nội dung tự động.",
+    "url": "https://www.youtube.com/watch?v=cCk_jGrXOuM",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "candle making at home",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Khoan va lam nen tu xa phong.",
+    "goi_y_caption": "Huong dan cach lam nen don gian tai nha voi xa phong va tam bong! #diy #meovat #candlemaking",
+    "ly_do": "Video huong dan DIY lam nen don gian, thu hut nguoi xem TikTok.",
+    "url": "https://www.youtube.com/watch?v=tmCmuG_kQbE",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T18:29:40"
  }
 }

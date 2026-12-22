@@ -70,7 +70,8 @@ def chon_kenh(n, chi_manh=False, tru_cid=()):
     ds = [k for k in ds if k["chu_de"] not in danh_gia["cam"]]
     if chi_manh:
         manh = {cd for cd,w in ts.items() if float(w)>=1}
-        ds = [k for k in ds if k["chu_de"] in manh]
+        # Ngach dang kem chi thu o lo thu nghiem, khong duoc huong diem cua nhom lon.
+        ds = [k for k in ds if k["chu_de"] in manh and lua_chu_de.lech_ngach(k,so)>=0]
     nhom = {}
     for k in ds: nhom.setdefault(k["chu_de"], []).append(k)
     # 08/12 de xuat D (nguoi dung duyet): uu tien kenh Shorts, roi kenh NHO < 50k sub (view TV 489 vs 213 kenh >=200k, Trung it hon), roi view
@@ -87,7 +88,7 @@ def chon_kenh(n, chi_manh=False, tru_cid=()):
         dang = collections.Counter(e.get("chu_de") for e in kho_kenh.doc_json("kenh_youtube.json", {}).get("phan_cong", []))
         suat = max(1, round(n * float(thu.get("ty_le_kham_pha", 0.15)))) if n >= 2 else 0
         for cd, tt in (thu.get("chu_de") or {}).items():
-            while suat > 0 and len(chon) < n and tt.get("trang_thai") in ("tim_kenh", "dang_thu", "loc_ngach") and nhom.get(cd) \
+            while suat > 0 and len(chon) < n and w.get(cd,0)>0 and tt.get("trang_thai") in ("tim_kenh", "dang_thu", "loc_ngach") and nhom.get(cd) \
                     and dang[cd] + da.get(cd, 0) < int(tt.get("so_nick_muc", 6)):
                 chon.append(nhom[cd].pop(0)); da[cd] = da.get(cd, 0) + 1; suat -= 1
     while len(chon) < n and any(nhom.values()):

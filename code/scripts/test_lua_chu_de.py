@@ -1,5 +1,4 @@
 import datetime as dt
-import sqlite3
 import unittest
 from unittest.mock import patch
 import lua_chu_de as l
@@ -31,6 +30,17 @@ class Thu(unittest.TestCase):
     def test_mot_dot_khong_du(self):
         ds = [dong(i,"a",9,0) for i in range(10)]+[dong(i,"b",0,0) for i in range(10,30)]
         self.assertFalse(l.so_sanh(ds,set())["a"]["manh"])
+
+    def test_thu_tach_khoi_de_xuat_manh(self):
+        ds=[dong(i,"A",1 if i<12 else 0,1 if i<12 else 0) for i in range(20)]
+        ds+=[dong(i,"B",0,0) for i in range(20,30)]
+        ra,manh,_=l.goi_y(ds,l.so_sanh(ds,set()))
+        self.assertFalse(manh)
+        self.assertTrue(all(x["thu"] and not x["uu_tien"] for x in ra if x["cd"]=="B"))
+        self.assertTrue(any(x["doi"]=="A" for x in ra))
+
+    def test_khac_tuoi_khong_keo_nhau_len(self):
+        ds = [dong(i,"a",9,0) for i in range(10)]+[dong(i,"b",0,0) for i in range(10,30)]
         for x in ds[:10]:
             x.update(dau=20,cuoi=5)
         self.assertFalse(l.so_sanh(ds,set())["a"]["manh"])
@@ -39,7 +49,7 @@ class Thu(unittest.TestCase):
         ts={"hai - fail":2,"xe - may moc":.5,"quan su - chien tranh":0,"khac":1}
         self.assertEqual(l.uu_tien(ts,{}),ts)
         so=dict(manh=[dict(cd=k,mau=22,diem=1.5,tv=6) for k in ["quân sự","xe/máy móc"]],
-                yeu=[dict(cd="hài")])
+                yeu=[dict(cd="hài",mau=20)])
         moi=l.uu_tien(ts,so)
         self.assertGreaterEqual(moi["xe - may moc"],1)
         self.assertLess(moi["hai - fail"],1)
@@ -68,8 +78,28 @@ class Thu(unittest.TestCase):
             return dict(chu_de=k,cid=ten,ngach_nho=ten)
         ds=[kenh("hai - fail","hai"),kenh("xe - may moc","oto"),kenh("xe - may moc","xe dap")]
         so=dict(lech={"xe/máy móc|xe dap":2}, manh=[dict(cd="xe/máy móc",mau=22,diem=2,tv=6)],
-                yeu=[dict(cd="hài")])
+                yeu=[dict(cd="hài",mau=20)])
         with patch.object(g.kho_kenh,"da_duyet",return_value=ds), patch.object(l,"so_moi",return_value=so), \
               patch.object(g.kho_kenh,"doc_danh_gia_cd",return_value=dict(cam=[],trong_so={"xe - may moc":.5,"hai - fail":2})):
             self.assertEqual([x["cid"] for x in g.chon_kenh(4,True)],["xe dap","oto"])
             self.assertEqual([x["cid"] for x in g.chon_kenh(4,True,["xe dap"])],["oto"])
+            so["lech"]["xe/máy móc|oto"]=-1
+            self.assertEqual([x["cid"] for x in g.chon_kenh(4,True)],["xe dap"])
+
+    def test_tra_ma_dung_may(self):
+        import shutil, subprocess, web_app
+        if not shutil.which("node"):
+            self.skipTest("Can node")
+        js=web_app.JS_NC.split("let MUC=")[0]+"\nlet locRaSoat="+web_app.JS_NC.split("let locRaSoat=")[1].split("document.addEventListener")[0]
+        r=subprocess.run(["node","-"],input=js+"""
+const DS_MAY=[{ma:'M1'},{ma:'M2'}];
+const assert=require('node:assert/strict');
+const mot={pid:4,kenh:'<abc>',doi:'xe',tang:0,uu_tien:true};
+const ds=[{ra_soat:{ds:[mot,{...mot,pid:41}]}},{ra_soat:{ds:[{...mot,uu_tien:false,thu:true}]}}];
+locRaSoat='#4';
+const html=raSoatHTML(ds);
+assert(!html.includes('#41') && html.includes('#4') && !html.includes('<abc>'));
+assert(html.includes('M1') && html.includes('M2') && html.includes('Thử xe'));
+assert(raSoatHTML([ds[0],null]).includes('Chưa đủ dữ liệu'));
+""",encoding="utf8",capture_output=True,timeout=10)
+        self.assertEqual(r.returncode,0,r.stderr)

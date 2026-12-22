@@ -159,13 +159,11 @@ def thi_nghiem():
         from tang_bai import tn_dang_chay
         giu = len(tn_dang_chay())
     except Exception: giu = None
-    qua_han = {}
-    for f in glob.glob(os.path.join(DA, "data", "thi_nghiem_*.json")):
-        d = jl(f, None)
-        if not isinstance(d, dict) or "sao_luu" in f: continue
-        tt = str(d.get("trang_thai") or ""); so = str(d.get("so_ket_qua") or "")[:10]
-        if so and so <= f"{HOM - dt.timedelta(days=2)}" and not tt.startswith(("da_chot", "xong", "huy", "dong")):
-            qua_han[os.path.basename(f)] = {"trang_thai": tt or "?", "so_ket_qua": so}
+    # 22/12: doc chung so_thi_nghiem (truoc bo sot so_50_50.json va tep khong doc duoc nhom)
+    import so_thi_nghiem as stn
+    ds, hong = stn.doc()
+    qua_han = {t["ma"]: {"trang_thai": t["trang_thai"], "so_ket_qua": t["ngay_so"]} for t in stn.qua_han(ds, 2)}
+    qua_han |= {f: {"trang_thai": "khong doc duoc nhom", "so_ket_qua": ""} for f in hong}
     return giu, qua_han
 
 
@@ -226,7 +224,7 @@ def main():
     if kq["hang_cho"]["0"]: canh.append(f"{kq['hang_cho']['0']} nick bật lịch nhưng HẾT video chờ")
     if kq["hen_bat_qua_han"]: canh.append(f"{len(kq['hen_bat_qua_han'])} nick quá hạn hẹn bật lịch mà vẫn tắt: {kq['hen_bat_qua_han'][:10]}")
     if kq["thi_nghiem_qua_han"]:
-        canh.append(f"Thí nghiệm quá hạn ≥2 ngày chưa chốt: {list(kq['thi_nghiem_qua_han'])}")
+        canh.append(f"Thí nghiệm quá hạn ≥2 ngày chưa chốt hoặc không đọc được nhóm: {list(kq['thi_nghiem_qua_han'])}")
     if kq["dieu_tiet_dang_giam"]["qua_14_ngay"]:
         canh.append(f"{kq['dieu_tiet_dang_giam']['qua_14_ngay']} nick bị giảm 1 bài/ngày quá 14 ngày chưa được trả")
     qd = kq["quet_do"].get(hn) or {}

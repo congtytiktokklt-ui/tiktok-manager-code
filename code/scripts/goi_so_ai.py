@@ -115,11 +115,14 @@ def goi() -> dict:
         if x["bai_do"] and x["khong_xem"] >= 0.15*x["bai_do"]:
             canh.append(("VANG", f"lô {x['lo']} đang bật có {x['khong_xem']}/{x['bai_do']} bài từ 24h không có lượt xem trên {x['nick_do']} nick đã đo"))
     tn = web_do.thi_nghiem()["ds"]
+    # 22/12: truoc dem ca thi nghiem DA CHOT → luon bao vuot tran 2, doi nghien cuu khong bao gio de xuat moi
+    tn = [x for x in tn if not x.get("da_chot")]
     if len(tn) >= 2:
-        canh.append(("VANG", f"{len(tn)} thí nghiệm chưa chốt, chưa mở thêm"))
+        canh.append(("VANG", f"{len(tn)} thí nghiệm đang chạy (trần 2), chưa mở thêm, chuẩn bị sẵn đề xuất kế tiếp"))
     tn_gon = [{"chinh": x["chi_so_chinh"], "ma": x["ma"], "kl": x["ket_luan"], "so": x["ngay_so"], "view": [x["T"]["view_tv"], x["C"]["view_tv"], x["t_view"]],
                "fl": [x["T"]["fl_ngay"], x["C"]["fl_ngay"], x["t_fl"]],
-               "nhom": [[x[k]["tang"],x[k]["nhanh"],x[k]["n_fl"]] for k in ("T","C")]} for x in tn]
+               "nhom": [[x[k]["tang"],x[k]["nhanh"],x[k]["n_fl"]] for k in ("T","C")],
+               "truoc": [x["T"].get("fl_truoc"), x["C"].get("fl_truoc"), x.get("t_truoc")], "thieu": x.get("con_thieu") or [], "trung": x.get("trung") or {}} for x in tn]
     for x in tn:
         if x["ngay_so"] and x["ngay_so"] <= dt.date.today().isoformat():
             canh.append(("VANG", f"Đến hạn {x['ma']} · {x['ket_luan']} · kiểm mẫu, không nhân rộng khi thiếu số hoặc chưa rõ"))
@@ -196,7 +199,8 @@ if __name__ == "__main__":
     for x in g["lo_nick"]:
         print(f"  {x['lo']} {x['nick']} {x['bat_lich']} {x['bai_ok']}/{x['bai_loi']} {x['nick_do']} {x['khong_xem']}/{x['bai_do']} {x['han_che']} {x['co_fl']} {x['fl_ngay']}")
     print("Thí nghiệm (mã kết_luận ngày_so | view T/C/t | fl T/C/t):")
-    for x in g["thi_nghiem"]: print(f"  {x['ma']} chính={x['chinh']} {x['kl']} {x['so']} | {x['view']} | {x['fl']} | tăng, ≥10/ngày, mẫu T/C {x['nhom']}")
+    for x in g["thi_nghiem"]: print(f"  {x['ma']} chính={x['chinh']} {x['kl']} {x['so']} | {x['view']} | {x['fl']} | tăng, ≥10/ngày, mẫu T/C {x['nhom']}"
+                                     f" | 7 ngày TRƯỚC T/C/t {x.get('truoc')} | thiếu {x.get('thieu')} | trùng nick {x.get('trung')}")
     print("Chủ đề 3 ngày (tăng/mẫu, follow/ngày TB và trung vị, view TV, %1k view, xu%, trọng số, thử). Tuổi từ bài đầu, tăng và tăng ≥10/ngày trên mẫu. Chỉ tham khảo.")
     for x in g["chu_de"]:
         tuoi = " ".join(f"{y['nhom']}d={y['tang']},{y['nhanh']}/{y['mau']}" for y in x["tuoi"] if y["mau"] >= 15)

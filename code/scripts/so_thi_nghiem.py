@@ -1,0 +1,222 @@
+# -*- coding: utf-8 -*-
+"""SO THI NGHIEM CHUNG (22/12/2026, nguoi dung: "sao nhieu thi nghiem cu vay, thi nghiem moi chang thay may").
+
+Mot cho DUY NHAT doc moi thi nghiem → web (web_do.thi_nghiem), goi so AI (goi_so_ai), soat luat (soat_luat) cung dung.
+Loi cu da sua: thi nghiem DA CHOT van hien nhu dang cho quyet va bi dem vao tran 2; tep khong co 'nick'/'nhom' bi an lang le
+(ten_theo_clip_2112); nick vao nhom muon (doi_kenh_1912) bi tinh ca nhung ngay TRUOC khi doi.
+
+Nguon: data/thi_nghiem/so_50_50.json + data/thi_nghiem_*.json. CHI DOC.
+- doc()  → danh sach thi nghiem da chuan hoa (nhanh, khong dung so do): ma, ten, bat_dau, ngay_so, trang_thai, da_chot, chot, T, C, vao
+- bang() → them so do T/C (web)
+    py -X utf8 scripts/so_thi_nghiem.py
+"""
+from __future__ import annotations
+
+import datetime as dt
+import glob
+import json
+import math
+import os
+import sys
+import time
+
+DA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(DA, "scripts"))
+NHOM_T = {"t", "thu", "co", "75s", "moi", "test", "a"}
+NHOM_C = {"c", "doi_chung", "doichung", "giu", "khong", "3p", "cu", "b", "giu_nguyen"}
+DA_CHOT = ("da_chot", "xong", "huy", "dong")
+CHUA_MO = ("cho_duyet", "dang_gan")   # chu_de_lon: chia nick moi theo chu de, khong co nhom doi chung → trang Chu de lo
+HIEN_CHOT = 21   # ngay: da chot lau hon thi thoi hien
+
+
+def _json(p):
+    try:
+        with open(p, encoding="utf-8-sig") as f: return json.load(f)
+    except (OSError, ValueError): return None
+
+
+def da_chot(trang_thai) -> bool:
+    return str(trang_thai or "").startswith(DA_CHOT)
+
+
+def loi_chot(trang_thai) -> str | None:
+    """Quyet dinh cuoi, chu cho nguoi dung doc. Lay tu trang_thai, KHONG tinh lai tu so."""
+    s = str(trang_thai or "")
+    if not da_chot(s): return None
+    for k, v in (("thang", "Thắng, đã áp dụng"), ("bo", "Không dùng"), ("thua", "Không dùng"), ("huy", "Đã huỷ"),
+                 ("ngang", "Không khác rõ, giữ như cũ"), ("chua_ro", "Không khác rõ, giữ như cũ")):
+        if k in s: return v
+    return "Đã chốt"
+
+
+def _so(ds): return [int(x) for x in ds if isinstance(x, int) or str(x).isdigit()]
+
+
+def _tu_tep(p, d) -> list[dict] | None:
+    """→ [thi nghiem]; None = tep con chay ma khong doc duoc nhom (phai bao, khong an)."""
+    ma = os.path.basename(p)[len("thi_nghiem_"):-5]
+    chung = {"ma": ma, "ten": d.get("ten") or d.get("gia_thuyet") or ma, "bat_dau": str(d["bat_dau"])[:10],
+             "ngay_so": str(d.get("so_ket_qua") or "")[:10], "trang_thai": d.get("trang_thai") or "dang_chay",
+             "nguon": os.path.basename(p), "loai": "nhanh", "cach_so": d.get("cach_so") or d.get("do") or "", "buoc_ap": "", "vao": {}}
+    nick = [x for x in d.get("nick") or [] if isinstance(x, dict) and x.get("pid") is not None]
+    yeu_to = [k for k in ("hashtag", "tran") if nick and all(k in x for x in nick)]
+    if yeu_to:   # thiet ke 2x2: moi yeu to 1 so sanh
+        ra = []
+        for k in yeu_to:
+            gt = sorted({str(x[k]) for x in nick})
+            if len(gt) != 2: continue
+            a, b = gt if gt[0].lower() in NHOM_T else gt[::-1]
+            ra.append({**chung, "ma": f"{ma}_{k}", "ten": f"{chung['ten']}, yếu tố {k}: {a} so với {b}",
+                       "T": [x["pid"] for x in nick if str(x[k]) == a], "C": [x["pid"] for x in nick if str(x[k]) == b]})
+        return ra or None
+    if nick and all("nhom" in x for x in nick):
+        T = [x["pid"] for x in nick if str(x["nhom"]).lower() in NHOM_T]
+        C = [x["pid"] for x in nick if str(x["nhom"]).lower() in NHOM_C]
+        chung["vao"] = {x["pid"]: str(x["vao"])[:10] for x in nick if x.get("vao")}
+    else:        # kieu 2 danh sach: thu_* va doi_chung_*
+        T = next((_so(v) for k, v in d.items() if k.startswith("thu") and isinstance(v, list)), [])
+        C = next((_so(v) for k, v in d.items() if k.startswith("doi_chung") and isinstance(v, list)), [])
+    return [{**chung, "T": T, "C": C}] if T and C else None
+
+
+def _qua_ngay(s, n):
+    try: return (dt.date.today() - dt.date.fromisoformat(s[:10])).days > n
+    except ValueError: return True
+
+
+def doc(goc: str | None = None) -> tuple[list[dict], list[str]]:
+    """→ (thi nghiem con chay + da chot <= HIEN_CHOT ngay, tep con chay khong doc duoc nhom)."""
+    goc = goc or os.path.join(DA, "data")
+    so = (_json(os.path.join(goc, "thi_nghiem", "so_50_50.json")) or {}).get("thi_nghiem") or {}
+    ra, hong = [], []
+    for k, v in so.items():
+        if not v.get("bat_dau"): continue
+        ra.append({"ma": k, "ten": v.get("mo_ta", k), "loai": v.get("loai", "nhanh"), "bat_dau": v["bat_dau"][:10],
+                   "ngay_so": str(v.get("ngay_so") or "")[:10], "trang_thai": v.get("trang_thai") or "dang_chay",
+                   "T": v.get("T") or [], "C": v.get("C") or [], "nguon": "so_50_50", "buoc_ap": v.get("buoc_ap", ""),
+                   "cach_so": v.get("cach_so", ""), "vao": {}})
+    co_so = {os.path.basename(str(v.get("tep", ""))) for v in so.values() if v.get("tep")}
+    for p in sorted(glob.glob(os.path.join(goc, "thi_nghiem_*.json"))):
+        ten = os.path.basename(p)
+        if "sao_luu" in ten or ten in co_so: continue
+        d = _json(p)
+        if d is None: hong.append(ten); continue
+        if not isinstance(d, dict) or not d.get("bat_dau") or d.get("trang_thai") in CHUA_MO: continue
+        r = _tu_tep(p, d)
+        if r: ra += r
+        elif d.get("so_ket_qua") and not da_chot(d.get("trang_thai")): hong.append(ten)
+    for t in ra:
+        t["da_chot"] = da_chot(t["trang_thai"]); t["chot"] = loi_chot(t["trang_thai"])
+    return [t for t in ra if not (t["da_chot"] and _qua_ngay(t["ngay_so"] or t["bat_dau"], HIEN_CHOT))], hong
+
+
+def qua_han(ds, ngay=1):
+    """Con chay ma da qua ngay so it nhat `ngay` ngay → phai chot."""
+    moc = (dt.date.today() - dt.timedelta(days=ngay)).isoformat()
+    return [t for t in ds if not t["da_chot"] and t["ngay_so"] and t["ngay_so"] <= moc]
+
+
+def _truoc(pids, vao, bat_dau, fl, so_ngay=7):
+    """+fl/ngay (thang log) trong `so_ngay` ngay TRUOC khi vao thi nghiem → xem 2 nhom co lech san khong."""
+    ra, tho = [], []
+    for p in pids:
+        moc = vao.get(p, bat_dau)
+        dau = (dt.date.fromisoformat(moc) - dt.timedelta(days=so_ngay)).isoformat()
+        a, b = fl.get(dau, {}).get(p), fl.get(moc, {}).get(p)
+        if a is None or b is None or not -200 < b - a < 20000: continue
+        x = (b - a) / so_ngay; tho.append(x); ra.append(math.copysign(math.log1p(abs(x)), x))
+    return ra, (round(sum(tho) / len(tho), 2) if tho else None)
+
+
+def _nhom(w, t, k, kv, fl):
+    """So do 1 nhom. Nick vao muon (co 'vao') tinh tu ngay VAO cua chinh no, bai tinh tu hom sau (hom vao con bai kenh cu)."""
+    pids, den = t[k], t["ngay_so"] or None
+    if not t["vao"]: return w._nhom_so(pids, t["bat_dau"], den, kv, fl)
+    theo = {}
+    for p in pids: theo.setdefault(t["vao"].get(p, t["bat_dau"]), []).append(p)
+    if len(theo) == 1 and next(iter(theo)) == t["bat_dau"]: return w._nhom_so(pids, t["bat_dau"], den, kv, fl)
+    import statistics as st
+    log, tv, flv, n_bai, n0, n1k = [], [], [], 0, 0, 0
+    fl_cat = {n: v for n, v in fl.items() if not den or n <= den}
+    fin = max(fl_cat, default=None)
+    for tu, ds in theo.items():
+        for p in ds:
+            vs = [w._view48(r) for r in kv.get(p, []) if (r.get("ngay") or "") > tu and (not den or r["ngay"] <= den)]
+            vs = [v for v in vs if v is not None]
+            if vs:
+                log.append(st.mean(math.log1p(v) for v in vs)); tv.append(st.median(vs))
+                n_bai += len(vs); n0 += sum(v < 1 for v in vs); n1k += sum(v >= 1000 for v in vs)
+            f = w._fl_ngay(p, tu, fl_cat) if p in fl_cat.get(tu, {}) and p in fl_cat.get(fin, {}) else None
+            if f is not None and -50 < f < 5000: flv.append(f)
+    n = len(flv)
+    return {"nick": len(pids), "nick_co_bai": len(log), "bai": n_bai, "tang": sum(x > 0 for x in flv), "nhanh": sum(x >= 10 for x in flv),
+            "ty_le_tang": round(100 * sum(x > 0 for x in flv) / n, 1) if n else None, "view_tv": round(st.median(tv)) if tv else None,
+            "pt_0view": round(100 * n0 / n_bai, 1) if n_bai else None, "pt_1k": round(100 * n1k / n_bai, 1) if n_bai else None,
+            "fl_ngay": round(st.mean(flv), 2) if n else None, "n_fl": n, "_log": log,
+            "_fl": [math.copysign(math.log1p(abs(x)), x) for x in flv]}
+
+
+def con_thieu(a, b) -> list[str]:
+    """Con thieu gi de chot duoc, chu cho nguoi dung doc."""
+    ra = []
+    for ten, x in (("nhóm thử", a), ("đối chứng", b)):
+        if x["nick"] < 15: ra.append(f"{ten} chỉ có {x['nick']} nick, cần 15"); continue
+        if x["n_fl"] < max(15, .8 * x["nick"]): ra.append(f"{ten} mới {x['n_fl']}/{x['nick']} nick có số follow")
+        if x["nick_co_bai"] < 15 or x["bai"] < 30: ra.append(f"{ten} mới {x['bai']} bài đủ 48 giờ")
+    return ra
+
+
+def bang(w=None) -> dict:
+    """Bang cho web. w = module web_do (nguon so do + thong ke)."""
+    if w is None: import web_do as w
+    kv, fl = w.kho_video(), w.fl_theo_ngay()
+    ds, hong = doc()
+    hom = dt.date.today(); hn = hom.isoformat(); ra = []
+    chay = [t for t in ds if not t["da_chot"]]
+    for t in ds:
+        a, b = _nhom(w, t, "T", kv, fl), _nhom(w, t, "C", kv, fl)
+        dv, tv = w._welch(a["_log"], b["_log"]); _, tf = w._welch(a["_fl"], b["_fl"])
+        du_ngay = bool(t["ngay_so"]) and hn >= t["ngay_so"]
+        kl = w.ket_luan("fl", tv, tf, du_ngay)
+        T, C = set(t["T"]), set(t["C"])
+        if not w.du_mau(a, b, "fl") or any(x["n_fl"] < .8 * x["nick"] for x in (a, b)) or T & C or len(T) != len(t["T"]) or len(C) != len(t["C"]):
+            kl = "thieu_so"
+        (ta, tb_a), (ca, tb_c) = (_truoc(t[k], t["vao"], t["bat_dau"], fl) for k in ("T", "C"))
+        _, t_truoc = w._welch(ta, ca)
+        trung = {} if t["da_chot"] else {o["ma"]: n for o in chay if o["ma"] != t["ma"]
+                                         and (n := len((T | C) & (set(o["T"]) | set(o["C"]))))}
+        ngay_dau = dt.date.fromisoformat(t["bat_dau"])
+        tong = (dt.date.fromisoformat(t["ngay_so"]) - ngay_dau).days if t["ngay_so"] else None
+        ra.append({k: t[k] for k in ("ma", "ten", "loai", "bat_dau", "ngay_so", "trang_thai", "nguon", "buoc_ap", "cach_so", "da_chot", "chot")}
+                  | {"T": {k: v for k, v in a.items() if k[0] != "_"} | {"fl_truoc": tb_a},
+                     "C": {k: v for k, v in b.items() if k[0] != "_"} | {"fl_truoc": tb_c},
+                     "chenh_view_pt": round(100 * (math.exp(dv) - 1)) if dv is not None else None,
+                     "t_view": round(tv, 2) if tv is not None else None, "t_fl": round(tf, 2) if tf is not None else None,
+                     "t_truoc": round(t_truoc, 2) if t_truoc is not None else None,
+                     "lech_san": t_truoc is not None and abs(t_truoc) >= 1.96, "trung": trung,
+                     "con_thieu": [] if t["da_chot"] else con_thieu(a, b),
+                     "chi_so_chinh": "fl", "ket_luan": kl, "den_han": du_ngay and not t["da_chot"],
+                     "ngay_qua": (hom - ngay_dau).days, "tong_ngay": tong})
+    # dang chay truoc (gan den ngay so nhat len dau), da chot sau (moi nhat len dau)
+    ra.sort(key=lambda x: x["ngay_so"] or "", reverse=True)
+    ra = sorted((x for x in ra if not x["da_chot"]), key=lambda x: x["ngay_so"] or "9") + [x for x in ra if x["da_chot"]]
+    return {"luc": time.strftime("%Y-%m-%d %H:%M"), "ds": ra, "hong": hong, "doi": doi_nghien_cuu()}
+
+
+def doi_nghien_cuu() -> dict:
+    """Doi nghien cuu chay lan cuoi khi nao, con bao nhieu cau hoi cho (0 luot AI)."""
+    tep = [p for p in glob.glob(os.path.join(DA, "data", "tang_truong", "[0-3][0-9][01][0-9].md"))]
+    cuoi = max(map(os.path.getmtime, tep), default=None)
+    ch = (_json(os.path.join(DA, "data", "nghien_cuu", "cau_hoi.json")) or {}).get("cau_hoi") or {}
+    return {"lan_cuoi": time.strftime("%Y-%m-%d %H:%M", time.localtime(cuoi)) if cuoi else None,
+            "cau_hoi_cho": sum(1 for x in ch.values() if isinstance(x, dict) and x.get("trang_thai") == "cho")}
+
+
+if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
+    r = bang()
+    for x in r["ds"]:
+        print(f"{'CHOT ' if x['da_chot'] else 'CHAY '} {x['ma'][:22]:22} {x['bat_dau']}→{x['ngay_so']} {x['chot'] or x['ket_luan']} | T{x['T']['nick']}/C{x['C']['nick']} "
+              f"fl {x['T']['fl_ngay']}/{x['C']['fl_ngay']} t={x['t_fl']} truoc {x['T']['fl_truoc']}/{x['C']['fl_truoc']} t={x['t_truoc']} "
+              f"| view {x['T']['view_tv']}/{x['C']['view_tv']} | thieu {x['con_thieu']} | trung {x['trung']}")
+    print("khong doc duoc:", r["hong"], "| doi:", r["doi"])

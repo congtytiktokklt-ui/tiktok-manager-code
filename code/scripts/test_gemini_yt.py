@@ -133,10 +133,10 @@ class ThuGemini(unittest.TestCase):
         self.chan(g, "doc_kenh_mau", lambda _: mau)
         goi = []
         self.chan(g, "gemini_goi", lambda parts, **k: goi.append(parts) or (
-            {"de_bai": "hoạt hình nếu bạn", "tu_khoa": ["what if you"], "tu_khoa_goc": ["et si tu"]}, "", "thu"))
+            {"de_bai": "hoạt hình nếu bạn", "tu_khoa": ["what if you"]}, "", "thu"))
         h, _ = g.hieu_viec("youtube.com/@g")
         self.assertEqual(goi[0][0]["videoMetadata"]["endOffset"], "120s")
-        self.assertEqual([k.get("do_dai", "short") for k in h["ke_hoach_tim"]], ["short", "medium", "medium"])
+        self.assertEqual([k.get("do_dai", "short") for k in h["ke_hoach_tim"]], ["short", "medium"])
         self.assertEqual(len(h["kenh_mau"][0]["vuong"]), 2)
         de = []
         self.chan(g, "yt_api_tim_kenh", lambda tu_khoa, **_: [kenh("G"), kenh("A")])

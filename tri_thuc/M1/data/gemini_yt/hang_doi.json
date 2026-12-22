@@ -1712,154 +1712,190 @@
   {
    "kieu": "chu_de",
    "noi_dung": "http://www.youtube.com/@TOI-Histoire hoặc các dạng kênh như này",
-   "trang_thai": "xong",
    "nguoi_giao": "noi_bo",
    "luc": "2026-12-22 18:25:45",
-   "ket_qua": "Xét 12/30 kênh · Đề xuất 0 · Chỉ tham khảo 7 · Lệch đề 5 · Chưa kiểm được 0",
-   "ten_gon": "Nghiên cứu kênh YouTube Lịch sử TOI-Histoire",
-   "hop_luat": false,
-   "nhan_xet": "Nghiên cứu phong cách kể chuyện lịch sử trực quan của kênh TOI-Histoire. Rủi ro khi tái sử dụng nội dung trên TikTok bao gồm việc sử dụng tài liệu có bản quyền và hình ảnh lưu trữ, có thể dẫn đến việc video bị gỡ bỏ hoặc hạn chế phân phối do vi phạm bản quyền.",
+   "trang_thai": "xong",
+   "ket_qua": "Tìm 46 kênh · Loại 15 vì tiêu đề không đúng kiểu · Xem video 12 · Đề xuất 0 · Chỉ tham khảo 9 · Lệch đề 3 · Chưa kiểm được 0",
+   "ten_gon": "Hoạt hình kể chuyện giả tưởng",
+   "hop_luat": true,
+   "nhan_xet": "Việc reup nội dung này lên TikTok có rủi ro cao bị đánh bản quyền hoặc bị hạn chế do nội dung không phải là sáng tạo gốc của người đăng.",
+   "mo_ta_mau": "Kênh này cung cấp các video hoạt hình 2D ngắn với phong cách vẽ đơn giản, tập trung vào các tình huống giả định 'Điều gì sẽ xảy ra nếu...'. Người dẫn chuyện kể lại các câu chuyện mang tính giải trí, hài hước hoặc kỳ quặc, thu hút người xem nhờ cốt truyện sáng tạo và tình tiết bất ngờ.",
+   "de_bai": "Các kênh thuộc loại này phải là kênh hoạt hình 2D kể chuyện dựa trên các kịch bản giả định (what-if scenarios) hoặc các tình huống đời thường được cường điệu hóa.",
    "tu_khoa": [
-    "historical animation shorts US audience",
-    "visual history storytelling youtube shorts",
-    "fast paced historical facts vertical video",
-    "TOI Histoire style history shorts",
-    "engaging historical documentary shorts"
+    "What if you were born with superpowers",
+    "What if you could stop time for everyone",
+    "What if you lived in a world without gravity",
+    "What if you were the only person on earth",
+    "What if you could read everyone's mind"
+   ],
+   "kenh_mau": [
+    {
+     "cid": "UCcqqp3_AZAzB2Kj782s3_ww",
+     "handle": "@toi-histoire",
+     "ten": "TOI",
+     "sub": 277000,
+     "trung_vi": 1191793,
+     "vuong": [
+      "chủ yếu video dài (~16 phút), nick chỉ đăng Shorts",
+      "nói tiếng nước ngoài (fr), khách Mỹ không hiểu"
+     ]
+    }
    ],
    "nguon": "gemini_api",
    "thong_ke": {
-    "ung_vien": 30,
+    "ung_vien": 46,
+    "loai_tieu_de": 15,
     "da_xet": 12,
     "dat": 0,
-    "tham_khao": 7,
-    "lech": 5,
+    "tham_khao": 9,
+    "lech": 3,
     "gemini_loi": 0,
     "loi_tim": 0
    },
    "bo_vi": [
     {
-     "handle": "@theblunderbrief",
-     "ly_do": "Video hiển thị một người phụ nữ hướng dẫn mẹo cắt rau và băm tỏi, không thuộc chủ đề lịch sử."
+     "handle": "@saiceroblox",
+     "ly_do": "Video là hướng dẫn chơi game Roblox, không phải hoạt hình 2D kể chuyện giả định hay đời thường."
     },
     {
-     "handle": "@makenzy24",
-     "ly_do": "Video hiển thị gameplay Brawl Stars kết hợp meme hoạt hình tính toán không liên quan đến chủ đề lịch sử."
+     "handle": "@_shail",
+     "ly_do": "Video là một người đàn ông đang dẫn dắt một câu đố logic với các khách mời, không phải là hoạt hình 2D kể chuyện giả định."
     },
     {
-     "handle": "@funnypixel1m",
-     "ly_do": "Video là hoạt hình về tình huống tòa án kết hợp với video meme cười đùa, không liên quan đến các chủ đề nghiên cứu gốc như quân sự, sinh tồn hay đồ ăn."
-    },
-    {
-     "handle": "@historybyg-k1h",
-     "ly_do": "Toi thay mot nguoi dan ong dang noi chuyen truc tiep truoc may quay de giai thich ve thiet bi quay phim, khong phai noi dung lich su."
-    },
-    {
-     "handle": "@floorflux1",
-     "ly_do": "Video hiển thị hình ảnh collage và văn bản về chế độ tập luyện của võ sĩ Mike Tyson."
+     "handle": "@whatifscienceshow",
+     "ly_do": "Video sử dụng người dẫn chương trình thật để giải thích các kịch bản khoa học, thay vì sử dụng hoạt hình 2D như yêu cầu."
     }
    ],
    "kenh_dat": [],
    "tham_khao": [
     {
-     "cid": "UC25JtRpdTSUuL70AUF8EvSw",
-     "handle": "@stroke-theory-yt",
-     "ten": "@stroke-theory-yt",
-     "sub": 68,
-     "trung_vi": 1395,
+     "cid": "UCOWVxbCvjn_YiYF4o2ySrTg",
+     "handle": "@sphinxrblx",
+     "ten": "@sphinxrblx",
+     "sub": 613000,
+     "trung_vi": 2409876,
      "diem": 8.0,
-     "ngach": "historical facts animation",
+     "ngach": "animated storytelling",
      "bang_chung": [
-      "Tôi đã xem hoạt hình kể về việc các cặp đôi thời Trung Cổ phải có sáu người chứng kiến đêm tân hôn, khớp với phong cách kênh lịch sử.",
-      "Tôi đã xem video hoạt hình lịch sử kể về nguồn gốc Neanderthal, phù hợp với các kênh dạng TOI-Histoire."
+      "Video là hoạt hình 3D kể về một tình huống giả định hài hước giữa một chàng trai và một cô gái quỷ, đúng với yêu cầu về nội dung kể chuyện cường điệu hóa.",
+      "Video là hoạt hình 3D kể về một tình huống giả định hài hước giữa hai nhân vật Roblox, phù hợp với yêu cầu về nội dung kể chuyện cường điệu hóa."
      ],
-     "ly_do": "Chủ đề cần kiểm tra quyền sử dụng hoặc có rủi ro khi đăng lại."
+     "ly_do": "ít video (32)"
     },
     {
-     "cid": "UC26dHwAiXRGaS1YzqdQSeyQ",
-     "handle": "@historytitans-s7i",
-     "ten": "@historytitans-s7i",
-     "sub": 57,
-     "trung_vi": 4,
-     "diem": 6.5,
-     "ngach": "nhan vat lich su the gioi",
-     "bang_chung": [
-      "Toi da xem video va thay cac nhan vat lich su nhu Zheng He, Hypatia, Gutenberg, Nefertiti va Mansa Musa.",
-      "Video trình bày các nhân vật lịch sử và quyết định thay đổi thế giới, phù hợp với chủ đề lịch sử."
-     ],
-     "ly_do": "Video liên quan đến chính trị và nhà lãnh đạo lịch sử, không phù hợp để reup theo chính sách."
-    },
-    {
-     "cid": "UC6chuNZGcPKPPLbhxLvamMQ",
-     "handle": "@thehistoryonscreen",
-     "ten": "@thehistoryonscreen",
-     "sub": 36000,
-     "trung_vi": 3194,
-     "diem": 5.0,
-     "ngach": "historical executions",
-     "bang_chung": [
-      "Video hiển thị cảnh hành quyết Thomas More trong phim lịch sử, đúng chủ đề lịch sử.",
-      "Tôi thấy một đoạn phim lịch sử diễn lại cái chết của Vua George V, phù hợp với chủ đề lịch sử nhưng vi phạm bản quyền phim/TV."
-     ],
-     "ly_do": "Video sử dụng đoạn trích từ phim truyền hình lịch sử có bản quyền."
-    },
-    {
-     "cid": "UCKJKovpY_5YwzPSwgsbGOiw",
-     "handle": "@anuragprasad-e7k",
-     "ten": "@anuragprasad-e7k",
-     "sub": 778,
-     "trung_vi": 1252,
+     "cid": "UC725RW3Vr69Z9VpCqFT1Ujw",
+     "handle": "@ifhumans",
+     "ten": "@ifhumans",
+     "sub": 139000,
+     "trung_vi": 172725,
      "diem": 8.0,
-     "ngach": "lich su nghe thuat",
+     "ngach": "hoạt hình hài hước",
      "bang_chung": [
-      "Video kể về cuộc đời và sự nghiệp của họa sĩ Vincent van Gogh với phong cách kể chuyện lịch sử phù hợp với yêu cầu nghiên cứu.",
-      "Video mô tả trực quan cuộc đời của Napoleon Bonaparte từ khi sinh ra đến khi qua đời với giọng đọc tiếng Anh và hình ảnh lịch sử."
+      "Video là hoạt hình 2D kể chuyện về tình huống giả định con người sống về đêm, hoàn toàn khớp với yêu cầu.",
+      "Video là hoạt hình 2D kể chuyện về các tình huống đời thường được cường điệu hóa với chủ đề quảng cáo tràn lan."
      ],
-     "ly_do": "Chủ đề cần kiểm tra quyền sử dụng hoặc có rủi ro khi đăng lại."
+     "ly_do": "ít video (39)"
     },
     {
-     "cid": "UCUE6EJglqFCDCKHByRHF45Q",
-     "handle": "@histoiresetchroniques",
-     "ten": "@histoiresetchroniques",
-     "sub": 3590,
-     "trung_vi": 1036,
+     "cid": "UChIPJFsotELxfbCIAwo-dmw",
+     "handle": "@aworldwithout_",
+     "ten": "@aworldwithout_",
+     "sub": 909000,
+     "trung_vi": 946703,
      "diem": 8.0,
-     "ngach": "món ăn đặc sản các vùng miền",
+     "ngach": "animated what-if scenarios",
      "bang_chung": [
-      "Tôi đã xem toàn bộ video có bản đồ nước Pháp và liệt kê tên các món ăn đặc sản từng vùng.",
-      "Video dung ban do va do hoa de trinh bay ve cac su kien lich su cua Phap va Canada nhu yeu cau."
+      "Video là phim hoạt hình 2D kể về một kịch bản giả định 'Thế giới không có ban đêm' với các tình huống đời thường được cường điệu hóa.",
+      "Video là một bộ phim hoạt hình 2D kể về các tình huống giả định hài hước khi con người không có miệng, hoàn toàn phù hợp với chủ đề yêu cầu."
      ],
-     "ly_do": "Chủ đề cần kiểm tra quyền sử dụng hoặc có rủi ro khi đăng lại."
+     "ly_do": "Kênh đã có trong dữ liệu. Video là phim hoạt hình 2D kể chuyện hài hước về một kịch bản giả định, phù hợp với yêu cầu nội dung."
     },
     {
-     "cid": "UCNBS570m4Yu9-NkYNz0idAw",
-     "handle": "@mrgrandhistorian",
-     "ten": "@mrgrandhistorian",
-     "sub": 1060,
-     "trung_vi": 920,
+     "cid": "UCfzL89b-Tz_fhfvm7eQZDDg",
+     "handle": "@jiegamingstudio",
+     "ten": "@jiegamingstudio",
+     "sub": 4370000,
+     "trung_vi": 1080693,
      "diem": 8.0,
-     "ngach": "ancient history facts",
+     "ngach": "animation comedy",
      "bang_chung": [
-      "Video dung hinh anh ai va giong doc ke ve nen van minh Lưỡng Hà dung chu de lich su.",
-      "Video dung hinh anh minh hoa va ban do lich su de ke ve su sup do cua Babylon nam 539 BC, dung dang ken TOI-Histoire."
+      "Video sử dụng nhân vật hoạt hình 3D để kể chuyện về các tình huống đời thường được cường điệu hóa, đúng với yêu cầu về nội dung hoạt hình kể chuyện.",
+      "Video sử dụng đồ họa Roblox để kể một câu chuyện hài hước về việc các thành viên trong gia đình tranh giành quyền sử dụng một tài khoản chung, đúng với yêu cầu "
      ],
-     "ly_do": "Chủ đề cần kiểm tra quyền sử dụng hoặc có rủi ro khi đăng lại."
+     "ly_do": "Kênh đã có trong dữ liệu. Video là hoạt hình 3D hài hước về sự khác biệt giữa nam và nữ trong ngày Giáng sinh, phù hợp với tiêu chí nội dung giải trí."
     },
     {
-     "cid": "UC4E2hQ8fayqVnVWxbH48GJw",
-     "handle": "@builttobackfire",
-     "ten": "@builttobackfire",
-     "sub": 18,
-     "trung_vi": 1339,
+     "cid": "UCpHpLD-URpThtttHTxefZ4A",
+     "handle": "@herytstory",
+     "ten": "@herytstory",
+     "sub": 3770000,
+     "trung_vi": 613849,
      "diem": 8.0,
-     "ngach": "su that ly thu vi",
+     "ngach": "storytelling animation",
      "bang_chung": [
-      "Toi da xem video hoat hinh ve cau chuyen xay cau giua Duc va Thuy Sy, noi dung dung dang su that lich su giong cac kenh kieu Toi-Histoire.",
-      "Tôi đã xem các khung hình hoạt hình giải thích nguyên nhân tòa nhà San Francisco bị lún và cách khắc phục, hoàn toàn phù hợp với dạng nội dung kiến thức khoa họ"
+      "Video là một câu chuyện hoạt hình 3D về một cô gái mắc hội chứng người sói, phù hợp với yêu cầu về kịch bản giả định/đời thường cường điệu hóa.",
+      "Video là hoạt hình 3D kể về một câu chuyện kịch tính tại bệnh viện, đúng với yêu cầu về nội dung hoạt hình kể chuyện."
      ],
-     "ly_do": "Kênh đã có trong dữ liệu. Chủ đề cần kiểm tra quyền sử dụng hoặc có rủi ro khi đăng lại."
+     "ly_do": "Kênh đã có trong dữ liệu. Video sử dụng hình ảnh hoạt hình 3D có phong cách giống AI, vi phạm tiêu chuẩn về nội dung AI-generated."
+    },
+    {
+     "cid": "UCwZpge1dSr2DJ2oQqj-h1vA",
+     "handle": "@gogglesup",
+     "ten": "@gogglesup",
+     "sub": 185,
+     "trung_vi": 1798,
+     "diem": 8.5,
+     "ngach": "what-if scenarios",
+     "bang_chung": [
+      "Video sử dụng hoạt hình 3D để dẫn dắt người xem qua các mốc thời gian giả định về sự bất tử.",
+      "Video là hoạt hình 3D kể về một kịch bản giả định (thử thách nhắm mắt 24 giờ) đúng với yêu cầu về nội dung hoạt hình kể chuyện."
+     ],
+     "ly_do": "ít video (19)"
+    },
+    {
+     "cid": "UCn-zfg7zWB0_3x8vPPooZXw",
+     "handle": "@whatifandfriends",
+     "ten": "@whatifandfriends",
+     "sub": 6770,
+     "trung_vi": 16624,
+     "diem": 8.0,
+     "ngach": "what-if scenarios",
+     "bang_chung": [
+      "Video sử dụng hoạt hình 3D để kể một câu chuyện giả định về việc con người sinh ra cùng rồng, khớp với yêu cầu về nội dung kể chuyện giả định.",
+      "Video là hoạt hình 3D kể chuyện về kịch bản giả định 'nếu mọi người đều có phép thuật', hoàn toàn khớp với yêu cầu về nội dung hoạt hình kể chuyện."
+     ],
+     "ly_do": "ít video (37)"
+    },
+    {
+     "cid": "UCLSZ9gGZkwioZMDSBClwxgg",
+     "handle": "@onesmallif",
+     "ten": "@onesmallif",
+     "sub": 10600,
+     "trung_vi": 12565,
+     "diem": 8.0,
+     "ngach": "educational animation",
+     "bang_chung": [
+      "Video là hoạt hình 2D kể về một nhân vật có khả năng thở dưới nước và hành trình tìm kiếm âm thanh lạ dưới đại dương.",
+      "Video là hoạt hình 2D kể về kịch bản giả định một người biến thành zombie nhưng không ai nhận ra, hoàn toàn khớp với yêu cầu."
+     ],
+     "ly_do": "ít Shorts (20/60, cần >= 30)"
+    },
+    {
+     "cid": "UCDbrflSHjON3LYHmLu0wChQ",
+     "handle": "@ifyonder",
+     "ten": "@ifyonder",
+     "sub": 2810,
+     "trung_vi": 6316,
+     "diem": 8.0,
+     "ngach": "what-if scenarios",
+     "bang_chung": [
+      "Video là hoạt hình 3D kể chuyện về một nhân vật nâng cấp các bộ phận cơ thể mỗi ngày, khớp với yêu cầu về kịch bản giả định.",
+      "Video là hoạt hình 3D kể về một kịch bản giả định về tình bạn và tình yêu tuổi học trò."
+     ],
+     "ly_do": "ít video (19)"
     }
    ],
-   "xong_luc": "2026-12-22T18:30:37"
+   "xong_luc": "2026-12-22T20:35:54"
   }
  ]
 }

@@ -29,7 +29,8 @@ MO_DAU = ("Ban dang tra loi qua WEB tren DIEN THOAI cua nguoi dung (khong phai n
           "Tra loi tieng Viet, ngan, de doc tren man hinh nho; viec rui ro van phai hoi truoc nhu luat CLAUDE.md. "
           "Neu hoi tinh hinh hai may, doc py -X utf8 scripts/may_kia.py nhanh. May thieu so thi bao chua kiem. "
           "Lenh o may kia di qua scripts/may_kia.py va giu khoa tai may dich. Khong tu lap lenh ghi khi mat phan hoi.")
-MO_HINH = {"opus": "Opus", "sonnet": "Sonnet", "haiku": "Haiku", "gemini": "Gemini (YT/NC)"}      # alias CLI → ten hien. 16/12: bo Fable, them Gemini
+MO_HINH = {"opus": "Opus 5.6", "sonnet": "Sonnet 5.6", "haiku": "Haiku 5.5", "gemini": "Gemini (YT/NC)"}      # khoa → ten hien. 16/12: bo Fable, them Gemini
+MA_MO_HINH = {"opus": "claude-opus-5-6", "sonnet": "claude-sonnet-5-6", "haiku": "claude-haiku-5-5"}   # 22/12 nguoi dung: dung model moi nhat (CLI alias van tro 5.5)
 MUC_NGHI = {"low": "Thấp", "medium": "Vừa", "high": "Cao", "xhigh": "Rất cao", "max": "Tối đa"}
 TU_DONG = ("Người dùng vừa bấm", "Về việc chờ quyết", "Thí nghiệm \"")   # cuoc do nut tren web tu tao (danh dau 🤖 trong danh sach)
 _khoa = threading.Lock()
@@ -153,7 +154,7 @@ def _bat_dau(c: dict, chu: str, mo_hinh: str, nghi: str) -> None:
         return
     lenh = [tim_claude(), "-p", (" " + chu) if chu.startswith("-") else chu,   # tin bat dau bang "-" bi CLI hieu nham la tuy chon
             "--output-format", "stream-json", "--verbose", "--include-partial-messages", "--permission-mode", "auto",
-            "--model", mo_hinh, "--effort", nghi, "--append-system-prompt", loi_dan()]
+            "--model", MA_MO_HINH.get(mo_hinh, mo_hinh), "--effort", nghi, "--append-system-prompt", loi_dan()]
     if c.get("phien"): lenh += ["--resume", c["phien"]]
     else: lenh += ["--name", "Web: " + chu[:40]]
     try:

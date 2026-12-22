@@ -34334,5 +34334,54 @@
    }
   ],
   "luc": "2026-12-22T22:53:06"
+ },
+ "UCS3rcqoSoXD8p23gsoORZNA": {
+  "cid": "UCS3rcqoSoXD8p23gsoORZNA",
+  "handle": "@jacobknowles5421",
+  "ten": "Jacob Knowles",
+  "dat": false,
+  "diem": 8.0,
+  "chu_de_lon": "cau ca",
+  "ngach_nho": "catching lobsters",
+  "faceless": false,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "We got a couple huge eggers!",
+  "goi_y_caption": "Protecting big egg-bearing lobsters! 🦞",
+  "ly_do": "Video chủ yếu có người nói trước máy quay.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "cau ca",
+    "ngach_nho": "catching lobsters",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "We got a couple huge eggers!",
+    "goi_y_caption": "Protecting big egg-bearing lobsters! 🦞",
+    "ly_do": "Video cau ca va xu ly tom hum thuc te, noi dung hap dan khong vi pham.",
+    "url": "https://www.youtube.com/watch?v=WoTZvGGmhH8",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "boat building",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Building fuel tanks for a new boat.",
+    "goi_y_caption": "Building custom fuel tanks for the new boat build! ⛴️🔧 #boatbuilding #diy",
+    "ly_do": "Video huong dan DIY lam binh xang cho thuyen rat phu hop cho kenh TikTok khong mat.",
+    "url": "https://www.youtube.com/watch?v=fLUJlKSxvHg",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T22:58:27"
  }
 }

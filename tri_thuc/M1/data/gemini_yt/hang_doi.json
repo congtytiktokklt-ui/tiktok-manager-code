@@ -1835,11 +1835,53 @@
   {
    "kieu": "chu_de",
    "noi_dung": "http://www.youtube.com/@TOI-Histoire hoặc các dạng kênh như này",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "nguoi_giao": "noi_bo",
    "luc": "2026-12-22 22:37:56",
-   "ket_qua": "Gemini đang xử lý…",
-   "lan_thu": 1
+   "ket_qua": "Tìm 78 kênh · 6 kênh đã xét trước đây (0 qua lọc) · Bỏ 47 kênh ít view/ít Shorts · 13 kênh khác kiểu · Xem video 0 · Đề xuất 0 · Chỉ tham khảo 0 · Lệch đề 0 · Chưa kiểm được 0 · Chưa xác nhận được kênh đúng đề.",
+   "lan_thu": 1,
+   "ten_gon": "Truyện hoạt hình giả định 'Nếu bạn...'",
+   "hop_luat": true,
+   "nhan_xet": "Khi reup lên TikTok vẫn có rủi ro bị đánh trùng lặp nội dung gốc vì hình ảnh hoạt hình và âm thanh thuộc sản xuất riêng của kênh, trừ khi được biên tập lại đáng kể hoặc Việt hóa/kể lại theo góc nhìn mới.",
+   "mo_ta_mau": "Người xem theo dõi các câu chuyện hư cấu dạng giả định (như được bà âm thầm huấn luyện từ lúc mới sinh, có siêu năng lực kỳ lạ, sống trong thành phố có luật dị thường hoặc trọng sinh) thể hiện bằng hoạt hình 2D. Câu chuyện được kể hoàn toàn ở ngôi thứ hai (“bạn”) với giọng dẫn nhanh, hài hước, xen kẽ lời thoại nhân vật, hiệu ứng âm thanh và nhạc nền sinh động. Khán giả thích xem vì mở đầu gây tò mò mạnh, tình tiết leo thang bất ngờ và cảm giác như chính mình đang trải qua câu chuyện.",
+   "de_bai": "Các kênh cùng dạng là kênh hoạt hình 2D kể chuyện hư cấu giả định ở ngôi thứ hai (như “What If You...”, “In This City...”, trọng sinh hoặc nhân vật giấu nghề) với giọng kể nhập vai, lời thoại và nhạc nền. Không bắt buộc cùng ngôn ngữ, độ dài video hay tên kênh.",
+   "tu_khoa": [
+    "What If You Were Secretly Trained Since Birth",
+    "What If You Could Pause Time for 10 Seconds",
+    "In This City Nobody Is Allowed to Sleep",
+    "What If You Were Reborn With All Your Memories",
+    "You Slept Through the Entire Fight and Still Won"
+   ],
+   "kenh_mau": [
+    {
+     "cid": "UCcqqp3_AZAzB2Kj782s3_ww",
+     "handle": "@TOI-Histoire",
+     "ten": "TOI",
+     "sub": 288000,
+     "trung_vi": 1150000,
+     "vuong": [
+      "chủ yếu video dài (~16 phút), nick chỉ đăng Shorts"
+     ]
+    }
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 78,
+    "da_biet": 6,
+    "co_san": 0,
+    "it_view": 47,
+    "loai_tieu_de": 13,
+    "da_xet": 0,
+    "dat": 0,
+    "tham_khao": 0,
+    "lech": 0,
+    "gemini_loi": 0,
+    "loi_tim": 0
+   },
+   "bo_vi": [],
+   "kenh_dat": [],
+   "tham_khao": [],
+   "xong_luc": "2026-12-22T22:58:05"
   },
   {
    "kieu": "chu_de",

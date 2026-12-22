@@ -1714,8 +1714,130 @@
    "noi_dung": "http://www.youtube.com/@TOI-Histoire hoặc các dạng kênh như này",
    "nguoi_giao": "noi_bo",
    "luc": "2026-12-22 18:25:45",
-   "trang_thai": "dang_chay",
-   "ket_qua": "Gemini đang xử lý…"
+   "trang_thai": "xong",
+   "ket_qua": "Tìm 47 kênh · Loại 20 vì tiêu đề không đúng kiểu · Xem video 12 · Đề xuất 0 · Chỉ tham khảo 4 · Lệch đề 6 · Chưa kiểm được 2",
+   "ten_gon": "Hoạt hình kể chuyện giả định \"Nếu bạn...\"",
+   "hop_luat": true,
+   "nhan_xet": "Đây là hoạt hình kể chuyện gốc nên không phụ thuộc clip bản quyền hay người nổi tiếng, tuy nhiên nếu reup nguyên bản lên TikTok vẫn có rủi ro bị quét nội dung tái sử dụng nếu không cắt dựng hoặc làm mới phần âm thanh, phụ đề.",
+   "mo_ta_mau": "Người xem theo dõi các câu chuyện hư cấu đầy trí tưởng tượng qua góc nhìn \"bạn\" với nhiều tình huống như có siêu năng lực, sống trong thị trấn có luật lệ kỳ lạ, được huấn luyện bí mật hay giả vờ yếu nhưng lại mạnh bất ngờ. Video dùng phong cách hoạt hình 2D tối giản với nhân vật đầu tròn trắng, nét viền đậm và biểu cảm sinh động đặt trên bối cảnh vẽ màu sáng, xen kẽ các khung hình cận cảnh giàu cảm xúc (như em bé nắm tay người lớn, người mẹ trong phòng bệnh hay bà ngoại bế cháu). Kiểu nội dung này thu hút nhờ đánh vào trí tò mò, cảm giác nhập vai và nhịp truyện có yếu tố hài hước lẫn bất ngờ.",
+   "de_bai": "Những kênh làm hoạt hình 2D nhân vật đầu tròn đơn giản kể chuyện giả định, viễn tưởng hoặc tình huống kỳ lạ theo ngôi thứ hai (như \"Nếu bạn...\", \"Trong thị trấn này...\", hoặc nhân vật chính tưởng yếu nhưng thắng lớn). Cốt truyện tự dựng mang tính giải trí, không phụ thuộc vào cùng ngôn ngữ, thời lượng video hay tên kênh.",
+   "tu_khoa": [
+    "What If You Could Choose Your Speed Every Morning",
+    "What If Your Grandma Secretly Trained You For 10 Years",
+    "In This Town It Is Illegal To Sleep",
+    "You Slept Through Every Class And Still Beat The Genius",
+    "What If Your Crush Did Everything You Do"
+   ],
+   "kenh_mau": [
+    {
+     "cid": "UCcqqp3_AZAzB2Kj782s3_ww",
+     "handle": "@toi-histoire",
+     "ten": "TOI",
+     "sub": 282000,
+     "trung_vi": 1196154,
+     "vuong": [
+      "chủ yếu video dài (~16 phút), nick chỉ đăng Shorts",
+      "nói tiếng nước ngoài (fr), khách Mỹ không hiểu"
+     ]
+    }
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 47,
+    "loai_tieu_de": 20,
+    "da_xet": 12,
+    "dat": 0,
+    "tham_khao": 4,
+    "lech": 6,
+    "gemini_loi": 2,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@realnubzyt",
+     "ly_do": "Video dùng hoạt hình 3D nhân vật khối vuông Roblox chứ không phải hoạt hình 2D nhân vật đầu tròn đơn giản như yêu cầu."
+    },
+    {
+     "handle": "@talebotvids",
+     "ly_do": "Video dùng hoạt hình 3D nhân vật khối vuông kiểu Roblox kể chuyện ngôi thứ ba về thị trấn cấm gối, không phải hoạt hình 2D nhân vật đầu tròn đơn giản theo yêu cầu."
+    },
+    {
+     "handle": "@capkid.stories",
+     "ly_do": "Cốt truyện giả định trong thị trấn nói dối khớp nội dung nhưng hình ảnh là hoạt hình 3D khối kiểu Roblox chứ không phải hoạt hình 2D nhân vật đầu tròn đơn giản."
+    },
+    {
+     "handle": "@ifzeee",
+     "ly_do": "Video dùng nhân vật 2D đầu tròn đặt trong bối cảnh 3D nhưng kể chuyện lịch sử ngôi thứ ba về mẹo làm giả tuổi ngựa và nguồn gốc thành ngữ, không phải truyện giả định ngôi thứ hai."
+    },
+    {
+     "handle": "@krixy_boo",
+     "ly_do": "Video có cốt truyện 'Trong thị trấn này...' nhưng làm bằng hoạt hình 3D nhân vật khối vuông kiểu Roblox, không phải hoạt hình 2D nhân vật đầu tròn đơn giản."
+    },
+    {
+     "handle": "@onthebackpage",
+     "ly_do": "Video dùng hoạt hình 3D khối vuông kiểu Roblox để kể chuyện giả định thay vì hoạt hình 2D nhân vật đầu tròn đơn giản."
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UCLbPkmN2EneAFM-ViEhnIyg",
+     "handle": "@whatifroomhq",
+     "ten": "@whatifroomhq",
+     "sub": 107,
+     "trung_vi": 1103,
+     "diem": 8.0,
+     "ngach": "hoat hinh khoa hoc gia dinh",
+     "bang_chung": [
+      "Video dùng hoạt hình 2D với các nhân vật đầu tròn đơn giản kể kịch bản giả định theo ngôi thứ hai về việc biến gà thành T-Rex.",
+      "Hoạt hình 2D nhân vật đầu tròn đơn giản kể chuyện giả định ngôi thứ hai 'Nếu bạn có thể thấy ai nhớ mình', khớp cả chủ đề lẫn định dạng."
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@whatifroomhq"
+    },
+    {
+     "cid": "UCAtPt5DQTWzt8LeejJs5qwQ",
+     "handle": "@rawxcreator",
+     "ten": "@rawxcreator",
+     "sub": 142,
+     "trung_vi": 336,
+     "diem": 8.0,
+     "ngach": "2D animated what-if crush story",
+     "bang_chung": [
+      "Video là hoạt hình 2D hai nhân vật đầu tròn đơn giản (Alex và Maya) kể chuyện giả định 'What if your crush could feel everything you do?' theo ngôi thứ hai, khớ",
+      "Video là hoạt hình 2D nhân vật đầu tròn đơn giản kể chuyện giả định ngôi thứ hai 'Nếu bạn kiếm được 1 đô mỗi mili giây'."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCE6bbnPEeHaT8WM9wb05mNw",
+     "handle": "@suddenlyyoutv",
+     "ten": "@suddenlyyoutv",
+     "sub": 16600,
+     "trung_vi": 37451,
+     "diem": 8.0,
+     "ngach": "hoat hinh 2D ke chuyen gia dinh what-if",
+     "bang_chung": [
+      "Video la hoat hinh 2D nhan vat dau tron mau den ke chuyen gia dinh ve cau be sinh ra mang 4 cong ta 1000 LB mo khoa nam 18 tuoi, dung kieu noi dung va chu de ye",
+      "Video là hoạt hình 2D nhân vật đầu tròn đơn giản kể câu chuyện giả định ngôi thứ hai về việc hiểu mọi ngôn ngữ, khớp hoàn toàn với yêu cầu."
+     ],
+     "ly_do": "ít Shorts (1/60, cần >= 30)"
+    },
+    {
+     "cid": "UCogJ_CvRBZ4JUgTB9MmfFNQ",
+     "handle": "@whatiforaa",
+     "ten": "@whatiforaa",
+     "sub": 11200,
+     "trung_vi": 21048,
+     "diem": 7.5,
+     "ngach": "hoạt hình 2D kể chuyện giả định học đường",
+     "bang_chung": [
+      "Video là hoạt hình 2D nhân vật đầu tròn đơn giản kể chuyện giả định theo ngôi thứ hai về crush và cô bạn thân Chloe ở trường học, khớp đúng yêu cầu.",
+      "Video là hoạt hình nhân vật đầu tròn đơn giản (mặt đen mắt trắng kiểu 2D/3D cel-shaded) kể câu chuyện giả định theo ngôi thứ hai về tình huống crush trở thành t"
+     ],
+     "ly_do": "ít Shorts (0/60, cần >= 30)"
+    }
+   ],
+   "xong_luc": "2026-12-22T21:59:34"
   },
   {
    "kieu": "chu_de",
@@ -1880,8 +2002,130 @@
    "noi_dung": "http://www.youtube.com/@TOI-Histoire hoặc các dạng kênh như này",
    "nguoi_giao": "noi_bo",
    "luc": "2026-12-22 18:25:45",
-   "trang_thai": "dang_chay",
-   "ket_qua": "Gemini đang xử lý…"
+   "trang_thai": "xong",
+   "ket_qua": "Tìm 47 kênh · Loại 20 vì tiêu đề không đúng kiểu · Xem video 12 · Đề xuất 0 · Chỉ tham khảo 4 · Lệch đề 6 · Chưa kiểm được 2",
+   "ten_gon": "Hoạt hình kể chuyện giả định \"Nếu bạn...\"",
+   "hop_luat": true,
+   "nhan_xet": "Đây là hoạt hình kể chuyện gốc nên không phụ thuộc clip bản quyền hay người nổi tiếng, tuy nhiên nếu reup nguyên bản lên TikTok vẫn có rủi ro bị quét nội dung tái sử dụng nếu không cắt dựng hoặc làm mới phần âm thanh, phụ đề.",
+   "mo_ta_mau": "Người xem theo dõi các câu chuyện hư cấu đầy trí tưởng tượng qua góc nhìn \"bạn\" với nhiều tình huống như có siêu năng lực, sống trong thị trấn có luật lệ kỳ lạ, được huấn luyện bí mật hay giả vờ yếu nhưng lại mạnh bất ngờ. Video dùng phong cách hoạt hình 2D tối giản với nhân vật đầu tròn trắng, nét viền đậm và biểu cảm sinh động đặt trên bối cảnh vẽ màu sáng, xen kẽ các khung hình cận cảnh giàu cảm xúc (như em bé nắm tay người lớn, người mẹ trong phòng bệnh hay bà ngoại bế cháu). Kiểu nội dung này thu hút nhờ đánh vào trí tò mò, cảm giác nhập vai và nhịp truyện có yếu tố hài hước lẫn bất ngờ.",
+   "de_bai": "Những kênh làm hoạt hình 2D nhân vật đầu tròn đơn giản kể chuyện giả định, viễn tưởng hoặc tình huống kỳ lạ theo ngôi thứ hai (như \"Nếu bạn...\", \"Trong thị trấn này...\", hoặc nhân vật chính tưởng yếu nhưng thắng lớn). Cốt truyện tự dựng mang tính giải trí, không phụ thuộc vào cùng ngôn ngữ, thời lượng video hay tên kênh.",
+   "tu_khoa": [
+    "What If You Could Choose Your Speed Every Morning",
+    "What If Your Grandma Secretly Trained You For 10 Years",
+    "In This Town It Is Illegal To Sleep",
+    "You Slept Through Every Class And Still Beat The Genius",
+    "What If Your Crush Did Everything You Do"
+   ],
+   "kenh_mau": [
+    {
+     "cid": "UCcqqp3_AZAzB2Kj782s3_ww",
+     "handle": "@toi-histoire",
+     "ten": "TOI",
+     "sub": 282000,
+     "trung_vi": 1196154,
+     "vuong": [
+      "chủ yếu video dài (~16 phút), nick chỉ đăng Shorts",
+      "nói tiếng nước ngoài (fr), khách Mỹ không hiểu"
+     ]
+    }
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 47,
+    "loai_tieu_de": 20,
+    "da_xet": 12,
+    "dat": 0,
+    "tham_khao": 4,
+    "lech": 6,
+    "gemini_loi": 2,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@realnubzyt",
+     "ly_do": "Video dùng hoạt hình 3D nhân vật khối vuông Roblox chứ không phải hoạt hình 2D nhân vật đầu tròn đơn giản như yêu cầu."
+    },
+    {
+     "handle": "@talebotvids",
+     "ly_do": "Video dùng hoạt hình 3D nhân vật khối vuông kiểu Roblox kể chuyện ngôi thứ ba về thị trấn cấm gối, không phải hoạt hình 2D nhân vật đầu tròn đơn giản theo yêu cầu."
+    },
+    {
+     "handle": "@capkid.stories",
+     "ly_do": "Cốt truyện giả định trong thị trấn nói dối khớp nội dung nhưng hình ảnh là hoạt hình 3D khối kiểu Roblox chứ không phải hoạt hình 2D nhân vật đầu tròn đơn giản."
+    },
+    {
+     "handle": "@ifzeee",
+     "ly_do": "Video dùng nhân vật 2D đầu tròn đặt trong bối cảnh 3D nhưng kể chuyện lịch sử ngôi thứ ba về mẹo làm giả tuổi ngựa và nguồn gốc thành ngữ, không phải truyện giả định ngôi thứ hai."
+    },
+    {
+     "handle": "@krixy_boo",
+     "ly_do": "Video có cốt truyện 'Trong thị trấn này...' nhưng làm bằng hoạt hình 3D nhân vật khối vuông kiểu Roblox, không phải hoạt hình 2D nhân vật đầu tròn đơn giản."
+    },
+    {
+     "handle": "@onthebackpage",
+     "ly_do": "Video dùng hoạt hình 3D khối vuông kiểu Roblox để kể chuyện giả định thay vì hoạt hình 2D nhân vật đầu tròn đơn giản."
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UCLbPkmN2EneAFM-ViEhnIyg",
+     "handle": "@whatifroomhq",
+     "ten": "@whatifroomhq",
+     "sub": 107,
+     "trung_vi": 1103,
+     "diem": 8.0,
+     "ngach": "hoat hinh khoa hoc gia dinh",
+     "bang_chung": [
+      "Video dùng hoạt hình 2D với các nhân vật đầu tròn đơn giản kể kịch bản giả định theo ngôi thứ hai về việc biến gà thành T-Rex.",
+      "Hoạt hình 2D nhân vật đầu tròn đơn giản kể chuyện giả định ngôi thứ hai 'Nếu bạn có thể thấy ai nhớ mình', khớp cả chủ đề lẫn định dạng."
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@whatifroomhq"
+    },
+    {
+     "cid": "UCAtPt5DQTWzt8LeejJs5qwQ",
+     "handle": "@rawxcreator",
+     "ten": "@rawxcreator",
+     "sub": 142,
+     "trung_vi": 336,
+     "diem": 8.0,
+     "ngach": "2D animated what-if crush story",
+     "bang_chung": [
+      "Video là hoạt hình 2D hai nhân vật đầu tròn đơn giản (Alex và Maya) kể chuyện giả định 'What if your crush could feel everything you do?' theo ngôi thứ hai, khớ",
+      "Video là hoạt hình 2D nhân vật đầu tròn đơn giản kể chuyện giả định ngôi thứ hai 'Nếu bạn kiếm được 1 đô mỗi mili giây'."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCE6bbnPEeHaT8WM9wb05mNw",
+     "handle": "@suddenlyyoutv",
+     "ten": "@suddenlyyoutv",
+     "sub": 16600,
+     "trung_vi": 37451,
+     "diem": 8.0,
+     "ngach": "hoat hinh 2D ke chuyen gia dinh what-if",
+     "bang_chung": [
+      "Video la hoat hinh 2D nhan vat dau tron mau den ke chuyen gia dinh ve cau be sinh ra mang 4 cong ta 1000 LB mo khoa nam 18 tuoi, dung kieu noi dung va chu de ye",
+      "Video là hoạt hình 2D nhân vật đầu tròn đơn giản kể câu chuyện giả định ngôi thứ hai về việc hiểu mọi ngôn ngữ, khớp hoàn toàn với yêu cầu."
+     ],
+     "ly_do": "ít Shorts (1/60, cần >= 30)"
+    },
+    {
+     "cid": "UCogJ_CvRBZ4JUgTB9MmfFNQ",
+     "handle": "@whatiforaa",
+     "ten": "@whatiforaa",
+     "sub": 11200,
+     "trung_vi": 21048,
+     "diem": 7.5,
+     "ngach": "hoạt hình 2D kể chuyện giả định học đường",
+     "bang_chung": [
+      "Video là hoạt hình 2D nhân vật đầu tròn đơn giản kể chuyện giả định theo ngôi thứ hai về crush và cô bạn thân Chloe ở trường học, khớp đúng yêu cầu.",
+      "Video là hoạt hình nhân vật đầu tròn đơn giản (mặt đen mắt trắng kiểu 2D/3D cel-shaded) kể câu chuyện giả định theo ngôi thứ hai về tình huống crush trở thành t"
+     ],
+     "ly_do": "ít Shorts (0/60, cần >= 30)"
+    }
+   ],
+   "xong_luc": "2026-12-22T21:59:34"
   },
   {
    "kieu": "chu_de",

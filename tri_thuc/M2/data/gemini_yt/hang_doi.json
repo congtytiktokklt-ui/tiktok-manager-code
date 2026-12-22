@@ -1860,6 +1860,194 @@
     }
    ],
    "xong_luc": "2026-12-22T18:30:37"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "http://www.youtube.com/@TOI-Histoire hoặc các dạng kênh như này",
+   "nguoi_giao": "noi_bo",
+   "luc": "2026-12-22 18:25:45",
+   "trang_thai": "xong",
+   "ket_qua": "Tìm 46 kênh · Loại 15 vì tiêu đề không đúng kiểu · Xem video 12 · Đề xuất 0 · Chỉ tham khảo 9 · Lệch đề 3 · Chưa kiểm được 0",
+   "ten_gon": "Hoạt hình kể chuyện giả tưởng",
+   "hop_luat": true,
+   "nhan_xet": "Việc reup nội dung này lên TikTok có rủi ro cao bị đánh bản quyền hoặc bị hạn chế do nội dung không phải là sáng tạo gốc của người đăng.",
+   "mo_ta_mau": "Kênh này cung cấp các video hoạt hình 2D ngắn với phong cách vẽ đơn giản, tập trung vào các tình huống giả định 'Điều gì sẽ xảy ra nếu...'. Người dẫn chuyện kể lại các câu chuyện mang tính giải trí, hài hước hoặc kỳ quặc, thu hút người xem nhờ cốt truyện sáng tạo và tình tiết bất ngờ.",
+   "de_bai": "Các kênh thuộc loại này phải là kênh hoạt hình 2D kể chuyện dựa trên các kịch bản giả định (what-if scenarios) hoặc các tình huống đời thường được cường điệu hóa.",
+   "tu_khoa": [
+    "What if you were born with superpowers",
+    "What if you could stop time for everyone",
+    "What if you lived in a world without gravity",
+    "What if you were the only person on earth",
+    "What if you could read everyone's mind"
+   ],
+   "kenh_mau": [
+    {
+     "cid": "UCcqqp3_AZAzB2Kj782s3_ww",
+     "handle": "@toi-histoire",
+     "ten": "TOI",
+     "sub": 277000,
+     "trung_vi": 1191793,
+     "vuong": [
+      "chủ yếu video dài (~16 phút), nick chỉ đăng Shorts",
+      "nói tiếng nước ngoài (fr), khách Mỹ không hiểu"
+     ]
+    }
+   ],
+   "nguon": "gemini_api",
+   "thong_ke": {
+    "ung_vien": 46,
+    "loai_tieu_de": 15,
+    "da_xet": 12,
+    "dat": 0,
+    "tham_khao": 9,
+    "lech": 3,
+    "gemini_loi": 0,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@saiceroblox",
+     "ly_do": "Video là hướng dẫn chơi game Roblox, không phải hoạt hình 2D kể chuyện giả định hay đời thường."
+    },
+    {
+     "handle": "@_shail",
+     "ly_do": "Video là một người đàn ông đang dẫn dắt một câu đố logic với các khách mời, không phải là hoạt hình 2D kể chuyện giả định."
+    },
+    {
+     "handle": "@whatifscienceshow",
+     "ly_do": "Video sử dụng người dẫn chương trình thật để giải thích các kịch bản khoa học, thay vì sử dụng hoạt hình 2D như yêu cầu."
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UCOWVxbCvjn_YiYF4o2ySrTg",
+     "handle": "@sphinxrblx",
+     "ten": "@sphinxrblx",
+     "sub": 613000,
+     "trung_vi": 2409876,
+     "diem": 8.0,
+     "ngach": "animated storytelling",
+     "bang_chung": [
+      "Video là hoạt hình 3D kể về một tình huống giả định hài hước giữa một chàng trai và một cô gái quỷ, đúng với yêu cầu về nội dung kể chuyện cường điệu hóa.",
+      "Video là hoạt hình 3D kể về một tình huống giả định hài hước giữa hai nhân vật Roblox, phù hợp với yêu cầu về nội dung kể chuyện cường điệu hóa."
+     ],
+     "ly_do": "ít video (32)"
+    },
+    {
+     "cid": "UC725RW3Vr69Z9VpCqFT1Ujw",
+     "handle": "@ifhumans",
+     "ten": "@ifhumans",
+     "sub": 139000,
+     "trung_vi": 172725,
+     "diem": 8.0,
+     "ngach": "hoạt hình hài hước",
+     "bang_chung": [
+      "Video là hoạt hình 2D kể chuyện về tình huống giả định con người sống về đêm, hoàn toàn khớp với yêu cầu.",
+      "Video là hoạt hình 2D kể chuyện về các tình huống đời thường được cường điệu hóa với chủ đề quảng cáo tràn lan."
+     ],
+     "ly_do": "ít video (39)"
+    },
+    {
+     "cid": "UChIPJFsotELxfbCIAwo-dmw",
+     "handle": "@aworldwithout_",
+     "ten": "@aworldwithout_",
+     "sub": 909000,
+     "trung_vi": 946703,
+     "diem": 8.0,
+     "ngach": "animated what-if scenarios",
+     "bang_chung": [
+      "Video là phim hoạt hình 2D kể về một kịch bản giả định 'Thế giới không có ban đêm' với các tình huống đời thường được cường điệu hóa.",
+      "Video là một bộ phim hoạt hình 2D kể về các tình huống giả định hài hước khi con người không có miệng, hoàn toàn phù hợp với chủ đề yêu cầu."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video là phim hoạt hình 2D kể chuyện hài hước về một kịch bản giả định, phù hợp với yêu cầu nội dung."
+    },
+    {
+     "cid": "UCfzL89b-Tz_fhfvm7eQZDDg",
+     "handle": "@jiegamingstudio",
+     "ten": "@jiegamingstudio",
+     "sub": 4370000,
+     "trung_vi": 1080693,
+     "diem": 8.0,
+     "ngach": "animation comedy",
+     "bang_chung": [
+      "Video sử dụng nhân vật hoạt hình 3D để kể chuyện về các tình huống đời thường được cường điệu hóa, đúng với yêu cầu về nội dung hoạt hình kể chuyện.",
+      "Video sử dụng đồ họa Roblox để kể một câu chuyện hài hước về việc các thành viên trong gia đình tranh giành quyền sử dụng một tài khoản chung, đúng với yêu cầu "
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video là hoạt hình 3D hài hước về sự khác biệt giữa nam và nữ trong ngày Giáng sinh, phù hợp với tiêu chí nội dung giải trí."
+    },
+    {
+     "cid": "UCpHpLD-URpThtttHTxefZ4A",
+     "handle": "@herytstory",
+     "ten": "@herytstory",
+     "sub": 3770000,
+     "trung_vi": 613849,
+     "diem": 8.0,
+     "ngach": "storytelling animation",
+     "bang_chung": [
+      "Video là một câu chuyện hoạt hình 3D về một cô gái mắc hội chứng người sói, phù hợp với yêu cầu về kịch bản giả định/đời thường cường điệu hóa.",
+      "Video là hoạt hình 3D kể về một câu chuyện kịch tính tại bệnh viện, đúng với yêu cầu về nội dung hoạt hình kể chuyện."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video sử dụng hình ảnh hoạt hình 3D có phong cách giống AI, vi phạm tiêu chuẩn về nội dung AI-generated."
+    },
+    {
+     "cid": "UCwZpge1dSr2DJ2oQqj-h1vA",
+     "handle": "@gogglesup",
+     "ten": "@gogglesup",
+     "sub": 185,
+     "trung_vi": 1798,
+     "diem": 8.5,
+     "ngach": "what-if scenarios",
+     "bang_chung": [
+      "Video sử dụng hoạt hình 3D để dẫn dắt người xem qua các mốc thời gian giả định về sự bất tử.",
+      "Video là hoạt hình 3D kể về một kịch bản giả định (thử thách nhắm mắt 24 giờ) đúng với yêu cầu về nội dung hoạt hình kể chuyện."
+     ],
+     "ly_do": "ít video (19)"
+    },
+    {
+     "cid": "UCn-zfg7zWB0_3x8vPPooZXw",
+     "handle": "@whatifandfriends",
+     "ten": "@whatifandfriends",
+     "sub": 6770,
+     "trung_vi": 16624,
+     "diem": 8.0,
+     "ngach": "what-if scenarios",
+     "bang_chung": [
+      "Video sử dụng hoạt hình 3D để kể một câu chuyện giả định về việc con người sinh ra cùng rồng, khớp với yêu cầu về nội dung kể chuyện giả định.",
+      "Video là hoạt hình 3D kể chuyện về kịch bản giả định 'nếu mọi người đều có phép thuật', hoàn toàn khớp với yêu cầu về nội dung hoạt hình kể chuyện."
+     ],
+     "ly_do": "ít video (37)"
+    },
+    {
+     "cid": "UCLSZ9gGZkwioZMDSBClwxgg",
+     "handle": "@onesmallif",
+     "ten": "@onesmallif",
+     "sub": 10600,
+     "trung_vi": 12565,
+     "diem": 8.0,
+     "ngach": "educational animation",
+     "bang_chung": [
+      "Video là hoạt hình 2D kể về một nhân vật có khả năng thở dưới nước và hành trình tìm kiếm âm thanh lạ dưới đại dương.",
+      "Video là hoạt hình 2D kể về kịch bản giả định một người biến thành zombie nhưng không ai nhận ra, hoàn toàn khớp với yêu cầu."
+     ],
+     "ly_do": "ít Shorts (20/60, cần >= 30)"
+    },
+    {
+     "cid": "UCDbrflSHjON3LYHmLu0wChQ",
+     "handle": "@ifyonder",
+     "ten": "@ifyonder",
+     "sub": 2810,
+     "trung_vi": 6316,
+     "diem": 8.0,
+     "ngach": "what-if scenarios",
+     "bang_chung": [
+      "Video là hoạt hình 3D kể chuyện về một nhân vật nâng cấp các bộ phận cơ thể mỗi ngày, khớp với yêu cầu về kịch bản giả định.",
+      "Video là hoạt hình 3D kể về một kịch bản giả định về tình bạn và tình yêu tuổi học trò."
+     ],
+     "ly_do": "ít video (19)"
+    }
+   ],
+   "xong_luc": "2026-12-22T20:35:54"
   }
  ]
 }

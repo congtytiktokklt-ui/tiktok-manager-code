@@ -363,7 +363,7 @@ AGY_VIDEO_TRAN_NGAY = 40      # viec NEN (soat kho, video no)
 AGY_VIDEO_HAN_SAN = 0.35
 # 22/12: nguoi dung giao chu de ma soat kho da an het 40 luot → phai dung ban nhe, hieu sai. Do that: 40 video = ~2,6% han muc TUAN
 # cua tai khoan Pro → viec nguoi dung giao co tran rieng, dung Gemini 4 cho MOI buoc (hieu de, loc tieu de, xem video).
-AGY_GIAO_TRAN_NGAY = 300     # ~27 luot/chu de; san 10% han tuan van giu
+AGY_GIAO_TRAN_NGAY = 500     # ~27 luot/chu de; san 10% han tuan van giu
 AGY_GIAO_HAN_SAN = 0.10
 AGY_NGHI_MODEL = "gemini-helium-medium"    # hieu de bai, loc tieu de: 1-2 lan/viec, can nghi ky hon
 AGY_NGHI_VIEC = {"hieu_chu_de", "loc_tieu_de"}

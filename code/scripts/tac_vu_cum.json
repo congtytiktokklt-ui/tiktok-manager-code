@@ -118,7 +118,7 @@
    "log": "data\\canh_app\\log_cuu_proxy.txt",
    "kieu": "lap",
    "gio": "00:05",
-   "moi_phut": 5,
+   "moi_phut": 120,
    "gioi_han_phut": 10,
    "hien": "Cứu proxy YouTube",
    "mo_ta": "Gỡ proxy bị ghi hỏng oan để tải được video"

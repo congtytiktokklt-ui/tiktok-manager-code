@@ -1,9 +1,9 @@
 {
- "cap_nhat": "2026-12-21",
+ "cap_nhat": "2026-12-22",
  "ghi_chu": "10/12 20:00: fl 3 ngay (0712->1012, nick dang bai <=07/12, 429 nick, TB 2,99 TV 0,33) + view48 video 05-08/12 (2238 video, TV 562) + nick moi (TV 206). Toi da +-50%/toi.",
  "trong_so": {
   "quan su - chien tranh": 2.5,
-  "nau an - cong thuc": 1.01,
+  "nau an - cong thuc": 0.91,
   "meo vat - DIY": 2.02,
   "satisfying - phuc hoi": 0.65,
   "thu cung - dong vat": 1.2,
@@ -30,7 +30,7 @@
  ],
  "ly_do": {
   "quan su - chien tranh": "2026-12-16: +fl 4.79/ngay (TV 2.12, 123 nick) -> 2.08->2.5",
-  "nau an - cong thuc": "2026-12-16: +fl 8.22/ngay (TV 2.12, 45 nick) -> 0.78->1.01",
+  "nau an - cong thuc": "2026-12-22 · 29/46 tăng, 3 tăng nhanh, cùng chiều qua hai kỳ so với nick cùng tuổi. Điểm -2.13 · 1.01 → 0.91",
   "meo vat - DIY": "2026-12-16: +fl 3.45/ngay (TV 2.12, 82 nick) -> 1.62->2.02",
   "satisfying - phuc hoi": "2026-12-17 · 19/37 tăng, 4 tăng nhanh, cùng chiều qua hai kỳ so với nick cùng tuổi. Điểm -4.71 · 0.72 → 0.65",
   "thu cung - dong vat": "2026-12-16: +fl 2.95/ngay (TV 2.12, 57 nick) -> 1.04->1.2",
@@ -53,5 +53,5 @@
   "lich su - chuyen xua": "2026-12-16: +fl 0.11/ngay (TV 2.12, 15 nick) -> 0.72->0.52",
   "tre nhay": "2026-12-16: +fl 0.04/ngay (TV 2.12, 8 nick) -> 0.72->0.52"
  },
- "ngay_tu_cham": "2026-12-21"
+ "ngay_tu_cham": "2026-12-22"
 }

@@ -2230,6 +2230,472 @@
    "luc": "2026-12-22 18:25:45",
    "trang_thai": "dang_chay",
    "ket_qua": "Gemini đang xử lý…"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "http://www.youtube.com/@TOI-Histoire hoặc các dạng kênh như này",
+   "nguoi_giao": "noi_bo",
+   "luc": "2026-12-22 18:25:45",
+   "trang_thai": "xong",
+   "ket_qua": "Tìm 47 kênh · Loại 20 vì tiêu đề không đúng kiểu · Xem video 12 · Đề xuất 0 · Chỉ tham khảo 4 · Lệch đề 6 · Chưa kiểm được 2",
+   "ten_gon": "Hoạt hình kể chuyện giả định \"Nếu bạn...\"",
+   "hop_luat": true,
+   "nhan_xet": "Đây là hoạt hình kể chuyện gốc nên không phụ thuộc clip bản quyền hay người nổi tiếng, tuy nhiên nếu reup nguyên bản lên TikTok vẫn có rủi ro bị quét nội dung tái sử dụng nếu không cắt dựng hoặc làm mới phần âm thanh, phụ đề.",
+   "mo_ta_mau": "Người xem theo dõi các câu chuyện hư cấu đầy trí tưởng tượng qua góc nhìn \"bạn\" với nhiều tình huống như có siêu năng lực, sống trong thị trấn có luật lệ kỳ lạ, được huấn luyện bí mật hay giả vờ yếu nhưng lại mạnh bất ngờ. Video dùng phong cách hoạt hình 2D tối giản với nhân vật đầu tròn trắng, nét viền đậm và biểu cảm sinh động đặt trên bối cảnh vẽ màu sáng, xen kẽ các khung hình cận cảnh giàu cảm xúc (như em bé nắm tay người lớn, người mẹ trong phòng bệnh hay bà ngoại bế cháu). Kiểu nội dung này thu hút nhờ đánh vào trí tò mò, cảm giác nhập vai và nhịp truyện có yếu tố hài hước lẫn bất ngờ.",
+   "de_bai": "Những kênh làm hoạt hình 2D nhân vật đầu tròn đơn giản kể chuyện giả định, viễn tưởng hoặc tình huống kỳ lạ theo ngôi thứ hai (như \"Nếu bạn...\", \"Trong thị trấn này...\", hoặc nhân vật chính tưởng yếu nhưng thắng lớn). Cốt truyện tự dựng mang tính giải trí, không phụ thuộc vào cùng ngôn ngữ, thời lượng video hay tên kênh.",
+   "tu_khoa": [
+    "What If You Could Choose Your Speed Every Morning",
+    "What If Your Grandma Secretly Trained You For 10 Years",
+    "In This Town It Is Illegal To Sleep",
+    "You Slept Through Every Class And Still Beat The Genius",
+    "What If Your Crush Did Everything You Do"
+   ],
+   "kenh_mau": [
+    {
+     "cid": "UCcqqp3_AZAzB2Kj782s3_ww",
+     "handle": "@toi-histoire",
+     "ten": "TOI",
+     "sub": 282000,
+     "trung_vi": 1196154,
+     "vuong": [
+      "chủ yếu video dài (~16 phút), nick chỉ đăng Shorts",
+      "nói tiếng nước ngoài (fr), khách Mỹ không hiểu"
+     ]
+    }
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 47,
+    "loai_tieu_de": 20,
+    "da_xet": 12,
+    "dat": 0,
+    "tham_khao": 4,
+    "lech": 6,
+    "gemini_loi": 2,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@realnubzyt",
+     "ly_do": "Video dùng hoạt hình 3D nhân vật khối vuông Roblox chứ không phải hoạt hình 2D nhân vật đầu tròn đơn giản như yêu cầu."
+    },
+    {
+     "handle": "@talebotvids",
+     "ly_do": "Video dùng hoạt hình 3D nhân vật khối vuông kiểu Roblox kể chuyện ngôi thứ ba về thị trấn cấm gối, không phải hoạt hình 2D nhân vật đầu tròn đơn giản theo yêu cầu."
+    },
+    {
+     "handle": "@capkid.stories",
+     "ly_do": "Cốt truyện giả định trong thị trấn nói dối khớp nội dung nhưng hình ảnh là hoạt hình 3D khối kiểu Roblox chứ không phải hoạt hình 2D nhân vật đầu tròn đơn giản."
+    },
+    {
+     "handle": "@ifzeee",
+     "ly_do": "Video dùng nhân vật 2D đầu tròn đặt trong bối cảnh 3D nhưng kể chuyện lịch sử ngôi thứ ba về mẹo làm giả tuổi ngựa và nguồn gốc thành ngữ, không phải truyện giả định ngôi thứ hai."
+    },
+    {
+     "handle": "@krixy_boo",
+     "ly_do": "Video có cốt truyện 'Trong thị trấn này...' nhưng làm bằng hoạt hình 3D nhân vật khối vuông kiểu Roblox, không phải hoạt hình 2D nhân vật đầu tròn đơn giản."
+    },
+    {
+     "handle": "@onthebackpage",
+     "ly_do": "Video dùng hoạt hình 3D khối vuông kiểu Roblox để kể chuyện giả định thay vì hoạt hình 2D nhân vật đầu tròn đơn giản."
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UCLbPkmN2EneAFM-ViEhnIyg",
+     "handle": "@whatifroomhq",
+     "ten": "@whatifroomhq",
+     "sub": 107,
+     "trung_vi": 1103,
+     "diem": 8.0,
+     "ngach": "hoat hinh khoa hoc gia dinh",
+     "bang_chung": [
+      "Video dùng hoạt hình 2D với các nhân vật đầu tròn đơn giản kể kịch bản giả định theo ngôi thứ hai về việc biến gà thành T-Rex.",
+      "Hoạt hình 2D nhân vật đầu tròn đơn giản kể chuyện giả định ngôi thứ hai 'Nếu bạn có thể thấy ai nhớ mình', khớp cả chủ đề lẫn định dạng."
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@whatifroomhq"
+    },
+    {
+     "cid": "UCAtPt5DQTWzt8LeejJs5qwQ",
+     "handle": "@rawxcreator",
+     "ten": "@rawxcreator",
+     "sub": 142,
+     "trung_vi": 336,
+     "diem": 8.0,
+     "ngach": "2D animated what-if crush story",
+     "bang_chung": [
+      "Video là hoạt hình 2D hai nhân vật đầu tròn đơn giản (Alex và Maya) kể chuyện giả định 'What if your crush could feel everything you do?' theo ngôi thứ hai, khớ",
+      "Video là hoạt hình 2D nhân vật đầu tròn đơn giản kể chuyện giả định ngôi thứ hai 'Nếu bạn kiếm được 1 đô mỗi mili giây'."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCE6bbnPEeHaT8WM9wb05mNw",
+     "handle": "@suddenlyyoutv",
+     "ten": "@suddenlyyoutv",
+     "sub": 16600,
+     "trung_vi": 37451,
+     "diem": 8.0,
+     "ngach": "hoat hinh 2D ke chuyen gia dinh what-if",
+     "bang_chung": [
+      "Video la hoat hinh 2D nhan vat dau tron mau den ke chuyen gia dinh ve cau be sinh ra mang 4 cong ta 1000 LB mo khoa nam 18 tuoi, dung kieu noi dung va chu de ye",
+      "Video là hoạt hình 2D nhân vật đầu tròn đơn giản kể câu chuyện giả định ngôi thứ hai về việc hiểu mọi ngôn ngữ, khớp hoàn toàn với yêu cầu."
+     ],
+     "ly_do": "ít Shorts (1/60, cần >= 30)"
+    },
+    {
+     "cid": "UCogJ_CvRBZ4JUgTB9MmfFNQ",
+     "handle": "@whatiforaa",
+     "ten": "@whatiforaa",
+     "sub": 11200,
+     "trung_vi": 21048,
+     "diem": 7.5,
+     "ngach": "hoạt hình 2D kể chuyện giả định học đường",
+     "bang_chung": [
+      "Video là hoạt hình 2D nhân vật đầu tròn đơn giản kể chuyện giả định theo ngôi thứ hai về crush và cô bạn thân Chloe ở trường học, khớp đúng yêu cầu.",
+      "Video là hoạt hình nhân vật đầu tròn đơn giản (mặt đen mắt trắng kiểu 2D/3D cel-shaded) kể câu chuyện giả định theo ngôi thứ hai về tình huống crush trở thành t"
+     ],
+     "ly_do": "ít Shorts (0/60, cần >= 30)"
+    }
+   ],
+   "xong_luc": "2026-12-22T21:59:34"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "http://www.youtube.com/@TOI-Histoire hoặc các dạng kênh như này",
+   "nguoi_giao": "noi_bo",
+   "luc": "2026-12-22 18:25:45",
+   "trang_thai": "xong",
+   "ket_qua": "Tìm 47 kênh · Loại 20 vì tiêu đề không đúng kiểu · Xem video 12 · Đề xuất 0 · Chỉ tham khảo 4 · Lệch đề 6 · Chưa kiểm được 2",
+   "ten_gon": "Hoạt hình kể chuyện giả định \"Nếu bạn...\"",
+   "hop_luat": true,
+   "nhan_xet": "Đây là hoạt hình kể chuyện gốc nên không phụ thuộc clip bản quyền hay người nổi tiếng, tuy nhiên nếu reup nguyên bản lên TikTok vẫn có rủi ro bị quét nội dung tái sử dụng nếu không cắt dựng hoặc làm mới phần âm thanh, phụ đề.",
+   "mo_ta_mau": "Người xem theo dõi các câu chuyện hư cấu đầy trí tưởng tượng qua góc nhìn \"bạn\" với nhiều tình huống như có siêu năng lực, sống trong thị trấn có luật lệ kỳ lạ, được huấn luyện bí mật hay giả vờ yếu nhưng lại mạnh bất ngờ. Video dùng phong cách hoạt hình 2D tối giản với nhân vật đầu tròn trắng, nét viền đậm và biểu cảm sinh động đặt trên bối cảnh vẽ màu sáng, xen kẽ các khung hình cận cảnh giàu cảm xúc (như em bé nắm tay người lớn, người mẹ trong phòng bệnh hay bà ngoại bế cháu). Kiểu nội dung này thu hút nhờ đánh vào trí tò mò, cảm giác nhập vai và nhịp truyện có yếu tố hài hước lẫn bất ngờ.",
+   "de_bai": "Những kênh làm hoạt hình 2D nhân vật đầu tròn đơn giản kể chuyện giả định, viễn tưởng hoặc tình huống kỳ lạ theo ngôi thứ hai (như \"Nếu bạn...\", \"Trong thị trấn này...\", hoặc nhân vật chính tưởng yếu nhưng thắng lớn). Cốt truyện tự dựng mang tính giải trí, không phụ thuộc vào cùng ngôn ngữ, thời lượng video hay tên kênh.",
+   "tu_khoa": [
+    "What If You Could Choose Your Speed Every Morning",
+    "What If Your Grandma Secretly Trained You For 10 Years",
+    "In This Town It Is Illegal To Sleep",
+    "You Slept Through Every Class And Still Beat The Genius",
+    "What If Your Crush Did Everything You Do"
+   ],
+   "kenh_mau": [
+    {
+     "cid": "UCcqqp3_AZAzB2Kj782s3_ww",
+     "handle": "@toi-histoire",
+     "ten": "TOI",
+     "sub": 282000,
+     "trung_vi": 1196154,
+     "vuong": [
+      "chủ yếu video dài (~16 phút), nick chỉ đăng Shorts",
+      "nói tiếng nước ngoài (fr), khách Mỹ không hiểu"
+     ]
+    }
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 47,
+    "loai_tieu_de": 20,
+    "da_xet": 12,
+    "dat": 0,
+    "tham_khao": 4,
+    "lech": 6,
+    "gemini_loi": 2,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@realnubzyt",
+     "ly_do": "Video dùng hoạt hình 3D nhân vật khối vuông Roblox chứ không phải hoạt hình 2D nhân vật đầu tròn đơn giản như yêu cầu."
+    },
+    {
+     "handle": "@talebotvids",
+     "ly_do": "Video dùng hoạt hình 3D nhân vật khối vuông kiểu Roblox kể chuyện ngôi thứ ba về thị trấn cấm gối, không phải hoạt hình 2D nhân vật đầu tròn đơn giản theo yêu cầu."
+    },
+    {
+     "handle": "@capkid.stories",
+     "ly_do": "Cốt truyện giả định trong thị trấn nói dối khớp nội dung nhưng hình ảnh là hoạt hình 3D khối kiểu Roblox chứ không phải hoạt hình 2D nhân vật đầu tròn đơn giản."
+    },
+    {
+     "handle": "@ifzeee",
+     "ly_do": "Video dùng nhân vật 2D đầu tròn đặt trong bối cảnh 3D nhưng kể chuyện lịch sử ngôi thứ ba về mẹo làm giả tuổi ngựa và nguồn gốc thành ngữ, không phải truyện giả định ngôi thứ hai."
+    },
+    {
+     "handle": "@krixy_boo",
+     "ly_do": "Video có cốt truyện 'Trong thị trấn này...' nhưng làm bằng hoạt hình 3D nhân vật khối vuông kiểu Roblox, không phải hoạt hình 2D nhân vật đầu tròn đơn giản."
+    },
+    {
+     "handle": "@onthebackpage",
+     "ly_do": "Video dùng hoạt hình 3D khối vuông kiểu Roblox để kể chuyện giả định thay vì hoạt hình 2D nhân vật đầu tròn đơn giản."
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UCLbPkmN2EneAFM-ViEhnIyg",
+     "handle": "@whatifroomhq",
+     "ten": "@whatifroomhq",
+     "sub": 107,
+     "trung_vi": 1103,
+     "diem": 8.0,
+     "ngach": "hoat hinh khoa hoc gia dinh",
+     "bang_chung": [
+      "Video dùng hoạt hình 2D với các nhân vật đầu tròn đơn giản kể kịch bản giả định theo ngôi thứ hai về việc biến gà thành T-Rex.",
+      "Hoạt hình 2D nhân vật đầu tròn đơn giản kể chuyện giả định ngôi thứ hai 'Nếu bạn có thể thấy ai nhớ mình', khớp cả chủ đề lẫn định dạng."
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@whatifroomhq"
+    },
+    {
+     "cid": "UCAtPt5DQTWzt8LeejJs5qwQ",
+     "handle": "@rawxcreator",
+     "ten": "@rawxcreator",
+     "sub": 142,
+     "trung_vi": 336,
+     "diem": 8.0,
+     "ngach": "2D animated what-if crush story",
+     "bang_chung": [
+      "Video là hoạt hình 2D hai nhân vật đầu tròn đơn giản (Alex và Maya) kể chuyện giả định 'What if your crush could feel everything you do?' theo ngôi thứ hai, khớ",
+      "Video là hoạt hình 2D nhân vật đầu tròn đơn giản kể chuyện giả định ngôi thứ hai 'Nếu bạn kiếm được 1 đô mỗi mili giây'."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCE6bbnPEeHaT8WM9wb05mNw",
+     "handle": "@suddenlyyoutv",
+     "ten": "@suddenlyyoutv",
+     "sub": 16600,
+     "trung_vi": 37451,
+     "diem": 8.0,
+     "ngach": "hoat hinh 2D ke chuyen gia dinh what-if",
+     "bang_chung": [
+      "Video la hoat hinh 2D nhan vat dau tron mau den ke chuyen gia dinh ve cau be sinh ra mang 4 cong ta 1000 LB mo khoa nam 18 tuoi, dung kieu noi dung va chu de ye",
+      "Video là hoạt hình 2D nhân vật đầu tròn đơn giản kể câu chuyện giả định ngôi thứ hai về việc hiểu mọi ngôn ngữ, khớp hoàn toàn với yêu cầu."
+     ],
+     "ly_do": "ít Shorts (1/60, cần >= 30)"
+    },
+    {
+     "cid": "UCogJ_CvRBZ4JUgTB9MmfFNQ",
+     "handle": "@whatiforaa",
+     "ten": "@whatiforaa",
+     "sub": 11200,
+     "trung_vi": 21048,
+     "diem": 7.5,
+     "ngach": "hoạt hình 2D kể chuyện giả định học đường",
+     "bang_chung": [
+      "Video là hoạt hình 2D nhân vật đầu tròn đơn giản kể chuyện giả định theo ngôi thứ hai về crush và cô bạn thân Chloe ở trường học, khớp đúng yêu cầu.",
+      "Video là hoạt hình nhân vật đầu tròn đơn giản (mặt đen mắt trắng kiểu 2D/3D cel-shaded) kể câu chuyện giả định theo ngôi thứ hai về tình huống crush trở thành t"
+     ],
+     "ly_do": "ít Shorts (0/60, cần >= 30)"
+    }
+   ],
+   "xong_luc": "2026-12-22T21:59:34"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "chủ đề cho người già",
+   "trang_thai": "xong",
+   "nguoi_giao": "noi_bo",
+   "luc": "2026-12-22 22:00:33",
+   "ket_qua": "Tìm 30 kênh · Loại 14 vì tiêu đề không đúng kiểu · Xem video 12 · Đề xuất 0 · Chỉ tham khảo 7 · Lệch đề 4 · Chưa kiểm được 1",
+   "ten_gon": "Chủ đề cho người già",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu các nội dung nhịp độ chậm, dễ hiểu, chữ lớn như bài tập nhẹ trên ghế, mẹo sinh hoạt hằng ngày, nấu ăn đơn giản, làm vườn và trò chơi rèn trí nhớ. Khi tái sử dụng trên TikTok, cần tránh lấy clip người nói trực diện (talking-head), tránh nội dung đưa lời khuyên y khoa nhạy cảm, đồng thời lưu ý rủi ro bản quyền hình ảnh/âm thanh và nguy cơ giảm phân phối nếu đăng lại nguyên bản.",
+   "tu_khoa": [
+    "gentle chair exercises for seniors",
+    "easy healthy recipes for older adults",
+    "daily living tips for seniors",
+    "senior gardening tips small spaces",
+    "memory games and brain exercises for seniors"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 30,
+    "loai_tieu_de": 14,
+    "da_xet": 12,
+    "dat": 0,
+    "tham_khao": 7,
+    "lech": 4,
+    "gemini_loi": 1,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@HealthyFoodHappyLifestyle",
+     "ly_do": "Video quay cảnh làm bánh bột ngàn lớp hình cây thông bằng nồi chiên không dầu và quảng cáo sách công thức tiếng Đức, không phải chủ đề cho người già."
+    },
+    {
+     "handle": "@GoldenYearsKitchen-1",
+     "ly_do": "Video quay cảnh một bà cụ nấu súp bông cải phô mai, nội dung chính là công thức nấu ăn chứ không phải chủ đề riêng cho người già."
+    },
+    {
+     "handle": "@ReBalanceChairExercise",
+     "ly_do": "Video quay cảnh đội quân nhạc và lính gác hoàng gia Anh diễu hành trước lâu đài Windsor, không phải nội dung chủ đề cho người già."
+    },
+    {
+     "handle": "@easybedgardening",
+     "ly_do": "Video chỉ trình chiếu nhanh 20 ảnh cây ăn quả lùn trồng chậu tạo bằng AI kèm nhạc nền, không có nội dung hay định dạng nhắm tới người già."
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UCBBU6pnngCXiiX0Rkh5ZkfA",
+     "handle": "@gentlechairfitness",
+     "ten": "@gentlechairfitness",
+     "sub": 81,
+     "trung_vi": null,
+     "diem": 5.0,
+     "ngach": "chair exercises for seniors",
+     "bang_chung": [
+      "Video hướng dẫn 3 bài tập ngồi ghế giảm đau cổ vai gáy cho người cao tuổi, đúng với chủ đề cho người già.",
+      "Video huong dan 4 buoc tap Thai cuc quyen tren ghe danh rieng cho nguoi cao tuoi (Chair Tai Chi for Seniors) bang hinh ve minh hoa va quang cao sach, khop chu d"
+     ],
+     "ly_do": "Video sử dụng hình ảnh minh họa người lớn tuổi có vẻ ngoài tạo bởi AI (clean AI look) kèm giọng đọc."
+    },
+    {
+     "cid": "UCMRia4gR-qIhjcVYhci2_OQ",
+     "handle": "@DailyBrainGamesForSeniors",
+     "ten": "@DailyBrainGamesForSeniors",
+     "sub": 20,
+     "trung_vi": null,
+     "diem": 6.0,
+     "ngach": "brain game / quiz for seniors",
+     "bang_chung": [
+      "Video là trò chơi luyện trí não hằng ngày đếm kim cương xanh, ghi rõ 'for Seniors • Daily Brain Game', đúng chủ đề cho người già.",
+      "Video là trò chơi rèn luyện trí não (Brain Game) với câu hỏi trắc nghiệm dễ nhìn dành riêng cho người lớn tuổi (for Seniors)."
+     ],
+     "ly_do": "ít video >=5000 view (0/60 Shorts + 0/0 dài)"
+    },
+    {
+     "cid": "UCk3vRPwPgjmV-ivobyvORfg",
+     "handle": "@GentleChairClub",
+     "ten": "@GentleChairClub",
+     "sub": 18,
+     "trung_vi": null,
+     "diem": 6.5,
+     "ngach": "bai tap nhe va meo sinh hoat cho nguoi gia",
+     "bang_chung": [
+      "Video hoat hinh 2D minh hoa mot cu ba ngoi ghe va tap dung day dung cach (mui qua ngon chan, tay chong ghe) de giam ap luc cho dau goi, rat dung chu de cho nguo",
+      "Hoạt hình mô phỏng bà cụ ngồi ghế thực hiện động tác vươn tay giữ thăng bằng 4 lần, đúng chủ đề bài tập cho người già."
+     ],
+     "ly_do": "ít video (20)"
+    },
+    {
+     "cid": "UCpUv3BeAqrDm4-LVrrnAyRw",
+     "handle": "@brainexercises001",
+     "ten": "@brainexercises001",
+     "sub": 384,
+     "trung_vi": null,
+     "diem": 6.5,
+     "ngach": "bai tap tri nao / kiem tra tri nho",
+     "bang_chung": [
+      "Video là 3 câu đố 'What's Missing?' dùng hình emoji để rèn luyện trí nhớ (Brain Exercise), phù hợp với chủ đề cho người già.",
+      "Video gồm 3 câu đố đếm số lượng (mèo, ngôi sao, cá) gắn nhãn Brain Exercise luyện trí não, phù hợp với chủ đề cho người già."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCbDPkOueQBIbwTg3-flb-2g",
+     "handle": "@cozybraingames",
+     "ten": "@cozybraingames",
+     "sub": 40,
+     "trung_vi": null,
+     "diem": 7.0,
+     "ngach": "trò chơi tìm điểm khác biệt luyện trí não",
+     "bang_chung": [
+      "Video mở đầu bằng câu hỏi 'ARE YOU OVER 50?' với thử thách tìm 3 điểm khác biệt trong 15 giây để luyện mắt và trí não, đúng chủ đề dành cho người lớn tuổi.",
+      "Video là trò chơi kiểm tra mắt tìm số ẩn (54) có dòng chữ hướng tới người trên 50 tuổi, rất phù hợp với chủ đề cho người lớn tuổi."
+     ],
+     "ly_do": "ít video >=5000 view (0/60 Shorts + 0/0 dài)"
+    },
+    {
+     "cid": "UCrkQqKWamj0_y9gCC7vELnA",
+     "handle": "@ChairExercises-HealthyHabi-y5j",
+     "ten": "@ChairExercises-HealthyHabi-y5j",
+     "sub": 23,
+     "trung_vi": null,
+     "diem": 6.5,
+     "ngach": "chair stretches for seniors",
+     "bang_chung": [
+      "Video hiển thị ảnh người lớn tuổi đau lưng kèm chữ 'Back Pain Relief for Seniors' và hướng dẫn các động tác tập trên ghế, khớp hoàn toàn với chủ đề cho người gi",
+      "Video quay canh mot nguoi dan ong ngoi ghe tap tay nhe nhang kem minh hoa truoc sau, phu hop voi chu de bai tap cho nguoi gia."
+     ],
+     "ly_do": "ít video (10)"
+    },
+    {
+     "cid": "UCNAuYDf8CAijTARA9xdUaLg",
+     "handle": "@SteadyAndStrongSeniors",
+     "ten": "@SteadyAndStrongSeniors",
+     "sub": 4,
+     "trung_vi": null,
+     "diem": 3.0,
+     "ngach": "tap the duc cho nguoi gia",
+     "bang_chung": [
+      "Video hiển thị bà cụ ngồi trên ghế tập động tác nâng gối với chữ 'Seated March' và lời hướng dẫn bằng tiếng Anh, đúng chủ đề cho người già.",
+      "Video hướng dẫn bài tập kéo giãn cổ trên ghế cho người lớn tuổi với phụ đề và giọng đọc rõ ràng, đúng chủ đề cho người già."
+     ],
+     "ly_do": "Video là ảnh tĩnh ghép chuyển đổi kiểu AI tạo trông như người thật để hướng dẫn tập thể dục trên ghế cho người già."
+    }
+   ],
+   "xong_luc": "2026-12-22T22:07:29"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "sửa chữa / tự làm",
+   "trang_thai": "dang_chay",
+   "nguoi_giao": "noi_bo",
+   "luc": "2026-12-22 22:00:34",
+   "ket_qua": "Gemini đang xử lý…"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "pov thú cưng",
+   "trang_thai": "cho",
+   "nguoi_giao": "máy tính",
+   "luc": "2026-12-22 22:00:35"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "xe may moc / heavy machinery, engine restoration (US audience, original or licensed)",
+   "trang_thai": "cho",
+   "nguoi_giao": "chay lai Pro",
+   "luc": "2026-12-22 22:00:36"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "DIY repair / fix it yourself restoration (US audience, original or licensed)",
+   "trang_thai": "cho",
+   "nguoi_giao": "chay lai Pro",
+   "luc": "2026-12-22 22:00:37"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "nhảy trend và sự kiện lớn, tin tức, hài và cuộc sống một ngày",
+   "trang_thai": "cho",
+   "nguoi_giao": "iphone13pro",
+   "luc": "2026-12-22 22:00:38"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "các loại phim, nhận xét phim và review phim ví dụ như mavel hoặc dc các thứ đó, phim holiwold",
+   "trang_thai": "cho",
+   "nguoi_giao": "iphone13pro",
+   "luc": "2026-12-22 22:00:39"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "chủ đề ishow speed bạn nghĩ sao?",
+   "trang_thai": "cho",
+   "nguoi_giao": "iphone13pro",
+   "luc": "2026-12-22 22:00:40"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "người nổi tiếng và poscats",
+   "trang_thai": "cho",
+   "nguoi_giao": "iphone13pro",
+   "luc": "2026-12-22 22:00:41"
   }
  ]
 }

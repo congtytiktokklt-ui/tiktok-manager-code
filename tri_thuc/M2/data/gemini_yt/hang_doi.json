@@ -4198,6 +4198,84 @@
    "trang_thai": "cho",
    "nguoi_giao": "noi_bo",
    "luc": "2026-12-22 22:37:56"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "chủ đề cho người già",
+   "trang_thai": "xong",
+   "nguoi_giao": "noi_bo",
+   "luc": "2026-12-22 22:37:51",
+   "ket_qua": "Tìm 79 kênh · 8 kênh đã xét trước đây (2 qua lọc) · Bỏ 46 kênh ít view/ít Shorts · 11 kênh khác kiểu · Xem video 3 · Đề xuất 0 · Chỉ tham khảo 2 · Lệch đề 1 · Chưa kiểm được 0",
+   "ten_gon": "Chủ đề cho người cao tuổi",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu các dạng nội dung thiết thực, dễ xem cho người lớn tuổi tại Mỹ như bài tập nhẹ tại ghế, mẹo sinh hoạt, món ăn dễ tiêu, trò chơi rèn luyện trí nhớ và hướng dẫn dùng điện thoại cơ bản, chú ý cách trình bày chậm rãi và phụ đề chữ lớn rõ ràng. Khi đăng lại trên TikTok, cần tránh các clip bác sĩ/chuyên gia nói trực tiếp (talking-head) vì dễ bị đánh giá không nguyên gốc, không sử dụng trí",
+   "tu_khoa": [
+    "chair exercises for seniors over 60 shorts",
+    "easy healthy recipes for elderly shorts",
+    "daily habits for healthy aging shorts",
+    "memory exercises for seniors shorts",
+    "simple smartphone tips for seniors shorts"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 79,
+    "da_biet": 8,
+    "co_san": 2,
+    "it_view": 46,
+    "loai_tieu_de": 11,
+    "da_xet": 3,
+    "dat": 0,
+    "tham_khao": 2,
+    "lech": 1,
+    "gemini_loi": 0,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@awaiskhnafridi",
+     "ly_do": "Mot nam HLV tre huong dan 7 dong tac xoay khop co ban ngoai troi, khong nhac den hay thiet ke rieng cho nguoi gia."
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UC6unsgtxsnMeFG3OBRX-PQw",
+     "handle": "@balancebuilderz",
+     "ten": "@balancebuilderz",
+     "sub": null,
+     "trung_vi": 5500,
+     "diem": 2.5,
+     "ngach": "sức khỏe người già / giữ thăng bằng",
+     "bang_chung": [
+      "Video quay cảnh một người đàn ông giải thích về lợi ích của việc dùng khung tập đi/gậy cho người gặp vấn đề thăng bằng, xen kẽ cảnh người lớn tuổi đi bộ với gậy",
+      "Video quay một người đàn ông hướng dẫn bài tập dồn trọng lượng và đứng một chân có ghế hỗ trợ để cải thiện thăng bằng, rất phù hợp với chủ đề cho người già."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCrWjgOVEKwFBT12bjA2cUww",
+     "handle": "@oliveyousomatcha",
+     "ten": "@oliveyousomatcha",
+     "sub": null,
+     "trung_vi": 11500,
+     "diem": 6.0,
+     "ngach": "bua sang cho nguoi gia",
+     "bang_chung": [
+      "Người phụ nữ hướng dẫn làm bữa sáng mềm, dễ nhai và đủ dinh dưỡng hằng ngày cho mẹ 86 tuổi của bạn đời.",
+      "Người phụ nữ hướng dẫn mẹo nấu rau củ mềm và ít muối trong nồi nước dùng cho mẹ chồng 86 tuổi, đúng chủ đề chăm sóc ăn uống cho người già."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    }
+   ],
+   "xong_luc": "2026-12-22T22:40:22"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "sửa chữa / tự làm",
+   "trang_thai": "dang_chay",
+   "nguoi_giao": "noi_bo",
+   "luc": "2026-12-22 22:37:52",
+   "ket_qua": "Gemini đang xử lý…"
   }
  ]
 }

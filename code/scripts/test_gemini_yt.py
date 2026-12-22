@@ -6,6 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import gemini_youtube as g
+import kho_kenh
 import tim_99_link as m
 import web_app
 
@@ -38,6 +39,9 @@ class ThuGemini(unittest.TestCase):
         self.chan(m.t, "bo_tranh", lambda: {})
         self.chan(m.t, "danh_gia", lambda k, _: dict(k, dat=True))
         self.chan(g, "yt_api_tim_kenh", lambda tu_khoa, **_: [kenh(tu_khoa), kenh(tu_khoa+"2")])
+        self.chan(g, "tim_kenh_theo_video", lambda kw: [kenh(kw), kenh(kw+"2")])
+        self.chan(g, "do_nhieu_kenh", lambda ds, v, n: ds)
+        self.chan(kho_kenh, "doc_duyet", lambda: {"ok": [], "bo": {}})
         self.loc_that = g.loc_tieu_de
         self.chan(g, "loc_tieu_de", lambda de, ds, xep=False: ds)
         self.chan(g, "xem_video", lambda url, *a, **k: video(url=url))
@@ -52,7 +56,6 @@ class ThuGemini(unittest.TestCase):
 
     def test_dung_de_cho_chon_va_khong_trung(self):
         import khoa_viec
-        import kho_kenh
         self.chan(khoa_viec, "giu", lambda *a, **k: True)
         self.chan(khoa_viec, "tha", lambda *a: None)
         self.chan(kho_kenh, "kenh_trong_app", lambda: set())
@@ -140,7 +143,8 @@ class ThuGemini(unittest.TestCase):
         self.assertEqual([k.get("do_dai", "short") for k in h["ke_hoach_tim"]], ["short", "medium"])
         self.assertEqual(len(h["kenh_mau"][0]["vuong"]), 2)
         de = []
-        self.chan(g, "yt_api_tim_kenh", lambda tu_khoa, **_: [kenh("G"), kenh("A")])
+        self.chan(g, "tim_kenh_theo_video", lambda kw: [kenh("G"), kenh("A")])
+        self.chan(g, "yt_api_tim_kenh", lambda tu_khoa, **_: [])
         self.chan(g, "xem_video", lambda url, *a, **k: de.append(k["de_bai"]) or video(url=url))
         r = g.nghien_cuu_chu_de("youtube.com/@g", h, 5, False)
         self.assertEqual([k["cid"] for k in r["kenh_dat"]], ["A"])
@@ -184,6 +188,20 @@ class ThuGemini(unittest.TestCase):
                          {"ten": "la", "tu_khoa": ["a b"]}, "hong"]}
         self.assertEqual(n.chon_key(kq, {"a": 2}, {"da tim"}), {"a": ["tug boat", "epoxy table"]})
         self.assertEqual(n.chon_key(None, {"a": 2}, set()), {})
+
+    def test_bo_kenh_da_xet(self):
+        self.chan(kho_kenh, "doc_duyet", lambda: {"ok": [], "bo": {"B": "xau"}})
+        self.kho.write_text(json.dumps({"cid": "A", "dat": True}) + "\n" + json.dumps({"cid": "A2", "dat": False}) + "\n", encoding="utf8")
+        r = self.tim(so=5)
+        self.assertEqual([k["cid"] for k in r["kenh_dat"]], ["B2"])
+        self.assertEqual((r["thong_ke"]["da_biet"], r["thong_ke"]["co_san"]), (3, 1))
+
+    def test_gon_hang_doi(self):
+        v = lambda t, x="": dict(noi_dung="a", luc="1", trang_thai=t, xong_luc=x)
+        g._ghi_json(g.HANG_DOI, {"ds": [v("xong", "1"), v("dang_chay"), dict(noi_dung="b", luc="2", trang_thai="cho"), v("xong", "2"), v("cho")]})
+        g.gon_hang_doi()
+        ds = json.loads(Path(g.HANG_DOI).read_text(encoding="utf8"))["ds"]
+        self.assertEqual([(x["noi_dung"], x["trang_thai"], x.get("xong_luc")) for x in ds], [("a", "xong", "2"), ("b", "cho", None)])
 
 
 if __name__ == "__main__":

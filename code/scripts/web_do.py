@@ -369,7 +369,8 @@ def chu_de() -> dict:
         ntk_p = sorted(glob.glob(os.path.join(DA, "data", "ngach_tot_kem_[0-9]*.json")), key=os.path.getmtime)
         ntk = _json(os.path.relpath(ntk_p[-1], DA), {}) if ntk_p else {}
         _, db_st = hq.bang(kv, cd_nick, ngach_nick, set(tuoi))
-        ts_map = dg.get("trong_so") or {}
+        ra_soat = lua_chu_de.doc(fl,kv,gan,tuoi,ngay_cuoi,du)
+        ts_map = lua_chu_de.uu_tien(dg.get("trong_so") or {},ra_soat)
         ld_map = dg.get("ly_do") or {}
 
         def _khoa_ts(cd_vn: str, cd_cu: str) -> str:
@@ -422,7 +423,7 @@ def chu_de() -> dict:
         return {"luc": time.strftime("%Y-%m-%d %H:%M"), "ngay_quet": ngay_cuoi, "cap_nhat_trong_so": dg.get("cap_nhat"), "ds": ra, "nick_no": no,
                 "so_nick": len(cd_nick), "lech_nhan": lech,
                 "dang_thu": dang_thu, "lich_su": lich, "du_quet": du, "doi_chieu": doi_chieu,
-                "ra_soat": lua_chu_de.doc(fl,kv,gan,tuoi,ngay_cuoi,du),
+                "ra_soat": ra_soat,
                 "de_xuat": [x for nho in (True, False) for x in toc_do.xep({"may":doi_chieu}, nho)
                             if x["diem"] is not None and x["diem"] >= 2] if du else []}
     return _nho_tam("cd", 600, lam)

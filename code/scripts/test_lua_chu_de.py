@@ -10,6 +10,23 @@ def dong(p, cd, tang, cuoi):
 
 
 class Thu(unittest.TestCase):
+    def test_web_chay_ngam(self):
+        import subprocess,sys
+        from pathlib import Path
+        ma = """import sys
+sys.stdout = None
+import lua_chu_de as l
+from unittest.mock import patch
+class KetNoi:
+    def close(self): pass
+with patch("db_app.ket_noi",return_value=KetNoi()), patch.object(l,"kiem_lich",return_value=({},set())):
+    r=l.doc({},{},{},{},"2026-12-22",True)
+    assert "loi_doc" not in r
+"""
+        p=subprocess.run([sys.executable,"-X","utf8","-c",ma],cwd=Path(__file__).parent,
+                         capture_output=True,encoding="utf8",timeout=15)
+        self.assertEqual(p.returncode,0,p.stderr)
+
     def test_nhom_va_ngoai_le(self):
         ds = ([dong(p,"hài",0,0) for p in range(20)]
               + [dong(p,"xe/máy móc",7,3) for p in range(20,40)]

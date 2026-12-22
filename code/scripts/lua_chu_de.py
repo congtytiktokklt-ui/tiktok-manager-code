@@ -1,6 +1,8 @@
 """So sanh tren tung may. Chi doc, khong goi lenh doi kenh."""
 import datetime as dt
+import json
 import logging
+from pathlib import Path
 from collections import defaultdict, Counter
 from contextlib import closing
 from statistics import median
@@ -158,8 +160,8 @@ def goi_y(ds, bang):
 
 
 def kiem_lich(c, tu, den):
-    import soi_studio, tinh_hinh_dang_bai
-    bo = tinh_hinh_dang_bai.acc_da_ban(c) | soi_studio.acc_beta(c)
+    import tinh_hinh_dang_bai
+    bo = tinh_hinh_dang_bai.acc_da_ban(c)
     lich = {p: url for p,url in c.execute(
         "select s.profile_id,s.youtube_url from profile_schedules s join profiles p on s.profile_id=p.id "
         "join folders f on f.id=p.folder_id where s.enabled=1 and p.deleted_at is null and f.name='Acc đang nuôi'")
@@ -233,13 +235,14 @@ def doc(fl, kv, gan, tuoi, den, du):
     if not du or not den:
         return {"loi_doc":"Chờ quét đủ số người theo dõi hôm nay."}
     try:
-        import db_app, tang_bai, dieu_tiet_bai, kho_kenh
+        import db_app, nhom_thu, kho_kenh
         from tool_profile import bao_ve_kenh
         tu = (dt.date.fromisoformat(den)-dt.timedelta(days=7)).isoformat()
         with closing(db_app.ket_noi()) as c:
             lich,loi = kiem_lich(c,tu,den)
-        giu = set(bao_ve_kenh.danh_sach()) | set(tang_bai.tn_dang_chay())
-        tt = tang_bai.jl(dieu_tiet_bai.TT,{}) or {}
+        giu = set(bao_ve_kenh.danh_sach()) | nhom_thu.tn_dang_chay()
+        tep = Path(__file__).resolve().parents[1]/"data"/"dieu_tiet"/"trang_thai.json"
+        tt = json.loads(tep.read_text(encoding="utf8")) if tep.exists() else {}
         loi.update(int(k) for k,v in tt.items() if k.isdecimal() and "141" in (v.get("ly_do") or ""))
         cam = {ten(k) for k in kho_kenh.doc_danh_gia_cd()["cam"]}
         return lap(fl,kv,gan,tuoi,den,lich,loi,giu,cam)

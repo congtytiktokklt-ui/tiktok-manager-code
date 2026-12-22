@@ -26,6 +26,13 @@ NHOM_T = {"t", "thu", "co", "75s", "moi", "test", "a"}
 NHOM_C = {"c", "doi_chung", "doichung", "giu", "khong", "3p", "cu", "b", "giu_nguyen"}
 DA_CHOT = ("da_chot", "xong", "huy", "dong")
 CHUA_MO = ("cho_duyet", "dang_gan")   # chu_de_lon: chia nick moi theo chu de, khong co nhom doi chung → trang Chu de lo
+# Ten ngan cho nguoi dung. Thi nghiem moi: ghi 'ten' de hieu ngay trong tep, khong can them o day.
+TEN_GON = {"doi_kenh_1912": "Đổi kênh cho nick chết lượt xem", "ten_theo_clip_2112": "Đổi tên và bio theo clip nổi nhất của nick",
+           "tach_server_2212": "Mỗi nick một server Nord riêng thay vì hai nick chung", "cap_ai2012": "Caption AI cho các nick còn lại",
+           "ai0912": "Caption và hashtag do AI viết", "cta1208": "Thêm câu mời theo dõi vào caption", "gio_0812": "Đăng giờ trưa Mỹ, lần 1",
+           "gio1208b": "Đăng giờ trưa Mỹ, lần 2", "3bai_0812": "Nick ngôi sao đăng 4 bài thay vì 3 bài mỗi ngày",
+           "hashtag_tran75_hashtag": "Thêm hashtag theo chủ đề", "hashtag_tran75_tran": "Cắt video tối đa 75 giây",
+           "kenh_nho": "Kênh nguồn dưới 50 nghìn sub", "hashtag_m2": "Hashtag theo chủ đề ở M2"}
 HIEN_CHOT = 21   # ngay: da chot lau hon thi thoi hien
 
 
@@ -106,7 +113,7 @@ def doc(goc: str | None = None) -> tuple[list[dict], list[str]]:
         if r: ra += r
         elif d.get("so_ket_qua") and not da_chot(d.get("trang_thai")): hong.append(ten)
     for t in ra:
-        t["da_chot"] = da_chot(t["trang_thai"]); t["chot"] = loi_chot(t["trang_thai"])
+        t["ten_gon"] = TEN_GON.get(t["ma"], t["ten"]); t["da_chot"] = da_chot(t["trang_thai"]); t["chot"] = loi_chot(t["trang_thai"])
     return [t for t in ra if not (t["da_chot"] and _qua_ngay(t["ngay_so"] or t["bat_dau"], HIEN_CHOT))], hong
 
 
@@ -187,7 +194,7 @@ def bang(w=None) -> dict:
                                          and (n := len((T | C) & (set(o["T"]) | set(o["C"]))))}
         ngay_dau = dt.date.fromisoformat(t["bat_dau"])
         tong = (dt.date.fromisoformat(t["ngay_so"]) - ngay_dau).days if t["ngay_so"] else None
-        ra.append({k: t[k] for k in ("ma", "ten", "loai", "bat_dau", "ngay_so", "trang_thai", "nguon", "buoc_ap", "cach_so", "da_chot", "chot")}
+        ra.append({k: t[k] for k in ("ma", "ten", "ten_gon", "loai", "bat_dau", "ngay_so", "trang_thai", "nguon", "buoc_ap", "cach_so", "da_chot", "chot")}
                   | {"T": {k: v for k, v in a.items() if k[0] != "_"} | {"fl_truoc": tb_a},
                      "C": {k: v for k, v in b.items() if k[0] != "_"} | {"fl_truoc": tb_c},
                      "chenh_view_pt": round(100 * (math.exp(dv) - 1)) if dv is not None else None,
@@ -208,7 +215,10 @@ def doi_nghien_cuu() -> dict:
     tep = [p for p in glob.glob(os.path.join(DA, "data", "tang_truong", "[0-3][0-9][01][0-9].md"))]
     cuoi = max(map(os.path.getmtime, tep), default=None)
     ch = (_json(os.path.join(DA, "data", "nghien_cuu", "cau_hoi.json")) or {}).get("cau_hoi") or {}
-    return {"lan_cuoi": time.strftime("%Y-%m-%d %H:%M", time.localtime(cuoi)) if cuoi else None,
+    hang = (_json(os.path.join(DA, "data", "nghien_cuu", "hang_thi_nghiem.json")) or {}).get("ds") or []
+    return {"sap_thu": [{k: x.get(k, "") for k in ("ma", "ten", "vi_sao", "nhom", "chi_so")} for x in hang
+                        if isinstance(x, dict) and x.get("trang_thai") == "cho_cho"][:3],
+            "lan_cuoi": time.strftime("%Y-%m-%d %H:%M", time.localtime(cuoi)) if cuoi else None,
             "cau_hoi_cho": sum(1 for x in ch.values() if isinstance(x, dict) and x.get("trang_thai") == "cho")}
 
 

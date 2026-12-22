@@ -21,8 +21,7 @@ import db_app, soi_studio as ss, them_gio, xep_gio
 import dieu_tiet_bai as dtb
 from do_luot_xem import co_bop, chua_ro_bop
 
-TN_FILES = ["thi_nghiem_hashtag_cu_0612.json", "thi_nghiem_hashtag_tran75.json", "thi_nghiem_kenh_nho.json",
-            "thi_nghiem_gio_0812.json", "thi_nghiem_chu_de_lon_0712.json"]
+from nhom_thu import TN_FILES, tn_dang_chay as doc_nhom_thu
 SAO = os.path.join(DA, "data", "thi_nghiem_3bai_0812.json")
 LOG = os.path.join(DA, "data", "dieu_tiet", "tang_bai_log.txt")
 
@@ -33,18 +32,7 @@ def jl(p, mac=None):
 
 
 def tn_dang_chay():
-    """19/12: pid trong thi nghiem CON CHAY (TN_FILES) — luat tang bai / doi kenh / doi nguon bo qua cac nick nay.
-    Thi nghiem DA CHOT (trang_thai da_chot*/xong*/huy*/dong*) hoac da qua ngay so_ket_qua → THA nick ve luat thuong.
-    Truoc 19/12 loai MOI pid trong tep bat ke trang thai → M1 152 nick ket 1 bai/ngay, khong doi kenh (hashtag_tran75 chot 14/12,
-    kenh_nho chot 14/12, gio_0812 xong 18/12)."""
-    hom, tn = f"{dt.date.today()}", set()
-    for f in TN_FILES:
-        d = jl(os.path.join(DA, "data", f), {}) or {}
-        if not isinstance(d, dict): continue
-        if str(d.get("trang_thai") or "").startswith(("da_chot", "xong", "huy", "dong")): continue
-        if str(d.get("so_ket_qua") or "9999")[:10] < hom: continue
-        tn |= {int(x) for x in re.findall(r'"pid": (\d+)', json.dumps(d))}
-    return tn
+    return doc_nhom_thu(TN_FILES)
 
 
 def ghi(m):

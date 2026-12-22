@@ -107,8 +107,9 @@ def kenh_trong_app():
     return ra
 
 
-def kho():
-    """→ list kenh dung duoc (dict danh_gia + 'chu_de'), sap theo trung vi view giam dan."""
+def kho(cho_soat=False):
+    """→ list kenh dung duoc (dict danh_gia + 'chu_de'), sap theo trung vi view giam dan.
+    cho_soat=True: kenh >=100k sub CHUA soat tich xanh nhung da qua moi bo loc khac (22/12, cho kiem_tich_xanh.soat_kho)."""
     import chuoi_89 as c
     import loc_noi_dung
     import kiem_tich_xanh as kx
@@ -126,7 +127,9 @@ def kho():
         if qg and ((qg_chi and qg not in qg_chi) or qg in qg_loai): continue
         h = unquote(k.get("handle") or "").lower()
         if h in trong_app or f"channel/{k['cid']}".lower() in trong_app: continue
-        if (k.get("sub") or 0) >= c.SUB_TICH_XANH and tx.get(k["cid"]) != "giu": continue
+        lon = (k.get("sub") or 0) >= c.SUB_TICH_XANH
+        if cho_soat and not (lon and k["cid"] not in tx): continue
+        if not cho_soat and lon and tx.get(k["cid"]) != "giu": continue
         if RE_LOAI_THEM.search((k.get("ten") or "") + " " + h): continue
         if loc_noi_dung.ly_do(k): continue   # 14/12: tre em / sung that / phim / khong phai khan gia My / phan cam
         if (k.get("so_shorts_mau") or 0) < SHORTS_TOI_THIEU: continue   # 06/12: chi lam Short, kenh < 30 Shorts trong 60 moi nhat bi loai

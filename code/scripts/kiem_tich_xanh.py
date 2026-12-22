@@ -680,22 +680,19 @@ def kiem_http(k):
 
 def soat_kho(toi_da=60, uu_tien=None):
     """Soat tich xanh cho kenh >=100k sub trong kho dang ket None bang HTTP, uu tien ngach thang & sub nho."""
-    import chuoi_89 as c89, kho_kenh as kk
+    import kho_kenh as kk
     os.makedirs(OUT, exist_ok=True)
-    da = ket_qua()
-    trong_app = kk.kenh_trong_app()
-    con, _ = c89.loc_so_bo()
-    uu = tuple(uu_tien or ('quan su', 'sinh ton', 'do an', 'nha cua', 'meo vat', 'hai', 'ao thuat', 'nghe thuat', 'thu cung', 'satisfying'))
+    # 22/12: chi soat kenh da qua moi bo loc khac (truoc day ~1/3 luot phi vao kenh soat xong van bi loai);
+    # xep: ngach dang keo fl tren nick minh → kenh <1 trieu sub truoc (>1 trieu chi ~30% GIU) → sub nho
+    uu = tuple(uu_tien or ('nha cua', 'cong trinh', 'meo vat', 'ren - thu cong', 'xe - may', 'quan su', 'sinh ton', 've - nghe thuat',
+                           'in 3D', 'nha may', 'cong viec nguy hiem', 'xep hang', 'nau an', 'ao thuat', 'satisfying', 'thu cung', 'trang trai', 'noi that', 'hai'))
     ung = []
-    for k in con:
-        if (k.get('sub') or 0) < SUB_MIN or k['cid'] in da: continue
-        h = urllib.parse.unquote(k.get('handle') or '').lower()
-        if h in trong_app or f"channel/{k['cid']}".lower() in trong_app: continue
-        cd = c89.dung_chu_de(k) or c89.m.chu_de_cua(k) or ''
+    for k in kk.da_duyet(kk.kho(cho_soat=True)):
+        cd = k.get('chu_de') or ''
         bac = next((i for i, u in enumerate(uu) if u in cd), len(uu))
-        ung.append((bac, k.get('sub') or 0, k))
-    ung.sort(key=lambda x: (x[0], x[1]))
-    ds = [x[2] for x in ung[:toi_da]]
+        ung.append(((k.get('sub') or 0) >= 1_000_000, bac, k.get('sub') or 0, k))
+    ung.sort(key=lambda x: x[:3])
+    ds = [x[3] for x in ung[:toi_da]]
     print(f"Soat kho tich xanh (HTTP): {len(ung)} kenh chua soat -> chay {len(ds)} kenh uu tien")
     if not ds: return 0
     done = 0

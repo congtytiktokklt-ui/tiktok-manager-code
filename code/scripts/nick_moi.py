@@ -152,7 +152,10 @@ def nord_cua(pids):
 def kho_san_sang():
     kho, *_ = bs.kho_va_nord()
     da_nuoi = set(doc(bs.DA_NUOI, []))
-    pids = [p for p in kho if p in da_nuoi]
+    # 22/12 thi nghiem tach server: profile rong dang giu cho (het ngay so → tu tha) khong nhan nick moi
+    tn = doc(os.path.join(DA, "data", "thi_nghiem_tach_server_2212.json"), {})
+    giu_cho = set(tn.get("giu_cho_rong") or []) if tn.get("trang_thai") == "dang_chay" and str(tn.get("so_ket_qua") or "") >= f"{dt.date.today()}" else set()
+    pids = [p for p in kho if p in da_nuoi and p not in giu_cho]
     nd = nord_cua(pids); nhom = {}
     for p in pids: nhom.setdefault(nd[p], []).append(p)
     xoay = []   # xoay vong theo acc Nord de dang nhap song song deu

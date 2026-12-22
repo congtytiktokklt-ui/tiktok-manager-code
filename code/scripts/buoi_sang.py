@@ -201,6 +201,7 @@ def main():
             ghi_bao_cao(["## 1a. Lượt xem + cờ bị bóp (check_post)", f"- Mã thoát {ma_lx}" + (" (DỪNG vì lỗi proxy, đo chưa đủ)" if ma_lx else ""),
                          f"- Nick có video bị gắn cờ (không lên FYP / penalty): {len(dlx.get('nick_co_bop', []))}; không đọc được: {len(dlx.get('khong_doc_duoc', []))}",
                          f"- Chi tiết + điểm chủ đề: data/luot_xem/diem_{DDMM}.json", ""])
+            chay(os.path.join(S, "nick_rieng_tu.py"), "--bao")   # 22/12: do nick de Private account (0 view vi nguoi la khong xem duoc) → Can quyet
             if not ma_lx:   # 03/12 nguoi dung: nick chet (0 view tu bai dau, doi kenh van chet) → tu tat lich ngay
                 ma_nc = chay(os.path.join(S, "nick_chet.py"), "--that")
                 ghi_bao_cao(["## 1a2. Nick chết → tự tắt lịch", f"- Mã thoát {ma_nc}; chi tiết data/nick_chet/bao_cao_{DDMM}.md", ""])

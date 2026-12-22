@@ -114,7 +114,8 @@ def goi() -> dict:
         if n >= 20 and x["bai_loi"] / n >= 0.2: canh.append(("DO", f"lô {x['lo']} lỗi đăng {100 * x['bai_loi'] // n}%"))
         if x["bai_do"] and x["khong_xem"] >= 0.15*x["bai_do"]:
             canh.append(("VANG", f"lô {x['lo']} đang bật có {x['khong_xem']}/{x['bai_do']} bài từ 24h không có lượt xem trên {x['nick_do']} nick đã đo"))
-    tn = web_do.thi_nghiem()["ds"]
+    import so_thi_nghiem
+    tn = so_thi_nghiem.bang(web_do)["ds"]
     # 22/12: truoc dem ca thi nghiem DA CHOT → luon bao vuot tran 2, doi nghien cuu khong bao gio de xuat moi
     tn = [x for x in tn if not x.get("da_chot")]
     if len(tn) >= 2:

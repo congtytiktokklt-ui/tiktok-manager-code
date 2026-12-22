@@ -3105,6 +3105,510 @@
    "nguoi_giao": "chay lai Pro",
    "luc": "2026-12-22 22:00:37",
    "ket_qua": "Gemini đang xử lý…"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "DIY repair / fix it yourself restoration (US audience, original or licensed)",
+   "trang_thai": "xong",
+   "nguoi_giao": "chay lai Pro",
+   "luc": "2026-12-22 22:00:37",
+   "ket_qua": "Tìm 29 kênh · Loại 1 vì tiêu đề không đúng kiểu · Xem video 12 · Đề xuất 0 · Chỉ tham khảo 7 · Lệch đề 2 · Chưa kiểm được 3",
+   "ten_gon": "Tự sửa chữa và phục chế đồ vật DIY",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu cách dựng cảnh trước–sau gọn gàng, góc quay cận cảnh thao tác tháo lắp và sửa chữa vật lý, nhịp cắt nhanh theo từng bước trong xưởng cùng âm thanh dụng cụ thực tế. Rủi ro khi tái sử dụng trên TikTok gồm bị đánh giá là nội dung tái sử dụng/không gốc nếu dùng lại clip chưa được cấp phép hoặc ít biên tập, vướng nhạc nền/dấu nước từ nguồn khác, và nguy cơ liên quan đến an toàn khi video",
+   "tu_khoa": [
+    "DIY hand tool restoration shorts",
+    "vintage electronics repair fix it yourself shorts",
+    "furniture restoration wood repair DIY shorts",
+    "small appliance repair DIY fix shorts",
+    "rusty metal object restoration workshop shorts"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 29,
+    "loai_tieu_de": 1,
+    "da_xet": 12,
+    "dat": 0,
+    "tham_khao": 7,
+    "lech": 2,
+    "gemini_loi": 3,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@repairshort",
+     "ly_do": "Cảnh quay Donald Trump trong cuộc họp báo nói về Tổng thống Ireland và chiến tranh Iran, không liên quan đến sửa chữa hay phục chế DIY."
+    },
+    {
+     "handle": "@RustyRestoration-q9p",
+     "ly_do": "Video chi ghi lai canh hai tay deo gang den cam, xoay va chi vao khau sung san co bi ri set, khong he co bat ky thao tac sua chua hay phuc che nao."
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UCkJ3NPXssGAGMbFLdTWq4AA",
+     "handle": "@RedRustRestoration",
+     "ten": "@RedRustRestoration",
+     "sub": 27900,
+     "trung_vi": null,
+     "diem": 8.0,
+     "ngach": "axe restoration / woodworking",
+     "bang_chung": [
+      "Video quay canh tho thu cong dong nem go va nem sat de co dinh dau riu, cua va mai nhang mat tren, dung chu de sua chua va che tao DIY trong xuong.",
+      "Video quay canh thao roi, cha ri, son lai mau do va lap rap hoan chinh chiec may bom nuoc quay tay co den khi bom ra nuoc, dung voi chu de sua chua va phuc che "
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video quay that ky thuat dong nem khoa dau riu sac net, am thanh ASMR cuon hut va khong co watermark."
+    },
+    {
+     "cid": "UCbixJ0jEsv1fMrOi1gfRQjw",
+     "handle": "@furniturerestorations",
+     "ten": "@furniturerestorations",
+     "sub": 5,
+     "trung_vi": null,
+     "diem": 7.0,
+     "ngach": "phuc hoi noi that",
+     "bang_chung": [
+      "Cảnh người thật tháo lớp vải cũ, rút ghim, sơn xịt đen khung ghế gỗ và bọc lại vải mới.",
+      "Nguoi lam dung day thung, keo nen, kim bam va day dien de tu che den chum tu canh go cu, dung chu de DIY che tao do vat thu cong."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video thực tế phục hồi ghế gỗ ngắn gọn, âm thanh ASMR tự nhiên, không watermark và không vi phạm."
+    },
+    {
+     "cid": "UC3F-SKDfNMli7LuHir5yq3Q",
+     "handle": "@Letsfixitdiy-1",
+     "ten": "@Letsfixitdiy-1",
+     "sub": 345,
+     "trung_vi": null,
+     "diem": 6.5,
+     "ngach": "thay den tran LED 3 day",
+     "bang_chung": [
+      "Video quay thuc te cac buoc thao nap den tran LED va dau 3 day xanh, trang, den dung chu de sua chua DIY.",
+      "Cảnh quay POV người đeo găng tay xanh mở hộc để đồ, tháo nắp và thay lọc gió điều hòa mới trên xe 2012 Toyota Corolla, đúng chủ đề tự sửa chữa DIY."
+     ],
+     "ly_do": "ít video (21)"
+    },
+    {
+     "cid": "UCpNe0WIqKEfE3z6kF9IXLNw",
+     "handle": "@TheForgottenWorkshop-z1c",
+     "ten": "@TheForgottenWorkshop-z1c",
+     "sub": 205,
+     "trung_vi": null,
+     "diem": 4.0,
+     "ngach": "phuc che dao co",
+     "bang_chung": [
+      "Video quay doi tay deo gang den dung chat tay va choi cha len con dao co bi gi set roi lau sach bang khan xanh, dung chu de phuc che do vat nhung la canh gia AI",
+      "Cảnh quay là thao tác dùng bàn chải sắt làm sạch và phục chế một chiếc mỏ lết gỉ sét trên bàn gỗ, đúng chủ đề phục chế đồ nghề DIY nhưng là cảnh AI giả."
+     ],
+     "ly_do": "Video co dau hieu AI tao ra canh phuc che vo ly, lop gi set nang tren dao bien mat thanh sang bong chi sau vai giay cha nhe."
+    },
+    {
+     "cid": "UCowzHHi7Z2bfNFN9rhHzXIg",
+     "handle": "@VintageToolRestorations",
+     "ten": "@VintageToolRestorations",
+     "sub": 303,
+     "trung_vi": null,
+     "diem": 6.5,
+     "ngach": "DIY laminate countertop and sink replacement",
+     "bang_chung": [
+      "Video quay trực tiếp các bước đo, cắt, dán tấm laminate đen, khoét lỗ, lắp bồn rửa và ống nước thật cho bếp, đúng chủ đề tự làm/sửa chữa.",
+      "Người quay gắn móc lên bảng lỗ pegboard rồi treo búa, cờ lê, kìm, tua vít và cưa cầm tay trong xưởng, đúng chủ đề kỹ thuật làm việc xưởng DIY."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video quay quá trình tự lắp đặt mặt bàn bếp và bồn rửa thật, không có lời thoại hay logo nền tảng khác."
+    },
+    {
+     "cid": "UCuAydGXF3doxFO3tiC4yyxA",
+     "handle": "@Furniturerestoration-o9u",
+     "ten": "@Furniturerestoration-o9u",
+     "sub": 1,
+     "trung_vi": null,
+     "diem": 8.5,
+     "ngach": "furniture restoration",
+     "bang_chung": [
+      "Cảnh quay thực tế người thợ tháo dỡ, cạo sơn, chà nhám, xử lý gỗ, sửa chốt chân và bọc lại da cho chiếc ghế băng cổ, khớp hoàn toàn với chủ đề tự sửa chữa và ph",
+      "Video quay người thợ dùng dao cạo, máy chà nhám, đục và bàn ủi để phục chế chiếc bàn gỗ cũ, đúng hoàn toàn chủ đề DIY sửa chữa và phục chế đồ vật."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video phục chế đồ gỗ thật, âm thanh ASMR cuốn hút, không có watermark và không cần nghe lời."
+    },
+    {
+     "cid": "UCfNVq9vtLuMWr3i7hfO1uoQ",
+     "handle": "@Howtorestoration.shorts",
+     "ten": "@Howtorestoration.shorts",
+     "sub": 1130,
+     "trung_vi": null,
+     "diem": 8.5,
+     "ngach": "knife restoration",
+     "bang_chung": [
+      "Video quay cận cảnh quá trình làm sạch, mài phục hồi lưỡi dao gỉ sét và chế tác bao dao gỗ chạm khắc, khớp hoàn toàn với chủ đề sửa chữa và phục hồi đồ vật DIY.",
+      "Người thợ tháo cán, tẩy rỉ, hàn, mài và đánh bóng lại đầu búa sắt cũ trong xưởng, đúng chủ đề tự sửa chữa và phục chế đồ vật."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video phục hồi dao thật, quay sắc nét, âm thanh ASMR xưởng thủ công cuốn hút, không có watermark nền tảng khác hay vi phạm."
+    }
+   ],
+   "xong_luc": "2026-12-22T22:21:50"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "nhảy trend và sự kiện lớn, tin tức, hài và cuộc sống một ngày",
+   "trang_thai": "xong",
+   "nguoi_giao": "iphone13pro",
+   "luc": "2026-12-22 22:00:38",
+   "ket_qua": "Tìm 30 kênh · Loại 10 vì tiêu đề không đúng kiểu · Xem video 12 · Đề xuất 0 · Chỉ tham khảo 6 · Lệch đề 2 · Chưa kiểm được 4",
+   "ten_gon": "Nhảy trend, sự kiện lớn, tin tức, hài & cuộc sống một ngày",
+   "hop_luat": false,
+   "nhan_xet": "Nên nghiên cứu cách dựng nhịp nhanh, chọn góc quay và mở đầu giữ chân ở từng mảng: nhảy theo xu hướng, tóm tắt sự kiện lớn, bản tin ngắn, tiểu phẩm hài và vlog một ngày. Rủi ro khi tái sử dụng trên TikTok khá cao: tin tức và sự kiện lớn thường dính bản quyền hình ảnh, nội dung chính trị hoặc dạng người nói trước ống kính; nhảy trend dễ gặp giới hạn âm nhạc bản quyền; hài và vlog có thể bị hạn chế ",
+   "tu_khoa": [
+    "trending dance challenges youtube shorts",
+    "major events highlights youtube shorts",
+    "daily news updates youtube shorts",
+    "funny comedy skits youtube shorts",
+    "day in the life vlog youtube shorts"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 30,
+    "loai_tieu_de": 10,
+    "da_xet": 12,
+    "dat": 0,
+    "tham_khao": 6,
+    "lech": 2,
+    "gemini_loi": 4,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@jinkyslifevlog1820",
+     "ly_do": "Video quay cận mặt một phụ nữ mặc áo vàng ngồi trong lều chờ, mỉm cười rồi quay sang nói chuyện ngắn, không phải nhảy trend, sự kiện lớn, tin tức, hài hay cuộc sống một ngày."
+    },
+    {
+     "handle": "@guardiannews",
+     "ly_do": "Video la bien tap vien phim cua The Guardian noi truoc ong kinh binh luan ve phim tai lieu You Can See Everything cua Nathan Fielder va vu an Elizabeth Holmes, khong phai nhay tren"
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UCYI_ychRnL7sJrG6PUSBpQA",
+     "handle": "@CBNnewsonline",
+     "ten": "@CBNnewsonline",
+     "sub": 2910000,
+     "trung_vi": null,
+     "diem": 2.0,
+     "ngach": "tin tuc chinh tri Israel",
+     "bang_chung": [
+      "Cảnh quốc hội Israel bỏ phiếu, phát biểu của Eisenkot và Netanyahu cùng lời bình CBN News khớp với chủ đề tin tức và sự kiện lớn.",
+      "Video la ban tin tong hop ve cang thang Iran-Kuwait, cuoc dieu tra tai Israel va dong dat o Trung Quoc, dung voi yeu cau tin tuc va su kien lon."
+     ],
+     "ly_do": "Video là bản tin chính trị về bầu cử thủ tướng Israel và quan hệ với Mỹ, Iran nên vi phạm quy định cấm nội dung chính trị."
+    },
+    {
+     "cid": "UCYPvAwZP8pZhSMW8qs7cVCw",
+     "handle": "@indiatoday",
+     "ten": "@indiatoday",
+     "sub": 11400000,
+     "trung_vi": null,
+     "diem": 4.5,
+     "ngach": "tin tuc chinh tri An Do",
+     "bang_chung": [
+      "Video quay cảnh tranh luận nóng giữa các chính trị gia trong quốc hội Ấn Độ có logo India Today, khớp với yêu cầu tin tức nhưng là nội dung chính trị.",
+      "Video quay các vận động viên cricket nữ khiếm thị thi đấu bằng bóng phát âm thanh ở giải quốc gia tại Kota (Ấn Độ), đúng với chủ đề tin tức và sự kiện."
+     ],
+     "ly_do": "Video là cảnh tranh cãi chính trị tại quốc hội Ấn Độ nên bị loại vì vi phạm nội dung chính trị."
+    },
+    {
+     "cid": "UCcH_0UxhcQYOjj668lHzzXA",
+     "handle": "@Samurai_daily_life",
+     "ten": "@Samurai_daily_life",
+     "sub": 179000,
+     "trung_vi": null,
+     "diem": 7.0,
+     "ngach": "morning routine in Japan",
+     "bang_chung": [
+      "Video quay cảnh một chàng trai thức dậy, rửa mặt, làm bữa sáng, pha cà phê và ra ngoài đi dạo ở Nhật Bản, khớp với chủ đề cuộc sống một ngày.",
+      "Video quay tron ven buoi toi sau gio lam cua mot nguoi dan ong Nhat (lai xe, ghe 7-Eleven mua truyen, ve nha tam, an toi, doc truyen, di ngu), dung chu de cuoc "
+     ],
+     "ly_do": "Chủ đề cần kiểm tra quyền sử dụng hoặc có rủi ro khi đăng lại."
+    },
+    {
+     "cid": "UCXyRRIlRmKbCDQH92WwPLLw",
+     "handle": "@abhijaindance",
+     "ten": "@abhijaindance",
+     "sub": 6170000,
+     "trung_vi": null,
+     "diem": 6.0,
+     "ngach": "nhay trend hoa trang hai",
+     "bang_chung": [
+      "Mot nam thanh nien nhay theo nhac cung nhom nguoi hoa trang ma quai lan luot xuat hien, dung voi chu de nhay trend va hai.",
+      "Nhóm 6 người (một nam đeo kính râm, quàng khăn đỏ và 5 nữ) cùng nhảy theo nhạc DJ Ấn Độ trong phòng có rèm đỏ, đúng chủ đề nhảy trend và giải trí."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Chủ đề cần kiểm tra quyền sử dụng hoặc có rủi ro khi đăng lại."
+    },
+    {
+     "cid": "UCpcTrCXblq78GZrTUTLWeBw",
+     "handle": "@fifa",
+     "ten": "@fifa",
+     "sub": 36200000,
+     "trung_vi": null,
+     "diem": 7.0,
+     "ngach": "bong da World Cup",
+     "bang_chung": [
+      "Video quay cảnh Lamine Yamal ghi bàn tại World Cup cho Tây Ban Nha và ăn mừng trước khán giả, phù hợp với chủ đề sự kiện lớn và tin tức.",
+      "Cảnh lễ trao cúp vô địch FIFA U-17 World Cup Qatar 2026 cho đội tuyển Ý kèm pháo hoa và nhạc nền hoành tráng, khớp với chủ đề sự kiện lớn."
+     ],
+     "ly_do": "Clip bản quyền giải đấu thể thao chuyên nghiệp (FIFA World Cup) nên không được dùng lại."
+    },
+    {
+     "cid": "UCOKSO64kvebHJpibMJX833g",
+     "handle": "@dailyshortsua",
+     "ten": "@dailyshortsua",
+     "sub": 5,
+     "trung_vi": null,
+     "diem": 3.0,
+     "ngach": "daily news summary",
+     "bang_chung": [
+      "Video hiển thị bảng tin Daily News ngày 8/4/2026 gồm 4 tin tức và sự kiện lớn (Mỹ-Iran ngừng bắn, hai cơn bão Nam Thái Bình Dương, Kanye West bị cấm nhập cảnh A",
+      "Video hiển thị bảng tóm tắt 4 tin tức ngày 7/4/2026 (Iran, Artemis II, eo biển Hormuz, thời tiết châu Âu), khớp đúng chủ đề tin tức và sự kiện lớn."
+     ],
+     "ly_do": "Video chứa nội dung chính trị (Trump, J.D. Vance, Viktor Orbán) và người nổi tiếng (Kanye West) nên không đạt."
+    }
+   ],
+   "xong_luc": "2026-12-22T22:25:01"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "các loại phim, nhận xét phim và review phim ví dụ như mavel hoặc dc các thứ đó, phim holiwold",
+   "trang_thai": "xong",
+   "nguoi_giao": "iphone13pro",
+   "luc": "2026-12-22 22:00:39",
+   "ket_qua": "Tìm 30 kênh · Loại 10 vì tiêu đề không đúng kiểu · Xem video 12 · Đề xuất 0 · Chỉ tham khảo 2 · Lệch đề 6 · Chưa kiểm được 4",
+   "ten_gon": "Review phim Marvel, DC, Hollywood",
+   "hop_luat": false,
+   "nhan_xet": "Nên nghiên cứu cách các kênh Mỹ xây dựng nhận xét ngắn gọn, góc nhìn phê bình rõ ràng và cách phân loại đánh giá cho phim Marvel, DC, phim Hollywood cùng nhiều thể loại phim khác. Rủi ro khi tái sử dụng trên TikTok là nội dung review và phê bình phim thường phụ thuộc vào cảnh phim có bản quyền của các hãng lớn hoặc cảnh reviewer nói chuyện trực tiếp (talking-head), nên không phù hợp để đăng lại tr",
+   "tu_khoa": [
+    "Marvel movie review",
+    "DC movie review",
+    "Hollywood movie review",
+    "movie genres film critique",
+    "Hollywood film critique"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 30,
+    "loai_tieu_de": 10,
+    "da_xet": 12,
+    "dat": 0,
+    "tham_khao": 2,
+    "lech": 6,
+    "gemini_loi": 4,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@marvelmoviereview6166",
+     "ly_do": "Video chỉ quay cảnh đi đến rạp, poster Doctor Strange in the Multiverse of Madness và logo Marvel Studios trên màn hình với nhạc nền tiếng Pháp, không có nội dung review hay nhận x"
+    },
+    {
+     "handle": "@BestFilmLists",
+     "ly_do": "Video chỉ là slideshow liệt kê 5 poster phim ngoài hành tinh (Paul, Alien: Covenant, Life, No One Will Save You, Avatar) kèm nhạc nền, không có nội dung nhận xét hay review phim."
+    },
+    {
+     "handle": "@vijayakorivada3661",
+     "ly_do": "Video chỉ ghép ảnh Doctor Doom, quái vật biển, meme và cảnh phim Ấn Độ để nói về tin đồn Avengers Doomsday bằng tiếng Telugu chứ không phải video review hay nhận xét phim."
+    },
+    {
+     "handle": "@MovieRecapShorts-1",
+     "ly_do": "Video chỉ tóm tắt cốt truyện một bộ phim về giáo phái trong rừng bằng giọng đọc lồng tiếng, không phải bài nhận xét hay review phim."
+    },
+    {
+     "handle": "@SLMovieReview",
+     "ly_do": "Video cắt ghép cảnh phim Luther: The Fallen Sun kèm thuyết minh tiếng Sinhala tóm tắt cốt truyện phim trong khoảng 44 giây, không phải nhận xét hay review đánh giá phim."
+    },
+    {
+     "handle": "@moviessor-f4g",
+     "ly_do": "Video chi la canh ruot duoi bang xe mo to trong rung ghep nhac dien tu manh, khong co loi binh luan hay review phim."
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UCRbxuuRpHIFW4EnH015-ADg",
+     "handle": "@MovieReviewCG",
+     "ten": "@MovieReviewCG",
+     "sub": 1,
+     "trung_vi": null,
+     "diem": 3.5,
+     "ngach": "review phim Deadpool & Wolverine",
+     "bang_chung": [
+      "Video trình chiếu các ảnh tĩnh của phim Deadpool & Wolverine kèm giọng đọc và phụ đề tiếng Anh nhận xét ngắn gọn về bộ phim, đúng chủ đề review phim Marvel.",
+      "Âm thanh là một bài nhận xét tiếng Anh về phim Ghostbusters: Afterlife đúng chủ đề review phim, dù hình ảnh chỉ là các cảnh stock ngẫu nhiên như người cười, ăn "
+     ],
+     "ly_do": "Video dùng hình ảnh bản quyền từ phim Deadpool & Wolverine (có ghép clip chó mặc đồ Superman) để làm review nên không đạt để đăng lại."
+    },
+    {
+     "cid": "UC37mj3JSft9R50e7h072emw",
+     "handle": "@HollywoodMovieReviews",
+     "ten": "@HollywoodMovieReviews",
+     "sub": 1570,
+     "trung_vi": null,
+     "diem": 4.0,
+     "ngach": "movie review",
+     "bang_chung": [
+      "Video hiển thị ảnh poster và cảnh phim The Rip kèm giọng đọc tiếng Anh review chi tiết về nội dung, diễn xuất của Matt Damon và Ben Affleck, khớp đúng chủ đề re",
+      "Video trình chiếu poster, ảnh tĩnh phim Greenland 2: Migration kèm giọng đọc nhận xét trực tiếp về cốt truyện, diễn xuất và kỹ xảo CGI, khớp hoàn toàn với yêu c"
+     ],
+     "ly_do": "Video dùng ảnh poster và cảnh phim có bản quyền của Netflix nên không đạt chuẩn đăng lại."
+    }
+   ],
+   "xong_luc": "2026-12-22T22:27:22"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "chủ đề ishow speed bạn nghĩ sao?",
+   "trang_thai": "dang_chay",
+   "nguoi_giao": "iphone13pro",
+   "luc": "2026-12-22 22:00:40",
+   "ket_qua": "Gemini đang xử lý…"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "DIY repair / fix it yourself restoration (US audience, original or licensed)",
+   "trang_thai": "xong",
+   "nguoi_giao": "chay lai Pro",
+   "luc": "2026-12-22 22:00:37",
+   "ten_gon": "Tự sửa chữa và phục chế đồ vật DIY",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu cách dựng cảnh trước–sau gọn gàng, góc quay cận cảnh thao tác tháo lắp và sửa chữa vật lý, nhịp cắt nhanh theo từng bước trong xưởng cùng âm thanh dụng cụ thực tế. Rủi ro khi tái sử dụng trên TikTok gồm bị đánh giá là nội dung tái sử dụng/không gốc nếu dùng lại clip chưa được cấp phép hoặc ít biên tập, vướng nhạc nền/dấu nước từ nguồn khác, và nguy cơ liên quan đến an toàn khi video",
+   "tu_khoa": [
+    "DIY hand tool restoration shorts",
+    "vintage electronics repair fix it yourself shorts",
+    "furniture restoration wood repair DIY shorts",
+    "small appliance repair DIY fix shorts",
+    "rusty metal object restoration workshop shorts"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 29,
+    "loai_tieu_de": 1,
+    "da_xet": 12,
+    "dat": 0,
+    "tham_khao": 7,
+    "lech": 2,
+    "gemini_loi": 3,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@repairshort",
+     "ly_do": "Cảnh quay Donald Trump trong cuộc họp báo nói về Tổng thống Ireland và chiến tranh Iran, không liên quan đến sửa chữa hay phục chế DIY."
+    },
+    {
+     "handle": "@RustyRestoration-q9p",
+     "ly_do": "Video chi ghi lai canh hai tay deo gang den cam, xoay va chi vao khau sung san co bi ri set, khong he co bat ky thao tac sua chua hay phuc che nao."
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UCkJ3NPXssGAGMbFLdTWq4AA",
+     "handle": "@RedRustRestoration",
+     "ten": "@RedRustRestoration",
+     "sub": 27900,
+     "trung_vi": null,
+     "diem": 8.0,
+     "ngach": "axe restoration / woodworking",
+     "bang_chung": [
+      "Video quay canh tho thu cong dong nem go va nem sat de co dinh dau riu, cua va mai nhang mat tren, dung chu de sua chua va che tao DIY trong xuong.",
+      "Video quay canh thao roi, cha ri, son lai mau do va lap rap hoan chinh chiec may bom nuoc quay tay co den khi bom ra nuoc, dung voi chu de sua chua va phuc che "
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video quay that ky thuat dong nem khoa dau riu sac net, am thanh ASMR cuon hut va khong co watermark."
+    },
+    {
+     "cid": "UCbixJ0jEsv1fMrOi1gfRQjw",
+     "handle": "@furniturerestorations",
+     "ten": "@furniturerestorations",
+     "sub": 5,
+     "trung_vi": null,
+     "diem": 7.0,
+     "ngach": "phuc hoi noi that",
+     "bang_chung": [
+      "Cảnh người thật tháo lớp vải cũ, rút ghim, sơn xịt đen khung ghế gỗ và bọc lại vải mới.",
+      "Nguoi lam dung day thung, keo nen, kim bam va day dien de tu che den chum tu canh go cu, dung chu de DIY che tao do vat thu cong."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video thực tế phục hồi ghế gỗ ngắn gọn, âm thanh ASMR tự nhiên, không watermark và không vi phạm."
+    },
+    {
+     "cid": "UC3F-SKDfNMli7LuHir5yq3Q",
+     "handle": "@Letsfixitdiy-1",
+     "ten": "@Letsfixitdiy-1",
+     "sub": 345,
+     "trung_vi": null,
+     "diem": 6.5,
+     "ngach": "thay den tran LED 3 day",
+     "bang_chung": [
+      "Video quay thuc te cac buoc thao nap den tran LED va dau 3 day xanh, trang, den dung chu de sua chua DIY.",
+      "Cảnh quay POV người đeo găng tay xanh mở hộc để đồ, tháo nắp và thay lọc gió điều hòa mới trên xe 2012 Toyota Corolla, đúng chủ đề tự sửa chữa DIY."
+     ],
+     "ly_do": "ít video (21)"
+    },
+    {
+     "cid": "UCpNe0WIqKEfE3z6kF9IXLNw",
+     "handle": "@TheForgottenWorkshop-z1c",
+     "ten": "@TheForgottenWorkshop-z1c",
+     "sub": 205,
+     "trung_vi": null,
+     "diem": 4.0,
+     "ngach": "phuc che dao co",
+     "bang_chung": [
+      "Video quay doi tay deo gang den dung chat tay va choi cha len con dao co bi gi set roi lau sach bang khan xanh, dung chu de phuc che do vat nhung la canh gia AI",
+      "Cảnh quay là thao tác dùng bàn chải sắt làm sạch và phục chế một chiếc mỏ lết gỉ sét trên bàn gỗ, đúng chủ đề phục chế đồ nghề DIY nhưng là cảnh AI giả."
+     ],
+     "ly_do": "Video co dau hieu AI tao ra canh phuc che vo ly, lop gi set nang tren dao bien mat thanh sang bong chi sau vai giay cha nhe."
+    },
+    {
+     "cid": "UCowzHHi7Z2bfNFN9rhHzXIg",
+     "handle": "@VintageToolRestorations",
+     "ten": "@VintageToolRestorations",
+     "sub": 303,
+     "trung_vi": null,
+     "diem": 6.5,
+     "ngach": "DIY laminate countertop and sink replacement",
+     "bang_chung": [
+      "Video quay trực tiếp các bước đo, cắt, dán tấm laminate đen, khoét lỗ, lắp bồn rửa và ống nước thật cho bếp, đúng chủ đề tự làm/sửa chữa.",
+      "Người quay gắn móc lên bảng lỗ pegboard rồi treo búa, cờ lê, kìm, tua vít và cưa cầm tay trong xưởng, đúng chủ đề kỹ thuật làm việc xưởng DIY."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video quay quá trình tự lắp đặt mặt bàn bếp và bồn rửa thật, không có lời thoại hay logo nền tảng khác."
+    },
+    {
+     "cid": "UCuAydGXF3doxFO3tiC4yyxA",
+     "handle": "@Furniturerestoration-o9u",
+     "ten": "@Furniturerestoration-o9u",
+     "sub": 1,
+     "trung_vi": null,
+     "diem": 8.5,
+     "ngach": "furniture restoration",
+     "bang_chung": [
+      "Cảnh quay thực tế người thợ tháo dỡ, cạo sơn, chà nhám, xử lý gỗ, sửa chốt chân và bọc lại da cho chiếc ghế băng cổ, khớp hoàn toàn với chủ đề tự sửa chữa và ph",
+      "Video quay người thợ dùng dao cạo, máy chà nhám, đục và bàn ủi để phục chế chiếc bàn gỗ cũ, đúng hoàn toàn chủ đề DIY sửa chữa và phục chế đồ vật."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video phục chế đồ gỗ thật, âm thanh ASMR cuốn hút, không có watermark và không cần nghe lời."
+    },
+    {
+     "cid": "UCfNVq9vtLuMWr3i7hfO1uoQ",
+     "handle": "@Howtorestoration.shorts",
+     "ten": "@Howtorestoration.shorts",
+     "sub": 1130,
+     "trung_vi": null,
+     "diem": 8.5,
+     "ngach": "knife restoration",
+     "bang_chung": [
+      "Video quay cận cảnh quá trình làm sạch, mài phục hồi lưỡi dao gỉ sét và chế tác bao dao gỗ chạm khắc, khớp hoàn toàn với chủ đề sửa chữa và phục hồi đồ vật DIY.",
+      "Người thợ tháo cán, tẩy rỉ, hàn, mài và đánh bóng lại đầu búa sắt cũ trong xưởng, đúng chủ đề tự sửa chữa và phục chế đồ vật."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video phục hồi dao thật, quay sắc nét, âm thanh ASMR xưởng thủ công cuốn hút, không có watermark nền tảng khác hay vi phạm."
+    }
+   ],
+   "ket_qua": "Tìm 29 kênh · Loại 1 vì tiêu đề không đúng kiểu · Xem video 12 · Đề xuất 0 · Chỉ tham khảo 7 · Lệch đề 2 · Chưa kiểm được 3",
+   "xong_luc": "2026-12-22T22:21:50"
   }
  ]
 }

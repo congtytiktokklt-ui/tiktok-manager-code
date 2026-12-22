@@ -96,7 +96,21 @@ def ke_hoach(ds, tt):
 def thu_tai(url):
     p = subprocess.run([YT, '--simulate', '--no-warnings', '-q', url],
                        capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=180)
+    # 22/12: YouTube chan IP MAY ("not a bot") khong phai video hong — app tai qua proxy YT rieng van dang duoc. Truoc: 10 nick M1
+    # vua doi kenh bi de TAT lich oan. Bi chan → hoi oembed: video con song = coi nhu dat; chet / khong hoi duoc = van bao loi.
+    if p.returncode != 0 and 'not a bot' in (p.stderr or '') and con_song(url):
+        print('  thử tải: YouTube chặn IP máy (not a bot), oembed báo video còn sống → coi như đạt', flush=True)
+        return True, ''
     return p.returncode == 0, (p.stderr.strip().splitlines() or [''])[-1][:150]
+
+
+def con_song(url):
+    import urllib.request
+    try:
+        with urllib.request.urlopen('https://www.youtube.com/oembed?format=json&url=' + url.replace('/shorts/', '/watch?v='), timeout=20) as r:
+            return r.status == 200
+    except Exception:
+        return False
 
 
 def hang_doi(c, pid):

@@ -210,16 +210,23 @@ def bang(w=None) -> dict:
     return {"luc": time.strftime("%Y-%m-%d %H:%M"), "ds": ra, "hong": hong, "doi": doi_nghien_cuu()}
 
 
+def _ds(d, khoa) -> list[dict]:
+    """Danh sach muc trong tep: M1 luu {khoa: {ma: muc}}, M2 luu {khoa: [muc]}; AI cung co the ghi thang danh sach."""
+    x = d.get(khoa) if isinstance(d, dict) else d
+    x = x.values() if isinstance(x, dict) else x if isinstance(x, list) else []
+    return [i for i in x if isinstance(i, dict)]
+
+
 def doi_nghien_cuu() -> dict:
     """Doi nghien cuu chay lan cuoi khi nao, con bao nhieu cau hoi cho (0 luot AI)."""
     tep = [p for p in glob.glob(os.path.join(DA, "data", "tang_truong", "[0-3][0-9][01][0-9].md"))]
     cuoi = max(map(os.path.getmtime, tep), default=None)
-    ch = (_json(os.path.join(DA, "data", "nghien_cuu", "cau_hoi.json")) or {}).get("cau_hoi") or {}
-    hang = (_json(os.path.join(DA, "data", "nghien_cuu", "hang_thi_nghiem.json")) or {}).get("ds") or []
+    ch = _ds(_json(os.path.join(DA, "data", "nghien_cuu", "cau_hoi.json")), "cau_hoi")
+    hang = _ds(_json(os.path.join(DA, "data", "nghien_cuu", "hang_thi_nghiem.json")), "ds")
     return {"sap_thu": [{k: x.get(k, "") for k in ("ma", "ten", "vi_sao", "nhom", "chi_so")} for x in hang
-                        if isinstance(x, dict) and x.get("trang_thai") == "cho_cho"][:3],
+                        if x.get("trang_thai") == "cho_cho"][:3],
             "lan_cuoi": time.strftime("%Y-%m-%d %H:%M", time.localtime(cuoi)) if cuoi else None,
-            "cau_hoi_cho": sum(1 for x in ch.values() if isinstance(x, dict) and x.get("trang_thai") == "cho")}
+            "cau_hoi_cho": sum(1 for x in ch if x.get("trang_thai") == "cho")}
 
 
 if __name__ == "__main__":

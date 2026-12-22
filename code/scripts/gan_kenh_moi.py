@@ -17,6 +17,8 @@ Nguoi dung 29/11: "tu bat" lich khi du dieu kien; chu de chon "theo hieu qua" (t
 - 07/12 THI NGHIEM CHU DE LON -> NGACH NHO: nick TEST moi (phan_lo.la_test) chia deu 15 chu de lon x ngach nho
   (scripts/thi_nghiem_chu_de_lon.py, ds nhom data/thi_nghiem_chu_de_lon_0712.json). Chi tu chay khi trang_thai=dang_gan;
   --thi-nghiem-cdl de xem truoc / ep. Nick trong data/nick_bao_ve.json khong bao gio vao.
+    py -X utf8 -u scripts/gan_kenh_moi.py --tiep-do-dang [--that]   # 22/12: lam NOT luot bi cat giua chung (het gio task, mat dien):
+      co ke_hoach + trang_thai nhung khong co ket_qua → truoc day nick da co kenh ma khong ghi so, khong hen bat = nam im mai.
 - Nick co canh bao (it video, thu tai loi...) de TAT, ghi ly do. Ket qua: data/gan_kenh/<moc>/ke_hoach.json + trang_thai.json
 """
 import collections, json, os, re, shutil, sys, time
@@ -91,6 +93,60 @@ def chon_kenh(n, chi_manh=False, tru_cid=()):
             cd = min((c for c in con if c != cd), key=lambda c: (da[c] + 1) / w[c])
         chon.append(nhom[cd].pop(0)); da[cd] += 1
     return chon
+
+
+def dang_chay_khac():
+    """Co tien trinh gan_kenh_moi khac dang song khong (khong tinh chinh minh). Khong doc duoc → coi nhu co."""
+    try:
+        import psutil
+        return any("gan_kenh_moi.py" in " ".join(p.info["cmdline"] or []) and p.info["pid"] not in (os.getpid(), os.getppid())
+                   for p in psutil.process_iter(["pid", "cmdline"]))
+    except Exception: return True
+
+
+def luot_do_dang(gio=36, goc=None):
+    """Luot --that bi cat trong `gio` gio qua: co trang_thai.json ma khong co ket_qua.json."""
+    goc = goc or os.path.join(DA, "data", "gan_kenh"); ra = []
+    for d in sorted(os.listdir(goc)) if os.path.isdir(goc) else []:
+        t = os.path.join(goc, d); tt = os.path.join(t, "trang_thai.json")
+        if (os.path.exists(os.path.join(t, "ke_hoach.json")) and os.path.exists(tt) and not os.path.exists(os.path.join(t, "ket_qua.json"))
+                and time.time() - os.path.getmtime(tt) < gio * 3600): ra.append(t)
+    return ra
+
+
+def loc_ke_hoach_cu(gan, lich, hop_le):
+    """Ke hoach cu → (muc con lam duoc, {pid: ly do bo}). lich = {pid: youtube_url dang co trong app}.
+    Bo nick da doi sang kenh khac, kenh da bi nick khac lay, nick khong con hop le (ban, doi folder, mat dang nhap)."""
+    from urllib.parse import unquote
+    def cua(u):
+        m = re.search(r"youtube\.com/(@[^/?]+|channel/[^/?]+)", u or ""); return unquote(m.group(1)).lower() if m else ""
+    chu = collections.defaultdict(set)
+    for p, u in lich.items():
+        if cua(u): chu[cua(u)].add(p)
+    con, bo = [], {}
+    for x in gan:
+        p = x["pid"]; k = cua(x["kenh"]) or unquote(x["handle"] or "").lower(); dang = cua(lich.get(p))
+        if p not in hop_le: bo[p] = "không còn hợp lệ"
+        elif dang and dang != k: bo[p] = "đã đổi sang kênh khác"
+        elif chu[k] - {p}: bo[p] = "kênh đã gắn cho nick khác"
+        else: con.append(x)
+    return con, bo
+
+
+def lam_not(thu_muc, that, hen_bat_ngay):
+    tep = os.path.join(thu_muc, "ke_hoach.json"); kh = json.load(open(tep, encoding="utf-8"))
+    ok, bo_hl, _, _ = profile_hop_le([x["pid"] for x in kh["gan"]])
+    hop_le = set(ok) | {p for p, ly in bo_hl.items() if ly == "đã có kênh"}
+    c = db_app.ket_noi()
+    lich = dict(c.execute("select profile_id, youtube_url from profile_schedules where youtube_url is not null and youtube_url != ''").fetchall()); c.close()
+    con, bo = loc_ke_hoach_cu(kh["gan"], lich, hop_le)
+    print(f"LÀM NỐT {os.path.basename(thu_muc)}: {len(con)}/{len(kh['gan'])} nick, bỏ {len(bo)} {bo}")
+    if not that: return
+    if not os.path.exists(tep + ".goc"): shutil.copy2(tep, tep + ".goc")
+    kh["gan"] = con
+    with open(tep + ".tmp", "w", encoding="utf-8") as f: json.dump(kh, f, ensure_ascii=False, indent=1)
+    os.replace(tep + ".tmp", tep)
+    ap_dung(thu_muc, hen_bat_ngay=hen_bat_ngay)
 
 
 def lap_ke_hoach(pids, thu_muc, bai_ngay=2):
@@ -214,6 +270,10 @@ def ap_dung(thu_muc, chi=None, hen_bat_ngay=0):
 
 if __name__ == "__main__":
     so = [a for a in sys.argv[1:] if not a.startswith("--")]
+    if "--tiep-do-dang" in sys.argv:
+        if dang_chay_khac(): print("Lượt gắn kênh khác đang chạy → chưa làm nốt"); sys.exit(0)
+        for t in luot_do_dang(): lam_not(t, "--that" in sys.argv, int(doc_cau_hinh().get("nick_moi_cho_ngay", 0) or 0))
+        sys.exit(0)
     if not so: sys.exit(__doc__)
     pids = [int(x) for x in so[0].split(",") if x.strip()]
     thu_muc = os.path.join(DA, "data", "gan_kenh", dt.datetime.now().strftime("%d%m_%H%M"))

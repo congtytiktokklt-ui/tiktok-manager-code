@@ -281,24 +281,40 @@ def xac_nhan(pids):
                                              "from profiles where id=?", (p,)).fetchone() or ["", "", ""])}
 
 
+def nhan_ket_qua(tt, kq):
+    """Cap nhat trang thai nick theo ket_qua.json cua 1 luot gan kenh. -> cac pid da co ket qua."""
+    xong = set()
+    def dat(p, **k):
+        if str(p) in tt: tt[str(p)].update(k); xong.add(int(p))
+    for p in kq.get("bat", []): dat(p, trang_thai="xong_bat_lich")
+    for p in kq.get("hen_bat", []): dat(p, trang_thai="xong_bat_lich", hen_bat=True)   # 05/12: lich luu TAT, hen_bat_lich.py bat sau N ngay
+    for p, ly in kq.get("de_tat", {}).items(): dat(p, trang_thai="gan_kenh_canh_bao", loi=str(ly)[:200])
+    for p, ly in kq.get("bo", {}).items():
+        if ly == "đã có kênh": dat(p, trang_thai="xong_bat_lich")
+    return xong
+
+
+def chay_gan_kenh(*tham_so):
+    """Chay gan_kenh_moi.py -> cac ket_qua.json VUA ghi trong luot nay (20/12: truoc day doc nham ket qua luot cu)."""
+    t0 = time.time()
+    subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "gan_kenh_moi.py"), *tham_so, "--that"], cwd=DA)
+    return [doc(f, {}) for f in sorted((f for f in glob.glob(os.path.join(DA, "data", "gan_kenh", "*", "ket_qua.json"))
+                                        if os.path.getmtime(f) >= t0 - 5), key=os.path.getmtime)]
+
+
 def gan_kenh(tt):
     """Gan kenh + hen bat lich cho moi nick 'dang_nhap_ok' (gan_kenh_moi.py --that), cap nhat trang thai vao TT."""
+    # 22/12: luot truoc bi cat giua chung (task het 5 gio / mat dien) → lam NOT truoc, neu khong nick co kenh ma khong ai hen bat lich
+    for kq in chay_gan_kenh("--tiep-do-dang"):
+        n = nhan_ket_qua(tt, kq)
+        json.dump(tt, open(TT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        ghi_bc([f"## {now()} Làm nốt lượt gắn kênh bị cắt: {len(n)} nick, HẸN bật {len(kq.get('hen_bat', []))}, để TẮT (cảnh báo) {len(kq.get('de_tat', {}))}"])
     can_kenh = [int(p) for p, x in tt.items() if x["trang_thai"] == "dang_nhap_ok"]
     if not can_kenh: return
-    t0 = time.time()
-    subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "gan_kenh_moi.py"), ",".join(map(str, can_kenh)), "--that"], cwd=DA)
-    # 20/12: gan_kenh_moi vo giua chung → truoc day doc nham ket_qua.json cua LUOT CU. Chi nhan tep vua ghi trong luot nay.
-    kq_teps = sorted((f for f in glob.glob(os.path.join(DA, "data", "gan_kenh", "*", "ket_qua.json")) if os.path.getmtime(f) >= t0 - 5),
-                     key=os.path.getmtime)
-    if not kq_teps:
+    kqs = chay_gan_kenh(",".join(map(str, can_kenh)))
+    if not kqs:
         ghi_bc([f"## {now()} Gắn kênh {len(can_kenh)} nick: **LỖI — gan_kenh_moi không ra kết quả** (giữ 'dang_nhap_ok', lượt sau gắn lại)"]); return
-    kq = doc(kq_teps[-1], {})
-    for p in kq.get("bat", []): tt[str(p)]["trang_thai"] = "xong_bat_lich"
-    for p in kq.get("hen_bat", []):   # 05/12: lich luu TAT, hen bat sau N ngay (hen_bat_lich.py bat)
-        tt[str(p)]["trang_thai"] = "xong_bat_lich"; tt[str(p)]["hen_bat"] = True
-    for p, ly in kq.get("de_tat", {}).items(): tt[p]["trang_thai"] = "gan_kenh_canh_bao"; tt[p]["loi"] = str(ly)[:200]
-    for p, ly in kq.get("bo", {}).items():
-        if ly == "đã có kênh": tt[p]["trang_thai"] = "xong_bat_lich"
+    kq = kqs[-1]; nhan_ket_qua(tt, kq)
     json.dump(tt, open(TT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     ghi_bc([f"## {now()} Gắn kênh {len(can_kenh)} nick: BẬT lịch {len(kq.get('bat', []))}, HẸN bật sau {bs.doc_cau_hinh().get('nick_moi_cho_ngay', 0)} ngày {len(kq.get('hen_bat', []))}, để TẮT (cảnh báo) {len(kq.get('de_tat', {}))}"
             + (f", **thiếu kênh đã duyệt {len(kq.get('thieu_kenh', []))}** (chờ Claude duyệt kênh tối nay)" if kq.get("thieu_kenh") else "")

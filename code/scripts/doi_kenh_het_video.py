@@ -53,18 +53,20 @@ def nap_lai(p):
         chan = video_chan(c, p)
     finally:
         c.close()
-    if chan:
-        print(f"  #{p}: giữ nguyên video lỗi đã đánh dấu ({len(chan)}), bỏ lượt tự sửa")
-        return None
     ct = db_app.ket_noi().execute("select content_type from profile_schedules where profile_id=?", (p,)).fetchone()
     ct = ct[0] if ct else "both"
     try:
-        may.json_tool("schedule_videos", {"profile": p, "action": "reset-errored"})
+        if not chan:
+            may.json_tool("schedule_videos", {"profile": p, "action": "reset-errored"})
         hc = nap_dung.hang_cho(p)
         if not (ct == "both" and sum(hc.values()) > 2 and not hc.get("video")):   # giai doan uu tien short: de yen
             nap_dung.nap(p, "short" if ct == "short" else "both")
     except Exception as loi:
         print(f"  #{p}: nạp lại kênh cũ lỗi {loi!r}"[:200])
+    if chan:
+        # Khong tu doi kenh chi vi khong the reset tung video.
+        print(f"  #{p}: giữ kênh, bỏ qua khôi phục hàng loạt vì có {len(chan)} video không dùng được")
+        return None
     return db_app.ket_noi().execute("select count(*) from channel_videos where profile_id=? and auto=0 and status='pending'",
                                     (p,)).fetchone()[0]
 

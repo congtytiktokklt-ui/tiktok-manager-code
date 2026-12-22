@@ -153,10 +153,10 @@
    "may": "ca",
    "lenh": "scripts\\sao_luu_tuan.py",
    "log": "data\\sao_luu\\log_sao_luu_tuan.txt",
-   "kieu": "tuan",
-   "thu": "Sunday",
+   "kieu": "ngay",
    "gio": "03:30",
-   "gioi_han_phut": 30
+   "gioi_han_phut": 30,
+   "ghi_chu": "22/12: ve HANG NGAY dung quyet dinh 04/12 (bi doi thanh tuan nen thieu ban 17-19/12, 21-22/12). Giu ten cu de khong sinh task trung."
   },
   {
    "ten": "don rac CN 4h30",

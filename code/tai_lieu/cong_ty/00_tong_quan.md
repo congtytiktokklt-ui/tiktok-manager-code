@@ -1,4 +1,4 @@
-# Sổ tay công ty — tổng quan (cập nhật 04/12/2026: sắp lại phòng ban + lịch chuẩn)
+# Sổ tay công ty — tổng quan (cập nhật 22/12/2026)
 
 ## 1. Mục đích (người dùng chốt 01/12)
 Xưởng nuôi nick TikTok khán giả Mỹ. **Thành phẩm** = nick đủ điều kiện:
@@ -10,38 +10,21 @@ Quy mô: hết 12/2026 khoảng 2.000–3.000 nick là trần cao; 10.000 là m�
 
 > 06/12: chuẩn agency + vòng đánh giá liên tục (so máy, test-and-learn, "xong" đúng nghĩa): `05_quy_trinh_chuan.md`.
 
-## 2. Sơ đồ công ty (sắp lại 04/12 — mỗi việc CHỈ 1 phòng làm)
-| Phòng | Việc DUY NHẤT của phòng | Ai làm | Giờ |
-|---|---|---|---|
-| Giám đốc | Đặt hướng, chốt ≤ 3 thay đổi/tuần, việc rủi ro | Người dùng | — |
-| Giám đốc điều hành (AI) | KPI tuần, nhân rộng cái tốt / cắt cái xấu, ≤ 3 đề xuất, sổ quyết định + sổ thí nghiệm, soi 1 script/tuần | task `bao-cao-tuan` | CN 19:00 |
-| Trưởng ca sáng (AI) | Báo cáo sáng (tin nhắn bắt buộc duy nhất mỗi ngày), xử lý đèn đỏ buổi sáng | task `bao-cao-buoi-sang` | 07:40 |
-| Phòng Nội dung (AI) | TẤT CẢ về chủ đề/kênh: trọng số chủ đề chính, chủ đề thử (6–8), duyệt kênh, từ khoá tìm kênh, lọc ngách | task `nghien-cuu-chu-de` | 20:00 |
-| Chuyên gia sức khoẻ nick (AI, từ 08/12) | Từng nick: giai đoạn, NGÂM bao lâu (jail/bóp/shadowban/chết/tắt lịch), bước tiếp + ai lo; đo lại nick ngâm tới mốc; đo hiệu quả ngâm; tra cứu 1 câu/ngày; sổ `06_so_suc_khoe_nick.md`, ngưỡng `data/suc_khoe_nick/luat.json`. Không ghi vào app — chỉ đề xuất | task `chuyen-gia-suc-khoe-nick` + `suc_khoe_nick.py` | 11:00 |
-| Phòng Kỹ thuật (AI) | Sức khoẻ kỹ thuật: lỗi đăng, Trùng/hạn đề xuất, bóp, 0-view jail, 141, nick chết, task/script lỗi — xu hướng lên/xuống, nguyên nhân, sổ việc mở `data/ky_thuat/viec_mo.json` | task `phong-ky-thuat` + `ky_thuat.py` | 14:00 |
-| Phòng Tối ưu Tiêu đề & Lịch đăng (AI, từ 06/12) | TẤT CẢ về tiêu đề/caption, hashtag, giờ đăng, số bài/ngày: tìm điểm mạnh, thiết kế + chạy A/B theo lô ngày (≤1 thí nghiệm mới/ngày), báo `data/toi_uu/<ddmm>.md` | task `phong-toi-uu-tieu-de-lich-dang` | 17:00 |
-| Phòng Nghiên cứu (AI) | Cái gì làm view lên/xuống: (A) đòn bẩy theo thứ — T5 độ dài, T6 kênh/post_order, T7 tài khoản (T2 tiêu đề, T3 hashtag, T4 giờ/số bài đã chuyển sang Phòng Tối ưu 06/12), CN tổng hợp (`phan_tich_don_bay.py`); (B) 1 câu hỏi/ngày tìm web (`data/nghien_cuu/cau_hoi.json`); (C) thiết kế thí nghiệm (không tự chạy) + sổ tri thức `04_so_tri_thuc.md` | task `phong-nghien-cuu` | 15:30 |
-| Trưởng ca tối (AI) | Vận hành: tự kiểm, sự cố buổi chiều/tối (nguyên nhân sâu → sổ việc Kỹ thuật), chốt ngày — không mở profile | task `danh-gia-cuoi-ngay` | 21:30 |
-| Phòng Hồ sơ (AI) | Kiểm + làm lại đổi hồ sơ lần trước, đổi tên/@/bio lô nick mới | task `doi-ho-so-nick-moi` | 16:30 |
-| Thư ký (script) | Gom số liệu → `tom_tat.md`, bảng điều khiển, tự chuyển chủ đề thử sang "đang thử" | `cong_ty.py` | mỗi giờ |
-| Kho / Sản xuất (script) | Nhận acc, tạo/nuôi profile, đăng nhập, gắn kênh, bật lịch | `buoi_sang.py`, `nick_moi.py`, `gan_kenh_moi.py`, `chay.py` | 07:00, mỗi giờ 08–22 |
-| Vận hành đăng (script) | Giữ app sống, điều tiết số bài | `lam_moi_app.py`, `canh_app.py`, `dieu_tiet_bai.py` | 06:15, mỗi giờ, 10:45+13:10 |
-| Kiểm định (script) | Quét follower, đo view/bóp, soi Studio (video 141 GIỮ "Only me", không xoá — người dùng chốt 03/12) | `quet_hang_ngay.py` (trong buổi sáng), `soi_toan_bo.py` | 07:00, CN 00:30 |
-| Tìm kênh (script) | Tìm kênh YouTube cho chủ đề thiếu | `kho_kenh.py tim` | 18:30 |
-| Lính gác AI (script, 08/12) | Nhân viên AI quá giờ chưa có báo cáo (hết hạn mức / app tắt) + lệnh nền phiên cũ chạy > 24h → "Cần bạn quyết" trên web, tự bỏ khi hết | `canh_ai.py` (trong `canh_app.py`) | mỗi giờ |
-| Hạ tầng (script) | Sao lưu, dọn rác | `sao_luu_tuan.py`, `don_rac.py` | 03:30 mỗi ngày, CN 04:30 |
-| Thành phẩm / Bán | Xuất acc bán | `xuat_acc_ban.py` | khi người dùng cần |
+## 2. Ai làm gì (cập nhật 22/12 — bỏ sơ đồ 11 phòng cũ, đã gộp từ 11–12/12)
+| Ai | Việc | Giờ |
+|---|---|---|
+| Người dùng | Đặt hướng, bấm "Cần quyết" trên web, việc rủi ro | — |
+| AI Vận hành (`phong-ky-thuat`, mỗi máy) | Máy chạy đủ, lỗi đăng/bù, nick hỏng/đứng im, ổ đĩa → `data/van_hanh/<ddmm>.md`, chỉ nhắn khi ĐỎ | 12:00 |
+| AI Tăng trưởng (`phong-nghien-cuu`, 1 máy) | Đánh giá thí nghiệm, chủ đề/kênh/tiêu đề/giờ; chỉ ĐỀ XUẤT, không tự áp → `data/tang_truong/<ddmm>.md` | 15:30 |
+| Script (task Windows, 0 lượt AI) | Mọi việc lặp lại | mục 3 |
 
-Luật phân việc: phòng nào không phải việc của mình thì KHÔNG làm, chỉ ghi "chuyển phòng X" vào báo cáo. Trưởng ca tối không chấm chủ đề / duyệt kênh; Phòng Nội dung và Trưởng ca tối không đổi hồ sơ (chỉ Phòng Hồ sơ) / không xử lý sự cố.
+Các task AI khác trong `tac_vu_ai/tac_vu_ai.json` đều có `tam_dung` (kể cả Bác sĩ điện thoại, bỏ từ 17/12). Tên phòng cũ trong tài liệu khác = 1 trong 2 AI trên.
 
-## 3. Lịch vận hành chuẩn (NGUỒN DUY NHẤT — prompt task AI không chép lại giờ, chỉ trỏ về đây)
-**Mỗi ngày:** (17:00 Phòng Tối ưu Tiêu đề & Lịch đăng, sau Phòng Nghiên cứu) 03:30 sao lưu → 06:15 làm mới app → 07:00 buổi sáng (quét, đo, soi, sửa hàng chờ, kho profile) → **07:40 báo cáo sáng** → **11:00 Chuyên gia sức khoẻ nick** → **14:00 Phòng Kỹ thuật** → **15:30 Phòng Nghiên cứu** → **16:30 Phòng Hồ sơ** (kiểm + làm lại đổi hồ sơ lần trước, đổi lô mới) → mỗi giờ 08–22 nick mới; mỗi giờ canh app + thư ký → 10:45, 13:10 điều tiết → 10:55, 13:20 soi 0-view jail (tự dừng 3 ngày, tự bật lại) → 18:30 tìm kênh → **20:00 Phòng Nội dung** (duyệt luôn kênh vừa tìm) → **21:30 Trưởng ca tối** (tự kiểm, sự cố, chốt ngày — không mở profile).
-**Mỗi tuần (CN):** 00:30 soi toàn bộ Studio · 04:30 dọn rác · **19:00 giám đốc điều hành** (trước Phòng Nội dung 20:00 để không chạy chồng).
-**Mỗi tháng (ngày 1, 10:00):** tổng kết tháng + bảo trì + cập nhật điều khoản TikTok (gộp 1 task).
-Vì sao không phải mọi thứ đều hằng ngày: soi toàn bộ Studio mở MỌI profile (luật 10 profile/407) — hằng ngày đã soi nick hụt; đổi chiến lược lớn cần ≥ 3–7 ngày số liệu nên để tuần.
-
-**Báo cáo vào chat:** sáng (luôn, ≤ 3 dòng nếu xanh) · tối (CHỈ vàng/đỏ hoặc có việc cần bạn) · tuần · tháng. Phòng Nội dung, Kỹ thuật, Nghiên cứu không nhắn (Kỹ thuật chỉ nhắn khi ĐỎ thật); 3 dòng kết luận của họ đi vào tin tối/sáng. Dòng chảy: Kỹ thuật thấy vấn đề → gửi câu hỏi → Nghiên cứu tìm cách → đề xuất thí nghiệm → giám đốc CN / người dùng chốt. Thí nghiệm: báo đúng ngày hẹn (task 1 lần).
-**Web cho người dùng (08/12):** WEB CLOUDFLARE CHUNG https://cong-ty-tiktok-a8fa17.pages.dev (Cả cụm) + `/may/<mã>/` (bảng từng máy) — đưa link này, KHÔNG đưa localhost. Link thẳng tới 1 báo cáo: `py -X utf8 scripts/link_web.py <tệp.md>` (`--day` = đẩy web ngay). localhost:8686 / 192.168.1.105:8686 chỉ là máy chủ nội bộ (Cloudflare chụp từ đó). Sửa task AI → cập nhật `data/cong_ty/lich_ai.json`.
+## 3. Lịch vận hành chuẩn (NGUỒN DUY NHẤT — giờ thật nằm ở `scripts/tac_vu_cum.json`; tên task Windows giữ giờ cũ, đừng tin giờ trong tên)
+**Mỗi ngày:** 01:30 soát tích xanh → 03:30 sao lưu → 06:15 làm mới app → 07:00 buổi sáng (quét follower, đo view) → 09:30 bảng điểm cụm → 10:30 soi chỉ số Studio → 10:40 + 14:40 đổi kênh nick chết view → 10:45 + 13:10 điều tiết bài → 10:55 + 13:20 soi 0 view → 11:30 soát luật → **12:00 AI Vận hành** → **15:30 AI Tăng trưởng** → 16:30 đổi hồ sơ → 18:30 tìm kênh → 20:00 cập nhật trọng số → 22:30 Gemini xem video.
+**Lặp:** 5 phút cứu proxy YouTube · 30 phút kho chung (06–24h) · mỗi giờ canh app, thư ký, nick mới (08–22h) · 2 giờ canh nick kẹt (07–23h).
+**Chủ nhật:** 00:30 soi toàn bộ Studio · 04:30 dọn rác (chỉ chuyển vào lưu trữ) · 15:10 dọn cache trình duyệt.
+**Web cho người dùng:** https://congty.kienhieu.id.vn (→ /app). Không đưa link localhost.
 
 ## 3b. 5 CHỈ SỐ CHÍNH (dòng đầu mọi báo cáo, cùng thứ tự)
 1. **Nick đủ 1.000 fl** (tổng, +mới) — đích của công ty.
@@ -82,7 +65,7 @@ Mọi đề xuất phải nói nó đẩy chỉ số nào.
 - Kết luận: có thể chỉ cần **1–2 máy** (nâng RAM 128 GB + ổ 2 TB + cáp 1 Gbps) thay vì 5 máy như ước cũ. Chưa biết: app 1 bản có chịu 10.000 profile/1 DB không → kiểm khi qua 3.000.
 
 ## 6. Việc tối ưu đang mở (giám đốc điều hành cập nhật mỗi CN; xong thì xoá dòng, ghi sổ quyết định)
-- **Ổ đĩa trống 161→113 GB trong 4 ngày (−12 GB/ngày) → hết ~16/12**: dọn cache + cảnh báo <60 GB (đề xuất tuần 06/12).
+- (22/12) Ổ C mất ~11–20 GB/ngày do cache trình duyệt → đã có task dọn cache Chủ nhật 15:10.
 - Tồn 426 nick chưa đổi hồ sơ, đổi 40/ngày (~11 ngày) → đề xuất nâng 80/ngày.
 - Lỗi tải YouTube vẫn là lỗi đăng số 1 (đợt 05/12: 124 bài) → thêm proxy YouTube khi quá ~700 bài/ngày.
 - Chưa nick nào đủ 1k; #15 (883 fl) ~2 ngày nữa → chưa có bước tự đánh dấu nick đạt chuẩn giỏ hàng / xếp hạng bán.

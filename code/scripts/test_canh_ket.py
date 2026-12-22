@@ -8,6 +8,20 @@ import canh_ket
 
 
 class KiemThuCanhKet(unittest.TestCase):
+    def test_canh_truoc_chi_tinh_hang_cho_dang_bat(self):
+        c = sqlite3.connect(":memory:")
+        c.execute("create table channel_videos(id,profile_id,video_id,auto,status,sort_seq,published_at)")
+        c.executemany("insert into channel_videos values(?,1,?,0,'pending',?,0)",
+                      [(i,str(i),i) for i in range(11,0,-1)])
+        c.execute("update channel_videos set status='posted' where id=1")
+        c.execute("update channel_videos set auto=1 where id=2")
+        self.assertEqual(canh_ket.sap_gap_video_loi(c,{1},{1:{"1","2","11"}}),
+                         [{"pid":1,"video":"11","vi_tri":9}])
+        self.assertEqual(canh_ket.sap_gap_video_loi(c,{}, {1:{"3"}}), [])
+        c.execute("update channel_videos set auto=0 where id=2")
+        self.assertEqual(canh_ket.sap_gap_video_loi(c,{1},{1:{"11"}}), [])
+        c.close()
+
     def test_loi_http_chua_ro(self):
         for ma in (401, 403, 429, 500):
             with self.subTest(ma=ma), patch.object(

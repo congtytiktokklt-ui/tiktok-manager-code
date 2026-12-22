@@ -23,7 +23,7 @@ TEN_TASK = {
     "dieu tiet bai 8h10 13h10": "Điều tiết bài nick bị bóp",
     "lam moi app 6h40": "Làm mới app (tắt/mở lại)",
     "nick moi moi gio": "Nick mới (mỗi giờ)",
-    "sao luu CN 3h30": "Sao lưu (Chủ nhật)",
+    "sao luu CN 3h30": "Sao lưu (mỗi ngày 03:30)",
     "soi toan bo CN": "Soi toàn bộ Studio (Chủ nhật)",
     "thu ky moi gio": "Thư ký cập nhật bảng (mỗi giờ)",
     "tim kenh dem": "Tìm kênh (đêm)",

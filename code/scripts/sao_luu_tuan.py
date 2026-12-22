@@ -3,7 +3,7 @@
     py -X utf8 -u scripts/sao_luu_tuan.py
 
 Nen data/, tasks/, scripts/, tai_lieu/, cac file .py/.md o goc → %USERPROFILE%\\SaoLuu_TiktokManager\\du_an_<yyyy-mm-dd>.zip
-Giu 14 ban moi nhat (~2 tuan, ~9 MB/ban). KHONG gui len mang (trong data co mat khau acc).
+Giu 14 ban moi nhat (~2 tuan, ~150 MB/ban). KHONG gui len mang (trong data co mat khau acc).
 May chi co 1 o C: → ban nay chong XOA NHAM / HONG FILE, khong chong hong o. Bao cao thang nhac chep ra USB.
 Khong dung toi app / profiles.db (app tu sao luu rieng; luat vang 5: khong bam backup trong app khi lich chay).
 """
@@ -14,6 +14,8 @@ DICH = os.path.join(os.path.expandvars("%USERPROFILE%"), "SaoLuu_TiktokManager")
 GIU = 14
 THU_MUC = ("data", "tasks", "scripts", "tai_lieu")
 BO = ("__pycache__",)
+BO_DUOI = (".mp4", ".webm", ".mkv", ".part", ".ytdl")   # 22/12: video tam AI xem, tai lai duoc
+BO_DUONG = (os.path.join(DA, "data", "kho_chung", "git"),)   # 22/12: ban sao GitHub, tai lai duoc (55 MB/ban)
 
 tep = os.path.join(DICH, f"du_an_{dt.date.today():%Y-%m-%d}.zip")
 n = 0
@@ -24,8 +26,9 @@ with zipfile.ZipFile(tep + ".tmp", "w", zipfile.ZIP_DEFLATED) as z:
             z.write(p, ten); n += 1
     for td in THU_MUC:
         for goc, dirs, files in os.walk(os.path.join(DA, td)):
-            dirs[:] = [d for d in dirs if d not in BO]
+            dirs[:] = [d for d in dirs if d not in BO and os.path.join(goc, d) not in BO_DUONG]
             for f in files:
+                if f.lower().endswith(BO_DUOI): continue
                 p = os.path.join(goc, f)
                 try: z.write(p, os.path.relpath(p, DA)); n += 1
                 except (PermissionError, OSError) as e: print("bo qua", p, e)

@@ -44,6 +44,11 @@ class T(unittest.TestCase):
         r = s._nhom(w, t, "T", kv, fl)
         self.assertEqual((r["fl_ngay"], r["bai"], r["view_tv"]), (2.0, 1, 10))   # khong tinh +100 va bai kenh cu
 
+    def test_cau_hoi_hai_kieu(self):
+        muc = {"trang_thai": "cho"}
+        for d in ({"q": {"a": muc}}, {"q": [muc]}, [muc]): self.assertEqual(s._ds(d, "q"), [muc])
+        for d in (None, {}, {"q": None}, {"q": "x"}): self.assertEqual(s._ds(d, "q"), [])
+
     def test_goi_so_chi_dem_dang_chay(self):
         import inspect, goi_so_ai
         self.assertIn('not x.get("da_chot")', inspect.getsource(goi_so_ai))

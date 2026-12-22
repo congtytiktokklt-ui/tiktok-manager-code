@@ -4,10 +4,14 @@ os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.stdout.reconfigure(encoding="utf-8")
 _NG=_dt.datetime.now().strftime("%d%m")
 import json,statistics as S,collections
+import db_app
+# 22/12: lay thu muc theo TEN, tinh MOI nick dang nuoi (truoc ghi cung pid<348 + folder 2 -> bo sot 816/1130 nick M1, 748/934 nick M2)
+_c=db_app.ket_noi(); NUOI={i for i, in _c.execute("select p.id from profiles p join folders f on f.id=p.folder_id where f.name='Acc đang nuôi' and p.deleted_at is null")}; _c.close()
+if not NUOI: raise SystemExit("Không thấy nick nào trong thư mục 'Acc đang nuôi' → không ghi đè kết quả cũ")
 L=[json.loads(l) for l in open('data/kho_video/kho_video.jsonl',encoding='utf-8')]
 d={}
 for r in L: d[(r['pid'],r['aweme'])]=r
-L=[r for r in d.values() if (r.get('tuoi_video_h') or 0)>=24 and r.get('ngay')>='2026-11-29' and r['pid']<348 and r.get('folder')==2]
+L=[r for r in d.values() if (r.get('tuoi_video_h') or 0)>=24 and r.get('ngay')>='2026-11-29' and r['pid'] in NUOI]
 nick=collections.defaultdict(list)
 for r in L: nick[r['pid']].append(r)
 N=[]
@@ -20,7 +24,7 @@ for p,rs in nick.items():
 # tot: tv>=600 ; kem: tv<250
 by=collections.defaultdict(list)
 for x in N: by[x['cd']].append(x)
-out=['# Ngách tốt / kém theo chủ đề (06/12) — nick id<348, folder đang nuôi, video ≥24h từ 29/11','',
+out=['# Ngách tốt / kém theo chủ đề ('+_dt.datetime.now().strftime('%d/%m')+') — mọi nick trong Acc đang nuôi, video ≥24h từ 29/11','',
  'Tốt = view trung vị ≥600; Kém = <250; giữa = trung bình. "cờ" = % video bị cờ shadow (không lên FYP). Nguồn: data/kho_video/kho_video.jsonl.','']
 J={}
 for cd,xs in sorted(by.items(),key=lambda z:-len(z[1])):

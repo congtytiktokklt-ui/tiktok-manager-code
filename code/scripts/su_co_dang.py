@@ -22,12 +22,15 @@ def tinh(ds, nay):
     # Theo thu tu thoi gian, giu nguyen cac luot loi xen ke.
     gio_dau = nay - dt.timedelta(hours=1)
     gan = Counter()
+    ngan = Counter()   # 22/12: 30 phut gan nhat, de phan biet dang loi hay loi da qua
     truoc = Counter()
     sau_ok = []
     cuoi = None
     for luc, p, loai in ds:
         if luc > nay:
             continue
+        if luc >= nay-dt.timedelta(minutes=30):
+            ngan[loai] += 1
         if luc >= gio_dau:
             gan[loai] += 1
         elif luc >= gio_dau-dt.timedelta(hours=1):
@@ -44,7 +47,7 @@ def tinh(ds, nay):
     ly_do = "ky" if ky>=3 else "tai" if tai>=5 and len(chuoi)>=8 else ""
     def tom_tat(c):
         return dict(tong=sum(c.values()),ok=c["ok"],ky=c["ky"],tai=c["tai"],khac=c["khac"])
-    return dict(gan=tom_tat(gan), truoc=tom_tat(truoc), cho=ly_do, lien=len(sau_ok),
+    return dict(ngan=tom_tat(ngan), gan=tom_tat(gan), truoc=tom_tat(truoc), cho=ly_do, lien=len(sau_ok),
                 cuoi=cuoi.strftime("%d/%m %H:%M") if cuoi else None, so_ky=ky, so_tai=tai)
 
 

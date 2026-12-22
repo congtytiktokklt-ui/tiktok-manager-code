@@ -5,15 +5,18 @@ function tomTatDang(ds,xong){
  const nhan=ds.map((d,i)=>{
    const s=cac[i], ma=DS_MAY[i].ma;
    if(!s)return ma+' · '+(xong[i]?'chưa có số':'đang tải');
-   return ma+' · '+(s.gan.tong?f(s.gan.ok)+'/'+f(s.gan.tong)+' thành công':'chưa có lượt');
+   const n=s.ngan||s.gan;
+   return ma+' · '+(n.tong?f(n.ok)+' được, '+f(n.tong-n.ok)+' lỗi':'chưa có lượt')+(s.ngan?'':' (60 phút)');
  });
  const cho=cac.filter(s=>s?.cho);
  const cung=cho.length===ds.length && cho.every(s=>s.cho===cho[0].cho);
  const lyDo=cung?(cho[0].cho==='ky'?'Lỗi ký web 400':'Lỗi tải video'):'Đang giữ lượt bù';
- const ten=cho.length?lyDo+' · tạm giữ đăng bù':'Đăng theo lịch';
- const nguy=cho.length?'ngat':cac.some(s=>!s||s.gan.tong>s.gan.ok)?'chu-y':'';
+ const loi=s=>{const n=s.ngan||s.gan;return n.tong?(n.tong-n.ok)/n.tong:0};
+ const nhieu=cac.some(s=>s&&loi(s)>=.1), thieu=cac.some(s=>!s);
+ const ten=cho.length?lyDo+' · tạm giữ đăng bù':nhieu?'Đang có lỗi đăng':thieu?'Chưa đủ số các máy':'Đang đăng ổn';
+ const nguy=cho.length?'ngat':nhieu||thieu?'chu-y':'';
  return `<details class="the rut ${nguy}" data-k="dang-chung">
- <summary><span class="nhan-gio">60 phút qua</span><b>${ten}</b>
+ <summary><span class="nhan-gio">30 phút gần nhất</span><b>${ten}</b>
  <span class="cap-dang">${nhan.map(t=>'<span>'+t+'</span>').join('')}</span></summary>
  ${tinhHinh(ds)}</details>`;
 }

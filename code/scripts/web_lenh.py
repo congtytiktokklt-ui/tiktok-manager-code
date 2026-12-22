@@ -39,7 +39,7 @@ LENH = {
                     PY + ["scripts/gemini_youtube.py", "soat-kho", "--so", "10", "--that"]),
     "gemini_bung_no": ("Gemini + YouTube", "🔥 Gemini phân tích video nổ", "Xem 5 video đang nổ nhất để rút hook 3s & gợi ý nhân rộng", "nen",
                        PY + ["scripts/gemini_youtube.py", "phan-tich-bung-no", "--so", "5", "--that"]),
-    "hoi_sinh_proxy_yt": ("Vận hành", "🔌 Hồi sinh Proxy YouTube", "Bỏ dòng chết, dán lại và kiểm tra proxy YouTube trong app", "nen",
+    "hoi_sinh_proxy_yt": ("Vận hành", "🔌 Hồi sinh Proxy YouTube", "Bấm Kiểm tra trong app để gỡ proxy bị ghi chết oan", "nen",
                           PY + ["scripts/hoi_sinh_proxy_yt.py", "--that", "--ep"]),
     "dang_bu": ("Vận hành", "🔁 Đăng bù bài lỗi ngay", "Chạy đăng bù các lượt lỗi hôm nay", "nen",
                 PY + ["scripts/dang_bu.py", "--that"]),

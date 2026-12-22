@@ -93,6 +93,16 @@
    "lech_may": 20
   },
   {
+   "ten": "cuu proxy ytb",
+   "may": "ca",
+   "lenh": "scripts\\hoi_sinh_proxy_yt.py --that",
+   "log": "data\\canh_app\\log_cuu_proxy.txt",
+   "kieu": "lap",
+   "gio": "00:05",
+   "moi_phut": 15,
+   "gioi_han_phut": 10
+  },
+  {
    "ten": "canh app moi gio",
    "may": "ca",
    "lenh": "scripts\\canh_app.py --that",

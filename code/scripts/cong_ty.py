@@ -6,7 +6,7 @@
 
 Nguon: quet follower (data/sheet_tt_us/quet_DDMM.jsonl), luot xem + bop (data/luot_xem/DDMM.jsonl),
 chu de/kenh (data/loc_ngach_DDMM.json), DB app (post_history, lich, profile), dieu tiet, cho_duyet,
-Windows task 'TiktokManager*'. Tran suc chua: data/cong_ty/cau_hinh.json.
+Windows task 'TiktokManager*'. Tran suc chua: tran_may.py (cau hinh may).
 
 Chay: py -X utf8 scripts/cong_ty.py          (them --mo de mo bang trong trinh duyet)
 """
@@ -165,9 +165,11 @@ def task_windows():
 
 def main():
     ch = jload(os.path.join(RA, "cau_hinh.json"), {})
-    # tran = so phut xep duoc bai (xep_gio: bai_moi_phut x 1440) / so bai moi nick moi ngay, tru ~2% do luat thanh pho/server
+    # 22/12 nguoi dung chot: tran = CHI cau hinh may (CPU, RAM, o dia), khong tinh Nord / proxy / luat gio dang (tran_may.py)
     so_bai = int((jload(os.path.join(DA, "data", "cau_hinh.json"), {}) or {}).get("so_bai_ngay", 2) or 2)
-    tran = ch.get("tran_nick") or int(int(ch.get("bai_moi_phut", 1)) * 1440 / so_bai * 0.98)
+    import tran_may
+    may_tran = tran_may.lay(so_bai)
+    tran = ch.get("tran_nick") or may_tran["tran"]
     c = ket_noi()
     ban = acc_da_ban(c)
 
@@ -445,7 +447,7 @@ def main():
     # ---- 7b. so_lieu.json (04/12): web_bang.py ve tab Tong quan than thien tu file nay (va ban web Cloudflare)
     so_lieu = {
         "luc": BAY_GIO.strftime("%Y-%m-%d %H:%M"), "ngay_quet": str(ngay_q), "ngay_view": str(ngay_lx) if ngay_lx else None,
-        "hom": hom, "tran": tran, "da_ban": len(ban), "tb_truoc": round(tb_truoc, 2) if tb_truoc else None,
+        "hom": hom, "tran": tran, "tran_may": may_tran, "da_ban": len(ban), "tb_truoc": round(tb_truoc, 2) if tb_truoc else None,
         "pheu": pheu, "phong": [{"ten": t, "den": d, "mo_ta": m} for t, d, m in phong],
         "lich_su": lich_su[-30:], "kho": kho, "dt_giam": dt_giam, "so_vid": so_vid,
         "top_tang": [{"pid": p, "nick": nick.get(p, ""), "chu_de": cd.get(p, "?"), "tang": t, "fl": fl[p]} for p, t in top_tang],

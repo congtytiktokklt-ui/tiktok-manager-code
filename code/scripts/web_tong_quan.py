@@ -259,12 +259,16 @@ def tab_tong_quan(cho: dict | None = None) -> str | None:
     ])
     # muc tieu
     bl = h.get("bat_lich") or 0; tran = s.get("tran") or 0
+    tm = s.get("tran_may") or {}
+    tran_chu = "Trần = ước tính số nick tối đa theo sức máy (CPU, RAM, ổ đĩa), không tính Nord và proxy."
+    if tm.get("phan"):
+        tran_chu += " " + " · ".join(f"{e(k)} chịu {so(v)}" for k, v in tm["phan"].items()) + f' nick; vướng trước ở {e(tm.get("vuong", ""))}.'
     muc_tieu = (f'<div class="khoi"><h2>🎯 Tiến tới mục tiêu</h2>'
                 f'<div class="mt"><span>Nick đang chạy lịch</span>{thanh(bl, MUC_TIEU_NICK)}<b>{so(bl)} / {so(MUC_TIEU_NICK)}</b></div>'
                 f'<div class="mt"><span>Sức chứa máy này (trần)</span>{thanh(bl, tran, "vang" if pct(bl, tran) > 70 else "")}<b>{so(bl)} / {so(tran)}</b></div>'
                 f'<div class="mt"><span>Nick đủ 1.000 follower</span>{thanh(h.get("du_gio_hang"), max(bl, 1), "noi")}<b>{so(h.get("du_gio_hang"))}</b></div>'
                 f'<div class="mt"><span>Nick đủ 10.000 (Creator Rewards)</span>{thanh(h.get("du_cr"), max(bl, 1), "noi")}<b>{so(h.get("du_cr"))}</b></div>'
-                f'<p class="gt">Trần = số nick tối đa máy xếp được lịch đăng mà không trùng giờ. RAM {so(h.get("ram_pct"))}% · ổ trống {so(h.get("o_trong_gb"))} GB · {so(s.get("kho"))} profile trống trong kho.</p></div>')
+                f'<p class="gt">{tran_chu} RAM {so(h.get("ram_pct"))}% · ổ trống {so(h.get("o_trong_gb"))} GB · {so(s.get("kho"))} profile trống trong kho.</p></div>')
     # bieu do
     ls14 = [x for x in ls if not x.get("bu") or x.get("tong_fl")][-14:]
     nh = lambda x: f'{x["ngay"][8:]}/{x["ngay"][5:7]}'
@@ -366,7 +370,7 @@ THUAT_NGU = [
     ("Nick chết", "Acc bị TikTok khoá/xoá. Máy tự tắt lịch đăng của nick đó."),
     ("Nick đứng yên", "Nick đã chạy ≥7 ngày mà hôm qua không tăng follower nào."),
     ("Lịch / slot", "Giờ đăng bài tự động của mỗi nick (thường 2 bài/ngày). Slot = 1 giờ đăng."),
-    ("Trần", "Số nick tối đa máy này xếp lịch được mà các bài không đăng trùng giờ nhau."),
+    ("Trần", "Ước tính số nick tối đa theo sức máy: CPU, RAM, ổ đĩa. Không tính Nord và proxy."),
     ("Kênh nguồn / ngách", "Kênh YouTube mà nick lấy video về đăng lại. Ngách = chủ đề nhỏ (vd quân sự, nấu ăn)."),
     ("Chủ đề thử", "Chủ đề mới đang thử trên vài nick; tốt thì nhân rộng, xấu thì bỏ."),
     ("Lô TEST / ngách mạnh", "Nick mới chia 30% để thử nghiệm, 70% vào ngách đang ăn chắc."),

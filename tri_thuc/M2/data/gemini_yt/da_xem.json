@@ -31342,13 +31342,13 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "satisfying",
-  "ngach_nho": "satisfying pipe unclogging",
+  "ngach_nho": "pipe unclogging",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Ranking Satisfying Pipe Unclogging",
-  "goi_y_caption": "Which pipe unclogging was the most satisfying? 👷🏼‍♂️🛠️ #satisfying #shorts",
-  "ly_do": "Video tổng hợp các màn thông ống nước thỏa mãn, nội dung hấp dẫn và không vi phạm chính sách.",
+  "hook_3s": "Ranking satisfying pipe unclogging clips with humorous on-screen text.",
+  "goi_y_caption": "Which pipe unclogging was the most satisfying? 👷🏼‍♂️🛠️ #shorts",
+  "ly_do": "Video tổng hợp các màn thông ống nước thỏa mãn và hài hước, phù hợp đăng kênh TikTok faceless.",
   "gemini4": {
    "dat": true,
    "ly_do": "Video tổng hợp 5 phản ứng hài hước khi hít muối ngửi, dễ xem và không vi phạm quy định.",
@@ -31423,7 +31423,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-22T22:37:18"
+  "luc": "2026-12-22T22:35:27"
  },
  "UCzxYRMtFxOFzLshCtkwDRNg": {
   "cid": "UCzxYRMtFxOFzLshCtkwDRNg",
@@ -31657,9 +31657,9 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "In the 1960s, the 8-track tape was invented...",
-  "goi_y_caption": "Are you making this mistake with your kettlebell workouts? 💪 #fitness #kettlebells #legday",
-  "ly_do": "Video huong dan tap luyen the thao phu hop cho kenh re-post.",
+  "hook_3s": "5 kettlebell movements you should do for life",
+  "goi_y_caption": "5 kettlebell movements you should do for life! Save this for your next workout. 💪🔥 #kettlebell #fitness #workout",
+  "ly_do": "Video huong dan tap luyen kettlebell huu ich va phu hop phat trien kenh.",
   "gemini4": {
    "dat": true,
    "ly_do": "Video tập tạ ấm ngoài trời rõ nét, không watermark, có chữ hướng dẫn động tác tiếng Anh và nhạc nền cuốn hút.",
@@ -31734,7 +31734,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-22T22:37:36"
+  "luc": "2026-12-22T22:37:02"
  },
  "UCmHkQan7SgG0iUmC9irK6Hg": {
   "cid": "UCmHkQan7SgG0iUmC9irK6Hg",
@@ -32011,18 +32011,18 @@
   "cid": "UCDlRSZcVu7sPQ_ZICi4Nk8w",
   "handle": "@Pytho-96",
   "ten": "PYTHO /96",
-  "dat": false,
-  "diem": 4.5,
+  "dat": true,
+  "diem": 8.5,
   "chu_de_lon": "nghe thuat / thu cong",
-  "ngach_nho": "glass blowing",
+  "ngach_nho": "glassblowing art",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [
    "realistic-looking AI-generated footage shown as real"
   ],
-  "hook_3s": "The video immediately shows the molten glass being shaped into a jaguar head, which is visually engaging.",
-  "goi_y_caption": "Watch this incredible glass blowing process! 🐆✨ #glassblowing #art #craft #satisfying",
-  "ly_do": "Video la do AI tao ra duoc nhung lam giong nhu that ve viec do kim luong vao khuon hinh dan guitar.",
+  "hook_3s": "Video shows an artisan shaping hot glowing glass in a metal mold.",
+  "goi_y_caption": "Watch molten glass transform into an incredible jaguar sculpture! 🐆✨ #glassart #crafts #satisfying",
+  "ly_do": "Video thu cong thoi thuy tinh dep mat, phu hop lam noi dung re-upload cho kenh TikTok khong lo mặt.",
   "gemini4": null,
   "videos": [
    {
@@ -32056,9 +32056,39 @@
     "ly_do": "Video la do AI tao ra duoc nhung lam giong nhu that ve viec do kim luong vao khuon hinh dan guitar.",
     "url": "https://www.youtube.com/watch?v=sVIhwKnBTCU",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 9,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nwh": "glass blowing art",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video shows an artisan shaping hot glowing glass in a metal mold.",
+    "goi_y_caption": "Watch molten glass transform into an incredible jaguar sculpture! 🐆✨ #glassart #crafts #satisfying",
+    "ly_do": "Video thu cong thoi thuy tinh dep mat, phu hop lam noi dung re-upload cho kenh TikTok khong lo mặt.",
+    "url": "https://www.youtube.com/watch?v=NB5lMC6IfMU",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "glassblowing art",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video starts with shaping molten glass into a flower petal.",
+    "goi_y_caption": "Watch this master glassblower craft stunning cherry blossoms from molten glass! 🌸🔥 #glassart #diy #craftsmanship",
+    "ly_do": "Video thu cong thuy tinh dep mat, phu hop lam noi dung faceless.",
+    "url": "https://www.youtube.com/watch?v=HRmtO7wXZic",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-22T22:39:01"
+  "luc": "2026-12-22T22:40:03"
  },
  "UCJ5cFr_qmmSmKh0ccBv1IBQ": {
   "cid": "UCJ5cFr_qmmSmKh0ccBv1IBQ",
@@ -32071,9 +32101,9 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Người thợ dùng đục và búa để đục gỗ theo đường viền đã vẽ.",
-  "goi_y_caption": "Kỹ thuật đục gỗ cực đỉnh và mãn nhãn! #woodworking #diy #satisfying",
-  "ly_do": "Video thủ công gỗ sạch sẽ, thỏa mãn, không vi phạm chính sách.",
+  "hook_3s": "Hand carving wood with a chisel creating satisfying ASMR sounds.",
+  "goi_y_caption": "Satisfying wood carving technique! #woodworking #asmr #crafts",
+  "ly_do": "Video thủ công gỗ có âm thanh ASMR rất thích hợp làm nội dung reupload cho kênh TikTok.",
   "gemini4": {
    "dat": true,
    "ly_do": "Video đục gỗ ASMR thật rất cuốn và thư giãn, không có lời thoại hay vi phạm.",
@@ -32116,9 +32146,39 @@
     "ly_do": "Video thoa man tieu chi, noi dung lam do go thu cong asmr.",
     "url": "https://www.youtube.com/watch?v=UKbdRCXskXI",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "wood carving",
+    "kieu_noi_dung": "asmr",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Hand carving wood with a chisel creating satisfying ASMR sounds.",
+    "goi_y_caption": "Satisfying wood carving technique! #woodworking #asmr #crafts",
+    "ly_do": "Video thủ công gỗ có âm thanh ASMR rất thích hợp làm nội dung reupload cho kênh TikTok.",
+    "url": "https://www.youtube.com/watch?v=S1tkTejTeMc",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "woodworking asmr",
+    "kieu_noi_dung": "asmr",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "am thanh duc go tho mang lai cam giac thoa man",
+    "goi_y_caption": "Xem video nay de giai toa cang thang #woodworking #satisfying #asmr",
+    "ly_do": "Video ASMR che tac go thu vi va thoa man, phu hop lam noi dung chia se.",
+    "url": "https://www.youtube.com/watch?v=QBfeGDs3Umo",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-22T22:39:41"
+  "luc": "2026-12-22T22:40:23"
  },
  "UC_4eAzO0eud9QXzvD1YvK6g": {
   "cid": "UC_4eAzO0eud9QXzvD1YvK6g",
@@ -32131,9 +32191,9 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Quá trình nhào nặn cục đất sét tím thành hình Siren Head trong 10 giây.",
-  "goi_y_caption": "Sculpting Siren Head from one clay bar! 💜🚨",
-  "ly_do": "Video làm đồ thủ công từ đất sét hoàn toàn phù hợp để reup.",
+  "hook_3s": "Video nặn đất nheo thu hút ngay từ giây đầu tiên với hình ảnh biến đổi nhanh.",
+  "goi_y_caption": "Biến đổi cục đất sét thành Siren Head siêu đỉnh trong 10 giây! 🚨",
+  "ly_do": "Video thoả mãn các tiêu chí làm nội dung nghệ thuật thủ công không vi phạm bản quyền.",
   "gemini4": {
    "dat": true,
    "ly_do": "Video nặn đất sét biến hình Siren Head thành 2 quái vật ngắn gọn, dễ hiểu, không có lỗi vi phạm hay watermark.",
@@ -32176,9 +32236,39 @@
     "ly_do": "Video sáng tạo thủ công đất nặn thú vị, hợp nâng tầm tài khoản faceless.",
     "url": "https://www.youtube.com/watch?v=nil5wQKY5t8",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "clay sculpting",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video thoả mãn các tiêu chí làm nội dung nghệ thuật thủ công không vi phạm bản quyền.",
+    "url": "https://www.youtube.com/watch?v=gtigwufd-1Q",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "clay sculpting",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video nặn đất nheo thu hút ngay từ giây đầu tiên với hình ảnh biến đổi nhanh.",
+    "goi_y_caption": "Biến đổi cục đất sét thành Siren Head siêu đỉnh trong 10 giây! 🚨",
+    "ly_do": "Video thủ công nặn đất sét an toàn, hấp dẫn và dễ thu hút lượt xem.",
+    "url": "https://www.youtube.com/watch?v=F-2OKgEdcjE",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-22T22:40:14"
+  "luc": "2026-12-22T22:40:34"
  },
  "UCDyF3ZFZSe4-jRaJ-C8HOsQ": {
   "cid": "UCDyF3ZFZSe4-jRaJ-C8HOsQ",
@@ -32295,14 +32385,14 @@
   "ten": "Wood Lathe Workshop",
   "dat": true,
   "diem": 8.0,
-  "chu_de_lon": "meo vat / DIY",
-  "ngach_nho": "woodturning craft",
+  "chu_de_lon": "nghe thuat / thu cong",
+  "ngach_nho": "woodturning vase craft",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Crafting a wooden bowl from pallet planks using a lathe.",
-  "goi_y_caption": "Turning old pallet wood into a beautiful bowl! 🪵✨ #woodworking #DIY #craft #ASMR",
-  "ly_do": "Video huong dan che tac do go thu cong, noi dung DIY hap dan va khong vi pham chinh sach.",
+  "hook_3s": "The craftsman uses a mini chainsaw to cut a piece of raw red cedar log.",
+  "goi_y_caption": "Turning a raw red cedar log into a stunning handmade vase! 🪵✨ #woodturning #crafts #diy",
+  "ly_do": "Video thủ công làm đồ gỗ mỹ nghệ thỏa mãn người xem, không vi phạm chính sách.",
   "gemini4": {
    "dat": true,
    "ly_do": "Video quay cận cảnh bình gỗ tiện vân tự nhiên đẹp, không có watermark hay nội dung vi phạm.",
@@ -32345,9 +32435,39 @@
     "ly_do": "Video quay cận cảnh sản phẩm mộc thủ công xoay tròn đẹp mắt, không vi phạm.",
     "url": "https://www.youtube.com/watch?v=NtnftXK3cRM",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "woodturning vase craft",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The craftsman uses a mini chainsaw to cut a piece of raw red cedar log.",
+    "goi_y_caption": "Turning a raw red cedar log into a stunning handmade vase! 🪵✨ #woodturning #crafts #diy",
+    "ly_do": "Video thủ công làm đồ gỗ mỹ nghệ thỏa mãn người xem, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=If4AunMUlE8",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "woodturning",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video shows a craftsman handling a raw piece of wood with bark before turning it on a lathe.",
+    "goi_y_caption": "Turning a raw log into a stunning wooden bowl! 🪵✨ #woodworking #crafts",
+    "ly_do": "Video thu công chế tác gỗ mộc mạc và hấp dẫn, hoàn toàn phù hợp để đăng lại kênh faceless.",
+    "url": "https://www.youtube.com/watch?v=hYPiq0J_P_Q",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-22T22:41:27"
+  "luc": "2026-12-22T22:40:59"
  },
  "UCPFsS72cGw0GgEpDb52xKSQ": {
   "cid": "UCPFsS72cGw0GgEpDb52xKSQ",
@@ -32356,13 +32476,13 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "do an",
-  "ngach_nho": "diet food comparison",
+  "ngach_nho": "healthy food tier list",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "So sánh thực phẩm giàu protein cho người giàu và người nghèo",
-  "goi_y_caption": "Rich vs Poor Diet Tier List 💸🥗 Bạn chọn loại nào? #shorts #diet #food",
-  "ly_do": "Video tổng hợp trực quan so sánh các loại thực phẩm theo phân khúc giàu nghèo, hoàn toàn phù hợp đăng lại TikTok.",
+  "hook_3s": "If you're rich, eat chicken breast for protein.",
+  "goi_y_caption": "Rich vs Poor Diet! Which tier are you on? 🥗💸 #shorts #food #diet",
+  "ly_do": "Video video so sanh che do an lanh manh giua nguoi giau va nguoi ngheo phu hop lam noi dung re-up.",
   "gemini4": {
    "dat": true,
    "ly_do": "Video tổng hợp so sánh đồ ăn đắt nhất và rẻ nhất rất dễ hiểu, hình ảnh hấp dẫn và không có watermark hay vi phạm.",
@@ -32405,8 +32525,147 @@
     "ly_do": "Video noi ve cac mon an dat nhat va re nhat tren the gioi, phu hop de lam content do an cho kenh TikTok faceless.",
     "url": "https://www.youtube.com/watch?v=CwRBNEWGgKc",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "do an",
+    "ngach_nho": "healthy food tier list",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "If you're rich, eat chicken breast for protein.",
+    "goi_y_caption": "Rich vs Poor Diet! Which tier are you on? 🥗💸 #shorts #food #diet",
+    "ly_do": "Video video so sanh che do an lanh manh giua nguoi giau va nguoi ngheo phu hop lam noi dung re-up.",
+    "url": "https://www.youtube.com/watch?v=AG72iTWApSc",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "do an",
+    "ngach_nho": "facts about fruit consumption by country",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The country which eats most bananas in the world is Uganda",
+    "goi_y_caption": "Did you know which countries eat the most and least of these fruits? 🤯🌍 #fruits #facts #shorts",
+    "ly_do": "Video chia sẻ kiến thức thú vị về ẩm thực và các loại trái cây trên thế giới, phù hợp reupload.",
+    "url": "https://www.youtube.com/watch?v=iPLRP85E9oU",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-22T22:42:32"
+  "luc": "2026-12-22T22:41:19"
+ },
+ "UCs8aFalGsl9zNW3CEI5h3sg": {
+  "cid": "UCs8aFalGsl9zNW3CEI5h3sg",
+  "handle": "@Sergiocalvominiatures",
+  "ten": "Sergio Calvo Miniatures",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "nghe thuat / thu cong",
+  "ngach_nho": "figure painting",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Quá trình sơn và tạo hình cho chiếc áo choàng của Superman cực kỳ tỉ mỉ và chi tiết.",
+  "goi_y_caption": "How I Paint Superman's Cape to Look Like It's MOVING 🦸‍♂️🔥 #diy #painting #superman",
+  "ly_do": "Video hướng dẫn sơn mô hình Superman thủ công rất cuốn hút và phù hợp để làm nội dung faceless.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "figure painting",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Quá trình sơn và tạo hình cho chiếc áo choàng của Superman cực kỳ tỉ mỉ và chi tiết.",
+    "goi_y_caption": "How I Paint Superman's Cape to Look Like It's MOVING 🦸‍♂️🔥 #diy #painting #superman",
+    "ly_do": "Video hướng dẫn sơn mô hình Superman thủ công rất cuốn hút và phù hợp để làm nội dung faceless.",
+    "url": "https://www.youtube.com/watch?v=afxqWPIC91I",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "miniature painting",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Quá trình tô màu chi tiết cực kỳ tỉ mỉ và chân thực trên mô hình chiến binh.",
+    "goi_y_caption": "Nghệ thuật vẽ mô hình đỉnh cao, biến nhựa vô tri thành tác phẩm sống động! 🎨🔥",
+    "ly_do": "Video hướng dẫn nghệ thuật thủ công vẽ mô hình cực kỳ mãn nhãn và không vi phạm bất kỳ tiêu chuẩn nào.",
+    "url": "https://www.youtube.com/watch?v=nBMnkgBctGM",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T22:40:46"
+ },
+ "UCG6dWZW9GDem3IqV6llq3IQ": {
+  "cid": "UCG6dWZW9GDem3IqV6llq3IQ",
+  "handle": "@LawBreakdown2D",
+  "ten": "Law Breakdown",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "do an",
+  "ngach_nho": "cat rescue feeding",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Can an all-you-can-eat buffet kick you out for eating too much?",
+  "goi_y_caption": "Buffet truoc mat ban co dam duoi vi an qua nhieu?",
+  "ly_do": "Video phu hop de phat trien kenh TikTok khong lo mat.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay cảnh thật cảm động đầu bếp cho mèo hoang ăn, có lồng tiếng Anh và phụ đề rõ ràng, không vi phạm quy tắc.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "do an",
+    "ngach_nwo": "luat an uong",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Can an all-you-can-eat buffet kick you out for eating too much?",
+    "goi_y_caption": "Buffet truoc mat ban co dam duoi vi an qua nhieu?",
+    "ly_do": "Video phu hop de phat trien kenh TikTok khong lo mat.",
+    "url": "https://www.youtube.com/watch?v=YlepPEaUfcw",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "cat rescue feeding",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A restaurant owner feeds a stray cat looking through the glass window.",
+    "goi_y_caption": "This kind chef couldn't ignore a hungry kitty! 🥺🐱 #shorts #cat",
+    "ly_do": "Video thu cưng ý nghĩa, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=RvcDUWNNJ8Y",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T22:43:07"
  }
 }

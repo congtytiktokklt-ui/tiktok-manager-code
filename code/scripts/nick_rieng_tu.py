@@ -5,7 +5,7 @@
     py -X utf8 scripts/nick_rieng_tu.py 148 146 --that      # mo tung nick, tat cong tac Private account, tai lai trang kiem
 
 Chi dung cong tac Private account, khong doi gi khac. Ket qua: data/rieng_tu/ket_qua.json.
-Nick da doi sang cong khai (kiem tren trang) thi khong bao lai du DB app con cu.
+Sua xong goi check_info de DB app cap nhat isPrivate.
 """
 import datetime as dt
 import json
@@ -33,6 +33,8 @@ return JSON.stringify({co:true,bat:s.checked===true||s.getAttribute('aria-checke
 JS_XN = """(()=>{if(!document.body.innerText.includes('Switch to public account'))return 'null';
 const b=[...document.querySelectorAll('button')].find(e=>e.textContent.trim()==='Confirm');if(!b)return 'null';
 const r=b.getBoundingClientRect();return JSON.stringify({x:r.x+r.width/2,y:r.y+r.height/2})})()"""
+JS_NGU = """(()=>{const b=[...document.querySelectorAll('button')].find(e=>e.textContent.trim()==='Return for now');if(!b)return 'null';
+const r=b.getBoundingClientRect();return r.width?JSON.stringify({x:r.x+r.width/2,y:r.y+r.height/2}):'null'})()"""
 
 
 def goi(ten, a, t=120):
@@ -49,24 +51,30 @@ def doc_kq():
 
 
 def do():
-    """[(pid, bat_lich)] nick app ghi isPrivate, tru nick da kiem cong khai."""
-    c = sqlite3.connect(f"file:{DB}?mode=ro", uri=True); kq = doc_kq(); ra = []
+    """[(pid, bat_lich)] nick app ghi isPrivate."""
+    c = sqlite3.connect(f"file:{DB}?mode=ro", uri=True); ra = []
     q = ("select p.id, p.tiktok_account, coalesce(s.enabled,0) from profiles p left join profile_schedules s on s.profile_id=p.id "
          "left join folders f on f.id=p.folder_id where p.deleted_at is null and coalesce(f.name,'')<>'Acc ĐÃ BÁN'")
     for p, t, e in c.execute(q):
         try: u = (json.loads(t or "{}") or {}).get("user") or {}
         except ValueError: continue
-        if u.get("isPrivate") and kq.get(str(p), {}).get("kq") != "ok": ra.append((p, e))
+        if u.get("isPrivate"): ra.append((p, e))
     return ra
+
+
+def qua_gio_ngu(p):
+    """Man "Sleep hours" (nick khai tuoi teen) che trang → bam "Return for now"."""
+    n = json.loads(goi("browser_eval", {"profile": p, "script": JS_NGU})["value"])
+    if n: goi("browser_call", {"profile": p, "method": "click", "args": [n]}); print(f"  #{p}: qua man Sleep hours"); time.sleep(4)
 
 
 def mo_trang(p):
     goi("browser_goto", {"profile": p, "url": "https://www.tiktok.com/setting", "waitUntil": "domcontentloaded"})
     for _ in range(12):
-        time.sleep(3)
+        time.sleep(3); qua_gio_ngu(p)
         d = json.loads(goi("browser_eval", {"profile": p, "script": JS_DOC})["value"])
         if d["co"]:
-            time.sleep(2); return json.loads(goi("browser_eval", {"profile": p, "script": JS_DOC})["value"])
+            time.sleep(4); qua_gio_ngu(p); return json.loads(goi("browser_eval", {"profile": p, "script": JS_DOC})["value"])
     raise RuntimeError(f"khong thay cong tac Private account ({d.get('u')})")
 
 
@@ -101,6 +109,9 @@ def main():
             kq = doc_kq(); kq[str(p)] = {"kq": k, "mo_ta": m, "luc": f"{dt.datetime.now():%Y-%m-%d %H:%M}"}
             json.dump(kq, open(KQ, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             print(f"#{p}: {k} - {m}")
+            if k == "ok":
+                try: goi("check_info", {"profiles": [p]}, 180)
+                except Exception as e: print("  check_info loi:", e)
         return
     r = do(); bat = [p for p, e in r if e]; tat = [p for p, e in r if not e]
     print(f"Riêng tư: {len(bat)} nick đang bật lịch {bat}, {len(tat)} nick tắt lịch {tat}")

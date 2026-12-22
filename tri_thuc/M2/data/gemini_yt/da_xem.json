@@ -18087,5 +18087,690 @@
    }
   ],
   "luc": "2026-12-21T23:21:02"
+ },
+ "UC4b7LRyeMlfVm596Ww0Hf6w": {
+  "cid": "UC4b7LRyeMlfVm596Ww0Hf6w",
+  "handle": "@avenuanimations",
+  "ten": "Avenu Animations",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "thu cung",
+  "ngach_nho": "funny cat animation",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Video hoat hinh hai huoc ve chu meo va chuot trong noi",
+  "goi_y_caption": "Surprised cat moment! #catlovers #funnycats",
+  "ly_do": "Video hoat hinh hai huoc ve meo, phu hop cho kenh thu cung giai tri.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video meme hoạt hình hài hước, ngắn gọn, không dính watermark hay vi phạm chính sách.",
+   "diem": 6,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "other",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "funny cat animation",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video hoat hinh hai huoc ve chu meo va chuot trong noi",
+    "goi_y_caption": "Surprised cat moment! #catlovers #funnycats",
+    "ly_do": "Video hoat hinh hai huoc ve meo, phu hop cho kenh thu cung giai tri.",
+    "url": "https://www.youtube.com/watch?v=_nsT60C4k_E",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "funny animation meme",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video mở đầu bằng cảnh quay dưới nước hài hước.",
+    "goi_y_caption": "Khi bạn đi bơi và nhận ra mình không đơn độc! 🦈😂 #shorts",
+    "ly_do": "Video meme hoạt hình hài hước, không vi phạm chính sách và phù hợp để đăng lại.",
+    "url": "https://www.youtube.com/watch?v=bIR_C-t1VFM",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T12:11:48"
+ },
+ "UCSfce0F0Wma_SBogB1wKkKw": {
+  "cid": "UCSfce0F0Wma_SBogB1wKkKw",
+  "handle": "@rangojalex",
+  "ten": "Rango Jalex",
+  "dat": false,
+  "diem": 5.0,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "gaming short",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "cartoons for children"
+  ],
+  "hook_3s": "Video sử dụng nhân vật hoạt hình 3D kỳ lạ và cốt truyện phi lý.",
+  "goi_y_caption": "Trò chơi Block Blast kết hợp hoạt hình hài hước.",
+  "ly_do": "Video sử dụng phong cách hoạt hình 3D và nhân vật dạng cartoon phù hợp cho trẻ em.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "gaming short",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "cartoons for children"
+    ],
+    "hook_3s": "Video sử dụng nhân vật hoạt hình 3D kỳ lạ và cốt truyện phi lý.",
+    "goi_y_caption": "Trò chơi Block Blast kết hợp hoạt hình hài hước.",
+    "ly_do": "Video sử dụng phong cách hoạt hình 3D và nhân vật dạng cartoon phù hợp cho trẻ em.",
+    "url": "https://www.youtube.com/watch?v=Ae5-vP4y7v4",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "game prank",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Nguời dùng đẩy ngã nhân vật hoạt hình béo phì trong game.",
+    "goi_y_caption": "Khi bạn lỡ tay prank nhầm 'ông hoàng' ây dà #shorts",
+    "ly_do": "Video game hài hước không vi phạm chính sách nội dung.",
+    "url": "https://www.youtube.com/watch?v=rjpTjfHwGCo",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T12:12:01"
+ },
+ "UCZpvLeZDtm8mmmvwgBrNVyg": {
+  "cid": "UCZpvLeZDtm8mmmvwgBrNVyg",
+  "handle": "@klrproductions",
+  "ten": "KLR Productions",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "hai",
+  "ngach_nho": "funny animals voiceover",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Những chú cú mèo ngộ nghĩnh mở đầu video gây tò mò.",
+  "goi_y_caption": "Những khoảnh khắc hài hước khó đỡ của thế giới động vật! #funnyanimals #haihuoc #cute",
+  "ly_do": "Video tổng hợp các khoảnh khắc động vật hài hước lồng tiếng vui nhộn, phù hợp để phát triển kênh TikTok giải trí.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video tổng hợp lồng tiếng hài hước cho thú cưng bằng tiếng Anh, không dính bản quyền hay watermark.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "compilation",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "funny animals voiceover",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Những chú cú mèo ngộ nghĩnh mở đầu video gây tò mò.",
+    "goi_y_caption": "Những khoảnh khắc hài hước khó đỡ của thế giới động vật! #funnyanimals #haihuoc #cute",
+    "ly_do": "Video tổng hợp các khoảnh khắc động vật hài hước lồng tiếng vui nhộn, phù hợp để phát triển kênh TikTok giải trí.",
+    "url": "https://www.youtube.com/watch?v=bMHisWzyhqQ",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "funny pets",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video mở đầu bằng đoạn hội thoại hài hước giữa một chú chó và một con ngỗng với giọng lồng tiếng vui nhộn.",
+    "goi_y_caption": "Khi thú cưng nhà bạn bắt đầu buôn chuyện bảo hiểm! 🐶🦆 #funny #pets #thucung",
+    "ly_do": "Video nội dung thú cưng hài hước, không vi phạm chính sách và phù hợp phát triển kênh TikTok.",
+    "url": "https://www.youtube.com/watch?v=NavO2e0ubzw",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T12:12:37"
+ },
+ "UCm75l1wjkt4xcudq43unMVg": {
+  "cid": "UCm75l1wjkt4xcudq43unMVg",
+  "handle": "@lukeandalexis",
+  "ten": "Luke and Alexis",
+  "dat": false,
+  "diem": 8.0,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "holiday DIY challenge",
+  "faceless": false,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "A couple competes to build the better Christmas tree with a $20 budget.",
+  "goi_y_caption": "Who built the better Christmas tree? Let us know in the comments! 🎄✨ #couple #relationship #christmas #shorts",
+  "ly_do": "Video phu hop de lam lai cho kenh TikTok khong loai tru.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "holiday DIY challenge",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A couple competes to build the better Christmas tree with a $20 budget.",
+    "goi_y_caption": "Who built the better Christmas tree? Let us know in the comments! 🎄✨ #couple #relationship #christmas #shorts",
+    "ly_do": "Video phu hop de lam lai cho kenh TikTok khong loai tru.",
+    "url": "https://www.youtube.com/watch?v=nfmBEVczFwc",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "couple challenge",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Vợ chồng thử thách nước 'với tôi' và 'không có tôi' cực hài hước.",
+    "goi_y_caption": "Vợ chồng làm thử thách chọn đi chơi 'có em' hay 'không có em' cười xỉu #couple #relationship #challenge",
+    "ly_do": "Video hài hước về cặp đôi, phù hợp đăng kênh TikTok giải trí.",
+    "url": "https://www.youtube.com/watch?v=YAUqLNUXNLo",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T12:12:55"
+ },
+ "UCO-s9MFWm8ghwrcYIMAjDSw": {
+  "cid": "UCO-s9MFWm8ghwrcYIMAjDSw",
+  "handle": "@ringodanyan",
+  "ten": "링고다냥",
+  "dat": true,
+  "diem": 8.5,
+  "chu_de_lon": "thu cung",
+  "ngach_nho": "cats",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Video mở đầu với hai chú mèo đáng yêu bên cây thông Noel và dòng chữ thu hút người xem.",
+  "goi_y_caption": "Blink and the baby isn't so little anymore 🥺❤️ #shorts #cat #funny",
+  "ly_do": "Video ngắn về thú cưng có hình ảnh rõ nét và phù hợp để phát triển kênh TikTok.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video tong hop cac khoanh khac de thuong va hai huoc cua chu meo, nhac nen vui nhon, khong co loi thoai va khong vi pham.",
+   "diem": 9,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "compilation",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "cats",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video mở đầu với hai chú mèo đáng yêu bên cây thông Noel và dòng chữ thu hút người xem.",
+    "goi_y_caption": "Blink and the baby isn't so little anymore 🥺❤️ #shorts #cat #funny",
+    "ly_do": "Video ngắn về thú cưng có hình ảnh rõ nét và phù hợp để phát triển kênh TikTok.",
+    "url": "https://www.youtube.com/watch?v=KnvoDJurpV0",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 9,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "funny cats",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video starts with a close-up of a cute cat getting petted by its owner, immediately hooking pet lovers.",
+    "goi_y_caption": "Zero survival instincts detected 😭🐱 #cat #funny #shorts",
+    "ly_do": "Video hài hước về chú mèo cưng phù hợp với kênh nội dung thú cưng.",
+    "url": "https://www.youtube.com/watch?v=Zc7P0Ctde5Q",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T12:13:29"
+ },
+ "UComixMLYkSsvlkyawa045IQ": {
+  "cid": "UComixMLYkSsvlkyawa045IQ",
+  "handle": "@mycreaturehaven",
+  "ten": "Creature Haven",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "thu cung",
+  "ngach_nho": "horse riding",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "What happens when you try horseback riding for a year?",
+  "goi_y_caption": "What happens when you try horseback riding for a year? 🐎😂 #HorseRiding #HorsebackRiding",
+  "ly_do": "Video thu cưng hài hước, không vi phạm chính sách.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video động vật hoang dã faceless có phụ đề tiếng Anh dễ xem, không watermark hay vi phạm.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "compilation",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "horse riding",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "What happens when you try horseback riding for a year?",
+    "goi_y_caption": "What happens when you try horseback riding for a year? 🐎😂 #HorseRiding #HorsebackRiding",
+    "ly_do": "Video thu cưng hài hước, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=RP_jyMZ-jq8",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "động vật hoang dã",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video chia sẻ sự thật thú vị về loài sói xám với hình ảnh trực quan sinh động.",
+    "goi_y_caption": "Tại sao một số chú sói lại rời đàn để trở thành 'sói cô độc'? Tìm hiểu ngay sự thật thú vị về loài sói xám! 🐺 #GrayWolf #WolfFacts #LoneWolf #WildlifeFacts",
+    "ly_do": "Video cung cấp kiến thức khoa học về động vật hoang dã, hình ảnh chất lượng và không vi phạm bất kỳ tiêu chuẩn nào.",
+    "url": "https://www.youtube.com/watch?v=SZyO8kBo6VM",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T12:14:09"
+ },
+ "UCXTImOeex-KW2pjiCV7nIeg": {
+  "cid": "UCXTImOeex-KW2pjiCV7nIeg",
+  "handle": "@mochapom",
+  "ten": "Mocha Pom",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "thu cung",
+  "ngach_nho": "thu cung",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Cho xem nhõng đôi lông mày giả ngộ nghĩnh cho chó cưng",
+  "goi_y_caption": "Cùng thử trào lưu lông mày mới cho cúc cưng nha! #dog #pets #trend",
+  "ly_do": "Video thú cưng nhẹ nhàng, không vi phạm chính sách.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video thú cưng dễ thương, hài hước, bắt trend tốt, không vi phạm hay watermark nền tảng khác.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "thu cung",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video thú cưng nhẹ nhàng, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=AStbmgAv6bc",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "dog trends",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Cho xem nhõng đôi lông mày giả ngộ nghĩnh cho chó cưng",
+    "goi_y_caption": "Cùng thử trào lưu lông mày mới cho cúc cưng nha! #dog #pets #trend",
+    "ly_do": "Video thu cưng đáng yêu, phù hợp re-up cho kênh faceless TikTok.",
+    "url": "https://www.youtube.com/watch?v=ximKTNoqUso",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T12:14:47"
+ },
+ "UCwsnjnb5-SqXMkZlf9G9l-w": {
+  "cid": "UCwsnjnb5-SqXMkZlf9G9l-w",
+  "handle": "@guineapigsadventures",
+  "ten": "Guinea Pigs Adventures",
+  "dat": false,
+  "diem": 5.5,
+  "chu_de_lon": "thu cung",
+  "ngach_nho": "",
+  "faceless": false,
+  "co_watermark": false,
+  "vi_pham": [
+   "talking-head expert/personal-brand vlog"
+  ],
+  "hook_3s": "Người đàn ông cầm chú chuột lang trên tay và giới thiệu cách làm cà phê chuột lang.",
+  "goi_y_caption": "How to make guinea pig coffee! Would you try this? ☕🐹",
+  "ly_do": "Video hài hước về thú cưng (chuột lang) làm món cà phê vui nhộn, phù hợp reupload lên kênh TikTok chủ đề thú cưng.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "chu_de_lon": "thu cung",
+    "ngach_niche": "guinea pig",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người đàn ông cầm chú chuột lang trên tay và giới thiệu cách làm cà phê chuột lang.",
+    "goi_y_caption": "How to make guinea pig coffee! Would you try this? ☕🐹",
+    "ly_do": "Video hài hước về thú cưng (chuột lang) làm món cà phê vui nhộn, phù hợp reupload lên kênh TikTok chủ đề thú cưng.",
+    "url": "https://www.youtube.com/watch?v=PZ19tOfRb4k",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "thu cung",
+    "ngach_nwo": "guinea pig care",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "Here's how I got the most friendly and cuddly guinea pigs in the world.",
+    "goi_y_caption": "",
+    "ly_do": "Video nay thuoc the loai talking-head vlog ca nhan, khong phu hop de lam kenh tiktok an danh.",
+    "url": "https://www.youtube.com/watch?v=FmQ7gwDT5l4",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T12:14:56"
+ },
+ "UCCunKEIs5LRWRsDWAJVl0-g": {
+  "cid": "UCCunKEIs5LRWRsDWAJVl0-g",
+  "handle": "@peuplesdeterre",
+  "ten": "BrainCellsLeft4003",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "thu cung",
+  "ngach_nho": "thu cung hai huoc",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Chu nhan su dung tai cho de lau bat dia",
+  "goi_y_caption": "The dog's ears are so handy! 😂 #pets #funny #shorts",
+  "ly_do": "Video thu cung hài hước, phu hop lam noi dung re-up tang follow cho TikTok.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video hai ngan ve thu cung co phu de tieng Anh ro rang, khong co watermark nen tang khac hay vi pham.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "pov",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "thu cung hai huoc",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Chu nhan su dung tai cho de lau bat dia",
+    "goi_y_caption": "The dog's ears are so handy! 😂 #pets #funny #shorts",
+    "ly_do": "Video thu cung hài hước, phu hop lam noi dung re-up tang follow cho TikTok.",
+    "url": "https://www.youtube.com/watch?v=iGAmc8czC1g",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "dog pov skit",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video mở đầu với tình huống hài hước giữa người chủ và chú chó.",
+    "goi_y_caption": "Did he really just kiss the dog? 😂 #pov #shorts #relatable",
+    "ly_do": "Video hài hước về thú cưng phù hợp để phát triển kênh TikTok faceless.",
+    "url": "https://www.youtube.com/watch?v=NVKlu0KYSV4",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T12:15:31"
+ },
+ "UCJYbKCSTv0Z14UDqNjLLYyw": {
+  "cid": "UCJYbKCSTv0Z14UDqNjLLYyw",
+  "handle": "@vfunkerv",
+  "ten": "vfunkerv",
+  "dat": false,
+  "diem": 4.0,
+  "chu_de_lon": "hai",
+  "ngach_nho": "animation sketch",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "cartoons"
+  ],
+  "hook_3s": "When artists stop being relatable",
+  "goi_y_caption": "When artists stop being relatable 😂 #shorts #funny #animation",
+  "ly_do": "Video sử dụng hoạt hình (cartoons), thuộc danh mục vi phạm hard reject.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 3,
+    "chu_de_lon": "hai",
+    "ngach_nho": "animation sketch",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "cartoons"
+    ],
+    "hook_3s": "When artists stop being relatable",
+    "goi_y_caption": "When artists stop being relatable 😂 #shorts #funny #animation",
+    "ly_do": "Video sử dụng hoạt hình (cartoons), thuộc danh mục vi phạm hard reject.",
+    "url": "https://www.youtube.com/watch?v=rjou6-OISP4",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "hai",
+    "ngach_nhoe": "animation skit",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "cartoons"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video sử dụng hoạt hình (cartoon), vi phạm tiêu chí kiểm duyệt.",
+    "url": "https://www.youtube.com/watch?v=f3lTmpVUe1s",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T12:15:46"
+ },
+ "UCbGoWrcyz3nbQ677KDoYyMg": {
+  "cid": "UCbGoWrcyz3nbQ677KDoYyMg",
+  "handle": "@kelbyilana",
+  "ten": "kelby ilana",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "thu cung",
+  "ngach_nho": "funny frogs",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "funny video compilation of frogs making weird sounds and reacting to people and animals",
+  "goi_y_caption": "These funny frogs are so hilarious! 🐸😂 #frog #animals #funny #cute",
+  "ly_do": "Video tổng hợp các khoảnh khắc hài hước và dễ thương của loài ếch, rất phù hợp để làm nội dung giải trí cho kênh thú cưng.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video tổng hợp khoảnh khắc vợ tặng bất ngờ chó con cho chồng rất cảm động, dễ hút view và không dính vi phạm.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "compilation",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "funny frogs",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "funny video compilation of frogs making weird sounds and reacting to people and animals",
+    "goi_y_caption": "These funny frogs are so hilarious! 🐸😂 #frog #animals #funny #cute",
+    "ly_do": "Video tổng hợp các khoảnh khắc hài hước và dễ thương của loài ếch, rất phù hợp để làm nội dung giải trí cho kênh thú cưng.",
+    "url": "https://www.youtube.com/watch?v=-gacQ0Nd1x4",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "dogs",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video ghi lại những khoảnh khắc bất ngờ khi người chồng nhận được quà là một chú cún con từ vợ.",
+    "goi_y_caption": "Phản ứng nghẹn ngào và hạnh phúc tột cùng của những ông chồng khi nhận được bất ngờ đặc biệt từ vợ! 😭🐶 #couple #husband #wife #gift #dog",
+    "ly_do": "Video tổng hợp cảm xúc bất ngờ khi nhận quà thú cưng, nội dung phù hợp và không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=fndC_Qt4__g",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T12:16:57"
+ },
+ "UCOTFyq9dWeQdaRleHeiJHDw": {
+  "cid": "UCOTFyq9dWeQdaRleHeiJHDw",
+  "handle": "@caseyandtessetpapa",
+  "ten": "Casey & Tess (et Papa)",
+  "dat": false,
+  "diem": 5.0,
+  "chu_de_lon": "hai",
+  "ngach_nho": "sketch hài gia đình",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "non-English spoken content required to understand"
+  ],
+  "hook_3s": "Nhân vật hóa trang thành Spider-Man cứu người trong tình huống hài hước.",
+  "goi_y_caption": "POV khi bạn tưởng nhà có Spider-Man thực thụ nhưng cái kết bất ngờ! 😂 #humour #spiderman #drole",
+  "ly_do": "Video sử dụng tiếng Pháp là ngôn ngữ chính để hiểu nội dung tiểu phẩm hài, không phù hợp cho tài khoản tiếng Anh.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 5,
+    "chu_de_lon": "hai",
+    "ngach_nho": "sketch hài gia đình",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "non-English spoken content required to understand"
+    ],
+    "hook_3s": "Nhân vật hóa trang thành Spider-Man cứu người trong tình huống hài hước.",
+    "goi_y_caption": "POV khi bạn tưởng nhà có Spider-Man thực thụ nhưng cái kết bất ngờ! 😂 #humour #spiderman #drole",
+    "ly_do": "Video sử dụng tiếng Pháp là ngôn ngữ chính để hiểu nội dung tiểu phẩm hài, không phù hợp cho tài khoản tiếng Anh.",
+    "url": "https://www.youtube.com/watch?v=oUpTitYQQzQ",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "hai",
+    "ngach_nho": "humorous family skits",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "non-English spoken content required to understand"
+    ],
+    "hook_3s": "A girl talking about playing board games with her dad in French.",
+    "goi_y_caption": "When playing board games with dad goes wild! 🤣 #shorts #humor #dad",
+    "ly_do": "Video sử dụng tiếng Pháp nên không phù hợp để reup cho kênh tiếng Anh.",
+    "url": "https://www.youtube.com/watch?v=MIcNoBwTz18",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T12:17:14"
  }
 }

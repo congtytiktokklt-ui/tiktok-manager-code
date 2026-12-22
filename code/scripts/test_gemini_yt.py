@@ -31,6 +31,7 @@ class ThuGemini(unittest.TestCase):
         self.xem = self.goc / "da_xem.json"
         self.chan(g, "DA_XEM", str(self.xem))
         self.chan(g, "HANG_DOI", str(self.goc / "hang_doi.json"))
+        self.chan(g, "CHAY_LOCK", str(self.goc / "khoa.json"))
         self.chan(m.t, "DANH_GIA", self.kho)
         self.chan(web_app, "DA", str(self.goc))
         self.chan(g, "gemini4_con_luot", lambda: False)
@@ -169,6 +170,20 @@ class ThuGemini(unittest.TestCase):
         self.chan(g, "_viec_giao", [True])
         self.assertEqual(g.gemini_goi(chu, viec="loc_tieu_de", model="m")[2], "agy_neon")
         self.assertEqual(goi, ["loc_tieu_de"])
+
+    def test_xoay_chu_de(self):
+        thieu, ts = {"an": 0, "bien": 0, "cau": 0, "quan": 0}, {"quan": 2.5, "cau": 2, "bien": 1, "an": 0.3}
+        self.assertEqual(g.chon_chu_de_xoay(thieu, ts, {}, 2), ["quan", "cau"])
+        da = {"quan": {"luc": "2026-12-22T22:30:00"}, "cau": {"luc": "2026-12-22T22:30:01"}}
+        self.assertEqual(g.chon_chu_de_xoay(thieu, ts, da, 3), ["bien", "an", "quan"])
+
+    def test_loc_tu_khoa_moi(self):
+        import nghi_tu_khoa as n
+        self.assertEqual(n.chuan_key("Gutter  Cleaning Shorts shorts"), "gutter cleaning")
+        kq = {"chu_de": [{"ten": "a", "tu_khoa": ["Tug Boat shorts", "one", "da tim", "tug boat", "epoxy table", "x y"]},
+                         {"ten": "la", "tu_khoa": ["a b"]}, "hong"]}
+        self.assertEqual(n.chon_key(kq, {"a": 2}, {"da tim"}), {"a": ["tug boat", "epoxy table"]})
+        self.assertEqual(n.chon_key(None, {"a": 2}, set()), {})
 
 
 if __name__ == "__main__":

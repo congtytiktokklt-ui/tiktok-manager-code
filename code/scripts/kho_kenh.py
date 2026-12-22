@@ -213,6 +213,8 @@ def tim(muc):
         ra["buoc"].append(dict(tep=tep, ma=ma, giay=round(time.monotonic()-bat_dau)))
         if ma:
             print("Buoc loi", tep, ma)
+    # 22/12: tu khoa cu da tim het + viec tim chu de moi khong con ai goi tu 14/12 → moi dem Gemini Pro nghi tu khoa hep moi + ≤2 chu de moi
+    buoc("nghi_tu_khoa.py", "--that", gioi_han=25 * 60)
     # 22/12: 6 → 24 key: tu khoa ngach hep (tu video dang no) ra ~1,2 kenh dung duoc/key, tu khoa cu da can
     buoc("san_kenh_no.py", "--that", "--so-key", "24", "--so-kenh", "60", gioi_han=40 * 60)
     # 21/12: nghien_cuu_yt (chu de MOI) chuyen ra SAU tim_99_link + gioi han 90 phut. Dem 20/12 no an ~6 gio, tim_99_link

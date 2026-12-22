@@ -17,6 +17,7 @@ Lenh:
 from __future__ import annotations
 
 import collections
+import concurrent.futures
 import datetime as dt
 import itertools
 import json
@@ -25,6 +26,7 @@ import random
 import re
 import statistics as stt
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -361,11 +363,21 @@ AGY_VIDEO_TRAN_NGAY = 40      # viec NEN (soat kho, video no)
 AGY_VIDEO_HAN_SAN = 0.35
 # 22/12: nguoi dung giao chu de ma soat kho da an het 40 luot → phai dung ban nhe, hieu sai. Do that: 40 video = ~2,6% han muc TUAN
 # cua tai khoan Pro → viec nguoi dung giao co tran rieng, dung Gemini 4 cho MOI buoc (hieu de, loc tieu de, xem video).
-AGY_GIAO_TRAN_NGAY = 150
+AGY_GIAO_TRAN_NGAY = 300     # ~27 luot/chu de; san 10% han tuan van giu
 AGY_GIAO_HAN_SAN = 0.10
 AGY_NGHI_MODEL = "gemini-helium-medium"    # hieu de bai, loc tieu de: 1-2 lan/viec, can nghi ky hon
 AGY_NGHI_VIEC = {"hieu_chu_de", "loc_tieu_de"}
 _viec_giao = [False]          # True khi dang lam viec nguoi dung giao
+AGY_SONG_SONG = 3             # so kenh xem cung luc khi lam viec giao
+_khoa_dem = threading.Lock()
+
+
+def _cong_agy(dem: str, ok: bool) -> None:
+    with _khoa_dem:
+        d = _agy_video_dem()
+        d[dem] = d.get(dem, 0) + 1
+        d["hong"] = 0 if ok else d.get("hong", 0) + 1
+        _ghi_json(AGY_VIDEO_DEM, d)
 AGY_VIDEO_DEM = os.path.join(OUT, "agy_video_dem.json")
 
 
@@ -423,11 +435,10 @@ def _agy_xem_video(parts: list[dict], schema_json: bool, viec: str) -> tuple[dic
     dai = any("videoMetadata" in p for p in parts)
     model = AGY_NGHI_MODEL if viec in AGY_NGHI_VIEC else AGY_VIDEO_MODEL
     dem = "giao" if _viec_giao[0] else "n"
-    thu_muc = os.path.join(ag.OUT, "lam_viec", f"vid_{os.getpid()}_{int(time.time() * 1000)}")
+    thu_muc = os.path.join(ag.OUT, "lam_viec", f"vid_{os.getpid()}_{threading.get_ident()}_{int(time.time() * 1000)}")
     os.makedirs(thu_muc, exist_ok=True)
     t0 = time.time()
     am = None
-    d = _agy_video_dem()
     try:
         if url:
             v, am = _tai_short(url, thu_muc, dai)
@@ -446,10 +457,7 @@ def _agy_xem_video(parts: list[dict], schema_json: bool, viec: str) -> tuple[dic
         tl = (r.stdout or "").strip()
         kq = _tach_json(tl) if schema_json else None
         ok = bool(tl) and (kq is not None or not schema_json) and "CANNOT" not in tl[:40]
-        d = _agy_video_dem()
-        d[dem] = d.get(dem, 0) + 1
-        d["hong"] = 0 if ok else d.get("hong", 0) + 1
-        _ghi_json(AGY_VIDEO_DEM, d)
+        _cong_agy(dem, ok)
         _ghi_log({"nguon": "agy_video", "viec": viec, "model": model, "giay": round(time.time() - t0, 1), "ok": ok,
                   "co_am": bool(am), "loi": None if ok else (tl or r.stderr or "")[-200:]})
         if ok:
@@ -457,7 +465,7 @@ def _agy_xem_video(parts: list[dict], schema_json: bool, viec: str) -> tuple[dic
             return kq, tl, "agy_neon"
         return None, tl or (r.stderr or "")[-200:], "agy_video_loi"
     except subprocess.TimeoutExpired:
-        d[dem] = d.get(dem, 0) + 1; d["hong"] = d.get("hong", 0) + 1; _ghi_json(AGY_VIDEO_DEM, d)
+        _cong_agy(dem, False)
         _ghi_log({"nguon": "agy_video", "viec": viec, "ok": False, "loi": "het gio"})
         return None, "agy het gio", "agy_video_loi"
     finally:
@@ -1095,17 +1103,21 @@ def nghien_cuu_chu_de(muc: str, hieu: dict, so: int = 12, that: bool = False) ->
     dat, tham_khao, lech, cho = [], [], [], []
     da_cham = {k["cid"] for k in t.tung_dong(t.DANH_GIA)}
     tranh = t.bo_tranh()
-    for k in (_uu_tien_shorts(ds_uv, so) if hieu.get("kenh_mau") else ds_uv[:so]):
+    chon = _uu_tien_shorts(ds_uv, so) if hieu.get("kenh_mau") else ds_uv[:so]
+    def xem(k):
+        try:
+            return xem_kenh(k["cid"], thong_tin=k, de_bai=de_bai, chi_tham_khao=not hieu["hop_luat"])
+        except Exception as loi:
+            print(f"Chua xem duoc {k['cid']}: {type(loi).__name__}")
+            return {"dat": None}
+    with concurrent.futures.ThreadPoolExecutor(AGY_SONG_SONG if _viec_giao[0] else 1) as nhom_xem:
+        ds_xem = list(nhom_xem.map(xem, chon))
+    for k, x in zip(chon, ds_xem):
         cid = k["cid"]
         ten = k.get("handle") or k.get("ten") or cid
         muc_kenh = {"cid": cid, "handle": k.get("handle"), "ten": ten,
                     "sub": k.get("sub"), "trung_vi": k.get("trung_vi_chung")}
         cu = cid in da_cham or cid in tranh or (k.get("handle") or "").lower() in tranh
-        try:
-            x = xem_kenh(cid, thong_tin=k, de_bai=de_bai, chi_tham_khao=not hieu["hop_luat"])
-        except Exception as loi:
-            print(f"Chua xem duoc {cid}: {type(loi).__name__}")
-            x = {"dat": None}
         if x.get("dat") is None:
             cho.append(ten)
             continue
@@ -1146,13 +1158,23 @@ def nghien_cuu_chu_de(muc: str, hieu: dict, so: int = 12, that: bool = False) ->
     return {**{a: b for a, b in hieu.items() if a not in bo_khoa}, "thong_ke": tk, "bo_vi": lech, "kenh_dat": dat, "tham_khao": tham_khao, "ket_qua": ket_qua}
 
 
+XOAY_CHU_DE = os.path.join(OUT, "xoay_chu_de.json")
+
+
+def chon_chu_de_xoay(thieu: dict, trong_so: dict, xoay: dict, so: int = 3) -> list[str]:
+    """22/12: truoc lay 3 chu de dau BANG CHU CAI → dem nao cung 'an uong, ao thuat, cong viec' + 8 key cu.
+    Nay: chu de lau chua tim nhat truoc, cung ngay thi chu de keo fl tot truoc."""
+    return sorted(thieu, key=lambda cd: (((xoay.get(cd) or {}).get("luc") or "")[:10], -float(trong_so.get(cd, 1.0)), thieu[cd]))[:so]
+
+
 def tim_chu_de(chu_de: str | None = None, so: int = 12, that: bool = False,
                tu_khoa: list[str] | None = None, thong_ke: dict | None = None) -> list[dict]:
     """Bo sung kho tu dong. De bai tu nguoi dung phai qua nghien_cuu_chu_de."""
     import kho_kenh as kk
     import tim_99_link as m
     t = m.t
-    cds = [chu_de] if chu_de else list(kk.thieu_theo_chu_de().keys())[:3]
+    xoay = _doc_json(XOAY_CHU_DE, {}) or {}
+    cds = [chu_de] if chu_de else chon_chu_de_xoay(kk.thieu_theo_chu_de(), kk.doc_danh_gia_cd()["trong_so"], xoay)
     if not cds:
         print("Khong chu de nao thieu kenh.")
         return []
@@ -1164,7 +1186,13 @@ def tim_chu_de(chu_de: str | None = None, so: int = 12, that: bool = False,
     tk.setdefault("bo_vi", [])
     kq_tong = []
     for cd in cds:
-        keys = (tu_khoa or m.CHU_DE.get(cd) or [cd.replace("-", " ")])[:8]
+        da_key = set((xoay.get(cd) or {}).get("key") or [])
+        nguon_key = tu_khoa or m.CHU_DE.get(cd) or [cd.replace("-", " ")]
+        # key moi nhat truoc, bo key da tim bang luong nay
+        keys = nguon_key[:8] if tu_khoa else ([k for k in reversed(nguon_key) if k not in da_key] or nguon_key[::-1])[:8]
+        if that and not chu_de:
+            xoay[cd] = {"luc": dt.datetime.now().isoformat(timespec="seconds"), "key": sorted(da_key | set(keys))}
+            _ghi_json(XOAY_CHU_DE, xoay)
         print(f"== Tim chu de '{cd}' ({len(keys)} tu khoa: {', '.join(keys)})...")
         ung_vien = {}
         for kw in keys:
@@ -1331,6 +1359,8 @@ def _xu_ly_hang_doi(that: bool) -> int:
         if not muc: continue
         print(f"== Hang doi: {muc}")
         if that:
+            # nhieu chu de xep hang co the chay > 90 phut → gia han khoa, khong de tien trinh khac lam trung
+            _ghi_json(CHAY_LOCK, {"ts": time.time(), "luc": dt.datetime.now().isoformat(timespec="seconds"), "pid": os.getpid()})
             _sua_muc_hang_doi(khoa, {"trang_thai": "dang_chay", "ket_qua": "Gemini đang xử lý…"})
         sua = {}
         r = xem_kenh(muc, so_video=2, that=that) if re.fullmatch(r"@\S+", muc) else None

@@ -172,6 +172,33 @@
     "@journeytomicro"
    ],
    "bat_dau_thu": "2026-12-16"
+  },
+  "do go - nhua epoxy": {
+   "trang_thai": "tim_kenh",
+   "bat_dau": "2026-12-22",
+   "so_nick_muc": 6,
+   "nguon": "antigravity",
+   "ly_do": "2026-12-22 Antigravity (diem 9): Woodturning and epoxy resin transformation Shorts commonly reach 100K to over 10M views per clip thanks to wordless ASMR lathe cuts and high-contrast before-and-after reveals.",
+   "vi_du_kenh": [
+    "@BlacktailStudio",
+    "@mikeholton",
+    "@DansWoodturningShorts",
+    "@nickzammeti"
+   ]
+  },
+  "gom su - thoi thuy tinh": {
+   "trang_thai": "tim_kenh",
+   "bat_dau": "2026-12-22",
+   "so_nick_muc": 6,
+   "nguon": "antigravity",
+   "ly_do": "2026-12-22 Antigravity (diem 9): Molten glassblowing, kiln reveals, and ASMR clay trimming Shorts deliver high-retention visual hooks and zero language barrier for rapid faceless TikTok growth.",
+   "vi_du_kenh": [
+    "@floriangadsby",
+    "@ericblowsglass",
+    "@GlassBlowing",
+    "@PotteryCrafters",
+    "@2bglass"
+   ]
   }
  },
  "lich_su": [
@@ -454,6 +481,20 @@
    "tu": "tim_kenh",
    "toi": "dang_thu",
    "so_lieu": "da gan 1 nick (cong_ty.py tu chuyen)"
+  },
+  {
+   "ngay": "2026-12-22",
+   "chu_de": "do go - nhua epoxy",
+   "tu": "-",
+   "toi": "tim_kenh",
+   "so_lieu": "Antigravity de xuat"
+  },
+  {
+   "ngay": "2026-12-22",
+   "chu_de": "gom su - thoi thuy tinh",
+   "tu": "-",
+   "toi": "tim_kenh",
+   "so_lieu": "Antigravity de xuat"
   }
  ]
 }

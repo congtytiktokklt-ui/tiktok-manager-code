@@ -131,7 +131,17 @@
   "crappie fishing",
   "shore fishing",
   "crab trapping",
-  "tarp shelter"
+  "tarp shelter",
+  "mushroom foraging woods",
+  "fish fillet technique",
+  "flint knapping arrowheads",
+  "cast net throwing",
+  "ice fishing auger",
+  "wild honey harvesting",
+  "birch bark canoe",
+  "lobster trap hauling",
+  "deer tracking prints",
+  "river gold panning"
  ],
  "thu cung - dong vat": [
   "dog training",
@@ -176,7 +186,14 @@
   "cat being dramatic",
   "dog doesnt want bath",
   "rescue cat transformation",
-  "horse rescue shorts"
+  "horse rescue shorts",
+  "farrier horse hoof",
+  "sheep shearing wool",
+  "beekeeping honey harvest",
+  "jumping spider feeding",
+  "axolotl tank setup",
+  "cow hoof trimming",
+  "herding dog sheep"
  ],
  "satisfying - phuc hoi": [
   "car detailing asmr",
@@ -225,7 +242,11 @@
   "pressure washing driveway",
   "laser cleaning rust",
   "hedge trimming",
-  "lawn edging"
+  "lawn edging",
+  "headlight oxidation restore",
+  "dry ice blasting",
+  "horseshoe rust removal",
+  "tile grout steaming"
  ],
  "xe - may moc": [
   "classic cars",
@@ -289,7 +310,11 @@
   "monster truck rc",
   "rc excavator",
   "dirt bike wheelie",
-  "atv mudding"
+  "atv mudding",
+  "snowplow blade clearing",
+  "grader road leveling",
+  "crane rigging lift",
+  "asphalt paver crew"
  ],
  "quan su - chien tranh": [
   "military k9",
@@ -479,7 +504,17 @@
   "ww2 facts",
   "navy life",
   "army ranger training",
-  "soldier homecoming surprise"
+  "soldier homecoming surprise",
+  "carrier catapult launch",
+  "submarine sonar operator",
+  "field ration unboxing",
+  "artillery shell loading",
+  "paratrooper static line",
+  "combat medic triage",
+  "helicopter blade balancing",
+  "bunker door restoration",
+  "trench shovel history",
+  "torpedo tube loading"
  ],
  "the hinh - suc khoe": [
   "home workout",
@@ -500,7 +535,10 @@
   "stretching shorts",
   "yoga shorts",
   "gym motivation shorts",
-  "mobility shorts"
+  "mobility shorts",
+  "jump rope double under",
+  "battle rope waves",
+  "dead hang timer"
  ],
  "ao thuat - mo hinh": [
   "card magic",
@@ -616,7 +654,14 @@
   "marble machine",
   "clockwork build",
   "perpetual motion toy",
-  "kit build timelapse"
+  "kit build timelapse",
+  "matchstick bridge build",
+  "coin sleight of hand",
+  "book nook diorama",
+  "automata wooden toy",
+  "rc excavator digging",
+  "sand pendulum art",
+  "tensegrity structure build"
  ],
  "meo vat - DIY": [
   "woodworking projects",
@@ -771,7 +816,17 @@
   "bamboo weaving",
   "upholstery",
   "sharpening knives chisel",
-  "pallet wood projects"
+  "pallet wood projects",
+  "leather saddle stitching",
+  "watch battery replacement",
+  "epoxy river table",
+  "invisible zipper sewing",
+  "wood dowel making",
+  "stripped bolt removal",
+  "stained glass soldering",
+  "shoelace repair trick",
+  "bookbinding spine repair",
+  "cast iron seasoning"
  ],
  "nau an - cong thuc": [
   "bbq ribs",
@@ -857,7 +912,12 @@
   "garlic bread recipe",
   "dessert easy no bake",
   "sandwich recipe",
-  "potato snacks"
+  "potato snacks",
+  "wok flame stir fry",
+  "butter basting steak",
+  "puff pastry laminating",
+  "sugar spinning caramel",
+  "crepe batter spreading"
  ],
  "hang khong - may bay": [
   "airplanes",
@@ -947,7 +1007,13 @@
   "ship bridge",
   "deep sea fishing boat",
   "icebreaker ship",
-  "sailing in storm"
+  "sailing in storm",
+  "ship anchor drop",
+  "dry dock hull repair",
+  "harbor pilot boat jump",
+  "barnacle hull scraping",
+  "lifeboat freefall test",
+  "lighthouse wave crash"
  ],
  "hoat hinh giai thich": [
   "animated explainer",
@@ -969,7 +1035,14 @@
   "animated documentary",
   "2d animation explainer",
   "brain explained animation",
-  "universe explained animation"
+  "universe explained animation",
+  "roman soldier daily life",
+  "black hole physics",
+  "medieval castle defense",
+  "sleep paralysis explained",
+  "immune system battle",
+  "earthquake fault line",
+  "sinking ship physics"
  ],
  "hoat hinh 3D ke chuyen": [
   "3d animated facts",
@@ -1006,7 +1079,14 @@
   "3d animation facts channel",
   "animated life hacks history",
   "weird jobs animation",
-  "things you didn't know animation"
+  "things you didn't know animation",
+  "3d mechanical cutaway",
+  "medical procedure 3d",
+  "prison escape diagram",
+  "submarine disaster 3d",
+  "medieval siege animation",
+  "bridge collapse simulation",
+  "human anatomy cutaway"
  ],
  "in 3D - che tao": [
   "3d printing",
@@ -1028,7 +1108,14 @@
   "3d printing fails",
   "miniature 3d printing",
   "3d printed cosplay props",
-  "3D Printrovert"
+  "3D Printrovert",
+  "lithophane lamp print",
+  "filament recycling machine",
+  "articulated gear print",
+  "mechanical iris box",
+  "compliant mechanism print",
+  "multicolor filament purge",
+  "vapor smoothing print"
  ],
  "may cong trinh - xay dung": [
   "heavy equipment",
@@ -1049,7 +1136,14 @@
   "paving asphalt",
   "tower crane",
   "roofing timelapse",
-  "skid steer attachments"
+  "skid steer attachments",
+  "stucco plaster trowel",
+  "rebar tying hook",
+  "drywall mud skimming",
+  "tile leveling clips",
+  "paver patio screeding",
+  "pile driver foundation",
+  "hydrovac excavation truck"
  ],
  "nau an short - asmr": [
   "asmr cooking shorts",
@@ -1077,7 +1171,14 @@
   "Savage Meal",
   "Smack Burgers",
   "Lukin Cook",
-  "asmr cooking by a"
+  "asmr cooking by a",
+  "sourdough scoring pattern",
+  "dumpling pleating technique",
+  "croissant dough lamination",
+  "hand pulled noodles",
+  "pork belly crackling",
+  "smoked brisket slice",
+  "knife skills brunoise"
  ],
  "pov - goc nhin thu nhat": [
   "pov cooking",
@@ -1107,7 +1208,14 @@
   "pov roller coaster",
   "POV you're a betta fish",
   "pov fish aquarium",
-  "pov animal animation"
+  "pov animal animation",
+  "pov piano tuning",
+  "pov watchmaker repair",
+  "pov shoe cobbler",
+  "pov glassblowing furnace",
+  "pov beekeeper hive",
+  "pov tailor sewing",
+  "pov pottery wheel"
  ],
  "an uong - y kien gay soc": [
   "pineapple on pizza",
@@ -1122,7 +1230,14 @@
   "fast food taste test",
   "restaurant vs homemade",
   "ranking chips",
-  "which is better food"
+  "which is better food",
+  "overrated breakfast foods",
+  "unpopular coffee opinions",
+  "worst restaurant side dish",
+  "deep dish pizza debate",
+  "boneless wings debate",
+  "food texture pet peeves",
+  "overpriced menu items"
  ],
  "xep hang - ai hon ai": [
   "best car ranking",
@@ -1143,7 +1258,14 @@
   "ranking pets",
   "ranking tools",
   "ranking animals funny",
-  "ranking moments"
+  "ranking moments",
+  "bite force comparison",
+  "tallest skyscraper ranking",
+  "strongest rope ranking",
+  "deepest ocean trench ranking",
+  "fastest land predator ranking",
+  "hottest pepper scoville ranking",
+  "heaviest cargo plane ranking"
  ],
  "dung hay sai - ung xu": [
   "etiquette rules",
@@ -1155,7 +1277,14 @@
   "public etiquette",
   "social experiment",
   "restaurant etiquette",
-  "what would you do experiment"
+  "what would you do experiment",
+  "gym etiquette mistakes",
+  "airplane seat etiquette",
+  "elevator standing rules",
+  "neighborhood fence dispute",
+  "office breakroom manners",
+  "drive thru politeness",
+  "parking spot karma"
  ],
  "thi nghiem - cai nao thang": [
   "which works better",
@@ -1167,7 +1296,14 @@
   "does it really work",
   "myth busting experiments",
   "hack or fake test",
-  "diy vs store bought"
+  "diy vs store bought",
+  "hydraulic press crush",
+  "glue strength pull test",
+  "knot breaking tension test",
+  "rust remover soak test",
+  "waterproof boot soak test",
+  "knife edge sharpness test",
+  "drill bit metal test"
  ],
  "dao duc - ban chon gi": [
   "would you rather animation",
@@ -1177,7 +1313,14 @@
   "this or that animation",
   "impossible choice animation",
   "would you rather 3d",
-  "hard choices story"
+  "hard choices story",
+  "prisoner dilemma explained",
+  "ethical scenario quiz",
+  "survival choice scenario",
+  "lost wallet experiment",
+  "bystander effect scenario",
+  "desert island dilemma",
+  "time travel dilemma"
  ],
  "su that gay soc - lam tuong": [
   "myths debunked",
@@ -1190,7 +1333,14 @@
   "things you didnt know history",
   "history facts you were taught wrong",
   "myths about animals",
-  "everyday myths debunked"
+  "everyday myths debunked",
+  "wilderness survival myths",
+  "human body misconceptions",
+  "deep sea myths",
+  "space vacuum facts",
+  "food expiration myths",
+  "sleep cycle myths",
+  "lightning strike myths"
  ],
  "ve - nghe thuat": [
   "3d printing shorts",
@@ -1255,7 +1405,14 @@
   "mosaic art",
   "sign painting",
   "calligraphy lettering",
-  "origami paper toys"
+  "origami paper toys",
+  "hydro dipping sneakers",
+  "linocut printmaking carving",
+  "kintsugi ceramic repair",
+  "tufting rug shaving",
+  "spray paint planet art",
+  "glassblowing vase shaping",
+  "leather tooling carving"
  ],
  "khoa hoc - su that": [
   "science experiment shorts",
@@ -1278,7 +1435,11 @@
   "astronomy",
   "chemistry reactions",
   "weird science",
-  "most relaxing sound shorts"
+  "most relaxing sound shorts",
+  "chladni plate resonance",
+  "ferrofluid magnet spikes",
+  "cloud chamber radiation",
+  "non newtonian fluid"
  ],
  "hai - fail": [
   "funny animals shorts",
@@ -1369,7 +1530,17 @@
   "grandpa funny",
   "road trip fails",
   "ski fails",
-  "motor mechanic funny shorts"
+  "motor mechanic funny shorts",
+  "forklift pallet drop",
+  "kayak flip moments",
+  "trampoline bounce fail",
+  "ice walkway slip",
+  "automatic door bump",
+  "barber haircut reaction",
+  "drive thru mishap",
+  "luggage carousel fail",
+  "ladder wobble fail",
+  "paint roller splatter"
  ],
  "lich su - chuyen xua": [
   "ancient history facts",
@@ -1395,7 +1566,11 @@
   "forgotten history",
   "life in the 1800s",
   "world history facts",
-  "ancient greece"
+  "ancient greece",
+  "victorian street jobs",
+  "ice harvesting blocks",
+  "vintage apothecary tools",
+  "lighthouse keeper routine"
  ],
  "du lich - kham pha": [
   "travel shorts",
@@ -1421,7 +1596,11 @@
   "budget travel",
   "travel facts",
   "mountain cabin travel",
-  "beach resort"
+  "beach resort",
+  "cave spelunking squeeze",
+  "lighthouse keeper life",
+  "cliffside village stairs",
+  "street market haggling"
  ],
  "the thao - ky nang": [
   "trick shots",
@@ -1447,7 +1626,11 @@
   "extreme sports",
   "strongman",
   "sports highlights high school",
-  "wrestling high school"
+  "wrestling high school",
+  "javelin throw technique",
+  "discus spin form",
+  "speed bag rhythm",
+  "pool bank shot"
  ],
  "nha cua - xay dung": [
   "house construction",
@@ -1518,7 +1701,17 @@
   "wallpaper installation",
   "hardwood floor sanding",
   "house framing",
-  "carpentry skills"
+  "carpentry skills",
+  "outdoor faucet winterize",
+  "sump pump replacement",
+  "garage door spring",
+  "attic truss lifting",
+  "epoxy garage floor",
+  "window glaze repair",
+  "cabinet hinge adjustment",
+  "baseboard miter cut",
+  "sewer line camera",
+  "chimney cap installation"
  ],
  "thuy sinh - ca canh": [
   "betta fish",
@@ -1567,7 +1760,11 @@
   "milling machine",
   "damascus steel",
   "sheet metal forming",
-  "machinist"
+  "machinist",
+  "glass bottle blowing",
+  "wire rope braiding",
+  "spring coiling machine",
+  "gear hobbing cut"
  ],
  "tre prank - troll": [
   "hidden camera prank",
@@ -1617,7 +1814,11 @@
   "cs2 clips",
   "apex legends clips",
   "gaming funny moments",
-  "ps5 gaming clips"
+  "ps5 gaming clips",
+  "flick shot practice",
+  "speedrun glitch skip",
+  "sim racing cockpit",
+  "mechanical keyboard sound"
  ],
  "tre gym - calisthenics": [
   "calisthenics",
@@ -1629,7 +1830,17 @@
   "bench press pr",
   "gym funny",
   "powerlifting",
-  "bodybuilding shorts"
+  "bodybuilding shorts",
+  "weighted pullup form",
+  "planche progression drill",
+  "handstand pushup wall",
+  "front lever hold",
+  "gymnastic rings workout",
+  "grip strength pinch",
+  "squat depth check",
+  "kettlebell snatch form",
+  "bulgarian split squat",
+  "cable fly setup"
  ],
  "tre nhay": [
   "dance trend",
@@ -1645,7 +1856,11 @@
   "dance battle",
   "family dance",
   "breakdance",
-  "kpop dance cover"
+  "kpop dance cover",
+  "footwork glide tutorial",
+  "popping locking combo",
+  "salsa spin technique",
+  "swing dance lift"
  ],
  "dong vat hoang da - san moi": [
   "wildlife encounters shorts",
@@ -1657,7 +1872,14 @@
   "wildlife camera trap shorts",
   "animal attack survival story",
   "yellowstone wildlife shorts",
-  "deep sea creatures shorts"
+  "deep sea creatures shorts",
+  "trail cam mountain lion",
+  "eagle hunting prey",
+  "venomous spider relocation",
+  "wasp nest removal",
+  "honey badger confrontation",
+  "orca hunting seal",
+  "python egg rescue"
  ],
  "cong viec nguy hiem - nghe la": [
   "lineman shorts",
@@ -1686,7 +1908,14 @@
   "tower climbing",
   "window cleaning high rise",
   "elevator mechanic",
-  "pipeline welding"
+  "pipeline welding",
+  "crane operator high rise",
+  "ship anchor chain drop",
+  "ice road trucking",
+  "railroad track welding",
+  "chimney sweep soot",
+  "grain bin rescue",
+  "ironworker beam walking"
  ],
  "do kim loai - san kho bau": [
   "metal detecting shorts",
@@ -1700,7 +1929,14 @@
   "coin finds metal detecting",
   "magnet fishing shorts",
   "diving for lost items",
-  "lost ring found shorts"
+  "lost ring found shorts",
+  "mudlarking river bank",
+  "antique bottle digging",
+  "meteorite hunting desert",
+  "gold panning creek",
+  "abandoned safe opening",
+  "shipwreck salvage diver",
+  "privy digging relics"
  ],
  "game vui": [
   "gmod funny moments",
@@ -1737,7 +1973,14 @@
   "mario facts",
   "hidden details in games",
   "game physics funny",
-  "chess traps"
+  "chess traps",
+  "ragdoll physics",
+  "stealth mission fails",
+  "controller repair restoration",
+  "arcade claw machine",
+  "pinball machine trickshot",
+  "boss fight no hit",
+  "glitched npc dialogue"
  ],
  "noi that - nha nho am cung": [
   "tiny camper van",
@@ -1755,7 +1998,10 @@
   "space saving furniture",
   "house renovation before after",
   "kitchen makeover",
-  "cozy cabin rain"
+  "cozy cabin rain",
+  "murphy bed build",
+  "hidden pantry door",
+  "loft bed stairs"
  ],
  "me va be - nuoi con": [
   "newborn baby",
@@ -1771,7 +2017,14 @@
   "dad and baby",
   "twins baby",
   "baby laughing",
-  "gender reveal"
+  "gender reveal",
+  "nursery room makeover",
+  "baby led weaning",
+  "swaddle blanket technique",
+  "diaper bag packing",
+  "hospital bag packing",
+  "baby carrier wrap",
+  "car seat install"
  ],
  "tua nhanh - bien doi": [
   "plant growth timelapse shorts",
@@ -1785,7 +2038,14 @@
   "mushroom growing timelapse shorts",
   "ice melting timelapse",
   "timelapse satisfying shorts",
-  "100 days plant timelapse"
+  "100 days plant timelapse",
+  "caterpillar cocoon timelapse",
+  "salt crystal growing timelapse",
+  "bread dough rising timelapse",
+  "candle melting timelapse",
+  "metal rusting timelapse",
+  "snow pile melting timelapse",
+  "ocean tide timelapse"
  ],
  "kinh hien vi - sieu nho": [
   "under the microscope shorts",
@@ -1799,6 +2059,41 @@
   "macro zoom satisfying shorts",
   "microscopic world shorts",
   "guess whats under the microscope",
-  "bacteria under microscope"
+  "bacteria under microscope",
+  "amoeba engulfing prey",
+  "salt crystal timelapse",
+  "snowflake crystal macro",
+  "butterfly wing scales",
+  "sand grains magnified",
+  "blood smear slide",
+  "pollen grain macro"
+ ],
+ "do go - nhua epoxy": [
+  "woodturning epoxy resin shorts",
+  "resin river table pour",
+  "lathe woodturning transformation",
+  "firewood to bowl woodturning",
+  "epoxy burl wood lathe",
+  "satisfying woodworking asmr",
+  "turning colored pencils in resin",
+  "wood lathe chisel satisfying",
+  "scrap wood epoxy project",
+  "glowing resin woodturning",
+  "pinecone epoxy resin lathe",
+  "woodworking joinery shorts"
+ ],
+ "gom su - thoi thuy tinh": [
+  "pottery wheel throwing shorts",
+  "satisfying clay trimming asmr",
+  "molten glassblowing art",
+  "kiln opening ceramic reveal",
+  "pottery carving geometric patterns",
+  "glassblowing sculpture furnace",
+  "clay wire cutting satisfying",
+  "ceramic glazing transformation",
+  "stoneware pottery lathe",
+  "hot glass shaping shorts",
+  "pottery unexpected twist",
+  "handmade ceramic mug process"
  ]
 }

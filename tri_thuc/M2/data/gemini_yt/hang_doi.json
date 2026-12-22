@@ -2696,6 +2696,415 @@
    "trang_thai": "cho",
    "nguoi_giao": "iphone13pro",
    "luc": "2026-12-22 22:00:41"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "sửa chữa / tự làm",
+   "trang_thai": "xong",
+   "nguoi_giao": "noi_bo",
+   "luc": "2026-12-22 22:00:34",
+   "ket_qua": "Tìm 36 kênh · Loại 4 vì tiêu đề không đúng kiểu · Xem video 12 · Đề xuất 0 · Chỉ tham khảo 6 · Lệch đề 6 · Chưa kiểm được 0",
+   "ten_gon": "Sửa chữa và tự làm",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu các video Shorts tập trung vào quy trình thao tác tay rõ ràng cho cả sửa chữa/phục hồi đồ vật lẫn tự chế tạo trong xưởng (gỗ, kim loại, đồ gia dụng, dụng cụ cầm tay), loại bỏ mẹo vặt chung, vệ sinh hay đánh giá sản phẩm. Khi tái sử dụng trên TikTok cần lưu ý rủi ro bị đánh dấu nội dung không nguyên bản nếu đăng lại nguyên clip, dính bản quyền nhạc nền, và rủi ro kiểm duyệt an toàn v",
+   "tu_khoa": [
+    "small appliance repair tutorial shorts",
+    "wooden furniture restoration process shorts",
+    "hand tool restoration workshop shorts",
+    "diy woodworking build project shorts",
+    "home fixture plumbing repair shorts",
+    "metalworking welding diy build shorts"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 36,
+    "loai_tieu_de": 4,
+    "da_xet": 12,
+    "dat": 0,
+    "tham_khao": 6,
+    "lech": 6,
+    "gemini_loi": 0,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@HomePlumbingRepairs",
+     "ly_do": "Video quay cảnh thợ dùng pittông dài thông tắc và xịt rửa cống thoát nước, thuộc dạng làm sạch/bảo trì đường ống chứ không phải sửa chữa, phục chế hay chế tạo đồ vật."
+    },
+    {
+     "handle": "@BeardedApplianceRepair",
+     "ly_do": "Video quay cây lớn đổ đè nát hàng rào gỗ và xe RV kèm lời nói đùa, hoàn toàn không có hoạt động sửa chữa hay tự làm."
+    },
+    {
+     "handle": "@RestoringOldFurniture365",
+     "ly_do": "Video chiếu máy đào hầm công nghiệp khổng lồ và hoạt hình 3D nguyên lý đào hầm, không phải sửa chữa hay tự làm thủ công."
+    },
+    {
+     "handle": "@ProfessionalPlumbingInc",
+     "ly_do": "Video quay quang cao dich vu dung may lo xo thong tac cong thoat nuoc cua Professional Plumbing, thuoc mang ve sinh chu khong phai sua chua hay tu lam."
+    },
+    {
+     "handle": "@WelDiY-h9l",
+     "ly_do": "Video chỉ quay hai vật dụng bằng lưới kim loại đã hoàn thiện đặt trên bàn kèm chữ hỏi công dụng, không có cảnh sửa chữa, lắp ráp hay thao tác kỹ thuật nào."
+    },
+    {
+     "handle": "@hameedwafaAFG",
+     "ly_do": "Người quay chỉ bấm bật và tắt máy sấy để nghe tiếng chuông báo bắt đầu/kết thúc, không có hoạt động sửa chữa hay tự làm nào."
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UCySIQ51aTuf1jiuBb_6f1dw",
+     "handle": "@easystepsrepairs04",
+     "ten": "@easystepsrepairs04",
+     "sub": 26000,
+     "trung_vi": null,
+     "diem": 7.0,
+     "ngach": "sua ban ui dien",
+     "bang_chung": [
+      "Thay nguoi dung tuoc no vit, dong ho do dien va thay cau chi nhiet cho ban ui roi cam dien len den, dung chu de sua chua / tu lam.",
+      "Thấy người thợ dùng đồng hồ vạn năng kiểm tra dây nguồn và mạch bên trong, tháo và thay cầu chì nhiệt cho nồi cơm điện Kenford rồi cắm điện thử lại thành công, "
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video quay that, chi co ban tay thao tac sua ban ui, khong co watermark hay vi pham."
+    },
+    {
+     "cid": "UCowzHHi7Z2bfNFN9rhHzXIg",
+     "handle": "@VintageToolRestorations",
+     "ten": "@VintageToolRestorations",
+     "sub": 303,
+     "trung_vi": null,
+     "diem": 7.0,
+     "ngach": "tu lam mat ban bep laminate",
+     "bang_chung": [
+      "Video quay trực tiếp cảnh cắt, dán tấm laminate lên mặt bàn bếp và lắp đặt bồn rửa mới, khớp hoàn toàn với chủ đề sửa chữa / tự làm.",
+      "Video quay người treo búa, kìm, cờ lê, tua vít và cưa lên bảng pegboard trong xưởng, khớp với chủ đề tự làm và kỹ thuật xưởng."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video quay quá trình tự thay mặt bàn bếp laminate và lắp bồn rửa với nhạc nền, không có vi phạm."
+    },
+    {
+     "cid": "UCN0CgqaxPUDYP2cD8BOi9nw",
+     "handle": "@wakakusawoodworking",
+     "ten": "@wakakusawoodworking",
+     "sub": 18400,
+     "trung_vi": null,
+     "diem": 7.5,
+     "ngach": "woodworking joinery",
+     "bang_chung": [
+      "Thợ mộc dùng cưa bàn cắt nhiều rãnh đều trên đầu thanh gỗ rồi ghép khít hai thanh lại thành góc vuông, đúng chủ đề kỹ thuật làm mộc/tự làm.",
+      "Người thợ dùng tay chà nhám và hoàn thiện các mảnh gỗ tạo hình sóng 3D trong xưởng, đúng chủ đề tự làm và kỹ thuật thủ công."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video quay thật kỹ thuật ghép mộng gỗ gọn gàng, không lời nói, không watermark và rất dễ xem."
+    },
+    {
+     "cid": "UCpW3b-lCmNDU5wPiBBZOlug",
+     "handle": "@MAKEOFWELDING",
+     "ten": "@MAKEOFWELDING",
+     "sub": 3050,
+     "trung_vi": null,
+     "diem": 7.5,
+     "ngach": "han / gia cong kim loai",
+     "bang_chung": [
+      "Video quay cảnh cắt vòng bi cũ, hàn tay cầm thép để chế dụng cụ uốn thanh sắt thành vòng tròn rồi hàn nối lại, đúng chủ đề sửa chữa / tự làm kỹ thuật xưởng.",
+      "Thợ kẹp đồ gá sắt tự chế trên ê-tô để uốn dây thép thành lò xo rồi dùng máy mài cắt thành các vòng kim loại, đúng chủ đề tự làm và kỹ thuật xưởng."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UChjyaxNwlD1yzmawsNiV-FA",
+     "handle": "@Tafthebuilder",
+     "ten": "@Tafthebuilder",
+     "sub": 5650,
+     "trung_vi": null,
+     "diem": 7.0,
+     "ngach": "woodworking / pallet bench",
+     "bang_chung": [
+      "Người quay tự tháo gỗ pallet, đo cắt bằng máy cưa, khoan bắt vít và lắp thành chiếc ghế dài ngoài trời đúng chủ đề sửa chữa/tự làm.",
+      "Người quay thực tế các bước đo, cắt gỗ và mài đục để sửa khung cửa gỗ bị nứt vỡ."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video quay thật quá trình tự làm ghế gỗ từ pallet có âm thanh tự nhiên, không vi phạm tiêu chí loại bỏ."
+    },
+    {
+     "cid": "UCg3pscl1ZNsDpMg0S0FOs6g",
+     "handle": "@OldlikeNewRESTORATION",
+     "ten": "@OldlikeNewRESTORATION",
+     "sub": 489,
+     "trung_vi": null,
+     "diem": 7.0,
+     "ngach": "moc / lam be cua so go soi",
+     "bang_chung": [
+      "Video quay cảnh trực tiếp cắt tấm gỗ sồi bằng máy cưa, khoan lỗ bắt vít và hoàn thiện lắp đặt thành bệ cửa sổ mới.",
+      "Video quay trực tiếp cảnh phay phẳng, chà nhám, gắn chân và lau dầu hoàn thiện mặt bàn gỗ từ một tấm gỗ lớn, đúng chủ đề sửa chữa / tự làm."
+     ],
+     "ly_do": "ít Shorts (5/60, cần >= 30)"
+    }
+   ],
+   "xong_luc": "2026-12-22T22:11:42"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "pov thú cưng",
+   "trang_thai": "xong",
+   "nguoi_giao": "máy tính",
+   "luc": "2026-12-22 22:00:35",
+   "ket_qua": "Tìm 29 kênh · Loại 15 vì tiêu đề không đúng kiểu · Xem video 12 · Đề xuất 0 · Chỉ tham khảo 2 · Lệch đề 7 · Chưa kiểm được 3",
+   "ten_gon": "POV thú cưng",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu góc quay đeo vòng cổ hoặc cầm tay ngang tầm mắt thú cưng, nhịp cắt cảnh nhanh và cách dùng phụ đề ngắn thể hiện suy nghĩ của con vật. Rủi ro khi tái sử dụng trên TikTok gồm khả năng bị đánh giá nội dung không nguyên bản nếu đăng lại nguyên xi, dính bản quyền nhạc nền hoặc watermark, và cần tránh chọn các clip có dấu hiệu khiến thú cưng hoảng sợ hoặc mất an toàn.",
+   "tu_khoa": [
+    "dog collar cam pov shorts",
+    "cat pov day in the life shorts",
+    "pet pov funny reactions shorts",
+    "puppy pov walking outside shorts",
+    "indoor cat pov exploring home shorts"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 29,
+    "loai_tieu_de": 15,
+    "da_xet": 12,
+    "dat": 0,
+    "tham_khao": 2,
+    "lech": 7,
+    "gemini_loi": 3,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@dailycatMUIZA",
+     "ly_do": "Video là hoạt hình 3D góc nhìn thứ ba về hai chú mèo chơi cuộn len trong công viên, không phải định dạng POV thú cưng."
+    },
+    {
+     "handle": "@PetPOV26",
+     "ly_do": "Video la tong hop cac clip dong vat do AI tao ra tu goc nhin ben ngoai (tho meo di tau luon, meo doi mu bao ho, khi cuoi cho, chuot lau kinh), khong phai dinh dang POV thu cung."
+    },
+    {
+     "handle": "@CatPOV-i5p",
+     "ly_do": "Video quay góc thứ ba cảnh người đào mèo con từ bùn đất rồi mèo mẹ ủ ấm kèm nhạc hát tiếng nước ngoài, không phải góc nhìn POV của thú cưng."
+    },
+    {
+     "handle": "@POVDog-l4e",
+     "ly_do": "Video chiếu ảnh tĩnh gia đình Simpson ăn mì cay, hoàn toàn không liên quan đến chủ đề pov thú cưng."
+    },
+    {
+     "handle": "@PetPovDaily",
+     "ly_do": "Clip quay góc máy cố định cảnh con mèo nhảy khỏi bệ cửa sổ khi chủ mở cửa, không phải định dạng góc nhìn thứ nhất (POV)."
+    },
+    {
+     "handle": "@TheDailyCatPOV",
+     "ly_do": "Video quay con meo ngam num ti gia canh em be tu goc nhin nguoi quay, khong phai goc nhin POV cua thu cung."
+    },
+    {
+     "handle": "@harupov01",
+     "ly_do": "Video quay chu meo vang tu nhieu goc khac nhau theo trend khen dep, khong phai dinh dang POV thu cung."
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UCMEOYqdDOk2UJ8uWI7pviWw",
+     "handle": "@CatPOVMemesDaily",
+     "ten": "@CatPOVMemesDaily",
+     "sub": null,
+     "trung_vi": null,
+     "diem": 7.0,
+     "ngach": "meme meo pov di hoc",
+     "bang_chung": [
+      "Video ghep 3 clip meo that tren nen lop hoc voi chu de POV ngay thi, dung yeu cau pov thu cung.",
+      "Video dùng ảnh cắt ghép các chú mèo đóng vai gia đình (dad, mom, me, lil sis, grandma) diễn tình huống POV sửa WiFi, khớp hoàn toàn với chủ đề pov thú cưng."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCI2YX9vJZYZfkp0X5fa35mA",
+     "handle": "@SomCamPOV",
+     "ten": "@SomCamPOV",
+     "sub": 2,
+     "trung_vi": null,
+     "diem": 4.5,
+     "ngach": "pov meo",
+     "bang_chung": [
+      "Video quay theo góc nhìn thứ nhất của một con mèo đi dạo bên bờ ao rồi chạy vào hiên nhà trú mưa cạnh chum nước, đúng chủ đề pov thú cưng.",
+      "Video quay góc nhìn thứ nhất của một chú mèo chạy theo túi giấy bay trên phố ướt, đúng chủ đề và định dạng pov thú cưng."
+     ],
+     "ly_do": "Video có dấu hiệu rõ là cảnh quay giả thực tế do AI tạo ra (chân mèo dài bất thường, thời tiết và bối cảnh chuyển đổi thiếu nhất quán)."
+    }
+   ],
+   "xong_luc": "2026-12-22T22:14:08"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "xe may moc / heavy machinery, engine restoration (US audience, original or licensed)",
+   "trang_thai": "xong",
+   "nguoi_giao": "chay lai Pro",
+   "luc": "2026-12-22 22:00:36",
+   "ket_qua": "Tìm 36 kênh · Loại 10 vì tiêu đề không đúng kiểu · Xem video 12 · Đề xuất 0 · Chỉ tham khảo 9 · Lệch đề 1 · Chưa kiểm được 2",
+   "ten_gon": "Xe máy móc hạng nặng và phục chế động cơ",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu riêng hai nhóm: cảnh vận hành, sửa chữa máy móc hạng nặng (máy xúc, máy ủi, thiết bị công trình) và quy trình phục chế động cơ (tháo lắp, làm sạch gỉ sét, lắp ráp, chạy thử) dạng video ngắn không cần nhiều lời thoại. Rủi ro khi tái sử dụng trên TikTok gồm khả năng bị hạn chế nếu dùng lại video của người khác mà thiếu chỉnh sửa hoặc quyền sử dụng, nhạc nền có bản quyền, và cảnh thao ",
+   "tu_khoa": [
+    "heavy machinery operation shorts",
+    "excavator bulldozer work shorts",
+    "diesel engine restoration timelapse shorts",
+    "rusty engine rebuild restoration shorts",
+    "small engine repair restoration shorts",
+    "heavy equipment mechanic repair shorts"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 36,
+    "loai_tieu_de": 10,
+    "da_xet": 12,
+    "dat": 0,
+    "tham_khao": 9,
+    "lech": 1,
+    "gemini_loi": 2,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@rustyrebuild",
+     "ly_do": "Video quay cảnh kiểm tra ổ bi/bánh xe ô tô bị rơ lắc (sửa chữa ô tô cơ bản), không phải máy móc hạng nặng hay phục chế động cơ."
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UCK6zxxrnkrBw5hVmWZY2Y1Q",
+     "handle": "@Heavymachinerytrailer-4d6",
+     "ten": "@Heavymachinerytrailer-4d6",
+     "sub": 620,
+     "trung_vi": null,
+     "diem": 6.0,
+     "ngach": "may keo nong nghiep khong lo",
+     "bang_chung": [
+      "Canh mot chiec may keo Fendt banh doi khong lo keo gian cay di qua duong nhua, dung chu de xe may moc / heavy machinery.",
+      "Cảnh máy xúc lật hiệu Case đổ vật liệu vào thùng xe tải rơ-moóc màu trắng rồi quay đầu chạy vào kho, đúng chủ đề máy móc hạng nặng."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video quay that may keo nong nghiep co lon, khong vi pham va chi co ten kenh nho."
+    },
+    {
+     "cid": "UCIgZPEJIy10gX0yIWic1bjg",
+     "handle": "@Bulldozer_Short",
+     "ten": "@Bulldozer_Short",
+     "sub": 1400,
+     "trung_vi": null,
+     "diem": 6.5,
+     "ngach": "bulldozer / heavy machinery",
+     "bang_chung": [
+      "Video quay thực tế cảnh máy ủi Shantui đang san gạt đất cát cạnh xe ben tại công trường, đúng chủ đề xe máy móc và máy công trình hạng nặng.",
+      "Cảnh xe ủi màu vàng đang ủi và dọn dẹp bụi rậm ngoài trời, khớp chủ đề xe máy móc / heavy machinery."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video thực tế quay máy ủi làm việc, không watermark, không lời thoại, phù hợp đăng lại."
+    },
+    {
+     "cid": "UC83-rv3KngAe7DR_Ocqjl9Q",
+     "handle": "@RustRestoration-l3p",
+     "ten": "@RustRestoration-l3p",
+     "sub": 56,
+     "trung_vi": null,
+     "diem": 2.5,
+     "ngach": "engine restoration",
+     "bang_chung": [
+      "Cảnh động cơ xe tải rỉ sét được nhúng vào bể dung dịch rồi nhấc lên sáng bóng như mới, đúng chủ đề phục hồi động cơ nhưng là video AI giả.",
+      "Video quay cảnh cẩu một khối động cơ lớn bị rỉ sét nhúng xuống bể dung dịch rồi kéo lên sáng bóng, đúng chủ đề phục hồi động cơ nhưng là cảnh giả/AI."
+     ],
+     "ly_do": "Video tạo bằng AI giả cảnh phục hồi động cơ bất khả thi: nhúng động cơ rỉ sét vào bể dung dịch 2 giây đã sáng bóng như mới."
+    },
+    {
+     "cid": "UCwx9fjWobpnNNnDQEGBSeJg",
+     "handle": "@MachineShort99",
+     "ten": "@MachineShort99",
+     "sub": 8,
+     "trung_vi": null,
+     "diem": 7.0,
+     "ngach": "excavator loading dump truck",
+     "bang_chung": [
+      "Video quay cảnh máy xúc CAT xúc đất đổ lên xe ben xanh, khớp chủ đề xe máy móc / heavy machinery.",
+      "Video quay cảnh máy xúc Kobelco màu xanh đẩy đổ và dọn một cây cọ lớn ngoài đồng trống, đúng chủ đề xe máy móc hạng nặng."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Cảnh máy xúc và xe ben thật, không watermark, không vi phạm, phù hợp đăng lại."
+    },
+    {
+     "cid": "UC8MplFXyu_LVt7nUDL1Krqg",
+     "handle": "@YunixRestoration",
+     "ten": "@YunixRestoration",
+     "sub": 6,
+     "trung_vi": null,
+     "diem": 2.0,
+     "ngach": "motorcycle restoration",
+     "bang_chung": [
+      "Video quay canh mot nguoi thao lap, rua, danh ri, son va lau bong chiec xe may cu kieu Bajaj Avenger, dung chu de xe may moc / phuc che nhung la video AI.",
+      "Video quay cảnh ba thợ máy đưa chiếc xe Hero Honda Splendor rỉ sét về xưởng, rửa, tháo lắp động cơ, sơn lại và hoàn thiện, đúng chủ đề phục chế xe máy và động c"
+     ],
+     "ly_do": "Video do AI tao gia lam phuc che xe may that (co dau ngoi sao Gemini o goc, chu tren xe bien dang, hau canh thay doi lien tuc)."
+    },
+    {
+     "cid": "UCdOlhWF3POyTIC1Dzs-JiYg",
+     "handle": "@Mechanicalworldshorts",
+     "ten": "@Mechanicalworldshorts",
+     "sub": 210000,
+     "trung_vi": null,
+     "diem": 8.0,
+     "ngach": "oil tanker manufacturing",
+     "bang_chung": [
+      "Cảnh công nhân cán, ghép và hàn các tấm thép lớn thành thân xe bồn chở dầu, đúng chủ đề xe máy móc và cơ khí hạng nặng.",
+      "Cac tho may Pakistan dung kich, may xuc, may tien va may han de thao, sua va lap lai truc sau xe tai bi gay, dung chu de xe may moc va co khi hang nang."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video quay quá trình thật, không watermark, không vi phạm, phù hợp làm nội dung xem mãn nhãn về sản xuất."
+    },
+    {
+     "cid": "UCbRPVEof7E6Ny95JkQ_Q1jA",
+     "handle": "@HeavyTechnologymachines",
+     "ten": "@HeavyTechnologymachines",
+     "sub": 26700,
+     "trung_vi": null,
+     "diem": 8.0,
+     "ngach": "heavy machinery compilation",
+     "bang_chung": [
+      "Video quay cảnh máy kéo lội bùn, lật xuống hố, máy khoan đất, máy chẻ gỗ, máy cắt hàng rào và máy xúc ngoạm đá nên khớp chủ đề xe máy móc.",
+      "Video quay thực tế xe tải bánh xích chở gỗ lớn lên dốc, hai xe ủi CAT kéo xích hạ cây, xe off-road vượt dốc và máy xúc dùng quả nặng phá bê tông, khớp hoàn toàn"
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video tổng hợp các cảnh máy móc hạng nặng và máy nông nghiệp thực tế, âm thanh máy gốc, không dính vi phạm."
+    },
+    {
+     "cid": "UCknNGukOLSVLEf-lZGAscLw",
+     "handle": "@Bens_Small_Engine_Repair",
+     "ten": "@Bens_Small_Engine_Repair",
+     "sub": 21,
+     "trung_vi": null,
+     "diem": 7.0,
+     "ngach": "small engine repair / lawn mower tune up",
+     "bang_chung": [
+      "Người thợ dùng kích nâng máy cắt cỏ Troy-Bilt, phát hiện lưỡi dao lỏng rồi tháo ra mài bằng máy mài DeWalt, lắp lại, bơm lốp và kiểm tra dầu động cơ.",
+      "Video quay góc nhìn thứ nhất cảnh thợ máy tại Mỹ bảo dưỡng máy cắt cỏ ngồi lái (nâng gầm, tháo lưỡi, kiểm tra lọc gió và tra dầu), khớp chủ đề xe máy móc/sửa độ"
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video quay thực tế góc nhìn thứ nhất cảnh sửa chữa và bảo dưỡng máy cắt cỏ, không watermark, không vi phạm chính sách."
+    },
+    {
+     "cid": "UC5kRyhjxpFfCPJAg4_pDF2g",
+     "handle": "@Garage.khodemoni",
+     "ten": "@Garage.khodemoni",
+     "sub": 14,
+     "trung_vi": null,
+     "diem": 6.0,
+     "ngach": "heavy equipment maintenance / wheel loader hydraulic filter",
+     "bang_chung": [
+      "Cận cảnh tay thợ tháo và thay lõi lọc dầu thủy lực trên máy xúc lật màu vàng, đúng chủ đề máy móc hạng nặng.",
+      "Video quay cận cảnh đôi tay thợ máy dùng thước lá căn chỉnh khe hở xupap trên động cơ thật, đúng chủ đề xe máy móc và sửa chữa động cơ."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video có logo hoặc dấu của nền tảng khác."
+    }
+   ],
+   "xong_luc": "2026-12-22T22:18:07"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "DIY repair / fix it yourself restoration (US audience, original or licensed)",
+   "trang_thai": "dang_chay",
+   "nguoi_giao": "chay lai Pro",
+   "luc": "2026-12-22 22:00:37",
+   "ket_qua": "Gemini đang xử lý…"
   }
  ]
 }

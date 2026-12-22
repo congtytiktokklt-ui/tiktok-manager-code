@@ -1712,10 +1712,154 @@
   {
    "kieu": "chu_de",
    "noi_dung": "http://www.youtube.com/@TOI-Histoire hoặc các dạng kênh như này",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "nguoi_giao": "noi_bo",
    "luc": "2026-12-22 18:25:45",
-   "ket_qua": "Gemini đang xử lý…"
+   "ket_qua": "Xét 12/30 kênh · Đề xuất 0 · Chỉ tham khảo 7 · Lệch đề 5 · Chưa kiểm được 0",
+   "ten_gon": "Nghiên cứu kênh YouTube Lịch sử TOI-Histoire",
+   "hop_luat": false,
+   "nhan_xet": "Nghiên cứu phong cách kể chuyện lịch sử trực quan của kênh TOI-Histoire. Rủi ro khi tái sử dụng nội dung trên TikTok bao gồm việc sử dụng tài liệu có bản quyền và hình ảnh lưu trữ, có thể dẫn đến việc video bị gỡ bỏ hoặc hạn chế phân phối do vi phạm bản quyền.",
+   "tu_khoa": [
+    "historical animation shorts US audience",
+    "visual history storytelling youtube shorts",
+    "fast paced historical facts vertical video",
+    "TOI Histoire style history shorts",
+    "engaging historical documentary shorts"
+   ],
+   "nguon": "gemini_api",
+   "thong_ke": {
+    "ung_vien": 30,
+    "da_xet": 12,
+    "dat": 0,
+    "tham_khao": 7,
+    "lech": 5,
+    "gemini_loi": 0,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@theblunderbrief",
+     "ly_do": "Video hiển thị một người phụ nữ hướng dẫn mẹo cắt rau và băm tỏi, không thuộc chủ đề lịch sử."
+    },
+    {
+     "handle": "@makenzy24",
+     "ly_do": "Video hiển thị gameplay Brawl Stars kết hợp meme hoạt hình tính toán không liên quan đến chủ đề lịch sử."
+    },
+    {
+     "handle": "@funnypixel1m",
+     "ly_do": "Video là hoạt hình về tình huống tòa án kết hợp với video meme cười đùa, không liên quan đến các chủ đề nghiên cứu gốc như quân sự, sinh tồn hay đồ ăn."
+    },
+    {
+     "handle": "@historybyg-k1h",
+     "ly_do": "Toi thay mot nguoi dan ong dang noi chuyen truc tiep truoc may quay de giai thich ve thiet bi quay phim, khong phai noi dung lich su."
+    },
+    {
+     "handle": "@floorflux1",
+     "ly_do": "Video hiển thị hình ảnh collage và văn bản về chế độ tập luyện của võ sĩ Mike Tyson."
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UC25JtRpdTSUuL70AUF8EvSw",
+     "handle": "@stroke-theory-yt",
+     "ten": "@stroke-theory-yt",
+     "sub": 68,
+     "trung_vi": 1395,
+     "diem": 8.0,
+     "ngach": "historical facts animation",
+     "bang_chung": [
+      "Tôi đã xem hoạt hình kể về việc các cặp đôi thời Trung Cổ phải có sáu người chứng kiến đêm tân hôn, khớp với phong cách kênh lịch sử.",
+      "Tôi đã xem video hoạt hình lịch sử kể về nguồn gốc Neanderthal, phù hợp với các kênh dạng TOI-Histoire."
+     ],
+     "ly_do": "Chủ đề cần kiểm tra quyền sử dụng hoặc có rủi ro khi đăng lại."
+    },
+    {
+     "cid": "UC26dHwAiXRGaS1YzqdQSeyQ",
+     "handle": "@historytitans-s7i",
+     "ten": "@historytitans-s7i",
+     "sub": 57,
+     "trung_vi": 4,
+     "diem": 6.5,
+     "ngach": "nhan vat lich su the gioi",
+     "bang_chung": [
+      "Toi da xem video va thay cac nhan vat lich su nhu Zheng He, Hypatia, Gutenberg, Nefertiti va Mansa Musa.",
+      "Video trình bày các nhân vật lịch sử và quyết định thay đổi thế giới, phù hợp với chủ đề lịch sử."
+     ],
+     "ly_do": "Video liên quan đến chính trị và nhà lãnh đạo lịch sử, không phù hợp để reup theo chính sách."
+    },
+    {
+     "cid": "UC6chuNZGcPKPPLbhxLvamMQ",
+     "handle": "@thehistoryonscreen",
+     "ten": "@thehistoryonscreen",
+     "sub": 36000,
+     "trung_vi": 3194,
+     "diem": 5.0,
+     "ngach": "historical executions",
+     "bang_chung": [
+      "Video hiển thị cảnh hành quyết Thomas More trong phim lịch sử, đúng chủ đề lịch sử.",
+      "Tôi thấy một đoạn phim lịch sử diễn lại cái chết của Vua George V, phù hợp với chủ đề lịch sử nhưng vi phạm bản quyền phim/TV."
+     ],
+     "ly_do": "Video sử dụng đoạn trích từ phim truyền hình lịch sử có bản quyền."
+    },
+    {
+     "cid": "UCKJKovpY_5YwzPSwgsbGOiw",
+     "handle": "@anuragprasad-e7k",
+     "ten": "@anuragprasad-e7k",
+     "sub": 778,
+     "trung_vi": 1252,
+     "diem": 8.0,
+     "ngach": "lich su nghe thuat",
+     "bang_chung": [
+      "Video kể về cuộc đời và sự nghiệp của họa sĩ Vincent van Gogh với phong cách kể chuyện lịch sử phù hợp với yêu cầu nghiên cứu.",
+      "Video mô tả trực quan cuộc đời của Napoleon Bonaparte từ khi sinh ra đến khi qua đời với giọng đọc tiếng Anh và hình ảnh lịch sử."
+     ],
+     "ly_do": "Chủ đề cần kiểm tra quyền sử dụng hoặc có rủi ro khi đăng lại."
+    },
+    {
+     "cid": "UCUE6EJglqFCDCKHByRHF45Q",
+     "handle": "@histoiresetchroniques",
+     "ten": "@histoiresetchroniques",
+     "sub": 3590,
+     "trung_vi": 1036,
+     "diem": 8.0,
+     "ngach": "món ăn đặc sản các vùng miền",
+     "bang_chung": [
+      "Tôi đã xem toàn bộ video có bản đồ nước Pháp và liệt kê tên các món ăn đặc sản từng vùng.",
+      "Video dung ban do va do hoa de trinh bay ve cac su kien lich su cua Phap va Canada nhu yeu cau."
+     ],
+     "ly_do": "Chủ đề cần kiểm tra quyền sử dụng hoặc có rủi ro khi đăng lại."
+    },
+    {
+     "cid": "UCNBS570m4Yu9-NkYNz0idAw",
+     "handle": "@mrgrandhistorian",
+     "ten": "@mrgrandhistorian",
+     "sub": 1060,
+     "trung_vi": 920,
+     "diem": 8.0,
+     "ngach": "ancient history facts",
+     "bang_chung": [
+      "Video dung hinh anh ai va giong doc ke ve nen van minh Lưỡng Hà dung chu de lich su.",
+      "Video dung hinh anh minh hoa va ban do lich su de ke ve su sup do cua Babylon nam 539 BC, dung dang ken TOI-Histoire."
+     ],
+     "ly_do": "Chủ đề cần kiểm tra quyền sử dụng hoặc có rủi ro khi đăng lại."
+    },
+    {
+     "cid": "UC4E2hQ8fayqVnVWxbH48GJw",
+     "handle": "@builttobackfire",
+     "ten": "@builttobackfire",
+     "sub": 18,
+     "trung_vi": 1339,
+     "diem": 8.0,
+     "ngach": "su that ly thu vi",
+     "bang_chung": [
+      "Toi da xem video hoat hinh ve cau chuyen xay cau giua Duc va Thuy Sy, noi dung dung dang su that lich su giong cac kenh kieu Toi-Histoire.",
+      "Tôi đã xem các khung hình hoạt hình giải thích nguyên nhân tòa nhà San Francisco bị lún và cách khắc phục, hoàn toàn phù hợp với dạng nội dung kiến thức khoa họ"
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Chủ đề cần kiểm tra quyền sử dụng hoặc có rủi ro khi đăng lại."
+    }
+   ],
+   "xong_luc": "2026-12-22T18:30:37"
   }
  ]
 }

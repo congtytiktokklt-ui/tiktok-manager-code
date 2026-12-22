@@ -63,3 +63,4 @@ bo_nho/muc-tieu-cong-ty.md
 bo_nho/claude-quan-ly-chinh.md
 bo_nho/hai-may-ngang-nhau.md
 bo_nho/lo-nick-moi-chuyen-may-2.md
+scripts/doi_kenh_275_2212.py

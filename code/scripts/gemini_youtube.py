@@ -635,7 +635,10 @@ def xem_video(video_url: str, muc_dich: str = "soat_kenh", tieu_de: str = "", ng
             "We repost Shorts onto faceless US TikTok accounts to grow followers fast.\n"
             "HARD REJECT if ANY of: kids/cartoons for children, copyrighted movie/TV/anime/pro sports/music video clips, "
             "real civilian gun violence/gore/sexual, politics/gambling/alcohol, heavy TikTok/other watermark, "
-            "non-English spoken content required to understand, or talking-head expert/personal-brand vlog.\n"
+            "non-English spoken content required to understand, talking-head expert/personal-brand vlog, "
+            # 22/12: Gemini cho dat 4 kenh video AI trong nhu that (@ExtremeGrandpa0, @gloriousbuild...) → TikTok bat gan nhan AI
+            "or realistic-looking AI-generated footage shown as real (impossible restorations, fake discoveries, unreal stunts, "
+            "warped hands/text/objects, clean AI look). Real footage with a voiceover or edits is NOT AI-generated.\n"
             f"Title: {tieu_de}\n{ngu_canh}\n"
             "Return ONLY JSON: {\"dat\": true, \"diem_tiem_nang_fl\": 8, \"chu_de_lon\": \"one of: quan su, sinh ton / cau ca, do an, meo vat / DIY, nghe thuat / thu cong, thu cung, nha cua / xay dung, xe / may moc, xe nho / cam trai trong xe, noi that / nha nho, me va be, thuy sinh, nha may / san xuat, satisfying, khoa hoc / su that, the thao, lich su, du lich, hai\", "
             "\"ngach_nho\": \"short sub-niche\", \"kieu_noi_dung\": \"faceless_visual|pov|asmr|compilation|talking_head|other\", "

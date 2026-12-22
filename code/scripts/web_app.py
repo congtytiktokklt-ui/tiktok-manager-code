@@ -736,34 +736,35 @@ let locRaSoat='',raSoatGan=[];
 function raSoatHTML(ds){
  raSoatGan=ds;
  const tim=locRaSoat.trim().replace(/^#/,'').toLowerCase();
- const dong=(x)=>`<div class="dong"><b>#${e(x.pid)} · ${e(x.cd||'Chưa rõ chủ đề')}</b>
-  <div class="nho">${e(x.ngach||'Chưa rõ ngách')} · ${f(x.fl)} follow · ${x.tang==null?'chưa đủ 7 ngày':(x.tang>0?'+':'')+f(x.tang)+' follow/7 ngày'}</div>
-  <div class="nho">${f(x.bai)} bài · ${f(x.xem)} lượt xem · ${e(x.kenh||'')}</div>
-  <div>${e(x.ly_do||'')}</div>
-  <div class="nho">${x.doi?'Đề xuất: '+e(x.doi)+' · '+f(x.mau)+' nick, trung vị +'+f(x.tv,1)+'/7 ngày':'Chưa có chủ đề đích đủ số'}</div></div>`;
+ const dong=(x)=>`<div class="dong" style="overflow-wrap:anywhere"><b>#${e(x.pid)} · ${e(x.ten_nho||x.cd||'Chưa rõ chủ đề')}</b>
+  ${x.doi?'<span class="len"> → '+(x.thu?'Thử ':'')+e(x.doi)+'</span>':''}
+  <div>${x.tang>0?'+':''}${f(x.tang)} follow/7 ngày · ${f(x.bai)} bài · ${f(x.xem)} lượt xem</div>
+  <div class="nho">${e(x.kenh)} · ${f(x.fl)} follow hiện tại · ${e(x.ly_do)}</div>
+  ${x.doi?'<div class="nho">'+f(x.so_tang)+'/'+f(x.mau)+' nick ở nhóm đích tăng, trung vị +'+f(x.tv,1)+'/tuần'+(x.goi?'<br>Ngách gợi ý · '+e(x.goi.ten)+' ('+f(x.goi.mau)+' nick, trung vị +'+f(x.goi.tv,1)+')':'')+'</div>':''}</div>`;
  const may=ds.map((d,i)=>{
   const r=d?.ra_soat,ma=DS_MAY[i].ma;
   if(!r||r.loi_doc)return `<div class="the"><b>${e(ma)}</b><div class="nho">Chưa đủ dữ liệu rà soát${r?.loi_doc?' · '+e(r.loi_doc):''}</div></div>`;
-  const dsNick=r.ds||[], uu=dsNick.filter(x=>x.uu_tien), theo=dsNick.filter(x=>!x.uu_tien);
-  const khop=x=>!tim||String(x.pid).includes(tim);
-  const hien=(a)=>a.filter(khop).map(dong).join('')||'<div class="nho">Không có nick phù hợp.</div>';
+  const dsNick=r.ds||[], uu=dsNick.filter(x=>x.uu_tien), thu=dsNick.filter(x=>x.thu), theo=dsNick.filter(x=>!x.uu_tien&&!x.thu);
+  const khop=x=>!tim||String(x.pid)===tim;
+  const hien=(a)=>{const b=a.filter(khop);return b.slice(0,4).map(dong).join('')+(b.length>4?'<details><summary>Xem '+f(b.length-4)+' nick còn lại</summary>'+b.slice(4).map(dong).join('')+'</details>':'')||'<div class="nho">Không có nick phù hợp.</div>'};
   const nhom=(a)=>a.map(x=>`${e(x.cd)} (${f(x.mau)} nick · trung vị ${f(x.tv,1)}/7 ngày)`).join(' · ');
   return `<section class="the danh-sach"><h3>${e(ma)} · ${e(r.tu)} đến ${e(r.den)}</h3>
-   <div><b class="xuong">${f(uu.length)} ưu tiên xem đổi chủ đề</b> · ${f(theo.length)} theo dõi thêm</div>
-   <div class="nho">${f(r.du)}/${f(r.tong)} nick đủ số · ${f(r.giu)} bảo vệ/thử nghiệm · ${f(r.thieu)} thiếu số · ${f(r.loi)} nghi lỗi vận hành</div>
+   <div><b class="xuong">${f(uu.length)} ưu tiên xem đổi</b> · ${f(thu.length)} có hướng thử · ${f(theo.length)} theo dõi</div>
+   <div class="nho">${f(r.du)}/${f(r.tong)} nick đủ điều kiện xét · ${f(r.giu)} giữ nguyên · ${f(r.thieu)} mới hoặc thiếu số · ${f(r.loi)} nghi lỗi vận hành</div>
    <details ${uu.length&&(!tim||uu.some(khop))?'open':''}><summary>Ưu tiên xem đổi (${f(uu.length)})</summary>${hien(uu)}</details>
+   ${thu.length?`<details ${(!tim&&!uu.length)||(tim&&thu.some(khop))?'open':''}><summary>Có hướng thử (${f(thu.length)})</summary><div class="nho">Chỉ nên thử ít nick, chưa có bằng chứng tăng đều.</div>${hien(thu)}</details>`:''}
    <details ${tim&&theo.some(khop)?'open':''}><summary>Theo dõi thêm (${f(theo.length)})</summary>${hien(theo)}</details>
-   <details ${tim&&(r.loi_ids||[]).some(p=>String(p).includes(tim))?'open':''}><summary>Lỗi vận hành và nhóm chủ đề</summary>
-    <div class="nho">Nghi lỗi vận hành: ${(r.loi_ids||[]).filter(p=>!tim||String(p).includes(tim)).map(p=>'#'+e(p)).join(', ')||'chưa có'}</div>
+   <details ${tim&&(r.loi_ids||[]).some(p=>String(p)===tim)?'open':''}><summary>Lỗi vận hành và nhóm chủ đề</summary>
+    <div class="nho">Nghi lỗi vận hành · ${(r.loi_ids||[]).filter(p=>!tim||String(p)===tim).map(p=>'#'+e(p)).join(', ')||'chưa có'}</div>
     <div class="nho">Chủ đề mạnh · ${nhom(r.manh||[])||'chưa đủ số'}</div>
     <div class="nho">Chủ đề yếu · ${nhom(r.yeu||[])||'chưa đủ số'}</div>
-   </details><div class="nho">${e(r.ghi_chu||'')}</div></section>`;
+   </details><details><summary>Cách tính</summary><div class="nho">${e(r.ghi_chu||'')}</div></details></section>`;
  });
  return `<section class="the danh-sach"><h2>Rà soát follow thấp</h2>
-  <div class="nho">Chỉ đề xuất, chưa đổi kênh hay lịch. Kết quả quá khứ không bảo đảm tăng trưởng.</div>
+  <div class="nho">Chỉ đề xuất, chưa đổi kênh hay lịch. Số liệu từng máy, không dự báo mức tăng.</div>
   <form id="form-ra-soat"><label class="nho">Tra mã nick <input id="tim-ra-soat" inputmode="numeric" placeholder="Ví dụ 369" value="${e(locRaSoat)}" style="display:block;width:100%;max-width:260px;padding:8px;margin:5px 0"></label>
    <button type="submit" class="nut phu">Tra nick</button></form>
-  ${may.join('')}</section>`;
+  <div class="ds-cd">${may.join('')}</div></section>`;
 }
 document.addEventListener('input',ev=>{if(ev.target.id==='tim-ra-soat')locRaSoat=ev.target.value});
 document.addEventListener('submit',ev=>{if(ev.target.id==='form-ra-soat'){ev.preventDefault();locRaSoat=ev.target.querySelector('input').value;const a=ev.target.closest('section');if(a)a.outerHTML=raSoatHTML(raSoatGan)}});

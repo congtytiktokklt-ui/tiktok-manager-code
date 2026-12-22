@@ -86,6 +86,7 @@ def ung_vien(chu_de_cu, handle=None, khac_chu_de=False):
         cung = [x for x in ds if x.get("chu_de") == chu_de_cu]
         # 13/12 (Tang truong): doi sang chu de khac CHI lay ngach dang thang — truoc day lay kenh to nhat bat ky (#67 nhan kenh Roblox)
         khac = [x for x in ds if lua_chu_de.ten(x.get("chu_de")) != lua_chu_de.ten(chu_de_cu)
+                and lua_chu_de.lech_ngach(x,so)>=0
                 and float(ts.get(x.get("chu_de"),1.2 if x.get("chu_de") in NGACH_THANG else 0))>=1.2]
         ds = (khac or cung) if khac_chu_de else (cung or khac)
     # 08/12 de xuat D: kenh NHO < 50k sub truoc, roi trung vi view

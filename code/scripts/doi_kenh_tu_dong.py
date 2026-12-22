@@ -48,6 +48,7 @@ def ab_ghi(nhom, xs):
                               "cach_so": "+fl/ngày từ lúc vào nhóm, view TV 48h — T vs C (cả 2 nhóm vẫn theo luật tăng bài)",
                               "hoan_tac": "không cần: hết hạn thì nhóm C lại theo luật đổi kênh",
                               "nguoi_dung": "19/12 'phải có biện pháp cho toàn bộ nick đứng im và lên chậm'", "nick": []}
+    d["so_ket_qua"] = f"{AB_DEN}"   # 22/12: M2 con ghi 27/12 sau khi doi AB_DEN → 2 may lech ngay so
     co = {x["pid"] for x in d["nick"]}
     d["nick"] += [{"pid": x["pid"], "nhom": nhom, "vao": f"{dt.date.today()}", "view_tv": x["view_tv"], "fl": x["fl"]}
                   for x in xs if x["pid"] not in co]

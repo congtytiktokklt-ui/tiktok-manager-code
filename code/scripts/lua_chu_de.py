@@ -1,16 +1,13 @@
 """So sanh tren tung may. Chi doc, khong goi lenh doi kenh."""
 import datetime as dt
-import json
 import logging
 from collections import defaultdict, Counter
 from contextlib import closing
-from pathlib import Path
 from statistics import median
 from urllib.parse import unquote, urlsplit
 
 import chu_de_lon as cdl
 
-DATA = Path(__file__).resolve().parents[1] / "data"
 MAU = 8
 
 # Chi uu tien nhom gan noi dung khi so lieu dich cung tot.
@@ -18,9 +15,21 @@ GAN = [
     {"xe/máy móc","nhà máy/sản xuất","nhà cửa/xây dựng","mẹo vặt/DIY","satisfying"},
     {"nghệ thuật/thủ công","mẹo vặt/DIY","đồ ăn","satisfying","nội thất/nhà nhỏ ấm cúng"},
     {"sinh tồn/câu cá","thú cưng","thủy sinh","du lịch","thể thao"},
-    {"quân sự","lịch sử","xe/máy móc","khoa học/sự thật"},
+    {"quân sự","lịch sử","khoa học/sự thật"},
+    {"quân sự","xe/máy móc"},
+    {"nhà cửa/xây dựng","nghệ thuật/thủ công","nội thất/nhà nhỏ ấm cúng"},
     {"thể thao","trẻ: gym","hài","trẻ: prank/troll","trẻ: thử thách"},
 ]
+
+TEN_NHO = {
+    "go / dieu khac go":"Điêu khắc gỗ", "in 3D":"In 3D", "dat set / gom":"Tạo hình gốm",
+    "xe RC":"Xe điều khiển", "o to / do xe":"Ô tô và độ xe", "may bay chien dau":"Máy bay quân sự",
+    "quan doi chung":"Đời sống quân đội", "cau ca":"Câu cá", "bushcraft / sinh ton":"Kỹ năng đi rừng",
+    "origami / giay":"Gấp giấy", "ve tranh":"Vẽ tranh", "sua chua / tu lam":"Sửa chữa",
+    "hai chung":"Hài", "theu / dan / may":"Thêu đan", "meo song":"Mẹo cuộc sống",
+    "the thao mao hiem":"Thể thao mạo hiểm", "dung cu / gadget":"Dụng cụ",
+    "cat dong luc / slime":"Cát động lực", "phuc hoi / restoration":"Phục hồi đồ cũ"
+}
 
 
 def ten(nhan):
@@ -56,21 +65,60 @@ def so_sanh(ds, cam):
         diem = round(lech * len(co)/(len(co)+12), 2)
         manh = tv >= 2 and a > 0 and b > 0 and diem >= .4
         yeu = diem < 0 and (a <= 0 or b <= 0 or lech <= -2)
-        bang[cd] = dict(cd=cd, mau=len(co), tv=tv, diem=diem, manh=manh, yeu=yeu)
+        nho = defaultdict(list)
+        for x in co:
+            if x["ro"] and x["ngach"] in TEN_NHO:
+                nho[x["ngach"]].append(x)
+        goi = []
+        for ng, v in nho.items():
+            if len(v)<5:
+                continue
+            giua = median(x["tang"] for x in v)
+            if giua>=tv and median(x["tang"]-x["nen"] for x in v)>=0:
+                goi.append(dict(ten=TEN_NHO[ng], mau=len(v),tv=giua))
+        bang[cd] = dict(cd=cd, mau=len(co), tv=tv, diem=diem, manh=manh, yeu=yeu,
+                        tang=sum(x["tang"]>0 for x in co), goi=max(goi,key=lambda g:g["mau"],default=None))
     return bang
+
+
+def ngach_noi(ds,bang):
+    """Cho phep mot ngach du mau vuot nhom lon. Dung lai nen da tinh, khong thay doi trong so ca nhom."""
+    tap = defaultdict(list)
+    for x in ds:
+        if x["cd"] in bang and x["ro"] and x["ngach"] in TEN_NHO and x["nen"] is not None:
+            tap[x["cd"],x["ngach"]].append(x)
+    ra = []
+    for (cd,ng),v in tap.items():
+        if len(v)<MAU:
+            continue
+        tv = median(x["tang"] for x in v)
+        diem = round(median(x["tang"]-x["nen"] for x in v)*len(v)/(len(v)+12),2)
+        if (diem>=.4 and tv>=2 and median(x["cuoi"] for x in v)>0
+                and median(x["tang"]-x["cuoi"] for x in v)>0):
+            ra.append(dict(cd=cd,ng=ng,mau=len(v),tv=tv,diem=diem,manh=True,
+                           tang=sum(x["tang"]>0 for x in v),goi=None))
+    return ra
 
 
 def goi_y(ds, bang):
     manh = sorted((z for z in bang.values() if z["manh"]),
                   key=lambda z: (-z["diem"], -z["tv"], z["cd"]))
     yeu = sorted((z for z in bang.values() if z["yeu"]), key=lambda z:z["diem"])
+    thu = [z for z in bang.values() if not z["yeu"] and not z["manh"] and z["mau"]>=15
+           and z["tv"]>0 and z["tang"]>=.6*z["mau"]]
+    cung_nhom = defaultdict(list)
+    for x in ds:
+        cung_nhom[nhom(x),x["cd"],""].append(x["tang"])
+        if x["ro"]:
+            cung_nhom[nhom(x),x["cd"],x["ngach"]].append(x["tang"])
+    cac_dich = manh + ngach_noi(ds,bang)
     ra = []
     for x in ds:
         if x["giu"] or x["tang"] > 4 or x["cuoi"] >= 3:
             continue
         kem = bang.get(x["cd"], {}).get("yeu", False)
         cham = x["nen"] is not None and x["tang"] <= x["nen"]/2
-        if x["tang"] > 1 and not (kem or cham):
+        if x["tang"] > 0 and not (kem or cham):
             continue
         if x["view_tv"] < 300:
             ly = "Ít lượt xem"
@@ -80,20 +128,31 @@ def goi_y(ds, bang):
             ly = "Tăng chậm"
         if kem:
             ly += " · chủ đề dưới mức nhóm tương tự"
-        chon = [z for z in manh if z["cd"] != x["cd"] and z["tv"] >= x["tang"] + 2]
+        chon = [z for z in cac_dich if z["cd"] != x["cd"] and z["tv"] >= x["tang"] + 2]
+        def cung_tap(z):
+            v = cung_nhom[nhom(x),z["cd"],z.get("ng","")]
+            return median(v) if len(v)>=5 else None
         def phu_hop(z):
             gan = any({z["cd"],x["cd"]} <= g for g in GAN)
-            return (gan, z["mau"]>=15, z["diem"], z["tv"])
+            khop = cung_tap(z)
+            return (gan, z["mau"]>=15, khop if khop is not None else 0,
+                    z["diem"], z["tang"]/z["mau"])
+        chon = [z for z in chon if cung_tap(z) is None or cung_tap(z)>x["tang"]]
         dich = max(chon,key=phu_hop,default={})
-        uu = bool(dich and cham and x["cuoi"] <= 1 and x["tang"] - x["cuoi"] <= 2
+        if not dich and x["tang"]<=0 and x["ro"]:
+            dich = max((z for z in thu if z["cd"]!=x["cd"] and
+                        (cung_tap(z) is None or cung_tap(z)>x["tang"])),key=phu_hop,default={})
+        uu = bool(dich and dich["manh"] and cham and x["cuoi"] <= 1 and x["tang"] - x["cuoi"] <= 2
                   and x["ro"] and (kem or x["tang"] <= 1) and x["nen"] > x["tang"]
                   and dich["mau"]>=15 and x["bai"]>=7)
         if not x["ro"]:
             ly += " · cần kiểm tra nhãn nguồn"
         if not dich:
             ly += " · chưa đủ căn cứ chọn đích"
-        ra.append(dict(x, ly_do=ly, doi=dich.get("cd",""), mau=dich.get("mau",0),
-                       tv=dich.get("tv"), uu_tien=uu))
+        ra.append(dict(x, ly_do=ly, doi=TEN_NHO.get(dich.get("ng"),dich.get("cd","")),
+                       mau=dich.get("mau",0),goi=dich.get("goi"),
+                       thu=bool(dich and not dich["manh"]), so_tang=dich.get("tang"),
+                       ten_nho=TEN_NHO.get(x["ngach"],""),tv=dich.get("tv"), uu_tien=uu))
     ra.sort(key=lambda x: (not x["uu_tien"], x["tang"], -x["bai"], x["pid"]))
     return ra, manh, yeu
 
@@ -167,7 +226,7 @@ def lap(fl, kv, gan, tuoi, den, lich, loi, giu, cam):
                 thieu=dem["thieu"],loi=len(van_hanh),loi_ids=sorted(van_hanh),ds=ra,manh=manh,yeu=yeu,
                 ghi_chu="7 ngày, từ 6 bài trên 4 ngày, cùng nguồn. Tăng tối đa 4 và dưới 3 trong 3 ngày cuối. "
                 "So theo tuổi, số bài và mức theo dõi ban đầu trên từng máy. Đích có ít nhất 8 nick, "
-                "trung vị tăng cả hai giai đoạn. Lượt xem tính trên các bài trong kỳ.")
+                "trung vị tăng cả hai giai đoạn. Hướng thử cần ít nhất 15 nick và 60% có tăng, chưa đủ để nhân rộng.")
 
 
 def doc(fl, kv, gan, tuoi, den, du):
@@ -199,7 +258,7 @@ def so_moi():
         q = chat_luong_quet.so()["fl"]
         if not q["can"]:
             return {}
-        if q["thieu"] or q["hong"] or q["doc"] < .95*q["can"]:
+        if q["thieu"] or q["hong"] or q["doc"] < .95*q["can"] or len(fl.get(den.isoformat(),{})) < .95*q["can"]:
             den -= dt.timedelta(days=1)
         ngay = den.isoformat()
         if len(fl.get(ngay,{})) < .95*q["can"]:
@@ -217,7 +276,7 @@ def uu_tien(ts, so):
     """Giu cam, nhom tat va mac dinh khi thieu mau. Khong ghi de cau hinh."""
     ra = dict(ts)
     tot = {x["cd"]:x for x in so.get("manh",[])}
-    kem = {x["cd"] for x in so.get("yeu",[])}
+    kem = {x["cd"] for x in so.get("yeu",[]) if x["mau"]>=15}
     for k,v in ts.items():
         if float(v)<=0:
             continue
@@ -231,10 +290,14 @@ def uu_tien(ts, so):
     return ra
 
 
-def thu_tu(k, so):
-    """Do lech cua ngach tren TikTok truoc view YouTube. Khong bo nhom chua co mau."""
+def lech_ngach(k, so):
     ng = k.get("ngach_nho") or "?"
     cd = k.get("chu_de_lon") or ten(k.get("chu_de",""))
-    lech = so.get("lech",{}).get(cd+"|"+ng,0)
+    return so.get("lech",{}).get(cd+"|"+ng,0)
+
+
+def thu_tu(k, so):
+    """Do lech cua ngach tren TikTok truoc view YouTube. Khong bo nhom chua co mau."""
+    lech = lech_ngach(k,so)
     return (bool(k.get("chia_phan")), -lech, (k.get("sub") or 0)>=50_000,
             -(k.get("trung_vi_chung") or k.get("trung_vi") or 0))

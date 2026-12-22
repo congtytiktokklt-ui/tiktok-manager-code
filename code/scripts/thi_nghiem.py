@@ -108,7 +108,7 @@ def main(a):
         print(f"  {loai:9}", "  ".join(f"{n} nick/nhóm: {so_ngay(loai, n, 0.25, ps)}/{so_ngay(loai, n, 0.5, ps)}" for n in (30, 60, 170, 300)))
     print("  (nhanh/cham = nick cũ, so trước/sau trong cùng nick; nick_moi = so chéo 2 nhóm nick mới; None = không đủ nick)")
     for ten, t in doc_so()["thi_nghiem"].items():
-        print(f"- {ten}: {t['loai']} T{len(t['T'])}/C{len(t['C'])} {t['bat_dau']}→{t['ngay_so']} ({t['so_ngay']} ngày) | {t['trang_thai']} | {t['mo_ta'][:60]}")
+        print(f"- {ten}: {t['loai']} T{len(t['T'])}/C{len(t['C'])} {t['bat_dau']}→{t['ngay_so']} ({t.get('so_ngay') or '?'} ngày) | {t['trang_thai']} | {t['mo_ta'][:60]}")
 
 
 if __name__ == "__main__":

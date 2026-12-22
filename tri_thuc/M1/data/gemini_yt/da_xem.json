@@ -31007,5 +31007,110 @@
    }
   ],
   "luc": "2026-12-22T22:30:55"
+ },
+ "UCzxYRMtFxOFzLshCtkwDRNg": {
+  "cid": "UCzxYRMtFxOFzLshCtkwDRNg",
+  "handle": "@RealStoriesSHORTS",
+  "ten": "Real Stories SHORTS",
+  "dat": false,
+  "diem": 0.0,
+  "chu_de_lon": "khoa hoc / su that",
+  "ngach_nho": "psychology",
+  "faceless": false,
+  "co_watermark": true,
+  "vi_pham": [
+   "heavy TikTok/other watermark",
+   "talking-head expert/personal-brand vlog"
+  ],
+  "hook_3s": "I'm here serving a 5 to 20 year sentence for sexual molestation of four boys.",
+  "goi_y_caption": "Psychopath Believes He Should Be Released Into Society: What Do You Think?",
+  "ly_do": "Video chủ yếu có người nói trước máy quay.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "psychology",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "I'm here serving a 5 to 20 year sentence for sexual molestation of four boys.",
+    "goi_y_caption": "Psychopath Believes He Should Be Released Into Society: What Do You Think?",
+    "ly_do": "Video này vi phạm quy định vì là dạng phỏng vấn talking-head.",
+    "url": "https://www.youtube.com/watch?v=-iK5MbkDkrA",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "xe",
+    "ngach_nho": "car theft cctv",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": true,
+    "vi_pham": [
+     "heavy TikTok/other watermark"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video chứa watermark của kênh khác (REAL STORIES) và nội dung bạo lực tội phạm không phù hợp.",
+    "url": "https://www.youtube.com/watch?v=5Dt_3XaIY_o",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T22:33:39"
+ },
+ "UCvd-gRv_NlqDNNQ2x6GIlrA": {
+  "cid": "UCvd-gRv_NlqDNNQ2x6GIlrA",
+  "handle": "@nightstories3",
+  "ten": "Night Stories Hub",
+  "dat": false,
+  "diem": 4.0,
+  "chu_de_lon": "nha cua / xay dung",
+  "ngach_nho": "HOA drama",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "A man argues with a woman about a property survey pin and land boundaries.",
+  "goi_y_caption": "When a neighbor builds on your land and refuses to admit it. Karma hits fast! 🏡🔨 #propertydispute #hoadrama #justice",
+  "ly_do": "Video sử dụng hình ảnh và cảnh quay do AI tạo ra (realistic-looking AI-generated footage) mô phỏng câu chuyện giả tưởng.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "HOA drama",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video sử dụng hình ảnh và cảnh quay do AI tạo ra (realistic-looking AI-generated footage) mô phỏng câu chuyện giả tưởng.",
+    "url": "https://www.youtube.com/watch?v=YTlwN__WJvg",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "property dispute drama",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A man argues with a woman about a property survey pin and land boundaries.",
+    "goi_y_caption": "When a neighbor builds on your land and refuses to admit it. Karma hits fast! 🏡🔨 #propertydispute #hoadrama #justice",
+    "ly_do": "Video thoả mãn các tiêu chí kiểm duyệt, nội dung kịch tính về tranh chấp đất đai phù hợp phát triển kênh TikTok.",
+    "url": "https://www.youtube.com/watch?v=GfEZcGb0B4k",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T22:34:15"
  }
 }

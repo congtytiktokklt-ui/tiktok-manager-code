@@ -18,6 +18,12 @@ class KiemDieuHanh(unittest.TestCase):
         self.assertEqual(dh.nhom_dung([2, 3, 2, 2], True, [500]*3), "bien_dong")
         self.assertEqual(dh.nhom_dung([2]*4, False, [500]*3), "chua_dang")
 
+    def test_tai_lap(self):
+        k = dh.tai_lap(dh.Counter({1: 2, 2: 3, 3: 17}), {2: "", 3: "Lỗi tải video"})
+        self.assertEqual((k["so"], k["luot"]), (2, 20))
+        self.assertEqual([x["pid"] for x in k["mau"]], [3, 2])
+        self.assertEqual([x["da_dang"] for x in k["mau"]], [False, True])
+
     def test_view(self):
         self.assertEqual(dh.nhom_dung([0]*4, True, [100, 300]), "thieu_view")
         self.assertEqual(dh.nhom_dung([0]*4, True, [0, 299, 9999]), "it_view")

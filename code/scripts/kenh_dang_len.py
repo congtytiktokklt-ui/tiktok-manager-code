@@ -7,6 +7,10 @@ CHI DOC YouTube, khong dung app. Luu data/kenh_dang_len/diem.json (diem moi nhat
     py -X utf8 scripts/kenh_dang_len.py cham          # chup + cham moi kenh gan duoc trong kho (kho_kenh.tim goi moi toi)
     py -X utf8 scripts/kenh_dang_len.py xem           # in bang diem kho
     py -X utf8 scripts/kenh_dang_len.py do-nick 300   # doi chieu: kenh cua nick dang chay len/xuong vs view TikTok
+    py -X utf8 scripts/kenh_dang_len.py do-video 800  # doi chieu trong CUNG nick: video nguon moi (15 bai moi nhat, co ngay dang) vs video cu
+
+KET QUA 22/12: do-nick 739 nick (M1 588 + M2 151) → kenh dang len KHONG hon (M1 33,0% vs 34,0% video >=1k; M2 6,8% vs 8,5%).
+→ KHONG gan diem nay vao chon kenh. Lich dang "popular" (bai nhieu view nhat truoc) nen kenh dang len hay xuong it anh huong.
 """
 import collections, datetime as dt, json, os, random, statistics as st, sys, time
 from concurrent.futures import ThreadPoolExecutor
@@ -150,9 +154,45 @@ def do_nick(so):
     return hang
 
 
+def do_video(so):
+    """Trong CUNG nick: bai co video nguon dang YouTube <= 7 ngay truoc luc minh dang vs bai con lai. Ngay dang lay tu RSS kenh (15 bai moi nhat)."""
+    import re, web_do, tim_link_yt as t
+    kv = web_do.kho_video(); cid = {}
+    with open(os.path.join(DA, "data", "kenh_youtube.json"), encoding="utf-8") as f:
+        for e in json.load(f)["phan_cong"]:
+            if e.get("channel_id"): cid[e["profile_id"]] = e["channel_id"]
+    def rss(p):
+        try:
+            r = t.ss().get(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid[p]}", timeout=20)
+            if r.status_code != 200: return p, None
+            return p, {i: dt.datetime.fromisoformat(n).timestamp() for i, n in re.findall(r"<yt:videoId>([^<]+)</yt:videoId>.*?<published>([^<]+)</published>", r.text, re.S)}
+        except Exception: return p, None
+    ung = [p for p in kv if p in cid]; random.seed(2212); random.shuffle(ung)
+    with ThreadPoolExecutor(4) as ex: ngay = {p: d for p, d in ex.map(rss, ung[:so]) if d}
+    print(f"doc duoc RSS {len(ngay)}/{min(so, len(ung))} kenh")
+    nhom, nick = collections.defaultdict(list), []
+    for p, d in ngay.items():
+        v = [(r["yt_id"], r["play"] or 0, dt.datetime.fromisoformat(r["tao"]).timestamp()) for r in kv[p]
+             if r.get("yt_id") and (r.get("tuoi_video_h") or 0) >= 12 and not r.get("da_xoa") and not r.get("rieng_tu")]
+        if len(v) < 4: continue
+        m = [(x, (l - d[i]) / 86400) for i, x, l in v if i in d and l >= d[i]]
+        c = [x for i, x, _ in v if i not in d]
+        for x, tuoi in m: nhom["<=2 ngay" if tuoi <= 2 else "2-7 ngay" if tuoi <= 7 else "7-30 ngay" if tuoi <= 30 else ">30 ngay (van trong 15 bai moi)"].append((p, x))
+        nhom["cu hon 15 bai moi nhat"] += [(p, x) for x in c]
+        m7 = [x for x, tuoi in m if tuoi <= 7]
+        if m7 and len(c) >= 3: nick.append((p, sum(sum(a > b for b in c) + 0.5 * sum(a == b for b in c) for a in m7) / len(m7) / len(c), len(m7),
+                                            sum(x >= 1000 for x in m7), len(c), sum(x >= 1000 for x in c)))
+    for k, x in nhom.items(): print(f"{k:34} {len(x):5} video / {len({p for p, _ in x}):3} nick | trung vi {st.median(v for _, v in x):.0f} | >=1k {100 * sum(v >= 1000 for _, v in x) / len(x):.1f}%")
+    if nick:
+        h = [x[1] for x in nick]; tb = st.mean(h); sai = st.stdev(h) / len(h) ** .5 if len(h) > 1 else 0
+        print(f"CUNG NICK ({len(nick)} nick, video <=7 ngay vs cu): xac suat video moi hon video cu = {tb:.3f} +- {1.96 * sai:.3f} (0.5 = nhu nhau)"
+              f" | >=1k: moi {sum(x[3] for x in nick)}/{sum(x[2] for x in nick)}, cu {sum(x[5] for x in nick)}/{sum(x[4] for x in nick)}")
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["cham"]: cham()
     elif a[:1] == ["xem"]: xem()
     elif a[:1] == ["do-nick"]: do_nick(int(a[1]) if len(a) > 1 else 300)
+    elif a[:1] == ["do-video"]: do_video(int(a[1]) if len(a) > 1 else 800)
     else: sys.exit(__doc__)

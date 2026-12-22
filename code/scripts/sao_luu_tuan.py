@@ -4,7 +4,7 @@
 
 Nen data/, tasks/, scripts/, tai_lieu/, cac file .py/.md o goc → %USERPROFILE%\\SaoLuu_TiktokManager\\du_an_<yyyy-mm-dd>.zip
 Giu 14 ban moi nhat (~2 tuan, ~150 MB/ban). KHONG gui len mang (trong data co mat khau acc).
-May chi co 1 o C: → ban nay chong XOA NHAM / HONG FILE, khong chong hong o. Bao cao thang nhac chep ra USB.
+May chi co 1 o C: → ban nay chong XOA NHAM / HONG FILE; hong o thi lay ban may kia keo ve luc 04:00 (chep_sao_luu.py).
 Khong dung toi app / profiles.db (app tu sao luu rieng; luat vang 5: khong bam backup trong app khi lich chay).
 """
 import datetime as dt, glob, os, sys, zipfile

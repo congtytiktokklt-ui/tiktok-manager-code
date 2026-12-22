@@ -21,7 +21,7 @@ Quy mô: hết 12/2026 khoảng 2.000–3.000 nick là trần cao; 10.000 là m�
 Các task AI khác trong `tac_vu_ai/tac_vu_ai.json` đều có `tam_dung` (kể cả Bác sĩ điện thoại, bỏ từ 17/12). Tên phòng cũ trong tài liệu khác = 1 trong 2 AI trên.
 
 ## 3. Lịch vận hành chuẩn (NGUỒN DUY NHẤT — giờ thật nằm ở `scripts/tac_vu_cum.json`; tên task Windows giữ giờ cũ, đừng tin giờ trong tên)
-**Mỗi ngày:** 01:30 soát tích xanh → 03:30 sao lưu → 06:15 làm mới app → 07:00 buổi sáng (quét follower, đo view) → 09:30 bảng điểm cụm → 10:30 soi chỉ số Studio → 10:40 + 14:40 đổi kênh nick chết view → 10:45 + 13:10 điều tiết bài → 10:55 + 13:20 soi 0 view → 11:30 soát luật → **12:00 AI Vận hành** → **15:30 AI Tăng trưởng** → 16:30 đổi hồ sơ → 18:30 tìm kênh → 20:00 cập nhật trọng số → 22:30 Gemini xem video.
+**Mỗi ngày:** 01:30 soát tích xanh → 03:30 sao lưu → 04:00 chép bản sao lưu của máy kia (`chep_sao_luu.py`) → 06:15 làm mới app → 07:00 buổi sáng (quét follower, đo view) → 09:30 bảng điểm cụm → 10:30 soi chỉ số Studio → 10:40 + 14:40 đổi kênh nick chết view → 10:45 + 13:10 điều tiết bài → 10:55 + 13:20 soi 0 view → 11:30 soát luật → **12:00 AI Vận hành** → **15:30 AI Tăng trưởng** → 16:30 đổi hồ sơ → 18:30 tìm kênh → 20:00 cập nhật trọng số → 22:30 Gemini xem video.
 **Lặp:** 5 phút cứu proxy YouTube · 30 phút kho chung (06–24h) · mỗi giờ canh app, thư ký, nick mới (08–22h) · 2 giờ canh nick kẹt (07–23h).
 **Chủ nhật:** 00:30 soi toàn bộ Studio · 04:30 dọn rác (chỉ chuyển vào lưu trữ) · 15:10 dọn cache trình duyệt.
 **Web cho người dùng:** https://congty.kienhieu.id.vn (→ /app). Không đưa link localhost.

@@ -159,6 +159,18 @@
    "ghi_chu": "22/12: ve HANG NGAY dung quyet dinh 04/12 (bi doi thanh tuan nen thieu ban 17-19/12, 21-22/12). Giu ten cu de khong sinh task trung."
   },
   {
+   "ten": "chep sao luu 4h00",
+   "may": "ca",
+   "lenh": "scripts\\chep_sao_luu.py --that",
+   "log": "data\\sao_luu\\log_chep_sao_luu.txt",
+   "kieu": "ngay",
+   "gio": "04:00",
+   "lech_may": 10,
+   "gioi_han_phut": 60,
+   "danh_thuc": true,
+   "ghi_chu": "22/12 nguoi dung 'Cho chep moi dem': moi may keo ban sao luu moi nhat cua may kia ve SaoLuu_MayKhac, so SHA256, giu 3 ban."
+  },
+  {
    "ten": "don rac CN 4h30",
    "may": "ca",
    "lenh": "scripts\\don_rac.py --that",

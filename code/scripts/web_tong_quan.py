@@ -24,6 +24,7 @@ TEN_TASK = {
     "lam moi app 6h40": "Làm mới app (tắt/mở lại)",
     "nick moi moi gio": "Nick mới (mỗi giờ)",
     "sao luu CN 3h30": "Sao lưu (mỗi ngày 03:30)",
+    "chep sao luu 4h00": "Chép bản sao lưu của máy kia (mỗi ngày 04:00)",
     "soi toan bo CN": "Soi toàn bộ Studio (Chủ nhật)",
     "thu ky moi gio": "Thư ký cập nhật bảng (mỗi giờ)",
     "tim kenh dem": "Tìm kênh (đêm)",

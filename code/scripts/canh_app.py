@@ -94,7 +94,7 @@ def so_slot_da_toi(p):
 
 
 def kiem_proxy_yt():
-    """22/12 viet lai: task rieng 'cuu proxy ytb' (hoi_sinh_proxy_yt.py) bam 'Kiem tra' 5 phut/lan. O day chi goi them 1 luot
+    """22/12 viet lai: task rieng 'cuu proxy ytb' (hoi_sinh_proxy_yt.py) bam 'Kiem tra' 2 gio/lan. O day chi goi them 1 luot
     khi can va CANH BAO dung ly do: con proxy chet / proxy du nhung YouTube chan / loi khac."""
     import hoi_sinh_proxy_yt as hs
     tong, chet, bat = hs.dem_chet()

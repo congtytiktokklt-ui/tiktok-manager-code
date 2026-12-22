@@ -3375,17 +3375,189 @@
   {
    "kieu": "chu_de",
    "noi_dung": "chủ đề ishow speed bạn nghĩ sao?",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "nguoi_giao": "iphone13pro",
    "luc": "2026-12-22 22:00:40",
-   "ket_qua": "Gemini đang xử lý…"
+   "ket_qua": "Tìm 28 kênh · Loại 2 vì tiêu đề không đúng kiểu · Xem video 12 · Đề xuất 0 · Chỉ tham khảo 10 · Lệch đề 1 · Chưa kiểm được 1",
+   "ten_gon": "Chủ đề IShowSpeed",
+   "hop_luat": false,
+   "nhan_xet": "Nên nghiên cứu cách cắt dựng các khoảnh khắc livestream nổi bật, biểu cảm hài hước, tương tác với người hâm mộ và thử thách ngoài đời của IShowSpeed trên Shorts (nhịp cắt nhanh, phụ đề rõ, điểm nhấn đầu video). Rủi ro tái sử dụng trên TikTok: chủ đề phụ thuộc trực tiếp vào clip streamer/người nổi tiếng nên khi đăng lại dễ gặp vấn đề về nội dung không nguyên bản, hạn chế phân phối hoặc khiếu nại từ",
+   "tu_khoa": [
+    "IShowSpeed funny moments shorts",
+    "IShowSpeed best livestream reactions shorts",
+    "IShowSpeed IRL stream highlights shorts",
+    "IShowSpeed fan interactions shorts",
+    "IShowSpeed football challenge clips shorts"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 28,
+    "loai_tieu_de": 2,
+    "da_xet": 12,
+    "dat": 0,
+    "tham_khao": 10,
+    "lech": 1,
+    "gemini_loi": 1,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@Ishowspeed.Suii7",
+     "ly_do": "Video quay cảnh hai thanh niên tập và quay hậu trường nhảy biến hình trong nhà, hoàn toàn không có IShowSpeed hay nội dung liên quan đến chủ đề được yêu cầu."
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UCEMgqAgjBaCuITSYRmPFm7g",
+     "handle": "@ishowspeedshorts3321",
+     "ten": "@ishowspeedshorts3321",
+     "sub": 5,
+     "trung_vi": null,
+     "diem": 5.0,
+     "ngach": "streamer eating street food",
+     "bang_chung": [
+      "Video quay IShowSpeed mặc áo vàng đi ăn món xúc xích nướng MICI ở Romania, đúng hoàn toàn với chủ đề IShowSpeed.",
+      "Video quay trực tiếp IShowSpeed hát và ăn mừng trong MV World Cup cùng đám đông người hâm mộ nên đúng chủ đề IShowSpeed."
+     ],
+     "ly_do": "Đây là clip của streamer nổi tiếng IShowSpeed nên bị từ chối khi reup."
+    },
+    {
+     "cid": "UCWsDFcIhY2DBi3GB5uykGXA",
+     "handle": "@IShowSpeed",
+     "ten": "@IShowSpeed",
+     "sub": 64100000,
+     "trung_vi": null,
+     "diem": 7.0,
+     "ngach": "streamer meme collab",
+     "bang_chung": [
+      "Video quay IShowSpeed mặc áo đỏ số 07 hát và xịt nước cùng ca sĩ Super Idol, đúng chủ đề IShowSpeed.",
+      "Video quay trực tiếp streamer iShowSpeed trong phòng stream hào hứng chờ tải và xem màn hình GTA 6, đúng với chủ đề iShowSpeed."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Clip có streamer nổi tiếng IShowSpeed nên bị loại theo quy tắc reup."
+    },
+    {
+     "cid": "UC-VV1-yN34feJKLlzr3aC_g",
+     "handle": "@speedfunnymoments-bj2bl",
+     "ten": "@speedfunnymoments-bj2bl",
+     "sub": 155,
+     "trung_vi": null,
+     "diem": 5.5,
+     "ngach": "streamer IRL / prank",
+     "bang_chung": [
+      "Video quay trực tiếp streamer IShowSpeed cho tiền người vô gia cư và được một cô gái buộc dây giày, hoàn toàn đúng chủ đề IShowSpeed.",
+      "Trong video IShowSpeed dung canh Cybertruck va Lamborghini tren duong chuan bi dua xe, dung voi chu de IShowSpeed duoc yeu cau."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UC9BJzcgbGIAWI6hkXmLyssg",
+     "handle": "@user-ps7iy4gh3z",
+     "ten": "@user-ps7iy4gh3z",
+     "sub": 51,
+     "trung_vi": null,
+     "diem": 6.5,
+     "ngach": "streamer truth or dare clip",
+     "bang_chung": [
+      "Video quay cảnh IShowSpeed (đội mũ đỏ, mặc áo Bồ Đào Nha) làm trung tâm, cùng Jamal và một cô gái chơi trò Truth or Dare trên livestream, đúng chủ đề IShowSpeed",
+      "Video quay trực tiếp cảnh IShowSpeed mặc đồ Ấn Độ nói chuyện về việc trồng cây xanh trong buổi IRL stream ở Delhi, đúng chủ đề ishow speed."
+     ],
+     "ly_do": "Không đạt vì đây là clip cắt từ livestream của người nổi tiếng/streamer (IShowSpeed)."
+    },
+    {
+     "cid": "UCvnmqLmsAKplh2GGgSv0fwA",
+     "handle": "@iShowShxrtz",
+     "ten": "@iShowShxrtz",
+     "sub": 11100,
+     "trung_vi": null,
+     "diem": 7.0,
+     "ngach": "streamer fan interactions compilation",
+     "bang_chung": [
+      "Video tổng hợp top 5 khoảnh khắc iShowSpeed tương tác với người hâm mộ, hoàn toàn đúng chủ đề iShowSpeed.",
+      "Video là bản tổng hợp 5 khoảnh khắc chơi bóng đá của iShowSpeed (tâng bóng, trượt cỏ, sút bóng), đúng chủ đề iShowSpeed được hỏi."
+     ],
+     "ly_do": "Clip tổng hợp về streamer/người nổi tiếng iShowSpeed nên không đạt tiêu chí tái sử dụng."
+    },
+    {
+     "cid": "UCN8iI9biLabp7xLj-seugXQ",
+     "handle": "@ishowspeedfunnymoments6938",
+     "ten": "@ishowspeedfunnymoments6938",
+     "sub": 100,
+     "trung_vi": null,
+     "diem": 6.0,
+     "ngach": "streamer reaction",
+     "bang_chung": [
+      "Video quay trực tiếp streamer IShowSpeed hút cốc làm sưng môi và la hét trên livestream, đúng với chủ đề người dùng hỏi.",
+      "Video quay truc tiep streamer IShowSpeed cởi trần đeo tai nghe bắt chước động tác nhảy twerking trong livestream, đúng hoàn toàn chủ đề IShowSpeed."
+     ],
+     "ly_do": "Từ chối vì đây là clip của streamer nổi tiếng IShowSpeed, không phù hợp để reup kênh faceless."
+    },
+    {
+     "cid": "UCwSxuyFJ-GRiJ8gGkRR-XTQ",
+     "handle": "@Ishowspeed-m8f",
+     "ten": "@Ishowspeed-m8f",
+     "sub": null,
+     "trung_vi": null,
+     "diem": 7.5,
+     "ngach": "IShowSpeed Devil's Pool Zambia",
+     "bang_chung": [
+      "Video quay cảnh IShowSpeed đang bơi ra sát mép hồ Devil's Pool trên đỉnh thác ở Zambia và hò hét, đúng chủ đề IShowSpeed.",
+      "Video quay cảnh IShowSpeed đội mũ rơm chơi Fortnite và giả vờ tìm thấy Pirate Token, đúng trọng tâm chủ đề IShowSpeed."
+     ],
+     "ly_do": "Clip có sự xuất hiện của streamer nổi tiếng IShowSpeed nên không phù hợp để reup lên kênh faceless."
+    },
+    {
+     "cid": "UC4M2X3m02I5legvyD2atVcQ",
+     "handle": "@ishowspeedBiggestClipper",
+     "ten": "@ishowspeedBiggestClipper",
+     "sub": 1,
+     "trung_vi": null,
+     "diem": 6.5,
+     "ngach": "streamer reaction",
+     "bang_chung": [
+      "Video quay streamer IShowSpeed phản ứng phấn khích khi được MrBeast thêm vào nhóm chat có Ronaldo, khớp đúng chủ đề IShowSpeed.",
+      "IShowSpeed mặc áo số 7 màu vàng chạy đuổi theo xe tải quảng cáo in hình anh cùng Messi và dòng chữ 'Messi is better than Ronaldo', đúng chủ đề IShowSpeed."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCvEuJK0MsBvEEzptiDzfMqw",
+     "handle": "@IShowSpeedFunnyClips-u9q",
+     "ten": "@IShowSpeedFunnyClips-u9q",
+     "sub": 10,
+     "trung_vi": null,
+     "diem": 4.5,
+     "ngach": "streamer reaction / meme",
+     "bang_chung": [
+      "IShowSpeed la nhan vat trung tam, ngoi reaction video che Peppa Pig ve chinh minh va Ronaldo.",
+      "Video quay IShowSpeed deo tai nghe ngoi react canh da bong kieu kung fu trong phim Shaolin Soccer, dung chu de IShowSpeed."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UCZtvee0h4ceGAVUoqkoNbOA",
+     "handle": "@Ishowspeedfunnymoments123",
+     "ten": "@Ishowspeedfunnymoments123",
+     "sub": 3,
+     "trung_vi": null,
+     "diem": 5.5,
+     "ngach": "streamer reaction",
+     "bang_chung": [
+      "Video quay cảnh IShowSpeed đoán tuổi một cô gái trên sóng livestream kèm phản ứng của nhóm Sidemen và nền game lái xe, đúng chủ đề IShowSpeed.",
+      "Video quay cảnh streamer IShowSpeed gọi video Omegle với một người Ấn Độ, ngân nga rồi mở nhạc Ấn Độ, hoàn toàn đúng chủ đề IShowSpeed."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    }
+   ],
+   "xong_luc": "2026-12-22T22:31:10"
   },
   {
    "kieu": "chu_de",
    "noi_dung": "người nổi tiếng và poscats",
-   "trang_thai": "cho",
+   "trang_thai": "dang_chay",
    "nguoi_giao": "iphone13pro",
-   "luc": "2026-12-22 22:00:41"
+   "luc": "2026-12-22 22:00:41",
+   "ket_qua": "Gemini đang xử lý…"
   },
   {
    "kieu": "chu_de",
@@ -3598,9 +3770,181 @@
   {
    "kieu": "chu_de",
    "noi_dung": "chủ đề ishow speed bạn nghĩ sao?",
-   "trang_thai": "cho",
+   "trang_thai": "xong",
    "nguoi_giao": "iphone13pro",
-   "luc": "2026-12-22 22:00:40"
+   "luc": "2026-12-22 22:00:40",
+   "ten_gon": "Chủ đề IShowSpeed",
+   "hop_luat": false,
+   "nhan_xet": "Nên nghiên cứu cách cắt dựng các khoảnh khắc livestream nổi bật, biểu cảm hài hước, tương tác với người hâm mộ và thử thách ngoài đời của IShowSpeed trên Shorts (nhịp cắt nhanh, phụ đề rõ, điểm nhấn đầu video). Rủi ro tái sử dụng trên TikTok: chủ đề phụ thuộc trực tiếp vào clip streamer/người nổi tiếng nên khi đăng lại dễ gặp vấn đề về nội dung không nguyên bản, hạn chế phân phối hoặc khiếu nại từ",
+   "tu_khoa": [
+    "IShowSpeed funny moments shorts",
+    "IShowSpeed best livestream reactions shorts",
+    "IShowSpeed IRL stream highlights shorts",
+    "IShowSpeed fan interactions shorts",
+    "IShowSpeed football challenge clips shorts"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 28,
+    "loai_tieu_de": 2,
+    "da_xet": 12,
+    "dat": 0,
+    "tham_khao": 10,
+    "lech": 1,
+    "gemini_loi": 1,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@Ishowspeed.Suii7",
+     "ly_do": "Video quay cảnh hai thanh niên tập và quay hậu trường nhảy biến hình trong nhà, hoàn toàn không có IShowSpeed hay nội dung liên quan đến chủ đề được yêu cầu."
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UCEMgqAgjBaCuITSYRmPFm7g",
+     "handle": "@ishowspeedshorts3321",
+     "ten": "@ishowspeedshorts3321",
+     "sub": 5,
+     "trung_vi": null,
+     "diem": 5.0,
+     "ngach": "streamer eating street food",
+     "bang_chung": [
+      "Video quay IShowSpeed mặc áo vàng đi ăn món xúc xích nướng MICI ở Romania, đúng hoàn toàn với chủ đề IShowSpeed.",
+      "Video quay trực tiếp IShowSpeed hát và ăn mừng trong MV World Cup cùng đám đông người hâm mộ nên đúng chủ đề IShowSpeed."
+     ],
+     "ly_do": "Đây là clip của streamer nổi tiếng IShowSpeed nên bị từ chối khi reup."
+    },
+    {
+     "cid": "UCWsDFcIhY2DBi3GB5uykGXA",
+     "handle": "@IShowSpeed",
+     "ten": "@IShowSpeed",
+     "sub": 64100000,
+     "trung_vi": null,
+     "diem": 7.0,
+     "ngach": "streamer meme collab",
+     "bang_chung": [
+      "Video quay IShowSpeed mặc áo đỏ số 07 hát và xịt nước cùng ca sĩ Super Idol, đúng chủ đề IShowSpeed.",
+      "Video quay trực tiếp streamer iShowSpeed trong phòng stream hào hứng chờ tải và xem màn hình GTA 6, đúng với chủ đề iShowSpeed."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Clip có streamer nổi tiếng IShowSpeed nên bị loại theo quy tắc reup."
+    },
+    {
+     "cid": "UC-VV1-yN34feJKLlzr3aC_g",
+     "handle": "@speedfunnymoments-bj2bl",
+     "ten": "@speedfunnymoments-bj2bl",
+     "sub": 155,
+     "trung_vi": null,
+     "diem": 5.5,
+     "ngach": "streamer IRL / prank",
+     "bang_chung": [
+      "Video quay trực tiếp streamer IShowSpeed cho tiền người vô gia cư và được một cô gái buộc dây giày, hoàn toàn đúng chủ đề IShowSpeed.",
+      "Trong video IShowSpeed dung canh Cybertruck va Lamborghini tren duong chuan bi dua xe, dung voi chu de IShowSpeed duoc yeu cau."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UC9BJzcgbGIAWI6hkXmLyssg",
+     "handle": "@user-ps7iy4gh3z",
+     "ten": "@user-ps7iy4gh3z",
+     "sub": 51,
+     "trung_vi": null,
+     "diem": 6.5,
+     "ngach": "streamer truth or dare clip",
+     "bang_chung": [
+      "Video quay cảnh IShowSpeed (đội mũ đỏ, mặc áo Bồ Đào Nha) làm trung tâm, cùng Jamal và một cô gái chơi trò Truth or Dare trên livestream, đúng chủ đề IShowSpeed",
+      "Video quay trực tiếp cảnh IShowSpeed mặc đồ Ấn Độ nói chuyện về việc trồng cây xanh trong buổi IRL stream ở Delhi, đúng chủ đề ishow speed."
+     ],
+     "ly_do": "Không đạt vì đây là clip cắt từ livestream của người nổi tiếng/streamer (IShowSpeed)."
+    },
+    {
+     "cid": "UCvnmqLmsAKplh2GGgSv0fwA",
+     "handle": "@iShowShxrtz",
+     "ten": "@iShowShxrtz",
+     "sub": 11100,
+     "trung_vi": null,
+     "diem": 7.0,
+     "ngach": "streamer fan interactions compilation",
+     "bang_chung": [
+      "Video tổng hợp top 5 khoảnh khắc iShowSpeed tương tác với người hâm mộ, hoàn toàn đúng chủ đề iShowSpeed.",
+      "Video là bản tổng hợp 5 khoảnh khắc chơi bóng đá của iShowSpeed (tâng bóng, trượt cỏ, sút bóng), đúng chủ đề iShowSpeed được hỏi."
+     ],
+     "ly_do": "Clip tổng hợp về streamer/người nổi tiếng iShowSpeed nên không đạt tiêu chí tái sử dụng."
+    },
+    {
+     "cid": "UCN8iI9biLabp7xLj-seugXQ",
+     "handle": "@ishowspeedfunnymoments6938",
+     "ten": "@ishowspeedfunnymoments6938",
+     "sub": 100,
+     "trung_vi": null,
+     "diem": 6.0,
+     "ngach": "streamer reaction",
+     "bang_chung": [
+      "Video quay trực tiếp streamer IShowSpeed hút cốc làm sưng môi và la hét trên livestream, đúng với chủ đề người dùng hỏi.",
+      "Video quay truc tiep streamer IShowSpeed cởi trần đeo tai nghe bắt chước động tác nhảy twerking trong livestream, đúng hoàn toàn chủ đề IShowSpeed."
+     ],
+     "ly_do": "Từ chối vì đây là clip của streamer nổi tiếng IShowSpeed, không phù hợp để reup kênh faceless."
+    },
+    {
+     "cid": "UCwSxuyFJ-GRiJ8gGkRR-XTQ",
+     "handle": "@Ishowspeed-m8f",
+     "ten": "@Ishowspeed-m8f",
+     "sub": null,
+     "trung_vi": null,
+     "diem": 7.5,
+     "ngach": "IShowSpeed Devil's Pool Zambia",
+     "bang_chung": [
+      "Video quay cảnh IShowSpeed đang bơi ra sát mép hồ Devil's Pool trên đỉnh thác ở Zambia và hò hét, đúng chủ đề IShowSpeed.",
+      "Video quay cảnh IShowSpeed đội mũ rơm chơi Fortnite và giả vờ tìm thấy Pirate Token, đúng trọng tâm chủ đề IShowSpeed."
+     ],
+     "ly_do": "Clip có sự xuất hiện của streamer nổi tiếng IShowSpeed nên không phù hợp để reup lên kênh faceless."
+    },
+    {
+     "cid": "UC4M2X3m02I5legvyD2atVcQ",
+     "handle": "@ishowspeedBiggestClipper",
+     "ten": "@ishowspeedBiggestClipper",
+     "sub": 1,
+     "trung_vi": null,
+     "diem": 6.5,
+     "ngach": "streamer reaction",
+     "bang_chung": [
+      "Video quay streamer IShowSpeed phản ứng phấn khích khi được MrBeast thêm vào nhóm chat có Ronaldo, khớp đúng chủ đề IShowSpeed.",
+      "IShowSpeed mặc áo số 7 màu vàng chạy đuổi theo xe tải quảng cáo in hình anh cùng Messi và dòng chữ 'Messi is better than Ronaldo', đúng chủ đề IShowSpeed."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCvEuJK0MsBvEEzptiDzfMqw",
+     "handle": "@IShowSpeedFunnyClips-u9q",
+     "ten": "@IShowSpeedFunnyClips-u9q",
+     "sub": 10,
+     "trung_vi": null,
+     "diem": 4.5,
+     "ngach": "streamer reaction / meme",
+     "bang_chung": [
+      "IShowSpeed la nhan vat trung tam, ngoi reaction video che Peppa Pig ve chinh minh va Ronaldo.",
+      "Video quay IShowSpeed deo tai nghe ngoi react canh da bong kieu kung fu trong phim Shaolin Soccer, dung chu de IShowSpeed."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UCZtvee0h4ceGAVUoqkoNbOA",
+     "handle": "@Ishowspeedfunnymoments123",
+     "ten": "@Ishowspeedfunnymoments123",
+     "sub": 3,
+     "trung_vi": null,
+     "diem": 5.5,
+     "ngach": "streamer reaction",
+     "bang_chung": [
+      "Video quay cảnh IShowSpeed đoán tuổi một cô gái trên sóng livestream kèm phản ứng của nhóm Sidemen và nền game lái xe, đúng chủ đề IShowSpeed.",
+      "Video quay cảnh streamer IShowSpeed gọi video Omegle với một người Ấn Độ, ngân nga rồi mở nhạc Ấn Độ, hoàn toàn đúng chủ đề IShowSpeed."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    }
+   ],
+   "ket_qua": "Tìm 28 kênh · Loại 2 vì tiêu đề không đúng kiểu · Xem video 12 · Đề xuất 0 · Chỉ tham khảo 10 · Lệch đề 1 · Chưa kiểm được 1",
+   "xong_luc": "2026-12-22T22:31:10"
   },
   {
    "kieu": "chu_de",

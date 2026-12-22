@@ -237,7 +237,8 @@ def main():
     view_nick = {}
     viral = 0   # 02/12: video >= 10k view dang trong 7 ngay (chi so 8)
     if lx:
-        ngay_lx, f_lx = lx[-1]
+        from do_luot_xem import tep_do_xong
+        f_lx = tep_do_xong() or lx[-1][1]; ngay_lx = ngay_tu_ten(f_lx)   # 22/12: sang doc tep dang do do → view nhay 328/1443, bao dong gia
         plays, bop, co_co = [], 0, 0
         moi_nick = {}   # 06/12: moi nick CHI LAY dong doc duoc moi nhat (chay lai/do lai khong tinh 2 lan)
         for l in open(f_lx, encoding="utf-8"):

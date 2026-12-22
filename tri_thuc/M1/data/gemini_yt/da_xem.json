@@ -30958,5 +30958,54 @@
     "hook": "Foods that keep you strong after 60"
    }
   }
+ },
+ "UC9BT5tsdocrw9SMKXu9VltQ": {
+  "cid": "UC9BT5tsdocrw9SMKXu9VltQ",
+  "handle": "@ProspectorTuck",
+  "ten": "Prospector Tuck",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "lich su",
+  "ngach_nho": "metal detecting",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Metal detecting at an old farm from the 1700s.",
+  "goi_y_caption": "Metal detecting an 1700s farm brings up some amazing old relics! 😱🪙",
+  "ly_do": "Video tìm kiếm đồ cổ bằng máy dò kim loại không vi phạm chính sách.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "lich su",
+    "ngach_nho": "metal detecting",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Metal detecting at an old farm from the 1700s.",
+    "goi_y_caption": "Metal detecting an 1700s farm brings up some amazing old relics! 😱🪙",
+    "ly_do": "Video tìm kiếm đồ cổ bằng máy dò kim loại không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=tOipXGKS2io",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "lich su",
+    "ngach_nho": "metal detecting",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Metal detecting at an old colonial farm",
+    "goi_y_caption": "Found some incredible history underground! 🪙 #metaldetecting #history #treasure",
+    "ly_do": "Video noi ve viec do kim loai tim do co lich su, phu hop lam noi dung thu vi.",
+    "url": "https://www.youtube.com/watch?v=MYC2SRNNWJ0",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T22:30:55"
  }
 }

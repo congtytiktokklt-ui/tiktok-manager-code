@@ -69,7 +69,7 @@ def chay(ghi=True) -> str:
         muc_tieu = (x.get("muc_tieu") or "fl")
         o = [f"| **{ma}** ({'view nhanh' if muc_tieu == 'view' else 'follower'}) | {r['nick_doc']} nick / {r['bat_lich']} bật lịch |"]
         for k, ten, cao, xa, va in CHI_SO:
-            v = r[k]; tb = [h[k] for h in lich if h.get(k) is not None]
+            v = r[k]; tb = [h[k] for h in lich if h.get(k) is not None and not (k == "view_tv" and h["ngay"] < "2026-12-23")]   # view truoc 23/12 lay luc do do, khong so duoc
             tbv = sum(tb) / len(tb) if tb else None
             o.append(f" {den(v, cao, xa, va)} {v if v is not None else '—'}" + (f" <small>(TB7 {tbv:.1f})</small>" if tbv is not None else "") + " |")
             if v is not None and tbv:

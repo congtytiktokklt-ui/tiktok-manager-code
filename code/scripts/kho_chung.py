@@ -296,6 +296,16 @@ def gop3(goc, toi, ho):
     return ho if ho != goc else toi
 
 
+def gon_viec_gemini(ds: list) -> list:
+    """1 viec giao Gemini con nhieu ban (cho / dang_chay / xong) sau khi gop 2 may → giu ban moi nhat: xong > lan thu cao > dang chay."""
+    tot = {}
+    for i, x in enumerate(ds):
+        k = (x.get("noi_dung"), x.get("luc") or x.get("ly_do"))
+        diem = (x.get("trang_thai") == "xong", x.get("xong_luc") or "", int(x.get("lan_thu") or 0), x.get("trang_thai") == "dang_chay", i)
+        if k not in tot or diem > tot[k][0]: tot[k] = (diem, tot[k][1] if k in tot else i, x)
+    return [v[2] for v in sorted(tot.values(), key=lambda v: v[1])]
+
+
 def _gop_tri_thuc(rel: str, cua_toi: bytes | None, cua_ho: bytes, goc: bytes | None = None) -> bytes | None:
     """Tra ban moi cho may nay (None = giu nguyen). goc = ban cua may kia o lan dong bo truoc (de biet may kia SUA gi)."""
     if cua_toi is None: return cua_ho
@@ -336,6 +346,8 @@ def _gop_tri_thuc(rel: str, cua_toi: bytes | None, cua_ho: bytes, goc: bytes | N
             if goc: moi = gop3(json.loads(goc), a, b)
             elif isinstance(a, dict): moi = {**b, **a}   # chua co ban truoc de so → an toan: chi them khoa moi
             else: moi = a + [x for x in b if x not in a]
+            if rel.replace("\\", "/").endswith("gemini_yt/hang_doi.json") and isinstance(moi, dict):
+                moi["ds"] = gon_viec_gemini(moi.get("ds") or [])
             return None if moi == a else json.dumps(moi, ensure_ascii=False, indent=1).encode("utf-8")
     except Exception as loi:
         print(f"  [!] khong gop duoc {rel}: {loi} → giu ban may nay")

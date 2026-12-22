@@ -149,7 +149,7 @@ def doc_kenh(cid):
     if sub is None:
         try:
             r = t.ss().get(f"https://www.youtube.com/channel/{cid}?hl=en&gl=US", timeout=30)
-            m = re.search(r"([\d.,]+[KMB]?) subscribers", r.text); sub = t.so(m.group(1)) if m else None
+            sub = t.sub_tu_trang(r.text)
         except Exception: pass
     return dict(sub=sub, handle=d.get("uploader_id"), ten=d.get("channel") or d.get("uploader"), shorts=ds)
 

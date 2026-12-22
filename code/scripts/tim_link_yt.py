@@ -176,6 +176,12 @@ def so(x):
     return int(n * {'': 1, 'K': 1e3, 'M': 1e6, 'B': 1e9}[m.group(2)])
 
 
+def sub_tu_trang(html):
+    """So sub trong trang kenh: '287K subscribers' hoac '287 thousand subscribers' (YouTube doi cach ghi 12/2026)."""
+    m = re.search(r'([\d.,]+)\s*([KMB]|thousand|million|billion)?\s+subscribers?\b', html, re.I)
+    return so(m.group(1) + (m.group(2) or '')[:1].upper().replace('T', 'K')) if m else None
+
+
 def doc_about(cid):
     cho_yt()
     r = ss().get(f'https://www.youtube.com/channel/{cid}/about?hl=en&gl=US', timeout=30)

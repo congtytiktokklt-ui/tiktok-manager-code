@@ -31,7 +31,7 @@ LENH = {
                  ["powershell", "-NoProfile", "-Command", "Start-ScheduledTask -TaskName 'TiktokManager - nick moi moi gio'"]),
     "tim_kenh": ("Làm", "🔎 Tìm kênh ngay", "Chạy task tìm kênh nguồn (bình thường ban đêm)", "nen",
                  ["powershell", "-NoProfile", "-Command", "Start-ScheduledTask -TaskName 'TiktokManager - tim kenh dem'"]),
-    "dieu_tiet": ("Làm", "⚖️ Điều tiết bài ngay", "Chạy task điều tiết số bài (bình thường 8:10, 13:10)", "nen",
+    "dieu_tiet": ("Làm", "⚖️ Điều tiết bài ngay", "Chạy task điều tiết số bài (bình thường 10:45, 13:10)", "nen",
                   ["powershell", "-NoProfile", "-Command", "Start-ScheduledTask -TaskName 'TiktokManager - dieu tiet bai 8h10 13h10'"]),
     "gemini_kiem": ("Gemini + YouTube", "🤖 Kiểm khóa & quota Gemini/YT", "Kiểm tra kết nối Gemini API, YouTube API và Antigravity CLI", "doc",
                     PY + ["scripts/gemini_youtube.py", "trang-thai"]),

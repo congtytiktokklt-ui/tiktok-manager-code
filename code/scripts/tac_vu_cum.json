@@ -12,7 +12,9 @@
    "gioi_han_phut": 30,
    "moi_phut": 30,
    "trong_gio": 18,
-   "ghi_chu": "06/12: doi tu 1 lan/ngay sang MOI 3 TIENG (06:00-24:00), giu ten cu de khong sinh task trung | 16/12: ve 30 PHUT (M2 cham 3 tieng lam web 2 may lech ban va)"
+   "ghi_chu": "06/12: doi tu 1 lan/ngay sang MOI 3 TIENG (06:00-24:00), giu ten cu de khong sinh task trung | 16/12: ve 30 PHUT (M2 cham 3 tieng lam web 2 may lech ban va)",
+   "hien": "Đồng bộ 2 máy",
+   "mo_ta": "Gộp code, bài học và sổ việc của hai máy"
   },
   {
    "ten": "lam moi app 6h40",
@@ -23,7 +25,9 @@
    "gio": "06:15",
    "lech_may": 15,
    "gioi_han_phut": 30,
-   "danh_thuc": true
+   "danh_thuc": true,
+   "hien": "Làm mới app",
+   "mo_ta": "Tắt rồi mở lại Tiktok Manager cho nhẹ máy"
   },
   {
    "ten": "buoi sang 7h",
@@ -34,7 +38,9 @@
    "gio": "07:00",
    "gioi_han_phut": 480,
    "danh_thuc": true,
-   "lech_may": 10
+   "lech_may": 10,
+   "hien": "Quét buổi sáng",
+   "mo_ta": "Đọc follower, đo lượt xem, kiểm nick và kho profile"
   },
   {
    "ten": "dieu tiet bai 8h10 13h10",
@@ -46,7 +52,9 @@
     "10:45",
     "13:10"
    ],
-   "gioi_han_phut": 20
+   "gioi_han_phut": 20,
+   "hien": "Điều tiết số bài",
+   "mo_ta": "Giảm bài nick bị bóp, trả lại khi khỏe"
   },
   {
    "ten": "soi 0view 8h20",
@@ -58,7 +66,9 @@
     "10:55",
     "13:20"
    ],
-   "gioi_han_phut": 20
+   "gioi_han_phut": 20,
+   "hien": "Soi nick 0 view",
+   "mo_ta": "Cho nick toàn 0 view nghỉ, tự bật lại sau"
   },
   {
    "ten": "soat luat 11h30",
@@ -68,7 +78,9 @@
    "ghi_de_log": true,
    "kieu": "ngay",
    "gio": "11:30",
-   "gioi_han_phut": 10
+   "gioi_han_phut": 10,
+   "hien": "Soát luật tự động",
+   "mo_ta": "Đếm xem các luật có chạy đủ không"
   },
   {
    "ten": "doi kenh nick cham 10h40 14h40",
@@ -80,7 +92,9 @@
     "10:40",
     "14:40"
    ],
-   "gioi_han_phut": 90
+   "gioi_han_phut": 90,
+   "hien": "Đổi kênh nick yếu",
+   "mo_ta": "Thay nguồn cho nick hết video hoặc 7 ngày không ra view, tối đa 25 nick/ngày"
   },
   {
    "ten": "nick moi moi gio",
@@ -93,7 +107,9 @@
    "trong_gio": 14,
    "gioi_han_phut": 300,
    "danh_thuc": true,
-   "lech_may": 20
+   "lech_may": 20,
+   "hien": "Nhập nick mới",
+   "mo_ta": "Đăng nhập, gắn kênh, hẹn bật lịch; đăng bù bài lỗi"
   },
   {
    "ten": "cuu proxy ytb",
@@ -103,7 +119,9 @@
    "kieu": "lap",
    "gio": "00:05",
    "moi_phut": 5,
-   "gioi_han_phut": 10
+   "gioi_han_phut": 10,
+   "hien": "Cứu proxy YouTube",
+   "mo_ta": "Gỡ proxy bị ghi hỏng oan để tải được video"
   },
   {
    "ten": "canh app moi gio",
@@ -113,7 +131,9 @@
    "kieu": "lap",
    "gio": "00:25",
    "moi_phut": 60,
-   "gioi_han_phut": 15
+   "gioi_han_phut": 15,
+   "hien": "Canh app",
+   "mo_ta": "Xem app còn sống, lịch còn đăng, ổ đĩa còn chỗ"
   },
   {
    "ten": "thu ky moi gio",
@@ -124,7 +144,9 @@
    "kieu": "lap",
    "gio": "00:50",
    "moi_phut": 60,
-   "gioi_han_phut": 10
+   "gioi_han_phut": 10,
+   "hien": "Cập nhật số trên web",
+   "mo_ta": "Tính lại toàn bộ số liệu"
   },
   {
    "ten": "tim kenh dem",
@@ -135,7 +157,9 @@
    "gio": "18:30",
    "gioi_han_phut": 420,
    "danh_thuc": true,
-   "viec": "tim_kenh"
+   "viec": "tim_kenh",
+   "hien": "Tìm kênh nguồn",
+   "mo_ta": "Tìm và lọc kênh YouTube mới vào kho"
   },
   {
    "ten": "soi toan bo CN",
@@ -146,7 +170,9 @@
    "thu": "Sunday",
    "gio": "00:30",
    "gioi_han_phut": 360,
-   "danh_thuc": true
+   "danh_thuc": true,
+   "hien": "Soi toàn bộ Studio",
+   "mo_ta": "Mở từng nick xem vi phạm"
   },
   {
    "ten": "sao luu CN 3h30",
@@ -156,7 +182,9 @@
    "kieu": "ngay",
    "gio": "03:30",
    "gioi_han_phut": 30,
-   "ghi_chu": "22/12: ve HANG NGAY dung quyet dinh 04/12 (bi doi thanh tuan nen thieu ban 17-19/12, 21-22/12). Giu ten cu de khong sinh task trung."
+   "ghi_chu": "22/12: ve HANG NGAY dung quyet dinh 04/12 (bi doi thanh tuan nen thieu ban 17-19/12, 21-22/12). Giu ten cu de khong sinh task trung.",
+   "hien": "Sao lưu",
+   "mo_ta": "Nén toàn bộ dữ liệu dự án, giữ 14 bản"
   },
   {
    "ten": "chep sao luu 4h00",
@@ -168,7 +196,9 @@
    "lech_may": 10,
    "gioi_han_phut": 60,
    "danh_thuc": true,
-   "ghi_chu": "22/12 nguoi dung 'Cho chep moi dem': moi may keo ban sao luu moi nhat cua may kia ve SaoLuu_MayKhac, so SHA256, giu 3 ban."
+   "ghi_chu": "22/12 nguoi dung 'Cho chep moi dem': moi may keo ban sao luu moi nhat cua may kia ve SaoLuu_MayKhac, so SHA256, giu 3 ban.",
+   "hien": "Chép bản sao lưu của máy kia",
+   "mo_ta": "Phòng khi một máy hỏng ổ, giữ 3 bản"
   },
   {
    "ten": "don rac CN 4h30",
@@ -178,7 +208,9 @@
    "kieu": "tuan",
    "thu": "Sunday",
    "gio": "04:30",
-   "gioi_han_phut": 30
+   "gioi_han_phut": 30,
+   "hien": "Dọn rác dự án",
+   "mo_ta": "Chuyển tệp cũ vào lưu trữ, không xóa"
   },
   {
    "ten": "don cache CN 15h10",
@@ -189,13 +221,17 @@
    "thu": "Sunday",
    "gio": "15:10",
    "gioi_han_phut": 90,
-   "ghi_chu": "22/12 nguoi dung duyet: moi tuan xoa bo nho dem trinh duyet profile (giu cookie/dang nhap, bo qua profile dang mo). 15h = gio it bai nhat."
+   "ghi_chu": "22/12 nguoi dung duyet: moi tuan xoa bo nho dem trinh duyet profile (giu cookie/dang nhap, bo qua profile dang mo). 15h = gio it bai nhat.",
+   "hien": "Dọn bộ nhớ đệm trình duyệt",
+   "mo_ta": "Lấy lại chỗ trống ổ đĩa, giữ nguyên đăng nhập"
   },
   {
    "ten": "web bang dieu khien",
    "may": "ca",
    "kieu": "dang_nhap",
-   "web": true
+   "web": true,
+   "hien": "Web này",
+   "mo_ta": "Luôn bật"
   },
   {
    "ten": "bang diem cum 9h30",
@@ -206,7 +242,9 @@
    "kieu": "ngay",
    "gio": "09:30",
    "lech_may": 10,
-   "gioi_han_phut": 10
+   "gioi_han_phut": 10,
+   "hien": "Bảng điểm hai máy",
+   "mo_ta": "So Máy 1 với Máy 2"
   },
   {
    "ten": "antigravity dem 22h30",
@@ -216,7 +254,9 @@
    "kieu": "ngay",
    "gio": "22:30",
    "gioi_han_phut": 120,
-   "ghi_chu": "16/12: dung gemini_youtube.py (Gemini API xem video that + YouTube API, du phong agy CLI)."
+   "ghi_chu": "16/12: dung gemini_youtube.py (Gemini API xem video that + YouTube API, du phong agy CLI).",
+   "hien": "Gemini xem video",
+   "mo_ta": "Xem video thật để lọc kênh và học video nổ"
   },
   {
    "ten": "soat tich xanh dem 01h30",
@@ -227,7 +267,9 @@
    "kieu": "ngay",
    "gio": "01:30",
    "gioi_han_phut": 300,
-   "ghi_chu": "20/12: kho kenh can vi 1964 kenh >=100k sub cho soat tich xanh (~1,2 phut/kenh, ~47% GIU) → 50 len 200/dem"
+   "ghi_chu": "20/12: kho kenh can vi 1964 kenh >=100k sub cho soat tich xanh (~1,2 phut/kenh, ~47% GIU) → 50 len 200/dem",
+   "hien": "Soát tích xanh",
+   "mo_ta": "Loại kênh của người nổi tiếng, 200 kênh/đêm"
   },
   {
    "ten": "cap nhat trong so 20h00",
@@ -237,7 +279,9 @@
    "log": "data\\cong_ty\\log_trong_so.txt",
    "kieu": "ngay",
    "gio": "20:00",
-   "gioi_han_phut": 10
+   "gioi_han_phut": 10,
+   "hien": "Chấm lại chủ đề",
+   "mo_ta": "Chủ đề nào tăng tốt thì được chia nhiều nick hơn"
   },
   {
    "ten": "ho so 16h30",
@@ -246,7 +290,9 @@
    "log": "data\\doi_ho_so\\log_task.txt",
    "kieu": "ngay",
    "gio": "16:30",
-   "gioi_han_phut": 60
+   "gioi_han_phut": 60,
+   "hien": "Đổi hồ sơ",
+   "mo_ta": "Đổi tên, bio, ảnh cho nick mới"
   },
   {
    "ten": "soi chi so studio 10h30",
@@ -255,7 +301,9 @@
    "log": "data\\vi_pham_studio\\log_studio.txt",
    "kieu": "ngay",
    "gio": "10:30",
-   "gioi_han_phut": 60
+   "gioi_han_phut": 60,
+   "hien": "Đọc số trong Studio",
+   "mo_ta": "Xem nguồn view của nick có video nổ"
   },
   {
    "ten": "canh nick ket",
@@ -266,7 +314,9 @@
    "gio": "07:05",
    "moi_phut": 120,
    "trong_gio": 16,
-   "gioi_han_phut": 10
+   "gioi_han_phut": 10,
+   "hien": "Canh nick kẹt",
+   "mo_ta": "Tìm nick không đăng được, nguồn video chết"
   }
  ]
 }

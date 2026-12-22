@@ -17,24 +17,8 @@ TEP_SO_LIEU = os.path.join(DA, "data", "cong_ty", "so_lieu.json")
 MUC_TIEU_NICK = 10000   # muc tieu cong ty (bo nho 01/12): 10k nick
 
 # Ten de doc cua task Windows "TiktokManager - <ten>" (dung o web_bang + Tong quan)
-TEN_TASK = {
-    "buoi sang 7h": "Buổi sáng (quét follower, view, gắn kênh, kho)",
-    "canh app moi gio": "Canh app (mỗi giờ)",
-    "dieu tiet bai 8h10 13h10": "Điều tiết bài nick bị bóp",
-    "lam moi app 6h40": "Làm mới app (tắt/mở lại)",
-    "nick moi moi gio": "Nick mới (mỗi giờ)",
-    "sao luu CN 3h30": "Sao lưu (mỗi ngày 03:30)",
-    "chep sao luu 4h00": "Chép bản sao lưu của máy kia (mỗi ngày 04:00)",
-    "soi toan bo CN": "Soi toàn bộ Studio (Chủ nhật)",
-    "thu ky moi gio": "Thư ký cập nhật bảng (mỗi giờ)",
-    "tim kenh dem": "Tìm kênh (đêm)",
-    "kho chung 6h00": "Kho chung (gộp code + tri thức + bài học các máy)",
-    "kho chung 6h15": "Kho chung (gộp code + tri thức + bài học các máy)",
-    "soi 0view 8h20": "Soi nick 0 view (tự dừng / bật lại)",
-    "web bang dieu khien": "Web bảng điều khiển này",
-    "don rac CN 4h30": "Dọn nhẹ (Chủ nhật, chỉ chuyển vào lưu trữ)",
-}
-
+import web_lich as _wl
+TEN_TASK = _wl.ten_hien()   # 22/12: ten de doc nam o tac_vu_cum.json ('hien'), khong chep tay o day nua
 
 
 def e(s) -> str:
@@ -52,9 +36,11 @@ _LOI_DE_HIEU = [
     (r"Không thể tải video|tải trực tiếp|yt-dlp|Lỗi tải video", "Không tải được video từ YouTube (proxy YouTube / kênh chặn)"),
     (r"File local không tồn tại|File video mất|render lỗi", "File video tải về bị mất hoặc dựng lỗi trước khi đăng"),
     (r"Chuẩn bị upload", "Lỗi lúc chuẩn bị đăng (app không nói lý do)"),
-    (r"error decoding response body", "TikTok trả lời hỏng lúc đăng (mạng chập chờn)"),
-    (r"proxy authorization|tunnel error|407|Proxy die", "Proxy của nick từ chối kết nối (lỗi 407)"),
+    (r"error decoding response body|không phải JSON", "TikTok trả lời hỏng lúc đăng (mạng chập chờn)"),
+    (r"timeout|timed out|chập chờn|SendRequest|ECONN", "Mạng hoặc proxy của nick chập chờn"),
+    (r"proxy authorization|tunne|connect error|407|Proxy die", "Proxy của nick từ chối kết nối (lỗi 407)"),
     (r"Login expired|phiên đăng nhập", "Nick bị văng đăng nhập"),
+    (r"Kiểm tra phiên", "Không kiểm tra được đăng nhập của nick"),
 ]
 
 
@@ -63,6 +49,36 @@ def loi_de_hieu(t) -> str:
     for mau, loi in _LOI_DE_HIEU:
         if _re.search(mau, str(t or ""), _re.I): return loi
     return de_hieu(t)
+
+
+def gom_loi(ds) -> list[tuple[str, int]]:
+    """[(loi tho, so)] → gop theo cau de hieu, nhieu nhat truoc (22/12: truoc hien 5 dong 'Khac: Kiem tra phien...' cung 1 nguyen nhan)."""
+    d = {}
+    for k, v in ds:
+        t = loi_de_hieu(_re.sub(r"^Khác:\s*", "", str(k))); d[t] = d.get(t, 0) + v
+    return sorted(d.items(), key=lambda x: -x[1])
+
+
+_DAU_CHU_DE = {"ao thuat - mo hinh": "ảo thuật, mô hình", "chua ro": "chưa rõ", "cong viec nguy hiem - nghe la": "công việc nguy hiểm, nghề lạ",
+    "do kim loai - san kho bau": "dò kim loại, săn kho báu", "dong vat hoang da - san moi": "động vật hoang dã", "du lich - kham pha": "du lịch, khám phá",
+    "game vui": "game vui", "hai - fail": "hài, fail", "hang khong - may bay": "hàng không, máy bay", "hoat hinh 3D ke chuyen": "hoạt hình 3D kể chuyện",
+    "hoat hinh giai thich": "hoạt hình giải thích", "in 3D - che tao": "in 3D, chế tạo", "khac": "khác", "khoa hoc - su that": "khoa học, sự thật",
+    "kinh hien vi - sieu nho": "kính hiển vi, siêu nhỏ", "lich su - chuyen xua": "lịch sử, chuyện xưa", "may cong trinh - xay dung": "máy công trình, xây dựng",
+    "me va be": "mẹ và bé", "meo vat - DIY": "mẹo vặt, DIY", "nau an - cong thuc": "nấu ăn, công thức", "nau an short - asmr": "nấu ăn ngắn, ASMR",
+    "nha cua - xay dung": "nhà cửa, xây dựng", "nha may - san xuat": "nhà máy, sản xuất", "noi that - nha nho am cung": "nội thất, nhà nhỏ ấm cúng",
+    "pov - goc nhin thu nhat": "góc nhìn thứ nhất", "quan su - chien tranh": "quân sự, chiến tranh", "ren - thu cong": "rèn, thủ công",
+    "satisfying - phuc hoi": "satisfying, phục hồi", "su that gay soc - lam tuong": "sự thật gây sốc, lầm tưởng", "tau bien - dai duong": "tàu biển, đại dương",
+    "the hinh - suc khoe": "thể hình, sức khỏe", "the thao - ky nang": "thể thao, kỹ năng", "thi nghiem - cai nao thang": "thí nghiệm, cái nào thắng",
+    "thien nhien - sinh ton": "thiên nhiên, sinh tồn", "thu cung - dong vat": "thú cưng, động vật", "trang trai - nong trai": "trang trại",
+    "tre gaming": "trẻ: game", "tre gym - calisthenics": "trẻ: gym", "tre nhay": "trẻ: nhảy", "tre phong van duong pho": "trẻ: phỏng vấn đường phố",
+    "tre prank - troll": "trẻ: chơi khăm", "tre thu thach": "trẻ: thử thách", "ve - nghe thuat": "vẽ, nghệ thuật", "xe - may moc": "xe, máy móc",
+    "xep hang - ai hon ai": "xếp hạng, ai hơn ai", "xep hang - quiz": "xếp hạng, đố vui"}
+
+
+def chu_de_dep(s) -> str:
+    """'meo vat - DIY (thử: dang_thu)' → 'mẹo vặt, DIY (đang thử)'. Ten la giu nguyen."""
+    m = _re.match(r"^(.*?)(?: \(thử: (\w+)\))?$", str(s or "")); duoi = {"dang_thu": " (đang thử)", "bo": " (đã bỏ)"}.get(m.group(2) or "", "")
+    return _DAU_CHU_DE.get(m.group(1), m.group(1)) + (duoi if m.group(2) in ("dang_thu", "bo") else f" (thử: {m.group(2)})" if m.group(2) else "")
 
 
 def de_hieu(s) -> str:
@@ -199,7 +215,7 @@ def tom_tat_bang_loi(s: dict, cho: dict) -> tuple[str, str, list[str]]:
     if h.get("du_gio_hang"): cau.append(f"🏆 Đã có <b>{h['du_gio_hang']} nick đủ 1.000 follower</b> (bán được / mở giỏ hàng).")
     else: cau.append("🎯 Chưa có nick nào đủ 1.000 follower.")
     if gan: cau.append(f"⏳ Gần nhất: {nick(gan)} có {so(gan['fl'])} follower, tăng ~{so(gan['toc'])}/ngày → còn khoảng <b>{gan['con_ngay']} ngày</b>. "
-                       f"Tổng cộng {len(s['sap_1k'])} nick dự kiến chạm 1k trong 30 ngày.")
+                       f"Tổng cộng {h.get('sap_1k_30n') or len(s['sap_1k'])} nick dự kiến chạm 1k trong 30 ngày.")
     ok, loi = h.get("ok24") or 0, h.get("loi24") or 0
     tl = pct(loi, ok + loi)
     # 05/12: them 3 gio gan nhat — 24h cao vi su co da qua thi noi ro "da on lai", khoi bao dong gia
@@ -286,14 +302,14 @@ def tab_tong_quan(cho: dict | None = None) -> str | None:
     pheu = s.get("pheu", []); mx = max([x["so"] for x in pheu] + [1])
     the_pheu = "".join(f'<div class="mt"><span>{e(x["moc"])}</span>{thanh(x["so"], mx, "noi" if i >= 4 else "")}<b>{so(x["so"])}</b></div>' for i, x in enumerate(pheu))
     # bang
-    top = bang(["Nick", "Chủ đề", "Tăng", "Follower"], [[nick(x), e(x["chu_de"]), so(x["tang"], True), so(x["fl"])] for x in s.get("top_tang", [])], {2, 3})
+    top = bang(["Nick", "Chủ đề", "Tăng", "Follower"], [[nick(x), e(chu_de_dep(x["chu_de"])), so(x["tang"], True), so(x["fl"])] for x in s.get("top_tang", [])], {2, 3})
     sap = bang(["Nick", "Follower", "Tăng/ngày", "Còn ~ngày"], [[nick(x), so(x["fl"]), so(x["toc"]), f'<b>{x["con_ngay"]}</b>'] for x in s.get("sap_1k", [])], {1, 2, 3}) \
         if s.get("sap_1k") else '<div class="trong">Chưa có nick nào sắp đủ trong 30 ngày</div>'
     cds = s.get("chu_de", []); mxc = max([x.get("tang1_tb") or 0 for x in cds] + [1])
     chu_de = bang(["Chủ đề", "Nick gắn kênh", "Nick có số fl", "Follower tăng / nick / ngày", "Follower (trung vị)", "View cao nhất (trung vị)"],
-                  [[e(x["chu_de"]), so(x.get("so_gan", x["so"])), so(x["so"]), f'<span class="o-thanh">{thanh(x.get("tang1_tb") or 0, mxc)}<b>{so(x.get("tang1_tb"))}</b></span>', so(x.get("fl_tv")), so(x.get("view_max_tv"))] for x in cds], {1, 2, 4, 5})
+                  [[e(chu_de_dep(x["chu_de"])), so(x.get("so_gan", x["so"])), so(x["so"]), f'<span class="o-thanh">{thanh(x.get("tang1_tb") or 0, mxc)}<b>{so(x.get("tang1_tb"))}</b></span>', so(x.get("fl_tv")), so(x.get("view_max_tv"))] for x in cds], {1, 2, 4, 5})
     vid = bang(["Nick", "View", "Nội dung"], [[f'<b>#{x["pid"]}</b>', so(x["view"]), e(x["noi_dung"])] for x in s.get("top_video", [])], {1})
-    loi = bang(["Loại lỗi", "Số bài"], [[e(loi_de_hieu(k)), so(v)] for k, v in s.get("loi_dang", [])], {1}) if s.get("loi_dang") else '<div class="trong">Không có lỗi 🎉</div>'
+    loi = bang(["Loại lỗi", "Số bài"], [[e(k), so(v)] for k, v in gom_loi(s.get("loi_dang", []))], {1}) if s.get("loi_dang") else '<div class="trong">Không có lỗi 🎉</div>'
     tuoi_n = bang(["Tuổi nick", "Số nick", "Follower (trung vị)", "Tăng/ngày"], [[e(x["tuoi"]), so(x["so"]), so(x["fl_tv"]), so(x.get("tang1_tb"))] for x in s.get("theo_tuoi", [])], {1, 2, 3})
     tn = "".join(f"<li>{e(x)}</li>" for x in s.get("thi_nghiem", []))
     # 05/12: o "Tu kiem" — so lieu/viec da chuan chua, cho nao nghi loi (scripts/tu_kiem.py, cong_ty goi moi gio)
@@ -318,7 +334,7 @@ def tab_tong_quan(cho: dict | None = None) -> str | None:
     try:
         with open(os.path.join(DA, "data", "nghien_cuu", "fl_don_bay_moi_nhat.json"), encoding="utf-8") as f_: c_ = json.load(f_)
         nb_f = "".join(f"<li>{e(x)}</li>" for x in (c_.get("noi_bat") or [])[:10]) or "<li>Chưa nhóm nào lệch rõ so với cả máy.</li>"
-        top_f = "".join(f'<li>{nick({"pid": x["pid"]})}: <b>+{so2(x["fl"])}</b> fl/ngày · {e(x["chu_de"])} · view TV {so(x["tv"])} · {so(x["bai_ngay"])} bài/ngày</li>' for x in c_.get("top", []))
+        top_f = "".join(f'<li>{nick({"pid": x["pid"]})}: <b>+{so2(x["fl"])}</b> fl/ngày · {e(chu_de_dep(x["chu_de"]))} · view TV {so(x["tv"])} · {so(x["bai_ngay"])} bài/ngày</li>' for x in c_.get("top", []))
         hang_f = [[e(x["don_bay"]), e(x["nhom"]), so(x["n"]), so2(x["tb"]), so(x["dung_im"]) + "%", so2(x["fl_1k"]) if x.get("fl_1k") is not None else "–", e(x["do_tin"])]
                   for x in sorted(c_.get("bang", []), key=lambda r: -(r.get("lech") or 0)) if x["do_tin"] != "ít"][:14]
         fb = (f'<details class="khoi gap" open><summary><h2>🧬 Đòn bẩy follower <small>(cái gì làm nick lên follower · ưu tiên số 1 · tính lúc {e(c_.get("luc", "")[11:])} {e(c_.get("luc", "")[8:10])}/{e(c_.get("luc", "")[5:7])})</small></h2></summary>'
@@ -367,7 +383,7 @@ THUAT_NGU = [
     ("Đòn bẩy", "Một yếu tố có thể chỉnh (số hashtag, độ dài video, kênh nguồn, giờ đăng…) mà số liệu cho thấy nick/video làm yếu tố đó đang lên hoặc xuống hơn mặt bằng. Có 2 bảng: Đòn bẩy follower (ưu tiên) và Đòn bẩy view. Cả hai chỉ là tương quan, muốn chắc phải thí nghiệm A/B."),
     ("Follower / 1.000 view", "Cứ 1.000 lượt xem thì kéo được bao nhiêu follower. Cao = video làm người xem muốn theo dõi. Mục tiêu ≥0,35."),
     ("Trung vị (TV)", "Xếp các nick từ thấp đến cao, lấy nick ở giữa. Đáng tin hơn trung bình vì không bị vài nick quá to kéo lệch."),
-    ("Bị bóp", "TikTok giới hạn lượt xem của video/nick. Nick bị bóp được tự giảm còn 1 bài/ngày."),
+    ("Bị bóp", "TikTok giới hạn lượt xem của video hoặc nick. Từ 21/12 TikTok không cho đọc dấu hiệu này nữa nên web ghi \"chưa rõ\"."),
     ("Nick chết", "Acc bị TikTok khoá/xoá. Máy tự tắt lịch đăng của nick đó."),
     ("Nick đứng yên", "Nick đã chạy ≥7 ngày mà hôm qua không tăng follower nào."),
     ("Lịch / slot", "Giờ đăng bài tự động của mỗi nick (thường 2 bài/ngày). Slot = 1 giờ đăng."),
@@ -375,16 +391,16 @@ THUAT_NGU = [
     ("Kênh nguồn / ngách", "Kênh YouTube mà nick lấy video về đăng lại. Ngách = chủ đề nhỏ (vd quân sự, nấu ăn)."),
     ("Chủ đề thử", "Chủ đề mới đang thử trên vài nick; tốt thì nhân rộng, xấu thì bỏ."),
     ("Lô TEST / ngách mạnh", "Nick mới chia 30% để thử nghiệm, 70% vào ngách đang ăn chắc."),
-    ("Nhân viên AI", "Các việc Claude tự làm theo giờ (báo cáo sáng, đánh giá cuối ngày, duyệt kênh…)."),
+    ("Việc AI", "Claude tự chạy 2 lần mỗi ngày: 12:00 kiểm máy, 15:30 đánh giá thí nghiệm và đề xuất."),
     ("Việc máy (Windows)", "Các script máy tự chạy theo giờ: quét follower, canh app, điều tiết bài…"),
-    ("Cụm máy", "Nhiều máy NGANG HÀNG cùng chạy, mỗi máy nuôi nick riêng. Mỗi sáng các máy gộp code, bài học, tri thức với nhau. Việc chung (tìm kênh, nghiên cứu chủ đề, đẩy web) máy đầu đang bật làm, tắt thì máy sau làm thay. Xem gộp: nút 🏢 Cả cụm."),
+    ("Cụm máy", "Nhiều máy NGANG HÀNG cùng chạy, mỗi máy nuôi nick riêng. Cứ 30 phút các máy gộp code và bài học với nhau. Việc chung như tìm kênh do một máy làm, máy đó tắt thì máy kia làm thay."),
     ("407 / Proxy die", "Proxy (Nord) tạm hỏng. Máy tự nghỉ 15 phút rồi chạy lại."),
 ]
 
 DEN_HUONG_DAN = [
     ("🟢 Xanh", "Ổn, không cần làm gì."),
     ("🟡 Vàng", "Chưa sai nhưng nên để ý (ví dụ chưa có nick đủ 1k)."),
-    ("🔴 Đỏ", "Có thứ hỏng — Claude thường đã ghi lại trong Nhật ký; nếu cần bạn quyết sẽ hiện ở \"Cần bạn quyết\"."),
+    ("🔴 Đỏ", "Có thứ hỏng. Nếu cần bạn quyết, việc đó hiện ở trang Cần quyết."),
 ]
 
 
@@ -392,11 +408,12 @@ def tab_giai_thich() -> str:
     tn = "".join(f"<dt>{e(a)}</dt><dd>{e(b)}</dd>" for a, b in THUAT_NGU)
     dn = "".join(f"<dt>{e(a)}</dt><dd>{e(b)}</dd>" for a, b in DEN_HUONG_DAN)
     return f"""<div class="khoi"><h2>🧭 Đọc web này thế nào?</h2>
-<ol class="huong-dan"><li><b>Tổng quan</b> — đọc khung trên cùng (30 giây) là biết công ty hôm nay ra sao.</li>
-<li><b>Hôm nay</b> — việc cần bạn quyết, nhật ký hôm nay, báo cáo mới.</li>
-<li><b>Lịch tự động</b> — máy và nhân viên AI đã/sẽ chạy gì, có lỗi không.</li>
-<li><b>Báo cáo / Nhật ký / Bài học</b> — đọc kỹ khi cần.</li>
-<li>Web tự tải lại mỗi 5 phút. Số follower quét mỗi sáng; các số khác cập nhật mỗi giờ.</li></ol></div>
+<ol class="huong-dan"><li><b>Hôm nay</b>: nick tăng thế nào, đăng bài có ổn không, việc gì cần để ý ở từng máy.</li>
+<li><b>Cần quyết</b>: việc chờ bạn đồng ý. Số đỏ trên nút là số việc đang chờ.</li>
+<li><b>Nghiên cứu</b>: chủ đề nào đang lên, thí nghiệm đang chạy, giao Gemini tìm ngách.</li>
+<li><b>Chat</b>: giao việc hoặc hỏi Claude.</li>
+<li><b>Thêm → Lịch tự động</b>: máy và AI chạy gì, lúc nào, việc nào bị lỗi.</li>
+<li>Follower và lượt xem đo mỗi sáng. Các số khác cập nhật mỗi giờ.</li></ol></div>
 <div class="khoi"><h2>🚦 Ý nghĩa màu đèn</h2><dl class="tu-dien">{dn}</dl></div>
 <div class="khoi"><h2>📖 Từ khó</h2><dl class="tu-dien">{tn}</dl></div>"""
 

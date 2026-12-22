@@ -212,6 +212,9 @@ def _tom_tat(lam_moi=False):
         try:
             import kiem_cum
             tt["kiem"] = kiem_cum.hien_tai()
+            import web_lich   # 22/12: hien ten de doc thay ten task tho
+            ten = web_lich.ten_hien()
+            for k in ("loi", "thieu", "nhuong"): tt["kiem"][k] = [ten.get(x, x) for x in tt["kiem"].get(k) or []]
         except Exception:
             tt["kiem"] = None
         tt["luc_tinh"] = time.strftime("%H:%M:%S")

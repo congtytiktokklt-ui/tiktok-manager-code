@@ -53,7 +53,9 @@ def _bai_dang_theo_ngay(so_ngay: int = 10) -> list[tuple[str, int, int]]:
     import db_app
     c = db_app.ket_noi()
     kq = collections.defaultdict(lambda: [0, 0])
-    for posted_at, result in c.execute("select posted_at, result from post_history order by id desc limit 12000"):
+    # 22/12: loc theo ngay (truoc lay 12.000 dong cuoi → ngay dau bi cat, 16/12 hien 728 bai thay vi 1.617)
+    tu = (dt.datetime.now(VN).replace(hour=0, minute=0, second=0, microsecond=0) - dt.timedelta(days=so_ngay - 1)).astimezone(dt.timezone.utc)
+    for posted_at, result in c.execute("select posted_at, result from post_history where posted_at>=?", (tu.strftime("%Y-%m-%dT%H:%M"),)):
         try: t = dt.datetime.fromisoformat(posted_at.replace("Z", "+00:00")).astimezone(VN)
         except (ValueError, AttributeError): continue
         kq[t.strftime("%Y-%m-%d")][0 if result == "success" else 1] += 1
@@ -68,7 +70,7 @@ def _loi_hay_gap() -> list[tuple[str, int]]:
     dem = collections.Counter()
     for (er,) in c.execute("select error from post_history where result!='success' and posted_at>=?", (since,)):
         dem[(er or "(không ghi lý do)").strip()[:90]] += 1
-    return dem.most_common(5)
+    return dem.most_common()
 
 
 def _bang(th: list[str], hang: list[list[str]]) -> str:
@@ -102,10 +104,8 @@ def tab_video() -> str:
             mau = "do" if ty >= 15 else "vang" if ty >= 8 else "xanh"
             hang.append([d[8:] + "/" + d[5:7], _so(ok), _so(loi), f'<span class="nhan {mau}">{ty}% lỗi</span>'])
         # 06/12: doi loi ky thuat sang loi de hieu + gop dong trung
-        import collections as _c, web_tong_quan as _w
-        _g = _c.Counter()
-        for t, n in _loi_hay_gap(): _g[_w.loi_de_hieu(t)] += n
-        gap = "".join(f"<div class='li'>{_e(t)} — <b>{n}</b> lần</div>" for t, n in _g.most_common()) or "<div class='trong'>Không có lỗi 3 ngày qua</div>"
+        import web_tong_quan as _w
+        gap = "".join(f"<div class='li'>{_e(t)} — <b>{n}</b> lần</div>" for t, n in _w.gom_loi(_loi_hay_gap())[:5]) or "<div class='trong'>Không có lỗi 3 ngày qua</div>"
         ra.append('<div class="khoi"><h2>📤 Bài đăng mỗi ngày <small>(giờ VN, từ lịch sử đăng của app)</small></h2>'
                   + _bang(["Ngày", "Đăng OK", "Lỗi", "Tỷ lệ"], hang)
                   + f"<h3>Lỗi hay gặp 3 ngày qua</h3>{gap}</div>")
@@ -124,6 +124,8 @@ def tab_video() -> str:
     canh = (f'<div class="viec"><b>Đo lúc {luc:%H:%M %d/%m} ({gio_cu:.0f} giờ trước)</b>'
             f'<small>Đọc được {ok_nick}/{tong_nick} nick; <b>{loi_nick} nick không đọc được</b> (không tính là 0 view, chỉ là CHƯA BIẾT). '
             f'Mỗi nick chỉ lấy ~6–10 video mới nhất nên số video ít hơn số bài đã đăng.</small></div>')
+    # 22/12: tu 21/12 TikTok khong tra co "bop" → khong co co KHAC sach. Duoi nua so video co co thi ghi "chưa rõ", khong ghi 0%.
+    co_co = sum(1 for _, v in vs if v.get("shadow") in ("yes", "no")); ro_bop = bool(vs) and co_co >= 0.5 * len(vs)
     theo_ngay = collections.defaultdict(list)
     for pid, v in vs:
         t = dt.datetime.fromtimestamp(v["createTime"], VN)
@@ -138,10 +140,10 @@ def tab_video() -> str:
         bop = sum(1 for v in a if v.get("shadow") == "yes")
         chua = "" if da_du else ' <span class="nhan xam">chưa đủ 24h</span>'
         hang.append([d[8:] + "/" + d[5:7] + chua, _so(len(a)), _so(statistics.median(pl)), _so(sum(pl)),
-                     f"{100 * z / len(a):.1f}% ({z})", f"{100 * k1 / len(a):.1f}%", str(k10), f"{100 * bop / len(a):.1f}%"])
+                     f"{100 * z / len(a):.1f}% ({z})", f"{100 * k1 / len(a):.1f}%", str(k10), f"{100 * bop / len(a):.1f}%" if ro_bop else "chưa rõ"])
     ra.append('<div class="khoi"><h2>👁 View theo ngày đăng <small>(video mới nhất của mỗi nick)</small></h2>' + canh
               + _bang(["Ngày đăng", "Video đo", "View trung vị", "Tổng view", "0 view", "≥1k view", "≥10k", "Bị bóp"], hang)
-              + '<small class="mo">0 view cao bất thường = nghi bị bóp / trùng video (xem tab Báo cáo → Phòng Kỹ thuật). Ngày "chưa đủ 24h" đừng so với ngày khác.</small></div>')
+              + '<small class="mo">0 view cao bất thường = nghi bị bóp hoặc trùng video. Ngày "chưa đủ 24h" đừng so với ngày khác.</small></div>')
 
     # ---- 2b. theo TUOI video luc do (so sanh cong bang: video moi dang chua du view) ----
     t0 = luc.timestamp(); nhom = collections.OrderedDict((k, []) for k in ["< 12 giờ", "12–24 giờ", "1–2 ngày", "2–4 ngày", "4–7 ngày", "> 7 ngày"])
@@ -162,7 +164,7 @@ def tab_video() -> str:
     def _tk(d):
         a = [v for x in d.values() for v in x if t0 - v["createTime"] >= 86400]
         if not a: return ("0", "—", "—", "—")
-        return (str(len(d)), _so(len(a)), f"{100 * sum(1 for v in a if v['play'] == 0) / len(a):.1f}%", f"{100 * sum(1 for v in a if v.get('shadow') == 'yes') / len(a):.1f}%")
+        return (str(len(d)), _so(len(a)), f"{100 * sum(1 for v in a if v['play'] == 0) / len(a):.1f}%", f"{100 * sum(1 for v in a if v.get('shadow') == 'yes') / len(a):.1f}%" if ro_bop else "chưa rõ")
     ra.append('<div class="khoi"><h2>🆕 Nick mới vs nick lâu năm <small>(chỉ video ≥24h)</small></h2>'
               + _bang(["Nhóm", "Số nick", "Video", "0 view", "Bị bóp"], [["Nick mới (≤6 video)", *_tk(moi_n)], ["Nick lâu (>6 video)", *_tk(lau_n)]])
               + '<small class="mo">Nếu nick mới ~100% 0 view/bị bóp còn nick lâu chỉ vài % → vấn đề nằm ở LÔ nick mới (acc/proxy/Chrome), không phải cả hệ thống. '
@@ -178,14 +180,16 @@ def tab_video() -> str:
     def _bk(lo, hi):
         a = [v for _, v in vs if lo <= v["duration"] / 1000 < hi]
         return [f"{lo}–{hi if hi < 9999 else '∞'} giây", _so(len(a)), f"{100 * sum(1 for v in a if v.get('shadow') == 'yes') / len(a):.1f}%" if a else "—"]
-    ra.append('<div class="khoi"><h2>🚫 Shadowban (không lên FYP)</h2>'
+    if not ro_bop: ra.append('<div class="khoi"><h2>🚫 Bị bóp (không lên xu hướng)</h2><div class="viec"><b>Chưa rõ</b>'
+                             f'<small>TikTok không cho đọc dấu hiệu này nữa: chỉ {_so(co_co)}/{_so(len(vs))} video có. Máy tạm dựa vào số nick toàn 0 view.</small></div></div>')
+    else: ra.append('<div class="khoi"><h2>🚫 Shadowban (không lên FYP)</h2>'
               f'<div class="viec"><b>{_so(len(yes))} / {_so(len(vs))} video đang bị cờ ({100 * len(yes) / max(1, len(vs)):.1f}%)</b>'
               f'<small>{len(nick_yes)}/{ok_nick} nick có ít nhất 1 video bị cờ · video bị cờ view trung vị {_so(statistics.median(pl_y) if pl_y else 0)} · '
               f'chỉ {sum(1 for x in pl_y if x >= 1000)} video bị cờ vẫn ≥1k view. Cờ đã gắn thì KHÔNG tự gỡ (7 lần đo: 0 video gỡ được).</small></div>'
               + _bang(["Độ dài video", "Số video", "Bị cờ"], [_bk(0, 30), _bk(30, 60), _bk(60, 180), _bk(180, 99999)])
               + _co_som_html(theo_nick_goc)
               + '<small class="mo">Cờ gắn rất sớm (cả video mới đăng <6 giờ), nên "video 3 hết cờ" là thật, không phải chưa kịp gắn. '
-                'Lô nick mới có thể bị cờ HÀNG LOẠT trong một khoảng thời gian rồi hết cùng lúc (xem báo cáo điều tra trong Nhật ký 06/12).</small></div>')
+                'Lô nick mới có thể bị cờ HÀNG LOẠT trong một khoảng thời gian rồi hết cùng lúc.</small></div>')
 
     # ---- 3. top video + nick ----
     top = sorted(vs, key=lambda x: -x[1]["play"])[:10]

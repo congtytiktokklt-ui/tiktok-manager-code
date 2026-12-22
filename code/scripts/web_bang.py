@@ -284,6 +284,7 @@ def kq_task(kq: int, tt: str) -> str:
     if kq == 0: return '<span class="nhan xanh">OK</span>'
     if kq == 267011: return '<span class="nhan xam">chưa chạy lần nào</span>'
     if kq == 267014: return '<span class="nhan vang">bị dừng giữa chừng (quá giờ)</span>'
+    if kq == 2147946720: return '<span class="nhan xam">lượt trước còn chạy</span>'   # 0x800710E0: IgnoreNew bo luot trung
     if kq == 9: return '<span class="nhan xam">máy khác phụ trách</span>'   # cum.MA_NHUONG — khong phai loi
     return f'<span class="nhan do">lỗi ({kq})</span>'
 
@@ -516,43 +517,14 @@ def tab_bai_hoc() -> str:
 
 
 def tab_lich() -> str:
-    hang = []
-    for t in sorted(task_windows(), key=lambda x: x.get("toi") or "9"):
-        ten = t["ten"].replace("TiktokManager - ", "")
-        kq = t.get("kq", -1)
-        # 09/12: task web bi ghi -1 khi bi dung de khoi dong lai (web van song) -> khong bao loi
-        kq_html = ('<span class="nhan xanh-d">đang chạy</span>'
-                   if ten == "web bang dieu khien" and kq not in (0, 267009) and _web_dang_song()
-                   else kq_task(kq, t.get("tt", "")))
-        hang.append(f"<tr><td>{e(TEN_TASK.get(ten, ten))}</td><td>{gio_dep(t.get('cuoi'))}</td><td>{kq_html}</td><td>{gio_dep(t.get('toi'))}</td></tr>")
-    may = f'<div class="cuon"><table><thead><tr><th>Việc máy</th><th>Lần cuối</th><th>Kết quả</th><th>Lần tới</th></tr></thead><tbody>{"".join(hang)}</tbody></table></div>'
-    lai = jdoc("data/cong_ty/lich_ai.json", {})
-    # 16/12 audit: lich_ai.json la anh chup cu (11/12) -> viec da TAM DUNG co chu y trong nhu "ngung chay". Lay tac_vu_ai.json lam goc:
-    # gio/ten/file ket qua moi nhat; viec tam_dung -> nhom rieng; viec dang chay ma tre > 30 gio -> nhan do.
-    tv = {x["taskId"]: x for x in (jdoc("tac_vu_ai/tac_vu_ai.json", {}) or {}).get("ds", []) if x.get("taskId")}
-    ds_ai = [dict(t, **({"cron": tv[t["taskId"]].get("cron"), "title": tv[t["taskId"]].get("title")} if t.get("taskId") in tv else {}))
-             for t in lai.get("ds", [])]
-    co_ten = {t.get("taskId") for t in ds_ai}
-    ds_ai += [{"taskId": k, "title": x.get("title"), "cron": x.get("cron"), "enabled": True} for k, x in tv.items() if k not in co_ten]
-    bat, xong, dung = [], [], []
-    tre_moc = (dt.datetime.now() - dt.timedelta(hours=30)).strftime("%Y-%m-%d %H:%M")
-    for t in ds_ai:
-        x = tv.get(t.get("taskId"), {})
-        if x.get("may") == "dien_thoai" and not wdt.co_dien_thoai(): continue   # viec dien thoai chi o may cam dien thoai
-        if x.get("tep_ket_qua"): t["file"] = x["tep_ket_qua"].replace("{ddmm}", "*")
-        cuoi, toi = gio_ai(t)
-        if x.get("tam_dung"):
-            dung.append(f"<tr><td>{e(t.get('title') or t.get('taskId'))}</td><td>{gio_dep(cuoi)}</td><td>⏸ tạm dừng</td></tr>"); continue
-        if t.get("enabled") and (t.get("cron") or "").endswith("* * *") and (not cuoi or cuoi < tre_moc):
-            t = dict(t, title=(t.get("title") or t.get("taskId")) + " ⚠️ Chưa thấy ghi nhận chạy hoặc báo cáo trong 30 giờ")
-        ai_lam = ai_lam_viec_ai(t.get("taskId", ""))
-        dong = f"<tr><td>{e(t.get('title') or t.get('taskId'))}{f'<small>{e(ai_lam)}</small>' if ai_lam else ''}</td><td>{ai_lam.split(' ')[0] + ' làm' if ai_lam[:1] == 'M' else gio_dep(cuoi)}</td><td>{gio_dep(toi) if t.get('enabled') else '—'}</td></tr>"
-        (bat if t.get("enabled") else xong).append((toi or "9", dong))
-    th = "<thead><tr><th>Nhân viên AI</th><th>Lần cuối</th><th>Lần tới</th></tr></thead>"
-    ai = f'<div class="cuon"><table>{th}<tbody>{"".join(d for _, d in sorted(bat))}</tbody></table></div>'
-    cu = (f'<details><summary>⏸ Tạm dừng có chủ ý — tiết kiệm lượt AI, việc đã chuyển cho script ({len(dung)})</summary><div class="cuon"><table>{th}<tbody>{"".join(dung)}</tbody></table></div></details>' if dung else "")
-    cu += f'<details><summary>Việc hẹn 1 lần đã xong / đã tắt ({len(xong)})</summary><div class="cuon"><table>{th}<tbody>{"".join(d for _, d in xong)}</tbody></table></div></details>'
-    return f'<div class="khoi"><h2>🤖 Nhân viên AI (Claude)</h2>{ai}{cu}<small class="mo">Bản chụp trạng thái: {e(str(lai.get("cap_nhat") or "không rõ"))}. Giờ "lần cuối" lấy theo thời điểm file báo cáo hoặc lần chạy đã ghi, không xác nhận thành công. Lịch và trạng thái dựa trên bản ghi, có thể cũ; việc hẹn 1 lần theo danh sách lúc {e(lai.get("cap_nhat", "?"))}</small></div><div class="khoi"><h2>⚙️ Việc máy (Windows)</h2>{may}</div>'
+    """22/12: viet lai trong web_lich.py (gio, ten, mo ta lay tu tac_vu_cum.json; viec AI tu tac_vu_ai.json)."""
+    import cum, web_lich as wl
+    nay = dt.datetime.now(); ma = cum.may_nay()["ma_may"]
+    def phu_trach(viec):
+        try: return cum.thu_tu_viec(viec)[0]
+        except Exception: return ma
+    ai, tat = wl.viec_ai(nay, ma, phu_trach)
+    return wl.ve(wl.gom(task_windows(), cum.so_may(ma), nay, _web_dang_song()), ai, tat, nay, gio_dep)
 
 
 def tab_so_tay() -> str:

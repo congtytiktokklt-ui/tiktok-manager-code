@@ -29,6 +29,9 @@ Thứ tự cho 1 lô acc mới: đăng nhập xong (file 01) → tìm/chọn kê
 - Dùng `py -X utf8 scripts/kho_kenh.py cho-duyet 20` để xem mẫu kênh. Luồng tìm nguồn dùng `data/tim_link_99/`. Đừng sửa danh sách từ khóa tìm tự động chỉ vì người dùng muốn nghiên cứu một ý tưởng.
 - Người dùng tự đưa danh sách link: vẫn phải soát đủ luật trên (TikTok riêng, trùng, kho) trước khi gán.
 
+- Từ khoá mới + chủ đề mới mỗi đêm: `scripts/nghi_tu_khoa.py` (Gemini Pro, `kho_kenh.py tim` tự gọi lúc 18:30). Chủ đề mới vào `thu_chu_de.json` trạng thái `tim_kenh`.
+- Đánh dấu `bo` phải ghi đúng lý do riêng của kênh. Sai nhãn chủ đề thì sửa `kho_kenh_nhan_sua.json`, KHÔNG bỏ kênh (22/12: 59/246 kênh bỏ theo lô nhìn tiêu đề là kênh tốt).
+
 ### Kênh đã chết / hết video
 - `python -X utf8 scripts/kiem_rieng_tu.py` → kênh nguồn bị riêng tư (403) / bị xoá (404) → cần thay kênh.
 - `tinh_hinh_dang_bai.py` có mục "Hết video / còn < 9 video" → thay hoặc nạp thêm kênh trong ngày.

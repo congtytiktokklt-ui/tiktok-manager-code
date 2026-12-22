@@ -2056,6 +2056,180 @@
    "nguoi_giao": "noi_bo",
    "luc": "2026-12-22 21:29:38",
    "ket_qua": "Gemini đang xử lý…"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "http://www.youtube.com/@TOI-Histoire hoặc các dạng kênh như này",
+   "nguoi_giao": "noi_bo",
+   "luc": "2026-12-22 18:25:45",
+   "trang_thai": "dang_chay",
+   "ket_qua": "Gemini đang xử lý…"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "chủ đề cho người già",
+   "trang_thai": "xong",
+   "nguoi_giao": "noi_bo",
+   "luc": "2026-12-22 21:29:38",
+   "ket_qua": "Tìm 30 kênh · Loại 17 vì tiêu đề không đúng kiểu · Xem video 12 · Đề xuất 2 · Chỉ tham khảo 6 · Lệch đề 3 · Chưa kiểm được 1",
+   "ten_gon": "Chủ đề YouTube Shorts cho người già",
+   "hop_luat": true,
+   "nhan_xet": "Cần nghiên cứu các thói quen tiêu dùng nội dung, sở thích về sức khỏe, hồi ức và giải trí nhẹ nhàng của khán giả lớn tuổi tại Mỹ. Rủi ro khi tái sử dụng trên TikTok bao gồm việc nền tảng này ưu tiên đối tượng trẻ hơn, đòi hỏi cách biên tập hình ảnh tốc độ chậm, rõ ràng và có phụ đề lớn để giữ chân người xem.",
+   "tu_khoa": [
+    "senior friendly youtube shorts",
+    "elderly hobbies and crafts shorts",
+    "gentle senior exercise routines",
+    "nostalgia and history for seniors",
+    "easy recipes for older adults"
+   ],
+   "nguon": "gemini_api",
+   "thong_ke": {
+    "ung_vien": 30,
+    "loai_tieu_de": 17,
+    "da_xet": 12,
+    "dat": 2,
+    "tham_khao": 6,
+    "lech": 3,
+    "gemini_loi": 1,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@justinagustin",
+     "ly_do": "Video hướng dẫn thể dục buổi sáng cho người trẻ tuổi, không phải chủ đề cho người già."
+    },
+    {
+     "handle": "@weshape",
+     "ly_do": "Video có sự xuất hiện của một chuyên gia nam giới hướng dẫn các bài tập cho người đau thần kinh tọa, không phải chủ đề chuyên sâu dành riêng cho người già."
+    },
+    {
+     "handle": "@littlelanterncozyart",
+     "ly_do": "Video hiển thị sách tô màu chủ đề mèo và đan len cozy, phù hợp với người trẻ yêu nghệ thuật thủ công chứ không phải chủ đề chuyên biệt dành cho người già."
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCyL7dIGmVfZIi7KaCW179tg",
+     "handle": "@taichiactivefreshfieldfitness",
+     "ten": "@taichiactivefreshfieldfitness",
+     "sub": 266000,
+     "trung_vi": 2864,
+     "diem": 8.0,
+     "ngach": "tai chi for seniors",
+     "bang_chung": [
+      "Video hiển thị một phụ nữ đang hướng dẫn tập thái cực quyền với tiêu đề 'Tai Chi Seniors & Beginners'.",
+      "Video quay mot phu nu dang huong dan cac dong tac the duc tai chi ngoi ghe thich hop cho nguoi lon tuoi."
+     ]
+    },
+    {
+     "cid": "UC39_NEXWEK2Ph5aABvZVaXQ",
+     "handle": "@healthyseniors-7",
+     "ten": "@healthyseniors-7",
+     "sub": 27900,
+     "trung_vi": 26918,
+     "diem": 8.0,
+     "ngach": "healthy food for seniors",
+     "bang_chung": [
+      "Video hiển thị đồ họa liệt kê các thực phẩm tốt cho sức khỏe người lớn tuổi như khớp, tim, huyết áp và trí nhớ.",
+      "Video hiển thị danh sách các loại trái cây tốt cho tiêu hóa phù hợp với chủ đề sức khỏe người cao tuổi."
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UCAspRxQp-hbVTTrM183eMIQ",
+     "handle": "@seniorstrengthsolutions",
+     "ten": "@seniorstrengthsolutions",
+     "sub": 19200,
+     "trung_vi": 1677,
+     "diem": 8.0,
+     "ngach": "senior fitness",
+     "bang_chung": [
+      "Toi da xem video va thay mot phu nu huong dan bai tap the luc danh cho nguoi cao tuoi, dung voi chu de cho nguoi gia.",
+      "Video co hinh anh mot nguoi huong dan bai tap tay voi ta don cho nguoi cao tuoi, dung voi chu de cho nguoi gia."
+     ],
+     "ly_do": "ít video >=5000 view (9/60 Shorts + 0/0 dài)"
+    },
+    {
+     "cid": "UCrWjgOVEKwFBT12bjA2cUww",
+     "handle": "@oliveyousomatcha",
+     "ten": "@oliveyousomatcha",
+     "sub": 56100,
+     "trung_vi": 10475,
+     "diem": 6.5,
+     "ngach": "cooking for elderly",
+     "bang_chung": [
+      "Tôi thấy người phụ nữ đứng trong bếp làm món ăn sáng giàu dinh dưỡng cho người mẹ 86 tuổi, rất khớp với chủ đề chăm sóc người già.",
+      "Toi thay nguoi phu nu chia se cach nau sup bi ngo tot cho nguoi cao tuoi, dung voi chu de cham soc nguoi gia."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCZDAfJ-5dINAxPA0vboRPzw",
+     "handle": "@athulyaseniorcare",
+     "ten": "@athulyaseniorcare",
+     "sub": 6660,
+     "trung_vi": 211,
+     "diem": 4.0,
+     "ngach": "elderly care activity",
+     "bang_chung": [
+      "Video ghi lại hoạt động đưa người cao tuổi đi xem phim tại rạp của một trung tâm dưỡng lão.",
+      "Video ghi lại cảnh một cụ bà 77 tuổi chia sẻ câu chuyện hồi phục và cuộc sống hạnh phúc tại trung tâm dưỡng lão Athulya Senior Care."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCS5GTmMkpr5c-ouVRKeBNNw",
+     "handle": "@orethaseniorcare",
+     "ten": "@orethaseniorcare",
+     "sub": 14,
+     "trung_vi": 134,
+     "diem": 5.0,
+     "ngach": "elderly care service",
+     "bang_chung": [
+      "Tôi đã xem video giới thiệu dịch vụ chăm sóc người cao tuổi của Oretha's Senior Care, nội dung hoàn toàn xoay quanh việc chăm sóc người già.",
+      "Tôi đã xem video giới thiệu về các địa điểm chăm sóc người cao tuổi, rất phù hợp với chủ đề cho người già."
+     ],
+     "ly_do": "Video quảng cáo dịch vụ chăm sóc người cao tuổi, không phù hợp với chuẩn nội dung phát triển kênh."
+    },
+    {
+     "cid": "UCfy7gL-WKzoQ90s2Jn55xrA",
+     "handle": "@lifeover60guide",
+     "ten": "@lifeover60guide",
+     "sub": 12,
+     "trung_vi": 261,
+     "diem": 4.0,
+     "ngach": "AI-generated video",
+     "bang_chung": [
+      "Video hiển thị hai người lớn tuổi mặc đồ Halloween có gắn watermark Sora của OpenAI.",
+      "Video quay một bộ xương mặc đồ tử thần ngồi ở phòng tập thể dục dành cho người lớn tuổi, rất phù hợp với chủ đề."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UCS2ehLXoIMOMss_bglvWHgw",
+     "handle": "@gentleseniordance",
+     "ten": "@gentleseniordance",
+     "sub": 13800,
+     "trung_vi": 726,
+     "diem": 8.0,
+     "ngach": "senior square dance",
+     "bang_chung": [
+      "Video hiển thị một người phụ nữ đang tập các động tác nhảy dưỡng sinh đơn giản, hoàn toàn phù hợp với chủ đề thể dục thể thao cho người lớn tuổi.",
+      "Video hiển thị một phụ nữ đang thực hiện các động tác thể dục nhịp điệu đơn giản, đúng với chủ đề sức khỏe người già."
+     ],
+     "ly_do": "ít video >=5000 view (1/60 Shorts + 0/0 dài)"
+    }
+   ],
+   "xong_luc": "2026-12-22T21:35:22"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "http://www.youtube.com/@TOI-Histoire hoặc các dạng kênh như này",
+   "nguoi_giao": "noi_bo",
+   "luc": "2026-12-22 18:25:45",
+   "trang_thai": "dang_chay",
+   "ket_qua": "Gemini đang xử lý…"
   }
  ]
 }

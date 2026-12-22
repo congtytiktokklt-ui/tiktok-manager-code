@@ -22,7 +22,7 @@ Dieu kien dang bu 1 bai loi:
 - 14/12 toi: LOI PROXY (proxy authorization / tunnel / 407): khong bo han nua — loi da qua ≥15 phut thi proxy_lookup
   proxy cua nick (toi da 5 nick/luot), song moi bu, chet thi de luot sau. Nick proxy de cuoi luot.
   (Nord bao "authorization required" chap chon theo acc, doi server khong het — 59/258 14/12.)
-Moi lan toi da 15 nick, lan luot tung nick (cho ket qua o post_history). Gap 407/Proxy die → DUNG ca luot.
+Moi lan toi da 25 nick, lan luot tung nick (cho ket qua o post_history). Gap 407/Proxy die → DUNG ca luot.
 Trang thai: data/dang_bu/<ddmm>.json · nhat ky data/dang_bu/log.txt. Chay moi gio qua nick_moi.py (08–22h).
 """
 import datetime as dt
@@ -40,7 +40,7 @@ import su_co_dang
 OUT = os.path.join(DA, "data", "dang_bu"); os.makedirs(OUT, exist_ok=True)
 LOG = os.path.join(OUT, "log.txt")
 KHOA = os.path.join(OUT, "dang_chay.lock")
-TOI_DA_LUOT = 15
+TOI_DA_LUOT = 25       # 22/12 nguoi dung: 15 → 25 (129 nick M1 chua kip bu); ~2 phut/nick nen van gon trong 1 gio
 CACH_LAN_PHUT = 115    # 14/12: bu chua duoc thi 2 tieng sau thu lai (115 vi task moi gio lech vai phut)
 TOI_DA_NICK = 3        # so lan bu toi da cua 1 nick trong ngay
 CACH_KHUNG_SAU = 45    # phut toi khung ke tiep

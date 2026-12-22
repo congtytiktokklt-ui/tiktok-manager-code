@@ -43,7 +43,7 @@ Nguồn để chẩn đoán: báo cáo `tinh_hinh_dang_bai.py`, log app `%APPDAT
 
 ## Lỗi "Không thể tải video — tải trực tiếp, dlsrv lẫn yt-dlp đều thất bại" dồn cục (03/12)
 - Hay gặp nhất: app ghi proxy YouTube là "chết" (config `ytextract_proxy_dead`) rồi KHÔNG tự thử lại → mọi lượt tải chạy bằng IP máy → YouTube chặn "not a bot". 03/12: 39/42 bị ghi chết nhưng thử thì vẫn sống.
-- MÁY TỰ LÀM (22/12): task `cuu proxy ytb` 15 phút/lần, cả 2 máy → `scripts/hoi_sinh_proxy_yt.py --that`: ≥10% bị ghi chết thì bấm nút "Kiểm tra" trang Proxy YouTube, còn thì bấm lại (tối đa 3 lần). Đo 22/12: xoá dòng rồi dán lại KHÔNG có tác dụng (20 → 20), chỉ "Kiểm tra" gỡ được (20 → 0, ~6 giây) → đừng sửa ô danh sách. Bấm tay: nút trên web hoặc trang Proxy YouTube. Không chạy được qua SSH (chạy `Start-ScheduledTask`).
+- MÁY TỰ LÀM (22/12): task `cuu proxy ytb` 5 phút/lần (22/12, trước là 15), cả 2 máy → `scripts/hoi_sinh_proxy_yt.py --that`: ≥10% bị ghi chết thì bấm nút "Kiểm tra" trang Proxy YouTube, còn thì bấm lại (tối đa 3 lần). Đo 22/12: xoá dòng rồi dán lại KHÔNG có tác dụng (20 → 20), chỉ "Kiểm tra" gỡ được (20 → 0, ~6 giây) → đừng sửa ô danh sách. Bấm tay: nút trên web hoặc trang Proxy YouTube. Không chạy được qua SSH (chạy `Start-ScheduledTask`).
 - Proxy "đang nghỉ" (YouTube chặn "not a bot") thì "Kiểm tra" KHÔNG gỡ được, phải chờ ≥30 phút. Nhiều proxy nghỉ mà ít proxy chết = thiếu proxy → mua thêm dải IP khác.
 - `canh_app.py` (mỗi giờ): proxy vẫn chết sau khi bấm, hoặc ≥5 lỗi tải/60' → ghi cảnh báo lên web.
 - Lỗi "Service ký web không kết nối được (sign.ngon.dev)" = máy chủ tác giả app sập, không sửa phía mình; video quay về hàng chờ.

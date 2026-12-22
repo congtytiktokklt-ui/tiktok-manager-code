@@ -8,7 +8,7 @@ Do tung buoc 22/12 15:00 tren M1: 'bo dong chet → dan lai' KHONG doi gi (20 �
 Khong go duoc nhom 'dang nghi 30 phut' (YouTube chan that) — nhom do phai cho hoac them proxy.
 
     py -X utf8 scripts/hoi_sinh_proxy_yt.py               # THU: chi in so
-    py -X utf8 scripts/hoi_sinh_proxy_yt.py --that        # bam neu >= 10% bi ghi chet (task 15 phut/lan, ca 2 may)
+    py -X utf8 scripts/hoi_sinh_proxy_yt.py --that        # bam neu >= 10% bi ghi chet (task 5 phut/lan tu 22/12, ca 2 may)
     py -X utf8 scripts/hoi_sinh_proxy_yt.py --that --ep   # bam bat ke so chet (nut tren web)
 
 Phai chay trong phien man hinh cua may (task Windows / web), KHONG chay qua SSH (khong thay cua so app).

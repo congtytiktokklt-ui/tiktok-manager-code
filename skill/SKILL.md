@@ -1,9 +1,15 @@
 ---
 name: tiktok-manager-van-hanh
-description: Vận hành hàng trăm profile TikTok trong app Tiktok Manager bằng bộ script Python ở C:\code\du-an-tool-profile v2 (cụm nhiều máy M1, M2… ngang hàng) — xem tình hình máy/web, đăng nhập acc hàng loạt, gán kênh YouTube nguồn + lịch đăng, đổi tên/@/bio/avatar, quét follower / lượt xem / video hụt, soi vi phạm trong TikTok Studio, xử lý lỗi đăng và lỗi tải video, chia Nord, xuất acc bán. Dùng mỗi khi người dùng nhắc Tiktok Manager, profile, acc/nick TikTok, đăng nhập acc, lịch đăng, kênh nguồn, đổi tên/bio, follower, lượt xem, video hụt, vi phạm, "Content under review", lỗi tải video, Nord, bán acc, tình hình máy hay web.
+description: Vận hành hàng trăm profile TikTok trong app Tiktok Manager bằng bộ script Python ở C:\code\du-an-tool-profile v2 (cụm nhiều máy M1, M2… ngang hàng) — xem tình hình máy/web, đăng nhập acc hàng loạt, gán kênh YouTube nguồn + lịch đăng, đổi tên/@/bio/avatar, quét follower / lượt xem / video hụt, soi vi phạm trong TikTok Studio, xử lý lỗi đăng và lỗi tải video, chia Nord, xuất acc bán. Dùng mỗi khi người dùng nhắc Tiktok Manager, profile, acc/nick TikTok, đăng nhập acc, lịch đăng, kênh nguồn, Gemini nghiên cứu chủ đề, đổi tên/bio, follower, lượt xem, video hụt, vi phạm, "Content under review", lỗi tải video, Nord, bán acc, tình hình máy hay web.
 ---
 
 # Vận hành Tiktok Manager
+
+## Nghiên cứu chủ đề và chọn nguồn
+- Xem [mục 2.1](references/02_setup_acc.md) khi người dùng hỏi Gemini, ngách, kênh nguồn. Giữ đúng ý gốc cả khi chủ đề có rủi ro. Phân biệt kênh để học cách làm với kênh đủ điều kiện dùng.
+- Web Nghiên cứu → Gemini YT. Chạy thử bằng `py -X utf8 scripts/gemini_youtube.py tim-chu-de --chu-de "<ý gốc>" --so 2`. Tốn lượt tìm và xem video. Nếu `py` báo không thấy Python, dùng `python -X utf8` khi có Python 3.
+- Nghiên cứu không cho phép gán kênh, thay lịch hay đổi hồ sơ. Giữ quy trình duyệt và các giới hạn vận hành hiện có.
+
 
 ## Cách làm việc (từ 12/12 — đọc trước tiên)
 - Người dùng CHỈ xem **web** (https://congty.kienhieu.id.vn → /app) và **chat**. Không viết file báo cáo, không dán bảng dài. Trả lời ≤5 dòng, tiếng Việt đơn giản: 1 câu kết luận + việc cần họ quyết. Số liệu do script tính, web tự hiện.

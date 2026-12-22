@@ -152,6 +152,10 @@ def main() -> None:
     os.makedirs(RA, exist_ok=True)
     with open(os.path.join(RA, f"bao_cao_{dt.date.today():%d%m}.md"), "w", encoding="utf-8") as f: f.write("\n".join(w) + "\n")
     print("\n".join(w))
+    # 22/12 nguoi dung duyet: M1 tu don bo nho dem trinh duyet moi tuan (o C mat ~11 GB/ngay). Chi may co tep co hieu nay moi don.
+    if a.that and os.path.exists(os.path.join(DATA, "don_cache", "TU_DONG_HANG_TUAN.txt")):
+        try: subprocess.run([sys.executable, "-X", "utf8", os.path.join(DA, "scripts", "don_cache.py"), "--that"], cwd=DA, timeout=1500)
+        except (OSError, subprocess.SubprocessError) as loi: print("dọn cache lỗi:", repr(loi)[:200])
 
 
 if __name__ == "__main__":

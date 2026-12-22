@@ -6,28 +6,25 @@ Thứ tự cho 1 lô acc mới: đăng nhập xong (file 01) → tìm/chọn kê
 
 ## 2.1 Tìm link kênh YouTube nguồn
 
-### Luật chọn kênh
+### Nghiên cứu theo đề bài (Gemini YT)
 - **Khi tìm CHỦ ĐỀ / ngách mới cho kênh** (và chỉ lúc đó): đọc trước `C:\code\du-an-tool-profile v2\tai_lieu\dieu_khoan_tiktok.md` (điều khoản TikTok tóm tắt, tự cập nhật ngày 1 hằng tháng) — nhất là mục AI, nội dung không nguyên bản, tin sai. Việc khác không cần đọc file này.
+- Giữ người, sự kiện, chủ đề và kiểu nội dung người dùng yêu cầu. Nếu có nhiều ý, tìm lần lượt xen kẽ. Cho nghiên cứu cả podcast, streamer, người nói trước máy quay, review phim. Cảnh báo rủi ro riêng, không tự chuyển sang chủ đề khác.
+- Muốn kết luận đúng đề cần 2 video khác nhau, cả hai có bằng chứng đúng đề. Lệch đề thì loại khỏi lần tìm đó. Thiếu dữ liệu thì báo chưa kiểm được. Điểm tiềm năng không thay thế bằng chứng.
+- Chỉ tham khảo khi đúng đề nhưng vướng điều kiện nguồn, có rủi ro sử dụng lại hoặc đã có trong dữ liệu. Không đưa các kết quả này vào kho. Kênh mới do người dùng giao nghiên cứu chờ chọn trên web, sau đó vẫn qua bộ lọc kho. Các kết quả cũ chưa kiểm độ đúng đề cần xem lại.
+- Chạy thử `py -X utf8 scripts/gemini_youtube.py tim-chu-de --chu-de "<ý gốc>" --so 2`. Tìm nguồn tự động ban đêm là luồng riêng.
+
+### Luật chọn kênh để dùng
 - Người Mỹ xem hiểu: **tiếng Anh hoặc không lời**. Loại kênh Nam Á (Ấn, Pakistan…), kể cả tiêu đề tiếng Anh nhưng khán giả Ấn.
 - **Chưa có TikTok riêng**: trang About không có link TikTok; @ cùng tên trên TikTok không phải tài khoản đang hoạt động; kênh ≥ 100k sub phải qua `kiem_tich_xanh.py` (có TikTok tích xanh / chính chủ ≥ 100k follower thì bỏ).
-- **Kho đủ dùng**: > 40 video (máy đăng 2 bài/ngày → 40 video ≈ 20 ngày), nhiều video ≥ 1.000 view. Kênh ít Shorts nhưng nhiều video dài → dùng **chia phần**.
+- **Chỉ nhận Shorts**. Theo `tim_99_link.py` và `tim_link_yt.py`, kiểm ít nhất 41 video dùng được, tối thiểu 10 video đạt 5.000 lượt xem và trung vị từ 5.000. Kho còn kiểm tối thiểu 30 Shorts, ngôn ngữ, khán giả và nội dung. Đọc ngưỡng đang chạy nếu có thay đổi. Không dùng video dài chia phần để bù.
+- Ưu tiên nguồn 20.000 đến dưới 100.000 người đăng ký khi chọn trong kho. Xác minh quyền sử dụng nội dung trước khi đăng.
 - Bỏ kênh tiêu đề lặp / chỉ có hashtag.
 - **Tránh chủ đề dễ bị TikTok gõ**: giải đua/thể thao lớn có bản quyền (MotoGP, F1, bóng đá giải lớn), clip streamer nổi tiếng, rượu, tin chính trị.
 - **Không trùng** kênh nào đang dùng (sổ `data/kenh_youtube.json` + lịch trong app; có máy khác thì cả máy khác).
 - Số sub: không giới hạn.
 
-### Lệnh
-```powershell
-python -X utf8 scripts/tim_link_yt.py --muc-tieu 200          # tìm tới khi đủ 200 kênh đạt (chạy lâu, chạy nền)
-python -X utf8 scripts/kiem_tich_xanh.py --tong-ket            # kênh >= 100k sub: soát TikTok chính chủ
-#   kênh có kết quả 'xem' → người dùng xem bằng mắt → ghi quyết định vào QUYET_DINH → kiem_tich_xanh.py --ap-dung
-python -X utf8 scripts/tim_link_yt.py --bao-cao --muc-tieu 5000   # xuất danh sách đạt
-python -X utf8 scripts/xuat_kho_link.py <nhãn ngày>               # kho link: Shorts / chia phần → data/tim_link_2110/kho_link_<ngày>.json + xlsx Desktop
-python -X utf8 scripts/tim_link_yt.py --kiem-lai                  # NGAY TRƯỚC khi giao kênh cho profile
-```
-- Kết quả nằm ở `data/tim_link_2110/` (`danh_gia.jsonl`, `link_CHUA_DUNG.txt`, `link_DA_DUNG.txt`, `link_BO.json`). Chạy lại được, tự bỏ kênh/từ khoá đã làm.
-- Từ khoá tìm nằm trong `KEY_GOC` × `DUOI` đầu file `tim_link_yt.py` — người dùng muốn ngách khác (vd chó mèo, nấu ăn, DIY) thì sửa danh sách này.
-- Kênh không lời (không phải tiếng Anh nhưng xem là hiểu) được đánh dấu `khong_loi='cho_ai'` trong `danh_gia.jsonl` → Claude liệt kê cho người dùng xem tay rồi quyết.
+### Kiểm tra kho
+- Dùng `py -X utf8 scripts/kho_kenh.py cho-duyet 20` để xem mẫu kênh. Luồng tìm nguồn dùng `data/tim_link_99/`. Đừng sửa danh sách từ khóa tìm tự động chỉ vì người dùng muốn nghiên cứu một ý tưởng.
 - Người dùng tự đưa danh sách link: vẫn phải soát đủ luật trên (TikTok riêng, trùng, kho) trước khi gán.
 
 ### Kênh đã chết / hết video

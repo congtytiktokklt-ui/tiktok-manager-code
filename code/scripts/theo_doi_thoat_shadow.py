@@ -21,6 +21,10 @@ chay()
 tep = os.path.join(DA, "data", "suc_khoe_nick", f"{DDMM}.json")
 the = json.load(open(tep, encoding="utf-8"))["the"] if os.path.exists(tep) else []
 thoat = sorted(x["pid"] for x in the if x.get("tinh_trang") in ("ngam", "chet") and str(x.get("buoc", "")).startswith("Đo lại hết cờ"))
+# 22/12: nick dang trong dot thu lai 1 bai/ngay (dieu_tiet) thi khong hoi lai
+try: tt = json.load(open(os.path.join(DA, "data", "dieu_tiet", "trang_thai.json"), encoding="utf-8"))
+except (OSError, ValueError): tt = {}
+thoat = [p for p in thoat if not str(tt.get(str(p), {}).get("ly_do", "")).startswith("thử lại sau shadowban")]
 ngam = [x["pid"] for x in the if x.get("tinh_trang") in ("ngam", "chet")]
 print(f"Nick đang ngâm/shadowban: {len(ngam)}; đo lại thấy hết cờ: {thoat}")
 if thoat:

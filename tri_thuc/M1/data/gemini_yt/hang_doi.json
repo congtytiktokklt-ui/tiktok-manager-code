@@ -1576,17 +1576,122 @@
   {
    "kieu": "chu_de",
    "noi_dung": "sửa chữa / tự làm",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "nguoi_giao": "noi_bo",
    "luc": "2026-12-22 22:37:52",
-   "ket_qua": "Gemini đang xử lý…"
+   "ket_qua": "Tìm 109 kênh · 23 kênh đã xét trước đây (4 qua lọc) · Bỏ 52 kênh ít view/ít Shorts · 2 kênh khác kiểu · Xem video 6 · Đề xuất 2 · Chỉ tham khảo 3 · Lệch đề 1 · Chưa kiểm được 0",
+   "ten_gon": "Sửa chữa và tự làm đồ vật",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu cách quay cận cảnh thao tác tay, trình tự xử lý từ hư hỏng hoặc nguyên liệu thô đến thành phẩm, cùng nhịp cắt gọn để giữ chân người xem Mỹ. Rủi ro khi tái sử dụng trên TikTok gồm khả năng bị gắn cảnh báo an toàn với thao tác dụng cụ sắc, hàn cắt hoặc điện, cũng như rủi ro về nội dung không nguyên bản và bản quyền nếu dùng lại video gốc của kênh khác.",
+   "tu_khoa": [
+    "broken tool restoration workshop shorts",
+    "diy woodworking build step by step shorts",
+    "small engine repair troubleshooting shorts",
+    "metal welding fabrication project shorts",
+    "furniture repair wood joinery shorts",
+    "electronics soldering circuit board repair shorts"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 109,
+    "da_biet": 23,
+    "co_san": 4,
+    "it_view": 52,
+    "loai_tieu_de": 2,
+    "da_xet": 6,
+    "dat": 2,
+    "tham_khao": 3,
+    "lech": 1,
+    "gemini_loi": 0,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@Todayshomeowner",
+     "ly_do": "Người đàn ông đứng trong cửa hàng vật tư nói chuyện và review tuýp gel diệt gián Combat Max, không phải sửa chữa hay chế tạo đồ vật."
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCr6Ne7XQ1XS5GcFdS8IdjFQ",
+     "handle": "@ironweldingid",
+     "ten": "@ironweldingid",
+     "sub": null,
+     "trung_vi": 5600,
+     "diem": 8.0,
+     "ngach": "ky thuat han thep",
+     "bang_chung": [
+      "Video quay cảnh thợ hàn thực tế dùng que hàn làm thanh căn, hàn nhiều lớp nối hai tấm thép góc vuông, gõ xỉ và chải sạch mối hàn, đúng chủ đề sửa chữa / tự làm.",
+      "Video quay canh tho dung but va thuoc de danh dau, cat goc cheo 2 thanh sat hop sao cho khit voi tru vuong o giua."
+     ]
+    },
+    {
+     "cid": "UC2l75RzT-90ylk8RnkUchLg",
+     "handle": "@RonniesWorkshop",
+     "ten": "@RonniesWorkshop",
+     "sub": null,
+     "trung_vi": 7950,
+     "diem": 7.0,
+     "ngach": "meo moc / do dac",
+     "bang_chung": [
+      "Người quay dùng tay đo thanh gỗ bằng thước cuộn (canh từ vạch 2 inch) và đánh dấu bằng dao rọc giấy thay vì bút chì, đúng kỹ thuật xưởng mộc tự làm.",
+      "Video quay chiếc ghế băng gỗ tự đóng phong cách rustic trên bàn xưởng mộc kèm chữ gợi ý cách tự làm."
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UCUYMERp4s8unlN-nI1atqBw",
+     "handle": "@mechanicmia",
+     "ten": "@mechanicmia",
+     "sub": null,
+     "trung_vi": 7750,
+     "diem": 7.5,
+     "ngach": "bao duong truc xe tai",
+     "bang_chung": [
+      "Cảnh thợ xưởng tháo trống phanh xe tải 153, tra mỡ vàng vào vòng bi trục và lắp trống phanh lại, đúng chủ đề sửa chữa kỹ thuật thực tế.",
+      "Cảnh quay thực tế trong xưởng cơ khí dùng đèn khò cắt tạo răng trên bánh răng kim loại, đúng chủ đề gia công/tự làm vật lý."
+     ],
+     "ly_do": "đã có TikTok @mechanicmia (Mia, 242 follower, 11 video)"
+    },
+    {
+     "cid": "UC-47YH1aM9E3905MjMg5OCQ",
+     "handle": "@DIYCraftsTVOfficial",
+     "ten": "@DIYCraftsTVOfficial",
+     "sub": null,
+     "trung_vi": 938000,
+     "diem": 4.5,
+     "ngach": "sàn epoxy sợi quang",
+     "bang_chung": [
+      "Video quay cảnh hai người cắm sợi quang, đổ keo epoxy xanh, khò lửa và đánh bóng làm sàn nhà phát sáng, đúng chủ đề thi công/tự làm nhưng mang rõ dấu hiệu video",
+      "Video quay cảnh thi công sàn nhà bằng cách xếp iPhone, đổ keo epoxy, khò lửa và đánh bóng."
+     ],
+     "ly_do": "Video là hình ảnh AI tạo ra giả làm cảnh thật (thi công sàn sợi quang phi thực tế, bóng mờ kỳ lạ) nên bị loại."
+    },
+    {
+     "cid": "UCA80UaWHc-s8Yj_DVtS5ppw",
+     "handle": "@minajulshah",
+     "ten": "@minajulshah",
+     "sub": null,
+     "trung_vi": 50000,
+     "diem": 8.0,
+     "ngach": "micro-soldering / electronics repair",
+     "bang_chung": [
+      "Người thợ dùng dụng cụ chuyên dụng hàn nối dây đồng siêu nhỏ, phủ keo UV xanh và chiếu đèn để phục hồi đường mạch bị hỏng trên bo mạch SC6500, đúng hoàn toàn ch",
+      "Video quay can canh qua kinh hien vi canh tho thao nap kim loai, go linh kien hong, ve sinh va han thay the IC/cuon cam tren bo mach dien thoai, dung voi chu de"
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    }
+   ],
+   "xong_luc": "2026-12-22T22:43:50"
   },
   {
    "kieu": "chu_de",
    "noi_dung": "pov thú cưng",
-   "trang_thai": "cho",
+   "trang_thai": "dang_chay",
    "nguoi_giao": "máy tính",
-   "luc": "2026-12-22 22:37:53"
+   "luc": "2026-12-22 22:37:53",
+   "ket_qua": "Gemini đang xử lý…"
   },
   {
    "kieu": "chu_de",
@@ -1608,6 +1713,2350 @@
    "trang_thai": "cho",
    "nguoi_giao": "noi_bo",
    "luc": "2026-12-22 22:37:56"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "xe may moc / heavy machinery, engine restoration (US audience, original or licensed)",
+   "trang_thai": "xong",
+   "ly_do": "17/12 tang truong: xe/may moc diem hai ky 5.66, +17.4 diem % tang so cung tuoi (40/58)",
+   "ket_qua": "Tim duoc 0 kenh dat cho 'xe may moc / heavy machinery, engine restoration (US audience, original or licensed)'",
+   "xong_luc": "2026-12-17T22:32:35"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "DIY repair / fix it yourself restoration (US audience, original or licensed)",
+   "trang_thai": "xong",
+   "ly_do": "17/12: ngach sua chua/tu lam 16/25 tang, diem 6.28",
+   "ket_qua": "Tim duoc 0 kenh dat cho 'DIY repair / fix it yourself restoration (US audience, original or licensed)'",
+   "xong_luc": "2026-12-17T22:32:39"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "chủ đề ishow speed bạn nghĩ sao?",
+   "trang_thai": "xong",
+   "nguoi_giao": "iphone13pro",
+   "luc": "2026-12-17 16:03",
+   "ket_qua": "Tim duoc 0 kenh dat cho 'chủ đề ishow speed bạn nghĩ sao?'",
+   "xong_luc": "2026-12-17T22:32:45"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "người nổi tiếng và poscats",
+   "trang_thai": "xong",
+   "nguoi_giao": "iphone13pro",
+   "luc": "2026-12-17 16:04",
+   "ket_qua": "Tim duoc 0 kenh dat cho 'người nổi tiếng và poscats'",
+   "xong_luc": "2026-12-17T22:32:56"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "chủ đề ishow speed bạn nghĩ sao?",
+   "trang_thai": "xong",
+   "nguoi_giao": "iphone13pro",
+   "luc": "2026-12-17 16:03",
+   "ket_qua": "Tim duoc 0 kenh dat cho 'chủ đề ishow speed bạn nghĩ sao?'",
+   "xong_luc": "2026-12-17T22:47:08"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "người nổi tiếng và poscats",
+   "trang_thai": "xong",
+   "nguoi_giao": "iphone13pro",
+   "luc": "2026-12-17 16:04",
+   "ket_qua": "Tim duoc 2 kenh dat cho 'người nổi tiếng và poscats'",
+   "xong_luc": "2026-12-17T22:48:45"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "nhảy trend và sự kiện lớn, tin tức, hài và cuộc sống một ngày",
+   "trang_thai": "xong",
+   "nguoi_giao": "iphone13pro",
+   "luc": "2026-12-20 17:42",
+   "ket_qua": "Tim duoc 0 kenh dat cho 'nhảy trend và sự kiện lớn, tin tức, hài và cuộc sống một ngày'",
+   "xong_luc": "2026-12-20T22:31:47"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "các loại phim, nhận xét phim và review phim ví dụ như mavel hoặc dc các thứ đó, phim holiwold",
+   "trang_thai": "xong",
+   "nguoi_giao": "iphone13pro",
+   "luc": "2026-12-20 17:55",
+   "ket_qua": "Tim duoc 0 kenh dat cho 'các loại phim, nhận xét phim và review phim ví dụ như mavel hoặc dc các thứ đó, phim holiwold'",
+   "xong_luc": "2026-12-20T22:31:52"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "chủ đề ishow speed bạn nghĩ sao?",
+   "trang_thai": "xong",
+   "nguoi_giao": "iphone13pro",
+   "luc": "2026-12-17 16:03",
+   "ket_qua": "Tìm 63 kênh · đã chấm trước 21 · rớt lọc số 0 · Gemini bỏ 1 · ĐẠT 11 (chờ bạn bấm Giữ ở danh sách kênh bên trên)",
+   "ten_gon": "IShowSpeed Clips",
+   "hop_luat": false,
+   "nhan_xet": "Chủ đề về IShowSpeed không phù hợp vì vi phạm quy định về streamer và người nổi tiếng (đã có team chính chủ đăng). Ngoài ra, nội dung của Speed thường dựa vào lời nói và biểu cảm cá nhân, khó hiểu nếu không nghe rõ. Biến thể an toàn hơn là tập trung vào các video hài hước từ phản ứng của động vật hoặc các thử thách vận động không lời.",
+   "tu_khoa": [
+    "funny dog reaction shorts",
+    "cat funny moments shorts",
+    "impossible obstacle course shorts",
+    "satisfying machining shorts",
+    "oddly satisfying process shorts",
+    "extreme sports fails shorts",
+    "amazing skills compilation shorts"
+   ],
+   "thong_ke": {
+    "ung_vien": 63,
+    "da_cham_truoc": 21,
+    "rot_loc": 0,
+    "gemini_bo": 1,
+    "gemini_loi": 0,
+    "dat": 11
+   },
+   "bo_vi": [
+    {
+     "handle": "@crazy_kozak",
+     "ly_do": "The video features humorous, absurd comedy suitable for a faceless viral comedy channel without major copyright or policy violations.; The v"
+    }
+   ],
+   "kenh_dat": [
+    {
+     "handle": "@mistermainer",
+     "cid": "UCHGARlA4sOedAxjUjnDyBwQ",
+     "sub": 4220000,
+     "trung_vi": 325212,
+     "diem": 8.0,
+     "ngach": "dogs"
+    },
+    {
+     "handle": "@brennan.rogers",
+     "cid": "UC4xHcg7a7hMoHgXerjRKiyA",
+     "sub": 3530000,
+     "trung_vi": 26123,
+     "diem": 8.0,
+     "ngach": "survival stories"
+    },
+    {
+     "handle": "@viralhog",
+     "cid": "UC3339WgBDKIcxTfywuSmG8w",
+     "sub": 30100000,
+     "trung_vi": 9397,
+     "diem": 8.0,
+     "ngach": "mountain hiking wildlife"
+    },
+    {
+     "handle": "@bubblesthegoldenretriever",
+     "cid": "UCmWUebvXf16CRe-Km9IZ4hw",
+     "sub": 731000,
+     "trung_vi": 431720,
+     "diem": 8.0,
+     "ngach": "dogs"
+    },
+    {
+     "handle": "@bulldog_reaction2",
+     "cid": "UCgsYCEIoBAVel-xiun4RmPQ",
+     "sub": 839000,
+     "trung_vi": 111822,
+     "diem": 8.0,
+     "ngach": "dogs"
+    },
+    {
+     "handle": "@cottonpupai",
+     "cid": "UC6PtplI9Je2QyvKszYuiAMA",
+     "sub": 400000,
+     "trung_vi": 496371,
+     "diem": 8.0,
+     "ngach": "dog comedy"
+    },
+    {
+     "handle": "@petlol-dc",
+     "cid": "UC1kgHSNh28AJemDdGjmgFiA",
+     "sub": 47800,
+     "trung_vi": 24708,
+     "diem": 8.0,
+     "ngach": "funny pets"
+    },
+    {
+     "handle": "@realrankingroom",
+     "cid": "UCDAatzaou9zAfaix79Z_4lw",
+     "sub": 460000,
+     "trung_vi": 153270,
+     "diem": 8.0,
+     "ngach": "cats taking medicine funny moments"
+    },
+    {
+     "handle": "@heyitsgingerandpepper",
+     "cid": "UCyCURcR0_Za2O3uAaGzABkg",
+     "sub": 1710000,
+     "trung_vi": 30447,
+     "diem": 8.0,
+     "ngach": "pets funny"
+    },
+    {
+     "handle": "@crazyshinycat",
+     "cid": "UCzybj8GhOrPvWv_ZctJAlAw",
+     "sub": 6720000,
+     "trung_vi": 19134833,
+     "diem": 8.0,
+     "ngach": "funny cat skit"
+    },
+    {
+     "handle": "@alanranks_574",
+     "cid": "UCJo9mzLAGcWCt6mstC8sGOA",
+     "sub": 168000,
+     "trung_vi": 29229,
+     "diem": 8.0,
+     "ngach": "funny dog moments"
+    }
+   ],
+   "xong_luc": "2026-12-21T10:30:55"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "nhảy trend và sự kiện lớn, tin tức, hài và cuộc sống một ngày",
+   "trang_thai": "xong",
+   "nguoi_giao": "iphone13pro",
+   "luc": "2026-12-20 17:42",
+   "ket_qua": "Tìm 57 kênh · đã chấm trước 26 · rớt lọc số 0 · Gemini bỏ 3 · ĐẠT 9 (chờ bạn bấm Giữ ở danh sách kênh bên trên)",
+   "ten_gon": "Nhảy trend, hài hước và đời sống",
+   "hop_luat": false,
+   "nhan_xet": "Ý tưởng này không hoàn toàn phù hợp vì 'sự kiện lớn, tin tức' dễ dính bản quyền hoặc chính trị, còn 'nhảy trend' cần gương mặt cụ thể khó làm faceless. Biến thể an toàn nhất là tập trung vào các video hài hước tình huống không lời (silent comedy), hậu trường cuộc sống thú vị hoặc các thử thách thị giác ngắn trên đường phố không phân biệt ngôn ngữ.",
+   "tu_khoa": [
+    "silent comedy shorts",
+    "funny street pranks shorts",
+    "oddly satisfying daily life shorts",
+    "faceless visual comedy youtube shorts",
+    "relatable daily life moments shorts",
+    "viral silent challenge shorts",
+    "wholesome public reactions shorts"
+   ],
+   "thong_ke": {
+    "ung_vien": 57,
+    "da_cham_truoc": 26,
+    "rot_loc": 0,
+    "gemini_bo": 3,
+    "gemini_loi": 0,
+    "dat": 9
+   },
+   "bo_vi": [
+    {
+     "handle": "@limbumahen",
+     "ly_do": "The video contains a clip from a classic Charlie Chaplin movie which is copyrighted material.; The video features classic silent comedy slap"
+    },
+    {
+     "handle": "@cc-vip",
+     "ly_do": "Video contains copyrighted material from a historical movie clip.; The video features iconic silent comedy clips from Harold Lloyd, perfect "
+    },
+    {
+     "handle": "@thechaplinfilms",
+     "ly_do": "The clip features public domain historical footage of Charlie Chaplin, which appeals to history enthusiasts and fits the faceless archival n"
+    }
+   ],
+   "kenh_dat": [
+    {
+     "handle": "@mkfray",
+     "cid": "UCiTYUFWXAdIufyN2d7rXZyw",
+     "sub": 1170000,
+     "trung_vi": 484274,
+     "diem": 7.5,
+     "ngach": "funny language challenge"
+    },
+    {
+     "handle": "@zutigang",
+     "cid": "UCNBTflmnht6ZMRNCDNilw9g",
+     "sub": 19100000,
+     "trung_vi": 105752,
+     "diem": 8.0,
+     "ngach": "prank/gadget"
+    },
+    {
+     "handle": "@lucagallone",
+     "cid": "UC_sOtcSKcivKayYiRjzYLeg",
+     "sub": 2560000,
+     "trung_vi": 19723,
+     "diem": 8.0,
+     "ngach": "magic tricks"
+    },
+    {
+     "handle": "@stokestwinstoo",
+     "cid": "UCUdKQXtKb1me2Gt1nz6tzdg",
+     "sub": 13300000,
+     "trung_vi": 9926925,
+     "diem": 8.0,
+     "ngach": "hand gesture / TikTok dance trend"
+    },
+    {
+     "handle": "@stonebek",
+     "cid": "UCVdOT34I60QfxUOtbsEvFbA",
+     "sub": 4190000,
+     "trung_vi": 118999,
+     "diem": 7.5,
+     "ngach": "calisthenics"
+    },
+    {
+     "handle": "@merrickhanna",
+     "cid": "UC39he8ro-KtBHkq0NXOFyQw",
+     "sub": 17100000,
+     "trung_vi": 68350,
+     "diem": 8.0,
+     "ngach": "VFX and video editing BTS"
+    },
+    {
+     "handle": "@wendailylife",
+     "cid": "UClTz5e_Rr5T60OK4NwX47Ag",
+     "sub": 1090000,
+     "trung_vi": 2416695,
+     "diem": 8.0,
+     "ngach": "frozen fruit snacks"
+    },
+    {
+     "handle": "@daltonjamesyt",
+     "cid": "UC68Fxy4VrkeQJEUta0KoNeA",
+     "sub": 174000,
+     "trung_vi": 10614,
+     "diem": 8.0,
+     "ngach": "sand art"
+    },
+    {
+     "handle": "@mildreamy",
+     "cid": "UCvFZBAcThsoAL9cqPXc1ALw",
+     "sub": 331000,
+     "trung_vi": 132153,
+     "diem": 8.0,
+     "ngach": "makeup removal asmr"
+    }
+   ],
+   "xong_luc": "2026-12-21T10:37:15"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "các loại phim, nhận xét phim và review phim ví dụ như mavel hoặc dc các thứ đó, phim holiwold",
+   "trang_thai": "xong",
+   "nguoi_giao": "iphone13pro",
+   "luc": "2026-12-20 17:55",
+   "ket_qua": "Tìm 59 kênh · đã chấm trước 6 · rớt lọc số 0 · Gemini bỏ 5 · ĐẠT 7 (chờ bạn bấm Giữ ở danh sách kênh bên trên)",
+   "ten_gon": "Review phim Hollywood",
+   "hop_luat": false,
+   "nhan_xet": "Ý tưởng review phim Marvel, DC hay Hollywood vi phạm quy tắc dùng clip phim có bản quyền. Biến thể an toàn nhất là làm video hoạt họa tóm tắt cốt truyện phim hoặc phân tích/thuyết minh hình ảnh tĩnh (animation essay) không chứa cảnh phim gốc, nhưng dạng này khó làm faceless. Do đó, nên chuyển sang phân tích kỹ xảo điện ảnh hoặc hậu trường làm phim (VFX breakdown) không dính bản quyền.",
+   "tu_khoa": [
+    "VFX breakdown shorts",
+    "how CGI is made shorts",
+    "movie CGI comparison shorts",
+    "cinema behind the scenes shorts",
+    "filmmaking techniques explained shorts",
+    "movie editing secrets shorts",
+    "stunt coordination behind the scenes shorts"
+   ],
+   "thong_ke": {
+    "ung_vien": 59,
+    "da_cham_truoc": 6,
+    "rot_loc": 0,
+    "gemini_bo": 5,
+    "gemini_loi": 0,
+    "dat": 7
+   },
+   "bo_vi": [
+    {
+     "handle": "@botana2046",
+     "ly_do": "The video features child-like Roblox characters and slapstick humor targeted heavily towards kids, making it a hard reject.; This video feat"
+    },
+    {
+     "handle": "@macfarlanebros",
+     "ly_do": "This video contains copyrighted movie and interview clips from Dune, violating the policy against using TV or movie content.; This video use"
+    },
+    {
+     "handle": "@behindthesceness1",
+     "ly_do": "Video uses copyrighted movie clips from Titanic.; The video contains copyrighted movie clips from Spider-Man, which violates the hard reject"
+    },
+    {
+     "handle": "@famefocus",
+     "ly_do": "This video contains copyrighted movie clips from Jumanji, which is a hard reject for reposting.; Educational and engaging content analyzing "
+    },
+    {
+     "handle": "@suraj_kushwaha143",
+     "ly_do": "Video mang tính chất diễn xuất cá nhân (vlog hài hước) nên không phù hợp làm kênh faceless US.; The video is a humorous short skit featuring"
+    }
+   ],
+   "kenh_dat": [
+    {
+     "handle": "@b3rniem4n",
+     "cid": "UCxaDl73vDRk5ri80BUV-OOA",
+     "sub": 149000,
+     "trung_vi": 5136,
+     "diem": 8.0,
+     "ngach": "halloween vfx edit"
+    },
+    {
+     "handle": "@crazychandan007",
+     "cid": "UChyzP2_AUS5DZA1IoW2YayA",
+     "sub": 283000,
+     "trung_vi": 19518,
+     "diem": 7.0,
+     "ngach": "vfx comedy filter dance"
+    },
+    {
+     "handle": "@heybrandonb",
+     "cid": "UCUnmH8N8k4E7y3dKfCzDKKg",
+     "sub": 16100000,
+     "trung_vi": 77285,
+     "diem": 8.0,
+     "ngach": "AI tools for costume design and styling"
+    },
+    {
+     "handle": "@cinemaslens",
+     "cid": "UCsEPNtd9NQz3hmAIc7fe3cQ",
+     "sub": 36900,
+     "trung_vi": 142019,
+     "diem": 8.0,
+     "ngach": "movie behind the scenes facts"
+    },
+    {
+     "handle": "@surpriseland",
+     "cid": "UCLnwt41S7tufo-I-7PHfw3g",
+     "sub": 2880000,
+     "trung_vi": 68572,
+     "diem": 8.0,
+     "ngach": "robot animation"
+    },
+    {
+     "handle": "@vfxhd",
+     "cid": "UCOvOXLATfCrOJmAYaO4mRBA",
+     "sub": 9380000,
+     "trung_vi": 92576,
+     "diem": 8.0,
+     "ngach": "AI CGI fruit transformation animations"
+    },
+    {
+     "handle": "@mik_eng",
+     "cid": "UCQJ0oYUd7YEnnRMd5nyUkWQ",
+     "sub": 123000,
+     "trung_vi": 512661,
+     "diem": 8.0,
+     "ngach": "movie behind the scenes facts"
+    }
+   ],
+   "xong_luc": "2026-12-21T10:41:19"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "người nổi tiếng và poscats",
+   "trang_thai": "xong",
+   "nguoi_giao": "iphone13pro",
+   "luc": "2026-12-17 16:04",
+   "ket_qua": "Tìm 49 kênh · đã chấm trước 5 · rớt lọc số 0 · Gemini bỏ 11 · ĐẠT 0 (chờ bạn bấm “Dùng cho nick” ở mục Kênh Gemini đề xuất)",
+   "ten_gon": "Podcast người nổi tiếng",
+   "hop_luat": false,
+   "nhan_xet": "Chủ đề podcast chứa 'talking-head' (người nói chuyện) của người nổi tiếng vi phạm quy tắc không dùng vlog cá nhân hoặc clip người nổi tiếng. Biến thể an toàn là cắt các đoạn phỏng vấn podcast tập trung vào câu chuyện truyền cảm hứng, bài học cuộc sống hoặc khoảnh khắc hài hước có phụ đề tiếng Anh lớn, không lộ mặt hoặc tập trung vào hành động minh họa. Nội dung này có tiềm năng lớn tại Mỹ nếu bắt ",
+   "tu_khoa": [
+    "podcast highlights shorts",
+    "podcast life advice shorts",
+    "podcast moments shorts",
+    "inspiring interview shorts",
+    "podcast wisdom clips",
+    "best podcast moments vertical",
+    "mindset podcast shorts"
+   ],
+   "thong_ke": {
+    "ung_vien": 49,
+    "da_cham_truoc": 5,
+    "rot_loc": 0,
+    "gemini_bo": 11,
+    "gemini_loi": 0,
+    "dat": 1
+   },
+   "bo_vi": [
+    {
+     "handle": "@jayshetty",
+     "ly_do": "Video vlog cá nhân của chuyên gia Jay Shetty quảng bá thương hiệu, vi phạm quy định."
+    },
+    {
+     "handle": "@growwithraj1364",
+     "ly_do": "Video chuyên gia hoặc vlog cá nhân bị từ chối rõ ràng theo quy định."
+    },
+    {
+     "handle": "@thepivotpodcastclips",
+     "ly_do": "Video chuyên gia phân tích clip thể thao chuyên nghiệp có chứa hình mờ, vi phạm nhiều chính sách."
+    },
+    {
+     "handle": "@theoroganshorts",
+     "ly_do": "Video trích đoạn vlog cá nhân có sự góp mặt của Joey Diaz trên podcast."
+    },
+    {
+     "handle": "@opa_rico",
+     "ly_do": "Video nhà sáng tạo phản ứng phong cách vlog và có hình mờ TikTok."
+    },
+    {
+     "handle": "@arjundoney",
+     "ly_do": "Video vlog cá nhân cần hiểu đoạn hội thoại tiếng nước ngoài, không hợp kênh TikTok Mỹ ẩn danh."
+    }
+   ],
+   "kenh_dat": [],
+   "xong_luc": "2026-12-21T10:34:09"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "chủ đề ishow speed bạn nghĩ sao?",
+   "trang_thai": "xong",
+   "nguoi_giao": "iphone13pro",
+   "luc": "2026-12-17 16:03",
+   "ket_qua": "Tìm 63 kênh · đã chấm trước 21 · rớt lọc số 0 · Gemini bỏ 1 · ĐẠT 9 (chờ bạn bấm “Dùng cho nick” ở mục Kênh Gemini đề xuất) · Gemini 4 loại thêm 1",
+   "ten_gon": "IShowSpeed Clips",
+   "hop_luat": false,
+   "nhan_xet": "Chủ đề về IShowSpeed không phù hợp vì vi phạm quy định về streamer và người nổi tiếng (đã có team chính chủ đăng). Ngoài ra, nội dung của Speed thường dựa vào lời nói và biểu cảm cá nhân, khó hiểu nếu không nghe rõ. Biến thể an toàn hơn là tập trung vào các video hài hước từ phản ứng của động vật hoặc các thử thách vận động không lời.",
+   "tu_khoa": [
+    "funny dog reaction shorts",
+    "cat funny moments shorts",
+    "impossible obstacle course shorts",
+    "satisfying machining shorts",
+    "oddly satisfying process shorts",
+    "extreme sports fails shorts",
+    "amazing skills compilation shorts"
+   ],
+   "thong_ke": {
+    "ung_vien": 63,
+    "da_cham_truoc": 21,
+    "rot_loc": 0,
+    "gemini_bo": 1,
+    "gemini_loi": 0,
+    "dat": 11
+   },
+   "bo_vi": [
+    {
+     "handle": "@crazy_kozak",
+     "ly_do": "Video cầu thủ Erling Haaland mặc đồ thi đấu chính thức, vi phạm quy định về clip thể thao bản quyền."
+    }
+   ],
+   "kenh_dat": [
+    {
+     "handle": "@mistermainer",
+     "cid": "UCHGARlA4sOedAxjUjnDyBwQ",
+     "sub": 4220000,
+     "trung_vi": 325212,
+     "diem": 8.0,
+     "ngach": "dogs"
+    },
+    {
+     "handle": "@viralhog",
+     "cid": "UC3339WgBDKIcxTfywuSmG8w",
+     "sub": 30100000,
+     "trung_vi": 9397,
+     "diem": 8.0,
+     "ngach": "mountain hiking wildlife"
+    },
+    {
+     "handle": "@bubblesthegoldenretriever",
+     "cid": "UCmWUebvXf16CRe-Km9IZ4hw",
+     "sub": 731000,
+     "trung_vi": 431720,
+     "diem": 8.0,
+     "ngach": "dogs"
+    },
+    {
+     "handle": "@bulldog_reaction2",
+     "cid": "UCgsYCEIoBAVel-xiun4RmPQ",
+     "sub": 839000,
+     "trung_vi": 111822,
+     "diem": 8.0,
+     "ngach": "dogs"
+    },
+    {
+     "handle": "@cottonpupai",
+     "cid": "UC6PtplI9Je2QyvKszYuiAMA",
+     "sub": 400000,
+     "trung_vi": 496371,
+     "diem": 8.0,
+     "ngach": "dog comedy"
+    },
+    {
+     "handle": "@petlol-dc",
+     "cid": "UC1kgHSNh28AJemDdGjmgFiA",
+     "sub": 47800,
+     "trung_vi": 24708,
+     "diem": 8.0,
+     "ngach": "funny pets"
+    },
+    {
+     "handle": "@realrankingroom",
+     "cid": "UCDAatzaou9zAfaix79Z_4lw",
+     "sub": 460000,
+     "trung_vi": 153270,
+     "diem": 8.0,
+     "ngach": "cats taking medicine funny moments"
+    },
+    {
+     "handle": "@heyitsgingerandpepper",
+     "cid": "UCyCURcR0_Za2O3uAaGzABkg",
+     "sub": 1710000,
+     "trung_vi": 30447,
+     "diem": 8.0,
+     "ngach": "pets funny"
+    },
+    {
+     "handle": "@crazyshinycat",
+     "cid": "UCzybj8GhOrPvWv_ZctJAlAw",
+     "sub": 6720000,
+     "trung_vi": 19134833,
+     "diem": 8.0,
+     "ngach": "funny cat skit"
+    }
+   ],
+   "xong_luc": "2026-12-21T10:30:55"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "nhảy trend và sự kiện lớn, tin tức, hài và cuộc sống một ngày",
+   "trang_thai": "xong",
+   "nguoi_giao": "iphone13pro",
+   "luc": "2026-12-20 17:42",
+   "ket_qua": "Tìm 57 kênh · đã chấm trước 26 · rớt lọc số 0 · Gemini bỏ 3 · ĐẠT 8 (chờ bạn bấm “Dùng cho nick” ở mục Kênh Gemini đề xuất) · Gemini 4 loại thêm 1",
+   "ten_gon": "Nhảy trend, hài hước và đời sống",
+   "hop_luat": false,
+   "nhan_xet": "Ý tưởng này không hoàn toàn phù hợp vì 'sự kiện lớn, tin tức' dễ dính bản quyền hoặc chính trị, còn 'nhảy trend' cần gương mặt cụ thể khó làm faceless. Biến thể an toàn nhất là tập trung vào các video hài hước tình huống không lời (silent comedy), hậu trường cuộc sống thú vị hoặc các thử thách thị giác ngắn trên đường phố không phân biệt ngôn ngữ.",
+   "tu_khoa": [
+    "silent comedy shorts",
+    "funny street pranks shorts",
+    "oddly satisfying daily life shorts",
+    "faceless visual comedy youtube shorts",
+    "relatable daily life moments shorts",
+    "viral silent challenge shorts",
+    "wholesome public reactions shorts"
+   ],
+   "thong_ke": {
+    "ung_vien": 57,
+    "da_cham_truoc": 26,
+    "rot_loc": 0,
+    "gemini_bo": 3,
+    "gemini_loi": 0,
+    "dat": 9
+   },
+   "bo_vi": [
+    {
+     "handle": "@limbumahen",
+     "ly_do": "Video chứa đoạn trích từ phim cổ điển của Charlie Chaplin có bản quyền."
+    },
+    {
+     "handle": "@cc-vip",
+     "ly_do": "Video chứa tài liệu có bản quyền từ một đoạn phim lịch sử."
+    },
+    {
+     "handle": "@thechaplinfilms",
+     "ly_do": "Đây là đoạn clip có bản quyền trực tiếp từ phim A King in New York của Charlie Chaplin."
+    }
+   ],
+   "kenh_dat": [
+    {
+     "handle": "@zutigang",
+     "cid": "UCNBTflmnht6ZMRNCDNilw9g",
+     "sub": 19100000,
+     "trung_vi": 105752,
+     "diem": 8.0,
+     "ngach": "prank/gadget"
+    },
+    {
+     "handle": "@lucagallone",
+     "cid": "UC_sOtcSKcivKayYiRjzYLeg",
+     "sub": 2560000,
+     "trung_vi": 19723,
+     "diem": 8.0,
+     "ngach": "magic tricks"
+    },
+    {
+     "handle": "@stokestwinstoo",
+     "cid": "UCUdKQXtKb1me2Gt1nz6tzdg",
+     "sub": 13300000,
+     "trung_vi": 9926925,
+     "diem": 8.0,
+     "ngach": "hand gesture / TikTok dance trend"
+    },
+    {
+     "handle": "@stonebek",
+     "cid": "UCVdOT34I60QfxUOtbsEvFbA",
+     "sub": 4190000,
+     "trung_vi": 118999,
+     "diem": 7.5,
+     "ngach": "calisthenics"
+    },
+    {
+     "handle": "@merrickhanna",
+     "cid": "UC39he8ro-KtBHkq0NXOFyQw",
+     "sub": 17100000,
+     "trung_vi": 68350,
+     "diem": 8.0,
+     "ngach": "VFX and video editing BTS"
+    },
+    {
+     "handle": "@wendailylife",
+     "cid": "UClTz5e_Rr5T60OK4NwX47Ag",
+     "sub": 1090000,
+     "trung_vi": 2416695,
+     "diem": 8.0,
+     "ngach": "frozen fruit snacks"
+    },
+    {
+     "handle": "@daltonjamesyt",
+     "cid": "UC68Fxy4VrkeQJEUta0KoNeA",
+     "sub": 174000,
+     "trung_vi": 10614,
+     "diem": 8.0,
+     "ngach": "sand art"
+    },
+    {
+     "handle": "@mildreamy",
+     "cid": "UCvFZBAcThsoAL9cqPXc1ALw",
+     "sub": 331000,
+     "trung_vi": 132153,
+     "diem": 8.0,
+     "ngach": "makeup removal asmr"
+    }
+   ],
+   "xong_luc": "2026-12-21T10:37:15"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "các loại phim, nhận xét phim và review phim ví dụ như mavel hoặc dc các thứ đó, phim holiwold",
+   "trang_thai": "xong",
+   "nguoi_giao": "iphone13pro",
+   "luc": "2026-12-20 17:55",
+   "ket_qua": "Tìm 59 kênh · đã chấm trước 6 · rớt lọc số 0 · Gemini bỏ 5 · ĐẠT 2 (chờ bạn bấm “Dùng cho nick” ở mục Kênh Gemini đề xuất) · Gemini 4 loại thêm 4",
+   "ten_gon": "Review phim Hollywood",
+   "hop_luat": false,
+   "nhan_xet": "Ý tưởng review phim Marvel, DC hay Hollywood vi phạm quy tắc dùng clip phim có bản quyền. Biến thể an toàn nhất là làm video hoạt họa tóm tắt cốt truyện phim hoặc phân tích/thuyết minh hình ảnh tĩnh (animation essay) không chứa cảnh phim gốc, nhưng dạng này khó làm faceless. Do đó, nên chuyển sang phân tích kỹ xảo điện ảnh hoặc hậu trường làm phim (VFX breakdown) không dính bản quyền.",
+   "tu_khoa": [
+    "VFX breakdown shorts",
+    "how CGI is made shorts",
+    "movie CGI comparison shorts",
+    "cinema behind the scenes shorts",
+    "filmmaking techniques explained shorts",
+    "movie editing secrets shorts",
+    "stunt coordination behind the scenes shorts"
+   ],
+   "thong_ke": {
+    "ung_vien": 59,
+    "da_cham_truoc": 6,
+    "rot_loc": 0,
+    "gemini_bo": 5,
+    "gemini_loi": 0,
+    "dat": 7
+   },
+   "bo_vi": [
+    {
+     "handle": "@botana2046",
+     "ly_do": "Video nhân vật Roblox và hài slapstick hướng tới trẻ em nên bị loại bỏ."
+    },
+    {
+     "handle": "@macfarlanebros",
+     "ly_do": "Video chứa nội dung phim và phỏng vấn có bản quyền từ Dune, vi phạm chính sách."
+    },
+    {
+     "handle": "@behindthesceness1",
+     "ly_do": "Video sử dụng các đoạn phim có bản quyền từ Titanic."
+    },
+    {
+     "handle": "@famefocus",
+     "ly_do": "Video chứa cảnh phim Jumanji có bản quyền, vi phạm nghiêm trọng quy định đăng lại."
+    },
+    {
+     "handle": "@suraj_kushwaha143",
+     "ly_do": "Video diễn xuất cá nhân (vlog hài hước) nên không phù hợp làm kênh faceless US."
+    }
+   ],
+   "kenh_dat": [
+    {
+     "handle": "@b3rniem4n",
+     "cid": "UCxaDl73vDRk5ri80BUV-OOA",
+     "sub": 149000,
+     "trung_vi": 5136,
+     "diem": 8.0,
+     "ngach": "halloween vfx edit"
+    },
+    {
+     "handle": "@vfxhd",
+     "cid": "UCOvOXLATfCrOJmAYaO4mRBA",
+     "sub": 9380000,
+     "trung_vi": 92576,
+     "diem": 8.0,
+     "ngach": "AI CGI fruit transformation animations"
+    }
+   ],
+   "xong_luc": "2026-12-21T10:41:19"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "chủ đề ishow speed bạn nghĩ sao?",
+   "trang_thai": "xong",
+   "nguoi_giao": "iphone13pro",
+   "luc": "2026-12-17 16:03",
+   "ket_qua": "Tìm 63 kênh · đã chấm trước 21 · rớt lọc số 0 · Gemini bỏ 1 · ĐẠT 10 (chờ bạn bấm Giữ ở danh sách kênh bên trên) · Gemini 4 loại thêm 1",
+   "ten_gon": "IShowSpeed Clips",
+   "hop_luat": false,
+   "nhan_xet": "Chủ đề về IShowSpeed không phù hợp vì vi phạm quy định về streamer và người nổi tiếng (đã có team chính chủ đăng). Ngoài ra, nội dung của Speed thường dựa vào lời nói và biểu cảm cá nhân, khó hiểu nếu không nghe rõ. Biến thể an toàn hơn là tập trung vào các video hài hước từ phản ứng của động vật hoặc các thử thách vận động không lời.",
+   "tu_khoa": [
+    "funny dog reaction shorts",
+    "cat funny moments shorts",
+    "impossible obstacle course shorts",
+    "satisfying machining shorts",
+    "oddly satisfying process shorts",
+    "extreme sports fails shorts",
+    "amazing skills compilation shorts"
+   ],
+   "thong_ke": {
+    "ung_vien": 63,
+    "da_cham_truoc": 21,
+    "rot_loc": 0,
+    "gemini_bo": 1,
+    "gemini_loi": 0,
+    "dat": 11
+   },
+   "bo_vi": [
+    {
+     "handle": "@crazy_kozak",
+     "ly_do": "The video features humorous, absurd comedy suitable for a faceless viral comedy channel without major copyright or policy violations.; The v"
+    }
+   ],
+   "kenh_dat": [
+    {
+     "handle": "@mistermainer",
+     "cid": "UCHGARlA4sOedAxjUjnDyBwQ",
+     "sub": 4220000,
+     "trung_vi": 325212,
+     "diem": 8.0,
+     "ngach": "dogs"
+    },
+    {
+     "handle": "@brennan.rogers",
+     "cid": "UC4xHcg7a7hMoHgXerjRKiyA",
+     "sub": 3530000,
+     "trung_vi": 26123,
+     "diem": 8.0,
+     "ngach": "survival stories"
+    },
+    {
+     "handle": "@viralhog",
+     "cid": "UC3339WgBDKIcxTfywuSmG8w",
+     "sub": 30100000,
+     "trung_vi": 9397,
+     "diem": 8.0,
+     "ngach": "mountain hiking wildlife"
+    },
+    {
+     "handle": "@bubblesthegoldenretriever",
+     "cid": "UCmWUebvXf16CRe-Km9IZ4hw",
+     "sub": 731000,
+     "trung_vi": 431720,
+     "diem": 8.0,
+     "ngach": "dogs"
+    },
+    {
+     "handle": "@bulldog_reaction2",
+     "cid": "UCgsYCEIoBAVel-xiun4RmPQ",
+     "sub": 839000,
+     "trung_vi": 111822,
+     "diem": 8.0,
+     "ngach": "dogs"
+    },
+    {
+     "handle": "@cottonpupai",
+     "cid": "UC6PtplI9Je2QyvKszYuiAMA",
+     "sub": 400000,
+     "trung_vi": 496371,
+     "diem": 8.0,
+     "ngach": "dog comedy"
+    },
+    {
+     "handle": "@petlol-dc",
+     "cid": "UC1kgHSNh28AJemDdGjmgFiA",
+     "sub": 47800,
+     "trung_vi": 24708,
+     "diem": 8.0,
+     "ngach": "funny pets"
+    },
+    {
+     "handle": "@realrankingroom",
+     "cid": "UCDAatzaou9zAfaix79Z_4lw",
+     "sub": 460000,
+     "trung_vi": 153270,
+     "diem": 8.0,
+     "ngach": "cats taking medicine funny moments"
+    },
+    {
+     "handle": "@heyitsgingerandpepper",
+     "cid": "UCyCURcR0_Za2O3uAaGzABkg",
+     "sub": 1710000,
+     "trung_vi": 30447,
+     "diem": 8.0,
+     "ngach": "pets funny"
+    },
+    {
+     "handle": "@crazyshinycat",
+     "cid": "UCzybj8GhOrPvWv_ZctJAlAw",
+     "sub": 6720000,
+     "trung_vi": 19134833,
+     "diem": 8.0,
+     "ngach": "funny cat skit"
+    }
+   ],
+   "xong_luc": "2026-12-21T10:30:55"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "nhảy trend và sự kiện lớn, tin tức, hài và cuộc sống một ngày",
+   "trang_thai": "xong",
+   "nguoi_giao": "iphone13pro",
+   "luc": "2026-12-20 17:42",
+   "ket_qua": "Tìm 57 kênh · đã chấm trước 26 · rớt lọc số 0 · Gemini bỏ 3 · ĐẠT 8 (chờ bạn bấm Giữ ở danh sách kênh bên trên) · Gemini 4 loại thêm 1",
+   "ten_gon": "Nhảy trend, hài hước và đời sống",
+   "hop_luat": false,
+   "nhan_xet": "Ý tưởng này không hoàn toàn phù hợp vì 'sự kiện lớn, tin tức' dễ dính bản quyền hoặc chính trị, còn 'nhảy trend' cần gương mặt cụ thể khó làm faceless. Biến thể an toàn nhất là tập trung vào các video hài hước tình huống không lời (silent comedy), hậu trường cuộc sống thú vị hoặc các thử thách thị giác ngắn trên đường phố không phân biệt ngôn ngữ.",
+   "tu_khoa": [
+    "silent comedy shorts",
+    "funny street pranks shorts",
+    "oddly satisfying daily life shorts",
+    "faceless visual comedy youtube shorts",
+    "relatable daily life moments shorts",
+    "viral silent challenge shorts",
+    "wholesome public reactions shorts"
+   ],
+   "thong_ke": {
+    "ung_vien": 57,
+    "da_cham_truoc": 26,
+    "rot_loc": 0,
+    "gemini_bo": 3,
+    "gemini_loi": 0,
+    "dat": 9
+   },
+   "bo_vi": [
+    {
+     "handle": "@limbumahen",
+     "ly_do": "The video contains a clip from a classic Charlie Chaplin movie which is copyrighted material.; The video features classic silent comedy slap"
+    },
+    {
+     "handle": "@cc-vip",
+     "ly_do": "Video contains copyrighted material from a historical movie clip.; The video features iconic silent comedy clips from Harold Lloyd, perfect "
+    },
+    {
+     "handle": "@thechaplinfilms",
+     "ly_do": "The clip features public domain historical footage of Charlie Chaplin, which appeals to history enthusiasts and fits the faceless archival n"
+    }
+   ],
+   "kenh_dat": [
+    {
+     "handle": "@zutigang",
+     "cid": "UCNBTflmnht6ZMRNCDNilw9g",
+     "sub": 19100000,
+     "trung_vi": 105752,
+     "diem": 8.0,
+     "ngach": "prank/gadget"
+    },
+    {
+     "handle": "@lucagallone",
+     "cid": "UC_sOtcSKcivKayYiRjzYLeg",
+     "sub": 2560000,
+     "trung_vi": 19723,
+     "diem": 8.0,
+     "ngach": "magic tricks"
+    },
+    {
+     "handle": "@stokestwinstoo",
+     "cid": "UCUdKQXtKb1me2Gt1nz6tzdg",
+     "sub": 13300000,
+     "trung_vi": 9926925,
+     "diem": 8.0,
+     "ngach": "hand gesture / TikTok dance trend"
+    },
+    {
+     "handle": "@stonebek",
+     "cid": "UCVdOT34I60QfxUOtbsEvFbA",
+     "sub": 4190000,
+     "trung_vi": 118999,
+     "diem": 7.5,
+     "ngach": "calisthenics"
+    },
+    {
+     "handle": "@merrickhanna",
+     "cid": "UC39he8ro-KtBHkq0NXOFyQw",
+     "sub": 17100000,
+     "trung_vi": 68350,
+     "diem": 8.0,
+     "ngach": "VFX and video editing BTS"
+    },
+    {
+     "handle": "@wendailylife",
+     "cid": "UClTz5e_Rr5T60OK4NwX47Ag",
+     "sub": 1090000,
+     "trung_vi": 2416695,
+     "diem": 8.0,
+     "ngach": "frozen fruit snacks"
+    },
+    {
+     "handle": "@daltonjamesyt",
+     "cid": "UC68Fxy4VrkeQJEUta0KoNeA",
+     "sub": 174000,
+     "trung_vi": 10614,
+     "diem": 8.0,
+     "ngach": "sand art"
+    },
+    {
+     "handle": "@mildreamy",
+     "cid": "UCvFZBAcThsoAL9cqPXc1ALw",
+     "sub": 331000,
+     "trung_vi": 132153,
+     "diem": 8.0,
+     "ngach": "makeup removal asmr"
+    }
+   ],
+   "xong_luc": "2026-12-21T10:37:15"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "các loại phim, nhận xét phim và review phim ví dụ như mavel hoặc dc các thứ đó, phim holiwold",
+   "trang_thai": "xong",
+   "nguoi_giao": "iphone13pro",
+   "luc": "2026-12-20 17:55",
+   "ket_qua": "Tìm 59 kênh · đã chấm trước 6 · rớt lọc số 0 · Gemini bỏ 5 · ĐẠT 3 (chờ bạn bấm Giữ ở danh sách kênh bên trên) · Gemini 4 loại thêm 4",
+   "ten_gon": "Review phim Hollywood",
+   "hop_luat": false,
+   "nhan_xet": "Ý tưởng review phim Marvel, DC hay Hollywood vi phạm quy tắc dùng clip phim có bản quyền. Biến thể an toàn nhất là làm video hoạt họa tóm tắt cốt truyện phim hoặc phân tích/thuyết minh hình ảnh tĩnh (animation essay) không chứa cảnh phim gốc, nhưng dạng này khó làm faceless. Do đó, nên chuyển sang phân tích kỹ xảo điện ảnh hoặc hậu trường làm phim (VFX breakdown) không dính bản quyền.",
+   "tu_khoa": [
+    "VFX breakdown shorts",
+    "how CGI is made shorts",
+    "movie CGI comparison shorts",
+    "cinema behind the scenes shorts",
+    "filmmaking techniques explained shorts",
+    "movie editing secrets shorts",
+    "stunt coordination behind the scenes shorts"
+   ],
+   "thong_ke": {
+    "ung_vien": 59,
+    "da_cham_truoc": 6,
+    "rot_loc": 0,
+    "gemini_bo": 5,
+    "gemini_loi": 0,
+    "dat": 7
+   },
+   "bo_vi": [
+    {
+     "handle": "@botana2046",
+     "ly_do": "The video features child-like Roblox characters and slapstick humor targeted heavily towards kids, making it a hard reject.; This video feat"
+    },
+    {
+     "handle": "@macfarlanebros",
+     "ly_do": "This video contains copyrighted movie and interview clips from Dune, violating the policy against using TV or movie content.; This video use"
+    },
+    {
+     "handle": "@behindthesceness1",
+     "ly_do": "Video uses copyrighted movie clips from Titanic.; The video contains copyrighted movie clips from Spider-Man, which violates the hard reject"
+    },
+    {
+     "handle": "@famefocus",
+     "ly_do": "This video contains copyrighted movie clips from Jumanji, which is a hard reject for reposting.; Educational and engaging content analyzing "
+    },
+    {
+     "handle": "@suraj_kushwaha143",
+     "ly_do": "Video mang tính chất diễn xuất cá nhân (vlog hài hước) nên không phù hợp làm kênh faceless US.; The video is a humorous short skit featuring"
+    }
+   ],
+   "kenh_dat": [
+    {
+     "handle": "@b3rniem4n",
+     "cid": "UCxaDl73vDRk5ri80BUV-OOA",
+     "sub": 149000,
+     "trung_vi": 5136,
+     "diem": 8.0,
+     "ngach": "halloween vfx edit"
+    },
+    {
+     "handle": "@heybrandonb",
+     "cid": "UCUnmH8N8k4E7y3dKfCzDKKg",
+     "sub": 16100000,
+     "trung_vi": 77285,
+     "diem": 8.0,
+     "ngach": "AI tools for costume design and styling"
+    },
+    {
+     "handle": "@vfxhd",
+     "cid": "UCOvOXLATfCrOJmAYaO4mRBA",
+     "sub": 9380000,
+     "trung_vi": 92576,
+     "diem": 8.0,
+     "ngach": "AI CGI fruit transformation animations"
+    }
+   ],
+   "xong_luc": "2026-12-21T10:41:19"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "http://www.youtube.com/@TOI-Histoire hoặc các dạng kênh như này",
+   "trang_thai": "xong",
+   "nguoi_giao": "noi_bo",
+   "luc": "2026-12-22 18:25:45",
+   "ket_qua": "Xét 12/30 kênh · Đề xuất 0 · Chỉ tham khảo 7 · Lệch đề 5 · Chưa kiểm được 0",
+   "ten_gon": "Nghiên cứu kênh YouTube Lịch sử TOI-Histoire",
+   "hop_luat": false,
+   "nhan_xet": "Nghiên cứu phong cách kể chuyện lịch sử trực quan của kênh TOI-Histoire. Rủi ro khi tái sử dụng nội dung trên TikTok bao gồm việc sử dụng tài liệu có bản quyền và hình ảnh lưu trữ, có thể dẫn đến việc video bị gỡ bỏ hoặc hạn chế phân phối do vi phạm bản quyền.",
+   "tu_khoa": [
+    "historical animation shorts US audience",
+    "visual history storytelling youtube shorts",
+    "fast paced historical facts vertical video",
+    "TOI Histoire style history shorts",
+    "engaging historical documentary shorts"
+   ],
+   "nguon": "gemini_api",
+   "thong_ke": {
+    "ung_vien": 30,
+    "da_xet": 12,
+    "dat": 0,
+    "tham_khao": 7,
+    "lech": 5,
+    "gemini_loi": 0,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@theblunderbrief",
+     "ly_do": "Video hiển thị một người phụ nữ hướng dẫn mẹo cắt rau và băm tỏi, không thuộc chủ đề lịch sử."
+    },
+    {
+     "handle": "@makenzy24",
+     "ly_do": "Video hiển thị gameplay Brawl Stars kết hợp meme hoạt hình tính toán không liên quan đến chủ đề lịch sử."
+    },
+    {
+     "handle": "@funnypixel1m",
+     "ly_do": "Video là hoạt hình về tình huống tòa án kết hợp với video meme cười đùa, không liên quan đến các chủ đề nghiên cứu gốc như quân sự, sinh tồn hay đồ ăn."
+    },
+    {
+     "handle": "@historybyg-k1h",
+     "ly_do": "Toi thay mot nguoi dan ong dang noi chuyen truc tiep truoc may quay de giai thich ve thiet bi quay phim, khong phai noi dung lich su."
+    },
+    {
+     "handle": "@floorflux1",
+     "ly_do": "Video hiển thị hình ảnh collage và văn bản về chế độ tập luyện của võ sĩ Mike Tyson."
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UC25JtRpdTSUuL70AUF8EvSw",
+     "handle": "@stroke-theory-yt",
+     "ten": "@stroke-theory-yt",
+     "sub": 68,
+     "trung_vi": 1395,
+     "diem": 8.0,
+     "ngach": "historical facts animation",
+     "bang_chung": [
+      "Tôi đã xem hoạt hình kể về việc các cặp đôi thời Trung Cổ phải có sáu người chứng kiến đêm tân hôn, khớp với phong cách kênh lịch sử.",
+      "Tôi đã xem video hoạt hình lịch sử kể về nguồn gốc Neanderthal, phù hợp với các kênh dạng TOI-Histoire."
+     ],
+     "ly_do": "Chủ đề cần kiểm tra quyền sử dụng hoặc có rủi ro khi đăng lại."
+    },
+    {
+     "cid": "UC26dHwAiXRGaS1YzqdQSeyQ",
+     "handle": "@historytitans-s7i",
+     "ten": "@historytitans-s7i",
+     "sub": 57,
+     "trung_vi": 4,
+     "diem": 6.5,
+     "ngach": "nhan vat lich su the gioi",
+     "bang_chung": [
+      "Toi da xem video va thay cac nhan vat lich su nhu Zheng He, Hypatia, Gutenberg, Nefertiti va Mansa Musa.",
+      "Video trình bày các nhân vật lịch sử và quyết định thay đổi thế giới, phù hợp với chủ đề lịch sử."
+     ],
+     "ly_do": "Video liên quan đến chính trị và nhà lãnh đạo lịch sử, không phù hợp để reup theo chính sách."
+    },
+    {
+     "cid": "UC6chuNZGcPKPPLbhxLvamMQ",
+     "handle": "@thehistoryonscreen",
+     "ten": "@thehistoryonscreen",
+     "sub": 36000,
+     "trung_vi": 3194,
+     "diem": 5.0,
+     "ngach": "historical executions",
+     "bang_chung": [
+      "Video hiển thị cảnh hành quyết Thomas More trong phim lịch sử, đúng chủ đề lịch sử.",
+      "Tôi thấy một đoạn phim lịch sử diễn lại cái chết của Vua George V, phù hợp với chủ đề lịch sử nhưng vi phạm bản quyền phim/TV."
+     ],
+     "ly_do": "Video sử dụng đoạn trích từ phim truyền hình lịch sử có bản quyền."
+    },
+    {
+     "cid": "UCKJKovpY_5YwzPSwgsbGOiw",
+     "handle": "@anuragprasad-e7k",
+     "ten": "@anuragprasad-e7k",
+     "sub": 778,
+     "trung_vi": 1252,
+     "diem": 8.0,
+     "ngach": "lich su nghe thuat",
+     "bang_chung": [
+      "Video kể về cuộc đời và sự nghiệp của họa sĩ Vincent van Gogh với phong cách kể chuyện lịch sử phù hợp với yêu cầu nghiên cứu.",
+      "Video mô tả trực quan cuộc đời của Napoleon Bonaparte từ khi sinh ra đến khi qua đời với giọng đọc tiếng Anh và hình ảnh lịch sử."
+     ],
+     "ly_do": "Chủ đề cần kiểm tra quyền sử dụng hoặc có rủi ro khi đăng lại."
+    },
+    {
+     "cid": "UCUE6EJglqFCDCKHByRHF45Q",
+     "handle": "@histoiresetchroniques",
+     "ten": "@histoiresetchroniques",
+     "sub": 3590,
+     "trung_vi": 1036,
+     "diem": 8.0,
+     "ngach": "món ăn đặc sản các vùng miền",
+     "bang_chung": [
+      "Tôi đã xem toàn bộ video có bản đồ nước Pháp và liệt kê tên các món ăn đặc sản từng vùng.",
+      "Video dung ban do va do hoa de trinh bay ve cac su kien lich su cua Phap va Canada nhu yeu cau."
+     ],
+     "ly_do": "Chủ đề cần kiểm tra quyền sử dụng hoặc có rủi ro khi đăng lại."
+    },
+    {
+     "cid": "UCNBS570m4Yu9-NkYNz0idAw",
+     "handle": "@mrgrandhistorian",
+     "ten": "@mrgrandhistorian",
+     "sub": 1060,
+     "trung_vi": 920,
+     "diem": 8.0,
+     "ngach": "ancient history facts",
+     "bang_chung": [
+      "Video dung hinh anh ai va giong doc ke ve nen van minh Lưỡng Hà dung chu de lich su.",
+      "Video dung hinh anh minh hoa va ban do lich su de ke ve su sup do cua Babylon nam 539 BC, dung dang ken TOI-Histoire."
+     ],
+     "ly_do": "Chủ đề cần kiểm tra quyền sử dụng hoặc có rủi ro khi đăng lại."
+    },
+    {
+     "cid": "UC4E2hQ8fayqVnVWxbH48GJw",
+     "handle": "@builttobackfire",
+     "ten": "@builttobackfire",
+     "sub": 18,
+     "trung_vi": 1339,
+     "diem": 8.0,
+     "ngach": "su that ly thu vi",
+     "bang_chung": [
+      "Toi da xem video hoat hinh ve cau chuyen xay cau giua Duc va Thuy Sy, noi dung dung dang su that lich su giong cac kenh kieu Toi-Histoire.",
+      "Tôi đã xem các khung hình hoạt hình giải thích nguyên nhân tòa nhà San Francisco bị lún và cách khắc phục, hoàn toàn phù hợp với dạng nội dung kiến thức khoa họ"
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Chủ đề cần kiểm tra quyền sử dụng hoặc có rủi ro khi đăng lại."
+    }
+   ],
+   "xong_luc": "2026-12-22T18:30:37"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "http://www.youtube.com/@TOI-Histoire hoặc các dạng kênh như này",
+   "nguoi_giao": "noi_bo",
+   "luc": "2026-12-22 18:25:45",
+   "trang_thai": "xong",
+   "ket_qua": "Tìm 46 kênh · Loại 15 vì tiêu đề không đúng kiểu · Xem video 12 · Đề xuất 0 · Chỉ tham khảo 9 · Lệch đề 3 · Chưa kiểm được 0",
+   "ten_gon": "Hoạt hình kể chuyện giả tưởng",
+   "hop_luat": true,
+   "nhan_xet": "Việc reup nội dung này lên TikTok có rủi ro cao bị đánh bản quyền hoặc bị hạn chế do nội dung không phải là sáng tạo gốc của người đăng.",
+   "mo_ta_mau": "Kênh này cung cấp các video hoạt hình 2D ngắn với phong cách vẽ đơn giản, tập trung vào các tình huống giả định 'Điều gì sẽ xảy ra nếu...'. Người dẫn chuyện kể lại các câu chuyện mang tính giải trí, hài hước hoặc kỳ quặc, thu hút người xem nhờ cốt truyện sáng tạo và tình tiết bất ngờ.",
+   "de_bai": "Các kênh thuộc loại này phải là kênh hoạt hình 2D kể chuyện dựa trên các kịch bản giả định (what-if scenarios) hoặc các tình huống đời thường được cường điệu hóa.",
+   "tu_khoa": [
+    "What if you were born with superpowers",
+    "What if you could stop time for everyone",
+    "What if you lived in a world without gravity",
+    "What if you were the only person on earth",
+    "What if you could read everyone's mind"
+   ],
+   "kenh_mau": [
+    {
+     "cid": "UCcqqp3_AZAzB2Kj782s3_ww",
+     "handle": "@toi-histoire",
+     "ten": "TOI",
+     "sub": 277000,
+     "trung_vi": 1191793,
+     "vuong": [
+      "chủ yếu video dài (~16 phút), nick chỉ đăng Shorts",
+      "nói tiếng nước ngoài (fr), khách Mỹ không hiểu"
+     ]
+    }
+   ],
+   "nguon": "gemini_api",
+   "thong_ke": {
+    "ung_vien": 46,
+    "loai_tieu_de": 15,
+    "da_xet": 12,
+    "dat": 0,
+    "tham_khao": 9,
+    "lech": 3,
+    "gemini_loi": 0,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@saiceroblox",
+     "ly_do": "Video là hướng dẫn chơi game Roblox, không phải hoạt hình 2D kể chuyện giả định hay đời thường."
+    },
+    {
+     "handle": "@_shail",
+     "ly_do": "Video là một người đàn ông đang dẫn dắt một câu đố logic với các khách mời, không phải là hoạt hình 2D kể chuyện giả định."
+    },
+    {
+     "handle": "@whatifscienceshow",
+     "ly_do": "Video sử dụng người dẫn chương trình thật để giải thích các kịch bản khoa học, thay vì sử dụng hoạt hình 2D như yêu cầu."
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UCOWVxbCvjn_YiYF4o2ySrTg",
+     "handle": "@sphinxrblx",
+     "ten": "@sphinxrblx",
+     "sub": 613000,
+     "trung_vi": 2409876,
+     "diem": 8.0,
+     "ngach": "animated storytelling",
+     "bang_chung": [
+      "Video là hoạt hình 3D kể về một tình huống giả định hài hước giữa một chàng trai và một cô gái quỷ, đúng với yêu cầu về nội dung kể chuyện cường điệu hóa.",
+      "Video là hoạt hình 3D kể về một tình huống giả định hài hước giữa hai nhân vật Roblox, phù hợp với yêu cầu về nội dung kể chuyện cường điệu hóa."
+     ],
+     "ly_do": "ít video (32)"
+    },
+    {
+     "cid": "UC725RW3Vr69Z9VpCqFT1Ujw",
+     "handle": "@ifhumans",
+     "ten": "@ifhumans",
+     "sub": 139000,
+     "trung_vi": 172725,
+     "diem": 8.0,
+     "ngach": "hoạt hình hài hước",
+     "bang_chung": [
+      "Video là hoạt hình 2D kể chuyện về tình huống giả định con người sống về đêm, hoàn toàn khớp với yêu cầu.",
+      "Video là hoạt hình 2D kể chuyện về các tình huống đời thường được cường điệu hóa với chủ đề quảng cáo tràn lan."
+     ],
+     "ly_do": "ít video (39)"
+    },
+    {
+     "cid": "UChIPJFsotELxfbCIAwo-dmw",
+     "handle": "@aworldwithout_",
+     "ten": "@aworldwithout_",
+     "sub": 909000,
+     "trung_vi": 946703,
+     "diem": 8.0,
+     "ngach": "animated what-if scenarios",
+     "bang_chung": [
+      "Video là phim hoạt hình 2D kể về một kịch bản giả định 'Thế giới không có ban đêm' với các tình huống đời thường được cường điệu hóa.",
+      "Video là một bộ phim hoạt hình 2D kể về các tình huống giả định hài hước khi con người không có miệng, hoàn toàn phù hợp với chủ đề yêu cầu."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video là phim hoạt hình 2D kể chuyện hài hước về một kịch bản giả định, phù hợp với yêu cầu nội dung."
+    },
+    {
+     "cid": "UCfzL89b-Tz_fhfvm7eQZDDg",
+     "handle": "@jiegamingstudio",
+     "ten": "@jiegamingstudio",
+     "sub": 4370000,
+     "trung_vi": 1080693,
+     "diem": 8.0,
+     "ngach": "animation comedy",
+     "bang_chung": [
+      "Video sử dụng nhân vật hoạt hình 3D để kể chuyện về các tình huống đời thường được cường điệu hóa, đúng với yêu cầu về nội dung hoạt hình kể chuyện.",
+      "Video sử dụng đồ họa Roblox để kể một câu chuyện hài hước về việc các thành viên trong gia đình tranh giành quyền sử dụng một tài khoản chung, đúng với yêu cầu "
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video là hoạt hình 3D hài hước về sự khác biệt giữa nam và nữ trong ngày Giáng sinh, phù hợp với tiêu chí nội dung giải trí."
+    },
+    {
+     "cid": "UCpHpLD-URpThtttHTxefZ4A",
+     "handle": "@herytstory",
+     "ten": "@herytstory",
+     "sub": 3770000,
+     "trung_vi": 613849,
+     "diem": 8.0,
+     "ngach": "storytelling animation",
+     "bang_chung": [
+      "Video là một câu chuyện hoạt hình 3D về một cô gái mắc hội chứng người sói, phù hợp với yêu cầu về kịch bản giả định/đời thường cường điệu hóa.",
+      "Video là hoạt hình 3D kể về một câu chuyện kịch tính tại bệnh viện, đúng với yêu cầu về nội dung hoạt hình kể chuyện."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video sử dụng hình ảnh hoạt hình 3D có phong cách giống AI, vi phạm tiêu chuẩn về nội dung AI-generated."
+    },
+    {
+     "cid": "UCwZpge1dSr2DJ2oQqj-h1vA",
+     "handle": "@gogglesup",
+     "ten": "@gogglesup",
+     "sub": 185,
+     "trung_vi": 1798,
+     "diem": 8.5,
+     "ngach": "what-if scenarios",
+     "bang_chung": [
+      "Video sử dụng hoạt hình 3D để dẫn dắt người xem qua các mốc thời gian giả định về sự bất tử.",
+      "Video là hoạt hình 3D kể về một kịch bản giả định (thử thách nhắm mắt 24 giờ) đúng với yêu cầu về nội dung hoạt hình kể chuyện."
+     ],
+     "ly_do": "ít video (19)"
+    },
+    {
+     "cid": "UCn-zfg7zWB0_3x8vPPooZXw",
+     "handle": "@whatifandfriends",
+     "ten": "@whatifandfriends",
+     "sub": 6770,
+     "trung_vi": 16624,
+     "diem": 8.0,
+     "ngach": "what-if scenarios",
+     "bang_chung": [
+      "Video sử dụng hoạt hình 3D để kể một câu chuyện giả định về việc con người sinh ra cùng rồng, khớp với yêu cầu về nội dung kể chuyện giả định.",
+      "Video là hoạt hình 3D kể chuyện về kịch bản giả định 'nếu mọi người đều có phép thuật', hoàn toàn khớp với yêu cầu về nội dung hoạt hình kể chuyện."
+     ],
+     "ly_do": "ít video (37)"
+    },
+    {
+     "cid": "UCLSZ9gGZkwioZMDSBClwxgg",
+     "handle": "@onesmallif",
+     "ten": "@onesmallif",
+     "sub": 10600,
+     "trung_vi": 12565,
+     "diem": 8.0,
+     "ngach": "educational animation",
+     "bang_chung": [
+      "Video là hoạt hình 2D kể về một nhân vật có khả năng thở dưới nước và hành trình tìm kiếm âm thanh lạ dưới đại dương.",
+      "Video là hoạt hình 2D kể về kịch bản giả định một người biến thành zombie nhưng không ai nhận ra, hoàn toàn khớp với yêu cầu."
+     ],
+     "ly_do": "ít Shorts (20/60, cần >= 30)"
+    },
+    {
+     "cid": "UCDbrflSHjON3LYHmLu0wChQ",
+     "handle": "@ifyonder",
+     "ten": "@ifyonder",
+     "sub": 2810,
+     "trung_vi": 6316,
+     "diem": 8.0,
+     "ngach": "what-if scenarios",
+     "bang_chung": [
+      "Video là hoạt hình 3D kể chuyện về một nhân vật nâng cấp các bộ phận cơ thể mỗi ngày, khớp với yêu cầu về kịch bản giả định.",
+      "Video là hoạt hình 3D kể về một kịch bản giả định về tình bạn và tình yêu tuổi học trò."
+     ],
+     "ly_do": "ít video (19)"
+    }
+   ],
+   "xong_luc": "2026-12-22T20:35:54"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "chủ đề cho người già",
+   "trang_thai": "dang_chay",
+   "nguoi_giao": "noi_bo",
+   "luc": "2026-12-22 21:29:38",
+   "ket_qua": "Gemini đang xử lý…"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "http://www.youtube.com/@TOI-Histoire hoặc các dạng kênh như này",
+   "nguoi_giao": "noi_bo",
+   "luc": "2026-12-22 18:25:45",
+   "trang_thai": "dang_chay",
+   "ket_qua": "Gemini đang xử lý…"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "http://www.youtube.com/@TOI-Histoire hoặc các dạng kênh như này",
+   "nguoi_giao": "noi_bo",
+   "luc": "2026-12-22 18:25:45",
+   "trang_thai": "dang_chay",
+   "ket_qua": "Gemini đang xử lý…"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "chủ đề cho người già",
+   "trang_thai": "xong",
+   "nguoi_giao": "noi_bo",
+   "luc": "2026-12-22 22:00:33",
+   "ket_qua": "Tìm 30 kênh · Loại 14 vì tiêu đề không đúng kiểu · Xem video 12 · Đề xuất 0 · Chỉ tham khảo 7 · Lệch đề 4 · Chưa kiểm được 1",
+   "ten_gon": "Chủ đề cho người già",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu các nội dung nhịp độ chậm, dễ hiểu, chữ lớn như bài tập nhẹ trên ghế, mẹo sinh hoạt hằng ngày, nấu ăn đơn giản, làm vườn và trò chơi rèn trí nhớ. Khi tái sử dụng trên TikTok, cần tránh lấy clip người nói trực diện (talking-head), tránh nội dung đưa lời khuyên y khoa nhạy cảm, đồng thời lưu ý rủi ro bản quyền hình ảnh/âm thanh và nguy cơ giảm phân phối nếu đăng lại nguyên bản.",
+   "tu_khoa": [
+    "gentle chair exercises for seniors",
+    "easy healthy recipes for older adults",
+    "daily living tips for seniors",
+    "senior gardening tips small spaces",
+    "memory games and brain exercises for seniors"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 30,
+    "loai_tieu_de": 14,
+    "da_xet": 12,
+    "dat": 0,
+    "tham_khao": 7,
+    "lech": 4,
+    "gemini_loi": 1,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@HealthyFoodHappyLifestyle",
+     "ly_do": "Video quay cảnh làm bánh bột ngàn lớp hình cây thông bằng nồi chiên không dầu và quảng cáo sách công thức tiếng Đức, không phải chủ đề cho người già."
+    },
+    {
+     "handle": "@GoldenYearsKitchen-1",
+     "ly_do": "Video quay cảnh một bà cụ nấu súp bông cải phô mai, nội dung chính là công thức nấu ăn chứ không phải chủ đề riêng cho người già."
+    },
+    {
+     "handle": "@ReBalanceChairExercise",
+     "ly_do": "Video quay cảnh đội quân nhạc và lính gác hoàng gia Anh diễu hành trước lâu đài Windsor, không phải nội dung chủ đề cho người già."
+    },
+    {
+     "handle": "@easybedgardening",
+     "ly_do": "Video chỉ trình chiếu nhanh 20 ảnh cây ăn quả lùn trồng chậu tạo bằng AI kèm nhạc nền, không có nội dung hay định dạng nhắm tới người già."
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UCBBU6pnngCXiiX0Rkh5ZkfA",
+     "handle": "@gentlechairfitness",
+     "ten": "@gentlechairfitness",
+     "sub": 81,
+     "trung_vi": null,
+     "diem": 5.0,
+     "ngach": "chair exercises for seniors",
+     "bang_chung": [
+      "Video hướng dẫn 3 bài tập ngồi ghế giảm đau cổ vai gáy cho người cao tuổi, đúng với chủ đề cho người già.",
+      "Video huong dan 4 buoc tap Thai cuc quyen tren ghe danh rieng cho nguoi cao tuoi (Chair Tai Chi for Seniors) bang hinh ve minh hoa va quang cao sach, khop chu d"
+     ],
+     "ly_do": "Video sử dụng hình ảnh minh họa người lớn tuổi có vẻ ngoài tạo bởi AI (clean AI look) kèm giọng đọc."
+    },
+    {
+     "cid": "UCMRia4gR-qIhjcVYhci2_OQ",
+     "handle": "@DailyBrainGamesForSeniors",
+     "ten": "@DailyBrainGamesForSeniors",
+     "sub": 20,
+     "trung_vi": null,
+     "diem": 6.0,
+     "ngach": "brain game / quiz for seniors",
+     "bang_chung": [
+      "Video là trò chơi luyện trí não hằng ngày đếm kim cương xanh, ghi rõ 'for Seniors • Daily Brain Game', đúng chủ đề cho người già.",
+      "Video là trò chơi rèn luyện trí não (Brain Game) với câu hỏi trắc nghiệm dễ nhìn dành riêng cho người lớn tuổi (for Seniors)."
+     ],
+     "ly_do": "ít video >=5000 view (0/60 Shorts + 0/0 dài)"
+    },
+    {
+     "cid": "UCk3vRPwPgjmV-ivobyvORfg",
+     "handle": "@GentleChairClub",
+     "ten": "@GentleChairClub",
+     "sub": 18,
+     "trung_vi": null,
+     "diem": 6.5,
+     "ngach": "bai tap nhe va meo sinh hoat cho nguoi gia",
+     "bang_chung": [
+      "Video hoat hinh 2D minh hoa mot cu ba ngoi ghe va tap dung day dung cach (mui qua ngon chan, tay chong ghe) de giam ap luc cho dau goi, rat dung chu de cho nguo",
+      "Hoạt hình mô phỏng bà cụ ngồi ghế thực hiện động tác vươn tay giữ thăng bằng 4 lần, đúng chủ đề bài tập cho người già."
+     ],
+     "ly_do": "ít video (20)"
+    },
+    {
+     "cid": "UCpUv3BeAqrDm4-LVrrnAyRw",
+     "handle": "@brainexercises001",
+     "ten": "@brainexercises001",
+     "sub": 384,
+     "trung_vi": null,
+     "diem": 6.5,
+     "ngach": "bai tap tri nao / kiem tra tri nho",
+     "bang_chung": [
+      "Video là 3 câu đố 'What's Missing?' dùng hình emoji để rèn luyện trí nhớ (Brain Exercise), phù hợp với chủ đề cho người già.",
+      "Video gồm 3 câu đố đếm số lượng (mèo, ngôi sao, cá) gắn nhãn Brain Exercise luyện trí não, phù hợp với chủ đề cho người già."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCbDPkOueQBIbwTg3-flb-2g",
+     "handle": "@cozybraingames",
+     "ten": "@cozybraingames",
+     "sub": 40,
+     "trung_vi": null,
+     "diem": 7.0,
+     "ngach": "trò chơi tìm điểm khác biệt luyện trí não",
+     "bang_chung": [
+      "Video mở đầu bằng câu hỏi 'ARE YOU OVER 50?' với thử thách tìm 3 điểm khác biệt trong 15 giây để luyện mắt và trí não, đúng chủ đề dành cho người lớn tuổi.",
+      "Video là trò chơi kiểm tra mắt tìm số ẩn (54) có dòng chữ hướng tới người trên 50 tuổi, rất phù hợp với chủ đề cho người lớn tuổi."
+     ],
+     "ly_do": "ít video >=5000 view (0/60 Shorts + 0/0 dài)"
+    },
+    {
+     "cid": "UCrkQqKWamj0_y9gCC7vELnA",
+     "handle": "@ChairExercises-HealthyHabi-y5j",
+     "ten": "@ChairExercises-HealthyHabi-y5j",
+     "sub": 23,
+     "trung_vi": null,
+     "diem": 6.5,
+     "ngach": "chair stretches for seniors",
+     "bang_chung": [
+      "Video hiển thị ảnh người lớn tuổi đau lưng kèm chữ 'Back Pain Relief for Seniors' và hướng dẫn các động tác tập trên ghế, khớp hoàn toàn với chủ đề cho người gi",
+      "Video quay canh mot nguoi dan ong ngoi ghe tap tay nhe nhang kem minh hoa truoc sau, phu hop voi chu de bai tap cho nguoi gia."
+     ],
+     "ly_do": "ít video (10)"
+    },
+    {
+     "cid": "UCNAuYDf8CAijTARA9xdUaLg",
+     "handle": "@SteadyAndStrongSeniors",
+     "ten": "@SteadyAndStrongSeniors",
+     "sub": 4,
+     "trung_vi": null,
+     "diem": 3.0,
+     "ngach": "tap the duc cho nguoi gia",
+     "bang_chung": [
+      "Video hiển thị bà cụ ngồi trên ghế tập động tác nâng gối với chữ 'Seated March' và lời hướng dẫn bằng tiếng Anh, đúng chủ đề cho người già.",
+      "Video hướng dẫn bài tập kéo giãn cổ trên ghế cho người lớn tuổi với phụ đề và giọng đọc rõ ràng, đúng chủ đề cho người già."
+     ],
+     "ly_do": "Video là ảnh tĩnh ghép chuyển đổi kiểu AI tạo trông như người thật để hướng dẫn tập thể dục trên ghế cho người già."
+    }
+   ],
+   "xong_luc": "2026-12-22T22:07:29"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "sửa chữa / tự làm",
+   "trang_thai": "dang_chay",
+   "nguoi_giao": "noi_bo",
+   "luc": "2026-12-22 22:00:34",
+   "ket_qua": "Gemini đang xử lý…"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "pov thú cưng",
+   "trang_thai": "cho",
+   "nguoi_giao": "máy tính",
+   "luc": "2026-12-22 22:00:35"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "xe may moc / heavy machinery, engine restoration (US audience, original or licensed)",
+   "trang_thai": "cho",
+   "nguoi_giao": "chay lai Pro",
+   "luc": "2026-12-22 22:00:36"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "DIY repair / fix it yourself restoration (US audience, original or licensed)",
+   "trang_thai": "cho",
+   "nguoi_giao": "chay lai Pro",
+   "luc": "2026-12-22 22:00:37"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "nhảy trend và sự kiện lớn, tin tức, hài và cuộc sống một ngày",
+   "trang_thai": "cho",
+   "nguoi_giao": "iphone13pro",
+   "luc": "2026-12-22 22:00:38"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "các loại phim, nhận xét phim và review phim ví dụ như mavel hoặc dc các thứ đó, phim holiwold",
+   "trang_thai": "cho",
+   "nguoi_giao": "iphone13pro",
+   "luc": "2026-12-22 22:00:39"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "chủ đề ishow speed bạn nghĩ sao?",
+   "trang_thai": "cho",
+   "nguoi_giao": "iphone13pro",
+   "luc": "2026-12-22 22:00:40"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "người nổi tiếng và poscats",
+   "trang_thai": "cho",
+   "nguoi_giao": "iphone13pro",
+   "luc": "2026-12-22 22:00:41"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "sửa chữa / tự làm",
+   "trang_thai": "xong",
+   "nguoi_giao": "noi_bo",
+   "luc": "2026-12-22 22:00:34",
+   "ket_qua": "Tìm 36 kênh · Loại 4 vì tiêu đề không đúng kiểu · Xem video 12 · Đề xuất 0 · Chỉ tham khảo 6 · Lệch đề 6 · Chưa kiểm được 0",
+   "ten_gon": "Sửa chữa và tự làm",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu các video Shorts tập trung vào quy trình thao tác tay rõ ràng cho cả sửa chữa/phục hồi đồ vật lẫn tự chế tạo trong xưởng (gỗ, kim loại, đồ gia dụng, dụng cụ cầm tay), loại bỏ mẹo vặt chung, vệ sinh hay đánh giá sản phẩm. Khi tái sử dụng trên TikTok cần lưu ý rủi ro bị đánh dấu nội dung không nguyên bản nếu đăng lại nguyên clip, dính bản quyền nhạc nền, và rủi ro kiểm duyệt an toàn v",
+   "tu_khoa": [
+    "small appliance repair tutorial shorts",
+    "wooden furniture restoration process shorts",
+    "hand tool restoration workshop shorts",
+    "diy woodworking build project shorts",
+    "home fixture plumbing repair shorts",
+    "metalworking welding diy build shorts"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 36,
+    "loai_tieu_de": 4,
+    "da_xet": 12,
+    "dat": 0,
+    "tham_khao": 6,
+    "lech": 6,
+    "gemini_loi": 0,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@HomePlumbingRepairs",
+     "ly_do": "Video quay cảnh thợ dùng pittông dài thông tắc và xịt rửa cống thoát nước, thuộc dạng làm sạch/bảo trì đường ống chứ không phải sửa chữa, phục chế hay chế tạo đồ vật."
+    },
+    {
+     "handle": "@BeardedApplianceRepair",
+     "ly_do": "Video quay cây lớn đổ đè nát hàng rào gỗ và xe RV kèm lời nói đùa, hoàn toàn không có hoạt động sửa chữa hay tự làm."
+    },
+    {
+     "handle": "@RestoringOldFurniture365",
+     "ly_do": "Video chiếu máy đào hầm công nghiệp khổng lồ và hoạt hình 3D nguyên lý đào hầm, không phải sửa chữa hay tự làm thủ công."
+    },
+    {
+     "handle": "@ProfessionalPlumbingInc",
+     "ly_do": "Video quay quang cao dich vu dung may lo xo thong tac cong thoat nuoc cua Professional Plumbing, thuoc mang ve sinh chu khong phai sua chua hay tu lam."
+    },
+    {
+     "handle": "@WelDiY-h9l",
+     "ly_do": "Video chỉ quay hai vật dụng bằng lưới kim loại đã hoàn thiện đặt trên bàn kèm chữ hỏi công dụng, không có cảnh sửa chữa, lắp ráp hay thao tác kỹ thuật nào."
+    },
+    {
+     "handle": "@hameedwafaAFG",
+     "ly_do": "Người quay chỉ bấm bật và tắt máy sấy để nghe tiếng chuông báo bắt đầu/kết thúc, không có hoạt động sửa chữa hay tự làm nào."
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UCySIQ51aTuf1jiuBb_6f1dw",
+     "handle": "@easystepsrepairs04",
+     "ten": "@easystepsrepairs04",
+     "sub": 26000,
+     "trung_vi": null,
+     "diem": 7.0,
+     "ngach": "sua ban ui dien",
+     "bang_chung": [
+      "Thay nguoi dung tuoc no vit, dong ho do dien va thay cau chi nhiet cho ban ui roi cam dien len den, dung chu de sua chua / tu lam.",
+      "Thấy người thợ dùng đồng hồ vạn năng kiểm tra dây nguồn và mạch bên trong, tháo và thay cầu chì nhiệt cho nồi cơm điện Kenford rồi cắm điện thử lại thành công, "
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video quay that, chi co ban tay thao tac sua ban ui, khong co watermark hay vi pham."
+    },
+    {
+     "cid": "UCowzHHi7Z2bfNFN9rhHzXIg",
+     "handle": "@VintageToolRestorations",
+     "ten": "@VintageToolRestorations",
+     "sub": 303,
+     "trung_vi": null,
+     "diem": 7.0,
+     "ngach": "tu lam mat ban bep laminate",
+     "bang_chung": [
+      "Video quay trực tiếp cảnh cắt, dán tấm laminate lên mặt bàn bếp và lắp đặt bồn rửa mới, khớp hoàn toàn với chủ đề sửa chữa / tự làm.",
+      "Video quay người treo búa, kìm, cờ lê, tua vít và cưa lên bảng pegboard trong xưởng, khớp với chủ đề tự làm và kỹ thuật xưởng."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video quay quá trình tự thay mặt bàn bếp laminate và lắp bồn rửa với nhạc nền, không có vi phạm."
+    },
+    {
+     "cid": "UCN0CgqaxPUDYP2cD8BOi9nw",
+     "handle": "@wakakusawoodworking",
+     "ten": "@wakakusawoodworking",
+     "sub": 18400,
+     "trung_vi": null,
+     "diem": 7.5,
+     "ngach": "woodworking joinery",
+     "bang_chung": [
+      "Thợ mộc dùng cưa bàn cắt nhiều rãnh đều trên đầu thanh gỗ rồi ghép khít hai thanh lại thành góc vuông, đúng chủ đề kỹ thuật làm mộc/tự làm.",
+      "Người thợ dùng tay chà nhám và hoàn thiện các mảnh gỗ tạo hình sóng 3D trong xưởng, đúng chủ đề tự làm và kỹ thuật thủ công."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video quay thật kỹ thuật ghép mộng gỗ gọn gàng, không lời nói, không watermark và rất dễ xem."
+    },
+    {
+     "cid": "UCpW3b-lCmNDU5wPiBBZOlug",
+     "handle": "@MAKEOFWELDING",
+     "ten": "@MAKEOFWELDING",
+     "sub": 3050,
+     "trung_vi": null,
+     "diem": 7.5,
+     "ngach": "han / gia cong kim loai",
+     "bang_chung": [
+      "Video quay cảnh cắt vòng bi cũ, hàn tay cầm thép để chế dụng cụ uốn thanh sắt thành vòng tròn rồi hàn nối lại, đúng chủ đề sửa chữa / tự làm kỹ thuật xưởng.",
+      "Thợ kẹp đồ gá sắt tự chế trên ê-tô để uốn dây thép thành lò xo rồi dùng máy mài cắt thành các vòng kim loại, đúng chủ đề tự làm và kỹ thuật xưởng."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UChjyaxNwlD1yzmawsNiV-FA",
+     "handle": "@Tafthebuilder",
+     "ten": "@Tafthebuilder",
+     "sub": 5650,
+     "trung_vi": null,
+     "diem": 7.0,
+     "ngach": "woodworking / pallet bench",
+     "bang_chung": [
+      "Người quay tự tháo gỗ pallet, đo cắt bằng máy cưa, khoan bắt vít và lắp thành chiếc ghế dài ngoài trời đúng chủ đề sửa chữa/tự làm.",
+      "Người quay thực tế các bước đo, cắt gỗ và mài đục để sửa khung cửa gỗ bị nứt vỡ."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video quay thật quá trình tự làm ghế gỗ từ pallet có âm thanh tự nhiên, không vi phạm tiêu chí loại bỏ."
+    },
+    {
+     "cid": "UCg3pscl1ZNsDpMg0S0FOs6g",
+     "handle": "@OldlikeNewRESTORATION",
+     "ten": "@OldlikeNewRESTORATION",
+     "sub": 489,
+     "trung_vi": null,
+     "diem": 7.0,
+     "ngach": "moc / lam be cua so go soi",
+     "bang_chung": [
+      "Video quay cảnh trực tiếp cắt tấm gỗ sồi bằng máy cưa, khoan lỗ bắt vít và hoàn thiện lắp đặt thành bệ cửa sổ mới.",
+      "Video quay trực tiếp cảnh phay phẳng, chà nhám, gắn chân và lau dầu hoàn thiện mặt bàn gỗ từ một tấm gỗ lớn, đúng chủ đề sửa chữa / tự làm."
+     ],
+     "ly_do": "ít Shorts (5/60, cần >= 30)"
+    }
+   ],
+   "xong_luc": "2026-12-22T22:11:42"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "pov thú cưng",
+   "trang_thai": "xong",
+   "nguoi_giao": "máy tính",
+   "luc": "2026-12-22 22:00:35",
+   "ket_qua": "Tìm 29 kênh · Loại 15 vì tiêu đề không đúng kiểu · Xem video 12 · Đề xuất 0 · Chỉ tham khảo 2 · Lệch đề 7 · Chưa kiểm được 3",
+   "ten_gon": "POV thú cưng",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu góc quay đeo vòng cổ hoặc cầm tay ngang tầm mắt thú cưng, nhịp cắt cảnh nhanh và cách dùng phụ đề ngắn thể hiện suy nghĩ của con vật. Rủi ro khi tái sử dụng trên TikTok gồm khả năng bị đánh giá nội dung không nguyên bản nếu đăng lại nguyên xi, dính bản quyền nhạc nền hoặc watermark, và cần tránh chọn các clip có dấu hiệu khiến thú cưng hoảng sợ hoặc mất an toàn.",
+   "tu_khoa": [
+    "dog collar cam pov shorts",
+    "cat pov day in the life shorts",
+    "pet pov funny reactions shorts",
+    "puppy pov walking outside shorts",
+    "indoor cat pov exploring home shorts"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 29,
+    "loai_tieu_de": 15,
+    "da_xet": 12,
+    "dat": 0,
+    "tham_khao": 2,
+    "lech": 7,
+    "gemini_loi": 3,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@dailycatMUIZA",
+     "ly_do": "Video là hoạt hình 3D góc nhìn thứ ba về hai chú mèo chơi cuộn len trong công viên, không phải định dạng POV thú cưng."
+    },
+    {
+     "handle": "@PetPOV26",
+     "ly_do": "Video la tong hop cac clip dong vat do AI tao ra tu goc nhin ben ngoai (tho meo di tau luon, meo doi mu bao ho, khi cuoi cho, chuot lau kinh), khong phai dinh dang POV thu cung."
+    },
+    {
+     "handle": "@CatPOV-i5p",
+     "ly_do": "Video quay góc thứ ba cảnh người đào mèo con từ bùn đất rồi mèo mẹ ủ ấm kèm nhạc hát tiếng nước ngoài, không phải góc nhìn POV của thú cưng."
+    },
+    {
+     "handle": "@POVDog-l4e",
+     "ly_do": "Video chiếu ảnh tĩnh gia đình Simpson ăn mì cay, hoàn toàn không liên quan đến chủ đề pov thú cưng."
+    },
+    {
+     "handle": "@PetPovDaily",
+     "ly_do": "Clip quay góc máy cố định cảnh con mèo nhảy khỏi bệ cửa sổ khi chủ mở cửa, không phải định dạng góc nhìn thứ nhất (POV)."
+    },
+    {
+     "handle": "@TheDailyCatPOV",
+     "ly_do": "Video quay con meo ngam num ti gia canh em be tu goc nhin nguoi quay, khong phai goc nhin POV cua thu cung."
+    },
+    {
+     "handle": "@harupov01",
+     "ly_do": "Video quay chu meo vang tu nhieu goc khac nhau theo trend khen dep, khong phai dinh dang POV thu cung."
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UCMEOYqdDOk2UJ8uWI7pviWw",
+     "handle": "@CatPOVMemesDaily",
+     "ten": "@CatPOVMemesDaily",
+     "sub": null,
+     "trung_vi": null,
+     "diem": 7.0,
+     "ngach": "meme meo pov di hoc",
+     "bang_chung": [
+      "Video ghep 3 clip meo that tren nen lop hoc voi chu de POV ngay thi, dung yeu cau pov thu cung.",
+      "Video dùng ảnh cắt ghép các chú mèo đóng vai gia đình (dad, mom, me, lil sis, grandma) diễn tình huống POV sửa WiFi, khớp hoàn toàn với chủ đề pov thú cưng."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCI2YX9vJZYZfkp0X5fa35mA",
+     "handle": "@SomCamPOV",
+     "ten": "@SomCamPOV",
+     "sub": 2,
+     "trung_vi": null,
+     "diem": 4.5,
+     "ngach": "pov meo",
+     "bang_chung": [
+      "Video quay theo góc nhìn thứ nhất của một con mèo đi dạo bên bờ ao rồi chạy vào hiên nhà trú mưa cạnh chum nước, đúng chủ đề pov thú cưng.",
+      "Video quay góc nhìn thứ nhất của một chú mèo chạy theo túi giấy bay trên phố ướt, đúng chủ đề và định dạng pov thú cưng."
+     ],
+     "ly_do": "Video có dấu hiệu rõ là cảnh quay giả thực tế do AI tạo ra (chân mèo dài bất thường, thời tiết và bối cảnh chuyển đổi thiếu nhất quán)."
+    }
+   ],
+   "xong_luc": "2026-12-22T22:14:08"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "xe may moc / heavy machinery, engine restoration (US audience, original or licensed)",
+   "trang_thai": "xong",
+   "nguoi_giao": "chay lai Pro",
+   "luc": "2026-12-22 22:00:36",
+   "ket_qua": "Tìm 36 kênh · Loại 10 vì tiêu đề không đúng kiểu · Xem video 12 · Đề xuất 0 · Chỉ tham khảo 9 · Lệch đề 1 · Chưa kiểm được 2",
+   "ten_gon": "Xe máy móc hạng nặng và phục chế động cơ",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu riêng hai nhóm: cảnh vận hành, sửa chữa máy móc hạng nặng (máy xúc, máy ủi, thiết bị công trình) và quy trình phục chế động cơ (tháo lắp, làm sạch gỉ sét, lắp ráp, chạy thử) dạng video ngắn không cần nhiều lời thoại. Rủi ro khi tái sử dụng trên TikTok gồm khả năng bị hạn chế nếu dùng lại video của người khác mà thiếu chỉnh sửa hoặc quyền sử dụng, nhạc nền có bản quyền, và cảnh thao ",
+   "tu_khoa": [
+    "heavy machinery operation shorts",
+    "excavator bulldozer work shorts",
+    "diesel engine restoration timelapse shorts",
+    "rusty engine rebuild restoration shorts",
+    "small engine repair restoration shorts",
+    "heavy equipment mechanic repair shorts"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 36,
+    "loai_tieu_de": 10,
+    "da_xet": 12,
+    "dat": 0,
+    "tham_khao": 9,
+    "lech": 1,
+    "gemini_loi": 2,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@rustyrebuild",
+     "ly_do": "Video quay cảnh kiểm tra ổ bi/bánh xe ô tô bị rơ lắc (sửa chữa ô tô cơ bản), không phải máy móc hạng nặng hay phục chế động cơ."
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UCK6zxxrnkrBw5hVmWZY2Y1Q",
+     "handle": "@Heavymachinerytrailer-4d6",
+     "ten": "@Heavymachinerytrailer-4d6",
+     "sub": 620,
+     "trung_vi": null,
+     "diem": 6.0,
+     "ngach": "may keo nong nghiep khong lo",
+     "bang_chung": [
+      "Canh mot chiec may keo Fendt banh doi khong lo keo gian cay di qua duong nhua, dung chu de xe may moc / heavy machinery.",
+      "Cảnh máy xúc lật hiệu Case đổ vật liệu vào thùng xe tải rơ-moóc màu trắng rồi quay đầu chạy vào kho, đúng chủ đề máy móc hạng nặng."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video quay that may keo nong nghiep co lon, khong vi pham va chi co ten kenh nho."
+    },
+    {
+     "cid": "UCIgZPEJIy10gX0yIWic1bjg",
+     "handle": "@Bulldozer_Short",
+     "ten": "@Bulldozer_Short",
+     "sub": 1400,
+     "trung_vi": null,
+     "diem": 6.5,
+     "ngach": "bulldozer / heavy machinery",
+     "bang_chung": [
+      "Video quay thực tế cảnh máy ủi Shantui đang san gạt đất cát cạnh xe ben tại công trường, đúng chủ đề xe máy móc và máy công trình hạng nặng.",
+      "Cảnh xe ủi màu vàng đang ủi và dọn dẹp bụi rậm ngoài trời, khớp chủ đề xe máy móc / heavy machinery."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video thực tế quay máy ủi làm việc, không watermark, không lời thoại, phù hợp đăng lại."
+    },
+    {
+     "cid": "UC83-rv3KngAe7DR_Ocqjl9Q",
+     "handle": "@RustRestoration-l3p",
+     "ten": "@RustRestoration-l3p",
+     "sub": 56,
+     "trung_vi": null,
+     "diem": 2.5,
+     "ngach": "engine restoration",
+     "bang_chung": [
+      "Cảnh động cơ xe tải rỉ sét được nhúng vào bể dung dịch rồi nhấc lên sáng bóng như mới, đúng chủ đề phục hồi động cơ nhưng là video AI giả.",
+      "Video quay cảnh cẩu một khối động cơ lớn bị rỉ sét nhúng xuống bể dung dịch rồi kéo lên sáng bóng, đúng chủ đề phục hồi động cơ nhưng là cảnh giả/AI."
+     ],
+     "ly_do": "Video tạo bằng AI giả cảnh phục hồi động cơ bất khả thi: nhúng động cơ rỉ sét vào bể dung dịch 2 giây đã sáng bóng như mới."
+    },
+    {
+     "cid": "UCwx9fjWobpnNNnDQEGBSeJg",
+     "handle": "@MachineShort99",
+     "ten": "@MachineShort99",
+     "sub": 8,
+     "trung_vi": null,
+     "diem": 7.0,
+     "ngach": "excavator loading dump truck",
+     "bang_chung": [
+      "Video quay cảnh máy xúc CAT xúc đất đổ lên xe ben xanh, khớp chủ đề xe máy móc / heavy machinery.",
+      "Video quay cảnh máy xúc Kobelco màu xanh đẩy đổ và dọn một cây cọ lớn ngoài đồng trống, đúng chủ đề xe máy móc hạng nặng."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Cảnh máy xúc và xe ben thật, không watermark, không vi phạm, phù hợp đăng lại."
+    },
+    {
+     "cid": "UC8MplFXyu_LVt7nUDL1Krqg",
+     "handle": "@YunixRestoration",
+     "ten": "@YunixRestoration",
+     "sub": 6,
+     "trung_vi": null,
+     "diem": 2.0,
+     "ngach": "motorcycle restoration",
+     "bang_chung": [
+      "Video quay canh mot nguoi thao lap, rua, danh ri, son va lau bong chiec xe may cu kieu Bajaj Avenger, dung chu de xe may moc / phuc che nhung la video AI.",
+      "Video quay cảnh ba thợ máy đưa chiếc xe Hero Honda Splendor rỉ sét về xưởng, rửa, tháo lắp động cơ, sơn lại và hoàn thiện, đúng chủ đề phục chế xe máy và động c"
+     ],
+     "ly_do": "Video do AI tao gia lam phuc che xe may that (co dau ngoi sao Gemini o goc, chu tren xe bien dang, hau canh thay doi lien tuc)."
+    },
+    {
+     "cid": "UCdOlhWF3POyTIC1Dzs-JiYg",
+     "handle": "@Mechanicalworldshorts",
+     "ten": "@Mechanicalworldshorts",
+     "sub": 210000,
+     "trung_vi": null,
+     "diem": 8.0,
+     "ngach": "oil tanker manufacturing",
+     "bang_chung": [
+      "Cảnh công nhân cán, ghép và hàn các tấm thép lớn thành thân xe bồn chở dầu, đúng chủ đề xe máy móc và cơ khí hạng nặng.",
+      "Cac tho may Pakistan dung kich, may xuc, may tien va may han de thao, sua va lap lai truc sau xe tai bi gay, dung chu de xe may moc va co khi hang nang."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video quay quá trình thật, không watermark, không vi phạm, phù hợp làm nội dung xem mãn nhãn về sản xuất."
+    },
+    {
+     "cid": "UCbRPVEof7E6Ny95JkQ_Q1jA",
+     "handle": "@HeavyTechnologymachines",
+     "ten": "@HeavyTechnologymachines",
+     "sub": 26700,
+     "trung_vi": null,
+     "diem": 8.0,
+     "ngach": "heavy machinery compilation",
+     "bang_chung": [
+      "Video quay cảnh máy kéo lội bùn, lật xuống hố, máy khoan đất, máy chẻ gỗ, máy cắt hàng rào và máy xúc ngoạm đá nên khớp chủ đề xe máy móc.",
+      "Video quay thực tế xe tải bánh xích chở gỗ lớn lên dốc, hai xe ủi CAT kéo xích hạ cây, xe off-road vượt dốc và máy xúc dùng quả nặng phá bê tông, khớp hoàn toàn"
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video tổng hợp các cảnh máy móc hạng nặng và máy nông nghiệp thực tế, âm thanh máy gốc, không dính vi phạm."
+    },
+    {
+     "cid": "UCknNGukOLSVLEf-lZGAscLw",
+     "handle": "@Bens_Small_Engine_Repair",
+     "ten": "@Bens_Small_Engine_Repair",
+     "sub": 21,
+     "trung_vi": null,
+     "diem": 7.0,
+     "ngach": "small engine repair / lawn mower tune up",
+     "bang_chung": [
+      "Người thợ dùng kích nâng máy cắt cỏ Troy-Bilt, phát hiện lưỡi dao lỏng rồi tháo ra mài bằng máy mài DeWalt, lắp lại, bơm lốp và kiểm tra dầu động cơ.",
+      "Video quay góc nhìn thứ nhất cảnh thợ máy tại Mỹ bảo dưỡng máy cắt cỏ ngồi lái (nâng gầm, tháo lưỡi, kiểm tra lọc gió và tra dầu), khớp chủ đề xe máy móc/sửa độ"
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video quay thực tế góc nhìn thứ nhất cảnh sửa chữa và bảo dưỡng máy cắt cỏ, không watermark, không vi phạm chính sách."
+    },
+    {
+     "cid": "UC5kRyhjxpFfCPJAg4_pDF2g",
+     "handle": "@Garage.khodemoni",
+     "ten": "@Garage.khodemoni",
+     "sub": 14,
+     "trung_vi": null,
+     "diem": 6.0,
+     "ngach": "heavy equipment maintenance / wheel loader hydraulic filter",
+     "bang_chung": [
+      "Cận cảnh tay thợ tháo và thay lõi lọc dầu thủy lực trên máy xúc lật màu vàng, đúng chủ đề máy móc hạng nặng.",
+      "Video quay cận cảnh đôi tay thợ máy dùng thước lá căn chỉnh khe hở xupap trên động cơ thật, đúng chủ đề xe máy móc và sửa chữa động cơ."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video có logo hoặc dấu của nền tảng khác."
+    }
+   ],
+   "xong_luc": "2026-12-22T22:18:07"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "DIY repair / fix it yourself restoration (US audience, original or licensed)",
+   "trang_thai": "dang_chay",
+   "nguoi_giao": "chay lai Pro",
+   "luc": "2026-12-22 22:00:37",
+   "ket_qua": "Gemini đang xử lý…"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "DIY repair / fix it yourself restoration (US audience, original or licensed)",
+   "trang_thai": "xong",
+   "nguoi_giao": "chay lai Pro",
+   "luc": "2026-12-22 22:00:37",
+   "ket_qua": "Tìm 29 kênh · Loại 1 vì tiêu đề không đúng kiểu · Xem video 12 · Đề xuất 0 · Chỉ tham khảo 7 · Lệch đề 2 · Chưa kiểm được 3",
+   "ten_gon": "Tự sửa chữa và phục chế đồ vật DIY",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu cách dựng cảnh trước–sau gọn gàng, góc quay cận cảnh thao tác tháo lắp và sửa chữa vật lý, nhịp cắt nhanh theo từng bước trong xưởng cùng âm thanh dụng cụ thực tế. Rủi ro khi tái sử dụng trên TikTok gồm bị đánh giá là nội dung tái sử dụng/không gốc nếu dùng lại clip chưa được cấp phép hoặc ít biên tập, vướng nhạc nền/dấu nước từ nguồn khác, và nguy cơ liên quan đến an toàn khi video",
+   "tu_khoa": [
+    "DIY hand tool restoration shorts",
+    "vintage electronics repair fix it yourself shorts",
+    "furniture restoration wood repair DIY shorts",
+    "small appliance repair DIY fix shorts",
+    "rusty metal object restoration workshop shorts"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 29,
+    "loai_tieu_de": 1,
+    "da_xet": 12,
+    "dat": 0,
+    "tham_khao": 7,
+    "lech": 2,
+    "gemini_loi": 3,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@repairshort",
+     "ly_do": "Cảnh quay Donald Trump trong cuộc họp báo nói về Tổng thống Ireland và chiến tranh Iran, không liên quan đến sửa chữa hay phục chế DIY."
+    },
+    {
+     "handle": "@RustyRestoration-q9p",
+     "ly_do": "Video chi ghi lai canh hai tay deo gang den cam, xoay va chi vao khau sung san co bi ri set, khong he co bat ky thao tac sua chua hay phuc che nao."
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UCkJ3NPXssGAGMbFLdTWq4AA",
+     "handle": "@RedRustRestoration",
+     "ten": "@RedRustRestoration",
+     "sub": 27900,
+     "trung_vi": null,
+     "diem": 8.0,
+     "ngach": "axe restoration / woodworking",
+     "bang_chung": [
+      "Video quay canh tho thu cong dong nem go va nem sat de co dinh dau riu, cua va mai nhang mat tren, dung chu de sua chua va che tao DIY trong xuong.",
+      "Video quay canh thao roi, cha ri, son lai mau do va lap rap hoan chinh chiec may bom nuoc quay tay co den khi bom ra nuoc, dung voi chu de sua chua va phuc che "
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video quay that ky thuat dong nem khoa dau riu sac net, am thanh ASMR cuon hut va khong co watermark."
+    },
+    {
+     "cid": "UCbixJ0jEsv1fMrOi1gfRQjw",
+     "handle": "@furniturerestorations",
+     "ten": "@furniturerestorations",
+     "sub": 5,
+     "trung_vi": null,
+     "diem": 7.0,
+     "ngach": "phuc hoi noi that",
+     "bang_chung": [
+      "Cảnh người thật tháo lớp vải cũ, rút ghim, sơn xịt đen khung ghế gỗ và bọc lại vải mới.",
+      "Nguoi lam dung day thung, keo nen, kim bam va day dien de tu che den chum tu canh go cu, dung chu de DIY che tao do vat thu cong."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video thực tế phục hồi ghế gỗ ngắn gọn, âm thanh ASMR tự nhiên, không watermark và không vi phạm."
+    },
+    {
+     "cid": "UC3F-SKDfNMli7LuHir5yq3Q",
+     "handle": "@Letsfixitdiy-1",
+     "ten": "@Letsfixitdiy-1",
+     "sub": 345,
+     "trung_vi": null,
+     "diem": 6.5,
+     "ngach": "thay den tran LED 3 day",
+     "bang_chung": [
+      "Video quay thuc te cac buoc thao nap den tran LED va dau 3 day xanh, trang, den dung chu de sua chua DIY.",
+      "Cảnh quay POV người đeo găng tay xanh mở hộc để đồ, tháo nắp và thay lọc gió điều hòa mới trên xe 2012 Toyota Corolla, đúng chủ đề tự sửa chữa DIY."
+     ],
+     "ly_do": "ít video (21)"
+    },
+    {
+     "cid": "UCpNe0WIqKEfE3z6kF9IXLNw",
+     "handle": "@TheForgottenWorkshop-z1c",
+     "ten": "@TheForgottenWorkshop-z1c",
+     "sub": 205,
+     "trung_vi": null,
+     "diem": 4.0,
+     "ngach": "phuc che dao co",
+     "bang_chung": [
+      "Video quay doi tay deo gang den dung chat tay va choi cha len con dao co bi gi set roi lau sach bang khan xanh, dung chu de phuc che do vat nhung la canh gia AI",
+      "Cảnh quay là thao tác dùng bàn chải sắt làm sạch và phục chế một chiếc mỏ lết gỉ sét trên bàn gỗ, đúng chủ đề phục chế đồ nghề DIY nhưng là cảnh AI giả."
+     ],
+     "ly_do": "Video co dau hieu AI tao ra canh phuc che vo ly, lop gi set nang tren dao bien mat thanh sang bong chi sau vai giay cha nhe."
+    },
+    {
+     "cid": "UCowzHHi7Z2bfNFN9rhHzXIg",
+     "handle": "@VintageToolRestorations",
+     "ten": "@VintageToolRestorations",
+     "sub": 303,
+     "trung_vi": null,
+     "diem": 6.5,
+     "ngach": "DIY laminate countertop and sink replacement",
+     "bang_chung": [
+      "Video quay trực tiếp các bước đo, cắt, dán tấm laminate đen, khoét lỗ, lắp bồn rửa và ống nước thật cho bếp, đúng chủ đề tự làm/sửa chữa.",
+      "Người quay gắn móc lên bảng lỗ pegboard rồi treo búa, cờ lê, kìm, tua vít và cưa cầm tay trong xưởng, đúng chủ đề kỹ thuật làm việc xưởng DIY."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video quay quá trình tự lắp đặt mặt bàn bếp và bồn rửa thật, không có lời thoại hay logo nền tảng khác."
+    },
+    {
+     "cid": "UCuAydGXF3doxFO3tiC4yyxA",
+     "handle": "@Furniturerestoration-o9u",
+     "ten": "@Furniturerestoration-o9u",
+     "sub": 1,
+     "trung_vi": null,
+     "diem": 8.5,
+     "ngach": "furniture restoration",
+     "bang_chung": [
+      "Cảnh quay thực tế người thợ tháo dỡ, cạo sơn, chà nhám, xử lý gỗ, sửa chốt chân và bọc lại da cho chiếc ghế băng cổ, khớp hoàn toàn với chủ đề tự sửa chữa và ph",
+      "Video quay người thợ dùng dao cạo, máy chà nhám, đục và bàn ủi để phục chế chiếc bàn gỗ cũ, đúng hoàn toàn chủ đề DIY sửa chữa và phục chế đồ vật."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video phục chế đồ gỗ thật, âm thanh ASMR cuốn hút, không có watermark và không cần nghe lời."
+    },
+    {
+     "cid": "UCfNVq9vtLuMWr3i7hfO1uoQ",
+     "handle": "@Howtorestoration.shorts",
+     "ten": "@Howtorestoration.shorts",
+     "sub": 1130,
+     "trung_vi": null,
+     "diem": 8.5,
+     "ngach": "knife restoration",
+     "bang_chung": [
+      "Video quay cận cảnh quá trình làm sạch, mài phục hồi lưỡi dao gỉ sét và chế tác bao dao gỗ chạm khắc, khớp hoàn toàn với chủ đề sửa chữa và phục hồi đồ vật DIY.",
+      "Người thợ tháo cán, tẩy rỉ, hàn, mài và đánh bóng lại đầu búa sắt cũ trong xưởng, đúng chủ đề tự sửa chữa và phục chế đồ vật."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video phục hồi dao thật, quay sắc nét, âm thanh ASMR xưởng thủ công cuốn hút, không có watermark nền tảng khác hay vi phạm."
+    }
+   ],
+   "xong_luc": "2026-12-22T22:21:50"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "chủ đề ishow speed bạn nghĩ sao?",
+   "trang_thai": "dang_chay",
+   "nguoi_giao": "iphone13pro",
+   "luc": "2026-12-22 22:00:40",
+   "ket_qua": "Gemini đang xử lý…"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "DIY repair / fix it yourself restoration (US audience, original or licensed)",
+   "trang_thai": "xong",
+   "nguoi_giao": "chay lai Pro",
+   "luc": "2026-12-22 22:00:37",
+   "ten_gon": "Tự sửa chữa và phục chế đồ vật DIY",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu cách dựng cảnh trước–sau gọn gàng, góc quay cận cảnh thao tác tháo lắp và sửa chữa vật lý, nhịp cắt nhanh theo từng bước trong xưởng cùng âm thanh dụng cụ thực tế. Rủi ro khi tái sử dụng trên TikTok gồm bị đánh giá là nội dung tái sử dụng/không gốc nếu dùng lại clip chưa được cấp phép hoặc ít biên tập, vướng nhạc nền/dấu nước từ nguồn khác, và nguy cơ liên quan đến an toàn khi video",
+   "tu_khoa": [
+    "DIY hand tool restoration shorts",
+    "vintage electronics repair fix it yourself shorts",
+    "furniture restoration wood repair DIY shorts",
+    "small appliance repair DIY fix shorts",
+    "rusty metal object restoration workshop shorts"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 29,
+    "loai_tieu_de": 1,
+    "da_xet": 12,
+    "dat": 0,
+    "tham_khao": 7,
+    "lech": 2,
+    "gemini_loi": 3,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@repairshort",
+     "ly_do": "Cảnh quay Donald Trump trong cuộc họp báo nói về Tổng thống Ireland và chiến tranh Iran, không liên quan đến sửa chữa hay phục chế DIY."
+    },
+    {
+     "handle": "@RustyRestoration-q9p",
+     "ly_do": "Video chi ghi lai canh hai tay deo gang den cam, xoay va chi vao khau sung san co bi ri set, khong he co bat ky thao tac sua chua hay phuc che nao."
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UCkJ3NPXssGAGMbFLdTWq4AA",
+     "handle": "@RedRustRestoration",
+     "ten": "@RedRustRestoration",
+     "sub": 27900,
+     "trung_vi": null,
+     "diem": 8.0,
+     "ngach": "axe restoration / woodworking",
+     "bang_chung": [
+      "Video quay canh tho thu cong dong nem go va nem sat de co dinh dau riu, cua va mai nhang mat tren, dung chu de sua chua va che tao DIY trong xuong.",
+      "Video quay canh thao roi, cha ri, son lai mau do va lap rap hoan chinh chiec may bom nuoc quay tay co den khi bom ra nuoc, dung voi chu de sua chua va phuc che "
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video quay that ky thuat dong nem khoa dau riu sac net, am thanh ASMR cuon hut va khong co watermark."
+    },
+    {
+     "cid": "UCbixJ0jEsv1fMrOi1gfRQjw",
+     "handle": "@furniturerestorations",
+     "ten": "@furniturerestorations",
+     "sub": 5,
+     "trung_vi": null,
+     "diem": 7.0,
+     "ngach": "phuc hoi noi that",
+     "bang_chung": [
+      "Cảnh người thật tháo lớp vải cũ, rút ghim, sơn xịt đen khung ghế gỗ và bọc lại vải mới.",
+      "Nguoi lam dung day thung, keo nen, kim bam va day dien de tu che den chum tu canh go cu, dung chu de DIY che tao do vat thu cong."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video thực tế phục hồi ghế gỗ ngắn gọn, âm thanh ASMR tự nhiên, không watermark và không vi phạm."
+    },
+    {
+     "cid": "UC3F-SKDfNMli7LuHir5yq3Q",
+     "handle": "@Letsfixitdiy-1",
+     "ten": "@Letsfixitdiy-1",
+     "sub": 345,
+     "trung_vi": null,
+     "diem": 6.5,
+     "ngach": "thay den tran LED 3 day",
+     "bang_chung": [
+      "Video quay thuc te cac buoc thao nap den tran LED va dau 3 day xanh, trang, den dung chu de sua chua DIY.",
+      "Cảnh quay POV người đeo găng tay xanh mở hộc để đồ, tháo nắp và thay lọc gió điều hòa mới trên xe 2012 Toyota Corolla, đúng chủ đề tự sửa chữa DIY."
+     ],
+     "ly_do": "ít video (21)"
+    },
+    {
+     "cid": "UCpNe0WIqKEfE3z6kF9IXLNw",
+     "handle": "@TheForgottenWorkshop-z1c",
+     "ten": "@TheForgottenWorkshop-z1c",
+     "sub": 205,
+     "trung_vi": null,
+     "diem": 4.0,
+     "ngach": "phuc che dao co",
+     "bang_chung": [
+      "Video quay doi tay deo gang den dung chat tay va choi cha len con dao co bi gi set roi lau sach bang khan xanh, dung chu de phuc che do vat nhung la canh gia AI",
+      "Cảnh quay là thao tác dùng bàn chải sắt làm sạch và phục chế một chiếc mỏ lết gỉ sét trên bàn gỗ, đúng chủ đề phục chế đồ nghề DIY nhưng là cảnh AI giả."
+     ],
+     "ly_do": "Video co dau hieu AI tao ra canh phuc che vo ly, lop gi set nang tren dao bien mat thanh sang bong chi sau vai giay cha nhe."
+    },
+    {
+     "cid": "UCowzHHi7Z2bfNFN9rhHzXIg",
+     "handle": "@VintageToolRestorations",
+     "ten": "@VintageToolRestorations",
+     "sub": 303,
+     "trung_vi": null,
+     "diem": 6.5,
+     "ngach": "DIY laminate countertop and sink replacement",
+     "bang_chung": [
+      "Video quay trực tiếp các bước đo, cắt, dán tấm laminate đen, khoét lỗ, lắp bồn rửa và ống nước thật cho bếp, đúng chủ đề tự làm/sửa chữa.",
+      "Người quay gắn móc lên bảng lỗ pegboard rồi treo búa, cờ lê, kìm, tua vít và cưa cầm tay trong xưởng, đúng chủ đề kỹ thuật làm việc xưởng DIY."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video quay quá trình tự lắp đặt mặt bàn bếp và bồn rửa thật, không có lời thoại hay logo nền tảng khác."
+    },
+    {
+     "cid": "UCuAydGXF3doxFO3tiC4yyxA",
+     "handle": "@Furniturerestoration-o9u",
+     "ten": "@Furniturerestoration-o9u",
+     "sub": 1,
+     "trung_vi": null,
+     "diem": 8.5,
+     "ngach": "furniture restoration",
+     "bang_chung": [
+      "Cảnh quay thực tế người thợ tháo dỡ, cạo sơn, chà nhám, xử lý gỗ, sửa chốt chân và bọc lại da cho chiếc ghế băng cổ, khớp hoàn toàn với chủ đề tự sửa chữa và ph",
+      "Video quay người thợ dùng dao cạo, máy chà nhám, đục và bàn ủi để phục chế chiếc bàn gỗ cũ, đúng hoàn toàn chủ đề DIY sửa chữa và phục chế đồ vật."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video phục chế đồ gỗ thật, âm thanh ASMR cuốn hút, không có watermark và không cần nghe lời."
+    },
+    {
+     "cid": "UCfNVq9vtLuMWr3i7hfO1uoQ",
+     "handle": "@Howtorestoration.shorts",
+     "ten": "@Howtorestoration.shorts",
+     "sub": 1130,
+     "trung_vi": null,
+     "diem": 8.5,
+     "ngach": "knife restoration",
+     "bang_chung": [
+      "Video quay cận cảnh quá trình làm sạch, mài phục hồi lưỡi dao gỉ sét và chế tác bao dao gỗ chạm khắc, khớp hoàn toàn với chủ đề sửa chữa và phục hồi đồ vật DIY.",
+      "Người thợ tháo cán, tẩy rỉ, hàn, mài và đánh bóng lại đầu búa sắt cũ trong xưởng, đúng chủ đề tự sửa chữa và phục chế đồ vật."
+     ],
+     "ly_do": "Kênh đã có trong dữ liệu. Video phục hồi dao thật, quay sắc nét, âm thanh ASMR xưởng thủ công cuốn hút, không có watermark nền tảng khác hay vi phạm."
+    }
+   ],
+   "ket_qua": "Tìm 29 kênh · Loại 1 vì tiêu đề không đúng kiểu · Xem video 12 · Đề xuất 0 · Chỉ tham khảo 7 · Lệch đề 2 · Chưa kiểm được 3",
+   "xong_luc": "2026-12-22T22:21:50"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "người nổi tiếng và poscats",
+   "trang_thai": "dang_chay",
+   "nguoi_giao": "iphone13pro",
+   "luc": "2026-12-22 22:00:41",
+   "ket_qua": "Gemini đang xử lý…"
   }
  ]
 }

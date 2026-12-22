@@ -3975,6 +3975,186 @@
    ],
    "ket_qua": "Tìm 28 kênh · Loại 2 vì tiêu đề không đúng kiểu · Xem video 12 · Đề xuất 0 · Chỉ tham khảo 10 · Lệch đề 1 · Chưa kiểm được 1",
    "xong_luc": "2026-12-22T22:31:10"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "người nổi tiếng và poscats",
+   "trang_thai": "xong",
+   "nguoi_giao": "iphone13pro",
+   "luc": "2026-12-22 22:00:41",
+   "ket_qua": "Tìm 36 kênh · Loại 8 vì tiêu đề không đúng kiểu · Xem video 12 · Đề xuất 0 · Chỉ tham khảo 10 · Lệch đề 1 · Chưa kiểm được 1",
+   "ten_gon": "Người nổi tiếng và podcast",
+   "hop_luat": false,
+   "nhan_xet": "Nên nghiên cứu cách cắt trích đoạn ngắn từ phỏng vấn người nổi tiếng, khoảnh khắc talk show, sự kiện thảm đỏ và các đoạn chia sẻ hoặc kể chuyện nổi bật trong podcast để hiểu nhịp dựng và phụ đề cho khán giả Mỹ. Rủi ro khi tái sử dụng trên TikTok là dễ dính vấn đề bản quyền hình ảnh/âm thanh, nội dung không nguyên bản (reupload clip người nổi tiếng hoặc talking-head) và có thể bị hạn chế phân phối ",
+   "tu_khoa": [
+    "celebrity interview funny moments shorts",
+    "celebrity red carpet reactions shorts",
+    "celebrity talk show highlights shorts",
+    "podcast clips deep conversations shorts",
+    "comedy podcast highlights shorts",
+    "podcast storytelling moments shorts"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 36,
+    "loai_tieu_de": 8,
+    "da_xet": 12,
+    "dat": 0,
+    "tham_khao": 10,
+    "lech": 1,
+    "gemini_loi": 1,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@CelebrityInterviewClips-p4n",
+     "ly_do": "Clip quay một diễn viên hài độc thoại trên sân khấu ở câu lạc bộ nói về máy hút bụi Dyson, không phải podcast hay người nổi tiếng."
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UCqTaDn6x-Mo9rlQzlbw43ug",
+     "handle": "@CelebFizzy",
+     "ten": "@CelebFizzy",
+     "sub": 133,
+     "trung_vi": null,
+     "diem": 4.5,
+     "ngach": "celebrity at basketball game",
+     "bang_chung": [
+      "Video quay Leonardo DiCaprio đội mũ đen mặc áo khoác vàng đi qua hàng ghế khán giả tại trận bóng rổ, đúng chủ đề người nổi tiếng nhưng không hợp để reup.",
+      "Video quay Angelina Jolie tạo dáng trên thảm đỏ sự kiện AFI kèm dòng chữ nhận xét biểu cảm, đúng chủ đề người nổi tiếng."
+     ],
+     "ly_do": "Từ chối vì đây là clip người nổi tiếng (Leonardo DiCaprio) tại trận đấu bóng rổ."
+    },
+    {
+     "cid": "UC3aZibB1FfoRc9SXOkJ647w",
+     "handle": "@DeepTalkClipsPodcast",
+     "ten": "@DeepTalkClipsPodcast",
+     "sub": 4660,
+     "trung_vi": null,
+     "diem": 6.0,
+     "ngach": "podcast bi an kim tu thap",
+     "bang_chung": [
+      "Video là đoạn cắt từ podcast của người nổi tiếng Joe Rogan đang phỏng vấn chuyên gia về cấu trúc dưới Kim tự tháp Giza, đúng chủ đề người nổi tiếng và podcast.",
+      "Video quay Joe Rogan và khách mời nói chuyện trong phòng thu podcast về đòn đá bắp chân trong MMA, khớp hoàn toàn với chủ đề người nổi tiếng và podcast."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCYohZB4XqNI3hQrLEGSDIpA",
+     "handle": "@ComedyPodshorts26",
+     "ten": "@ComedyPodshorts26",
+     "sub": 22,
+     "trung_vi": null,
+     "diem": 4.5,
+     "ngach": "podcast hai",
+     "bang_chung": [
+      "Video là trích đoạn podcast Bad Friends có hai diễn viên hài nổi tiếng Bobby Lee và Andrew Santino trò chuyện trong phòng thu, đúng chủ đề người nổi tiếng và po",
+      "Cảnh quay trong phòng thu podcast với khách mời nữ đeo tai nghe nói vào micro và góc phòng có bảng tên BERT, đúng chủ đề người nổi tiếng và podcast."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCJggP3ss3bKOEAL0GXJ30VA",
+     "handle": "@celebrityinterview-p8s",
+     "ten": "@celebrityinterview-p8s",
+     "sub": 1,
+     "trung_vi": null,
+     "diem": 4.5,
+     "ngach": "celebrity talk show interview",
+     "bang_chung": [
+      "Cảnh quay là diễn viên Benedict Cumberbatch trả lời phỏng vấn trên show The Graham Norton Show về cách phát âm từ penguins, đúng chủ đề người nổi tiếng.",
+      "Video là cảnh diễn viên hài Lee Mack và các khách mời nổi tiếng trò chuyện trên talk show The Graham Norton Show, khớp với chủ đề người nổi tiếng và trò chuyện."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCdfnVsMzku2G7p2h_v2uv0g",
+     "handle": "@CelebGlitchy",
+     "ten": "@CelebGlitchy",
+     "sub": 777,
+     "trung_vi": null,
+     "diem": 6.0,
+     "ngach": "celebrity red carpet funny moment",
+     "bang_chung": [
+      "Video quay cảnh ca sĩ nổi tiếng Ariana Grande phỏng vấn trên thảm đỏ Grammy, khớp với chủ đề người nổi tiếng nhưng bị loại do là clip celebrity.",
+      "Video quay canh Ariana Grande va Cynthia Erivo tren tham do, dung chu de nguoi noi tieng."
+     ],
+     "ly_do": "Clip người nổi tiếng (Ariana Grande) trên thảm đỏ nên bị loại theo quy định reuse."
+    },
+    {
+     "cid": "UC3zMGRwqJcPFh5LdVicDfXQ",
+     "handle": "@clipittalkshowmoments",
+     "ten": "@clipittalkshowmoments",
+     "sub": 27,
+     "trung_vi": null,
+     "diem": 3.5,
+     "ngach": "celebrity interview",
+     "bang_chung": [
+      "Video quay cảnh diễn viên Andrew Garfield trò chuyện phỏng vấn với Amelia Dimoldenberg, đúng chủ đề người nổi tiếng và talkshow/podcast.",
+      "Video quay canh Sydney Sweeney ngoi phong van ke ve trang phuc trong The Handmaid's Tale va The White Lotus, khop voi chu de nguoi noi tieng va podcast/phong va"
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCk0myh8o9U-jKufd5r2f8rA",
+     "handle": "@BestofRawTalks",
+     "ten": "@BestofRawTalks",
+     "sub": 333000,
+     "trung_vi": null,
+     "diem": 2.5,
+     "ngach": "podcast phong van dien vien",
+     "bang_chung": [
+      "Video quay nữ diễn viên Ấn Độ Ramya Krishnan ngồi trước micro podcast kể về cảnh quay khó nhất kèm các đoạn phim minh họa, khớp đúng chủ đề người nổi tiếng và p",
+      "Video là đoạn cắt từ chương trình podcast có nữ diễn viên ngồi trước micro trò chuyện với người dẫn chương trình về chuyện vào nghề."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCZZHPXsg6LopvdOKF7qM6cQ",
+     "handle": "@H3PodcastHighlights",
+     "ten": "@H3PodcastHighlights",
+     "sub": 1460000,
+     "trung_vi": null,
+     "diem": 4.5,
+     "ngach": "podcast người nổi tiếng",
+     "bang_chung": [
+      "Cảnh quay Hila ngồi trước micro podcast bàn về chuyện gia đình của Moses và Trisha Paytas, đúng chủ đề người nổi tiếng và podcast.",
+      "Trong video thay Ethan Klein (chu kenh H3 Podcast) be cho Alfredo ngoi truoc micro va phong xanh choi game 67, khop voi chu de nguoi noi tieng va podcast."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCYG4lpvuQVlvPxgdKyjk3kA",
+     "handle": "@CeleberityCrazyCorner",
+     "ten": "@CeleberityCrazyCorner",
+     "sub": 719,
+     "trung_vi": null,
+     "diem": 3.0,
+     "ngach": "clip ghep phan ung nguoi noi tieng",
+     "bang_chung": [
+      "Video quay Dua Lipa hat tren san khau va ghep phan ung cua Cristiano Ronaldo, dung chu de nguoi noi tieng nhung khong phai podcast.",
+      "Video tổng hợp ảnh và clip Cristiano Ronaldo cùng vợ kèm giọng đọc tiếng Anh nói về lối sống của cô ấy, đúng chủ đề người nổi tiếng nhưng không phải định dạng p"
+     ],
+     "ly_do": "Clip ghep canh nguoi noi tieng (Dua Lipa va Cristiano Ronaldo) kem nhac co ban quyen nen bi loai."
+    },
+    {
+     "cid": "UCFzx_i6eW93XfiroRUkNM1A",
+     "handle": "@StarBuzzShorts-3",
+     "ten": "@StarBuzzShorts-3",
+     "sub": 1,
+     "trung_vi": null,
+     "diem": 3.0,
+     "ngach": "phong van nguoi noi tieng",
+     "bang_chung": [
+      "Video quay cảnh Jimmy Fallon phỏng vấn diễn viên Sadie Sink trên talk show, đúng chủ đề người nổi tiếng.",
+      "Cảnh quay Hunter Schafer trò chuyện với Jimmy Fallon trên chương trình The Tonight Show về việc bị chấn động não khi quay Blade Runner 2099, đúng chủ đề người n"
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    }
+   ],
+   "xong_luc": "2026-12-22T22:35:15"
   }
  ]
 }

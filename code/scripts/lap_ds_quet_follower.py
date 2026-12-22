@@ -14,11 +14,15 @@ fo = dict(c.execute("select id, name from folders"))
 f_ban = {i for i, n in fo.items() if "BÁN" in unicodedata.normalize("NFC", n or "").upper()}
 f = os.path.join(DA, "data", "da_ban.json")
 ban = set(map(int, json.load(open(f, encoding="utf-8")))) if os.path.exists(f) else set()
+# 22/12: nick da doi @ ma app van giu @ cu (quet bao 10221) → data/ten_moi.json {pid: {cu, moi}}; app cap nhat @ thi tu bo qua
+f = os.path.join(DA, "data", "ten_moi.json")
+ten_moi = json.load(open(f, encoding="utf-8")) if os.path.exists(f) else {}
 ds, dem, bo = [], collections.Counter(), collections.Counter()
 for pid, t, f in c.execute("select id, tiktok_account, folder_id from profiles where deleted_at is null order by id"):
     try: u = (json.loads(t or "{}").get("user") or {}).get("uniqueId") or ""
     except ValueError: u = ""
     if not u: continue
+    if (ten_moi.get(str(pid)) or {}).get("cu") == u: u = ten_moi[str(pid)]["moi"]
     if pid in ban or f in f_ban: bo[fo.get(f)] += 1; continue
     ds.append({"pid": pid, "uid": u}); dem[fo.get(f)] += 1
 os.makedirs(os.path.dirname(os.path.abspath(ra)), exist_ok=True)

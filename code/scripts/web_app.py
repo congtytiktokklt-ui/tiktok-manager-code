@@ -711,6 +711,7 @@ main{overflow-wrap:anywhere}main>.chon,main>#noi{max-width:1180px;margin-inline:
 .len{color:#16a34a}.xuong{color:#dc2626}
 """
 
+from web_thi_nghiem import JS_TN  # noqa: E402  (22/12: muc Thu nghiem, ham veTN)
 JS_NC = r"""
 const f=(n,d=0)=>n==null?'–':Number(n).toLocaleString('vi-VN',{maximumFractionDigits:d}),$=s=>document.querySelector(s),
  e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -812,26 +813,6 @@ function veCD(ds){/* gop cac may: cong nick/bai, trung binh co trong so */
   (th.length?`<details class="the"><summary>📋 Danh sách chủ đề thử (${th.length})</summary>${th.map(x=>`<div class="dong"><b>${e(x.chu_de)}</b> <span class="nhan ${x.trang_thai==='bo'?'n-ngang':'n-chay'}">${e(x.trang_thai)}</span><br><small>từ ${e(x.bat_dau_thu||x.bat_dau||'')} · ${e(x.ly_do||'')}</small></div>`).join('')}</details>`:'')+
   (ls.length?`<details class="the"><summary>🕘 Thay đổi chủ đề gần đây</summary>${ls.map(x=>`<div class="dong"><b>${e(x.chu_de)}</b>: ${e(x.tu)} → ${e(x.toi)}<br><small>${e(x.ngay)} · ${e(x.so_lieu||'')}</small></div>`).join('')}</details>`:'')+
   `<div class="nho">Số lúc ${e(d0.luc||'')} · trọng số cập nhật ${e(d0.cap_nhat_trong_so||'?')}</div>`}
-function veTN(ds){
- const R=[];ds.forEach((d,i)=>(d&&d.ds||[]).forEach(x=>R.push({...x,may:DS_MAY[i].ma})));
- if(!R.length)return'<div class="the">Chưa có thí nghiệm nào.</div>';
- const chay=x=>!x.tong_ngay||x.ngay_qua<x.tong_ngay;R.sort((a,b)=>chay(b)-chay(a));   // 22/12: dang chay len dau
- return R.map(x=>{const [nh,cl]=NHAN[x.ket_luan]||[x.ket_luan,'n-ngang'],T=x.T,C=x.C,pt=x.tong_ngay?Math.min(100,100*x.ngay_qua/x.tong_ngay):0;
-  const t=v=>v==null||Math.abs(v)<1.96?'':` <span class="${v>0?'len':'xuong'}">●</span>`;
-  return `<div class="the"><div class="nho">${x.may} · ${e(x.bat_dau)} → ${e(x.ngay_so||'?')} · ${x.tong_ngay&&x.ngay_qua>=x.tong_ngay?'đã đủ ngày':'ngày '+x.ngay_qua+(x.tong_ngay?'/'+x.tong_ngay:'')}</div>
-  <div style="margin:4px 0"><b>${e(x.ten)}</b></div><span class="nhan ${cl}">${nh}</span>
-  <div class="nho">${x.ket_luan==='thieu_so'?'Chưa thể chốt. Kiểm tra trùng nick, đủ 15 nick và 30 bài mỗi bên, ít nhất 80% có số chính.':x.ngay_qua<x.tong_ngay?'Đang theo dõi, chờ đến ngày so.':'Kiểm tra độ tuổi và mức tăng trước thử nghiệm trước khi áp dụng.'}</div>
-  <div class="ss"><span></span><span>🅣 Thử</span><span>🅒 Đối chứng</span>
-   <span>Nick có số follow</span><b>${T.n_fl}/${T.nick}</b><b>${C.n_fl}/${C.nick}</b><span>Nick có lượt đo</span><b>${T.nick_co_bai}/${T.nick}</b><b>${C.nick_co_bai}/${C.nick}</b>
-   <span>Tỷ lệ nick tăng</span><b>${T.n_fl&&T.ty_le_tang!=null?f(T.ty_le_tang,1)+'%':'–'}</b><b>${C.n_fl&&C.ty_le_tang!=null?f(C.ty_le_tang,1)+'%':'–'}</b>
-   <span>Từ +10 follow/ngày</span><b>${T.n_fl?f(T.nhanh):'–'}</b><b>${C.n_fl?f(C.nhanh):'–'}</b>
-   <span>Lượt xem sau 48 giờ</span><b>${f(T.view_tv)}${t(x.t_view)}</b><b>${f(C.view_tv)}</b>
-   <span>Follow/nick/ngày</span><b>${f(T.fl_ngay,2)}${t(x.t_fl)}</b><b>${f(C.fl_ngay,2)}</b>
-   <span>% bài từ 1.000 xem</span><b>${f(T.pt_1k,1)}</b><b>${f(C.pt_1k,1)}</b><span>% bài 0 lượt xem</span><b>${f(T.pt_0view,1)}</b><b>${f(C.pt_0view,1)}</b></div>
-  ${x.tong_ngay?`<div class="thanh"><i style="width:${pt}%"></i></div>`:''}
-  <div class="nho" style="margin-top:6px">Chấm theo ${x.chi_so_chinh==='fl'?'follow mỗi ngày':'lượt xem sau 48 giờ'}. Dấu ● là chênh lệch khá rõ, ít khả năng do may rủi.</div>
-  ${ADMIN&&['thang','thua','trai_chieu','ngang'].includes(x.ket_luan)?`<a class="nut" href="${DS_MAY.find(m=>m.ma===x.may).goc}/chat?nhap=${encodeURIComponent('Thí nghiệm "'+x.ma+'" ('+x.ten+') web báo '+nh+'. Xem số rồi đề xuất áp/bỏ (ngắn): ')}">💬 Quyết với Claude</a>`:''}</div>`}).join('')+
-  '<div class="nho">Mỗi nhóm cần ít nhất 15 nick có bài đo được và 30 bài. Nếu đo follow thì cần 15 nick có số follow. Chỉ số chính quyết định kết quả. Cần đối chiếu tuổi nick và chủ đề trước khi áp dụng.</div>'}
 function veTL(ds){
  const tl=[],db=[],stNg=[],ngNo=[],sk=[];
  ds.forEach((d,i)=>{if(!d)return;const m=DS_MAY[i];
@@ -1033,7 +1014,7 @@ def gemini_them_viec(kieu: str, noi_dung: str, ai: str = "") -> dict:
 def trang_nghien_cuu(admin: bool, qua_internet: bool) -> bytes:
     than = ('<div class="chon"><button data-m="cd">🎯 Chủ đề</button><button data-m="tn">🧪 Thí nghiệm</button>'
             '<button data-m="tl">💡 Phát hiện</button>' + ('<button data-m="gm">🎬 Gemini YT</button>' if admin else "") + '</div><div id="noi"><div class="tai">Đang tải…</div></div>')
-    return khung("Nghiên cứu", than, "nc", admin, qua_internet, js=JS_NC, css_them=CSS_NC)
+    return khung("Nghiên cứu", than, "nc", admin, qua_internet, js=JS_TN + JS_NC, css_them=CSS_NC)
 
 
 # ---------- trang Lenh nhanh (12/12, admin) ----------

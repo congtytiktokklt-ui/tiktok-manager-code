@@ -43,21 +43,31 @@ if (-not $p) { "LOI: khong thay cua so app"; exit 2 }
 $h = $p.MainWindowHandle; $nho = [P.W]::IsIconic($h)
 if ($nho) { [void][P.W]::ShowWindowAsync($h, 4); Start-Sleep -Milliseconds 800 }
 $w = $A::FromHandle($h)
+# Trang dang mo (ten muc menu dang sang)
+function TrangNay() { foreach ($e in $w.FindAll($CD, (Loc $A::ClassNameProperty "sb-item active"))) { return $e.Current.Name } }
 function Loc($thuoc, $gia) { New-Object System.Windows.Automation.PropertyCondition($thuoc, $gia) }
 function Bam($e) { $e.GetCurrentPattern($IP).Invoke() }
-$cu = $null
-foreach ($e in $w.FindAll($CD, (Loc $A::ClassNameProperty "sb-item active"))) { $cu = $e.Current.Name }
+$cu = TrangNay
 try {
   if ($cu -ne "Proxy YouTube") {
-    $m = $w.FindFirst($CD, (Loc $A::NameProperty "Proxy YouTube"))
-    if (-not $m) { "LOI: khong thay menu Proxy YouTube"; exit 3 }
+    # 22/12 21:46-22:01: tim 1 lan khong thay la bo → 4 luot lien khong bam duoc. Gio thu lai toi 20 giay.
+    $m = $null
+    for ($i = 0; $i -lt 20 -and -not $m; $i++) {
+      if ($i) { Start-Sleep -Seconds 1; $w = $A::FromHandle($h) }
+      $m = $w.FindFirst($CD, (Loc $A::NameProperty "Proxy YouTube"))
+    }
+    if (-not $m) { "LOI: khong thay menu Proxy YouTube (cua so co $($w.FindAll($CD, [System.Windows.Automation.Condition]::TrueCondition).Count) phan tu, thu nho=$nho)"; exit 3 }
+    if (-not $cu) { $cu = TrangNay }
     Bam $m
+    # Trang Profiles cung co nut 'Kiem tra': phai doi chuyen trang xong moi tim nut, khong thi bam nham.
+    for ($i = 0; $i -lt 40 -and (TrangNay) -ne "Proxy YouTube"; $i++) { Start-Sleep -Milliseconds 250 }
+    if ((TrangNay) -ne "Proxy YouTube") { "LOI: khong chuyen duoc sang trang Proxy YouTube"; exit 5 }
   }
   $ten = "Ki" + [char]0x1EC3 + "m tra"; $nut = $null
   for ($i = 0; $i -lt 20 -and -not $nut; $i++) {
     Start-Sleep -Milliseconds 500
     foreach ($e in $w.FindAll($CD, (Loc $A::NameProperty $ten))) {
-      if ($e.Current.ControlType -eq [System.Windows.Automation.ControlType]::Button -and $e.Current.IsEnabled) { $nut = $e } }
+      if ($e.Current.ControlType -eq [System.Windows.Automation.ControlType]::Button -and $e.Current.IsEnabled -and $e.Current.ClassName -like "*ui-btn-primary*") { $nut = $e } }
   }
   if (-not $nut) { "LOI: khong thay nut Kiem tra"; exit 4 }
   Bam $nut; "DA BAM"

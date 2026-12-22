@@ -236,12 +236,13 @@ def doc(fl, kv, gan, tuoi, den, du):
         return {"loi_doc":"Chờ quét đủ số người theo dõi hôm nay."}
     try:
         import db_app, nhom_thu, kho_kenh
-        from tool_profile import bao_ve_kenh
         tu = (dt.date.fromisoformat(den)-dt.timedelta(days=7)).isoformat()
         with closing(db_app.ket_noi()) as c:
             lich,loi = kiem_lich(c,tu,den)
-        giu = set(bao_ve_kenh.danh_sach()) | nhom_thu.tn_dang_chay()
-        tep = Path(__file__).resolve().parents[1]/"data"/"dieu_tiet"/"trang_thai.json"
+        data = Path(__file__).resolve().parents[1]/"data"
+        bao_ve = json.loads((data/"nick_bao_ve.json").read_text(encoding="utf8"))
+        giu = {int(k) for k in bao_ve["nick"]} | nhom_thu.tn_dang_chay()
+        tep = data/"dieu_tiet"/"trang_thai.json"
         tt = json.loads(tep.read_text(encoding="utf8")) if tep.exists() else {}
         loi.update(int(k) for k,v in tt.items() if k.isdecimal() and "141" in (v.get("ly_do") or ""))
         cam = {ten(k) for k in kho_kenh.doc_danh_gia_cd()["cam"]}

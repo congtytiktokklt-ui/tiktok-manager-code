@@ -30965,15 +30965,26 @@
   "ten": "Prospector Tuck",
   "dat": true,
   "diem": 8.0,
-  "chu_de_lon": "lich su",
-  "ngach_nho": "metal detecting",
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "bottle digging and metal detecting",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Metal detecting at an old farm from the 1700s.",
-  "goi_y_caption": "Metal detecting an 1700s farm brings up some amazing old relics! 😱🪙",
-  "ly_do": "Video tìm kiếm đồ cổ bằng máy dò kim loại không vi phạm chính sách.",
-  "gemini4": null,
+  "hook_3s": "Finally opening this 1940s fridge!",
+  "goi_y_caption": "Opening a 1940s fridge found in the woods! #shorts",
+  "ly_do": "Video thoa man cac tieu chi kiem duyet, co noi dung dao bo tim do co hap dan.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay thật quá trình dò kim loại tìm cổ vật thế kỷ 18-19 tại trang trại cổ, nội dung lịch sử hấp dẫn, không dính watermark hay vi phạm.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
   "videos": [
    {
     "dat": true,
@@ -31004,9 +31015,39 @@
     "ly_do": "Video noi ve viec do kim loai tim do co lich su, phu hop lam noi dung thu vi.",
     "url": "https://www.youtube.com/watch?v=MYC2SRNNWJ0",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "bottle digging and metal detecting",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Finally opening this 1940s fridge!",
+    "goi_y_caption": "Opening a 1940s fridge found in the woods! #shorts",
+    "ly_do": "Video thoa man cac tieu chi kiem duyet, co noi dung dao bo tim do co hap dan.",
+    "url": "https://www.youtube.com/watch?v=LPNqfa9XyX4",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "lich su",
+    "ngach_nho": "metal detecting",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video shows a metal detectorist searching an old 1700s colonial farm, immediately establishing an intriguing historical treasure hunt.",
+    "goi_y_caption": "Uncovering history piece by piece! 🪙✨ Metal detecting at a 1700s colonial farm yielded some incredible old relics. #metaldetecting #history #treasurehunting #relics",
+    "ly_do": "Video thoa man cac tieu chi, noi dung tim kiem do co lich su hap dan va khong vi pham chinh sach.",
+    "url": "https://www.youtube.com/watch?v=MYC2SRNNWJ0",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-22T22:30:55"
+  "luc": "2026-12-22T22:32:54"
  },
  "UCzxYRMtFxOFzLshCtkwDRNg": {
   "cid": "UCzxYRMtFxOFzLshCtkwDRNg",
@@ -31381,5 +31422,219 @@
    }
   ],
   "luc": "2026-12-22T22:37:02"
+ },
+ "UCik4smzw3Bg_BidcJJQf2JA": {
+  "cid": "UCik4smzw3Bg_BidcJJQf2JA",
+  "handle": "@ItKnowsYoureThere",
+  "ten": "It Knows You're There",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "satisfying",
+  "ngach_nho": "satisfying pipe unclogging",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Ranking Satisfying Pipe Unclogging",
+  "goi_y_caption": "Which pipe unclogging was the most satisfying? 👷🏼‍♂️🛠️ #satisfying #shorts",
+  "ly_do": "Video tổng hợp các màn thông ống nước thỏa mãn, nội dung hấp dẫn và không vi phạm chính sách.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "satisfying pipe unclogging",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Ranking Satisfying Pipe Unclogging",
+    "goi_y_caption": "Which pipe unclogging was the most satisfying? 👷🏼‍♂️🛠️ #satisfying #shorts",
+    "ly_do": "Video tổng hợp các màn thông ống nước thỏa mãn, nội dung hấp dẫn và không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=rch_fX0x56k",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "funny pranks",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Ranking viral fake snake pranks on the golf course with funny reactions.",
+    "goi_y_caption": "These fake snake pranks on the golf course are too funny! Which one scared you the most? 🐍😂 #shorts #pranks #funny",
+    "ly_do": "Video tổng hợp các pha prank rắn giả hài hước, phù hợp đăng kênh TikTok giải trí.",
+    "url": "https://www.youtube.com/watch?v=ZgUNe39AD_M",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T22:37:18"
+ },
+ "UCQa3em7deKgeVNTF6xL_Z4A": {
+  "cid": "UCQa3em7deKgeVNTF6xL_Z4A",
+  "handle": "@GliderGuy",
+  "ten": "Glider Guy",
+  "dat": false,
+  "diem": 1.0,
+  "chu_de_lon": "the thao",
+  "ngach_nho": "YouTube creator history",
+  "faceless": false,
+  "co_watermark": true,
+  "vi_pham": [
+   "co_watermark",
+   "talking-head expert/personal-brand vlog"
+  ],
+  "hook_3s": "FGTeeV's dad is finally back on the channel, but he's different now",
+  "goi_y_caption": "What happened to FGTeeV's dad? #fgteev #gaming #nostalgia",
+  "ly_do": "Video có logo hoặc dấu của nền tảng khác.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "YouTube creator history",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": true,
+    "vi_pham": [
+     "co_watermark"
+    ],
+    "hook_3s": "FGTeeV's dad is finally back on the channel, but he's different now",
+    "goi_y_caption": "What happened to FGTeeV's dad? #fgteev #gaming #nostalgia",
+    "ly_do": "Video có chứa watermark của TikTok ở góc màn hình trái.",
+    "url": "https://www.youtube.com/watch?v=FULSwOwTtuk",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "chu_de_lon": "hai",
+    "ngach_nho": "cartoon analysis",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "Cartoon Beatbox Battles is officially over...",
+    "goi_y_caption": "What really happened to Cartoon Beatbox Battles? #usa",
+    "ly_do": "Video này thuộc dạng vlog nói chuyện cá nhân (talking-head expert/personal-brand vlog).",
+    "url": "https://www.youtube.com/watch?v=VZV9GL3wp_4",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T22:33:57"
+ },
+ "UCLWvIB80ANqrEJhzYzfkgGA": {
+  "cid": "UCLWvIB80ANqrEJhzYzfkgGA",
+  "handle": "@FamilyGamesMedia",
+  "ten": "Family Games Media",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "do an",
+  "ngach_nho": "funny snack unboxing prank",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "A family members pull a prank box and get whipped cream on their faces.",
+  "goi_y_caption": "Surprise snack box prank gone wrong! 😂",
+  "ly_do": "Video giai tri hai huoc ve tro đu đan nhe nhang phu hop lam noi dung re-up.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video thu thach nhay nhan tien cua gia dinh rat vui nhon, de hieu bang hinh anh va khong co watermark.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "other",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "do an",
+    "ngach_nho": "funny snack unboxing prank",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A family members pull a prank box and get whipped cream on their faces.",
+    "goi_y_caption": "Surprise snack box prank gone wrong! 😂",
+    "ly_do": "Video giai tri hai huoc ve tro đu đan nhe nhang phu hop lam noi dung re-up.",
+    "url": "https://www.youtube.com/watch?v=zmDkQy03LI4",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "family challenge game",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Gia đình tham gia thử thách nhảy nhận tiền trên thảm cực kỳ vui nhộn và bất ngờ.",
+    "goi_y_caption": "Cười té ghế với thử thách nhảy lấy tiền của cả nhà! 🤣💸 Bạn đoán ai là người may mắn nhất? #FamilyGames #Challenges",
+    "ly_do": "Video ghi lại trò chơi gia đình vui nhộn, không vi phạm chính sách và có tính giải trí cao.",
+    "url": "https://www.youtube.com/watch?v=_9qYfPo0WVA",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T22:34:37"
+ },
+ "UC-lEU468z8vnOrNby9zkuhg": {
+  "cid": "UC-lEU468z8vnOrNby9zkuhg",
+  "handle": "@ericdoeskettlebell",
+  "ten": "ericdoeskettlebell",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "the thao",
+  "ngach_nho": "kettlebell workout",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "In the 1960s, the 8-track tape was invented...",
+  "goi_y_caption": "Are you making this mistake with your kettlebell workouts? 💪 #fitness #kettlebells #legday",
+  "ly_do": "Video huong dan tap luyen the thao phu hop cho kenh re-post.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "kettlebell workout",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "In the 1960s, the 8-track tape was invented...",
+    "goi_y_caption": "Are you making this mistake with your kettlebell workouts? 💪 #fitness #kettlebells #legday",
+    "ly_do": "Video huong dan tap luyen the thao phu hop cho kenh re-post.",
+    "url": "https://www.youtube.com/watch?v=CscnYIDSRq8",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "kettlebell workout",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A man starts performing a kettlebell windmill exercise in a home gym setting.",
+    "goi_y_caption": "Great kettlebell session to build strength and stability! #kettlebell #workout #fitness",
+    "ly_do": "Video huong dan tap luyen the thao voi ta chuong phu hop dang lai tren TikTok.",
+    "url": "https://www.youtube.com/watch?v=d-ldIwrQ_eA",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-22T22:37:36"
  }
 }

@@ -19,7 +19,7 @@ import lua_chu_de as l
 from unittest.mock import patch
 class KetNoi:
     def close(self): pass
-with patch("db_app.ket_noi",return_value=KetNoi()), patch.object(l,"kiem_lich",return_value=({},set())):
+with patch("db_app.ket_noi",return_value=KetNoi()), patch.object(l,"kiem_lich",return_value=({},set())), patch("pathlib.Path.read_text",return_value='{"nick":{}}'):
     r=l.doc({},{},{},{},"2026-12-22",True)
     assert "loi_doc" not in r
 """

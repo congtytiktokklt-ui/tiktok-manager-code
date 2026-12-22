@@ -156,6 +156,17 @@
    "gioi_han_phut": 30
   },
   {
+   "ten": "don cache CN 15h10",
+   "may": "ca",
+   "lenh": "scripts\\don_cache.py --that",
+   "log": "data\\don_cache\\log_task.txt",
+   "kieu": "tuan",
+   "thu": "Sunday",
+   "gio": "15:10",
+   "gioi_han_phut": 90,
+   "ghi_chu": "22/12 nguoi dung duyet: moi tuan xoa bo nho dem trinh duyet profile (giu cookie/dang nhap, bo qua profile dang mo). 15h = gio it bai nhat."
+  },
+  {
    "ten": "web bang dieu khien",
    "may": "ca",
    "kieu": "dang_nhap",

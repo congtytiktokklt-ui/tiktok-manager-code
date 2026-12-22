@@ -1034,7 +1034,53 @@ def tach_link_kenh(muc: str) -> list[dict]:
     return [x for i, x in enumerate(ra) if x not in ra[:i]][:3]
 
 
+def _sub_web(cid: str) -> int | None:
+    import tim_link_yt as t
+    try:
+        t.cho_yt()
+        return t.sub_tu_trang(t.ss().get(f"https://www.youtube.com/channel/{cid}?hl=en&gl=US", timeout=30).text)
+    except Exception:
+        return None
+
+
+def _doc_kenh_mau_web(tham_so: dict) -> dict | None:
+    """Nhu doc_kenh_mau nhung qua yt-dlp: dung khi het luot YouTube API (22/12: link nguoi dung gui bao 'khong mo duoc')."""
+    import yt_dlp
+    import tim_link_yt as t
+    opt = {"extract_flat": True, "playlistend": 30, "quiet": True, "no_warnings": True, "ignoreconfig": True, "skip_download": True, "logger": t._Im()}
+    def doc(url):
+        t.cho_yt()
+        try:
+            with yt_dlp.YoutubeDL(opt) as y: return y.extract_info(url, download=False) or {}
+        except Exception: return {}
+    if "video" in tham_so:
+        cid = doc(f"https://www.youtube.com/watch?v={tham_so['video']}").get("channel_id")
+        if not cid: return None
+        tham_so = {"id": cid}
+    duong = (f"channel/{tham_so['id']}" if tham_so.get("id") else tham_so["forHandle"] if tham_so.get("forHandle")
+             else f"user/{tham_so.get('forUsername')}")
+    trang = {tab: doc(f"https://www.youtube.com/{duong}/{tab}") for tab in ("shorts", "videos")}
+    d = next((x for x in trang.values() if x.get("channel_id")), None)
+    if not d: return None
+    # tab shorts khong cho do dai → coi la 30 giay
+    vids = [{"id": e["id"], "url": f"https://www.youtube.com/watch?v={e['id']}", "title": e.get("title") or "", "view": int(e.get("view_count") or 0),
+             "giay": int(e.get("duration") or (30 if tab == "shorts" else 600)), "tieng": ""}
+            for tab, x in trang.items() for e in x.get("entries") or [] if e.get("id")]
+    if not vids: return None
+    try: about = t.doc_about(d["channel_id"])
+    except Exception: about = {}
+    return {"cid": d["channel_id"], "handle": d.get("uploader_id") or "", "ten": d.get("channel") or "", "mo_ta": (about.get("mo_ta") or d.get("description") or "")[:400],
+            "tu_khoa_kenh": " ".join(d.get("tags") or [])[:300], "quoc_gia": about.get("quoc_gia") or "", "tieng": "",
+            "sub": d.get("channel_follower_count") or _sub_web(d["channel_id"]),
+            "trung_vi": int(stt.median(v["view"] for v in vids)), "giay": int(stt.median(v["giay"] for v in vids)),
+            "so_shorts": sum(v["giay"] <= 180 for v in vids), "so_video": len(vids), "video_mau": vids}
+
+
 def doc_kenh_mau(tham_so: dict) -> dict | None:
+    return _doc_kenh_mau_api(tham_so) or _doc_kenh_mau_web(tham_so)
+
+
+def _doc_kenh_mau_api(tham_so: dict) -> dict | None:
     if "video" in tham_so:
         v = ((_yt_get("videos", {"part": "snippet", "id": tham_so["video"]}) or {}).get("items") or [None])[0]
         if not v: return None
@@ -1168,7 +1214,7 @@ def nghien_cuu_chu_de(muc: str, hieu: dict, so: int = 12, that: bool = False) ->
         cid = k["cid"]
         ten = k.get("handle") or k.get("ten") or cid
         muc_kenh = {"cid": cid, "handle": k.get("handle"), "ten": ten,
-                    "sub": k.get("sub"), "trung_vi": k.get("trung_vi_chung")}
+                    "sub": k.get("sub") or (_sub_web(cid) if x.get("dat") else None), "trung_vi": k.get("trung_vi_chung")}
         if x.get("dat") is None:
             cho.append(ten)
             continue
@@ -1382,12 +1428,8 @@ def gon_hang_doi() -> None:
     """Kho chung gop 2 may de lai nhieu ban cua 1 viec (cho/dang_chay/xong) → giu 1 ban: xong moi nhat, roi toi cho."""
     hd = _doc_json(HANG_DOI, None)
     if not isinstance(hd, dict) or not hd.get("ds"): return
-    tot = {}
-    for i, x in enumerate(hd["ds"]):
-        k = (x.get("noi_dung"), x.get("luc") or x.get("ly_do"))
-        diem = (x.get("trang_thai") == "xong", x.get("xong_luc") or "", i)
-        if k not in tot or diem > tot[k][0]: tot[k] = (diem, i if k not in tot else tot[k][1], x)
-    gon = [v[2] for v in sorted(tot.values(), key=lambda v: v[1])]
+    import kho_chung
+    gon = kho_chung.gon_viec_gemini(hd["ds"])
     if len(gon) < len(hd["ds"]): _ghi_json(HANG_DOI, {**hd, "ds": gon})
 
 

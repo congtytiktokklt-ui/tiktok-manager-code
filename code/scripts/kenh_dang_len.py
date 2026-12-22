@@ -4,13 +4,15 @@ Bo loc cu chi hoi "kenh co nhieu view khong", khong hoi "dang len hay xuong". O 
   toc_do = view tang them moi gio cua 10 Shorts moi nhat giua 2 lan chup cach nhau >= 12 gio (co tu lan chup thu 2)
 CHI DOC YouTube, khong dung app. Luu data/kenh_dang_len/diem.json (diem moi nhat) + anh.jsonl (moi lan chup).
 
-    py -X utf8 scripts/kenh_dang_len.py cham          # chup + cham moi kenh gan duoc trong kho (kho_kenh.tim goi moi toi)
+    py -X utf8 scripts/kenh_dang_len.py cham          # chup + cham moi kenh gan duoc trong kho (chay tay, khong dat lich)
     py -X utf8 scripts/kenh_dang_len.py xem           # in bang diem kho
     py -X utf8 scripts/kenh_dang_len.py do-nick 300   # doi chieu: kenh cua nick dang chay len/xuong vs view TikTok
     py -X utf8 scripts/kenh_dang_len.py do-video 800  # doi chieu trong CUNG nick: video nguon vua dang YouTube (10 Shorts moi nhat) vs video cu
 
-KET QUA 22/12: do-nick 739 nick (M1 588 + M2 151) → kenh dang len KHONG hon (M1 33,0% vs 34,0% video >=1k; M2 6,8% vs 8,5%).
-→ KHONG gan diem nay vao chon kenh. Lich dang "popular" (bai nhieu view nhat truoc) nen kenh dang len hay xuong it anh huong.
+KET QUA 22/12 (chi tuong quan, khong phai A/B):
+- do-nick 739 nick: kenh dang len KHONG hon (video >=1k: M1 33,0% vs 34,0% kenh xuong; M2 6,8% vs 8,5%).
+- do-video 235 nick M1, so trong cung nick: video nguon moi vs cu ngang nhau (0,517 +- 0,031).
+→ KHONG gan diem nay vao chon kenh.
 """
 import collections, datetime as dt, json, os, random, statistics as st, sys, time
 from concurrent.futures import ThreadPoolExecutor

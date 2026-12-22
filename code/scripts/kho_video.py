@@ -140,7 +140,7 @@ def main():
             "so_chu": len(desc), "so_hashtag": desc.count("#"), "hashtag_yt": bool(YT_TAG.search(desc)), "emoji": bool(EMOJI.search(desc)),
             "cau_hoi": "?" in desc, "co_part": bool(re.search(r"\bpart\s*\d+|phần\s*\d+|\(\d+/\d+\)", desc, re.I)),
             "yt_id": yt, "yt_title": (gan[2] if gan else None), "nguon_dang": typ, "yt_giay": ydur or None, "yt_view": yview,
-            "tuoi_nguon_ngay": round((ct - (ts(ypub) or ct)) / 86400) if ypub else None, "render": rm, "source": gan[4] if gan else None,
+            "tuoi_nguon_ngay": round((ct - ts(ypub)) / 86400) if ypub and ts(ypub) else None, "render": rm, "source": gan[4] if gan else None,
             "chu_de": e.get("chu_de"), "kenh": e.get("kenh"), "kenh_sub": e.get("sub"), "lo": lo_cua(p), "chrome": str(chrome.get(p)),
             "nuoi": nuoi.get(p, "ngoai"), "post_order": lc[0], "content_type": lc[1], "chia_phan": bool(lc[2]), "ai_caption": bool(lc[3]),
             "newest_tn": p in newest, "folder": folder.get(p),

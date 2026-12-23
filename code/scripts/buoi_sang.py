@@ -1,4 +1,4 @@
-"""VIEC 7H SANG (Windows Task Scheduler goi tu dong). Claude doc bao cao luc 7:40 roi bao nguoi dung.
+"""VIEC BUOI SANG (Windows task 04:30 goi; 23/12 doi tu 07:00 de 7h40 nguoi dung xem web da co so moi).
 
     py -X utf8 -u scripts/buoi_sang.py            # THU: chi dem kho + suc chua Nord, in ke hoach (khong quet, khong tao)
     py -X utf8 -u scripts/buoi_sang.py --that     # lam that ca luot
@@ -202,6 +202,7 @@ def main():
                          f"- Tình hình đăng bài: {os.path.relpath(ttdb[-1], DA) if ttdb else 'chưa có'}", ""])
             ma_lx = chay(os.path.join(S, "do_luot_xem.py"))   # luot xem + co bi bop (API, khong mo trinh duyet)
             if ma_lx: time.sleep(900); ma_lx = chay(os.path.join(S, "do_luot_xem.py"))   # loi proxy → cho 15 phut, doc tiep
+            chay(os.path.join(S, "cong_ty.py"))   # 23/12: tinh lai so tren web ngay, khong doi luot :50
             dlx = doc_json(os.path.join(DA, "data", "luot_xem", f"diem_{DDMM}.json"), {})
             ghi_bao_cao(["## 1a. Lượt xem + cờ bị bóp (check_post)", f"- Mã thoát {ma_lx}" + (" (DỪNG vì lỗi proxy, đo chưa đủ)" if ma_lx else ""),
                          f"- Nick có video bị gắn cờ (không lên FYP / penalty): {len(dlx.get('nick_co_bop', []))}; không đọc được cờ (CHƯA RÕ, không phải sạch): {dlx.get('nick_mat_co', '?')}; không đọc được nick: {len(dlx.get('khong_doc_duoc', []))}",

@@ -167,7 +167,7 @@ def chay_bu_buoi_sang(that, dem):
     + task khong chay → tu chay lai task (cac buoc da xong tu bo qua / doc tiep). Toi da 2 lan/ngay."""
     bs = os.path.join(DA, "data", "buoi_sang")
     khoa, bc = os.path.join(bs, "dang_chay.lock"), os.path.join(bs, f"bao_cao_{DDMM}.md")
-    if not (7 <= dt.datetime.now().hour < 20) or not os.path.exists(khoa) or not os.path.exists(bc): return
+    if not (4 <= dt.datetime.now().hour < 20) or not os.path.exists(khoa) or not os.path.exists(bc): return
     if "BAO_CAO_XONG" in open(bc, encoding="utf-8", errors="replace").read(): return
     pid = open(khoa).read().strip()
     if pid.isdigit() and pid in subprocess.run(["tasklist", "/FI", f"PID eq {pid}"], capture_output=True, text=True).stdout: return

@@ -30,8 +30,8 @@ def main():
     if quet: lenh += ["--truoc", quet[-1]]
     if doc_cau_hinh().get("tu_xoa_video_bi_go"): lenh += ["--xoa-moi", "60"]
     # 06/12: task Windows bi giet o moc 6 tieng (06:30) khi dang cho proxy → khong co bao cao, web bao "LOI 267014".
-    # Tu dung truoc 05:50 (truoc lam moi app 06:15), van ghi bao cao phan da soi.
-    het = dt.datetime.now().replace(hour=5, minute=50, second=0, microsecond=0)
+    # Tu dung truoc 03:55 (23/12: lam moi app 04:00 + quet sang 04:30; truoc la 05:50), van ghi bao cao phan da soi.
+    het = dt.datetime.now().replace(hour=3, minute=55, second=0, microsecond=0)
     if het <= dt.datetime.now(): het += dt.timedelta(days=1)
     tien = subprocess.Popen(lenh, cwd=DA)
     try:
@@ -39,7 +39,7 @@ def main():
     except subprocess.TimeoutExpired:
         # giet ca cay tien trinh con (soi_studio_ca_lo) de khong de profile mo treo
         subprocess.run(["taskkill", "/PID", str(tien.pid), "/T", "/F"], capture_output=True)
-        ma = "dừng đúng giờ an toàn 05:50 (soi chưa hết danh sách)"; print(ma, flush=True)
+        ma = "dừng đúng giờ an toàn 03:55 (soi chưa hết danh sách)"; print(ma, flush=True)
     kq = {}
     for f in sorted(glob.glob(os.path.join(VP, "studio_*.jsonl")))[-2:]:
         for d in open(f, encoding="utf-8"):

@@ -339,7 +339,7 @@ def buoc_tiep(x, L, do_lai):
     if tt == "cho_bat": return f"Chờ bật (hẹn {L['cho_bat_ngay']} ngày sau gắn kênh)", "script (hen_bat_lich)"
     if tt == "soft_start":   # 10/12: so bai lay theo lich that (co nick duoc 2 bai tu dau — mien_soft_start)
         return f"{x['slot'] or 1} bài/ngày tới ngày {L['soft_start_ngay']}, theo dõi bài đầu", "script (dieu_tiet_bai)"
-    if tt == "chua_do": return "Chờ lượt đo view 07:00", "script (do_luot_xem)"
+    if tt == "chua_do": return "Chờ lượt đo view buổi sáng", "script (do_luot_xem)"
     if tt == "chua_dang": return "Bật mà chưa đăng được bài nào → xem lỗi đăng", "Phòng Kỹ thuật"
     if tt == "cham": return "Đổi kênh (luật thường trực ≤25/ngày)" if not x["bao_ve"] else "Nick bảo vệ: không đổi kênh, xem lại", "script (doi_kenh_tu_dong)"
     if tt == "bop":

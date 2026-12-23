@@ -984,10 +984,16 @@ setInterval(()=>{if(document.visibilityState==='visible'){DL={};ve()}},600000);
 """
 
 
+def kiem_gemini() -> dict:
+    """23/12: hoi han muc = goi agy CLI / may kia, mat 4–12 giay → nho 20 phut, het han van tra so cu ngay va hoi lai o nen."""
+    import cau_hinh_ai, web_do
+    return web_do._nho_tam("gem_kiem", 1200, lambda: cau_hinh_ai.kiem(thu_ket_noi=False))
+
+
 def du_lieu_gemini() -> dict:
     try:
         import gemini_youtube as gy
-        st = gy.trang_thai()
+        st = gy.trang_thai(kiem_gemini())
     except Exception as loi:
         st = {"loi": str(loi)}
     da_xem = {}

@@ -36557,5 +36557,149 @@
    }
   ],
   "luc": "2026-12-22T23:29:33"
+ },
+ "UCAS-5BwzOBas_KrgqidufYA": {
+  "cid": "UCAS-5BwzOBas_KrgqidufYA",
+  "handle": "@ThanhLê-b9d",
+  "ten": "Thanh Lê",
+  "diem": null,
+  "chu_de_lon": "the thao",
+  "ngach_nho": "bong chay nu va canh AI",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "video AI gia that",
+   "canh goi cam / phan cam",
+   "nhac ban quyen (Beat It - Michael Jackson)",
+   "clip the thao chuyen nghiep co ban quyen"
+  ],
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "bong chay nu va canh AI",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "video AI gia that",
+     "canh goi cam / phan cam",
+     "nhac ban quyen (Beat It - Michael Jackson)",
+     "clip the thao chuyen nghiep co ban quyen"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video ghep nhieu canh AI gia that va goi cam voi clip the thao co ban quyen, kem nhac nen ban quyen Beat It.",
+    "url": "https://www.youtube.com/watch?v=slVASTRLy30",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": false,
+  "ly_do": "Video ghep nhieu canh AI gia that va goi cam voi clip the thao co ban quyen, kem nhac nen ban quyen Beat It.",
+  "luc": "2026-12-23T08:19:05",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video ghep nhieu canh AI gia that va goi cam voi clip the thao co ban quyen, kem nhac nen ban quyen Beat It.",
+   "diem": 2,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "compilation",
+    "vi_pham": [
+     "video AI gia that",
+     "canh goi cam / phan cam",
+     "nhac ban quyen (Beat It - Michael Jackson)",
+     "clip the thao chuyen nghiep co ban quyen"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCa5BzseAL8qJbNlV8BkL5BA": {
+  "cid": "UCa5BzseAL8qJbNlV8BkL5BA",
+  "handle": "@playallout",
+  "ten": "All Out",
+  "diem": null,
+  "chu_de_lon": "sinh ton / cau ca",
+  "ngach_nho": "game cau ca Fishermon",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 5,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "game cau ca Fishermon",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "What happens if you bring a secret boss fish to its own boss fight?",
+    "goi_y_caption": "Lava Hydra vs Lava Hydra in Fishermon! Who wins?",
+    "ly_do": "Video game cau ca phong cach hoat hinh, noi dung de hieu nhung khong phai video thuc te nen tiem nang tang follow o muc trung binh.",
+    "url": "https://www.youtube.com/watch?v=E-eobbbxizM",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video game cau ca phong cach hoat hinh, noi dung de hieu nhung khong phai video thuc te nen tiem nang tang follow o muc trung binh.",
+  "luc": "2026-12-23T08:19:05",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video game cau ca phong cach hoat hinh, noi dung de hieu nhung khong phai video thuc te nen tiem nang tang follow o muc trung binh.",
+   "diem": 5,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCSwEirymW6bskjgrn8WGrxg": {
+  "cid": "UCSwEirymW6bskjgrn8WGrxg",
+  "handle": "@RankRiftX1",
+  "ten": "Rank Rift",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "xếp hạng fail parkour / meme siêu anh hùng",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "xếp hạng fail parkour / meme siêu anh hùng",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Cô gái chạy đà rồi va vào tường xốp, đóng băng thành The Flash.",
+    "goi_y_caption": "Which superhero fail was the funniest? 😂 #parkour #fail #superhero #ranking #funny",
+    "ly_do": "Video tổng hợp các pha trượt ngã hài hước lồng ghép hiệu ứng siêu anh hùng vui nhộn, hợp thị hiếu TikTok US.",
+    "url": "https://www.youtube.com/watch?v=blQIaxfTAQo",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video tổng hợp các pha trượt ngã hài hước lồng ghép hiệu ứng siêu anh hùng vui nhộn, hợp thị hiếu TikTok US.",
+  "luc": "2026-12-23T08:19:05",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video tổng hợp các pha trượt ngã hài hước lồng ghép hiệu ứng siêu anh hùng vui nhộn, hợp thị hiếu TikTok US.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "compilation",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
  }
 }

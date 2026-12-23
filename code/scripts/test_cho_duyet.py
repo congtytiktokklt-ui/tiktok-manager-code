@@ -28,5 +28,14 @@ class T(unittest.TestCase):
                 sys.argv = ["x", "han", "a", "bay", "cho so"]; self.assertEqual(cd.xu_ly(), 2)
             finally: cd.TEP, sys.argv = cu
 
+    def test_gan_ten(self):
+        cu = cd.ten_nick
+        try:
+            cd.ten_nick = lambda ps: {p: f"a{p}" for p in ps if p != 9}
+            self.assertRegex(cd.gan_ten("#29 hỏng, #299 lỗi, #29 lại, #9 lạ"), r"^#29 \(\S* ?@a29\) hỏng, #299 \(\S* ?@a299\) lỗi, #29 lại, #9 lạ$")
+            self.assertEqual(cd.gan_ten("#5 (M1 @x) ok"), "#5 (M1 @x) ok")
+            self.assertEqual(cd.gan_ten("#1 #2 #3 #4 #5"), "#1 #2 #3 #4 #5")
+        finally: cd.ten_nick = cu
+
 
 if __name__ == "__main__": unittest.main()

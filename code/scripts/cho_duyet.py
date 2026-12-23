@@ -23,6 +23,7 @@ from __future__ import annotations
 import datetime as dt
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -161,6 +162,36 @@ def nha_viec_ket(gio: float = 2.0) -> list[str]:
     return ra
 
 
+def ten_nick(pids) -> dict[int, str]:
+    """{id: @} doc tu app MAY NAY; app khong doc duoc → {}."""
+    ra = {}
+    try:
+        sys.path.insert(0, os.path.join(DA, "scripts"))
+        import db_app
+        c = db_app.ket_noi()
+        for p in pids:
+            r = c.execute("select tiktok_account from profiles where id=?", (p,)).fetchone()
+            u = (json.loads((r and r[0]) or "{}").get("user") or {}).get("uniqueId")
+            if u: ra[p] = u
+        c.close()
+    except Exception: pass
+    return ra
+
+
+def gan_ten(chu: str, toi_da: int = 4) -> str:
+    """'#299' → '#299 (M2 @abc)' o lan nhac dau (23/12: M1 va M2 trung so nick, o "#299" trong app lai la so thu tu → nguoi dung tuong tin sai).
+    Tin nhac hon toi_da nick thi de nguyen cho gon."""
+    mau = r"#(\d+)\b(?!\s*\()"
+    pids = list(dict.fromkeys(int(x) for x in re.findall(mau, chu)))
+    if not pids or len(pids) > toi_da: return chu
+    ten = ten_nick(pids)
+    try:
+        with open(os.path.join(DA, "data", "may.json"), encoding="utf-8") as f: may = json.load(f).get("ma_may", "")
+    except (OSError, ValueError): may = ""
+    for p, u in ten.items(): chu = re.sub(rf"#{p}\b(?!\s*\()", f"#{p} ({may} @{u})".replace("( ", "("), chu, count=1)
+    return chu
+
+
 def main() -> int:
     with khoa_so():
         ma = xu_ly()
@@ -194,7 +225,7 @@ def xu_ly() -> int:
         if (d.get(ma) or {}).get("phien_giao"):
             print("Việc đang chờ kết quả, giữ nguyên để tránh giao trùng.")
             return 1
-        v = {"viec": a[2], "de_xuat": a[3] if len(a) > 3 else "", "tu_ngay": dt.date.today().isoformat(),
+        v = {"viec": gan_ten(a[2]), "de_xuat": a[3] if len(a) > 3 else "", "tu_ngay": dt.date.today().isoformat(),
              "loai": "theo_doi" if "--theo-doi" in sys.argv else "quyet", "da_nhac_qua_han": False}
         if (d.get(ma) or {}).get("tu_ngay"): v["tu_ngay"] = d[ma]["tu_ngay"]   # 22/12: ghi de khong duoc lam viec cu thanh moi
         han = next((x[6:] for x in sys.argv if x.startswith("--han=")), "")

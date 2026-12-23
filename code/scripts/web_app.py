@@ -127,7 +127,7 @@ function layMay(api,fn,ms){const K=m=>'v1|'+m.goc+'|'+api+(api==="chu-de"||api==
  ds=DS_MAY.map(m=>{if(["live","chu-de","thi-nghiem"].includes(api))return null;try{return JSON.parse(localStorage.getItem(K(m))||'null')}catch(e){return null}}),
  goi=()=>{if(DS_MAY.every((m,j)=>ds[j]||xong[j])||(api==="live"&&ds.some(Boolean)&&!document.querySelector("#noi")?._h))try{fn(ds.slice(),xong.slice())}catch(e){console.error(e)}};
  goi();
- return Promise.all(DS_MAY.map((m,i)=>{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms||(api==="chu-de"?25000:api==="live"?20000:9000));
+ return Promise.all(DS_MAY.map((m,i)=>{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms||(["chu-de","nghien-cuu","gemini"].includes(api)?25000:api==="live"?20000:9000));
   return fetch(m.goc+'/app/api/'+api,{cache:'no-store',signal:ac.signal,redirect:'manual'}).then(r=>{if(!r.ok)throw r.status;return r.json()})
   .then(d=>{if(api==="live"&&d?.may?.ma_may!==m.ma)throw Error("Sai máy");ds[i]=d;if(api==="live"||api==="chu-de"||api==="thi-nghiem")return;try{localStorage.setItem(K(m),JSON.stringify(d))}catch(e){}})
   .catch(x=>{if(x===0||x===401||x===403)Object.keys(localStorage).filter(z=>z.startsWith('v1|')).forEach(z=>localStorage.removeItem(z));ds[i]=null})
@@ -1039,7 +1039,7 @@ def ten_js() -> str:
     import chu_de_lon
     return ("const TEN_VN=" + json.dumps(chu_de_lon.bang_ten(), ensure_ascii=False).replace("</", "<\\/")
             + ",vn=s=>TEN_VN[s]||(/ › /.test(s||'')?s.split(' › ').map(x=>TEN_VN[x]||x).join(' › '):s||''),"
-            "vnCau=s=>String(s||'').replace(/ = ([^:]+(?:: gym)?):/,(m,t)=>': '+vn(t)+',').replace(/ — đủ$/,'').replace(/ fl\\/nick\\/ngày/g,' follow/nick/ngày');\n")
+            "vnCau=s=>String(s||'').replace(/ = (.+?):(?= \\d+ nick| ≥)/,(m,t)=>': '+vn(t)+',').replace(/ — đủ$/,'').replace(/ fl\\/nick\\/ngày/g,' follow/nick/ngày');\n")
 
 
 def trang_nghien_cuu(admin: bool, qua_internet: bool) -> bytes:

@@ -1273,6 +1273,11 @@ def main() -> None:
                     import web_app
                     web_app.live()
                 except (Exception, SystemExit): pass
+            if lan % 16 == 0:   # 23/12: 32 phut/lan tinh san trang Nghien cuu (lan dau 9–11 giay)
+                try:
+                    import web_do
+                    web_do.chu_de(); web_do.nghien_cuu(); web_do.thi_nghiem()
+                except (Exception, SystemExit): pass
             lan += 1
             try:
                 import web_quyen

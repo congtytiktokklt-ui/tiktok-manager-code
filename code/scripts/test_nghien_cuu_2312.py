@@ -21,11 +21,25 @@ class NghienCuu(unittest.TestCase):
             self.assertEqual({x["cid"] for x in kho_kenh.kho()}, {"b"})
             self.assertEqual({x["cid"] for x in kho_kenh.kho(cho_soat=True)}, {"a", "c"})
 
+    def test_tra_so_cu_ngay(self):
+        import threading, time, web_do
+        xong = threading.Event(); web_do._nho["_thu"] = (time.time() - 700, "cu")
+        def ham(): xong.wait(5); return "moi"
+        t0 = time.time(); self.assertEqual(web_do._nho_tam("_thu", 600, ham), "cu"); self.assertLess(time.time() - t0, 1)
+        xong.set()
+        for _ in range(50):
+            if web_do._nho["_thu"][1] == "moi": break
+            time.sleep(0.05)
+        self.assertEqual(web_do._nho_tam("_thu", 600, ham), "moi")
+        web_do._nho["_thu"] = (time.time() - 9999, "qua cu"); self.assertEqual(web_do._nho_tam("_thu", 600, lambda: "tinh lai"), "tinh lai")
+        web_do._nho.pop("_thu")
+
     @unittest.skipUnless(shutil.which("node"), "can node")
     def test_ten_co_dau(self):
         ma = web_app.ten_js() + "const a=require('node:assert/strict');a.equal(vn('quân sự › quan doi chung'),'quân sự › quân đội chung');a.equal(vn('la'),'la');" \
              "a.equal(vnCau('Chủ đề = trẻ: gym: 18 nick, +1.48 fl/nick/ngày (chỉ 0.29 lần cả máy) — đủ'),'Chủ đề: trẻ: gym, 18 nick, +1.48 follow/nick/ngày (chỉ 0.29 lần cả máy)');" \
              "a.equal(vnCau('Chủ đề = hài: 84 nick, +1.32 fl/nick/ngày'),'Chủ đề: hài, 84 nick, +1.32 follow/nick/ngày');"
+        ma += "a.equal(vnCau('Chủ đề = trẻ: gaming: 58 nick, +1.31'),'Chủ đề: trẻ: gaming, 58 nick, +1.31');a.equal(vnCau('Bài/ngày = ~2/ngay: ≥15 ngày TB +0.56'),'Bài/ngày: ~2/ngay, ≥15 ngày TB +0.56');"
         r = subprocess.run(["node", "-"], input=ma, encoding="utf-8", capture_output=True); self.assertEqual(r.returncode, 0, r.stderr[-600:])
 
 

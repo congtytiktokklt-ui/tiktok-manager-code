@@ -133,6 +133,9 @@ def main():
     if not api_song():
         ghi("🔴 App có chạy nhưng KHÔNG trả lời (có thể treo) — không tự giết, cần xem tay", True); return
 
+    try: kiem_deepseek(that)   # 23/12: truoc nhanh "loi tai hang loat → return" de luc nao cung kiem
+    except Exception as e: ghi(f"kiem_deepseek lỗi: {e}")
+
     import su_co_dang
     from contextlib import closing
     with closing(db_app.ket_noi()) as c:
@@ -159,6 +162,28 @@ def main():
     except Exception as e: ghi(f"giet_ytdlp_treo lỗi: {e}")
     try: chay_bu_buoi_sang(that, dem)
     except Exception as e: ghi(f"chay_bu_buoi_sang lỗi: {e}")
+
+
+def kiem_deepseek(that):
+    """23/12: DeepSeek het tien tu 11:11 (loi 402) → app dang bang tieu de goc, khong ai hay. Doc phan cuoi nhat ky app:
+    luot tao tieu de GAN NHAT la 402 → dua len Can quyet; da tao lai duoc → tu go."""
+    import cho_duyet
+    tep = os.path.expandvars(r"%APPDATA%\tiktokmanager\logs\app.log")
+    with open(tep, "rb") as f:
+        f.seek(0, 2); f.seek(max(0, f.tell() - 3_000_000)); L = f.read().decode("utf-8", "replace").splitlines()
+    kq = [l for l in L if "Content AI:" in l or "Insufficient Balance" in l]
+    if not kq: return
+    het = "Insufficient Balance" in kq[-1]; n = sum("Insufficient Balance" in l for l in kq)
+    import socket
+    ma = "deepseek_het_tien_" + json.load(open(os.path.join(DA, "data", "may.json"), encoding="utf-8")).get("ma_may", socket.gethostname()).lower()
+    co = ma in cho_duyet.doc()
+    if not that: print("THỬ — DeepSeek", "HẾT TIỀN" if het else "ổn", n); return
+    lenh = [sys.executable, "-X", "utf8", os.path.join(S, "cho_duyet.py")]
+    if het:
+        ghi(f"🔴 DeepSeek hết tiền: {n} bài gần đây đăng bằng tiêu đề gốc", True)
+        if not co: subprocess.run([*lenh, "them", ma, "DeepSeek hết tiền, bài đang đăng bằng tiêu đề gốc thay vì tiêu đề AI", "Nạp thêm tiền vào tài khoản DeepSeek"], cwd=DA, timeout=120, creationflags=0x08000000)
+    elif co:
+        subprocess.run([*lenh, "xong", ma, "DeepSeek đã chạy lại"], cwd=DA, timeout=120, creationflags=0x08000000)
 
 
 def chay_bu_buoi_sang(that, dem):

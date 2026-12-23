@@ -18,7 +18,7 @@ from tai_truoc import doc, ghi, hoi
 TEP = os.path.join(DA, "data", "thi_nghiem_video_hot_2312.json")
 KHO = os.path.join(DA, "data", "video_hot"); SO = os.path.join(KHO, "so_video.json"); DS = os.path.join(KHO, "pho_bien.json")
 tt.KHO, tt.PX = KHO, os.path.join(KHO, "suc_khoe_proxy.json")
-VIEW_MIN, GIAY, CAN_CO, NGAY_TRU, LUONG, TRAN_LUOT, NGAY_THU = 30_000, (5, 180), 10, 2, 2, 12, 6
+VIEW_MIN, GIAY, CAN_CO, NGAY_TRU, TRAN_LUOT, NGAY_THU = 30_000, (5, 180), 10, 2, 8, 6
 
 
 def may_nay(): return doc(os.path.join(DA, "data", "may.json"), {}).get("ma_may")
@@ -118,13 +118,15 @@ def lam(that, chi=None):
     def mot(a):
         p, v = a; dich = os.path.join(KHO, "nick", str(p), tt.ten_tep(v[1]) + ".mp4")
         if os.path.exists(dich): dich = f"{dich[:-4]} {random.randint(2, 99)}.mp4"
-        try: return a, *tt.tai(v[0], dich, tt.proxy_dung())
+        try: return a, *tt.tai(v[0], dich, tt.proxy_dung()[:2])
         except Exception as e: return a, None, f"loi {type(e).__name__}", 0, []
-    with cf.ThreadPoolExecutor(LUONG) as ex:
-        for f in cf.as_completed([ex.submit(mot, a) for a in viec]):
-            (p, v), duong, loi, lan, nk = f.result(); tt.ghi_proxy(nk)
-            if duong or loi == "video_hong": so.setdefault(str(p), {})[v[0]] = {"tep": duong, "loi": loi, "view": v[2], "giay": v[3], "luc": dt.datetime.now().isoformat(timespec="seconds")}; ghi(SO, so)
-            print(f"  #{p} {v[0]} {v[2]} view {'OK' if duong else 'HONG ' + loi} ({lan} lan)")
+    chan = 0   # 23/12: 3 luong x 5 proxy lam ca 50 proxy M2 bi YouTube chan cung luc, app dung chung → tai tung cai, bi chan 2 lan thi nghi toi luot sau
+    for a in viec:
+        (p, v), duong, loi, lan, nk = mot(a); tt.ghi_proxy(nk)
+        if duong or loi == "video_hong": so.setdefault(str(p), {})[v[0]] = {"tep": duong, "loi": loi, "view": v[2], "giay": v[3], "luc": dt.datetime.now().isoformat(timespec="seconds")}; ghi(SO, so)
+        print(f"  #{p} {v[0]} {v[2]} view {'OK' if duong else 'HONG ' + loi} ({lan} lan)")
+        chan += loi in ("chan", "het proxy")
+        if chan >= 2: print("  YouTube dang chan proxy, de luot sau"); break
     for x in T:
         p = x["pid"]; ts = json.loads(lich[p][2]); phien = f"video-hot-{os.getpid()}"
         if ss.sat_gio_dang(ts, 15): print(f"#{p} sat gio dang, de luot sau"); continue

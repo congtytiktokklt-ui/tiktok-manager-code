@@ -63,6 +63,58 @@ def thu_tu(ds, bang):
     return [x for proxy in (False,True) for x in tron([v for v in ds if v["proxy"] == proxy])]
 
 
+def phan_tich(bang, tuoi, kv, ngay):
+    # Chi dua vao kich ban khi co du hai moc quet. Giu hang thu 50 cua tung may de gop.
+    con = (HAN-ngay).days
+    du = [x for x in bang.values() if x["tang"] is not None]
+    nhanh = []
+    for x in du:
+        if x["tang"]>0 and con>0:
+            nhanh.append(dict(pid=x["pid"], fl=x["fl"], tang=x["tang"],
+                              he=3*(MOC-x["fl"])/(con*x["tang"])))
+    nhanh.sort(key=lambda x:(x["he"],x["pid"]))
+    tu = (ngay-dt.timedelta(days=14)).isoformat()
+    den = ngay.isoformat()
+    # Studio la mau da soi. Dau vao da loc theo lan gan kenh va video con cong khai.
+    kem, mau, manh = [], 0, 0
+    nhom = [dict(mau=0, dat=0),dict(mau=0,dat=0)]
+    sau = [dict(mau=0,dat=0),dict(mau=0,dat=0)]
+    for p, x in bang.items():
+        if tuoi.get(p,-1)<7:
+            continue
+        bai = kv.get(p,[])
+        studio = [v for v in bai if tu <= (v.get("ngay") or "") < den
+                  and type(v.get("st_view")) in (int,float) and v["st_view"]>0
+                  and type(v.get("st_follow_moi")) in (int,float) and 0<=v["st_follow_moi"]<=v["st_view"]]
+        xem = sum(v["st_view"] for v in studio)
+        if len(studio)>=3 and xem>=10000:
+            mau += 1
+            tang = sum(v["st_follow_moi"] for v in studio)
+            if tang*2000 < xem:
+                kem.append(dict(pid=p,xem=xem,tang=tang,bai=len(studio)))
+            if tang*1000 >= xem:
+                manh += 1
+        # Cung so bai va cung tuoi. Khong suy dien clip bi thieu bang 0 view.
+        if not (7<=tuoi[p]<=10 or 13<=tuoi[p]<=16): continue
+        xem48 = {}
+        for v in bai:
+            i,w = v.get("bai_thu"),v.get("view_48h")
+            if type(i) is int and 1<=i<=6 and type(w) in (int,float) and w>=0:
+                xem48[i] = w if i not in xem48 else None
+        if not all(xem48.get(i) is not None for i in (1,2,3)): continue
+        dat = any(xem48[i]>=1000 for i in (1,2,3))
+        g = nhom[int(tuoi[p]>=13)]
+        g["mau"] += 1
+        g["dat"] += int(dat)
+        if tuoi[p]<=10 and all(xem48.get(i) is not None for i in (4,5,6)):
+            g = sau[int(dat)]
+            g["mau"] += 1
+            g["dat"] += int(any(xem48[i]>=1000 for i in (4,5,6)))
+    return dict(mau=len(du), kip=sum(x["he"]<=1 for x in nhanh), nhanh=nhanh[:DICH],
+                nhom=nhom, sau=sau, studio=mau, manh=manh,
+                kem=sorted(kem,key=lambda x:-x["xem"]))
+
+
 def tong_hop(lich, fl, ngay, kho, cuoi, luot, kv):
     kq, bang = do(fl, ngay, lich)
     kq["bat"] = len(lich)
@@ -76,6 +128,7 @@ def tong_hop(lich, fl, ngay, kho, cuoi, luot, kv):
     import toc_do
     from tinh_hinh_dang_bai import gio
     tuoi = {p:(ngay-gio(min(luot[p])).date()).days for p in bang if luot.get(p)}
+    kq["phan"] = phan_tich(bang,tuoi,kv,ngay)
     tap = {p:rs for p,rs in kv.items() if p in tuoi and rs and tuoi[p]>=6}
     import chu_de_lon
     cd, kenh = {}, {}

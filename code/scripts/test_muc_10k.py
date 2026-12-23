@@ -103,6 +103,26 @@ class Thu(unittest.TestCase):
         self.assertEqual(l.uu_tien({"a":1},{"manh":[x]})["a"],1.5)
         self.assertEqual(l.uu_tien({"a":0},{"manh":[x]})["a"],0)
 
+    def test_ba_bai_va_studio(self):
+        ngay=m.HAN-dt.timedelta(days=10)
+        bang={p:dict(pid=p,fl=9900,tang=t) for p,t in enumerate([30,29,None,0])}
+        bai=[dict(bai_thu=i,ngay=(ngay-dt.timedelta(days=4)).isoformat(),
+                  view_48h=1000 if i in (1,5) else 90,st_view=2000,st_follow_moi=0)
+             for i in range(1,7)]
+        kv={0:bai,1:bai[1:],2:bai[:3],3:bai+[bai[0]]}
+        r=m.phan_tich(bang,{0:8,1:9,2:13,3:9},kv,ngay)
+        self.assertEqual([r["mau"],r["kip"],r["studio"]],[3,1,3])
+        self.assertEqual([x["mau"] for x in r["nhom"]],[1,1])
+        self.assertEqual(r["sau"][1],dict(mau=1,dat=1))
+        self.assertEqual([v["pid"] for v in r["nhanh"]],[0,1])
+        self.assertEqual(len(r["kem"]),3)
+
+    def test_tang_bai_dung_so_chung(self):
+        import tang_bai
+        with patch.object(tang_bai,"doc_nhom_thu",return_value={12}) as nh:
+            self.assertEqual(tang_bai.tn_dang_chay(),{12})
+            nh.assert_called_once_with()
+
     @unittest.skipUnless(shutil.which("node"),"Can node")
     def test_web(self):
         import web_app
@@ -116,6 +136,11 @@ assert.match(a,/2 \/ 50/);assert.match(a,/M2#3/);assert.doesNotMatch(a,/<img>/);
 assert.match(bang10k([x,null],'nay'),/Chưa tính tổng/);
 assert.doesNotMatch(bang10k([x,null],'nay'),/1 \/ 50/);
 assert.match(bang10k([x,x],'mai'),/Chưa có số quét/);
+k.phan={mau:1,kip:0,nhanh:[{pid:10,fl:9000,tang:300,he:5}],studio:0,
+ nhom:[{mau:0},{mau:0}],sau:[{mau:0},{mau:0}]};
+k.dich=4;
+assert.match(bang10k([x,x],'nay'),/gấp 5 lần/);
+assert.doesNotMatch(bang10k([x,null],'nay'),/gấp 5 lần/);
 """
         r=subprocess.run(["node","-"],input=js,capture_output=True,encoding="utf8",timeout=10)
         self.assertEqual(r.returncode,0,r.stderr)

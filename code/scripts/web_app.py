@@ -163,14 +163,16 @@ def ds_may_json(qua_internet: bool) -> str:
 
 # ---------- du lieu ----------
 _tinh_tom_tat = threading.Lock()
+CU_TOI_DA = 600   # giay
 
 
 def live() -> dict:
     # Trang dang mo tu hoi moi 20 giay. Chuan bi so moi truoc khi het han 60 giay.
+    # 23/12: so cu duoi 10 phut thi tra NGAY roi tinh lai o nen (truoc: mo app sau luc nghi phai cho 3-9 giay); 20 giay sau trang tu co so moi.
     with _khoa:
         x = _nho.get("tt")
     tuoi = time.time()-x[0] if x else None
-    if tuoi is not None and 0 <= tuoi < 60:
+    if tuoi is not None and 0 <= tuoi < CU_TOI_DA:
         tt = x[1]
         if tuoi >= 39 and _tinh_tom_tat.acquire(blocking=False):
             try:
@@ -349,6 +351,22 @@ def luot_ai() -> dict:
     except (OSError, ValueError): return {"ds": []}
 
 
+JS_THONG_BAO = r"""
+const tbChu=s=>{document.getElementById('tb-chu').textContent=s},khoaTB=s=>Uint8Array.from(atob((s+'='.repeat((4-s.length%4)%4)).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+async function batTB(){const n=document.getElementById('tb-nut');
+ if(!('PushManager' in window)||!('serviceWorker' in navigator)||!window.Notification)return tbChu('Trình duyệt này chưa nhận được thông báo. Trên iPhone: bấm Chia sẻ, chọn Thêm vào MH chính, rồi mở app từ màn hình chính.');
+ n.disabled=true;
+ try{if(await Notification.requestPermission()!=='granted')return tbChu('Bạn chưa cho phép thông báo. Vào Cài đặt của điện thoại để bật lại.');
+  const k=(await (await fetch('/app/api/thong-bao',{cache:'no-store'})).json()).khoa;if(!k)return tbChu('Máy chủ chưa sẵn sàng, thử lại sau 2 phút.');
+  const r=await navigator.serviceWorker.ready;let s=await r.pushManager.getSubscription();
+  if(s){const c=s.options.applicationServerKey,m=khoaTB(k);if(!c||new Uint8Array(c).join()!==m.join()){await s.unsubscribe();s=null}}
+  s=s||await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:khoaTB(k)});
+  const j=s.toJSON(),x=await (await fetch('/app/api/thong-bao',{method:'POST',body:new URLSearchParams({endpoint:j.endpoint,p256dh:j.keys.p256dh,auth:j.keys.auth})})).json();
+  tbChu(x.ok?'Đã bật. Bạn sẽ nhận một tin thử ngay bây giờ.':x.tb||'Chưa bật được.');if(x.ok)n.textContent='Gửi lại tin thử'
+ }catch(e){tbChu('Chưa bật được ('+(e.name||'lỗi')+'). Thử lại sau.')}finally{n.disabled=false}}
+"""
+
+
 # ---------- trang Hom nay ----------
 JS_HOM_NAY = r"""
 function tinhHinh(ds){
@@ -525,16 +543,15 @@ function ve(ds,xong){
  const lyDo=(coSo.length<ds.length?' · Chưa đủ số cả cụm':'')+(ngay&&ngay!==homNay?' · Chưa có số hôm nay':'');
  const chiSo=mau?`<div><b>${pt(len,mau)}</b><span>Nick tăng follow</span></div><div><b>${tang(gop('rong'))}</b><span>Follow ròng</span></div>`:
    `<div><b>${f(tongMoc(k=>k.doc)??nick)}</b><span>Nick có số</span></div>`;
- const canXem=ds.some(d=>!d?.dieu_hanh?.su_co||d.dieu_hanh.su_co.cho);
  const dang=tomTatDang(ds,xong);
- dat('#noi',`${canXem?dang:''}<div class="dau-trang"><section class="the tong"><div class="dau-so">${dauSo}${lyDo}</div>
+ dat('#noi',`${dang}<div class="dau-trang"><section class="the tong"><div class="dau-so">${dauSo}${lyDo}</div>
  <div class="kpi">${chiSo}${dat1!=null?`<div><b>${f(dat1)}</b><span>Nick đạt 1.000</span></div>`:`<div><b>${tang(fl)}</b><span>Follow theo báo cáo</span></div>`}</div>
  <div class="dau-so">${mau?f(len)+'/'+f(mau)+' nick tăng so với hôm trước':'Chưa đủ dữ liệu so sánh'} · ${muc15}</div>${moi}</section>
  <div>${hieuQua(ds,homNay)}</div></div>
  <div class="viec"><a class="the buoc" href="/can-quyet">${q?(con<ds.length?'Ít nhất ':'')+f(q)+' việc cần bạn quyết':con===ds.length?'Không có việc chờ duyệt':'Chưa đủ số từ các máy'} <span>›</span></a>
  <a class="the buoc" href="/nghien-cuu?muc=cd">Ngách tăng đều <span>›</span></a>
  <a class="the buoc" href="/nghien-cuu?muc=tn">Kết quả thử nghiệm <span>›</span></a></div>
- ${canXem?'':dang}<div class="may-luoi">${the}</div>
+ <div class="may-luoi">${the}</div>
  <details data-k="sau" id="sau" class="the"><summary>Biểu đồ, lô nick và lượt AI</summary><div id="do">${DO_HTML||'Đang tải…'}</div><div id="lo">${LO_HTML}</div><div id="ai">${AI_HTML}</div></details>`);
  soQuyet(ds)}
 let dangTai=false,lanSau=0;
@@ -635,7 +652,9 @@ tai();setInterval(tai,20000);setInterval(()=>{if(document.visibilityState==='vis
 
 def trang_hom_nay(admin: bool, qua_internet: bool) -> bytes:
     import web_chi_phi as tien, web_hieu_qua as hq
-    than = ('<a id="hmc" class="hmc" href="{may1}/chat" hidden></a>'.replace("{may1}", _may_dau(qua_internet)) if admin else "") +         '<div id="dn" class="hmc" hidden></div><div id="noi"><div class="tai">Đang tải…</div></div>' + (tien.HTML if admin else "")
+    # 23/12: tinh hinh dang bai len dau; luot Claude + dang nhap nick moi xuong duoi
+    than = ('<div id="noi"><div class="tai">Đang tải…</div></div><div id="dn" class="hmc" hidden></div>'
+            + ('<a id="hmc" class="hmc" href="{may1}/chat" hidden></a>'.replace("{may1}", _may_dau(qua_internet)) if admin else "") + (tien.HTML if admin else ""))
     return khung("Hôm nay", than, "app", admin, qua_internet,
                  js=(tien.JS if admin else "") + hq.JS + JS_HOM_NAY, css_them=tien.CSS+hq.CSS+"""
 .hmc{display:block;max-width:1180px;margin:0 auto 10px;padding:9px 12px;border-radius:12px;background:#fff;border:1px solid #dde7e8;color:#334155;text-decoration:none;font-size:13.5px;line-height:1.55}
@@ -726,7 +745,7 @@ function deXuat(ds){
  <div class="nho">Tỷ lệ nick tăng cao hơn các nhóm cùng tuổi trên từng máy trong cả hai kỳ. Mỗi kỳ có ít nhất 15 nick giữ nguyên kênh. Cần thử có đối chứng trước khi nhân rộng.</div>
  <div class="ds-cd">${ds.map((d,i)=>{
  const nhom=d?.de_xuat||[];
- return `<div class="goiy"><h2>${e(DS_MAY[i].ma)} <small>${e(d?.ngay_quet||'')}</small></h2>
+ return `<div class="goiy"><h2>${e(DS_MAY[i].ma)} <small>${e(ngayGon(d?.ngay_quet))}</small></h2>
  ${!d?.du_quet?'Chưa đủ dữ liệu quét hôm nay':!nhom.length?'Chưa có nhóm đủ điều kiện':nhom.slice(0,5).map(x=>
  `<div class="dong"><b>${e(x.ngach||x.cd)}</b>${x.ngach?' · '+e(x.cd):''}
  <div class="nho">${f(x.tang)}/${f(x.mau)} nick tăng · ${f(x.nhanh)} tăng từ 10/ngày · ${x.lech>0?'+':''}${f(x.lech,1)} điểm % so với nhóm khác cùng tuổi</div></div>`).join('')}</div>`
@@ -734,6 +753,7 @@ function deXuat(ds){
  <details data-k="tinh"><summary>Cách chọn nhóm</summary><div class="nho">Điểm mỗi kỳ lấy 70% chênh lệch tỷ lệ nick tăng và 30% chênh lệch tỷ lệ tăng từ 30 follow trong 3 ngày. Nhân với số nick chia cho số nick cộng 20 để giảm ảnh hưởng của mẫu nhỏ. Hiện tối đa 5 nhóm có điểm dương cả hai kỳ và bình quân từ 2 điểm, ưu tiên ngách cụ thể.</div></details></section>`
 }
 let locRaSoat='',raSoatGan=[];
+const ngayGon=s=>/^\d{4}-\d\d-\d\d$/.test(s||'')?s.slice(8)+'/'+s.slice(5,7):s||'';
 function raSoatHTML(ds){
  raSoatGan=ds;
  const tim=locRaSoat.trim().replace(/^#/,'').toLowerCase();
@@ -749,7 +769,7 @@ function raSoatHTML(ds){
   const khop=x=>!tim||String(x.pid)===tim;
   const hien=(a)=>{const b=a.filter(khop);return b.slice(0,4).map(dong).join('')+(b.length>4?'<details><summary>Xem '+f(b.length-4)+' nick còn lại</summary>'+b.slice(4).map(dong).join('')+'</details>':'')||'<div class="nho">Không có nick phù hợp.</div>'};
   const nhom=(a)=>a.map(x=>`${e(x.cd)} (${f(x.mau)} nick · trung vị ${f(x.tv,1)}/7 ngày)`).join(' · ');
-  return `<section class="the danh-sach"><h3>${e(ma)} · ${e(r.tu)} đến ${e(r.den)}</h3>
+  return `<section class="the danh-sach"><h3>${e(ma)} · ${e(ngayGon(r.tu))} đến ${e(ngayGon(r.den))}</h3>
    <div><b class="xuong">${f(uu.length)} ưu tiên xem đổi</b> · ${f(thu.length)} có hướng thử · ${f(theo.length)} theo dõi</div>
    <div class="nho">${f(r.du)}/${f(r.tong)} nick đủ điều kiện xét · ${f(r.giu)} giữ nguyên · ${f(r.thieu)} mới hoặc thiếu số · ${f(r.loi)} nghi lỗi vận hành</div>
    <details ${uu.length&&(!tim||uu.some(khop))?'open':''}><summary>Ưu tiên xem đổi (${f(uu.length)})</summary>${hien(uu)}</details>
@@ -851,7 +871,7 @@ function veGM(ds){
  const gw=cf.gemini_web||{};
  return `<div class="the"><h2>🤖 Kết nối Gemini 3 tầng + YouTube</h2>
   <div class="nho"><b>Tầng 1 (API):</b> Gemini ${cf.gemini_co?'✅ '+e(cf.gemini_duoi):'⚠ Chưa dán khóa'} · YouTube ${cf.youtube_co?'✅ '+e(qt.con)+'/'+e(qt.tran)+' lượt còn':'⚠ yt-dlp'}<br><b>Gemini 4 bằng tài khoản Pro của bạn:</b> ${st.gemini4?(st.gemini4.han_tuan!=null?'còn '+Math.round(st.gemini4.han_tuan*100)+'% hạn mức tuần':'chưa đọc được hạn mức'):'–'}<br>&nbsp;• Việc bạn giao: ${st.gemini4&&st.gemini4.giao_tran?(st.gemini4.giao_con?'✅ ':'⏸ ')+e(st.gemini4.giao_da_dung)+'/'+e(st.gemini4.giao_tran)+' lượt hôm nay':'–'}<br>&nbsp;• Máy tự soát kho: ${st.gemini4?(st.gemini4.agy_con?'✅ ':'⏸ ')+e(st.gemini4.agy_da_xem)+'/'+e(st.gemini4.agy_tran)+' lượt hôm nay':'–'}<br><b>Gemini 4 gói miễn phí (dự phòng):</b> ${st.gemini4?(st.gemini4.con_luot?'✅ đã dùng '+e(st.gemini4.da_dung)+'/20 lượt':'⏸ hết 20 lượt, 15h chiều có lại'):'–'}<br><small>Chủ đề và kênh bạn giao luôn dùng Gemini 4 bằng tài khoản Pro, có lượt riêng. Soát kho: bản nhẹ lọc trước, Gemini 4 xem lại tối đa 40 kênh mỗi đêm. Gemini chỉ để loại kênh xấu, không đoán được kênh nào sẽ lên.</small><br><b>Tầng 2 (agy cụm):</b> ${agyOk?'✅ Sẵn sàng':'⚠ Cần đăng nhập agy trên M2'}<br><b>Tầng 3 (Chrome Pro):</b> ${gw.san_sang?'✅ '+e(gw.da_hoi_hom_nay)+'/'+e(gw.tran_ngay)+' câu hôm nay':(gw.da_dang_nhap?'⚠ Hết hạn mức ngày':'⚠ Chưa đăng nhập Chrome')}<br>Đã xem video thật: <b>${st.da_xem||0}</b> kênh</div>
-  ${ADMIN?`<form style="display:flex;gap:6px;margin-top:10px" onsubmit="themGm(event)"><input id="gm_in" placeholder="Nhập chủ đề mới hoặc @kenh_youtube…" style="flex:1;padding:8px 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:14px"><button class="nut" style="margin:0">➕ Giao Gemini</button></form><div id="gm_tb" class="nho" style="margin-top:4px"></div>`:''}</div>`+
+  ${ADMIN?`<form style="display:flex;gap:6px;margin-top:10px" onsubmit="themGm(event)"><input id="gm_in" placeholder="Nhập chủ đề mới hoặc @kenh_youtube…" style="flex:1;padding:8px 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;min-width:0"><button class="nut" style="margin:0">➕ Giao Gemini</button></form><div id="gm_tb" class="nho" style="margin-top:4px"></div>`:''}</div>`+
   viec+
   (bns.length?`<div class="the"><h2>🔥 Video nổ Gemini vừa xem</h2>${bns.map(x=>`<div class="dong"><b>#${x.pid}</b> (${x.may}) · ${f(x.tiktok_view)} view · ${e(x.chu_de||'')}<br><small><b>Hook 3s:</b> ${e(x.hook_3s||'')}<br><b>Vì sao viral:</b> ${e(x.vi_sao_viral||x.loi||'')}</small></div>`).join('')}</div>`:'')+
   (()=>{const the=(x,nut)=>`<div class="dong" id="gm-${e(x.may)}-${e(x.cid)}"><a href="https://www.youtube.com/${x.handle&&x.handle.startsWith('@')?e(x.handle)+'/shorts':'channel/'+e(x.cid)}" target="_blank"><b>${e(x.handle||x.cid)}</b></a> (${x.may}) · ${x.gemini4?'<small>✔ Gemini 4 đã xem video</small>':'<small>⚠ Mới qua bản nhẹ, chưa chắc</small>'}${x.quyet?` · <span class="nhan ${x.quyet==='ok'?'n-thang':'n-thua'}">${x.quyet==='ok'?'Đã chọn dùng':'Đã bỏ'}</span>`:''}<br><small>${x.de_bai?'Đề bài “'+e(x.de_bai)+'” · ':kenhCu.has(x.cid)?'⚠ Kết quả cũ, chưa kiểm độ đúng đề · ':''}${e(x.chu_de_lon||'')} › ${e(x.ngach_nho||'')} · ${x.faceless?'🙈 Không lộ mặt':'🗣 Có người nói'}${x.co_watermark?' · ⚠ Dính logo':''}<br>${e(x.ly_do||'')}</small>${nut&&ADMIN&&!x.quyet?`<div style="margin-top:6px"><button class="nut" style="margin:0 6px 0 0;padding:6px 12px;font-size:13px" onclick="duyetGm('${x.goc}','${x.may}','${x.cid}','ok')">✅ Dùng cho nick</button><button class="nut phu" style="margin:0;padding:6px 12px;font-size:13px" onclick="duyetGm('${x.goc}','${x.may}','${x.cid}','bo')">✖ Không dùng</button></div>`:''}</div>`;
@@ -1182,4 +1202,7 @@ def trang_them(admin: bool, qua_internet: bool) -> bytes:
                  '<a class="dong" href="/quyen">👥 <b>Quyền vào web</b><br><small>Đồng ý / thu hồi thiết bị, cho làm admin</small></a></div>')
         # 22/12 nguoi dung duyet lam gon: an nhom Luu tru (MUC_LUU_TRU) khoi menu, duong /muc/<ma> van mo duoc
     d.append('<div class="the"><h2>📲 Cài như app</h2><div class="nho">iPhone (Safari): nút Chia sẻ ⬆ → <b>Thêm vào MH chính</b>. Android (Chrome): ⋮ → <b>Cài đặt ứng dụng</b>.</div></div>')
-    return khung("Thêm", "".join(d), "them", admin, qua_internet)
+    if admin:   # 23/12: thong bao day len dien thoai
+        d.insert(0, '<div class="the"><h2>🔔 Thông báo</h2><div class="nho" id="tb-chu">Báo khi máy ngừng đăng bài, app bị treo hoặc một máy mất liên lạc.</div>'
+                    '<button class="nut" id="tb-nut" onclick="batTB()">Bật thông báo trên máy này</button></div>')
+    return khung("Thêm", "".join(d), "them", admin, qua_internet, js=JS_THONG_BAO if admin else "")

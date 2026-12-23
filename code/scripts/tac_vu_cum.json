@@ -133,14 +133,15 @@
   {
    "ten": "cuu proxy ytb",
    "may": "ca",
-   "lenh": "scripts\\hoi_sinh_proxy_yt.py --that",
+   "lenh": "scripts\\canh_dang.py --that",
    "log": "data\\canh_app\\log_cuu_proxy.txt",
    "kieu": "lap",
    "gio": "00:05",
-   "moi_phut": 120,
+   "moi_phut": 5,
    "gioi_han_phut": 10,
-   "hien": "Cứu proxy YouTube",
-   "mo_ta": "Gỡ proxy bị ghi hỏng oan để tải được video"
+   "ghi_chu": "23/12 nguoi dung duyet: canh 5 phut/lan nhung chi BAM go proxy khi co chuoi loi tai hoac da qua 2 gio, tran 12 lan/ngay (canh_dang.py)",
+   "hien": "Canh đăng bài, cứu proxy YouTube",
+   "mo_ta": "Thấy chuỗi lỗi tải thì gỡ proxy bị ghi hỏng oan, ngừng đăng thì báo điện thoại"
   },
   {
    "ten": "canh app moi gio",

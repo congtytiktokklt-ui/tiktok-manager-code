@@ -1,0 +1,84 @@
+"""Kiem thu 23/12: kho video nap lai khi tep ghi lai, quyen web khong lot qua may kia, ma hoa thong bao, khi nao bam go proxy."""
+import http.client, json, os, sqlite3, struct, sys, tempfile, threading, unittest
+from unittest.mock import patch
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import canh_dang, kho_du_lieu as k, thong_bao as tb, web_bang as wb, web_quyen
+
+
+class KhoVideo(unittest.TestCase):
+    def test_tep_ghi_lai(self):
+        with tempfile.TemporaryDirectory() as t:
+            tep = os.path.join(t, "v.jsonl")
+            def ghi(ds):
+                with open(tep, "w", encoding="utf-8") as f: f.writelines(json.dumps(x) + "\n" for x in ds)
+            with patch.object(k, "DB_PATH", os.path.join(t, "a.db")), patch.object(k, "TEP_VIDEO", tep):
+                ghi([{"pid": 1, "aweme": "a", "play": 5, "view_48h": None}])
+                k.doc_kho_video()
+                ghi([{"pid": 1, "aweme": "a", "play": 900, "view_48h": 700}, {"pid": 1, "aweme": "b", "play": 3, "view_48h": None}])
+                r = {x["aweme"]: x for x in k.doc_kho_video()[1]}
+                self.assertEqual((r["a"]["play"], r["a"]["view_48h"], len(r)), (900, 700, 2))
+                ghi([{"pid": 1, "aweme": "b", "play": 4}])   # bai bien mat khoi tep → mat khoi bang
+                self.assertEqual([x["aweme"] for x in k.doc_kho_video()[1]], ["b"])
+
+
+class QuyenWeb(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.sv = wb._MayChuWeb(("127.0.0.1", 0), wb.XuLy); threading.Thread(target=cls.sv.serve_forever, daemon=True).start()
+    @classmethod
+    def tearDownClass(cls): cls.sv.shutdown(); cls.sv.server_close()
+
+    def lay(self, duong, dau):
+        c = http.client.HTTPConnection("127.0.0.1", self.sv.server_port, timeout=10); c.request("GET", duong, headers=dau); r = c.getresponse(); r.read(); return r.status
+
+    def test_vai_xem_khong_lot(self):
+        import duong_noi
+        with patch.object(web_quyen, "tra", return_value={"trang_thai": "duyet", "vai": "xem"}), patch.object(duong_noi, "lay", return_value=(b"LOT", "text/plain")) as lay, \
+             patch.object(wb, "_may_cum", return_value={"M1": "100.64.0.1:1", "M2": "100.64.0.2:1"}), patch.object(wb.XuLy, "log_message"):
+            import cum
+            kia = "M2" if cum.may_nay()["ma_may"] == "M1" else "M1"; toi = cum.may_nay()["ma_may"]
+            for d in (f"/may/{kia}/may/{toi}/quyen", f"/may/{kia}/may/{toi}/api/quyen", f"/may/{kia}//quyen", f"/may/{kia}//api/quyen", f"/may/{kia}/quyen", f"/may/{kia}/api/may", f"/may/{toi}//quyen", "/app/api/thong-bao"):
+                self.assertEqual(self.lay(d, {"Cf-Connecting-Ip": "1.2.3.4"}), 403, d)
+            self.assertEqual(lay.call_count, 0)
+            self.assertEqual(self.lay(f"/may/{kia}/app/api/do", {"Cf-Connecting-Ip": "1.2.3.4"}), 200)
+            for d in ("/quyen", "/api/quyen", "/chat", "/lenh"): self.assertEqual(self.lay(d, {"X-Qua-Cum": "1", "X-Vai": "xem"}), 403, d)
+
+    def test_wifi_nha_khong_phai_noi_bo(self):
+        import ipaddress as i
+        with patch.object(wb, "_may_cum", return_value={"M2": "100.105.1.2:8686"}):
+            self.assertFalse(wb._ip_tin(i.ip_address("192.168.1.50")))
+            for x in ("127.0.0.1", "100.105.1.2", "100.70.0.9"): self.assertTrue(wb._ip_tin(i.ip_address(x)))
+
+
+class ThongBao(unittest.TestCase):
+    def test_ma_hoa_giai_lai_duoc(self):
+        from cryptography.hazmat.primitives import hashes
+        from cryptography.hazmat.primitives.asymmetric import ec
+        from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+        from cryptography.hazmat.primitives.kdf.hkdf import HKDF
+        ho = ec.generate_private_key(ec.SECP256R1()); cong = tb._diem(ho.public_key()); auth = os.urandom(16)
+        g = tb.ma_hoa("Máy ngừng đăng".encode(), tb._b64(cong), tb._b64(auth))
+        muoi, (rs, n) = g[:16], struct.unpack("!IB", g[16:21]); toi = g[21:21 + n]
+        chung = ho.exchange(ec.ECDH(), ec.EllipticCurvePublicKey.from_encoded_point(ec.SECP256R1(), toi))
+        h = lambda d, s, i, v: HKDF(hashes.SHA256(), d, s, i).derive(v)
+        ikm = h(32, auth, b"WebPush: info\0" + cong + toi, chung)
+        ro = AESGCM(h(16, muoi, b"Content-Encoding: aes128gcm\0", ikm)).decrypt(h(12, muoi, b"Content-Encoding: nonce\0", ikm), g[21 + n:], None)
+        self.assertEqual((rs, ro), (4096, "Máy ngừng đăng".encode() + b"\2"))
+
+    def test_chi_gui_toi_may_chu_day(self):
+        x = {"p256dh": tb._b64(b"\4" * 65), "auth": tb._b64(b"1" * 16)}
+        for d, dung in (("https://web.push.apple.com/abc", True), ("https://fcm.googleapis.com/fcm/send/a", True), ("http://web.push.apple.com/a", False),
+                        ("https://127.0.0.1/a", False), ("https://push.apple.com.ke-xau.com/a", False), ("https://web.push.apple.com:8443/a", False)):
+            self.assertEqual(tb._hop_le({**x, "endpoint": d}), dung, d)
+
+
+class CuuProxy(unittest.TestCase):
+    def test_khi_nao_bam(self):
+        b = canh_dang.nen_bam
+        self.assertEqual(b(60, True, 0, 25), "chuỗi lỗi tải")
+        self.assertEqual(b(60, False, 0, 30), "")
+        self.assertEqual(b(60, False, 0, 121), "đến giờ 2 tiếng")
+        for a in ((5, True, 0, 999), (60, True, 12, 999), (60, True, 0, 10)): self.assertEqual(b(*a), "")
+
+
+if __name__ == "__main__": unittest.main()

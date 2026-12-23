@@ -56,16 +56,25 @@ def _ghi_meta(con: sqlite3.Connection, khoa: str, gt: dict) -> None:
     con.execute("INSERT OR REPLACE INTO meta(khoa, gia_tri) VALUES (?, ?)", (khoa, json.dumps(gt)))
 
 
-def _dong_bo_file(con: sqlite3.Connection, khoa: str, path: str, xu_ly_batch) -> int:
+BAN_VIDEO = 2   # 23/12: doi so nay thi bang video_dang tu nap lai tu dau
+
+
+def _dong_bo_file(con: sqlite3.Connection, khoa: str, path: str, xu_ly_batch, ghi_lai: str = "") -> int:
+    """Tep chi NOI THEM: doc tiep tu offset cu. ghi_lai = ten bang: tep bi GHI LAI TOAN BO moi luot → tep doi thi xoa bang, nap lai het.
+    23/12: kho_video.jsonl bi doc kieu noi them tu 16/12 → view moi bai dung o lan do dau, view_48h trong, thi nghiem '0 bai du 48 gio'."""
     if not os.path.exists(path):
         return 0
     st = os.stat(path)
     cu = _doc_meta(con, khoa)
-    if cu.get("mtime") == st.st_mtime and cu.get("size") == st.st_size:
+    ban = BAN_VIDEO if ghi_lai else None
+    if cu.get("mtime") == st.st_mtime and cu.get("size") == st.st_size and cu.get("ban") == ban:
         return 0
     offset = int(cu.get("offset") or 0)
     if st.st_size < offset or cu.get("size", 0) > st.st_size:
         offset = 0
+    if ghi_lai:
+        offset = 0
+        con.execute(f"DELETE FROM {ghi_lai}")   # cung 1 giao dich voi phan nap: nguoi doc khac van thay ban cu toi luc commit
     dem = 0
     batch = []
     with open(path, "rb") as f:
@@ -86,7 +95,7 @@ def _dong_bo_file(con: sqlite3.Connection, khoa: str, path: str, xu_ly_batch) ->
     if batch:
         xu_ly_batch(con, batch)
         dem += len(batch)
-    _ghi_meta(con, khoa, {"mtime": st.st_mtime, "size": st.st_size, "offset": new_offset})
+    _ghi_meta(con, khoa, {"mtime": st.st_mtime, "size": st.st_size, "offset": new_offset, "ban": ban})
     con.commit()
     return dem
 
@@ -138,7 +147,7 @@ def dong_bo_kenh() -> int:
 
 def dong_bo_video() -> int:
     con = _ket_noi()
-    try: return _dong_bo_file(con, "kho_video", TEP_VIDEO, _nap_video)
+    try: return _dong_bo_file(con, "kho_video", TEP_VIDEO, _nap_video, "video_dang")
     finally: con.close()
 
 
@@ -177,7 +186,7 @@ def doc_kho_video() -> dict[int, list[dict]]:
     """Tra {pid: [bai]} tu SQLite (dong bo incremental truoc khi doc)."""
     con = _ket_noi()
     try:
-        _dong_bo_file(con, "kho_video", TEP_VIDEO, _nap_video)
+        _dong_bo_file(con, "kho_video", TEP_VIDEO, _nap_video, "video_dang")
         theo = collections.defaultdict(list)
         for (raw,) in con.execute("SELECT json_raw FROM video_dang"):
             r = json.loads(raw)
@@ -251,7 +260,7 @@ def don() -> None:
     con = _ket_noi()
     try:
         _dong_bo_file(con, "kenh_99", TEP_KENH, _nap_kenh)
-        _dong_bo_file(con, "kho_video", TEP_VIDEO, _nap_video)
+        _dong_bo_file(con, "kho_video", TEP_VIDEO, _nap_video, "video_dang")
         xoa = con.execute("DELETE FROM kenh_yt WHERE dat=0").rowcount
         con.commit()
         con.execute("PRAGMA wal_checkpoint(TRUNCATE)")
@@ -288,6 +297,8 @@ def kiem() -> None:
     kd_raw_dat = {cid: k for cid, k in kd_raw.items() if k.get("dat")}
     n_vid_sql = sum(len(v) for v in kv_sql.values())
     print(f"Video: SQLite={n_vid_sql} vs JSONL={len(kv_raw)} ({t1 - t0:.2f}s)")
+    lech = sum(kv_raw.get((p, r.get("aweme"))) != r for p, v in kv_sql.items() for r in v)   # 23/12: dem so luong khong du, phai so noi dung
+    print(f"Bai khac noi dung so voi JSONL: {lech}")
     print(f"Kenh dat: SQLite={len(kd_sql)} vs JSONL={len(kd_raw_dat)} ({t2 - t1:.2f}s)")
 
 

@@ -17,7 +17,7 @@ Chi so suy ra: gio dang VN + gio My (ET = VN - 12), thu, nhom do dai, so hashtag
   ti le like/share/save/comment tren view, tuoi nick luc dang, bai thu may cua nick, tuoi video nguon,
   view_24h / view_48h / view_72h (lan do dau tien sau moc tuoi do — so cong bang giua video dang khac ngay).
 """
-import bisect, collections, glob, json, os, re, sqlite3, sys, datetime as dt
+import bisect, collections, glob, json, os, re, sqlite3, sys, time, datetime as dt
 DA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(DA, "scripts"))
 sys.stdout.reconfigure(encoding="utf-8")
@@ -151,8 +151,14 @@ def main():
             "st_luc": sd.get("luc"), "st_view": sd.get("view_studio"),
         })
     f_out = os.path.join(OUT, "kho_video.jsonl")
-    with open(f_out, "w", encoding="utf-8") as fo:
+    tam = f_out + f".{os.getpid()}.tam"   # 23/12: ghi tep tam roi thay 1 lan → web khong bao gio doc phai tep dang ghi do
+    with open(tam, "w", encoding="utf-8") as fo:
         for h in sorted(hang, key=lambda x: x["tao"]): fo.write(json.dumps(h, ensure_ascii=False) + "\n")
+    for lan in range(60):   # Windows: tep dang bi doc thi thay loi → cho roi thu lai
+        try: os.replace(tam, f_out); break
+        except PermissionError:
+            if lan == 59: raise
+            time.sleep(0.5)
     n = len(hang)
     phu = {k: sum(1 for h in hang if h.get(k) not in (None, "", "?")) for k in ("yt_id", "nguon_dang", "yt_view", "giay", "chu_de", "view_24h", "view_48h", "st_xem_het")}
     print(f"KHO VIDEO: {n} video / {len({h['pid'] for h in hang})} nick, từ {len(teps)} lần đo → {f_out}")

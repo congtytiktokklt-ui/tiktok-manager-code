@@ -6,3 +6,4 @@ curl_cffi
 langdetect
 # kiem_tich_xanh.py (chi may chinh, soat tich xanh kenh): sau khi cai chay them "py -m playwright install chromium"
 playwright
+cryptography>=42  # thong bao day len dien thoai (scripts/thong_bao.py)

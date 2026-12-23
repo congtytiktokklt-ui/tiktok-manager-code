@@ -883,6 +883,15 @@ def _nguon_hop_le(origin: str | None) -> bool:
     return ip.is_loopback or ip.is_private or ip in ipaddress.ip_network("100.64.0.0/10")
 
 
+def _ip_tin(ip) -> bool:
+    """23/12: noi bo = chinh may nay, Tailscale, may trong cum. Wifi nha KHONG con la noi bo (may la chung wifi tung vao thang quyen admin)."""
+    return ip.is_loopback or ip in ipaddress.ip_network("100.64.0.0/10") or _ip_cum(ip)
+
+
+def _ip_cum(ip) -> bool:
+    return str(ip) in {str(dc).rsplit(":", 1)[0] for dc in _may_cum().values()}
+
+
 def _may_cum() -> dict:
     try:
         import cum
@@ -965,8 +974,7 @@ class XuLy(BaseHTTPRequestHandler):
         """12/12: xin vao / duyet quyen (form) + dong bo danh sach quyen giua cac may (noi bo)."""
         try:
             ip = ipaddress.ip_address(self.client_address[0])
-            if not (ip.is_private or ip.is_loopback or ip in ipaddress.ip_network("100.64.0.0/10")):
-                return self._gui(403, b"403", "text/plain")
+            if not _ip_tin(ip): return self._gui(403, b"403", "text/plain")
         except ValueError: return self._gui(403, b"403", "text/plain")
         if not _nguon_hop_le(self.headers.get("Origin")):   # 16/12: chong trang la gui lenh (CSRF)
             return self._gui(403, b"403 origin", "text/plain")
@@ -999,7 +1007,7 @@ class XuLy(BaseHTTPRequestHandler):
                 except Exception as loi: return self._gui(502, json.dumps({"tb": f"Máy {ma} không trả lời ({type(loi).__name__})"}).encode(), "application/json")
             u = urlparse(con)
         f = {k: v[0] for k, v in parse_qs(than.decode("utf-8", "replace")).items()}
-        if u.path in ("/app/api/quyet", "/app/api/lenh", "/app/api/gemini-duyet", "/app/api/gemini-them-viec"):   # 12/12: web nhieu quyen — CHI ADMIN (noi bo = tin cay)
+        if u.path in ("/app/api/quyet", "/app/api/lenh", "/app/api/gemini-duyet", "/app/api/gemini-them-viec", "/app/api/thong-bao"):   # 12/12: web nhieu quyen — CHI ADMIN (noi bo = tin cay)
             ai = "noi_bo"
             if net:
                 x = web_quyen.tra(self._cookie())
@@ -1012,6 +1020,11 @@ class XuLy(BaseHTTPRequestHandler):
                      if u.path == "/app/api/gemini-duyet"
                      else wa.gemini_them_viec(f.get("kieu", "chu_de"), f.get("noi_dung", ""), ai))
                 return self._gui(200, json.dumps(r, ensure_ascii=False).encode(), "application/json; charset=utf-8")
+            if u.path == "/app/api/thong-bao":   # 23/12: dien thoai dang ky nhan thong bao day, gui luon 1 tin thu
+                import thong_bao as tb
+                loi = tb.dang_ky(f.get("endpoint", ""), f.get("p256dh", ""), f.get("auth", ""), ai)
+                if not loi and not tb.gui("Đã bật thông báo", "Bạn sẽ được báo khi máy ngừng đăng bài.", chi=f.get("endpoint", ""))[0]: loi = "Đã lưu nhưng gửi tin thử chưa được."
+                return self._gui(200, json.dumps({"ok": not loi, "tb": loi}, ensure_ascii=False).encode(), "application/json; charset=utf-8")
             import web_lenh
             r = (web_lenh.quyet(f.get("ma", ""), f.get("y", ""), f.get("ghi", "")[:500], ai) if u.path == "/app/api/quyet"
                  else web_lenh.chay(f.get("ma", ""), ai))
@@ -1038,14 +1051,15 @@ class XuLy(BaseHTTPRequestHandler):
     def do_GET(self):  # noqa: N802
         try:
             ip = ipaddress.ip_address(self.client_address[0])
-            # mang nha, may nay, hoac Tailscale 100.64.0.0/10 (may phu / dien thoai khac mang)
-            if not (ip.is_private or ip.is_loopback or ip in ipaddress.ip_network("100.64.0.0/10")):
-                return self._gui(403, b"Chi xem trong mang nha / Tailscale", "text/plain")
+            # may nay, Tailscale 100.64.0.0/10, may trong cum; vao bang IP wifi nha → dua sang ten mien (co kiem thiet bi)
+            if not _ip_tin(ip): return self._chuyen(f"https://{TEN_MIEN_WEB}/app") if ip.is_private else self._gui(403, b"403", "text/plain")
         except ValueError: return self._gui(403, b"403", "text/plain")
         self._ma_trang = None; self._vai = None
         u = urlparse(self.path)
         if not self.headers.get("Cf-Connecting-Ip") and self.headers.get("X-Qua-Cum") == "1":   # 13/12: may ban chuyen tiep (da kiem quyen ben do)
             self._vai = self.headers.get("X-Vai") or None
+            if self._vai != "chu" and (u.path in ("/quyen", "/quyen-so", "/tom-tat", "/lenh") or u.path.startswith(("/api/", "/may/", "/man-hinh", "/chat"))):   # 23/12: kiem lai o may nhan
+                return self._gui(403, b"403", "text/plain")
         if self.headers.get("Cf-Connecting-Ip"):   # 11/12: vao tu Internet qua duong ham Cloudflare
             # 12/12: thiet bi phai duoc chu duyet (scripts/web_quyen.py) — khong dung ma email Cloudflare nua
             import web_quyen, web_man_hinh
@@ -1077,7 +1091,8 @@ class XuLy(BaseHTTPRequestHandler):
                 phan = u.path[5:].split("/", 1); ma = phan[0]; con = "/" + (phan[1] if len(phan) > 1 else "")
                 con += ("?" + u.query) if u.query else ""
                 cp = "/" + (phan[1] if len(phan) > 1 else "")   # 16/12 audit: kiem quyen LAI sau khi bo tien to /may/<ma>
-                if cp.startswith("/api/") or cp == "/tom-tat" or (cp in ("/quyen", "/quyen-so") and self._vai != "chu"):
+                # 23/12: /may/M2/may/M1/quyen va /may/M2//quyen lot qua (may kia chuyen tiep nguoc, coi la noi bo) → chi cho duong sach
+                if cp.startswith(("//", "/may/")) or cp.startswith("/api/") or cp == "/tom-tat" or (cp in ("/quyen", "/quyen-so") and self._vai != "chu"):
                     return self._gui(403, b"403", "text/plain")   # truoc: /may/M1/api/dang-ky, /may/M2/quyen lot qua
                 if ma != toi:
                     dc = _may_cum().get(ma)
@@ -1103,6 +1118,7 @@ class XuLy(BaseHTTPRequestHandler):
             phan = u.path[5:].split("/", 1); ma = phan[0]; con = "/" + (phan[1] if len(phan) > 1 else "")
             con += ("?" + u.query) if u.query else ""
             if ma != toi:
+                if con.startswith(("//", "/may/")) or not ip.is_loopback: return self._gui(403, b"403", "text/plain")   # 23/12: khong lam cau noi cho may khac
                 dc = _may_cum().get(ma)
                 if not dc: return self._gui(404, f"Không có máy {ma}".encode(), "text/plain; charset=utf-8")
                 try:
@@ -1125,10 +1141,14 @@ class XuLy(BaseHTTPRequestHandler):
                 with open(BANG, "rb") as f: return self._gui(200, f.read().replace(b'<meta http-equiv="refresh" content="600">', b""))
             except OSError: return self._gui(503, "Đang tạo bảng lần đầu, chờ 1 phút rồi tải lại...".encode())
         if u.path in ("/app", "/can-quyet", "/them", "/app/api/live", "/app/api/do", "/nghien-cuu",
-                      "/app/api/thi-nghiem", "/app/api/chu-de", "/app/api/nghien-cuu", "/app/api/lo", "/app/api/luot-ai", "/app/api/gemini", "/app/api/han-muc"):   # 12/12: app dien thoai
+                      "/app/api/thi-nghiem", "/app/api/chu-de", "/app/api/nghien-cuu", "/app/api/lo", "/app/api/luot-ai", "/app/api/gemini", "/app/api/han-muc", "/app/api/thong-bao"):   # 12/12: app dien thoai
             import web_app as wa
             net = self._qua_net(); ad = (not net) or getattr(self, "_vai", None) == "chu"
             if u.path == "/app/api/live": return self._gui(200, json.dumps(wa.live(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
+            if u.path == "/app/api/thong-bao":
+                if not ad: return self._gui(403, b"403", "text/plain")
+                import thong_bao as tb
+                return self._gui(200, json.dumps({"khoa": tb.khoa_cong()}).encode(), "application/json; charset=utf-8")
             if u.path == "/app/api/gemini" and not ad: return self._gui(403, b"403", "text/plain")   # 22/12: co thong tin cau hinh may
             if u.path == "/app/api/gemini": return self._gui(200, json.dumps(wa.du_lieu_gemini(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
             if u.path in ("/app/api/thi-nghiem", "/app/api/chu-de", "/app/api/nghien-cuu", "/app/api/lo"):
@@ -1209,6 +1229,10 @@ class XuLy(BaseHTTPRequestHandler):
                 import cum
                 if u.path == "/api/may":
                     return self._gui(200, json.dumps(cum.tong_quan_may_nay(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
+                if u.path == "/api/thong-bao":   # 23/12: khoa + danh sach nhan thong bao, CHI may trong cum
+                    import thong_bao as tb
+                    if not _ip_cum(ip): return self._gui(403, b"403", "text/plain")
+                    return self._gui(200, json.dumps(tb._doc()).encode(), "application/json; charset=utf-8")
                 if u.path == "/api/kenh":
                     return self._gui(200, json.dumps({"ma_may": cum.may_nay()["ma_may"], "kenh": cum.kenh_cua_may_nay()}).encode(), "application/json; charset=utf-8")
                 if u.path == "/api/nord-server":   # 10/12: server Nord da tung dung — may khac doc de khong chon trung
@@ -1259,10 +1283,21 @@ def main() -> None:
         return
     if sys.stdout: print(f"Bảng điều khiển: http://localhost:{a.cong}", flush=True)
     def _giu_nong():   # 16/12: chi dong bo quyen web; bo dung lai trang web cu moi 2 phut (dung theo yeu cau khi mo /)
+        lan = 0
         while True:
+            if lan % 4 == 0:   # 23/12: 8 phut/lan tinh san so trang Hom nay → mo app la co ngay
+                try:
+                    import web_app
+                    web_app.live()
+                except (Exception, SystemExit): pass
+            lan += 1
             try:
                 import web_quyen
                 web_quyen.dong_bo_tu_may_khac()   # 12/12: quyen xem web khop giua cac may
+            except Exception: pass
+            try:
+                import thong_bao
+                thong_bao.dong_bo()
             except Exception: pass
             time.sleep(120)
     threading.Thread(target=_giu_nong, daemon=True).start()

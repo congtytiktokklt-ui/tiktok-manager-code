@@ -1,0 +1,91 @@
+"""CANH DANG BAI — task 'cuu proxy ytb', 5 phut/lan (23/12, nguoi dung duyet "sua het"). 0 luot AI.
+
+1. Chuoi loi tai (su_co_dang: >= 5 nick lien tiep loi tai, chua co bai nao thanh cong) hoac loi tai chiem da so 15 phut qua
+   → bam 'Kiem tra' go proxy YouTube bi app ghi chet oan NGAY, khong cho toi gio.
+   Binh thuong: 2 gio/lan nhu cu. Tran 12 lan/ngay (nguoi dung chot 22/12), hai lan cach nhau >= 20 phut.
+2. Ngung dang / dang lai duoc / may kia khong tra loi → thong bao day len dien thoai (thong_bao.py).
+
+    py -X utf8 scripts/canh_dang.py           # THU: chi in se lam gi
+    py -X utf8 scripts/canh_dang.py --that
+"""
+import datetime as dt, json, os, sys, time, urllib.request
+from contextlib import closing
+S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
+NHO = os.path.join(DA, "data", "canh_app", "canh_dang.json")
+TRAN_NGAY, CACH_PHUT, DEU_PHUT = 12, 20, 120
+
+
+def nen_bam(chet_pt, chuoi, so_bam, phut_tu_lan_truoc, nguong=10):
+    """→ ly do bam ('' = khong bam)."""
+    if chet_pt < nguong or so_bam >= TRAN_NGAY or phut_tu_lan_truoc < CACH_PHUT: return ""
+    if chuoi: return "chuỗi lỗi tải"
+    return "đến giờ 2 tiếng" if phut_tu_lan_truoc >= DEU_PHUT else ""
+
+
+def dang_loi_tai(c, nay=None):
+    """15 phut qua: >= 6 loi tai va loi tai >= 60% luot."""
+    import su_co_dang as sc
+    nay = nay or dt.datetime.now(dt.timezone.utc)
+    ds = [sc.ma_loi(k, e) for k, e in c.execute("select result, error from post_history where source='scheduler' and result in ('success','failed') and posted_at>=?",
+                                              ((nay - dt.timedelta(minutes=15)).strftime("%Y-%m-%dT%H:%M:%S"),))]
+    n = ds.count("tai")
+    return n >= 6 and n >= .6 * len(ds)
+
+
+def doc_nho():
+    try:
+        with open(NHO, encoding="utf-8") as f: d = json.load(f)
+    except (OSError, ValueError): d = {}
+    hom = dt.date.today().isoformat()
+    if d.get("ngay") != hom: d.update(ngay=hom, so=0)
+    return d
+
+
+def ghi_nho(d):
+    tam = NHO + ".tam"
+    with open(tam, "w", encoding="utf-8") as f: json.dump(d, f)
+    os.replace(tam, NHO)
+
+
+def canh_may_kia(d):
+    """May kia khong tra loi 3 luot lien (~15 phut) → bao 1 lan; song lai → bao lai."""
+    import cum, thong_bao as tb
+    toi = cum.may_nay()["ma_may"]; mat = d.setdefault("mat", {})
+    for m in cum.ds_may(ca_may_nay=True):
+        if m["ma"] == toi or not m.get("dia_chi"): continue
+        ma = "may_tat_" + m["ma"]
+        try: urllib.request.urlopen(f"http://{m['dia_chi']}/manifest.webmanifest", timeout=8).read(); song = True
+        except OSError: song = False
+        if song:
+            mat[m["ma"]] = 0
+            if tb.quen(ma): tb.bao(ma + "_lai", f"{m['ma']} đã trở lại", "Web của máy đã trả lời.", nghi_gio=0)
+        else:
+            mat[m["ma"]] = mat.get(m["ma"], 0) + 1
+            if mat[m["ma"]] >= 3: tb.bao(ma, f"{m['ma']} không trả lời", "Mất liên lạc khoảng 15 phút. Có thể mất điện, mất mạng hoặc web bị tắt.", nghi_gio=12)
+
+
+def main():
+    that = "--that" in sys.argv
+    import cum, db_app, hoi_sinh_proxy_yt as hs, su_co_dang as sc, thong_bao as tb
+    may = cum.may_nay()["ma_may"]; d = doc_nho()
+    with closing(db_app.ket_noi()) as c: suc, day = sc.doc(c), dang_loi_tai(c)
+    tong, chet, bat = hs.dem_chet()
+    cuoi = max(d.get("luc_bam", 0), os.path.getmtime(hs.TEP_BAM) if os.path.exists(hs.TEP_BAM) else 0)
+    ly_do = nen_bam(100 * chet / tong if bat and tong else 0, suc["cho"] == "tai" or day, d["so"], (time.time() - cuoi) / 60)
+    print(f"{dt.datetime.now():%d/%m %H:%M} proxy chết {chet}/{tong} · sự cố '{suc['cho'] or '-'}' · lỗi tải dày {day} · đã bấm {d['so']}/{TRAN_NGAY} · {'BẤM: ' + ly_do if ly_do else 'không bấm'}")
+    if not that: return 0
+    ma = "ngung_dang_" + may
+    if suc["cho"]:
+        tb.bao(ma, f"{may} đang không đăng được bài", f"{sc.bao(suc)}. Bài gần nhất: {suc['cuoi'] or 'chưa có trong 24 giờ'}." + (" Máy đang tự gỡ proxy." if ly_do else ""))
+    elif tb.quen(ma): tb.bao(ma + "_lai", f"{may} đã đăng lại được", f"Bài gần nhất: {suc['cuoi']}.", nghi_gio=0)
+    if ly_do:
+        d["so"] += 1; d["luc_bam"] = time.time(); ghi_nho(d)
+        hs.chay(True)
+    try: canh_may_kia(d)
+    except Exception as loi: print("canh may kia loi", type(loi).__name__)
+    ghi_nho(d)
+    return int(hs.HONG)
+
+
+if __name__ == "__main__": sys.exit(main())

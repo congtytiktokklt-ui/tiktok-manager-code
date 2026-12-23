@@ -8,7 +8,7 @@ Do tung buoc 22/12 15:00 tren M1: 'bo dong chet → dan lai' KHONG doi gi (20 �
 Khong go duoc nhom 'dang nghi 30 phut' (YouTube chan that) — nhom do phai cho hoac them proxy.
 
     py -X utf8 scripts/hoi_sinh_proxy_yt.py               # THU: chi in so
-    py -X utf8 scripts/hoi_sinh_proxy_yt.py --that        # bam neu >= 10% bi ghi chet (task 2 gio/lan = 12 lan/ngay, nguoi dung chot toi 22/12, ca 2 may)
+    py -X utf8 scripts/hoi_sinh_proxy_yt.py --that        # bam neu >= 10% bi ghi chet (23/12: task goi qua canh_dang.py — chuoi loi thi bam ngay, tran 12 lan/ngay)
     py -X utf8 scripts/hoi_sinh_proxy_yt.py --that --ep   # bam bat ke so chet (nut tren web)
 
 Phai chay trong phien man hinh cua may (task Windows / web), KHONG chay qua SSH (khong thay cua so app).
@@ -24,6 +24,7 @@ import db_app
 OUT = os.path.join(DA, "data", "canh_app"); os.makedirs(OUT, exist_ok=True)
 SAO_LUU_NGOAI = os.path.join(os.environ.get("LOCALAPPDATA", os.path.expanduser("~")), "tiktokmanager", "proxy_yt_backup")
 KHOA = os.path.join(OUT, "hoi_sinh_yt.lock")
+TEP_BAM = os.path.join(OUT, "bam_proxy_yt.luc")   # moc lan bam gan nhat (canh_dang.py doc)
 NGUONG_PT = 10      # >= 10% bi ghi chet thi bam
 SO_LAN = 3          # con >= nguong thi bam lai
 NGHI_GIAY = 45      # nghi giua 2 lan bam
@@ -177,6 +178,7 @@ def chay(that: bool, ep: bool = False) -> bool:
     if not _giu_khoa(): print("Bỏ qua: lượt khác đang bấm"); return False
     try:
         sao_luu(doc_cau_hinh()[0])
+        open(TEP_BAM, "w").close()
         so = [chet]; loi = ""
         for lan in range(SO_LAN):
             if lan: time.sleep(NGHI_GIAY)

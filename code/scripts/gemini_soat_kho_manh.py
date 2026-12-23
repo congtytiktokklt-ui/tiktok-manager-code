@@ -1,0 +1,80 @@
+"""23/12: cho Gemini 4 (tai khoan Pro, agy) XEM THAT 1 video cua moi kenh DANG GAN DUOC ma chua tung duoc model manh xem.
+Vi sao: 23/12 kho 241 kenh gan duoc thi 199 chua ai xem video, 29 chi model nhe xem (model nhe cho lot ~17% kenh xau).
+    py -X utf8 scripts/gemini_soat_kho_manh.py [--so 230]           # THU: dem viec
+    py -X utf8 scripts/gemini_soat_kho_manh.py [--so 230] --that    # xem + ghi: xau → kho_kenh_duyet.bo, tot → danh dau gemini4
+Dung khi: het --so, han muc tuan Pro duoi HAN_SAN, hoac hong 5 lan lien. Chay lai thi lam tiep phan con."""
+import collections, concurrent.futures as cf, datetime as dt, os, sys, time
+S = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, S)
+sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
+import gemini_youtube as g
+import kho_kenh as kk
+import khoa_viec
+HAN_SAN = 0.45      # chua lai cho viec nguoi dung giao trong tuan
+
+
+def con_han():
+    import antigravity as ag
+    h = ag.trang_thai_agy().get("han_con")
+    return h is None or h >= HAN_SAN
+
+
+def xem(k):
+    v = g.yt_lay_video_mau(k["cid"], so=2)
+    if not v: return k, None, "khong lay duoc video mau"
+    x = g.xem_video(v[0]["url"], "soat_kenh", v[0].get("title", ""), f"Channel: {k.get('handle')}", viec_rieng="xem_lai_dat", giay=v[0].get("giay") or 0)
+    if x.get("nguon") != "agy_neon" or x.get("dat") is None: return k, None, str(x.get("loi") or "khong phai Gemini 4")[:120]
+    return k, x, ""
+
+
+def ghi(lo):
+    """lo = [(kenh, ket qua)] → ghi 2 tep 1 lan, co khoa."""
+    if not lo: return True
+    for _ in range(20):
+        if khoa_viec.giu(g.PHIEN, "soat kho gemini manh", file=["data/kho_kenh_duyet.json", "data/gemini_yt/da_xem.json"], gio=0.2): break
+        time.sleep(15)
+    else: return False
+    try:
+        da = g._doc_json(g.DA_XEM, {}) or {}
+        bo = {}
+        for k, x in lo:
+            loai = g.gemini4_loai(x); ld = g._ly_do_bo(x) if loai else str(x.get("ly_do") or "")[:200]
+            cu = da.get(k["cid"]) or {"cid": k["cid"], "handle": k.get("handle"), "ten": k.get("ten") or "", "diem": None,
+                                      "chu_de_lon": x.get("chu_de_lon"), "ngach_nho": x.get("ngach_nho"), "faceless": x.get("kieu_noi_dung") != "talking_head",
+                                      "co_watermark": g._co(x.get("co_watermark")), "vi_pham": g._vi_pham(x), "videos": [x]}
+            cu.update(dat=not loai, ly_do=ld, luc=dt.datetime.now().isoformat(timespec="seconds"),
+                      gemini4={"dat": not loai, "ly_do": ld, "diem": x.get("diem_tiem_nang_fl"),
+                               "tho": {q: x.get(q) for q in ("dat", "kieu_noi_dung", "vi_pham", "co_watermark", "can_nghe_loi")}})
+            da[k["cid"]] = cu
+            if loai: bo[k["cid"]] = f"Gemini xem video: {ld[:120]}"
+        g._ghi_json(g.DA_XEM, da)
+        if bo:
+            d = kk.doc_duyet(); d["bo"].update(bo); d["ok"] = [c for c in d["ok"] if c not in bo]
+            g._ghi_json(os.path.join(g.DA, "data", "kho_kenh_duyet.json"), d)
+        return True
+    finally: khoa_viec.tha(g.PHIEN)
+
+
+def main():
+    a = sys.argv; so = int(a[a.index("--so") + 1]) if "--so" in a else 230
+    da = g._doc_json(g.DA_XEM, {}) or {}
+    kho = kk.da_duyet()
+    ds = [k for k in kho if not (da.get(k["cid"]) or {}).get("gemini4")][:so]
+    print(f"{dt.datetime.now():%d/%m %H:%M} kho gan duoc {len(kho)}, chua model manh xem → lam {len(ds)}")
+    if "--that" not in a: return
+    g._viec_giao[0] = True      # dung tran luot 'giao' (500/ngay) + Gemini 4
+    dem = collections.Counter(); hong = 0; lo = []
+    with cf.ThreadPoolExecutor(g.AGY_SONG_SONG) as ex:
+        for i in range(0, len(ds), 9):
+            if not con_han(): print("Han muc tuan Pro thap → dung, lan sau lam tiep"); break
+            for k, x, loi in ex.map(xem, ds[i:i + 9]):
+                if x is None:
+                    dem["chua xem duoc"] += 1; hong += 1; print("  ?", k.get("handle"), loi); continue
+                hong = 0; loai = g.gemini4_loai(x); dem["bo" if loai else "giu"] += 1; lo.append((k, x))
+                print("  BO " if loai else "  GIU", k.get("handle"), k.get("chu_de"), "|", (g._ly_do_bo(x) if loai else str(x.get("ly_do")))[:90])
+            if ghi(lo): lo = []
+            if hong >= 9: print("Hong lien tiep → dung"); break
+    if lo and not ghi(lo): print("CHUA GHI DUOC", len(lo), "kenh vi khoa ban")
+    print(f"{dt.datetime.now():%d/%m %H:%M} XONG {dict(dem)} | kho gan duoc con {len(kk.da_duyet())}")
+
+
+if __name__ == "__main__": main()

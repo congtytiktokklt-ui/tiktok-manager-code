@@ -37,7 +37,7 @@ TAM_DUNG = os.path.join(OUT, "TAM_DUNG.txt")
 # → so A/B sach: id le doi (T), id chan giu (C); ca 2 nhom van theo luat tang bai. Het AB_DEN: ca 2 nhom lai theo luat cu,
 #   phien so ket qua quyet giu/bo luat doi kenh.
 AB_TEP = os.path.join(DA, "data", "thi_nghiem_doi_kenh_1912.json")
-AB_DEN = dt.date(2026, 12, 24)   # 21/12 nguoi dung "so som 24/12" (truoc 27/12) + them 57 nick >=30 video <10 fl
+AB_DEN = dt.date(2026, 12, 28)   # 23/12 nguoi dung chot lui 24/12 → 28/12 (nhom doi moi 21/50 nick co so); 21/12: "so som 24/12" (truoc 27/12) + them 57 nick >=30 video <10 fl
 
 
 def ab_ghi(nhom, xs):

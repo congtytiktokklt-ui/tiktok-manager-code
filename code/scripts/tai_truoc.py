@@ -19,7 +19,7 @@ import db_app
 TEP = os.path.join(DA, "data", "thi_nghiem_tai_truoc_2312.json")
 KHO = os.path.join(DA, "data", "tai_truoc"); SO = os.path.join(KHO, "so_video.json"); PX = os.path.join(KHO, "suc_khoe_proxy.json")
 FF = os.path.expandvars(r"%APPDATA%\tiktokmanager\bin")
-SO_CAP, TU_VI_TRI, NGAY_TRU, LUONG = 20, 40, 2, 3
+SO_CAP, TU_VI_TRI, NGAY_TRU, LUONG, TRAN_LUOT = 20, 40, 2, 3, 40
 
 
 def doc(p, md):
@@ -102,6 +102,14 @@ def ton(pid):
     return [r for r in hoi("select id,local_path from channel_videos where profile_id=? and source='local' and auto=0 and status in ('pending','posting')", (pid,)) if os.path.exists(r[1])]
 
 
+def chua_nap(pid):
+    """Tep mp4 trong thu muc nick ma app chua biet."""
+    muc = os.path.join(KHO, "nick", str(pid))
+    if not os.path.isdir(muc): return []
+    co = {os.path.normcase(r[0]) for r in hoi("select local_path from channel_videos where profile_id=? and source='local'", (pid,))}
+    return [f for f in os.listdir(muc) if f.endswith(".mp4") and os.path.normcase(os.path.join(muc, f)) not in co]
+
+
 def phut_toi_gio_dang(slots):
     n = dt.datetime.now(); b = n.hour * 60 + n.minute
     return min(((int(s[:2]) * 60 + int(s[3:5]) - b) % 1440 for s in slots), default=1440)
@@ -121,18 +129,36 @@ def lam(that, chi=None):
     if not tn: print("chua chon nick"); return
     if doc(os.path.join(DA, "data", "may.json"), {}).get("ma_may") != tn["may"]: print("nhom thu o may khac"); return
     if tn["trang_thai"] != "dang_chay": print("thi nghiem da dung"); return
+    if tn.get("mo_dau"):   # chot an toan: vai nick truoc, dang that duoc >= 2 bai tu tep tai san moi mo ca nhom
+        ds = ",".join(str(int(x)) for x in tn["mo_dau"])
+        r = dict(hoi(f"select result,count(*) from post_history where video_id like 'local_%' and profile_id in ({ds}) and posted_at>=? group by 1", (tn["bat_dau_luc"],)))
+        ok, hong = r.get("success", 0), r.get("failed", 0); print("mo dau:", tn["mo_dau"], "dang duoc", ok, "hong", hong)
+        if ok >= 2 and ok > hong:
+            if that: tn["mo_dau_xong"] = tn.pop("mo_dau"); tn["mo_rong_luc"] = dt.datetime.now().isoformat(" ", "seconds"); ghi(TEP, tn)
+            print("→ mo ca nhom")
+        elif hong >= 2:
+            print("→ hong, tra ve YouTube")
+            if that:
+                tra_lai(True)
+                subprocess.run([sys.executable, "-X", "utf8", os.path.join(S, "cho_duyet.py"), "them", "tai_truoc_hong", "Thử tải video sẵn: bài đăng từ tệp tải sẵn bị hỏng, đã tự trả các nick về như cũ",
+                                "Nhắn chat: xem lỗi tải video sẵn"], cwd=DA, timeout=120, creationflags=0x08000000)
+            return
+        else: chi = (chi or set(tn["mo_dau"])) & set(tn["mo_dau"])
+    elif "mo_dau_xong" not in tn: print("tep thu nghiem thieu chot mo_dau, dung"); return
     so = doc(SO, {}); viec = []; T = [x for x in tn["nick"] if x["nhom"] == "T" and (not chi or x["pid"] in chi)]
     lich = {r[0]: r for r in hoi("select profile_id,enabled,time_slots,video_source,content_type from profile_schedules")}
+    T.sort(key=lambda x: phut_toi_gio_dang(json.loads(lich[x["pid"]][2] or "[]")))
     for x in T:
         p = x["pid"]; sl = json.loads(lich[p][2] or "[]")
         if not lich[p][1]: print(f"#{p} lich tat, bo qua"); continue
-        thieu = max(len(sl) * NGAY_TRU, 2) - len(ton(p)); da = so.get(str(p), {})
+        thieu = max(len(sl) * NGAY_TRU, 2) - len(ton(p)) - len(chua_nap(p)); da = so.get(str(p), {})
         if thieu <= 0: continue
         dang_dang = {r[0] for r in hoi("select video_id from post_history where profile_id=? and result='success'", (p,))}
         uv = hoi("select video_id,title,sort_seq from channel_videos where profile_id=? and source='youtube' and auto=0 and status='pending' and video_type='shorts' order by sort_seq,published_at,id", (p,))
         uv = [r for r in uv[TU_VI_TRI:] if r[0] not in da and r[0] not in dang_dang][:thieu]
         viec += [(p, r[0], r[1]) for r in uv]
         print(f"#{p} con {len(ton(p))}, can tai them {thieu}, co {len(uv)}")
+    viec = viec[:TRAN_LUOT]
     if not that: print(f"THU: se tai {len(viec)} video"); return
     os.makedirs(os.path.join(KHO, "dang_tai"), exist_ok=True)
     def mot(v):
@@ -141,12 +167,10 @@ def lam(that, chi=None):
         t0 = time.time()
         try: return v, *tai(vid, dich, proxy_dung()), round(time.time() - t0)
         except Exception as e: return v, None, f"loi {type(e).__name__}", 0, [], 0
-    moi = set()
     with cf.ThreadPoolExecutor(LUONG) as ex:
         for f in cf.as_completed([ex.submit(mot, v) for v in viec]):
             (p, vid, td), duong, loi, lan, nk, giay = f.result(); ghi_proxy(nk)
             if duong or loi == "video_hong": so.setdefault(str(p), {})[vid] = {"tep": duong, "loi": loi, "luc": dt.datetime.now().isoformat(timespec="seconds")}; ghi(SO, so)
-            if duong: moi.add(p)
             with open(os.path.join(KHO, "nhat_ky.jsonl"), "a", encoding="utf-8") as g:
                 g.write(json.dumps({"luc": dt.datetime.now().isoformat(timespec="seconds"), "pid": p, "vid": vid, "ok": bool(duong), "loi": loi, "lan_thu": lan, "giay": giay}) + "\n")
             print(f"  #{p} {vid} {'OK' if duong else 'HONG ' + loi} ({lan} lan, {giay}s)")
@@ -155,10 +179,11 @@ def lam(that, chi=None):
         if not lich[p][1]: continue
         try:
             cfg = nd.cau_hinh(p); muc = os.path.join(KHO, "nick", str(p))
-            if p in moi: may.json_tool("schedule_import_folder", {"profile": p, "folderPath": muc, "renderMode": "render"})
+            nap = bool(chua_nap(p))
+            if nap: may.json_tool("schedule_import_folder", {"profile": p, "folderPath": muc, "renderMode": "render"})
             n = len(ton(p))
-            if n: 
-                if p in moi or cfg["videoSource"] != "local" or cfg["contentType"] != "both": dat(p, cfg, videoSource="local", folderPath=muc, contentType="both")
+            if n:
+                if nap or cfg["videoSource"] != "local" or cfg["contentType"] != "both": dat(p, cfg, videoSource="local", folderPath=muc, contentType="both")
             elif cfg["videoSource"] == "local" and phut_toi_gio_dang(cfg["timeSlots"]) <= 45:   # het hang → ve YouTube, khong de lo gio
                 dat(p, cfg, videoSource="youtube", folderPath="", contentType=x["goc"]["contentType"]); print(f"#{p} het video tai san → tam ve YouTube")
             r = hoi("select video_source,content_type,enabled,time_slots from profile_schedules where profile_id=?", (p,))[0]
@@ -218,6 +243,9 @@ def chon(that):
 def bao():
     tn = doc(TEP, None)
     if not tn: print("chua chon nick"); return
+    for n in "TC":
+        g = [x for x in tn["nick"] if x["nhom"] == n]; print("7 ngày trước,", "tải sẵn" if n == "T" else "app tải", f"hỏng {sum(x['hong7'] for x in g)}/{sum(x['dang7'] for x in g)}")
+    if tn.get("mo_dau"): print("đang chạy trước", len(tn["mo_dau"]), "nick")
     for n in "TC":
         ids = [x["pid"] for x in tn["nick"] if x["nhom"] == n]; h = ",".join("?" * len(ids))
         r = dict(hoi(f"select result,count(*) from post_history where profile_id in ({h}) and posted_at>=? group by 1", (*ids, tn["bat_dau_luc"])))

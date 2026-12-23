@@ -245,11 +245,12 @@ def bao():
     if not tn: print("chua chon nick"); return
     for n in "TC":
         g = [x for x in tn["nick"] if x["nhom"] == n]; print("7 ngày trước,", "tải sẵn" if n == "T" else "app tải", f"hỏng {sum(x['hong7'] for x in g)}/{sum(x['dang7'] for x in g)}")
-    if tn.get("mo_dau"): print("đang chạy trước", len(tn["mo_dau"]), "nick")
+    if tn.get("mo_dau"): print("đang chạy trước", len(tn["mo_dau"]), "nick, chưa mở đủ nhóm nên chưa so được")
+    moc = tn.get("mo_rong_luc") or tn["bat_dau_luc"]   # so tu luc ca 20 nick chay that
     for n in "TC":
         ids = [x["pid"] for x in tn["nick"] if x["nhom"] == n]; h = ",".join("?" * len(ids))
-        r = dict(hoi(f"select result,count(*) from post_history where profile_id in ({h}) and posted_at>=? group by 1", (*ids, tn["bat_dau_luc"])))
-        ds = hoi(f"select count(*) from post_history where profile_id in ({h}) and posted_at>=? and video_id like 'local_%'", (*ids, tn["bat_dau_luc"]))[0][0]
+        r = dict(hoi(f"select result,count(*) from post_history where profile_id in ({h}) and replace(posted_at,'T',' ')>=? group by 1", (*ids, moc)))
+        ds = hoi(f"select count(*) from post_history where profile_id in ({h}) and replace(posted_at,'T',' ')>=? and video_id like 'local_%'", (*ids, moc))[0][0]
         t = sum(r.values()); print("tải sẵn " if n == "T" else "app tải ", f"{len(ids)} nick, {t} bài, hỏng {r.get('failed', 0)} ({r.get('failed', 0) / t:.0%})" if t else "chưa có bài", f", {ds} bài từ tệp tải sẵn" if n == "T" else "")
     L = [json.loads(l) for l in open(os.path.join(KHO, "nhat_ky.jsonl"), encoding="utf-8")] if os.path.exists(os.path.join(KHO, "nhat_ky.jsonl")) else []
     if L: print(f"tự tải: {sum(x['ok'] for x in L)}/{len(L)} video được, {sum(x['ok'] and x['lan_thu'] == 1 for x in L)} được ngay lần đầu")

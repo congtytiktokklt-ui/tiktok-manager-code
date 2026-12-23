@@ -1558,8 +1558,8 @@ def _dem_gemini4() -> int:
     return n
 
 
-def trang_thai() -> dict:
-    k = cau_hinh_ai.kiem(thu_ket_noi=False)
+def trang_thai(k: dict | None = None) -> dict:
+    k = k or cau_hinh_ai.kiem(thu_ket_noi=False)
     da = _doc_json(DA_XEM, {}) or {}
     hd = _doc_json(HANG_DOI, {"ds": []}) or {"ds": []}
     bn = _doc_json(os.path.join(NC_DIR, "gemini_bung_no_moi_nhat.json"), {}) or {}

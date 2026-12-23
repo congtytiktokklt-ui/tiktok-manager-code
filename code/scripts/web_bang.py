@@ -1276,6 +1276,7 @@ def main() -> None:
                 try:
                     import web_app
                     web_app.live()
+                    web_app.kiem_gemini()
                 except (Exception, SystemExit): pass
             if lan % 16 == 0:   # 23/12: 32 phut/lan tinh san trang Nghien cuu (lan dau 9–11 giay)
                 try:

@@ -200,6 +200,33 @@
     "@PotteryCrafters",
     "@2bglass"
    ]
+  },
+  "da quy - khoang san": {
+   "trang_thai": "tim_kenh",
+   "bat_dau": "2026-12-23",
+   "so_nick_muc": 6,
+   "nguon": "antigravity",
+   "ly_do": "2026-12-23 Antigravity (diem 9): Geode cracking and opal cutting Shorts routinely reach hundreds of thousands to millions of views on the Shorts feed thanks to crisp ASMR audio and instant visual reveals.",
+   "vi_du_kenh": [
+    "@TheCrystalCollector",
+    "@blackopaldirect",
+    "@Danhurd",
+    "@TaylorsRocksmithery"
+   ]
+  },
+  "domino - day chuyen": {
+   "trang_thai": "tim_kenh",
+   "bat_dau": "2026-12-23",
+   "so_nick_muc": 6,
+   "nguon": "antigravity",
+   "ly_do": "2026-12-23 Antigravity (diem 9): Domino toppling, Rube Goldberg machines, and marble run Shorts consistently hit thousands to millions of views with 100% visual ASMR hooks that need zero spoken words.",
+   "vi_du_kenh": [
+    "@Hevesh5",
+    "@Kaplamino",
+    "@JellesMarbleRuns",
+    "@DoodleChaos",
+    "@SpriceMachines"
+   ]
   }
  },
  "lich_su": [
@@ -503,6 +530,20 @@
    "tu": "tim_kenh",
    "toi": "dang_thu",
    "so_lieu": "da gan 3 nick (cong_ty.py tu chuyen)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "chu_de": "da quy - khoang san",
+   "tu": "-",
+   "toi": "tim_kenh",
+   "so_lieu": "Antigravity de xuat"
+  },
+  {
+   "ngay": "2026-12-23",
+   "chu_de": "domino - day chuyen",
+   "tu": "-",
+   "toi": "tim_kenh",
+   "so_lieu": "Antigravity de xuat"
   }
  ]
 }

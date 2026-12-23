@@ -67,6 +67,13 @@ def proxy_dung():
     sk = doc(PX, {}); gio = time.time()
     khoa = lambda p: p.split("@")[-1]
     ds = [p for p in ds if sk.get(khoa(p), {}).get("nghi_toi", 0) < gio]
+    # 23/12: YouTube chan theo DAI dia chi (163.61.x duoc 3/67, 160.187.x duoc 83/92) → dai thu >=8 lan ma duoc <20% thi bo qua,
+    # thinh thoang (5%) van thu lai de biet dai da het bi chan. Chi anh huong phan tu tai, khong dong vao danh sach cua app.
+    dai = lambda k: k.split("//")[-1].rsplit(":", 1)[0].rsplit(".", 1)[0]; dem = {}
+    for k, x in sk.items():
+        q = dem.setdefault(dai(k), [0, 0]); q[0] += x.get("ok", 0); q[1] += x.get("hong", 0)
+    hong = {d for d, (o, h) in dem.items() if o + h >= 8 and o < .2 * (o + h)}
+    if random.random() >= .05: ds = [p for p in ds if dai(khoa(p)) not in hong] or ds
     def diem(p):   # ty le tai duoc (them 1/2 de proxy chua dung van duoc thu), xao nhe
         x = sk.get(khoa(p), {}); return (x.get("ok", 0) + 1) / (x.get("ok", 0) + x.get("hong", 0) + 2) + random.random() * .35
     return sorted(ds, key=diem, reverse=True)

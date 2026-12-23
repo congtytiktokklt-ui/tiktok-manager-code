@@ -1,45 +1,139 @@
 {
- "luc": "2026-12-22 18:31",
+ "luc": "2026-12-23 18:37",
  "that": true,
  "tu_khoa": [
   {
-   "chu_de": "quan su - chien tranh",
-   "key": "fearless paddy mayne sas shorts"
+   "chu_de": "ve - nghe thuat",
+   "key": "drawing sprunki retake human shorts"
   },
   {
    "chu_de": "meo vat - DIY",
-   "key": "bamboo creations new mini shorts"
-  },
-  {
-   "chu_de": "nha cua - xay dung",
-   "key": "new kind hitch gen shorts"
-  },
-  {
-   "chu_de": "nau an - cong thuc",
-   "key": "quick baking hacks"
-  },
-  {
-   "chu_de": "ve - nghe thuat",
-   "key": "origami money shirt shorts"
+   "key": "bamboo creations goals shorts"
   },
   {
    "chu_de": "quan su - chien tranh",
-   "key": "fighter jet cockpit shorts"
+   "key": "airsoft training shorts"
+  },
+  {
+   "chu_de": "nha cua - xay dung",
+   "key": "skim coat wall shorts"
+  },
+  {
+   "chu_de": "nau an - cong thuc",
+   "key": "crispy street food shorts"
+  },
+  {
+   "chu_de": "meo vat - DIY",
+   "key": "diy lifehacks shorts"
+  },
+  {
+   "chu_de": "quan su - chien tranh",
+   "key": "army drill sergeant"
+  },
+  {
+   "chu_de": "nha cua - xay dung",
+   "key": "floating corner drywall shorts"
+  },
+  {
+   "chu_de": "nau an - cong thuc",
+   "key": "air fryer mushrooms shorts"
+  },
+  {
+   "chu_de": "meo vat - DIY",
+   "key": "easiest trick caulk shorts"
+  },
+  {
+   "chu_de": "quan su - chien tranh",
+   "key": "soldier smashes rock shorts"
+  },
+  {
+   "chu_de": "nha cua - xay dung",
+   "key": "drywall drywallfinishing shorts"
+  },
+  {
+   "chu_de": "nau an - cong thuc",
+   "key": "airfryer mushroomrecipe shorts"
+  },
+  {
+   "chu_de": "quan su - chien tranh",
+   "key": "militaryrations rationbread shorts"
+  },
+  {
+   "chu_de": "nha cua - xay dung",
+   "key": "drywall finishing hacks shorts"
+  },
+  {
+   "chu_de": "meo vat - DIY",
+   "key": "heart bobo balloon shorts"
+  },
+  {
+   "chu_de": "nha cua - xay dung",
+   "key": "construction tips tricks shorts"
+  },
+  {
+   "chu_de": "nau an - cong thuc",
+   "key": "air fryer snack ideas shorts"
+  },
+  {
+   "chu_de": "meo vat - DIY",
+   "key": "balloonart diytutorial shorts"
+  },
+  {
+   "chu_de": "quan su - chien tranh",
+   "key": "wild marines rest shorts"
+  },
+  {
+   "chu_de": "nha cua - xay dung",
+   "key": "corner bead installation shorts"
+  },
+  {
+   "chu_de": "nau an - cong thuc",
+   "key": "easy cheese recipes shorts"
+  },
+  {
+   "chu_de": "meo vat - DIY",
+   "key": "bathroom caulking hacks shorts"
+  },
+  {
+   "chu_de": "quan su - chien tranh",
+   "key": "usmc marinelife shorts"
   }
  ],
- "da_cham": 15,
- "dat": 1,
+ "da_cham": 60,
+ "dat": 3,
  "kenh_dat": [
   {
-   "cid": "UC2xj044cgBpoXOnfQZhO5Yg",
-   "handle": "@BambooPandaOfficial",
-   "ten": "Bamboo Panda熊猫班卜",
+   "cid": "UCKPUvrX-WFcVcqlQe-tRLsg",
+   "handle": "@mediamagikgroup",
+   "ten": "Media Magik Entertainment",
    "sub": null,
-   "trung_vi": 620000,
-   "chu_de_lon": "?",
-   "ngach_nho": "?",
-   "key": "bamboo creations new mini shorts",
-   "link": "https://www.youtube.com/@BambooPandaOfficial/shorts"
+   "trung_vi": 10000,
+   "chu_de_lon": "quân sự",
+   "ngach_nho": "quan doi chung",
+   "key": "usmc marinelife shorts",
+   "link": "https://www.youtube.com/@mediamagikgroup/shorts"
+  },
+  {
+   "cid": "UCc5X0zIg1Lw4oc4Vgfd27qw",
+   "handle": "@simplyairfryer",
+   "ten": "Simply Air Fryer",
+   "sub": null,
+   "trung_vi": 7400,
+   "chu_de_lon": "đồ ăn",
+   "ngach_nho": "cong thuc nhanh",
+   "key": "air fryer mushrooms shorts",
+   "link": "https://www.youtube.com/@simplyairfryer/shorts"
+  },
+  {
+   "cid": "UCh97cHt1mIr1iwMPhmKp8Gg",
+   "handle": "@Craftyasm",
+   "ten": "Crafty Asm",
+   "sub": null,
+   "trung_vi": 6200,
+   "chu_de_lon": "nghệ thuật/thủ công",
+   "ngach_nho": "origami / giay",
+   "key": "heart bobo balloon shorts",
+   "link": "https://www.youtube.com/@Craftyasm/shorts"
   }
  ]
 }

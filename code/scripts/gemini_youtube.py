@@ -131,7 +131,7 @@ def _proxy_yt_song() -> list[str]:
         except ValueError: chet = set()
         # 23/12: app ghi "chet" NGUOC (M1: 38 cai "song" deu bi YouTube chan, dai 160.187 bi ghi chet lai doc duoc 13/13)
         # → uu tien danh sach DA DOC DUOC video that (do_proxy_yt_that.py --luu) trong 24 gio
-        do = _doc_json(os.path.join(DA, "data", "canh_app", "proxy_yt_doc_duoc.json"), {}) or {}
+        do = _doc_json(os.path.join(DA, "data", "bi_mat", "proxy_yt_doc_duoc.json"), {}) or {}
         if do.get("tot") and (dt.datetime.now() - dt.datetime.fromisoformat(do["luc"])).total_seconds() < 86400:
             tot = [x for x in do["tot"] if x in ds]
             if tot: return tot
@@ -422,6 +422,8 @@ def _tai_short(url: str, thu_muc: str, dai: bool = False) -> tuple[str | None, s
     # 22/12: YouTube tra 403 luc duoc luc khong → thu lai duong thang 2 lan (nghi 2 giay) roi moi qua proxy; tieng hong cung thu lai
     px = _proxy_yt_song()
     duong = [None, None, None, *random.sample(px, min(2, len(px)))]
+    if os.path.exists(os.path.join(DA, "data", "bi_mat", "proxy_yt_doc_duoc.json")) and px:   # 23/12: mang may bi YouTube chan → proxy doc duoc truoc
+        duong = [*random.sample(px, min(3, len(px))), None]
     def thu(fmt, ten, ds):
         for i, p in enumerate(ds):
             if i: time.sleep(2)

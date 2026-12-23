@@ -1,11 +1,11 @@
 """23/12: do proxy YouTube bang DOC VIDEO THAT (yt-dlp -g), khac nut 'Kiem tra' cua app (chi thu ket noi). Chi doc, khong ghi app.
-    py -X utf8 scripts/do_proxy_yt_that.py [--luu]     --luu: ghi data/canh_app/proxy_yt_doc_duoc.json (gemini_youtube dung de tai video)
+    py -X utf8 scripts/do_proxy_yt_that.py [--luu]     --luu: ghi data/bi_mat/proxy_yt_doc_duoc.json (gemini_youtube dung de tai video)
 Khong in tai khoan/mat khau proxy, chi in dai IP."""
 import collections, concurrent.futures as cf, datetime as dt, json, os, re, subprocess, sys
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
 sys.stdout.reconfigure(encoding="utf-8")
 import db_app
-TEP = os.path.join(DA, "data", "canh_app", "proxy_yt_doc_duoc.json")
+TEP = os.path.join(DA, "data", "bi_mat", "proxy_yt_doc_duoc.json")
 VID = ["dQw4w9WgXcQ", "GFRNzDxePKQ", "nKY0klO9Kuk"]
 
 

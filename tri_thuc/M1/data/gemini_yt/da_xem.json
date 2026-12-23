@@ -44826,5 +44826,3545 @@
     "can_nghe_loi": false
    }
   }
+ },
+ "UC9WtTiYDqzpXwl8iIBUSArQ": {
+  "cid": "UC9WtTiYDqzpXwl8iIBUSArQ",
+  "handle": "@MRSURRVIVAL",
+  "ten": "MR SURRVIVAL",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "desert survival lifehack",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Người quay phim nhổ một búi cây cỏ mọc trên cát sa mạc để tìm kiếm điều kỳ lạ bên dưới.",
+  "goi_y_caption": "Cách sinh thú vị lấy tuyết và băng ngay giữa lòng sa mạc nóng bỏng! 🧊🌵 #survival #lifehacks #shorts",
+  "ly_do": "Video ngắn góc nhìn POV tự nhiên, không vi phạm chính sách và có nội dung sinh tồn mẹo vặt thú vị.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video thật quay cảnh chôn nước ngọt và snack dưới cát sa mạc, không vi phạm nhưng nội dung đơn giản nên tiềm năng kéo follower không cao.",
+   "diem": 5,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "desert survival lifehack",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người quay phim nhổ một búi cây cỏ mọc trên cát sa mạc để tìm kiếm điều kỳ lạ bên dưới.",
+    "goi_y_caption": "Cách sinh thú vị lấy tuyết và băng ngay giữa lòng sa mạc nóng bỏng! 🧊🌵 #survival #lifehacks #shorts",
+    "ly_do": "Video ngắn góc nhìn POV tự nhiên, không vi phạm chính sách và có nội dung sinh tồn mẹo vặt thú vị.",
+    "url": "https://www.youtube.com/watch?v=KYc1bfZSBpo",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "desert survival tricks",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người đàn ông chôn chai nước và bim bim xuống cát sa mạc",
+    "goi_y_caption": "Chôn đồ ăn thức uống dưới cát sa mạc để làm gì nhỉ? #survival #shorts",
+    "ly_do": "Video ngắn trực quan về kỹ năng sinh ton ngoài sa mạc, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=ZWLVOLn20qc",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:34:09"
+ },
+ "UCv6wJINFLu_9sEuvwo5Gkvw": {
+  "cid": "UCv6wJINFLu_9sEuvwo5Gkvw",
+  "handle": "@OceanfitJo",
+  "ten": "Oceanfit Jo",
+  "dat": false,
+  "diem": 8.0,
+  "chu_de_lon": "sinh ton / cau ca",
+  "ngach_nho": "đánh bắt hải sản",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "cảnh kéo lưới đánh bắt được lượng cá lớn trên biển",
+  "goi_y_caption": "Mẻ lưới bội thu cực kỳ đã mắt trên biển lớn! 🌊🐟 #fishing #viral #trending",
+  "ly_do": "Xem lại: Video chủ yếu có người nói trước máy quay.",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video dạng vlog cá nhân nói chuyện trực tiếp với camera bằng tiếng nước ngoài (không phải tiếng Anh) nên không đạt.",
+   "diem": 2,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "talking_head",
+    "vi_pham": [
+     "non-English spoken content required to understand",
+     "talking-head expert/personal-brand vlog"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "đánh bắt hải sản",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "cảnh kéo lưới đánh bắt được lượng cá lớn trên biển",
+    "goi_y_caption": "Mẻ lưới bội thu cực kỳ đã mắt trên biển lớn! 🌊🐟 #fishing #viral #trending",
+    "ly_do": "Video quay cảnh đánh bắt hải sản thực tế, không vi phạm quy tắc.",
+    "url": "https://www.youtube.com/watch?v=ceJbtjhOrJw",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": null,
+    "loi": "{\n  \"dat\": true,\n  \"diem_tiem_nang_fl\": 8,\n  \"chu_de_lon\": \"cau ca\",\n  \"ngach_nho\": \"fishing and seafood cooking on a boat\",\n  \"kieu_noi_dung\": \"faceless_visual\",\n  \"can_nghe_loi\": false,\n  \"co_waterm",
+    "url": "https://www.youtube.com/watch?v=ABTFwJuIj_s",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:34:46"
+ },
+ "UCApT7k-T0-2iN6K-NjoA1mA": {
+  "cid": "UCApT7k-T0-2iN6K-NjoA1mA",
+  "handle": "@Repairphoneone",
+  "ten": "Repair Phone one ",
+  "dat": false,
+  "diem": 4.0,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "life hack with magnet in water",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "kids/cartoons for children"
+  ],
+  "hook_3s": "A young boy drops a metal tool into a barrel of water and calls for help.",
+  "goi_y_caption": "Fishing out lost metal tools using a strong magnet hack! 🧲✨ #DIY #LifeHack #Shorts",
+  "ly_do": "Video có sự tham gia chính của trẻ em (kids/cartoons for children) nên bị hard reject.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "life hack with magnet in water",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A young boy drops a metal tool into a barrel of water and calls for help.",
+    "goi_y_caption": "Fishing out lost metal tools using a strong magnet hack! 🧲✨ #DIY #LifeHack #Shorts",
+    "ly_do": "Video thu hút với màn mẹo vặt dùng nam châm vớt đồ vật dưới nước, dễ xem và không vi phạm quy chuẩn.",
+    "url": "https://www.youtube.com/watch?v=ljRlWHXKAM0",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "me va be",
+    "ngach_nho": "family prank or kids challenge",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "kids/cartoons for children"
+    ],
+    "hook_3s": "Cô bé thả kéo xuống thùng nước rồi gọi bố đến xem.",
+    "goi_y_caption": "How to retrieve items from water using a magnet! #shorts",
+    "ly_do": "Video có sự tham gia chính của trẻ em (kids/cartoons for children) nên bị hard reject.",
+    "url": "https://www.youtube.com/watch?v=ZnMiWq4MLio",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:35:02"
+ },
+ "UC_13SvckdUPyS5EcZ2HVbUw": {
+  "cid": "UC_13SvckdUPyS5EcZ2HVbUw",
+  "handle": "@EmberAlert80",
+  "ten": "Ember Alert",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "xe / may moc",
+  "ngach_nho": "car repair and maintenance",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Hướng dẫn tháo đường ống nhiên liệu cho động cơ LS hoặc Vortec nhanh chóng và dễ dàng.",
+  "goi_y_caption": "Mẹo tháo ống nhiên liệu cực nhanh cho động cơ LS/Vortec mà ai cũng nên biết! 🚗🔧 #suaxe #diy #mẹo",
+  "ly_do": "Video hướng dẫn sửa chữa ô tô thực tế, không vi phạm chính sách.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay thực tế hai chiếc xe Ford F-150 và Bronco độ gầm cao, không có watermark hay vi phạm.",
+   "diem": 6,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "car repair and maintenance",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Hướng dẫn tháo đường ống nhiên liệu cho động cơ LS hoặc Vortec nhanh chóng và dễ dàng.",
+    "goi_y_caption": "Mẹo tháo ống nhiên liệu cực nhanh cho động cơ LS/Vortec mà ai cũng nên biết! 🚗🔧 #suaxe #diy #mẹo",
+    "ly_do": "Video hướng dẫn sửa chữa ô tô thực tế, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=C_CJGnIlIsA",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "xe tai do",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Quay can canh nhung chiec xe ban tai Ford va Bronco do khung hoanh trang ngoai troi.",
+    "goi_y_caption": "Nhung quai vat duong truong Ford F150 va Bronco do khung qua! #Shorts #FordTrucks #Broncos",
+    "ly_do": "Video quay can canh xe o to do dep va an tuong, phu hop lam noi dung thu hut nguoi xem dam me xe co.",
+    "url": "https://www.youtube.com/watch?v=sT1hjMaBO1E",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:36:04"
+ },
+ "UC5bUjHyWPRIeBOd-eAPUCOw": {
+  "cid": "UC5bUjHyWPRIeBOd-eAPUCOw",
+  "handle": "@CrazyDiyTractor",
+  "ten": "Wild Skills Hub",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "do an, meo vat / DIY",
+  "ngach_nho": "miniature DIY building",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Người chơi nhún lò xo đồ chơi rồi đặt xuống cát",
+  "goi_y_caption": "Sáng tạo mini DIY siêu cuốn hút! 🚜🔥 #shorts",
+  "ly_do": "Video làm đồ chơi thủ công thu nhỏ trực quan, không vi phạm chính sách.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video ngắn tự chế găng tay bằng túi nilon và băng keo đen để lấy lạc đà đồ chơi trong bụi gai, không vi phạm hay watermark.",
+   "diem": 5,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "pov",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "do an, meo vat / DIY",
+    "ngach_nho": "miniature DIY building",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người chơi nhún lò xo đồ chơi rồi đặt xuống cát",
+    "goi_y_caption": "Sáng tạo mini DIY siêu cuốn hút! 🚜🔥 #shorts",
+    "ly_do": "Video làm đồ chơi thủ công thu nhỏ trực quan, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=c6jZm1EmgZg",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "survival skills",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video huong dan che tao gang tay de go gai cho lac đà, phu hop lam noi dung sinh ton.",
+    "url": "https://www.youtube.com/watch?v=P4dcWX6TdOk",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:36:35"
+ },
+ "UCJBhjlkqi-vJzPiuGVN-qww": {
+  "cid": "UCJBhjlkqi-vJzPiuGVN-qww",
+  "handle": "@HogHeavenAL",
+  "ten": "HogHeaven",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "cau ca",
+  "ngach_nho": "fishing lure",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Nguoi cau ca tha con ca xuong nuoc va bi no quay lai tan cong bat ngo.",
+  "goi_y_caption": "Fishing fail moment! #icefishing #fishingfail #shorts",
+  "ly_do": "Video cau ca thuc te, hai huoc, khong vi pham chinh sach.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay that can canh moi cau ca doc la, de hieu khong can nghe loi (nhac nen tieng Bo Dao Nha nen thay khi reup).",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "cau ca",
+    "ngach_nwo": "ice fishing fail",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Nguoi cau ca tha con ca xuong nuoc va bi no quay lai tan cong bat ngo.",
+    "goi_y_caption": "Fishing fail moment! #icefishing #fishingfail #shorts",
+    "ly_do": "Video cau ca thuc te, hai huoc, khong vi pham chinh sach.",
+    "url": "https://www.youtube.com/watch?v=PaSllOfLKbM",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "cau ca",
+    "ngach_nho": "fishing lure",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "cận cảnh con mồi giả câu cá siêu thực",
+    "goi_y_caption": "Mồi câu cá siêu thực thế này thì cá nào cưỡng lại được! 🎣🔥 #fishing #shorts",
+    "ly_do": "Video nội dung câu cá trực quan, chất lượng tốt, không vi phạm.",
+    "url": "https://www.youtube.com/watch?v=bGDU5TiAyY4",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:37:11"
+ },
+ "UCLzBm7d9K64VkNyILkQCh4Q": {
+  "cid": "UCLzBm7d9K64VkNyILkQCh4Q",
+  "handle": "@Chantheasurvival",
+  "ten": "Chanthea survival",
+  "dat": false,
+  "diem": 4.0,
+  "chu_de_lon": "sinh ton / cau ca",
+  "ngach_nho": "outdoor survival skill",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "realistic-looking AI-generated footage shown as real"
+  ],
+  "hook_3s": "A caveman playfully puts something in a sleeping woman's ear, leading to a funny survival remedy.",
+  "goi_y_caption": "Smart survival skills you never knew you needed! #Outdoors #SurvivalSkills #Viral",
+  "ly_do": "Video sử dụng hình ảnh tạo ra bằng AI trông giống thật (nhân vật khổng lồ).",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "outdoor survival skill",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A caveman playfully puts something in a sleeping woman's ear, leading to a funny survival remedy.",
+    "goi_y_caption": "Smart survival skills you never knew you needed! #Outdoors #SurvivalSkills #Viral",
+    "ly_do": "Video nổi bật kỹ năng sinh tổng hợp với yếu tố hài hước và hấp dẫn khán giả.",
+    "url": "https://www.youtube.com/watch?v=guWMVNOcWus",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "survival tips",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "realistic-looking AI-generated footage shown as real"
+    ],
+    "hook_3s": "A giant creature puts a leech on a sleeping woman's face.",
+    "goi_y_caption": "Smart survival skills you never knew you needed! #Outdoors #SurvivalSkills",
+    "ly_do": "Video sử dụng hình ảnh tạo ra bằng AI trông giống thật (nhân vật khổng lồ).",
+    "url": "https://www.youtube.com/watch?v=0aiWbZGiKwM",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:37:42"
+ },
+ "UC12xZQzOg2pFUopwVNf4iOw": {
+  "cid": "UC12xZQzOg2pFUopwVNf4iOw",
+  "handle": "@WildAction-88",
+  "ten": "WILD ACTION",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "sinh ton / cau ca",
+  "ngach_nho": "wildlife rescue",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "A cat fighting a weasel in a chicken coop.",
+  "goi_y_caption": "The cat wasn't having it! 🐱🆚🦦 #cat #weasel #nature #fight #shorts",
+  "ly_do": "Video ghi lai canh giai cuu dong vat hoang da thuc te va hap dan.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Canh quay that meo danh nhau voi chon trong chuong ga rat kich tinh, am thanh goc ro rang, khong watermark va khong vi pham.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "wildlife rescue",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video ghi lai canh giai cuu dong vat hoang da thuc te va hap dan.",
+    "url": "https://www.youtube.com/watch?v=5EDERQYvx28",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "animal fights",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A cat fighting a weasel in a chicken coop.",
+    "goi_y_caption": "The cat wasn't having it! 🐱🆚🦦 #cat #weasel #nature #fight #shorts",
+    "ly_do": "Video ghi lại cảnh mèo chiến đấu với chồn trong chuồng gà, nội dung hấp dẫn và không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=Bb7a-rBwBhA",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:38:29"
+ },
+ "UCMdLH6FEFVDHpLMDTWWCaFg": {
+  "cid": "UCMdLH6FEFVDHpLMDTWWCaFg",
+  "handle": "@Onejink",
+  "ten": "Onejink",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "khoa hoc / su that",
+  "ngach_nho": "dong vat",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "In Japan, you can actually drive your own miniature train!",
+  "goi_y_caption": "Ever wanted to drive a train in Japan? This miniature railway lets you be the conductor! 🚆🇯🇵",
+  "ly_do": "Video noi ve su that thu vi ve chim bang va khong co vi pham nao.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Cảnh quay thực tế thú vị về trải nghiệm tự lái tàu hỏa mini ở Nhật Bản, không watermark, dễ hút view.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "dong vat",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video noi ve su that thu vi ve chim bang va khong co vi pham nao.",
+    "url": "https://www.youtube.com/watch?v=uT6Js6zhDTY",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "du lich",
+    "ngach_nho": "Japan travel experiences",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "In Japan, you can actually drive your own miniature train!",
+    "goi_y_caption": "Ever wanted to drive a train in Japan? This miniature railway lets you be the conductor! 🚆🇯🇵",
+    "ly_do": "Video du lịch hấp dẫn, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=UB8rMQW2fN4",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:39:59"
+ },
+ "UCUwegkPEZir29KDs28pma4A": {
+  "cid": "UCUwegkPEZir29KDs28pma4A",
+  "handle": "@Kick_Ranks-1",
+  "ten": "KickRanks",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "thu cung",
+  "ngach_nho": "funny travel moments compilation",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Video ranking funny elephant moments with engaging visuals right from the start.",
+  "goi_y_caption": "Which elephant moment is your favorite? 🐘 #ranking #elephants",
+  "ly_do": "Video tổng hợp khoảnh khắc hài hước về động vật hoàn toàn phù hợp để reup.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thu cung",
+    "ngach_noh": "elephant funny moments",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video ranking funny elephant moments with engaging visuals right from the start.",
+    "goi_y_caption": "Which elephant moment is your favorite? 🐘 #ranking #elephants",
+    "ly_do": "Video tổng hợp khoảnh khắc hài hước về động vật hoàn toàn phù hợp để reup.",
+    "url": "https://www.youtube.com/watch?v=FbmsQ_Cev9c",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "funny travel moments compilation",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Ranking funny travel moments with a pyramid sand build",
+    "goi_y_caption": "Try not to laugh at these funny travel moments! #ranking #travel",
+    "ly_do": "Video hài hước về các khoảnh khắc du lịch, hoàn toàn phù hợp để reup lên kênh TikTok không lộ mặt.",
+    "url": "https://www.youtube.com/watch?v=H6p72Du0oSw",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:41:05"
+ },
+ "UCoRew7soEQjo96UUdO79P6A": {
+  "cid": "UCoRew7soEQjo96UUdO79P6A",
+  "handle": "@mechtalshooter",
+  "ten": "MECHTALSHOOTER",
+  "dat": false,
+  "diem": 0.0,
+  "chu_de_lon": "quan su",
+  "ngach_nho": "airgun shooting",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "real civilian gun violence/gore/sexual"
+  ],
+  "hook_3s": "Video shows aiming and firing an air pistol at a target.",
+  "goi_y_caption": "Testing out the Diana Chaser CO2 air pistol! #co2airgun #pelletguns",
+  "ly_do": "Video lien quan den su dung sung hoi, vi pham chinh sach ve sung dan.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "airgun shooting",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "real civilian gun violence/gore/sexual"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video lien quan den su dung sung hoi, vi pham chinh sach ve sung dan.",
+    "url": "https://www.youtube.com/watch?v=3mazjSJlQZU",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "airgun shooting",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "real civilian gun violence/gore/sexual"
+    ],
+    "hook_3s": "Video shows aiming and firing an air pistol at a target.",
+    "goi_y_caption": "Testing out the Diana Chaser CO2 air pistol! #co2airgun #pelletguns",
+    "ly_do": "Video liên quan đến súng đạn thực tế của dân sự nên bị từ chối.",
+    "url": "https://www.youtube.com/watch?v=EQ5EW3o-KyQ",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:41:30"
+ },
+ "UC0ssAyIo6iK6OPmerOo7w_w": {
+  "cid": "UC0ssAyIo6iK6OPmerOo7w_w",
+  "handle": "@IsaacCaughtFish",
+  "ten": "That Fisherman Isaac",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "cau ca",
+  "ngach_nho": "fishing humor",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Video hài hước về việc có bạn gái thích câu cá và cái kết.",
+  "goi_y_caption": "Nỗi khổ của mấy ô hay đi câu cá 😂🎣 #fishing #couple #humor",
+  "ly_do": "Video giải trí hài hước về chủ đề câu cá, không vi phạm chính sách.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video cau ca POV quay that, tinh huong doc la gay to mo va giu chan nguoi xem tot.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "pov",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "cau ca",
+    "ngach_nho": "fishing humor",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video hài hước về việc có bạn gái thích câu cá và cái kết.",
+    "goi_y_caption": "Nỗi khổ của mấy ô hay đi câu cá 😂🎣 #fishing #couple #humor",
+    "ly_do": "Video giải trí hài hước về chủ đề câu cá, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=zbPZVnesKJI",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "cau ca",
+    "ngach_nho": "fishing discovery",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A person is fishing by a pond and catches a fish with something unusual hanging out of it.",
+    "goi_y_caption": "You won't believe what this fish ate! 🤯 #fishing #crazy #rare #viral",
+    "ly_do": "Video cau ca thu vi va bat ngo, phu hop de phat trien kenh TikTok faceless.",
+    "url": "https://www.youtube.com/watch?v=XcSLo9yG-HY",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:42:06"
+ },
+ "UC5p315FqTKtoXBf2DtRtXFg": {
+  "cid": "UC5p315FqTKtoXBf2DtRtXFg",
+  "handle": "@NoraGoldMiningID",
+  "ten": "Nora Gold Mining",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "gold panning",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Người phụ nữ cào lớp đất dưới khúc gỗ và phát hiện ra dấu hiệu của vàng.",
+  "goi_y_caption": "Đi đãi vàng cùng mình nhé! Tìm thấy vàng dưới gốc cây bất ngờ chưa kìa.",
+  "ly_do": "Video nội dung đãi vàng thú vị, không vi phạm chính sách.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay thực tế cảnh đãi vàng từ đất bờ sông, hình ảnh và âm thanh nước chảy thư giãn, dễ xem không cần nghe lời.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "asmr",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "gold panning",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người phụ nữ cào lớp đất dưới khúc gỗ và phát hiện ra dấu hiệu của vàng.",
+    "goi_y_caption": "Đi đãi vàng cùng mình nhé! Tìm thấy vàng dưới gốc cây bất ngờ chưa kìa.",
+    "ly_do": "Video nội dung đãi vàng thú vị, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=aFcO8bqx73Y",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "gold panning",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video starts with a close-up of someone digging into a riverbank, immediately showing the process of finding gold.",
+    "goi_y_caption": "Finding gold in the riverbank! 💰✨ #goldpanning #treasurehunting #nature #satisfying",
+    "ly_do": "Video quay cảnh đãi vàng thực tế, nội dung hấp dẫn và không vi phạm các tiêu chuẩn cộng đồng.",
+    "url": "https://www.youtube.com/watch?v=uiucQrDO0Wg",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:42:59"
+ },
+ "UCiKpNX0nT_wH6tMQd1o5FWA": {
+  "cid": "UCiKpNX0nT_wH6tMQd1o5FWA",
+  "handle": "@MineWavez",
+  "ten": "Mine Wavez",
+  "dat": false,
+  "diem": 5.0,
+  "chu_de_lon": "quan su",
+  "ngach_nho": "Minecraft animation",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "cartoons for children"
+  ],
+  "hook_3s": "Animation Minecraft hài hước về lính trốn kẻ địch",
+  "goi_y_caption": "Cách các binh lính khác nhau trốn kẻ địch trong Minecraft #minecraftshorts",
+  "ly_do": "Video nay thuoc the loai hoat hinh Minecraft danh cho tre em nen khong phu hop.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "quan su",
+    "ngach_nwo": "minecraft animation",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Animation Minecraft hài hước về lính trốn kẻ địch",
+    "goi_y_caption": "Cách các binh lính khác nhau trốn kẻ địch trong Minecraft #minecraftshorts",
+    "ly_do": "Video hoạt hình Minecraft giải trí an toàn, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=u9hq_g0Pg10",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "Minecraft animation",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "cartoons for children"
+    ],
+    "hook_3s": "Animation of a Minecraft bully knocking over a character's food tray.",
+    "goi_y_caption": "When the bully messes with the wrong little brother! 😤 #minecraft #shorts",
+    "ly_do": "Video nay thuoc the loai hoat hinh Minecraft danh cho tre em nen khong phu hop.",
+    "url": "https://www.youtube.com/watch?v=cviZX5MNTbg",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:43:23"
+ },
+ "UCgU-DsMtXtkCU9mrgY5SgpA": {
+  "cid": "UCgU-DsMtXtkCU9mrgY5SgpA",
+  "handle": "@RizzEdt1",
+  "ten": "RizzEdt ",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "satisfying",
+  "ngach_nho": "treasure hunting",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Người phụ nữ dùng dụng cụ cào cát tìm kiếm đồ vật trên bãi biển.",
+  "goi_y_caption": "Những màn tìm kho báu cực kỳ bất ngờ và thú vị! #treasurehunt #satisfying",
+  "ly_do": "Video tổng hợp nội dung tìm kiếm kho báu thỏa mãn thị giác, phù hợp xây dựng kênh TikTok reup.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video tổng hợp các loại ống heo độc lạ rất hút mắt, không cần nghe lời và chỉ có chữ tên kênh nhỏ ở đáy.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "compilation",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "treasure hunting",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người phụ nữ dùng dụng cụ cào cát tìm kiếm đồ vật trên bãi biển.",
+    "goi_y_caption": "Những màn tìm kho báu cực kỳ bất ngờ và thú vị! #treasurehunt #satisfying",
+    "ly_do": "Video tổng hợp nội dung tìm kiếm kho báu thỏa mãn thị giác, phù hợp xây dựng kênh TikTok reup.",
+    "url": "https://www.youtube.com/watch?v=Hwsg3gslq3g",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "creative piggy banks compilation",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Comparison of different creative piggy banks starting with an automatic bill-eating bank.",
+    "goi_y_caption": "Which piggy bank is your favorite? #piggybank #funny #creative",
+    "ly_do": "Video tổng hợp các loại ống heo sáng tạo, nội dung giải trí phù hợp để đăng lại.",
+    "url": "https://www.youtube.com/watch?v=Hl2sgpWhUcw",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:44:00"
+ },
+ "UCnyIblOxuw3p-duv3unnWlg": {
+  "cid": "UCnyIblOxuw3p-duv3unnWlg",
+  "handle": "@crazyanimalshort",
+  "ten": "CrazyAnimalsShorts",
+  "dat": false,
+  "diem": 8.0,
+  "chu_de_lon": "hai",
+  "ngach_nho": "wildlife",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Elephant gets bit by a crocodile while drinking water.",
+  "goi_y_caption": "Wild encounter between an elephant and a crocodile! #wildlife #shorts",
+  "ly_do": "Xem lại: Video là cảnh AI tạo giả trông như thật về gấu nâu đánh nhau với cá sấu (chuyển động và hình thể biến dạng phi tự nhiên).",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video là cảnh AI tạo giả trông như thật về gấu nâu đánh nhau với cá sấu (chuyển động và hình thể biến dạng phi tự nhiên).",
+   "diem": 2,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [
+     "ai_generated"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "wildlife",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Elephant gets bit by a crocodile while drinking water.",
+    "goi_y_caption": "Wild encounter between an elephant and a crocodile! #wildlife #shorts",
+    "ly_do": "Video động vật hoang dã hấp dẫn, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=mLdXH86FUY0",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "dong vat hoang da",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "manh ghep giua gau va ca sau",
+    "goi_y_caption": "Cuoc chien sinh tu giua gau va ca sau ben bo song #shorts #animals",
+    "ly_do": "Video ghi lai canh tu nhien giua gau va ca sau rat thu hut nguoi xem.",
+    "url": "https://www.youtube.com/watch?v=tnwGhH7s6OM",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:44:30"
+ },
+ "UCmIkQbJn2ZFDmdaVcIMl3bw": {
+  "cid": "UCmIkQbJn2ZFDmdaVcIMl3bw",
+  "handle": "@bigdonrecap",
+  "ten": "Bigdon Recap",
+  "dat": false,
+  "diem": 0.0,
+  "chu_de_lon": "thuy sinh",
+  "ngach_nho": "marine wildlife rescue",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "realistic-looking AI-generated footage shown as real"
+  ],
+  "hook_3s": "A diver approaches a massive humpback whale covered in barnacles underwater.",
+  "goi_y_caption": "Saving a giant whale from a severe barnacle infestation! 🐋 #rescue #animals #whale",
+  "ly_do": "Video này sử dụng hình ảnh do AI tạo ra nhưng được thể hiện như thật (cá voi và thợ lặn tương tác phi thực tế).",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "thuy sinh",
+    "ngach_nho": "marine wildlife rescue",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "realistic-looking AI-generated footage shown as real"
+    ],
+    "hook_3s": "A diver approaches a massive humpback whale covered in barnacles underwater.",
+    "goi_y_caption": "Saving a giant whale from a severe barnacle infestation! 🐋 #rescue #animals #whale",
+    "ly_do": "Video này sử dụng hình ảnh do AI tạo ra nhưng được thể hiện như thật (cá voi và thợ lặn tương tác phi thực tế).",
+    "url": "https://www.youtube.com/watch?v=tMVScSjIqSw",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "wildlife rescue",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "realistic-looking AI-generated footage shown as real"
+    ],
+    "hook_3s": "lioness watching humans near an injured cub",
+    "goi_y_caption": "Lioness asking humans for help to save her cub #rescue #wildlife #lion",
+    "ly_do": "Video sử dụng hình ảnh AI tạo ra nhưng được dàn dựng giống như cảnh quay thực tế.",
+    "url": "https://www.youtube.com/watch?v=TVWPJP2m91o",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:44:46"
+ },
+ "UCgRo28ezO5hFEduBKKGKILg": {
+  "cid": "UCgRo28ezO5hFEduBKKGKILg",
+  "handle": "@Kenislovas",
+  "ten": "Kenislovas",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "satisfying",
+  "ngach_nho": "nature and water flow",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "A person unblocks a beaver dam in a stream, causing water to rush through.",
+  "goi_y_caption": "Clearing a beaver dam to drain the water! #beaverdam #asmr #drain",
+  "ly_do": "Video thoả mãn điều kiện, không vi phạm các tiêu chí từ chối và nội dung ngắn gọn trực quan.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video thực tế cảnh phá đập hải ly thông dòng nước kèm âm thanh ASMR cuốn hút, không có yếu tố vi phạm.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "asmr",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "nature and water flow",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A person unblocks a beaver dam in a stream, causing water to rush through.",
+    "goi_y_caption": "Clearing a beaver dam to drain the water! #beaverdam #asmr #drain",
+    "ly_do": "Video thoả mãn điều kiện, không vi phạm các tiêu chí từ chối và nội dung ngắn gọn trực quan.",
+    "url": "https://www.youtube.com/watch?v=Kr-aUMhpeeg",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "drain and clean beaver dam",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người đàn ông phá đập hải ly giúp dòng nước chảy mạnh",
+    "goi_y_caption": "Phá bỏ đập hải ly và tận hưởng âm thanh nước chảy cực thư giãn!",
+    "ly_do": "Video quay cận cảnh người đàn ông phá đập nước tạo cảm giác thỏa mãn, phù hợp phát triển kênh TikTok faceless.",
+    "url": "https://www.youtube.com/watch?v=Jbuc-C7DtTg",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:45:38"
+ },
+ "UCpR8LjQZ56YaGgA7G5oAeTA": {
+  "cid": "UCpR8LjQZ56YaGgA7G5oAeTA",
+  "handle": "@UmarexAir",
+  "ten": "Umarex Airguns",
+  "dat": false,
+  "diem": 5.0,
+  "chu_de_lon": "quan su",
+  "ngach_nho": "airgun review",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "real civilian gun violence/gore/sexual"
+  ],
+  "hook_3s": "Umarex Stormline full auto BB airgun demonstration",
+  "goi_y_caption": "Check out the Umarex Stormline Full-Auto BB Carbine in action!",
+  "ly_do": "Video giới thiệu và sử dụng súng hơi BB, vi phạm quy định về súng dân sự.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "airgun review",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "real civilian gun violence/gore/sexual"
+    ],
+    "hook_3s": "Umarex Stormline full auto BB airgun demonstration",
+    "goi_y_caption": "Check out the Umarex Stormline Full-Auto BB Carbine in action!",
+    "ly_do": "Video giới thiệu và sử dụng súng hơi BB, vi phạm quy định về súng dân sự.",
+    "url": "https://www.youtube.com/watch?v=MeuDmicL_Ik",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "airgun reviews",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "If you're looking to bring some classic western fun to your weekend, we've got exactly what you need.",
+    "goi_y_caption": "This Marlin Revolver makes plinking way too much fun! 🤠 #airgun #marlin #plinking #umarex #western",
+    "ly_do": "Video giới thiệu sản phẩm súng hơi giải trí, nội dung an toàn và phù hợp với chính sách của nền tảng.",
+    "url": "https://www.youtube.com/watch?v=bWrHhymQx04",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:46:05"
+ },
+ "UCaDYiTnmBovqs7M-62QqAFQ": {
+  "cid": "UCaDYiTnmBovqs7M-62QqAFQ",
+  "handle": "@MCWildPlanet",
+  "ten": "MC Wild Planet ",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "sinh ton / cau ca",
+  "ngach_nho": "wildlife encounters",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Lions attacking a hippo near water causing chaos",
+  "goi_y_caption": "Wild wildlife encounter between lions, a hippo, and a crocodile! #wildlife #shorts #viral",
+  "ly_do": "Video dong vat hoang da gay can va thu hut luot xem tot cho kenh TikTok.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Clip thien nhien that cuc kich tinh, mo dau bang pha phuc kich va thoat hiem nhanh, khong watermark, khong can nghe loi.",
+   "diem": 9,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "wildlife encounters",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Lions attacking a hippo near water causing chaos",
+    "goi_y_caption": "Wild wildlife encounter between lions, a hippo, and a crocodile! #wildlife #shorts #viral",
+    "ly_do": "Video dong vat hoang da gay can va thu hut luot xem tot cho kenh TikTok.",
+    "url": "https://www.youtube.com/watch?v=jYOmqEAf5gM",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "wildlife encounters",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Sư tử bao vây một con lợn rừng dưới hố đất nhưng bị nó phản công và chạy thoát.",
+    "goi_y_caption": "Lion Ambush FAIL! Boar Charges Through & Escapes! #wildlife #lion #animals",
+    "ly_do": "Video ghi lại cảnh động vật hoang dã thực tế, hấp dẫn và không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=0w_fGyy7bNg",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:46:41"
+ },
+ "UC7t69LKYfiAo_L6zmJLgeXQ": {
+  "cid": "UC7t69LKYfiAo_L6zmJLgeXQ",
+  "handle": "@NateHessing",
+  "ten": "Nate Hessing",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "toy meme",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "chu_de_lon": "hai",
+    "ngach_nho": "toy meme",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A hand points at Tinky Winky and Dipsy plushies before violently shaking the dirty Laa-Laa plush at the camera",
+    "goi_y_caption": "What happened to Laa-Laa 😭",
+    "ly_do": "Video meme hài ngắn quay thú bông Teletubbies thật, không dính vi phạm hay watermark.",
+    "url": "https://www.youtube.com/watch?v=70kpfsTqZ_Y",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video meme hài ngắn quay thú bông Teletubbies thật, không dính vi phạm hay watermark.",
+  "luc": "2026-12-23T22:47:52",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video meme hài ngắn quay thú bông Teletubbies thật, không dính vi phạm hay watermark.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "pov",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCG6B1-97Tk69n0NakaMxGCQ": {
+  "cid": "UCG6B1-97Tk69n0NakaMxGCQ",
+  "handle": "@SimOrbit3D",
+  "ten": "SimOrbit 3D",
+  "diem": null,
+  "chu_de_lon": "satisfying",
+  "ngach_nho": "3D lego simulation",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "3D lego simulation",
+    "kieu_noi_dung": "asmr",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Tiny bricks bounce and snap into place to fill the gap",
+    "goi_y_caption": "Wait for the last brick #satisfying #3d #asmr #lego",
+    "ly_do": "Video mô phỏng 3D xếp gạch thỏa mãn với âm thanh ASMR bắt tai, không vi phạm hay dính watermark.",
+    "url": "https://www.youtube.com/watch?v=hEPBahxJcAc",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video mô phỏng 3D xếp gạch thỏa mãn với âm thanh ASMR bắt tai, không vi phạm hay dính watermark.",
+  "luc": "2026-12-23T22:47:52",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video mô phỏng 3D xếp gạch thỏa mãn với âm thanh ASMR bắt tai, không vi phạm hay dính watermark.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "asmr",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCnMMkgUnVPa2NFHR1PIAwYA": {
+  "cid": "UCnMMkgUnVPa2NFHR1PIAwYA",
+  "handle": "@halftau",
+  "ten": "Half Tau",
+  "diem": null,
+  "chu_de_lon": "satisfying",
+  "ngach_nho": "geometric math animation",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "geometric math animation",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Một đường thẳng đơn giản dần tách thành đa giác nhiều cạnh với các chấm chuyển động đồng bộ.",
+    "goi_y_caption": "Watch what happens as it gets faster and faster #satisfying #math #illusion",
+    "ly_do": "Video hoạt hình toán học tối giản, không lời thoại, âm thanh nhịp tăng dần tạo cảm giác satisfying và dễ xem lặp lại.",
+    "url": "https://www.youtube.com/watch?v=raXk-iNYMUs",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video hoạt hình toán học tối giản, không lời thoại, âm thanh nhịp tăng dần tạo cảm giác satisfying và dễ xem lặp lại.",
+  "luc": "2026-12-23T22:47:52",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video hoạt hình toán học tối giản, không lời thoại, âm thanh nhịp tăng dần tạo cảm giác satisfying và dễ xem lặp lại.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UC7iF1jrXOV3WXWpcic1Y2SA": {
+  "cid": "UC7iF1jrXOV3WXWpcic1Y2SA",
+  "handle": "@SceneStealer13725-Rnpj",
+  "ten": "SceneStealer Shorts",
+  "diem": null,
+  "chu_de_lon": "lich su",
+  "ngach_nho": "royal history drama",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "copyrighted movie/TV clips"
+  ],
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "chu_de_lon": "lich su",
+    "ngach_nho": "royal history drama",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "copyrighted movie/TV clips"
+    ],
+    "hook_3s": "Mary Queen of Scots married Francis, Dauphin of France on April 24 1558.",
+    "goi_y_caption": "",
+    "ly_do": "Video dùng cảnh từ phim truyền hình Reign và phim điện ảnh Mary Queen of Scots có bản quyền.",
+    "url": "https://www.youtube.com/watch?v=OINT3ds9OKE",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": false,
+  "ly_do": "Video dùng cảnh từ phim truyền hình Reign và phim điện ảnh Mary Queen of Scots có bản quyền.",
+  "luc": "2026-12-23T22:47:52",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video dùng cảnh từ phim truyền hình Reign và phim điện ảnh Mary Queen of Scots có bản quyền.",
+   "diem": 2,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "compilation",
+    "vi_pham": [
+     "copyrighted movie/TV clips"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCrKQLQgTPv1y3OyKPf_ZYPQ": {
+  "cid": "UCrKQLQgTPv1y3OyKPf_ZYPQ",
+  "handle": "@Ranking_moment77",
+  "ten": "Ranking moments ",
+  "diem": null,
+  "chu_de_lon": "nghe thuat / thu cong",
+  "ngach_nho": "cosplay ranking",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "cosplay ranking",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Ranking the best Amazing Digital Circus cosplay (which one is better?)",
+    "goi_y_caption": "Which Digital Circus cosplay is #1? #cosplay #amazingdigitalcircus #ranking #fyp",
+    "ly_do": "Video tong hop cosplay nhan vat Amazing Digital Circus ngoai doi thuc, khong vi pham va de thu hut fan.",
+    "url": "https://www.youtube.com/watch?v=mdF6OjsGFsE",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video tong hop cosplay nhan vat Amazing Digital Circus ngoai doi thuc, khong vi pham va de thu hut fan.",
+  "luc": "2026-12-23T22:47:52",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video tong hop cosplay nhan vat Amazing Digital Circus ngoai doi thuc, khong vi pham va de thu hut fan.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "compilation",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCH0W8kYEGr0GwfsnfPxgXqg": {
+  "cid": "UCH0W8kYEGr0GwfsnfPxgXqg",
+  "handle": "@JOBISHORTS-s9w",
+  "ten": "JOBI SHORTS",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "reaction meme",
+  "faceless": false,
+  "co_watermark": true,
+  "vi_pham": [
+   "talking_head",
+   "watermark"
+  ],
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "chu_de_lon": "hai",
+    "ngach_nho": "reaction meme",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": true,
+    "vi_pham": [
+     "talking_head",
+     "watermark"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video dạng reaction talking_head (người cầm rối bình luận) và có watermark lớn @WoodenBarrel-186 che giữa clip.",
+    "url": "https://www.youtube.com/watch?v=Eq_A1mgHIcM",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": false,
+  "ly_do": "Video có logo hoặc dấu của nền tảng khác.",
+  "luc": "2026-12-23T22:47:52",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video có logo hoặc dấu của nền tảng khác.",
+   "diem": 2,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "talking_head",
+    "vi_pham": [
+     "talking_head",
+     "watermark"
+    ],
+    "co_watermark": true,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UC8Ay9GVydx_wfhk_ZpKM03g": {
+  "cid": "UC8Ay9GVydx_wfhk_ZpKM03g",
+  "handle": "@PixelSpin_3D",
+  "ten": "PixelSpin 3D",
+  "diem": null,
+  "chu_de_lon": "satisfying",
+  "ngach_nho": "3D marble domino simulation",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "3D marble domino simulation",
+    "kieu_noi_dung": "asmr",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Red marble rolls down and triggers a chain of dominoes",
+    "goi_y_caption": "Wait for the spiral drop... so satisfying! #satisfying #domino #marble #3d #asmr",
+    "ly_do": "Video mô phỏng 3D viên bi lăn đổ domino kết hợp âm thanh ASMR thư giãn, không có watermark hay vi phạm.",
+    "url": "https://www.youtube.com/watch?v=cORGmBeDW4c",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video mô phỏng 3D viên bi lăn đổ domino kết hợp âm thanh ASMR thư giãn, không có watermark hay vi phạm.",
+  "luc": "2026-12-23T22:47:52",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video mô phỏng 3D viên bi lăn đổ domino kết hợp âm thanh ASMR thư giãn, không có watermark hay vi phạm.",
+   "diem": 6,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "asmr",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCZsiXnzpNLaXgGXktWIgauA": {
+  "cid": "UCZsiXnzpNLaXgGXktWIgauA",
+  "handle": "@TheHealingGuide24",
+  "ten": "The Healing Guide",
+  "diem": null,
+  "chu_de_lon": "khoa hoc / su that",
+  "ngach_nho": "mo phong co the khi tap luyen",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "mo phong co the khi tap luyen",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Mô phỏng 3D cơ thể đốt mỡ khi nhảy dây mỗi ngày",
+    "goi_y_caption": "What happens when you jump rope daily 🔥 #jumprope #fitness #workout",
+    "ly_do": "Video mô phỏng 3D trực quan, không watermark, không vi phạm tiêu chí loại bỏ.",
+    "url": "https://www.youtube.com/watch?v=_QrXaizmCHg",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video mô phỏng 3D trực quan, không watermark, không vi phạm tiêu chí loại bỏ.",
+  "luc": "2026-12-23T22:47:52",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video mô phỏng 3D trực quan, không watermark, không vi phạm tiêu chí loại bỏ.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCdXAuTWxZ43l-I2bN2DeiGw": {
+  "cid": "UCdXAuTWxZ43l-I2bN2DeiGw",
+  "handle": "@NoxRoll",
+  "ten": "Rolling Sounds Lab",
+  "diem": null,
+  "chu_de_lon": "satisfying",
+  "ngach_nho": "bi lan tren dan xylophone tao am thanh thu gian",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "bi lan tren dan xylophone tao am thanh thu gian",
+    "kieu_noi_dung": "asmr",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Que go day tung vien bi lan xuong dan xylophone phat ra am thanh trong treo",
+    "goi_y_caption": "Which ball sounded the best? Silver, wood, black, gold, or glass? #satisfying #asmr #sounds",
+    "ly_do": "Video quay that, hinh anh va am thanh satisfying ro net, khong co watermark hay vi pham.",
+    "url": "https://www.youtube.com/watch?v=1rQOmQmtbqA",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video quay that, hinh anh va am thanh satisfying ro net, khong co watermark hay vi pham.",
+  "luc": "2026-12-23T22:47:52",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay that, hinh anh va am thanh satisfying ro net, khong co watermark hay vi pham.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "asmr",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCWXFJKUiQOofBdPw71YjQTg": {
+  "cid": "UCWXFJKUiQOofBdPw71YjQTg",
+  "handle": "@carclipscentral7629",
+  "ten": "Car Clips Central",
+  "diem": null,
+  "chu_de_lon": "xe / may moc",
+  "ngach_nho": "funny mechanic moments",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "funny mechanic moments",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Cô bé bắt chước bố sửa xe máy và chửi thề hài hước.",
+    "goi_y_caption": "Every mechanic can relate to this 😂 #mechanic #cars #funny #carhumor",
+    "ly_do": "Video tổng hợp các khoảnh khắc sửa xe hài hước bằng tiếng Anh, quay thật và không có watermark nền tảng khác.",
+    "url": "https://www.youtube.com/watch?v=ehAYpfB-Ws8",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video tổng hợp các khoảnh khắc sửa xe hài hước bằng tiếng Anh, quay thật và không có watermark nền tảng khác.",
+  "luc": "2026-12-23T22:49:11",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video tổng hợp các khoảnh khắc sửa xe hài hước bằng tiếng Anh, quay thật và không có watermark nền tảng khác.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "compilation",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCiWlrklIqsweMNwuWgA_Qlw": {
+  "cid": "UCiWlrklIqsweMNwuWgA_Qlw",
+  "handle": "@bijoufun",
+  "ten": "bijoufun",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "roblox dandy's world meme",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "kids/cartoons for children"
+  ],
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "chu_de_lon": "hai",
+    "ngach_nho": "roblox dandy's world meme",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "kids/cartoons for children"
+    ],
+    "hook_3s": "X-ray scanning cartoon characters from Dandy's World",
+    "goi_y_caption": "",
+    "ly_do": "Nội dung hoạt hình meme Roblox Dandy's World dành cho trẻ em.",
+    "url": "https://www.youtube.com/watch?v=cskz_ujLYDo",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": false,
+  "ly_do": "Nội dung hoạt hình meme Roblox Dandy's World dành cho trẻ em.",
+  "luc": "2026-12-23T22:49:11",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Nội dung hoạt hình meme Roblox Dandy's World dành cho trẻ em.",
+   "diem": 2,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "other",
+    "vi_pham": [
+     "kids/cartoons for children"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCWsF35MI3GP-kiWp4X7LsbQ": {
+  "cid": "UCWsF35MI3GP-kiWp4X7LsbQ",
+  "handle": "@LucasMartinezShorts",
+  "ten": "Lucas Martinez Shorts",
+  "diem": null,
+  "chu_de_lon": "khoa hoc / su that",
+  "ngach_nho": "chuyen co that / vuot nguc",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "chuyen co that / vuot nguc",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "In 2017, a prisoner escapes using peanut butter",
+    "goi_y_caption": "He really escaped prison with peanut butter #facts #storytime #history",
+    "ly_do": "Câu chuyện có thật thú vị, nhịp nhanh, không có watermark hay vi phạm.",
+    "url": "https://www.youtube.com/watch?v=vSIF6TUfB0Y",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Câu chuyện có thật thú vị, nhịp nhanh, không có watermark hay vi phạm.",
+  "luc": "2026-12-23T22:49:11",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Câu chuyện có thật thú vị, nhịp nhanh, không có watermark hay vi phạm.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  }
+ },
+ "UCt12aVrezlPv6K8A2ON20rA": {
+  "cid": "UCt12aVrezlPv6K8A2ON20rA",
+  "handle": "@djcgg-q5r",
+  "ten": "djc gg",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "prank AI trong o to",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "ai_generated"
+  ],
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "chu_de_lon": "hai",
+    "ngach_nho": "prank AI trong o to",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "ai_generated"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video được tạo bằng AI với vật lý phi thực tế và chữ bị méo trên hộp ngũ cốc.",
+    "url": "https://www.youtube.com/watch?v=eQ5SKBCNjlc",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": false,
+  "ly_do": "Video được tạo bằng AI với vật lý phi thực tế và chữ bị méo trên hộp ngũ cốc.",
+  "luc": "2026-12-23T22:49:11",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video được tạo bằng AI với vật lý phi thực tế và chữ bị méo trên hộp ngũ cốc.",
+   "diem": 2,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "other",
+    "vi_pham": [
+     "ai_generated"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCv5ghSoX_BOsTjsfyUeSdmg": {
+  "cid": "UCv5ghSoX_BOsTjsfyUeSdmg",
+  "handle": "@UncleBigHart-m8e",
+  "ten": "Uncle Big Hart",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "family comedy / food reaction",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 5,
+    "chu_de_lon": "hai",
+    "ngach_nho": "family comedy / food reaction",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Chàng trai mang mấy hộp gumbo vào nhà khiến ông chú mừng rỡ cười lớn.",
+    "goi_y_caption": "He is NOT sharing that gumbo with anyone 😂",
+    "ly_do": "Video gia đình hài hước đời thực, không vi phạm quy định nhưng dài và phụ thuộc vào lời thoại tiếng Anh.",
+    "url": "https://www.youtube.com/watch?v=8CCOJnTZs_w",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video gia đình hài hước đời thực, không vi phạm quy định nhưng dài và phụ thuộc vào lời thoại tiếng Anh.",
+  "luc": "2026-12-23T22:49:11",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video gia đình hài hước đời thực, không vi phạm quy định nhưng dài và phụ thuộc vào lời thoại tiếng Anh.",
+   "diem": 5,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "other",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  }
+ },
+ "UCpgftn171T3qSHyzDydLpJQ": {
+  "cid": "UCpgftn171T3qSHyzDydLpJQ",
+  "handle": "@TheEndingEdit",
+  "ten": "The Ending Edit",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "movie clip / animation",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "copyrighted movie clip",
+   "kids/cartoon"
+  ],
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "chu_de_lon": "hai",
+    "ngach_nho": "movie clip / animation",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "copyrighted movie clip",
+     "kids/cartoon"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Đây là cảnh cắt từ phim hoạt hình có bản quyền (Leo của Netflix).",
+    "url": "https://www.youtube.com/watch?v=Er0nTMwvZ7c",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": false,
+  "ly_do": "Đây là cảnh cắt từ phim hoạt hình có bản quyền (Leo của Netflix).",
+  "luc": "2026-12-23T22:49:11",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Đây là cảnh cắt từ phim hoạt hình có bản quyền (Leo của Netflix).",
+   "diem": 2,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "other",
+    "vi_pham": [
+     "copyrighted movie clip",
+     "kids/cartoon"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  }
+ },
+ "UC8UK0RC0jqngFy1n0cFwW4g": {
+  "cid": "UC8UK0RC0jqngFy1n0cFwW4g",
+  "handle": "@Ninonadakc5",
+  "ten": "Ninonadakc5 ",
+  "diem": null,
+  "chu_de_lon": "thu cung",
+  "ngach_nho": "horses and humans bonding",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "horses and humans bonding",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A woman hugs her horse closely in the stable, setting a warm and affectionate tone.",
+    "goi_y_caption": "A horse's best friend isn't always another horse ❤️ #horses #horselove #animals",
+    "ly_do": "Tổng hợp khoảnh khắc dễ thương giữa người và ngựa, hình ảnh thật, không dính bản quyền hay watermark.",
+    "url": "https://www.youtube.com/watch?v=XtNiwAxOOvg",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Tổng hợp khoảnh khắc dễ thương giữa người và ngựa, hình ảnh thật, không dính bản quyền hay watermark.",
+  "luc": "2026-12-23T22:49:11",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Tổng hợp khoảnh khắc dễ thương giữa người và ngựa, hình ảnh thật, không dính bản quyền hay watermark.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "compilation",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCZTtT-SAX0sqh4utBI86D4g": {
+  "cid": "UCZTtT-SAX0sqh4utBI86D4g",
+  "handle": "@OmarAdan-i5w",
+  "ten": "Omar Adan",
+  "diem": null,
+  "chu_de_lon": "quan su",
+  "ngach_nho": "linh gac Hoang gia Anh va khach du lich",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "linh gac Hoang gia Anh va khach du lich",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Khach du lich chong day ngay truoc ngua cua linh gac Hoang gia roi bi canh sat duoi ra",
+    "goi_y_caption": "Respect earns respect #KingsGuard #RoyalGuard #London #Respect #fyp",
+    "ly_do": "Clip tong hop cac tinh huong that giua khach du lich va linh gac Hoang gia Anh, noi dung cuon hut, khong co watermark hay vi pham.",
+    "url": "https://www.youtube.com/watch?v=g9DKF4AcBHA",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Clip tong hop cac tinh huong that giua khach du lich va linh gac Hoang gia Anh, noi dung cuon hut, khong co watermark hay vi pham.",
+  "luc": "2026-12-23T22:49:11",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Clip tong hop cac tinh huong that giua khach du lich va linh gac Hoang gia Anh, noi dung cuon hut, khong co watermark hay vi pham.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "compilation",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCh6qGA-xr8L1lFj-JKlnfiQ": {
+  "cid": "UCh6qGA-xr8L1lFj-JKlnfiQ",
+  "handle": "@MAAGUltrasonicWelder",
+  "ten": "MAAG Ultrasonic Welder",
+  "diem": null,
+  "chu_de_lon": "nha may / san xuat",
+  "ngach_nho": "ultrasonic wire welding",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "chu_de_lon": "nha may / san xuat",
+    "ngach_nho": "ultrasonic wire welding",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Close-up of copper wires clamped into an ultrasonic welder",
+    "goi_y_caption": "How ultrasonic welding fuses copper wires in seconds ⚡",
+    "ly_do": "Cảnh quay thực tế máy hàn dây đồng bằng sóng siêu âm rất gọn và thỏa mãn, không có lời nói hay vi phạm.",
+    "url": "https://www.youtube.com/watch?v=GHYWd8XvbUc",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Cảnh quay thực tế máy hàn dây đồng bằng sóng siêu âm rất gọn và thỏa mãn, không có lời nói hay vi phạm.",
+  "luc": "2026-12-23T22:49:11",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Cảnh quay thực tế máy hàn dây đồng bằng sóng siêu âm rất gọn và thỏa mãn, không có lời nói hay vi phạm.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCBY7OItcFbXxW6OS7W7ufOg": {
+  "cid": "UCBY7OItcFbXxW6OS7W7ufOg",
+  "handle": "@Sherithm",
+  "ten": "Sherithm",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "snow prank",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "snow prank",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Co be di theo vet nut la duoi tuyet",
+    "goi_y_caption": "Wait for the plot twist in the snow #shorts #funny #prank",
+    "ly_do": "Video tro dua hai huoc quay that, khong vi pham, khong co watermark nen tang.",
+    "url": "https://www.youtube.com/watch?v=KiTZXtykwX8",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video tro dua hai huoc quay that, khong vi pham, khong co watermark nen tang.",
+  "luc": "2026-12-23T22:50:47",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video tro dua hai huoc quay that, khong vi pham, khong co watermark nen tang.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCpHKLzLM83G9QXr1zMbaoPg": {
+  "cid": "UCpHKLzLM83G9QXr1zMbaoPg",
+  "handle": "@EchoesofLife-33",
+  "ten": "EchoesOfLife-",
+  "diem": null,
+  "chu_de_lon": "thu cung",
+  "ngach_nho": "funny senior dogs compilation",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "funny senior dogs compilation",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Don't lay in the light, go towards the light - clip 17yo dog sunbathing",
+    "goi_y_caption": "Senior dogs really do whatever they want and we love them for it #olddogs #dogsoftiktok #funnydogs",
+    "ly_do": "Tong hop cac clip cho gia hai huoc de thuong, hinh anh that, co phu de san va phu hop de keo follow tren TikTok My.",
+    "url": "https://www.youtube.com/watch?v=Tx8eWbmikL4",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Tong hop cac clip cho gia hai huoc de thuong, hinh anh that, co phu de san va phu hop de keo follow tren TikTok My.",
+  "luc": "2026-12-23T22:50:47",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Tong hop cac clip cho gia hai huoc de thuong, hinh anh that, co phu de san va phu hop de keo follow tren TikTok My.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "compilation",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCrVB4bI2Txn7BoHKMA_WTMg": {
+  "cid": "UCrVB4bI2Txn7BoHKMA_WTMg",
+  "handle": "@FitMic1",
+  "ten": "FitMic",
+  "diem": null,
+  "chu_de_lon": "the thao",
+  "ngach_nho": "bodybuilding / gym podcast",
+  "faceless": false,
+  "co_watermark": false,
+  "vi_pham": [
+   "talking_head"
+  ],
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 6,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "bodybuilding / gym podcast",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking_head"
+    ],
+    "hook_3s": "Ronnie Coleman asked if he would change the way he lifted",
+    "goi_y_caption": "That 800lb squat still haunts Ronnie Coleman 💀 #bodybuilding #gym #ronniecoleman",
+    "ly_do": "Clip podcast talking-head (Ronnie Coleman phỏng vấn) xen kẽ cảnh tập gym, cần nghe lời để hiểu.",
+    "url": "https://www.youtube.com/watch?v=WQD46Qv2100",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": false,
+  "ly_do": "Video chủ yếu có người nói trước máy quay.",
+  "luc": "2026-12-23T22:50:47",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video chủ yếu có người nói trước máy quay.",
+   "diem": 6,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "talking_head",
+    "vi_pham": [
+     "talking_head"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  }
+ },
+ "UCbYoTv5DbJmzKwxx5dmnu6g": {
+  "cid": "UCbYoTv5DbJmzKwxx5dmnu6g",
+  "handle": "@BaldOmniMan",
+  "ten": "Bald Omni-Man",
+  "diem": null,
+  "chu_de_lon": "the thao",
+  "ngach_nho": "gym / calisthenics meme",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "gym / calisthenics meme",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người đàn ông cơ bắp cầm thanh kiếm khổng lồ chuẩn bị đu xà bằng một tay với dòng chữ 400 LB Weighted One Arm Chin-Up.",
+    "goi_y_caption": "400 LB weighted one arm chin-up... totally legit 😂",
+    "ly_do": "Clip hài tập gym ngắn gọn, hình ảnh thật, không có watermark hay vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=AIPry7_--lE",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Clip hài tập gym ngắn gọn, hình ảnh thật, không có watermark hay vi phạm chính sách.",
+  "luc": "2026-12-23T22:50:47",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Clip hài tập gym ngắn gọn, hình ảnh thật, không có watermark hay vi phạm chính sách.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "other",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UC-RsAPCGFmrBP_LibffdjJQ": {
+  "cid": "UC-RsAPCGFmrBP_LibffdjJQ",
+  "handle": "@RodneyKovaly",
+  "ten": "Rodney Kovaly",
+  "diem": null,
+  "chu_de_lon": "xe / may moc",
+  "ngach_nho": "sua chua o to / thay loc dau",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "sua chua o to / thay loc dau",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Loc dau bi siet qua chat, dung du moi cach tu co le den tua vit van khong ra.",
+    "goi_y_caption": "Never overtighten your oil filter like this! #mechanic #autorepair #car #oilchange",
+    "ly_do": "Video sua xe that, quay can canh qua trinh thao loc dau bi ket cuc ky cuon hut va de xem khong co watermark.",
+    "url": "https://www.youtube.com/watch?v=zwM1-reCTk4",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video sua xe that, quay can canh qua trinh thao loc dau bi ket cuc ky cuon hut va de xem khong co watermark.",
+  "luc": "2026-12-23T22:50:47",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video sua xe that, quay can canh qua trinh thao loc dau bi ket cuc ky cuon hut va de xem khong co watermark.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCyFcewKJxlHMBfLfpWL3pJg": {
+  "cid": "UCyFcewKJxlHMBfLfpWL3pJg",
+  "handle": "@nurul_is12345",
+  "ten": "Nurul Fishing Video ",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "football player meme filter",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "AI-generated footage with warped text and faces"
+  ],
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 3,
+    "chu_de_lon": "hai",
+    "ngach_nho": "football player meme filter",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "AI-generated footage with warped text and faces"
+    ],
+    "hook_3s": "Haaland lookalike with potato chips in mouth",
+    "goi_y_caption": "",
+    "ly_do": "Video là nội dung AI tạo giả các cầu thủ bóng đá với chữ trên áo bị méo và khuôn mặt biến dạng.",
+    "url": "https://www.youtube.com/watch?v=zcbBZuPzA6M",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": false,
+  "ly_do": "Video là nội dung AI tạo giả các cầu thủ bóng đá với chữ trên áo bị méo và khuôn mặt biến dạng.",
+  "luc": "2026-12-23T22:50:47",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video là nội dung AI tạo giả các cầu thủ bóng đá với chữ trên áo bị méo và khuôn mặt biến dạng.",
+   "diem": 3,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "other",
+    "vi_pham": [
+     "AI-generated footage with warped text and faces"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCLxu0fGDW6CwI2u2y3LwfAQ": {
+  "cid": "UCLxu0fGDW6CwI2u2y3LwfAQ",
+  "handle": "@the_Rankster",
+  "ten": "Rankster",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "ranking impressive clips",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "alcohol"
+  ],
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 6,
+    "chu_de_lon": "hai",
+    "ngach_nho": "ranking impressive clips",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "alcohol"
+    ],
+    "hook_3s": "Người dùng điếu cày thủy tinh đóng đinh vào gỗ rồi đập điện thoại Nokia.",
+    "goi_y_caption": "Which one was the most impressive? #ranking #skills #viral",
+    "ly_do": "Video vi phạm vì có cảnh uống hết cốc bia lớn (rượu bia/alcohol) ở cuối clip.",
+    "url": "https://www.youtube.com/watch?v=zIurBVFsXG0",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": false,
+  "ly_do": "Video vi phạm vì có cảnh uống hết cốc bia lớn (rượu bia/alcohol) ở cuối clip.",
+  "luc": "2026-12-23T22:50:47",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video vi phạm vì có cảnh uống hết cốc bia lớn (rượu bia/alcohol) ở cuối clip.",
+   "diem": 6,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "compilation",
+    "vi_pham": [
+     "alcohol"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCVHxv1Skuli1GvTLHJAowog": {
+  "cid": "UCVHxv1Skuli1GvTLHJAowog",
+  "handle": "@knowyouzack",
+  "ten": "know you zack",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "Roblox story animation",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "non-English spoken content required to understand",
+   "kids/cartoons for children"
+  ],
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "chu_de_lon": "hai",
+    "ngach_nho": "Roblox story animation",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "non-English spoken content required to understand",
+     "kids/cartoons for children"
+    ],
+    "hook_3s": "10,000 co gai tranh nhau ket hon voi hoang tu trong game Roblox",
+    "goi_y_caption": "",
+    "ly_do": "Video la hoat hinh Roblox cho tre em va su dung giong doc tieng Hindi can nghe loi moi hieu.",
+    "url": "https://www.youtube.com/watch?v=W69kQgpEGm0",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": false,
+  "ly_do": "Video la hoat hinh Roblox cho tre em va su dung giong doc tieng Hindi can nghe loi moi hieu.",
+  "luc": "2026-12-23T22:50:47",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video la hoat hinh Roblox cho tre em va su dung giong doc tieng Hindi can nghe loi moi hieu.",
+   "diem": 2,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "other",
+    "vi_pham": [
+     "non-English spoken content required to understand",
+     "kids/cartoons for children"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  }
+ },
+ "UCFy72R0BPKhhzArne0s2kuA": {
+  "cid": "UCFy72R0BPKhhzArne0s2kuA",
+  "handle": "@aunt.briiii",
+  "ten": "Aunt Bri",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "corporate wfh interview skit",
+  "faceless": false,
+  "co_watermark": false,
+  "vi_pham": [
+   "talking_head"
+  ],
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 3,
+    "chu_de_lon": "hai",
+    "ngach_nho": "corporate wfh interview skit",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking_head"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video là dạng talking-head tiểu phẩm của một người sáng tạo cụ thể, không phù hợp kênh faceless.",
+    "url": "https://www.youtube.com/watch?v=2uL6K1EvEDw",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": false,
+  "ly_do": "Video chủ yếu có người nói trước máy quay.",
+  "luc": "2026-12-23T22:50:47",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video chủ yếu có người nói trước máy quay.",
+   "diem": 3,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "talking_head",
+    "vi_pham": [
+     "talking_head"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  }
+ },
+ "UCymx7Qd9qkhcXy8URH7Ijkw": {
+  "cid": "UCymx7Qd9qkhcXy8URH7Ijkw",
+  "handle": "@CarsDailyX",
+  "ten": "Cars Daily X",
+  "diem": null,
+  "chu_de_lon": "xe / may moc",
+  "ngach_nho": "giao thong / lai xe au",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "giao thong / lai xe au",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Workers put a red barrier over a dangerous hole in the road, and drivers immediately knock it over.",
+    "goi_y_caption": "No matter how many times they fixed it, drivers refused to go around! #driving #traffic #cctv #fails #cars",
+    "ly_do": "Clip camera giao thông thật, hài hước và dễ cuốn người xem, có lồng tiếng Anh rõ ràng và không có watermark.",
+    "url": "https://www.youtube.com/watch?v=GSsX-YVWrgc",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Clip camera giao thông thật, hài hước và dễ cuốn người xem, có lồng tiếng Anh rõ ràng và không có watermark.",
+  "luc": "2026-12-23T22:51:58",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Clip camera giao thông thật, hài hước và dễ cuốn người xem, có lồng tiếng Anh rõ ràng và không có watermark.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCM3m6-wU3xqUXoH-GELNteg": {
+  "cid": "UCM3m6-wU3xqUXoH-GELNteg",
+  "handle": "@Mij-A",
+  "ten": "Abd-comedies",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "hài trên máy bay VR",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "realistic-looking AI-generated footage shown as real",
+   "non-English spoken content required to understand"
+  ],
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "chu_de_lon": "hai",
+    "ngach_nho": "hài trên máy bay VR",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "realistic-looking AI-generated footage shown as real",
+     "non-English spoken content required to understand"
+    ],
+    "hook_3s": "Hành khách đeo kính VR trên máy bay đột nhiên hét lên hoảng loạn",
+    "goi_y_caption": "",
+    "ly_do": "Video là cảnh AI tạo nhìn rất giả và có lời thoại tiếng Ả Rập cần nghe để hiểu nội dung.",
+    "url": "https://www.youtube.com/watch?v=lyXAquz-o7Y",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": false,
+  "ly_do": "Video là cảnh AI tạo nhìn rất giả và có lời thoại tiếng Ả Rập cần nghe để hiểu nội dung.",
+  "luc": "2026-12-23T22:51:58",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video là cảnh AI tạo nhìn rất giả và có lời thoại tiếng Ả Rập cần nghe để hiểu nội dung.",
+   "diem": 2,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "other",
+    "vi_pham": [
+     "realistic-looking AI-generated footage shown as real",
+     "non-English spoken content required to understand"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  }
+ },
+ "UCJtfvkz_M-FKdhRR9D7ZYyg": {
+  "cid": "UCJtfvkz_M-FKdhRR9D7ZYyg",
+  "handle": "@MusangQueen-RST",
+  "ten": "Musang Queen",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "roblox animation meme",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "kids/cartoons for children"
+  ],
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "chu_de_lon": "hai",
+    "ngach_nho": "roblox animation meme",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "kids/cartoons for children"
+    ],
+    "hook_3s": "Nhân vật Roblox nhảy và chọn bạn đời với biểu tượng trái tim",
+    "goi_y_caption": "When she chooses someone else 😂",
+    "ly_do": "Video là hoạt hình Roblox hướng đến trẻ em, thuộc diện loại bỏ.",
+    "url": "https://www.youtube.com/watch?v=F2gyWBWRvO4",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": false,
+  "ly_do": "Video là hoạt hình Roblox hướng đến trẻ em, thuộc diện loại bỏ.",
+  "luc": "2026-12-23T22:51:58",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video là hoạt hình Roblox hướng đến trẻ em, thuộc diện loại bỏ.",
+   "diem": 2,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "other",
+    "vi_pham": [
+     "kids/cartoons for children"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCdmWNCLG1o7whOu4gCfWsBQ": {
+  "cid": "UCdmWNCLG1o7whOu4gCfWsBQ",
+  "handle": "@MessyTarantulas",
+  "ten": "Messy Tarantulas",
+  "diem": null,
+  "chu_de_lon": "thu cung",
+  "ngach_nho": "tarantula molting",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "tarantula molting",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Watch this brown tarantula crack open to reveal bright pink colors.",
+    "goi_y_caption": "Insane upright tarantula molt transformation 🤎➡️💖",
+    "ly_do": "Video thật quay cận cảnh nhện tarantula lột xác chuyển từ màu nâu sang hồng cực kỳ bắt mắt, dễ thu hút người xem.",
+    "url": "https://www.youtube.com/watch?v=PtSm-9LAPpc",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video thật quay cận cảnh nhện tarantula lột xác chuyển từ màu nâu sang hồng cực kỳ bắt mắt, dễ thu hút người xem.",
+  "luc": "2026-12-23T22:51:58",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video thật quay cận cảnh nhện tarantula lột xác chuyển từ màu nâu sang hồng cực kỳ bắt mắt, dễ thu hút người xem.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCc-pFwiQ2N5OkI8kbnyK7EA": {
+  "cid": "UCc-pFwiQ2N5OkI8kbnyK7EA",
+  "handle": "@CraftsChaos",
+  "ten": "Crafts Chaos",
+  "diem": null,
+  "chu_de_lon": "nghe thuat / thu cong",
+  "ngach_nho": "cat go re cay teck bang cua xich",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "cat go re cay teck bang cua xich",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Nguoi tho dung cua xich xe doi mot re cay teck khong lo",
+    "goi_y_caption": "Watching this massive teak root get sliced open #woodworking #crafts #satisfying",
+    "ly_do": "Canh quay that nguoi tho cua re cay teck bang cua xich, khong vi pham va co am thanh chan thuc.",
+    "url": "https://www.youtube.com/watch?v=cRR5ds59MUw",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Canh quay that nguoi tho cua re cay teck bang cua xich, khong vi pham va co am thanh chan thuc.",
+  "luc": "2026-12-23T22:51:58",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Canh quay that nguoi tho cua re cay teck bang cua xich, khong vi pham va co am thanh chan thuc.",
+   "diem": 6,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCF04xQQp9Kp1O6BmfPVC6uQ": {
+  "cid": "UCF04xQQp9Kp1O6BmfPVC6uQ",
+  "handle": "@John.Ranking",
+  "ten": "John Ranking",
+  "diem": null,
+  "chu_de_lon": "thu cung",
+  "ngach_nho": "funny dog moments",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "funny dog moments",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Dogs lined up on a couch dramatically playing dead when shot with a toy water gun.",
+    "goi_y_caption": "Top 5 funniest dog moments! Which one made you laugh the hardest? 😂🐕 #funnydogs #dogmoments #pets",
+    "ly_do": "Video tổng hợp 5 khoảnh khắc hài hước thật của chó, dễ xem, không có watermark lớn và không vi phạm tiêu chí.",
+    "url": "https://www.youtube.com/watch?v=VAHn7zlG0w8",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video tổng hợp 5 khoảnh khắc hài hước thật của chó, dễ xem, không có watermark lớn và không vi phạm tiêu chí.",
+  "luc": "2026-12-23T22:51:58",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video tổng hợp 5 khoảnh khắc hài hước thật của chó, dễ xem, không có watermark lớn và không vi phạm tiêu chí.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "compilation",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCYclJeSxeSJqYFvaCYULR-A": {
+  "cid": "UCYclJeSxeSJqYFvaCYULR-A",
+  "handle": "@Noymima",
+  "ten": "Noymima",
+  "diem": null,
+  "chu_de_lon": "the thao",
+  "ngach_nho": "cau chuyen bong da hoat hinh 3D",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "hoat hinh 3D gia lap",
+   "co canh bong da ban quyen",
+   "cau tuong tac like/subscribe kieu YouTube"
+  ],
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "cau chuyen bong da hoat hinh 3D",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "hoat hinh 3D gia lap",
+     "co canh bong da ban quyen",
+     "cau tuong tac like/subscribe kieu YouTube"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video dung hoat hinh 3D gia lap, chen doan cau like/subscribe va co canh bong da ban quyen o cuoi.",
+    "url": "https://www.youtube.com/watch?v=6ilfU7fed7w",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": false,
+  "ly_do": "Video dung hoat hinh 3D gia lap, chen doan cau like/subscribe va co canh bong da ban quyen o cuoi.",
+  "luc": "2026-12-23T22:51:58",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video dung hoat hinh 3D gia lap, chen doan cau like/subscribe va co canh bong da ban quyen o cuoi.",
+   "diem": 2,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [
+     "hoat hinh 3D gia lap",
+     "co canh bong da ban quyen",
+     "cau tuong tac like/subscribe kieu YouTube"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  }
+ },
+ "UCxOmSlBsw5QzzXhgVRD7RZQ": {
+  "cid": "UCxOmSlBsw5QzzXhgVRD7RZQ",
+  "handle": "@taxiboss-roblox",
+  "ten": "Taxi Boss - Roblox",
+  "diem": null,
+  "chu_de_lon": "xe / may moc",
+  "ngach_nho": "roblox car game",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "kids/cartoons for children"
+  ],
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "roblox car game",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "kids/cartoons for children"
+    ],
+    "hook_3s": "MONACO IS... BACK IN TAXI BOSS!",
+    "goi_y_caption": "",
+    "ly_do": "Video game Roblox hướng đến trẻ em, không phù hợp để đăng lại.",
+    "url": "https://www.youtube.com/watch?v=MOCl05m7Ig4",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": false,
+  "ly_do": "Video game Roblox hướng đến trẻ em, không phù hợp để đăng lại.",
+  "luc": "2026-12-23T22:51:58",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video game Roblox hướng đến trẻ em, không phù hợp để đăng lại.",
+   "diem": 2,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "other",
+    "vi_pham": [
+     "kids/cartoons for children"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCicW_f0Jim0bOslZw0Xx2aQ": {
+  "cid": "UCicW_f0Jim0bOslZw0Xx2aQ",
+  "handle": "@BioAnatomyAi",
+  "ten": "Bio Anatomy Ai",
+  "diem": null,
+  "chu_de_lon": "khoa hoc / su that",
+  "ngach_nho": "suc khoe sinh san",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "suc khoe sinh san",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "So sánh trực quan giữa máu báo thai và kinh nguyệt ngay từ giây đầu.",
+    "goi_y_caption": "Implantation bleeding vs period: how to tell the difference quickly. #womenshealth #menstrualcycle #periodtips #pregnancy",
+    "ly_do": "Video infographic giáo dục faceless rõ ràng, tiếng Anh dễ hiểu, chỉ có logo nhỏ của kênh và không vi phạm tiêu chí loại.",
+    "url": "https://www.youtube.com/watch?v=rFdYAqX36Fg",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video infographic giáo dục faceless rõ ràng, tiếng Anh dễ hiểu, chỉ có logo nhỏ của kênh và không vi phạm tiêu chí loại.",
+  "luc": "2026-12-23T22:51:58",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video infographic giáo dục faceless rõ ràng, tiếng Anh dễ hiểu, chỉ có logo nhỏ của kênh và không vi phạm tiêu chí loại.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCaEpXF7d4cSX2XXVLuj0lDw": {
+  "cid": "UCaEpXF7d4cSX2XXVLuj0lDw",
+  "handle": "@Olek_da_Aviator",
+  "ten": "Olek the aviator",
+  "diem": null,
+  "chu_de_lon": "lich su",
+  "ngach_nho": "aviation history",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "lich su",
+    "ngach_nho": "aviation history",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "People who don't know vs People who know: a tiny metal strip falls from a plane",
+    "goi_y_caption": "It really was just one tiny piece of metal... #aviation #concorde #history",
+    "ly_do": "Chủ đề tai nạn máy bay Concorde nổi tiếng, dạng meme tò mò dễ hút tương tác và giữ chân người xem.",
+    "url": "https://www.youtube.com/watch?v=N749VwkMoLI",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Chủ đề tai nạn máy bay Concorde nổi tiếng, dạng meme tò mò dễ hút tương tác và giữ chân người xem.",
+  "luc": "2026-12-23T22:52:37",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Chủ đề tai nạn máy bay Concorde nổi tiếng, dạng meme tò mò dễ hút tương tác và giữ chân người xem.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCVzNDBUC-p1GRBCmY6DW56g": {
+  "cid": "UCVzNDBUC-p1GRBCmY6DW56g",
+  "handle": "@BlackLegBritty",
+  "ten": "Black Leg Britty",
+  "diem": null,
+  "chu_de_lon": "do an",
+  "ngach_nho": "nau mon an tu anime",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "copyrighted anime clips"
+  ],
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 6,
+    "chu_de_lon": "do an",
+    "ngach_nho": "nau mon an tu anime",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "copyrighted anime clips"
+    ],
+    "hook_3s": "So sanh mon Mapo Tofu Curry Meatball trong anime Food Wars voi ban doi thuc khi cat doi.",
+    "goi_y_caption": "Mapo Tofu Curry Meatball from Food Wars in real life!",
+    "ly_do": "Video có chèn cảnh cắt từ anime có bản quyền (Food Wars) nên không đạt.",
+    "url": "https://www.youtube.com/watch?v=bk8ZmGI5RA4",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": false,
+  "ly_do": "Video có chèn cảnh cắt từ anime có bản quyền (Food Wars) nên không đạt.",
+  "luc": "2026-12-23T22:52:37",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video có chèn cảnh cắt từ anime có bản quyền (Food Wars) nên không đạt.",
+   "diem": 6,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "other",
+    "vi_pham": [
+     "copyrighted anime clips"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCkQ8uibuZMrUt5_Cju1rLXw": {
+  "cid": "UCkQ8uibuZMrUt5_Cju1rLXw",
+  "handle": "@markandmatt",
+  "ten": "Mark and Matt",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "comedy skit / grinch prank",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "chu_de_lon": "hai",
+    "ngach_nho": "comedy skit / grinch prank",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Thanh niên lao vào đấm búp bê Grinch trong siêu thị Walmart kèm chữ 'Who else agrees??'",
+    "goi_y_caption": "This is for stealing Christmas! Who else agrees? #christmas #grinch #funny #walmart",
+    "ly_do": "Video hài ngắn vui nhộn chủ đề Giáng sinh, hình ảnh thực tế và không vi phạm tiêu chí loại trừ.",
+    "url": "https://www.youtube.com/watch?v=pzsGAqH0k14",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video hài ngắn vui nhộn chủ đề Giáng sinh, hình ảnh thực tế và không vi phạm tiêu chí loại trừ.",
+  "luc": "2026-12-23T22:52:37",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video hài ngắn vui nhộn chủ đề Giáng sinh, hình ảnh thực tế và không vi phạm tiêu chí loại trừ.",
+   "diem": 6,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "other",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCOF4XRB3Q-4P681Cq65e85Q": {
+  "cid": "UCOF4XRB3Q-4P681Cq65e85Q",
+  "handle": "@WhoPrintedThis",
+  "ten": "Who Printed This",
+  "diem": null,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "meo trong cay / dung cu nong nghiep",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "meo trong cay / dung cu nong nghiep",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Can canh dung moc sat gan vao than cay de dam xuong dat",
+    "goi_y_caption": "Smart tool to plant stakes into the ground easily! #gardening #lifehack #diy #satisfying",
+    "ly_do": "Video that quay meo trong cay bang dung cu don gian, khong loi thoai, khong watermark va de xem.",
+    "url": "https://www.youtube.com/watch?v=gNZ6VRUIWxw",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video that quay meo trong cay bang dung cu don gian, khong loi thoai, khong watermark va de xem.",
+  "luc": "2026-12-23T22:52:37",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video that quay meo trong cay bang dung cu don gian, khong loi thoai, khong watermark va de xem.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCMto2xAc6-zkUcAnf4qnhmg": {
+  "cid": "UCMto2xAc6-zkUcAnf4qnhmg",
+  "handle": "@cjelchic0",
+  "ten": "CJ7",
+  "dat": false,
+  "diem": 0.0,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "anime clips",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "copyrighted movie/TV/anime/pro sports/music video clips"
+  ],
+  "hook_3s": "Jotaro says he is going to school.",
+  "goi_y_caption": "When Jotaro says he's going to school... 💀 #anime #jojosbizarreadventure #jotaro",
+  "ly_do": "Video sử dụng các đoạn clip hoạt hình anime có bản quyền.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "anime clips",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "copyrighted movie/TV/anime/pro sports/music video clips"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video sử dụng các đoạn clip hoạt hình anime có bản quyền.",
+    "url": "https://www.youtube.com/watch?v=8VrFSPafdGU",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "hai",
+    "ngach_nho": "anime meme",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "copyrighted movie/TV/anime/pro sports/music video clips"
+    ],
+    "hook_3s": "Jotaro says he is going to school.",
+    "goi_y_caption": "When Jotaro says he's going to school... 💀 #anime #jojosbizarreadventure #jotaro",
+    "ly_do": "Video chứa nội dung bản quyền từ anime JoJo's Bizarre Adventure.",
+    "url": "https://www.youtube.com/watch?v=fe2Vn-6Tjvk",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:56:09"
+ },
+ "UC7y5u41eSyNkA_DXeJCCyfQ": {
+  "cid": "UC7y5u41eSyNkA_DXeJCCyfQ",
+  "handle": "@thespacethnow7",
+  "ten": "TheSpaceThnow",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "life hack / social trends",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "What's the easiest way for an average looking guy in China to look good?",
+  "goi_y_caption": "Face masks in China are the ultimate cheat code 🤯 #trends #china #lifestyle",
+  "ly_do": "Video ngắn thú vị về văn hóa đeo khẩu trang tại Trung Quốc, phù hợp phát triển kênh TikTok faceless.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay thật quá trình chế tác nhạc cụ cổ truyền rất cuốn, lồng tiếng Anh rõ ràng, không vi phạm.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "life hack / social trends",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "What's the easiest way for an average looking guy in China to look good?",
+    "goi_y_caption": "Face masks in China are the ultimate cheat code 🤯 #trends #china #lifestyle",
+    "ly_do": "Video ngắn thú vị về văn hóa đeo khẩu trang tại Trung Quốc, phù hợp phát triển kênh TikTok faceless.",
+    "url": "https://www.youtube.com/watch?v=P5onlPyOHFc",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "traditional instrument crafting",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Crafting a traditional loud ancient instrument",
+    "goi_y_caption": "How this ancient instrument was made! 🤯 #diy #crafts #history",
+    "ly_do": "Video thu công làm nhạc cụ cổ xưa hấp dẫn, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=0ednRuDVbmo",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:56:56"
+ },
+ "UC6LRBKcc2DONxsynMAd3Wkg": {
+  "cid": "UC6LRBKcc2DONxsynMAd3Wkg",
+  "handle": "@darealscrunchy",
+  "ten": "SCRUNCHY",
+  "dat": false,
+  "diem": 0.0,
+  "chu_de_lon": "hai",
+  "ngach_nho": "anime meme",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "copyrighted movie/TV/anime/pro sports/music video clips"
+  ],
+  "hook_3s": "",
+  "goi_y_caption": "",
+  "ly_do": "Video sử dụng hình ảnh từ anime có bản quyền.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "hai",
+    "ngach_nho": "anime meme",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "copyrighted movie/TV/anime/pro sports/music video clips"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video sử dụng hình ảnh từ anime có bản quyền.",
+    "url": "https://www.youtube.com/watch?v=1JImGLu8O88",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "hai",
+    "ngach_nho": "anime dancing meme",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "copyrighted movie/TV/anime/pro sports/music video clips"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video sử dụng hình ảnh nhân vật anime (Demon Slayer) vi phạm quy định bản quyền.",
+    "url": "https://www.youtube.com/watch?v=T6VAxX5kcZY",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:57:04"
+ },
+ "UCgA44b8KQQFC71Ma72tglRg": {
+  "cid": "UCgA44b8KQQFC71Ma72tglRg",
+  "handle": "@xifanpubgm",
+  "ten": "Xifan",
+  "dat": false,
+  "diem": 2.5,
+  "chu_de_lon": "the thao",
+  "ngach_nho": "PUBG Mobile esports",
+  "faceless": false,
+  "co_watermark": false,
+  "vi_pham": [
+   "pro sports",
+   "talking-head expert/personal-brand vlog"
+  ],
+  "hook_3s": "Which PMGC champion got the most aura?",
+  "goi_y_caption": "Who really had the best aura? #pubgmobile #pmgc",
+  "ly_do": "Video chủ yếu có người nói trước máy quay.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "PUBG Mobile esports",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "Which PMGC champion got the most aura?",
+    "goi_y_caption": "Who really had the best aura? #pubgmobile #pmgc",
+    "ly_do": "Video la talking-head vlog cua streamer reaction.",
+    "url": "https://www.youtube.com/watch?v=AopM-B627L4",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 5,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "PUBG Mobile esports",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "pro sports"
+    ],
+    "hook_3s": "NO. 2 Team",
+    "goi_y_caption": "What a heartbreaking loss at PMGC! #pubgmobile #esports",
+    "ly_do": "Video chứa nội dung về giải đấu thể thao điện tử chuyên nghiệp (eSports), thuộc diện pro sports nên không phù hợp.",
+    "url": "https://www.youtube.com/watch?v=tn2KSwPQn_Y",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:57:15"
+ },
+ "UCwnjkBGhMfrNjDBA3BjwVeA": {
+  "cid": "UCwnjkBGhMfrNjDBA3BjwVeA",
+  "handle": "@magneticgamesit",
+  "ten": "Magnetic Games",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "satisfying",
+  "ngach_nho": "EDC fidget toys",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Hands forming a geometric shape with magnetic balls",
+  "goi_y_caption": "Building an awesome magnetic cube! #satisfying #magnetic #diy",
+  "ly_do": "Video unboxing va review do choi fidget nam cham satisfying, khong co vi pham.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video ASMR xếp bi nam châm thành hình khối thật, không lời nói, không watermark, hợp để đăng kênh Mỹ.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "asmr",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "EDC fidget toys",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video unboxing va review do choi fidget nam cham satisfying, khong co vi pham.",
+    "url": "https://www.youtube.com/watch?v=mfTGN26Tm9E",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "DIY, nghe thuat / thu cong",
+    "ngach_nho": "Magnetic balls sculpture",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Hands forming a geometric shape with magnetic balls",
+    "goi_y_caption": "Building an awesome magnetic cube! #satisfying #magnetic #diy",
+    "ly_do": "Video thoa man dieu kien kiem duyet va phu hop de lam content reup.",
+    "url": "https://www.youtube.com/watch?v=WwQY1VgKDHA",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:58:01"
+ },
+ "UCPx9eXszFK8rkivV7tXZpHA": {
+  "cid": "UCPx9eXszFK8rkivV7tXZpHA",
+  "handle": "@pongamosloapruebacortos1",
+  "ten": " PONGAMOSLO A PRUEBA CORTOS",
+  "dat": false,
+  "diem": 5.5,
+  "chu_de_lon": "cam trai trong xe",
+  "ngach_nho": "lều tàng hình cắm trại",
+  "faceless": false,
+  "co_watermark": false,
+  "vi_pham": [
+   "talking-head expert/personal-brand vlog"
+  ],
+  "hook_3s": "Thử nghiệm lều cắm trại tàng hình độc lạ xem có thực sự hiệu quả không.",
+  "goi_y_caption": "Trải nghiệm lều cắm trại tàng hình độc lạ, nhìn xuyên thấu từ bên trong cực thú vị! #camtrai #khampha #review",
+  "ly_do": "Video chủ yếu có người nói trước máy quay.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "cam trai trong xe",
+    "ngach_nho": "lều tàng hình cắm trại",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Thử nghiệm lều cắm trại tàng hình độc lạ xem có thực sự hiệu quả không.",
+    "goi_y_caption": "Trải nghiệm lều cắm trại tàng hình độc lạ, nhìn xuyên thấu từ bên trong cực thú vị! #camtrai #khampha #review",
+    "ly_do": "Video review lều tàng hình cắm trại phù hợp làm nội dung du lịch và khám phá thiên nhiên.",
+    "url": "https://www.youtube.com/watch?v=NvfpXA2pk4I",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 3,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "reviews cong nghệ",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video thuộc dạng vlog cá nhân có gương mặt người nói trực tiếp review sản phẩm.",
+    "url": "https://www.youtube.com/watch?v=6hLvyeG4TFk",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:58:19"
+ },
+ "UC1EDhV7-MYAevA_c3Bc-d8w": {
+  "cid": "UC1EDhV7-MYAevA_c3Bc-d8w",
+  "handle": "@puckypachecoenglish",
+  "ten": "Pucky Pacheco English",
+  "dat": false,
+  "diem": 4.0,
+  "chu_de_lon": "hai",
+  "ngach_nho": "superhero comedy skit",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "realistic-looking AI-generated footage"
+  ],
+  "hook_3s": "Nhân vật biến hình thành siêu anh hùng ngay từ giây đầu tiên gây tò mò.",
+  "goi_y_caption": "Khi bạn tưởng mình đã thành siêu anh hùng nhưng mẹ vẫn là boss cuối! 🦸😂",
+  "ly_do": "Video su dung hoan toan hinh anh do AI tao ra de lam phim nhai (AI-generated footage).",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "superhero comedy skit",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Nhân vật biến hình thành siêu anh hùng ngay từ giây đầu tiên gây tò mò.",
+    "goi_y_caption": "Khi bạn tưởng mình đã thành siêu anh hùng nhưng mẹ vẫn là boss cuối! 🦸😂",
+    "ly_do": "Video hài hước, chất lượng tốt, phù hợp đăng kênh giải trí tổng hợp.",
+    "url": "https://www.youtube.com/watch?v=nGqwkc0pB14",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "hai",
+    "ngach_nho": "AI parody movies",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "realistic-looking AI-generated footage"
+    ],
+    "hook_3s": "Three men walking through smoke and transforming into superheroes.",
+    "goi_y_caption": "The ultimate superhero crossover you never expected! Coming soon...",
+    "ly_do": "Video su dung hoan toan hinh anh do AI tao ra de lam phim nhai (AI-generated footage).",
+    "url": "https://www.youtube.com/watch?v=-munNTSuEw8",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:58:35"
+ },
+ "UCfWgfZjWLrAvZujcU9pNtdQ": {
+  "cid": "UCfWgfZjWLrAvZujcU9pNtdQ",
+  "handle": "@flyingpaper0",
+  "ten": "flying paper",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "magic trick with rubber band",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "man pulling and stretching a rubber band with a magic pop sound effect",
+  "goi_y_caption": "Easy rubber band magic trick you can try at home! 🪄✨ #magic #diy #tricks",
+  "ly_do": "Video huong dan ao thuat voi day chun don gian, phu hop de lam noi dung giai tri ngan tren TikTok.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video huong dan gap may bay giay vo canh ngan gon, khong mat, khong watermark, de xem va de len xu huong.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "magic trick with rubber band",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "man pulling and stretching a rubber band with a magic pop sound effect",
+    "goi_y_caption": "Easy rubber band magic trick you can try at home! 🪄✨ #magic #diy #tricks",
+    "ly_do": "Video huong dan ao thuat voi day chun don gian, phu hop de lam noi dung giai tri ngan tren TikTok.",
+    "url": "https://www.youtube.com/watch?v=Gr2R0gPZnt0",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "paper airplane origami",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Hướng dẫn gấp máy bay giấy có cánh vỗ linh hoạt",
+    "goi_y_caption": "Cách gấp máy bay giấy cực độc đáo, bay như chim thật! ✈️✨",
+    "ly_do": "Video hướng dẫn gấp giấy thủ công không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=ZtluWHN08es",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:59:12"
+ },
+ "UCN60vMB7bF9QusqMC4mXysg": {
+  "cid": "UCN60vMB7bF9QusqMC4mXysg",
+  "handle": "@jayfindsthings",
+  "ten": "JayFindsThings",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "product testing",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Người đàn ông thử nghiệm độ mềm của một chiếc đệm đặc biệt.",
+  "goi_y_caption": "Chiếc đệm này liệu có thực sự mềm và bền như quảng cáo? Xem hết để biết kết quả nhé!",
+  "ly_do": "Video thử nghiệm sản phẩm hấp dẫn, không vi phạm tiêu chuẩn và phù hợp reup TikTok.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video hướng dẫn gấp phi tiêu giấy nhanh gọn, có phần mở đầu và test bắn bóng bay thu hút, không watermark và không vi phạm.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "product testing",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người đàn ông thử nghiệm độ mềm của một chiếc đệm đặc biệt.",
+    "goi_y_caption": "Chiếc đệm này liệu có thực sự mềm và bền như quảng cáo? Xem hết để biết kết quả nhé!",
+    "ly_do": "Video thử nghiệm sản phẩm hấp dẫn, không vi phạm tiêu chuẩn và phù hợp reup TikTok.",
+    "url": "https://www.youtube.com/watch?v=huQIyJ1ymEQ",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "paper ninja star DIY",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Hướng dẫn làm phi tiêu giấy siêu ngầu",
+    "goi_y_caption": "Cách làm phi tiêu giấy cực đơn giản và sáng tạo! Bạn đã thử chưa?",
+    "ly_do": "Video hướng dẫn làm đồ thủ công bằng giấy có tính giải trí cao, phù hợp để repost.",
+    "url": "https://www.youtube.com/watch?v=7SiPWfgL8MY",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:59:49"
+ },
+ "UCc-oOp182_mo5TicquwUVoA": {
+  "cid": "UCc-oOp182_mo5TicquwUVoA",
+  "handle": "@wiryofficial3",
+  "ten": "Wiry",
+  "dat": false,
+  "diem": 4.0,
+  "chu_de_lon": "the thao",
+  "ngach_nho": "skiing",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "realistic-looking AI-generated footage shown as real"
+  ],
+  "hook_3s": "You've been sitting on a ski lift for seven hours...",
+  "goi_y_caption": "World's Longest Chairlift 🚡 Would you survive this ride?",
+  "ly_do": "Video sử dụng hoàn toàn đồ họa AI tạo sinh (AI-generated footage) trông giống hoạt hình/3D không thực tế.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "skiing",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "You've been sitting on a ski lift for seven hours...",
+    "goi_y_caption": "World's Longest Chairlift 🚡 Would you survive this ride?",
+    "ly_do": "Video hoạt hình 3D kể chuyện hài hước về chuyến đi cáp treo trượt tuyết dài không hồi kết, phù hợp làm kênh faceless.",
+    "url": "https://www.youtube.com/watch?v=LLJdjg-Sdyw",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "AI storytelling",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "realistic-looking AI-generated footage shown as real"
+    ],
+    "hook_3s": "Halfway up a mountain, you discover a door handle sticking out of a rock.",
+    "goi_y_caption": "What's behind this secret door? 😨 #story #mystery",
+    "ly_do": "Video sử dụng hoàn toàn đồ họa AI tạo sinh (AI-generated footage) trông giống hoạt hình/3D không thực tế.",
+    "url": "https://www.youtube.com/watch?v=MzCYvgbZNUY",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:59:57"
  }
 }

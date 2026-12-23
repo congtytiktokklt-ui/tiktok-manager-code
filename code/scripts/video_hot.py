@@ -7,7 +7,7 @@ Lay danh sach Shorts pho bien = danh sach phat UUPS<ma kenh> (YouTube API; app k
 Chi lay video KHONG co trong hang cho / chua dang → tra ve YouTube luc nao cung khong trung bai. 0 luot AI ngoai phan app tu viet tieu de.
 
     py -X utf8 scripts/video_hot.py chon [--so 40] [--that]   # chia cap T/C (1 lan moi may)
-    py -X utf8 scripts/video_hot.py [--that]                  # task 30 phut/lan
+    py -X utf8 scripts/video_hot.py [--nick 1,2] [--that]     # task 30 phut/lan
     py -X utf8 scripts/video_hot.py bao | tra-lai --that
 """
 import concurrent.futures as cf, datetime as dt, json, os, random, re, statistics as st, sys, time
@@ -92,7 +92,7 @@ def chon(that, so):
               "hoan_tac": "py -X utf8 scripts/video_hot.py tra-lai --that", "nick": nick})
 
 
-def lam(that):
+def lam(that, chi=None):
     import nap_dung as nd, soi_studio as ss, khoa_viec
     from mcp import may
     tn = doc(TEP, None)
@@ -101,7 +101,7 @@ def lam(that):
     lich = {r[0]: r for r in hoi("select profile_id,enabled,time_slots,youtube_url from profile_schedules")}
     for x in tn["nick"]:
         p = x["pid"]
-        if x["nhom"] != "T": continue
+        if x["nhom"] != "T" or chi and p not in chi: continue
         if not lich[p][1] or lich[p][3] != x["url"]: print(f"#{p} lich tat hoac da doi kenh, bo qua"); continue
         T.append(x)
     T.sort(key=lambda x: tt.phut_toi_gio_dang(json.loads(lich[x["pid"]][2])))
@@ -176,6 +176,6 @@ if __name__ == "__main__":
         print(f"== {dt.datetime.now():%d/%m %H:%M}"); khoa = os.path.join(KHO, "dang_chay.txt")
         if that and os.path.exists(khoa) and time.time() - os.path.getmtime(khoa) < 2700: print("luot truoc chua xong, bo qua"); sys.exit()
         if that: os.makedirs(KHO, exist_ok=True); open(khoa, "w").close()
-        try: lam(that)
+        try: lam(that, {int(i) for i in a[a.index("--nick") + 1].split(",")} if "--nick" in a else None)
         finally:
             if that and os.path.exists(khoa): os.remove(khoa)

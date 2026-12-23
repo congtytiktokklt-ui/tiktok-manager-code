@@ -127,7 +127,7 @@ def kho(cho_soat=False):
         if qg and ((qg_chi and qg not in qg_chi) or qg in qg_loai): continue
         h = unquote(k.get("handle") or "").lower()
         if h in trong_app or f"channel/{k['cid']}".lower() in trong_app: continue
-        lon = (k.get("sub") or 0) >= c.SUB_TICH_XANH
+        lon = k.get("sub") is None or k["sub"] >= c.SUB_TICH_XANH   # 23/12: chua ro sub → van phai soat chinh chu (truoc coi la 0: lot @BBC, @CBSMornings)
         if cho_soat and not (lon and k["cid"] not in tx): continue
         if not cho_soat and lon and tx.get(k["cid"]) != "giu": continue
         if RE_LOAI_THEM.search((k.get("ten") or "") + " " + h): continue

@@ -704,7 +704,7 @@ def soat_kho(toi_da=60, uu_tien=None):
             continue
         with open(KQ, 'a', encoding='utf-8') as f: f.write(json.dumps(kq, ensure_ascii=False) + '\n')
         done += 1
-        print(f"[{i}/{len(ds)}] {kq['ket_luan'].upper():4} {k.get('handle')} ({k.get('sub'):,} sub) | {kq['so_tk']} tk", flush=True)
+        print(f"[{i}/{len(ds)}] {kq['ket_luan'].upper():4} {k.get('handle')} ({k.get('sub') or 0:,} sub) | {kq['so_tk']} tk", flush=True)
     return done
 
 

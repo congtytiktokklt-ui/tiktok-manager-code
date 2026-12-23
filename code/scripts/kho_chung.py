@@ -63,6 +63,8 @@ GOP_THEO_CID = ("data/tim_link_99/kenh_dat_gon.jsonl",)
 # 20/12: gia tri moi khoa la 1 BAN GHI (vd quyet dinh tich xanh [kl, tk, ghi]) — KHONG noi danh sach 2 may vao nhau
 # (gop3 cu noi → 4-6 cot → kiem_tich_xanh.ket_qua vo, gan kenh nick moi dung). Ca 2 may cung sua 1 khoa: "bo" thang.
 GOP_NGUYEN_KHOA = ("data/tich_xanh_2210/quyet_dinh.json",)
+# 23/12: anh chup ket qua 1 lan chay → lay NGUYEN BAN moi hon theo "luc" (gop3 noi danh sach 2 may + ngay cu: web bao "dat 1" ma liet ke 5 kenh, co ca @BBC cu)
+BAN_MOI_NHAT = ("data/nghien_cuu/san_kenh_no_moi_nhat.json",)
 GIOI_HAN_KHO_KENH = 8 * 1024 * 1024
 BO_QUA = (".bak", ".pyc", ".log", ".tam")
 
@@ -324,6 +326,9 @@ def _gop_tri_thuc(rel: str, cua_toi: bytes | None, cua_ho: bytes, goc: bytes | N
                 except ValueError: continue
                 if cid and cid not in co: them[cid] = d
             return ("\n".join(dong + list(them.values())) + "\n").encode("utf-8") if them else None
+        if rel in BAN_MOI_NHAT:
+            a, b = json.loads(cua_toi), json.loads(cua_ho)
+            return cua_ho if str(b.get("luc") or "") > str(a.get("luc") or "") else None
         if rel in GOP_NGUYEN_KHOA:
             a, b = json.loads(cua_toi), json.loads(cua_ho)
             if not (isinstance(a, dict) and isinstance(b, dict)): return None

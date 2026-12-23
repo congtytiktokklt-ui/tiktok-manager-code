@@ -172,6 +172,11 @@ def main():
     except Exception as e: ghi(f"giet_ytdlp_treo lỗi: {e}")
     try: chay_bu_buoi_sang(that, dem)
     except Exception as e: ghi(f"chay_bu_buoi_sang lỗi: {e}")
+    if that:
+        # Tien trinh con tu gioi han thoi gian giua cac nick, khong ngat giua luc tra cau hinh.
+        r = subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S,"mo_bai.py"),
+                            "--so","4","--that"], cwd=DA, creationflags=0x08000000)
+        if r.returncode: ghi("Chưa xác nhận xếp bài. Kiểm tra hàng chờ trước khi làm tiếp.", True)
 
 
 def kiem_deepseek(that):

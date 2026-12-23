@@ -24,6 +24,14 @@ def tu(s):
     return set(re.findall(r"[a-z]{3,}",chu(s)))-BO
 
 
+def trung_y(a,b):
+    # Loai hai tieu de gan nhu giong het nhau, ke ca khac duoi tu.
+    def goc(s):
+        return {t[:4] for t in tu(s)-{"oddly","very","really","most"}}
+    x,y=goc(a),goc(b)
+    return bool(x and y) and len(x&y)>=.8*len(x|y)
+
+
 def tin_hieu(ds):
     # Dung bai da do cua chinh kenh, khong suy tu luot xem goc.
     dem=Counter()
@@ -80,7 +88,7 @@ def chon(q,n,cu,tin):
         if n==1 and not (CU_THE.search(chu(a[0][2])) or any(tu(a[0][2]) & tu(s) for s in cu)):continue
         if n>1 and not any(tu(v[2])&tu(u[2]) for i,v in enumerate(a) for u in a[:i]):continue
         if any(v[4] and q[i][4] and v[4]*5<q[i][4] for i,v in enumerate(a)):continue
-        if len({chu(v[2]) for v in a})<n: continue
+        if any(trung_y(v[2],u[2]) for i,v in enumerate(a) for u in a[:i]):continue
         d=tinh(a)
         if d>=3*n and d-goc>=max(3,n+1):
             khac.append((d,ten,[v[1] for v in a]))
@@ -131,9 +139,9 @@ def theo_doi(c,lich,kv):
         moc=dt.datetime.fromisoformat(luc).astimezone(dt.timezone.utc).isoformat()[:19]
         bai={r[0] for r in c.execute("select video_id from post_history where profile_id=? and "
              "posted_at>=? and result='success' and source='scheduler'",(p,moc))}&set(x["ids"])
-        do=[v for v in kv.get(p,[]) if v.get("yt_id") in bai]
+        do=[v for v in kv.get(p,[]) if v.get("yt_id") in bai and not v.get("rieng_tu") and not v.get("da_xoa")]
         w=[v["view_48h"] for v in do if v.get("view_48h") is not None]
-        st=[v for v in do if v.get("st_view") and v.get("st_follow_moi") is not None]
+        st=[v for v in do if v.get("st_view") and v.get("st_follow_moi") is not None and 0<=v["st_follow_moi"]<=v["st_view"]]
         xem=sum(v["st_view"] for v in st)
         fl=sum(v["st_follow_moi"] for v in st)
         ds.append(dict(pid=p,nhom=x["nhom"],tt=x["tt"],so=x["so"],dang=len(bai),do=len(w),
@@ -165,11 +173,9 @@ def ke_hoach(c):
         bai=kv.get(p,[])
         cu=[v.get("yt_title") for v in sorted(bai,key=lambda x:x.get("ngay") or "")[-6:]]
         tin=tin_hieu(bai)
-        loi=chon(q,n,cu,tin)
-        if not loi and n>1:
-            # Giu duoc mot bai tot neu cac bai tiep theo lap hay bat dau giua loat.
-            loi=chon(q,1,cu,tin)
-            n=1
+        for n in range(n,0,-1):
+            loi=chon(q,n,cu,tin)
+            if loi:break
         if not loi:continue
         da_dang={r[0] for r in c.execute("select video_id from post_history where profile_id=? and result='success'",(p,))}
         if da_dang.intersection(loi["ids"]):continue
@@ -185,7 +191,9 @@ def ke_hoach(c):
 def lam(c,x):
     import db_app,khoa_viec,soi_studio as ss,nap_dung as nd
     from mcp import may
+    from tool_profile import dieu_phoi as dp
     p=x["pid"]
+    if dp._doc_nghi(dp.khoa_cua(p))>time.time():return
     tep=GOC/"so"/f"{p}.json"
     if tep.exists()!=x["tra"]:return
     lich=nen(c)
@@ -201,20 +209,32 @@ def lam(c,x):
             x["tt"]="da_doi";luu(tep,x);return
     sao=GOC/"sao"/f"{p}_{time.time_ns()}.json"
     luu(sao,dict(cfg=a,cho=q))
-    if json.loads(sao.read_text(encoding="utf8"))["cfg"]!=a: raise ValueError("sao luu")
+    ban=json.loads(sao.read_text(encoding="utf8"))
+    if ban["cfg"]!=a or ban["cho"]!=[list(v) for v in q]: raise ValueError("sao luu")
     def dat(che):
         may.json_tool("schedule_save",{"profile":p,**{k:a[k] for k in nd.NHAN if k in a},"postOrder":che})
         if nd.cau_hinh(p)!=dict(a,postOrder=che): raise ValueError("lech cau hinh")
+    def goi(ten,tham_so,timeout):
+        try:
+            r=may.json_tool(ten,tham_so,timeout=timeout)
+        except Exception as e:
+            if dp.la_loi_407(str(e)):dp.bao_407(p)
+            raise
+        if dp.la_loi_407(str(r.get("error") or r.get("message") or "")):
+            dp.bao_407(p)
+            raise ValueError("nghi proxy")
+        return r
     def nap():
-        r=may.json_tool("schedule_import_channel",{"profile":p,"contentType":"short"},timeout=120)
+        r=goi("schedule_import_channel",{"profile":p,"contentType":"short"},120)
         job=r.get("jobId") or r.get("id")
         if job:
             for _ in range(6):
-                r=may.json_tool("get_job",{"jobId":job,"wait_seconds":25},timeout=45)
+                r=goi("get_job",{"jobId":job,"wait_seconds":25},45)
                 if r.get("status") not in ("running","queued","pending"):break
             else:raise TimeoutError("chua ro")
         if r.get("error") or r.get("status") in ("failed","error"):raise ValueError("nap")
     if nd.cau_hinh(p)!=a or hang(c,p)!=q or ss.sat_gio_dang(a["timeSlots"],25):return
+    if x["tra"]:x["luc_xep"]=x.get("luc_xep") or x["luc"]
     x.update(tt="dang_xep",luc=dt.datetime.now().isoformat(timespec="seconds"),sao=sao.name)
     luu(tep,x)
     try:

@@ -139,4 +139,12 @@ if __name__ == "__main__":
     elif "bo-loc" in a:
         tn = doc(TEP, None); print("se thoi loc do dai cho nhom T")
         if that and tn: tn["loc"] = False; ghi(TEP, tn)
-    else: print(f"== {dt.datetime.now():%d/%m %H:%M}"); lam(that)
+    else:
+        print(f"== {dt.datetime.now():%d/%m %H:%M}")
+        khoa = os.path.join(KHO, "dang_chay.txt")   # proxy cham → 1 luot co the >20 phut; khong cho 2 luot tai trung clip
+        if that and os.path.exists(khoa) and time.time() - os.path.getmtime(khoa) < 2700: print("luot truoc chua xong, bo qua"); sys.exit()
+        if that:
+            os.makedirs(KHO, exist_ok=True); open(khoa, "w").close()
+        try: lam(that)
+        finally:
+            if that and os.path.exists(khoa): os.remove(khoa)

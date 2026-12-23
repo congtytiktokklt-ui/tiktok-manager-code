@@ -54,13 +54,12 @@ def ghi(lo):
     finally: khoa_viec.tha(g.PHIEN)
 
 
-def main():
-    a = sys.argv; so = int(a[a.index("--so") + 1]) if "--so" in a else 230
+def lam(so, that):
     da = g._doc_json(g.DA_XEM, {}) or {}
     kho = kk.da_duyet()
     ds = [k for k in kho if not (da.get(k["cid"]) or {}).get("gemini4")][:so]
     print(f"{dt.datetime.now():%d/%m %H:%M} kho gan duoc {len(kho)}, chua model manh xem → lam {len(ds)}")
-    if "--that" not in a: return
+    if not that: return
     g._viec_giao[0] = True      # dung tran luot 'giao' (500/ngay) + Gemini 4
     dem = collections.Counter(); hong = 0; lo = []
     with cf.ThreadPoolExecutor(g.AGY_SONG_SONG) as ex:
@@ -73,8 +72,11 @@ def main():
                 print("  BO " if loai else "  GIU", k.get("handle"), k.get("chu_de"), "|", (g._ly_do_bo(x) if loai else str(x.get("ly_do")))[:90])
             if ghi(lo): lo = []
             if hong >= 9: print("Hong lien tiep → dung"); break
+    g._viec_giao[0] = False
     if lo and not ghi(lo): print("CHUA GHI DUOC", len(lo), "kenh vi khoa ban")
     print(f"{dt.datetime.now():%d/%m %H:%M} XONG {dict(dem)} | kho gan duoc con {len(kk.da_duyet())}")
 
 
-if __name__ == "__main__": main()
+if __name__ == "__main__":
+    a = sys.argv
+    lam(int(a[a.index("--so") + 1]) if "--so" in a else 230, "--that" in a)

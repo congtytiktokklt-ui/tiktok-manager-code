@@ -32784,8 +32784,19 @@
   "vi_pham": [],
   "hook_3s": "This hoodie is going viral because it's perfect for people who can't stop fidgeting.",
   "goi_y_caption": "The ultimate anti-stress hoodie for everyone! 🤯🧥 #fidget #hoodie #viral",
-  "ly_do": "Video review san pham doc la, thu hút nguoi xem tot.",
-  "gemini4": null,
+  "ly_do": "Video tong hop gioi thieu ao hoodie giam stress co phu kien fidget thu vi, khong vi pham chinh sach va khong co watermark nen tang khac.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video tong hop gioi thieu ao hoodie giam stress co phu kien fidget thu vi, khong vi pham chinh sach va khong co watermark nen tang khac.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "compilation",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
   "videos": [
    {
     "dat": true,
@@ -32818,7 +32829,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-22T22:43:13"
+  "luc": "2026-12-23T08:25:18"
  },
  "UCBWEUKvUCur5NJhEOe2JYrQ": {
   "cid": "UCBWEUKvUCur5NJhEOe2JYrQ",
@@ -36697,6 +36708,362 @@
    "tho": {
     "dat": true,
     "kieu_noi_dung": "compilation",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCnbZuvkiBiNjEDYBfale2QA": {
+  "cid": "UCnbZuvkiBiNjEDYBfale2QA",
+  "handle": "@mypawnora",
+  "ten": "Pawnora | Genius Finds for Pets",
+  "diem": null,
+  "chu_de_lon": "thu cung",
+  "ngach_nho": "meo va do choi cham soc rang",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "meo va do choi cham soc rang",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Canh co gai vat lon danh rang cho meo bi phan khang hai huoc",
+    "goi_y_caption": "My cat used to hate teeth day until I found this silvervine stick!",
+    "ly_do": "Video thu cung hai huoc quang cao que nhai rang cho meo, hinh anh ro net va khong co vi pham.",
+    "url": "https://www.youtube.com/watch?v=wNjOjOcSq6E",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video thu cung hai huoc quang cao que nhai rang cho meo, hinh anh ro net va khong co vi pham.",
+  "luc": "2026-12-23T08:25:18",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video thu cung hai huoc quang cao que nhai rang cho meo, hinh anh ro net va khong co vi pham.",
+   "diem": 6,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "other",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UC9DNRhvs7FVxOqK-CmpZ57w": {
+  "cid": "UC9DNRhvs7FVxOqK-CmpZ57w",
+  "handle": "@Asif_deewana_L",
+  "ten": "Asif_deewana_L",
+  "diem": null,
+  "chu_de_lon": "thu cung",
+  "ngach_nho": "wildlife chase compilation",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "wildlife chase compilation",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Sư tử cái lao nhanh hết tốc lực rượt đuổi con mồi",
+    "goi_y_caption": "Lioness vs Cheetah — who's the deadliest hunter? #wildlife #lioness #cheetah",
+    "ly_do": "Video động vật hoang dã rượt đuổi kịch tính, không có lời nói hay vi phạm nội dung, chỉ có chữ nhỏ mờ tên kênh.",
+    "url": "https://www.youtube.com/watch?v=bHpeViLYEXQ",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video động vật hoang dã rượt đuổi kịch tính, không có lời nói hay vi phạm nội dung, chỉ có chữ nhỏ mờ tên kênh.",
+  "luc": "2026-12-23T08:25:18",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video động vật hoang dã rượt đuổi kịch tính, không có lời nói hay vi phạm nội dung, chỉ có chữ nhỏ mờ tên kênh.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "compilation",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCU7gUc_oBMMGdqOR3fq7i5A": {
+  "cid": "UCU7gUc_oBMMGdqOR3fq7i5A",
+  "handle": "@SpaceEx-Official",
+  "ten": "SpaceEx",
+  "diem": null,
+  "chu_de_lon": "khoa hoc / su that",
+  "ngach_nho": "dia chat / lich su trai dat",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "dia chat / lich su trai dat",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Ban do cac luc dia troi dat tu 1,8 ty nam truoc kem meme Mr. Incredible",
+    "goi_y_caption": "Watching 1.8 billion years of Earth's continental drift #earth #science #timelapse #geology #pangea",
+    "ly_do": "Video timelapse khoa hoc ngan gon, truc quan, khong can nghe loi va khong vi pham tieu chuan noi dung.",
+    "url": "https://www.youtube.com/watch?v=emeTfsrAAU4",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video timelapse khoa hoc ngan gon, truc quan, khong can nghe loi va khong vi pham tieu chuan noi dung.",
+  "luc": "2026-12-23T08:25:18",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video timelapse khoa hoc ngan gon, truc quan, khong can nghe loi va khong vi pham tieu chuan noi dung.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCk08kUqmL-jmYbwXqDyBEEA": {
+  "cid": "UCk08kUqmL-jmYbwXqDyBEEA",
+  "handle": "@PoliceBodycamShorts5",
+  "ten": "Police Bodycam Shorts",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "karen parking confrontation",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "karen parking confrontation",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Woman takes photos of a car and accuses the driver of faking a disabled parking badge.",
+    "goi_y_caption": "She really called herself the parking police 😂 #karen #parking #viral #drama",
+    "ly_do": "Video quay POV tranh cãi chuyện đỗ xe bằng tiếng Anh, nội dung dễ gây tranh luận và hút tương tác tốt.",
+    "url": "https://www.youtube.com/watch?v=Wq7PlfNeLpE",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video quay POV tranh cãi chuyện đỗ xe bằng tiếng Anh, nội dung dễ gây tranh luận và hút tương tác tốt.",
+  "luc": "2026-12-23T08:25:18",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay POV tranh cãi chuyện đỗ xe bằng tiếng Anh, nội dung dễ gây tranh luận và hút tương tác tốt.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "pov",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  }
+ },
+ "UC1ZsOosNz35CLpC15FxkYow": {
+  "cid": "UC1ZsOosNz35CLpC15FxkYow",
+  "handle": "@PrisonBlox",
+  "ten": "Prison Blox",
+  "diem": null,
+  "chu_de_lon": "satisfying",
+  "ngach_nho": "roblox game",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "kids/cartoons for children"
+  ],
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "roblox game",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "kids/cartoons for children"
+    ],
+    "hook_3s": "Nhân vật Roblox chạy lên cầu thang cầu vồng rồi rơi xoáy",
+    "goi_y_caption": "Wait for the drop 🥶 #roblox",
+    "ly_do": "Video game Roblox màu sắc sặc sỡ cùng âm thanh trẻ con thuộc nội dung dành cho trẻ em nên bị loại.",
+    "url": "https://www.youtube.com/watch?v=5CEZ4FYgIpM",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": false,
+  "ly_do": "Video game Roblox màu sắc sặc sỡ cùng âm thanh trẻ con thuộc nội dung dành cho trẻ em nên bị loại.",
+  "luc": "2026-12-23T08:25:18",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video game Roblox màu sắc sặc sỡ cùng âm thanh trẻ con thuộc nội dung dành cho trẻ em nên bị loại.",
+   "diem": 2,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "other",
+    "vi_pham": [
+     "kids/cartoons for children"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UC4VnekVODDRwh64VTXj2O2Q": {
+  "cid": "UC4VnekVODDRwh64VTXj2O2Q",
+  "handle": "@Hoof.Care.Master",
+  "ten": "Hoof Care Master",
+  "diem": null,
+  "chu_de_lon": "satisfying",
+  "ngach_nho": "hoof trimming / farrier ASMR",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "hoof trimming / farrier ASMR",
+    "kieu_noi_dung": "asmr",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Con ngua giat minh trong xe, sau do chuyen canh lam sach mong ngua cuc da mat.",
+    "goi_y_caption": "Wait for that clean hoof trim... So satisfying! #hooftrimming #farrier #satisfying #asmr #horses",
+    "ly_do": "Video that gom canh cham soc va got mong ngua ASMR rat da mat, khong co watermark nang hay noi dung vi pham.",
+    "url": "https://www.youtube.com/watch?v=nrZ_cQaVdzc",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video that gom canh cham soc va got mong ngua ASMR rat da mat, khong co watermark nang hay noi dung vi pham.",
+  "luc": "2026-12-23T08:25:18",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video that gom canh cham soc va got mong ngua ASMR rat da mat, khong co watermark nang hay noi dung vi pham.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "asmr",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCMzpNnRo-tVQdKyzNacYidQ": {
+  "cid": "UCMzpNnRo-tVQdKyzNacYidQ",
+  "handle": "@IBlublo",
+  "ten": "IBlublo",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "movie comedy clip",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "copyrighted movie clip"
+  ],
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "chu_de_lon": "hai",
+    "ngach_nho": "movie comedy clip",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "copyrighted movie clip"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video là cảnh cắt từ phim Paradise Records có bản quyền.",
+    "url": "https://www.youtube.com/watch?v=Ps1Z0Qkx8SU",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": false,
+  "ly_do": "Video là cảnh cắt từ phim Paradise Records có bản quyền.",
+  "luc": "2026-12-23T08:25:18",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video là cảnh cắt từ phim Paradise Records có bản quyền.",
+   "diem": 2,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "other",
+    "vi_pham": [
+     "copyrighted movie clip"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  }
+ },
+ "UCDmq8z0pki-vD2IZ-IVIBCA": {
+  "cid": "UCDmq8z0pki-vD2IZ-IVIBCA",
+  "handle": "@PriorExtinctionGame",
+  "ten": "Prior Extinction",
+  "diem": null,
+  "chu_de_lon": "khoa hoc / su that",
+  "ngach_nho": "roblox dinosaur game",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 4,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "roblox dinosaur game",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Dinosaurs chasing in Roblox Prior Extinction Huss Valley",
+    "goi_y_caption": "Huss Valley in Prior Extinction #roblox #dinosaur #priorextinction",
+    "ly_do": "Clip game Roblox khủng long ngắn, không vi phạm tiêu chí loại nhưng tiềm năng kéo follow không cao.",
+    "url": "https://www.youtube.com/watch?v=lrP66JSQX7o",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Clip game Roblox khủng long ngắn, không vi phạm tiêu chí loại nhưng tiềm năng kéo follow không cao.",
+  "luc": "2026-12-23T08:25:18",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Clip game Roblox khủng long ngắn, không vi phạm tiêu chí loại nhưng tiềm năng kéo follow không cao.",
+   "diem": 4,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
     "vi_pham": [],
     "co_watermark": false,
     "can_nghe_loi": false

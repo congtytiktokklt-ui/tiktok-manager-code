@@ -44,4 +44,4 @@ if __name__ == "__main__":
     tot = [px for px, k in kq if px and k == "OK"]
     print(f"proxy doc duoc {len(tot)}/{len(ds) - 2}")
     if "--luu" in sys.argv:
-        json.dump({"luc": dt.datetime.now().isoformat(timespec="seconds"), "tot": tot, "tong": len(ds) - 2}, open(TEP, "w", encoding="utf-8"))
+        json.dump({"luc": dt.datetime.now().isoformat(timespec="seconds"), "mang_may": any(k == "OK" for px, k in kq if not px), "tot": tot, "tong": len(ds) - 2}, open(TEP, "w", encoding="utf-8"))

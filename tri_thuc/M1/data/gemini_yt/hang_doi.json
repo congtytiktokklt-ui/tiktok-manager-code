@@ -3000,10 +3000,184 @@
   {
    "kieu": "chu_de",
    "noi_dung": "tin tức, báo",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "nguoi_giao": "noi_bo",
    "luc": "2026-12-23 08:19:10",
-   "ket_qua": "Gemini đang xử lý…"
+   "ket_qua": "Tìm 148 kênh · 14 kênh đã xét trước đây (3 qua lọc) · Bỏ 42 kênh ít view/ít Shorts · 7 kênh khác kiểu · Xem video 11 · Đề xuất 0 · Chỉ tham khảo 10 · Lệch đề 1 · Chưa kiểm được 0",
+   "ten_gon": "Tin tức và báo chí",
+   "hop_luat": false,
+   "nhan_xet": "Cần nghiên cứu cách đặt tiêu đề ngắn gọn, tóm tắt nhanh ý chính trong vài giây đầu và cách trình bày hình ảnh bản tin hoặc trang nhất báo chí. Rủi ro cao khi tái sử dụng trên TikTok vì nội dung tin tức và báo chí thường gắn với tư liệu truyền hình, bài báo có bản quyền, hình ảnh người dẫn bản tin nói chuyện trực tiếp và các chủ đề chính trị nhạy cảm.",
+   "tu_khoa": [
+    "US breaking news youtube shorts",
+    "daily news headlines recap shorts",
+    "local TV news anchor clips shorts",
+    "newspaper front page stories shorts",
+    "print journalism and newspaper reporting shorts"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 148,
+    "da_biet": 14,
+    "co_san": 3,
+    "it_view": 42,
+    "loai_tieu_de": 7,
+    "da_xet": 11,
+    "dat": 0,
+    "tham_khao": 10,
+    "lech": 1,
+    "gemini_loi": 0,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@TODAY",
+     "ly_do": "Video quay canh giao vien mac do Elf nhay tren ban hoc voi hoc sinh co vu, khong co dinh dang tin tuc hay bao chi du co logo TODAY."
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UCpLB7kBu9O5dbBKhaIOmqcQ",
+     "handle": "@DeFrancoNews",
+     "ten": "@DeFrancoNews",
+     "sub": null,
+     "trung_vi": 508000,
+     "diem": 4.0,
+     "ngach": "tin tức game và công nghệ",
+     "bang_chung": [
+      "Người dẫn chương trình Philip DeFranco đưa tin về phát biểu tại lễ trao giải The Game Awards và phản hồi của Microsoft, đúng định dạng tin tức.",
+      "Video người dẫn Philip DeFranco bình luận tin tức chính trị Mỹ kèm ảnh chụp bài báo New York Times và clip Fox News."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCn4sPeUomNGIr26bElVdDYg",
+     "handle": "@nowthisimpact",
+     "ten": "@nowthisimpact",
+     "sub": null,
+     "trung_vi": 26000,
+     "diem": 2.0,
+     "ngach": "tin tuc chinh tri",
+     "bang_chung": [
+      "Video là bản tin của NowThis Impact ghi lại cảnh ông Mamdani chống nạng lên tàu điện dịp lễ ở New York và được hành khách reo hò, khớp với chủ đề tin tức, báo.",
+      "Video tu NowThis Impact ghi lai phat bieu cua Pete Hegseth tai su kien Turning Point USA kem chu thich, phu hop voi chu de tin tuc, bao."
+     ],
+     "ly_do": "Video nói về chính trị gia Mamdani nên vi phạm quy định cấm nội dung chính trị."
+    },
+    {
+     "cid": "UCaXkIU1QidjPwiAYu6GcHjg",
+     "handle": "@msnow",
+     "ten": "@msnow",
+     "sub": null,
+     "trung_vi": 5850,
+     "diem": 2.5,
+     "ngach": "tin tuc chinh tri My",
+     "bang_chung": [
+      "MC truyen hinh MS NOW doc ban tin tu bao The Washington Post ve viec chinh quyen Trump ban tru so Hoi Chu thap Do, dung chu de tin tuc, bao.",
+      "Hai người dẫn và nhà báo Jay Michaelson trò chuyện trên MS NOW về việc Quốc hội bác bỏ quyền phủ quyết của Trump liên quan hồ sơ Epstein, đúng chủ đề tin tức bá"
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCXIJgqnII2ZOINSWNOGFThA",
+     "handle": "@FoxNews",
+     "ten": "@FoxNews",
+     "sub": null,
+     "trung_vi": 38500,
+     "diem": 3.5,
+     "ngach": "tin tuc quan su Trung Dong",
+     "bang_chung": [
+      "Video quay cảnh một phóng viên nói trực tiếp trước ống kính đưa tin về vụ nổ xe khiến nhà khoa học hạt nhân Iran thiệt mạng ở Tehran, đúng chủ đề tin tức, báo.",
+      "Clip ban tin cua Fox News ghi lai canh chinh tri gia Mamdani xuat hien bat ngo tren tau dien ngam New York, dung chu de tin tuc, bao."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCHvKJ6u9t9weize9wSSwbBQ",
+     "handle": "@prabhjotspeaks",
+     "ten": "@prabhjotspeaks",
+     "sub": null,
+     "trung_vi": 286000,
+     "diem": 4.0,
+     "ngach": "tin tuc hang khong / bi an MH370",
+     "bang_chung": [
+      "Video dạng bản tin phân tích về vụ mất tích máy bay MH370 và thỏa thuận tìm kiếm lại năm 2025, kèm đồ họa minh họa và người dẫn chuyện nên khớp chủ đề tin tức, ",
+      "Video trình bày các bản tin thời sự Ấn Độ với hình thức người dẫn chương trình (talking head) kèm theo hình ảnh, hoàn toàn khớp với chủ đề tin tức, báo."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UC4SUWizzKc1tptprBkWjX2Q",
+     "handle": "@SouthChinaMorningPost",
+     "ten": "@SouthChinaMorningPost",
+     "sub": null,
+     "trung_vi": 16500,
+     "diem": 2.5,
+     "ngach": "chinh tri / thoi su quoc te",
+     "bang_chung": [
+      "Cảnh quay tin tức thực tế từ Host TV via AP ghi lại việc ông Donald Trump phát biểu, bắt tay và vỗ vai ông Tập Cận Bình tại hội nghị thượng đỉnh G20, đúng với c",
+      "Ban tin Reuters quay canh Thuong vien Philippines luan toi Pho Tong thong Sara Duterte va nguoi bieu tinh an mung, dung chu de tin tuc, bao."
+     ],
+     "ly_do": "Video về chính trị (tổng thống Mỹ Donald Trump và chủ tịch Trung Quốc Tập Cận Bình tại hội nghị G20), thuộc diện bị loại."
+    },
+    {
+     "cid": "UCeY0bbntWzzVIaj2z3QigXg",
+     "handle": "@NBCNews",
+     "ten": "@NBCNews",
+     "sub": null,
+     "trung_vi": 7350,
+     "diem": 2.5,
+     "ngach": "AI news",
+     "bang_chung": [
+      "Video là bản tin thời sự của NBC News về việc OpenAI tạm dừng các AI agent nội bộ, khớp hoàn toàn với yêu cầu tin tức, báo.",
+      "Clip của NBC News quay cảnh tang lễ ở Basra, Iraq kèm phụ đề đưa tin về vụ tấn công khiến chỉ huy Iran thiệt mạng, đúng chủ đề tin tức, báo."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UC16niRr50-MSBwiO3YDb3RA",
+     "handle": "@BBCNews",
+     "ten": "@BBCNews",
+     "sub": null,
+     "trung_vi": 23500,
+     "diem": 4.5,
+     "ngach": "tin tuc thoi su",
+     "bang_chung": [
+      "Bản tin BBC News chiếu cảnh CCTV thực tế một người đàn ông dùng bình xịt lửa tự chế tấn công nhân viên cửa hàng ở Nottingham, khớp hoàn toàn yêu cầu tin tức, bá",
+      "Video là bản tin BBC News đưa tin về việc Disney thêm cảnh post-credits của phim Avengers: Doomsday vào mọi suất chiếu, đúng chủ đề tin tức, báo."
+     ],
+     "ly_do": "Video bản tin BBC có cảnh tấn công bạo lực bằng lửa tự chế nên không phù hợp đăng lại."
+    },
+    {
+     "cid": "UCxHoBXkY88Tb8z1Ssj6CWsQ",
+     "handle": "@somoytvbd360",
+     "ten": "@somoytvbd360",
+     "sub": null,
+     "trung_vi": 5150,
+     "diem": 1.5,
+     "ngach": "tin tuc chinh tri",
+     "bang_chung": [
+      "Video quay cảnh một người đàn ông phát biểu trước đám đông về chính trị kèm logo đài thời sự, khớp chủ đề tin tức, báo.",
+      "Clip bản tin của đài truyền hình (logo góc trên trái) quay cảnh Thủ tướng đi duyệt đội cầm cờ và đội nhạc lễ, đúng định dạng tin tức, báo chí."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCYI_ychRnL7sJrG6PUSBpQA",
+     "handle": "@CBNnewsonline",
+     "ten": "@CBNnewsonline",
+     "sub": null,
+     "trung_vi": 10000,
+     "diem": 2.5,
+     "ngach": "tin tuc chinh tri Trung Dong",
+     "bang_chung": [
+      "Bản tin truyền hình Jerusalem Dateline đưa tin về cuộc bỏ phiếu ở Knesset và cảnh xung đột tại Lebanon, đúng định dạng tin tức, báo.",
+      "Video điểm tin 3 sự kiện thời sự quốc tế kèm phụ đề và lời dẫn tiếng Anh, đúng chủ đề tin tức, báo."
+     ],
+     "ly_do": "Video là bản tin chính trị về quốc hội Israel và xung đột ở Lebanon nên bị từ chối."
+    }
+   ],
+   "xong_luc": "2026-12-23T08:24:33"
   }
  ]
 }

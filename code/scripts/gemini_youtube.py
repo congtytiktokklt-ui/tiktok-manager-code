@@ -422,7 +422,7 @@ def _tai_short(url: str, thu_muc: str, dai: bool = False) -> tuple[str | None, s
     # 22/12: YouTube tra 403 luc duoc luc khong → thu lai duong thang 2 lan (nghi 2 giay) roi moi qua proxy; tieng hong cung thu lai
     px = _proxy_yt_song()
     duong = [None, None, None, *random.sample(px, min(2, len(px)))]
-    if os.path.exists(os.path.join(DA, "data", "bi_mat", "proxy_yt_doc_duoc.json")) and px:   # 23/12: mang may bi YouTube chan → proxy doc duoc truoc
+    if px and (_doc_json(os.path.join(DA, "data", "bi_mat", "proxy_yt_doc_duoc.json"), {}) or {}).get("mang_may") is False:   # 23/12: mang may bi YouTube chan → proxy doc duoc truoc
         duong = [*random.sample(px, min(3, len(px))), None]
     def thu(fmt, ten, ds):
         for i, p in enumerate(ds):
@@ -1526,7 +1526,16 @@ def dem(that: bool = False) -> dict:
         con = len(kk.da_duyet())
     except Exception:
         con = 0
+    if that:   # 23/12: do proxy nao doc duoc video that (dung de tai video cho Gemini 4)
+        import subprocess
+        try: subprocess.run([sys.executable, "-X", "utf8", os.path.join(S, "do_proxy_yt_that.py"), "--luu"], cwd=DA, timeout=900, creationflags=0x08000000)
+        except (OSError, subprocess.SubprocessError) as loi: print("do proxy loi:", loi)
     sk = soat_kho(20 if con >= 80 else 80, that)
+    if that:   # 23/12: ban nhe chi bat 6/14 kenh xau → kenh gan duoc phai qua Gemini 4 (~2,6% han muc tuan/dem/may)
+        try:
+            import gemini_soat_kho_manh as gm
+            gm.lam(40, True)
+        except Exception as loi: print("soat kho manh loi:", repr(loi)[:200])
     bn = phan_tich_bung_no(5, that)
     hd = xu_ly_hang_doi(that)
     cd = tim_chu_de(None, so=10, that=that)

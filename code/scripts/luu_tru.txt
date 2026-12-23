@@ -76,3 +76,4 @@ scripts/kenh_dang_len.py
 scripts/thu_prompt_gemini_2312.py
 scripts/tran_1p.py
 scripts/theo_doi_proxy_yt.py
+scripts/view_nguon.py

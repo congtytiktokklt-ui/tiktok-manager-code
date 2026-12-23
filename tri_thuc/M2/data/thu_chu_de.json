@@ -73,10 +73,11 @@
    "bat_dau_thu": "2026-12-07"
   },
   "an uong - y kien gay soc": {
-   "trang_thai": "tim_kenh",
+   "trang_thai": "dang_thu",
    "bat_dau": "2026-12-05",
    "so_nick_muc": 6,
-   "ly_do": "nguoi dung 05/12 tranh cai vo hai: dua tren pizza, buoc steak, xep hang do an. Kenh Shorts, khong tre em"
+   "ly_do": "nguoi dung 05/12 tranh cai vo hai: dua tren pizza, buoc steak, xep hang do an. Kenh Shorts, khong tre em",
+   "bat_dau_thu": "2026-12-23"
   },
   "xep hang - ai hon ai": {
    "trang_thai": "dang_thu",
@@ -495,6 +496,13 @@
    "tu": "-",
    "toi": "tim_kenh",
    "so_lieu": "Antigravity de xuat"
+  },
+  {
+   "ngay": "2026-12-23",
+   "chu_de": "an uong - y kien gay soc",
+   "tu": "tim_kenh",
+   "toi": "dang_thu",
+   "so_lieu": "da gan 3 nick (cong_ty.py tu chuyen)"
   }
  ]
 }

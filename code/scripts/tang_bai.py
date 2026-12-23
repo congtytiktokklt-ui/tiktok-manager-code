@@ -21,7 +21,7 @@ import db_app, soi_studio as ss, them_gio, xep_gio
 import dieu_tiet_bai as dtb
 from do_luot_xem import co_bop, chua_ro_bop
 
-from nhom_thu import TN_FILES, tn_dang_chay as doc_nhom_thu
+from nhom_thu import tn_dang_chay as doc_nhom_thu
 SAO = os.path.join(DA, "data", "thi_nghiem_3bai_0812.json")
 LOG = os.path.join(DA, "data", "dieu_tiet", "tang_bai_log.txt")
 
@@ -32,7 +32,8 @@ def jl(p, mac=None):
 
 
 def tn_dang_chay():
-    return doc_nhom_thu(TN_FILES)
+    # Doc ca so T/C. Truyen danh sach tep cu se bo qua cac nhom trong so chung.
+    return doc_nhom_thu()
 
 
 def ghi(m):

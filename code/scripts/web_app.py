@@ -388,6 +388,38 @@ function bang10k(ds,homNay){
  const ngay=goc.han.split('-').reverse().join('/');
  const trangThai=du?(goc.con>=0?'Còn '+f(goc.con)+' ngày':'Đã qua ngày mục tiêu'):
      (thieu.length?'Chưa có số '+thieu.join(', '):'Hai máy khác mục tiêu');
+ function tocDo(){
+   if(!du||goc.con<=0||dat>=goc.dich||co.some(x=>!x.k.phan?.mau))return '';
+   const can=goc.dich-dat, dsNhanh=co.flatMap(({ma,k})=>k.phan.nhanh.map(x=>({...x,ma}))).sort((a,b)=>a.he-b.he);
+   const hang=dsNhanh[can-1], nhat=dsNhanh.slice(0,can);
+   const nhom=co.map(({ma})=>ma+' '+f(nhat.filter(x=>x.ma===ma).length)).join(' · ');
+   const sat=dsNhanh.filter(x=>x.he>1).slice(0,5);
+   const duoc=tong(k=>k.phan.kip);
+   return `<details data-k="kich-ban"><summary>Nếu giữ tốc độ 3 ngày gần nhất · thêm ${f(duoc)} nick đủ nhịp</summary>
+    <div>Đo ${f(tong(k=>k.phan.mau))} nick dưới 10k có đủ hai mốc. Xếp theo số lần cần tăng tốc để kịp hạn.</div>
+    ${hang?`<p>Trong ${f(can)} nick gần đích nhất (${nhom}), nick thứ ${f(can)} là ${nk(hang.ma,hang.pid)} trên ${hang.ma}.
+    Đang tăng ${f(Math.round(hang.tang/3))} FL/ngày, cần ${f(Math.ceil((10000-hang.fl)/goc.con))} FL/ngày${hang.he>1?' (gấp '+f(Math.round(hang.he*10)/10)+' lần)':''}.</p>`:'<p>Chưa đủ nick có đà tăng để lấp phần còn thiếu.</p>'}
+    ${sat.length?'<b>Gần đủ nhịp nhất</b>'+sat.map(x=>'<div class="hang10">'+x.ma+' '+nk(x.ma,x.pid)+' · '+f(x.fl)+' FL · tăng '+f(Math.round(x.tang/3))+' / cần '+f(Math.ceil((10000-x.fl)/goc.con))+' mỗi ngày</div>').join(''):''}
+    <div class="nho">Đây là kịch bản giữ nguyên tốc độ. Mức thận trọng phía trên dùng mức thấp hơn giữa 3 ngày qua và 4 ngày trước đó.</div></details>`;
+ }
+ function nghen(k,ma){
+   const p=k.phan;
+   if(!p)return '';
+   const ty=x=>x.mau?f(x.dat)+'/'+f(x.mau)+' nick ('+f(Math.round(1000*x.dat/x.mau)/10)+'%)':'thiếu mẫu';
+   return `<details data-k="nghen-${ma}"><summary>Vì sao chưa lên 10k · ${ma}</summary>
+    <b>Ba bài đầu có bài đạt 1.000 lượt xem sau 48 giờ</b>
+    <div>Nick 7–10 ngày · ${ty(p.nhom[0])}</div><div>Nick 13–16 ngày · ${ty(p.nhom[1])}</div>
+    <div class="nho">Chỉ tính nick bật lịch, đủ số cả ba bài thuộc nguồn hiện tại. Nhóm ít mẫu chưa đủ để kết luận.</div>
+    <b>Bài 4–6 cũng có bài đạt 1.000 lượt xem</b>
+    <div>Ba bài đầu từng đạt · ${ty(p.sau[1])}</div><div>Ba bài đầu chưa đạt · ${ty(p.sau[0])}</div>
+    <div class="nho">Nhóm 7–10 ngày, đủ số cả sáu bài. Dùng để tìm cách mở đầu hiệu quả, không loại nick chỉ vì ba bài đầu yếu.</div>
+    <b>Lượt xem có mang lại người theo dõi?</b>
+    ${p.studio?`<div>${f(p.kem.length)}/${f(p.studio)} nick dưới 0,5 FL mỗi 1.000 lượt xem. ${f(p.manh)} nick đạt từ 1 FL.</div>
+    <div class="nho">Mẫu Studio 14 ngày trọn vẹn gần nhất, nick từ 7 ngày tuổi, ít nhất 3 bài và 10.000 lượt xem. Số FL mới từ các bài đã đo.</div>
+    ${p.kem.length?`<details data-k="kem-${ma}"><summary>Nick nhiều lượt xem nhưng ít FL</summary>
+    <p>Thử một loạt video gốc cùng chủ đề, mở đầu bằng kết quả và nêu rõ phần tiếp theo. So FL mỗi bài với các bài tương tự.</p>
+    ${p.kem.map(x=>`<div class="hang10">${nk(ma,x.pid)} · ${f(x.bai)} bài · ${f(x.xem)} lượt xem · +${f(x.tang)} FL</div>`).join('')}</details>`:''}`:'<div>Chưa đủ số liệu Studio.</div>'}</details>`;
+ }
  function dong(x,ma){
    const vuong=[x.loi?'lượt cuối lỗi':'',x.thieu?'thiếu video dự trữ':''].filter(Boolean);
    return `<div class="hang10">${nk(ma,x.pid)} <b>${f(x.fl)} FL</b>
@@ -400,6 +432,7 @@ function bang10k(ds,homNay){
    return `<details data-k="dich-${ma}"><summary>${ma} · ${f(k.dat)} đạt · ${f(k.kip)} đủ nhịp · ${bu?'bù được '+f(bu.ok)+'/'+f(bu.tong):'chưa rõ lượt bù'}</summary>
    <div class="nho">Đọc ${f(k.doc)}/${f(k.bat)} nick bật lịch · Mới qua 10k từ hôm qua ${f(k.moi)} trên ${f(k.mau)} nick có đủ số.
    ${bu?'Bù hôm nay theo nick, lấy lần cuối · '+f(bu.hong)+' lỗi · '+f(bu.cho)+' chưa rõ.':''}</div>
+   ${nghen(k,ma)}
    <b>Nick cần xem trước</b>${dsNick.map(x=>dong(x,ma)).join('')}
    <div class="nho">Lấy mức tăng mỗi ngày thấp hơn giữa 3 ngày gần nhất và 4 ngày trước đó. Mức cần là số FL mỗi ngày còn thiếu để kịp hạn. Đây là so sánh theo đà hiện tại.</div>
    <b>Chủ đề có nhiều nick tăng hơn nhóm cùng tuổi qua hai kỳ</b>
@@ -410,7 +443,7 @@ function bang10k(ds,homNay){
  <div class="so10"><strong>${du?f(dat)+' / '+f(goc.dich):'—'}</strong> nick đạt${du?' · '+ngay:''}</div>
  <div class="nho">${du?(goc.con>0&&mau?f(kip)+'/'+f(mau)+' nick dưới 10k đủ nhịp đến hạn · ':'')+'Đã đọc '+f(so)+'/'+f(tong(k=>k.bat))+' nick bật lịch':'Chưa tính tổng cả cụm'}</div>
  ${du?'<div class="moc10">'+['100–999','1.000–4.999','5.000–9.999'].map((ten,i)=>'<div>'+ten+' FL<b>'+f(tong(k=>k.moc[i]))+'</b></div>').join('')+'</div>':''}
- <div class="may-luoi">${may}</div></section>`;
+ ${tocDo()}<div class="may-luoi">${may}</div></section>`;
 }
 function tinhHinh(ds){
  const bao=ds.map((d,i)=>{

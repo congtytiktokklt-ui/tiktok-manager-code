@@ -76,8 +76,16 @@ def main():
 
     # ---- bai dang (post_history) + video nguon (channel_videos)
     ph = collections.defaultdict(list)
+    # 23/12: bai dang tu tep tai san co video_id rong → tim lai ma video goc theo ten tep (tai_truoc / clip_dai / video_hot / tai_san)
+    tep_vid = {}
+    for f in glob.glob(os.path.join(DA, "data", "*", "so_video.json")):
+        try: d = json.load(open(f, encoding="utf-8"))
+        except (OSError, ValueError): continue
+        for p, q in d.items():
+            if p.isdigit() and isinstance(q, dict): tep_vid.update({(int(p), os.path.basename(x["tep"])[:-4]): v for v, x in q.items() if isinstance(x, dict) and x.get("tep")})
     for p, vid, url, title, tags, src, t in c.execute("select profile_id, video_id, video_url, title, hashtags, source, posted_at from post_history where result='success'"):
         x = ts(t)
+        vid = vid or tep_vid.get((p, title), "")
         if x: ph[p].append((x, vid, title, tags, src))
     for p in ph: ph[p].sort()
     dau = {p: v[0][0] for p, v in ph.items()}

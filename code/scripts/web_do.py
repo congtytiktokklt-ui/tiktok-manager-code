@@ -40,12 +40,28 @@ def _json(p, mac=None):
     except (OSError, ValueError): return mac
 
 
+CU_TOI_DA = 3600
+
+
 def _nho_tam(khoa, giay, ham):
-    """Nho ket qua `giay` giay (single-flight theo khoa)."""
+    """Nho ket qua `giay` giay (single-flight theo khoa). 23/12: qua han nhung < 1 gio → tra so cu NGAY, tinh lai o nen
+    (tinh 9–11 giay, dien thoai chi cho 9 giay → truoc day bao "Chua nhan duoc du lieu")."""
     with _khoa:
         x = _nho.get(khoa)
         lk = _khoa_moi.setdefault(khoa, threading.Lock())
-        if x and time.time() - x[0] < giay: return x[1]
+        tuoi = time.time() - x[0] if x else None
+    if x and tuoi < giay: return x[1]
+    if x and tuoi < CU_TOI_DA:
+        if not lk.locked():
+            def _nen():
+                try: _tinh_moi(khoa, giay, ham, lk)
+                except Exception: pass   # giu so cu, lan mo sau thu lai
+            threading.Thread(target=_nen, daemon=True).start()
+        return x[1]
+    return _tinh_moi(khoa, giay, ham, lk)
+
+
+def _tinh_moi(khoa, giay, ham, lk):
     with lk:
         with _khoa:
             x = _nho.get(khoa)

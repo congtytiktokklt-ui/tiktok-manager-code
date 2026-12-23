@@ -69,6 +69,14 @@ class ThuGemini(unittest.TestCase):
         self.assertTrue(web_app.gemini_duyet("B", "bo")["ok"])
         self.assertFalse(web_app.gemini_duyet("B", "ok")["ok"])
 
+    def test_dong_kho_tim_dung_kenh(self):
+        self.assertIsNone(web_app._dong_kho(self.kho, "A"))
+        self.kho.write_text("", encoding="utf8")
+        self.assertIsNone(web_app._dong_kho(self.kho, "A"))
+        self.kho.write_text('{"cid": "B", "goc": "A", "dat": true}\n{"cid": "A", "ten": "Mèo", "dat": false}\n{"cid": "A", "dat": true}', encoding="utf8")
+        self.assertEqual(web_app._dong_kho(self.kho, "A"), {"cid": "A", "ten": "Mèo", "dat": False})
+        self.assertIsNone(web_app._dong_kho(self.kho, "C"))
+
     def test_diem_cao_van_lech(self):
         self.chan(g, "xem_video", lambda url, *a, **k: video(
             dung_chu_de=url.endswith("2"), diem_tiem_nang_fl=10, bang_chung="Review đồ chơi"))

@@ -144,9 +144,17 @@ def theo_doi(c,lich,kv):
         st=[v for v in do if v.get("st_view") and v.get("st_follow_moi") is not None and 0<=v["st_follow_moi"]<=v["st_view"]]
         xem=sum(v["st_view"] for v in st)
         fl=sum(v["st_follow_moi"] for v in st)
-        ds.append(dict(pid=p,nhom=x["nhom"],tt=x["tt"],so=x["so"],dang=len(bai),do=len(w),
+        nen_cu=x.get("nen") or {}
+        ty_le=1000*nen_cu["tang"]/nen_cu["xem"] if nen_cu.get("xem") else None
+        ds.append(dict(pid=p,nhom=x["nhom"],tt=x["tt"],so=x["so"],dang=len(bai),do=len(w),truoc=ty_le,
                        dat=sum(v>=1000 for v in w),fl=fl if xem else None,xem=xem,stu=len(st)))
     return ds
+
+
+def tinh_lai(x,url,sl):
+    # Chi tinh lai mot lan voi cac video moi nhap, sau khi da xac nhan tra thu tu.
+    return (x["tt"]=="khac_du_kien" and not x.get("tinh_lai")
+            and x["url"]==url and sl==x["bat_dau"])
 
 
 def ke_hoach(c):
@@ -161,7 +169,8 @@ def ke_hoach(c):
     for p,(url,ts) in lich.items():
         sl=len(luot.get(p,[]))
         if ss.sat_gio_dang(ts,25) or khoa_viec.ai_giu(nick=[p]):continue
-        if p in da:
+        lai=p in da and tinh_lai(da[p],url,sl)
+        if p in da and not lai:
             x=da[p]
             if x["url"]==url and x["tt"]=="da_xep" and sl>=x["bat_dau"]+x["so"]:
                 sau.append(dict(x,che_do="popular",tra=True))
@@ -169,6 +178,7 @@ def ke_hoach(c):
         if sl>=3 and p not in kem: continue
         q=hang(c,p)
         if not q:continue
+        if lai and q[0][1]!=da[p]["dau"]:continue
         n=3-sl if sl<3 else 3
         bai=kv.get(p,[])
         cu=[v.get("yt_title") for v in sorted(bai,key=lambda x:x.get("ngay") or "")[-6:]]
@@ -177,10 +187,11 @@ def ke_hoach(c):
             loi=chon(q,n,cu,tin)
             if loi:break
         if not loi:continue
+        if lai and loi["ids"]==da[p]["ids"]:continue
         da_dang={r[0] for r in c.execute("select video_id from post_history where profile_id=? and result='success'",(p,))}
         if da_dang.intersection(loi["ids"]):continue
         moi.append(dict(loi,pid=p,url=url,so=n,bat_dau=sl,nhom="dau" if sl<3 else "kem",
-                        dau=q[0][1],nen=kem.get(p),tra=False))
+                        dau=q[0][1],nen=kem.get(p),tra=False,tinh_lai=lai))
     moi.sort(key=lambda x:(-(x["diem"]-x["cu"]),x["pid"]))
     # Xen ke hai nhom de nhom it nick van duoc xu ly.
     a=[x for x in moi if x["nhom"]=="dau"]
@@ -195,7 +206,12 @@ def lam(c,x):
     p=x["pid"]
     if dp._doc_nghi(dp.khoa_cua(p))>time.time():return
     tep=GOC/"so"/f"{p}.json"
-    if tep.exists()!=x["tra"]:return
+    if tep.exists()!=bool(x["tra"] or x.get("tinh_lai")):return
+    if tep.exists():
+        cu=json.loads(tep.read_text(encoding="utf8"))
+        if x["tra"]:
+            if cu["tt"]!="da_xep" or cu["sau"]!=x["sau"]:return
+        elif not tinh_lai(cu,x["url"],x["bat_dau"]):return
     lich=nen(c)
     if p not in lich or lich[p][0]!=x["url"] or ss.sat_gio_dang(lich[p][1],25):return
     a=nd.cau_hinh(p)
@@ -208,7 +224,7 @@ def lam(c,x):
         if q[0][1]!=tiep:
             x["tt"]="da_doi";luu(tep,x);return
     sao=GOC/"sao"/f"{p}_{time.time_ns()}.json"
-    luu(sao,dict(cfg=a,cho=q))
+    luu(sao,dict(cfg=a,cho=q,so_cu=cu if tep.exists() else None))
     ban=json.loads(sao.read_text(encoding="utf8"))
     if ban["cfg"]!=a or ban["cho"]!=[list(v) for v in q]: raise ValueError("sao luu")
     def dat(che):

@@ -417,19 +417,22 @@ function bang10k(ds,homNay){
     ${p.studio?`<div>${f(p.kem.length)}/${f(p.studio)} nick dưới 0,5 FL mỗi 1.000 lượt xem. ${f(p.manh)} nick đạt từ 1 FL.</div>
     <div class="nho">Mẫu Studio 14 ngày trọn vẹn gần nhất, nick từ 7 ngày tuổi, ít nhất 3 bài và 10.000 lượt xem. Số FL mới từ các bài đã đo.</div>
     ${p.kem.length?`<details data-k="kem-${ma}"><summary>Nick nhiều lượt xem nhưng ít FL</summary>
-    <p>Thử một loạt video gốc cùng chủ đề, mở đầu bằng kết quả và nêu rõ phần tiếp theo. So FL mỗi bài với các bài tương tự.</p>
-    ${p.kem.map(x=>`<div class="hang10">${nk(ma,x.pid)} · ${f(x.bai)} bài · ${f(x.xem)} lượt xem · +${f(x.tang)} FL</div>`).join('')}</details>`:''}`:'<div>Chưa đủ số liệu Studio.</div>'}</details>`;
+    <p>Ưu tiên bài cùng chủ đề, dễ hiểu khi xem riêng. Giữ nguyên khi đang thử nghiệm hoặc chưa có lựa chọn tốt hơn.</p>
+    ${p.kem.map(x=>`<div class="hang10">${nk(ma,x.pid)} · ${f(x.bai)} bài · ${f(x.xem)} lượt xem · +${f(x.tang)} FL · ${tyLeFL(1000*x.tang/x.xem)} FL/1.000 lượt xem</div>`).join('')}</details>`:''}`:'<div>Chưa đủ số liệu Studio.</div>'}</details>`;
  }
+ function tyLeFL(x){return x.toLocaleString('vi-VN',{maximumFractionDigits:3})}
  function daXep(k,ma){
    const ds=k.mo_bai;
    if(!Array.isArray(ds))return '<div class="nho">Chưa kiểm được hàng chờ.</div>';
    const ok=ds.filter(x=>['da_xep','da_tra','da_doi'].includes(x.tt));
    const dau=ok.filter(x=>x.nhom==='dau').length;
    return `<details data-k="mo-bai-${ma}"><summary>Đã xếp lại · ${dau} nick mới · ${ok.length-dau} nick nhiều lượt xem, ít FL</summary>
-   <div class="nho">Chỉ tính bài khớp mã video đã chọn. Chờ đủ 48 giờ để đo lượt xem và chờ Studio để đo FL. ${ds.length-ok.length} nick chưa xác nhận xếp đúng.</div>
+   <div class="nho">Chỉ tính bài khớp mã video đã chọn. Chờ đủ 48 giờ để đo lượt xem và chờ Studio để đo FL. Tỷ lệ trước khi xếp lấy từ 14 ngày trọn vẹn. Số bài mới còn ít, cần theo dõi thêm.</div>
+   ${ds.filter(x=>!ok.includes(x)).map(x=>`<div class="hang10">${nk(ma,x.pid)} · ${x.tt==='khac_du_kien'?'Giữ cách xếp cũ do hàng chờ thay đổi':'Chưa xác nhận thứ tự'}</div>`).join('')}
    ${ok.map(x=>`<div class="hang10">${nk(ma,x.pid)} · ${x.nhom==='dau'?'Bài đầu':'Tăng FL'} · đã đăng ${x.dang}/${x.so}
    ${x.do?' · '+x.dat+'/'+x.do+' bài đạt 1.000 lượt xem sau 48 giờ':''}
-   ${x.xem?' · Studio '+x.stu+' bài, +'+f(x.fl)+' FL / '+f(x.xem)+' lượt xem':''}</div>`).join('')}</details>`;
+   ${x.truoc!=null?' · Trước '+tyLeFL(x.truoc)+' FL/1.000 lượt xem':''}
+   ${x.xem?' · Studio '+x.stu+' bài, +'+f(x.fl)+' FL / '+f(x.xem)+' lượt xem ('+tyLeFL(1000*x.fl/x.xem)+' FL/1.000 lượt xem)':''}</div>`).join('')}</details>`;
  }
  function dong(x,ma){
    const vuong=[x.loi?'lượt cuối lỗi':'',x.thieu?'thiếu video dự trữ':''].filter(Boolean);

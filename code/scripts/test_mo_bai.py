@@ -30,6 +30,14 @@ class ThuMoBai(unittest.TestCase):
         tin=m.tin_hieu(ds)
         self.assertEqual([tin[k] for k in ["paper","flower","boat"]],[0,1,-1])
 
+    def test_tinh_lai(self):
+        x=dict(tt="khac_du_kien",url="kenh",bat_dau=4)
+        self.assertTrue(m.tinh_lai(x,"kenh",4))
+        self.assertFalse(m.tinh_lai(x,"kenh",5))
+        self.assertFalse(m.tinh_lai(x,"khac",4))
+        self.assertFalse(m.tinh_lai(dict(x,tinh_lai=True),"kenh",4))
+        self.assertFalse(m.tinh_lai(dict(x,tt="dang_xep"),"kenh",4))
+
     def test_do(self):
         c=sqlite3.connect(":memory:")
         self.addCleanup(c.close)
@@ -44,10 +52,11 @@ class ThuMoBai(unittest.TestCase):
               (7,'d','scheduler','success','2026-12-23T12:00:00Z');
         """)
         so=dict(pid=7,so=3,nhom="kem",url="kenh",tt="da_tra",luc_xep="2026-12-23T08:00:00+00:00",
-                luc="2026-12-25T00:00:00+00:00",ids=list("abc"))
+                luc="2026-12-25T00:00:00+00:00",ids=list("abc"),nen=dict(xem=20000,tang=5))
         kv={7:[dict(yt_id=t,view_48h=1500,st_view=2000,st_follow_moi=3) for t in "abcd"]}
         with patch.object(m,"doc_so",return_value=[so]):
             r=m.theo_doi(c,{7:1},kv)[0]
+            self.assertEqual(r["truoc"],.25)
             self.assertEqual((r["dang"],r["dat"],r["fl"],r["xem"]),(1,1,3,2000))
             self.assertIsNone(m.theo_doi(c,{7:1},{})[0]["fl"])
             so["url"]="khac"

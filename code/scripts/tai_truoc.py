@@ -136,8 +136,9 @@ def lam(that, chi=None):
     if tn["trang_thai"] != "dang_chay": print("thi nghiem da dung"); return
     if tn.get("mo_dau"):   # chot an toan: vai nick truoc, dang that duoc >= 2 bai tu tep tai san moi mo ca nhom
         ds = ",".join(str(int(x)) for x in tn["mo_dau"])
-        r = dict(hoi(f"select result,count(*) from post_history where video_id like 'local_%' and profile_id in ({ds}) and posted_at>=? group by 1", (utc(tn["bat_dau_luc"]),)))
-        ok, hong = r.get("success", 0), r.get("failed", 0); print("mo dau:", tn["mo_dau"], "dang duoc", ok, "hong", hong)
+        # 23/12: app ghi post_history.video_id RONG cho bai tu tep → truoc day dem mai ra 0, ket o 3 nick
+        ok = hoi(f"select count(*) from channel_videos where source='local' and status='posted' and profile_id in ({ds}) and posted_at>=?", (utc(tn["bat_dau_luc"]),))[0][0]
+        hong = hoi(f"select count(*) from post_history where result='failed' and (coalesce(video_id,'')='' or video_id like 'local_%') and profile_id in ({ds}) and posted_at>=?", (utc(tn["bat_dau_luc"]),))[0][0]; print("mo dau:", tn["mo_dau"], "dang duoc", ok, "hong", hong)
         if ok >= 2 and ok > hong:
             if that: tn["mo_dau_xong"] = tn.pop("mo_dau"); tn["mo_rong_luc"] = dt.datetime.now().isoformat(" ", "seconds"); ghi(TEP, tn)
             print("→ mo ca nhom")
@@ -255,7 +256,7 @@ def bao():
     for n in "TC":
         ids = [x["pid"] for x in tn["nick"] if x["nhom"] == n]; h = ",".join("?" * len(ids))
         r = dict(hoi(f"select result,count(*) from post_history where profile_id in ({h}) and posted_at>=? group by 1", (*ids, moc)))
-        ds = hoi(f"select count(*) from post_history where profile_id in ({h}) and posted_at>=? and video_id like 'local_%'", (*ids, moc))[0][0]
+        ds = hoi(f"select count(*) from channel_videos where source='local' and status='posted' and profile_id in ({h}) and posted_at>=?", (*ids, moc))[0][0]
         t = sum(r.values()); print("tải sẵn " if n == "T" else "app tải ", f"{len(ids)} nick, {t} bài, hỏng {r.get('failed', 0)} ({r.get('failed', 0) / t:.0%})" if t else "chưa có bài", f", {ds} bài từ tệp tải sẵn" if n == "T" else "")
     L = [json.loads(l) for l in open(os.path.join(KHO, "nhat_ky.jsonl"), encoding="utf-8")] if os.path.exists(os.path.join(KHO, "nhat_ky.jsonl")) else []
     if L: print(f"tự tải: {sum(x['ok'] for x in L)}/{len(L)} video được, {sum(x['ok'] and x['lan_thu'] == 1 for x in L)} được ngay lần đầu")

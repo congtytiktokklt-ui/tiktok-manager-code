@@ -14,6 +14,12 @@ def tn_dang_chay(tep=None):
     Truoc 19/12 loai MOI pid trong tep bat ke trang thai → M1 152 nick ket 1 bai/ngay, khong doi kenh (hashtag_tran75 chot 14/12,
     kenh_nho chot 14/12, gio_0812 xong 18/12)."""
     hom, tn = f"{dt.date.today()}", set()
+    if tep is None:
+        # So chung co ca nhom T/C khong co truong pid. Van doc tep cu neu chua vao so.
+        import so_thi_nghiem
+        for x in so_thi_nghiem.doc(str(DATA))[0]:
+            if not x["da_chot"] and (not x["ngay_so"] or x["ngay_so"] >= hom):
+                tn.update(int(p) for p in x["T"]+x["C"] if str(p).isdigit())
     for f in TN_FILES if tep is None else tep:
         try:
             d = json.loads((DATA / f).read_text(encoding="utf8"))

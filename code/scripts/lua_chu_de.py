@@ -78,7 +78,9 @@ def so_sanh(ds, cam):
             giua = median(x["tang"] for x in v)
             if giua>=tv and median(x["tang"]-x["nen"] for x in v)>=0:
                 goi.append(dict(ten=TEN_NHO[ng], mau=len(v),tv=giua))
-        bang[cd] = dict(cd=cd, mau=len(co), tv=tv, diem=diem, manh=manh, yeu=yeu,
+        # Dem nick tien nhanh ca hai nua tuan, khong de mot clip lon keo ca chu de.
+        deu = sum(x["cuoi"] >= 30 and x["tang"]-x["cuoi"] >= 40 for x in co)
+        bang[cd] = dict(cd=cd, mau=len(co), tv=tv, diem=diem, manh=manh, yeu=yeu, deu=deu,
                         tang=sum(x["tang"]>0 for x in co), goi=max(goi,key=lambda g:g["mau"],default=None))
     return bang
 
@@ -290,7 +292,9 @@ def uu_tien(ts, so):
         elif cd in tot:
             x = tot[cd]
             san = 1.2 if x["mau"]>=15 and x["diem"]>=1 and x["tv"]>=4 else 0
-            ra[k] = round(max(san,min(2.5,float(v)*1.25)),3)
+            # Chi tang trong so tim chu de da manh, toi thieu 3 nick tang >=10/ngay ca hai ky.
+            nhanh = x["mau"]>=15 and x.get("deu",0)>=max(3,.10*x["mau"])
+            ra[k] = round(max(san,min(2.5,float(v)*(1.5 if nhanh else 1.25))),3)
     return ra
 
 

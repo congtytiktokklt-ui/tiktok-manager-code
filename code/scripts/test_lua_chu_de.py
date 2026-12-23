@@ -110,6 +110,7 @@ with patch("db_app.ket_noi",return_value=KetNoi()), patch.object(l,"kiem_lich",r
         js=web_app.JS_NC.split("let MUC=")[0]+"\nlet locRaSoat="+web_app.JS_NC.split("let locRaSoat=")[1].split("document.addEventListener")[0]
         r=subprocess.run(["node","-"],input=js+"""
 const DS_MAY=[{ma:'M1'},{ma:'M2'}];
+const nk=(may,pid)=>'#'+pid,vn=s=>s;   // ham chung cua web_app
 const assert=require('node:assert/strict');
 const mot={pid:4,kenh:'<abc>',doi:'xe',tang:0,uu_tien:true};
 const ds=[{ra_soat:{ds:[mot,{...mot,pid:41}]}},{ra_soat:{ds:[{...mot,uu_tien:false,thu:true}]}}];

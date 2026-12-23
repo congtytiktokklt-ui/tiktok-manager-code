@@ -276,8 +276,28 @@ def _theo_tuoi(nick, tuoi, fl3):
     return ra
 
 
+TEP_TD = os.path.join(DA, "data", "web_nho", "tieu_de.json")   # tieu de da xep chu de, de web khoi dong lai khong phai tinh lai
+_td_da_luu = None
+
+
+def nap_tieu_de():
+    global _td_da_luu
+    if _td_da_luu is None: _td_da_luu = _cdl.nap_nho(TEP_TD)
+
+
+def luu_tieu_de():
+    global _td_da_luu
+    if len(_cdl._NHO_TD) > (_td_da_luu or 0):
+        try: _cdl.luu_nho(TEP_TD); _td_da_luu = len(_cdl._NHO_TD)
+        except (OSError, RuntimeError): pass
+
+
 def chu_de() -> dict:
     def lam():
+        nap_tieu_de(); ra = lam_that(); luu_tieu_de()
+        return ra
+
+    def lam_that():
         gan = hq.phan_cong()
         kv, fl = hq.loc(kho_video(), gan), fl_theo_ngay()
         hn = HOM_NAY()

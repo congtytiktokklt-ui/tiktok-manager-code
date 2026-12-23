@@ -103,6 +103,11 @@ def han_muc(tt):
     if tt.get("hoc",{}).get("giam"):
         return 3
     if ty_le >= .20 and b["tong"] >= 10 and ty_le >= b["tai"]/b["tong"]+.10:
+        # Khi nua gio moi da hoi, cho 3 nhom 3 nick, kiem ket qua tung nhom.
+        ngan, hoc = tt.get("ngan", {}), tt.get("hoc", {})
+        if (ngan.get("tong", 0) >= 10 and ngan["ok"] >= .8*ngan["tong"]
+                and hoc.get("mau",0) >= 10 and hoc["ok"] >= .8*hoc["mau"]):
+            return 9
         return 3
     return None
 

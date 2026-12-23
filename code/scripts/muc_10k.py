@@ -1,0 +1,133 @@
+"""Dem nick, khong cong follow cua nick lon de bu cho nick khac."""
+import datetime as dt
+import math
+import json
+from pathlib import Path
+from collections import Counter
+
+MOC = 10000
+DICH = 50
+HAN = dt.date(2027, 1, 23)
+
+
+def do(ds, ngay, chon):
+    def lan(n):
+        return {p: v for p, v in ds.get((ngay-dt.timedelta(days=n)).isoformat(), {}).items()
+                if p in chon and type(v) is int and 0 <= v < 1000000}
+    nay, qua, ba, bay = map(lan, (0, 1, 3, 7))
+    con = (HAN-ngay).days
+    ra = {}
+    for p, fl in nay.items():
+        if fl >= MOC:
+            continue
+        can = math.ceil((MOC-fl)/con) if con > 0 else None
+        tang = fl-ba[p] if p in ba else None
+        # Yeu cau ca hai khoang deu tang, khong keo dai mot lan tang dot bien.
+        nhip = min(tang/3, (ba[p]-bay[p])/4) if p in ba and p in bay else None
+        ra[p] = dict(pid=p, fl=fl, can=can, tang=tang,
+                     nhip=math.floor(nhip) if nhip is not None else None,
+                     kip=nhip is not None and can is not None and nhip*con >= MOC-fl)
+    chung = nay.keys() & qua.keys()
+    return dict(ngay=ngay.isoformat(), dich=DICH, han=HAN.isoformat(), con=con,
+                doc=len(nay), dat=len(nay)-len(ra), mau=len(chung),
+                moi=sum(qua[p] < MOC <= nay[p] for p in chung) if chung else None,
+                moc=[sum(a <= v < b for v in nay.values()) for a,b in
+                     ((100,1000),(1000,5000),(5000,MOC))],
+                du=sum(x["nhip"] is not None for x in ra.values()),
+                kip=sum(x["kip"] for x in ra.values())), ra
+
+
+def diem(x):
+    if not x:
+        return 0
+    # Xep theo phan nhip can thiet da dat, van giu co hoi cho nick moi.
+    tang = max(0, x["tang"] or 0)/3
+    deu = max(0, x["nhip"] or 0)
+    return (deu + tang) / (2*(MOC-x["fl"]))
+
+
+def thu_tu(ds, bang):
+    # Giu thu tu loi cu nhat cho it nhat 1/3 so cho, khong de nick it so doi mai.
+    def tron(nhom):
+        hang = sorted(nhom, key=lambda x: x["loi_id"])
+        nhanh = sorted(hang, key=lambda x: (not bang.get(x["pid"],{}).get("kip"),
+                                           x["lan"], -diem(bang.get(x["pid"]))))
+        da = set()
+        for i in range(len(hang)):
+            nguon = hang if i%3 == 2 else nhanh
+            while nguon[0]["pid"] in da:
+                nguon.pop(0)
+            x = nguon.pop(0)
+            da.add(x["pid"])
+            yield x
+    return [x for proxy in (False,True) for x in tron([v for v in ds if v["proxy"] == proxy])]
+
+
+def tong_hop(lich, fl, ngay, kho, cuoi, luot, kv):
+    kq, bang = do(fl, ngay, lich)
+    kq["bat"] = len(lich)
+    for p, x in bang.items():
+        x["loi"] = bool(cuoi.get(p))
+        x["thieu"] = kho.get(p,0) < 3*lich[p]
+    ds = sorted(bang.values(), key=lambda x: (-x["kip"], -diem(x), -x["fl"], x["pid"]))
+    kq["dau"] = ds[:8]
+    kq["vuong"] = [x for x in ds if (x["loi"] or x["thieu"]) and diem(x)>0][:8]
+    # Chi so voi nick cung tuoi va cung may. Khong gan ket qua truoc luc doi nguon.
+    import toc_do
+    from tinh_hinh_dang_bai import gio
+    tuoi = {p:(ngay-gio(min(luot[p])).date()).days for p in bang if luot.get(p)}
+    tap = {p:rs for p,rs in kv.items() if p in tuoi and rs and tuoi[p]>=6}
+    import chu_de_lon
+    cd, kenh = {}, {}
+    for p, bai in tap.items():
+        moi = max(bai,key=lambda r:r.get("ngay") or "")
+        nhan = moi.get("chu_de")
+        if nhan and nhan not in ("?","khac"):
+            cd[p] = chu_de_lon.NHAN_CU_SANG_LON.get(nhan,nhan)
+            kenh[p] = moi.get("kenh")
+    so = toc_do.so_ngach(tap,cd,{},kenh,tuoi,fl,ngay.isoformat())
+    kq["goi_y"] = [x for x in toc_do.xep({"may":so}) if (x["diem"] or 0)>0][:3]
+    return kq
+
+
+def tinh_bu(tt):
+    dem = Counter(x["ket_qua"] for x in tt.values())
+    return dict(tong=len(tt), ok=dem["success"], hong=dem["failed"],
+                cho=len(tt)-dem["success"]-dem["failed"])
+
+
+def doc_ngay(ngay, thu=None):
+    thu = Path(thu) if thu else Path(__file__).resolve().parents[1]/"data"/"dang_bu"
+    tep = thu/ngay.strftime("%d%m.json")
+    if not tep.exists() or dt.date.fromtimestamp(tep.stat().st_mtime) != ngay:
+        return str(tep), {}
+    tt = json.loads(tep.read_text(encoding="utf8"))
+    if not isinstance(tt, dict) or any(not isinstance(x,dict) or "ket_qua" not in x for x in tt.values()):
+        raise ValueError("Sổ đăng bù hỏng, dừng để tránh đăng trùng")
+    return str(tep), tt
+
+
+def doi_chieu(c, tt):
+    # Chi nhan mot ket qua trong cua so cua lenh da gui, khong nhan bai lich sau.
+    doi = False
+    for p, x in tt.items():
+        if x.get("ket_qua") not in ("cho_xac_nhan","chua_ro") or not x.get("gui"):
+            continue
+        den = dt.datetime.fromisoformat(x["gui"]) + dt.timedelta(minutes=16)
+        ds = c.execute("select result,coalesce(error,'') from post_history where profile_id=? "
+                       "and source='scheduler' and id>? and posted_at>=? and posted_at<=? "
+                       "and result in ('success','failed') limit 2",
+                       (int(p), x["sau"], x["gui"], den.isoformat(timespec="milliseconds"))).fetchall()
+        if len(ds)==1:
+            x.update(ket_qua=ds[0][0], loi_bu=ds[0][1][:200])
+            doi = True
+    return doi
+
+
+def giao_nhau(bat):
+    import so_thi_nghiem
+    ds, thieu = so_thi_nghiem.doc()
+    nhom = [set(map(int,t["T"]+t["C"])) for t in ds if not t["da_chot"]]
+    dem = Counter(p for g in nhom for p in g)
+    return dict(so=len(nhom), trung=sum(n>1 for n in dem.values()),
+                ngoai=len(set(dem)-set(bat)), thieu=len(thieu))

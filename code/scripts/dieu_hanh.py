@@ -165,7 +165,19 @@ def tinh(c, fl, kv, nay, can_soi=None):
     ds = c.execute("select value from config where key='ytextract_proxy_list'").fetchone()
     proxy = sum(bool(x.strip()) for x in ds[0].splitlines()) if ds and ds[0] else None
     nord = c.execute("select count(*) from nord_accounts").fetchone()[0]
-    return dict(ngay=moc[0], bat=len(lich), da_do=len(gia), tu_1k=sum(1000<=x<10000 for x in gia),
+    import muc_10k
+    try:
+        dich = muc_10k.tong_hop(lich,fl,ngay,kho,cuoi,luot,kv)
+        dich["thu"] = muc_10k.giao_nhau(lich)
+    except (Exception, SystemExit) as loi_do:
+        dich = {"loi":type(loi_do).__name__}
+    try:
+        _, tt = muc_10k.doc_ngay(ngay)
+        muc_10k.doi_chieu(c,tt)
+        bu = muc_10k.tinh_bu({p:x for p,x in tt.items() if int(p) not in ban})
+    except (ValueError, OSError, KeyError):
+        bu = None
+    return dict(dich=dich, bu=bu, ngay=moc[0], bat=len(lich), da_do=len(gia), tu_1k=sum(1000<=x<10000 for x in gia),
                 proxy=proxy, nord=nord, mot=dict(mot),
                 tu_10k=sum(x>=10000 for x in gia), khung=sum(lich.values()), thieu_gio=list(lich.values()).count(0),
                 sap_het=gon(can), het=sum(kho.get(p,0)==0 for p in can),

@@ -31,11 +31,14 @@ import os
 import re
 import sys
 import time
+from contextlib import closing, contextmanager
 
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 import db_app  # noqa: E402
 import su_co_dang
+import muc_10k
+import khoa_viec
 
 OUT = os.path.join(DA, "data", "dang_bu"); os.makedirs(OUT, exist_ok=True)
 LOG = os.path.join(OUT, "log.txt")
@@ -50,7 +53,7 @@ LOI_BO_QUA = re.compile(r"Kiểm tra phiên|Login expired|đăng nhập|\b407\b|
 LOI_TAM = re.compile(r"tải video|Service ký web|ERR_CANCELED|error decoding|Chuẩn bị upload|không phải JSON|Internal Server Error|"
                      r"Xử lý video|timed out|timeout", re.I)
 LOI_MANG = re.compile(r"Kiểm tra phiên: (timeout|connect error)")   # rot mang, khong phai nick hong
-STOP = re.compile(r"\b407\b|Proxy die|aborted")
+STOP = re.compile(r"\b407\b|Proxy die|aborted", re.I)
 LOI_PROXY = re.compile(r"proxy authori|tunnel error|\b407\b|Proxy die", re.I)
 CHET = re.compile(r"Video unavailable|removed by the uploader|Private video|has been terminated|no longer available|"
                   r"copyright", re.I)
@@ -116,14 +119,16 @@ def proxy_song(c, pid):
 def kich(pid, x):
     """schedule_trigger 1 lan + cho ket qua trong post_history → (ket qua, loi, video_id, phan hoi trigger)."""
     from mcp import call
-    luc = dt.datetime.now(dt.timezone.utc).isoformat()
+    sau = x["sau"]
     try: t = json.dumps(call("schedule_trigger", {"profile": pid, "useAiContent": x["ai"], "aiTargetLang": x["lang"]},
                              timeout=180), ensure_ascii=False)
     except Exception as e: t = f"loi {e!r}"
     if STOP.search(t): return "", "", "", t
     for _ in range(CHO_KET_QUA_PHUT * 6):
-        r = db_app.ket_noi().execute("select result, coalesce(error,''), coalesce(video_id,'') from post_history where "
-                                     "profile_id=? and posted_at>=? order by posted_at desc limit 1", (pid, luc[:19])).fetchone()
+        with closing(db_app.ket_noi()) as c:
+            r = c.execute("select result, coalesce(error,''), coalesce(video_id,'') from post_history where "
+                          "profile_id=? and id>? and source='scheduler' and result in ('success','failed') "
+                          "order by id limit 1", (pid, sau)).fetchone()
         if r: return r[0], r[1], r[2], t
         time.sleep(10)
     return "", "", "", t
@@ -163,8 +168,10 @@ def ung_vien(c, tt, chi_pid=None):
                 (cuoi[0], cuoi[3].astimezone(dt.timezone.utc).isoformat()[:19])).fetchone():
             bo[p] = "Chờ bài thành công sau lỗi ký web"
             continue
-        if any(x[1] == "success" and x[3] > cuoi[3] for x in v): continue          # da co bai thanh cong sau loi
+        if any(x[1] == "success" and (x[3],x[0]) > (cuoi[3],cuoi[0]) for x in v): continue
         if cu:
+            if cu.get("ket_qua") in ("cho_xac_nhan","chua_ro") and cu["loi_id"] == cuoi[0]:
+                bo[p] = "chưa rõ lượt trước, không gửi lại"; continue
             if lan >= TOI_DA_NICK: bo[p] = f"đã thử {lan} lần hôm nay"; continue
             h, m = map(int, cu["bu_luc"].split(":"))
             if now.hour * 60 + now.minute - h * 60 - m < CACH_LAN_PHUT: bo[p] = "mới thử, chờ đủ 2 tiếng"; continue
@@ -180,14 +187,14 @@ def ung_vien(c, tt, chi_pid=None):
         if sau <= CACH_KHUNG_SAU or truoc <= CACH_KHUNG_TRUOC: bo[p] = f"sát khung lịch (còn {sau:.0f}′ / qua {truoc:.0f}′) → lượt sau"; continue
         chon.append({"pid": p, "loi_id": cuoi[0], "loi": cuoi[2][:120], "luc_loi": cuoi[3].strftime("%H:%M"),
                      "ai": bool(ai), "lang": lang or "en", "lan": lan + 1, "proxy": proxy})
-    uu_tien = {}
+    bang = {}
     if len(chon) > 1:
         try:
-            from moc_1k import do_moc
-            uu_tien = {x["pid"]: x["fl"] for x in do_moc(c)["sat"]}
+            from web_do import fl_theo_ngay
+            _, bang = muc_10k.do(fl_theo_ngay(), hom_nay, {x["pid"] for x in chon})
         except (OSError, ValueError, KeyError, TypeError, ImportError):
             pass
-    chon.sort(key=lambda x: (x["proxy"], x["lan"], -uu_tien.get(x["pid"], 0)))   # nick chua thu lan nao di truoc, nick loi proxy de cuoi
+    chon = muc_10k.thu_tu(chon, bang)
     return chon[:gioi_han or TOI_DA_LUOT], bo
 
 
@@ -207,54 +214,113 @@ def con_thieu(c, tt, x, qua):
         (x["pid"], x["loi_id"])).fetchone()
 
 
+def doc_ngay(ngay):
+    return muc_10k.doc_ngay(ngay, OUT)
+
+
+def luu(tep, tt):
+    with open(tep+".tmp","w",encoding="utf8") as f:
+        json.dump(tt,f,ensure_ascii=False,indent=1)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tep+".tmp",tep)
+
+
+@contextmanager
+def giu_nick(pid):
+    phien = "dang-bu-" + str(os.getpid())
+    giu = khoa_viec.giu(phien,"bu",nick=[pid],gio=1)
+    try:
+        yield giu
+    finally:
+        if giu:
+            khoa_viec.tha(phien,"bu")
+
+
 def main():
-    that = "--that" in sys.argv
-    tep_tt = os.path.join(OUT, dt.datetime.now().strftime("%d%m") + ".json")
-    tt = doc(tep_tt, {})
-    if that and os.path.exists(KHOA):
-        cu = open(KHOA).read().strip()
-        import subprocess
-        if cu.isdigit() and cu in subprocess.run(["tasklist", "/FI", f"PID eq {cu}"], capture_output=True, text=True).stdout:
-            print("Lượt dang_bu khác đang chạy → thoát"); return
-    chon, bo = ung_vien(db_app.ket_noi(), tt)
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--that", action="store_true")
+    ap.add_argument("--nick", type=int, help="Chỉ xử lý nick này nếu đủ điều kiện")
+    a = ap.parse_args()
+    if not a.that:
+        return chay(False,a.nick)
+    import msvcrt
+    # Windows tu nha khoa neu task dung bat ngo. Doc so sau khi da khoa.
+    with open(KHOA+".mutex","a+b") as f:
+        f.seek(0)
+        try:
+            msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1)
+        except OSError:
+            print("Đang có lượt đăng bù"); return
+        return chay(True,a.nick)
+
+
+def chay(that, chi_pid=None):
+    ngay = dt.date.today()
+    tep_tt, tt = doc_ngay(ngay)
+    with closing(db_app.ket_noi()) as c:
+        if muc_10k.doi_chieu(c,tt) and that:
+            luu(tep_tt,tt)
+        chon, bo = ung_vien(c, tt, chi_pid)
+        han = su_co_dang.han_muc(su_co_dang.doc(c, gio_xem=3))
     print(f"Sẽ đăng bù {len(chon)} nick:", [(x['pid'], x['luc_loi'], x['loi'][:40]) for x in chon])
     if bo: print(f"Bỏ qua {len(bo)}:", "; ".join(f"#{p} {ly}" for p, ly in list(bo.items())[:20]))
     if not that: print("(THỬ — chưa đăng. Thêm --that.)"); return
     if not chon: return
-    open(KHOA, "w").write(str(os.getpid()))
+    with open(KHOA,"w") as f:
+        f.write(str(os.getpid()))
     try:
         do_proxy = 0
+        ket_qua = []
         for i, x in enumerate(chon, 1):
+            if ngay != dt.date.today(): break
+            if len(ket_qua)>=3 and ket_qua[-3:].count("success") < 2:
+                ghi("Hai trong ba lượt bù gần nhất không thành công, chờ lượt sau"); break
+            with closing(db_app.ket_noi()) as c:
+                moi = su_co_dang.han_muc(su_co_dang.doc(c, gio_xem=3))
+            if moi is not None and len(ket_qua)>=moi: break
+            if han == 9 and len(ket_qua) >= 3 and ket_qua[-3:].count("success") != 3: break
             pid = x["pid"]
             if x.get("proxy"):
                 if do_proxy >= TOI_DA_DO_PROXY: continue
                 do_proxy += 1
-                song = proxy_song(db_app.ket_noi(), pid)
+                with closing(db_app.ket_noi()) as c:
+                    song = proxy_song(c, pid)
                 if not song:
                     ghi(f"{i}/{len(chon)} #{pid}: proxy nick {'chưa sống' if song is False else 'không kiểm được'} → lượt sau"); continue
-            qua = 0
-            while True:
-                from contextlib import closing
-                with closing(db_app.ket_noi()) as c:
-                    if not con_thieu(c, tt, x, qua):
-                        ghi(f"#{pid}: bỏ vì lịch hoặc lịch sử đăng đã thay đổi")
-                        if not qua:
-                            qua = -1
-                        break
-                kq, loi, vid, t = kich(pid, x)
-                if STOP.search(t):
-                    from tool_profile import dieu_phoi as _dp; _dp.bao_407()   # 16/12: ca may nghi 15 phut (truoc chi dung luot nay)
-                    ghi(f"#{pid}: 407/Proxy die khi kích đăng bù → DỪNG lượt"); return
-                if kq and kq != "success" and "tải video" in loi and vid and qua < TOI_DA_QUA_CHET and video_chet(vid):
-                    qua += 1; ghi(f"#{pid}: video nguồn {vid} đã bị xoá trên YouTube → kích tiếp để qua video chết ({qua})")
-                    time.sleep(5); continue
-                break
-            if qua < 0: continue
-            tt[str(pid)] = {**x, "bu_luc": dt.datetime.now().strftime("%H:%M"), "ket_qua": kq or "chua_ro", "loi_bu": loi[:200],
-                            "trigger": t[:200], "qua_video_chet": qua}
-            with open(tep_tt+".tmp", "w", encoding="utf-8") as f:
-                json.dump(tt, f, ensure_ascii=False, indent=1)
-            os.replace(tep_tt+".tmp", tep_tt)
+            with giu_nick(pid) as giu:
+                if not giu: continue
+                qua = 0
+                while True:
+                    from mcp import call
+                    from tool_profile import dieu_phoi
+                    dieu_phoi.cho_het_nghi("schedule_trigger",profile=pid)
+                    with closing(db_app.ket_noi()) as c:
+                        if ngay != dt.date.today() or not con_thieu(c, tt, x, qua):
+                            ghi(f"#{pid}: lịch hoặc lịch sử đăng đã thay đổi")
+                            if not qua: qua = -1
+                            break
+                        sau = c.execute("select coalesce(max(id),0) from post_history").fetchone()[0]
+                    gui = dt.datetime.now(dt.timezone.utc).isoformat(timespec="milliseconds")
+                    cho = {**x,"bu_luc":dt.datetime.now().strftime("%H:%M"),"ket_qua":"cho_xac_nhan",
+                           "sau":sau,"gui":gui}
+                    luu(tep_tt,{**tt,str(pid):cho})
+                    kq, loi, vid, t = kich(pid, cho)
+                    if STOP.search(t):
+                        from tool_profile import dieu_phoi as _dp
+                        _dp.bao_407()
+                        ghi(f"#{pid}: 407/Proxy die khi kích đăng bù → DỪNG lượt"); return
+                    if kq=="failed" and not STOP.search(loi) and "tải video" in loi and vid and qua < TOI_DA_QUA_CHET and video_chet(vid):
+                        qua += 1
+                        time.sleep(5); continue
+                    break
+                if qua < 0: continue
+                tt[str(pid)] = {**cho, "ket_qua": kq or "chua_ro", "loi_bu": loi[:200], "qua_video_chet": qua}
+                luu(tep_tt,tt)
+                ket_qua.append(kq)
+                if not kq:
+                    ghi(f"#{pid}: chưa thấy kết quả, dừng lượt để đối chiếu"); return
             ghi(f"{i}/{len(chon)} #{pid} (lỗi {x['luc_loi']}: {x['loi'][:50]}) → bù: {kq or 'chưa thấy kết quả'}"
                 + (f" — {loi[:80]}" if loi else ""))
             if su_co_dang.KY.search(loi or ""):
@@ -267,7 +333,7 @@ def main():
     finally:
         if os.path.exists(KHOA): os.remove(KHOA)
         ok = sum(1 for v in tt.values() if v.get("ket_qua") == "success")
-        if chon: ghi(f"Hôm nay đã bù thành công {ok}/{len(tt)} bài")
+        if chon: ghi(f"Hôm nay đã bù thành công {ok}/{len(tt)} nick theo lần cuối")
 
 
 if __name__ == "__main__":

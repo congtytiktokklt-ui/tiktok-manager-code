@@ -373,6 +373,45 @@ async function batTB(){const n=document.getElementById('tb-nut');
 
 # ---------- trang Hom nay ----------
 JS_HOM_NAY = r"""
+function bang10k(ds,homNay){
+ const chu=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+ const hang=ds.map((d,i)=>{
+   const k=d?.dieu_hanh?.dich;
+   return {ma:DS_MAY[i].ma,k:k?.ngay===homNay&&k.doc>0?k:null,bu:d?.dieu_hanh?.bu};
+ });
+ const co=hang.filter(x=>x.k), thieu=hang.filter(x=>!x.k).map(x=>x.ma);
+ if(!co.length)return '<section class="the">Mốc 10.000 FL · Chưa có số quét hôm nay.</section>';
+ const goc=co[0].k;
+ const du=!thieu.length&&co.every(x=>x.k.han===goc.han&&x.k.dich===goc.dich);
+ const tong=lay=>co.reduce((n,x)=>n+lay(x.k),0);
+ const dat=tong(k=>k.dat), kip=tong(k=>k.kip), mau=tong(k=>k.du), so=tong(k=>k.doc);
+ const ngay=goc.han.split('-').reverse().join('/');
+ const trangThai=du?(goc.con>=0?'Còn '+f(goc.con)+' ngày':'Đã qua ngày mục tiêu'):
+     (thieu.length?'Chưa có số '+thieu.join(', '):'Hai máy khác mục tiêu');
+ function dong(x,ma){
+   const vuong=[x.loi?'lượt cuối lỗi':'',x.thieu?'thiếu video dự trữ':''].filter(Boolean);
+   return `<div class="hang10">${nk(ma,x.pid)} <b>${f(x.fl)} FL</b>
+    <span>${x.nhip==null?'thiếu mốc đo':f(x.nhip)+' FL/ngày'}${x.can==null?'':' · cần '+f(x.can)}</span>
+    ${vuong.length?'<small class="xuong">'+vuong.join(' · ')+'</small>':x.kip?'<small class="len">Đủ nhịp</small>':''}</div>`;
+ }
+ const may=co.map(({ma,k,bu})=>{
+   const nhom=k.goi_y.map(x=>'<div>'+chu(x.cd)+' · '+f(x.tang)+'/'+f(x.mau)+' nick tăng, '+f(x.nhanh)+' tăng từ 30 FL trong 3 ngày</div>').join('');
+   const dsNick=[...k.vuong,...k.dau.filter(x=>!k.vuong.some(y=>y.pid===x.pid))];
+   return `<details data-k="dich-${ma}"><summary>${ma} · ${f(k.dat)} đạt · ${f(k.kip)} đủ nhịp · ${bu?'bù được '+f(bu.ok)+'/'+f(bu.tong):'chưa rõ lượt bù'}</summary>
+   <div class="nho">Đọc ${f(k.doc)}/${f(k.bat)} nick bật lịch · Mới qua 10k từ hôm qua ${f(k.moi)} trên ${f(k.mau)} nick có đủ số.
+   ${bu?'Bù hôm nay theo nick, lấy lần cuối · '+f(bu.hong)+' lỗi · '+f(bu.cho)+' chưa rõ.':''}</div>
+   <b>Nick cần xem trước</b>${dsNick.map(x=>dong(x,ma)).join('')}
+   <div class="nho">Lấy mức tăng mỗi ngày thấp hơn giữa 3 ngày gần nhất và 4 ngày trước đó. Mức cần là số FL mỗi ngày còn thiếu để kịp hạn. Đây là so sánh theo đà hiện tại.</div>
+   <b>Chủ đề có nhiều nick tăng hơn nhóm cùng tuổi qua hai kỳ</b>
+   ${nhom||'<div>Chưa đủ bằng chứng.</div>'}
+   <div class="nho">${f(k.thu.so)} thử nghiệm · ${f(k.thu.trung)} nick tham gia nhiều thử nghiệm · ${f(k.thu.ngoai)} ngoài nhóm bật lịch${k.thu.thieu?' · có thử nghiệm chưa đọc được':''}</div></details>`;
+ }).join('');
+ return `<section class="the dich10"><div class="tieu10"><b>Đích 10.000 FL</b><span>${trangThai}</span></div>
+ <div class="so10"><strong>${du?f(dat)+' / '+f(goc.dich):'—'}</strong> nick đạt${du?' · '+ngay:''}</div>
+ <div class="nho">${du?(goc.con>0&&mau?f(kip)+'/'+f(mau)+' nick dưới 10k đủ nhịp đến hạn · ':'')+'Đã đọc '+f(so)+'/'+f(tong(k=>k.bat))+' nick bật lịch':'Chưa tính tổng cả cụm'}</div>
+ ${du?'<div class="moc10">'+['100–999','1.000–4.999','5.000–9.999'].map((ten,i)=>'<div>'+ten+' FL<b>'+f(tong(k=>k.moc[i]))+'</b></div>').join('')+'</div>':''}
+ <div class="may-luoi">${may}</div></section>`;
+}
 function tinhHinh(ds){
  const bao=ds.map((d,i)=>{
    const v=d?.dieu_hanh,s=v?.su_co,ma=DS_MAY[i].ma;
@@ -548,7 +587,7 @@ function ve(ds,xong){
  const chiSo=mau?`<div><b>${pt(len,mau)}</b><span>Nick tăng follow</span></div><div><b>${tang(gop('rong'))}</b><span>Follow ròng</span></div>`:
    `<div><b>${f(tongMoc(k=>k.doc)??nick)}</b><span>Nick có số</span></div>`;
  const dang=tomTatDang(ds,xong);
- dat('#noi',`${dang}<div class="dau-trang"><section class="the tong"><div class="dau-so">${dauSo}${lyDo}</div>
+ dat('#noi',`${dang}${bang10k(ds,homNay)}<div class="dau-trang"><section class="the tong"><div class="dau-so">${dauSo}${lyDo}</div>
  <div class="kpi">${chiSo}${dat1!=null?`<div><b>${f(dat1)}</b><span>Nick đạt 1.000</span></div>`:`<div><b>${tang(fl)}</b><span>Follow theo báo cáo</span></div>`}</div>
  <div class="dau-so">${mau?f(len)+'/'+f(mau)+' nick tăng so với hôm trước':'Chưa đủ dữ liệu so sánh'} · ${muc15}</div>${moi}</section>
  <div>${hieuQua(ds,homNay)}</div></div>
@@ -663,7 +702,13 @@ def trang_hom_nay(admin: bool, qua_internet: bool) -> bytes:
                  js=(tien.JS if admin else "") + hq.JS + JS_HOM_NAY, css_them=tien.CSS+hq.CSS+"""
 .hmc{display:block;max-width:1180px;margin:0 auto 10px;padding:9px 12px;border-radius:12px;background:#fff;border:1px solid #dde7e8;color:#334155;text-decoration:none;font-size:13.5px;line-height:1.55}
 .hmc .nho{display:block;font-weight:600}.hmc b.vang{color:#d97706}.hmc b.len{color:#16a34a}.hmc b.xuong{color:#dc2626}
-.dh h3{font-size:15px;margin:16px 0 4px}.dh .dong{display:block;font-size:14px;padding:9px 0}
+ .dich10{font-size:14px;line-height:1.55}.tieu10,.hang10{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+ .tieu10{justify-content:space-between;color:#11645b}.tieu10 b{font-size:17px}.so10 strong{font-size:28px;color:#103c40}
+ .moc10{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:9px 0;font-size:clamp(10px,2.8vw,13px);color:#526776}
+ .moc10 div{padding:7px 3px;border-radius:9px;background:#f0f7f6;text-align:center}.moc10 b{display:block;color:#103c40;font-size:19px}
+ .hang10{font-variant-numeric:tabular-nums;padding:7px 0;border-bottom:1px solid #e7eef1}.hang10 a{padding:5px 0}.dich10 details{min-width:0;overflow-wrap:anywhere}
+ .dich10 details .nho{margin:6px 0 10px}.dich10 summary{font-size:14px}
+ .dh h3{font-size:15px;margin:16px 0 4px}.dh .dong{display:block;font-size:14px;padding:9px 0}
 .uu-tien .may-luoi{gap:10px}.uu-tien h2{font-size:17px;margin:0 0 10px}
 .trangthai,.nhac{border-radius:12px;padding:12px;font-size:14px;background:#e9f6f1;color:#12574d;line-height:1.6;overflow-wrap:anywhere}
 .trangthai b{display:block;font-size:16px}.trangthai .so-loi{font-weight:600;margin:4px 0}

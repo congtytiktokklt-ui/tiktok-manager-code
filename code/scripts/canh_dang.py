@@ -65,6 +65,30 @@ def canh_may_kia(d):
             if mat[m["ma"]] >= 3: tb.bao(ma, f"{m['ma']} không trả lời", "Mất liên lạc khoảng 15 phút. Có thể mất điện, mất mạng hoặc web bị tắt.", nghi_gio=12)
 
 
+def muc_tai(suc):
+    a = suc["ngan"]
+    if a["tong"] < 10 or suc["cho"]: return ""
+    if a["tai"] >= 5 and a["tai"] >= .20*a["tong"]: return "cao"
+    if a["tai"] <= .05*a["tong"] and a["ok"] >= .9*a["tong"]: return "on"
+    return ""
+
+
+def canh_tai(d, suc, may, tb, luc):
+    # Hai lan cach nhau it nhat 10 phut. Khong bao hoi phuc chi vi het luot dang.
+    muc = muc_tai(suc)
+    if d.get("muc_tai") != muc:
+        d.update(muc_tai=muc, tu_luc=luc)
+    if not muc or luc-d.get("tu_luc",luc)<600: return
+    ma = "loi_tai_keo_dai_" + may
+    a = suc["ngan"]
+    if muc=="cao":
+        tb.bao(ma, f"{may} lỗi tải kéo dài",
+               f"{a['tai']}/{a['tong']} lượt trong 30 phút. Xem kết quả bù và nick cần xử lý trên web.", nghi_gio=4)
+    elif tb.quen(ma):
+        tb.bao(ma+"_lai", f"{may} đã giảm lỗi tải",
+               f"30 phút qua đăng được {a['ok']}/{a['tong']} lượt.", nghi_gio=1)
+
+
 def main():
     that = "--that" in sys.argv
     import cum, db_app, hoi_sinh_proxy_yt as hs, su_co_dang as sc, thong_bao as tb
@@ -75,10 +99,13 @@ def main():
     ly_do = nen_bam(100 * chet / tong if bat and tong else 0, suc["cho"] == "tai" or day, d["so"], (time.time() - cuoi) / 60)
     print(f"{dt.datetime.now():%d/%m %H:%M} proxy chết {chet}/{tong} · sự cố '{suc['cho'] or '-'}' · lỗi tải dày {day} · đã bấm {d['so']}/{TRAN_NGAY} · {'BẤM: ' + ly_do if ly_do else 'không bấm'}")
     if not that: return 0
+    try: canh_tai(d,suc,may,tb,time.time())
+    except Exception as loi: print("canh tai loi",type(loi).__name__)
     ma = "ngung_dang_" + may
     if suc["cho"]:
         tb.bao(ma, f"{may} đang không đăng được bài", f"{sc.bao(suc)}. Bài gần nhất: {suc['cuoi'] or 'chưa có trong 24 giờ'}." + (" Máy đang tự gỡ proxy." if ly_do else ""))
-    elif tb.quen(ma): tb.bao(ma + "_lai", f"{may} đã đăng lại được", f"Bài gần nhất: {suc['cuoi']}.", nghi_gio=0)
+    elif not suc["lien"] and suc["ngan"]["ok"] and tb.quen(ma):
+        tb.bao(ma + "_lai", f"{may} đã đăng lại được", f"Bài gần nhất: {suc['cuoi']}.", nghi_gio=0)
     if ly_do:
         d["so"] += 1; d["luc_bam"] = time.time(); ghi_nho(d)
         hs.chay(True)

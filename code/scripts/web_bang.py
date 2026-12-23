@@ -1267,6 +1267,10 @@ def main() -> None:
     if sys.stdout: print(f"Bảng điều khiển: http://localhost:{a.cong}", flush=True)
     def _giu_nong():   # 16/12: chi dong bo quyen web; bo dung lai trang web cu moi 2 phut (dung theo yeu cau khi mo /)
         lan = 0
+        try:
+            import web_do
+            web_do.nap_tieu_de()   # 23/12: chu de cua tieu de cu da xep san → khong tinh lai 16 giay
+        except Exception: pass
         while True:
             if lan % 4 == 0:   # 23/12: 8 phut/lan tinh san so trang Hom nay → mo app la co ngay
                 try:

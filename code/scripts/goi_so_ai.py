@@ -170,6 +170,13 @@ if __name__ == "__main__":
     print("Cảnh báo:", "; ".join(g["canh"]) or "không")
     v = g["van_hanh"]
     if v:
+        d = v.get("dich") or {}
+        if d.get("doc"):
+            print("10k nick bật lịch", {k:d[k] for k in ("ngay","dat","doc","bat","moi","mau","du","kip","han","thu")})
+            print("Vướng khi tăng", [x["pid"] for x in d["vuong"]], "bù", v.get("bu"),
+                  "chủ đề hai kỳ", [(x["cd"],x["tang"],x["mau"],x["nhanh"]) for x in d["goi_y"]])
+        else:
+            print("10k chưa kiểm",d.get("loi","thiếu số hôm nay"))
         print("Lỗi 24h", v["top"], "lượt cuối lỗi tải", v["ket"], "kho dưới 3 ngày", v["sap_het"])
         print("Đứng 3 ngày, đã có bài, tuổi từ 7 ngày", {k:v["nhom"].get(k,{}).get("so",0) for k in ("it_view","co_view","thieu_view")})
     print("Quét (đọc/lỗi/chưa quét):", " ".join(f"{k} {v['doc']}/{v['loi']}/{v['thieu'] if v['thieu'] is not None else '?'}" for k,v in g["quet"].items()))

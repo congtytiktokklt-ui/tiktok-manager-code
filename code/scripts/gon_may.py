@@ -42,21 +42,29 @@ def sao_code(moc, ds):
 def do_kho(gio):
     # Moi gio mot lan, chi dem trong thu muc du an. Khong di vao bo nho trinh duyet.
     tong = sao = so = 0
-    for r, ds, fs in os.walk(DATA):
-        ds[:] = [x for x in ds if not os.path.islink(os.path.join(r,x)) and
-                 not getattr(os.path,"isjunction",os.path.islink)(os.path.join(r,x))]
-        for ten in fs:
-            p = Path(r)/ten
-            try:
-                if p.is_symlink():
-                    continue
-                n = p.stat().st_size
-            except OSError:
-                continue
-            tong += n
-            so += 1
-            if p.relative_to(DATA).parts[0].startswith("sao_luu") or ten.startswith("kenh_youtube_truoc_"):
-                sao += n
+    # 23/12: scandir co san kich thuoc, khong hoi dia tung tep (cu 5-7 giay, lam ca web dung cho)
+    cho = [(str(DATA), None)]      # (thu muc, la thu muc sao luu? — None = dang o goc)
+    while cho:
+        muc, la_sao = cho.pop()
+        try:
+            with os.scandir(muc) as ds:
+                for x in ds:
+                    sl = x.name.startswith("sao_luu") if la_sao is None else la_sao
+                    try:
+                        if x.is_symlink() or x.is_junction():
+                            continue
+                        if x.is_dir(follow_symlinks=False):
+                            cho.append((x.path, sl))
+                            continue
+                        n = x.stat(follow_symlinks=False).st_size
+                    except OSError:
+                        continue
+                    tong += n
+                    so += 1
+                    if sl or x.name.startswith("kenh_youtube_truoc_"):
+                        sao += n
+        except OSError:
+            continue
     return dict(mb=round(tong/1048576), sao=round(sao/1048576), tep=so,
                 trong=round(shutil.disk_usage(DATA).free/1073741824,1), luc=gio)
 

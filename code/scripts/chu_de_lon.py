@@ -288,6 +288,40 @@ LON_SANG_NHAN = {
 _RX = {lon: [(nho, re.compile(rx, re.I)) for nho, rx in ng.items()] for lon, ng in CHU_DE_LON.items()}
 
 
+_NHO_TD: dict = {}   # 23/12: tieu de -> (lon, nho) | None. Web xep lai cung cac tieu de moi 10 phut (1,5 trieu lan so, 16 giay)
+
+
+def _mot_tieu_de(t):
+    if t in _NHO_TD: return _NHO_TD[t]
+    ra = None
+    for lon, ds in _RX.items():
+        nho = next((n for n, rx in ds if rx.search(t)), None)
+        if nho: ra = (lon, nho); break
+    if len(_NHO_TD) > 300_000: _NHO_TD.clear()
+    _NHO_TD[t] = ra
+    return ra
+
+
+def _ma_luat():
+    """Sua tu khoa/thu tu chu de → ma khac → bo so nho cu."""
+    import hashlib
+    return hashlib.sha1(repr([(a, list(b.items())) for a, b in CHU_DE_LON.items()]).encode()).hexdigest()
+
+
+def nap_nho(tep):
+    try:
+        with open(tep, encoding="utf-8") as f: d = json.load(f)
+        if d["ma"] == _ma_luat(): _NHO_TD.update({t: tuple(v) if v else None for t, v in d["td"].items()})
+    except (OSError, ValueError, KeyError, AttributeError): pass
+    return len(_NHO_TD)
+
+
+def luu_nho(tep):
+    os.makedirs(os.path.dirname(tep), exist_ok=True)
+    with open(tep + ".tam", "w", encoding="utf-8") as f: json.dump({"ma": _ma_luat(), "td": dict(_NHO_TD)}, f, ensure_ascii=False)
+    os.replace(tep + ".tam", tep)
+
+
 def chuan_hoa_nhan(titles, nhan_cu=""):
     """Phan loai tieu de that -> (nhan_kho, chu_de_lon_vn, ngach_nho). Neu khong ro -> giu nhan_cu."""
     lon, nho, _ = phan_loai(titles)
@@ -304,9 +338,8 @@ def phan_loai(titles, nguong=0.34):
     if not titles: return "?", "?", 0.0
     dem_lon, dem_nho = collections.Counter(), collections.Counter()
     for t in titles:
-        for lon, ds in _RX.items():
-            nho = next((n for n, rx in ds if rx.search(t)), None)
-            if nho: dem_lon[lon] += 1; dem_nho[(lon, nho)] += 1; break
+        k = _mot_tieu_de(t)
+        if k: dem_lon[k[0]] += 1; dem_nho[k] += 1
     if not dem_lon: return "?", "?", 0.0
     lon, n = dem_lon.most_common(1)[0]
     tl = n / len(titles)

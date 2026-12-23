@@ -44825,5 +44825,1163 @@
     "can_nghe_loi": false
    }
   }
+ },
+ "UCETZ7OiW7-wqwb-6hsz3C4w": {
+  "cid": "UCETZ7OiW7-wqwb-6hsz3C4w",
+  "handle": "@Bionic",
+  "ten": "Bionic",
+  "dat": false,
+  "diem": 4.0,
+  "chu_de_lon": "sinh ton",
+  "ngach_nho": "Minecraft challenge",
+  "faceless": false,
+  "co_watermark": false,
+  "vi_pham": [
+   "talking-head expert/personal-brand vlog"
+  ],
+  "hook_3s": "Người chơi Minecraft mắc kẹt trong vòng XP và phải tăng trưởng bằng cách kiếm kinh nghiệm.",
+  "goi_y_caption": "Minecraft nhưng vòng XP quyết định kích thế giới và sinh tồn! #minecraft #gaming",
+  "ly_do": "Video chủ yếu có người nói trước máy quay.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "sinh ton",
+    "ngach_nho": "Minecraft challenge",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người chơi Minecraft mắc kẹt trong vòng XP và phải tăng trưởng bằng cách kiếm kinh nghiệm.",
+    "goi_y_caption": "Minecraft nhưng vòng XP quyết định kích thế giới và sinh tồn! #minecraft #gaming",
+    "ly_do": "Video gameplay Minecraft giải trí, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=AeVL_LZP7kI",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "do an",
+    "ngach_nho": "Minecraft gaming",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "This is take it or leave it...",
+    "goi_y_caption": "Take it or leave it in Minecraft with Kellogg's!",
+    "ly_do": "Video này là vlog talking-head của người sáng tạo nội dung có mặt và tương tác.",
+    "url": "https://www.youtube.com/watch?v=vhjGBk_4l9U",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:32:17"
+ },
+ "UC9WtTiYDqzpXwl8iIBUSArQ": {
+  "cid": "UC9WtTiYDqzpXwl8iIBUSArQ",
+  "handle": "@MRSURRVIVAL",
+  "ten": "MR SURRVIVAL",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "desert survival lifehack",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Người dùng nhổ một búi cây trong sa mạc và đào lớp cát bên dưới.",
+  "goi_y_caption": "Cách lấy nước đá từ thực vật trong sa mạc cực hay! 🧊🌵 #survival #lifehacks #shorts",
+  "ly_do": "Video ngắn góc nhìn thứ nhất thú vị về mẹo sinh tồn lấy băng từ thực vật sa mạc.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video người thật quay cảnh chôn nước ngọt và snack ngoài sa mạc, không vi phạm quy tắc nhưng nội dung khá đơn giản và thiếu cao trào.",
+   "diem": 5,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "other",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "desert survival lifehack",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người dùng nhổ một búi cây trong sa mạc và đào lớp cát bên dưới.",
+    "goi_y_caption": "Cách lấy nước đá từ thực vật trong sa mạc cực hay! 🧊🌵 #survival #lifehacks #shorts",
+    "ly_do": "Video ngắn góc nhìn thứ nhất thú vị về mẹo sinh tồn lấy băng từ thực vật sa mạc.",
+    "url": "https://www.youtube.com/watch?v=KYc1bfZSBpo",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "sinh ton / cau ca, do an, meo vat / DIY",
+    "ngach_nho": "survival hacks",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video starts with the creator digging a hole in the desert sand to bury food and drink.",
+    "goi_y_caption": "Survival hack: burying your snacks in the desert sand! 🌵🏜️ #survival #desert #hacks #shorts",
+    "ly_do": "Video nội dung sinh tồn thú vị, không vi phạm các tiêu chuẩn cộng đồng.",
+    "url": "https://www.youtube.com/watch?v=ZWLVOLn20qc",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:33:29"
+ },
+ "UCv6wJINFLu_9sEuvwo5Gkvw": {
+  "cid": "UCv6wJINFLu_9sEuvwo5Gkvw",
+  "handle": "@OceanfitJo",
+  "ten": "Oceanfit Jo",
+  "dat": false,
+  "diem": 8.0,
+  "chu_de_lon": "cau ca",
+  "ngach_nho": "commercial fishing",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "The video starts with a close-up of a fisherman on a boat, immediately followed by a large net full of fish being dumped onto the deck.",
+  "goi_y_caption": "Incredible haul! 🐟 Watch this massive catch of fish being brought onto the boat. #fishing #ocean #seafood #catchoftheday #commercialfishing",
+  "ly_do": "Xem lại: Video chủ yếu có người nói trước máy quay.",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video dạng vlog nói chuyện trực tiếp với camera bằng tiếng nước ngoài không phải tiếng Anh nên không phù hợp để repost.",
+   "diem": 2,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "talking_head",
+    "vi_pham": [
+     "talking-head personal-brand vlog",
+     "non-English spoken content required to understand"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "cau ca",
+    "ngach_nho": "commercial fishing",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video starts with a close-up of a fisherman on a boat, immediately followed by a large net full of fish being dumped onto the deck.",
+    "goi_y_caption": "Incredible haul! 🐟 Watch this massive catch of fish being brought onto the boat. #fishing #ocean #seafood #catchoftheday #commercialfishing",
+    "ly_do": "Video ghi lại cảnh đánh bắt cá thực tế, hình ảnh ấn tượng và không vi phạm các tiêu chuẩn cộng đồng.",
+    "url": "https://www.youtube.com/watch?v=ceJbtjhOrJw",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "cau ca",
+    "ngach_nho": "fishing and seafood cooking on a boat",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người đàn ông vui vẻ cầm chuối trên tàu cá ở giữa biển.",
+    "goi_y_caption": "Cuộc sống trên tàu cá và bữa trưa Hải sản tươi ngon!",
+    "ly_do": "Video ghi lại hoạt động ăn uống và làm việc trên tàu cá, hấp dẫn và không vi phạm quy định.",
+    "url": "https://www.youtube.com/watch?v=ABTFwJuIj_s",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:34:20"
+ },
+ "UCu7IDy0y-ZA0qaG51wrQY6w": {
+  "cid": "UCu7IDy0y-ZA0qaG51wrQY6w",
+  "handle": "@CuriousGeorge",
+  "ten": "Curious George Official",
+  "dat": false,
+  "diem": 0.0,
+  "chu_de_lon": "me va be",
+  "ngach_nho": "cartoons for children",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "kids/cartoons for children"
+  ],
+  "hook_3s": "A skunk appears near an elevator door as a character holds a sandwich and a radio.",
+  "goi_y_caption": "Uh oh, George didn't see that coming! 🦨 #shorts",
+  "ly_do": "Video la hoat hinh danh cho tre em, vi phạm điều kiện loại trừ.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "me va be",
+    "ngach_nho": "cartoons for children",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "kids/cartoons for children"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video la hoat hinh danh cho tre em, vi phạm điều kiện loại trừ.",
+    "url": "https://www.youtube.com/watch?v=BNAOR_qsPSA",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "hai",
+    "ngach_nho": "animation cartoon",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "kids/cartoons for children"
+    ],
+    "hook_3s": "A skunk appears near an elevator door as a character holds a sandwich and a radio.",
+    "goi_y_caption": "Uh oh, George didn't see that coming! 🦨 #shorts",
+    "ly_do": "Video này sử dụng hoạt hình cho trẻ em thuộc danh mục từ chối cứng.",
+    "url": "https://www.youtube.com/watch?v=2F-abv77xx4",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:34:36"
+ },
+ "UCApT7k-T0-2iN6K-NjoA1mA": {
+  "cid": "UCApT7k-T0-2iN6K-NjoA1mA",
+  "handle": "@Repairphoneone",
+  "ten": "Repair Phone one ",
+  "dat": false,
+  "diem": 0.0,
+  "chu_de_lon": "me va be",
+  "ngach_nho": "family prank",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "kids/cartoons for children"
+  ],
+  "hook_3s": "a kid drops a tool in the water and calls for his dad",
+  "goi_y_caption": "Fishing metal out of water with a magnet!",
+  "ly_do": "Video co mat tre em tham gia trong noi dung giai tri gia dinh.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "me va be",
+    "ngach_nho": "family prank",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "kids/cartoons for children"
+    ],
+    "hook_3s": "a kid drops a tool in the water and calls for his dad",
+    "goi_y_caption": "Fishing metal out of water with a magnet!",
+    "ly_do": "Video co mat tre em tham gia trong noi dung giai tri gia dinh.",
+    "url": "https://www.youtube.com/watch?v=ljRlWHXKAM0",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "me va be",
+    "ngach_nho": "kids content",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "kids/cartoons for children"
+    ],
+    "hook_3s": "A young girl drops a pair of scissors into a bucket of water.",
+    "goi_y_caption": "Can you use a magnet to fish out metal objects from water?",
+    "ly_do": "Video co su xuat hien cua tre em va mang tinh chat giai tri cho tre em.",
+    "url": "https://www.youtube.com/watch?v=ZnMiWq4MLio",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:34:46"
+ },
+ "UCqEmSzJJn2yn84j8PFc0bdg": {
+  "cid": "UCqEmSzJJn2yn84j8PFc0bdg",
+  "handle": "@redacted_hx",
+  "ten": "Redacted History",
+  "dat": false,
+  "diem": 0.0,
+  "chu_de_lon": "lich su",
+  "ngach_nho": "vietnam war veteran interview",
+  "faceless": false,
+  "co_watermark": false,
+  "vi_pham": [
+   "talking-head expert/personal-brand vlog"
+  ],
+  "hook_3s": "Vincent Speranza shares a personal story about Pearl Harbor.",
+  "goi_y_caption": "A powerful WWII veteran story about Pearl Harbor and patriotism.",
+  "ly_do": "Video chủ yếu có người nói trước máy quay.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "lich su",
+    "ngach_nho": "vietnam war veteran interview",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video la phỏng vấn ca sĩ, diễn viên (talking head) noi ve quan diem ca nhan.",
+    "url": "https://www.youtube.com/watch?v=qx90dK8QVMw",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "WWII veteran story",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "Vincent Speranza shares a personal story about Pearl Harbor.",
+    "goi_y_caption": "A powerful WWII veteran story about Pearl Harbor and patriotism.",
+    "ly_do": "Video la phỏng vấn cựu chiến binh (talking-head vlog) nên không phù hợp tiêu chí đăng kênh.",
+    "url": "https://www.youtube.com/watch?v=V1iwC6pPRF0",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:35:10"
+ },
+ "UC_13SvckdUPyS5EcZ2HVbUw": {
+  "cid": "UC_13SvckdUPyS5EcZ2HVbUw",
+  "handle": "@EmberAlert80",
+  "ten": "Ember Alert",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "xe / may moc",
+  "ngach_nho": "car repair and maintenance tips",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Video demonstrates a specialized tool for disconnecting fuel lines on LS and Vortec engines instantly.",
+  "goi_y_caption": "How to easily disconnect fuel lines on LS and Vortec engines using a scissor disconnect tool! 🚗🔧 #DIY #CarRepair #LSengine",
+  "ly_do": "Video huong dan sua chua xe hoi huu ich, khong vi pham chinh sach.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay thuc te hai chiec Ford F150 va Bronco do gam cao rat ngau, khong co watermark hay vi pham.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "car repair and maintenance tips",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video demonstrates a specialized tool for disconnecting fuel lines on LS and Vortec engines instantly.",
+    "goi_y_caption": "How to easily disconnect fuel lines on LS and Vortec engines using a scissor disconnect tool! 🚗🔧 #DIY #CarRepair #LSengine",
+    "ly_do": "Video huong dan sua chua xe hoi huu ich, khong vi pham chinh sach.",
+    "url": "https://www.youtube.com/watch?v=C_CJGnIlIsA",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "classic truck modifications",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Showcase of modified Ford trucks",
+    "goi_y_caption": "Check out these modified Ford trucks! #FordTrucks #Broncos #Shorts",
+    "ly_do": "Video khoe xe Ford độ độc đáo, phù hợp làm nội dung faceless.",
+    "url": "https://www.youtube.com/watch?v=sT1hjMaBO1E",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:36:06"
+ },
+ "UC5bUjHyWPRIeBOd-eAPUCOw": {
+  "cid": "UC5bUjHyWPRIeBOd-eAPUCOw",
+  "handle": "@CrazyDiyTractor",
+  "ten": "Wild Skills Hub",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "do an, meo vat / DIY",
+  "ngach_nho": "miniature DIY building",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Người chơi đặt hai lò xo đầy màu sắc lên cát và dùng búa đập xuống tạo hố.",
+  "goi_y_caption": "Xem cách làm máy kéo mini siêu sáng tạo này nhé! 🚜🔥 #diy #miniature #shorts",
+  "ly_do": "Video DIY làm máy kéo mini thủ công trực quan, không vi phạm chính sách.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay that, khong loi thoai, khong watermark, y tuong lam gang tay DIY don gian de hieu.",
+   "diem": 6,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "pov",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "do an, meo vat / DIY",
+    "ngach_nho": "miniature DIY building",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người chơi đặt hai lò xo đầy màu sắc lên cát và dùng búa đập xuống tạo hố.",
+    "goi_y_caption": "Xem cách làm máy kéo mini siêu sáng tạo này nhé! 🚜🔥 #diy #miniature #shorts",
+    "ly_do": "Video DIY làm máy kéo mini thủ công trực quan, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=c6jZm1EmgZg",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "survival craft",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Boy interacts with a toy camel tangled in thorns.",
+    "goi_y_caption": "Clever survival hack to protect your hands in the wild! 🐪🌿",
+    "ly_do": "Video huong dan meo sinh ton ngoai troi hap dan va phu hop re-upload.",
+    "url": "https://www.youtube.com/watch?v=P4dcWX6TdOk",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:36:34"
+ },
+ "UCJBhjlkqi-vJzPiuGVN-qww": {
+  "cid": "UCJBhjlkqi-vJzPiuGVN-qww",
+  "handle": "@HogHeavenAL",
+  "ten": "HogHeaven",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "cau ca",
+  "ngach_nho": "fishing lure",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Nguời đàn ông bắt được con cá và thả xuống lỗ băng thì bất ngờ xảy ra sự cố hài hước.",
+  "goi_y_caption": "Một pha thả cá xuống lỗ băng câu cá cực kỳ bất cẩn và hài hước! 😂🎣 #fishing #fail #icefishing #shorts",
+  "ly_do": "Video câu cá giải trí thực tế, không vi phạm chính sách và có tính giải trí cao phù hợp reupload.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Can canh moi cau ca doc la, hinh anh ro net, de hieu khong can nghe loi, hop reup TikTok My.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "cau ca",
+    "ngach_nwo": "ice fishing fail",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Nguời đàn ông bắt được con cá và thả xuống lỗ băng thì bất ngờ xảy ra sự cố hài hước.",
+    "goi_y_caption": "Một pha thả cá xuống lỗ băng câu cá cực kỳ bất cẩn và hài hước! 😂🎣 #fishing #fail #icefishing #shorts",
+    "ly_do": "Video câu cá giải trí thực tế, không vi phạm chính sách và có tính giải trí cao phù hợp reupload.",
+    "url": "https://www.youtube.com/watch?v=PaSllOfLKbM",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "cau ca",
+    "ngach_nho": "fishing lure",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Showcasing a unique hyper-realistic fishing lure.",
+    "goi_y_caption": "Is this the meta of fishing lures? 🤔🎣",
+    "ly_do": "Video cau ca ly thu, khong co vi pham, phu hop de re-upload TikTok.",
+    "url": "https://www.youtube.com/watch?v=bGDU5TiAyY4",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:37:07"
+ },
+ "UCLzBm7d9K64VkNyILkQCh4Q": {
+  "cid": "UCLzBm7d9K64VkNyILkQCh4Q",
+  "handle": "@Chantheasurvival",
+  "ten": "Chanthea survival",
+  "dat": false,
+  "diem": 4.0,
+  "chu_de_lon": "sinh ton / cau ca",
+  "ngach_nho": "outdoor survival comedy",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "realistic-looking AI-generated footage shown as real"
+  ],
+  "hook_3s": "A giant creature places a leech on a sleeping woman's face.",
+  "goi_y_caption": "Smart survival trick with everyday items! #Outdoors #viralvideo #skills #us",
+  "ly_do": "Video sử dụng hình ảnh giả lập AI chân thực (khổng lồ/quái vật) được lồng ghép như thật, vi phạm chính sách.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "outdoor survival comedy",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video noi dung sinh ton giai tri ngoai troi, khong vi pham chinh sach.",
+    "url": "https://www.youtube.com/watch?v=guWMVNOcWus",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "survival life hack",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "realistic-looking AI-generated footage shown as real"
+    ],
+    "hook_3s": "A giant creature places a leech on a sleeping woman's face.",
+    "goi_y_caption": "Smart survival trick with everyday items! #Outdoors #viralvideo #skills #us",
+    "ly_do": "Video sử dụng hình ảnh giả lập AI chân thực (khổng lồ/quái vật) được lồng ghép như thật, vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=0aiWbZGiKwM",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:37:23"
+ },
+ "UC9ZKDGCc5R67fVvLFSv-OLA": {
+  "cid": "UC9ZKDGCc5R67fVvLFSv-OLA",
+  "handle": "@WarriorPoetSociety",
+  "ten": "Warrior Poet Society",
+  "dat": false,
+  "diem": 3.0,
+  "chu_de_lon": "hai",
+  "ngach_nho": "reaction video",
+  "faceless": false,
+  "co_watermark": true,
+  "vi_pham": [
+   "real civilian gun violence/gore/sexual",
+   "talking-head expert/personal-brand vlog"
+  ],
+  "hook_3s": "Chick-fil-A kid delivered a beat down on behalf of the Lord's chicken",
+  "goi_y_caption": "Chick-fil-A employee takes 'My pleasure' to a whole new level! 🤣💪 #mypleasure #chickfila #reaction",
+  "ly_do": "Video có logo hoặc dấu của nền tảng khác.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 5,
+    "chu_de_lon": "hai",
+    "ngach_nho": "reaction video",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": true,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "Chick-fil-A kid delivered a beat down on behalf of the Lord's chicken",
+    "goi_y_caption": "Chick-fil-A employee takes 'My pleasure' to a whole new level! 🤣💪 #mypleasure #chickfila #reaction",
+    "ly_do": "Video la talking-head vlog cua mot creator ca nhan dang reaction lai mot su viec, thuoc dien hard-reject.",
+    "url": "https://www.youtube.com/watch?v=8ZI34MLcKiI",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 1,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "firearms",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "real civilian gun violence/gore/sexual"
+    ],
+    "hook_3s": "Video cho thay mot nguoi dan ong cam sung ban tai truong ban ngoai troi.",
+    "goi_y_caption": "Testing out the new PCC at the range #shorts",
+    "ly_do": "Video lien quan den sung dan va ban sung, vi pham chinh sach ve sung cam.",
+    "url": "https://www.youtube.com/watch?v=H91hBntgMGo",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:37:35"
+ },
+ "UCMdLH6FEFVDHpLMDTWWCaFg": {
+  "cid": "UCMdLH6FEFVDHpLMDTWWCaFg",
+  "handle": "@Onejink",
+  "ten": "Onejink",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "khoa hoc / su that",
+  "ngach_nho": "dong vat",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Video mo dau bang hinh anh mot con chim kingfisher bi mac ket vao cay, thu hut su to mo cua nguoi xem.",
+  "goi_y_caption": "Tai sao chim kingfisher lai bi mac ket vao cay the nay?",
+  "ly_do": "Video hay ve the gioi dong vat, phu hop de lam noi dung TikTok faceless.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video thật quay trải nghiệm tự lái tàu hỏa thu nhỏ ở Nhật Bản, nội dung sạch, hấp dẫn và không có watermark.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "dong vat",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video mo dau bang hinh anh mot con chim kingfisher bi mac ket vao cay, thu hut su to mo cua nguoi xem.",
+    "goi_y_caption": "Tai sao chim kingfisher lai bi mac ket vao cay the nay?",
+    "ly_do": "Video hay ve the gioi dong vat, phu hop de lam noi dung TikTok faceless.",
+    "url": "https://www.youtube.com/watch?v=uT6Js6zhDTY",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "miniature trains",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "In Japan, you can actually drive your own miniature train!",
+    "goi_y_caption": "Ever wanted to drive a train? In Japan, you actually can! 🚆🇯🇵",
+    "ly_do": "Video noi ve trai nghiem lai tau dien mini thu vi o Nhat Ban, phu hop lam noi dung reup.",
+    "url": "https://www.youtube.com/watch?v=UB8rMQW2fN4",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:38:27"
+ },
+ "UC0ssAyIo6iK6OPmerOo7w_w": {
+  "cid": "UC0ssAyIo6iK6OPmerOo7w_w",
+  "handle": "@IsaacCaughtFish",
+  "ten": "That Fisherman Isaac",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "cau ca",
+  "ngach_nho": "funny fishing couple meme",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "A person catches a fish with something unusual hanging out of it.",
+  "goi_y_caption": "Can you believe what this fish ate?! 🤯🎣 #fishing #crazy #rare #viral",
+  "ly_do": "Video meme hài hước về câu cá và bạn gái, phù hợp reup kênh US TikTok.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay POV câu cá thật, nội dung lạ gây tò mò, hook tốt và không có vi phạm hay watermark.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "pov",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "cau ca",
+    "ngach_nho": "funny fishing couple meme",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video meme hài hước về câu cá và bạn gái, phù hợp reup kênh US TikTok.",
+    "url": "https://www.youtube.com/watch?v=zbPZVnesKJI",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "cau ca",
+    "ngach_nho": "fishing discovery",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A person catches a fish with something unusual hanging out of it.",
+    "goi_y_caption": "Can you believe what this fish ate?! 🤯🎣 #fishing #crazy #rare #viral",
+    "ly_do": "Video cau ca thu hut nguoi xem voi tinh tiet bat ngo va thu vi, phu hop lam noi dung reup.",
+    "url": "https://www.youtube.com/watch?v=XcSLo9yG-HY",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:39:00"
+ },
+ "UCZAXK5gyPWu0cjrJ4dr-VHg": {
+  "cid": "UCZAXK5gyPWu0cjrJ4dr-VHg",
+  "handle": "@CountryworkNation",
+  "ten": "Country work Nation",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "nha cua / xay dung",
+  "ngach_nho": "cong cu xay dung",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Minh hoa chiec can cẩu mini di dong tren mai nha de nang vat lieu xay dung.",
+  "goi_y_caption": "Xem chiec can cau mini tien loi the nay thi cong qua nhe nhang! 🏗️⚡",
+  "ly_do": "Video huong dan thi co thuc te, phu hop lam noi dung chia se tren TikTok.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video thợ xây trát xi măng rãnh ống điện tường thật, hình ảnh đẹp và rất satisfying, không watermark hay vi phạm.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "cong cu xay dung",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Minh hoa chiec can cẩu mini di dong tren mai nha de nang vat lieu xay dung.",
+    "goi_y_caption": "Xem chiec can cau mini tien loi the nay thi cong qua nhe nhang! 🏗️⚡",
+    "ly_do": "Video huong dan thi co thuc te, phu hop lam noi dung chia se tren TikTok.",
+    "url": "https://www.youtube.com/watch?v=X_biXe5l_g8",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "wall conduit cement patching",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Thợ xây trát xi măng lấp đầy rãnh tường lắp ống điện cực kỳ nhanh gọn.",
+    "goi_y_caption": "Kỹ thuật trát xi măng lấp rãnh tường quá đỉnh cao! 🧱⚡ #shorts #xaydung",
+    "ly_do": "Video hướng dẫn kỹ thuật xây dựng thực tế, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=8Ida29fncrI",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:39:35"
+ },
+ "UC5p315FqTKtoXBf2DtRtXFg": {
+  "cid": "UC5p315FqTKtoXBf2DtRtXFg",
+  "handle": "@NoraGoldMiningID",
+  "ten": "Nora Gold Mining",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "sinh ton / cau ca",
+  "ngach_nho": "gold panning",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Người phụ nữ dùng xẻng tìm kiếm vật liệu có màu vàng ở dưới khúc gỗ.",
+  "goi_y_caption": "Tìm thấy vàng dưới khúc gỗ mục, pha đãi vàng đầy bất ngờ! #goldpanning #treasure #khampha",
+  "ly_do": "Video ghi lại cảnh đãi vàng ngoài tự nhiên, có nội dung hấp dẫn và phù hợp phát triển kênh TikTok.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay thuc te canh dao dat dai vang ben song, khong watermark, khong can nghe loi van de hieu va co tinh to mo cao.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "gold panning",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người phụ nữ dùng xẻng tìm kiếm vật liệu có màu vàng ở dưới khúc gỗ.",
+    "goi_y_caption": "Tìm thấy vàng dưới khúc gỗ mục, pha đãi vàng đầy bất ngờ! #goldpanning #treasure #khampha",
+    "ly_do": "Video ghi lại cảnh đãi vàng ngoài tự nhiên, có nội dung hấp dẫn và phù hợp phát triển kênh TikTok.",
+    "url": "https://www.youtube.com/watch?v=aFcO8bqx73Y",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "gold panning",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người phụ nữ xúc đất ven sông để đãi vàng.",
+    "goi_y_caption": "Cùng xem quá trình đãi vàng cực kỳ thỏa mãn từ đất ven sông nhé! #goldpanning #satisfying",
+    "ly_do": "Video ghi lại quá trình đãi vàng thư giãn, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=uiucQrDO0Wg",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:41:25"
+ },
+ "UCiKpNX0nT_wH6tMQd1o5FWA": {
+  "cid": "UCiKpNX0nT_wH6tMQd1o5FWA",
+  "handle": "@MineWavez",
+  "ten": "Mine Wavez",
+  "dat": false,
+  "diem": 5.0,
+  "chu_de_lon": "quan su",
+  "ngach_nho": "minecraft animation",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "cartoons for children"
+  ],
+  "hook_3s": "Nhân vật Minecraft bị lính tấn công và thay đổi chỉ số IQ.",
+  "goi_y_caption": "Cách các loại lính trốn kẻ địch trong Minecraft #minecraftshorts #minecraftanimation",
+  "ly_do": "Video sử dụng hoạt hình phong cách Minecraft hướng đến đối tượng trẻ em.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "quan su",
+    "ngach_nwo": "minecraft animation",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Nhân vật Minecraft bị lính tấn công và thay đổi chỉ số IQ.",
+    "goi_y_caption": "Cách các loại lính trốn kẻ địch trong Minecraft #minecraftshorts #minecraftanimation",
+    "ly_do": "Video hoạt hình Minecraft vui nhộn về chủ đề quân sự, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=u9hq_g0Pg10",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "minecraft animation",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "cartoons for children"
+    ],
+    "hook_3s": "When lil bro is getting bullied",
+    "goi_y_caption": "Khi anh trai ra tay bảo vệ em khỏi bọn bắt nạt! #minecraft #shorts",
+    "ly_do": "Video sử dụng hoạt hình phong cách Minecraft hướng đến đối tượng trẻ em.",
+    "url": "https://www.youtube.com/watch?v=cviZX5MNTbg",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:41:44"
+ },
+ "UCnyIblOxuw3p-duv3unnWlg": {
+  "cid": "UCnyIblOxuw3p-duv3unnWlg",
+  "handle": "@crazyanimalshort",
+  "ten": "CrazyAnimalsShorts",
+  "dat": false,
+  "diem": 8.0,
+  "chu_de_lon": "thu cung",
+  "ngach_nho": "wildlife",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Elephant vs Crocodile fight",
+  "goi_y_caption": "The elephant was not having it! 🐘🐊 #wildlife #nature #elephant #crocodile #shorts",
+  "ly_do": "Xem lại: Video là hình ảnh AI tạo ra giả làm thật, cơ thể gấu và cá sấu biến dạng không tự nhiên.",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video là hình ảnh AI tạo ra giả làm thật, cơ thể gấu và cá sấu biến dạng không tự nhiên.",
+   "diem": 0,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [
+     "ai_generated"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "wildlife",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Elephant vs Crocodile fight",
+    "goi_y_caption": "The elephant was not having it! 🐘🐊 #wildlife #nature #elephant #crocodile #shorts",
+    "ly_do": "Video ghi lại cảnh động vật hoang dã tự nhiên, không vi phạm các tiêu chuẩn cộng đồng.",
+    "url": "https://www.youtube.com/watch?v=mLdXH86FUY0",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "wildlife interaction",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Bear and crocodile sudden encounter at the riverbank",
+    "goi_y_caption": "When a bear meets a crocodile at the river! 🐻🐊 #wildlife #shorts",
+    "ly_do": "Video ghi lại cảnh động vật hoang dã tương tác kịch tính, phù hợp phát triển kênh TikTok.",
+    "url": "https://www.youtube.com/watch?v=tnwGhH7s6OM",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:42:30"
+ },
+ "UCmIkQbJn2ZFDmdaVcIMl3bw": {
+  "cid": "UCmIkQbJn2ZFDmdaVcIMl3bw",
+  "handle": "@bigdonrecap",
+  "ten": "Bigdon Recap",
+  "dat": false,
+  "diem": 4.0,
+  "chu_de_lon": "thuy sinh",
+  "ngach_nho": "marine wildlife rescue",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "realistic-looking AI-generated footage shown as real"
+  ],
+  "hook_3s": "A diver approaches a massive humpback whale covered in barnacles underwater.",
+  "goi_y_caption": "Witnessing an incredible rescue mission as humans help free a giant whale from a heavy barnacle infestation! 🐋💙 #rescue #animals #whale #ocean",
+  "ly_do": "Video su dung hinh anh AI tao ra de danh lua nguoi xem la su that ve dong vat.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thuy sinh",
+    "ngach_nho": "marine wildlife rescue",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A diver approaches a massive humpback whale covered in barnacles underwater.",
+    "goi_y_caption": "Witnessing an incredible rescue mission as humans help free a giant whale from a heavy barnacle infestation! 🐋💙 #rescue #animals #whale #ocean",
+    "ly_do": "Video ghi lại cảnh cứu hộ động vật biển thú vị, phù hợp để xây dựng kênh TikTok.",
+    "url": "https://www.youtube.com/watch?v=tMVScSjIqSw",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "wildlife rescue",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "realistic-looking AI-generated footage shown as real"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video su dung hinh anh AI tao ra de danh lua nguoi xem la su that ve dong vat.",
+    "url": "https://www.youtube.com/watch?v=TVWPJP2m91o",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:42:46"
+ },
+ "UCgRo28ezO5hFEduBKKGKILg": {
+  "cid": "UCgRo28ezO5hFEduBKKGKILg",
+  "handle": "@Kenislovas",
+  "ten": "Kenislovas",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "satisfying",
+  "ngach_nho": "nature & water flow",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "A person breaking a beaver dam to let water flow out.",
+  "goi_y_caption": "Breaking a beaver dam to drain the water! #beaverdam #asmr #drain",
+  "ly_do": "Video ghi lại cảnh phá đập hải ly và dòng chảy nước thư giãn, rất phù hợp cho kênh nước ngoài.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video thật quay cảnh khơi thông đập hải ly để nước chảy, âm thanh ASMR tự nhiên rất cuốn hút và không có vi phạm.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "asmr",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "nature & water flow",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A person breaking a beaver dam to let water flow out.",
+    "goi_y_caption": "Breaking a beaver dam to drain the water! #beaverdam #asmr #drain",
+    "ly_do": "Video ghi lại cảnh phá đập hải ly và dòng chảy nước thư giãn, rất phù hợp cho kênh nước ngoài.",
+    "url": "https://www.youtube.com/watch?v=Kr-aUMhpeeg",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "beaver dam removal",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video starts with a satisfying shot of water flowing through a cleared channel, immediately grabbing the viewer's attention.",
+    "goi_y_caption": "Watch this beaver dam get cleared! So satisfying. #beaverdam #asmr #nature #satisfying",
+    "ly_do": "Video có nội dung dọn dẹp đập hải ly mang tính chất thỏa mãn, phù hợp với xu hướng trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=Jbuc-C7DtTg",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:43:37"
+ },
+ "UCN2x29BCO9wgYIFOeQZu8yg": {
+  "cid": "UCN2x29BCO9wgYIFOeQZu8yg",
+  "handle": "@Catch_animals",
+  "ten": "Catch Animals",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "sinh ton / cau ca",
+  "ngach_nho": "bat con trung",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Nhan vat lat vo dua ra va phat hien con cuon chieu.",
+  "goi_y_caption": "Bat gap nhung con cuon chieu mau sac dep mat trong tu nhien.",
+  "ly_do": "Video thu quay canh bat dong vat tu nhien, phu hop lam noi dung thu vi.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video thực tế góc nhìn thứ nhất bắt cuốn chiếu khổng lồ trong rừng, không watermark và không cần nghe lời.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "pov",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "bat con trung",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Nhan vat lat vo dua ra va phat hien con cuon chieu.",
+    "goi_y_caption": "Bat gap nhung con cuon chieu mau sac dep mat trong tu nhien.",
+    "ly_do": "Video thu quay canh bat dong vat tu nhien, phu hop lam noi dung thu vi.",
+    "url": "https://www.youtube.com/watch?v=97YFDKEGkKM",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "bắt động vật",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người quay phim bắt cuốn chiếu lớn trong hốc cây",
+    "goi_y_caption": "Đi bắt cuốn chiếu khổng lồ cực độc đáo #millipede #animals #shorts",
+    "ly_do": "Video nội dung bắt động vật thực tế, hình ảnh rõ nét, phù hợp phát triển kênh TikTok.",
+    "url": "https://www.youtube.com/watch?v=aLC3WmYZxHo",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T22:44:16"
  }
 }

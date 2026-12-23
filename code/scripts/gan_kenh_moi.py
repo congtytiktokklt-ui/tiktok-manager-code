@@ -75,7 +75,12 @@ def chon_kenh(n, chi_manh=False, tru_cid=()):
     nhom = {}
     for k in ds: nhom.setdefault(k["chu_de"], []).append(k)
     # 08/12 de xuat D (nguoi dung duyet): uu tien kenh Shorts, roi kenh NHO < 50k sub (view TV 489 vs 213 kenh >=200k, Trung it hon), roi view
-    for v in nhom.values(): v.sort(key=lambda k: lua_chu_de.thu_tu(k,so))
+    import mo_bai
+    def thu_tu_mo(k):
+        thu=lua_chu_de.thu_tu(k,so)
+        # Giu uu tien loai video va ngach. Xet ba mau mo dau truoc so nguoi dang ky.
+        return (*thu[:2],-mo_bai.mau_kenh(k),*thu[2:])
+    for v in nhom.values(): v.sort(key=thu_tu_mo)
     # 06/12: may "chu_de_rieng" (data/may.json) → chu de khong co trong trong_so cua may nay = 0 (khong lay chu de cua may khac)
     import cum
     w = {cd: float(ts.get(cd, 0.0 if cum.chu_de_rieng() else 1.0)) for cd in nhom}

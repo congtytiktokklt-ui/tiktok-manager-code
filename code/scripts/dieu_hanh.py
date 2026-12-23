@@ -172,6 +172,11 @@ def tinh(c, fl, kv, nay, can_soi=None):
     except (Exception, SystemExit) as loi_do:
         dich = {"loi":type(loi_do).__name__}
     try:
+        import mo_bai
+        dich["mo_bai"]=mo_bai.theo_doi(c,lich,kv)
+    except (ValueError,TypeError,KeyError,OSError):
+        dich["mo_bai"]=None
+    try:
         _, tt = muc_10k.doc_ngay(ngay)
         muc_10k.doi_chieu(c,tt)
         bu = muc_10k.tinh_bu({p:x for p,x in tt.items() if int(p) not in ban})

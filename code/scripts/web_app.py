@@ -420,6 +420,17 @@ function bang10k(ds,homNay){
     <p>Thử một loạt video gốc cùng chủ đề, mở đầu bằng kết quả và nêu rõ phần tiếp theo. So FL mỗi bài với các bài tương tự.</p>
     ${p.kem.map(x=>`<div class="hang10">${nk(ma,x.pid)} · ${f(x.bai)} bài · ${f(x.xem)} lượt xem · +${f(x.tang)} FL</div>`).join('')}</details>`:''}`:'<div>Chưa đủ số liệu Studio.</div>'}</details>`;
  }
+ function daXep(k,ma){
+   const ds=k.mo_bai;
+   if(!Array.isArray(ds))return '<div class="nho">Chưa kiểm được hàng chờ.</div>';
+   const ok=ds.filter(x=>['da_xep','da_tra','da_doi'].includes(x.tt));
+   const dau=ok.filter(x=>x.nhom==='dau').length;
+   return `<details data-k="mo-bai-${ma}"><summary>Đã xếp lại · ${dau} nick mới · ${ok.length-dau} nick nhiều lượt xem, ít FL</summary>
+   <div class="nho">Chỉ tính bài khớp mã video đã chọn. Chờ đủ 48 giờ để đo lượt xem và chờ Studio để đo FL. ${ds.length-ok.length} nick chưa xác nhận xếp đúng.</div>
+   ${ok.map(x=>`<div class="hang10">${nk(ma,x.pid)} · ${x.nhom==='dau'?'Bài đầu':'Tăng FL'} · đã đăng ${x.dang}/${x.so}
+   ${x.do?' · '+x.dat+'/'+x.do+' bài đạt 1.000 lượt xem sau 48 giờ':''}
+   ${x.xem?' · Studio '+x.stu+' bài, +'+f(x.fl)+' FL / '+f(x.xem)+' lượt xem':''}</div>`).join('')}</details>`;
+ }
  function dong(x,ma){
    const vuong=[x.loi?'lượt cuối lỗi':'',x.thieu?'thiếu video dự trữ':''].filter(Boolean);
    return `<div class="hang10">${nk(ma,x.pid)} <b>${f(x.fl)} FL</b>
@@ -432,7 +443,7 @@ function bang10k(ds,homNay){
    return `<details data-k="dich-${ma}"><summary>${ma} · ${f(k.dat)} đạt · ${f(k.kip)} đủ nhịp · ${bu?'bù được '+f(bu.ok)+'/'+f(bu.tong):'chưa rõ lượt bù'}</summary>
    <div class="nho">Đọc ${f(k.doc)}/${f(k.bat)} nick bật lịch · Mới qua 10k từ hôm qua ${f(k.moi)} trên ${f(k.mau)} nick có đủ số.
    ${bu?'Bù hôm nay theo nick, lấy lần cuối · '+f(bu.hong)+' lỗi · '+f(bu.cho)+' chưa rõ.':''}</div>
-   ${nghen(k,ma)}
+   ${daXep(k,ma)}${nghen(k,ma)}
    <b>Nick cần xem trước</b>${dsNick.map(x=>dong(x,ma)).join('')}
    <div class="nho">Lấy mức tăng mỗi ngày thấp hơn giữa 3 ngày gần nhất và 4 ngày trước đó. Mức cần là số FL mỗi ngày còn thiếu để kịp hạn. Đây là so sánh theo đà hiện tại.</div>
    <b>Chủ đề có nhiều nick tăng hơn nhóm cùng tuổi qua hai kỳ</b>

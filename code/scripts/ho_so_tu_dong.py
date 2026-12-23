@@ -147,7 +147,9 @@ def dat_ten(pids: list[int], tt: dict, da_dung: set) -> tuple[list[dict], dict]:
     ds = [{"pid": p, "chu_de": tt[p]["chu_de"] or "general entertainment", "kenh_nguon_KHONG_DUNG_TU": tt[p]["ten_kenh"]} for p in pids]
     prompt = ("You name new TikTok accounts for a US audience. For EACH item create a natural American-English brand-style display name, "
               "a username and a short bio that fit the topic. Rules: display name <= 30 chars; username 6-20 chars of a-z 0-9 _ . (not ending with '.'); "
-              "bio <= 70 chars, no hashtags, max 1 emoji; NO person names (no Tony, Elle, Sam...); NEVER use any word or brand from "
+              "bio <= 70 chars, no hashtags, max 1 emoji. Give a concrete reason to come back: name a recurring format and what "
+              "the viewer will learn, solve or discover. No posting promises, follow requests, prizes or vague hype. "
+              "NO person names (no Tony, Elle, Sam...); NEVER use any word or brand from "
               "'kenh_nguon_KHONG_DUNG_TU' and never a lightly changed version of it — only generic words of the topic; every name must be a different "
               "style (no repeated patterns like '... Clips' for all). Return JSON {\"ds\":[{\"pid\":..,\"ten\":..,\"username\":..,\"bio\":..}]}.\n"
               + json.dumps(ds, ensure_ascii=False))

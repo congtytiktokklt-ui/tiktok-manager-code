@@ -44902,16 +44902,16 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Người quay phim nhổ một búi cây cỏ mọc trên cát sa mạc để tìm kiếm điều kỳ lạ bên dưới.",
-  "goi_y_caption": "Cách sinh thú vị lấy tuyết và băng ngay giữa lòng sa mạc nóng bỏng! 🧊🌵 #survival #lifehacks #shorts",
-  "ly_do": "Video ngắn góc nhìn POV tự nhiên, không vi phạm chính sách và có nội dung sinh tồn mẹo vặt thú vị.",
+  "hook_3s": "Người dùng nhổ một búi cây trong sa mạc và đào lớp cát bên dưới.",
+  "goi_y_caption": "Cách lấy nước đá từ thực vật trong sa mạc cực hay! 🧊🌵 #survival #lifehacks #shorts",
+  "ly_do": "Video ngắn góc nhìn thứ nhất thú vị về mẹo sinh tồn lấy băng từ thực vật sa mạc.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video thật quay cảnh chôn nước ngọt và snack dưới cát sa mạc, không vi phạm nhưng nội dung đơn giản nên tiềm năng kéo follower không cao.",
+   "ly_do": "Video người thật quay cảnh chôn nước ngọt và snack ngoài sa mạc, không vi phạm quy tắc nhưng nội dung khá đơn giản và thiếu cao trào.",
    "diem": 5,
    "tho": {
     "dat": true,
-    "kieu_noi_dung": "faceless_visual",
+    "kieu_noi_dung": "other",
     "vi_pham": [],
     "co_watermark": false,
     "can_nghe_loi": false
@@ -44979,7 +44979,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T22:34:09"
+  "luc": "2026-12-23T22:33:29"
  },
  "UCv6wJINFLu_9sEuvwo5Gkvw": {
   "cid": "UCv6wJINFLu_9sEuvwo5Gkvw",
@@ -44987,17 +44987,17 @@
   "ten": "Oceanfit Jo",
   "dat": false,
   "diem": 8.0,
-  "chu_de_lon": "sinh ton / cau ca",
-  "ngach_nho": "đánh bắt hải sản",
+  "chu_de_lon": "cau ca",
+  "ngach_nho": "commercial fishing",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "cảnh kéo lưới đánh bắt được lượng cá lớn trên biển",
-  "goi_y_caption": "Mẻ lưới bội thu cực kỳ đã mắt trên biển lớn! 🌊🐟 #fishing #viral #trending",
+  "hook_3s": "The video starts with a close-up of a fisherman on a boat, immediately followed by a large net full of fish being dumped onto the deck.",
+  "goi_y_caption": "Incredible haul! 🐟 Watch this massive catch of fish being brought onto the boat. #fishing #ocean #seafood #catchoftheday #commercialfishing",
   "ly_do": "Xem lại: Video chủ yếu có người nói trước máy quay.",
   "gemini4": {
    "dat": false,
-   "ly_do": "Video dạng vlog cá nhân nói chuyện trực tiếp với camera bằng tiếng nước ngoài (không phải tiếng Anh) nên không đạt.",
+   "ly_do": "Video dạng vlog nói chuyện trực tiếp với camera bằng tiếng nước ngoài không phải tiếng Anh nên không phù hợp để repost.",
    "diem": 2,
    "tho": {
     "dat": false,
@@ -45064,7 +45064,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T22:34:46"
+  "luc": "2026-12-23T22:34:20"
  },
  "UCu7IDy0y-ZA0qaG51wrQY6w": {
   "cid": "UCu7IDy0y-ZA0qaG51wrQY6w",
@@ -45126,17 +45126,17 @@
   "handle": "@Repairphoneone",
   "ten": "Repair Phone one ",
   "dat": false,
-  "diem": 4.0,
-  "chu_de_lon": "meo vat / DIY",
-  "ngach_nho": "life hack with magnet in water",
+  "diem": 0.0,
+  "chu_de_lon": "me va be",
+  "ngach_nho": "family prank",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [
    "kids/cartoons for children"
   ],
-  "hook_3s": "A young boy drops a metal tool into a barrel of water and calls for help.",
-  "goi_y_caption": "Fishing out lost metal tools using a strong magnet hack! 🧲✨ #DIY #LifeHack #Shorts",
-  "ly_do": "Video có sự tham gia chính của trẻ em (kids/cartoons for children) nên bị hard reject.",
+  "hook_3s": "a kid drops a tool in the water and calls for his dad",
+  "goi_y_caption": "Fishing metal out of water with a magnet!",
+  "ly_do": "Video co mat tre em tham gia trong noi dung giai tri gia dinh.",
   "gemini4": null,
   "videos": [
    {
@@ -45206,7 +45206,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T22:35:02"
+  "luc": "2026-12-23T22:34:46"
  },
  "UCqEmSzJJn2yn84j8PFc0bdg": {
   "cid": "UCqEmSzJJn2yn84j8PFc0bdg",
@@ -45270,17 +45270,17 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "xe / may moc",
-  "ngach_nho": "car repair and maintenance",
+  "ngach_nho": "car repair and maintenance tips",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Hướng dẫn tháo đường ống nhiên liệu cho động cơ LS hoặc Vortec nhanh chóng và dễ dàng.",
-  "goi_y_caption": "Mẹo tháo ống nhiên liệu cực nhanh cho động cơ LS/Vortec mà ai cũng nên biết! 🚗🔧 #suaxe #diy #mẹo",
-  "ly_do": "Video hướng dẫn sửa chữa ô tô thực tế, không vi phạm chính sách.",
+  "hook_3s": "Video demonstrates a specialized tool for disconnecting fuel lines on LS and Vortec engines instantly.",
+  "goi_y_caption": "How to easily disconnect fuel lines on LS and Vortec engines using a scissor disconnect tool! 🚗🔧 #DIY #CarRepair #LSengine",
+  "ly_do": "Video huong dan sua chua xe hoi huu ich, khong vi pham chinh sach.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video quay thực tế hai chiếc xe Ford F-150 và Bronco độ gầm cao, không có watermark hay vi phạm.",
-   "diem": 6,
+   "ly_do": "Video quay thuc te hai chiec Ford F150 va Bronco do gam cao rat ngau, khong co watermark hay vi pham.",
+   "diem": 7,
    "tho": {
     "dat": true,
     "kieu_noi_dung": "faceless_visual",
@@ -45351,7 +45351,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T22:36:04"
+  "luc": "2026-12-23T22:36:06"
  },
  "UC5bUjHyWPRIeBOd-eAPUCOw": {
   "cid": "UC5bUjHyWPRIeBOd-eAPUCOw",
@@ -45364,13 +45364,13 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Người chơi nhún lò xo đồ chơi rồi đặt xuống cát",
-  "goi_y_caption": "Sáng tạo mini DIY siêu cuốn hút! 🚜🔥 #shorts",
-  "ly_do": "Video làm đồ chơi thủ công thu nhỏ trực quan, không vi phạm chính sách.",
+  "hook_3s": "Người chơi đặt hai lò xo đầy màu sắc lên cát và dùng búa đập xuống tạo hố.",
+  "goi_y_caption": "Xem cách làm máy kéo mini siêu sáng tạo này nhé! 🚜🔥 #diy #miniature #shorts",
+  "ly_do": "Video DIY làm máy kéo mini thủ công trực quan, không vi phạm chính sách.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video ngắn tự chế găng tay bằng túi nilon và băng keo đen để lấy lạc đà đồ chơi trong bụi gai, không vi phạm hay watermark.",
-   "diem": 5,
+   "ly_do": "Video quay that, khong loi thoai, khong watermark, y tuong lam gang tay DIY don gian de hieu.",
+   "diem": 6,
    "tho": {
     "dat": true,
     "kieu_noi_dung": "pov",
@@ -45441,7 +45441,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T22:36:35"
+  "luc": "2026-12-23T22:36:34"
  },
  "UCJBhjlkqi-vJzPiuGVN-qww": {
   "cid": "UCJBhjlkqi-vJzPiuGVN-qww",
@@ -45454,13 +45454,13 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Nguoi cau ca tha con ca xuong nuoc va bi no quay lai tan cong bat ngo.",
-  "goi_y_caption": "Fishing fail moment! #icefishing #fishingfail #shorts",
-  "ly_do": "Video cau ca thuc te, hai huoc, khong vi pham chinh sach.",
+  "hook_3s": "Nguời đàn ông bắt được con cá và thả xuống lỗ băng thì bất ngờ xảy ra sự cố hài hước.",
+  "goi_y_caption": "Một pha thả cá xuống lỗ băng câu cá cực kỳ bất cẩn và hài hước! 😂🎣 #fishing #fail #icefishing #shorts",
+  "ly_do": "Video câu cá giải trí thực tế, không vi phạm chính sách và có tính giải trí cao phù hợp reupload.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video quay that can canh moi cau ca doc la, de hieu khong can nghe loi (nhac nen tieng Bo Dao Nha nen thay khi reup).",
-   "diem": 7,
+   "ly_do": "Can canh moi cau ca doc la, hinh anh ro net, de hieu khong can nghe loi, hop reup TikTok My.",
+   "diem": 8,
    "tho": {
     "dat": true,
     "kieu_noi_dung": "faceless_visual",
@@ -45531,7 +45531,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T22:37:11"
+  "luc": "2026-12-23T22:37:07"
  },
  "UCLzBm7d9K64VkNyILkQCh4Q": {
   "cid": "UCLzBm7d9K64VkNyILkQCh4Q",
@@ -45540,15 +45540,15 @@
   "dat": false,
   "diem": 4.0,
   "chu_de_lon": "sinh ton / cau ca",
-  "ngach_nho": "outdoor survival skill",
+  "ngach_nho": "outdoor survival comedy",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [
    "realistic-looking AI-generated footage shown as real"
   ],
-  "hook_3s": "A caveman playfully puts something in a sleeping woman's ear, leading to a funny survival remedy.",
-  "goi_y_caption": "Smart survival skills you never knew you needed! #Outdoors #SurvivalSkills #Viral",
-  "ly_do": "Video sử dụng hình ảnh tạo ra bằng AI trông giống thật (nhân vật khổng lồ).",
+  "hook_3s": "A giant creature places a leech on a sleeping woman's face.",
+  "goi_y_caption": "Smart survival trick with everyday items! #Outdoors #viralvideo #skills #us",
+  "ly_do": "Video sử dụng hình ảnh giả lập AI chân thực (khổng lồ/quái vật) được lồng ghép như thật, vi phạm chính sách.",
   "gemini4": null,
   "videos": [
    {
@@ -45616,7 +45616,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T22:37:42"
+  "luc": "2026-12-23T22:37:23"
  },
  "UC9ZKDGCc5R67fVvLFSv-OLA": {
   "cid": "UC9ZKDGCc5R67fVvLFSv-OLA",
@@ -45685,12 +45685,12 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "In Japan, you can actually drive your own miniature train!",
-  "goi_y_caption": "Ever wanted to drive a train in Japan? This miniature railway lets you be the conductor! 🚆🇯🇵",
-  "ly_do": "Video noi ve su that thu vi ve chim bang va khong co vi pham nao.",
+  "hook_3s": "Video mo dau bang hinh anh mot con chim kingfisher bi mac ket vao cay, thu hut su to mo cua nguoi xem.",
+  "goi_y_caption": "Tai sao chim kingfisher lai bi mac ket vao cay the nay?",
+  "ly_do": "Video hay ve the gioi dong vat, phu hop de lam noi dung TikTok faceless.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Cảnh quay thực tế thú vị về trải nghiệm tự lái tàu hỏa mini ở Nhật Bản, không watermark, dễ hút view.",
+   "ly_do": "Video thật quay trải nghiệm tự lái tàu hỏa thu nhỏ ở Nhật Bản, nội dung sạch, hấp dẫn và không có watermark.",
    "diem": 8,
    "tho": {
     "dat": true,
@@ -45762,7 +45762,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T22:39:59"
+  "luc": "2026-12-23T22:38:27"
  },
  "UC0ssAyIo6iK6OPmerOo7w_w": {
   "cid": "UC0ssAyIo6iK6OPmerOo7w_w",
@@ -45771,16 +45771,16 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "cau ca",
-  "ngach_nho": "fishing humor",
+  "ngach_nho": "funny fishing couple meme",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Video hài hước về việc có bạn gái thích câu cá và cái kết.",
-  "goi_y_caption": "Nỗi khổ của mấy ô hay đi câu cá 😂🎣 #fishing #couple #humor",
-  "ly_do": "Video giải trí hài hước về chủ đề câu cá, không vi phạm chính sách.",
+  "hook_3s": "A person catches a fish with something unusual hanging out of it.",
+  "goi_y_caption": "Can you believe what this fish ate?! 🤯🎣 #fishing #crazy #rare #viral",
+  "ly_do": "Video meme hài hước về câu cá và bạn gái, phù hợp reup kênh US TikTok.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video cau ca POV quay that, tinh huong doc la gay to mo va giu chan nguoi xem tot.",
+   "ly_do": "Video quay POV câu cá thật, nội dung lạ gây tò mò, hook tốt và không có vi phạm hay watermark.",
    "diem": 8,
    "tho": {
     "dat": true,
@@ -45852,7 +45852,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T22:42:06"
+  "luc": "2026-12-23T22:39:00"
  },
  "UCZAXK5gyPWu0cjrJ4dr-VHg": {
   "cid": "UCZAXK5gyPWu0cjrJ4dr-VHg",
@@ -45920,21 +45920,21 @@
   "ten": "Nora Gold Mining",
   "dat": true,
   "diem": 8.0,
-  "chu_de_lon": "meo vat / DIY",
+  "chu_de_lon": "sinh ton / cau ca",
   "ngach_nho": "gold panning",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Người phụ nữ cào lớp đất dưới khúc gỗ và phát hiện ra dấu hiệu của vàng.",
-  "goi_y_caption": "Đi đãi vàng cùng mình nhé! Tìm thấy vàng dưới gốc cây bất ngờ chưa kìa.",
-  "ly_do": "Video nội dung đãi vàng thú vị, không vi phạm chính sách.",
+  "hook_3s": "Người phụ nữ dùng xẻng tìm kiếm vật liệu có màu vàng ở dưới khúc gỗ.",
+  "goi_y_caption": "Tìm thấy vàng dưới khúc gỗ mục, pha đãi vàng đầy bất ngờ! #goldpanning #treasure #khampha",
+  "ly_do": "Video ghi lại cảnh đãi vàng ngoài tự nhiên, có nội dung hấp dẫn và phù hợp phát triển kênh TikTok.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video quay thực tế cảnh đãi vàng từ đất bờ sông, hình ảnh và âm thanh nước chảy thư giãn, dễ xem không cần nghe lời.",
+   "ly_do": "Video quay thuc te canh dao dat dai vang ben song, khong watermark, khong can nghe loi van de hieu va co tinh to mo cao.",
    "diem": 7,
    "tho": {
     "dat": true,
-    "kieu_noi_dung": "asmr",
+    "kieu_noi_dung": "faceless_visual",
     "vi_pham": [],
     "co_watermark": false,
     "can_nghe_loi": false
@@ -46002,7 +46002,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T22:42:59"
+  "luc": "2026-12-23T22:41:25"
  },
  "UCiKpNX0nT_wH6tMQd1o5FWA": {
   "cid": "UCiKpNX0nT_wH6tMQd1o5FWA",
@@ -46011,15 +46011,15 @@
   "dat": false,
   "diem": 5.0,
   "chu_de_lon": "quan su",
-  "ngach_nho": "Minecraft animation",
+  "ngach_nho": "minecraft animation",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [
    "cartoons for children"
   ],
-  "hook_3s": "Animation Minecraft hài hước về lính trốn kẻ địch",
-  "goi_y_caption": "Cách các binh lính khác nhau trốn kẻ địch trong Minecraft #minecraftshorts",
-  "ly_do": "Video nay thuoc the loai hoat hinh Minecraft danh cho tre em nen khong phu hop.",
+  "hook_3s": "Nhân vật Minecraft bị lính tấn công và thay đổi chỉ số IQ.",
+  "goi_y_caption": "Cách các loại lính trốn kẻ địch trong Minecraft #minecraftshorts #minecraftanimation",
+  "ly_do": "Video sử dụng hoạt hình phong cách Minecraft hướng đến đối tượng trẻ em.",
   "gemini4": null,
   "videos": [
    {
@@ -46087,7 +46087,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T22:43:23"
+  "luc": "2026-12-23T22:41:44"
  },
  "UCnyIblOxuw3p-duv3unnWlg": {
   "cid": "UCnyIblOxuw3p-duv3unnWlg",
@@ -46095,18 +46095,18 @@
   "ten": "CrazyAnimalsShorts",
   "dat": false,
   "diem": 8.0,
-  "chu_de_lon": "hai",
+  "chu_de_lon": "thu cung",
   "ngach_nho": "wildlife",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Elephant gets bit by a crocodile while drinking water.",
-  "goi_y_caption": "Wild encounter between an elephant and a crocodile! #wildlife #shorts",
-  "ly_do": "Xem lại: Video là cảnh AI tạo giả trông như thật về gấu nâu đánh nhau với cá sấu (chuyển động và hình thể biến dạng phi tự nhiên).",
+  "hook_3s": "Elephant vs Crocodile fight",
+  "goi_y_caption": "The elephant was not having it! 🐘🐊 #wildlife #nature #elephant #crocodile #shorts",
+  "ly_do": "Xem lại: Video là hình ảnh AI tạo ra giả làm thật, cơ thể gấu và cá sấu biến dạng không tự nhiên.",
   "gemini4": {
    "dat": false,
-   "ly_do": "Video là cảnh AI tạo giả trông như thật về gấu nâu đánh nhau với cá sấu (chuyển động và hình thể biến dạng phi tự nhiên).",
-   "diem": 2,
+   "ly_do": "Video là hình ảnh AI tạo ra giả làm thật, cơ thể gấu và cá sấu biến dạng không tự nhiên.",
+   "diem": 0,
    "tho": {
     "dat": false,
     "kieu_noi_dung": "faceless_visual",
@@ -46179,14 +46179,14 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T22:44:30"
+  "luc": "2026-12-23T22:42:30"
  },
  "UCmIkQbJn2ZFDmdaVcIMl3bw": {
   "cid": "UCmIkQbJn2ZFDmdaVcIMl3bw",
   "handle": "@bigdonrecap",
   "ten": "Bigdon Recap",
   "dat": false,
-  "diem": 0.0,
+  "diem": 4.0,
   "chu_de_lon": "thuy sinh",
   "ngach_nho": "marine wildlife rescue",
   "faceless": true,
@@ -46195,8 +46195,8 @@
    "realistic-looking AI-generated footage shown as real"
   ],
   "hook_3s": "A diver approaches a massive humpback whale covered in barnacles underwater.",
-  "goi_y_caption": "Saving a giant whale from a severe barnacle infestation! 🐋 #rescue #animals #whale",
-  "ly_do": "Video này sử dụng hình ảnh do AI tạo ra nhưng được thể hiện như thật (cá voi và thợ lặn tương tác phi thực tế).",
+  "goi_y_caption": "Witnessing an incredible rescue mission as humans help free a giant whale from a heavy barnacle infestation! 🐋💙 #rescue #animals #whale #ocean",
+  "ly_do": "Video su dung hinh anh AI tao ra de danh lua nguoi xem la su that ve dong vat.",
   "gemini4": null,
   "videos": [
    {
@@ -46266,7 +46266,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T22:44:46"
+  "luc": "2026-12-23T22:42:46"
  },
  "UCgRo28ezO5hFEduBKKGKILg": {
   "cid": "UCgRo28ezO5hFEduBKKGKILg",
@@ -46275,16 +46275,16 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "satisfying",
-  "ngach_nho": "nature and water flow",
+  "ngach_nho": "nature & water flow",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "A person unblocks a beaver dam in a stream, causing water to rush through.",
-  "goi_y_caption": "Clearing a beaver dam to drain the water! #beaverdam #asmr #drain",
-  "ly_do": "Video thoả mãn điều kiện, không vi phạm các tiêu chí từ chối và nội dung ngắn gọn trực quan.",
+  "hook_3s": "A person breaking a beaver dam to let water flow out.",
+  "goi_y_caption": "Breaking a beaver dam to drain the water! #beaverdam #asmr #drain",
+  "ly_do": "Video ghi lại cảnh phá đập hải ly và dòng chảy nước thư giãn, rất phù hợp cho kênh nước ngoài.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video thực tế cảnh phá đập hải ly thông dòng nước kèm âm thanh ASMR cuốn hút, không có yếu tố vi phạm.",
+   "ly_do": "Video thật quay cảnh khơi thông đập hải ly để nước chảy, âm thanh ASMR tự nhiên rất cuốn hút và không có vi phạm.",
    "diem": 8,
    "tho": {
     "dat": true,
@@ -46356,7 +46356,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T22:45:38"
+  "luc": "2026-12-23T22:43:37"
  },
  "UCN2x29BCO9wgYIFOeQZu8yg": {
   "cid": "UCN2x29BCO9wgYIFOeQZu8yg",
@@ -49469,16 +49469,16 @@
   "cid": "UCnz9CEMQwtIhmCahqr0r8WA",
   "handle": "@enkirielite",
   "ten": "Enkiri Elite Fitness",
-  "dat": true,
+  "dat": false,
   "diem": 8.0,
   "chu_de_lon": "the thao",
-  "ngach_nho": "fitness and strength training",
-  "faceless": true,
+  "ngach_nho": "fitness tips",
+  "faceless": false,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Speaker discusses why 5 sets of 5 are not necessary for maximal strength training.",
-  "goi_y_caption": "Are 5 sets of 5 really necessary for strength? Try this instead! #strengthtraining #fitness #pullups",
-  "ly_do": "Video huong dan tap luyen the hinh, noi dung lanh manh, khong co vi pham.",
+  "hook_3s": "I don't think 5 sets of 5 reps are particularly necessary for building maximal strength.",
+  "goi_y_caption": "Stop doing 5x5! Try this instead for better strength gains. 💪 #fitness #strengthtraining #workouttips #gymmotivation",
+  "ly_do": "Video chủ yếu có người nói trước máy quay.",
   "gemini4": {
    "dat": true,
    "ly_do": "Video tập gym thực tế rõ nét, không watermark, không vi phạm, phù hợp đăng TikTok.",
@@ -49521,27 +49521,57 @@
     "ly_do": "Video tap luyen the hinh thuan tuy, khong co vi pham nao.",
     "url": "https://www.youtube.com/watch?v=66e8P5jht1E",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "fitness tips",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "I don't think 5 sets of 5 reps are particularly necessary for building maximal strength.",
+    "goi_y_caption": "Stop doing 5x5! Try this instead for better strength gains. 💪 #fitness #strengthtraining #workouttips #gymmotivation",
+    "ly_do": "Video chia sẻ kiến thức tập luyện thể hình hữu ích, không vi phạm các tiêu chuẩn cộng đồng.",
+    "url": "https://www.youtube.com/watch?v=dOogrtpQv-I",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "fitness workout",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Close Grip Dead Bench workout routine with heavy weights.",
+    "goi_y_caption": "Conjugate Upper Body workout for serious gains! 😤🏋️‍♂️",
+    "ly_do": "Video tập thể hình rõ nét, không vi phạm tiêu chuẩn nào.",
+    "url": "https://www.youtube.com/watch?v=66e8P5jht1E",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T23:01:08"
+  "luc": "2026-12-23T23:03:33"
  },
  "UCerweoBkwQOb_zwx3NfUD1g": {
   "cid": "UCerweoBkwQOb_zwx3NfUD1g",
   "handle": "@deltabolic",
   "ten": "Andrew Kwong (DeltaBolic)",
   "dat": true,
-  "diem": 8.0,
+  "diem": 8.5,
   "chu_de_lon": "the thao",
   "ngach_nho": "fitness tips",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Chi tiet sai lam khi chong day",
-  "goi_y_caption": "Tranh ngay 2 sai lam nay de chong day an toan va hieu qua hon! #pushup #gymtips",
-  "ly_do": "Video huong dan tap luyen the thao huu ich, khong co vi pham.",
+  "hook_3s": "Chi tiet loi sai trong chong day va cach sua dung.",
+  "goi_y_caption": "Tranh ngay 2 loi sai nay khi chong day de tap nguc hieu qua nhat! #pushup #fitness",
+  "ly_do": "Video huong dan tap the hinh truc quan, noi dung tot, khong co vi pham.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video hướng dẫn sửa lỗi tập lưng cáp ngắn gọn, trực quan, dễ hiểu và không có watermark hay vi phạm.",
+   "ly_do": "Video hướng dẫn tập lưng rõ ràng, dễ hiểu bằng hình ảnh minh họa lỗi sai và cách tập đúng, không dính watermark hay vi phạm.",
    "diem": 8,
    "tho": {
     "dat": true,
@@ -49581,9 +49611,39 @@
     "ly_do": "Video huong dan tap luyen the thao huu ich, khong vi pham chinh sach.",
     "url": "https://www.youtube.com/watch?v=sdHN094Vi_M",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "fitness tips",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Chi tiet loi sai trong chong day va cach sua dung.",
+    "goi_y_caption": "Tranh ngay 2 loi sai nay khi chong day de tap nguc hieu qua nhat! #pushup #fitness",
+    "ly_do": "Video huong dan tap the hinh truc quan, noi dung tot, khong co vi pham.",
+    "url": "https://www.youtube.com/watch?v=LgGphrZVhMA",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 9,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "fitness tips",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Can't feel your back working on the cable row?",
+    "goi_y_caption": "Fix your cable row form to grow your back properly! #fitness #gymtips #workout",
+    "ly_do": "Video huong dan tap the hinh huu ich, phu hop de phat trien kenh.",
+    "url": "https://www.youtube.com/watch?v=sdHN094Vi_M",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T23:01:48"
+  "luc": "2026-12-23T23:02:12"
  },
  "UCrwoVuDhjImt8NyhM79z36g": {
   "cid": "UCrwoVuDhjImt8NyhM79z36g",
@@ -49645,14 +49705,14 @@
   "dat": false,
   "diem": 2.5,
   "chu_de_lon": "the thao",
-  "ngach_nho": "fitness tips",
+  "ngach_nho": "fitness",
   "faceless": false,
   "co_watermark": false,
   "vi_pham": [
    "talking-head expert/personal-brand vlog"
   ],
   "hook_3s": "How is your gym etiquette?",
-  "goi_y_caption": "Always put your weights away at the gym! 💪 #gymetiquette #fitness",
+  "goi_y_caption": "Always put your weights away! #gym #fitness #etiquette",
   "ly_do": "Video chủ yếu có người nói trước máy quay.",
   "gemini4": null,
   "videos": [
@@ -49689,24 +49749,58 @@
     "ly_do": "Video nay thuoc the loai talking-head expert/personal-brand vlog nen khong phu hop de re-upload.",
     "url": "https://www.youtube.com/watch?v=r-lsRnRjfYU",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 5,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "fitness",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "How is your gym etiquette?",
+    "goi_y_caption": "Always put your weights away! #gym #fitness #etiquette",
+    "ly_do": "Video nay thuoc the loai vlogger ca nhan/chuyen gia noi truoc may quay.",
+    "url": "https://www.youtube.com/watch?v=sySn-FvAVrE",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "bodybuilding tips",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video la vlog noi chuyen cua chuyen gia the hinh (talking-head expert/personal-brand vlog).",
+    "url": "https://www.youtube.com/watch?v=r-lsRnRjfYU",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T23:02:24"
+  "luc": "2026-12-23T23:01:33"
  },
  "UCRIDXT5ZMr82bIHh3QXDEcA": {
   "cid": "UCRIDXT5ZMr82bIHh3QXDEcA",
   "handle": "@movementgems",
   "ten": "Movementgems",
-  "dat": true,
+  "dat": false,
   "diem": 8.0,
   "chu_de_lon": "the thao",
-  "ngach_nho": "Hip mobility and strength training",
-  "faceless": true,
+  "ngach_nho": "fitness and physical therapy",
+  "faceless": false,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "I wasted three years foam rolling my locked-up hips, and that tightness was what kept my herniated disc and sciatica alive.",
-  "goi_y_caption": "Fix your hips and lower back pain with these proven mobility exercises! #hipmobility #sciatica #herniateddisc #fitness",
-  "ly_do": "Video huong dan tap luyen co va khop hong giam dau lung duoc bien tap dep mat, phu hop lam noi dung chia se.",
+  "hook_3s": "I wasted 3 years foam rolling my locked up hips.",
+  "goi_y_caption": "Stop wasting time on temporary relief. Here is how to actually fix your hip mobility and strength. #hipmobility #sciatica #fitness #physicaltherapy #workouttips",
+  "ly_do": "Video chủ yếu có người nói trước máy quay.",
   "gemini4": {
    "dat": true,
    "ly_do": "Video gym quay thật, không watermark, chia sẻ kiến thức tập đùi sau hữu ích bằng tiếng Anh dễ hiểu và có tiềm năng hút follow tốt.",
@@ -49749,25 +49843,55 @@
     "ly_do": "Video huong dan tap luyen co hamstring ro rang, khong vi pham chinh sach.",
     "url": "https://www.youtube.com/watch?v=OLHxu0O-2lY",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "fitness and physical therapy",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "I wasted 3 years foam rolling my locked up hips.",
+    "goi_y_caption": "Stop wasting time on temporary relief. Here is how to actually fix your hip mobility and strength. #hipmobility #sciatica #fitness #physicaltherapy #workouttips",
+    "ly_do": "Video chia sẻ kiến thức tập luyện thể thao hữu ích, không vi phạm các tiêu chuẩn cộng đồng.",
+    "url": "https://www.youtube.com/watch?v=PuY2Qj2mHHo",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "fitness tips",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video fitness phân tích tập luyện hamstrings hiệu quả.",
+    "goi_y_caption": "Your Hamstrings Are Undertrained Leg Biceps | Bigger Hamstrings = Healthy Knees",
+    "ly_do": "Video hướng dẫn tập luyện thể thao hợp lệ, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=OLHxu0O-2lY",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T23:03:19"
+  "luc": "2026-12-23T23:02:59"
  },
  "UCcmVfAMfkp3dLtyfVXg4eaw": {
   "cid": "UCcmVfAMfkp3dLtyfVXg4eaw",
   "handle": "@nsimainyang",
   "ten": "Nsima Inyang",
   "dat": false,
-  "diem": 0.0,
+  "diem": 2.5,
   "chu_de_lon": "the thao",
-  "ngach_nho": "fitness",
+  "ngach_nho": "fitness tips",
   "faceless": false,
   "co_watermark": false,
   "vi_pham": [
    "talking-head expert/personal-brand vlog"
   ],
-  "hook_3s": "A concept I want everyone to take away is the exhale when creating force.",
-  "goi_y_caption": "Unlock your true strength with this simple breathing technique! 💪 #fitness #workouttips #strengthtraining",
+  "hook_3s": "The concept I want everyone to take away is...",
+  "goi_y_caption": "The breathing trick for explosive strength! 🏋️‍♂️",
   "ly_do": "Video chủ yếu có người nói trước máy quay.",
   "gemini4": null,
   "videos": [
@@ -49804,9 +49928,43 @@
     "ly_do": "Video này là một đoạn phỏng vấn talking-head/expert podcast, thuộc danh mục bị từ chối.",
     "url": "https://www.youtube.com/watch?v=1cRyenTazXc",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 5,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "fitness tips",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "The concept I want everyone to take away is...",
+    "goi_y_caption": "The breathing trick for explosive strength! 🏋️‍♂️",
+    "ly_do": "Video này là vlog cá nhân có chuyên gia hướng dẫn nói chuyện trước camera.",
+    "url": "https://www.youtube.com/watch?v=pio2aeGcfFo",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "fitness podcast talking head",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video nay la talking-head expert/personal-brand vlog, khong phu hop de lam kenh tiktok an danh.",
+    "url": "https://www.youtube.com/watch?v=1cRyenTazXc",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T23:03:43"
+  "luc": "2026-12-23T23:03:15"
  },
  "UC3lr0xiVk2Rvr5JO29fXq8Q": {
   "cid": "UC3lr0xiVk2Rvr5JO29fXq8Q",
@@ -49815,16 +49973,17 @@
   "dat": false,
   "diem": 0.0,
   "chu_de_lon": "the thao",
-  "ngach_nho": "football match clip",
+  "ngach_nho": "football highlights",
   "faceless": false,
   "co_watermark": false,
   "vi_pham": [
    "copyrighted movie/TV/anime/pro sports/music video clips",
-   "talking-head expert/personal-brand vlog"
+   "talking-head expert/personal-brand vlog",
+   "pro sports"
   ],
-  "hook_3s": "Pedri controls the ball and starts dribbling past opponents.",
-  "goi_y_caption": "Pedri always makes the right move! ⚽🔥 #football #laliga",
-  "ly_do": "Video chứa nội dung bản quyền từ giải đấu bóng đá chuyên nghiệp La Liga.",
+  "hook_3s": "A football player controlling the ball on the pitch.",
+  "goi_y_caption": "Pedri showing incredible vision on the pitch! #football #laliga",
+  "ly_do": "Video chứa nội dung thể thao chuyên nghiệp (pro sports), thuộc danh sách vi phạm nghiêm trọng.",
   "gemini4": null,
   "videos": [
    {
@@ -49860,9 +50019,44 @@
     "ly_do": "Video nay la dang vlog chuyen gia hoac nguoi co nhieu luot theo doi noi chuyen truc tiep (talking-head expert/personal-brand vlog) nen khong phu hop.",
     "url": "https://www.youtube.com/watch?v=HaLJmilFPzM",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "football highlights",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "pro sports"
+    ],
+    "hook_3s": "A football player controlling the ball on the pitch.",
+    "goi_y_caption": "Pedri showing incredible vision on the pitch! #football #laliga",
+    "ly_do": "Video chứa nội dung thể thao chuyên nghiệp (pro sports), thuộc danh sách vi phạm nghiêm trọng.",
+    "url": "https://www.youtube.com/watch?v=20thUtXKnsQ",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "soccer",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog",
+     "copyrighted movie/TV/anime/pro sports/music video clips"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video nay la su ket hop giua talking-head expert va clip the thao chuyen nghiep nen bi vi pham.",
+    "url": "https://www.youtube.com/watch?v=HaLJmilFPzM",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T23:03:53"
+  "luc": "2026-12-23T23:04:44"
  },
  "UC7GD5VzhPPT298cvImFrQVg": {
   "cid": "UC7GD5VzhPPT298cvImFrQVg",
@@ -49875,16 +50069,16 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Video so sánh tư thế chạy đúng và sai",
-  "goi_y_caption": "Cải thiện tư thế chạy bộ để chạy nhanh và bền hơn nhé! #running #sportstips",
-  "ly_do": "Video hướng dẫn kỹ thuật thể thao rõ ràng, không vi phạm chính sách.",
+  "hook_3s": "Hướng dẫn sửa lỗi tư thế chạy bộ không đúng cách.",
+  "goi_y_caption": "Cải thiện tư thế chạy bộ ngay hôm nay để bứt phá tốc độ! #running #sportstips",
+  "ly_do": "Video ngắn hướng dẫn thể thao phù hợp để đăng lại và thu hút người xem.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video thực tế hướng dẫn các bài tập khởi động và kỹ thuật chạy bộ rõ ràng, không watermark, không vi phạm.",
+   "ly_do": "Video thuc te huong dan cac bai tap chay bo ro rang, co chu de nganh the thao phu hop, khong watermark va khong can nghe loi.",
    "diem": 7,
    "tho": {
     "dat": true,
-    "kieu_noi_dung": "faceless_visual",
+    "kieu_noi_dung": "other",
     "vi_pham": [],
     "co_watermark": false,
     "can_nghe_loi": false
@@ -49920,25 +50114,55 @@
     "ly_do": "Video hướng dẫn kỹ thuật chạy bộ thể thao chất lượng cao phù hợp làm nội dung faceless TikTok.",
     "url": "https://www.youtube.com/watch?v=0TaGR6Gv4Wk",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "running form tips",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Hướng dẫn sửa lỗi tư thế chạy bộ không đúng cách.",
+    "goi_y_caption": "Cải thiện tư thế chạy bộ ngay hôm nay để bứt phá tốc độ! #running #sportstips",
+    "ly_do": "Video ngắn hướng dẫn thể thao phù hợp để đăng lại và thu hút người xem.",
+    "url": "https://www.youtube.com/watch?v=79GqXjM8ArQ",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "running drills and mobility",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video immediately demonstrates butt kicks for running mobility.",
+    "goi_y_caption": "Improve your running technique and mobility with these essential drills! 🏃‍♀️🔥 #RunningDrills #Mobility #TrackAndField",
+    "ly_do": "Video huong dan bai tap ky nang chay bo phu hop cho kenh the thao khong vi pham chinh sach.",
+    "url": "https://www.youtube.com/watch?v=0TaGR6Gv4Wk",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T23:04:28"
+  "luc": "2026-12-23T23:05:39"
  },
  "UCZOrpZTHi21RZpnxXdlJbgQ": {
   "cid": "UCZOrpZTHi21RZpnxXdlJbgQ",
   "handle": "@theprehabguys",
   "ten": "[P]rehab",
   "dat": false,
-  "diem": 4.0,
+  "diem": 6.5,
   "chu_de_lon": "the thao",
-  "ngach_nho": "fitness exercises",
+  "ngach_nho": "fitness & workouts",
   "faceless": false,
   "co_watermark": false,
   "vi_pham": [
    "talking-head expert/personal-brand vlog"
   ],
-  "hook_3s": "Can You Pass These Six Tests After Shoulder Injury?",
-  "goi_y_caption": "Can your shoulder pass these 6 tests? Let's check readiness!",
+  "hook_3s": "The soleus is a deep calf muscle and it's often undertrained.",
+  "goi_y_caption": "Strengthen your soleus muscle to prevent calf and Achilles issues! 💪 #Fitness #WorkoutTips #Soleus",
   "ly_do": "Video chủ yếu có người nói trước máy quay.",
   "gemini4": null,
   "videos": [
@@ -49973,9 +50197,41 @@
     "ly_do": "Video huong dan 6 bai test phuc hoi vai sau chan thuong rat phu hop cho kenh the thao.",
     "url": "https://www.youtube.com/watch?v=1SSgMBeqtvk",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 5,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "fitness & workouts",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "The soleus is a deep calf muscle and it's often undertrained.",
+    "goi_y_caption": "Strengthen your soleus muscle to prevent calf and Achilles issues! 💪 #Fitness #WorkoutTips #Soleus",
+    "ly_do": "Video này có sự xuất hiện của một chuyên gia fitness dạng talking-head/vlog cá nhân nên không phù hợp tiêu chí.",
+    "url": "https://www.youtube.com/watch?v=2OV4WajKuqU",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "shoulder injury rehabilitation tests",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Can You Pass These Six Tests After Shoulder Injury?",
+    "goi_y_caption": "Can your shoulder pass these 6 tests? #shoulderinjury #physicaltherapy #fitness",
+    "ly_do": "Video huong dan kiem tra chuc nang vai sau chan thuong thuc te va huu ich cho kenh the thao.",
+    "url": "https://www.youtube.com/watch?v=1SSgMBeqtvk",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T23:04:48"
+  "luc": "2026-12-23T23:06:15"
  },
  "UCXcdTS0I6vT6EF360PPmlqA": {
   "cid": "UCXcdTS0I6vT6EF360PPmlqA",
@@ -51629,5 +51885,697 @@
    }
   ],
   "luc": "2026-12-23T22:59:12"
+ },
+ "UCyVAgma7MDT1Wqzw40Mb13g": {
+  "cid": "UCyVAgma7MDT1Wqzw40Mb13g",
+  "handle": "@johnshepherdtrackcoach",
+  "ten": "John Shepherd track & field coach ",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "the thao",
+  "ngach_nho": "track and field drills",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "video show athlete running and doing hurdle drills on track",
+  "goi_y_caption": "Try these hurdle and hitch-kick drills to improve your coordination and sprinting technique! 🏃‍♂️💨 #trackandfield #sprintdrills",
+  "ly_do": "Video huong dan bai tap di diens dien thoai va chay dienh tap tot cho the thao.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay bài tập bật nhảy phản xạ theo cặp rất trực quan, không vi phạm và dễ hiểu không cần lời thoại.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "track and field drills",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "video show athlete running and doing hurdle drills on track",
+    "goi_y_caption": "Try these hurdle and hitch-kick drills to improve your coordination and sprinting technique! 🏃‍♂️💨 #trackandfield #sprintdrills",
+    "ly_do": "Video huong dan bai tap di diens dien thoai va chay dienh tap tot cho the thao.",
+    "url": "https://www.youtube.com/watch?v=iLYXwCQyFpg",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "fitness workout",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "competitive reactive training",
+    "goi_y_caption": "Fire up your workout with competitive reactive training! #fitness #workout",
+    "ly_do": "Video tap luyen the thao hap dan, phu hop de phat trien kenh.",
+    "url": "https://www.youtube.com/watch?v=_L6FPLVY6xA",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T23:04:17"
+ },
+ "UCp8IrfyoobKSXtVuC53CvTA": {
+  "cid": "UCp8IrfyoobKSXtVuC53CvTA",
+  "handle": "@gerardiperformance",
+  "ten": "Gerardi Performance",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "the thao",
+  "ngach_nho": "fitness tutorial",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "How to properly perform glute kickbacks",
+  "goi_y_caption": "Master your glute kickbacks with this form adjustment! #glutes #workouttips #fitness",
+  "ly_do": "Video huong dan tap luyen the thao phu hop dang TikTok.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video ngắn quay người thật tập vai bằng thanh tạ đòn cong với nhạc nền, không có lời nói hay watermark.",
+   "diem": 6,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "pov",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "fitness tutorial",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "How to properly perform glute kickbacks",
+    "goi_y_caption": "Master your glute kickbacks with this form adjustment! #glutes #workouttips #fitness",
+    "ly_do": "Video huong dan tap luyen the thao phu hop dang TikTok.",
+    "url": "https://www.youtube.com/watch?v=n-cgsNePyFo",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "fitness exercise demonstration",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "POV: You started doing lateral raises with a curl bar and finally notice your deltoids growing",
+    "goi_y_caption": "How to properly perform lateral raises with a curl bar for shoulder growth!",
+    "ly_do": "Video huong dan tap luyen the hinh ro rang, phu hop cho kenh TikTok the thao.",
+    "url": "https://www.youtube.com/watch?v=RSpLo8ju5eE",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T23:06:57"
+ },
+ "UCXOHWYI0IlqkSg53hBvFQ-Q": {
+  "cid": "UCXOHWYI0IlqkSg53hBvFQ-Q",
+  "handle": "@transformedspaces",
+  "ten": "Transformed Spaces",
+  "dat": false,
+  "diem": 7.0,
+  "chu_de_lon": "noi that / nha nho",
+  "ngach_nho": "aquarium coffee table DIY",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "alcohol"
+  ],
+  "hook_3s": "Ba người cùng nhau đổ cát vào khung kính lớn để bắt đầu làm bàn cà phê hồ cá.",
+  "goi_y_caption": "Biến chiếc bàn cà phê thành hồ cá sang trọng cực độc đáo cho phòng khách! #homehacks #diy #aquarium",
+  "ly_do": "Video nay chua noi dung lien quan den ruou bia (alcohol), nen khong phu hop voi tieu chi.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 9,
+    "chu_de_lon": "noi that / nha nho",
+    "ngach_nho": "aquarium coffee table DIY",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Ba người cùng nhau đổ cát vào khung kính lớn để bắt đầu làm bàn cà phê hồ cá.",
+    "goi_y_caption": "Biến chiếc bàn cà phê thành hồ cá sang trọng cực độc đáo cho phòng khách! #homehacks #diy #aquarium",
+    "ly_do": "Video ngắn làm đồ trang trí nội thất độc đáo và đẹp mắt, phù hợp làm nội dung phát lại trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=BJnMqhdre-Q",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 5,
+    "chu_de_lon": "do an",
+    "ngach_nho": "DIY epoxy table",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "alcohol"
+    ],
+    "hook_3s": "Pouring black epoxy into a wooden mold for a table.",
+    "goi_y_caption": "Check out this amazing DIY epoxy resin beer bottle table! Perfect man cave decor. #DIY #EpoxyResin #ManCave #Woodworking",
+    "ly_do": "Video nay chua noi dung lien quan den ruou bia (alcohol), nen khong phu hop voi tieu chi.",
+    "url": "https://www.youtube.com/watch?v=08ACLWw2_8s",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T23:08:26"
+ },
+ "UCrAd3rTkzHvgRfuOgV3M1KA": {
+  "cid": "UCrAd3rTkzHvgRfuOgV3M1KA",
+  "handle": "@buildflowtech",
+  "ten": "BuildFlowTech",
+  "dat": false,
+  "diem": 4.0,
+  "chu_de_lon": "nha cua / xay dung",
+  "ngach_nho": "epoxy floor art",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "realistic-looking AI-generated footage shown as real"
+  ],
+  "hook_3s": "Người phụ nữ đổ nhựa resin màu hồng lên sàn bê tông.",
+  "goi_y_caption": "Biến hóa sàn nhà thành bãi biển cực chill với nhựa epoxy hồng! 🌊✨ #epoxy #diy #homedecor",
+  "ly_do": "Video sử dụng hình ảnh AI tạo ra cảnh đổ nhựa epoxy quá mượt mà và phi thực tế.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "epoxy floor art",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người phụ nữ đổ nhựa resin màu hồng lên sàn bê tông.",
+    "goi_y_caption": "Biến hóa sàn nhà thành bãi biển cực chill với nhựa epoxy hồng! 🌊✨ #epoxy #diy #homedecor",
+    "ly_do": "Video quay quá trình làm sàn epoxy nghệ thuật rất thỏa mãn và cuốn hút, phù hợp để phát triển kênh TikTok.",
+    "url": "https://www.youtube.com/watch?v=WJd5Gp6mLGc",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "epoxy flooring",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "realistic-looking AI-generated footage shown as real"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video sử dụng hình ảnh AI tạo ra cảnh đổ nhựa epoxy quá mượt mà và phi thực tế.",
+    "url": "https://www.youtube.com/watch?v=o2d77gA4UsI",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T23:08:35"
+ },
+ "UCdOum1GwIEg5ktBhPgavuqA": {
+  "cid": "UCdOum1GwIEg5ktBhPgavuqA",
+  "handle": "@victorias_resin",
+  "ten": "VICTORIA'S RESIN / DIY UV & epoxy resin jewelry",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "nghe thuat / thu cong",
+  "ngach_nho": "UV resin pendant DIY",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Video shows hands gluing a pendant base to masking tape and filling it with blue resin.",
+  "goi_y_caption": "Make this gorgeous ocean wave resin pendant with me! 🌊✨ #diy #resinart #uvresinjewelry",
+  "ly_do": "Video huong dan lam mat day chuyen nhua resin thu cong, noi dung DIY sach se va phu hop de phat trien kenh TikTok.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video làm thủ công thật, hình ảnh rõ nét, dễ hiểu không cần lời thoại và thành phẩm phát sáng rất bắt mắt.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "UV resin pendant DIY",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video shows hands gluing a pendant base to masking tape and filling it with blue resin.",
+    "goi_y_caption": "Make this gorgeous ocean wave resin pendant with me! 🌊✨ #diy #resinart #uvresinjewelry",
+    "ly_do": "Video huong dan lam mat day chuyen nhua resin thu cong, noi dung DIY sach se va phu hop de phat trien kenh TikTok.",
+    "url": "https://www.youtube.com/watch?v=hOqUnP0oKpY",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "resin jewelry making",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Crafting Halloween-themed glow-in-the-dark resin earrings with bats and a moon.",
+    "goi_y_caption": "Spooky season is here! Watch how to make these awesome glow-in-the-dark bat and moon earrings with UV resin. #uvresin #diyjewelry #halloween",
+    "ly_do": "Video huong dan lam do thu cong bang resin an toan va phu hop re-up.",
+    "url": "https://www.youtube.com/watch?v=QEyi5Pkd5RA",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T23:09:16"
+ },
+ "UCQriWazD8cvBFehBc9Z783Q": {
+  "cid": "UCQriWazD8cvBFehBc9Z783Q",
+  "handle": "@ecopoxy",
+  "ten": "EcoPoxy",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "nghe thuat / thu cong",
+  "ngach_nho": "resin wood table making",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Qua trình làm bàn gỗ kết hợp nhựa epoxy màu xanh lá cây vô cùng bắt mắt.",
+  "goi_y_caption": "Quá trình hoàn thiện chiếc bàn gỗ và epoxy nghệ thuật tuyệt đẹp! 🌲✨",
+  "ly_do": "Video thủ công làm bàn gỗ epoxy có tính thẩm mỹ và thu hút cao.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay that qua trinh pha va do keo epoxy vao khuon go rat man nhan, khong watermark va khong co vi pham.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "resin wood table making",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Qua trình làm bàn gỗ kết hợp nhựa epoxy màu xanh lá cây vô cùng bắt mắt.",
+    "goi_y_caption": "Quá trình hoàn thiện chiếc bàn gỗ và epoxy nghệ thuật tuyệt đẹp! 🌲✨",
+    "ly_do": "Video thủ công làm bàn gỗ epoxy có tính thẩm mỹ và thu hút cao.",
+    "url": "https://www.youtube.com/watch?v=TrG0zL30i9M",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "epoxy resin casting",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "",
+    "goi_y_caption": "Xem quá trình đổ keo EcoPoxy FlowCast cực kỳ mãn nhãn! 🍥✨",
+    "ly_do": "Video quá trình DIY đổ keo epoxy mượt mà, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=wIVHsnzyzaI",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T23:09:48"
+ },
+ "UCpgOtyyZ_JA1wrsMBsi2Bdw": {
+  "cid": "UCpgOtyyZ_JA1wrsMBsi2Bdw",
+  "handle": "@diy_renovate",
+  "ten": "DIY Renovate",
+  "dat": false,
+  "diem": 8.0,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "epoxy floor transformation",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Nhom nguoi nem vo so gang tay dam xuong san nha.",
+  "goi_y_caption": "Bien ca san nha thanh san phu epoxy cuc chat cho fan dam bo! 🥊🔥 #epoxy #floor #boxing #diy",
+  "ly_do": "Xem lại: Video tạo bằng AI giả cảnh thật: người và chữ trên áo bị biến đổi, đổ epoxy và đánh bóng trực tiếp lên hoa hồng vô lý.",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video tạo bằng AI giả cảnh thật: người và chữ trên áo bị biến đổi, đổ epoxy và đánh bóng trực tiếp lên hoa hồng vô lý.",
+   "diem": 2,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [
+     "AI-generated footage shown as real"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "epoxy floor transformation",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Nhom nguoi nem vo so gang tay dam xuong san nha.",
+    "goi_y_caption": "Bien ca san nha thanh san phu epoxy cuc chat cho fan dam bo! 🥊🔥 #epoxy #floor #boxing #diy",
+    "ly_do": "Video DIY bien hoa san nha doc dao, gay an tuong manh va phu hop de lam noi dung giai tri faceless tren TikTok.",
+    "url": "https://www.youtube.com/watch?v=ylEQFUU0kIw",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "epoxy floor DIY",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "DIY epoxy floor with rose petals in hallway",
+    "goi_y_caption": "He turned his hallway into a stunning rose garden using epoxy! 🌹✨ #diy #epoxy #homeimprovement",
+    "ly_do": "Video huong dan lam san epoxy hoa hồng dep, khong co vi pham.",
+    "url": "https://www.youtube.com/watch?v=saa00gl9HOg",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T23:10:22"
+ },
+ "UCO3MXiiRHcFnDFPwz4f7WdQ": {
+  "cid": "UCO3MXiiRHcFnDFPwz4f7WdQ",
+  "handle": "@hypnovisual1",
+  "ten": "HypnoVisual",
+  "dat": false,
+  "diem": 8.0,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "epoxy floor transformation",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Hai người đổ sàn epoxy sáng tạo bóng đá và bóng rổ.",
+  "goi_y_caption": "THIS DOUBLE FLOOR IS CRAZY 😱 Basketball vs Football Epoxy Floor 🏀⚽",
+  "ly_do": "Xem lại: Video là hình ảnh AI tạo ra giả làm thi công sàn epoxy thật (đổ màu cầu vồng phi thực tế, đồ nội thất tự hiện ra, bà cụ bật nhảy lộn nhào).",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video là hình ảnh AI tạo ra giả làm thi công sàn epoxy thật (đổ màu cầu vồng phi thực tế, đồ nội thất tự hiện ra, bà cụ bật nhảy lộn nhào).",
+   "diem": 2,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [
+     "AI-generated footage shown as real"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "epoxy floor transformation",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Hai người đổ sàn epoxy sáng tạo bóng đá và bóng rổ.",
+    "goi_y_caption": "THIS DOUBLE FLOOR IS CRAZY 😱 Basketball vs Football Epoxy Floor 🏀⚽",
+    "ly_do": "Video ngắn trực quan, hướng dẫn DIY sáng tạo sàn epoxy thú vị và phù hợp cho kênh faceless.",
+    "url": "https://www.youtube.com/watch?v=S93AwJlu_Hs",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "epoxy flooring DIY",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Hai người đổ sơn màu đen và trắng lên sàn nhà tạo điểm nhấn mở đầu.",
+    "goi_y_caption": "Sàn epoxy cầu vồng cực đỉnh cho ngôi nhà của bạn! 😱🌈",
+    "ly_do": "Video hướng dẫn làm sàn epoxy nghệ thuật rất thu hút người xem trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=GO-04fVvg3w",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T23:10:51"
+ },
+ "UCNV-n_q2usWRcwnJ9H8tiAg": {
+  "cid": "UCNV-n_q2usWRcwnJ9H8tiAg",
+  "handle": "@bruceburnswoodshop1620",
+  "ten": "BruceBurns Woodshop",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "nha cua / xay dung",
+  "ngach_nho": "sua chua nha cua",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Video mo dau bang canh nguoi tho lot tham trai san de lo phan go ben duoi.",
+  "goi_y_caption": "Kham pha dieu gi an giau ben duoi lop san go cu #woodworking #wood",
+  "ly_do": "Video huong dan sua chua san go tu nhien, noi dung thuc te va thu hut nguoi xem.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay tua nhanh canh thi cong op thach cao that, nhip do nhanh de xem va khong vi pham quy tac.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "sua chua nha cua",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video mo dau bang canh nguoi tho lot tham trai san de lo phan go ben duoi.",
+    "goi_y_caption": "Kham pha dieu gi an giau ben duoi lop san go cu #woodworking #wood",
+    "ly_do": "Video huong dan sua chua san go tu nhien, noi dung thuc te va thu hut nguoi xem.",
+    "url": "https://www.youtube.com/watch?v=Wf5HUME4TnQ",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "drywall installation",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người đàn ông hài hước nhắc nhở thợ thạch cao không nên xem video của anh ấy.",
+    "goi_y_caption": "Quy trình làm thạch cao cực kỳ cuốn hút! #diy #construction #drywall",
+    "ly_do": "Video hướng dẫn làm thạch cao thực tế, chất lượng cao và không vi phạm quy chuẩn nào.",
+    "url": "https://www.youtube.com/watch?v=de2tb5R1ROs",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T23:11:33"
+ },
+ "UC-JKDHIzryzGIFj4SNq84jw": {
+  "cid": "UC-JKDHIzryzGIFj4SNq84jw",
+  "handle": "@hannahveiga",
+  "ten": "Hannah Veiga ",
+  "dat": false,
+  "diem": 8.0,
+  "chu_de_lon": "nghe thuat / thu cong",
+  "ngach_nho": "wood carving and pyrography",
+  "faceless": false,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "I spent 3 months wood carving & burning my happy place",
+  "goi_y_caption": "3 months of hard work for this masterpiece! 🪵🔥 What do you think of this wood carving and pyrography piece? #woodcarving #pyrography #art #diy #creative",
+  "ly_do": "Video chủ yếu có người nói trước máy quay.",
+  "gemini4": null,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "wood carving and pyrography",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "I spent 3 months wood carving & burning my happy place",
+    "goi_y_caption": "3 months of hard work for this masterpiece! 🪵🔥 What do you think of this wood carving and pyrography piece? #woodcarving #pyrography #art #diy #creative",
+    "ly_do": "Video thể hiện quá trình sáng tạo nghệ thuật thủ công tỉ mỉ, hình ảnh đẹp và thu hút người xem.",
+    "url": "https://www.youtube.com/watch?v=9JvjMsBmbPc",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": null,
+    "loi": "{\"dat\": true, \"diem_tiem_nang_fl\": 8, \"chu_de_lon\": \"nghe thuat / thu cong\", \"ngach_nho\": \"pyrography wood burning art\", \"kieu_noi_dung\": \"faceless_visual\", \"can_nghe_loi\": false, \"co_watermark\": fals",
+    "url": "https://www.youtube.com/watch?v=lwmKJpYhuM8",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T23:12:00"
+ },
+ "UC0PqPUOnsqJHr4Cq_2TAAeQ": {
+  "cid": "UC0PqPUOnsqJHr4Cq_2TAAeQ",
+  "handle": "@jaekeldesigns",
+  "ten": "Jaekel Designs",
+  "dat": false,
+  "diem": 8.0,
+  "chu_de_lon": "nghe thuat / thu cong",
+  "ngach_nho": "Vẽ tranh khủng long",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Quá trình vẽ tranh khủng long Indoraptor cực kỳ chi tiết và sống động.",
+  "goi_y_caption": "Trầm trồ với bức tranh vẽ khủng long Indoraptor siêu chân thực trong lịch mùa vọng! 🦖🎨 #art #dinosaur #painting",
+  "ly_do": "Xem lại: Video có logo hoặc dấu của nền tảng khác.",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video co watermark TikTok @dino.ross.paints hien ro va di chuyen xuyen suot clip.",
+   "diem": 3,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [
+     "co watermark TikTok lon"
+    ],
+    "co_watermark": true,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "Vẽ tranh khủng long",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Quá trình vẽ tranh khủng long Indoraptor cực kỳ chi tiết và sống động.",
+    "goi_y_caption": "Trầm trồ với bức tranh vẽ khủng long Indoraptor siêu chân thực trong lịch mùa vọng! 🦖🎨 #art #dinosaur #painting",
+    "ly_do": "Video quá trình vẽ tranh nghệ thuật phù hợp phát triển kênh TikTok faceless.",
+    "url": "https://www.youtube.com/watch?v=vfdSS4-fZKg",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "dinosaur drawing timelapse",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video vẽ khủng long Utahraptor tuyệt đẹp từ nét chì đầu tiên.",
+    "goi_y_caption": "Vẽ khủng long Utahraptor cực ngầu theo yêu cầu của fan! Các bạn đoán xem ngày mai sẽ là con gì nào? 🦖✏️ #dinosaur #art #drawing",
+    "ly_do": "Video ghi lại quá trình vẽ tranh khủng long đẹp mắt, phù hợp reup kênh nghệ thuật.",
+    "url": "https://www.youtube.com/watch?v=B2gwEPjrNZE",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T23:12:38"
+ },
+ "UC9veLGugGBoUHRvL2T9RUYA": {
+  "cid": "UC9veLGugGBoUHRvL2T9RUYA",
+  "handle": "@electronimpressions",
+  "ten": "Electron Impressions",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "khoa hoc / su that",
+  "ngach_nho": "science experiment",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "I used a linear particle accelerator to genetically modify my beans.",
+  "goi_y_caption": "Can you actually genetically modify beans at home like this? 🧬🌱 #science #experiment #gardening",
+  "ly_do": "Video khoa học thú vị, hình ảnh trực quan rõ ràng, thu hút người xem tốt.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Thí nghiệm khoa học thực tế độc đáo, hình ảnh rõ ràng, không cần nghe lời và không có watermark.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "science experiment",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "I used a linear particle accelerator to genetically modify my beans.",
+    "goi_y_caption": "Can you actually genetically modify beans at home like this? 🧬🌱 #science #experiment #gardening",
+    "ly_do": "Video khoa học thú vị, hình ảnh trực quan rõ ràng, thu hút người xem tốt.",
+    "url": "https://www.youtube.com/watch?v=y3oTB1EByn4",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nwo": "particle accelerator experiments",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A CRT TV playing DOOM inside a particle accelerator",
+    "goi_y_caption": "What happens when you put a running computer inside a particle accelerator? #science #doom #experiment",
+    "ly_do": "Video khoa học thú vị và không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=drQPTrEFABo",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-23T23:13:32"
  }
 }

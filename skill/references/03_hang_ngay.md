@@ -42,3 +42,8 @@ py -X utf8 scripts/soi_studio.py 100,980,93        # vài nick lẻ
 - Nick không đọc được = CHƯA KIỂM. Không soi nick người dùng đang mở tay.
 - **Video 141 GIỮ "Only me", KHÔNG xoá** (`tu_xoa_video_bi_go=false`, người dùng chốt 03/12). Chỉ xoá khi người dùng ra lệnh rõ "xoá": `py -X utf8 scripts/xoa_sau_soi.py data/vi_pham_studio/studio_<ngày>.jsonl --tu <mốc bắt đầu soi>` (chỉ vis=2 + status=141, có chốt an toàn, tự ghi `xoa_tay.json`). Script báo "DỪNG …" → để nguyên, báo người dùng; TUYỆT ĐỐI không bấm tay trong Studio để lách.
 - 1 nick bị gõ nhiều video cùng chủ đề → đề xuất đổi kênh (file 02) qua `cho_duyet`.
+
+## 5. Nick 0 fl — tối ưu, đổi chủ đề, quá mức mới đề xuất bỏ (luật 23/12)
+- Nick 0 fl (chưa có follower) KHÔNG cắt ngay: đủ điều kiện chết view (≥7 ngày từ gán kênh, ≥6 video ≥24h, view TV < 300 hoặc ≥14 ngày chưa clip ≥1k, không đang tăng) → `doi_kenh_tu_dong.py` (task 10:40 + 14:40) tự đổi **chủ đề khác** (`doi_kenh_1nick.py --khac-chu-de --tranh-chu-de`, không lặp chủ đề đã thử, ưu tiên ngạch mạnh, xếp trước). Đã dừng A/B giữ kênh đối chứng.
+- Quá mức → đề xuất bỏ (KHÔNG tự tắt): tuổi nick ≥14 ngày + đã đổi kênh ≥1 lần + ≥7 ngày từ lần đổi cuối mà vẫn 0 fl, hoặc tuổi ≥21 ngày → `cho_duyet` mã `bo_nick_0fl` (web "Cần bạn quyết"). Người dùng duyệt bỏ → `py -X utf8 scripts/tat_lich_ds.py <ids> "người dùng bỏ nick 0 fl" --ngung --that` (không xoá, không chuyển folder).
+- Xem nhanh: `py -X utf8 scripts/nick_0fl.py` (mới / chờ đổi / đang thử / đề xuất bỏ) — ngưỡng ở `data/nick_0fl/luat.json`, báo cáo `data/nick_0fl/bao_cao.json`.

@@ -3,11 +3,13 @@ Truoc day moi lan doi kenh phai sao 1 script moi (doi_kenh_9nick_0412 → doi_ke
 
     py -X utf8 scripts/doi_kenh_1nick.py 242                    # THU: in kenh se chon (+ dem Shorts that bang yt-dlp)
     py -X utf8 scripts/doi_kenh_1nick.py 242 --kenh @CraftClassy # THU voi kenh chi dinh
-    py -X utf8 scripts/doi_kenh_1nick.py 242 --that [--kenh @x] [--khac-chu-de] [--ly-do "..."]
+    py -X utf8 scripts/doi_kenh_1nick.py 242 --that [--kenh @x] [--khac-chu-de] [--tranh-chu-de "cd1|cd2"] [--ly-do "..."]
 
 Chon kenh: kho_kenh.da_duyet() (da duyet OK, CHUA nam trong app may nay + cac may khac trong cum, khong chu de cam),
-  chi kenh Shorts (chia_phan=False), tieng Anh >= 0.9, hindi = 0, mau >= 30 Shorts; mac dinh CUNG chu de kenh cu (--khac-chu-de de doi chu de);
-  sap trung vi view giam dan. Truoc khi lam that DEM SHORTS THAT bang yt-dlp (bai hoc 05/12: #20 gan kenh 11 Shorts) — < 30 thi thu kenh ke tiep.
+  chi kenh Shorts (chia_phan=False), tieng Anh >= 0.9, hindi = 0, mau >= 30 Shorts; mac dinh CUNG chu de kenh cu
+  (--khac-chu-de: chi lay chu de KHAC, uu tien ngach dang manh roi moi chu de khac chua thu - luat nick 0 fl 23/12;
+   --tranh-chu-de: bo qua cac chu de da thu);
+  sap trung vi view giam dan. Truoc khi lam that DEM SHORTS THAT bang yt-dlp (bai hoc 05/12: #20 gan kenh 11 Shorts) - < 30 thi thu kenh ke tiep.
 Lam that = doi_kenh_2nick_0512.mot_nick (sao luu lich data/sao_luu_doi_kenh/, xoa hang cho cu, nap Shorts, ep contentType short,
   thu tai, du >= 30 video moi BAT lai; thieu thi de TAT cho nguoi dung xem) roi ghi so kenh_youtube.json + link_DA_DUNG.txt.
 AN TOAN: bo acc da ban / folder ban-tat / lich dang tat; ne +-15 phut gio dang (mot_nick tu cho). DOI KENH LA VIEC PHAI HOI NGUOI DUNG
@@ -75,20 +77,32 @@ def nick(pid: int):
     return {"tiktok": ten, "url_cu": r[1], "chu_de_cu": phan.get("chu_de")}
 
 
-def ung_vien(chu_de_cu, handle=None, khac_chu_de=False):
+def ung_vien(chu_de_cu, handle=None, khac_chu_de=False, tranh_chu_de=None):
     ds = [x for x in kho_kenh.da_duyet() if not x.get("chia_phan") and (x.get("en") or 0) >= 0.9 and not x.get("hindi")
           and (x.get("so_shorts_mau") or 0) >= 30]
     if handle: return [x for x in ds if (x.get("handle") or "").lower() == handle.lower()]
     import lua_chu_de
     so = lua_chu_de.so_moi()
     ts = lua_chu_de.uu_tien(kho_kenh.doc_danh_gia_cd()["trong_so"],so)
+    tranh = {lua_chu_de.ten(x) for x in (tranh_chu_de or []) if x}
+    if tranh:
+        ds = [x for x in ds if lua_chu_de.ten(x.get("chu_de")) not in tranh]
     if chu_de_cu:
         cung = [x for x in ds if x.get("chu_de") == chu_de_cu]
         # 13/12 (Tang truong): doi sang chu de khac CHI lay ngach dang thang — truoc day lay kenh to nhat bat ky (#67 nhan kenh Roblox)
         khac = [x for x in ds if lua_chu_de.ten(x.get("chu_de")) != lua_chu_de.ten(chu_de_cu)
                 and lua_chu_de.lech_ngach(x,so)>=0
                 and float(ts.get(x.get("chu_de"),1.2 if x.get("chu_de") in NGACH_THANG else 0))>=1.2]
-        ds = (khac or cung) if khac_chu_de else (cung or khac)
+        if khac_chu_de:
+            # 23/12 (luat nick 0 fl): doi CHU DE that su - khac chu de cu, khong quay lai cung chu de.
+            # Uu tien ngach dang manh (khac o tren); het thi lay chu de KHAC chua thu co trong so > 0 (khong ket vi kho khan).
+            khac_rong = [x for x in ds if lua_chu_de.ten(x.get("chu_de")) != lua_chu_de.ten(chu_de_cu)
+                         and float(ts.get(x.get("chu_de")) or 0) > 0]
+            ds = khac or khac_rong
+            tot = {x["cd"]:x["diem"] for x in so.get("manh", [])}
+            return sorted(ds,key=lambda x:(-tot.get(lua_chu_de.ten(x.get("chu_de")),0),
+                                           -float(ts.get(x.get("chu_de")) or 0), lua_chu_de.thu_tu(x,so)))
+        ds = cung or khac
     # 08/12 de xuat D: kenh NHO < 50k sub truoc, roi trung vi view
     tot = {x["cd"]:x["diem"] for x in so.get("manh", [])}
     return sorted(ds,key=lambda x:(-tot.get(lua_chu_de.ten(x.get("chu_de")),0),lua_chu_de.thu_tu(x,so)))
@@ -126,7 +140,8 @@ def main(a):
     k = m.kiem_truoc(db_app.ket_noi(), {"pid": pid}, m.da_ban())
     if k.get("canh"): print(f"#{pid}: ⚠ {'; '.join(k['canh'])}")
     if any("KHÔNG làm" in w for w in k.get("canh", [])): return 1
-    ds = ung_vien(n["chu_de_cu"], handle, "--khac-chu-de" in a)
+    tranh = [x.strip() for x in (a[a.index("--tranh-chu-de") + 1].split("|") if "--tranh-chu-de" in a else []) if x.strip()]
+    ds = ung_vien(n["chu_de_cu"], handle, "--khac-chu-de" in a, tranh)
     print(f"#{pid} @{n['tiktok']} | kênh cũ {n['url_cu']} | chủ đề {n['chu_de_cu']} | {len(ds)} kênh ứng viên")
     chon = None
     for x in ds[:6]:
@@ -137,6 +152,8 @@ def main(a):
     if n["chu_de_cu"] and chon.get("chu_de") != n["chu_de_cu"] and "--khac-chu-de" not in a and not handle:
         # 08/12: het kenh cung chu de → truoc day tu lay kenh chu de khac khong bao (#588 quan su nhan kenh nha cua)
         print(f"Hết kênh cùng chủ đề {n['chu_de_cu']} (kênh tốt nhất là {chon.get('chu_de')}) → không đổi; thêm --khac-chu-de nếu muốn."); return 1
+    if "--khac-chu-de" in a and not handle and n["chu_de_cu"] and chon.get("chu_de") == n["chu_de_cu"]:
+        print(f"Không có kênh KHÁC chủ đề {n['chu_de_cu']} (ứng viên trả về vẫn cùng chủ đề) → không đổi."); return 1
     print(f"→ chọn {chon['handle']}")
     if not that: print("THỬ — thêm --that để làm thật (chỉ khi người dùng đã duyệt đổi kênh nick này)"); return 0
     # 22/12: thu tai TRUOC khi doi. Truoc: doi kenh + xoa hang cho xong moi thu → YouTube chan la nick bi de TAT lich (11 nick 22/12)

@@ -43,6 +43,27 @@ class QuyenWeb(unittest.TestCase):
             self.assertEqual(self.lay(f"/may/{kia}/app/api/do", {"Cf-Connecting-Ip": "1.2.3.4"}), 200)
             for d in ("/quyen", "/api/quyen", "/chat", "/lenh"): self.assertEqual(self.lay(d, {"X-Qua-Cum": "1", "X-Vai": "xem"}), 403, d)
 
+    def test_web_cu_ve_app(self):
+        """23/12 bo web kieu cu: link cu dua ve /app, ke ca qua /may/<ma>/; thiet bi chua duyet van gap trang xin vao."""
+        import cum
+        toi = cum.may_nay()["ma_may"]; kia = "M2" if toi == "M1" else "M1"
+        with patch.object(web_quyen, "tra", return_value={"trang_thai": "duyet", "vai": "xem"}), patch.object(wb.XuLy, "log_message"), \
+             patch.object(wb, "_may_cum", return_value={"M1": "100.64.0.1:1", "M2": "100.64.0.2:1"}):
+            for d in ("/", "/index.html", "/bang", "/ca-cum"):
+                self.assertEqual(self.lay(d, {}), 303, d)
+                for t in ("", f"/may/{toi}", f"/may/{kia}"): self.assertEqual(self.lay(t + d, {"Cf-Connecting-Ip": "1.2.3.4"}), 303, t + d)
+            self.assertEqual(self.lay("/tab/baihoc", {}), 404)
+            self.assertEqual(self.lay("/muc/giaithich", {}), 200)
+        with patch.object(web_quyen, "tra", return_value=None), patch.object(wb.XuLy, "log_message"):
+            self.assertEqual(self.lay("/", {"Cf-Connecting-Ip": "1.2.3.4"}), 200)
+
+    def test_lenh_nhanh_con_4_nut(self):
+        import web_lenh
+        self.assertEqual(set(web_lenh.LENH), {"dang_bu", "nick_moi", "cong_ty", "hoi_sinh_proxy_yt"})
+        for v in web_lenh.LENH.values():
+            for x in v[4]:
+                if x.startswith("scripts/"): self.assertTrue(os.path.exists(os.path.join(wb.DA, x)), x)
+
     def test_wifi_nha_khong_phai_noi_bo(self):
         import ipaddress as i
         with patch.object(wb, "_may_cum", return_value={"M2": "100.105.1.2:8686"}):

@@ -38,8 +38,6 @@ import cho_duyet as cd  # noqa: E402  (08/12: viec can ban / AI theo doi)
 
 DA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BANG = os.path.join(DA, "data", "cong_ty", "bang_dieu_khien.html")
-CU_QUA = 70 * 60
-_lan_chay_cuoi = [0.0]
 _khoa = threading.Lock()
 _cache_task = {"luc": 0.0, "ds": []}
 _khoa_tinh = threading.Lock()   # /api/web-tinh: 1 lan ve 1 luc
@@ -236,17 +234,6 @@ def ds_bao_cao() -> list[tuple[str, str, float]]:
             if rel in thay: continue
             thay.add(rel); ra.append((nhom, rel, os.path.getmtime(f)))
     return sorted(ra, key=lambda x: -x[2])
-
-
-def lam_moi_neu_cu() -> None:
-    try: tuoi = time.time() - os.path.getmtime(BANG)
-    except OSError: tuoi = CU_QUA + 1
-    with _khoa:
-        if tuoi < CU_QUA or time.time() - _lan_chay_cuoi[0] < 600: return
-        _lan_chay_cuoi[0] = time.time()
-    py = sys.executable.replace("pythonw.exe", "python.exe")
-    subprocess.Popen([py, "-X", "utf8", os.path.join(DA, "scripts", "cong_ty.py")], cwd=DA,
-                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=0x08000000)
 
 
 def task_windows() -> list[dict]:
@@ -560,7 +547,7 @@ def tab_cum() -> str:
     cong = f'<tr><td><b>CẢ CỤM</b></td><td></td><td><b>{tong["nick_doc"]}</b></td><td><b>{tong["bat_lich"]}</b></td><td><b>{tong["tong_fl"]}</b><small>+{tong["tang_fl_1n"]}</small></td><td><b>{tong["ok24"]} / {tong["loi24"]}</b></td><td></td></tr>' if len(ds) > 1 else ""
     return (f'<div class="khoi"><h2>🖥 Cụm máy <small>({len(ds)} máy)</small></h2><div class="cuon"><table>{th}<tbody>{"".join(hang)}{cong}</tbody></table></div>'
             '<small class="mo">Các máy ngang hàng, mỗi máy nuôi nick riêng. "khác máy kia" = phiên bản code hai máy đang lệch nhau. '
-            'Xem gộp mọi máy (cần quyết, báo cáo, bài học): <a href="' + ("../../index.html" if CHE_DO_TINH[0] else "/ca-cum") + '">🏢 Cả cụm</a></small></div>')
+            'Xem gộp mọi máy (cần quyết, báo cáo, bài học): <a href="' + ("../../index.html" if CHE_DO_TINH[0] else "/app") + '">🏢 Cả cụm</a></small></div>')
 
 
 # 02/12 soat: tim kenh doi 23:00 → 18:30 de task 21:30 duyet ngay trong toi
@@ -568,8 +555,8 @@ def tab_tong() -> str:
     """04/12: tong quan ve tu so_lieu.json; chua co file → hien bang cu (iframe)."""
     nd = wtq.tab_tong_quan(cd.chia(jdoc("data/cho_duyet.json", {}) or {})[0])
     if nd: return nd
-    src = "bang.html" if CHE_DO_TINH[0] else "/bang"
-    return f'<iframe id="khung" src="{src}" title="Bảng tổng quan"></iframe>'
+    if not CHE_DO_TINH[0]: return '<div class="khoi">Chưa có số liệu, máy tự tính lại mỗi giờ.</div>'
+    return '<iframe id="khung" src="bang.html" title="Bảng tổng quan"></iframe>'
 
 
 def tab_video_view() -> str:
@@ -868,6 +855,7 @@ def trang_xem(rel: str) -> bytes | None:
 import re as _re
 
 TEN_MIEN_WEB = "congty.kienhieu.id.vn"
+DUONG_WEB_CU = ("/", "/index.html", "/bang", "/ca-cum")   # 23/12 nguoi dung "don di": bo web kieu cu, link cu dua ve /app
 
 
 def _nguon_hop_le(origin: str | None) -> bool:
@@ -1084,16 +1072,15 @@ class XuLy(BaseHTTPRequestHandler):
                 import cum
                 toi = cum.may_nay()["ma_may"]
             except Exception: toi = ""
-            if u.path in ("/", "/index.html"):
-                self.send_response(302); self.send_header("Location", "/app"); self.end_headers(); return
-            if u.path == "/ca-cum": self._ma_trang = toi
-            elif u.path.startswith("/may/"):
+            if u.path in DUONG_WEB_CU: return self._chuyen("/app")
+            if u.path.startswith("/may/"):
                 phan = u.path[5:].split("/", 1); ma = phan[0]; con = "/" + (phan[1] if len(phan) > 1 else "")
                 con += ("?" + u.query) if u.query else ""
                 cp = "/" + (phan[1] if len(phan) > 1 else "")   # 16/12 audit: kiem quyen LAI sau khi bo tien to /may/<ma>
                 # 23/12: /may/M2/may/M1/quyen va /may/M2//quyen lot qua (may kia chuyen tiep nguoc, coi la noi bo) → chi cho duong sach
                 if cp.startswith(("//", "/may/")) or cp.startswith("/api/") or cp == "/tom-tat" or (cp in ("/quyen", "/quyen-so") and self._vai != "chu"):
                     return self._gui(403, b"403", "text/plain")   # truoc: /may/M1/api/dang-ky, /may/M2/quyen lot qua
+                if cp in DUONG_WEB_CU: return self._chuyen("/app")
                 if ma != toi:
                     dc = _may_cum().get(ma)
                     if not dc: return self._gui(404, f"Không có máy {ma}".encode(), "text/plain; charset=utf-8")
@@ -1130,16 +1117,7 @@ class XuLy(BaseHTTPRequestHandler):
                 self._ma_trang = ma
                 return self._gui(200, b, kieu)
             u = urlparse(con)
-        if u.path in ("/", "/index.html"):
-            lam_moi_neu_cu(); return self._gui(200, nho_tam("trang_chinh", 20, trang_chinh))
-        if u.path.startswith("/tab/"):
-            k = u.path[5:]
-            b = nho_tam("tab_" + k, 60, lambda: phan_tab(k)) if any(x[0] == k and x[4] for x in TABS) else None
-            return self._gui(200, b) if b else self._gui(404, "Không có tab này".encode())
-        if u.path == "/bang":
-            try:
-                with open(BANG, "rb") as f: return self._gui(200, f.read().replace(b'<meta http-equiv="refresh" content="600">', b""))
-            except OSError: return self._gui(503, "Đang tạo bảng lần đầu, chờ 1 phút rồi tải lại...".encode())
+        if u.path in DUONG_WEB_CU: return self._chuyen("/app")
         if u.path in ("/app", "/can-quyet", "/them", "/app/api/live", "/app/api/do", "/nghien-cuu",
                       "/app/api/thi-nghiem", "/app/api/chu-de", "/app/api/nghien-cuu", "/app/api/lo", "/app/api/luot-ai", "/app/api/gemini", "/app/api/han-muc", "/app/api/thong-bao"):   # 12/12: app dien thoai
             import web_app as wa
@@ -1226,9 +1204,6 @@ class XuLy(BaseHTTPRequestHandler):
         if u.path == "/xem":
             b = trang_xem(parse_qs(u.query).get("f", [""])[0])
             return self._gui(200, b) if b else self._gui(404, "Không xem được file này".encode())
-        if u.path == "/ca-cum":
-            import web_cum
-            return self._gui(200, web_cum.trang_ca_cum(nho_tam("ds_song", 60, web_cum.ds_song), tinh=False))
         if u.path == "/tom-tat":
             return self._gui(200, an_nhay_cam(doc("data/cong_ty/tom_tat.md")).encode("utf-8"), "text/plain; charset=utf-8")
         # --- API cho cum nhieu may (scripts/cum.py), chi mang nha / Tailscale ---

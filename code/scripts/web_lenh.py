@@ -19,36 +19,15 @@ PY = [sys.executable, "-X", "utf8"]
 KHONG_CUA_SO = 0x08000000
 
 # ma: (nhom, ten, mo ta, kieu, lenh)  kieu: "doc" = chay cho ket qua (<=120s) | "nen" = chay nen
+# 23/12 nguoi dung "don di": 18 nut → 4 (14 nut chua bam lan nao). Ban cu: data/sao_luu/don_gon_2312/
 LENH = {
-    "goi_so": ("Xem", "📦 Gói số hôm nay", "Đèn + cảnh báo + chỉ số 7 ngày (như AI đọc)", "doc", PY + ["scripts/goi_so_ai.py"]),
-    "cum": ("Xem", "🏢 Số cả cụm", "So các máy cạnh nhau", "doc", PY + ["scripts/cum.py"]),
-    "thi_nghiem": ("Xem", "🧪 Thí nghiệm (bảng)", "Danh sách thí nghiệm + kết luận máy tự so", "doc", PY + ["scripts/web_do.py", "thi-nghiem"]),
-    "luot_ai": ("Xem", "🤖 Tính lại lượt AI", "Đếm token Claude 21 ngày của máy này", "doc", PY + ["scripts/luot_ai.py"]),
-    "canh_app": ("Kiểm", "🩺 Kiểm app (chạy thử)", "App sống? lịch có đăng? proxy YouTube? — chỉ kiểm, không sửa", "doc", PY + ["scripts/canh_app.py"]),
-    "tu_kiem": ("Kiểm", "✅ Tự kiểm số liệu", "Số liệu đã chuẩn chưa / nghi lỗi", "doc", PY + ["scripts/tu_kiem.py", "--gon"]),
-    "cong_ty": ("Làm", "🔄 Cập nhật số ngay", "Tính lại số công ty (bình thường mỗi giờ)", "nen", PY + ["scripts/cong_ty.py"]),
-    "nick_moi": ("Làm", "🆕 Nhận nick mới ngay", "Chạy task 'nick mới' (bình thường 8:00 và 20:00): đăng nhập, gắn kênh, ngâm", "nen",
-                 ["powershell", "-NoProfile", "-Command", "Start-ScheduledTask -TaskName 'TiktokManager - nick moi moi gio'"]),
-    "tim_kenh": ("Làm", "🔎 Tìm kênh ngay", "Chạy task tìm kênh nguồn (bình thường 18:30)", "nen",
-                 ["powershell", "-NoProfile", "-Command", "Start-ScheduledTask -TaskName 'TiktokManager - tim kenh dem'"]),
-    "dieu_tiet": ("Làm", "⚖️ Điều tiết bài ngay", "Chạy task điều tiết số bài (bình thường 10:45, 13:10)", "nen",
-                  ["powershell", "-NoProfile", "-Command", "Start-ScheduledTask -TaskName 'TiktokManager - dieu tiet bai 8h10 13h10'"]),
-    "gemini_kiem": ("Gemini + YouTube", "🤖 Kiểm khóa & quota Gemini/YT", "Kiểm tra kết nối Gemini API, YouTube API và Antigravity CLI", "doc",
-                    PY + ["scripts/gemini_youtube.py", "trang-thai"]),
-    "gemini_soat": ("Gemini + YouTube", "🎬 Gemini xem 10 kênh mới", "Cho Gemini xem video thật và lọc 10 kênh đang chờ duyệt", "nen",
-                    PY + ["scripts/gemini_youtube.py", "soat-kho", "--so", "10", "--that"]),
-    "gemini_bung_no": ("Gemini + YouTube", "🔥 Gemini phân tích video nổ", "Xem 5 video đang nổ nhất để rút hook 3s & gợi ý nhân rộng", "nen",
-                       PY + ["scripts/gemini_youtube.py", "phan-tich-bung-no", "--so", "5", "--that"]),
-    "hoi_sinh_proxy_yt": ("Vận hành", "🔌 Hồi sinh Proxy YouTube", "Bấm Kiểm tra trong app để gỡ proxy bị ghi chết oan", "nen",
-                          PY + ["scripts/hoi_sinh_proxy_yt.py", "--that", "--ep"]),
-    "dang_bu": ("Vận hành", "🔁 Đăng bù bài lỗi ngay", "Chạy đăng bù các lượt lỗi hôm nay", "nen",
+    "dang_bu": ("Chạy ngay", "🔁 Đăng bù bài lỗi ngay", "Chạy đăng bù các lượt lỗi hôm nay", "nen",
                 PY + ["scripts/dang_bu.py", "--that"]),
-    "soat_tich_xanh": ("Vận hành", "✅ Giải phóng kênh kẹt tích xanh", "Tự duyệt các ca tích xanh khác tên rõ ràng", "nen",
-                       PY + ["scripts/kiem_tich_xanh.py", "--tu-giai-xem", "--that"]),
-    "san_kenh_no": ("Nghiên cứu", "🎯 Săn kênh anh em từ nick nổ", "Sinh từ khoá từ video đang nổ, tìm kênh cùng công thức", "nen",
-                    PY + ["scripts/san_kenh_no.py", "--that", "--so-key", "6", "--so-kenh", "15"]),
-    "nghien_cuu_yt": ("Nghiên cứu", "🔬 Nghiên cứu ngách YouTube + TikTok trống", "Quét top Shorts 1 chủ đề đang thiếu kênh và nạp kênh trống vào kho", "nen",
-                      PY + ["scripts/nghien_cuu_yt.py", "--tu-dong", "--nhap-kho"]),
+    "nick_moi": ("Chạy ngay", "🆕 Nhận nick mới ngay", "Đăng nhập, gắn kênh, ngâm (bình thường 8:00 và 20:00)", "nen",
+                 ["powershell", "-NoProfile", "-Command", "Start-ScheduledTask -TaskName 'TiktokManager - nick moi moi gio'"]),
+    "cong_ty": ("Chạy ngay", "🔄 Cập nhật số ngay", "Tính lại số trên web (bình thường mỗi giờ)", "nen", PY + ["scripts/cong_ty.py"]),
+    "hoi_sinh_proxy_yt": ("Chạy ngay", "🔌 Hồi sinh proxy YouTube", "Bấm Kiểm tra trong app để gỡ proxy bị ghi chết oan", "nen",
+                          PY + ["scripts/hoi_sinh_proxy_yt.py", "--that", "--ep"]),
 }
 LOG = os.path.join(DA, "data", "web_lenh", "nhat_ky.jsonl")
 

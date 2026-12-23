@@ -4,7 +4,7 @@ Khong in tai khoan/mat khau proxy, chi in dai IP."""
 import collections, concurrent.futures as cf, datetime as dt, json, os, re, subprocess, sys
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
 sys.stdout.reconfigure(encoding="utf-8")
-import gemini_youtube as g
+import db_app
 TEP = os.path.join(DA, "data", "canh_app", "proxy_yt_doc_duoc.json")
 VID = ["dQw4w9WgXcQ", "GFRNzDxePKQ", "nKY0klO9Kuk"]
 
@@ -25,11 +25,20 @@ def dai(px):
     m = re.search(r"(\d+\.\d+\.\d+)\.\d+", px or ""); return m.group(1) if m else ("mang may" if not px else "ten mien")
 
 
+def tat_ca():
+    """→ (moi proxy trong app, tap dang bi app ghi 'chet')."""
+    c = db_app.ket_noi()
+    try: d = dict(c.execute("select key, value from config where key like 'ytextract_proxy%'"))
+    finally: c.close()
+    ds = [x.strip() for x in (d.get("ytextract_proxy_list") or "").splitlines() if x.strip()]
+    return ds, set(json.loads(d.get("ytextract_proxy_dead") or "[]"))
+
+
 if __name__ == "__main__":
-    ds = [None, None] + g._proxy_yt_song()
-    with cf.ThreadPoolExecutor(10) as ex: kq = list(ex.map(thu, enumerate(ds)))
+    ds, chet = tat_ca(); ds = [None, None] + ds
+    with cf.ThreadPoolExecutor(6) as ex: kq = list(ex.map(thu, enumerate(ds)))
     tong = collections.defaultdict(collections.Counter)
-    for px, k in kq: tong[dai(px)][k] += 1
+    for px, k in kq: tong[dai(px)][k + (" (app ghi chet)" if px and px.split("@")[-1] in chet else "")] += 1
     print("mang may:", [k for px, k in kq if not px])
     for d, c in sorted(tong.items(), key=lambda x: -sum(x[1].values())): print(" ", d, dict(c))
     tot = [px for px, k in kq if px and k == "OK"]

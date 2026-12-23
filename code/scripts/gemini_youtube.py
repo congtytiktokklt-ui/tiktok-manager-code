@@ -129,6 +129,12 @@ def _proxy_yt_song() -> list[str]:
         ds = [x.strip() for x in (cf.get("ytextract_proxy_list") or "").splitlines() if x.strip()]
         try: chet = set(json.loads(cf.get("ytextract_proxy_dead") or "[]"))
         except ValueError: chet = set()
+        # 23/12: app ghi "chet" NGUOC (M1: 38 cai "song" deu bi YouTube chan, dai 160.187 bi ghi chet lai doc duoc 13/13)
+        # → uu tien danh sach DA DOC DUOC video that (do_proxy_yt_that.py --luu) trong 24 gio
+        do = _doc_json(os.path.join(DA, "data", "canh_app", "proxy_yt_doc_duoc.json"), {}) or {}
+        if do.get("tot") and (dt.datetime.now() - dt.datetime.fromisoformat(do["luc"])).total_seconds() < 86400:
+            tot = [x for x in do["tot"] if x in ds]
+            if tot: return tot
         return [x for x in ds if x.split("@")[-1] not in chet]
     except Exception:
         return []

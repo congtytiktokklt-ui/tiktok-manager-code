@@ -212,6 +212,56 @@ TEN_VN = {"thuy sinh": "thủy sinh", "quan su": "quân sự", "lich su": "lịc
           "nha may / san xuat": "nhà máy/sản xuất",   # 08/12
           "noi that / nha nho": "nội thất/nhà nhỏ ấm cúng", "me va be": "mẹ và bé",
           "xe nho / cam trai trong xe": "xe nhỏ/cắm trại trong xe"}   # 14/12
+# 23/12: ten ngach / nhan cu CO DAU de hien tren web (khoa trong du lieu giu nguyen khong dau)
+TEN_NGACH = {
+    "thuc pham nha may": "thực phẩm nhà máy", "ren / duc cong nghiep": "rèn/đúc công nghiệp", "cnc / gia cong": "CNC/gia công", "nha may chung": "nhà máy chung",
+    "ca betta": "cá betta", "be thuy sinh / aquascape": "bể thủy sinh", "tom / oc canh": "tôm/ốc cảnh", "ho ca koi": "hồ cá koi", "ca bien / san ho": "cá biển/san hô", "ca canh chung": "cá cảnh chung",
+    "doan tu / homecoming": "đoàn tụ", "hai quan doi / drill sergeant": "hài quân đội", "may bay chien dau": "máy bay chiến đấu", "dac nhiem / seal / sas": "đặc nhiệm", "hai quan / tau chien": "hải quân/tàu chiến",
+    "vu khi / xe tang": "vũ khí/xe tăng", "duyet binh / huan luyen": "duyệt binh/huấn luyện", "quan doi chung": "quân đội chung",
+    "nguoi tien su / co dai": "người tiền sử/cổ đại", "ai cap / la ma / co dai": "Ai Cập/La Mã", "trung co / hiep si / vua": "trung cổ/hiệp sĩ", "lich su My / mien tay": "lịch sử Mỹ/miền Tây",
+    "anh xua / the gioi xua": "ảnh xưa/thế giới xưa", "bi an lich su": "bí ẩn lịch sử",
+    "trick shot": "trick shot", "bong ro": "bóng rổ", "golf": "golf", "vo / boxing": "võ/boxing", "skate / bmx / parkour": "trượt ván/BMX/parkour", "the thao mao hiem": "thể thao mạo hiểm",
+    "bong chay / bong bau duc": "bóng chày/bóng bầu dục", "the thao chung": "thể thao chung",
+    "xe nho thanh nha am cung": "xe nhỏ thành nhà ấm cúng", "cam trai trong xe": "cắm trại trong xe", "van / camper am cung": "xe van/camper ấm cúng",
+    "nha nho / tiny house": "nhà nhỏ", "cai tao phong / makeover": "cải tạo phòng", "noi that / trang tri": "nội thất/trang trí", "nha dep / tour nha": "nhà đẹp/tour nhà",
+    "bau bi / sinh con": "bầu bí/sinh con", "em be / so sinh": "em bé/sơ sinh", "nuoi day con / parenting": "nuôi dạy con", "do dung em be": "đồ dùng em bé",
+    "khach san / bay / hang sang": "khách sạn/chuyến bay", "van life / road trip": "sống trên xe/road trip", "canh dep / dia danh": "cảnh đẹp/địa danh", "thanh pho / dao pho": "thành phố/dạo phố",
+    "van hoa / dat nuoc": "văn hóa/đất nước", "du lich chung": "du lịch chung",
+    "may cong trinh": "máy công trình", "xay nha / cong truong": "xây nhà/công trường", "cai tao / renovation": "cải tạo nhà", "san vuon / bai co": "sân vườn/bãi cỏ",
+    "cau ca": "câu cá", "bushcraft / sinh ton": "kỹ năng đi rừng", "cam trai": "cắm trại", "dong vat hoang da": "động vật hoang dã", "tim kho bau / do kim loai": "tìm kho báu/dò kim loại", "rung / thien nhien": "rừng/thiên nhiên",
+    "meo": "mèo", "cho": "chó", "cuu ho dong vat": "cứu hộ động vật", "chim / vet": "chim/vẹt", "bo sat": "bò sát", "trang trai": "trang trại", "dong vat chung": "động vật chung",
+    "asmr nau an / pov": "ASMR nấu ăn/POV", "an thu / review": "ăn thử/review", "banh / do ngot": "bánh/đồ ngọt", "do an duong pho": "đồ ăn đường phố", "bbq / thit nuong": "BBQ/thịt nướng", "cong thuc nhanh": "công thức nhanh",
+    "in 3D": "in 3D", "ren / kim loai": "rèn/kim loại", "go / dieu khac go": "gỗ/điêu khắc gỗ", "dat set / gom": "đất sét/gốm", "ve tranh": "vẽ tranh", "theu / dan / may": "thêu/đan/may", "origami / giay": "gấp giấy", "lam mong / nail art": "làm móng",
+    "meo nha bep": "mẹo nhà bếp", "dung cu / gadget": "dụng cụ/đồ công nghệ", "sua chua / tu lam": "sửa chữa/tự làm", "meo song": "mẹo cuộc sống",
+    "xe RC": "xe điều khiển", "xe tai / may keo": "xe tải/máy kéo", "xe may / dirt bike": "xe máy", "may moc / nha may": "máy móc/nhà máy", "o to / do xe": "ô tô/độ xe",
+    "rua tham / pressure wash": "giặt thảm/xịt rửa", "cat dong luc / slime": "cát động lực/slime", "phuc hoi / restoration": "phục hồi đồ cũ", "don dep / ve sinh": "dọn dẹp/vệ sinh", "cat / thai / ep": "cắt/thái/ép", "satisfying chung": "satisfying chung",
+    "vu tru / thien van": "vũ trụ/thiên văn", "co the nguoi": "cơ thể người", "thi nghiem": "thí nghiệm", "what if / gia thuyet": "giả thuyết", "su that thu vi": "sự thật thú vị",
+    "prank camera an": "prank camera ẩn", "prank duong pho": "prank đường phố", "troll": "troll", "prank chung": "prank chung",
+    "thu thach an uong": "thử thách ăn uống", "thu thach suc manh": "thử thách sức mạnh", "thu thach chung": "thử thách chung", "phong van duong pho": "phỏng vấn đường phố",
+    "gta": "GTA", "game kinh di": "game kinh dị", "game ban sung": "game bắn súng", "gaming chung": "gaming chung", "calisthenics": "calisthenics", "gym / ta": "gym/tạ", "nhay": "nhảy",
+    "fail": "fail", "skit / hai kich": "hài kịch", "meme / phan ung": "meme/phản ứng", "hai chung": "hài chung"}
+TEN_NHAN = {   # nhan gan kenh cu
+    "quan su - chien tranh": "quân sự - chiến tranh", "meo vat - DIY": "mẹo vặt - DIY", "thien nhien - sinh ton": "thiên nhiên - sinh tồn", "hai - fail": "hài - fail", "xe - may moc": "xe - máy móc",
+    "ve - nghe thuat": "vẽ - nghệ thuật", "satisfying - phuc hoi": "satisfying - phục hồi", "nau an - cong thuc": "nấu ăn - công thức", "thu cung - dong vat": "thú cưng - động vật",
+    "nha cua - xay dung": "nhà cửa - xây dựng", "the thao - ky nang": "thể thao - kỹ năng", "ren - thu cong": "rèn - thủ công", "the hinh - suc khoe": "thể hình - sức khỏe",
+    "nha may - san xuat": "nhà máy - sản xuất", "in 3D - che tao": "in 3D - chế tạo", "lich su - chuyen xua": "lịch sử - chuyện xưa", "may cong trinh - xay dung": "máy công trình - xây dựng",
+    "khoa hoc - su that": "khoa học - sự thật", "du lich - kham pha": "du lịch - khám phá", "trang trai - nong trai": "trang trại - nông trại", "ao thuat - mo hinh": "ảo thuật - mô hình",
+    "noi that - nha nho am cung": "nội thất - nhà nhỏ ấm cúng", "xe nho - cam trai": "xe nhỏ - cắm trại", "nau an short - asmr": "nấu ăn - ASMR", "hang khong - may bay": "hàng không - máy bay",
+    "xep hang - ai hon ai": "xếp hạng - ai hơn ai", "hoat hinh 3D ke chuyen": "hoạt hình 3D kể chuyện", "dung hay sai - ung xu": "đúng hay sai - ứng xử", "dao duc - ban chon gi": "đạo đức - bạn chọn gì",
+    "me va be - nuoi con": "mẹ và bé - nuôi con", "tua nhanh - bien doi": "tua nhanh - biến đổi", "do go - nhua epoxy": "đồ gỗ - nhựa epoxy", "gom su - thoi thuy tinh": "gốm sứ - thổi thủy tinh",
+    "tre nhay": "trẻ: nhảy", "tre gaming": "trẻ: gaming", "tre prank - troll": "trẻ: prank/troll", "tre thu thach": "trẻ: thử thách", "tre gym - calisthenics": "trẻ: gym", "game vui": "game vui"}
+
+
+def ten_hien(ten) -> str:
+    """Ten co dau de hien len web; khong co trong bang thi giu nguyen."""
+    ten = str(ten or "")
+    return TEN_NGACH.get(ten) or TEN_VN.get(ten) or TEN_NHAN.get(ten) or ten
+
+
+def bang_ten() -> dict:
+    return {k: v for k, v in {**TEN_NHAN, **TEN_VN, **TEN_NGACH}.items() if k != v}
+
+
 # 16/12: bang anh xa chuan dung chung giua web_do, kho_kenh, gemini_youtube
 NHAN_CU_SANG_LON = {
     "quan su - chien tranh": "quân sự", "meo vat - DIY": "mẹo vặt/DIY", "thien nhien - sinh ton": "sinh tồn/câu cá", "hai - fail": "hài",

@@ -5,7 +5,7 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[1] / "data"
 
-TN_FILES = ["thi_nghiem_hashtag_cu_0612.json", "thi_nghiem_hashtag_tran75.json", "thi_nghiem_kenh_nho.json",
+TN_FILES = ["thi_nghiem_tai_truoc_2312.json", "thi_nghiem_hashtag_cu_0612.json", "thi_nghiem_hashtag_tran75.json", "thi_nghiem_kenh_nho.json",
             "thi_nghiem_gio_0812.json", "thi_nghiem_chu_de_lon_0712.json"]
 
 def tn_dang_chay(tep=None):

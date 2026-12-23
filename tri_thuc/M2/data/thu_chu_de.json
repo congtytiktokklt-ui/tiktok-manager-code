@@ -87,10 +87,11 @@
    "bat_dau_thu": "2026-12-06"
   },
   "dung hay sai - ung xu": {
-   "trang_thai": "tim_kenh",
+   "trang_thai": "dang_thu",
    "bat_dau": "2026-12-05",
    "so_nick_muc": 6,
-   "ly_do": "nguoi dung 05/12 tranh cai vo hai: ung xu, tip, cho nguoi xem cai nhau; chi kenh quay that, KHONG tre em, KHONG nguoi trung"
+   "ly_do": "nguoi dung 05/12 tranh cai vo hai: ung xu, tip, cho nguoi xem cai nhau; chi kenh quay that, KHONG tre em, KHONG nguoi trung",
+   "bat_dau_thu": "2026-12-23"
   },
   "thi nghiem - cai nao thang": {
    "trang_thai": "dang_thu",
@@ -100,10 +101,11 @@
    "bat_dau_thu": "2026-12-07"
   },
   "dao duc - ban chon gi": {
-   "trang_thai": "tim_kenh",
+   "trang_thai": "dang_thu",
    "bat_dau": "2026-12-05",
    "so_nick_muc": 6,
-   "ly_do": "nguoi dung 05/12 tranh cai vo hai: cau hoi dao duc hoat hinh, khong nguoi that"
+   "ly_do": "nguoi dung 05/12 tranh cai vo hai: cau hoi dao duc hoat hinh, khong nguoi that",
+   "bat_dau_thu": "2026-12-23"
   },
   "su that gay soc - lam tuong": {
    "trang_thai": "dang_thu",
@@ -141,10 +143,11 @@
    "bat_dau_thu": "2026-12-14"
   },
   "me va be - nuoi con": {
-   "trang_thai": "tim_kenh",
+   "trang_thai": "dang_thu",
    "bat_dau": "2026-12-14",
    "so_nick_muc": 10,
-   "ly_do": "14/12 nguoi dung yeu cau: chu de me va be (khan gia me tre My); chi kenh nguoi lon nuoi con, KHONG hoat hinh tre em; 14/12 YouTube: kenh lon deu da co TikTok / Nam A / hoat hinh tre em → 0 kenh dat, de dem tim tiep"
+   "ly_do": "14/12 nguoi dung yeu cau: chu de me va be (khan gia me tre My); chi kenh nguoi lon nuoi con, KHONG hoat hinh tre em; 14/12 YouTube: kenh lon deu da co TikTok / Nam A / hoat hinh tre em → 0 kenh dat, de dem tim tiep",
+   "bat_dau_thu": "2026-12-23"
   },
   "tua nhanh - bien doi": {
    "trang_thai": "tim_kenh",
@@ -503,6 +506,27 @@
    "tu": "tim_kenh",
    "toi": "dang_thu",
    "so_lieu": "da gan 3 nick (cong_ty.py tu chuyen)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "chu_de": "dung hay sai - ung xu",
+   "tu": "tim_kenh",
+   "toi": "dang_thu",
+   "so_lieu": "da gan 1 nick (cong_ty.py tu chuyen)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "chu_de": "dao duc - ban chon gi",
+   "tu": "tim_kenh",
+   "toi": "dang_thu",
+   "so_lieu": "da gan 1 nick (cong_ty.py tu chuyen)"
+  },
+  {
+   "ngay": "2026-12-23",
+   "chu_de": "me va be - nuoi con",
+   "tu": "tim_kenh",
+   "toi": "dang_thu",
+   "so_lieu": "da gan 1 nick (cong_ty.py tu chuyen)"
   }
  ]
 }

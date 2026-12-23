@@ -60,10 +60,19 @@ def _doc_json(path: str, mac):
 
 def _ghi_json(path: str, data) -> None:
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    tam = path + ".tmp"
+    # 23/12: ten tam rieng moi luong/tien trinh — dung chung .tmp gay WinError 32/5 va mat ket qua API
+    tam = f"{path}.{os.getpid()}.{threading.get_ident()}.tmp"
     with open(tam, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
-    os.replace(tam, path)
+    for lan in range(20):
+        try:
+            os.replace(tam, path)
+            return
+        except PermissionError:   # Windows: tep dich dang bi noi khac mo
+            if lan == 19:
+                os.remove(tam)
+                raise
+            time.sleep(0.05 * (lan + 1))
 
 
 def _ghi_log(muc: dict) -> None:
@@ -84,11 +93,18 @@ def yt_quota_con() -> dict:
     return {"ngay": dt.date.today().isoformat(), "da_dung": dung, "tran": TRAN_QUOTA_YT, "con": max(0, TRAN_QUOTA_YT - dung)}
 
 
+_khoa_quota = threading.Lock()
+
+
 def _cong_quota_yt(don_vi: int) -> None:
-    q = yt_quota_con()
-    q["da_dung"] += int(don_vi)
-    q["con"] = max(0, TRAN_QUOTA_YT - q["da_dung"])
-    _ghi_json(_tep_quota_yt(), q)
+    with _khoa_quota:
+        q = yt_quota_con()
+        q["da_dung"] += int(don_vi)
+        q["con"] = max(0, TRAN_QUOTA_YT - q["da_dung"])
+        try:
+            _ghi_json(_tep_quota_yt(), q)
+        except OSError:
+            pass   # dem quota hong khong duoc lam mat ket qua vua lay
 
 
 def _yt_get(endpoint: str, params: dict, cost: int = 1) -> dict | None:

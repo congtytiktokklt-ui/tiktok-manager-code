@@ -203,6 +203,7 @@ for k, v in cho.items():
     chu = json.dumps(v, ensure_ascii=False)
     ids = {int(x) for x in re.findall(r"#(\d{1,4})\b", chu)}
     sai = sorted(i for i in ids if i in tat_ban or i not in pf)
+    if isinstance(v, dict) and v.get("loai") == "theo_doi": continue   # 23/12: AI tu theo doi (vd nick tat lich cho mo lai) khong phai de xuat gui nguoi dung → khong bao do
     if k in ("nick_chet",) or k.startswith("bao_shop"): continue   # muc nay noi ve nick chet la dung (09/12: bao shop bao hanh nick chet cung vay)
     if sai:
         muc("Đề xuất", k, "loi", f"nhắc {len(sai)} nick đã tắt lịch/bán/xoá: {sai[:12]}", "Viết lại đề xuất, bỏ các nick này")

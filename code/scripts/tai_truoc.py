@@ -31,7 +31,11 @@ def doc(p, md):
 def ghi(p, d):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p + ".tam", "w", encoding="utf-8") as f: json.dump(d, f, ensure_ascii=False, indent=1)
-    os.replace(p + ".tam", p)
+    for i in range(10):   # 23/12: Windows/virus scan khoa tep trong tich tac → WinError 5, ca luot chet giua chung
+        try: return os.replace(p + ".tam", p)
+        except PermissionError:
+            if i == 9: raise
+            time.sleep(.3)
 
 
 def hoi(sql, ts=()):

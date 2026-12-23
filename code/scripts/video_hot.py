@@ -18,7 +18,7 @@ from tai_truoc import doc, ghi, hoi
 TEP = os.path.join(DA, "data", "thi_nghiem_video_hot_2312.json")
 KHO = os.path.join(DA, "data", "video_hot"); SO = os.path.join(KHO, "so_video.json"); DS = os.path.join(KHO, "pho_bien.json")
 tt.KHO, tt.PX = KHO, os.path.join(KHO, "suc_khoe_proxy.json")
-VIEW_MIN, GIAY, CAN_CO, NGAY_TRU, LUONG, TRAN_LUOT, NGAY_THU = 30_000, (5, 180), 10, 2, 3, 40, 6
+VIEW_MIN, GIAY, CAN_CO, NGAY_TRU, LUONG, TRAN_LUOT, NGAY_THU = 30_000, (5, 180), 10, 2, 2, 12, 6
 
 
 def may_nay(): return doc(os.path.join(DA, "data", "may.json"), {}).get("ma_may")
@@ -107,7 +107,10 @@ def lam(that, chi=None):
     T.sort(key=lambda x: tt.phut_toi_gio_dang(json.loads(lich[x["pid"]][2])))
     for x in T:
         p = x["pid"]; thieu = max(len(json.loads(lich[p][2])) * NGAY_TRU, 2) - len(tt.ton(p)) - len(tt.chua_nap(p)); da = so.get(str(p), {})
-        if thieu > 0: viec.append([(p, v) for v in ung(p, ds.get(str(p))) if v[0] not in da][:thieu])
+        # luot chet giua chung de lai clip da tai ma chua ghi so → so ca theo ten tep, khong tai/dang trung
+        muc = os.path.join(KHO, "nick", str(p)); ten = {r[0].casefold() for r in hoi("select title from channel_videos where profile_id=? and source='local'", (p,))}
+        ten |= {f[:-4].casefold() for f in (os.listdir(muc) if os.path.isdir(muc) else []) if f.endswith(".mp4")}
+        if thieu > 0: viec.append([(p, v) for v in ung(p, ds.get(str(p))) if v[0] not in da and tt.ten_tep(v[1]).casefold() not in ten][:thieu])
     viec = [x[i] for i in range(max(map(len, viec), default=0)) for x in viec if i < len(x)][:TRAN_LUOT]
     if not that: print(f"THU: se tai {len(viec)} video", [(p, v[0], v[2]) for p, v in viec[:6]]); return
     os.makedirs(os.path.join(KHO, "dang_tai"), exist_ok=True)

@@ -9,3 +9,5 @@ Tối 22/12/2026 người dùng chê 5 phút/lần là quá nhiều, chốt 12 l
 
 **Why:** người dùng thấy việc chạy quá dày.
 **How to apply:** không tự tăng nhịp lại. Nếu lỗi tải video tăng thì đưa số liệu và hỏi, hoặc xử lý gốc (proxy xấu). Liên quan [[doi-proxy-ytb]].
+
+**23/12/2026:** người dùng duyệt ("sửa hết") cho bấm ngay khi có chuỗi lỗi tải, vẫn trần 12 lần/ngày. Task canh 5 phút/lần (`canh_dang.py`) nhưng không có sự cố thì chỉ bấm 2 giờ/lần. Không nâng trần.

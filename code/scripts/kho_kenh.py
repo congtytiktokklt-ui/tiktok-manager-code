@@ -166,7 +166,10 @@ def da_duyet(ds=None):
     except (OSError, ValueError):
         bo_h = set()
     nguon = kho() if ds is None else ds
-    return [k for k in nguon if k["cid"] not in bo and unquote(k.get("handle") or "").lower() not in bo_h]
+    ra = [k for k in nguon if k["cid"] not in bo and unquote(k.get("handle") or "").lower() not in bo_h]
+    # 23/12: kenh Gemini 4 da XEM VIDEO va cho dat dung truoc (thu tu cu giu nguyen trong tung nhom)
+    da = doc_json("gemini_yt/da_xem.json", {}) or {}
+    return sorted(ra, key=lambda k: not ((da.get(k["cid"]) or {}).get("gemini4") or {}).get("dat"))
 
 
 def dem(ds=None):

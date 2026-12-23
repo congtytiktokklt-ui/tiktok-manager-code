@@ -32103,8 +32103,19 @@
   "vi_pham": [],
   "hook_3s": "Người đàn ông giới thiệu chai dung dịch khắc kính và tiến hành bôi lên cốc thủy tinh để chuẩn bị khắc laser.",
   "goi_y_caption": "Khắc kính lần đầu bằng máy laser cực dễ và thành công mỹ mãn! Bạn đã thử chưa? #laserengraving #glass #diy #wecreate",
-  "ly_do": "Video hướng dẫn DIY khắc kính bằng máy laser rõ ràng, không vi phạm chính sách.",
-  "gemini4": null,
+  "ly_do": "Video quay thật quá trình tự khắc laser lên cốc thủy tinh dễ hiểu, không dính watermark hay vi phạm chính sách.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay thật quá trình tự khắc laser lên cốc thủy tinh dễ hiểu, không dính watermark hay vi phạm chính sách.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
   "videos": [
    {
     "dat": true,
@@ -32167,7 +32178,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-22T22:49:24"
+  "luc": "2026-12-23T11:11:34"
  },
  "UCDlRSZcVu7sPQ_ZICi4Nk8w": {
   "cid": "UCDlRSZcVu7sPQ_ZICi4Nk8w",
@@ -34353,8 +34364,19 @@
   "vi_pham": [],
   "hook_3s": "Nutella is going bankrupt and the internet is going insane because of it",
   "goi_y_caption": "Someone finally cracked the secret Nutella recipe! 🍫✨ #foodie #nutella",
-  "ly_do": "Video huong dan lam do an hap dan, khong co vi pham.",
-  "gemini4": null,
+  "ly_do": "Video tong hop hinh anh Nutella that, khong vi pham, hook manh va co cong thuc cuoi video kich thich luot luu.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video tong hop hinh anh Nutella that, khong vi pham, hook manh va co cong thuc cuoi video kich thich luot luu.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "compilation",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
   "videos": [
    {
     "dat": true,
@@ -34387,7 +34409,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-22T22:51:56"
+  "luc": "2026-12-23T11:11:34"
  },
  "UC9KCEpjXrY_pucd5cJDcC1Q": {
   "cid": "UC9KCEpjXrY_pucd5cJDcC1Q",
@@ -41726,6 +41748,325 @@
    "tho": {
     "dat": true,
     "kieu_noi_dung": "pov",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCU3Q7YbKNK6yTsG-g7v-5Ug": {
+  "cid": "UCU3Q7YbKNK6yTsG-g7v-5Ug",
+  "handle": "@TheNinjaFam",
+  "ten": "The Ninja Fam!",
+  "diem": null,
+  "chu_de_lon": "me va be",
+  "ngach_nho": "kids toy challenge",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "kids/cartoons for children"
+  ],
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "chu_de_lon": "me va be",
+    "ngach_nho": "kids toy challenge",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "kids/cartoons for children"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video danh cho tre em (Ninja Kidz TV) va quang cao do choi ban o Walmart, Target, Amazon.",
+    "url": "https://www.youtube.com/watch?v=zPXqa88qlTM",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": false,
+  "ly_do": "Video danh cho tre em (Ninja Kidz TV) va quang cao do choi ban o Walmart, Target, Amazon.",
+  "luc": "2026-12-23T11:11:34",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video danh cho tre em (Ninja Kidz TV) va quang cao do choi ban o Walmart, Target, Amazon.",
+   "diem": 2,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "other",
+    "vi_pham": [
+     "kids/cartoons for children"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  }
+ },
+ "UCZmIVgXi4Cv82se7-xsoZAw": {
+  "cid": "UCZmIVgXi4Cv82se7-xsoZAw",
+  "handle": "@BeckBroPlays",
+  "ten": "BeckBroPlays",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "akinator gameplay reaction",
+  "faceless": false,
+  "co_watermark": false,
+  "vi_pham": [
+   "talking-head expert/personal-brand vlog"
+  ],
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 3,
+    "chu_de_lon": "hai",
+    "ngach_nho": "akinator gameplay reaction",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video là dạng talking-head cá nhân, YouTuber ngồi nói chuyện và chơi Akinator đoán chính mình.",
+    "url": "https://www.youtube.com/watch?v=gPB95c1CDdY",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": false,
+  "ly_do": "Video chủ yếu có người nói trước máy quay.",
+  "luc": "2026-12-23T11:11:34",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video chủ yếu có người nói trước máy quay.",
+   "diem": 3,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "talking_head",
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  }
+ },
+ "UCFb1iPo3-qmw46w7pacdPBA": {
+  "cid": "UCFb1iPo3-qmw46w7pacdPBA",
+  "handle": "@Thuysewing",
+  "ten": "Thuy sewing",
+  "diem": null,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "sewing pocket tutorial",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "sewing pocket tutorial",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Canh may tui ao/quan gon gang bang may may gia dinh",
+    "goi_y_caption": "Cleanest way to sew a hidden side pocket! #sewing #sewingtips #diy",
+    "ly_do": "Video that huong dan meo may tui gon gang, khong loi noi, nhac nen nhe va chi co ten kenh nho mo.",
+    "url": "https://www.youtube.com/watch?v=brbdlxPK7js",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video that huong dan meo may tui gon gang, khong loi noi, nhac nen nhe va chi co ten kenh nho mo.",
+  "luc": "2026-12-23T11:11:34",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video that huong dan meo may tui gon gang, khong loi noi, nhac nen nhe va chi co ten kenh nho mo.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCUsOlPyjkdj3GU_Zi-I3QxQ": {
+  "cid": "UCUsOlPyjkdj3GU_Zi-I3QxQ",
+  "handle": "@WheelerFishing",
+  "ten": "Wheeler Fishing",
+  "diem": null,
+  "chu_de_lon": "sinh ton / cau ca",
+  "ngach_nho": "fishing gear price guessing",
+  "faceless": false,
+  "co_watermark": false,
+  "vi_pham": [
+   "talking-head expert/personal-brand vlog"
+  ],
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "fishing gear price guessing",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "Can my wife guess how much my fishing tackle costs?",
+    "goi_y_caption": "",
+    "ly_do": "Video dạng talking-head vlog cá nhân, hai vợ chồng ngồi nói chuyện trực tiếp với camera và phải nghe lời tiếng Anh mới hiểu nội dung.",
+    "url": "https://www.youtube.com/watch?v=bR5b9YvHCCo",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": false,
+  "ly_do": "Video chủ yếu có người nói trước máy quay.",
+  "luc": "2026-12-23T11:11:34",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video chủ yếu có người nói trước máy quay.",
+   "diem": 2,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "talking_head",
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  }
+ },
+ "UCLjvVQ1u1q5nPHfgxi5smWg": {
+  "cid": "UCLjvVQ1u1q5nPHfgxi5smWg",
+  "handle": "@Agorilo",
+  "ten": "Agorilo",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "khoảnh khắc động vật sở thú hài hước",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "khoảnh khắc động vật sở thú hài hước",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Khỉ đột con làm biểu cảm đáng yêu tương tác với cô gái qua kính",
+    "goi_y_caption": "Wait for mom's reaction 😂🦍",
+    "ly_do": "Clip ngắn hài hước về động vật ở sở thú, dễ hiểu không cần nghe lời, không watermark.",
+    "url": "https://www.youtube.com/watch?v=fgqEht3jYAU",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Clip ngắn hài hước về động vật ở sở thú, dễ hiểu không cần nghe lời, không watermark.",
+  "luc": "2026-12-23T11:11:34",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Clip ngắn hài hước về động vật ở sở thú, dễ hiểu không cần nghe lời, không watermark.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCn5WSkjeFcBAFpndJIO0Zqg": {
+  "cid": "UCn5WSkjeFcBAFpndJIO0Zqg",
+  "handle": "@Ulrich_Fitness",
+  "ten": "Ulrich fitness ",
+  "diem": null,
+  "chu_de_lon": "the thao",
+  "ngach_nho": "abs workout / tap bung tai nha",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "abs workout / tap bung tai nha",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Minh hoa Before/After bung phang + bai tap co bung 3 sets x 30s ngay giay dau",
+    "goi_y_caption": "4 easy abs exercises you can do anywhere 🔥 Save this routine! #absworkout #fitness #homeworkout",
+    "ly_do": "Video huong dan tap bung ngan gon, co chu va minh hoa ro rang, khong can nghe loi, khong co vi pham.",
+    "url": "https://www.youtube.com/watch?v=mMAYbJ55TrA",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video huong dan tap bung ngan gon, co chu va minh hoa ro rang, khong can nghe loi, khong co vi pham.",
+  "luc": "2026-12-23T11:11:34",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video huong dan tap bung ngan gon, co chu va minh hoa ro rang, khong can nghe loi, khong co vi pham.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCo0rlrCDgiCtzGq6cb-ykuQ": {
+  "cid": "UCo0rlrCDgiCtzGq6cb-ykuQ",
+  "handle": "@mariofacts1",
+  "ten": "Mario Facts ",
+  "diem": null,
+  "chu_de_lon": "khoa hoc / su that",
+  "ngach_nho": "celebrity last words",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 5,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "celebrity last words",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Celebrities Last Word Before they Died",
+    "goi_y_caption": "Which one hit you the hardest? #facts #celebrities #shorts",
+    "ly_do": "Video slideshow tiếng Anh về lời cuối của người nổi tiếng, không có vi phạm nặng nhưng 3 giây đầu lộ mặt người tạo và hình thức hơi đơn giản.",
+    "url": "https://www.youtube.com/watch?v=5hXWPA6wWAM",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video slideshow tiếng Anh về lời cuối của người nổi tiếng, không có vi phạm nặng nhưng 3 giây đầu lộ mặt người tạo và hình thức hơi đơn giản.",
+  "luc": "2026-12-23T11:11:34",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video slideshow tiếng Anh về lời cuối của người nổi tiếng, không có vi phạm nặng nhưng 3 giây đầu lộ mặt người tạo và hình thức hơi đơn giản.",
+   "diem": 5,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "compilation",
     "vi_pham": [],
     "co_watermark": false,
     "can_nghe_loi": false

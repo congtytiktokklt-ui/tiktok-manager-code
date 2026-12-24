@@ -14,6 +14,7 @@ import base64
 import hashlib
 import json
 import os
+import ssl
 import struct
 import sys
 import threading
@@ -156,22 +157,33 @@ def _the(endpoint: str, khoa: str) -> str:
     return f"vapid t={chu}.{_b64(r.to_bytes(32, 'big') + s.to_bytes(32, 'big'))}, k={_b64(_diem(rieng.public_key()))}"
 
 
+def _tls() -> ssl.SSLContext:
+    """24/12: kho chung chi cua Windows thieu goc COMODO ECC ma Apple dung → 23–24/12 moi tin toi iPhone deu hong (URLError).
+    Nap them bo goc cua certifi, van kiem chung chi day du."""
+    c = ssl.create_default_context()
+    try:
+        import certifi
+        c.load_verify_locations(certifi.where())
+    except (ImportError, OSError) as loi: print("thong bao: khong nap duoc certifi", type(loi).__name__)
+    return c
+
+
 def gui(tieu_de: str, noi: str, duong: str = "/app", chi: str = "") -> tuple[int, int]:
     """→ (so may nhan duoc, so may dang ky). chi = chi gui toi 1 endpoint (nut thu)."""
     d = _doc(); ds = [(k, x) for k, x in d.get("may", {}).items() if not x.get("bo") and (not chi or x["endpoint"] == chi)]
     if not d.get("khoa") or not ds: return 0, len(ds)
     than = json.dumps({"t": tieu_de[:80], "n": noi[:300], "u": duong}, ensure_ascii=False).encode()
-    ok = 0
+    ok = 0; tls = _tls()
     for k, x in ds:
         try:
             rq = urllib.request.Request(x["endpoint"], data=ma_hoa(than, x["p256dh"], x["auth"]), method="POST", headers={
                 "Authorization": _the(x["endpoint"], d["khoa"]), "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream",
                 "TTL": "10800", "Urgency": "high"})
-            with urllib.request.urlopen(rq, timeout=15): ok += 1
+            with urllib.request.urlopen(rq, timeout=15, context=tls): ok += 1
         except urllib.error.HTTPError as loi:
             if loi.code in (404, 410): _bo(k)   # dien thoai da go app / tat thong bao
             else: print("thong bao loi", loi.code)
-        except (OSError, ValueError) as loi: print("thong bao loi", type(loi).__name__)
+        except (OSError, ValueError) as loi: print("thong bao loi", type(loi).__name__, str(getattr(loi, "reason", ""))[:120])
     return ok, len(ds)
 
 

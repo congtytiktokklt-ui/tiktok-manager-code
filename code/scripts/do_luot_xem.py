@@ -113,6 +113,9 @@ def dong_da_do(tep):
 
 
 _UID = {}
+MAY_CHU_BAN = "Máy chủ kiểm tra đang bận"   # 24/12: check_post cua app hong ca 2 may → 0/1006 nick doc duoc ma van ghi "do xong"
+BAN_TOI_DA = 5      # ban lien tiep chung nay nick → ca luot con lai doc yt-dlp, khong hoi app nua
+DU_PT = 50          # doc duoc duoi % nay → KHONG ghi diem (coi nhu chua do xong), ma thoat 3 de buoi_sang chay lai
 _reader_hong = threading.Event()   # 21/12: reader cua app bi TikTok bat captcha → ca luot chuyen sang yt-dlp
 
 
@@ -161,7 +164,7 @@ def do(pids):
     con = [p for p in pids if p not in xong]
     nhom = nhom_theo_proxy(con)
     print(f"Đo lượt xem {len(con)} nick (đã có {len(xong)}) — {min(LUONG, len(nhom) or 1)} luồng, {len(nhom)} nhóm proxy")
-    khoa_ghi = threading.Lock(); dung = threading.Event(); dem = [0]
+    khoa_ghi = threading.Lock(); dung = threading.Event(); dem = [0]; ban = [0]
     with open(TEP, "a", encoding="utf-8") as f:
         def ghi(d):
             with khoa_ghi:
@@ -185,6 +188,11 @@ def do(pids):
             if "session reader" in t:   # 21/12: reader app bi TikTok chan → doc nick nay + ca luot con lai bang yt-dlp
                 if not _reader_hong.is_set(): _reader_hong.set(); print(f"  #{pid}: reader của app bị TikTok chặn → chuyển sang đọc trang công khai (yt-dlp)")
                 ghi(doc_ytdlp(pid)); return
+            if not thanh_cong and MAY_CHU_BAN in t:
+                with khoa_ghi: ban[0] += 1; n = ban[0]
+                if n >= BAN_TOI_DA and not _reader_hong.is_set(): _reader_hong.set(); print(f"  #{pid}: máy chủ kiểm tra của app bận {n} nick liền → chuyển sang đọc trang công khai (yt-dlp)")
+                ghi(doc_ytdlp(pid)); return
+            ban[0] = 0
             try:
                 d = json.loads(t); r = d.get("result") or {}
                 vids = [{k: v.get(k) for k in GIU} for v in r.get("awemeList") or []]
@@ -209,6 +217,10 @@ def do(pids):
         with ThreadPoolExecutor(max_workers=max(1, min(LUONG, len(nhom) or 1))) as ex:
             list(ex.map(chay_nhom, nhom))
     return not dung.is_set()
+
+
+def du_so(ds, pids):
+    return sum(1 for p in pids if ds.get(p, {}).get("ok")) * 100 >= DU_PT * len(pids)
 
 
 def nhom_theo_proxy(pids):
@@ -297,4 +309,6 @@ if __name__ == "__main__":
                     json.dump(pids, f)
                 os.replace(ds + ".tmp", ds)
         if not do(pids): sys.exit(2)
+        if "--chi" not in a and not du_so(dong_da_do(TEP), pids):
+            print(f"ĐO CHƯA ĐỦ: đọc được dưới {DU_PT}% nick → không ghi điểm, chạy lại sau"); sys.exit(3)
     tinh()

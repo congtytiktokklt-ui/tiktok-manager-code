@@ -62,7 +62,7 @@ class T(unittest.TestCase):
             cg.tong_ket_sang(d, tb, gio(7, 10), lambda: ds); self.assertEqual(self.gui, [])
             cg.tong_ket_sang(d, tb, gio(7, 15), lambda: ds); cg.tong_ket_sang(d, tb, gio(7, 20), lambda: ds)
             self.assertEqual(len(self.gui), 1); self.assertEqual(self.gui[0][0], "☀️ Sáng nay +5.052 follow")
-            self.assertEqual(self.gui[0][1], "M1 +5.061 · M2 -9\nLên mốc mới: 2 nick qua 500, 4 nick qua 1.000\nĐã đăng 1.800 bài, lỗi 10%")
+            self.assertEqual(self.gui[0][1], "M1 +5.061 · M2 -9\nLên mốc mới: 2 nick qua 500, 4 nick qua 1.000\n24 giờ qua đăng 1.800 bài, lỗi 10%")
             ds[1]["chi_so"] = dict(x(1), ngay="2026-12-23"); d = {}
             cg.tong_ket_sang(d, tb, gio(8, 0), lambda: ds); self.assertEqual(len(self.gui), 1)    # cho may kia
             cg.tong_ket_sang(d, tb, gio(8, 30), lambda: ds); self.assertIn("Chưa có số của M2", self.gui[-1][1])
@@ -99,7 +99,7 @@ class T(unittest.TestCase):
         with mock.patch.object(tb, "tin", lambda *a: goi.append(a)), mock.patch.dict(wc._xem, clear=True):
             c, m = dict(id="abc", tieu_de="câu đầu", tin=[dict(ai="ban", chu="câu vừa hỏi"), dict(ai="ai", chu="")]), dict(luc=time.time() - 400, chu="**Xong** rồi")
             def bao(c=c, m=m): r = wc.bao_xong(c, m); time.sleep(.05); return r
-            self.assertTrue(bao()); self.assertEqual(goi[0][0], "✅ Claude làm xong sau 6 phút"); self.assertEqual(goi[0][1], "Xong rồi\nBạn hỏi: “câu vừa hỏi”"); self.assertEqual(goi[0][4], "chat_abc")
+            self.assertTrue(bao()); self.assertEqual(goi[0][0], "✅ Claude trả lời xong (6 phút)"); self.assertEqual(goi[0][1], "Xong rồi\nBạn hỏi: “câu vừa hỏi”"); self.assertEqual(goi[0][4], "chat_abc")
             self.assertRegex(goi[0][2], r"^/may/M\d+/chat\?c=abc$"); self.assertTrue(goi[0][3])
             self.assertFalse(bao(m=dict(m, luc=time.time() - 60))); self.assertFalse(bao(c=dict(c, cho=[1])))
             self.assertFalse(bao(m=dict(m, chu="⏹ Đã dừng theo yêu cầu."))); wc._xem["abc"] = time.time(); self.assertFalse(bao())

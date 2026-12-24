@@ -213,7 +213,7 @@ def gan_day(so: int = 20) -> list:
     """Tin da gui cua ca cum, moi truoc. Tin may kia lay tu ban dong_bo() keo ve (cham toi da 2 phut)."""
     ds = gan_day_may_nay()
     for x in _doc(GAN + ".may_khac").values(): ds += [t for t in x if isinstance(t, dict)] if isinstance(x, list) else []
-    return sorted(ds, key=lambda t: -(t.get("luc") or 0))[:so]
+    return sorted(reversed(ds), key=lambda t: -(t.get("luc") or 0))[:so]
 
 
 def bao(ma: str, tieu_de: str, noi: str, duong: str = "/app", nghi_gio: float = 3, nhan: str = "") -> bool:

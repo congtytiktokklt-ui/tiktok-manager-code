@@ -1400,7 +1400,7 @@ def tin_gan_day() -> str:
     for t in thong_bao.gan_day():
         g = dt.datetime.fromtimestamp(t.get("luc") or 0)
         u = str(t.get("u") or "/app"); u = u if u.startswith("/") and not u.startswith("//") else "/app"
-        hang.append(f'<a class="dong" href="{e(u)}"><b>{e(str(t.get("t") or ""))}</b><br><small style="white-space:pre-line">{g:%H:%M}{"" if g.date() == hom else f" ngày {g:%d/%m}"} · {e(str(t.get("n") or ""))}</small></a>')
+        hang.append(f'<a class="dong" href="{e(u)}"><b>{e(str(t.get("t") or ""))}</b><br><small style="white-space:pre-line">{g:%H:%M}{"" if g.date() == hom else f" ngày {g:%d/%m}"}\n{e(str(t.get("n") or ""))}</small></a>')
     return f'<details style="margin-top:12px"><summary style="padding:10px 0;cursor:pointer">Tin đã gửi gần đây ({len(hang)})</summary>{"".join(hang)}</details>' if hang else ""
 
 

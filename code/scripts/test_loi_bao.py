@@ -9,12 +9,13 @@ class T(unittest.TestCase):
     def test_chat(self):
         x = lambda chu, hoi="câu hỏi", loi=False: l.chat_xong("M1", "c1", hoi, chu, 300, loi)
         t, n, u = x("**Xong rồi**, xem [ở đây](http://x) nick #366 @ten_nick.\n\nCòn 1 việc.\n\nTắt lịch nick #12 nhé?")
-        self.assertEqual((t, n, u), ("💬 Claude hỏi bạn", "Xong rồi, xem ở đây nick #366 @ten_nick.\n👉 Tắt lịch nick #12 nhé?", "/may/M1/chat?c=c1"))
-        self.assertEqual(x("Đã sửa.\n\n**Rust và ngôn ngữ mới?** Không cần. Máy đang đủ nhanh. Chưa phải đổi. Để sau.")[0], "✅ Claude làm xong sau 5 phút")
+        self.assertEqual((t, n, u), ("💬 Claude hỏi bạn", "Xong rồi, xem ở đây nick #366 @ten_nick.\n👉 Còn 1 việc. Tắt lịch nick #12 nhé?", "/may/M1/chat?c=c1"))
+        self.assertEqual(x("Đã sửa.\n\n**Rust và ngôn ngữ mới?** Không cần. Máy đang đủ nhanh. Chưa phải đổi. Để sau.")[0], "✅ Claude trả lời xong (5 phút)")
         t, n, _ = x("Xong 2 việc.\n\n🔴 Gấp: bản quyền app ở M1 hết hạn trưa mai.\n\n👉 Nhắn \"gỡ kẹt\" để tôi làm.")
         self.assertEqual((t, n), ("🔴 Claude báo việc gấp", "Bản quyền app ở M1 hết hạn trưa mai.\n👉 Nhắn \"gỡ kẹt\" để tôi làm."))
         self.assertEqual(x("Đã đổi xong.", "Người dùng vừa bấm ĐỒNG Ý việc x")[:2], ("✅ Đã làm việc bạn duyệt", "Đã đổi xong."))
         self.assertIn("nhắn “tiếp”", x("⚠ Quá 30 phút", loi=True)[1]); self.assertIn("hết lượt", x("⏳ Claude tạm hết lượt dùng.", loi=True)[0])
+        self.assertEqual(x("Xong rồi, chạy tốt.\n\nLàm tiếp không?")[1], "Xong rồi, chạy tốt.\n👉 Làm tiếp không?")
         self.assertTrue(x("")[1]); self.assertTrue(x("| a | b |\n|---|---|")[1])
 
     def test_gon(self):

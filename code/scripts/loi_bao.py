@@ -70,7 +70,7 @@ def tom_tra_loi(chu):
     dong = [x for x in doan[0].splitlines() if sach(x) and not x.lstrip().startswith(("#", "|", "```"))] or doan[0].splitlines()
     dau_ = dong[0] if re.match(r"\s*([-•]|\d+\.)\s", dong[min(1, len(dong) - 1)]) else " ".join(dong)
     gap = viec_gap(chu)
-    dau_ = gap or bo_dau(dau_)
+    dau_ = gap or bo_dau(sach(dau_))
     cc = cac_cau(dau_)
     if len(cc) > 1 and cc[-1].endswith(":"): cc.pop()      # "Ban se nhan:" → bo cau dan
     ket = cat(re.sub(r":$", ".", " ".join(cc)), 130)
@@ -82,7 +82,7 @@ def tom_tra_loi(chu):
            and (i == len(cau) - 1 or re.search(r"\b(không|nhé|chưa|nào|gì|sao|chứ|hay|bao nhiêu)\b", c, re.I))]
     if hoi:
         h = hoi[-1]; i = cau.index(h)
-        if len(h) < 40 and i and len(cau[i - 1]) + len(h) < 125: h = cau[i - 1] + " " + h   # "Ban dong y khong?" can cau truoc moi hieu
+        if len(h) < 40 and i and cau[i - 1] not in cc and len(cau[i - 1]) + len(h) < 125: h = cau[i - 1] + " " + h   # "Ban dong y khong?" can cau truoc moi hieu
         return ket, cat(h, 130), True
     nhan = [c for c in cau if re.search(r"nhắn[^.]{0,20}[\"“]", c, re.I) and c not in cc]
     return ket, cat(nhan[0], 110) if nhan else "", False
@@ -96,7 +96,7 @@ def chat_xong(may, cid, hoi, chu, giay, loi=False):
     if loi: return "⚠️ Claude dừng giữa chừng", f"Đang làm dở {hoi}.\n👉 Mở ra, nhắn “tiếp” để làm nốt.", duong
     ket, lam, la_hoi = tom_tra_loi(chu)
     gap = bool(viec_gap(chu))
-    tieu = "🔴 Claude báo việc gấp" if gap else "💬 Claude hỏi bạn" if la_hoi else "✅ Đã làm việc bạn duyệt" if duyet else f"✅ Claude làm xong sau {lau(giay)}"
+    tieu = "🔴 Claude báo việc gấp" if gap else "💬 Claude hỏi bạn" if la_hoi else "✅ Đã làm việc bạn duyệt" if duyet else f"✅ Claude trả lời xong ({lau(giay)})"
     noi = ket or "Bấm để xem câu trả lời."
     if lam: noi += "\n👉 " + lam
     elif not duyet and not la_hoi: noi += f"\nBạn hỏi: {hoi}"
@@ -118,7 +118,7 @@ def tong_ket(ds, hom_qua=None, cho_quyet=0):
     if top: dong.append(f"Tăng mạnh nhất: {top['may']} #{top['pid']} {dau(top['tang'])}, đang có {so(top['fl'])}")
     moc = [(g, sum((x.get("qua_moc_1n") or {}).get(str(g), 0) for _, x in co)) for g in (500, 1000, 2000)]
     if any(n for _, n in moc): dong.append("Lên mốc mới: " + ", ".join(f"{n} nick qua {so(g)}" for g, n in moc if n))
-    dong.append(f"Đã đăng {so(ok)} bài" + (f", lỗi {100 * loi / (ok + loi):.0f}%" if ok + loi else ""))
+    dong.append(f"24 giờ qua đăng {so(ok)} bài" + (f", lỗi {100 * loi / (ok + loi):.0f}%" if ok + loi else ""))
     if thieu: dong.append("Chưa có số của " + ", ".join(thieu))
     if cho_quyet: dong.append(f"👉 {cho_quyet} việc chờ bạn quyết")
     return f"☀️ Sáng nay {dau(tang)} follow", "\n".join(dong), "/can-quyet" if cho_quyet else "/app"

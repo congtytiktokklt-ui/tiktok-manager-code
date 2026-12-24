@@ -2798,5 +2798,120 @@
   "bo",
   "@brokeboysfishin",
   "Gemini AI (0.95): Handle matches YT channel name."
+ ],
+ "UCGLDtG2tl0uG8P0eNstbLUA": [
+  "bo",
+  "@tool_tips",
+  "Gemini AI (0.95): Exact match with channel name and high followers"
+ ],
+ "UCWzLmNWhgeh3h1j-M-Isy0g": [
+  "bo",
+  "@shortbadger",
+  "Gemini AI (0.9): Bio links to full videos on youtube therussianbadger"
+ ],
+ "UCBINYCmwE29fBXCpUI8DgTA": [
+  "bo",
+  "@mostamazingofficial",
+  "Gemini AI (0.9): Matches brand name Most Amazing Top 10"
+ ],
+ "UCTrOpeOhIAQVCyAh05DkHXQ": [
+  "bo",
+  "@cool.tool.fun",
+  "Gemini AI (0.85): Matches Cool Tool concept and name"
+ ],
+ "UCB5Isp0ZiEfvw8nz_qJR9aQ": [
+  "bo",
+  "@domino..girl",
+  "Gemini AI (0.9): Matches Domino Girl content and name"
+ ],
+ "UC4P8ylz0_93VaFDtO8CXRNQ": [
+  "bo",
+  "@traxnyc",
+  "Gemini AI (0.98): Verified account matching TraxNYC"
+ ],
+ "UC4514FwdRy5gI6CdC9GPb0w": [
+  "bo",
+  "@cbum",
+  "Gemini AI (0.95): Well known account for Chris Bumstead"
+ ],
+ "UCuj-Tt5acrmGbujvRxVv9Fg": [
+  "bo",
+  "@doveclubb",
+  "Gemini AI (0.95): Exact match for Dove Clubb YouTube channel"
+ ],
+ "UCb4aFIfcJZY8y2T2MkKD2eg": [
+  "bo",
+  "@elysian.living",
+  "Gemini AI (0.95): Exact match for Elysian.living"
+ ],
+ "UC7MCFUG5oKKsfVDl7gT7BRA": [
+  "bo",
+  "@zak_catchem",
+  "Gemini AI (0.95): Mentions Youtube CATCH EM ALL FISHING and subscriber count"
+ ],
+ "UCgI8ISVtzaSkk5yVJ5RGu4Q": [
+  "bo",
+  "@nice.to.mitra",
+  "Gemini AI (0.9): Matches contact email from Mitra"
+ ],
+ "UC3wc2MERkKAqNEtaiQslC-A": [
+  "bo",
+  "@hangtimeyt",
+  "Gemini AI (0.9): TikTok name matches Michael Turk / hangtimeyt from YouTube @Hangtime37"
+ ],
+ "UCBGVa07P4ofJ8HaCzAtAB4A": [
+  "bo",
+  "@mcnallyofficial",
+  "Gemini AI (0.95): Exact handle match and bio matches Covert Instruments / McNallyOfficial"
+ ],
+ "UC-AQKm7HUNMmxjdS371MSwg": [
+  "giu",
+  null,
+  "Gemini AI (0.9): Channel 5 does not match YouTube or El 5 official accounts"
+ ],
+ "UCIQYGsyTh6WOJ-k5kxj4NVA": [
+  "bo",
+  "@nikkoortizzz",
+  "Gemini AI (0.9): Nikko Ortiz matches username variants"
+ ],
+ "UCMfXktX6B6AzmgVk0LIJ45Q": [
+  "giu",
+  null,
+  "Gemini AI (0.95): Family Gaming Shorts does not match ESPN"
+ ],
+ "UC3VEGA6pJKPsPAHyB3n5BNQ": [
+  "bo",
+  "@gabby16bit_official",
+  "Gemini AI (0.95): Bio explicitly references Canale Youtube: Gabby16bit"
+ ],
+ "UCy-jd7_90SnIzqwu5uHzspg": [
+  "bo",
+  "@willyandgaming",
+  "Gemini AI (0.9): Matches Willyandgaming / WillyandGaming1"
+ ],
+ "UCsE-wVkjd50mutl5O1GDyCw": [
+  "giu",
+  null,
+  "Gemini AI (0.9): AKTV is unrelated to the provided popular influencer TikToks"
+ ],
+ "UC65nnpBS5H7OJPtGq4mvR-A": [
+  "bo",
+  "@blockblastofficial",
+  "Gemini AI (0.9): Block Blast! Official matches Miblocks Animation / Hungry Studio"
+ ],
+ "UCVzFsI-6a2RyVE6Yw4H_c2w": [
+  "bo",
+  "@limqueeniee",
+  "Gemini AI (0.85): Limqueeniee matches LM QUEEN"
+ ],
+ "UCZQoCTHGUjRJT5Skuv667HQ": [
+  "bo",
+  "@fowlernetwork",
+  "Gemini AI (0.85): Fowler Network matches Fowler Shorts"
+ ],
+ "UCzmomGc_ZMYM4ie89oeYIag": [
+  "bo",
+  "@r3alism_0fficial",
+  "Gemini AI (0.95): Exact name and bio match R3alism (Colin, Gospel)"
  ]
 }

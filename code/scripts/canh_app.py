@@ -163,7 +163,7 @@ def main():
         ghi(f"OK: app sống, {p:.0f} phút chưa đăng nhưng lịch không có giờ đăng nào trong khoảng này")
     elif p is not None and p >= PHUT_IM:
         ghi(f"🔴 Lịch đang bật nhưng {p:.0f} phút không có lượt đăng nào (OK hay lỗi) — có thể lịch bị đứng", True)
-        bao_dt("lich_dung", "lịch đăng bị đứng", f"{p:.0f} phút không có lượt đăng nào dù lịch đang bật.")
+        # tin day: canh_dang.canh_ngung lo (24/12, 30 phut khong co bai nao len, bat ke ly do)
     else:
         ghi(f"OK: app sống, lượt đăng cuối {p:.0f} phút trước" if p is not None else "OK: app sống")
     try: kiem_proxy_yt()

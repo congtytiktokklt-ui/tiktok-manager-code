@@ -26,15 +26,32 @@ class T(unittest.TestCase):
         self.assertEqual([tb.dem_khuya(dt.datetime(2026, 12, 24, h).timestamp()) for h in (22, 23, 6, 7)], [False, True, True, False])
 
     def test_ngung_dang_30_phut(self):
-        d, xau = {}, dict(cho="tai", lien=9, cuoi="x", ngan=dict(ok=0), so_tai=9, so_ky=0, gan={}, truoc={})
-        tot = dict(xau, cho="", lien=0, ngan=dict(ok=3))
-        with mock.patch("su_co_dang.bao", lambda s: "Lỗi tải"):
-            for p in (0, 25): cg.canh_ngung(d, xau, "M1", tb, NGAY + p * 60)
-            cg.canh_ngung(d, tot, "M1", tb, NGAY + 1700); self.assertEqual(self.gui, [])    # tu het → im
-            for p in (40, 60, 71, 76): cg.canh_ngung(d, xau, "M1", tb, NGAY + p * 60)
-            self.assertEqual(len(self.gui), 1); self.assertIn("31 phút", self.gui[0][1])
-            with mock.patch.object(tb, "dem_khuya", lambda nay=None: False): cg.canh_ngung(d, tot, "M1", tb, NGAY + 9000)
-        self.assertEqual(self.gui[-1][0], "M1 đã đăng lại được")
+        d = {}; n = lambda p, hong=0, slot=0: dict(phut=p, hong=hong, slot=slot, cuoi="x", loi="Lỗi lạ")
+        ch = lambda x, len_=0, luc=NGAY: cg.canh_ngung(d, x, len_, "M1", tb, luc)
+        ch(n(25, 20, 20)); ch(n(300, 2, 0)); self.assertEqual(self.gui, [])              # chua du 30 phut / lich khong co gio
+        d["im_den"] = NGAY + 60; ch(n(90, 0, 50)); self.assertEqual(self.gui, [])          # may vua bat lai
+        d.clear(); ch(n(31, 0, 9)); ch(n(36, 0, 12))
+        self.assertEqual(len(self.gui), 1); self.assertIn("lịch bị đứng", self.gui[0][1])
+        ch(n(3), 1); self.assertEqual(len(self.gui), 1)                                    # moi len 1 bai, chua chac
+        with mock.patch.object(tb, "dem_khuya", lambda nay=None: False): ch(n(3), 3); ch(n(3), 5)
+        self.assertEqual([x[0] for x in self.gui[1:]], ["M1 đã đăng lại được"])
+        ch(n(70, 27, 0)); self.assertIn("1 giờ 10 phút. Lỗi hay gặp: Lỗi lạ", self.gui[-1][1])
+
+    def test_do_ngung(self):
+        c = sqlite3.connect(":memory:"); c.execute("create table post_history(result, error, posted_at)"); c.execute("create table profile_schedules(enabled, time_slots)")
+        nay = dt.datetime(2026, 12, 24, 0, 50); g = lambda p: (nay - dt.timedelta(minutes=p)).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        self.assertIsNone(cg.do_ngung(c, nay))
+        c.executemany("insert into post_history values(?,?,?)", [("success", "", g(100)), ("failed", "abc", g(120)), ("failed", "abc", g(50))])
+        c.executemany("insert into profile_schedules values(?,?)", [(1, '["23:30","00:10","00:45"]'), (0, '["00:10"]'), (1, "hỏng"), (1, '["22:00"]')])
+        r = cg.do_ngung(c, nay); self.assertEqual((round(r["phut"]), r["hong"], r["slot"]), (100, 1, 2))
+
+    def test_mat_dien(self):
+        d = {}
+        with mock.patch.object(tb, "dem_khuya", lambda nay=None: False):
+            cg.canh_mat_dien(d, "M1", tb, NGAY, NGAY - 9e5); cg.canh_mat_dien(d, "M1", tb, NGAY + 300, NGAY - 9e5)
+            cg.canh_mat_dien(d, "M1", tb, NGAY + 3000, NGAY - 9e5); self.assertEqual(self.gui, [])     # tre nhung khong khoi dong lai
+            cg.canh_mat_dien(d, "M1", tb, NGAY + 10800, NGAY + 10500)
+        self.assertEqual(self.gui[0][0], "M1 đã chạy lại"); self.assertIn("2 giờ 5 phút", self.gui[0][1]); self.assertEqual(d["im_den"], NGAY + 12600)
 
     def test_tong_ket(self):
         x = lambda t, n=None: dict(ngay="2026-12-24", tang_fl_1n=t, ok24=900, loi24=100, qua_moc_1n=n or {"500": 1, "1000": 2})
@@ -50,11 +67,18 @@ class T(unittest.TestCase):
             cg.tong_ket_sang(d, tb, gio(8, 0), lambda: ds); self.assertEqual(len(self.gui), 1)    # cho may kia
             cg.tong_ket_sang(d, tb, gio(8, 30), lambda: ds); self.assertIn("Chưa có số: M2", self.gui[-1][1])
             cg.tong_ket_sang({}, tb, gio(15, 0), lambda: ds); self.assertEqual(len(self.gui), 2)
+            trong = [dict(ma_may="M1", chi_so={}), dict(ma_may="M2", song=False)]
+            cg.tong_ket_sang({}, tb, gio(8, 55), lambda: trong); self.assertEqual(len(self.gui), 2)
+            cg.tong_ket_sang({}, tb, gio(9, 0), lambda: trong); self.assertEqual(self.gui.pop()[0], "Sáng nay chưa có số follow")
+            ds[1] = dict(ma_may="M2", chi_so=x(1), cho_quyet=2); d = {"tong_ket_so": {"ngay": "2026-12-23", "tang": 7331}}
+            cg.tong_ket_sang(d, tb, gio(7, 15), lambda: ds); t = self.gui.pop()
+            self.assertIn("(hôm qua +7.331)", t[1]); self.assertIn("Còn 2 việc", t[1]); self.assertEqual(t[2], "/can-quyet"); self.assertEqual(d["tong_ket_so"]["tang"], 5062)
         with mock.patch.object(cum, "phu_trach", lambda v: False):
             cg.tong_ket_sang({}, tb, gio(8, 30), lambda: ds); self.assertEqual(len(self.gui), 2)
 
     def test_nick_ngon(self):
         c = sqlite3.connect(":memory:"); c.execute("create table post_history(id integer primary key, profile_id, result, error, posted_at)")
+        c.execute("create table profile_schedules(profile_id, enabled)"); c.executemany("insert into profile_schedules values(?,?)", [(4, 1), (7, 0)])
         g = lambda p, r, e, ph: c.execute("insert into post_history(profile_id,result,error,posted_at) values(?,?,?,?)",
                                           (p, r, e, dt.datetime.fromtimestamp(NGAY - ph * 60, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")))
         g(1, "failed", "prevented from posting", 60); g(1, "success", "", 10)      # da het → im
@@ -64,6 +88,8 @@ class T(unittest.TestCase):
         cg.canh_nick_ngon(d, c, "M1", tb, DEM + 86400, tep); self.assertEqual(self.gui, [])       # dem khuya
         cg.canh_nick_ngon(d, c, "M1", tb, NGAY, tep); cg.canh_nick_ngon(d, c, "M1", tb, NGAY + 300, tep)
         self.assertEqual(self.gui, [("M1 #2 gặp chuyện", "1.200 follow, bị TikTok cấm đăng tạm thời.", "/nick?may=M1&id=2")])
+        json.dump({"nick": {"4": 600, "7": 600}, "tut": {}, "mat": {}}, open(tep, "w")); cg.canh_nick_ngon(d, c, "M1", tb, NGAY + 400, tep)
+        self.assertEqual(self.gui[-1][:2], ("M1 #4 gặp chuyện", "600 follow, 2 ngày không lên bài nào dù lịch đang bật."))
         json.dump({"nick": {}, "tut": {"5": {"fl": 800, "qua": 1000}}, "mat": {"6": 2000}}, open(tep, "w"))
         cg.canh_nick_ngon(d, c, "M1", tb, NGAY + 600, tep)
         self.assertEqual(self.gui[-1][0], "M1: 2 nick tốt gặp chuyện"); self.assertIn("#5: follow tụt 1.000 → 800", self.gui[-1][1])

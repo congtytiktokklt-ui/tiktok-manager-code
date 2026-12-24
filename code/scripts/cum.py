@@ -315,6 +315,9 @@ def tong_quan_may_nay() -> dict:
         chi = json.loads(dong[-1]) if dong else {}
     except (OSError, ValueError): pass
     m = {k: v for k, v in may_nay().items() if k != "vai_tro"}
+    try:
+        import cho_duyet; m["cho_quyet"] = len(cho_duyet.chia()[0])   # 24/12: tin tong ket sang nhac viec con cho
+    except Exception: pass
     return {**m, "phien_ban_code": phien_ban_code(), "chi_so": chi, "luc": time.strftime("%Y-%m-%d %H:%M"),
             "co_the_day_web": co_the_day_web(), "co_web_tinh": True}
 

@@ -179,7 +179,7 @@ def gui(tieu_de: str, noi: str, duong: str = "/app", chi: str = "") -> tuple[int
         try:
             rq = urllib.request.Request(x["endpoint"], data=ma_hoa(than, x["p256dh"], x["auth"]), method="POST", headers={
                 "Authorization": _the(x["endpoint"], d["khoa"]), "Content-Encoding": "aes128gcm", "Content-Type": "application/octet-stream",
-                "TTL": "10800", "Urgency": "high"})
+                "TTL": "43200", "Urgency": "high"})
             with urllib.request.urlopen(rq, timeout=15, context=tls): ok += 1
         except urllib.error.HTTPError as loi:
             if loi.code in (404, 410): _bo(k)   # dien thoai da go app / tat thong bao

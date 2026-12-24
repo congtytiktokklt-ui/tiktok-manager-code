@@ -34,6 +34,7 @@ import hashlib
 import ipaddress
 import json
 import os
+import re
 import shutil
 import socket
 import subprocess
@@ -191,6 +192,12 @@ def ip_hop_le(ip: str) -> bool:
     return x.is_private or x.is_loopback or x in TAILSCALE
 
 
+def dia_chi_may_hop_le(dia_chi) -> bool:
+    """25/12: 'ip:cong' cua MAY KHAC trong cum: IP mang nha / Tailscale, khong nhan localhost, ten mien, IP ngoai Internet."""
+    ip, _, cong = str(dia_chi or "").rpartition(":")
+    return ip_hop_le(ip) and not ipaddress.ip_address(ip).is_loopback and cong.isascii() and cong.isdigit() and 0 < int(cong) < 65536
+
+
 def ip_tailscale() -> str | None:
     """IP Tailscale 100.x cua may nay (None neu chua cai / chua dang nhap Tailscale)."""
     exe = shutil.which("tailscale") or r"C:\Program Files\Tailscale\tailscale.exe"
@@ -265,6 +272,8 @@ def hop_ds_may(that=False, cho=4) -> list[str]:
         for x in ds_kia:
             ma = x.get("ma")
             if not ma or ma == ma_toi: continue
+            if ma not in co and not (re.fullmatch(r"M\d{1,3}", str(ma)) and dia_chi_may_hop_le(x.get("dia_chi"))):
+                print(f"  [!] bỏ qua máy lạ {str(ma)[:20]!r}: mã hoặc địa chỉ không hợp lệ"); continue
             if ma not in co:   # may da biet: giu dia chi minh dang goi duoc, khong doi theo tin don
                 ds.append({"ma": ma, "dia_chi": x.get("dia_chi")}); co.add(ma); them.append(ma)
     if them:

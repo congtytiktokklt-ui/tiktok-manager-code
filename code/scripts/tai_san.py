@@ -11,7 +11,7 @@ Giong tai_truoc.py (nap tu thu muc, videoSource='local', contentType='both'), kh
     py -X utf8 scripts/tai_san.py bao                         # bai hong truoc / sau
     py -X utf8 scripts/tai_san.py tra-lai --that              # ve YouTube (chi an toan khi con video 'giu')
 """
-import datetime as dt, json, os, random, subprocess, sys, time
+import datetime as dt, json, os, random, shutil, subprocess, sys, time
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
 if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 import tai_truoc as tt
@@ -19,6 +19,7 @@ from tai_truoc import doc, ghi, hoi
 KHO = os.path.join(DA, "data", "tai_san"); TEP = os.path.join(KHO, "nick.json"); SO = os.path.join(KHO, "so_video.json")
 tt.KHO, tt.PX = KHO, os.path.join(KHO, "suc_khoe_proxy.json")
 NGAY_TRU, TRAN_LUOT, TRAN_PHUT, HANG_IT = 2, 30, 20, 40
+DOT, MO_KHI_THIEU, DIA_IT = 40, 40, 60   # mo rong: nick/dot, video con thieu toi da, GB trong toi thieu
 
 
 def may_nay(): return doc(os.path.join(DA, "data", "may.json"), {}).get("ma_may")
@@ -41,11 +42,12 @@ def ung(p, hc, giu, da):
     return [r for r in hc if r[0] not in giu and r[0] not in da and r[0] not in roi and tt.ten_tep(r[1]).casefold() not in ten]
 
 
-def chon(that, so):
-    if os.path.exists(TEP): print("da chon roi"); return
-    import db_app, nhom_thu, soi_studio as ss, web_do, nap_dung as nd
+def loc(so, da_co=()):
+    """Toi da 'so' nick tang manh nhat, ngoai thi nghiem / da ban / da co trong danh sach. 'giu' tinh NGAY LUC MO vi hang cho troi theo bai dang."""
+    import db_app, nhom_thu, soi_studio as ss, web_do
     from tinh_hinh_dang_bai import acc_da_ban
-    c = db_app.ket_noi(); cam = {int(x) for x in acc_da_ban(c) | ss.acc_beta(c) | nhom_thu.tn_dang_chay()}
+    c = db_app.ket_noi(); cam = {int(x) for x in acc_da_ban(c) | ss.acc_beta(c) | nhom_thu.tn_dang_chay()} | set(da_co); c.close()
+    cam |= {int(k) for k in doc(os.path.join(DA, "data", "video_hot", "pho_bien.json"), {})}   # video_hot dang tu tai rieng
     ds = web_do.fl_theo_ngay(); h = max(ds); b = ds.get(f"{dt.date.fromisoformat(h) - dt.timedelta(days=3)}", {}); nick = []
     lich = {r[0]: r for r in hoi("select s.profile_id,s.time_slots,s.youtube_url from profile_schedules s join profiles p on p.id=s.profile_id join folders f on f.id=p.folder_id where s.enabled=1 "
                                  "and p.deleted_at is null and f.name='Acc đang nuôi' and s.video_source='youtube' and s.content_type='short'")}
@@ -56,10 +58,39 @@ def chon(that, so):
         nick.append({"pid": p, "url": lich[p][2], "slot": len(ts), "tang3": ds[h][p] - b[p], "fl": ds[h][p], "hong7": r.get("failed", 0), "dang7": sum(r.values()),
                      "giu": [v[0] for v in hc[:min(20, len(hc) // 4)]]})
         if len(nick) == so: break
-    print(f"{len(nick)} nick | tang 3 ngay {sum(x['tang3'] for x in nick)} (thap nhat {nick[-1]['tang3']}) | {sum(x['slot'] for x in nick)} bai/ngay | 7 ngay hong {sum(x['hong7'] for x in nick)}/{sum(x['dang7'] for x in nick)}")
+    if nick: print(f"{len(nick)} nick | tang 3 ngay {sum(x['tang3'] for x in nick)} (thap nhat {nick[-1]['tang3']}) | {sum(x['slot'] for x in nick)} bai/ngay | 7 ngay hong {sum(x['hong7'] for x in nick)}/{sum(x['dang7'] for x in nick)}")
+    return nick
+
+
+def chon(that, so):
+    if os.path.exists(TEP): print("da chon roi"); return
+    import nap_dung as nd
+    nick = loc(so)
     if not that: print("THU, chua ghi", [x["pid"] for x in nick[:10]]); return
     for x in nick: x["goc"] = nd.cau_hinh(x["pid"])
     ghi(TEP, {"bat_dau": dt.datetime.now().isoformat(" ", "seconds"), "may": may_nay(), "trang_thai": "dang_chay", "nguoi_dung": "23/12 'Đúng, mở đi'", "nick": nick})
+
+
+def hong_gan_day(tn):
+    """(bai hong, tong bai) dang tu tep san trong 24 gio qua."""
+    m = ",".join(str(x["pid"]) for x in tn["nick"]); moc = tt.utc(f"{dt.datetime.now() - dt.timedelta(days=1):%Y-%m-%d %H:%M:%S}")
+    r = dict(hoi(f"select result,count(*) from post_history where profile_id in ({m}) and posted_at>=? and (coalesce(video_id,'')='' or video_id like 'local_%') group by 1", (moc,)))
+    return r.get("failed", 0), sum(r.values())
+
+
+def mo_rong(that, tn, con_thieu):
+    """24/12 (nguoi dung 'dung'): them dan DOT nick/luot toi tn['mo_them'], chi khi kho cu da gan du, o dia con cho va bai tu tep it hong."""
+    can = tn.get("mo_them", 0) - sum("dot" in x for x in tn["nick"])
+    if can <= 0 or tn.get("mo_xong"): return
+    trong = shutil.disk_usage(DA).free // 2**30; h, t = hong_gan_day(tn)
+    ly = f"con thieu {con_thieu} video" if con_thieu > MO_KHI_THIEU else f"o dia con {trong} GB" if trong < DIA_IT else f"bai tu tep hong {h}/{t}" if t >= 30 and h > .08 * t else ""
+    if ly: print(f"chua mo them nick: {ly}"); return
+    import nap_dung as nd
+    nick = loc(min(DOT, can), {x["pid"] for x in tn["nick"]})
+    if not that: print("THU mo them", [x["pid"] for x in nick]); return
+    if not nick: tn["mo_xong"] = f"{dt.datetime.now():%Y-%m-%d %H:%M}"; ghi(TEP, tn); print("het nick hop le de mo them"); return
+    for x in nick: x["goc"] = nd.cau_hinh(x["pid"]); x["dot"] = f"{dt.datetime.now():%Y-%m-%d %H:%M}"
+    tn["nick"] += nick; ghi(TEP, tn); print(f"MO THEM {len(nick)} nick, tong {len(tn['nick'])}")
 
 
 def bao_dong(p, m):
@@ -85,6 +116,7 @@ def lam(that, chi=None):
         viec.append([(p, *v) for v in u[:thieu]])
     con = sum(map(len, viec)); viec = [x[i] for i in range(max(map(len, viec), default=0)) for x in viec if i < len(x)][:TRAN_LUOT]   # chia deu, nick sap toi gio truoc
     print(f"{len(T)} nick, con thieu {con} video, luot nay toi da {len(viec)}")
+    if not chi: mo_rong(that, tn, con)   # nick moi vao luot sau
     if not that: print("THU", [(p, v) for p, v, _ in viec[:6]]); return
     os.makedirs(os.path.join(KHO, "dang_tai"), exist_ok=True); chan = 0
     for p, vid, td in viec:
@@ -125,6 +157,14 @@ def lam(that, chi=None):
 def bao():
     tn = doc(TEP, None)
     if not tn: print("chua chon"); return
+    n2 = [x for x in tn["nick"] if "dot" in x]
+    if n2:
+        h = t = 0
+        for x in n2:
+            r = dict(hoi("select result,count(*) from post_history where profile_id=? and posted_at>=? and (coalesce(video_id,'')='' or video_id like 'local_%') group by 1", (x["pid"], tt.utc(x["dot"] + ":00"))))
+            h += r.get("failed", 0); t += sum(r.values())
+        print(f"mở thêm 24/12: {len(n2)}/{tn.get('mo_them')} nick, 7 ngày trước hỏng {sum(x['hong7'] for x in n2)}/{sum(x['dang7'] for x in n2)}, từ tệp sẵn {t} bài hỏng {h}")
+    tn = {**tn, "nick": [x for x in tn["nick"] if "dot" not in x]}
     ids = [x["pid"] for x in tn["nick"]]; m = ",".join(map(str, ids)); moc = tt.utc(tn["bat_dau"])
     print(f"7 ngày trước: hỏng {sum(x['hong7'] for x in tn['nick'])}/{sum(x['dang7'] for x in tn['nick'])}")
     ph = hoi(f"select result,coalesce(video_id,'') in ('') or video_id like 'local_%',count(*) from post_history where profile_id in ({m}) and posted_at>=? group by 1,2", (moc,))
@@ -147,6 +187,9 @@ if __name__ == "__main__":
     a = sys.argv[1:]; that = "--that" in a
     if "chon" in a: chon(that, int(a[a.index("--so") + 1]) if "--so" in a else 100)
     elif "bao" in a: bao()
+    elif "mo-them" in a:   # dat dich mo rong; task tu them dan
+        n = int(a[a.index("--so") + 1]); tn = doc(TEP, None); ds = loc(n, {x["pid"] for x in tn["nick"]}); print(f"hop le luc nay {len(ds)}")
+        if that: tn["mo_them"] = n; tn.pop("mo_xong", None); tn["nguoi_dung_2"] = "24/12 'đúng' (tối đa 330 nick ngoài thí nghiệm)"; ghi(TEP, tn); print("da dat dich", n)
     elif "tra-lai" in a: tra_lai(that)
     else:
         print(f"== {dt.datetime.now():%d/%m %H:%M}"); khoa = os.path.join(KHO, "dang_chay.txt")

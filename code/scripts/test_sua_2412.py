@@ -48,7 +48,7 @@ class T(unittest.TestCase):
             ghi("a", "b"); self.assertEqual(chay(gio(8, 20)), 0)   # chap chon duoi 1 gio
             self.assertEqual(chay(gio(9, 10)), 1)
             ghi("a", "b", "c"); self.assertEqual(chay(gio(23, 30)), 0); self.assertEqual(chay(gio(3)), 0)
-            self.assertEqual(chay(dt.datetime(2026, 12, 25, 7, 0)), 1); self.assertEqual(gui[-1][1], "Việc c")
+            self.assertEqual(chay(dt.datetime(2026, 12, 25, 7, 0)), 1); self.assertTrue(gui[-1][1].startswith("Việc c\n"))
             with open(cd.TEP, "w") as f: f.write("{")
             with self.assertRaises(ValueError): chay(gio(10))
             self.assertTrue(nho["quyet"]["a"][1])                  # tep hong → khong quen viec da bao

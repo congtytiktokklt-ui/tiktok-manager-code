@@ -208,11 +208,10 @@ def bao_xong(c: dict, m: dict) -> bool:
     cid = c["id"]
     if (time.time() - (m.get("luc") or time.time()) < BAO_SAU_GIAY or time.time() - _xem.get(cid, 0) < 20
             or c.get("cho") or "⏹ Đã dừng" in (m.get("chu") or "")): return False
-    import cum, thong_bao
-    chu = " ".join(re.sub(r"[*`#_>|]+", " ", m.get("chu") or "").split())
-    ten = " ".join((c.get("tieu_de") or "").split())[:45]
-    threading.Thread(target=thong_bao.tin, args=("Chat bị dừng giữa chừng" if m.get("loi") else "Claude đã trả lời xong",
-                     f"{ten}\n{chu[:140]}", f"/may/{cum.may_nay()['ma_may']}/chat?c={cid}", True), daemon=True).start()
+    import cum, loi_bao, thong_bao
+    hoi = next((t.get("chu") or "" for t in reversed(c.get("tin") or []) if t.get("ai") == "ban"), c.get("tieu_de") or "")   # cau VUA hoi, khong phai ten cuoc
+    threading.Thread(target=thong_bao.tin, args=(*loi_bao.chat_xong(cum.may_nay()["ma_may"], cid, hoi, m.get("chu") or "",
+                     time.time() - m["luc"], bool(m.get("loi"))), True, "chat_" + cid), daemon=True).start()
     return True
 
 

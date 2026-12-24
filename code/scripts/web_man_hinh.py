@@ -113,7 +113,7 @@ self.addEventListener('fetch',e=>{const rq=e.request,u=new URL(rq.url);
  if(NHANH.test(u.pathname)){e.respondWith(caches.match(rq).then(c=>{if(c){e.waitUntil(mang.catch(()=>{}));return c}return mang}));return}
  e.respondWith(mang.catch(()=>caches.match(rq).then(c=>c||Response.error())))});
 self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch(x){}
- e.waitUntil(self.registration.showNotification(d.t||'TikTok',{body:d.n||'',icon:'/icon-192.png',badge:'/icon-192.png',data:d.u||'/app'}))});
+ e.waitUntil(self.registration.showNotification(d.t||'TikTok',{body:d.n||'',icon:'/icon-192.png',badge:'/icon-192.png',data:d.u||'/app',lang:'vi',...(d.l?{timestamp:d.l}:{}),...(d.k?{tag:d.k,renotify:true}:{})}))});
 self.addEventListener('notificationclick',e=>{e.notification.close();const u=new URL(e.notification.data||'/app',location.origin).href;
  e.waitUntil(clients.matchAll({type:'window'}).then(w=>w.length?w[0].focus().then(c=>c.navigate(u)).catch(()=>{}):clients.openWindow(u)))});"""
 DAU_TRANG = ('<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2563eb">'

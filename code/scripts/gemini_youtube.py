@@ -1484,13 +1484,11 @@ def _bao_buoc(chu: str) -> None:
 
 def _bao_xong(item: dict, sua: dict) -> None:
     """24/12: viec nguoi dung giao da xong → thong bao day. Vua giao trong 1 gio thi bao ca dem, khong thi de sang."""
-    import thong_bao
+    import loi_bao, thong_bao
     n = len(sua.get("kenh_dat") or []); tk = len(sua.get("tham_khao") or [])
-    if "thong_ke" in sua: noi = f"{n} kênh dùng được, bấm vào để chọn." if n else "Chưa có kênh dùng được" + (f", {tk} kênh để tham khảo." if tk else ".")
-    else: noi = str(sua.get("ket_qua") or "")[:160]
     try: moi = (dt.datetime.now() - dt.datetime.fromisoformat(item.get("luc") or "")).total_seconds() < 3600
     except ValueError: moi = False
-    thong_bao.tin(f"Gemini tìm xong: {sua.get('ten_gon') or item.get('noi_dung')}", noi, "/nghien-cuu?muc=gm", moi)
+    thong_bao.tin(*loi_bao.gemini_xong(str(sua.get("ten_gon") or item.get("noi_dung") or ""), n, tk, "" if "thong_ke" in sua else str(sua.get("ket_qua") or "")), moi)
 
 
 def _con_song(pid) -> bool:

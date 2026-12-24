@@ -824,6 +824,11 @@ main{overflow-wrap:anywhere}main>.chon,main>#noi{max-width:1180px;margin-inline:
 .ss{display:grid;grid-template-columns:auto 1fr 1fr;gap:2px 10px;font-size:13.5px;margin-top:6px}.ss b{text-align:right}.ss span{color:#64748b}
 .thanh{height:6px;border-radius:3px;background:#e2e8f0;margin-top:6px;overflow:hidden}.thanh i{display:block;height:100%;background:#2563eb}
 .len{color:#16a34a}.xuong{color:#dc2626}
+#noi>.gm{grid-column:1/-1;width:100%;max-width:760px;margin-inline:auto}.gm h3{font-size:14px;margin:14px 0 4px}
+.gm form input{display:block;width:100%;box-sizing:border-box;min-height:48px;padding:10px 12px;border:1px solid #94a3b8;border-radius:10px;font-size:16px;margin:8px 0}
+.gm form .nut{width:100%;min-height:48px;font-size:16px}#gm_tb:not(:empty){margin-top:10px;font-size:14px;color:#0f172a}
+.gm .nut{min-height:44px;cursor:pointer}.gm .nut:disabled{opacity:.55}.gm-k{padding:12px 0;border-top:1px solid #f1f5f9;line-height:1.5}.gm h2+.gm-k,.gm h2+.gm-v{border-top:0}
+.gm-nut{display:flex;gap:8px}.gm-nut .nut{flex:1}.gm-v{border-top:1px solid #f1f5f9}.gm summary{min-height:48px;line-height:1.6}
 """
 
 from web_thi_nghiem import JS_TN  # noqa: E402  (22/12: muc Thu nghiem, ham veTN)
@@ -943,52 +948,89 @@ function veTL(ds){
   ((ngNo.length||sk.length)?`<div class="the"><h2>🔥 Ngách đang nổ & Kênh anh em mới săn</h2>${ngNo.slice(0,6).map(x=>`<div class="dong"><b>${e(vn(x.ngach))}</b> (${e(x.may)}) · ${x.so_video} video nổ · ${f(x.view_tong)} view${x.fl_moi_studio!=null?' · +'+f(x.fl_moi_studio)+' fl Studio':''}</div>`).join('')}${sk.map(s=>`<div class="dong"><b>Săn kênh nổ (${e(s.m.ma)})</b> · ${e(s.luc)} · chấm ${s.da_cham||0} → đạt <b>${s.dat||0}</b>${(s.kenh_dat||[]).slice(0,5).map(k=>`<br><small>✅ <a href="${e(k.link)}" target="_blank">${e(k.handle||k.ten)}</a> (${f(k.trung_vi)} view/video${k.chu_de_lon&&k.chu_de_lon!=='?'?' · '+e(vn(k.chu_de_lon))+(k.ngach_nho&&k.ngach_nho!=='?'?' › '+e(vn(k.ngach_nho)):''):''})</small>`).join('')}</div>`).join('')}</div>`:'')+
   db.map(d=>`<div class="the"><h2>💡 Phát hiện đòn bẩy +fl — ${d.m.ma}</h2><div class="nho">${e(d.luc||'')} · ${f(d.n_nick)} nick · +fl TB ${f(d.tb,2)} · đứng im ${f(d.pt_dung_im,1)}%</div><ul style="padding-left:18px;margin:6px 0">${nb((Array.isArray(d.noi_bat)?d.noi_bat:[d.noi_bat]).map(x=>typeof x==='string'?vnCau(x):x))}</ul></div>`).join('')+
   `<div class="the"><h2>📚 Tài liệu nghiên cứu</h2>${tl.map(x=>`<a class="dong" href="${x.m.goc}/xem?f=${encodeURIComponent(x.rel)}">${e(x.tieu_de)}<br><small>${x.m.ma} · ${e(x.nhom)} · ${e(x.luc)}</small></a>`).join('')||'<div class="nho">Chưa có.</div>'}</div>`}
+// 24/12 lam lai muc Gemini: o nhap co dinh (khong bi ve lai luc dang go), viec dang chay tu cap nhat, ket qua gon theo tung chu de
+let GMD=null,GMB={},GMH=0,GMX={};   // GMD = so moi nhat tung may, GMB = trang thai nut tung kenh, GMX = viec dang theo doi
+const gmChay=x=>x.trang_thai==='cho'||x.trang_thai==='dang_chay',gmKhoa=x=>x.noi_dung+'|'+(x.luc||x.ly_do||'');
+function gmViec(ds){const m=new Map();ds.forEach((d,i)=>d&&(d.hang_doi||[]).forEach(x=>{x={...x,may:DS_MAY[i].ma};const k=gmKhoa(x),c=m.get(k),
+  diem=y=>(y.trang_thai==='xong'?'2':y.trang_thai==='dang_chay'?'1':'0')+(y.xong_luc||'');if(!c||diem(x)>diem(c))m.set(k,x)}));
+ const theo=new Map();[...m.values()].sort((a,b)=>(b.luc||'').localeCompare(a.luc||'')).forEach(x=>{const k=x.noi_dung.trim().toLowerCase();
+  if(gmChay(x)){theo.set('c|'+gmKhoa(x),x);return}
+  if(!theo.has(k))theo.set(k,x)});   // cung 1 chu de: chi hien lan moi nhat
+ return[...theo.values()]}
+const gmGio=s=>{const t=new Date(String(s||'').replace(' ','T'));if(isNaN(t))return'';const p=Math.max(0,Math.round((Date.now()-t)/60000));return p<1?'vừa xong':p<60?p+' phút trước':p<1440?Math.floor(p/60)+' giờ trước':Math.floor(p/1440)+' ngày trước'};
+const gmLink=k=>`<a href="https://www.youtube.com/${String(k.handle||'').startsWith('@')?e(k.handle)+'/shorts':'channel/'+encodeURIComponent(k.cid)}" target="_blank" rel="noopener">${e(k.handle||k.ten||k.cid)}</a>`;
+function gmKenh(k,x,phu){   // k = kenh trong ket qua, x = ban ghi duyet (co nut) neu co
+ const t=GMB[k.cid]||{},q=x&&x.quyet;
+ return `<div class="gm-k"><b>${gmLink(k)}</b>${k.trung_vi!=null?` <small>~${f(k.trung_vi)} view/video</small>`:''}${k.sub!=null?` <small>· ${f(k.sub)} sub</small>`:''}
+ ${phu?`<div class="nho">${e(phu)}</div>`:''}
+ ${q?`<span class="nhan ${q==='ok'?'n-thang':'n-ngang'}">${q==='ok'?'✅ Đã chọn dùng':'Đã bỏ'}</span>`
+  :x&&x.dat&&ADMIN?`<div class="gm-nut"><button class="nut" ${t.ban?'disabled':''} onclick="duyetGm('${x.goc}','${e(x.cid)}','ok')">✅ Dùng</button><button class="nut phu" ${t.ban?'disabled':''} onclick="duyetGm('${x.goc}','${e(x.cid)}','bo')">✖ Bỏ</button></div>`:''}
+ ${t.tb?`<div class="nho" role="status">${e(t.tb)}</div>`:''}</div>`}
 function veGM(ds){
- const d0=ds.find(x=>x&&x.trang_thai)||{},st=d0.trang_thai||{},cf=st.cau_hinh||{},qt=st.yt_quota||{};
- const gop=k=>[].concat(...ds.map((d,i)=>d?(d[k]||[]).map(x=>({...x,may:DS_MAY[i].ma,goc:DS_MAY[i].goc})):[]));
- const bns=gop('bung_no'),khs=[...new Map(gop('kenh_xem').sort((a,b)=>Number(!!a.quyet)-Number(!!b.quyet)||(a.luc||'').localeCompare(b.luc||'')).map(x=>[x.cid,x])).values()].reverse(),hds=(()=>{const m=new Map();gop('hang_doi').forEach(x=>{const k=x.noi_dung+'|'+(x.luc||x.ly_do||''),c=m.get(k);if(!c||(!!x.ten_gon>!!c.ten_gon)||((!!x.ten_gon===!!c.ten_gon)&&(x.xong_luc||'')>(c.xong_luc||'')))m.set(k,x)});return[...m.values()]})();
- const agyOk=(cf.agy_local&&cf.agy_local.da_dang_nhap)||(cf.agy_m2&&cf.agy_m2.da_dang_nhap);
- const dongKenh=(k,loai)=>`<div style="margin:6px 0"><small>${loai} <a href="https://www.youtube.com/channel/${encodeURIComponent(k.cid)}" target="_blank">${e(k.handle||k.ten||k.cid)}</a>${k.sub!=null?' · '+f(k.sub)+' sub':''}${k.trung_vi!=null?' · ~'+f(k.trung_vi)+' view/video':''} · ${e(k.ngach||'')}${k.ly_do?'<br>'+e(k.ly_do):''}</small>
-  ${k.bang_chung?.length?`<details><summary>Đã xem ${k.bang_chung.length} video</summary><small>${k.bang_chung.map(t=>e(t)).join('<br>')}</small></details>`:''}</div>`;
- const viecGM=x=>{const cu=x.ten_gon&&!x.tham_khao,dat=x.kenh_dat||[],tk=x.tham_khao||[],lech=x.bo_vi||[];
-  return `<div class="dong"><b>${e(x.ten_gon||x.noi_dung)}</b> (${e(x.may)}) · <span class="nhan ${x.trang_thai==='xong'?(dat.length||tk.length?'n-thang':'n-thua'):'n-chay'}">${{cho:'chờ',dang_chay:'đang chạy',xong:'xong'}[x.trang_thai]||e(x.trang_thai)}</span>
-  ${x.ten_gon?`<br><small>Bạn gõ “${e(x.noi_dung)}”</small>`:''}
-  ${cu?'<br><small>⚠ Kết quả cũ, chưa kiểm tra độ đúng đề.</small>':''}
-  ${(x.kenh_mau||[]).map(k=>`<div style="margin:6px 0"><small>📺 <b>Kênh bạn gửi:</b> <a href="https://www.youtube.com/channel/${encodeURIComponent(k.cid)}" target="_blank">${e(k.handle||k.ten)}</a>${k.sub!=null?' · '+f(k.sub)+' sub':''} · ~${f(k.trung_vi)} view/video${k.vuong?.length?'<br>⛔ Không dùng thẳng được: '+e(k.vuong.join('; ')):''}</small></div>`).join('')}
-  ${x.mo_ta_mau?`<small>${e(x.mo_ta_mau)}</small>`:''}
-  ${x.nhan_xet?`<br><small>${x.hop_luat===false?'⚠️':'💬'} ${e(x.nhan_xet)}</small>`:''}
-  <br><small>${e(x.ket_qua||'')}</small>
-  ${dat.map(k=>dongKenh(k,cu?'•':'✅')).join('')}
-  ${tk.length?`<details data-k="tk-${e(x.luc||x.noi_dung)}"><summary>Chỉ tham khảo (${tk.length})</summary>${tk.map(k=>dongKenh(k,'🔎')).join('')}</details>`:''}
-  ${lech.length?`<details><summary>${cu?'Đã loại':'Lệch đề'} (${lech.length})</summary>${lech.map(k=>`<small>${e(k.handle)} · ${e(k.ly_do)}</small><br>`).join('')}</details>`:''}
-  ${x.tu_khoa?`<details><summary>Từ khóa tìm kiếm</summary><small>${e(x.tu_khoa.join(' · '))}</small></details>`:''}</div>`};
- const cu=hds.filter(x=>x.ten_gon&&!x.tham_khao),moi=hds.filter(x=>!cu.includes(x));
- const viec=hds.length?`<div class="the"><h2>📋 Việc đã giao Gemini (${hds.length})</h2>${moi.map(viecGM).join('')}${cu.length?`<details><summary>Kết quả cũ, chưa kiểm độ đúng đề (${cu.length})</summary>${cu.map(viecGM).join('')}</details>`:''}</div>`:'';
- const gw=cf.gemini_web||{};
- const phanKenh=(()=>{const the=(x,nut)=>`<div class="dong" id="gm-${e(x.may)}-${e(x.cid)}"><a href="https://www.youtube.com/${x.handle&&x.handle.startsWith('@')?e(x.handle)+'/shorts':'channel/'+e(x.cid)}" target="_blank"><b>${e(x.handle||x.cid)}</b></a> (${x.may}) · ${x.gemini4?'<small>✔ Gemini 4 đã xem video</small>':'<small>⚠ Mới qua bản nhẹ, chưa chắc</small>'}${x.quyet?` · <span class="nhan ${x.quyet==='ok'?'n-thang':'n-thua'}">${x.quyet==='ok'?'Đã chọn dùng':'Đã bỏ'}</span>`:''}<br><small>${x.de_bai?'Đề bài “'+e(x.de_bai)+'” · ':kenhCu.has(x.cid)?'⚠ Kết quả cũ, chưa kiểm độ đúng đề · ':''}${e(x.chu_de_lon||'')} › ${e(x.ngach_nho||'')} · ${x.faceless?'🙈 Không lộ mặt':'🗣 Có người nói'}${x.co_watermark?' · ⚠ Dính logo':''}<br>${e(x.ly_do||'')}</small>${nut&&ADMIN&&!x.quyet?`<div style="margin-top:6px"><button class="nut" style="margin:0 6px 0 0;padding:6px 12px;font-size:13px" onclick="duyetGm('${x.goc}','${x.may}','${x.cid}','ok')">✅ Dùng cho nick</button><button class="nut phu" style="margin:0;padding:6px 12px;font-size:13px" onclick="duyetGm('${x.goc}','${x.may}','${x.cid}','bo')">✖ Không dùng</button></div>`:''}</div>`;
-   const kenhCu=new Set(cu.flatMap(x=>(x.kenh_dat||[]).map(k=>k.cid)));
-   const cho=khs.filter(x=>x.dat&&!x.quyet&&x.de_bai),tuDung=khs.filter(x=>x.dat&&!x.quyet&&!x.de_bai),xong=khs.filter(x=>x.quyet),loai=khs.filter(x=>!x.dat&&!x.quyet);
-   return `<div class="the"><h2>🎬 Kênh theo chủ đề bạn giao — chờ bạn chọn (${cho.length})</h2><div class="nho">Bấm <b>Dùng cho nick</b> để đưa vào bước lọc kho. Kênh chỉ tham khảo không có nút này. Bấm <b>Không dùng</b> thì kênh bị bỏ hẳn.</div>${cho.map(x=>the(x,1)).join('')||'<div class="nho">Chưa có kênh mới chờ chọn.</div>'}</div>`+
-   (tuDung.length?`<details class="the"><summary><b>Máy tự tìm, Gemini cho qua (${tuDung.length})</b> — không cần làm gì</summary>${tuDung.map(x=>the(x,1)).join('')}</details>`:'')+
-   (xong.length?`<details class="the"><summary><b>Kênh đã quyết (${xong.length})</b></summary>${xong.map(x=>the(x,0)).join('')}</details>`:'')+
-   (loai.length?`<details class="the"><summary><b>Gemini đã tự loại (${loai.length})</b> — không cần làm gì</summary>${loai.map(x=>the(x,0)).join('')}</details>`:'')})();
- return `<div class="the"><h2>🤖 Kết nối Gemini 3 tầng + YouTube</h2>
-  <div class="nho"><b>Tầng 1 (API):</b> Gemini ${cf.gemini_co?'✅ '+e(cf.gemini_duoi):'⚠ Chưa dán khóa'} · YouTube ${cf.youtube_co?'✅ '+e(qt.con)+'/'+e(qt.tran)+' lượt còn':'⚠ yt-dlp'}<br><b>Gemini 4 bằng tài khoản Pro của bạn:</b> ${st.gemini4?(st.gemini4.han_tuan!=null?'còn '+Math.round(st.gemini4.han_tuan*100)+'% hạn mức tuần':'chưa đọc được hạn mức'):'–'}<br>&nbsp;• Việc bạn giao: ${st.gemini4&&st.gemini4.giao_tran?(st.gemini4.giao_con?'✅ ':'⏸ ')+e(st.gemini4.giao_da_dung)+'/'+e(st.gemini4.giao_tran)+' lượt hôm nay':'–'}<br>&nbsp;• Máy tự soát kho: ${st.gemini4?(st.gemini4.agy_con?'✅ ':'⏸ ')+e(st.gemini4.agy_da_xem)+'/'+e(st.gemini4.agy_tran)+' lượt hôm nay':'–'}<br><b>Gemini 4 gói miễn phí (dự phòng):</b> ${st.gemini4?(st.gemini4.con_luot?'✅ đã dùng '+e(st.gemini4.da_dung)+'/20 lượt':'⏸ hết 20 lượt, 15h chiều có lại'):'–'}<br><small>Chủ đề và kênh bạn giao luôn dùng Gemini 4 bằng tài khoản Pro, có lượt riêng. Soát kho: bản nhẹ lọc trước, Gemini 4 xem lại tối đa 40 kênh mỗi đêm. Gemini chỉ để loại kênh xấu, không đoán được kênh nào sẽ lên.</small><br><b>Tầng 2 (agy cụm):</b> ${agyOk?'✅ Sẵn sàng':'⚠ Cần đăng nhập agy trên M2'}<br><b>Tầng 3 (Chrome Pro):</b> ${gw.san_sang?'✅ '+e(gw.da_hoi_hom_nay)+'/'+e(gw.tran_ngay)+' câu hôm nay':(gw.da_dang_nhap?'⚠ Hết hạn mức ngày':'⚠ Chưa đăng nhập Chrome')}<br>Đã xem video thật: <b>${st.da_xem||0}</b> kênh</div>
-  ${ADMIN?`<form style="display:flex;gap:6px;margin-top:10px" onsubmit="themGm(event)"><input id="gm_in" placeholder="Nhập chủ đề mới hoặc @kenh_youtube…" style="flex:1;padding:8px 10px;border:1px solid #cbd5e1;border-radius:10px;font-size:16px;min-width:0"><button class="nut" style="margin:0">➕ Giao Gemini</button></form><div id="gm_tb" class="nho" style="margin-top:4px"></div>`:''}</div>`+
-  phanKenh+viec+
-  (bns.length?`<div class="the"><h2>🔥 Video nổ Gemini vừa xem</h2>${bns.map(x=>`<div class="dong"><b>${nk(x.may,x.pid)}</b> (${x.may}) · ${f(x.tiktok_view)} view · ${e(x.chu_de||'')}<br><small><b>Hook 3s:</b> ${e(x.hook_3s||'')}<br><b>Vì sao viral:</b> ${e(x.vi_sao_viral||x.loi||'')}</small></div>`).join('')}</div>`:'')}
-function duyetGm(goc,may,cid,quyet){const el=document.getElementById('gm-'+may+'-'+cid);if(!el||el.dataset.ban)return;
- const nut=[...el.querySelectorAll('button')];let tb=el.querySelector('.gm-bao');if(!tb){tb=document.createElement('div');tb.className='nho gm-bao';el.appendChild(tb)}
- el.dataset.ban=1;nut.forEach(b=>b.disabled=true);tb.textContent='⏳ Đang lưu…';
- const mo=t=>{delete el.dataset.ban;nut.forEach(b=>b.disabled=false);tb.textContent=t};
- fetch(goc+'/app/api/gemini-duyet',{method:'POST',body:new URLSearchParams({cid,quyet})}).then(r=>r.json()).then(d=>{
-  if(!d.ok)return mo('⚠ '+(d.tb||'Chưa lưu được, bấm lại.'));
-  tb.textContent=quyet==='ok'?'✅ Đã chọn dùng':'✖ Đã bỏ';nut.forEach(b=>b.remove());DL.gm=null}).catch(()=>mo('⚠ Mất kết nối, chưa rõ đã lưu chưa. Bấm lại cũng không bị trùng.'))}
-function themGm(ev){ev.preventDefault();const inp=$('#gm_in'),v=inp.value.trim(),nut=ev.target.querySelector('button'),bao=t=>{const o=$('#gm_tb');if(o)o.textContent=t};if(!v||nut.disabled)return;
- const k=v.startsWith('@')?'kenh':'chu_de';nut.disabled=true;bao('⏳ Đang giao…');
- fetch(DS_MAY[0].goc+'/app/api/gemini-them-viec',{method:'POST',body:new URLSearchParams({kieu:k,noi_dung:v})}).then(r=>r.json()).then(d=>{if(d.ok){inp.value='';DL.gm=null;ve()}bao((d.ok?'✅ ':'⚠ ')+(d.tb||'Chưa giao được'))}).catch(()=>bao('⚠ Mất kết nối. Mở lại mục này xem việc đã vào danh sách chưa.')).finally(()=>{nut.disabled=false})}
+ const st=(ds.find(x=>x&&x.trang_thai)||{}).trang_thai||{},g4=st.gemini4||{},qt=st.yt_quota||{};
+ const khs=new Map();ds.forEach((d,i)=>d&&(d.kenh_xem||[]).forEach(x=>{const c=khs.get(x.cid);if(!c||(!c.quyet&&x.quyet)||(!!c.quyet===!!x.quyet&&(x.luc||'')>(c.luc||'')))khs.set(x.cid,{...x,may:DS_MAY[i].ma,goc:DS_MAY[i].goc})}));
+ const kx=[...khs.values()].sort((a,b)=>(b.luc||'').localeCompare(a.luc||'')),viec=gmViec(ds),chay=viec.filter(gmChay),xong=viec.filter(x=>!gmChay(x));
+ const cho=kx.filter(x=>x.dat&&!x.quyet&&x.de_bai),tuDung=kx.filter(x=>x.dat&&!x.quyet&&!x.de_bai),quyet=kx.filter(x=>x.quyet),loai=kx.filter(x=>!x.dat&&!x.quyet);
+ const ngach=x=>[vn(x.chu_de_lon),vn(x.ngach_nho)].filter(Boolean).join(' › ');
+ const the1=x=>{const dat=x.kenh_dat||[],tk=x.tham_khao||[],kho=x.kho_co||[],lech=x.bo_vi||[],k=gmKhoa(x);
+  const con=dat.filter(c=>!(khs.get(c.cid)||{}).quyet).length;
+  const kl=dat.length?`<span class="nhan n-thang">${dat.length} kênh dùng được${con&&con<dat.length?', còn '+con+' chưa chọn':''}</span>`
+   :x.kieu==='kenh'&&!x.thong_ke?`<span class="nhan n-ngang">đã xem kênh</span>`
+   :`<span class="nhan n-ngang">Chưa có kênh dùng được</span>${tk.length?` <small>${tk.length} kênh để tham khảo</small>`:''}`;
+  return `<details class="gm-v" data-k="gmv-${e(k)}"><summary><span><b>${e(x.ten_gon||x.noi_dung)}</b><br>${kl} <small>· ${gmGio(x.xong_luc||x.luc)}</small></span></summary>
+  ${(x.kenh_mau||[]).map(c=>gmKenh(c,null,'Kênh bạn gửi'+(c.vuong?.length?'. Không dùng thẳng được: '+c.vuong.join('; '):''))).join('')}
+  ${dat.map(c=>gmKenh(c,khs.get(c.cid),(c.bang_chung||[])[0])).join('')}
+  ${tk.length?`<h3>Để tham khảo, không đăng được</h3>${tk.map(c=>gmKenh(c,null,c.ly_do)).join('')}`:''}
+  ${kho.length?`<h3>Đã có sẵn trong kho</h3><div class="nho">${kho.map(gmLink).join(' · ')}</div>`:''}
+  ${!dat.length&&!tk.length?`<div class="nho">${e(x.ket_qua||'')}</div>`:''}
+  ${x.nhan_xet?`<h3>Gemini nhận xét</h3><div class="nho">${e(x.nhan_xet)}</div>`:''}
+  <details data-k="gmc-${e(k)}"><summary>Máy đã tìm thế nào</summary><div class="nho">${e(x.ket_qua||'')}${x.tu_khoa?'<br>Từ khóa: '+e(x.tu_khoa.join(' · ')):''}${lech.length?'<br>Lệch đề: '+lech.map(c=>e(c.handle)+' ('+e(c.ly_do)+')').join('; '):''}</div></details>
+  ${ADMIN?`<button class="nut phu" onclick="giaoGm(this,${e(JSON.stringify(x.noi_dung))})">🔄 Tìm lại</button>`:''}</details>`};
+ const muc=(k,ten,h)=>h?`<details data-k="gmm-${k}"><summary>${ten}</summary>${h}</details>`:'';
+ const bns=[].concat(...ds.map((d,i)=>d?(d.bung_no||[]).map(x=>({...x,may:DS_MAY[i].ma})):[]));
+ const nguon=g4.giao_tran?(g4.giao_con?`✅ Gemini sẵn sàng · còn ${f(Math.max(0,g4.giao_tran-g4.giao_da_dung))} lượt hôm nay`:'⏸ Hết lượt Gemini 4 hôm nay, việc giao sẽ dùng bản nhẹ hơn'):(st.loi?'⚠ Chưa đọc được trạng thái Gemini':'');
+ return (chay.length?`<div class="the"><h2>⏳ Đang làm</h2>${chay.map(x=>`<div class="gm-k"><b>${e(x.noi_dung)}</b><div class="nho" role="status">${x.trang_thai==='cho'?(e(x.ket_qua||'')||'Đang chờ tới lượt'):e(x.ket_qua||'Đang chạy')}${x.trang_thai==='dang_chay'&&x.chay_luc?' · bắt đầu '+gmGio(x.chay_luc).replace('vừa xong','vừa rồi'):''}</div>
+   ${x.trang_thai==='dang_chay'?`<div class="thanh"><i style="width:${gmPt(x.ket_qua)}%"></i></div>`:''}${ADMIN&&x.trang_thai==='cho'&&x.lan_thu?`<button class="nut phu" onclick="giaoGm(this,${e(JSON.stringify(x.noi_dung))})">🔄 Thử ngay</button>`:''}</div>`).join('')}</div>`:'')+
+  (cho.length?`<div class="the"><h2>👉 Chờ bạn chọn (${cho.length})</h2>${cho.map(x=>gmKenh(x,x,`“${x.de_bai}”${ngach(x)?' · '+ngach(x):''}${x.co_watermark?' · ⚠ dính logo':''}${x.ly_do?'. '+x.ly_do:''}`)).join('')}</div>`:'')+
+  `<div class="the"><h2>Kết quả đã tìm</h2>${xong.map(the1).join('')||'<div class="nho">Chưa có. Gõ một chủ đề ở trên để bắt đầu.</div>'}</div>`+
+  `<details class="the" data-k="gmm"><summary>Việc máy tự làm và trạng thái</summary><div class="nho">${nguon}${qt.con!=null?`<br>YouTube: còn ${f(qt.con)}/${f(qt.tran)} lượt tìm hôm nay`:''}${g4.han_tuan!=null?`<br>Tài khoản Pro: còn ${Math.round(g4.han_tuan*100)}% hạn mức tuần`:''}<br>Đã xem video của ${f(st.da_xem||0)} kênh</div>
+  ${muc('tu',`Máy tự tìm, Gemini cho qua (${tuDung.length})`,tuDung.map(x=>gmKenh(x,x,ngach(x)+(x.ly_do?'. '+x.ly_do:''))).join(''))}
+  ${muc('q',`Kênh đã chọn hoặc bỏ (${quyet.length})`,quyet.map(x=>gmKenh(x,x,ngach(x))).join(''))}
+  ${muc('l',`Gemini tự loại (${loai.length})`,loai.map(x=>gmKenh(x,null,x.ly_do)).join(''))}
+  ${muc('n',`Video nổ vừa xem (${bns.length})`,bns.map(x=>`<div class="gm-k"><b>${nk(x.may,x.pid)}</b> (${e(x.may)}) · ${f(x.tiktok_view)} view · ${e(vn(x.chu_de))}<div class="nho">3 giây đầu: ${e(x.hook_3s||'')}<br>Vì sao nổ: ${e(x.vi_sao_viral||x.loi||'')}</div></div>`).join(''))}</details>`}
+function gmPt(s){const m=/Bước (\d)\/4(?:.*?(\d+)\/(\d+))?/.exec(s||'');if(!m)return 5;const b=+m[1],p=m[3]>0?m[2]/m[3]:0;return Math.round([0,4,8,25,35][b]+[0,0,17,0,63][b]*p)}
+function gmBao(t){const o=$('#gm_tb');if(o)o.textContent=t}
+function gmVe(){if(MUC==='gm'&&GMD&&$('#gm_than'))dat('#gm_than',veGM(GMD))}
+// sua so dang nho (ca ban luu tren dien thoai) → mo lai muc khong hien kenh vua chon nhu chua chon
+function gmLuu(i,d){if(!GMD)GMD=DS_MAY.map(()=>null);GMD[i]=d;try{localStorage.setItem('v1|'+DS_MAY[i].goc+'|gemini',JSON.stringify(d))}catch(x){}}
+function gmHoi(ngay){clearTimeout(GMH);if(MUC!=='gm')return;
+ const hen=()=>{const c=GMD?gmViec(GMD).filter(gmChay):[];c.forEach(x=>GMX[gmKhoa(x)]=1);if(c.length)GMH=setTimeout(()=>gmHoi(1),c.some(x=>x.trang_thai==='dang_chay')?5000:15000)};
+ if(!ngay)return hen();if(document.visibilityState!=='visible')return;   // mo lai man hinh thi hoi tiep
+ const ac=new AbortController(),h=setTimeout(()=>ac.abort(),20000);
+ return fetch(DS_MAY[0].goc+'/app/api/gemini',{cache:'no-store',signal:ac.signal}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(d=>{gmLuu(0,d);
+  gmViec(GMD).forEach(x=>{const k=gmKhoa(x);if(GMX[k]&&!gmChay(x)){delete GMX[k];const n=(x.kenh_dat||[]).length;gmBao(`✅ Xong “${x.ten_gon||x.noi_dung}”: ${n?n+' kênh dùng được':'chưa có kênh dùng được'}. Xem ngay bên dưới.`)}});gmVe()})
+  .catch(()=>{}).finally(()=>{clearTimeout(h);hen()})}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&MUC==='gm')gmHoi(1)});
+function duyetGm(goc,cid,quyet){if((GMB[cid]||{}).ban)return;GMB[cid]={ban:1,tb:'⏳ Đang lưu…'};gmVe();
+ const ac=new AbortController(),h=setTimeout(()=>ac.abort(),35000);
+ fetch(goc+'/app/api/gemini-duyet',{method:'POST',signal:ac.signal,body:new URLSearchParams({cid,quyet})}).then(r=>r.json()).then(d=>{
+  if(!d.ok){GMB[cid]={tb:'⚠ '+(d.tb||'Chưa lưu được, bấm lại.')};return}
+  delete GMB[cid];GMD.forEach((m,i)=>{if(!m)return;let doi=0;(m.kenh_xem||[]).forEach(x=>{if(x.cid===cid){x.quyet=quyet;doi=1}});if(doi)gmLuu(i,m)});
+  gmBao(quyet==='ok'?'✅ Đã chọn dùng kênh.':'Đã bỏ kênh.')}).catch(()=>{GMB[cid]={tb:'⚠ Mất kết nối. Bấm lại, không bị trùng.'}}).finally(()=>{clearTimeout(h);gmVe()})}
+function giaoGm(nut,v){if(nut.disabled)return;nut.disabled=true;gmBao('⏳ Đang giao…');const ac=new AbortController(),h=setTimeout(()=>ac.abort(),30000);
+ return fetch(DS_MAY[0].goc+'/app/api/gemini-them-viec',{method:'POST',signal:ac.signal,body:new URLSearchParams({kieu:/^@\S+$/.test(v)?'kenh':'chu_de',noi_dung:v})}).then(r=>r.json()).then(d=>{
+  gmBao((d.ok?'✅ ':'⚠ ')+(d.tb||'Chưa giao được, bấm lại.'));if(d.ok){gmHoi(1);const m=document.querySelector('main');if(m)m.scrollTo({top:0,behavior:'smooth'})}return d.ok})
+  .catch(()=>{gmBao('⚠ Mất kết nối. Bấm lại, không bị trùng.');return false}).finally(()=>{clearTimeout(h);nut.disabled=false})}
+function themGm(ev){ev.preventDefault();const o=$('#gm_in'),v=o.value.trim();if(!v){o.focus();return}
+ const p=giaoGm(ev.target.querySelector('button'),v);if(p)p.then(ok=>{if(ok&&o.value.trim()===v){o.value='';o.blur()}})}
+function moGM(){const noi=$('#noi');if($('#gm_than'))return;noi._h=null;noi.dataset.muc='gm';
+ noi.innerHTML=`<div class="gm">${ADMIN?`<form class="the" onsubmit="themGm(event)"><h2>Tìm kênh theo chủ đề</h2><input id="gm_in" maxlength="300" enterkeyhint="search" autocomplete="off" placeholder="Ví dụ: sửa đồ cũ" aria-label="Chủ đề hoặc link kênh"><div class="nho">Gõ chủ đề, hoặc dán link kênh YouTube để tìm kênh giống vậy.</div><button class="nut">Tìm kênh</button><div id="gm_tb" class="nho" role="status"></div></form>`:''}<div id="gm_than"><div class="tai">Đang tải…</div></div></div>`}
 function ve(){const api={cd:'chu-de',tn:'thi-nghiem',tl:'nghien-cuu',gm:'gemini'}[MUC]||'chu-de';const k=MUC;
- const fn={cd:veCD,tn:veTN,tl:veTL,gm:veGM}[k]||veCD;
+ const fn={cd:veCD,tn:veTN,tl:veTL}[k]||veCD;
+ if(k==='gm'){moGM();if(GMD)gmVe();
+  layMay(api,ds=>{if(!ds.some(Boolean)){if(!GMD)dat('#gm_than','<div class="the">Chưa nhận được dữ liệu từ máy. <button class="nut" onclick="ve()">Thử lại</button></div>');return}
+   GMD=ds.map((d,i)=>d||(GMD&&GMD[i])||null);gmVe();gmHoi()});return}
+ clearTimeout(GMH);
  if(DL[k]){$('#noi').dataset.muc=k;dat('#noi',fn(DL[k]),1);return}
  const noi=$('#noi');
  if(noi.dataset.muc!==k){noi.dataset.muc=k;noi._h=null;noi.innerHTML='<div class="tai">Đang tính…</div>'}
@@ -1076,12 +1118,22 @@ def _dong_kho(tep, cid: str) -> dict | None:
     return None
 
 
+_khoa_duyet = threading.Lock()
+
+
 def gemini_duyet(cid: str, quyet: str, ai: str = "") -> dict:
     if not cid or quyet not in ("ok", "bo"):
         return {"ok": False, "tb": "Tham số không hợp lệ."}
+    with _khoa_duyet:   # 24/12: bam nhanh 2 kenh lien nhau → 2 luong cung doc-ghi 1 tep, mat 1 lua chon
+        return _gemini_duyet(cid, quyet, ai)
+
+
+def _gemini_duyet(cid: str, quyet: str, ai: str) -> dict:
     import khoa_viec
-    if not khoa_viec.giu("web_gemini", "duyet kenh web", file=["data/kho_kenh_duyet.json", "data/tim_link_99/danh_gia.jsonl"], gio=0.2):
-        return {"ok": False, "tb": "Đang có tác vụ khác sửa kho kênh, thử lại sau."}
+    for lan in range(9):   # viec khac thuong chi giu vai giay → tu cho, khong bat nguoi dung bam lai
+        if khoa_viec.giu("web_gemini", "duyet kenh web", file=["data/kho_kenh_duyet.json", "data/tim_link_99/danh_gia.jsonl"], gio=0.2): break
+        if lan == 8: return {"ok": False, "tb": "Máy đang bận sửa kho kênh, vài phút nữa bấm lại."}
+        time.sleep(1)
     try:
         p = os.path.join(DA, "data", "kho_kenh_duyet.json")
         try:
@@ -1131,32 +1183,33 @@ def gemini_them_viec(kieu: str, noi_dung: str, ai: str = "") -> dict:
     nd = (noi_dung or "").strip()[:300]
     if not nd:
         return {"ok": False, "tb": "Nội dung trống."}
+    import gemini_youtube as gy
     p = os.path.join(DA, "data", "gemini_yt", "hang_doi.json")
     os.makedirs(os.path.dirname(p), exist_ok=True)
     try:
-        with open(p, encoding="utf-8") as f: hd = json.load(f) or {"ds": []}
-    except (OSError, ValueError):
-        hd = {"ds": []}
-    hd.setdefault("ds", []).append({
-        "kieu": "kenh" if kieu == "kenh" or nd.startswith("@") else "chu_de",
-        "noi_dung": nd,
-        "trang_thai": "cho",
-        "nguoi_giao": ai,
-        "luc": time.strftime("%Y-%m-%d %H:%M:%S"),
-    })
-    tam = p + ".tmp"
-    with open(tam, "w", encoding="utf-8") as f:
-        json.dump(hd, f, ensure_ascii=False, indent=1)
-    os.replace(tam, p)
+        with gy.khoa_hang_doi():
+            hd = gy._doc_json(p, {"ds": []}) or {"ds": []}
+            ds = hd.setdefault("ds", [])
+            # 24/12: bam 2 lan / giao lai cau dang cho → khong tao viec trung
+            cu = next((x for x in ds if x.get("trang_thai") in ("cho", "dang_chay")
+                       and (x.get("noi_dung") or "").strip().lower() == nd.lower()), None)
+            if not cu:
+                ds.append({"kieu": "kenh" if kieu == "kenh" or nd.startswith("@") else "chu_de", "noi_dung": nd, "trang_thai": "cho",
+                           "nguoi_giao": ai, "luc": time.strftime("%Y-%m-%d %H:%M:%S")})
+                gy._ghi_json(p, hd)
+    except OSError:
+        return {"ok": False, "tb": "Máy đang bận ghi danh sách, bấm lại giúp."}
+    if gy.hang_doi_ban():   # tien trinh dang chay tu lay viec moi sau viec hien tai
+        return {"ok": True, "tb": "Việc này đang có trong danh sách rồi." if cu else "Đã nhận. Máy làm ngay sau việc đang chạy."}
     # 21/12: chay ngay (truoc chi chay luc dem ~22:30 → nguoi dung giao xong khong thay gi). Co khoa chong chay trung.
     try:
         import subprocess
-        log = open(os.path.join(DA, "data", "gemini_yt", "log_hang_doi.txt"), "a", encoding="utf-8")
-        subprocess.Popen([sys.executable, "-X", "utf8", os.path.join(DA, "scripts", "gemini_youtube.py"), "hang-doi", "--that"],
-                         cwd=DA, stdout=log, stderr=subprocess.STDOUT, creationflags=0x08000000)
-    except Exception:
-        return {"ok": True, "tb": f"Đã đưa '{nd}' vào hàng đợi Gemini (chạy đêm nay)."}
-    return {"ok": True, "tb": f"Đã giao Gemini '{nd}'. Đang chạy, khoảng 5–15 phút sau mở lại mục này xem kết quả."}
+        with open(os.path.join(DA, "data", "gemini_yt", "log_hang_doi.txt"), "a", encoding="utf-8") as log:
+            subprocess.Popen([sys.executable, "-X", "utf8", os.path.join(DA, "scripts", "gemini_youtube.py"), "hang-doi", "--that"],
+                             cwd=DA, stdout=log, stderr=subprocess.STDOUT, creationflags=0x08000000)
+    except OSError:
+        return {"ok": True, "tb": "Đã nhận nhưng chưa chạy ngay được, máy sẽ làm tối nay."}
+    return {"ok": True, "tb": "Đã nhận, đang chạy. Thường mất 2–10 phút, trang tự cập nhật."}
 
 
 def ten_js() -> str:

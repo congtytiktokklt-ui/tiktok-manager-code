@@ -16,6 +16,7 @@ Lenh:
 """
 from __future__ import annotations
 
+import contextlib
 import collections
 import concurrent.futures
 import datetime as dt
@@ -390,6 +391,7 @@ AGY_GIAO_HAN_SAN = 0.10
 AGY_NGHI_MODEL = "gemini-helium-medium"    # hieu de bai, loc tieu de: 1-2 lan/viec, can nghi ky hon
 AGY_NGHI_VIEC = {"hieu_chu_de", "loc_tieu_de"}
 _viec_giao = [False]          # True khi dang lam viec nguoi dung giao
+_viec_dang = [None]    # khoa muc hang doi dang chay (de bao buoc len web)
 AGY_SONG_SONG = 3             # so kenh xem cung luc khi lam viec giao
 _khoa_dem = threading.Lock()
 
@@ -1191,7 +1193,8 @@ def nghien_cuu_chu_de(muc: str, hieu: dict, so: int = 12, that: bool = False) ->
     loi_tim = 0
     de_bai = hieu.get("de_bai") or muc      # kenh mau: de bai = noi dung THAT cua kenh, khong phai dong link
     ke_hoach = hieu.get("ke_hoach_tim") or [{"kw": kw} for kw in hieu["tu_khoa"]]
-    for kh in ke_hoach:
+    for i, kh in enumerate(ke_hoach, 1):
+        _bao_buoc(f"Bước 2/4 · Tìm kênh trên YouTube, từ khóa {i}/{len(ke_hoach)}")
         ds = []
         try:
             if kh.get("do_dai", "short") == "short":
@@ -1221,17 +1224,24 @@ def nghien_cuu_chu_de(muc: str, hieu: dict, so: int = 12, that: bool = False) ->
     ma_biet = {k["cid"] for k in biet}
     moi = [k for k in ung_vien.values() if k["cid"] not in ma_biet][:60]
     mau_rieng = bool(hieu.get("kenh_mau"))
+    _bao_buoc(f"Bước 3/4 · Lọc {tong_uv} kênh vừa tìm được")
     ds_do = do_nhieu_kenh(moi, 3000 if mau_rieng else VIEW_TOI_THIEU_NC, 2 if mau_rieng else 30)
     # 22/12: loc theo tieu de truoc → khong ton luot xem video cat rau, game khi de bai la lich su
     ds_uv = loc_tieu_de(de_bai, ds_do, xep=mau_rieng)
     dat, tham_khao, lech, cho = [], [], [], []
     chon = _uu_tien_shorts(ds_uv, so) if hieu.get("kenh_mau") else ds_uv[:so]
+    da_xem_so, khoa_dem = [0], threading.Lock()
+    if chon: _bao_buoc(f"Bước 4/4 · Gemini xem video, 0/{len(chon)} kênh")
     def xem(k):
         try:
             return xem_kenh(k["cid"], thong_tin=k, de_bai=de_bai, chi_tham_khao=not hieu["hop_luat"])
         except Exception as loi:
             print(f"Chua xem duoc {k['cid']}: {type(loi).__name__}")
             return {"dat": None}
+        finally:
+            with khoa_dem:
+                da_xem_so[0] += 1
+                _bao_buoc(f"Bước 4/4 · Gemini xem video, {da_xem_so[0]}/{len(chon)} kênh")
     with concurrent.futures.ThreadPoolExecutor(AGY_SONG_SONG if _viec_giao[0] else 1) as nhom_xem:
         ds_xem = list(nhom_xem.map(xem, chon))
     for k, x in zip(chon, ds_xem):
@@ -1278,7 +1288,8 @@ def nghien_cuu_chu_de(muc: str, hieu: dict, so: int = 12, that: bool = False) ->
     if not dat and not tham_khao:
         ket_qua += " · Chưa xác nhận được kênh đúng đề."
     bo_khoa = ("ke_hoach_tim", "bo_cid")
-    return {**{a: b for a, b in hieu.items() if a not in bo_khoa}, "thong_ke": tk, "bo_vi": lech, "kenh_dat": dat, "tham_khao": tham_khao, "ket_qua": ket_qua}
+    return {**{a: b for a, b in hieu.items() if a not in bo_khoa}, "thong_ke": tk, "bo_vi": lech, "kenh_dat": dat, "tham_khao": tham_khao, "ket_qua": ket_qua,
+            "kho_co": [{"cid": k["cid"], "handle": k.get("handle") or k.get("ten")} for k in co_san][:10]}
 
 
 XOAY_CHU_DE = os.path.join(OUT, "xoay_chu_de.json")
@@ -1439,62 +1450,109 @@ def hieu_chu_de(muc: str) -> dict | None:
             "nhan_xet": str(res.get("nhan_xet") or "")[:400], "tu_khoa": kw, "nguon": nguon}
 
 
+@contextlib.contextmanager
+def khoa_hang_doi():
+    """24/12: web them viec va tien trinh chay cung doc-sua-ghi 1 tep → giu khoa de khong mat viec vua giao."""
+    import msvcrt
+    os.makedirs(os.path.dirname(HANG_DOI), exist_ok=True)
+    with open(HANG_DOI + ".lock", "a+b") as f:
+        f.seek(0)
+        msvcrt.locking(f.fileno(), msvcrt.LK_LOCK, 1)
+        try:
+            yield
+        finally:
+            f.seek(0)
+            msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+
+
 def _sua_muc_hang_doi(khoa: tuple, sua: dict) -> None:
     """Doc lai file roi sua dung 1 muc (khong ghi de muc web vua them trong luc dang chay)."""
-    hd = _doc_json(HANG_DOI, {"ds": []}) or {"ds": []}
-    for it in hd.get("ds") or []:
-        if (it.get("noi_dung"), it.get("luc")) == khoa and it.get("trang_thai") != "xong":
-            it.update(sua)
-    _ghi_json(HANG_DOI, hd)
+    with khoa_hang_doi():
+        hd = _doc_json(HANG_DOI, {"ds": []}) or {"ds": []}
+        for it in hd.get("ds") or []:
+            if (it.get("noi_dung"), it.get("luc")) == khoa and it.get("trang_thai") != "xong":
+                it.update(sua)
+        _ghi_json(HANG_DOI, hd)
+
+
+def _bao_buoc(chu: str) -> None:
+    """24/12: bao buoc dang lam len web (truoc chi co 'Gemini dang xu ly…' tu dau toi cuoi). Loi bao thi bo qua, viec van chay."""
+    if _viec_dang[0]:
+        try: _sua_muc_hang_doi(_viec_dang[0], {"ket_qua": chu})
+        except OSError: pass
+
+
+def _con_song(pid) -> bool:
+    try:
+        import psutil
+        return psutil.pid_exists(int(pid))
+    except (ImportError, TypeError, ValueError):
+        return True    # khong biet → coi nhu con song, cho het 90 phut
+
+
+def hang_doi_ban() -> bool:
+    """Co tien trinh dang chay hang doi. Tien trinh da chet (mat dien, bi tat) thi khong bat cho 90 phut."""
+    lk = _doc_json(CHAY_LOCK, {}) or {}
+    try:
+        return (time.time() - float(lk.get("ts") or 0)) < 90 * 60 and _con_song(lk.get("pid"))
+    except (TypeError, ValueError):
+        return False
 
 
 def gon_hang_doi() -> None:
     """Kho chung gop 2 may de lai nhieu ban cua 1 viec (cho/dang_chay/xong) → giu 1 ban: xong moi nhat, roi toi cho."""
-    hd = _doc_json(HANG_DOI, None)
-    if not isinstance(hd, dict) or not hd.get("ds"): return
     import kho_chung
-    gon = kho_chung.gon_viec_gemini(hd["ds"])
-    if len(gon) < len(hd["ds"]): _ghi_json(HANG_DOI, {**hd, "ds": gon})
+    with khoa_hang_doi():
+        hd = _doc_json(HANG_DOI, None)
+        if not isinstance(hd, dict) or not hd.get("ds"): return
+        gon = kho_chung.gon_viec_gemini(hd["ds"])
+        if len(gon) < len(hd["ds"]): _ghi_json(HANG_DOI, {**hd, "ds": gon})
 
 
 def xu_ly_hang_doi(that: bool = False) -> int:
-    if that:
-        lk = _doc_json(CHAY_LOCK, {}) or {}
-        try:
-            cu = (time.time() - float(lk.get("ts") or 0)) < 90 * 60
-        except (TypeError, ValueError):
-            cu = False
-        if cu:
-            print(f"Hang doi dang chay tu {lk.get('luc')} → bo qua lan nay.")
-            return 0
-        _ghi_json(CHAY_LOCK, {"ts": time.time(), "luc": dt.datetime.now().isoformat(timespec="seconds"), "pid": os.getpid()})
-    _viec_giao[0] = True
-    if that: gon_hang_doi()
-    try:
-        return _xu_ly_hang_doi(that)
-    finally:
-        _viec_giao[0] = False
+    """24/12: viec giao them luc hang doi dang chay thi lam luon sau do (truoc nam cho toi dem). Moi viec chi thu 1 lan moi luot goi."""
+    tong, da_thu = 0, set()
+    while True:
         if that:
-            try: os.remove(CHAY_LOCK)
-            except OSError: pass
+            if hang_doi_ban():
+                print(f"Hang doi dang chay tu {(_doc_json(CHAY_LOCK, {}) or {}).get('luc')} → bo qua lan nay.")
+                return tong
+            _ghi_json(CHAY_LOCK, {"ts": time.time(), "luc": dt.datetime.now().isoformat(timespec="seconds"), "pid": os.getpid()})
+        _viec_giao[0] = True
+        try:
+            if that: gon_hang_doi()
+            tong += _xu_ly_hang_doi(that, da_thu)
+        finally:
+            _viec_giao[0] = False
+            _viec_dang[0] = None
+            if that:
+                try: os.remove(CHAY_LOCK)
+                except OSError: pass
+        # kiem SAU khi tha khoa: viec giao dung luc sap xong cung khong bi bo quen
+        if not [1 for it in (_doc_json(HANG_DOI, {}) or {}).get("ds") or []
+                if it.get("trang_thai") == "cho" and (it.get("noi_dung") or "").strip() and (it.get("noi_dung"), it.get("luc")) not in da_thu]:
+            return tong
 
 
-def _xu_ly_hang_doi(that: bool) -> int:
+def _xu_ly_hang_doi(that: bool, da_thu: set | None = None) -> int:
     hd = _doc_json(HANG_DOI, {"ds": []}) or {"ds": []}
     ds = hd.get("ds") or []
     xong_roi = {(it.get("noi_dung"), it.get("luc")) for it in ds if it.get("trang_thai") == "xong"}
     cho = {(it.get("noi_dung"), it.get("luc")): it for it in ds if it.get("trang_thai") in ("cho", "dang_chay")}
     xong = 0
     for khoa, item in cho.items():
-        if khoa in xong_roi:
+        if khoa in xong_roi or (da_thu is not None and khoa in da_thu):
             continue
+        if da_thu is not None: da_thu.add(khoa)
         muc = (item.get("noi_dung") or "").strip()
         if not muc: continue
         print(f"== Hang doi: {muc}")
         if that:
             # nhieu chu de xep hang co the chay > 90 phut → gia han khoa, khong de tien trinh khac lam trung
             _ghi_json(CHAY_LOCK, {"ts": time.time(), "luc": dt.datetime.now().isoformat(timespec="seconds"), "pid": os.getpid()})
-            _sua_muc_hang_doi(khoa, {"trang_thai": "dang_chay", "ket_qua": "Gemini đang xử lý…"})
+            _sua_muc_hang_doi(khoa, {"trang_thai": "dang_chay", "ket_qua": "Bước 1/4 · Gemini đang đọc yêu cầu",
+                                     "chay_luc": dt.datetime.now().isoformat(timespec="seconds")})
+            _viec_dang[0] = khoa
         sua = {}
         r = xem_kenh(muc, so_video=2, that=that) if re.fullmatch(r"@\S+", muc) else None
         if r and r.get("dat") is not None:

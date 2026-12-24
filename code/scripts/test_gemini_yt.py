@@ -69,6 +69,48 @@ class ThuGemini(unittest.TestCase):
         self.assertTrue(web_app.gemini_duyet("B", "bo")["ok"])
         self.assertFalse(web_app.gemini_duyet("B", "ok")["ok"])
 
+    def test_viec_giao_luc_dang_chay_duoc_lam_luon(self):
+        hd = Path(g.HANG_DOI)
+        ghi = lambda ds: hd.write_text(json.dumps({"ds": ds}), encoding="utf8")
+        ghi([{"noi_dung": "A", "luc": "1", "trang_thai": "cho"}])
+        buoc = []
+        def nc(muc, hieu, that=False):
+            g._bao_buoc("Bước 2/4")
+            ds = json.loads(hd.read_text(encoding="utf8"))["ds"]
+            buoc.append((muc, [x["ket_qua"] for x in ds if x["noi_dung"] == muc]))
+            if muc == "A": ghi(ds + [{"noi_dung": "B", "luc": "2", "trang_thai": "cho"}])
+            return {"ket_qua": "xong " + muc}
+        self.chan(g, "hieu_viec", lambda muc: ({"tu_khoa": [muc], "hop_luat": True}, ""))
+        self.chan(g, "nghien_cuu_chu_de", nc)
+        self.assertEqual(g.xu_ly_hang_doi(True), 2)
+        self.assertEqual(buoc, [("A", ["Bước 2/4"]), ("B", ["Bước 2/4"])])
+        self.assertEqual([x["ket_qua"] for x in json.loads(hd.read_text(encoding="utf8"))["ds"]], ["xong A", "xong B"])
+        self.assertFalse(Path(g.CHAY_LOCK).exists())
+
+    def test_viec_loi_khong_lap_mai_va_khoa_chet(self):
+        Path(g.HANG_DOI).write_text(json.dumps({"ds": [{"noi_dung": "A", "luc": "1", "trang_thai": "cho"}]}), encoding="utf8")
+        goi = []
+        self.chan(g, "hieu_viec", lambda muc: goi.append(muc) or (None, "loi"))
+        self.assertEqual(g.xu_ly_hang_doi(True), 0)
+        self.assertEqual(goi, ["A"])
+        import time
+        khoa = Path(g.CHAY_LOCK)
+        khoa.write_text(json.dumps({"ts": time.time(), "pid": 2 ** 30}), encoding="utf8")
+        self.assertFalse(g.hang_doi_ban())
+        khoa.write_text(json.dumps({"ts": time.time(), "pid": g.os.getpid()}), encoding="utf8")
+        self.assertTrue(g.hang_doi_ban())
+
+    def test_giao_trung_khong_tao_hai_viec(self):
+        import subprocess
+        tep = self.goc / "data/gemini_yt/hang_doi.json"
+        self.chan(g, "HANG_DOI", str(tep))
+        goi = []
+        self.chan(subprocess, "Popen", lambda *a, **k: goi.append(a))
+        for v in ("sửa đồ cũ", "Sửa đồ cũ ", "câu cá"):
+            self.assertTrue(web_app.gemini_them_viec("chu_de", v)["ok"])
+        self.assertEqual(len(json.loads(tep.read_text(encoding="utf8"))["ds"]), 2)
+        self.assertEqual(len(goi), 3)
+
     def test_dong_kho_tim_dung_kenh(self):
         self.assertIsNone(web_app._dong_kho(self.kho, "A"))
         self.kho.write_text("", encoding="utf8")

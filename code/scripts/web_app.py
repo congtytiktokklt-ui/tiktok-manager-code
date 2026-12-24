@@ -964,11 +964,12 @@ function gmKenh(k,x,phu){   // k = kenh trong ket qua, x = ban ghi duyet (co nut
  return `<div class="gm-k"><b>${gmLink(k)}</b>${k.trung_vi!=null?` <small>~${f(k.trung_vi)} view/video</small>`:''}${k.sub!=null?` <small>· ${f(k.sub)} sub</small>`:''}
  ${phu?`<div class="nho">${e(phu)}</div>`:''}
  ${q?`<span class="nhan ${q==='ok'||q==='dung'?'n-thang':'n-ngang'}">${{ok:'✅ Đã chọn dùng',dung:'✅ Đang có nick dùng',khong:'Không dùng được'}[q]||'Đã bỏ'}</span>${q==='khong'&&x.vuong?` <small>${e(x.vuong)}</small>`:''}`
-  :x&&x.dat&&ADMIN?`<div class="gm-nut"><button class="nut" ${t.ban?'disabled':''} onclick="duyetGm('${x.goc}','${e(x.cid)}','ok')">✅ Dùng</button><button class="nut phu" ${t.ban?'disabled':''} onclick="duyetGm('${x.goc}','${e(x.cid)}','bo')">✖ Bỏ</button></div>`:''}
+  :x&&x.dat&&ADMIN?`<div class="gm-nut"><button class="nut" onclick="duyetGm('${x.goc}','${e(x.cid)}','ok')">✅ Dùng</button><button class="nut phu" onclick="duyetGm('${x.goc}','${e(x.cid)}','bo')">✖ Bỏ</button></div>`:''}
  ${t.tb?`<div class="nho" role="status">${e(t.tb)}</div>`:''}</div>`}
 function veGM(ds){
  const st=(ds.find(x=>x&&x.trang_thai)||{}).trang_thai||{},g4=st.gemini4||{},qt=st.yt_quota||{};
  const khs=new Map();ds.forEach((d,i)=>d&&(d.kenh_xem||[]).forEach(x=>{const c=khs.get(x.cid);if(!c||(!c.quyet&&x.quyet)||(!!c.quyet===!!x.quyet&&(x.luc||'')>(c.luc||'')))khs.set(x.cid,{...x,may:DS_MAY[i].ma,goc:DS_MAY[i].goc})}));
+ khs.forEach((x,c)=>{if((GMB[c]||{}).q)x.quyet=GMB[c].q});
  const kx=[...khs.values()].sort((a,b)=>(b.luc||'').localeCompare(a.luc||'')),viec=gmViec(ds),chay=viec.filter(gmChay),xong=viec.filter(x=>!gmChay(x));
  const cho=kx.filter(x=>x.dat&&!x.quyet&&x.de_bai),tuDung=kx.filter(x=>x.dat&&!x.quyet&&!x.de_bai),quyet=kx.filter(x=>x.quyet),loai=kx.filter(x=>!x.dat&&!x.quyet);
  const ngach=x=>[vn(x.chu_de_lon),vn(x.ngach_nho)].filter(Boolean).join(' › ');
@@ -1011,12 +1012,14 @@ function gmHoi(ngay){clearTimeout(GMH);if(MUC!=='gm')return;
   gmViec(GMD).forEach(x=>{const k=gmKhoa(x);if(GMX[k]&&!gmChay(x)){delete GMX[k];const n=(x.kenh_dat||[]).length;gmBao(`✅ Xong “${x.ten_gon||x.noi_dung}”: ${n?n+' kênh dùng được':'chưa có kênh dùng được'}. Xem ngay bên dưới.`)}});gmVe()})
   .catch(()=>{}).finally(()=>{clearTimeout(h);hen()})}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&MUC==='gm')gmHoi(1)});
-function duyetGm(goc,cid,quyet){if((GMB[cid]||{}).ban)return;GMB[cid]={ban:1,tb:'⏳ Đang lưu…'};gmVe();
- const ac=new AbortController(),h=setTimeout(()=>ac.abort(),35000);
- fetch(goc+'/app/api/gemini-duyet',{method:'POST',signal:ac.signal,body:new URLSearchParams({cid,quyet})}).then(r=>r.json()).then(d=>{
-  if(!d.ok&&!d.quyet){GMB[cid]={tb:'⚠ '+(d.tb||'Chưa lưu được, bấm lại.')};return}
-  delete GMB[cid];GMD.forEach((m,i)=>{if(!m)return;let doi=0;(m.kenh_xem||[]).forEach(x=>{if(x.cid===cid){x.quyet=d.quyet||quyet;if(d.quyet)x.vuong=d.tb;doi=1}});if(doi)gmLuu(i,m)});
-  gmBao(d.quyet?d.tb+' Đã đưa ra khỏi mục chờ chọn.':quyet==='ok'?'✅ Đã chọn dùng kênh.':'Đã bỏ kênh.')}).catch(()=>{GMB[cid]={tb:'⚠ Mất kết nối. Bấm lại, không bị trùng.'}}).finally(()=>{clearTimeout(h);gmVe()})}
+// 24/12: bam la hien ket qua NGAY, may luu o nen (truoc phai nhin "Dang luu…"). Luu hong thi kenh hien lai kem ly do.
+function duyetGm(goc,cid,quyet){if((GMB[cid]||{}).q)return;GMB[cid]={q:quyet};gmBao(quyet==='ok'?'✅ Đã chọn dùng kênh.':'Đã bỏ kênh.');gmVe();
+ const hong=t=>{GMB[cid]={tb:'⚠ '+t};gmBao('⚠ Có kênh chưa lưu được: '+t);gmVe()},ac=new AbortController(),h=setTimeout(()=>ac.abort(),35000);
+ fetch(goc+'/app/api/gemini-duyet',{method:'POST',keepalive:true,signal:ac.signal,body:new URLSearchParams({cid,quyet})}).then(r=>r.json()).then(d=>{
+  if(!d.ok&&!d.quyet)return hong(d.tb||'Máy chưa lưu được, bấm lại.');
+  const q=d.quyet||quyet;GMB[cid]={q};
+  GMD.forEach((m,i)=>{if(!m)return;let doi=0;(m.kenh_xem||[]).forEach(x=>{if(x.cid===cid){x.quyet=q;if(d.quyet)x.vuong=d.tb;doi=1}});if(doi)gmLuu(i,m)});
+  if(d.quyet)gmBao(d.tb+' Đã đưa ra khỏi mục chờ chọn.');gmVe()}).catch(()=>hong('Mất kết nối. Bấm lại, không bị trùng.')).finally(()=>clearTimeout(h))}
 function giaoGm(nut,v){if(nut.disabled)return;nut.disabled=true;gmBao('⏳ Đang giao…');const ac=new AbortController(),h=setTimeout(()=>ac.abort(),30000);
  return fetch(DS_MAY[0].goc+'/app/api/gemini-them-viec',{method:'POST',signal:ac.signal,body:new URLSearchParams({kieu:/^@\S+$/.test(v)?'kenh':'chu_de',noi_dung:v})}).then(r=>r.json()).then(d=>{
   gmBao((d.ok?'✅ ':'⚠ ')+(d.tb||'Chưa giao được, bấm lại.'));if(d.ok){gmHoi(1);const m=document.querySelector('main');if(m)m.scrollTo({top:0,behavior:'smooth'})}return d.ok})
@@ -1176,7 +1179,8 @@ def _gemini_duyet(cid: str, quyet: str, ai: str) -> dict:
             if v.get("de_bai"):
                 import tim_99_link as m
                 import kho_kenh
-                ma_loi, tb = _vuong_kenh(cid, v, kho_kenh.kenh_trong_app())
+                import web_do   # nho 2 phut: khong doi may kia tra loi moi lan bam. Luc gan that kho_kenh.kho() van kiem lai
+                ma_loi, tb = _vuong_kenh(cid, v, web_do._nho_tam("gem_dang_dung", 120, kho_kenh.kenh_trong_app))
                 if ma_loi:   # khong con dung duoc → bao ly do, web bo khoi muc cho chon
                     return {"ok": False, "tb": tb, "quyet": ma_loi}
                 dg, cu = v["cho_chon"], _dong_kho(m.t.DANH_GIA, cid)

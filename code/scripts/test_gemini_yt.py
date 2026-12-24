@@ -59,6 +59,8 @@ class ThuGemini(unittest.TestCase):
         self.chan(khoa_viec, "giu", lambda *a, **k: True)
         self.chan(khoa_viec, "tha", lambda *a: None)
         self.chan(kho_kenh, "kenh_trong_app", lambda: set())
+        import web_do
+        self.chan(web_do, "_nho_tam", lambda ten, giay, ham: ham())
         r = self.tim(so=2)
         self.assertEqual([k["cid"] for k in r["kenh_dat"]], ["A", "B"])
         self.assertFalse(self.kho.exists())

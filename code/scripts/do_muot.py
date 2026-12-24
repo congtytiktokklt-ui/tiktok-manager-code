@@ -60,7 +60,7 @@ def http_ms(url, gioi_han=20):
 def ping_ms(ip):
     if not ip: return None, False
     try:
-        o = subprocess.run(["ping", "-n", "1", "-w", "1000", ip], capture_output=True, text=True, timeout=5, creationflags=AN).stdout
+        o = subprocess.run(["ping", "-n", "1", "-w", "1000", ip], capture_output=True, text=True, errors="replace", timeout=5, creationflags=AN).stdout
     except Exception:
         return None, False
     m = re.search(r"[=<]\s*(\d+)\s*ms", o)
@@ -80,7 +80,7 @@ def app_ms():
 def gpu():
     try:
         o = subprocess.run(["nvidia-smi", "--query-gpu=utilization.gpu,memory.used", "--format=csv,noheader,nounits"],
-                           capture_output=True, text=True, timeout=10, creationflags=AN).stdout
+                           capture_output=True, text=True, errors="replace", timeout=10, creationflags=AN).stdout
         a, b = o.strip().splitlines()[0].split(",")
         return (int(a), int(b)), True
     except Exception:
@@ -92,7 +92,7 @@ def mang_mac_dinh():
     ps = ("$r = Get-NetRoute -DestinationPrefix '0.0.0.0/0' | Sort-Object RouteMetric | Select-Object -First 1; "
           "$r.InterfaceAlias + '|' + $r.NextHop")
     try:
-        o = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True, timeout=60,
+        o = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True, errors="replace", timeout=60,
                            creationflags=AN).stdout.strip()
         ten, _, gw = o.partition("|")
         return ten.strip(), gw.strip()

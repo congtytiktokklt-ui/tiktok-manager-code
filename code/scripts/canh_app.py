@@ -213,7 +213,7 @@ def chay_bu_buoi_sang(that, dem):
     if not (4 <= dt.datetime.now().hour < 20) or not os.path.exists(khoa) or not os.path.exists(bc): return
     if "BAO_CAO_XONG" in open(bc, encoding="utf-8", errors="replace").read(): return
     pid = open(khoa).read().strip()
-    if pid.isdigit() and pid in subprocess.run(["tasklist", "/FI", f"PID eq {pid}"], capture_output=True, text=True).stdout: return
+    if pid.isdigit() and pid in subprocess.run(["tasklist", "/FI", f"PID eq {pid}"], capture_output=True, text=True, errors="replace").stdout: return
     ten = "TiktokManager - buoi sang 7h"
     if "Running" in ps(f"(Get-ScheduledTask -TaskName '{ten}').State"): return
     if dem.get("chay_bu_bs", 0) >= 2:
@@ -233,7 +233,7 @@ def giet_ytdlp_treo(that):
     ps = r"""$n=Get-Date; Get-CimInstance Win32_Process -Filter "Name='yt-dlp.exe'" | ForEach-Object {
       $c=Get-CimInstance Win32_Process -Filter ("ProcessId="+$_.ParentProcessId); if ($c -and $c.Name -like 'TiktokManager*') {
       "{0} {1:N0}" -f $_.ProcessId, ($n-$_.CreationDate).TotalMinutes } }"""
-    out = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True, timeout=60).stdout
+    out = subprocess.run(["powershell", "-NoProfile", "-Command", ps], capture_output=True, text=True, errors="replace", timeout=60).stdout
     treo = [(int(a), float(b.replace(",", ""))) for a, b in (l.split() for l in out.splitlines() if l.strip())]
     treo = [(i, m) for i, m in treo if m >= YTDLP_TREO_PHUT]
     if not treo: return

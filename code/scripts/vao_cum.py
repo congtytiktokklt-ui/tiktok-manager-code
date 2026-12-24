@@ -49,7 +49,7 @@ def tim_py() -> tuple[str, str]:
 
 
 def ps(lenh: str) -> subprocess.CompletedProcess:
-    return subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", lenh], capture_output=True, text=True)
+    return subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", lenh], capture_output=True, text=True, errors="replace")
 
 
 def cong_gio(hhmm: str, phut: int) -> str:
@@ -110,11 +110,11 @@ LENH_CONG = ('netsh advfirewall firewall add rule name="TiktokManager web 8686" 
 
 def mo_cong() -> None:
     """Mo cong 8686 cho mang nha + Tailscale. Da co luat cu (chi mang nha) thi sua lai, khong tao trung."""
-    co = subprocess.run(["netsh", "advfirewall", "firewall", "show", "rule", "name=TiktokManager web 8686"], capture_output=True, text=True).returncode == 0
+    co = subprocess.run(["netsh", "advfirewall", "firewall", "show", "rule", "name=TiktokManager web 8686"], capture_output=True, text=True, errors="replace").returncode == 0
     lenh = (["netsh", "advfirewall", "firewall", "set", "rule", "name=TiktokManager web 8686", "new", "remoteip=localsubnet,100.64.0.0/10"] if co else
             ["netsh", "advfirewall", "firewall", "add", "rule", "name=TiktokManager web 8686", "dir=in", "action=allow",
              "protocol=TCP", "localport=8686", "remoteip=localsubnet,100.64.0.0/10"])
-    r = subprocess.run(lenh, capture_output=True, text=True)
+    r = subprocess.run(lenh, capture_output=True, text=True, errors="replace")
     if r.returncode:
         goi_y = ('netsh advfirewall firewall set rule name="TiktokManager web 8686" new remoteip=localsubnet,100.64.0.0/10' if co else LENH_CONG)
         print(f"[!] Chưa mở được cổng 8686 (cần quyền admin). Nhờ người dùng chạy PowerShell 'Run as administrator':\n    {goi_y}")

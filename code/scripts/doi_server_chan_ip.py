@@ -107,7 +107,7 @@ def song(h, u, p):
     if h not in _song:
         import subprocess
         r = subprocess.run(["curl", "-s", "-o", "NUL", "-w", "%{http_code}", "-m", "15", "-x", f"https://{h}:89",
-                            "-U", f"{u}:{p}", "https://www.tiktok.com/robots.txt"], capture_output=True, text=True)
+                            "-U", f"{u}:{p}", "https://www.tiktok.com/robots.txt"], capture_output=True, text=True, errors="replace")
         _song[h] = r.returncode == 0 and r.stdout[:1] in "23"
     return _song[h]
 

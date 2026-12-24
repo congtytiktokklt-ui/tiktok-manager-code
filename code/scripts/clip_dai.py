@@ -116,7 +116,9 @@ def lam(that):
             if json.loads(r[3]) != cfg["timeSlots"] or not r[2]: print(f"#{p} CANH BAO lich lech sau khi luu", tuple(r))
             if not n: print(f"#{p} CANH BAO het clip tai san, nguon {r[0]}")
             print(f"#{p} san {n} clip, nguon {r[0]}/{r[1]}")
-        except Exception as e: print(f"#{p} LOI {type(e).__name__}: {str(e)[:160]}")
+        except Exception as e:
+            print(f"#{p} LOI {type(e).__name__}: {str(e)[:160]}")
+            if tt.app_tat(e): print("app dang tat, de luot sau"); break
     tt.don()
 
 

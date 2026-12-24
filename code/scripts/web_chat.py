@@ -64,7 +64,7 @@ def trang_thai_dang_nhap() -> dict:
     cl = tim_claude(); gt = {"co": bool(cl), "dang_nhap": False}
     if cl:
         try:
-            r = subprocess.run([cl, "auth", "status"], capture_output=True, text=True, timeout=20,
+            r = subprocess.run([cl, "auth", "status"], capture_output=True, text=True, errors="replace", timeout=20,
                                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
             j = json.loads(r.stdout or "{}"); gt["dang_nhap"] = bool(j.get("loggedIn")); gt["kieu"] = j.get("authMethod")
         except Exception: pass

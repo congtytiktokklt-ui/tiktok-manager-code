@@ -324,7 +324,7 @@ def gan_kenh(tt):
 def khoa_song() -> bool:
     try: cu = open(KHOA).read().strip()
     except OSError: return False
-    return cu.isdigit() and cu in subprocess.run(["tasklist", "/FI", f"PID eq {cu}"], capture_output=True, text=True).stdout
+    return cu.isdigit() and cu in subprocess.run(["tasklist", "/FI", f"PID eq {cu}"], capture_output=True, text=True, errors="replace").stdout
 
 
 def viec_nhe() -> int:
@@ -349,7 +349,7 @@ def main():
         if not that: return
         if os.path.exists(KHOA):
             cu = open(KHOA).read().strip()
-            if cu.isdigit() and cu in subprocess.run(["tasklist", "/FI", f"PID eq {cu}"], capture_output=True, text=True).stdout:
+            if cu.isdigit() and cu in subprocess.run(["tasklist", "/FI", f"PID eq {cu}"], capture_output=True, text=True, errors="replace").stdout:
                 print("Lượt nick_moi khác đang chạy → thoát"); return
         open(KHOA, "w").write(str(os.getpid()))
         try: gan_kenh(tt)
@@ -369,7 +369,7 @@ def main():
         print("\n".join(nhan_file(False, tt))); return
     if os.path.exists(KHOA):
         cu = open(KHOA).read().strip()
-        if cu.isdigit() and cu in subprocess.run(["tasklist", "/FI", f"PID eq {cu}"], capture_output=True, text=True).stdout:
+        if cu.isdigit() and cu in subprocess.run(["tasklist", "/FI", f"PID eq {cu}"], capture_output=True, text=True, errors="replace").stdout:
             print("Lượt nick_moi khác đang chạy → thoát"); return
     open(KHOA, "w").write(str(os.getpid())); tin_xong = None
     try:

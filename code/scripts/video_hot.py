@@ -141,7 +141,9 @@ def lam(that, chi=None):
             sau = nd.cau_hinh(p)
             if any(sau[k] != cfg[k] for k in ("enabled", "timeSlots", "youtubeUrl", "postOrder")): print(f"#{p} CANH BAO lich lech sau khi luu")
             print(f"#{p} san {n} video, nguon {sau['videoSource']}")
-        except Exception as e: print(f"#{p} LOI {type(e).__name__}: {str(e)[:160]}")
+        except Exception as e:
+            print(f"#{p} LOI {type(e).__name__}: {str(e)[:160]}")
+            if tt.app_tat(e): print("app dang tat, de luot sau"); break
         finally: khoa_viec.tha(phien)
     tt.don()
 

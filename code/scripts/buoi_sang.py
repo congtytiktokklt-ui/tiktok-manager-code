@@ -175,7 +175,7 @@ def main():
     if that:
         if os.path.exists(KHOA):   # khoa cu do luot truoc bi tat ngang thi bo qua
             cu = open(KHOA).read().strip()
-            song = cu.isdigit() and cu in subprocess.run(["tasklist", "/FI", f"PID eq {cu}"], capture_output=True, text=True).stdout
+            song = cu.isdigit() and cu in subprocess.run(["tasklist", "/FI", f"PID eq {cu}"], capture_output=True, text=True, errors="replace").stdout
             if song: print("Dang co mot luot buoi_sang khac, pid", cu, "→ thoat"); sys.exit(1)
         open(KHOA, "w").write(str(os.getpid()))
     try:

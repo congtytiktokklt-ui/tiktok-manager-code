@@ -6,6 +6,7 @@ Chuyen vao data/luu_tru/<YYYY-MM>/ cac file LE nam ngay o data/ (khong dung thu 
   3. khong phai file quan trong (cau_hinh, kenh_youtube*, cho_duyet, kho_kenh_duyet, lo_* co mat khau, da_ban...);
   4. trong cung "ho" file (ten bo so, vd chay_lai_a_luong*_2911) van giu lai 3 file moi nhat.
 Them: nhat_ky/<thu muc lan chay> cu hon --ngay ngay → luu_tru/<YYYY-MM>/nhat_ky/.
+25/12: ban sao luu cu hon --ngay ngay (data/sao_luu_*, data/sao_luu/*, data/sao_luu_code/*) ma khong ai nhac ten → luu_tru/<YYYY-MM>/, giu duong cu.
 Chi xoa tep .pyc va DB tam cu hon 24h khi khong co viec dang dung.
 Moi lan chuyen ghi data/don_rac/chuyen_<ngay>.json → hoan tac: py -X utf8 scripts/don_rac.py --hoan-tac data/don_rac/chuyen_<ngay>.json
 Bao cao: data/don_rac/bao_cao_<DDMM>.md (hien o tab Bao cao tren web).
@@ -69,8 +70,8 @@ def ho(ten: str) -> str:
     return re.sub(r"\d+", "#", ten)
 
 
-def chon(ngay: int) -> tuple[list[tuple[str, str]], list[str]]:
-    """→ ([(file data/ goc, ly do giu hoac '')], [thu muc nhat_ky cu])."""
+def chon(ngay: int) -> tuple[list[tuple[str, str]], list[str], list[str]]:
+    """→ ([(file data/ goc, ly do giu hoac '')], [thu muc nhat_ky cu], [ban sao luu cu])."""
     vb = van_ban_tham_chieu()
     gl = mau_glob(vb)
     moc = time.time() - ngay * 86400
@@ -93,7 +94,27 @@ def chon(ngay: int) -> tuple[list[tuple[str, str]], list[str]]:
     nk = os.path.join(DA, "nhat_ky")
     cu_nk = [d for d in (os.listdir(nk) if os.path.isdir(nk) else [])
              if os.path.isdir(os.path.join(nk, d)) and os.path.getmtime(os.path.join(nk, d)) < moc]
-    return ket, cu_nk
+    return ket, cu_nk, sao_luu_cu(ngay, vb)
+
+
+def moi_nhat_trong(p: str) -> float:
+    """Gio sua moi nhat cua tep / cua moi tep trong thu muc."""
+    if os.path.isfile(p): return os.path.getmtime(p)
+    return max([os.path.getmtime(os.path.join(g, f)) for g, _, ds in os.walk(p) for f in ds] or [os.path.getmtime(p)])
+
+
+def sao_luu_cu(ngay: int, vb: str) -> list[str]:
+    """→ duong (tu data/) cac ban sao luu cu, khong script / tai lieu nao nhac ten. DB va tep co mat khau (lo_*, *mail*) giu nguyen cho."""
+    moc = time.time() - ngay * 86400
+    ung = [d for d in os.listdir(DATA) if d.startswith("sao_luu_") and d != "sao_luu_code" and os.path.isdir(os.path.join(DATA, d))]
+    for g in ("sao_luu", "sao_luu_code"):
+        if os.path.isdir(os.path.join(DATA, g)): ung += [os.path.join(g, x) for x in os.listdir(os.path.join(DATA, g))]
+    ra = []
+    for r in sorted(ung):
+        ten = os.path.basename(r); p = os.path.join(DATA, r)
+        if os.path.islink(p) or ten in vb or "mail" in ten or any(fnmatch.fnmatch(ten, m) for m in ("*.db", "*.db-*", "lo_*", "*_lo", "kenh")): continue
+        if moi_nhat_trong(p) < moc: ra.append(r)
+    return ra
 
 
 def dang_chay(ten: str) -> bool:
@@ -118,7 +139,7 @@ def main() -> None:
                 os.makedirs(os.path.dirname(x["tu"]), exist_ok=True); shutil.move(x["toi"], x["tu"])
         print(f"Đã trả lại {len(ds['chuyen'])} mục"); return
 
-    ket, cu_nk = chon(a.ngay)
+    ket, cu_nk, cu_sl = chon(a.ngay)
     chuyen = [f for f, ly in ket if not ly]
     thang = dt.date.today().strftime("%Y-%m")
     dich = os.path.join(DATA, "luu_tru", thang)
@@ -134,9 +155,18 @@ def main() -> None:
         for d in cu_nk:
             tu, toi = os.path.join(DA, "nhat_ky", d), os.path.join(dich, "nhat_ky", d)
             os.makedirs(os.path.dirname(toi), exist_ok=True); shutil.move(tu, toi); nhat.append({"tu": tu, "toi": toi})
+        for r in cu_sl:
+            tu, toi = os.path.join(DATA, r), os.path.join(dich, r)
+            if os.path.exists(toi): continue   # trung ten lan truoc → de yen, khong de len
+            os.makedirs(os.path.dirname(toi), exist_ok=True)
+            try: shutil.move(tu, toi); nhat.append({"tu": tu, "toi": toi})
+            except OSError as e: print(f"  chưa chuyển được {r}: {type(e).__name__}")
         os.makedirs(RA, exist_ok=True)
         if nhat:
-            with open(os.path.join(RA, f"chuyen_{dt.date.today():%Y%m%d}.json"), "w", encoding="utf-8") as f:
+            so = os.path.join(RA, f"chuyen_{dt.date.today():%Y%m%d}.json")
+            if os.path.exists(so):   # chay 2 lan 1 ngay → noi tiep, khong mat duong hoan tac lan truoc
+                with open(so, encoding="utf-8") as f: nhat = json.load(f)["chuyen"] + nhat
+            with open(so, "w", encoding="utf-8") as f:
                 json.dump({"luc": time.strftime("%Y-%m-%d %H:%M"), "chuyen": nhat}, f, ensure_ascii=False, indent=1)
 
     giu = [(f, ly) for f, ly in ket if ly]
@@ -146,6 +176,7 @@ def main() -> None:
          "", f"Chỉ CHUYỂN vào `data/luu_tru/{thang}/`, không xoá hẳn. Hoàn tác: `py -X utf8 scripts/don_rac.py --hoan-tac data/don_rac/chuyen_<ngày>.json`.", "",
          f"- File lẻ ở data/: {len(ket)} → chuyển **{len(chuyen)}**, giữ {len(giu)} (" + ", ".join(f"{k}: {v}" for k, v in dem_ly.items()) + ")",
          f"- Thư mục nhật ký cũ hơn {a.ngay} ngày: chuyển **{len(cu_nk)}**",
+         f"- Bản sao lưu cũ hơn {a.ngay} ngày: chuyển **{len(cu_sl)}**",
          f"- Tệp tạm đủ điều kiện dọn gồm {tam['pyc']} tệp Python và {tam['db']} tệp DB cũ", ""]
     if chuyen: w += ["## File chuyển"] + [f"- {f}" for f in chuyen] + [""]
     if cu_nk: w += ["## Nhật ký chuyển"] + [f"- {d}" for d in cu_nk]

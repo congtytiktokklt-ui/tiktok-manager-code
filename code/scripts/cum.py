@@ -203,7 +203,7 @@ def ip_tailscale() -> str | None:
     exe = shutil.which("tailscale") or r"C:\Program Files\Tailscale\tailscale.exe"
     if os.path.exists(exe):
         try:
-            r = subprocess.run([exe, "ip", "-4"], capture_output=True, text=True, timeout=8)
+            r = subprocess.run([exe, "ip", "-4"], capture_output=True, text=True, errors="replace", timeout=8)
             for d in r.stdout.split():
                 if ip_hop_le(d) and ipaddress.ip_address(d) in TAILSCALE: return d
         except (OSError, subprocess.SubprocessError): pass
@@ -391,7 +391,7 @@ def khoi_dong_lai_web(cho_ranh: bool = True) -> str:
     ps = ("Get-CimInstance Win32_Process -Filter \"Name like 'python%'\" | ? { $_.CommandLine -like '*web_bang.py*' -and $_.CommandLine -notlike '*idlelib*' } | "
           "% { Stop-Process -Id $_.ProcessId -Force }; Start-Sleep 2; Start-ScheduledTask -TaskName 'TiktokManager - web bang dieu khien'; 'ok'")
     try:
-        r = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", ps], capture_output=True, text=True,
+        r = subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", ps], capture_output=True, text=True, errors="replace",
                            timeout=60, creationflags=0x08000000)
         return "đã khởi động lại web 8686" if "ok" in r.stdout else f"chưa khởi động lại được web: {r.stderr.strip()[:200]}"
     except (OSError, subprocess.SubprocessError) as loi: return f"chưa khởi động lại được web: {loi}"

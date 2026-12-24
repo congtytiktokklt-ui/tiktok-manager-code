@@ -54,7 +54,7 @@ def cai(that: bool) -> None:
             "$p = New-ScheduledTaskPrincipal -UserId $env:USERNAME -LogonType Interactive; "
             f"Register-ScheduledTask -TaskName '{TASK}' -Action $a -Trigger $tr -Settings $s -Principal $p -Force | Out-Null; "
             f"Start-ScheduledTask -TaskName '{TASK}'; 'ok'")
-    r = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", lenh], capture_output=True, text=True)
+    r = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-Command", lenh], capture_output=True, text=True, errors="replace")
     print((r.stdout + r.stderr).strip())
 
 
@@ -71,7 +71,7 @@ def chay() -> None:
 
 
 def trang_thai() -> None:
-    r = subprocess.run([CF, "tunnel", "info", TEN], capture_output=True, text=True)
+    r = subprocess.run([CF, "tunnel", "info", TEN], capture_output=True, text=True, errors="replace")
     print((r.stdout or r.stderr).strip() or "(không đọc được — máy này chưa có cert.pem; xem log)")
     if os.path.exists(LOG): print("Log cuối:", open(LOG, encoding="utf-8", errors="replace").read()[-600:])
 

@@ -55,11 +55,33 @@ def ten_tep(tieu_de):
     return t.rstrip(". ") or "video"
 
 
+def app_tat(e):
+    """25/12: app dong (dang nang cap / vua mat dien) → dung ca luot, truoc day thu lai tung nick va ghi hang tram dong loi."""
+    return isinstance(e, ConnectionRefusedError) or isinstance(getattr(e, "reason", None), ConnectionRefusedError) or "Không nối được Tiktok Manager" in str(e)
+
+
 def loai_loi(e):
     e = e or ""
     if "not a bot" in e or "Sign in to confirm" in e and "age" not in e: return "chan"
     if re.search(r"Private video|removed|unavailable|not available|age|copyright|members-only|terminated", e, re.I): return "video_hong"
     return "thoang_qua"
+
+
+def dem_dai(sk, dai):
+    """{dai IP: [so lan tai duoc, so lan hong]}."""
+    dem = {}
+    for k, x in sk.items():
+        q = dem.setdefault(dai(k), [0, 0]); q[0] += x.get("ok", 0); q[1] += x.get("hong", 0)
+    return dem
+
+
+def dem_dai_khac(dai):
+    ra = {}
+    for v in ("tai_san", "video_hot", "clip_dai", "tai_truoc"):
+        p = os.path.join(DA, "data", v, "suc_khoe_proxy.json")
+        if os.path.normcase(p) == os.path.normcase(PX): continue
+        for d, (o, h) in dem_dai(doc(p, {}), dai).items(): q = ra.setdefault(d, [0, 0]); q[0] += o; q[1] += h
+    return ra
 
 
 def proxy_dung():
@@ -69,9 +91,10 @@ def proxy_dung():
     ds = [p for p in ds if sk.get(khoa(p), {}).get("nghi_toi", 0) < gio]
     # 23/12: YouTube chan theo DAI dia chi (163.61.x duoc 3/67, 160.187.x duoc 83/92) → dai thu >=8 lan ma duoc <20% thi bo qua,
     # thinh thoang (5%) van thu lai de biet dai da het bi chan. Chi anh huong phan tu tai, khong dong vao danh sach cua app.
-    dai = lambda k: k.split("//")[-1].rsplit(":", 1)[0].rsplit(".", 2)[0]; dem = {}
-    for k, x in sk.items():
-        q = dem.setdefault(dai(k), [0, 0]); q[0] += x.get("ok", 0); q[1] += x.get("hong", 0)
+    dai = lambda k: k.split("//")[-1].rsplit(":", 1)[0].rsplit(".", 2)[0]
+    dem = dem_dai(sk, dai)
+    for k, v in dem_dai_khac(dai).items():   # 25/12: viec tai moi mo chua co so rieng → muon so cua cac viec tai khac cung may
+        if sum(dem.get(k, (0, 0))) < 8: dem[k] = v
     hong = {d for d, (o, h) in dem.items() if o + h >= 8 and o < .2 * (o + h)}
     if random.random() >= .05: ds = [p for p in ds if dai(khoa(p)) not in hong] or ds
     def diem(p):   # ty le tai duoc (them 1/2 de proxy chua dung van duoc thu), xao nhe
@@ -99,7 +122,7 @@ def tai(vid, dich, ds):
 
 def co_hinh_tieng(p):
     r = subprocess.run([os.path.join(FF, "ffprobe.exe"), "-v", "error", "-show_entries", "stream=codec_type", "-of", "csv=p=0", p],
-                       capture_output=True, text=True, timeout=60, creationflags=0x08000000)
+                       capture_output=True, text=True, errors="replace", timeout=60, creationflags=0x08000000)
     return "video" in r.stdout
 
 
@@ -206,7 +229,9 @@ def lam(that, chi=None):
             r = hoi("select video_source,content_type,enabled,time_slots from profile_schedules where profile_id=?", (p,))[0]
             if json.loads(r[3]) != cfg["timeSlots"] or not r[2]: print(f"#{p} CANH BAO lich lech sau khi luu", tuple(r))
             print(f"#{p} san {n} video, nguon {r[0]}/{r[1]}")
-        except Exception as e: print(f"#{p} LOI {type(e).__name__}: {str(e)[:160]}")
+        except Exception as e:
+            print(f"#{p} LOI {type(e).__name__}: {str(e)[:160]}")
+            if app_tat(e): print("app dang tat, de luot sau"); break
     don()
 
 

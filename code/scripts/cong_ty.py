@@ -142,7 +142,7 @@ def task_windows():
     lenh = ("Get-ScheduledTask | ? TaskName -like 'TiktokManager*' | % { $i = $_ | Get-ScheduledTaskInfo; "
             "'{0}|{1}|{2:yyyy-MM-dd HH:mm}|{3}' -f $_.TaskName, $_.State, $i.LastRunTime, $i.LastTaskResult }")
     try:
-        r = subprocess.run(["powershell", "-NoProfile", "-Command", lenh], capture_output=True, text=True, timeout=60)
+        r = subprocess.run(["powershell", "-NoProfile", "-Command", lenh], capture_output=True, text=True, errors="replace", timeout=60)
         ds = []
         for l in r.stdout.splitlines():
             p = l.strip().split("|")

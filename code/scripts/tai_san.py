@@ -6,7 +6,7 @@ Giong tai_truoc.py (nap tu thu muc, videoSource='local', contentType='both'), kh
   - Dau hang cho YouTube la video da tu tai thi KHONG ve YouTube (se trung) → bao dong.
   - Khong doi kenh / gio / so bai. Doi kenh → tu bo nick do ra, ve YouTube.
 
-    py -X utf8 scripts/tai_san.py chon [--so 100] [--that]    # 1 lan
+    py -X utf8 scripts/tai_san.py chon [--so 100] [--loi "<nguoi dung noi gi>"] [--that]    # 1 lan moi may
     py -X utf8 scripts/tai_san.py [--nick 1,2] [--that]       # task 30 phut/lan
     py -X utf8 scripts/tai_san.py bao                         # bai hong truoc / sau
     py -X utf8 scripts/tai_san.py tra-lai --that              # ve YouTube (chi an toan khi con video 'giu')
@@ -62,13 +62,13 @@ def loc(so, da_co=()):
     return nick
 
 
-def chon(that, so):
+def chon(that, so, loi="23/12 'Đúng, mở đi'"):
     if os.path.exists(TEP): print("da chon roi"); return
     import nap_dung as nd
     nick = loc(so)
     if not that: print("THU, chua ghi", [x["pid"] for x in nick[:10]]); return
     for x in nick: x["goc"] = nd.cau_hinh(x["pid"])
-    ghi(TEP, {"bat_dau": dt.datetime.now().isoformat(" ", "seconds"), "may": may_nay(), "trang_thai": "dang_chay", "nguoi_dung": "23/12 'Đúng, mở đi'", "nick": nick})
+    ghi(TEP, {"bat_dau": dt.datetime.now().isoformat(" ", "seconds"), "may": may_nay(), "trang_thai": "dang_chay", "nguoi_dung": loi, "nick": nick})
 
 
 def hong_gan_day(tn):
@@ -149,7 +149,9 @@ def lam(that, chi=None):
             sau = nd.cau_hinh(p); lech = [k for k in nd.NHAN if sau.get(k) != cfg.get(k) and k not in ("videoSource", "folderPath", "contentType")]
             if lech: print(f"#{p} CANH BAO lich lech {lech}")
             dem += n > 0; print(f"#{p} san {n} video, nguon {sau['videoSource']}")
-        except Exception as e: print(f"#{p} LOI {type(e).__name__}: {str(e)[:160]}")
+        except Exception as e:
+            print(f"#{p} LOI {type(e).__name__}: {str(e)[:160]}")
+            if tt.app_tat(e): print("app dang tat, de luot sau"); break
         finally: khoa_viec.tha(phien)
     print(f"{dem}/{len(T)} nick co san video"); tt.don()
 
@@ -185,7 +187,7 @@ def tra_lai(that):
 
 if __name__ == "__main__":
     a = sys.argv[1:]; that = "--that" in a
-    if "chon" in a: chon(that, int(a[a.index("--so") + 1]) if "--so" in a else 100)
+    if "chon" in a: chon(that, int(a[a.index("--so") + 1]) if "--so" in a else 100, *([a[a.index("--loi") + 1]] if "--loi" in a else []))
     elif "bao" in a: bao()
     elif "mo-them" in a:   # dat dich mo rong; task tu them dan
         n = int(a[a.index("--so") + 1]); tn = doc(TEP, None); ds = loc(n, {x["pid"] for x in tn["nick"]}); print(f"hop le luc nay {len(ds)}")

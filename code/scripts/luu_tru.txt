@@ -77,3 +77,14 @@ scripts/thu_prompt_gemini_2312.py
 scripts/tran_1p.py
 scripts/theo_doi_proxy_yt.py
 scripts/view_nguon.py
+scripts/doi_kenh_lech_0812.py
+scripts/doi_kenh_lech_chua_bat_0812.py
+scripts/thi_nghiem_cta_0812.py
+scripts/thi_nghiem_hashtag_m2.py
+scripts/so_ket_qua_hashtag_cu.py
+scripts/lap_ke_hoach_doi_ngach_nho.py
+scripts/kiem_dinh_gemini.py
+scripts/doi_nguon_cho.py
+scripts/tran_video.py
+scripts/tran_3p.py
+scripts/xu_ly_hang_ngay.py

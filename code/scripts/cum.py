@@ -136,6 +136,24 @@ def tu_lam(tt: dict | None = None) -> list:
     return list((tt if tt is not None else may_nay()).get("tu_lam") or [])
 
 
+def con_day_github(ma: str, phut: int = 50) -> bool:
+    """25/12: web may kia khong tra loi CHUA chac la may tat (mat mang noi bo, web dang khoi dong lai). kho_chung chay 30 phut/lan
+    nen neu chinh may do vua day len GitHub thi no con song → dung lam trung viec. Khong hoi duoc GitHub → False (nhu cu: lam thay)."""
+    k = "git:" + ma; c = _CACHE_SONG.get(k)
+    if c and time.time() - c[0] < 600: return c[1]
+    song = False; kho = os.path.join(DA, "data", "kho_chung", "git")
+    try:
+        chay = dict(cwd=kho, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=20,
+                    env={**os.environ, "GIT_TERMINAL_PROMPT": "0"}, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        r = subprocess.run(["git", "fetch", "-q", "--no-tags", "origin", f"+refs/heads/may-{ma}:refs/song/{ma}"], **chay)
+        if r.returncode == 0:   # nhanh co ca commit gop cua may khac → chi tinh commit do CHINH may do tao
+            r = subprocess.run(["git", "log", "-1", "--format=%ct", f"--author=Tiktok {ma} ", f"refs/song/{ma}"], **chay)
+            song = r.stdout.strip().isdigit() and time.time() - int(r.stdout) < phut * 60
+    except (OSError, subprocess.SubprocessError): pass
+    _CACHE_SONG[k] = (time.time(), song)
+    return song
+
+
 def ai_phu_trach(viec: str, can: str | None = None, cho=4) -> str:
     """Ma may dau tien dang SONG (va co kha nang `can` neu dat) theo thu_tu_viec. May nay luon coi la song."""
     ma = may_nay()["ma_may"]; theo_ma = {x.get("ma"): x for x in ds_may(ca_may_nay=True)}
@@ -149,6 +167,7 @@ def ai_phu_trach(viec: str, can: str | None = None, cho=4) -> str:
         if tt and viec in VIEC_CHU_DE and chu_de_rieng(tt): continue   # may do chi lo chu de cua no
         if tt and viec in tu_lam(tt): continue   # may do tu lam rieng → khong lam cho ca cum
         if tt and (not can or tt.get(can)): return x
+        if tt is None and not can and x in theo_ma and con_day_github(x): return x   # mat lien lac nhung may do van chay
     return ""
 
 

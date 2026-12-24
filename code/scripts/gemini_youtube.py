@@ -851,9 +851,44 @@ def xem_kenh(handle_hoac_cid: str, so_video: int = 2, that: bool = False, thong_
     return tong
 
 
-def soat_kho(so: int = 20, that: bool = False) -> list[dict]:
+CHO_GHI = os.path.join(OUT, "cho_ghi_kho.json")   # quyet dinh chua ghi duoc vao kho (phien khac giu khoa) → lan sau ghi bu
+
+
+def _ghi_quyet_dinh(bo_moi: dict, sua_moi: dict) -> bool:
+    """Ghi quyet dinh Gemini + phan con no lan truoc vao kho. False = chua ghi duoc, da cat vao CHO_GHI."""
     import kho_kenh as kk
     import khoa_viec
+    no = _doc_json(CHO_GHI, {}) or {}
+    bo = {**(no.get("bo") or {}), **bo_moi}
+    sua = {**(no.get("sua") or {}), **sua_moi}
+    if not bo and not sua: return True
+    f_duyet = os.path.join(DA, "data", "kho_kenh_duyet.json")
+    f_nhan = os.path.join(DA, "data", "kho_kenh_nhan_sua.json")
+    _ghi_json(CHO_GHI, {"bo": bo, "sua": sua})   # cat truoc: loi giua chung van con de ghi bu
+    for lan in range(4):
+        if khoa_viec.giu(PHIEN, "soat kho gemini", file=["data/kho_kenh_duyet.json", "data/kho_kenh_nhan_sua.json"], gio=1): break
+        if lan < 3: time.sleep(5)
+    else:
+        return False
+    try:
+        if bo:
+            d = kk.doc_duyet()
+            d["bo"].update(bo)
+            d["ok"] = [c for c in d["ok"] if c not in bo]
+            _ghi_json(f_duyet, d)
+        if sua:
+            ns = _doc_json(f_nhan, {}) or {}
+            ns.setdefault("sua", {}).update(sua)
+            _ghi_json(f_nhan, ns)
+        _ghi_json(CHO_GHI, {})
+    finally:
+        khoa_viec.tha(PHIEN)
+    return True
+
+
+def soat_kho(so: int = 20, that: bool = False) -> list[dict]:
+    import kho_kenh as kk
+    if that and not _ghi_quyet_dinh({}, {}): print("Con quyet dinh lan truoc chua ghi duoc vao kho.")
     da = _doc_json(DA_XEM, {}) or {}
     ds = [k for k in kk.cho_duyet(10 ** 6) if k["cid"] not in da][:so]
     if not ds:
@@ -877,22 +912,8 @@ def soat_kho(so: int = 20, that: bool = False) -> list[dict]:
             if nhan_dung != k.get("chu_de"):
                 sua_moi[k["cid"]] = {"chu_de": nhan_dung, "cu": k.get("chu_de"), "handle": k.get("handle"), "nguon": "gemini_video"}
     if that and (bo_moi or sua_moi):
-        f_duyet = os.path.join(DA, "data", "kho_kenh_duyet.json")
-        f_nhan = os.path.join(DA, "data", "kho_kenh_nhan_sua.json")
-        if khoa_viec.giu(PHIEN, "soat kho gemini", file=["data/kho_kenh_duyet.json", "data/kho_kenh_nhan_sua.json"], gio=1):
-            try:
-                if bo_moi:
-                    d = kk.doc_duyet()
-                    d["bo"].update(bo_moi)
-                    d["ok"] = [c for c in d["ok"] if c not in bo_moi]
-                    _ghi_json(f_duyet, d)
-                if sua_moi:
-                    ns = _doc_json(f_nhan, {}) or {}
-                    ns.setdefault("sua", {}).update(sua_moi)
-                    _ghi_json(f_nhan, ns)
-            finally:
-                khoa_viec.tha(PHIEN)
-        print(f"Da ghi kho: bo {len(bo_moi)}, sua nhan {len(sua_moi)}")
+        if _ghi_quyet_dinh(bo_moi, sua_moi): print(f"Da ghi kho: bo {len(bo_moi)}, sua nhan {len(sua_moi)}")
+        else: print(f"CHUA ghi duoc kho (phien khac dang giu): bo {len(bo_moi)}, sua nhan {len(sua_moi)} → lan sau ghi bu")
     return ket_qua
 
 

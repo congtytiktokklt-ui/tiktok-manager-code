@@ -357,6 +357,10 @@ def main():
            "ty_bop": round(ty_bop, 1) if ty_bop is not None else None, "sap_1k_30n": len(sap_1k), "dung_yen": dung_yen,
            "viral_7n": viral, "qua_moc": qua_moc, "qua_moc_1n": qua_moc_1n,
            "top_1n": {"pid": top_1n[1], "tang": top_1n[0], "fl": fl[top_1n[1]]} if top_1n else None, "ram_pct": ram, "o_trong_gb": o_trong}
+    # 25/12: quet do dang (vd 2/2.000 nick) → danh dau de web khong hien tong gia. None = khong biet can bao nhieu.
+    import chat_luong_quet
+    q_fl = chat_luong_quet.so(ngay_q)["fl"]
+    hom["can_doc"] = q_fl["can"]; hom["du_doc"] = q_fl["doc"] >= .95 * q_fl["can"] if q_fl["can"] else None
     import kiem_cum
     tasks = task_windows()
     hom["kiem"] = kiem_cum.tinh(tasks, BAY_GIO)

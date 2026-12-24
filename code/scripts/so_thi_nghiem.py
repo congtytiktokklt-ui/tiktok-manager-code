@@ -174,6 +174,24 @@ def con_thieu(a, b) -> list[str]:
     return ra
 
 
+def lech_cheo(t, chay, nguong=0.2) -> list[str]:
+    """Thi nghiem khac dang chay ma nhom THU cua no roi vao T va C cua `t` khong deu → khong biet hieu qua do cai nao."""
+    T, C = set(t["T"]), set(t["C"])
+    if not T or not C: return []
+    return [o["ma"] for o in chay if o["ma"] != t["ma"]
+            and abs(len(T & set(o["T"])) / len(T) - len(C & set(o["T"])) / len(C)) >= nguong]
+
+
+def soat_ket_luan(kl, t_truoc, hon_truoc, cheo) -> str:
+    """25/12: chi giu thang/thua khi hai nhom ngang nhau TRUOC khi thu, nhom thu doi khac han doi chung so voi chinh no,
+    va khong dinh lech thi nghiem khac. Truoc day nhom thu von da hon san (11,5 → 11,5 so 2,5 → 2,5) van bao THANG."""
+    goc = kl.removeprefix("som_")
+    if goc not in ("thang", "thua", "trai_chieu"): return kl
+    if t_truoc is not None and abs(t_truoc) >= 1.96: return "lech_san"
+    if hon_truoc is not None and ((goc == "thang" and hon_truoc <= 0) or (goc == "thua" and hon_truoc >= 0)): return "lech_san"
+    return "dinh_cheo" if cheo else kl
+
+
 def bang(w=None) -> dict:
     """Bang cho web. w = module web_do (nguon so do + thong ke)."""
     if w is None: import web_do as w
@@ -190,7 +208,10 @@ def bang(w=None) -> dict:
         if not w.du_mau(a, b, "fl") or any(x["n_fl"] < .8 * x["nick"] for x in (a, b)) or T & C or len(T) != len(t["T"]) or len(C) != len(t["C"]):
             kl = "thieu_so"
         (ta, tb_a), (ca, tb_c) = (_truoc(t[k], t["vao"], t["bat_dau"], fl) for k in ("T", "C"))
-        _, t_truoc = w._welch(ta, ca)
+        d_truoc, t_truoc = w._welch(ta, ca)
+        d_sau, _ = w._welch(a["_fl"], b["_fl"])
+        cheo = [] if t["da_chot"] else lech_cheo(t, chay)
+        kl = soat_ket_luan(kl, t_truoc, d_sau - d_truoc if None not in (d_sau, d_truoc) else None, cheo)
         trung = {} if t["da_chot"] else {o["ma"]: n for o in chay if o["ma"] != t["ma"]
                                          and (n := len((T | C) & (set(o["T"]) | set(o["C"]))))}
         ngay_dau = dt.date.fromisoformat(t["bat_dau"])
@@ -201,7 +222,7 @@ def bang(w=None) -> dict:
                      "chenh_view_pt": round(100 * (math.exp(dv) - 1)) if dv is not None else None,
                      "t_view": round(tv, 2) if tv is not None else None, "t_fl": round(tf, 2) if tf is not None else None,
                      "t_truoc": round(t_truoc, 2) if t_truoc is not None else None,
-                     "lech_san": t_truoc is not None and abs(t_truoc) >= 1.96, "trung": trung,
+                     "lech_san": t_truoc is not None and abs(t_truoc) >= 1.96, "trung": trung, "lech_cheo": cheo,
                      "con_thieu": [] if t["da_chot"] else con_thieu(a, b),
                      "chi_so_chinh": "fl", "ket_luan": kl, "den_han": du_ngay and not t["da_chot"],
                      "ngay_qua": (hom - ngay_dau).days, "tong_ngay": tong})

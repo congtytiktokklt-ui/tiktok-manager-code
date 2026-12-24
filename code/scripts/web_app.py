@@ -318,6 +318,7 @@ def so_tang_truong():
 
 # ---------- do (12/12): chuoi chi so theo ngay — script cong_ty.py ghi data/cong_ty/chi_so.jsonl, KHONG ton luot AI ----------
 KHOA_DO = ("tong_fl", "tang_fl_1n", "tang_fl_tb_nick", "ok24", "loi24", "nick_doc", "bat_lich", "view_tv", "ty_bop", "dung_yen", "viral_7n", "nick_chet")
+KHOA_QUET = ("tong_fl", "tang_fl_1n", "tang_fl_tb_nick", "nick_doc", "dung_yen", "moc100", "moc1k")   # lay tu lan quet follow
 
 
 def chuoi_do(so_ngay: int = 30) -> list[dict]:
@@ -334,6 +335,7 @@ def chuoi_do(so_ngay: int = 30) -> list[dict]:
     for ng in sorted(theo)[-so_ngay:]:
         d = theo[ng]; mc = d.get("qua_moc") or {}
         ra.append({"ngay": ng, **{k: d.get(k) for k in KHOA_DO}, "moc100": mc.get("100"), "moc1k": mc.get("1000")})
+        if d.get("du_doc") is False: ra[-1].update(dict.fromkeys(KHOA_QUET))   # 25/12: quet do dang → de trong, khong ve tong gia
     return ra
 
 
@@ -587,10 +589,12 @@ function ve(ds,xong){
  if(window.capNhatTien)window.capNhatTien(ds);
  const du=ds.filter(Boolean), con=du.length, dem=d=>Object.values(d.cho_duyet||{}).filter(v=>v.loai==='quyet').length;
  const tong=lay=>du.length&&du.every(d=>Number.isFinite(lay(d)))?du.reduce((a,d)=>a+lay(d),0):null;
- const fl=tong(d=>d.may?.chi_so?.tang_fl_1n),nick=tong(d=>d.may?.chi_so?.nick_doc),q=tong(dem);
- const ngay=du.map(d=>d.moc_1k?.ngay_quet).filter(Boolean).sort().pop();
+ const soQuet=k=>d=>d.may?.chi_so?.du_doc===false?null:d.may?.chi_so?.[k];
+ const fl=tong(soQuet('tang_fl_1n')),nick=tong(soQuet('nick_doc')),q=tong(dem);
  const homNay=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'}).format(new Date());
- const coSo=ds.map((d,i)=>({k:d?.moc_1k,ma:DS_MAY[i].ma})).filter(x=>ngay&&x.k?.ngay_quet===ngay);
+ const quetDo=d=>{const z=d?.quet?.fl;return !!(z?.co_tep&&z.can&&z.doc<.95*z.can&&d.moc_1k?.ngay_quet===homNay)};
+ const ngay=du.filter(d=>!quetDo(d)).map(d=>d.moc_1k?.ngay_quet).filter(Boolean).sort().pop();
+ const coSo=ds.map((d,i)=>({k:quetDo(d)?null:d?.moc_1k,ma:DS_MAY[i].ma})).filter(x=>ngay&&x.k?.ngay_quet===ngay);
  const tenMay=coSo.map(x=>x.ma).join(' + ');
  const tongMoc=lay=>coSo.length&&coSo.every(x=>Number.isFinite(lay(x.k)))?coSo.reduce((a,x)=>a+lay(x.k),0):null;
  const dat1=tongMoc(k=>k.tren+k.dung);
@@ -630,7 +634,7 @@ function ve(ds,xong){
  ${dungLuong(d.dieu_hanh)}
  <details data-k="kt-${ma}"><summary>Kiểm tra dữ liệu và vận hành</summary><div class="nho">${quet}<br>${f(c.tong_fl)} follow · ${f(c.bat_lich)} lịch bật · ${f(c.nick_chet)} nick ngừng hoạt động<br>${f(c.o_trong_gb)} GB trống · ${f(d.tri_duyet_mo)} trình duyệt · ${f(d.chat_chay)} chat · ${(d.luc_live||'').slice(0,5)}</div></details></section>`}).join('');
  const dauSo=coSo.length?`${coSo.length<ds.length?'Chỉ tính '+tenMay+' · ':''}Quét ${coSo[0].k.ngay} · ${f(tongMoc(k=>k.doc))} nick đã đọc`:`${con}/${ds.length} máy · ${f(nick)} nick đã đọc`;
- const lyDo=(coSo.length<ds.length?' · Chưa đủ số cả cụm':'')+(ngay&&ngay!==homNay?' · Chưa có số hôm nay':'');
+ const lyDo=(coSo.length<ds.length?' · Chưa đủ số cả cụm':'')+(du.some(quetDo)?' · Đang quét dở':'')+(ngay&&ngay!==homNay?' · Chưa có số hôm nay':'');
  const chiSo=mau?`<div><b>${pt(len,mau)}</b><span>Nick tăng follow</span></div><div><b>${tang(gop('rong'))}</b><span>Follow ròng</span></div>`:
    `<div><b>${f(tongMoc(k=>k.doc)??nick)}</b><span>Nick có số</span></div>`;
  const dang=tomTatDang(ds,xong);
@@ -837,6 +841,7 @@ const f=(n,d=0)=>n==null?'–':Number(n).toLocaleString('vi-VN',{maximumFraction
  e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let MUC=new URLSearchParams(location.search).get('muc')||localStorage.nc_muc||'cd',DL={};
 const NHAN={thang:['✅ THẮNG','n-thang'],thua:['❌ THUA','n-thua'],trai_chieu:['↕ Trái chiều','n-ngang'],ngang:['Chưa rõ khác biệt','n-ngang'],
+ lech_san:['⚖️ Hai nhóm lệch sẵn, chưa kết luận được','n-ngang'],dinh_cheo:['Dính thử nghiệm khác, chưa kết luận được','n-ngang'],
  som_thang:['↗ Nghiêng thắng (chưa đủ ngày)','n-som'],som_thua:['↘ Nghiêng thua (chưa đủ ngày)','n-som'],som_trai_chieu:['↕ Trái chiều (sớm)','n-som'],
  dang_chay:['⏳ Đang chạy','n-chay'],thieu_so:['… Chưa đủ số','n-ngang']};
 function chon(m){MUC=m;localStorage.nc_muc=m;document.querySelectorAll('.chon button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));ve()}

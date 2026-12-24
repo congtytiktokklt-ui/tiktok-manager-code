@@ -64,14 +64,15 @@ def main(that: bool = False) -> int:
         if not nhan_kho or nhan_kho in (dg.get("cam") or []) or any(h[0] == nhan_kho for h in doi):
             continue
         cu = float(ts.get(nhan_kho, 1.0))
-        # Khong nhan lap lai cung tin hieu moi ngay. Dich ve muc dich, toi da 10%/lan.
+        # Khong nhan lap lai cung tin hieu moi ngay. Dich ve muc dich, toi da 10%/lan (it nhat 0.05).
         muc = round(1 + max(-0.6, min(1.0, x["diem"]/10)), 2)
         if (muc - cu)*x["diem"] <= 0:
             continue
-        tran_tren = round(cu * (1 + GIOI_HAN_DOI), 2)
-        tran_duoi = round(cu * (1 - GIOI_HAN_DOI), 2)
+        buoc = max(cu * GIOI_HAN_DOI, 0.05)   # 25/12: diem duoi 0.46 thi 10% < 0.05 → bi bo qua, ket mai o muc thap
+        tran_tren = round(cu + buoc, 2)
+        tran_duoi = round(cu - buoc, 2)
         moi = round(max(SAN, min(TRAN, max(tran_duoi, min(tran_tren, muc)))), 2)
-        if abs(moi - cu) >= 0.05:
+        if round(abs(moi - cu), 2) >= 0.05:
             doi.append((nhan_kho, lon_vn, cu, moi, x["diem"], x["mau"]))
             ts[nhan_kho] = moi
             ly_do[nhan_kho] = f"{hom} · {x['tang']}/{x['mau']} tăng, {x['nhanh']} tăng nhanh, cùng chiều qua hai kỳ so với nick cùng tuổi. Điểm {x['diem']:+} · {cu} → {moi}"

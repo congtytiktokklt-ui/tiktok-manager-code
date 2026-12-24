@@ -12,6 +12,9 @@ Cach lam (khong bo nick ngay):
   3) MUC BO (de xuat nguoi dung quyet, may KHONG tu tat/xoa):
        - tuoi nick (tu bai dau) >= tuoi_bo_ngay (14) VA da doi kenh >= 1 lan VA >= 7 ngay tu lan doi cuoi, van 0 fl; HOAC
        - tuoi nick >= tuoi_bo_cung (21) (ke ca chua doi duoc vi kho kenh).
+       KHONG de xuat (24/12, #24 that 619 fl bi quet doc ra 0 -> tat lich oan):
+       - nick trong data/nick_bao_ve.json -> trang_thai "bao_ve"
+       - trong `so_lan_quet_0` (3) lan quet gan nhat con lan nao fl > 0 -> trang_thai "nghi_doc_sai"
      -> ghi data/nick_0fl/de_xuat_bo.json + muc "Cần bạn quyết" tren web (cho_duyet ma bo_nick_0fl).
      Nguoi dung duyet bo -> chay tat_lich_ds.py <ids> "<ly do>" --ngung --that (khong xoa, khong chuyen folder).
 
@@ -43,6 +46,7 @@ LUAT_MAC_DINH = {
     "ghi_chu": "Nguong luat nick 0 fl (23/12/2026). Sua o day, khong sua code.",
     "tuoi_bo_ngay": 14,        # 0 fl tu 14 ngay tuoi, DA doi kenh >= 1 lan, >= 7 ngay tu lan doi cuoi -> de xuat bo
     "tuoi_bo_cung": 21,        # 0 fl tu 21 ngay tuoi -> de xuat bo (ke ca chua doi duoc vi het kenh)
+    "so_lan_quet_0": 3,        # 24/12: phai 0 fl o ca 3 lan quet gan nhat moi tin la 0 that
     "cho_sau_doi_ngay": 7,     # sau lan doi kenh gan nhat, cho 7 ngay xem ket qua roi moi tinh tiep
 }
 
@@ -148,6 +152,21 @@ def _doc_quet():
     return fl, os.path.basename(qs[-1])
 
 
+def _nick_bao_ve():
+    """Nick bao ve (nick_bao_ve.json). Khong doc duoc tep -> bao loi, khong coi nhu 'khong co nick nao'."""
+    with open(os.path.join(DA, "data", "nick_bao_ve.json"), encoding="utf-8") as f:
+        return {int(p) for p in (json.load(f).get("nick") or {})}
+
+
+def _fl_gan_day(so_lan):
+    """{pid: [fl cua `so_lan` lan quet hop le gan nhat, cu -> moi]} (web_do da bo so cua nick cu khi profile tai dung)."""
+    import web_do
+    theo = web_do.fl_theo_ngay(); ra = {}
+    for ngay in sorted(theo):
+        for p, v in theo[ngay].items(): ra.setdefault(p, []).append(v)
+    return {p: ds[-so_lan:] for p, ds in ra.items()}
+
+
 def _kenh_da_doi():
     """{pid: [ngay doi (date), ...]} tu kenh_youtube.json 'kenh_da_dung'."""
     k = _jl(os.path.join(DA, "data", "kenh_youtube.json"), {}) or {}
@@ -165,6 +184,7 @@ def tinh(that=False):
     """Tra ve list thong tin cac nick 0 fl dang nuoi + lich bat (moi nick 1 dict)."""
     luat = doc_luat(tao=that)
     fl, quet = _doc_quet()
+    bao_ve, gan_day = _nick_bao_ve(), _fl_gan_day(max(1, int(luat["so_lan_quet_0"])))
     lich_su, _ = _luu_lich_su_khoi_tao(that=that)
     kdd_ngay, pc = _kenh_da_doi()
     c = db_app.ket_noi()
@@ -204,6 +224,8 @@ def tinh(that=False):
             elif cho is not None and cho < luat["cho_sau_doi_ngay"]: trang_thai = "dang_thu"
             elif tuoi < 7: trang_thai = "moi"
             else: trang_thai = "cho_doi"
+        if p in bao_ve: trang_thai = "bao_ve"
+        elif any(gan_day.get(p) or []): trang_thai = "nghi_doc_sai"
         ra.append({"pid": p, "fl": v, "tuoi": tuoi, "chu_de": (pc.get(p) or {}).get("chu_de") or "?",
                    "kenh": (pc.get(p) or {}).get("kenh") or "?", "lan_doi": lan_doi, "lan_doi_chu_de": lan_cd,
                    "ngay_doi_cuoi": ngay_cuoi.isoformat() if ngay_cuoi else None, "cho_ngay": cho,
@@ -258,14 +280,14 @@ def cap_nhat(that=False):
     for x in ds: dem[x["trang_thai"]] = dem.get(x["trang_thai"], 0) + 1
     bo = [x for x in ds if x["trang_thai"] == "de_xuat_bo"]
     print(f"Nick 0 fl dang nuoi + bat lich: {len(ds)} | " + " | ".join(f"{k}: {dem.get(k, 0)}" for k in
-          ("moi", "cho_doi", "dang_thu", "de_xuat_bo")))
+          ("moi", "cho_doi", "dang_thu", "bao_ve", "nghi_doc_sai", "de_xuat_bo")))
     if bo:
         print(f"  Đề xuất bỏ {len(bo)} nick: " + ", ".join(
             f"#{x['pid']}({x['tuoi']}ngày,{x['lan_doi']}lần đổi)" for x in bo[:15]) + (" …" if len(bo) > 15 else ""))
     if that:
         os.makedirs(OUT, exist_ok=True)
         bao = {"luc": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "luat": {k: luat[k] for k in
-               ("tuoi_bo_ngay", "tuoi_bo_cung", "cho_sau_doi_ngay")}, "dem": dem, "de_xuat_bo": bo,
+               ("tuoi_bo_ngay", "tuoi_bo_cung", "cho_sau_doi_ngay", "so_lan_quet_0")}, "dem": dem, "de_xuat_bo": bo,
                "ds": ds}
         _ghi_json(BAO_CAO_TEP, bao)
         _ghi_json(os.path.join(OUT, f"bao_cao_{dt.date.today():%d%m}.json"), bao)

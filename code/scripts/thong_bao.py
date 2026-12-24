@@ -6,7 +6,8 @@ Khoa do may dau trong cum tao; may khac keo ve.
 
     py -X utf8 scripts/thong_bao.py                    # co may dien thoai dang nhan
     py -X utf8 scripts/thong_bao.py thu --that         # gui 1 tin thu
-Trong code: thong_bao.bao("ma", "Tieu de", "Noi dung") — cung ma chi gui 1 lan trong `nghi_gio` gio.
+Trong code: thong_bao.bao("ma", *loi_bao.<ham>(...), nhan="...") — cung ma chi gui 1 lan trong `nghi_gio` gio. LOI TIN viet o loi_bao.py.
+nhan: tin moi cung nhan THAY tin cu tren dien thoai (may ngung dang → da dang lai), khong chong dong.
 """
 from __future__ import annotations
 
@@ -27,6 +28,7 @@ S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S)
 if S not in sys.path: sys.path.insert(0, S)
 TEP = os.path.join(DA, "data", "bi_mat", "thong_bao.json")
 NHO = os.path.join(DA, "data", "canh_app", "thong_bao_da_gui.json")
+GAN = os.path.join(DA, "data", "canh_app", "thong_bao_gan_day.jsonl")   # tin da gui tu may nay (trang Them cho xem lai)
 HEN = os.path.join(DA, "data", "canh_app", "thong_bao_hen")   # tin cho toi sang
 LIEN_HE = "https://congty.kienhieu.id.vn"
 # Chi gui toi may chu day cua trinh duyet that (dia chi do dien thoai gui len → khong cho tro di noi khac)
@@ -126,6 +128,7 @@ def dong_bo() -> None:
         try:
             with urllib.request.urlopen(f"http://{dc}/api/thong-bao", timeout=4) as r: ho = json.loads(r.read())
         except (OSError, ValueError): continue
+        if isinstance(ho.get("gan"), list): _ghi({**_doc(GAN + ".may_khac"), dc: ho["gan"]}, GAN + ".may_khac")
         with _khoa:
             d = _doc(); doi = _gop(d, ho.get("may"))
             if ho.get("khoa") and ho["khoa"] != d.get("khoa") and (not d.get("khoa") or dc == dau): d["khoa"] = ho["khoa"]; doi = True
@@ -169,11 +172,11 @@ def _tls() -> ssl.SSLContext:
     return c
 
 
-def gui(tieu_de: str, noi: str, duong: str = "/app", chi: str = "") -> tuple[int, int]:
+def gui(tieu_de: str, noi: str, duong: str = "/app", chi: str = "", nhan: str = "") -> tuple[int, int]:
     """→ (so may nhan duoc, so may dang ky). chi = chi gui toi 1 endpoint (nut thu)."""
     d = _doc(); ds = [(k, x) for k, x in d.get("may", {}).items() if not x.get("bo") and (not chi or x["endpoint"] == chi)]
     if not d.get("khoa") or not ds: return 0, len(ds)
-    than = json.dumps({"t": tieu_de[:80], "n": noi[:300], "u": duong}, ensure_ascii=False).encode()
+    than = json.dumps({"t": tieu_de[:80], "n": noi[:400], "u": duong, "k": nhan, "l": int(time.time() * 1000)}, ensure_ascii=False).encode()
     ok = 0; tls = _tls()
     for k, x in ds:
         try:
@@ -185,15 +188,40 @@ def gui(tieu_de: str, noi: str, duong: str = "/app", chi: str = "") -> tuple[int
             if loi.code in (404, 410): _bo(k)   # dien thoai da go app / tat thong bao
             else: print("thong bao loi", loi.code)
         except (OSError, ValueError) as loi: print("thong bao loi", type(loi).__name__, str(getattr(loi, "reason", ""))[:120])
+    if ok and not chi: _nho_gan(tieu_de, noi, duong)
     return ok, len(ds)
 
 
-def bao(ma: str, tieu_de: str, noi: str, duong: str = "/app", nghi_gio: float = 3) -> bool:
+def _nho_gan(tieu_de, noi, duong) -> None:
+    try:
+        with open(GAN, "a", encoding="utf-8") as f: f.write(json.dumps({"t": tieu_de, "n": noi, "u": duong, "luc": time.time()}, ensure_ascii=False) + "\n")
+    except OSError as loi: print("thong bao: khong ghi duoc tin gan day", type(loi).__name__)
+
+
+def gan_day_may_nay(so: int = 30) -> list:
+    try:
+        with open(GAN, encoding="utf-8") as f: dong = f.readlines()
+    except OSError: return []
+    ra = []
+    for x in dong[-so:]:
+        try: ra.append(json.loads(x))
+        except ValueError: pass
+    return ra
+
+
+def gan_day(so: int = 20) -> list:
+    """Tin da gui cua ca cum, moi truoc. Tin may kia lay tu ban dong_bo() keo ve (cham toi da 2 phut)."""
+    ds = gan_day_may_nay()
+    for x in _doc(GAN + ".may_khac").values(): ds += [t for t in x if isinstance(t, dict)] if isinstance(x, list) else []
+    return sorted(ds, key=lambda t: -(t.get("luc") or 0))[:so]
+
+
+def bao(ma: str, tieu_de: str, noi: str, duong: str = "/app", nghi_gio: float = 3, nhan: str = "") -> bool:
     """Gui 1 tin, cung `ma` khong lap lai trong nghi_gio gio. Khong bao gio lam hong script goi no."""
     try:
         nho = _doc(NHO)
         if time.time() - nho.get(ma, 0) < nghi_gio * 3600: return False
-        ok, _ = gui(tieu_de, noi, duong)
+        ok, _ = gui(tieu_de, noi, duong, nhan=nhan)
         if ok: nho[ma] = time.time(); _ghi({k: v for k, v in nho.items() if time.time() - v < 7 * 86400}, NHO)
         return ok > 0
     except Exception as loi:
@@ -206,13 +234,13 @@ def dem_khuya(nay: float | None = None) -> bool:
     return h >= 23 or h < 7
 
 
-def tin(tieu_de: str, noi: str, duong: str = "/app", ngay: bool = False) -> bool:
+def tin(tieu_de: str, noi: str, duong: str = "/app", ngay: bool = False, nhan: str = "") -> bool:
     """Tin KHONG gap: ban ngay gui luon; dem khuya hoac gui hong → cat vao HEN, canh_dang.py (5 phut/lan) gui sau 7h.
     ngay=True: nguoi dung dang cho (vua giao viec) → gui ke ca dem. Khong bao gio lam hong script goi no."""
     try:
-        if (ngay or not dem_khuya()) and gui(tieu_de, noi, duong)[0]: return True
+        if (ngay or not dem_khuya()) and gui(tieu_de, noi, duong, nhan=nhan)[0]: return True
         os.makedirs(HEN, exist_ok=True)
-        _ghi({"t": tieu_de, "n": noi, "u": duong, "luc": time.time()}, os.path.join(HEN, f"{time.time_ns()}_{os.getpid()}.json"))
+        _ghi({"t": tieu_de, "n": noi, "u": duong, "k": nhan, "luc": time.time()}, os.path.join(HEN, f"{time.time_ns()}_{os.getpid()}.json"))
     except Exception as loi: print("thong bao loi", type(loi).__name__)
     return False
 
@@ -224,7 +252,7 @@ def xa_hen() -> int:
     for f in sorted(x for x in os.listdir(HEN) if x.endswith(".json"))[:5]:
         tep = os.path.join(HEN, f); d = _doc(tep)
         cu = time.time() - d.get("luc", 0) > 86400
-        ok = not cu and gui(d["t"], d["n"], d.get("u") or "/app")[0]
+        ok = not cu and gui(d["t"], d["n"], d.get("u") or "/app", nhan=d.get("k") or "")[0]
         if ok or cu: os.remove(tep); n += bool(ok)
     return n
 
@@ -240,4 +268,4 @@ if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     n = sum(not x.get("bo") for x in _doc().get("may", {}).values())
     print(f"{n} thiết bị đang nhận thông báo, khoá {'đã có' if _doc().get('khoa') else 'chưa có'}")
-    if sys.argv[1:2] == ["thu"] and "--that" in sys.argv: print("Đã gửi tới %d/%d thiết bị" % gui("Thử thông báo", "Thông báo đang hoạt động."))
+    if sys.argv[1:2] == ["thu"] and "--that" in sys.argv: print("Đã gửi tới %d/%d thiết bị" % gui(*__import__("loi_bao").tin_thu()))

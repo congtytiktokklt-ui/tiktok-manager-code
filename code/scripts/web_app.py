@@ -1393,6 +1393,17 @@ def trang_muc(k: str, admin: bool, qua_internet: bool) -> bytes | None:
                  css_them=css, dau_phai=chip)
 
 
+def tin_gan_day() -> str:
+    """24/12: xem lai tin da gui (lo tay vuot mat tren dien thoai)."""
+    import datetime as dt, thong_bao
+    hom = dt.date.today(); hang = []
+    for t in thong_bao.gan_day():
+        g = dt.datetime.fromtimestamp(t.get("luc") or 0)
+        u = str(t.get("u") or "/app"); u = u if u.startswith("/") and not u.startswith("//") else "/app"
+        hang.append(f'<a class="dong" href="{e(u)}"><b>{e(str(t.get("t") or ""))}</b><br><small style="white-space:pre-line">{g:%H:%M}{"" if g.date() == hom else f" ngày {g:%d/%m}"} · {e(str(t.get("n") or ""))}</small></a>')
+    return f'<details style="margin-top:12px"><summary style="padding:10px 0;cursor:pointer">Tin đã gửi gần đây ({len(hang)})</summary>{"".join(hang)}</details>' if hang else ""
+
+
 def trang_them(admin: bool, qua_internet: bool) -> bytes:
     import web_bang as wb
     co = {x[0] for x in wb.TABS}
@@ -1417,6 +1428,6 @@ def trang_them(admin: bool, qua_internet: bool) -> bytes:
     d.insert(0, '<div class="the"><h2>🔎 Tìm nick</h2><form action="/nick" style="display:flex;gap:8px"><input name="tim" placeholder="Số nick, @TikTok hoặc kênh" aria-label="Tìm nick" autocapitalize="off" '
                 'style="flex:1;min-width:0;font-size:16px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px"><button class="nut" style="margin:0">Tìm</button></form></div>')
     if admin:   # 23/12: thong bao day len dien thoai
-        d.insert(1, '<div class="the"><h2>🔔 Thông báo</h2><div class="nho" id="tb-chu">Tổng kết mỗi sáng 7h15, việc bạn giao đã xong, việc cần bạn quyết, nick tốt gặp chuyện, và khi máy không đăng được bài quá 30 phút hoặc mất liên lạc.</div>'
-                    '<button class="nut" id="tb-nut" onclick="batTB()">Bật thông báo trên máy này</button></div>')
+        d.insert(1, '<div class="the"><h2>🔔 Thông báo</h2><div class="nho" id="tb-chu">Tổng kết mỗi sáng 7h15, việc bạn giao đã xong, việc cần bạn quyết, nick tốt gặp chuyện, và khi máy không đăng được bài quá 30 phút hoặc mất liên lạc. Từ 23h đến 7h chỉ báo việc gấp và câu bạn đang chờ trả lời.</div>'
+                    '<button class="nut" id="tb-nut" onclick="batTB()">Bật thông báo trên máy này</button>' + tin_gan_day() + '</div>')
     return khung("Thêm", "".join(d), "them", admin, qua_internet, js=JS_THONG_BAO if admin else "")

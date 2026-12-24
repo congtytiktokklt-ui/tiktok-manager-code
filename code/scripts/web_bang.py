@@ -1011,7 +1011,7 @@ class XuLy(BaseHTTPRequestHandler):
             if u.path == "/app/api/thong-bao":   # 23/12: dien thoai dang ky nhan thong bao day, gui luon 1 tin thu
                 import thong_bao as tb
                 loi = tb.dang_ky(f.get("endpoint", ""), f.get("p256dh", ""), f.get("auth", ""), ai)
-                if not loi and not tb.gui("Đã bật thông báo", "Bạn sẽ được báo khi máy ngừng đăng bài.", chi=f.get("endpoint", ""))[0]: loi = "Đã lưu nhưng gửi tin thử chưa được."
+                if not loi and not tb.gui(*__import__("loi_bao").tin_thu(), chi=f.get("endpoint", ""))[0]: loi = "Đã lưu nhưng gửi tin thử chưa được."
                 return self._gui(200, json.dumps({"ok": not loi, "tb": loi}, ensure_ascii=False).encode(), "application/json; charset=utf-8")
             import web_lenh
             r = (web_lenh.quyet(f.get("ma", ""), f.get("y", ""), f.get("ghi", "")[:500], ai) if u.path == "/app/api/quyet"
@@ -1215,7 +1215,7 @@ class XuLy(BaseHTTPRequestHandler):
                 if u.path == "/api/thong-bao":   # 23/12: khoa + danh sach nhan thong bao, CHI may trong cum
                     import thong_bao as tb
                     if not _ip_cum(ip): return self._gui(403, b"403", "text/plain")
-                    return self._gui(200, json.dumps(tb._doc()).encode(), "application/json; charset=utf-8")
+                    return self._gui(200, json.dumps({**tb._doc(), "gan": tb.gan_day_may_nay()}).encode(), "application/json; charset=utf-8")
                 if u.path == "/api/kenh":
                     return self._gui(200, json.dumps({"ma_may": cum.may_nay()["ma_may"], "kenh": cum.kenh_cua_may_nay()}).encode(), "application/json; charset=utf-8")
                 if u.path == "/api/nord-server":   # 10/12: server Nord da tung dung — may khac doc de khong chon trung

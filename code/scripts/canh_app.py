@@ -39,11 +39,11 @@ def ghi(msg, canh_bao=False):
         with open(CB, "a", encoding="utf-8") as f: f.write(f"- {d}\n")
 
 
-def bao_dt(ma, tieu_de, noi):
+def bao_dt(ma, treo):
     """23/12: viec can biet ngay → thong bao day len dien thoai."""
     if "--that" not in sys.argv: return
-    import cum, thong_bao
-    may = cum.may_nay()["ma_may"]; thong_bao.bao(f"{ma}_{may}", f"{may} {tieu_de}", noi)
+    import cum, loi_bao, thong_bao
+    may = cum.may_nay()["ma_may"]; thong_bao.bao(f"{ma}_{may}", *loi_bao.app_hong(may, treo), nhan="may_" + may)
 
 
 def ps(lenh):
@@ -131,7 +131,7 @@ def main():
         if not that: print("THỬ — app TẮT, sẽ mở lại"); return
         if dem["mo_app"] >= TOI_DA_MO:
             ghi(f"🔴 App TẮT nhưng đã tự mở {TOI_DA_MO} lần hôm nay — KHÔNG mở nữa, cần xem tay", True)
-            bao_dt("app_tat", "app bị tắt", "Đã tự mở lại nhiều lần không được, cần xem tay."); return
+            bao_dt("app_tat", False); return
         subprocess.Popen([EXE], cwd=os.path.dirname(EXE), creationflags=0x00000008)
         dem["mo_app"] += 1; json.dump(dem, open(DEM, "w", encoding="utf-8"))
         time.sleep(90)
@@ -140,7 +140,7 @@ def main():
 
     if not api_song():
         ghi("🔴 App có chạy nhưng KHÔNG trả lời (có thể treo) — không tự giết, cần xem tay", True)
-        bao_dt("app_treo", "app không trả lời", "App đang chạy nhưng có thể bị treo, cần xem tay."); return
+        bao_dt("app_treo", True); return
 
     try: kiem_deepseek(that)   # 23/12: truoc nhanh "loi tai hang loat → return" de luc nao cung kiem
     except Exception as e: ghi(f"kiem_deepseek lỗi: {e}")

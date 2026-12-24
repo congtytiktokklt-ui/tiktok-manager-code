@@ -415,10 +415,8 @@ def main():
         except Exception as e:
             print("ghi_chu_tu_dong lỗi:", e)
         if tin_xong:   # 24/12 nguoi dung duyet: nhap lo nick xong thi bao dien thoai (dem khuya de sang)
-            import cum, thong_bao
-            n, ok_n, hong = tin_xong
-            thong_bao.tin(f"{cum.may_nay()['ma_may']} đăng nhập xong {n} nick",
-                          f"Vào được {ok_n}/{n}." + (f" {hong} nick hỏng hẳn, cần xem." if hong else "") + (f" {n - ok_n - hong} nick sẽ thử lại." if n > ok_n + hong else ""))
+            import cum, loi_bao, thong_bao
+            thong_bao.tin(*loi_bao.dang_nhap_xong(cum.may_nay()["ma_may"], *tin_xong))
     finally:
         if os.path.exists(KHOA): os.remove(KHOA)
 

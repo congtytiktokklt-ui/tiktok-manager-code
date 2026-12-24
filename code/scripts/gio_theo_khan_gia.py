@@ -148,6 +148,7 @@ def main():
         if pid in tn: print(f"  #{pid}: bỏ (đang trong thí nghiệm chưa so kết quả)"); continue
         cu = lich[pid][0]
         if not cu: continue
+        if len(cu) > 2: print(f"  #{pid}: giữ {len(cu)} khung (chỉ xếp được 1–2 khung)"); continue   # 24/12: chon() chi tra 2 khung → nick 3 bai bi cat con 2 (#444 M2, 12+ nick M1)
         diem = diem_phut(r["gio_tb_vn"])
         ok, dem = phut_hop_le(pid, lich, info, BMP)
         moi = chon(len(cu), diem, ok, dem)

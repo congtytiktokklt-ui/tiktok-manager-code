@@ -963,7 +963,7 @@ function gmKenh(k,x,phu){   // k = kenh trong ket qua, x = ban ghi duyet (co nut
  const t=GMB[k.cid]||{},q=x&&x.quyet;
  return `<div class="gm-k"><b>${gmLink(k)}</b>${k.trung_vi!=null?` <small>~${f(k.trung_vi)} view/video</small>`:''}${k.sub!=null?` <small>· ${f(k.sub)} sub</small>`:''}
  ${phu?`<div class="nho">${e(phu)}</div>`:''}
- ${q?`<span class="nhan ${q==='ok'?'n-thang':'n-ngang'}">${q==='ok'?'✅ Đã chọn dùng':'Đã bỏ'}</span>`
+ ${q?`<span class="nhan ${q==='ok'||q==='dung'?'n-thang':'n-ngang'}">${{ok:'✅ Đã chọn dùng',dung:'✅ Đang có nick dùng',khong:'Không dùng được'}[q]||'Đã bỏ'}</span>${q==='khong'&&x.vuong?` <small>${e(x.vuong)}</small>`:''}`
   :x&&x.dat&&ADMIN?`<div class="gm-nut"><button class="nut" ${t.ban?'disabled':''} onclick="duyetGm('${x.goc}','${e(x.cid)}','ok')">✅ Dùng</button><button class="nut phu" ${t.ban?'disabled':''} onclick="duyetGm('${x.goc}','${e(x.cid)}','bo')">✖ Bỏ</button></div>`:''}
  ${t.tb?`<div class="nho" role="status">${e(t.tb)}</div>`:''}</div>`}
 function veGM(ds){
@@ -1014,9 +1014,9 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 function duyetGm(goc,cid,quyet){if((GMB[cid]||{}).ban)return;GMB[cid]={ban:1,tb:'⏳ Đang lưu…'};gmVe();
  const ac=new AbortController(),h=setTimeout(()=>ac.abort(),35000);
  fetch(goc+'/app/api/gemini-duyet',{method:'POST',signal:ac.signal,body:new URLSearchParams({cid,quyet})}).then(r=>r.json()).then(d=>{
-  if(!d.ok){GMB[cid]={tb:'⚠ '+(d.tb||'Chưa lưu được, bấm lại.')};return}
-  delete GMB[cid];GMD.forEach((m,i)=>{if(!m)return;let doi=0;(m.kenh_xem||[]).forEach(x=>{if(x.cid===cid){x.quyet=quyet;doi=1}});if(doi)gmLuu(i,m)});
-  gmBao(quyet==='ok'?'✅ Đã chọn dùng kênh.':'Đã bỏ kênh.')}).catch(()=>{GMB[cid]={tb:'⚠ Mất kết nối. Bấm lại, không bị trùng.'}}).finally(()=>{clearTimeout(h);gmVe()})}
+  if(!d.ok&&!d.quyet){GMB[cid]={tb:'⚠ '+(d.tb||'Chưa lưu được, bấm lại.')};return}
+  delete GMB[cid];GMD.forEach((m,i)=>{if(!m)return;let doi=0;(m.kenh_xem||[]).forEach(x=>{if(x.cid===cid){x.quyet=d.quyet||quyet;if(d.quyet)x.vuong=d.tb;doi=1}});if(doi)gmLuu(i,m)});
+  gmBao(d.quyet?d.tb+' Đã đưa ra khỏi mục chờ chọn.':quyet==='ok'?'✅ Đã chọn dùng kênh.':'Đã bỏ kênh.')}).catch(()=>{GMB[cid]={tb:'⚠ Mất kết nối. Bấm lại, không bị trùng.'}}).finally(()=>{clearTimeout(h);gmVe()})}
 function giaoGm(nut,v){if(nut.disabled)return;nut.disabled=true;gmBao('⏳ Đang giao…');const ac=new AbortController(),h=setTimeout(()=>ac.abort(),30000);
  return fetch(DS_MAY[0].goc+'/app/api/gemini-them-viec',{method:'POST',signal:ac.signal,body:new URLSearchParams({kieu:/^@\S+$/.test(v)?'kenh':'chu_de',noi_dung:v})}).then(r=>r.json()).then(d=>{
   gmBao((d.ok?'✅ ':'⚠ ')+(d.tb||'Chưa giao được, bấm lại.'));if(d.ok){gmHoi(1);const m=document.querySelector('main');if(m)m.scrollTo({top:0,behavior:'smooth'})}return d.ok})
@@ -1065,17 +1065,26 @@ def du_lieu_gemini() -> dict:
         ok_set = set(kd.get("ok") or [])
     except (OSError, ValueError):
         da_duyet_set, ok_set = set(), set()
+    try:
+        import kho_kenh, web_do
+        dang_dung = web_do._nho_tam("gem_dang_dung", 120, kho_kenh.kenh_trong_app)
+    except Exception:
+        dang_dung = set()
     kenh_xem = []
     for i, (cid, v) in enumerate(sorted(da_xem.items(), key=lambda kv: kv[1].get("luc", ""), reverse=True)):
         if i >= 30 and not (v.get("cho_chon") and cid not in da_duyet_set):
             continue
+        quyet, vuong = (("ok" if cid in ok_set else "bo") if cid in da_duyet_set else None), ""
+        if v.get("dat") and quyet is None:
+            if v.get("de_bai"): quyet, vuong = _vuong_kenh(cid, v, dang_dung)
+            elif "channel/" + cid.lower() in dang_dung or (v.get("handle") or "").lower() in dang_dung: quyet = "dung"
         kenh_xem.append({
             "cid": cid, "handle": v.get("handle"), "dat": v.get("dat"), "diem": v.get("diem"),
             "chu_de_lon": v.get("chu_de_lon"), "ngach_nho": v.get("ngach_nho"),
             "faceless": v.get("faceless"), "co_watermark": v.get("co_watermark"),
             "ly_do": v.get("ly_do_vi") or v.get("ly_do"), "luc": v.get("luc"), "da_duyet": cid in da_duyet_set,
             "gemini4": bool(v.get("gemini4")), "de_bai": v.get("de_bai"),
-            "quyet": ("ok" if cid in ok_set else "bo") if cid in da_duyet_set else None,
+            "quyet": quyet or None, "vuong": vuong,
         })
     bn = []
     try:
@@ -1118,6 +1127,23 @@ def _dong_kho(tep, cid: str) -> dict | None:
     return None
 
 
+def _vuong_kenh(cid: str, v: dict, dang_dung: set) -> tuple[str, str]:
+    """24/12: vi sao kenh Gemini de xuat KHONG chon duoc nua. ("", "") = chon duoc. Dung chung cho luc hien va luc bam,
+    de web khong moi chon kenh ma bam vao chac chan bi tu choi."""
+    import gemini_youtube as gy
+    import tim_99_link as m
+    dg, mau = v.get("cho_chon") or {}, v.get("videos") or []
+    if "channel/" + cid.lower() in dang_dung or (dg.get("handle") or v.get("handle") or "").lower() in dang_dung:
+        return "dung", "Kênh này đang có nick dùng rồi."
+    if (dg.get("cid") != cid or not dg.get("dat") or len({x.get("url") for x in mau if x.get("url")}) < 2 or gy._kiem_de_bai(mau)
+            or any(gy.gemini4_loai(x) for x in mau)):
+        return "khong", "Chưa đủ bằng chứng để dùng kênh này."
+    cu = _dong_kho(m.t.DANH_GIA, cid)
+    if cu and not cu.get("dat"):
+        return "khong", "Kênh bị loại khi kiểm tra kho."
+    return "", ""
+
+
 _khoa_duyet = threading.Lock()
 
 
@@ -1150,17 +1176,10 @@ def _gemini_duyet(cid: str, quyet: str, ai: str) -> dict:
             if v.get("de_bai"):
                 import tim_99_link as m
                 import kho_kenh
-                dg = v.get("cho_chon") or {}
-                mau = v.get("videos") or []
-                if (dg.get("cid") != cid or not dg.get("dat") or len({x.get("url") for x in mau if x.get("url")}) < 2 or gy._kiem_de_bai(mau)
-                        or any(gy.gemini4_loai(x) for x in mau)):
-                    return {"ok": False, "tb": "Chưa đủ bằng chứng để đưa kênh vào kho."}
-                dang_dung = kho_kenh.kenh_trong_app()
-                if "channel/" + cid.lower() in dang_dung or (dg.get("handle") or "").lower() in dang_dung:
-                    return {"ok": False, "tb": "Kênh đã được dùng."}
-                cu = _dong_kho(m.t.DANH_GIA, cid)
-                if cu and not cu.get("dat"):
-                    return {"ok": False, "tb": "Kênh đã bị loại khi kiểm tra kho."}
+                ma_loi, tb = _vuong_kenh(cid, v, kho_kenh.kenh_trong_app())
+                if ma_loi:   # khong con dung duoc → bao ly do, web bo khoi muc cho chon
+                    return {"ok": False, "tb": tb, "quyet": ma_loi}
+                dg, cu = v["cho_chon"], _dong_kho(m.t.DANH_GIA, cid)
                 if not cu:
                     with open(m.t.DANH_GIA, "a", encoding="utf-8") as f:
                         f.write(json.dumps(dg, ensure_ascii=False) + "\n")

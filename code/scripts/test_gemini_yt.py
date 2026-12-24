@@ -111,6 +111,21 @@ class ThuGemini(unittest.TestCase):
         self.assertEqual(len(json.loads(tep.read_text(encoding="utf8"))["ds"]), 2)
         self.assertEqual(len(goi), 3)
 
+    def test_kenh_da_dung_khong_moi_chon(self):
+        import khoa_viec, web_do
+        self.chan(khoa_viec, "giu", lambda *a, **k: True)
+        self.chan(khoa_viec, "tha", lambda *a: None)
+        self.chan(web_do, "_nho_tam", lambda ten, giay, ham: ham())
+        self.chan(web_app, "kiem_gemini", lambda: {})
+        self.tim(so=2)
+        (self.goc / "data/gemini_yt").mkdir()
+        (self.goc / "data/gemini_yt/da_xem.json").write_text(self.xem.read_text(encoding="utf8"), encoding="utf8")
+        self.chan(kho_kenh, "kenh_trong_app", lambda: {"@a"})
+        q = {k["cid"]: k["quyet"] for k in web_app.du_lieu_gemini()["kenh_xem"]}
+        self.assertEqual(q, {"A": "dung", "B": None})
+        self.assertEqual(web_app.gemini_duyet("A", "ok")["quyet"], "dung")
+        self.assertTrue(web_app.gemini_duyet("B", "ok")["ok"])
+
     def test_dong_kho_tim_dung_kenh(self):
         self.assertIsNone(web_app._dong_kho(self.kho, "A"))
         self.kho.write_text("", encoding="utf8")

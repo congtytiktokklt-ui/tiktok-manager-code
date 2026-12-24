@@ -13,7 +13,7 @@ class TaiSan(unittest.TestCase):
         self.assertFalse(tt.app_tat(urllib.error.URLError(TimeoutError())))
         self.assertFalse(tt.app_tat(RuntimeError("nick khong co lich")))
 
-    def _chon(self, rieng, khac):
+    def _chon(self, rieng, khac, thu_tu=False):
         ds = [f"http://u:p@10.1.0.{i}:80" for i in range(5)] + [f"http://u:p@10.2.0.{i}:80" for i in range(5)]
         with tempfile.TemporaryDirectory() as d:
             for v, x in (("tai_san", rieng), ("video_hot", khac)):
@@ -21,7 +21,8 @@ class TaiSan(unittest.TestCase):
                 with open(os.path.join(d, "data", v, "suc_khoe_proxy.json"), "w", encoding="utf-8") as f: json.dump(x, f)
             with mock.patch.multiple(tt, DA=d, PX=os.path.join(d, "data", "tai_san", "suc_khoe_proxy.json"), hoi=lambda *a: [("ytextract_proxy_list", "\n".join(ds))]), \
                     mock.patch.object(tt.random, "random", return_value=.5):
-                return {p.split("@")[1][:4] for p in tt.proxy_dung()}
+                ra = [p.split("@")[1] for p in tt.proxy_dung()]
+                return ra if thu_tu else {x[:4] for x in ra}
 
     def test_muon_so_viec_khac(self):
         self.assertEqual(self._chon({}, {"10.2.0.1:80": {"ok": 0, "hong": 39}}), {"10.1"})
@@ -32,6 +33,14 @@ class TaiSan(unittest.TestCase):
     def test_hong_het_van_con_proxy(self):
         x = {"10.1.0.1:80": {"ok": 0, "hong": 20}, "10.2.0.1:80": {"ok": 0, "hong": 20}}
         self.assertEqual(self._chon({}, x), {"10.1", "10.2"})
+
+
+class DiemTungProxy(TaiSan):
+    def test_proxy_tot_cua_viec_khac_len_dau(self):
+        self.assertEqual(self._chon({}, {"10.1.0.3:80": {"ok": 27, "hong": 13}, "10.1.0.1:80": {"ok": 0, "hong": 3}}, True)[0], "10.1.0.3:80")
+
+    def test_viec_khac_vua_bi_chan_thi_nghi(self):
+        self.assertNotIn("10.1.0.3:80", self._chon({}, {"10.1.0.3:80": {"ok": 27, "hong": 13, "nghi_toi": time.time() + 600}}, True))
 
 
 class DonRac(unittest.TestCase):

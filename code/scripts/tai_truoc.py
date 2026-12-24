@@ -75,30 +75,35 @@ def dem_dai(sk, dai):
     return dem
 
 
-def dem_dai_khac(dai):
+def sk_khac():
+    """So proxy cua cac viec tai KHAC cung may, cong don tung proxy; nghi_toi = lan bi chan muon nhat."""
     ra = {}
     for v in ("tai_san", "video_hot", "clip_dai", "tai_truoc"):
         p = os.path.join(DA, "data", v, "suc_khoe_proxy.json")
         if os.path.normcase(p) == os.path.normcase(PX): continue
-        for d, (o, h) in dem_dai(doc(p, {}), dai).items(): q = ra.setdefault(d, [0, 0]); q[0] += o; q[1] += h
+        for k, x in doc(p, {}).items():
+            q = ra.setdefault(k, {"ok": 0, "hong": 0, "nghi_toi": 0})
+            q["ok"] += x.get("ok", 0); q["hong"] += x.get("hong", 0); q["nghi_toi"] = max(q["nghi_toi"], x.get("nghi_toi", 0))
     return ra
 
 
 def proxy_dung():
     ds = [x.strip() for x in ((dict(hoi("select key,value from config where key='ytextract_proxy_list'")).get("ytextract_proxy_list")) or "").splitlines() if x.strip()]
-    sk = doc(PX, {}); gio = time.time()
+    sk = doc(PX, {}); khac = sk_khac(); gio = time.time()
     khoa = lambda p: p.split("@")[-1]
-    ds = [p for p in ds if sk.get(khoa(p), {}).get("nghi_toi", 0) < gio]
+    ds = [p for p in ds if max(sk.get(khoa(p), {}).get("nghi_toi", 0), khac.get(khoa(p), {}).get("nghi_toi", 0)) < gio]
     # 23/12: YouTube chan theo DAI dia chi (163.61.x duoc 3/67, 160.187.x duoc 83/92) → dai thu >=8 lan ma duoc <20% thi bo qua,
     # thinh thoang (5%) van thu lai de biet dai da het bi chan. Chi anh huong phan tu tai, khong dong vao danh sach cua app.
     dai = lambda k: k.split("//")[-1].rsplit(":", 1)[0].rsplit(".", 2)[0]
     dem = dem_dai(sk, dai)
-    for k, v in dem_dai_khac(dai).items():   # 25/12: viec tai moi mo chua co so rieng → muon so cua cac viec tai khac cung may
+    for k, v in dem_dai(khac, dai).items():   # 25/12: viec tai moi mo chua co so rieng → muon so cua cac viec tai khac cung may
         if sum(dem.get(k, (0, 0))) < 8: dem[k] = v
     hong = {d for d, (o, h) in dem.items() if o + h >= 8 and o < .2 * (o + h)}
     if random.random() >= .05: ds = [p for p in ds if dai(khoa(p)) not in hong] or ds
     def diem(p):   # ty le tai duoc (them 1/2 de proxy chua dung van duoc thu), xao nhe
-        x = sk.get(khoa(p), {}); return (x.get("ok", 0) + 1) / (x.get("ok", 0) + x.get("hong", 0) + 2) + random.random() * .35
+        # 25/12: cong ca so cua viec tai khac — M2 chi 4/50 proxy tai duoc, viec moi mo boc trung cai hong ca 6 lan dau
+        x, y = sk.get(khoa(p), {}), khac.get(khoa(p), {}); o = x.get("ok", 0) + y.get("ok", 0); h = x.get("hong", 0) + y.get("hong", 0)
+        return (o + 1) / (o + h + 2) + random.random() * .35
     return sorted(ds, key=diem, reverse=True)
 
 

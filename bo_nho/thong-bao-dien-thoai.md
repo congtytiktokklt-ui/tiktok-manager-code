@@ -9,3 +9,5 @@ Thông báo đẩy điện thoại (24/12/2026 người dùng duyệt): tổng k
 
 **Why:** tin kỹ thuật (lỗi tải/đã giảm) kêu ~10 lần/ngày/máy mà máy tự xử lý được; người dùng chỉ cần tin mình đang chờ hoặc phải làm gì.
 **How to apply:** muốn thêm loại tin mới → hỏi trước và đếm thử số tin/ngày trên dữ liệu cũ. Tin thường dùng `thong_bao.tin` (23h–7h tự giữ tới sáng). Liên quan [[chu-dong-bao-ket-qua]], [[tiet-kiem-luot-ai]].
+
+24/12 chiều: người dùng duyệt đưa khóa gửi tin + địa chỉ nhận tin của điện thoại lên Cloudflare (Worker `canh-hai-may`, `scripts/canh_ngoai.py`) để báo khi cả 2 máy cùng mất điện. Lời mọi tin nằm ở `scripts/loi_bao.py`: thân thiện, có số thật, tin Claude nêu kết luận + câu cần trả lời.

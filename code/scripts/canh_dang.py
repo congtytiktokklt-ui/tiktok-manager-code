@@ -5,6 +5,7 @@
    Binh thuong: 2 gio/lan nhu cu. Tran 12 lan/ngay (nguoi dung chot 22/12), hai lan cach nhau >= 20 phut.
 2. Ngung dang QUA 30 PHUT / dang lai duoc / may kia khong tra loi → thong bao day len dien thoai (thong_bao.py).
    24/12: 7 ngay 13 lan ngung dang thi 11 lan tu het trong 30 phut → khong bao. Bo han tin "loi tai keo dai / da giam".
+6. Ca 2 may cung mat dien: canh_ngoai.py (Cloudflare) bao thay; o day chi giu danh sach dien thoai cua no cho moi.
 4. Tong ket sang 7h15 (1 tin gop ca cum, may phu trach gui). 5. Nick tu 500 follow gap chuyen (canh_nick_ngon).
 3. Viec moi o "Can quyet" cua may nay → thong bao day (24/12, nguoi dung duyet). 23h–7h giu lai, 7h bao gop.
 
@@ -227,6 +228,9 @@ def main():
     try: tb.xa_hen()
     except Exception as loi: print("xa tin hen loi", type(loi).__name__)
     ghi_nho(d)
+    try:   # bo canh ngoai Cloudflare (bao khi ca 2 may cung mat dien): danh sach dien thoai doi thi day len
+        import canh_ngoai; canh_ngoai.cap_nhat(); canh_ngoai.tu_kiem()
+    except Exception as loi: print("bo canh ngoai loi", type(loi).__name__)
     return int(hs.HONG)
 
 

@@ -44850,16 +44850,16 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Người quay phim nhổ một búi cây cỏ mọc trên cát sa mạc để tìm kiếm điều kỳ lạ bên dưới.",
-  "goi_y_caption": "Cách sinh thú vị lấy tuyết và băng ngay giữa lòng sa mạc nóng bỏng! 🧊🌵 #survival #lifehacks #shorts",
-  "ly_do": "Video ngắn góc nhìn POV tự nhiên, không vi phạm chính sách và có nội dung sinh tồn mẹo vặt thú vị.",
+  "hook_3s": "Người dùng nhổ một búi cây trong sa mạc và đào lớp cát bên dưới.",
+  "goi_y_caption": "Cách lấy nước đá từ thực vật trong sa mạc cực hay! 🧊🌵 #survival #lifehacks #shorts",
+  "ly_do": "Video ngắn góc nhìn thứ nhất thú vị về mẹo sinh tồn lấy băng từ thực vật sa mạc.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video thật quay cảnh chôn nước ngọt và snack dưới cát sa mạc, không vi phạm nhưng nội dung đơn giản nên tiềm năng kéo follower không cao.",
+   "ly_do": "Video người thật quay cảnh chôn nước ngọt và snack ngoài sa mạc, không vi phạm quy tắc nhưng nội dung khá đơn giản và thiếu cao trào.",
    "diem": 5,
    "tho": {
     "dat": true,
-    "kieu_noi_dung": "faceless_visual",
+    "kieu_noi_dung": "other",
     "vi_pham": [],
     "co_watermark": false,
     "can_nghe_loi": false
@@ -44927,7 +44927,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T22:34:09"
+  "luc": "2026-12-23T22:33:29"
  },
  "UCv6wJINFLu_9sEuvwo5Gkvw": {
   "cid": "UCv6wJINFLu_9sEuvwo5Gkvw",
@@ -44935,17 +44935,17 @@
   "ten": "Oceanfit Jo",
   "dat": false,
   "diem": 8.0,
-  "chu_de_lon": "sinh ton / cau ca",
-  "ngach_nho": "đánh bắt hải sản",
+  "chu_de_lon": "cau ca",
+  "ngach_nho": "commercial fishing",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "cảnh kéo lưới đánh bắt được lượng cá lớn trên biển",
-  "goi_y_caption": "Mẻ lưới bội thu cực kỳ đã mắt trên biển lớn! 🌊🐟 #fishing #viral #trending",
+  "hook_3s": "The video starts with a close-up of a fisherman on a boat, immediately followed by a large net full of fish being dumped onto the deck.",
+  "goi_y_caption": "Incredible haul! 🐟 Watch this massive catch of fish being brought onto the boat. #fishing #ocean #seafood #catchoftheday #commercialfishing",
   "ly_do": "Xem lại: Video chủ yếu có người nói trước máy quay.",
   "gemini4": {
    "dat": false,
-   "ly_do": "Video dạng vlog cá nhân nói chuyện trực tiếp với camera bằng tiếng nước ngoài (không phải tiếng Anh) nên không đạt.",
+   "ly_do": "Video dạng vlog nói chuyện trực tiếp với camera bằng tiếng nước ngoài không phải tiếng Anh nên không phù hợp để repost.",
    "diem": 2,
    "tho": {
     "dat": false,
@@ -45012,24 +45012,24 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T22:34:46"
+  "luc": "2026-12-23T22:34:20"
  },
  "UCApT7k-T0-2iN6K-NjoA1mA": {
   "cid": "UCApT7k-T0-2iN6K-NjoA1mA",
   "handle": "@Repairphoneone",
   "ten": "Repair Phone one ",
   "dat": false,
-  "diem": 4.0,
-  "chu_de_lon": "meo vat / DIY",
-  "ngach_nho": "life hack with magnet in water",
+  "diem": 0.0,
+  "chu_de_lon": "me va be",
+  "ngach_nho": "family prank",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [
    "kids/cartoons for children"
   ],
-  "hook_3s": "A young boy drops a metal tool into a barrel of water and calls for help.",
-  "goi_y_caption": "Fishing out lost metal tools using a strong magnet hack! 🧲✨ #DIY #LifeHack #Shorts",
-  "ly_do": "Video có sự tham gia chính của trẻ em (kids/cartoons for children) nên bị hard reject.",
+  "hook_3s": "a kid drops a tool in the water and calls for his dad",
+  "goi_y_caption": "Fishing metal out of water with a magnet!",
+  "ly_do": "Video co mat tre em tham gia trong noi dung giai tri gia dinh.",
   "gemini4": null,
   "videos": [
    {
@@ -45099,7 +45099,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T22:35:02"
+  "luc": "2026-12-23T22:34:46"
  },
  "UC_13SvckdUPyS5EcZ2HVbUw": {
   "cid": "UC_13SvckdUPyS5EcZ2HVbUw",
@@ -45108,17 +45108,17 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "xe / may moc",
-  "ngach_nho": "car repair and maintenance",
+  "ngach_nho": "car repair and maintenance tips",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Hướng dẫn tháo đường ống nhiên liệu cho động cơ LS hoặc Vortec nhanh chóng và dễ dàng.",
-  "goi_y_caption": "Mẹo tháo ống nhiên liệu cực nhanh cho động cơ LS/Vortec mà ai cũng nên biết! 🚗🔧 #suaxe #diy #mẹo",
-  "ly_do": "Video hướng dẫn sửa chữa ô tô thực tế, không vi phạm chính sách.",
+  "hook_3s": "Video demonstrates a specialized tool for disconnecting fuel lines on LS and Vortec engines instantly.",
+  "goi_y_caption": "How to easily disconnect fuel lines on LS and Vortec engines using a scissor disconnect tool! 🚗🔧 #DIY #CarRepair #LSengine",
+  "ly_do": "Video huong dan sua chua xe hoi huu ich, khong vi pham chinh sach.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video quay thực tế hai chiếc xe Ford F-150 và Bronco độ gầm cao, không có watermark hay vi phạm.",
-   "diem": 6,
+   "ly_do": "Video quay thuc te hai chiec Ford F150 va Bronco do gam cao rat ngau, khong co watermark hay vi pham.",
+   "diem": 7,
    "tho": {
     "dat": true,
     "kieu_noi_dung": "faceless_visual",
@@ -45189,7 +45189,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T22:36:04"
+  "luc": "2026-12-23T22:36:06"
  },
  "UC5bUjHyWPRIeBOd-eAPUCOw": {
   "cid": "UC5bUjHyWPRIeBOd-eAPUCOw",
@@ -45202,13 +45202,13 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Người chơi nhún lò xo đồ chơi rồi đặt xuống cát",
-  "goi_y_caption": "Sáng tạo mini DIY siêu cuốn hút! 🚜🔥 #shorts",
-  "ly_do": "Video làm đồ chơi thủ công thu nhỏ trực quan, không vi phạm chính sách.",
+  "hook_3s": "Người chơi đặt hai lò xo đầy màu sắc lên cát và dùng búa đập xuống tạo hố.",
+  "goi_y_caption": "Xem cách làm máy kéo mini siêu sáng tạo này nhé! 🚜🔥 #diy #miniature #shorts",
+  "ly_do": "Video DIY làm máy kéo mini thủ công trực quan, không vi phạm chính sách.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video ngắn tự chế găng tay bằng túi nilon và băng keo đen để lấy lạc đà đồ chơi trong bụi gai, không vi phạm hay watermark.",
-   "diem": 5,
+   "ly_do": "Video quay that, khong loi thoai, khong watermark, y tuong lam gang tay DIY don gian de hieu.",
+   "diem": 6,
    "tho": {
     "dat": true,
     "kieu_noi_dung": "pov",
@@ -45279,7 +45279,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T22:36:35"
+  "luc": "2026-12-23T22:36:34"
  },
  "UCJBhjlkqi-vJzPiuGVN-qww": {
   "cid": "UCJBhjlkqi-vJzPiuGVN-qww",
@@ -45292,13 +45292,13 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Nguoi cau ca tha con ca xuong nuoc va bi no quay lai tan cong bat ngo.",
-  "goi_y_caption": "Fishing fail moment! #icefishing #fishingfail #shorts",
-  "ly_do": "Video cau ca thuc te, hai huoc, khong vi pham chinh sach.",
+  "hook_3s": "Nguời đàn ông bắt được con cá và thả xuống lỗ băng thì bất ngờ xảy ra sự cố hài hước.",
+  "goi_y_caption": "Một pha thả cá xuống lỗ băng câu cá cực kỳ bất cẩn và hài hước! 😂🎣 #fishing #fail #icefishing #shorts",
+  "ly_do": "Video câu cá giải trí thực tế, không vi phạm chính sách và có tính giải trí cao phù hợp reupload.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video quay that can canh moi cau ca doc la, de hieu khong can nghe loi (nhac nen tieng Bo Dao Nha nen thay khi reup).",
-   "diem": 7,
+   "ly_do": "Can canh moi cau ca doc la, hinh anh ro net, de hieu khong can nghe loi, hop reup TikTok My.",
+   "diem": 8,
    "tho": {
     "dat": true,
     "kieu_noi_dung": "faceless_visual",
@@ -45369,7 +45369,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T22:37:11"
+  "luc": "2026-12-23T22:37:07"
  },
  "UCLzBm7d9K64VkNyILkQCh4Q": {
   "cid": "UCLzBm7d9K64VkNyILkQCh4Q",
@@ -45378,15 +45378,15 @@
   "dat": false,
   "diem": 4.0,
   "chu_de_lon": "sinh ton / cau ca",
-  "ngach_nho": "outdoor survival skill",
+  "ngach_nho": "outdoor survival comedy",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [
    "realistic-looking AI-generated footage shown as real"
   ],
-  "hook_3s": "A caveman playfully puts something in a sleeping woman's ear, leading to a funny survival remedy.",
-  "goi_y_caption": "Smart survival skills you never knew you needed! #Outdoors #SurvivalSkills #Viral",
-  "ly_do": "Video sử dụng hình ảnh tạo ra bằng AI trông giống thật (nhân vật khổng lồ).",
+  "hook_3s": "A giant creature places a leech on a sleeping woman's face.",
+  "goi_y_caption": "Smart survival trick with everyday items! #Outdoors #viralvideo #skills #us",
+  "ly_do": "Video sử dụng hình ảnh giả lập AI chân thực (khổng lồ/quái vật) được lồng ghép như thật, vi phạm chính sách.",
   "gemini4": null,
   "videos": [
    {
@@ -45454,7 +45454,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T22:37:42"
+  "luc": "2026-12-23T22:37:23"
  },
  "UC12xZQzOg2pFUopwVNf4iOw": {
   "cid": "UC12xZQzOg2pFUopwVNf4iOw",
@@ -45527,12 +45527,12 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "In Japan, you can actually drive your own miniature train!",
-  "goi_y_caption": "Ever wanted to drive a train in Japan? This miniature railway lets you be the conductor! 🚆🇯🇵",
-  "ly_do": "Video noi ve su that thu vi ve chim bang va khong co vi pham nao.",
+  "hook_3s": "Video mo dau bang hinh anh mot con chim kingfisher bi mac ket vao cay, thu hut su to mo cua nguoi xem.",
+  "goi_y_caption": "Tai sao chim kingfisher lai bi mac ket vao cay the nay?",
+  "ly_do": "Video hay ve the gioi dong vat, phu hop de lam noi dung TikTok faceless.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Cảnh quay thực tế thú vị về trải nghiệm tự lái tàu hỏa mini ở Nhật Bản, không watermark, dễ hút view.",
+   "ly_do": "Video thật quay trải nghiệm tự lái tàu hỏa thu nhỏ ở Nhật Bản, nội dung sạch, hấp dẫn và không có watermark.",
    "diem": 8,
    "tho": {
     "dat": true,
@@ -45604,7 +45604,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T22:39:59"
+  "luc": "2026-12-23T22:38:27"
  },
  "UCUwegkPEZir29KDs28pma4A": {
   "cid": "UCUwegkPEZir29KDs28pma4A",
@@ -45717,16 +45717,16 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "cau ca",
-  "ngach_nho": "fishing humor",
+  "ngach_nho": "funny fishing couple meme",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Video hài hước về việc có bạn gái thích câu cá và cái kết.",
-  "goi_y_caption": "Nỗi khổ của mấy ô hay đi câu cá 😂🎣 #fishing #couple #humor",
-  "ly_do": "Video giải trí hài hước về chủ đề câu cá, không vi phạm chính sách.",
+  "hook_3s": "A person catches a fish with something unusual hanging out of it.",
+  "goi_y_caption": "Can you believe what this fish ate?! 🤯🎣 #fishing #crazy #rare #viral",
+  "ly_do": "Video meme hài hước về câu cá và bạn gái, phù hợp reup kênh US TikTok.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video cau ca POV quay that, tinh huong doc la gay to mo va giu chan nguoi xem tot.",
+   "ly_do": "Video quay POV câu cá thật, nội dung lạ gây tò mò, hook tốt và không có vi phạm hay watermark.",
    "diem": 8,
    "tho": {
     "dat": true,
@@ -45798,7 +45798,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T22:42:06"
+  "luc": "2026-12-23T22:39:00"
  },
  "UC5p315FqTKtoXBf2DtRtXFg": {
   "cid": "UC5p315FqTKtoXBf2DtRtXFg",
@@ -45806,21 +45806,21 @@
   "ten": "Nora Gold Mining",
   "dat": true,
   "diem": 8.0,
-  "chu_de_lon": "meo vat / DIY",
+  "chu_de_lon": "sinh ton / cau ca",
   "ngach_nho": "gold panning",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Người phụ nữ cào lớp đất dưới khúc gỗ và phát hiện ra dấu hiệu của vàng.",
-  "goi_y_caption": "Đi đãi vàng cùng mình nhé! Tìm thấy vàng dưới gốc cây bất ngờ chưa kìa.",
-  "ly_do": "Video nội dung đãi vàng thú vị, không vi phạm chính sách.",
+  "hook_3s": "Người phụ nữ dùng xẻng tìm kiếm vật liệu có màu vàng ở dưới khúc gỗ.",
+  "goi_y_caption": "Tìm thấy vàng dưới khúc gỗ mục, pha đãi vàng đầy bất ngờ! #goldpanning #treasure #khampha",
+  "ly_do": "Video ghi lại cảnh đãi vàng ngoài tự nhiên, có nội dung hấp dẫn và phù hợp phát triển kênh TikTok.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video quay thực tế cảnh đãi vàng từ đất bờ sông, hình ảnh và âm thanh nước chảy thư giãn, dễ xem không cần nghe lời.",
+   "ly_do": "Video quay thuc te canh dao dat dai vang ben song, khong watermark, khong can nghe loi van de hieu va co tinh to mo cao.",
    "diem": 7,
    "tho": {
     "dat": true,
-    "kieu_noi_dung": "asmr",
+    "kieu_noi_dung": "faceless_visual",
     "vi_pham": [],
     "co_watermark": false,
     "can_nghe_loi": false
@@ -45888,7 +45888,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T22:42:59"
+  "luc": "2026-12-23T22:41:25"
  },
  "UCiKpNX0nT_wH6tMQd1o5FWA": {
   "cid": "UCiKpNX0nT_wH6tMQd1o5FWA",
@@ -45897,15 +45897,15 @@
   "dat": false,
   "diem": 5.0,
   "chu_de_lon": "quan su",
-  "ngach_nho": "Minecraft animation",
+  "ngach_nho": "minecraft animation",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [
    "cartoons for children"
   ],
-  "hook_3s": "Animation Minecraft hài hước về lính trốn kẻ địch",
-  "goi_y_caption": "Cách các binh lính khác nhau trốn kẻ địch trong Minecraft #minecraftshorts",
-  "ly_do": "Video nay thuoc the loai hoat hinh Minecraft danh cho tre em nen khong phu hop.",
+  "hook_3s": "Nhân vật Minecraft bị lính tấn công và thay đổi chỉ số IQ.",
+  "goi_y_caption": "Cách các loại lính trốn kẻ địch trong Minecraft #minecraftshorts #minecraftanimation",
+  "ly_do": "Video sử dụng hoạt hình phong cách Minecraft hướng đến đối tượng trẻ em.",
   "gemini4": null,
   "videos": [
    {
@@ -45973,7 +45973,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T22:43:23"
+  "luc": "2026-12-23T22:41:44"
  },
  "UCgU-DsMtXtkCU9mrgY5SgpA": {
   "cid": "UCgU-DsMtXtkCU9mrgY5SgpA",
@@ -46041,18 +46041,18 @@
   "ten": "CrazyAnimalsShorts",
   "dat": false,
   "diem": 8.0,
-  "chu_de_lon": "hai",
+  "chu_de_lon": "thu cung",
   "ngach_nho": "wildlife",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Elephant gets bit by a crocodile while drinking water.",
-  "goi_y_caption": "Wild encounter between an elephant and a crocodile! #wildlife #shorts",
-  "ly_do": "Xem lại: Video là cảnh AI tạo giả trông như thật về gấu nâu đánh nhau với cá sấu (chuyển động và hình thể biến dạng phi tự nhiên).",
+  "hook_3s": "Elephant vs Crocodile fight",
+  "goi_y_caption": "The elephant was not having it! 🐘🐊 #wildlife #nature #elephant #crocodile #shorts",
+  "ly_do": "Xem lại: Video là hình ảnh AI tạo ra giả làm thật, cơ thể gấu và cá sấu biến dạng không tự nhiên.",
   "gemini4": {
    "dat": false,
-   "ly_do": "Video là cảnh AI tạo giả trông như thật về gấu nâu đánh nhau với cá sấu (chuyển động và hình thể biến dạng phi tự nhiên).",
-   "diem": 2,
+   "ly_do": "Video là hình ảnh AI tạo ra giả làm thật, cơ thể gấu và cá sấu biến dạng không tự nhiên.",
+   "diem": 0,
    "tho": {
     "dat": false,
     "kieu_noi_dung": "faceless_visual",
@@ -46125,14 +46125,14 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T22:44:30"
+  "luc": "2026-12-23T22:42:30"
  },
  "UCmIkQbJn2ZFDmdaVcIMl3bw": {
   "cid": "UCmIkQbJn2ZFDmdaVcIMl3bw",
   "handle": "@bigdonrecap",
   "ten": "Bigdon Recap",
   "dat": false,
-  "diem": 0.0,
+  "diem": 4.0,
   "chu_de_lon": "thuy sinh",
   "ngach_nho": "marine wildlife rescue",
   "faceless": true,
@@ -46141,8 +46141,8 @@
    "realistic-looking AI-generated footage shown as real"
   ],
   "hook_3s": "A diver approaches a massive humpback whale covered in barnacles underwater.",
-  "goi_y_caption": "Saving a giant whale from a severe barnacle infestation! 🐋 #rescue #animals #whale",
-  "ly_do": "Video này sử dụng hình ảnh do AI tạo ra nhưng được thể hiện như thật (cá voi và thợ lặn tương tác phi thực tế).",
+  "goi_y_caption": "Witnessing an incredible rescue mission as humans help free a giant whale from a heavy barnacle infestation! 🐋💙 #rescue #animals #whale #ocean",
+  "ly_do": "Video su dung hinh anh AI tao ra de danh lua nguoi xem la su that ve dong vat.",
   "gemini4": null,
   "videos": [
    {
@@ -46212,7 +46212,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T22:44:46"
+  "luc": "2026-12-23T22:42:46"
  },
  "UCgRo28ezO5hFEduBKKGKILg": {
   "cid": "UCgRo28ezO5hFEduBKKGKILg",
@@ -46221,16 +46221,16 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "satisfying",
-  "ngach_nho": "nature and water flow",
+  "ngach_nho": "nature & water flow",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "A person unblocks a beaver dam in a stream, causing water to rush through.",
-  "goi_y_caption": "Clearing a beaver dam to drain the water! #beaverdam #asmr #drain",
-  "ly_do": "Video thoả mãn điều kiện, không vi phạm các tiêu chí từ chối và nội dung ngắn gọn trực quan.",
+  "hook_3s": "A person breaking a beaver dam to let water flow out.",
+  "goi_y_caption": "Breaking a beaver dam to drain the water! #beaverdam #asmr #drain",
+  "ly_do": "Video ghi lại cảnh phá đập hải ly và dòng chảy nước thư giãn, rất phù hợp cho kênh nước ngoài.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video thực tế cảnh phá đập hải ly thông dòng nước kèm âm thanh ASMR cuốn hút, không có yếu tố vi phạm.",
+   "ly_do": "Video thật quay cảnh khơi thông đập hải ly để nước chảy, âm thanh ASMR tự nhiên rất cuốn hút và không có vi phạm.",
    "diem": 8,
    "tho": {
     "dat": true,
@@ -46302,7 +46302,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T22:45:38"
+  "luc": "2026-12-23T22:43:37"
  },
  "UCpR8LjQZ56YaGgA7G5oAeTA": {
   "cid": "UCpR8LjQZ56YaGgA7G5oAeTA",
@@ -49793,14 +49793,14 @@
   "dat": false,
   "diem": 2.5,
   "chu_de_lon": "the thao",
-  "ngach_nho": "fitness tips",
+  "ngach_nho": "fitness",
   "faceless": false,
   "co_watermark": false,
   "vi_pham": [
    "talking-head expert/personal-brand vlog"
   ],
   "hook_3s": "How is your gym etiquette?",
-  "goi_y_caption": "Always put your weights away at the gym! 💪 #gymetiquette #fitness",
+  "goi_y_caption": "Always put your weights away! #gym #fitness #etiquette",
   "ly_do": "Video chủ yếu có người nói trước máy quay.",
   "gemini4": null,
   "videos": [
@@ -49873,25 +49873,25 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T23:02:24"
+  "luc": "2026-12-23T23:01:33"
  },
  "UCerweoBkwQOb_zwx3NfUD1g": {
   "cid": "UCerweoBkwQOb_zwx3NfUD1g",
   "handle": "@deltabolic",
   "ten": "Andrew Kwong (DeltaBolic)",
   "dat": true,
-  "diem": 8.0,
+  "diem": 8.5,
   "chu_de_lon": "the thao",
   "ngach_nho": "fitness tips",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Chi tiet sai lam khi chong day",
-  "goi_y_caption": "Tranh ngay 2 sai lam nay de chong day an toan va hieu qua hon! #pushup #gymtips",
-  "ly_do": "Video huong dan tap luyen the thao huu ich, khong co vi pham.",
+  "hook_3s": "Chi tiet loi sai trong chong day va cach sua dung.",
+  "goi_y_caption": "Tranh ngay 2 loi sai nay khi chong day de tap nguc hieu qua nhat! #pushup #fitness",
+  "ly_do": "Video huong dan tap the hinh truc quan, noi dung tot, khong co vi pham.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video hướng dẫn sửa lỗi tập lưng cáp ngắn gọn, trực quan, dễ hiểu và không có watermark hay vi phạm.",
+   "ly_do": "Video hướng dẫn tập lưng rõ ràng, dễ hiểu bằng hình ảnh minh họa lỗi sai và cách tập đúng, không dính watermark hay vi phạm.",
    "diem": 8,
    "tho": {
     "dat": true,
@@ -49963,22 +49963,22 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T23:01:48"
+  "luc": "2026-12-23T23:02:12"
  },
  "UCRIDXT5ZMr82bIHh3QXDEcA": {
   "cid": "UCRIDXT5ZMr82bIHh3QXDEcA",
   "handle": "@movementgems",
   "ten": "Movementgems",
-  "dat": true,
+  "dat": false,
   "diem": 8.0,
   "chu_de_lon": "the thao",
-  "ngach_nho": "Hip mobility and strength training",
-  "faceless": true,
+  "ngach_nho": "fitness and physical therapy",
+  "faceless": false,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "I wasted three years foam rolling my locked-up hips, and that tightness was what kept my herniated disc and sciatica alive.",
-  "goi_y_caption": "Fix your hips and lower back pain with these proven mobility exercises! #hipmobility #sciatica #herniateddisc #fitness",
-  "ly_do": "Video huong dan tap luyen co va khop hong giam dau lung duoc bien tap dep mat, phu hop lam noi dung chia se.",
+  "hook_3s": "I wasted 3 years foam rolling my locked up hips.",
+  "goi_y_caption": "Stop wasting time on temporary relief. Here is how to actually fix your hip mobility and strength. #hipmobility #sciatica #fitness #physicaltherapy #workouttips",
+  "ly_do": "Video chủ yếu có người nói trước máy quay.",
   "gemini4": {
    "dat": true,
    "ly_do": "Video gym quay thật, không watermark, chia sẻ kiến thức tập đùi sau hữu ích bằng tiếng Anh dễ hiểu và có tiềm năng hút follow tốt.",
@@ -50053,23 +50053,23 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T23:03:19"
+  "luc": "2026-12-23T23:02:59"
  },
  "UCcmVfAMfkp3dLtyfVXg4eaw": {
   "cid": "UCcmVfAMfkp3dLtyfVXg4eaw",
   "handle": "@nsimainyang",
   "ten": "Nsima Inyang",
   "dat": false,
-  "diem": 0.0,
+  "diem": 2.5,
   "chu_de_lon": "the thao",
-  "ngach_nho": "fitness",
+  "ngach_nho": "fitness tips",
   "faceless": false,
   "co_watermark": false,
   "vi_pham": [
    "talking-head expert/personal-brand vlog"
   ],
-  "hook_3s": "A concept I want everyone to take away is the exhale when creating force.",
-  "goi_y_caption": "Unlock your true strength with this simple breathing technique! 💪 #fitness #workouttips #strengthtraining",
+  "hook_3s": "The concept I want everyone to take away is...",
+  "goi_y_caption": "The breathing trick for explosive strength! 🏋️‍♂️",
   "ly_do": "Video chủ yếu có người nói trước máy quay.",
   "gemini4": null,
   "videos": [
@@ -50142,22 +50142,22 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T23:03:43"
+  "luc": "2026-12-23T23:03:15"
  },
  "UCnz9CEMQwtIhmCahqr0r8WA": {
   "cid": "UCnz9CEMQwtIhmCahqr0r8WA",
   "handle": "@enkirielite",
   "ten": "Enkiri Elite Fitness",
-  "dat": true,
+  "dat": false,
   "diem": 8.0,
   "chu_de_lon": "the thao",
-  "ngach_nho": "fitness and strength training",
-  "faceless": true,
+  "ngach_nho": "fitness tips",
+  "faceless": false,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Speaker discusses why 5 sets of 5 are not necessary for maximal strength training.",
-  "goi_y_caption": "Are 5 sets of 5 really necessary for strength? Try this instead! #strengthtraining #fitness #pullups",
-  "ly_do": "Video huong dan tap luyen the hinh, noi dung lanh manh, khong co vi pham.",
+  "hook_3s": "I don't think 5 sets of 5 reps are particularly necessary for building maximal strength.",
+  "goi_y_caption": "Stop doing 5x5! Try this instead for better strength gains. 💪 #fitness #strengthtraining #workouttips #gymmotivation",
+  "ly_do": "Video chủ yếu có người nói trước máy quay.",
   "gemini4": {
    "dat": true,
    "ly_do": "Video tập gym thực tế rõ nét, không watermark, không vi phạm, phù hợp đăng TikTok.",
@@ -50232,7 +50232,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T23:01:08"
+  "luc": "2026-12-23T23:03:33"
  },
  "UCyVAgma7MDT1Wqzw40Mb13g": {
   "cid": "UCyVAgma7MDT1Wqzw40Mb13g",
@@ -50301,7 +50301,7 @@
   "dat": false,
   "diem": 0.0,
   "chu_de_lon": "the thao",
-  "ngach_nho": "football match clip",
+  "ngach_nho": "football highlights",
   "faceless": false,
   "co_watermark": false,
   "vi_pham": [
@@ -50309,9 +50309,9 @@
    "pro sports",
    "talking-head expert/personal-brand vlog"
   ],
-  "hook_3s": "Pedri controls the ball and starts dribbling past opponents.",
-  "goi_y_caption": "Pedri always makes the right move! ⚽🔥 #football #laliga",
-  "ly_do": "Video chứa nội dung bản quyền từ giải đấu bóng đá chuyên nghiệp La Liga.",
+  "hook_3s": "A football player controlling the ball on the pitch.",
+  "goi_y_caption": "Pedri showing incredible vision on the pitch! #football #laliga",
+  "ly_do": "Video chứa nội dung thể thao chuyên nghiệp (pro sports), thuộc danh sách vi phạm nghiêm trọng.",
   "gemini4": null,
   "videos": [
    {
@@ -50384,7 +50384,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T23:03:53"
+  "luc": "2026-12-23T23:04:44"
  },
  "UC7GD5VzhPPT298cvImFrQVg": {
   "cid": "UC7GD5VzhPPT298cvImFrQVg",
@@ -50397,16 +50397,16 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Video so sánh tư thế chạy đúng và sai",
-  "goi_y_caption": "Cải thiện tư thế chạy bộ để chạy nhanh và bền hơn nhé! #running #sportstips",
-  "ly_do": "Video hướng dẫn kỹ thuật thể thao rõ ràng, không vi phạm chính sách.",
+  "hook_3s": "Hướng dẫn sửa lỗi tư thế chạy bộ không đúng cách.",
+  "goi_y_caption": "Cải thiện tư thế chạy bộ ngay hôm nay để bứt phá tốc độ! #running #sportstips",
+  "ly_do": "Video ngắn hướng dẫn thể thao phù hợp để đăng lại và thu hút người xem.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video thực tế hướng dẫn các bài tập khởi động và kỹ thuật chạy bộ rõ ràng, không watermark, không vi phạm.",
+   "ly_do": "Video thuc te huong dan cac bai tap chay bo ro rang, co chu de nganh the thao phu hop, khong watermark va khong can nghe loi.",
    "diem": 7,
    "tho": {
     "dat": true,
-    "kieu_noi_dung": "faceless_visual",
+    "kieu_noi_dung": "other",
     "vi_pham": [],
     "co_watermark": false,
     "can_nghe_loi": false
@@ -50474,23 +50474,23 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T23:04:28"
+  "luc": "2026-12-23T23:05:39"
  },
  "UCZOrpZTHi21RZpnxXdlJbgQ": {
   "cid": "UCZOrpZTHi21RZpnxXdlJbgQ",
   "handle": "@theprehabguys",
   "ten": "[P]rehab",
   "dat": false,
-  "diem": 4.0,
+  "diem": 6.5,
   "chu_de_lon": "the thao",
-  "ngach_nho": "fitness exercises",
+  "ngach_nho": "fitness & workouts",
   "faceless": false,
   "co_watermark": false,
   "vi_pham": [
    "talking-head expert/personal-brand vlog"
   ],
-  "hook_3s": "Can You Pass These Six Tests After Shoulder Injury?",
-  "goi_y_caption": "Can your shoulder pass these 6 tests? Let's check readiness!",
+  "hook_3s": "The soleus is a deep calf muscle and it's often undertrained.",
+  "goi_y_caption": "Strengthen your soleus muscle to prevent calf and Achilles issues! 💪 #Fitness #WorkoutTips #Soleus",
   "ly_do": "Video chủ yếu có người nói trước máy quay.",
   "gemini4": null,
   "videos": [
@@ -50559,7 +50559,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T23:04:48"
+  "luc": "2026-12-23T23:06:15"
  },
  "UCp8IrfyoobKSXtVuC53CvTA": {
   "cid": "UCp8IrfyoobKSXtVuC53CvTA",

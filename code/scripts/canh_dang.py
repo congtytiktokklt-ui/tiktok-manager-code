@@ -210,8 +210,12 @@ def main():
         return 0
     try:
         canh_mat_dien(d, may, tb, time.time()); ghi_nho(d)
+        het_bq = False
+        try:
+            import ban_quyen; het_bq = ban_quyen.canh(d, may, tb, time.time()); ghi_nho(d)
+        except Exception as loi: print("canh ban quyen loi", type(loi).__name__, loi)
         with closing(db_app.ket_noi()) as c: n = do_ngung(c)
-        canh_ngung(d, n, suc["ngan"]["ok"], may, tb, time.time(), bool(ly_do))
+        if not het_bq: canh_ngung(d, n, suc["ngan"]["ok"], may, tb, time.time(), bool(ly_do))
     except Exception as loi: print("canh ngung dang loi", type(loi).__name__, loi)
     if ly_do:
         d["so"] += 1; d["luc_bam"] = time.time(); ghi_nho(d)

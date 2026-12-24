@@ -157,6 +157,15 @@ def app_hong(may, treo):
     return f"🔴 {may}: app đăng bài bị {'treo' if treo else 'tắt'}", ly + "\n👉 Bấm để nhờ Claude xem ngay.", chat(may, f"app Tiktok Manager ở {may} bị {'treo' if treo else 'tắt'}, kiểm tra và xử lý giúp")
 
 
+def het_ban_quyen(may, ma):
+    return (f"🔴 {may} ngừng đăng: app hết bản quyền", "Lịch đang đứng cho tới khi app được gia hạn.\n👉 Nhờ người bán app gia hạn"
+            + (f", gửi họ mã {ma}" if ma else "") + ". Máy tự kiểm tra lại 5 phút một lần, được gia hạn là chạy tiếp.", "/app")
+
+
+def ban_quyen_lai(may):
+    return f"🟢 {may}: app đã nhận hạn mới", "Lịch đăng chạy tiếp, bạn không cần làm gì.\nNếu sau 30 phút vẫn không lên bài bạn sẽ được báo.", "/app"
+
+
 # ---------- can quyet, nick, viec giao ----------
 def can_quyet(may, viec):
     viec = [sach(v) for v in viec]

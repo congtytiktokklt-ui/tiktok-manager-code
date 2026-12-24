@@ -139,6 +139,9 @@ def main():
         return
 
     if not api_song():
+        import ban_quyen
+        if ban_quyen.het_han()[0]:   # 24/12: truoc day bao nham "app treo". canh_dang.py (5 phut/lan) bam "Kiểm tra lại" + bao dien thoai
+            ghi("🔴 App hết bản quyền, lịch đứng — cần gia hạn, máy tự kiểm tra lại 5 phút/lần", True); return
         ghi("🔴 App có chạy nhưng KHÔNG trả lời (có thể treo) — không tự giết, cần xem tay", True)
         bao_dt("app_treo", True); return
 

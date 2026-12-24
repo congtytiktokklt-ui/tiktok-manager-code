@@ -199,6 +199,23 @@ def _bat_dau(c: dict, chu: str, mo_hinh: str, nghi: str) -> None:
     threading.Thread(target=_doc_luong, args=(c["id"], p), daemon=True).start()
 
 
+BAO_SAU_GIAY = 180
+_xem: dict = {}   # id → lan cuoi dien thoai hoi cuoc nay (trang chat dang mo hoi lien tuc)
+
+
+def bao_xong(c: dict, m: dict) -> bool:
+    """24/12: cau tra loi mat qua 3 phut ma nguoi dung khong con mo cuoc do → thong bao day. Tu bam dung / con tin cho → khong bao."""
+    cid = c["id"]
+    if (time.time() - (m.get("luc") or time.time()) < BAO_SAU_GIAY or time.time() - _xem.get(cid, 0) < 20
+            or c.get("cho") or "⏹ Đã dừng" in (m.get("chu") or "")): return False
+    import cum, thong_bao
+    chu = " ".join(re.sub(r"[*`#_>|]+", " ", m.get("chu") or "").split())
+    ten = " ".join((c.get("tieu_de") or "").split())[:45]
+    threading.Thread(target=thong_bao.tin, args=("Chat bị dừng giữa chừng" if m.get("loi") else "Claude đã trả lời xong",
+                     f"{ten}\n{chu[:140]}", f"/may/{cum.may_nay()['ma_may']}/chat?c={cid}", True), daemon=True).start()
+    return True
+
+
 def _ket_thuc(cid: str) -> None:
     """Tha cho va chuyen tin bo sung ve cuoi hang, van dung cung phien."""
     with _khoa:
@@ -338,6 +355,8 @@ def _doc_luong(cid: str, p: subprocess.Popen) -> None:
         luu(True)
     finally:
         _ket_thuc(cid)
+    try: bao_xong(c, m)
+    except Exception as loi: print("bao chat xong loi", type(loi).__name__)
     threading.Thread(target=_ton_luot, args=(c, m, t0, truoc), daemon=True).start()
 
 

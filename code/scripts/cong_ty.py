@@ -323,6 +323,14 @@ def main():
     # 02/12: chi so 2 — nick MOI qua moc trong tuan (so voi quet 7 ngay truoc, chua du thi quet cu nhat)
     fl_goc, ngay_goc = (fl_7, ngay_7) if fl_7 else (doc_quet(qs[0][1])[0], qs[0][0])
     qua_moc = {m: sum(1 for p, v in fl.items() if p in fl_goc and fl_goc[p] < m <= v) for m in (100, 500, 1000, 10000)}
+    # 24/12: moc qua trong 1 ngay (tin tong ket sang) + nick tu 500 follow cho canh_dang.py canh. So 0 = TikTok tra nham (#24 574 → 0, that 619) → bo qua
+    lien = bool(ngay_qua and (ngay_q - ngay_qua).days == 1)
+    qua_moc_1n = {m: sum(1 for p, v in fl.items() if 0 < fl_qua.get(p, 0) < m <= v) for m in (500, 1000, 2000)} if lien else None
+    ngon = {"ngay": str(ngay_q), "nick": {p: v for p, v in fl.items() if v >= 500},
+            "tut": {p: {"fl": v, "qua": fl_qua[p]} for p, v in fl.items() if v > 0 and fl_qua.get(p, 0) >= 500 and fl_qua[p] - v >= max(30, .05 * fl_qua[p])},
+            "mat": {p: fl_qua[p] for p in chet if p not in ban and fl_qua.get(p, 0) >= 500}}
+    with open(os.path.join(RA, "nick_500.json.tam"), "w", encoding="utf-8") as f: json.dump(ngon, f)
+    os.replace(os.path.join(RA, "nick_500.json.tam"), os.path.join(RA, "nick_500.json"))
     # 02/12: chi so 12 — RAM, o dia
     class _Mem(ctypes.Structure):
         _fields_ = [("dwLength", ctypes.c_ulong), ("dwMemoryLoad", ctypes.c_ulong)] + [(n, ctypes.c_ulonglong) for n in ("tp", "ap", "tpf", "apf", "tv", "av", "aev")]
@@ -346,7 +354,7 @@ def main():
            "du_cr": sum(1 for v in fl.values() if v >= 10000), "da_ban": len(ban), "nick_chet": len(chet),
            "bat_lich": len(bat), "slot_ngay": slot, "ok24": ok24, "loi24": loi24, "ok3": ok3, "loi3": loi3, "view_tv": view_tv,
            "ty_bop": round(ty_bop, 1) if ty_bop is not None else None, "sap_1k_30n": len(sap_1k), "dung_yen": dung_yen,
-           "viral_7n": viral, "qua_moc": qua_moc, "ram_pct": ram, "o_trong_gb": o_trong}
+           "viral_7n": viral, "qua_moc": qua_moc, "qua_moc_1n": qua_moc_1n, "ram_pct": ram, "o_trong_gb": o_trong}
     import kiem_cum
     tasks = task_windows()
     hom["kiem"] = kiem_cum.tinh(tasks, BAY_GIO)

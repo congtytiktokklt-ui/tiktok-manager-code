@@ -6,9 +6,8 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import Mock, patch
+from unittest.mock import patch
 import muc_10k as m
-import canh_dang
 import su_co_dang
 
 
@@ -71,22 +70,6 @@ class Thu(unittest.TestCase):
         tt["3"]["ket_qua"]="chua_ro"
         them(14,7)
         self.assertFalse(m.doi_chieu(c,tt))
-
-    def test_canh(self):
-        tb,d=Mock(),{}
-        def chay(luc,loi,tong=20):
-            canh_dang.canh_tai(d,dict(ngan=dict(tong=tong,tai=loi,ok=tong-loi),cho=""),"M1",tb,luc)
-        chay(1,6)
-        chay(301,6)
-        tb.bao.assert_not_called()
-        chay(601,5)
-        tb.bao.assert_called_once()
-        chay(1201,0,0)
-        tb.quen.assert_not_called()
-        chay(1501,0)
-        chay(2101,0)
-        tb.quen.assert_called_once()
-        self.assertEqual(tb.bao.call_count,2)
 
     def test_nhom_thu(self):
         import nhom_thu

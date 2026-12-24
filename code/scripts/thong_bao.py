@@ -27,6 +27,7 @@ S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S)
 if S not in sys.path: sys.path.insert(0, S)
 TEP = os.path.join(DA, "data", "bi_mat", "thong_bao.json")
 NHO = os.path.join(DA, "data", "canh_app", "thong_bao_da_gui.json")
+HEN = os.path.join(DA, "data", "canh_app", "thong_bao_hen")   # tin cho toi sang
 LIEN_HE = "https://congty.kienhieu.id.vn"
 # Chi gui toi may chu day cua trinh duyet that (dia chi do dien thoai gui len → khong cho tro di noi khac)
 MAY_CHU = ("push.apple.com", "fcm.googleapis.com", "push.services.mozilla.com", "notify.windows.com")
@@ -197,6 +198,35 @@ def bao(ma: str, tieu_de: str, noi: str, duong: str = "/app", nghi_gio: float = 
         return ok > 0
     except Exception as loi:
         print("thong bao loi", type(loi).__name__); return False
+
+
+def dem_khuya(nay: float | None = None) -> bool:
+    """24/12 nguoi dung duyet: 23h–7h chi bao ngung dang lau, app chet, mat lien lac may."""
+    h = time.localtime(nay).tm_hour
+    return h >= 23 or h < 7
+
+
+def tin(tieu_de: str, noi: str, duong: str = "/app", ngay: bool = False) -> bool:
+    """Tin KHONG gap: ban ngay gui luon; dem khuya hoac gui hong → cat vao HEN, canh_dang.py (5 phut/lan) gui sau 7h.
+    ngay=True: nguoi dung dang cho (vua giao viec) → gui ke ca dem. Khong bao gio lam hong script goi no."""
+    try:
+        if (ngay or not dem_khuya()) and gui(tieu_de, noi, duong)[0]: return True
+        os.makedirs(HEN, exist_ok=True)
+        _ghi({"t": tieu_de, "n": noi, "u": duong, "luc": time.time()}, os.path.join(HEN, f"{time.time_ns()}_{os.getpid()}.json"))
+    except Exception as loi: print("thong bao loi", type(loi).__name__)
+    return False
+
+
+def xa_hen() -> int:
+    """Gui cac tin da cat (toi da 5 tin/luot). Qua 24 gio ma chua gui duoc thi bo."""
+    if dem_khuya() or not os.path.isdir(HEN): return 0
+    n = 0
+    for f in sorted(x for x in os.listdir(HEN) if x.endswith(".json"))[:5]:
+        tep = os.path.join(HEN, f); d = _doc(tep)
+        cu = time.time() - d.get("luc", 0) > 86400
+        ok = not cu and gui(d["t"], d["n"], d.get("u") or "/app")[0]
+        if ok or cu: os.remove(tep); n += bool(ok)
+    return n
 
 
 def quen(ma: str) -> bool:

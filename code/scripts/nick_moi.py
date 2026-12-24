@@ -371,7 +371,7 @@ def main():
         cu = open(KHOA).read().strip()
         if cu.isdigit() and cu in subprocess.run(["tasklist", "/FI", f"PID eq {cu}"], capture_output=True, text=True).stdout:
             print("Lượt nick_moi khác đang chạy → thoát"); return
-    open(KHOA, "w").write(str(os.getpid()))
+    open(KHOA, "w").write(str(os.getpid())); tin_xong = None
     try:
         bc = nhan_file(True, tt); json.dump(tt, open(TT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         if bc: ghi_bc([f"## {now()} Nhận nick", *bc])
@@ -400,6 +400,7 @@ def main():
                     x["thu_lai_luc"] = (dt.datetime.now() + dt.timedelta(hours=gio)).isoformat(timespec="minutes")
                     dong.append(f"- #{p}: lỗi «{chu}» → thử lại phase {x['phase']} lúc {x['thu_lai_luc'][11:16]}")
             json.dump(tt, open(TT, "w", encoding="utf-8"), ensure_ascii=False, indent=1); ghi_bc(dong)
+            tin_xong = (len(pids), len(ok), sum(tt[str(p)]["trang_thai"] == "can_nguoi_xem" for p in pids))
         gan_kenh(tt)
         # 04/12: lich da hen "chua dang voi" (gan_kenh_moi --hen-bat-ngay) -> toi han thi bat (scripts/hen_bat_lich.py)
         subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "hen_bat_lich.py"), "--that"], cwd=DA)
@@ -413,6 +414,11 @@ def main():
                            stdout=open(os.path.join(OUT, "ghi_chu_tu_dong.log"), "a", encoding="utf-8"), stderr=subprocess.STDOUT, timeout=900)
         except Exception as e:
             print("ghi_chu_tu_dong lỗi:", e)
+        if tin_xong:   # 24/12 nguoi dung duyet: nhap lo nick xong thi bao dien thoai (dem khuya de sang)
+            import cum, thong_bao
+            n, ok_n, hong = tin_xong
+            thong_bao.tin(f"{cum.may_nay()['ma_may']} đăng nhập xong {n} nick",
+                          f"Vào được {ok_n}/{n}." + (f" {hong} nick hỏng hẳn, cần xem." if hong else "") + (f" {n - ok_n - hong} nick sẽ thử lại." if n > ok_n + hong else ""))
     finally:
         if os.path.exists(KHOA): os.remove(KHOA)
 

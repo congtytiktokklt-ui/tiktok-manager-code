@@ -3,18 +3,21 @@
 1. Chuoi loi tai (su_co_dang: >= 5 nick lien tiep loi tai, chua co bai nao thanh cong) hoac loi tai chiem da so 15 phut qua
    → bam 'Kiem tra' go proxy YouTube bi app ghi chet oan NGAY, khong cho toi gio.
    Binh thuong: 2 gio/lan nhu cu. Tran 12 lan/ngay (nguoi dung chot 22/12), hai lan cach nhau >= 20 phut.
-2. Ngung dang / dang lai duoc / may kia khong tra loi → thong bao day len dien thoai (thong_bao.py).
+2. Ngung dang QUA 30 PHUT / dang lai duoc / may kia khong tra loi → thong bao day len dien thoai (thong_bao.py).
+   24/12: 7 ngay 13 lan ngung dang thi 11 lan tu het trong 30 phut → khong bao. Bo han tin "loi tai keo dai / da giam".
+4. Tong ket sang 7h15 (1 tin gop ca cum, may phu trach gui). 5. Nick tu 500 follow gap chuyen (canh_nick_ngon).
 3. Viec moi o "Can quyet" cua may nay → thong bao day (24/12, nguoi dung duyet). 23h–7h giu lai, 7h bao gop.
 
     py -X utf8 scripts/canh_dang.py           # THU: chi in se lam gi
     py -X utf8 scripts/canh_dang.py --that
 """
-import datetime as dt, json, os, sys, time, urllib.request
+import datetime as dt, json, os, re, sys, time, urllib.request
 from contextlib import closing
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
 if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 NHO = os.path.join(DA, "data", "canh_app", "canh_dang.json")
 TRAN_NGAY, CACH_PHUT, DEU_PHUT = 12, 20, 120
+NGUNG_PHUT = 30
 
 
 def nen_bam(chet_pt, chuoi, so_bam, phut_tu_lan_truoc, nguong=10):
@@ -60,34 +63,87 @@ def canh_may_kia(d):
         except OSError: song = False
         if song:
             mat[m["ma"]] = 0
-            if tb.quen(ma): tb.bao(ma + "_lai", f"{m['ma']} đã trở lại", "Web của máy đã trả lời.", nghi_gio=0)
+            if tb.quen(ma): tb.tin(f"{m['ma']} đã trở lại", "Web của máy đã trả lời.")
         else:
             mat[m["ma"]] = mat.get(m["ma"], 0) + 1
             if mat[m["ma"]] >= 3: tb.bao(ma, f"{m['ma']} không trả lời", "Mất liên lạc khoảng 15 phút. Có thể mất điện, mất mạng hoặc web bị tắt.", nghi_gio=12)
 
 
-def muc_tai(suc):
-    a = suc["ngan"]
-    if a["tong"] < 10 or suc["cho"]: return ""
-    if a["tai"] >= 5 and a["tai"] >= .20*a["tong"]: return "cao"
-    if a["tai"] <= .05*a["tong"] and a["ok"] >= .9*a["tong"]: return "on"
-    return ""
+def canh_ngung(d, suc, may, tb, luc, tu_go=False):
+    """Chi bao khi ngung dang lien tuc >= NGUNG_PHUT; dang lai duoc thi bao 1 lan neu truoc do da bao."""
+    import su_co_dang as sc
+    ma = "ngung_dang_" + may
+    if suc["cho"]:
+        tu = d.setdefault("ngung_tu", luc)
+        if luc - tu >= NGUNG_PHUT * 60:
+            tb.bao(ma, f"{may} không đăng được bài", f"Đã {gio_phut(luc - tu)}. {sc.bao(suc)}. Bài gần nhất: {suc['cuoi'] or 'chưa có trong 24 giờ'}."
+                   + (" Máy đang tự gỡ proxy." if tu_go else ""), nghi_gio=6)
+    elif not suc["lien"] and suc["ngan"]["ok"]:
+        d.pop("ngung_tu", None)
+        if tb.quen(ma): tb.tin(f"{may} đã đăng lại được", f"Bài gần nhất: {suc['cuoi']}.")
 
 
-def canh_tai(d, suc, may, tb, luc):
-    # Hai lan cach nhau it nhat 10 phut. Khong bao hoi phuc chi vi het luot dang.
-    muc = muc_tai(suc)
-    if d.get("muc_tai") != muc:
-        d.update(muc_tai=muc, tu_luc=luc)
-    if not muc or luc-d.get("tu_luc",luc)<600: return
-    ma = "loi_tai_keo_dai_" + may
-    a = suc["ngan"]
-    if muc=="cao":
-        tb.bao(ma, f"{may} lỗi tải kéo dài",
-               f"{a['tai']}/{a['tong']} lượt trong 30 phút. Xem kết quả bù và nick cần xử lý trên web.", nghi_gio=4)
-    elif tb.quen(ma):
-        tb.bao(ma+"_lai", f"{may} đã giảm lỗi tải",
-               f"30 phút qua đăng được {a['ok']}/{a['tong']} lượt.", nghi_gio=1)
+def gio_phut(giay):
+    p = int(giay // 60)
+    return f"{p // 60} giờ {p % 60} phút" if p >= 60 else f"{p} phút"
+
+
+def so(n): return f"{n:,}".replace(",", ".")
+
+
+def chu_tong_ket(ds):
+    """ds = [(ma may, chi_so | None)] → (tieu de, noi dung). None = may chua co so hom nay."""
+    co = [(m, x) for m, x in ds if x]
+    tang = sum(x.get("tang_fl_1n") or 0 for _, x in co); ok = sum(x.get("ok24") or 0 for _, x in co); loi = sum(x.get("loi24") or 0 for _, x in co)
+    dong = ["Follow: " + " · ".join(f"{m} {(x.get('tang_fl_1n') or 0):+,}".replace(",", ".") for m, x in co)]
+    if co and all(isinstance(x.get("qua_moc_1n"), dict) for _, x in co):
+        moc = [(g, sum(x["qua_moc_1n"].get(str(g), 0) for _, x in co)) for g in (500, 1000, 2000)]
+        if any(n for _, n in moc): dong.append("Nick mới qua " + ", ".join(f"{so(g)}: {n}" for g, n in moc if n))
+    dong.append(f"24 giờ: đăng {so(ok)} bài" + (f", lỗi {100 * loi / (ok + loi):.0f}%" if ok + loi else ""))
+    thieu = [m for m, x in ds if not x]
+    if thieu: dong.append("Chưa có số: " + ", ".join(thieu))
+    return f"Sáng nay: {tang:+,} follow".replace(",", "."), "\n".join(dong)
+
+
+def tong_ket_sang(d, tb, nay=None, lay=None):
+    """1 tin/ngay tu 7h15. Thieu so 1 may thi cho toi 8h30 roi gui kem ghi chu 'chua co so'. Qua 11h thi thoi."""
+    import cum
+    nay = nay or dt.datetime.now(); hom = nay.date().isoformat(); phut = nay.hour * 60 + nay.minute
+    if d.get("tong_ket") == hom or not 435 <= phut < 660 or not cum.phu_trach("tong_ket_sang"): return
+    ds = []
+    for x in (lay or cum.tong_quan_ca_cum)():
+        cs = x.get("chi_so") or {}
+        ds.append((x.get("ma_may"), cs if cs.get("ngay") == hom else None))
+    if not any(cs for _, cs in ds) or (phut < 510 and not all(cs for _, cs in ds)): return
+    if tb.gui(*chu_tong_ket(ds), "/app")[0]: d["tong_ket"] = hom; print("đã gửi tổng kết sáng")
+
+
+CAM_DANG, MAT_DN = re.compile(r"Community Guideline|prevented from posting", re.I), re.compile(r"Login expired", re.I)
+
+
+def canh_nick_ngon(d, c, may, tb, luc=None, tep=None):
+    """Nick tu 500 follow (cong_ty.py ghi nick_500.json moi gio): tut follow, khong con doc duoc, bi cam dang, mat dang nhap.
+    Moi (nick, chuyen) bao 1 lan trong 3 ngay. Loi dang chi tinh khi luot GAN NHAT cua nick la loi do."""
+    luc = luc or time.time()
+    try:
+        with open(tep or os.path.join(DA, "data", "cong_ty", "nick_500.json"), encoding="utf-8") as f: g = json.load(f)
+    except (OSError, ValueError): return
+    chuyen = {(int(p), "tut"): f"follow tụt {so(x['qua'])} → {so(x['fl'])}" for p, x in g.get("tut", {}).items()}
+    chuyen.update({(int(p), "mat"): f"TikTok báo không còn tài khoản (trước có {so(fl)} follow)" for p, fl in g.get("mat", {}).items()})
+    tu = dt.datetime.fromtimestamp(luc - 86400, dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
+    for p, fl in g.get("nick", {}).items():
+        r = c.execute("select result, error from post_history where profile_id=? and posted_at>=? order by posted_at desc, id desc limit 1", (int(p), tu)).fetchone()
+        if not r or r[0] == "success": continue
+        if CAM_DANG.search(r[1] or ""): chuyen[int(p), "cam"] = f"{so(fl)} follow, bị TikTok cấm đăng tạm thời"
+        elif MAT_DN.search(r[1] or ""): chuyen[int(p), "dn"] = f"{so(fl)} follow, mất đăng nhập"
+    nho = d.setdefault("nick_ngon", {})
+    for k in [k for k, v in nho.items() if luc - v > 3 * 86400]: nho.pop(k)
+    moi = [(k, v) for k, v in chuyen.items() if f"{k[0]}_{k[1]}" not in nho]
+    if not moi or tb.dem_khuya(luc): return
+    if len(moi) == 1: gui = (f"{may} #{moi[0][0][0]} gặp chuyện", moi[0][1][0].upper() + moi[0][1][1:] + ".", f"/nick?may={may}&id={moi[0][0][0]}")
+    else: gui = (f"{may}: {len(moi)} nick tốt gặp chuyện", "\n".join(f"#{k[0]}: {v}" for k, v in moi[:4]), "/app")
+    if tb.gui(*gui)[0]:
+        for k, _ in moi: nho[f"{k[0]}_{k[1]}"] = luc
 
 
 def viec_moi(q, nho, luc):
@@ -124,13 +180,7 @@ def main():
     ly_do = nen_bam(100 * chet / tong if bat and tong else 0, suc["cho"] == "tai" or day, d["so"], (time.time() - cuoi) / 60)
     print(f"{dt.datetime.now():%d/%m %H:%M} proxy chết {chet}/{tong} · sự cố '{suc['cho'] or '-'}' · lỗi tải dày {day} · đã bấm {d['so']}/{TRAN_NGAY} · {'BẤM: ' + ly_do if ly_do else 'không bấm'}")
     if not that: return 0
-    try: canh_tai(d,suc,may,tb,time.time())
-    except Exception as loi: print("canh tai loi",type(loi).__name__)
-    ma = "ngung_dang_" + may
-    if suc["cho"]:
-        tb.bao(ma, f"{may} đang không đăng được bài", f"{sc.bao(suc)}. Bài gần nhất: {suc['cuoi'] or 'chưa có trong 24 giờ'}." + (" Máy đang tự gỡ proxy." if ly_do else ""))
-    elif not suc["lien"] and suc["ngan"]["ok"] and tb.quen(ma):
-        tb.bao(ma + "_lai", f"{may} đã đăng lại được", f"Bài gần nhất: {suc['cuoi']}.", nghi_gio=0)
+    canh_ngung(d, suc, may, tb, time.time(), bool(ly_do))
     if ly_do:
         d["so"] += 1; d["luc_bam"] = time.time(); ghi_nho(d)
         hs.chay(True)
@@ -138,6 +188,13 @@ def main():
     except Exception as loi: print("canh may kia loi", type(loi).__name__)
     try: canh_can_quyet(d, may, tb)
     except Exception as loi: print("canh can quyet loi", type(loi).__name__)
+    try:
+        with closing(db_app.ket_noi()) as c: canh_nick_ngon(d, c, may, tb)
+    except Exception as loi: print("canh nick ngon loi", type(loi).__name__)
+    try: tong_ket_sang(d, tb)
+    except Exception as loi: print("tong ket sang loi", type(loi).__name__)
+    try: tb.xa_hen()
+    except Exception as loi: print("xa tin hen loi", type(loi).__name__)
     ghi_nho(d)
     return int(hs.HONG)
 

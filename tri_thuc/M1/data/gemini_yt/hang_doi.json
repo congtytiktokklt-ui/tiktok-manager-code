@@ -3374,6 +3374,254 @@
     }
    ],
    "xong_luc": "2026-12-24T13:46:58"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "tin tức AI",
+   "trang_thai": "xong",
+   "nguoi_giao": "máy tính",
+   "luc": "2026-12-24 22:42:35",
+   "ket_qua": "Tìm 175 kênh · 20 kênh đã xét trước đây (4 qua lọc) · Bỏ 37 kênh ít view/ít Shorts · 21 kênh khác kiểu · Xem video 2 · Đề xuất 0 · Chỉ tham khảo 0 · Lệch đề 2 · Chưa kiểm được 0 · Chưa xác nhận được kênh đúng đề.",
+   "chay_luc": "2026-12-24T22:42:36",
+   "ten_gon": "Tin tức AI",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu cách tóm tắt nhanh các tin tức và công cụ AI mới, đặt tiêu đề ngắn gọn dễ hiểu, nhịp cắt nhanh kèm hình ảnh minh họa giao diện hoặc demo thực tế. Khi tái sử dụng trên TikTok cần lưu ý nhiều kênh gốc dùng định dạng người dẫn nói trước ống kính (talking-head) hoặc chèn đoạn video ra mắt sản phẩm của các hãng công nghệ, có thể gặp rủi ro bị đánh dấu nội dung không nguyên gốc, trùng lặp",
+   "tu_khoa": [
+    "AI news update shorts",
+    "latest artificial intelligence breakthroughs",
+    "new AI tools release demos",
+    "generative AI tech news explained",
+    "major AI company announcements"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 175,
+    "da_biet": 20,
+    "co_san": 4,
+    "it_view": 37,
+    "loai_tieu_de": 21,
+    "da_xet": 2,
+    "dat": 0,
+    "tham_khao": 0,
+    "lech": 2,
+    "gemini_loi": 0,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@bernardmarr",
+     "ly_do": "Video là cuộc phỏng vấn quảng cáo do Intel tài trợ giữa hai người nói về phần mềm Nexthink và Intel vPro Certified Apps tối ưu máy tính, không phải tin tức AI."
+    },
+    {
+     "handle": "@OpenAI",
+     "ly_do": "Cảnh quay Messi dùng ChatGPT tạo ảnh thiết kế lại phòng trống, đây là clip quảng cáo ngắn chứ không phải bản tin về AI."
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [],
+   "kho_co": [
+    {
+     "cid": "UCKWaEZ-_VweaEx1j62do_vQ",
+     "handle": "@IBMTechnology"
+    },
+    {
+     "cid": "UCsBjURrPoezykLs9EqgamOA",
+     "handle": "@Fireship"
+    },
+    {
+     "cid": "UCxoDMG0tvaYO5Xobvtqw5nw",
+     "handle": "@SmileandLearnEnglish"
+    },
+    {
+     "cid": "UCVgO39Bk5sMo66-6o6Spn6Q",
+     "handle": "@abcnewsaustralia"
+    }
+   ],
+   "xong_luc": "2026-12-24T22:44:31"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "truyện",
+   "trang_thai": "xong",
+   "nguoi_giao": "máy tính",
+   "luc": "2026-12-24 22:43:03",
+   "ket_qua": "Tìm 94 kênh · 13 kênh đã xét trước đây (6 qua lọc) · Bỏ 45 kênh ít view/ít Shorts · 9 kênh khác kiểu · Xem video 6 · Đề xuất 0 · Chỉ tham khảo 4 · Lệch đề 2 · Chưa kiểm được 0",
+   "chay_luc": "2026-12-24T22:44:33",
+   "ten_gon": "Truyện ngắn & kể chuyện",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu cách mở đầu câu chuyện, nhịp đọc/lồng tiếng, cách chèn phụ đề và hình ảnh hoặc hoạt họa minh họa cho các dạng truyện ngắn, truyện Reddit, truyện kinh dị và truyện tranh trên YouTube Shorts. Rủi ro tái sử dụng trên TikTok là có thể gặp vấn đề bản quyền văn bản, tranh/truyện tranh hoặc âm thanh gốc, cũng như nguy cơ bị hạn chế phân phối do nội dung trùng lặp hoặc thiếu tính nguyên bản",
+   "tu_khoa": [
+    "short story storytelling shorts",
+    "reddit stories shorts narration",
+    "animated horror story shorts",
+    "comic book story recap shorts",
+    "true story narration youtube shorts"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 94,
+    "da_biet": 13,
+    "co_san": 6,
+    "it_view": 45,
+    "loai_tieu_de": 9,
+    "da_xet": 6,
+    "dat": 0,
+    "tham_khao": 4,
+    "lech": 2,
+    "gemini_loi": 0,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@elpidayanti",
+     "ly_do": "Video quay một nữ sáng tạo người Indonesia reaction về người cosplay nhân vật Opah trong Upin & Ipin chứ không phải kể chuyện hay truyện."
+    },
+    {
+     "handle": "@thefactworld6668",
+     "ly_do": "Video chỉ là người đàn ông nói tiếng Hindi giới thiệu về hội chứng sợ bị nhìn chằm chằm kèm một đoạn clip ngắn kinh dị, không phải định dạng kể truyện."
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UCJO9BzBFyfyvTd7w4Hvy5LA",
+     "handle": "@StoryHub-Real",
+     "ten": "@StoryHub-Real",
+     "sub": null,
+     "trung_vi": 35500,
+     "diem": 4.5,
+     "ngach": "ke chuyen bi an ky nghi",
+     "bang_chung": [
+      "Video kể một câu chuyện hồi hộp về cô gái Emily chụp ảnh bãi biển thấy vật thể lạ rồi báo cứu hộ, khớp với yêu cầu chủ đề truyện.",
+      "Video dung giong doc tieng Anh ke mot cau chuyen ve ong Walter va dan dai bang, khop voi yeu cau tim chu de truyen."
+     ],
+     "ly_do": "Điểm tiềm năng 4.5/10, dưới 6."
+    },
+    {
+     "cid": "UCc0nOJerxC8JHf7sg3CK3Vg",
+     "handle": "@Requestedreads",
+     "ten": "@Requestedreads",
+     "sub": 1030000,
+     "trung_vi": 59000,
+     "diem": 7.0,
+     "ngach": "storytelling / drama gia dinh",
+     "bang_chung": [
+      "Video dung nen la cac clip satisfying va am thanh ke mot cau chuyen drama gia dinh dai bang tieng Anh, dung voi yeu cau truyen.",
+      "Video là dạng kể chuyện gia đình bằng tiếng Anh kèm phụ đề trên nền các clip thủ công và satisfying cắt ghép."
+     ],
+     "ly_do": "đã có TikTok @requestedreads (RequestedReads, 511200 follower, 5153 video)"
+    },
+    {
+     "cid": "UCnM2F-HeO3chnvuHnwaWoSw",
+     "handle": "@ZehraAli-y4e",
+     "ten": "@ZehraAli-y4e",
+     "sub": null,
+     "trung_vi": 10000,
+     "diem": 4.5,
+     "ngach": "short moral fable",
+     "bang_chung": [
+      "Video hiển thị một bức tranh minh họa tĩnh kèm văn bản tiếng Anh kể chuyện thỏ và quạ, đúng chủ đề truyện.",
+      "Video hien thi mot trang chu tinh ke cau chuyen ngan 'He Left Without Goodbye', khop voi yeu cau truyen."
+     ],
+     "ly_do": "Điểm tiềm năng 4.5/10, dưới 6."
+    },
+    {
+     "cid": "UC5v9SPl2tB0f6J-FF12A7mQ",
+     "handle": "@LalaStoryId",
+     "ten": "@LalaStoryId",
+     "sub": null,
+     "trung_vi": 19500,
+     "diem": 2.5,
+     "ngach": "hoat hinh ke chuyen",
+     "bang_chung": [
+      "Video kể câu chuyện hoạt hình về con khủng long ăn mãi không no rồi no nhờ một miếng bánh nhỏ, khớp với yêu cầu truyện.",
+      "Video kể một câu chuyện hoạt hình ngắn về hai cái cây đứng hai bên đường luôn mong muốn chạm vào nhau cho đến khi bị đốn hạ, đúng chủ đề truyện."
+     ],
+     "ly_do": "Video nói tiếng Indonesia, dùng lại phim hoạt hình có bản quyền (Om Nom) và chèn mặt người kèm nút Subscribe."
+    }
+   ],
+   "kho_co": [
+    {
+     "cid": "UChGJGhZ9SOOHvBB0Y4DOO_w",
+     "handle": "@RyansWorld"
+    },
+    {
+     "cid": "UCQ2FzqIvWSE7ysvL1sLWQ5Q",
+     "handle": "Gracie's Corner"
+    },
+    {
+     "cid": "UCY26xU0-avwTJ6F6TzUZVEw",
+     "handle": "@UniversalKids"
+    },
+    {
+     "cid": "UCw-WWK1U5Nlds-ydZNCrkcg",
+     "handle": "@LlamaArts"
+    },
+    {
+     "cid": "UCxwitsUVNzwS5XBSC5UQV8Q",
+     "handle": "@MarvelHQ"
+    },
+    {
+     "cid": "UCRrZWZ8p_Jvhjc8w2KW3EBg",
+     "handle": "@WanseeEntertainment"
+    }
+   ],
+   "xong_luc": "2026-12-24T22:47:44"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "https://www.youtube.com/@RicksClips3000/shorts",
+   "trang_thai": "xong",
+   "nguoi_giao": "máy tính",
+   "luc": "2026-12-24 22:43:32",
+   "ket_qua": "Tìm 79 kênh · 10 kênh đã xét trước đây (1 qua lọc) · Bỏ 41 kênh ít view/ít Shorts · 19 kênh khác kiểu · Xem video 0 · Đề xuất 0 · Chỉ tham khảo 0 · Lệch đề 0 · Chưa kiểm được 0 · Chưa xác nhận được kênh đúng đề.",
+   "chay_luc": "2026-12-24T22:47:46",
+   "ten_gon": "Hoạt hình kể chuyện sự thật lạ và phát minh",
+   "hop_luat": true,
+   "nhan_xet": "Rủi ro bản quyền/reup ở mức trung bình đến cao nếu lấy nguyên video có sẵn vì hình ảnh, hiệu ứng âm thanh và giọng đọc rất dễ bị nhận diện là nội dung đăng lại nếu không biên tập hoặc làm mới đủ khác biệt.",
+   "mo_ta_mau": "Người xem thấy các nhân vật hoạt hình đầu tròn đơn giản kiểu người que biểu cảm hài hước, đặt trên nền bối cảnh 3D/minh họa chi tiết, kết hợp mô phỏng cơ chế bên trong đồ vật và phụ đề chữ to từng từ. Câu chuyện được dẫn dắt bằng giọng đọc nhanh, lồng hiệu ứng âm thanh sinh động, mở đầu ngay bằng tình huống gây tò mò, đẩy cao trào rồi giải thích nguyên lý hoặc cú lật bất ngờ ở cuối. Khán giả thích xem vì nội dung ngắn gọn, dễ hiểu, giải trí nhưng vẫn cung cấp kiến thức thú vị về lịch sử, khoa học, kỹ thuật, mẹo lừa đảo và những quy luật kỳ lạ.",
+   "de_bai": "Các kênh cùng loại làm video hoạt hình kể chuyện ngắn về sự thật thú vị, phát minh lịch sử, khoa học, kỹ thuật, mẹo lừa đảo, thí nghiệm hoặc quy luật kỳ lạ bằng giọng kể nhanh, có hook tò mò và giải thích nguyên lý rõ ràng. Hình ảnh phải theo phong cách hoạt hình 2D đơn giản (nhân vật đầu tròn/người que hoặc vẽ nét vui nhộn) đặt trên bối cảnh minh họa hoặc 3D sinh động, không cần cùng ngôn ngữ, thời lượng hay tên kênh.",
+   "tu_khoa": [
+    "The Ancient Invention That Saved a City",
+    "Why Ships Always Have Round Windows",
+    "How One Trick Stopped an Entire Army",
+    "The Prison Experiment That Backfired",
+    "What the Red Flag Really Meant"
+   ],
+   "kenh_mau": [
+    {
+     "cid": "UC_VeFWlNnRIg558hAeIpJ4w",
+     "handle": "@ricksclips3000",
+     "ten": "Ricks Clips",
+     "sub": 256000,
+     "trung_vi": 9299146,
+     "vuong": []
+    }
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 79,
+    "da_biet": 10,
+    "co_san": 1,
+    "it_view": 41,
+    "loai_tieu_de": 19,
+    "da_xet": 0,
+    "dat": 0,
+    "tham_khao": 0,
+    "lech": 0,
+    "gemini_loi": 0,
+    "loi_tim": 0
+   },
+   "bo_vi": [],
+   "kenh_dat": [],
+   "tham_khao": [],
+   "kho_co": [
+    {
+     "cid": "UCT_8YwHmACxpUootXe7yKjA",
+     "handle": "@Tony_Jeffries"
+    }
+   ],
+   "xong_luc": "2026-12-24T22:49:14"
   }
  ]
 }

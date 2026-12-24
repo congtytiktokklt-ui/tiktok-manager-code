@@ -1341,6 +1341,6 @@ def trang_them(admin: bool, qua_internet: bool) -> bytes:
     d.insert(0, '<div class="the"><h2>🔎 Tìm nick</h2><form action="/nick" style="display:flex;gap:8px"><input name="tim" placeholder="Số nick, @TikTok hoặc kênh" aria-label="Tìm nick" autocapitalize="off" '
                 'style="flex:1;min-width:0;font-size:16px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px"><button class="nut" style="margin:0">Tìm</button></form></div>')
     if admin:   # 23/12: thong bao day len dien thoai
-        d.insert(1, '<div class="the"><h2>🔔 Thông báo</h2><div class="nho" id="tb-chu">Báo khi máy ngừng đăng bài, app bị treo hoặc một máy mất liên lạc.</div>'
+        d.insert(1, '<div class="the"><h2>🔔 Thông báo</h2><div class="nho" id="tb-chu">Báo khi máy ngừng đăng bài, app bị treo, một máy mất liên lạc hoặc có việc mới cần bạn quyết.</div>'
                     '<button class="nut" id="tb-nut" onclick="batTB()">Bật thông báo trên máy này</button></div>')
     return khung("Thêm", "".join(d), "them", admin, qua_internet, js=JS_THONG_BAO if admin else "")

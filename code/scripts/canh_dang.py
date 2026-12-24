@@ -4,6 +4,7 @@
    → bam 'Kiem tra' go proxy YouTube bi app ghi chet oan NGAY, khong cho toi gio.
    Binh thuong: 2 gio/lan nhu cu. Tran 12 lan/ngay (nguoi dung chot 22/12), hai lan cach nhau >= 20 phut.
 2. Ngung dang / dang lai duoc / may kia khong tra loi → thong bao day len dien thoai (thong_bao.py).
+3. Viec moi o "Can quyet" cua may nay → thong bao day (24/12, nguoi dung duyet). 23h–7h giu lai, 7h bao gop.
 
     py -X utf8 scripts/canh_dang.py           # THU: chi in se lam gi
     py -X utf8 scripts/canh_dang.py --that
@@ -89,6 +90,30 @@ def canh_tai(d, suc, may, tb, luc):
                f"30 phút qua đăng được {a['ok']}/{a['tong']} lượt.", nghi_gio=1)
 
 
+def viec_moi(q, nho, luc):
+    """Viec "quyet" chua bao. nho: ma → [luc bao, con trong danh sach]. Viec mat di roi quay lai trong 1 gio: doi du 1 gio moi bao."""
+    for k in nho:
+        if k not in q: nho[k][1] = False
+    return [k for k in q if k not in nho or (not nho[k][1] and luc - nho[k][0] >= 3600)]
+
+
+def canh_can_quyet(d, may, tb, nay=None):
+    """So voi danh sach da bao, khong gan vao cho_duyet.py vi nhieu script ghi thang tep. Gui hong → khong danh dau, 5 phut sau thu lai."""
+    import cho_duyet as cd
+    nay = nay or dt.datetime.now(); luc = nay.timestamp()
+    with open(cd.TEP, encoding="utf-8") as f: q = cd.chia(json.load(f))[0]   # doc loi → bao loi, khong coi la danh sach trong
+    nho = d.setdefault("quyet", {})
+    moi = viec_moi(q, nho, luc)
+    if not moi or nay.hour >= 23 or nay.hour < 7: return
+    chu = [" ".join(str(q[k].get("viec", "")).replace("**", "").split()) for k in moi]
+    if len(moi) == 1: tieu_de, noi = f"{may} có việc cần bạn quyết", chu[0][:200]
+    else: tieu_de, noi = f"{may} có {len(moi)} việc cần bạn quyết", "\n".join("• " + c[:80] for c in chu[:3]) + (f"\nvà {len(moi) - 3} việc khác" if len(moi) > 3 else "")
+    if tb.gui(tieu_de, noi, "/can-quyet")[0]:
+        for k in moi: nho[k] = [luc, True]
+        print(f"đã báo điện thoại {len(moi)} việc cần quyết")
+    for k in [k for k, v in nho.items() if not v[1] and luc - v[0] > 7 * 86400]: nho.pop(k)
+
+
 def main():
     that = "--that" in sys.argv
     import cum, db_app, hoi_sinh_proxy_yt as hs, su_co_dang as sc, thong_bao as tb
@@ -111,6 +136,8 @@ def main():
         hs.chay(True)
     try: canh_may_kia(d)
     except Exception as loi: print("canh may kia loi", type(loi).__name__)
+    try: canh_can_quyet(d, may, tb)
+    except Exception as loi: print("canh can quyet loi", type(loi).__name__)
     ghi_nho(d)
     return int(hs.HONG)
 

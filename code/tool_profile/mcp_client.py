@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import json
+import re
 import sqlite3
 import time
 import urllib.error
@@ -77,7 +78,15 @@ class MayChu:
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 rpc = json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:   # app DANG chay nhung tra loi → noi dung ma loi, khong bao "hay mo app"
+            try: chu = exc.read(2000).decode("utf-8", "replace").strip()
+            except OSError: chu = ""
+            chu = re.sub(r"[^\s/@\"']+:[^\s/@\"']+@", "", chu)[:300]   # bo user:pass cua proxy
+            goi_y = " Khoá kết nối đã đổi, chạy lại lệnh." if exc.code in (401, 403) else ""
+            raise LoiMayChu(f"Tiktok Manager báo lỗi HTTP {exc.code} khi gọi {ten}.{goi_y} {chu}".strip()) from exc
         except urllib.error.URLError as exc:
+            if isinstance(exc.reason, TimeoutError):
+                raise LoiMayChu(f"Tiktok Manager không trả lời sau {timeout:g} giây khi gọi {ten} (app đang bận hoặc treo).") from exc
             raise LoiMayChu("Không nối được Tiktok Manager. Hãy mở app rồi chạy lại.") from exc
         if "error" in rpc:
             raise LoiMayChu(str(rpc["error"]))

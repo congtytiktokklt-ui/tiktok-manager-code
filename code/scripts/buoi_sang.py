@@ -192,12 +192,12 @@ def main():
         if that:
             ghi_bao_cao(dau + ["## 1. Quét hằng ngày", f"- Bắt đầu {now()}"], moi=True)
             ma = chay(os.path.join(S, "quet_hang_ngay.py"))
-            if ma:   # "CHUA DU" (TikTok chan tam 3 loi lien) → luat: cho 15 phut roi chay lai dung lenh (tu doc tiep nick con thieu)
+            if ma and ma != 3:   # 3 = quet du, chi loi buoc dem hut / tinh hinh dang bai (khong can quet lai). "CHUA DU" (TikTok chan tam 3 loi lien) → luat: cho 15 phut roi chay lai dung lenh (tu doc tiep nick con thieu)
                 ghi_bao_cao([f"- {now()} quét báo CHƯA ĐỦ → chờ 15 phút chạy lại 1 lần"]); time.sleep(900)
                 ma = chay(os.path.join(S, "quet_hang_ngay.py"))
             tsv = os.path.join(DA, "data", "sheet_tt_us", f"video_an_quet_{DDMM}.tsv")
             ttdb = sorted(glob.glob(os.path.join(DA, "data", f"tinh_hinh_dang_bai_{DDMM}_*.md")))
-            ghi_bao_cao([f"- Xong {now()}, mã thoát {ma}" + (" (CHƯA ĐỦ — TikTok chặn tạm, cần chạy lại sau 15 phút)" if ma else ""),
+            ghi_bao_cao([f"- Xong {now()}, mã thoát {ma}" + (" (quét ĐỦ, nhưng bước đếm video hụt / tình hình đăng bài LỖI, xem log)" if ma == 3 else " (CHƯA ĐỦ — TikTok chặn tạm, cần chạy lại sau 15 phút)" if ma else ""),
                          f"- Kết quả quét: data/sheet_tt_us/quet_{DDMM}.jsonl; nick hụt: {os.path.relpath(tsv, DA) if os.path.exists(tsv) else 'chưa có'}",
                          f"- Tình hình đăng bài: {os.path.relpath(ttdb[-1], DA) if ttdb else 'chưa có'}", ""])
             ma_lx = chay(os.path.join(S, "do_luot_xem.py"))   # luot xem + co bi bop (API, khong mo trinh duyet)

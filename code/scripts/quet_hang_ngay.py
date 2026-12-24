@@ -22,9 +22,17 @@ S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S)
 TM = os.path.join(DA, "data", "sheet_tt_us")
 
 
-def chay(*args):
+MA_PHAN_SAU_LOI = 3   # 25/12: quet follower DU nhung buoc 5/6 loi → buoi_sang khong can cho 15 phut quet lai
+
+
+def chay(*args, phut=30):
+    """→ ma thoat. Qua `phut` thi tat tien trinh con va tra 124 (truoc 25/12 treo la treo mai)."""
     print("\n>>>", " ".join(os.path.basename(a) if a.endswith(".py") else a for a in args), flush=True)
-    return subprocess.run([sys.executable, "-X", "utf8", "-u", *args], cwd=DA).returncode
+    try:
+        return subprocess.run([sys.executable, "-X", "utf8", "-u", *args], cwd=DA, timeout=phut * 60).returncode
+    except subprocess.TimeoutExpired:
+        print(f"QUÁ {phut} PHÚT chưa xong → đã dừng bước này.", flush=True)
+        return 124
 
 
 def main():
@@ -37,7 +45,7 @@ def main():
         if chay(os.path.join(S, "lap_ds_quet_follower.py"), ds): raise SystemExit("Lỗi lập danh sách — DỪNG.")
         if chay(os.path.join(S, "doc_bio.py"), "--mo"): raise SystemExit("Không mở được profile đọc — DỪNG (app có đang mở?).")
         try:
-            ma_doc = chay(os.path.join(S, "doc_bio.py"), ds, kq)
+            ma_doc = chay(os.path.join(S, "doc_bio.py"), ds, kq, phut=300)   # ~45 phut / 1.000 nick; bi dung thi lan sau doc tiep
         finally:
             chay(os.path.join(S, "doc_bio.py"), "--dong")
     from chat_luong_quet import so
@@ -51,12 +59,18 @@ def main():
         raise SystemExit("Dưới 90% nick có số hợp lệ, không kết luận từ dữ liệu này.")
     truoc = sorted((f for f in glob.glob(os.path.join(TM, "quet_*.jsonl")) if os.path.abspath(f) != os.path.abspath(kq)),
                    key=os.path.getmtime)
+    loi = []
     if truoc:
-        chay(os.path.join(S, "soi_video_an.py"), kq, truoc[-1])
+        ma = chay(os.path.join(S, "soi_video_an.py"), kq, truoc[-1])
     else:
         print("\n(Lần quét ĐẦU TIÊN: chưa có file lần trước → chỉ đếm hụt, chưa có cột 'tăng')")
-        chay(os.path.join(S, "soi_video_an.py"), kq)
-    chay(os.path.join(S, "tinh_hinh_dang_bai.py"))
+        ma = chay(os.path.join(S, "soi_video_an.py"), kq)
+    if ma: loi.append(f"đếm video hụt (mã {ma})")
+    ma = chay(os.path.join(S, "tinh_hinh_dang_bai.py"))
+    if ma: loi.append(f"tình hình đăng bài (mã {ma})")
+    if loi:
+        print(f"\nQuét follower ĐỦ, nhưng LỖI: {', '.join(loi)}. Sửa rồi chạy lại với --bo-quet.")
+        raise SystemExit(MA_PHAN_SAU_LOI)
     print(f"\nXONG Bước 1–6. Bước 7 (soi Studio nick hụt) Claude làm riêng: data/vi_pham_studio/ds_hut_quet_{ddmm}.txt")
 
 

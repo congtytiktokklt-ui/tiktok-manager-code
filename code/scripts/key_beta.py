@@ -1,9 +1,10 @@
 # -*- coding: utf-8 -*-
 """KEY CHO VIDEO TREN 1 PHUT (25/12/2026, nguoi dung: "tap trung ki nghien cuu key va test key, tham khao doi thu va du lieu Au My").
-Nguoi dung TU LAM video; may lo: tim key, soi doi thu that tren TikTok, theo doi hang ngay, cham bai test. Chi doc, 0 luot AI.
+Nguoi dung TU LAM video; may lo: tim key, soi doi thu that tren TikTok, theo doi hang ngay, cham bai test. Chi doc. AI: chi buoc viet cach lam (Gemini, toi da 3 key/ngay).
 
     py -X utf8 scripts/key_beta.py quet [--chi ma1,ma2]     # soi TikTok moi key + kenh doi thu + tinh lai (task moi sang)
     py -X utf8 scripts/key_beta.py tinh                     # chi tinh lai tu so da co
+    py -X utf8 scripts/key_beta.py cach [ma1,ma2]           # Gemini xem video dang no roi viet cach lam (quet tu goi 3 key/ngay)
     py -X utf8 scripts/key_beta.py nha                      # so bai 60-180 giay cua may nay theo key (in JSON)
     py -X utf8 scripts/key_beta.py them "ten tieng Viet" "tu tim tieng Anh" [hashtag]
     py -X utf8 scripts/key_beta.py test <ma key> <pid> [--ngay 2026-12-26]   # nick nay bat dau test key (chi ghi so, khong dung vao app)
@@ -21,6 +22,9 @@ S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S)
 if S not in sys.path: sys.path.insert(0, S)
 KHO = os.path.join(DA, "data", "key_beta")
 KEY, KQ, TEST, KENH, SOI, GIONG = (os.path.join(KHO, x) for x in ("key.json", "ket_qua.json", "test.json", "kenh.json", "soi.json", "giong.json"))
+CACH = os.path.join(KHO, "cong_thuc.json")
+# 25/12 nguoi dung che kho hieu: tach key dung duoc tren may tinh (tu lieu, clip + giong doc) voi key phai co canh quay that
+TAI_MAY = {"chuyen_ww2", "vu_khi_la", "doi_linh", "bi_an", "tham_hoa", "bien_sau", "meo_xep_hang", "cuu_ho"}
 NGON = {"en", "de", "fr", "es", "it", "nl", "sv", "da", "no", "nb", "fi", "pl"}     # ngon ngu tai khoan = dau vet Au My (TikTok khong cho biet nuoc)
 NHO_FL, NO_VIEW, DAT_VIEW = 100_000, 100_000, 10_000     # kenh nho, bai no, bai dai thuong ngay cua doi thu coi la khoe
 SO_KENH = 10                                             # kenh doi thu mo ra xem moi key
@@ -236,6 +240,35 @@ def _them_ngay(k: dict) -> int | None:
     return int(sum(them) / ((k["luc"] - c["luc"]) / 86400)) if them else None
 
 
+def viet_cach(ma_ds: list[str] | None = None, toi_da: int = 3) -> None:
+    """Gemini XEM THAT 2 video dai dang no cua key roi viet cach lam tung buoc. Lam lai sau 14 ngay, toi da `toi_da` key/luot (~3 luot Gemini/key)."""
+    import chu_de_lon as cdl, gemini_youtube as g, luot_youtube as ly
+    kq, soi, cu = doc(KQ, {}), doc(SOI, {}), doc(CACH, {}); hom = dt.date.today()
+    ds = [x for x in kq.get("key", []) if (x["ma"] in ma_ds if ma_ds else x["muc"] in ("test", "doi"))]
+    ds.sort(key=lambda x: (x["ma"] not in TAI_MAY, -x["diem"]))
+    ds = [x for x in ds if ma_ds or not cu.get(x["ma"]) or (hom - dt.date.fromisoformat(cu[x["ma"]]["ngay"])).days >= 14][:toi_da]
+    for x in ds:
+        yt = sorted(((soi.get(x["ma"]) or {}).get("yt") or {}).get("video") or [], key=lambda v: ((v["sub"] or 9e9) >= NHO_FL, -v["view"])); thay = []
+        for v in yt[:5]:
+            r = ly.xem({"id": v["id"], "title": v["ten"], "view": v["view"], "giay": v["giay"]},
+                       "Có đúng chủ đề này không (bắt đầu câu trả lời bằng ĐÚNG hoặc SAI)? Kể từng đoạn theo giây: hình gì, lời đọc hay chữ gì, vì sao không lướt qua. Cảnh lấy từ đâu: tự quay, tư liệu cũ, clip người khác, hoạt hình hay AI?", x["ten"])
+            if r.get("loi") or re.match(r"\W*sai", str(r.get("tra_loi") or ""), re.I): continue
+            thay.append((v, r))
+            if len(thay) == 2: break
+        if not thay: print(x["ma"], "khong co video dung de xem"); continue
+        cau = ("A Vietnamese beginner edits videos on a computer for US TikTok (61-180 seconds, needs own voiceover, ranking or story to count as original). Topic: " + json.dumps(x["ten"], ensure_ascii=False)
+               + "\nWINNING VIDEOS REALLY WATCHED: " + json.dumps([{"ten": v["ten"], "xem": v["view"], "giay": v["giay"], **{k: r.get(k) for k in ("thay_gi", "mo_dau", "vi_sao_giu_nguoi", "kieu", "tra_loi")}} for v, r in thay], ensure_ascii=False)[:9000]
+               + "\nWrite how to make ONE such video, only from what those videos show. Plain everyday Vietnamese a non-expert understands, no English jargon (no hook, POV, ASMR, retention). Short sentences. Concrete, not generic. "
+                 'Return ONLY JSON: {"mot_cau":"what the video is, max 18 words","mo_dau":"what to show and say in the first 3 seconds, with one example line","cac_buoc":["3 to 5 steps in order, each max 25 words, with seconds"],'
+                 '"lay_canh":"where the footage comes from legally and what to add so it is his own work, max 35 words","tieu_de":["2 short English titles"],"can_tranh":"one main mistake or risk, max 25 words"}')
+        r, tl, _ = g.gemini_goi([{"text": cau}], viec="luot_ket")
+        if not isinstance(r, dict) or not r.get("mot_cau") or not isinstance(r.get("cac_buoc"), list): print(x["ma"], "Gemini khong viet duoc:", str(tl)[:120]); continue
+        chu = lambda t, n=260: re.sub(r"\s+", " ", str(t or "")).strip()[:n]
+        cu = doc(CACH, {}); cu[x["ma"]] = {"ngay": hom.isoformat(), "mot_cau": chu(r["mot_cau"]), "mo_dau": chu(r.get("mo_dau"), 320), "cac_buoc": [chu(t) for t in r["cac_buoc"] if str(t).strip()][:5], "lay_canh": chu(r.get("lay_canh"), 320),
+            "tieu_de": [chu(t, 90) for t in (r.get("tieu_de") or []) if isinstance(t, str)][:2], "can_tranh": chu(r.get("can_tranh")), "xem": [{"id": v["id"], "ten": v["ten"], "view": v["view"], "giay": v["giay"]} for v, _ in thay]}
+        ghi(CACH, cu); print("da viet cach lam:", x["ma"], len(thay), "video")
+
+
 def cham_test(keys: list[dict]) -> list[dict]:
     """Bai 60-180 giay cua nick test, dang tu ngay bat dau. Du 8 bai qua 48 gio moi ket luan."""
     import glob
@@ -294,6 +327,7 @@ def quet(chi: list[str] | None = None) -> None:
     soi = doc(SOI, {}); keys = sorted((k for k in ds_key() if not chi or k["ma"] in chi), key=lambda k: (soi.get(k["ma"]) or {}).get("ngay", ""))
     han = {k["ma"] for i, k in enumerate(sorted(keys, key=lambda k: ((soi.get(k["ma"]) or {}).get("yt") or {}).get("ngay", ""))) if i < 9 or not (soi.get(k["ma"]) or {}).get("yt")}
     for i in range(0, len(keys), 7): _quet_dot(keys[i:i + 7], han)
+    if not chi: viet_cach()
 
 
 def _quet_dot(keys: list[dict], han: set) -> None:
@@ -331,7 +365,7 @@ def them_key(ten: str, q: str, tag: str = "") -> str:
 
 def cho_web() -> dict:
     import web_do
-    return web_do._nho_tam("key_beta", 120, lambda: {**{k: v for k, v in doc(KQ, {}).items() if k != "lich_su"}, "test": cham_test(ds_key())})
+    return web_do._nho_tam("key_beta", 120, lambda: {**{k: v for k, v in doc(KQ, {}).items() if k != "lich_su"}, "cach": doc(CACH, {}), "tai_may": sorted(TAI_MAY), "test": cham_test(ds_key())})
 
 
 if __name__ == "__main__":
@@ -339,6 +373,7 @@ if __name__ == "__main__":
     if not a: sys.exit(__doc__)
     if a[0] == "quet": quet(a[a.index("--chi") + 1].split(",") if "--chi" in a else None)
     elif a[0] == "tinh": in_ra(tinh())
+    elif a[0] == "cach": viet_cach(a[1].split(",") if len(a) > 1 else None, 9)
     elif a[0] == "nha": print(json.dumps(nha()))
     elif a[0] == "them" and len(a) >= 3: print(them_key(a[1], a[2], a[3] if len(a) > 3 else "") or "da them")
     elif a[0] in ("test", "bo-test") and len(a) >= 3:

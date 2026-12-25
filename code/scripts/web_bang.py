@@ -1015,6 +1015,13 @@ class XuLy(BaseHTTPRequestHandler):
             r = (web_lenh.quyet(f.get("ma", ""), f.get("y", ""), f.get("ghi", "")[:500], ai) if u.path == "/app/api/quyet"
                  else web_lenh.chay(f.get("ma", ""), ai))
             return self._gui(200, json.dumps(r, ensure_ascii=False).encode(), "application/json; charset=utf-8")
+        if u.path in ("/app/api/gemini-chat-gui", "/app/api/gemini-chat-dung", "/app/api/gemini-chat-xoa"):   # 25/12: chat tu do voi Gemini — chi admin
+            if net:
+                x = web_quyen.tra(self._cookie())
+                if not (x and x.get("trang_thai") == "duyet" and x.get("vai") == "chu"):
+                    return self._gui(403, "Chỉ admin.".encode(), "text/plain; charset=utf-8")
+            import web_chat_gemini as wg
+            return self._gui(200, json.dumps(wg.api(u.path[len(wg.API):], f), ensure_ascii=False).encode(), "application/json; charset=utf-8")
         if u.path in ("/chat/api/gui", "/chat/api/dung"):
             import web_chat as wc
             if u.path == "/chat/api/dung": return self._gui(200, json.dumps({"tb": wc.dung(f.get("id", ""), f.get("bo_cho") == "1")}).encode(), "application/json")   # 20/12: bo_cho = bo tin dang xep hang
@@ -1116,6 +1123,12 @@ class XuLy(BaseHTTPRequestHandler):
                 return self._gui(200, b, kieu)
             u = urlparse(con)
         if u.path in DUONG_WEB_CU or u.path in DUONG_GOP: return self._chuyen(DUONG_GOP.get(u.path, "/app"))
+        if u.path in ("/nghien-cuu/chat", "/app/api/gemini-chat-ds", "/app/api/gemini-chat-cuoc"):   # 25/12: chat tu do voi Gemini
+            net = self._qua_net()
+            if net and getattr(self, "_vai", None) != "chu": return self._gui(403, b"403", "text/plain")
+            import web_chat_gemini as wg
+            if u.path == "/nghien-cuu/chat": return self._gui(200, wg.trang(net))
+            return self._gui(200, json.dumps(wg.api(u.path[len(wg.API):], {k: v[0] for k, v in parse_qs(u.query).items()}), ensure_ascii=False).encode(), "application/json; charset=utf-8")
         if u.path in ("/app", "/chi-tiet", "/app/api/nay", "/app/api/hom-nay", "/can-quyet", "/them", "/app/api/live", "/app/api/do", "/nghien-cuu",
                       "/app/api/thi-nghiem", "/app/api/chu-de", "/app/api/phat-hien", "/app/api/key", "/app/api/kiem-soat", "/app/api/lo", "/app/api/gemini", "/app/api/han-muc", "/app/api/thong-bao"):   # 12/12: app dien thoai
             import web_app as wa

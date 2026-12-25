@@ -363,13 +363,17 @@ TEP_CHO_RANH = os.path.join(DA, "data", "web_cho_ranh.txt")
 
 def chat_dang_chay() -> int:
     """Dem ca chat dang cho. Neu khong chac web co ranh thi thu lai."""
-    import urllib.request
+    import urllib.error, urllib.request
     try:
         with urllib.request.urlopen("http://127.0.0.1:8686/chat/api/ds", timeout=10) as r:
-            return sum(1 for x in json.loads(r.read() or b"[]") if x.get("dang_chay") or x.get("vi_tri"))
+            n = sum(1 for x in json.loads(r.read() or b"[]") if x.get("dang_chay") or x.get("vi_tri"))
+        try:   # 25/12: ca chat Gemini dang tra loi (web ban cu chua co duong nay → bo qua)
+            with urllib.request.urlopen("http://127.0.0.1:8686/app/api/gemini-chat-ds", timeout=10) as r:
+                n += sum(1 for x in json.loads(r.read())["ds"] if x.get("dang_chay"))
+        except (urllib.error.HTTPError, ValueError, KeyError, TypeError): pass
+        return n
     except Exception as loi:
         # Tu choi ket noi thuong do web chua bat. Timeout chua chac la web da tat.
-        import urllib.error
         if isinstance(loi, urllib.error.URLError) and isinstance(loi.reason, ConnectionRefusedError):
             return 0
         return -1

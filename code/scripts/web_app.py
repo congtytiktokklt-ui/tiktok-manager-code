@@ -415,7 +415,7 @@ const NHAN={thang:['✅ THẮNG','n-thang'],thua:['❌ THUA','n-thua'],trai_chie
  lech_san:['⚖️ Hai nhóm lệch sẵn, chưa kết luận được','n-ngang'],dinh_cheo:['Dính thử nghiệm khác, chưa kết luận được','n-ngang'],
  som_thang:['↗ Nghiêng thắng (chưa đủ ngày)','n-som'],som_thua:['↘ Nghiêng thua (chưa đủ ngày)','n-som'],som_trai_chieu:['↕ Trái chiều (sớm)','n-som'],
  dang_chay:['⏳ Đang chạy','n-chay'],thieu_so:['… Chưa đủ số','n-ngang']};
-function chon(m){MUC=m;localStorage.nc_muc=m;document.querySelectorAll('.chon button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));ve()}
+function chon(m){if(m==='chat'){location.href='/nghien-cuu/chat';return}MUC=m;localStorage.nc_muc=m;document.querySelectorAll('.chon button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));ve()}
 
 function deXuat(ds){
  return `<section class="the danh-sach"><h2>Tăng đều qua hai kỳ 3 ngày</h2>
@@ -819,7 +819,7 @@ def ten_js() -> str:
 
 def trang_nghien_cuu(admin: bool, qua_internet: bool) -> bytes:
     than = ('<div class="chon"><button data-m="key">Key</button><button data-m="cd">Chủ đề</button><button data-m="tn">Thí nghiệm</button>'
-            '<button data-m="ph">Phát hiện</button>' + ('<button data-m="gm">Gemini</button>' if admin else "") + '</div><div id="noi"><div class="tai">Đang tải…</div></div>')
+            '<button data-m="ph">Phát hiện</button>' + ('<button data-m="gm">Gemini</button><button data-m="chat">💬 Chat Gemini</button>' if admin else "") + '</div><div id="noi"><div class="tai">Đang tải…</div></div>')
     return khung("Nghiên cứu", than, "nc", admin, qua_internet, js=ten_js() + JS_TN + JS_PH + JS_KEY + JS_NC, css_them=CSS_NC + CSS_PH + CSS_KEY)
 
 

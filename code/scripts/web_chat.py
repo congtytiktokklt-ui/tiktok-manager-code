@@ -484,13 +484,8 @@ main{padding:10px 10px 4px;display:flex;flex-direction:column}
 @media (pointer:coarse){body.go-dang nav.tab{display:none}}
 """
 
-JS_CHAT = r"""
-const G=GOC;let cid=new URLSearchParams(location.search).get('c'),chay=false,hen,ds=[],lech=0;
-const $=s=>document.querySelector(s),e=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const LS=localStorage,cam=matchMedia('(pointer:coarse)').matches,o=$('#o'),noi=$('#noi'),k=document.querySelector('main');
-['mo','ng'].forEach(x=>{const v=LS.getItem('chat_'+x);if(v&&!(x==='ng'&&/^(xhigh|max)$/.test(v)))$('#'+x).value=v;$('#'+x).onchange=function(){LS.setItem('chat_'+x,this.value)}});
-const khoaNhap=()=> 'chat_nhap|'+TOI+'|'+(cid||'moi');
-const nhap=new URLSearchParams(location.search).get('nhap');o.value=nhap||LS.getItem(khoaNhap())||'';
+# 25/12: tach rieng de Chat Gemini (web_chat_gemini.py) dung chung
+JS_MD = r"""
 // 20/12: bang | gach dau dong | tieu de | code — hien dung tren dien thoai
 function bang(L){const o=L.map(l=>l.replace(/^\s*\|/,'').replace(/\|\s*$/,'').split('|').map(x=>x.trim()));
  return '<div class="bang"><table><tr>'+o[0].map(x=>'<th>'+x+'</th>').join('')+'</tr>'+o.slice(2).map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div>'}
@@ -504,7 +499,16 @@ function md(s){s=e(s);const ma=[];s=s.replace(/```[^\n]*\n?([\s\S]*?)```/g,(m,c)
  s=ra.join('\n').replace(/\u0002\n?/g,'');
  s=s.replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/(https?:\/\/[^\s<)]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
  return s.replace(/\u0001(\d+)\u0001\n?/g,(m,i)=>ma[i])}
-const MH={opus:'Opus',sonnet:'Sonnet',haiku:'Haiku',gemini:'Gemini (YT/NC)'},NG={low:'thấp',medium:'vừa',high:'cao',xhigh:'rất cao',max:'tối đa'};
+"""
+
+JS_CHAT = r"""
+const G=GOC;let cid=new URLSearchParams(location.search).get('c'),chay=false,hen,ds=[],lech=0;
+const $=s=>document.querySelector(s),e=s=>(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LS=localStorage,cam=matchMedia('(pointer:coarse)').matches,o=$('#o'),noi=$('#noi'),k=document.querySelector('main');
+['mo','ng'].forEach(x=>{const v=LS.getItem('chat_'+x);if(v&&!(x==='ng'&&/^(xhigh|max)$/.test(v)))$('#'+x).value=v;$('#'+x).onchange=function(){LS.setItem('chat_'+x,this.value)}});
+const khoaNhap=()=> 'chat_nhap|'+TOI+'|'+(cid||'moi');
+const nhap=new URLSearchParams(location.search).get('nhap');o.value=nhap||LS.getItem(khoaNhap())||'';
+""" + JS_MD + r"""const MH={opus:'Opus',sonnet:'Sonnet',haiku:'Haiku',gemini:'Gemini (YT/NC)'},NG={low:'thấp',medium:'vừa',high:'cao',xhigh:'rất cao',max:'tối đa'};
 function gio(s){s=Math.max(0,Math.round(s));return s<60?s+' giây':Math.floor(s/60)+' phút'+(s%60?' '+s%60+'s':'')}
 const anhHTML=l=>(l||[]).length?`<div class="anh">${l.map(x=>`<img src="${/^(blob|data):/.test(x)?x:G+'/chat/anh/'+e(x)}" alt="Ảnh đã gửi">`).join('')}</div>`:'';
 function veTin(m,i){if(m.ai==='ban')return `<div class="tin ban">${anhHTML(m.anh)}${m.chu?`<span>${e(m.chu)}</span>`:''}</div>`;

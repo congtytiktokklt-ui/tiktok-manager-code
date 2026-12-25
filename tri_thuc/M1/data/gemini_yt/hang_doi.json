@@ -5938,11 +5938,527 @@
   {
    "kieu": "chu_de",
    "noi_dung": "https://www.youtube.com/@conexwest/shorts",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "nguoi_giao": "máy tính",
    "luc": "2026-12-25 19:16:46",
-   "ket_qua": "Bước 4/4 · Đợt 2: Gemini xem video, 0/15 kênh",
-   "chay_luc": "2026-12-25T19:16:46"
+   "ket_qua": "Gemini tự lướt 439 video, làm 32 lượt tìm/mở/xem · Tìm 461 kênh · 44 kênh đã xét trước đây (1 qua lọc) · Bỏ 199 kênh ít view/ít Shorts · 22 kênh khác kiểu · Xem video 36 · Đề xuất 3 · Chỉ tham khảo 20 · Lệch đề 13 · Chưa kiểm được 0",
+   "chay_luc": "2026-12-25T19:16:46",
+   "ten_gon": "Nhà container DIY",
+   "hop_luat": true,
+   "nhan_xet": "Video có thể bị đánh giá là nội dung lặp lại trên TikTok nếu chỉ re-upload mà không có sự biên tập hoặc góc nhìn mới.",
+   "mo_ta_mau": "Người xem chứng kiến toàn bộ quá trình biến thùng container cũ thành những ngôi nhà nhỏ tiện nghi hoặc không gian sinh hoạt ngoài trời. Video ghi lại tiến độ thi công từ dựng khung, ốp gỗ, làm mái đến hoàn thiện nội thất một cách nhanh gọn, đẹp mắt. Khán giả xem để giải trí, thư giãn và lấy cảm hứng thiết kế nhà ở độc đáo.",
+   "de_bai": "Các kênh cùng loại tập trung ghi lại quá trình chế tạo, cải tạo container hoặc vật liệu tiền chế thành công trình thực tế, sử dụng góc quay tua nhanh (time-lapse) kết hợp âm thanh ASMR chân thực.",
+   "tu_khoa": [
+    "Shipping container home build",
+    "Tiny house conversion timelapse",
+    "DIY container tiny home",
+    "Transforming shipping container",
+    "Off grid container home build",
+    "Container cabin construction",
+    "Luxury container home tour",
+    "Container house interior design"
+   ],
+   "kenh_mau": [
+    {
+     "cid": "UCkrH8wmy-7PI9Wsho9r_BzQ",
+     "handle": "@conexwest",
+     "ten": "Conexwest",
+     "sub": 367000,
+     "trung_vi": 157230,
+     "vuong": []
+    }
+   ],
+   "nguon": "gemini_api",
+   "thong_ke": {
+    "ung_vien": 461,
+    "da_biet": 44,
+    "co_san": 1,
+    "it_view": 199,
+    "loai_tieu_de": 22,
+    "da_xet": 36,
+    "dat": 3,
+    "tham_khao": 20,
+    "lech": 13,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 12
+   },
+   "bo_vi": [
+    {
+     "handle": "@harshitmom4934",
+     "ly_do": "Video hiển thị cuộc đối thoại hài hước giữa người mẹ và con gái nhỏ trong bếp, không phải quá trình xây dựng nhà gỗ."
+    },
+    {
+     "handle": "@sameer-27s",
+     "ly_do": "Video ghi lại cảnh một phụ nữ cười đùa và một nam thanh niên nói chuyện, không liên quan đến chủ đề xây dựng nhà gỗ."
+    },
+    {
+     "handle": "@TilluMARCHENT79",
+     "ly_do": "Video hiển thị một bé gái cầm mâm đồ ăn đưa cho mọi người, không phải nội dung xây dựng nhà cửa."
+    },
+    {
+     "handle": "@Jessica-c4c3d",
+     "ly_do": "Video ghi lại cảnh cắt tóc và biểu cảm của một người phụ nữ chứ không phải quá trình xây dựng nhà gỗ."
+    },
+    {
+     "handle": "@KshamaChauhanofficial",
+     "ly_do": "Video ghi lại cảnh một người bố đang dạy con gái học thì người mẹ đến quát mắng, không phải quá trình xây dựng nhà gỗ như tiêu đề."
+    },
+    {
+     "handle": "@KumariAnju-m4q",
+     "ly_do": "Video quay một người phụ nữ đang kể chuyện cười bằng tiếng Hindi, không liên quan đến quá trình xây dựng nhà gỗ."
+    },
+    {
+     "handle": "@Manishasupercomedy",
+     "ly_do": "Video là một người phụ nữ đang diễn hài bằng tiếng Hindi, không liên quan đến chủ đề xây dựng nhà gỗ hay time-lapse."
+    },
+    {
+     "handle": "@BrainUltaShorts",
+     "ly_do": "Video là một tiểu phẩm gia đình có trẻ em diễn xuất, không liên quan đến chủ đề xây dựng nhà gỗ."
+    },
+    {
+     "handle": "@RohitKumar-hs7",
+     "ly_do": "Video là một tiểu phẩm hài kịch tình huống giữa hai người, không liên quan đến quá trình chế tạo hay xây dựng nhà cửa."
+    },
+    {
+     "handle": "@NayzaPro",
+     "ly_do": "Video là một tiểu phẩm hài về gia đình, không liên quan đến quá trình xây dựng hay cải tạo nhà cửa."
+    },
+    {
+     "handle": "@kush_Blog",
+     "ly_do": "Video ghi lại cảnh một nhóm người đang nhảy múa và tương tác với nhau, không phải quá trình xây dựng nhà cửa."
+    },
+    {
+     "handle": "@MdSamsulIslamf",
+     "ly_do": "Video là một tiểu phẩm hài hước về tuyển dụng quân đội không liên quan đến xây dựng nhà gỗ."
+    },
+    {
+     "handle": "@builtinparts",
+     "ly_do": "Video là hoạt hình 3D hướng dẫn làm bẫy săn ngỗng, không phải cải tạo container hay công trình tiền chế thực tế."
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCibnbwzIUESLIRyggIJHc4w",
+     "handle": "@projectx_0.1",
+     "ten": "@projectx_0.1",
+     "sub": 154000,
+     "trung_vi": 57000,
+     "diem": 8.0,
+     "ngach": "biến ống cống thành nhà nhỏ",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại quá trình cô gái cải tạo một đoạn ống cống bê tông thành một căn phòng siêu nhỏ đầy đủ tiện nghi.",
+      "Video hiển thị quá trình dọn dẹp, sửa chữa và trang trí nội thất cho một chiếc xe caravan cũ."
+     ]
+    },
+    {
+     "cid": "UCeUwRVNjorUwfMlNsGfqg7A",
+     "handle": "@Cargohomes_tour",
+     "ten": "@Cargohomes_tour",
+     "sub": 11100,
+     "trung_vi": 9050,
+     "diem": 8.0,
+     "ngach": "nhà container",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại cận cảnh ngoại thất và nội thất hoàn thiện của một ngôi nhà container hai tầng.",
+      "Video quay cận cảnh nội thất và ngoại thất của một ngôi nhà container, đúng với chủ đề cải tạo container thành công trình thực tế."
+     ]
+    },
+    {
+     "cid": "UC-OEP84bPCBng10mS912oQw",
+     "handle": "@aiworklows",
+     "ten": "@aiworklows",
+     "sub": 543000,
+     "trung_vi": 163500,
+     "diem": 8.5,
+     "ngach": "xây dựng hầm bí mật",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại toàn bộ quá trình đào đất, lắp khung và hoàn thiện nội thất căn hầm bí mật nối với biệt thự.",
+      "Video ghi lại quá trình cải tạo tầng hầm bị ngập thành phòng chiếu phim bằng các góc quay tua nhanh, đúng với yêu cầu nghiên cứu."
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UCgDbpStHgxYuCCH8O6e1dig",
+     "handle": "@livingbuildstudio",
+     "ten": "@livingbuildstudio",
+     "sub": 4160,
+     "trung_vi": 703000,
+     "diem": 8.0,
+     "ngach": "cai tao container",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại toàn bộ quá trình biến 3 container thành nhà ở hoàn chỉnh bằng góc quay tua nhanh kết hợp âm thanh công trường.",
+      "Video ghi lại toàn bộ quá trình biến đổi 3 container thành một ngôi nhà sang trọng mùa đông bằng góc quay time-lapse kết hợp âm thanh chân thực."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCnE3GqFPCiQifY_K1qwrCDQ",
+     "handle": "@SurfaceFlow1",
+     "ten": "@SurfaceFlow1",
+     "sub": 244000,
+     "trung_vi": 140500,
+     "diem": 8.5,
+     "ngach": "xây nhà container",
+     "de_gay": "",
+     "bang_chung": [
+      "Tôi đã xem toàn bộ video ghi lại quá trình từ đào móng, lắp đặt container đến hoàn thiện nội ngoại thất nhà, hoàn toàn khớp với chủ đề xây dựng nhà container.",
+      "Toi da xem video ghi lai qua trinh pha do phan cau hong, thi cong mong va lap dat lai cay cau moi."
+     ],
+     "ly_do": "ít video dùng được (30 Shorts + 0 video dài)"
+    },
+    {
+     "cid": "UCZdLeCuEvoOZeO105KVGmIw",
+     "handle": "@YhangBuildsIt",
+     "ten": "@YhangBuildsIt",
+     "sub": 1600,
+     "trung_vi": 3050,
+     "diem": 8.0,
+     "ngach": "cải tạo nhà nổi",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại toàn bộ quá trình một cô gái cải tạo căn nhà nổi cũ nát bằng phương pháp time-lapse.",
+      "Video ghi lại toàn bộ quá trình một người phụ nữ dọn dẹp, lót sàn, lắp điện nước và trang trí nội thất bên trong một hầm mỏ bỏ hoang bằng kỹ thuật tua nhanh kết"
+     ],
+     "ly_do": "ít video (13)"
+    },
+    {
+     "cid": "UCzowaY9JnnYA-6323JPip8g",
+     "handle": "@BunkerMIND",
+     "ten": "@BunkerMIND",
+     "sub": 233,
+     "trung_vi": 89000,
+     "diem": 8.5,
+     "ngach": "xây dựng nhà nhỏ",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại toàn bộ quá trình biến khe tường hẹp thành một ngôi nhà hai tầng hoàn chỉnh với âm thanh ASMR chân thực.",
+      "Video ghi lại toàn bộ quá trình cải tạo các khối bê tông thành một ngôi nhà nhỏ hoàn chỉnh bằng các góc quay tua nhanh."
+     ],
+     "ly_do": "đã có TikTok @bunkermind (Bunker Mind., 135700 follower, 65 video)"
+    },
+    {
+     "cid": "UCb0_WnEGVLHqv1lwyOVC7uw",
+     "handle": "@MyHiddenBunker",
+     "ten": "@MyHiddenBunker",
+     "sub": null,
+     "trung_vi": 34500,
+     "diem": 4.0,
+     "ngach": "AI-generated construction",
+     "de_gay": "",
+     "bang_chung": [
+      "Video mô phỏng quá trình xây dựng nhà trên cây bằng kỹ thuật time-lapse, nhưng đây là hình ảnh do AI tạo ra.",
+      "Video ghi lai toan bo qua trinh tu lam be noi, lap kinh va dung len mot can nha thuy ta kinh tren ho bang cac goc quay time-lapse."
+     ],
+     "ly_do": "Video là sản phẩm của AI với các chi tiết phi thực tế, không phải là quá trình xây dựng thật."
+    },
+    {
+     "cid": "UC4RqY9U5hf3QUhzbEh3-C8Q",
+     "handle": "@Love-Container-Homes",
+     "ten": "@Love-Container-Homes",
+     "sub": 21600,
+     "trung_vi": 24000,
+     "diem": 8.0,
+     "ngach": "xây dựng nhà container",
+     "de_gay": "",
+     "bang_chung": [
+      "Video tua nhanh quá trình cẩu các container và hoàn thiện thành một ngôi nhà lớn.",
+      "Video ghi lại toàn bộ quá trình cẩu và lắp ghép các container rỗng thành một ngôi nhà hoàn chỉnh qua góc quay tua nhanh (time-lapse)."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCW6mSVJ60NhUHJaC0N-7STw",
+     "handle": "@quimbayo12",
+     "ten": "@quimbayo12",
+     "sub": 19200,
+     "trung_vi": 17000,
+     "diem": 9.0,
+     "ngach": "xây dựng nhà container / cải tạo không gian nhỏ",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại toàn bộ quá trình dọn dẹp, dựng khung, thi công nội thất và hoàn thiện ngôi nhà giữa hai bức tường nhà.",
+      "Video ghi lại toàn bộ quá trình đập bỏ và xây dựng lại nhà kho cũ thành một căn phòng hoàn thiện theo phong cách time-lapse kết hợp âm thanh ASMR chân thực."
+     ],
+     "ly_do": "ít video (26)"
+    },
+    {
+     "cid": "UCNMYiwJu5Iom3Rgzl8N-nlw",
+     "handle": "@transformationlab0-d1h",
+     "ten": "@transformationlab0-d1h",
+     "sub": 45100,
+     "trung_vi": 11500,
+     "diem": 8.5,
+     "ngach": "container home renovation",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị quá trình cải tạo container thành nhà ở từ việc cắt gọt, lắp đặt cách nhiệt, trang trí nội thất cho đến hoàn thiện cảnh quan bên ngoài.",
+      "Video ghi lại toàn bộ quá trình đào đất, hạ xe bus xuống và thiết kế nội thất bên trong thành hầm trú ẩn."
+     ],
+     "ly_do": "đã có TikTok @transformation_lab (33,000 follow)"
+    },
+    {
+     "cid": "UCkpy6geS9latE4hMZ9wfR6w",
+     "handle": "@alternativelivingspaces",
+     "ten": "@alternativelivingspaces",
+     "sub": 33100,
+     "trung_vi": 10000,
+     "diem": 8.0,
+     "ngach": "container pool DIY",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị chiếc bể bơi làm từ container cắt đôi được hoàn thiện với lớp lót gạch xanh và mặt kính quan sát.",
+      "Video ghi lại chi tiết quá trình làm viền chống thấm trên nhà container."
+     ],
+     "ly_do": "đã có TikTok @alternativelivingspaces (Alt. Living Spaces, 46200 follower, 424 video)"
+    },
+    {
+     "cid": "UCrj42Lrmn-ybs0nI9H7lCqA",
+     "handle": "@hamid_builds",
+     "ten": "@hamid_builds",
+     "sub": 6570,
+     "trung_vi": 4900,
+     "diem": 8.5,
+     "ngach": "cai tao san vuon",
+     "de_gay": "",
+     "bang_chung": [
+      "Toi da xem video ghi lai qua trinh mot nguoi tho pha bo san be tong cu, lam dat, trai soi, xay mai che, lat san go va trong cay tao thanh mot goc san vuon hoan ",
+      "Video ghi lại toàn bộ quá trình thợ cơ khí phục chế, thay động cơ và mạ vàng chiếc xe tải cũ."
+     ],
+     "ly_do": "kênh Nam Á (Pakistan)"
+    },
+    {
+     "cid": "UCLSHu39IbZjHrPtVHXCxDHQ",
+     "handle": "@Dust2Dreamy",
+     "ten": "@Dust2Dreamy",
+     "sub": 98400,
+     "trung_vi": 24500,
+     "diem": 8.0,
+     "ngach": "cai tao san vuon",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại toàn bộ quá trình tháo dỡ, dọn dẹp và xây dựng lại sân vườn, nhà kho và lát nền theo dạng time-lapse.",
+      "Video ghi lại toàn bộ quá trình cải tạo sân vườn từ lúc hoang sơ đến khi hoàn thiện hoàn chỉnh với âm thanh ASMR chân thực."
+     ],
+     "ly_do": "đã có TikTok @dust2dreamy (Dust2Dreamy, 193300 follower, 179 video)"
+    },
+    {
+     "cid": "UCxVeSHI2oUTItRS162u_mUg",
+     "handle": "@WildShelterASMR-l9p",
+     "ten": "@WildShelterASMR-l9p",
+     "sub": 1380,
+     "trung_vi": 11000,
+     "diem": 9.0,
+     "ngach": "xây dựng nhà trên cây",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại toàn bộ quá trình một người đàn ông tự tay chặt cây, dựng khung và hoàn thiện một căn nhà gỗ trên cây theo phong cách ASMR time-lapse.",
+      "Video hiển thị quá trình thủ công từ dựng cột, làm sàn, xây tường đến hoàn thiện ngôi nhà trên vách núi."
+     ],
+     "ly_do": "ít video (4)"
+    },
+    {
+     "cid": "UCmwpEkMjbeXLQFG-7vBf_wg",
+     "handle": "@TheMicroHomes",
+     "ten": "@TheMicroHomes",
+     "sub": 945,
+     "trung_vi": 9600,
+     "diem": 8.0,
+     "ngach": "miniature building",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị quá trình đổ và hoàn thiện bậc cầu thang thu nhỏ bằng xi măng khớp với nội dung chế tạo công trình.",
+      "Video ghi lại quá trình xếp gạch mini xây dựng nhà với góc quay cận cảnh và âm thanh ASMR khớp với chủ đề."
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@themicrohomes"
+    },
+    {
+     "cid": "UCc-gL80ddpFFAeWC7zG8vvA",
+     "handle": "@dream_space_builders",
+     "ten": "@dream_space_builders",
+     "sub": 26800,
+     "trung_vi": 7950,
+     "diem": 8.0,
+     "ngach": "xây dựng nhà nhỏ dưới lòng đất",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại toàn bộ quá trình một người dọn dẹp hố tuyết, dựng khung gỗ và hoàn thiện thành một ngôi nhà ngầm đầy đủ tiện nghi.",
+      "Video ghi lại toàn bộ quá trình từ đục phá bê tông đến hoàn thiện nội thất phòng khách theo dạng time-lapse đúng chủ đề cải tạo công trình."
+     ],
+     "ly_do": "ít video (20)"
+    },
+    {
+     "cid": "UC0zDm-2JyUUn2tI9TtgQbvQ",
+     "handle": "@ivan_bushcraft",
+     "ten": "@ivan_bushcraft",
+     "sub": 718000,
+     "trung_vi": 960000,
+     "diem": 8.0,
+     "ngach": "xây dựng nhà gỗ sinh tồn",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại toàn bộ quá trình một người đàn ông tự tay chặt cây, dựng khung và hoàn thiện ngôi nhà gỗ trong rừng.",
+      "Video ghi lại toàn bộ quá trình một người đàn ông cuốc đất, đốn củi và hoàn thiện một căn hầm trú ẩn sinh tồn trong rừng tuyết."
+     ],
+     "ly_do": "ít video (17)"
+    },
+    {
+     "cid": "UCTpqPkztDuzmAG33LDr27Yg",
+     "handle": "@ProtonArt-xo5bm",
+     "ten": "@ProtonArt-xo5bm",
+     "sub": 2210,
+     "trung_vi": 5933,
+     "diem": 9.0,
+     "ngach": "container house DIY transformation",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị quá trình từng bước từ lúc container cũ rỉ sét cho đến khi hoàn thiện nội thất cabin rừng ấm cúng với âm thanh ASMR.",
+      "Video ghi lại toàn bộ quá trình thợ thủ công cải tạo căn phòng cũ thành phòng mới với âm thanh ASMR và góc quay tua nhanh."
+     ],
+     "ly_do": "ít video (23)"
+    },
+    {
+     "cid": "UCufTklpFlP4hNmuHIPw7YfA",
+     "handle": "@WownowWas",
+     "ten": "@WownowWas",
+     "sub": 1690,
+     "trung_vi": 37000,
+     "diem": 8.5,
+     "ngach": "xây dựng nhà mini",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại quá trình một người phụ nữ cắt khoét và cải tạo bên trong một quả dưa hấu khổng lồ thành một căn phòng nhỏ tiện nghi, đúng chủ đề xây dựng nhà độc",
+      "Video ghi lại quá trình người phụ nữ đục khoét quả dâu tây khổng lồ trên bãi biển để làm nhà và trang trí nội thất bên trong."
+     ],
+     "ly_do": "ít video (13)"
+    },
+    {
+     "cid": "UC5aj9s6KKZq9MhbQ_KydOjA",
+     "handle": "@Timelaps-d9y",
+     "ten": "@Timelaps-d9y",
+     "sub": 144,
+     "trung_vi": 5400,
+     "diem": 8.0,
+     "ngach": "Cải tạo sàn nhà 3D",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại quá trình cải tạo sàn nhà từ sơn lót, rải thảm cỏ giả đến đổ nhựa epoxy và hoàn thiện nội thất.",
+      "Video ghi lại quá trình thợ làm việc rải đá, đổ keo và hoàn thiện sàn phòng ngủ đúng với chủ đề cải tạo nhà cửa."
+     ],
+     "ly_do": "ít video (18)"
+    },
+    {
+     "cid": "UCt9fJcNNvLrMTqkulq_wuqQ",
+     "handle": "@tanhan2530",
+     "ten": "@tanhan2530",
+     "sub": 69300,
+     "trung_vi": 33000,
+     "diem": 9.0,
+     "ngach": "Cải tạo công trình bỏ hoang",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại toàn bộ quá trình dọn dẹp, cải tạo và trang trí lại tháp bê tông cũ thành nhà ở hiện đại.",
+      "Video ghi lại quá trình cải tạo một túp lều bỏ hoang thành ngôi nhà nhỏ bằng các góc quay tua nhanh, đúng với chủ đề yêu cầu."
+     ],
+     "ly_do": "đã có TikTok @tanhan2530 (tanhan, 165 follower, 41 video)"
+    },
+    {
+     "cid": "UCVwxRVrIwWQE7DgOvmrP-_A",
+     "handle": "@MiniHomesASMR",
+     "ten": "@MiniHomesASMR",
+     "sub": null,
+     "trung_vi": 16000,
+     "diem": 2.5,
+     "ngach": "tiny home building",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại quá trình biến quả dừa khổng lồ thành ngôi nhà nhỏ bằng các kỹ xảo đồ họa.",
+      "Video mô phỏng quá trình cải tạo một lon Coca-Cola khổng lồ thành phòng ngủ, đúng với chủ đề cải tạo công trình nhưng là sản phẩm AI."
+     ],
+     "ly_do": "Video sử dụng công nghệ AI tạo ra hình ảnh không thực tế và biến đổi vật thể vô lý."
+    }
+   ],
+   "bai_hoc": {
+    "tom_tat": "Nghiên cứu ngách chế tạo container và nhà gỗ bằng timelapse kết hợp ASMR cho thấy tiềm năng rất lớn trên TikTok US với lượng view lên tới hàng chục triệu. Tuy nhiên, cần chọc lọc kỹ vì có nhiều kênh dùng AI hoặc bị trùng lặp tài khoản.",
+    "cong_thuc": [
+     {
+      "ten": "Timelapse kết hợp ASMR chế tạo nhà gỗ/cabin",
+      "vi_sao": "Thu hút hàng chục triệu lượt xem nhờ âm thanh chân thực và quá trình xây dựng thủ công từ con số không, hoàn toàn không lời thoại rất hợp với khán giả TikTok US.",
+      "vi_du": [
+       {
+        "id": "hBERsDW1Ls0",
+        "ten": "#TIMELAPSE: START to FINISH Alone BUILDLOG Cabin💦(Wooden House), How To Build Wo",
+        "view": 64656642
+       },
+       {
+        "id": "jbXUCQTuAEI",
+        "ten": "I Built a Cozy Survival Shelter in a Wild Green Valley 🌿🏕️ | Solo Cabin Build",
+        "view": 6019382
+       }
+      ]
+     },
+     {
+      "ten": "Cải tạo container thành nhà ở hiện đại",
+      "vi_sao": "Mang lại cảm giác biến đổi không gian ngoạn mục từ thùng sắt thô sơ thành tổ ấm sang trọng, đạt lượng view khủng từ vài triệu đến hàng chục triệu.",
+      "vi_du": [
+       {
+        "id": "gt6EbET4HJc",
+        "ten": "One shipping container. Two levels of living. A rooftop made for sunsets. 🌄🏡",
+        "view": 87593899
+       },
+       {
+        "id": "LLKwk_6MkkU",
+        "ten": "How to Convert Shipping Container into Underwater Container House Build | Conexw",
+        "view": 27405885
+       }
+      ]
+     },
+     {
+      "ten": "Biến đổi vật thể kỳ lạ thành công trình thực tế",
+      "vi_sao": "Kích thích sự tò mò của người xem với các ý tưởng độc đáo như biến quả bí ngô hoặc dưa hấu thành chậu rửa, chậu cây.",
+      "vi_du": [
+       {
+        "id": "mnfpqQYzwUU",
+        "ten": "Turning a Giant Pumpkin into a Stunning Concrete Sink",
+        "view": 4304269
+       },
+       {
+        "id": "-nmmWI0spBY",
+        "ten": "DIY Watermelon Concrete Planter Pots",
+        "view": 2657614
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Cabin gỗ sinh tồn (Wooden Cabin Log / Miniature Shelter) vì lượng view cực khủng và dễ làm nội dung không lời thoại.",
+     "Cải tạo container nhà ở (Shipping Container Homes) với các góc quay timelapse mượt mà.",
+     "Chế tạo hầm trú ẩn ngầm dưới đất (Underground Bunker Build Timelapse) tạo sự tò mò cao."
+    ],
+    "nen_tranh": [
+     "Các video hoặc kênh sử dụng công nghệ AI (như AIWorklows hoặc MyHiddenBunker) vì hình ảnh phi thực tế và dễ bị đánh bản quyền hoặc bóp tương tác.",
+     "Các kênh đã có sẵn tài khoản TikTok chính chủ (như Bunker Mind, Dust2Dreamy) để tránh việc bị trùng lặp nội dung.",
+     "Các kênh khu vực Nam Á có nội dung chất lượng thấp hoặc ít video dài (dưới 20 video)."
+    ],
+    "so": {
+     "video": 439,
+     "kenh": 300,
+     "xem": 0,
+     "viec": 32
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UC2EkkGfoDqHVH8woaVAriSg",
+     "handle": "Amer Build Lab"
+    }
+   ],
+   "xong_luc": "2026-12-25T19:29:06"
   }
  ]
 }

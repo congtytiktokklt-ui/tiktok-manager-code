@@ -20,7 +20,7 @@ const assert=require('node:assert/strict');
 const nut={innerHTML:'<button>Đồng ý</button>',querySelector(){return null}};
 const document={addEventListener(){},getElementById(){return nut}};
 const layMay=()=>{}, setInterval=()=>{}, setTimeout=()=>{}, clearTimeout=()=>{};
-const prompt=()=>'';
+const prompt=()=>'', ADMIN=false;
 const fetch=()=>Promise.reject(Error('mất mạng'));
 """ + web_app.JS_QUYET + """
 quyet('/may/M2','M2','viec-thu','dong_y');

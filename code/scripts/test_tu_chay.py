@@ -103,14 +103,14 @@ class NangCap(unittest.TestCase):
 
     def test_ap_roi_lui_giu_phan_nguoi_khac(self):
         self.ghi(self.tep(), self.goc.replace("d10 = 10", "d10 = 'nguoi khac'"))
-        self.assertEqual(nc.doi_ma(self.ma, True, lambda *a: ""), ""); s = self.doc(self.tep()); self.assertIn("'moi'", s); self.assertIn("nguoi khac", s)
-        self.assertEqual(nc.doi_ma(self.ma, False, lambda *a: ""), ""); s = self.doc(self.tep()); self.assertNotIn("'moi'", s); self.assertIn("nguoi khac", s)
+        self.assertEqual(nc.doi_ma(self.ma, True, lambda *a: set()), ""); s = self.doc(self.tep()); self.assertIn("'moi'", s); self.assertIn("nguoi khac", s)
+        self.assertEqual(nc.doi_ma(self.ma, False, lambda *a: set()), ""); s = self.doc(self.tep()); self.assertNotIn("'moi'", s); self.assertIn("nguoi khac", s)
 
     def test_dung_nhau_thi_khong_ap(self):
-        s = self.goc.replace("d1 = 1\n", "d1 = 'khac han'\n"); self.ghi(self.tep(), s); self.assertIn("không gộp", nc.doi_ma(self.ma, True, lambda *a: "")); self.assertEqual(self.doc(self.tep()), s)
+        s = self.goc.replace("d1 = 1\n", "d1 = 'khac han'\n"); self.ghi(self.tep(), s); self.assertIn("không gộp", nc.doi_ma(self.ma, True, lambda *a: set())); self.assertEqual(self.doc(self.tep()), s)
 
     def test_hong_thi_tra_ve(self):
-        self.assertIn("trả về bản cũ", nc.doi_ma(self.ma, True, lambda *a: "trang trắng")); self.assertEqual(self.doc(self.tep()), self.goc)
+        self.assertIn("trả về bản cũ", nc.doi_ma(self.ma, True, lambda *a, n=[]: n.append(1) or ({"trang trắng"} if len(n) > 1 else set()))); self.assertEqual(self.doc(self.tep()), self.goc)
 
     def test_gioi_han(self):
         g = os.path.join(self.kho, self.ma, "goc"); a = os.path.join(self.nhap, "scripts", "a.py"); self.assertEqual(nc.khac(g, self.nhap)[0], [])

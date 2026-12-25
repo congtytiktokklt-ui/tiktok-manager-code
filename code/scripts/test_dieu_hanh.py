@@ -35,8 +35,8 @@ class KiemDieuHanh(unittest.TestCase):
             self.assertEqual(dh.so_khung(x),0)
 
     def test_thu_chi(self):
-        self.assertNotIn(b"tinhTien(",web_app.trang_hom_nay(False,True))
-        self.assertIn(b"tinhTien(",web_app.trang_hom_nay(True,True))
+        self.assertNotIn(b"tinhTien(",web_app.trang_chi_tiet(False,True))
+        self.assertIn(b"tinhTien(",web_app.trang_chi_tiet(True,True))
 
     def test_do_lai(self):
         import do_luot_xem as do

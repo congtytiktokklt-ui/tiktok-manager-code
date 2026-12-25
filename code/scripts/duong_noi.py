@@ -6,7 +6,7 @@ import urllib.error
 import urllib.request
 
 DOC = frozenset(('/api/may','/api/cum','/api/kenh','/api/tom-tat',
-                 '/app/api/live','/app/api/do','/app/api/lo','/app/api/chu-de',
+                 '/app/api/live','/app/api/nay','/app/api/do','/app/api/lo','/app/api/chu-de',
                  '/app/api/thi-nghiem','/app/api/nghien-cuu','/app/api/luot-ai'))
 
 

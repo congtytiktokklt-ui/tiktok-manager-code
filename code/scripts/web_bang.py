@@ -1118,7 +1118,7 @@ class XuLy(BaseHTTPRequestHandler):
                 return self._gui(200, b, kieu)
             u = urlparse(con)
         if u.path in DUONG_WEB_CU: return self._chuyen("/app")
-        if u.path in ("/app", "/can-quyet", "/them", "/app/api/live", "/app/api/do", "/nghien-cuu",
+        if u.path in ("/app", "/chi-tiet", "/app/api/nay", "/can-quyet", "/them", "/app/api/live", "/app/api/do", "/nghien-cuu",
                       "/app/api/thi-nghiem", "/app/api/chu-de", "/app/api/nghien-cuu", "/app/api/lo", "/app/api/luot-ai", "/app/api/gemini", "/app/api/han-muc", "/app/api/thong-bao"):   # 12/12: app dien thoai
             import web_app as wa
             net = self._qua_net(); ad = (not net) or getattr(self, "_vai", None) == "chu"
@@ -1140,8 +1140,11 @@ class XuLy(BaseHTTPRequestHandler):
                 return self._gui(200, json.dumps(hm.lay(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
             if u.path == "/app/api/luot-ai": return self._gui(200, json.dumps(wa.luot_ai(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
             if u.path == "/nghien-cuu": return self._gui(200, wa.trang_nghien_cuu(ad, net), "text/html; charset=utf-8")
+            if u.path == "/app/api/nay":
+                import web_nay
+                return self._gui(200, json.dumps(web_nay.du_lieu(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
             if u.path == "/app/api/do": return self._gui(200, json.dumps(wa.chuoi_do(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
-            return self._gui(200, {"/app": wa.trang_hom_nay, "/can-quyet": wa.trang_can_quyet, "/them": wa.trang_them}[u.path](ad, net))
+            return self._gui(200, {"/app": wa.trang_hom_nay, "/chi-tiet": wa.trang_chi_tiet, "/can-quyet": wa.trang_can_quyet, "/them": wa.trang_them}[u.path](ad, net))
         if u.path in ("/nick", "/app/api/nick"):   # 23/12: trang rieng tung nick
             import web_nick
             net = self._qua_net(); ad = (not net) or getattr(self, "_vai", None) == "chu"

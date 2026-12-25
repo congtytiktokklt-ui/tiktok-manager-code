@@ -184,6 +184,10 @@ def main():
     f7 = [x for x in qs[:-1] if (ngay_q - x[0]).days >= 7]
     fl_7, ngay_7 = (doc_quet(f7[-1][1])[0], f7[-1][0]) if f7 else ({}, None)
 
+    # 25/12: 0 fl sau khi dang co >= 10 = TikTok tra nham → bo, neu khong hom sau tang gia (#24 "+649")
+    fl_kia = doc_quet(qs[-3][1])[0] if len(qs) >= 3 else {}
+    fl_qua = {p: v for p, v in fl_qua.items() if v or fl_kia.get(p, 0) < 10}
+    fl = {p: v for p, v in fl.items() if v or fl_qua.get(p, 0) < 10}
     chung = [p for p in fl if p in fl_qua]
     tang_1 = {p: fl[p] - fl_qua[p] for p in chung}
     chung7 = [p for p in fl if p in fl_7]

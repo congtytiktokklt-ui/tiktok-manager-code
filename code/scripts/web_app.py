@@ -750,11 +750,16 @@ tai();setInterval(tai,20000);setInterval(()=>{if(document.visibilityState==='vis
 
 
 def trang_hom_nay(admin: bool, qua_internet: bool) -> bytes:
+    import web_nay   # 25/12: trang gon; ban day du o /chi-tiet
+    return web_nay.trang(admin, qua_internet)
+
+
+def trang_chi_tiet(admin: bool, qua_internet: bool) -> bytes:
     import web_chi_phi as tien, web_hieu_qua as hq
     # 23/12: tinh hinh dang bai len dau; luot Claude + dang nhap nick moi xuong duoi
     than = ('<div id="noi"><div class="tai">Đang tải…</div></div><div id="dn" class="hmc" hidden></div>'
             + ('<a id="hmc" class="hmc" href="{may1}/chat" hidden></a>'.replace("{may1}", _may_dau(qua_internet)) if admin else "") + (tien.HTML if admin else ""))
-    return khung("Hôm nay", than, "app", admin, qua_internet,
+    return khung("Chi tiết vận hành", than, "app", admin, qua_internet,
                  js=(tien.JS if admin else "") + hq.JS + JS_HOM_NAY, css_them=tien.CSS+hq.CSS+"""
 .hmc{display:block;max-width:1180px;margin:0 auto 10px;padding:9px 12px;border-radius:12px;background:#fff;border:1px solid #dde7e8;color:#334155;text-decoration:none;font-size:13.5px;line-height:1.55}
 .hmc .nho{display:block;font-weight:600}.hmc b.vang{color:#d97706}.hmc b.len{color:#16a34a}.hmc b.xuong{color:#dc2626}
@@ -1426,7 +1431,7 @@ def trang_them(admin: bool, qua_internet: bool) -> bytes:
     if goc_dt is not None: co = co | {"dienthoai"}
     d = []
     for nhom, ds in MUC_CU:
-        hang = [f'<a class="dong" href="{goc_dt if k == "dienthoai" else goc}/muc/{k}">{b} <b>{e(t)}</b><br><small>{e(m)}</small></a>'
+        hang = (["""<a class="dong" href="/chi-tiet">🧭 <b>Chi tiết vận hành</b><br><small>Biểu đồ, đích 10.000, lỗi đăng, lô nick mới, thu chi, lượt AI</small></a>"""] if nhom == "Theo dõi" else []) + [f'<a class="dong" href="{goc_dt if k == "dienthoai" else goc}/muc/{k}">{b} <b>{e(t)}</b><br><small>{e(m)}</small></a>'
                 for k, b, t, m in ds if k in co]
         d.append(f'<div class="the"><h2>{e(nhom)}</h2>{"".join(hang)}</div>')
     if admin:

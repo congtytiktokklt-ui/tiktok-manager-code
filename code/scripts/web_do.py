@@ -98,6 +98,21 @@ def kho_video() -> dict[int, list[dict]]:
     return theo
 
 
+def bo_so_0_sai(ra: dict) -> dict:
+    """25/12: nick dang co >= 10 fl ma 1–2 lan quet ra 0 = TikTok tra nham (15/15 lan deu tro lai so cu) → coi nhu CHUA DOC.
+    Khong bo thi hom sau thanh "+649 trong 1 ngay" (#24, that ra 574 → 649). Tu 3 lan lien tiep = 0 thi giu."""
+    truoc, cho = {}, {}
+    for ng in sorted(ra):
+        for p, v in ra[ng].items():
+            if v == 0 and truoc.get(p, 0) >= 10: cho.setdefault(p, []).append(ng); continue
+            for n in cho.pop(p, []): ra[n].pop(p, None)   # da co so lai → may lan 0 truoc do la sai
+            truoc[p] = v
+    for p, ds in cho.items():
+        if len(ds) < 3:
+            for n in ds: ra[n].pop(p, None)
+    return ra
+
+
 def fl_theo_ngay() -> dict[str, dict[int, int]]:
     """{'2026-12-12': {pid: fl}} tu data/sheet_tt_us/quet_<ddmm>.jsonl (21 tep moi nhat)."""
     def lam():
@@ -128,7 +143,7 @@ def fl_theo_ngay() -> dict[str, dict[int, int]]:
                         if ngay and ngay >= dung_lai.get(pid, ""):
                             m[pid] = d["fl"]
             if m and ngay: ra[ngay] = m
-        return ra
+        return bo_so_0_sai(ra)
     return _nho_tam("fl", 600, lam)
 
 

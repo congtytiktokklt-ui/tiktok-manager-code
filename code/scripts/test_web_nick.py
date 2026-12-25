@@ -28,7 +28,7 @@ class Nick(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("node"), "Can Node")
     def test_cu_phap_js(self):
-        for h in (n.trang(True, False), web_app.trang_hom_nay(True, False), web_app.trang_nghien_cuu(True, False), web_app.trang_them(True, False)):
+        for h in (n.trang(True, False), web_app.trang_hom_nay(True, False), web_app.trang_chi_tiet(True, False), web_app.trang_nghien_cuu(True, False), web_app.trang_them(True, False)):
             js = h.decode().rsplit("<script>", 1)[1].split("</script>")[0]
             r = subprocess.run(["node", "--check", "-"], input=js, encoding="utf-8", capture_output=True)
             self.assertEqual(r.returncode, 0, r.stderr[:400])

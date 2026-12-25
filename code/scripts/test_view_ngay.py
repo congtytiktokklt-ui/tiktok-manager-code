@@ -6,6 +6,13 @@ import view_ngay, web_nick
 
 
 class ViewNgay(unittest.TestCase):
+    def test_so_0_sai(self):
+        import web_do, web_nay
+        ra = web_do.bo_so_0_sai({"2026-12-01": {1: 574, 2: 50, 3: 4}, "2026-12-02": {1: 0, 2: 0, 3: 0}, "2026-12-03": {1: 649, 2: 0, 3: 9}, "2026-12-04": {1: 650, 2: 0, 3: 9}})
+        self.assertEqual([ng for ng in ra if 1 in ra[ng]], ["2026-12-01", "2026-12-03", "2026-12-04"])
+        self.assertEqual(ra["2026-12-04"][2], 0); self.assertEqual(ra["2026-12-02"][3], 0)   # 3 lan 0 lien = that; nick it fl giu nguyen
+        self.assertEqual([(x["pid"], x["tang"]) for x in web_nay.tang_fl(ra, {1: "a", 3: "c"}, 3)], [(1, 76), (3, 5)])
+
     def test_tang_quy_24_gio(self):
         t = 1_797_000_000
         a = [{"pid": 1, "ok": True, "video": [{"awemeId": "a", "play": 100, "createTime": t - 9}, {"awemeId": "c", "play": 50, "createTime": t - 9}]}]

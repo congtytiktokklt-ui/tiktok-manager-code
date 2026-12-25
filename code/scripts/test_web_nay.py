@@ -45,10 +45,10 @@ class BoNhoTam(unittest.TestCase):
     def test_mang_truoc_ban_luu_sau(self):
         """25/12: dien thoai tung mo trang CU truoc trang moi → lan bo cuc cu/moi. Co mang thi phai ra ban moi, mat mang moi ra ban luu."""
         import web_man_hinh as mh
-        ma = "const H={},location={origin:'http://x'},self={addEventListener:(k,f)=>H[k]=f,skipWaiting(){}};let luu='CU',mang=()=>Promise.resolve({ok:true,headers:new Map([['content-type','text/html']]),clone(){return 'MOI'},ten:'MOI'});" \
-             "globalThis.fetch=()=>mang();const caches={match:async()=>luu,open:async()=>({put:async()=>{}}),delete(){}};" + mh.SW.decode() + """
+        ma = "const H={},location={origin:'http://x'},self={addEventListener:(k,f)=>H[k]=f,skipWaiting(){}};let da='CU',tra=()=>Promise.resolve({ok:true,headers:new Map([['content-type','text/html']]),clone(){return 'MOI'},ten:'MOI'});" \
+             "globalThis.fetch=()=>tra();const caches={match:async()=>da,open:async()=>({put:async()=>{}}),delete(){}};" + mh.SW.decode() + """
 const mo=async()=>{let r;H.fetch({request:{method:'GET',mode:'navigate',url:'http://x/app'},respondWith:p=>r=p,waitUntil(){}});return r};
-(async()=>{const a=require('node:assert/strict');a.equal((await mo()).ten,'MOI');mang=()=>Promise.reject(Error('mat mang'));a.equal(await mo(),'CU');luu=undefined;a.ok((await (await mo()).text()).includes('Thử lại'));process.exit(0)})().catch(e=>{console.error(e);process.exit(1)});"""
+(async()=>{const a=require('node:assert/strict');a.equal((await mo()).ten,'MOI');tra=()=>Promise.reject(Error('mat mang'));a.equal(await mo(),'CU');da=undefined;a.ok((await (await mo()).text()).includes('Thử lại'));process.exit(0)})().catch(e=>{console.error(e);process.exit(1)});"""
         r = subprocess.run(["node", "-"], input=ma, encoding="utf-8", capture_output=True, timeout=20); self.assertEqual(r.returncode, 0, r.stderr[:1500])
 
 

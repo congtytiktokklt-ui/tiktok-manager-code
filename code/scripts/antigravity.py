@@ -95,8 +95,8 @@ def trang_thai_agy(ep_moi: bool = False) -> dict:
         return {"co_bin": False, "path": AGY, "da_dang_nhap": False, "han_con": None}
     nho = doc_json(tep_nho, {}) or {}
     if not ep_moi and time.time() - float(nho.get("ts") or 0) < 1800:
-        return {k: nho.get(k) for k in ("co_bin", "path", "da_dang_nhap", "han_con", "loi")}
-    con = None
+        return {k: nho.get(k) for k in ("co_bin", "path", "da_dang_nhap", "han_con", "han_5h", "loi")}
+    con = con5 = None
     loi = ""
     da_dn = False
     try:
@@ -110,6 +110,7 @@ def trang_thai_agy(ep_moi: bool = False) -> dict:
                 if g["name"].lower().startswith("gemini"):
                     for b in g["buckets"]:
                         if b.get("window") == "weekly": con = b.get("remaining_fraction")
+                        if b.get("window") == "5h": con5 = b.get("remaining_fraction")
         else:
             loi = tho[:120] or f"rc={r.returncode}"
     except Exception as e:
@@ -118,10 +119,10 @@ def trang_thai_agy(ep_moi: bool = False) -> dict:
     if not da_dn and os.environ.get("SSH_CONNECTION"):
         if nho: return {k: nho.get(k) for k in ("co_bin", "path", "da_dang_nhap", "han_con", "loi")}
         return {"co_bin": True, "path": AGY, "da_dang_nhap": False, "han_con": None, "loi": "khong kiem duoc qua SSH"}
-    kq = {"co_bin": True, "path": AGY, "da_dang_nhap": da_dn, "han_con": con, "loi": loi, "ts": time.time()}
+    kq = {"co_bin": True, "path": AGY, "da_dang_nhap": da_dn, "han_con": con, "han_5h": con5, "loi": loi, "ts": time.time()}
     os.makedirs(OUT, exist_ok=True)
     ghi_json(tep_nho, kq)
-    return {k: kq.get(k) for k in ("co_bin", "path", "da_dang_nhap", "han_con", "loi")}
+    return {k: kq.get(k) for k in ("co_bin", "path", "da_dang_nhap", "han_con", "han_5h", "loi")}
 
 
 def hoi_tu_xa(viec: str, prompt: str, may: str = "M2", gio: int = 300):

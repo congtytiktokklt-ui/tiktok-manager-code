@@ -121,6 +121,22 @@ DD = dt.datetime.now().strftime("%d%m")
 
 
 def tim_video(key):
+    """25/12: loc "xep theo view" cua YouTube tra 0 ket qua, moi tu khoa chi con ~6 video → them ~30 Shorts tu muc loc Shorts."""
+    try:
+        import luot_youtube
+        moi = [dict(id=v["id"], tieu_de=v["title"], view=v["view"], giay=v["giay"], cid=v["cid"], kenh=v["kenh"], handle=v.get("handle") or "", key=key)
+               for v in luot_youtube.tim_shorts(key)]
+    except Exception as loi:
+        print("  loi tim Shorts:", type(loi).__name__); moi = []
+    try: cu = tim_video_cu(key)
+    except Exception:
+        if not moi: raise
+        cu = []
+    co = {v["id"]: v for v in cu}
+    return cu + [v for v in moi if v["id"] not in co]
+
+
+def tim_video_cu(key):
     t.cho_yt()
     q = urllib.parse.quote_plus(key)
     opt = {"extract_flat": True, "playlistend": SO_VIDEO_TIM, "quiet": True, "no_warnings": True, "ignoreconfig": True, "logger": t._Im()}

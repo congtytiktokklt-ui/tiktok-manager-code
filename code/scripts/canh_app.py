@@ -147,6 +147,9 @@ def main():
 
     try: kiem_deepseek(that)   # 23/12: truoc nhanh "loi tai hang loat → return" de luc nao cung kiem
     except Exception as e: ghi(f"kiem_deepseek lỗi: {e}")
+    try:   # 25/12: acc Nord het han / ngung chay → web "Can quyet"
+        import canh_nord; canh_nord.chay(that)
+    except Exception as e: ghi(f"canh_nord lỗi: {e}")
 
     import su_co_dang
     from contextlib import closing

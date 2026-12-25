@@ -64348,16 +64348,16 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "hai",
-  "ngach_nho": "gaming comedy",
+  "ngach_nho": "gaming humor",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Người chơi game tương tác với bảng Ouija và quái vật trong game VR gây cười.",
-  "goi_y_caption": "Khi bạn hỏi những câu khó đỡ với Santa trong game kinh dị 🎅💀 #gaming #funny #VR",
-  "ly_do": "Video gameplay kinh dị hài hước, không vi phạm chính sách và phù hợp đăng lại.",
+  "hook_3s": "Người chơi đặt những câu hỏi kỳ quặc với bàn cầu cơ và bị ma hù",
+  "goi_y_caption": "Khi bạn hỏi sai câu hỏi cho Santa Claus trong game kinh dị 💀",
+  "ly_do": "Video giải trí chơi game vui nhộn, không vi phạm tiêu chuẩn.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Clip chơi game kinh dị hài hước bằng tiếng Anh, không có watermark hay nội dung vi phạm.",
+   "ly_do": "Clip chơi game hài hước không vi phạm tiêu chí loại, nhưng có mặt streamer chiếm nửa khung hình nên khó hợp kênh faceless.",
    "diem": 6,
    "tho": {
     "dat": true,
@@ -64405,7 +64405,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-25T22:31:57"
+  "luc": "2026-12-25T22:33:43"
  },
  "UCnCexY5LQNsQdnGp0-klFMQ": {
   "cid": "UCnCexY5LQNsQdnGp0-klFMQ",
@@ -64478,14 +64478,14 @@
   "handle": "@DutchBushcraftKnives",
   "ten": "Dutch Bushcraft Knives",
   "dat": false,
-  "diem": 7.5,
+  "diem": 8.0,
   "chu_de_lon": "sinh ton / cau ca",
-  "ngach_nho": "EDC knife review",
+  "ngach_nho": "EDC gear reviews and survival knife testing",
   "faceless": false,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "This knife is not done and it's sharp.",
-  "goi_y_caption": "Testing out the thickest and craziest EDC fix blade knife! #EDC #knife #survival",
+  "hook_3s": "This knife is not done and it's sharp, but this small EDC knife doesn't get its name from nowhere.",
+  "goi_y_caption": "Testing out the thickest EDC fix blade knife you've ever seen! 🔪🔥 #edc #knife #survival",
   "ly_do": "Video chủ yếu có người nói trước máy quay.",
   "gemini4": null,
   "de_gay": "",
@@ -64560,24 +64560,24 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-25T22:32:14"
+  "luc": "2026-12-25T22:34:27"
  },
  "UC5T4T5NEQzjE8b2xh6EWqlw": {
   "cid": "UC5T4T5NEQzjE8b2xh6EWqlw",
   "handle": "@PikwikPack",
   "ten": "Pikwik Pack",
   "dat": false,
-  "diem": 7.5,
+  "diem": 6.5,
   "chu_de_lon": "do an",
   "ngach_nho": "hoat hinh an uong",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Nhan vat hoat hinh goi mon banh taco dac biet cho ngay sinh nhat.",
-  "goi_y_caption": "Banh taco sinh nhat sieu de thuong cho cac be! 🌮🎉 #PikwikPack #birthdaytaco #hoathinh",
-  "ly_do": "Ngách dễ gãy: Noi dung thuoc hoat hinh co ban quyen cua kenh lon.",
+  "hook_3s": "chu cho mau cam xin chao ban de mua banh taco",
+  "goi_y_caption": "Chiec banh taco sinh nhat sieu dang yeu cho chu meo nho! 🌮✨ #PikwikPack #SinhNhat #Foodie",
+  "ly_do": "Video chứa nhân vật hoạt hình nổi tiếng từ series trẻ em, có nguy cơ bản quyền cao khi reup.",
   "gemini4": null,
-  "de_gay": "Noi dung thuoc hoat hinh co ban quyen cua kenh lon.",
+  "de_gay": "Nhan vat hoat hinh co ban quyen tu chuong trinh Pikwik Pack.",
   "luat": 2512,
   "videos": [
    {
@@ -64649,7 +64649,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-25T22:32:24"
+  "luc": "2026-12-25T22:34:38"
  },
  "UCGeYShtGwQx9JO9CLFxGEBQ": {
   "cid": "UCGeYShtGwQx9JO9CLFxGEBQ",
@@ -64658,14 +64658,14 @@
   "dat": false,
   "diem": 5.0,
   "chu_de_lon": "nha cua / xay dung",
-  "ngach_nho": "housing market facts",
+  "ngach_nho": "housing market analysis",
   "faceless": false,
   "co_watermark": true,
   "vi_pham": [
    "talking-head expert/personal-brand vlog"
   ],
   "hook_3s": "Japan has a major housing crisis, but it's actually not the one that you'd probably be thinking of.",
-  "goi_y_caption": "Tại sao Nhật Bản lại dư thừa nhà ở nhưng giá nhà vẫn tăng cao?",
+  "goi_y_caption": "Nhà cửa ở Nhật Bản tại sao lại rẻ và mất giá như ô tô? #nhacua #nhatban #kienthuc",
   "ly_do": "Video chủ yếu có người nói trước máy quay.",
   "gemini4": null,
   "de_gay": "",
@@ -64744,7 +64744,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-25T22:32:34"
+  "luc": "2026-12-25T22:35:06"
  },
  "UCkdHOMQGk-bAUNMWPPK5G-Q": {
   "cid": "UCkdHOMQGk-bAUNMWPPK5G-Q",
@@ -64819,19 +64819,19 @@
   "handle": "@TouchMyHeart-p2u",
   "ten": "@TouchMyHeart",
   "dat": false,
-  "diem": 2.5,
+  "diem": 6.5,
   "chu_de_lon": "quan su",
-  "ngach_nho": "military homecoming",
+  "ngach_nho": "soldier respect",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [
    "humiliating or dangerous footage of real children"
   ],
-  "hook_3s": "",
-  "goi_y_caption": "Not goodbye, just see you later, Dad🇺🇲🙏 #respect #soldiers #usa",
-  "ly_do": "Video có trẻ em làm nhân vật chính trong cảnh chia tay gia đình quân nhân, dễ bị giới hạn phân phối.",
+  "hook_3s": "Người mẹ bế con nhỏ vẫy cờ Mỹ chào tạm biệt người cha lính trên tàu chiến.",
+  "goi_y_caption": "Tạm biệt bố, hẹn gặp lại bố sớm nhé! 🇺🇲🙏 #military #tinhthanhcam #respect #usa",
+  "ly_do": "Video có trẻ em làm nhân vật chính trong cảnh chia tay gia đình quân nhân.",
   "gemini4": null,
-  "de_gay": "Video có trẻ em thực tế làm chủ đề chính, dễ bị nền tảng quét hạn chế khi đăng lại.",
+  "de_gay": "Video có trẻ em làm nhân vật chính, có thể bị giới hạn phân phối khi đăng lại trên TikTok.",
   "luat": 2512,
   "videos": [
    {
@@ -64905,7 +64905,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-25T22:33:17"
+  "luc": "2026-12-25T22:35:52"
  },
  "UC3wtN9zelS5cIGo1gCDsMtg": {
   "cid": "UC3wtN9zelS5cIGo1gCDsMtg",
@@ -64980,16 +64980,16 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "quan su",
-  "ngach_nho": "vũ khí quân sự",
+  "ngach_nho": "so sánh vũ khí quân sự",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "So sánh chi phí giữa hai loại vũ khí chống tăng RPG-7 và AT-4",
-  "goi_y_caption": "Bạn chọn bên nào trong cuộc chiến RPG-7 và AT-4 này? 🚀💥 #quanSu #vũKhí #shorts",
-  "ly_do": "Video nội dung quân sự hấp dẫn, không vi phạm chính sách.",
+  "hook_3s": "So sánh chi phí bắn giữa RPG-7 và AT-4.",
+  "goi_y_caption": "Bạn chọn vũ khí nào cho trận chiến này? #quanvu #vukhi #shorts",
+  "ly_do": "Video nội dung quân sự ngắn gọn, hấp dẫn, không vi phạm chính sách.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Clip quân sự thật so sánh chi phí bắn tên lửa ngắn gọn, dễ hiểu và không có watermark.",
+   "ly_do": "Clip quân sự thật so sánh chi phí tên lửa Hellfire và TOW, có đồ họa rõ nét, không watermark và rất hút người xem Mỹ.",
    "diem": 8,
    "tho": {
     "dat": true,
@@ -65071,7 +65071,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-25T22:33:49"
+  "luc": "2026-12-25T22:37:06"
  },
  "UCHbKz6hfHZLOYRcaXfUBMfg": {
   "cid": "UCHbKz6hfHZLOYRcaXfUBMfg",
@@ -65205,15 +65205,15 @@
   "dat": false,
   "diem": 1.5,
   "chu_de_lon": "quan su",
-  "ngach_nho": "firearms testing",
+  "ngach_nho": "gun testing",
   "faceless": false,
   "co_watermark": false,
   "vi_pham": [
    "real civilian gun violence/gore/sexual",
    "talking-head expert/personal-brand vlog"
   ],
-  "hook_3s": "Why do police hate micro Draco?",
-  "goi_y_caption": "Tại sao cảnh sát lại ghét micro Draco?",
+  "hook_3s": "",
+  "goi_y_caption": "",
   "ly_do": "Video chủ yếu có người nói trước máy quay.",
   "gemini4": null,
   "de_gay": "",
@@ -65292,7 +65292,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-25T22:34:02"
+  "luc": "2026-12-25T22:38:04"
  },
  "UCQi13QT6blTQX5hgVv3pdgA": {
   "cid": "UCQi13QT6blTQX5hgVv3pdgA",
@@ -65358,7 +65358,7 @@
   "handle": "@CongressmanBrandonGill",
   "ten": "Congressman Brandon Gill",
   "dat": false,
-  "diem": 0.0,
+  "diem": 1.0,
   "chu_de_lon": "hai",
   "ngach_nho": "politics",
   "faceless": false,
@@ -65450,7 +65450,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-25T22:34:19"
+  "luc": "2026-12-25T22:38:23"
  },
  "UC1nNyx6RUbT58A7CDaEQHWQ": {
   "cid": "UC1nNyx6RUbT58A7CDaEQHWQ",

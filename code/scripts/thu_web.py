@@ -6,7 +6,7 @@ di tung trang, chup anh, bao loi JS / tran ngang / nut nho / khoi nhay / trang t
 import json, os, shutil, subprocess, sys, threading, time, urllib.request
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
 CONG, RA = 8799, os.path.join(DA, "data", "thu_web")
-TRANG = ["/app", "/nick", "/nghien-cuu?muc=cd", "/nghien-cuu?muc=tn", "/nghien-cuu?muc=gm", "/can-quyet", "/them", "/chi-tiet", "/lenh", "/quyen",
+TRANG = ["/app", "/nick", "/nghien-cuu?muc=cd", "/nghien-cuu?muc=tn", "/nghien-cuu?muc=ph", "/nghien-cuu?muc=gm", "/can-quyet", "/them", "/chi-tiet", "/lenh", "/quyen",
          "/may/{m}/chat", "/may/{m}/muc/lich", "/may/{m}/muc/giaithich"]
 
 

@@ -3743,11 +3743,1191 @@
   {
    "kieu": "chu_de",
    "noi_dung": "Lướt YouTube tự do",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "nguoi_giao": "chat",
    "luc": "2026-12-25 13:14:54",
-   "ket_qua": "Bước 4/4 · Đợt 2: Gemini xem video, 0/15 kênh",
-   "chay_luc": "2026-12-25T13:14:54"
+   "ket_qua": "Gemini tự lướt 580 video, làm 58 lượt tìm/mở/xem · Tìm 360 kênh · 41 kênh đã xét trước đây (9 qua lọc) · Bỏ 45 kênh ít view/ít Shorts · 0 kênh khác kiểu · Xem video 30 · Đề xuất 8 · Chỉ tham khảo 18 · Lệch đề 4 · Chưa kiểm được 0",
+   "chay_luc": "2026-12-25T13:14:54",
+   "ten_gon": "Lướt YouTube tự do",
+   "hop_luat": true,
+   "nhan_xet": "",
+   "tu_khoa": [],
+   "de_bai": "Các kiểu Shorts đang lên mạnh gần đây với người xem Mỹ, không cần lộ mặt, xem hiểu bằng hình hoặc tiếng Anh. Chủ đề nào cũng được, miễn nhiều kênh khác nhau cùng đang có nhiều view.",
+   "thong_ke": {
+    "ung_vien": 360,
+    "da_biet": 41,
+    "co_san": 9,
+    "it_view": 45,
+    "loai_tieu_de": 0,
+    "da_xet": 30,
+    "dat": 8,
+    "tham_khao": 18,
+    "lech": 4,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 20
+   },
+   "bo_vi": [
+    {
+     "handle": "@allstarsteven",
+     "ly_do": "Video quay cảnh một người đàn ông lộ mặt ngồi trước micro cầm cuốn sách phối màu Nhật Bản năm 1933 và nói trực tiếp với camera, không phải dạng không lộ mặt theo yêu cầu."
+    },
+    {
+     "handle": "@thecoinchanneltube",
+     "ly_do": "Video có cảnh một người đàn ông lộ mặt nói trực tiếp trước ống kính xen kẽ với ảnh tờ 20 USD và bài đăng eBay, không đúng yêu cầu không lộ mặt."
+    },
+    {
+     "handle": "@imagine_how",
+     "ly_do": "Video hoat hinh 3D giai thich dung den hazard trong suong mu nhung thuyet minh va phu de bang tieng Hindi nen khong khop yeu cau xem hieu bang hinh hoac tieng Anh."
+    },
+    {
+     "handle": "@3d_eyee",
+     "ly_do": "Video là hoạt hình 3D mô phỏng trụ cầu chịu tải từ xe tải, nhưng lời giải thích hoàn toàn bằng tiếng Hindi nên không khớp yêu cầu xem hiểu bằng hình hoặc tiếng Anh."
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCSG3odlwKQhtL2oVAVDBRqQ",
+     "handle": "@sassyoriginaltv",
+     "ten": "@sassyoriginaltv",
+     "sub": 2770000,
+     "trung_vi": 2150000,
+     "diem": 8.0,
+     "ngach": "giai cuu meo",
+     "bang_chung": [
+      "Clip quay canh moi nguoi dung gio va gay keo chu meo bi roi xuong gieng len, khong lo mat va khong can nghe loi van hieu.",
+      "Video quay canh hai nguoi dan ong du day xuong vach da song lon de cuu mot con cho trang, khong can nghe loi van hieu ro."
+     ]
+    },
+    {
+     "cid": "UC6uZFB-vbonitahQiAMplKA",
+     "handle": "@selfbuilt3d",
+     "ten": "@selfbuilt3d",
+     "sub": 201000,
+     "trung_vi": 148500,
+     "diem": 8.5,
+     "ngach": "giai thich cong trinh co 3D",
+     "bang_chung": [
+      "Video dung hoat hinh 3D minh hoa tung buoc xay dung ao ca vong tron da kuapa va cong go makaha voi thuyet minh tieng Anh, khop dung kieu Shorts khong lo mat dan",
+      "Video hoạt hình 3D giải thích cách trồng nấm truffle dưới gốc cây sồi bằng tiếng Anh kèm phụ đề, hoàn toàn không lộ mặt và đúng kiểu Shorts đang thịnh hành với "
+     ]
+    },
+    {
+     "cid": "UCX3w88q-osdvkalfFa9SEPw",
+     "handle": "@mildlyinformed3d",
+     "ten": "@mildlyinformed3d",
+     "sub": 31900,
+     "trung_vi": 29000,
+     "diem": 8.0,
+     "ngach": "aviation engineering 3D explainer",
+     "bang_chung": [
+      "Video hoạt hình 3D không lộ mặt, thuyết minh tiếng Anh kèm phụ đề rõ ràng giải thích từng bước biến máy bay chở hàng thành An-225, phù hợp yêu cầu Shorts không ",
+      "Video dung hoat hinh 3D giai thich cach che tao xe tai mo khong lo (lop doi, lai sau, hai dong co, camera) bang hinh anh va tieng Anh, khong lo mat, dung kieu S"
+     ]
+    },
+    {
+     "cid": "UCorqH2hysKIge2RQHVFNxlw",
+     "handle": "@SensBloxx",
+     "ten": "@SensBloxx",
+     "sub": 291000,
+     "trung_vi": 1650000,
+     "diem": 8.0,
+     "ngach": "hoat hinh ke chuyen (Roblox)",
+     "bang_chung": [
+      "Video dùng hoạt hình kiểu Roblox kể chuyện giả tưởng đại dương rút cạn 100 năm một lần với giọng đọc tiếng Anh và phụ đề, đúng kiểu Shorts không lộ mặt đang thu",
+      "Video là hoạt hình 3D kiểu Roblox không lộ mặt kể câu chuyện anh hùng bị bỏ rơi bằng tiếng Anh kèm phụ đề, đúng kiểu Shorts đang hút người xem Mỹ."
+     ]
+    },
+    {
+     "cid": "UC5thR2YiZtG3QJaxnSc8h-g",
+     "handle": "@Zappyranker",
+     "ten": "@Zappyranker",
+     "sub": 756000,
+     "trung_vi": 339500,
+     "diem": 8.0,
+     "ngach": "ranking cute babies",
+     "bang_chung": [
+      "Video là dạng compilation xếp hạng 9 khoảnh khắc em bé dễ thương, không lộ mặt người dẫn và dễ hiểu qua hình ảnh kèm chữ tiếng Anh, khớp với yêu cầu.",
+      "Video dang ranking compilation ghep 8 clip em be bieu cam hai huoc, xem hieu ngay bang hinh va tieng Anh ngan gon, khong lo mat nguoi lam kenh."
+     ]
+    },
+    {
+     "cid": "UCpzBGCKMx7ZH1csLCg--4tA",
+     "handle": "@factmefactyou",
+     "ten": "@factmefactyou",
+     "sub": 60200,
+     "trung_vi": 117500,
+     "diem": 8.0,
+     "ngach": "su that dong vat hoang da 3D",
+     "bang_chung": [
+      "Video la hoat hinh 3D khong lo mat co phu de va giong doc tieng Anh ke su that ve kangaroo so sinh leo vao tui me, dung kieu Shorts de xem va de len view cho ng",
+      "Video hoat hinh 3D mo phong nhen duc goi ruoi hoac da bang to de du nhen cai giao phoi, khong lo mat, co phu de va giong doc tieng Anh ro rang, khop dung kieu S"
+     ]
+    },
+    {
+     "cid": "UC5ucmL97nu2nH9rDHEHW_hQ",
+     "handle": "@playtoss",
+     "ten": "@playtoss",
+     "sub": 193000,
+     "trung_vi": 956500,
+     "diem": 8.0,
+     "ngach": "hồ bơi sâu nhất / lặn tự do",
+     "bang_chung": [
+      "Video dạng faceless quay cảnh thật hồ bơi sâu và thợ lặn tự do xuống các tầng sâu, kèm giọng đọc tiếng Anh và phụ đề, đúng kiểu Shorts đang lên mạnh với người x",
+      "Video quay cảnh người đàn ông cưỡi bò trong đấu trường địa phương kèm thuyết minh tiếng Anh không lộ mặt, đúng kiểu Shorts dễ xem hiểu bằng hình hoặc tiếng Anh."
+     ]
+    },
+    {
+     "cid": "UCQKErfJWwEk-CUdgaHuK6zQ",
+     "handle": "@RenderZen",
+     "ten": "@RenderZen",
+     "sub": 42800,
+     "trung_vi": 183500,
+     "diem": 8.0,
+     "ngach": "3D wood simulation",
+     "bang_chung": [
+      "Thấy mô phỏng 3D hai khối gỗ lắp khớp nhau tăng dần từ Accuracy 98% đến 100% kèm hiệu ứng âm thanh gỗ va chạm, khớp hoàn toàn với dạng Shorts không lộ mặt, xem ",
+      "Video la mo phong 3D Blender tha khoi go cat lat vao khoi de theo muc do chinh xac 90%, 99.9% va 100%, khong lo mat va xem hieu ngay bang hinh anh."
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UCHmwXXWV7lvt97K6ccmxpww",
+     "handle": "@crafterduckgarage",
+     "ten": "@crafterduckgarage",
+     "sub": 1430000,
+     "trung_vi": 23000000,
+     "diem": 8.0,
+     "ngach": "tai che chai nhua in 3D",
+     "bang_chung": [
+      "Video quay cảnh cắt chai nhựa xanh làm sợi in 3D và in ra giá đỡ điện thoại bằng hình ảnh và âm thanh thực tế, xem hiểu ngay không cần lời thoại.",
+      "Người quay dùng thước đo biên dạng chân, in 3D đế dép xanh, đóng gót gỗ và dán quai da rồi thử lên chân, xem hiểu hoàn toàn bằng hình và không lộ mặt."
+     ],
+     "ly_do": "ít video (32)"
+    },
+    {
+     "cid": "UCZPKBD9vWcsJvtlc69pwNbA",
+     "handle": "@JarditipsEN",
+     "ten": "@JarditipsEN",
+     "sub": 32000,
+     "trung_vi": 103000,
+     "diem": 8.0,
+     "ngach": "trong cay tu hat",
+     "bang_chung": [
+      "Video không lộ mặt, kết hợp ảnh thật và hoạt họa cắt dán với phụ đề và thuyết minh tiếng Anh hướng dẫn trồng hạt vải trong cốc sữa chua, đúng kiểu Short đang lê",
+      "Video quay cận cảnh và dùng đồ họa minh họa cách chọn, ngâm nước và trồng quả dừa mọc mầm qua các tháng mà không lộ mặt, khớp với yêu cầu Shorts không lộ mặt dễ"
+     ],
+     "ly_do": "đã có TikTok @jarditipsen (Jarditips Gardening Tips, 13700 follower, 60 video)"
+    },
+    {
+     "cid": "UCmBfEtK4ZJ-8tsZAVQaqLBg",
+     "handle": "@globalstories242",
+     "ten": "@globalstories242",
+     "sub": 474000,
+     "trung_vi": 650000,
+     "diem": 8.0,
+     "ngach": "chiet xuat tinh dau vo cam thu cong",
+     "bang_chung": [
+      "Cảnh quay thực tế người phụ nữ rửa, giã, rang vỏ cam rồi lọc lấy tinh dầu kèm thuyết minh tiếng Anh, phù hợp kiểu Short không lộ mặt xem hiểu ngay.",
+      "Cảnh quay thực tế từ đầu đến cuối về việc nghiền chuối hỏng, nuôi ấu trùng, tách bằng máy và cho gà ăn, khớp hoàn toàn với dạng Shorts không lộ mặt, hiểu bằng h"
+     ],
+     "ly_do": "đã có TikTok @globalstories242 (globalstories242, 27 follower, 8 video)"
+    },
+    {
+     "cid": "UCHSOFIUTxCLTyDhjd87hFjg",
+     "handle": "@Emrah_ilk",
+     "ten": "@Emrah_ilk",
+     "sub": 1200000,
+     "trung_vi": 565500,
+     "diem": 7.5,
+     "ngach": "ASMR outdoor beef kebab cooking",
+     "bang_chung": [
+      "Video quay cận cảnh quá trình làm và nướng món Beef Beyti Kebab kiểu ASMR ngoài trời, xem hiểu hoàn toàn bằng hình ảnh và âm thanh, khớp với chủ đề Shorts dễ lê",
+      "Cảnh quay thật ghi lại quá trình sơ chế, băm thịt, nhồi, khâu và nấu dạ dày bò trên bếp củi với âm thanh ASMR, dễ hiểu bằng hình dù có lộ mặt vài giây."
+     ],
+     "ly_do": "Chưa xác minh đủ điều kiện nguồn."
+    },
+    {
+     "cid": "UCuACZdgRrCsOXjsveyuwx2w",
+     "handle": "@RefreshHomeImprovements",
+     "ten": "@RefreshHomeImprovements",
+     "sub": 257000,
+     "trung_vi": 23000,
+     "diem": 7.5,
+     "ngach": "tranh chu do keo epoxy resin",
+     "bang_chung": [
+      "Video quay qua trinh xit son, dan chu va do keo epoxy resin voi giong doc tieng Anh, xem hieu duoc bang hinh va phu hop chu de Shorts My.",
+      "Thấy cảnh thợ thi công thật các lớp chống thấm, ống thoát nước và dây sưởi sàn phòng tắm có lồng tiếng Anh, phù hợp kiểu Shorts DIY dễ xem cho người xem Mỹ."
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@refreshhomeimprovements?lang=en"
+    },
+    {
+     "cid": "UCUiZ5sVNVARyVvQkEh73xGw",
+     "handle": "@cutawaybuilds",
+     "ten": "@cutawaybuilds",
+     "sub": 11900,
+     "trung_vi": 23500,
+     "diem": 8.0,
+     "ngach": "secret underground base cutaway animation",
+     "bang_chung": [
+      "Thấy rõ hoạt hình 3D mô tả từng bước đào hầm bí mật dưới chuồng chó (cửa sập, ống thông khí, kính tiềm vọng) kèm giọng đọc tiếng Anh, đúng kiểu Shorts không lộ ",
+      "Thấy hoạt hình 3D dựng nhà trên cây chống sói và gấu kèm thuyết minh tiếng Anh và phụ đề, không lộ mặt, đúng dạng Shorts hiểu được bằng hình hoặc tiếng Anh."
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@cutaway.how"
+    },
+    {
+     "cid": "UCbXr-5-XPMgdr6eOtZA5rhg",
+     "handle": "@planetcrumble",
+     "ten": "@planetcrumble",
+     "sub": 1440,
+     "trung_vi": 7550,
+     "diem": 8.5,
+     "ngach": "kỹ thuật xây dựng ngầm 3D",
+     "bang_chung": [
+      "Video là hoạt hình 3D minh họa từng bước xây 10 tầng ngầm dưới nhà kèm thuyết minh tiếng Anh, đúng kiểu Shorts không lộ mặt dễ xem cho khán giả Mỹ.",
+      "Toi thay video hoat hinh 3D khong lo mat minh hoa canh do xe, day xe tai va bo vo lo mut voi giong doc tieng Anh va phu de ro rang, dung kieu Shorts giai thich "
+     ],
+     "ly_do": "ít video (36)"
+    },
+    {
+     "cid": "UCJN-DjRjZAZrienFtzoUE6w",
+     "handle": "@shareluck4031",
+     "ten": "@shareluck4031",
+     "sub": 81400,
+     "trung_vi": 70500,
+     "diem": 8.0,
+     "ngach": "xay nha bang xop cach nhiet",
+     "bang_chung": [
+      "Các khung hình cho thấy công nhân xếp khối xốp, thả cốt thép và đổ bê tông làm tường nhà kết hợp lời đọc tiếng Anh, rất đúng kiểu Shorts không lộ mặt cho người ",
+      "Clip là compilation quay cảnh thi công và hàn mái chì thực tế kèm thuyết minh và phụ đề tiếng Anh, đúng kiểu Shorts faceless dễ hiểu cho người xem Mỹ."
+     ],
+     "ly_do": "đã có TikTok @shareluck4031 (share luck, 3 follower, 3 video)"
+    },
+    {
+     "cid": "UCJk8viE5N8gl3JKn1FjTC5w",
+     "handle": "@ai-construction-3m",
+     "ten": "@ai-construction-3m",
+     "sub": 23900,
+     "trung_vi": 8500,
+     "diem": 8.0,
+     "ngach": "underwater bridge construction",
+     "bang_chung": [
+      "Video 3D không lộ mặt giải thích kỹ thuật xây dựng cầu dưới nước, có hình ảnh minh họa trực quan và phụ đề/thuyết minh tiếng Anh dễ hiểu.",
+      "Video dùng đồ họa 3D không lộ mặt kèm phụ đề và thuyết minh tiếng Anh giải thích cách đóng cọc móng nhà chọc trời trên cát, đúng định dạng Shorts dễ hiểu và phổ"
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@keoexplain"
+    },
+    {
+     "cid": "UCYaeaYhQ50LbKxZC7bpBNIg",
+     "handle": "@HomeTransformm",
+     "ten": "@HomeTransformm",
+     "sub": null,
+     "trung_vi": 488500,
+     "diem": 5.0,
+     "ngach": "lam ban tu dep nhua tai che",
+     "bang_chung": [
+      "Clip DIY biến đổi bàn ăn xem hiểu bằng hình ảnh với âm thanh ASMR không lời, phù hợp kiểu Shorts hút view ở Mỹ nhưng bị loại do dùng hình ảnh AI giả thật.",
+      "Video quay quá trình cải tạo máng xối thành mương đá thoát nước mưa rất dễ hiểu bằng hình ảnh và hiệu ứng âm thanh, không cần lời thoại, nhưng có dấu hiệu AI rõ"
+     ],
+     "ly_do": "Video được tạo bằng AI giả làm cảnh thật với chữ trên màn hình điện thoại và thùng nhựa bị méo mó vô nghĩa, cùng quy trình làm bàn từ dép nhựa phi thực tế."
+    },
+    {
+     "cid": "UC3PoCmcF1oLKMecdIjIRg-g",
+     "handle": "@ShoeShineMaster-i3o",
+     "ten": "@ShoeShineMaster-i3o",
+     "sub": 4690,
+     "trung_vi": 6100,
+     "diem": 8.0,
+     "ngach": "vệ sinh phục hồi giày da ASMR",
+     "bang_chung": [
+      "Video quay góc nhìn không lộ mặt cảnh dùng bàn chải, bọt vệ sinh và khăn làm sạch giày da với âm thanh ASMR, người xem Mỹ dễ hiểu ngay bằng hình ảnh.",
+      "Video quay cận cảnh đôi tay làm sạch và đánh bóng giày da đen với âm thanh ASMR, không lộ mặt và xem hiểu hoàn toàn bằng hình ảnh."
+     ],
+     "ly_do": "kênh Nam Á (Bangladesh)"
+    },
+    {
+     "cid": "UCd9z6oGHC9WCjx1wLsLzuPw",
+     "handle": "@glidners",
+     "ten": "@glidners",
+     "sub": 59100,
+     "trung_vi": 11500,
+     "diem": 8.0,
+     "ngach": "ASMR shoe cleaning",
+     "bang_chung": [
+      "Cảnh quay cận hai bàn tay đeo găng đen bóc bùn khô, xịt bọt và chà sạch đôi giày chạy bộ Nike với âm thanh ASMR, hoàn toàn không lộ mặt và xem hiểu ngay bằng hì",
+      "Thấy cảnh cận chân mang giày adidas Adizero Adios Pro 5 nhún thử đế ở nhiều góc với nhạc nền và không lộ mặt, khớp kiểu Shorts xem hiểu bằng hình."
+     ],
+     "ly_do": "đã có TikTok @glidners (Glidners, 80400 follower, 721 video)"
+    },
+    {
+     "cid": "UCpcoJ-TZg-dY14nfB8KPZYw",
+     "handle": "@blockotown",
+     "ten": "@blockotown",
+     "sub": 349000,
+     "trung_vi": 5700000,
+     "diem": 8.0,
+     "ngach": "roblox animated story / what-if",
+     "bang_chung": [
+      "Video hoạt hình 3D phong cách Roblox kể câu chuyện giả tưởng về thị trấn có nút chỉnh tốc độ trên thắt lưng, hoàn toàn không lộ mặt và hiểu rõ qua hình ảnh cùng",
+      "Video hoạt hình Roblox kiểu giả định (mỗi người chỉ được nói 'please' 3 lần) kèm lồng tiếng và phụ đề tiếng Anh, đúng dạng Shorts không lộ mặt đang thịnh hành v"
+     ],
+     "ly_do": "đã có TikTok @blockotown (Blocko, 2102 follower, 20 video)"
+    },
+    {
+     "cid": "UCzElUZEK3zZjN2GQdxUqmMQ",
+     "handle": "@whoman-history",
+     "ten": "@whoman-history",
+     "sub": null,
+     "trung_vi": 219500,
+     "diem": 7.5,
+     "ngach": "timelapse bien doi thanh pho",
+     "bang_chung": [
+      "Video dang Short khong lo mat, dung nhac nen va hinh anh timelapse doan ten thanh pho tu 1908 den 2025, de hieu bang hinh va dung kieu noi dung nguoi xem My thi",
+      "Video mô phỏng sự phát triển của một thành phố (có vẻ là Lima, Peru) qua các năm từ 1500 đến 2023 kèm nhạc nền, không lộ mặt, đúng dạng Short xem hiểu bằng hình"
+     ],
+     "ly_do": "Video dung hinh anh AI tao ra qua trinh phat trien cua Las Vegas gia nhu that."
+    },
+    {
+     "cid": "UCflMCHIWhF8RBTOiBzPgR5Q",
+     "handle": "@historyballmap",
+     "ten": "@historyballmap",
+     "sub": null,
+     "trung_vi": 396500,
+     "diem": 7.5,
+     "ngach": "countryballs map comparison",
+     "bang_chung": [
+      "Video hoạt hình countryballs không lộ mặt, dễ hiểu bằng hình ảnh, so sánh diện tích bản đồ các cặp quốc gia xưa và nay nhưng có yếu tố chính trị nhạy cảm.",
+      "Video hoạt hình bản đồ countryballs kể lại sự sụp đổ của nhà Thanh từ 1760 đến 1912 bằng hình ảnh và nhạc nền, không lộ mặt và xem hiểu không cần nghe lời."
+     ],
+     "ly_do": "Video chứa nội dung chính trị nhạy cảm (bản đồ Palestine-Israel và Trung Quốc-Đài Loan)."
+    },
+    {
+     "cid": "UCq4bRgHrTRy6zH8lPMOzfYQ",
+     "handle": "@RisingLandmarks",
+     "ten": "@RisingLandmarks",
+     "sub": 29500,
+     "trung_vi": 31000,
+     "diem": 8.5,
+     "ngach": "timelapse lich su phat trien thanh pho New York",
+     "bang_chung": [
+      "Video dung do hoa timelapse 3D theo moc thoi gian tu 1600 den 2026 kem ban do va anh tu lieu New York, khong lo mat, nhac nen va hieu ung am thanh khong loi, du",
+      "Video dung dinh dang timelapse khong lo mat voi nhac nen piano va chu thich tieng Anh ke ve qua trinh xay dung den Pantheon qua cac moc thoi gian, rat phu hop k"
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@risinglandmarks"
+    },
+    {
+     "cid": "UCjxka9zGKwVQqJ0fj06k-gQ",
+     "handle": "@veramellua",
+     "ten": "@veramellua",
+     "sub": 35100,
+     "trung_vi": 451500,
+     "diem": 7.5,
+     "ngach": "map edit lich su / Napoleon",
+     "bang_chung": [
+      "Video dung ban do chau Au minh hoa De che Phap thu nhat chinh phat cac nuoc bang tieng Anh ngan gon, khong lo mat, dung kieu Shorts dang thi hanh.",
+      "Video dung hinh anh ban do so sanh cac de che co chu tieng Anh va nhac nen, khong lo mat va de hieu bang hinh."
+     ],
+     "ly_do": "ít video (34)"
+    },
+    {
+     "cid": "UCtEGlKAA0mFPkVt6XdZvnTQ",
+     "handle": "@darya8124",
+     "ten": "@darya8124",
+     "sub": null,
+     "trung_vi": 99000,
+     "diem": 6.5,
+     "ngach": "3d physics soft test simulation",
+     "bang_chung": [
+      "Thấy mô phỏng 3D viên kim loại bị đẩy vào gai theo từng mức 0%, 33%, 67% kèm nhân vật phản ứng ở góc, đúng kiểu Shorts không lộ mặt xem hiểu bằng hình.",
+      "Video mo phong 3D vat ly thu do mem 0-67% khong lo mat, de hieu bang hinh anh, dung dinh dang Shorts dang len nhung dinh ban quyen nhan vat Pikachu."
+     ],
+     "ly_do": "Video dung hinh anh va am thanh nhan vat anime ban quyen Pikachu."
+    }
+   ],
+   "bai_hoc": {
+    "tom_tat": "Dạng Shorts không lộ mặt đang có nhiều view nhất và có nhiều kênh cùng làm được là hoạt hình 3D giải thích theo chuỗi vấn đề–giải pháp, sự thật động vật 3D, hoạt hình kể chuyện kiểu Roblox và giải cứu động vật. Dù vậy, trong 26 kênh được kiểm tra kỹ chỉ có 8 kênh dùng được ngay do nhiều kênh lớn đã có TikTok, ít video hoặc vướng lỗi bản quyền, AI giả cảnh thật và chính trị.",
+    "cong_thuc": [
+     {
+      "ten": "Hoạt hình 3D giải thích vấn đề – giải pháp",
+      "vi_sao": "Mở đầu bằng một câu hỏi hoặc tình huống cắt lớp dễ hình dung ngay, sau đó cứ vài giây lại đưa ra một trục trặc mới và cách khắc phục liên tiếp nên người xem bị cuốn theo để xem kết quả cuối. Nhiều video hiểu được bằng hình mà không cần nghe lời.",
+      "vi_du": [
+       {
+        "id": "IMxztbEh8dk",
+        "ten": "Why do people build stone circles in the ocean?",
+        "view": 31926892
+       },
+       {
+        "id": "wPa9NLKt1dc",
+        "ten": "How a Driveway Becomes a Secret Underground Garage",
+        "view": 3516477
+       },
+       {
+        "id": "nr_T6HCr4oM",
+        "ten": "Why Most Baby Kangaroos Never Leave the Pouch",
+        "view": 48787618
+       }
+      ]
+     },
+     {
+      "ten": "Hoạt hình kể chuyện có luật thế giới hoặc bài học",
+      "vi_sao": "Thiết lập ngay một luật chơi lạ từ đầu (ví dụ thị trấn có núm chỉnh âm lượng từ 0 đến 10 trên ngực) hoặc nhân vật đối lập rõ ràng giữa kỷ luật và cám dỗ, tạo tò mò muốn biết nhân vật chính vượt qua ra sao.",
+      "vi_du": [
+       {
+        "id": "H_v-xXfyVkc",
+        "ten": "Inside Voice 🤫",
+        "view": 21837782
+       },
+       {
+        "id": "kVLq4xxQKUE",
+        "ten": "Don't Cross The Blue Line 🌊",
+        "view": 27876038
+       },
+       {
+        "id": "N3_6x-JAqAc",
+        "ten": "Every Morning, Comfort Fights You",
+        "view": 5715984
+       }
+      ]
+     },
+     {
+      "ten": "Giải cứu động vật và tình huống cảm động",
+      "vi_sao": "Cảnh mở đầu có xung đột hoặc nguy hiểm rõ ràng ngay lập tức (động vật mắc kẹt, sự cố bất ngờ), giữ người xem chờ cái kết có hậu và dễ hiểu hoàn toàn bằng hình.",
+      "vi_du": [
+       {
+        "id": "9jstOypWrkE",
+        "ten": "Kind Rescuers Save Deer Trapped In Flooded Pool",
+        "view": 44493160
+       },
+       {
+        "id": "5xFUVkrR3Jk",
+        "ten": "Kind Neighbors Save A Stray Cat Trapped In A Well",
+        "view": 41350537
+       },
+       {
+        "id": "JleSvlhHYa8",
+        "ten": "He Let Her Paint It 🥹",
+        "view": 33065893
+       }
+      ]
+     },
+     {
+      "ten": "Mô phỏng vật lý 3D và chế tác chờ thành quả",
+      "vi_sao": "Không cần lời thoại, giữ chân người xem bằng cảm giác thỏa mãn thị giác hoặc tò mò chờ kết quả biến đổi ở cuối video (như mô hình thành phố phát sáng dưới đèn UV).",
+      "vi_du": [
+       {
+        "id": "lYhzs5h60s0",
+        "ten": "What happens at 100% softness? #physics #simulation #shorts",
+        "view": 37716260
+       },
+       {
+        "id": "zkzTSVD0wq0",
+        "ten": "He Turned a Normal City Model Into Something Magical 🤯✨",
+        "view": 12284836
+       },
+       {
+        "id": "RLA2n3ymnQM",
+        "ten": "I made a DIY payment ring from a credit card! #diy #lifehacks #tech",
+        "view": 207015607
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Hoạt hình 3D giải thích công trình cổ và kỹ thuật hàng không/xây dựng (có nguồn dùng được là @selfbuilt3d và @mildlyinformed3d).",
+     "Sự thật động vật hoang dã dạng 3D (@factmefactyou đạt median 171.8K và có video 48,79M, đã xác nhận dùng được).",
+     "Hoạt hình kể chuyện phong cách Roblox (@SensBloxx dùng được, có video đạt 27,88M view; nhớ chọn nguồn chưa có TikTok vì @blockotown đã đăng TikTok).",
+     "Giải cứu động vật và mô phỏng vật lý gỗ 3D không lời (@sassyoriginaltv có median 2.17M và @RenderZen đã qua kiểm tra; hướng ranking bé dễ thương @Zappyranker cũng dùng được nhưng độ chênh view ở dạng ranking khá lớn 30K–10.3M)."
+    ],
+    "nen_tranh": [
+     "Video AI giả cảnh quay thật hoặc phục chế phi thực tế: trông view rất cao (có video 5,06M và 3,38M) nhưng bị loại vì @HomeTransformm có chữ và thùng nhựa méo mó vô nghĩa, còn @whoman-history dùng ảnh AI giả làm lịch sử thật.",
+     "Kênh dính bản quyền, watermark hoặc chính trị nhạy cảm: @darya8124 dính hình ảnh và âm thanh Pikachu, @historyballmap có bản đồ Palestine–Israel và Trung Quốc–Đài Loan.",
+     "Kênh ít video, đã có TikTok hoặc view không đều: các nguồn tưởng rất ngon như @crafterduckgarage (chỉ 32 video), @blockotown, @cutawaybuilds, @ai-construction-3m, @globalstories242 đã có TikTok."
+    ],
+    "so": {
+     "video": 580,
+     "kenh": 360,
+     "xem": 16,
+     "viec": 58
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UC9NW50adEt05VTenGlNANig",
+     "handle": "mmplumber"
+    },
+    {
+     "cid": "UCqkhZ--fWGqRLbjXTk7PtGw",
+     "handle": "Peter"
+    },
+    {
+     "cid": "UC5OVPGQqCUm0CCyVzELGITQ",
+     "handle": "Jasmin and James"
+    },
+    {
+     "cid": "UCGvGMmyEWp9hxDqmfLJbpkQ",
+     "handle": "Cadel and Mia"
+    },
+    {
+     "cid": "UChFs0d8syPIK6x8q4C6BrJw",
+     "handle": "Nutshell Animations"
+    },
+    {
+     "cid": "UCBPc8Gt6KGIXgXOizL58UYQ",
+     "handle": "Magnus Rug Cleaning"
+    },
+    {
+     "cid": "UCTBqn1cbGp-h9qywxErwg1w",
+     "handle": "lucyfforbes"
+    },
+    {
+     "cid": "UC_que-CjOEPzrv6YMwBoWdQ",
+     "handle": "Mr Globee"
+    },
+    {
+     "cid": "UCW9-UOydtFjbFhl_QvBVBZg",
+     "handle": "Hydro Dipping ASMR"
+    }
+   ],
+   "xong_luc": "2026-12-25T13:35:07"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "nghiên cứu khoa học",
+   "nguoi_giao": "chat",
+   "luc": "2026-12-25 13:39:17",
+   "ten_gon": "Nghiên cứu khoa học",
+   "hop_luat": true,
+   "nhan_xet": "Nên tìm hiểu các dạng nội dung trực quan như thí nghiệm phòng lab, quan sát qua kính hiển vi, giải thích phát hiện mới và phản ứng vật lý/hóa học ngắn gọn. Khi tái sử dụng trên TikTok cần lưu ý rủi ro bản quyền từ footage của viện nghiên cứu/kênh khoa học gốc, nội dung dễ bị gắn nhãn tái sử dụng nếu chỉ đăng lại nguyên bản, và nguy cơ sai lệch thông tin y tế/khoa học gây hạn chế phân phối.",
+   "tu_khoa": [
+    "mind blowing science facts shorts",
+    "#scienceexperiment #shorts",
+    "lab research breakthrough",
+    "scientists just discovered",
+    "under the microscope shorts",
+    "chemistry reaction slow motion",
+    "crazy physics experiments real",
+    "how scientific research works",
+    "weird science discoveries explained",
+    "#scicomm #stem"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 1135,
+    "da_biet": 96,
+    "co_san": 18,
+    "it_view": 99,
+    "loai_tieu_de": 122,
+    "da_xet": 41,
+    "dat": 5,
+    "tham_khao": 28,
+    "lech": 7,
+    "gemini_loi": 1,
+    "loi_tim": 0,
+    "phut": 27
+   },
+   "bo_vi": [
+    {
+     "handle": "@Sakurasuper1",
+     "ly_do": "Video là cảnh nhân vật game Sakura School Simulator diễn chuyện ma kèm thuyết minh tiếng Indonesia, hoàn toàn không liên quan đến nghiên cứu khoa học."
+    },
+    {
+     "handle": "@NickUhas",
+     "ly_do": "Video quay cảnh người đàn ông nói chuyện trực tiếp về việc bị ong đốt trong sân rồi đổ nitơ lỏng diệt tổ ong bắp cày, thiên về vlog giải trí/diệt côn trùng chứ không phải nghiên cứ"
+    },
+    {
+     "handle": "@InfiniteEngineers.",
+     "ly_do": "Video quay cảnh phỏng vấn người đi đường hỏi nghĩa viết tắt của DNA mang tính giải trí đố vui, không phải nội dung nghiên cứu khoa học."
+    },
+    {
+     "handle": "@Myclasslive",
+     "ly_do": "Video quay canh mot cay nho giua duong ray chiu gio cuon khi tau hoa chay qua kem cau noi truyen dong luc, khong phai noi dung nghien cuu khoa hoc."
+    },
+    {
+     "handle": "@curiousyou74",
+     "ly_do": "Video chiếu cảnh một người kiểm lâm giữ bình tĩnh khi khỉ đột lao tới trong rừng, thiên về câu chuyện dũng cảm với động vật hoang dã hơn là nghiên cứu khoa học."
+    },
+    {
+     "handle": "@MapsTralis",
+     "ly_do": "Video chu yeu la clip cau tuong tac ve meo con va canh an snack ghep lai, chi co vai giay soi mieng khoai tay duoi kinh hien vi chu khong phai noi dung nghien cuu khoa hoc."
+    },
+    {
+     "handle": "@sora_artstudio",
+     "ly_do": "Video chỉ là bản cắt ghép hình ảnh ô nhiễm môi trường đối lập với thiên nhiên hoang dã trên nền nhạc, không phải nội dung nghiên cứu khoa học."
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCzO6T7500b01EMgKH98_F-g",
+     "handle": "@oddlybouncy",
+     "ten": "@oddlybouncy",
+     "sub": 54400,
+     "trung_vi": 47500,
+     "diem": 8.0,
+     "ngach": "so sanh luc can dong vat",
+     "bang_chung": [
+      "Video dùng đồ họa 2D so sánh số liệu lực cắn (kg) từ người, chó, linh cẩu, cá sấu đến T. Rex để thử phá trứng, hạt mắc ca, dừa, xương bò và cửa ô tô, đúng chủ đ",
+      "Video dùng hoạt hình 2D và số liệu thực tế từ nghiên cứu để tính tổng thể tích khí thải của 8,3 tỷ người mỗi ngày, khớp với chủ đề nghiên cứu khoa học."
+     ]
+    },
+    {
+     "cid": "UCwggpgdjNUfS9vJWIpEg7Xw",
+     "handle": "@invsibleworld",
+     "ten": "@invsibleworld",
+     "sub": 3350,
+     "trung_vi": 22000,
+     "diem": 7.5,
+     "ngach": "soi do uong duoi kinh hien vi",
+     "bang_chung": [
+      "Video quay canh do nuoc Monster Energy len lam kinh va soi o do phong dai 40X-400X, dung chu de nghien cuu khoa hoc.",
+      "Video quay thật quá trình lấy mẫu từ mèo rồi soi các con giun/ký sinh trùng nhỏ ngọ nguậy dưới kính hiển vi, đúng chủ đề nghiên cứu khoa học."
+     ]
+    },
+    {
+     "cid": "UC2M2T4FSz1kSqNhhL-n9R9A",
+     "handle": "@AdvancedTinkering",
+     "ten": "@AdvancedTinkering",
+     "sub": 1120000,
+     "trung_vi": 1550000,
+     "diem": 9.0,
+     "ngach": "chemistry experiments",
+     "bang_chung": [
+      "Video quay thí nghiệm thật về kali, natri và hợp kim lỏng NaK phản ứng với nước, đúng chủ đề nghiên cứu khoa học.",
+      "Video quay cận cảnh thí nghiệm cắt, thả kali vào nước gây nổ, chưng cất trong bình thủy tinh và tạo tinh thể bạc sáng bóng, đúng chủ đề nghiên cứu khoa học."
+     ]
+    },
+    {
+     "cid": "UCnenL8jKK6WzU-CzCRmzpQw",
+     "handle": "@whimshackle",
+     "ten": "@whimshackle",
+     "sub": 123000,
+     "trung_vi": 18500,
+     "diem": 5.0,
+     "ngach": "nhím biển dưới kính hiển vi",
+     "bang_chung": [
+      "Video quay cảnh đặt nhím biển lên lam kính và soi dưới kính hiển vi 100x, khớp chủ đề khoa học dù có chèn đoạn mèo kêu gọi like/subscribe.",
+      "Video chiếu cảnh đưa tuyết lên kính hiển vi và hình ảnh soi phóng đại 100x, phù hợp chủ đề nghiên cứu khoa học dù có chèn đoạn câu tương tác bằng hình mèo."
+     ]
+    },
+    {
+     "cid": "UCDCS6cIjYtrlv4pqo88F2Zg",
+     "handle": "@Frontier_Engineer",
+     "ten": "@Frontier_Engineer",
+     "sub": 87500,
+     "trung_vi": 34500,
+     "diem": 7.5,
+     "ngach": "thi nghiem khoa hoc hang dong",
+     "bang_chung": [
+      "Video quay canh mot nguoi dan ong dua ngon duoc vao mieng hang dong va lua bi tat do thieu oxy/CO2 cao, phu hop voi chu de nghien cuu khoa hoc.",
+      "Giáo viên vật lý dùng tờ báo để đập gãy thước gỗ nhờ áp suất không khí, đúng chủ đề nghiên cứu khoa học."
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UCiw3PUI6nsJXNH7aRR4e-Vg",
+     "handle": "@curiositylake",
+     "ten": "@curiositylake",
+     "sub": null,
+     "trung_vi": 11500,
+     "diem": 7.0,
+     "ngach": "microscopic phone dust",
+     "bang_chung": [
+      "Video phóng to vào một hạt bụi nằm dưới miếng dán màn hình điện thoại tạo bọt khí, chỉ có nhạc nền nhẹ, khớp với chủ đề khoa học trực quan nhưng là cảnh mô phỏn",
+      "Video mô phỏng 3D giải thích nghiên cứu khoa học về lớp màng vi khuẩn màu hồng Methylobacterium trong bồn tắm và sắc tố carotenoids."
+     ],
+     "ly_do": "Video là hình ảnh AI/3D mô phỏng siêu thực phóng to hạt bụi dưới miếng dán màn hình, không phải cảnh quay thật."
+    },
+    {
+     "cid": "UC8Xk8-UQ_BMl6rtC-jyq5hw",
+     "handle": "@veylorascience001",
+     "ten": "@veylorascience001",
+     "sub": null,
+     "trung_vi": 20500,
+     "diem": 6.0,
+     "ngach": "than kinh hoc / te bao nao",
+     "bang_chung": [
+      "Khung hình cho thấy một tế bào thần kinh vươn các tua dài chạm vào một tế bào tròn giống cảnh quay kính hiển vi, đúng chủ đề nghiên cứu khoa học.",
+      "Video hiển thị hình ảnh mô phỏng tế bào thần kinh truyền tín hiệu ánh sáng qua khớp synapse kèm chữ tiếng Anh về não bộ, khớp với chủ đề nghiên cứu khoa học."
+     ],
+     "ly_do": "Video dùng hình ảnh mô phỏng bằng AI trông như cảnh soi kính hiển vi thật để minh họa khoa học."
+    },
+    {
+     "cid": "UCyG0B95oT-VPbnBPP_VtD0Q",
+     "handle": "@MonSanti-r1s",
+     "ten": "@MonSanti-r1s",
+     "sub": null,
+     "trung_vi": 101500,
+     "diem": 4.0,
+     "ngach": "soi duoi kinh hien vi",
+     "bang_chung": [
+      "Video quay cảnh nhỏ nước chanh lên lam kính và soi dưới kính hiển vi, khớp với chủ đề nghiên cứu khoa học.",
+      "Video quay cảnh lấy mẫu trà soi dưới kính hiển vi ở mức phóng đại 40x, 100x và 400x, đúng chủ đề nghiên cứu khoa học."
+     ],
+     "ly_do": "Video có lời thuyết minh bằng tiếng Bengal (không phải tiếng Anh) và chèn đoạn mèo kêu gọi like/share."
+    },
+    {
+     "cid": "UCdGDsExtrGqmkaGtdlAaf-w",
+     "handle": "@PhysIQmind-010",
+     "ten": "@PhysIQmind-010",
+     "sub": 53800,
+     "trung_vi": 40500,
+     "diem": 7.0,
+     "ngach": "thi nghiem vat ly",
+     "bang_chung": [
+      "Video quay các thí nghiệm khoa học gồm nến cháy dưới nước, đốt bùi nhùi thép bằng pin, đốt giấy bằng lửa vô hình trên đĩa và điện phân nước muối bằng bút chì.",
+      "Video cho thay cac canh gap giay, han toa nhiet (exothermic welding) va do khi hoa long (liquid gas), dung chu de nghien cuu khoa hoc."
+     ],
+     "ly_do": "kênh Nam Á (Sri Lanka)"
+    },
+    {
+     "cid": "UCxqFtg0cogR0qlGHsR2ERxg",
+     "handle": "@justanerddd",
+     "ten": "@justanerddd",
+     "sub": null,
+     "trung_vi": 7900,
+     "diem": 6.0,
+     "ngach": "astronomy and physics facts",
+     "bang_chung": [
+      "Video quay một chàng trai giải thích về độ tròn của hành tinh, ngôi sao Kepler 11145123, con quay NASA và electron kèm hình minh họa khoa học.",
+      "Video quay cảnh một người nói chuyện trực diện về kế hoạch khoa học - kỹ thuật Atlantropa những năm 1920 nhằm đắp đập biển Địa Trung Hải."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCAUcdsuURu_ect02FMle4TQ",
+     "handle": "@nanopirate",
+     "ten": "@nanopirate",
+     "sub": 67600,
+     "trung_vi": 42000,
+     "diem": 8.0,
+     "ngach": "kinh hien vi dien tu / con trung",
+     "bang_chung": [
+      "Video chiếu hình ảnh kính hiển vi điện tử phóng to vảy cánh bướm, đo kích thước nano và giải thích hiện tượng tạo màu cấu trúc ánh sáng.",
+      "Video quay canh that qua kinh hien vi dien tu phong dai 10.000x vet me cua luoi dao, dung chu de nghien cuu khoa hoc."
+     ],
+     "ly_do": "ít video dùng được (34 Shorts + 0 video dài)"
+    },
+    {
+     "cid": "UCwhh53k-ekdbxG305Ufluug",
+     "handle": "@LanNguyen-f9z1q",
+     "ten": "@LanNguyen-f9z1q",
+     "sub": null,
+     "trung_vi": 29500,
+     "diem": 7.0,
+     "ngach": "thi nghiem vat ly tong hop",
+     "bang_chung": [
+      "Video tong hop nhieu thi nghiem va meo vat ly nhu can bang nia, nen bap benh va day xich, phu hop chu de nghien cuu khoa hoc nhung doan cuoi la canh AI.",
+      "Video quay tổng hợp nhiều thí nghiệm và hiện tượng vật lý thực tế như mẹo nút bần chai rượu, thăng bằng nĩa thìa, dây buộc tạ, dòng nước và tách hạt, phù hợp vớ"
+     ],
+     "ly_do": "Video co chen doan 1000kg da kho no duoi bien trong nhu AI tao ra gia that o cuoi clip."
+    },
+    {
+     "cid": "UCGmfsRVSM9FG5VIoxEmn-DQ",
+     "handle": "@Oneminmicro",
+     "ten": "@Oneminmicro",
+     "sub": null,
+     "trung_vi": 31500,
+     "diem": 6.0,
+     "ngach": "soi nuoc mua duoi kinh hien vi",
+     "bang_chung": [
+      "Video quay cảnh lấy mẫu nước mưa và soi dưới kính hiển vi để xem vi khuẩn, bào tử nấm và bụi bẩn, đúng với chủ đề nghiên cứu khoa học.",
+      "Video quay thi nghiem khoa hoc duoi kinh hien vi ve qua trinh dien phan tao tinh the dong bang pin 9V, dung chu de nghien cuu khoa hoc.",
+      "Video quay người dẫn dùng kính hiển vi soi cận cảnh con rết đầu đỏ và giải thích về càng, nọc độc của nó nên đúng chủ đề nghiên cứu khoa học."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCM-H8TIYBeOUSg3A3v-ePYg",
+     "handle": "@vaishtheacademy",
+     "ten": "@vaishtheacademy",
+     "sub": 148000,
+     "trung_vi": 34000,
+     "diem": 8.0,
+     "ngach": "thi nghiem khoa hoc tai nha",
+     "bang_chung": [
+      "Video quay 15 thí nghiệm vật lý và hóa học thực tế tại nhà như bóp méo lon nước bằng nước đá, chất lỏng phi Newton, rắn Pharaoh, khớp với chủ đề nghiên cứu khoa",
+      "Video quay trực tiếp nhiều thí nghiệm khoa học vui như thắp lại nến từ khói, đâm bút chì qua túi nước không chảy, tạo hình ngôi sao từ que diêm và lực căng bề m"
+     ],
+     "ly_do": "đã có TikTok @vaishtheacademy (Vaish The Academy, 55 follower, 10 video)"
+    },
+    {
+     "cid": "UCShHFwKyhcDo3g7hr4f1R8A",
+     "handle": "@WorldScienceFestival",
+     "ten": "@WorldScienceFestival",
+     "sub": null,
+     "trung_vi": 17500,
+     "diem": 4.0,
+     "ngach": "vat ly / thuyet tuong doi",
+     "bang_chung": [
+      "Video quay nhà vật lý nói trực tiếp vào ống kính giải thích về thuyết tương đối của Einstein, cơ học lượng tử và các định luật vật lý cần mở rộng, đúng chủ đề n",
+      "Video quay hai người đàn ông ngồi phỏng vấn, chuyên gia giải thích bệnh Alzheimer bắt đầu ở vỏ não entorhinal gây mất định hướng, đúng chủ đề nghiên cứu khoa họ"
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCNZIj4N2LR9LmCHgoOXH2Dw",
+     "handle": "@EngineerMind06",
+     "ten": "@EngineerMind06",
+     "sub": null,
+     "trung_vi": 8900,
+     "diem": 7.5,
+     "ngach": "data storage evolution / tech history",
+     "bang_chung": [
+      "Video trình bày dạng timeline cuộn ngang về sự phát triển của thiết bị lưu trữ từ bộ nhớ lõi từ 1 bit (1951) đến đĩa CD-R 700 MB (1988), đúng chủ đề khoa học kỹ",
+      "Video mô tả quy trình kiểm tra, cắt laser và đóng gói chip silicon thành CPU, đúng chủ đề nghiên cứu khoa học công nghệ."
+     ],
+     "ly_do": "Video minh họa quy trình sản xuất chip nhưng hình ảnh có dấu hiệu AI tạo ra khá rõ, không phải cảnh quay thật."
+    },
+    {
+     "cid": "UCacOG6fgTIYMLUV4knHKAYQ",
+     "handle": "@floridafoxanthillart",
+     "ten": "@floridafoxanthillart",
+     "sub": 1140000,
+     "trung_vi": 12000,
+     "diem": 8.0,
+     "ngach": "thi nghiem nito long",
+     "bang_chung": [
+      "Video quay cận cảnh thí nghiệm đổ nitơ lỏng lên bóng bay vàng làm bóng xẹp lại rồi tự phồng lên khi ấm dần, đúng chủ đề nghiên cứu khoa học.",
+      "Video quay cảnh thả quả cầu đồng nóng đỏ làm tan chảy khối gel trong suốt, đúng dạng thí nghiệm khoa học."
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@floridafoxanthillart?is_from_webapp=1&sender_device=pc"
+    },
+    {
+     "cid": "UCsKjg4AtI0KUoK7B2RDoTIA",
+     "handle": "@TheRKGuy",
+     "ten": "@TheRKGuy",
+     "sub": 234000,
+     "trung_vi": 40500,
+     "diem": 8.0,
+     "ngach": "thí nghiệm độ dẫn điện của nước",
+     "bang_chung": [
+      "Video quay trực tiếp thí nghiệm thả phích điện vào 4 ly nước (nước mưa, nước RO, nước ngầm, nước biển) để thử độ dẫn điện, hoàn toàn khớp với chủ đề nghiên cứu ",
+      "Người quay thả kim loại nung đỏ vào hai cốc ghi OIL và WATER rồi thả trứng vào để so sánh phản ứng nhiệt, đúng với chủ đề nghiên cứu khoa học."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCQziHcq0tzk-FI2nO0HhuiA",
+     "handle": "@fun_inscience",
+     "ten": "@fun_inscience",
+     "sub": 24000,
+     "trung_vi": 37500,
+     "diem": 7.0,
+     "ngach": "thi nghiem khoa hoc vui o truong",
+     "bang_chung": [
+      "Thay giao bieu dien cac thi nghiem khoa hoc vui voi but nhua, ap suat khong khi bang coc kim loai va don bay voi hoc sinh, khop voi chu de nghien cuu khoa hoc.",
+      "Mot nguoi dan ong tu che thiet bi dung bong bay, ong nhua, guong nho va tia laser de minh hoa dao dong am thanh tu loa trong bong toi, dung chu de thi nghiem kh"
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCtZIUBlJvYhKPPazFp56MJQ",
+     "handle": "@fxxsoon.official",
+     "ten": "@fxxsoon.official",
+     "sub": null,
+     "trung_vi": 58500,
+     "diem": 6.0,
+     "ngach": "co khi va lo xo",
+     "bang_chung": [
+      "Video quay canh san xuat, thu nghiem va minh hoa cau tao cac loai lo xo cong nghiep, dung chu de khoa hoc/ky thuat.",
+      "Video minh họa 3D về cấu tạo động cơ điện, nam châm, tản nhiệt bằng dầu và hiện tượng dòng điện trục, đúng chủ đề nghiên cứu khoa học."
+     ],
+     "ly_do": "Video thuyet minh hoan toan bang tieng Hindi, can nghe loi de hieu noi dung nen khong phu hop dang len TikTok US."
+    },
+    {
+     "cid": "UCRiqSChgnJ4aZe6bnU1w7aw",
+     "handle": "@Mandal_Study",
+     "ten": "@Mandal_Study",
+     "sub": null,
+     "trung_vi": 77500,
+     "diem": 5.5,
+     "ngach": "thi nghiem vat ly",
+     "bang_chung": [
+      "Video quay cảnh thực hành thí nghiệm vật lý bằng camera lỗ kim chiếu bóng đèn tuýp, đúng chủ đề nghiên cứu khoa học.",
+      "Video quay cảnh dùng kẹp nhúng dây thun xanh đang kéo giãn vào bát nitơ lỏng rồi đặt lên bàn cho nó tự co lại, đúng chủ đề nghiên cứu khoa học."
+     ],
+     "ly_do": "Video thuyết minh bằng tiếng Hindi để giải thích thí nghiệm camera lỗ kim."
+    },
+    {
+     "cid": "UCIQD6GdYGmx6N-65Y8iz1MA",
+     "handle": "@sunnykipathshala1",
+     "ten": "@sunnykipathshala1",
+     "sub": null,
+     "trung_vi": 164000,
+     "diem": 2.5,
+     "ngach": "thí nghiệm vật lý sóng",
+     "bang_chung": [
+      "Video quay cảnh giáo viên dùng lò xo slinky minh họa sóng ngang và sóng dọc trong lớp học, đúng chủ đề khoa học vật lý.",
+      "Giáo viên vật lý giải thích nguyên lý tỏa nhiệt (H = I²Rt) và quy tắc an toàn khi dùng thanh đun nước điện kèm minh họa và tin tức tai nạn."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCAQnXWl0XUI3jpUITQYNRuw",
+     "handle": "@AnubhavSir-6th7th8th",
+     "ten": "@AnubhavSir-6th7th8th",
+     "sub": null,
+     "trung_vi": 13000,
+     "diem": 3.0,
+     "ngach": "thi nghiem hoa hoc",
+     "bang_chung": [
+      "Một người mặc áo blouse trắng thực hiện thí nghiệm điện phân mạ đồng bằng dung dịch đồng sunfat, axit sunfuric và ắc quy, khớp với chủ đề nghiên cứu khoa học.",
+      "Video quay một giáo viên dùng nam châm trên khung gỗ để giữ một cây đinh/kim treo lơ lửng bằng sợi chỉ, đúng chủ đề thí nghiệm khoa học."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UC1fXMFG158qpiCUgw4qSX8Q",
+     "handle": "@JJChemistry",
+     "ten": "@JJChemistry",
+     "sub": null,
+     "trung_vi": 149000,
+     "diem": 5.5,
+     "ngach": "chemistry experiment",
+     "bang_chung": [
+      "Video quay thí nghiệm hóa học thực tế tạo sắc tố xanh Paris Green từ hóa chất rồi đúc trong nhựa epoxy, khớp chủ đề nghiên cứu khoa học.",
+      "Video quay thí nghiệm hóa học thực tế với axit hexafluoroantimonic, magie, nước cường toan và vàng, khớp chủ đề nghiên cứu khoa học."
+     ],
+     "ly_do": "Video dùng lời thuyết minh tiếng Đức cần nghe để hiểu nội dung."
+    },
+    {
+     "cid": "UC3pXa_APcAuZC0tYZ0gqu1g",
+     "handle": "@universiauni",
+     "ten": "@universiauni",
+     "sub": 188000,
+     "trung_vi": 27500,
+     "diem": 7.0,
+     "ngach": "space / astronomy",
+     "bang_chung": [
+      "Video hiển thị ảnh mặt trăng Titan của sao Thổ do kính thiên văn James Webb chụp kèm thông tin khoa học về hồ khí mê-tan và nhiệt độ, đúng chủ đề nghiên cứu kho",
+      "Video hiển thị ảnh thiên hà NGC 4698 kèm chữ tiếng Anh mô tả phần lõi quay ngược hướng phần còn lại, đúng chủ đề nghiên cứu khoa học."
+     ],
+     "ly_do": "đã có TikTok @universiauni (UNIVERSIA, 37 follower, 10 video)"
+    },
+    {
+     "cid": "UCXzdClnk--DiuRuDU8KpEwQ",
+     "handle": "@space-385",
+     "ten": "@space-385",
+     "sub": 67100,
+     "trung_vi": 53000,
+     "diem": 7.5,
+     "ngach": "bi an dai duong",
+     "bang_chung": [
+      "Video trình chiếu 5 bí ẩn đại dương chưa được giải thích (cá voi 52-Hertz, The Bloop, vòng tròn đáy biển, biển phát sáng, Yonaguni) với chữ tiếng Anh trên nền n",
+      "Video trình chiếu hình ảnh và mô phỏng vũ trụ, hố đen kèm chữ tiếng Anh giải thích về các ngôi sao siêu tốc có thể thoát khỏi thiên hà, đúng chủ đề nghiên cứu k"
+     ],
+     "ly_do": "đã có TikTok @space_385 (wahyu_123, 49 follower, 10 video)"
+    },
+    {
+     "cid": "UCychrbgnGCwlmVZcAUGsXRA",
+     "handle": "@journeyofcuriosity",
+     "ten": "@journeyofcuriosity",
+     "sub": 20000,
+     "trung_vi": 10000,
+     "diem": 8.0,
+     "ngach": "cymatics / thi nghiem am thanh",
+     "bang_chung": [
+      "Video quay thí nghiệm Chladni rắc bột lên tấm kim loại rung theo từng nốt đàn, minh họa trực quan sóng âm đúng chủ đề nghiên cứu khoa học.",
+      "Video quay cận cảnh thí nghiệm sóng âm làm mặt nước tạo hoa văn đối xứng dưới ánh sáng xanh vàng khi dùng ống tiêm điều chỉnh, đúng chủ đề nghiên cứu khoa học."
+     ],
+     "ly_do": "ít video dùng được (37 Shorts + 0 video dài)"
+    },
+    {
+     "cid": "UC4ivNaaONN6uaa4vwCIv0Wg",
+     "handle": "@MakeDreamComeTrue",
+     "ten": "@MakeDreamComeTrue",
+     "sub": 317000,
+     "trung_vi": 13000,
+     "diem": 7.5,
+     "ngach": "động vật hoang dã / sinh học",
+     "bang_chung": [
+      "Video quay cảnh cừu sừng lớn nhảy và leo trên vách đá dựng đứng kèm chữ giới thiệu về sinh học, phù hợp với chủ đề nghiên cứu khoa học tự nhiên.",
+      "Video mô phỏng 3D cơ chế thuốc hóa trị đi vào máu, phá hủy DNA và làm teo khối u, đúng chủ đề nghiên cứu khoa học y học."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UC7DdEm33SyaTDtWYGO2CwdA",
+     "handle": "@physicsgirl",
+     "ten": "@physicsgirl",
+     "sub": null,
+     "trung_vi": 491500,
+     "diem": 6.0,
+     "ngach": "vat ly / vu tru hoc",
+     "bang_chung": [
+      "Video quay một nữ chuyên gia giải thích về sự giãn nở của vũ trụ, Hubble Sphere và thiên hà GN-z11 kèm hình minh họa, đúng chủ đề nghiên cứu khoa học.",
+      "Video quay người dẫn và nhà vũ trụ học Alan Guth giải thích về vấn đề chân trời (Horizon Problem) và thuyết lạm phát vũ trụ kèm hình minh họa, đúng với chủ đề n"
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UC7-khVm-78WJNefXbJxaYRw",
+     "handle": "@Perjir",
+     "ten": "@Perjir",
+     "sub": null,
+     "trung_vi": 16500,
+     "diem": 6.5,
+     "ngach": "vật lý & kỹ thuật xe bồn",
+     "bang_chung": [
+      "Video mô phỏng 3D và minh họa thực tế hiện tượng sóng sánh chất lỏng (sloshing), vách ngăn và trọng tâm xe bồn, phù hợp với chủ đề nghiên cứu khoa học/kỹ thuật.",
+      "Video quay cận cảnh ổ khóa trong suốt kết hợp hoạt họa 3D giải thích nguyên lý hoạt động của khóa bi và khóa số."
+     ],
+     "ly_do": "Video có lời thuyết minh và phụ đề hoàn toàn bằng tiếng Nhật, bắt buộc phải nghe/hiểu tiếng Nhật mới nắm được nội dung."
+    },
+    {
+     "cid": "UCYGr_CDmRhdH5HFVuTmx6TA",
+     "handle": "@unveileduniversee",
+     "ten": "@unveileduniversee",
+     "sub": null,
+     "trung_vi": 23000,
+     "diem": 5.0,
+     "ngach": "sinh vật biển và hà bám tàu",
+     "bang_chung": [
+      "Video chiếu cảnh thật về hà bám dưới đáy tàu, trên cá, rùa biển, cá voi và quá trình cạo bỏ chúng kèm lời giải thích khoa học.",
+      "Video quay và minh họa các bước lấy nọc rắn, pha loãng, tiêm vào ngựa để tạo kháng thể và tinh chế thành huyết thanh kháng nọc rắn, đúng chủ đề nghiên cứu khoa "
+     ],
+     "ly_do": "Video có lời thuyết minh bằng tiếng Hindi để giải thích thông tin khoa học, không phù hợp kênh US."
+    },
+    {
+     "cid": "UCbVus-Tz4pL8j7zPoQ--amA",
+     "handle": "@vyasedification",
+     "ten": "@vyasedification",
+     "sub": 47500,
+     "trung_vi": 33500,
+     "diem": 7.0,
+     "ngach": "vat ly / ma sat",
+     "bang_chung": [
+      "Video quay cảnh xe tải kéo lê khối gỗ trên đường kèm chú thích tiếng Anh giải thích về lực ma sát và năng lượng.",
+      "Video quay 5 cách sàng cát, hạt khác nhau kèm chú thích giải thích nguyên lý dao động cưỡng bức, quán tính và trọng lực, đúng chủ đề nghiên cứu khoa học."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCt0mjrgY1Y3u9tTPeVVdNwA",
+     "handle": "@Scienceverse4",
+     "ten": "@Scienceverse4",
+     "sub": 284000,
+     "trung_vi": 13500,
+     "diem": 8.0,
+     "ngach": "sinh hoc / thuc vat va con trung",
+     "bang_chung": [
+      "Video kết hợp hình ảnh thật và hoạt hình minh họa vòng đời ong bắp cày thụ phấn bên trong quả sung, đúng chủ đề nghiên cứu khoa học.",
+      "Video quay cận cảnh hạt đậu nhảy Mexico kèm hình chụp X-quang và mô phỏng ấu trùng sâu bướm bên trong, giải thích hiện tượng khoa học tự nhiên đúng chủ đề nghiê"
+     ],
+     "ly_do": "Video khoa học ngắn giải thích thú vị về cách ong vò vẽ thụ phấn bên trong quả sung, không vi phạm chính sách và dễ thu hút người xem."
+    }
+   ],
+   "ket_qua": "Gemini tự lướt 1062 video, làm 79 lượt tìm/mở/xem · Tìm 1135 kênh · 96 kênh đã xét trước đây (18 qua lọc) · Bỏ 99 kênh ít view/ít Shorts · 122 kênh khác kiểu · Xem video 41 · Đề xuất 6 · Chỉ tham khảo 27 · Lệch đề 7 · Chưa kiểm được 1",
+   "bai_hoc": {
+    "tom_tat": "Với chủ đề nghiên cứu khoa học cho TikTok Mỹ, hướng an toàn và dễ dùng lại nhất là các video quay thí nghiệm vật lý/hóa học thật không lộ mặt, không cần nghe lời thoại và video soi đồ vật thật dưới kính hiển vi. Bằng chứng hiện còn khá mỏng (chỉ mới lọc được 5 kênh dùng được trong danh sách kiểm tra là @oddlybouncy, @invsibleworld, @AdvancedTinkering, @whimshackle và @Frontier_Engineer), vì phần lớn kênh view cao bị loại do dùng hình AI/3D, có người nói trước máy quay, dùng tiếng Ấn Độ/Đức/Bengal hoặc đã có sẵn tài khoản TikTok.",
+    "cong_thuc": [
+     {
+      "ten": "Thí nghiệm thật quay cận tay, không mặt người",
+      "vi_sao": "Chỉ quay đôi tay thao tác trên nền đơn giản với đồ vật quen thuộc (kẹo, nước ngọt, đá khô, thanh thép) nên người xem không cần nghe tiếng vẫn hiểu ngay và bị giữ lại chờ kết quả trào bọt, phát sáng, tan chảy hoặc đứt gãy.",
+      "vi_du": [
+       {
+        "id": "QWuU-WGGsm4",
+        "ten": "Tesla Coil + Gummy Eyeball Candy ⚡👁️ #teslacoil #experiment #highvoltage",
+        "view": 2672462
+       },
+       {
+        "id": "vgrFGaus528",
+        "ten": "Coca-Cola vs Sprite vs Fanta: Which Mentos reaction explodes? #experiment",
+        "view": 204876
+       },
+       {
+        "id": "PTQ0FERaeTo",
+        "ten": "Tensile strength of the steel at max. tension | #shorts #science #facts #experim",
+        "view": 21911144
+       }
+      ]
+     },
+     {
+      "ten": "Soi đồ ăn, đồ vật thật dưới kính hiển vi",
+      "vi_sao": "Mở đầu bằng cảnh bàn tay đeo găng lấy một món quen thuộc (như sợi mì ăn liền) đặt lên kính hiển vi rồi phóng đại thật để kích thích sự tò mò. Video ngắn gọn, không lộ mặt và không cần lời thuyết minh.",
+      "vi_du": [
+       {
+        "id": "XzW8Z_yNHKA",
+        "ten": "Noodles Look Like Under the microscope #shorts #microscope #noodles #ytreels",
+        "view": 574897
+       }
+      ]
+     },
+     {
+      "ten": "Hoạt hình 2D so sánh độ mạnh/độ sắc theo từng vòng",
+      "vi_sao": "Đặt một câu hỏi so sánh đơn giản rồi cho các đối tượng (như 4 lưỡi dao) lần lượt thử qua từng mức độ khó dần từ sợi tóc đến kháng thể ở mức 110.000x, loại dần cho đến khi chỉ còn 1 món thắng cuộc.",
+      "vi_du": [
+       {
+        "id": "3Gctcz8KZrE",
+        "ten": "Sharpest Blade in the World, Zoomed In 110,000x 🔪",
+        "view": 3486010
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Soi đồ uống, thực phẩm và sinh vật nhỏ dưới kính hiển vi thật (đã có @invsibleworld, @whimshackle vượt qua kiểm tra).",
+     "Thí nghiệm so sánh nhanh 6–30 giây kiểu đối đầu như Mentos với các loại nước ngọt (Test Center đạt median 76,9K view) hoặc đá khô với đá thường (đạt 36,5 triệu view).",
+     "Thí nghiệm điện áp và máy kiểm tra độ bền vật liệu quay cận tay như cuộn Tesla với đồ vật lạ (đạt 2,67 triệu view) hoặc kéo đứt thép có đồng hồ đo lực (đạt 21,9 triệu view).",
+     "Đồ họa 2D so sánh trực quan (như độ sắc lưỡi dao hoặc lực cắn động vật của @oddlybouncy, 54,4K sub, median 32K view) — bằng chứng mới có 1 kênh, cần thử thêm."
+    ],
+    "nen_tranh": [
+     "Video zoom kính hiển vi kiểu AI/3D siêu thực (như @curiositylake, @veylorascience001, @EngineerMind06): dù một số clip hút view rất lớn (199K–779K hoặc có video đạt 16,8 triệu view), tất cả đều bị loại khi kiểm tra vì là hình AI/3D giả cảnh thật.",
+     "Video có người nói trước máy quay, dính mặt người hoặc logo riêng (như Dr Ben Miles, MuchBlast, Zoey Williams, Nano Pirate): khó tái sử dụng cho TikTok Mỹ và dễ vướng bản quyền/nhận diện kênh gốc.",
+     "Tìm theo từ khóa rộng: hóa học, đá khô và tinh thể timelapse dính nhiều kênh nói tiếng Hindi, Bengal hoặc Đức; vật lý bị lẫn game GTA 6; các ngách slow motion hóa học, tham quan phòng lab và weird science đều lẹt đẹt dưới 25K view."
+    ],
+    "so": {
+     "video": 1062,
+     "kenh": 726,
+     "xem": 14,
+     "viec": 79
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UC0rDDvHM7u_7aWgAojSXl1Q",
+     "handle": "DaveHax"
+    },
+    {
+     "cid": "UCsooa4yRKGN_zEE8iknghZA",
+     "handle": "@TEDEd"
+    },
+    {
+     "cid": "UCPrbh_9pghzmzkI1wJJRv7Q",
+     "handle": "@Science.Buddies"
+    },
+    {
+     "cid": "UCUeZBocfxALSUdOgNJB5ySA",
+     "handle": "Dr Ben Miles"
+    },
+    {
+     "cid": "UCD-2YUkGBJ7lpc1BnvknRCw",
+     "handle": "TULO - Microscope"
+    },
+    {
+     "cid": "UC06E4Y_-ybJgBUMtXx8uNNw",
+     "handle": "@TheBackyardScientist"
+    },
+    {
+     "cid": "UCdJ9oJ2GUF8Vmb-G63ldGWg",
+     "handle": "@ACSReactions"
+    },
+    {
+     "cid": "UCXVCgDuD_QCkI7gTKU7-tpg",
+     "handle": "@natgeokids"
+    },
+    {
+     "cid": "UC6rrBCCDvrDFcOJHifruL5A",
+     "handle": "@TommyTechnetium"
+    },
+    {
+     "cid": "UCP0yqWtqwQv_0khsdY-i2LA",
+     "handle": "Yee Yee Life"
+    }
+   ],
+   "trang_thai": "xong",
+   "xong_luc": "2026-12-25T13:39:17"
   }
  ]
 }

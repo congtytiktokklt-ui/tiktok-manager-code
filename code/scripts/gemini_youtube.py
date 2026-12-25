@@ -382,12 +382,13 @@ def la_gemini4(m: str) -> bool:
 # hydrogen-low 6/8, ~0,5%/video; neon-low bat du 8/8 nhung ton hon nhieu → dung helium-low (nguoi dung: "dung con re ma ngon")
 AGY_VIDEO_MODEL = "gemini-helium-low"
 AGY_VIDEO_VIEC = {"xem_bung_no", "xem_lai_dat", "chat_web"}
-# 25/12: do that 21→25/12: ~800 luot moi ton 0,4% han muc TUAN → tran cu (40/500) bo phi gan het. Gioi han that la han 5 GIO (~0,13%/luot).
-AGY_VIDEO_TRAN_NGAY = 300     # viec NEN (soat kho, video no)
+# 25/12 do truoc/sau that: ~210 luot = 9,6% han muc TUAN + 32% han 5 GIO (~0,046%/luot; ca tuan ~2.100 luot, 2 may CHUNG 1 tai khoan).
+# 1 viec giao co luot YouTube ~100 luot = ~5% tuan. Viec dem 2 may cong lai giu ~200 luot/dem de con cho viec nguoi dung giao.
+AGY_VIDEO_TRAN_NGAY = 60     # viec NEN (soat kho, video no)
 AGY_VIDEO_HAN_SAN = 0.35
 # 22/12: nguoi dung giao chu de ma soat kho da an het 40 luot → phai dung ban nhe, hieu sai. Do that: 40 video = ~2,6% han muc TUAN
 # cua tai khoan Pro → viec nguoi dung giao co tran rieng, dung Gemini 4 cho MOI buoc (hieu de, loc tieu de, xem video).
-AGY_GIAO_TRAN_NGAY = 1200    # ~100 luot/chu de tu 25/12 (Gemini tu luot YouTube); san 10% han tuan van giu
+AGY_GIAO_TRAN_NGAY = 400     # ~100 luot/chu de tu 25/12 (Gemini tu luot YouTube); san 10% han tuan van giu
 AGY_GIAO_HAN_SAN = 0.10
 AGY_NGHI_MODEL = "gemini-helium-medium"    # hieu de bai, loc tieu de: 1-2 lan/viec, can nghi ky hon
 AGY_LUOT_VIEC = {"luot_nghi", "luot_xem", "luot_ket"}      # luot_youtube.py: luon dung tai khoan Pro
@@ -1355,7 +1356,7 @@ def nghien_cuu_chu_de(muc: str, hieu: dict, so: int = 15, that: bool = False) ->
         ds, loi_tim = _kenh_ban_dau(hieu, so)
         nhan(ds)
     phan_hoi = ""
-    for dot in range(1, (DOT_TOI_DA if tu_luot else 1) + 1):
+    for dot in range(1, (hieu.get("so_dot") or DOT_TOI_DA if tu_luot else 1) + 1):
         nhan_dot = f"Đợt {dot}: " if dot > 1 else ""
         if tu_luot:
             try:
@@ -1402,7 +1403,7 @@ def nghien_cuu_chu_de(muc: str, hieu: dict, so: int = 15, that: bool = False) ->
         ket_qua += f" · Lỗi tìm {loi_tim} từ khóa"
     if not dat and not tham_khao:
         ket_qua += " · Chưa xác nhận được kênh đúng đề."
-    bo_khoa = ("ke_hoach_tim", "bo_cid", "mam", "tu_do")
+    bo_khoa = ("ke_hoach_tim", "bo_cid", "mam", "tu_do", "so_dot")
     return {**{a: b for a, b in hieu.items() if a not in bo_khoa}, "thong_ke": tk, "bo_vi": lech, "kenh_dat": dat, "tham_khao": tham_khao, "ket_qua": ket_qua,
             **({"bai_hoc": bai_hoc} if bai_hoc else {}),
             "kho_co": [{"cid": k["cid"], "handle": k.get("handle") or k.get("ten")} for k in co_san][:10]}
@@ -1428,7 +1429,7 @@ def hieu_luot_tu_do(muc: str) -> dict:
             vs = [v for v in luot_youtube.tim_moi(q) if v.get("tieng") in ("", "en")]
             if vs: mam.append(vs[0]["id"])
         except Exception as loi: print(f"  loi tim mam: {type(loi).__name__}")
-    return {"ten_gon": muc.strip()[:60], "hop_luat": True, "nhan_xet": "", "tu_khoa": [], "tu_do": True, "mam": mam,
+    return {"ten_gon": muc.strip()[:60], "hop_luat": True, "nhan_xet": "", "tu_khoa": [], "tu_do": True, "mam": mam, "so_dot": 1 if re.search(r"\d+/\d+", muc) else DOT_TOI_DA,   # viec may tu giao moi dem (ten co ngay) chi 1 dot
             "de_bai": ("Các kiểu Shorts đang lên mạnh gần đây với người xem Mỹ, không cần lộ mặt, xem hiểu bằng hình hoặc tiếng Anh. "
                        "Chủ đề nào cũng được, miễn nhiều kênh khác nhau cùng đang có nhiều view.")}
 
@@ -1451,7 +1452,7 @@ def giao_luot_tu_do() -> bool:
 XOAY_CHU_DE = os.path.join(OUT, "xoay_chu_de.json")
 
 
-def chon_chu_de_xoay(thieu: dict, trong_so: dict, xoay: dict, so: int = 5) -> list[str]:
+def chon_chu_de_xoay(thieu: dict, trong_so: dict, xoay: dict, so: int = 3) -> list[str]:
     """22/12: truoc lay 3 chu de dau BANG CHU CAI → dem nao cung 'an uong, ao thuat, cong viec' + 8 key cu.
     Nay: chu de lau chua tim nhat truoc, cung ngay thi chu de keo fl tot truoc."""
     return sorted(thieu, key=lambda cd: (((xoay.get(cd) or {}).get("luc") or "")[:10], -float(trong_so.get(cd, 1.0)), thieu[cd]))[:so]
@@ -1488,7 +1489,7 @@ def tim_chu_de(chu_de: str | None = None, so: int = 12, that: bool = False,
         if luot:     # 25/12: Gemini tu luot YouTube 3 vong cho chu de nay, kenh no chon duoc xet truoc
             try:
                 import luot_youtube
-                s = luot_youtube.luot(cd.replace("-", " "), vong=3, phut=5, tu_khoa=keys)
+                s = luot_youtube.luot(cd.replace("-", " "), vong=3, phut=5, tu_khoa=keys, max_xem=1)
                 for k in s.ung_vien(keys[0])[:40]: ung_vien.setdefault(k["cid"], k)
             except Exception as loi: print(f"  loi luot: {type(loi).__name__}: {str(loi)[:100]}")
         for kw in keys:
@@ -1781,7 +1782,7 @@ def dem(that: bool = False) -> dict:
     if that:   # 23/12: ban nhe chi bat 6/14 kenh xau → kenh gan duoc phai qua Gemini 4 (~2,6% han muc tuan/dem/may)
         try:
             import gemini_soat_kho_manh as gm
-            gm.lam(120, True)     # 25/12: 40 → 120, han muc con thua nhieu
+            gm.lam(30, True)      # 25/12: 40 → 30, nhuong han muc cho Gemini tu luot YouTube
         except Exception as loi: print("soat kho manh loi:", repr(loi)[:200])
     bn = phan_tich_bung_no(5, that)
     if that: giao_luot_tu_do()

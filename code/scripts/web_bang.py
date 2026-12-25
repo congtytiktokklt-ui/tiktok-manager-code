@@ -1114,7 +1114,7 @@ class XuLy(BaseHTTPRequestHandler):
             u = urlparse(con)
         if u.path in DUONG_WEB_CU or u.path in DUONG_GOP: return self._chuyen(DUONG_GOP.get(u.path, "/app"))
         if u.path in ("/app", "/chi-tiet", "/app/api/nay", "/app/api/hom-nay", "/can-quyet", "/them", "/app/api/live", "/app/api/do", "/nghien-cuu",
-                      "/app/api/thi-nghiem", "/app/api/chu-de", "/app/api/lo", "/app/api/gemini", "/app/api/han-muc", "/app/api/thong-bao"):   # 12/12: app dien thoai
+                      "/app/api/thi-nghiem", "/app/api/chu-de", "/app/api/phat-hien", "/app/api/lo", "/app/api/gemini", "/app/api/han-muc", "/app/api/thong-bao"):   # 12/12: app dien thoai
             import web_app as wa
             net = self._qua_net(); ad = (not net) or getattr(self, "_vai", None) == "chu"
             if u.path == "/app/api/live": return self._gui(200, json.dumps(wa.live(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
@@ -1124,6 +1124,9 @@ class XuLy(BaseHTTPRequestHandler):
                 return self._gui(200, json.dumps({"khoa": tb.khoa_cong()}).encode(), "application/json; charset=utf-8")
             if u.path == "/app/api/gemini" and not ad: return self._gui(403, b"403", "text/plain")   # 22/12: co thong tin cau hinh may
             if u.path == "/app/api/gemini": return self._gui(200, json.dumps(wa.du_lieu_gemini(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
+            if u.path == "/app/api/phat-hien":   # 25/12: ?rieng=1 = so tho may nay (may kia goi), khong co = da gop ca cum
+                import phat_hien
+                return self._gui(200, json.dumps(phat_hien.rieng() if parse_qs(u.query).get("rieng") else phat_hien.cho_web(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
             if u.path in ("/app/api/thi-nghiem", "/app/api/chu-de", "/app/api/lo"):
                 import web_do
                 ham = {"/app/api/thi-nghiem": web_do.thi_nghiem, "/app/api/chu-de": web_do.chu_de, "/app/api/lo": web_do.lo_nick}[u.path]
@@ -1282,6 +1285,8 @@ def main() -> None:
                 try:
                     import web_do
                     web_do.chu_de(); web_do.thi_nghiem()
+                    import phat_hien
+                    phat_hien.cho_web()
                 except (Exception, SystemExit): pass
             lan += 1
             try:

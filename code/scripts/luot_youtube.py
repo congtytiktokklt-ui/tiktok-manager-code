@@ -217,7 +217,7 @@ def _hoi_vong(so: So, de_bai: str, moi: str, vong: int, tong: int, phan_hoi: str
     return kq if isinstance(kq, dict) else None
 
 
-def _viec_hop_le(so: So, ds) -> list[dict]:
+def _viec_hop_le(so: So, ds, max_xem: int = MAX_XEM) -> list[dict]:
     """Bo viec sai kieu, ma la, trung viec da lam; giu dung tran."""
     ra, co, dem = [], set(so.da_lam), {"xem": 0, "tim_moi": 0}
     for x in ds if isinstance(ds, list) else []:
@@ -231,7 +231,7 @@ def _viec_hop_le(so: So, ds) -> list[dict]:
         if not dich or ten in co: continue
         if c in dem:
             dem[c] += 1
-            if dem[c] > (MAX_XEM if c == "xem" else MAX_TIM_MOI): continue
+            if dem[c] > (max_xem if c == "xem" else MAX_TIM_MOI): continue
         co.add(ten)
         ra.append({"c": c, "dich": dich, "hoi": str(x.get("hoi") or "")[:200], "ten": ten})
         if len(ra) >= MAX_VIEC: break
@@ -276,7 +276,7 @@ def _ke_lai(so: So, x: dict, r) -> str:
 
 
 def luot(de_bai: str, vong: int = 4, phut: float = 12, so: So | None = None, phan_hoi: str = "", tu_khoa: list[str] | None = None,
-         mam: list[str] | None = None, bao=None) -> So:
+         mam: list[str] | None = None, bao=None, max_xem: int = MAX_XEM) -> So:
     """Gemini tu luot `vong` vong hoac toi khi het `phut`. mam = ma video YouTube de bat dau vuot bang tin."""
     so = so or So()
     bao = bao or (lambda chu: None)
@@ -295,7 +295,7 @@ def luot(de_bai: str, vong: int = 4, phut: float = 12, so: So | None = None, pha
             print(f"  [luot {i}/{vong}] {nd}")
         for m in kq.get("kenh_hay") if isinstance(kq.get("kenh_hay"), list) else []:
             if isinstance(m, str) and m in so.k and m not in so.hay: so.hay.append(m)
-        viec = _viec_hop_le(so, kq.get("viec"))
+        viec = _viec_hop_le(so, kq.get("viec"), max_xem)
         if kq.get("xong") is True or not viec or i == vong or time.time() > het: break
         with cf.ThreadPoolExecutor(3) as nhom:
             kqs = list(nhom.map(lambda x: _chay_viec(so, x, de_bai), viec))
@@ -325,19 +325,25 @@ def ket_luan(so: So, de_bai: str, kiem: list[dict] | None = None) -> dict | None
            + "\nMOST VIEWED THAT YOU SAW:\n" + "\n".join(so.dong(m) for m in nhieu)[:5000]
            + ("\nCHANNEL CHECKS:\n" + json.dumps(kiem, ensure_ascii=False)[:3000] if kiem else "")
            + "\nWrite the lesson for a busy non-technical Vietnamese owner. Concrete, plain words, numbers only from the data above. "
-             "Say so when evidence is thin. Never claim something will surely go viral. Return ONLY JSON in Vietnamese with full diacritics: "
+             "Name channels and videos by their real names, never by v/k codes, except inside vi_du. Say so when evidence is thin. Never claim something will surely go viral. Return ONLY JSON in Vietnamese with full diacritics: "
              '{"tom_tat":"2-3 sentences, the main finding first","cong_thuc":[{"ten":"format name","vi_sao":"why it holds viewers, what you saw","vi_du":["v1"]}],'
              '"ngach_nen_thu":["narrow sub-niche + short reason"],"nen_tranh":["what looked good but is weak or risky + reason"]}. Max 4, 4 and 3 items.')
     kq, _, _ = g.gemini_goi([{"text": cau}], viec="luot_ket")
     if not isinstance(kq, dict) or not str(kq.get("tom_tat") or "").strip(): return None
-    chu = lambda ds, n: [str(x)[:260] for x in (ds if isinstance(ds, list) else []) if isinstance(x, str) and x.strip()][:n]
+    chu = lambda ds, n: [str(x)[:420] for x in (ds if isinstance(ds, list) else []) if isinstance(x, str) and x.strip()][:n]
     ct = []
     for x in (kq.get("cong_thuc") if isinstance(kq.get("cong_thuc"), list) else [])[:4]:
         if not isinstance(x, dict) or not x.get("ten"): continue
         vd = [m for m in (x.get("vi_du") if isinstance(x.get("vi_du"), list) else []) if isinstance(m, str) and m in so.v][:3]
         ct.append({"ten": str(x["ten"])[:90], "vi_sao": str(x.get("vi_sao") or "")[:320],
                    "vi_du": [{"id": so.v[m]["id"], "ten": so.v[m]["title"][:80], "view": so.v[m]["view"]} for m in vd]})
-    sach = lambda s: re.sub(r"\s*\((?:[vk]\d+(?:,\s*)?)+\)|\b[vk]\d+\b", "", s).strip()
+    def sach(s: str) -> str:
+        """Ma v1/k1 chi Gemini hieu → doi thanh ten that (xoa trang thi cau bi hut chu)."""
+        def ten(m):
+            m = m.group(1)
+            return f"“{so.v[m]['title'][:50].strip()}”" if m in so.v else (so.k[m]["handle"] or so.k[m]["ten"]) if m in so.k else ""
+        s = re.sub(r"\s*\((?:[vk]\d+(?:,\s*)?)+\)", "", s)
+        return re.sub(r"`?\b([vk]\d+)\b`?", ten, s).strip()
     for x in ct: x["vi_sao"] = sach(x["vi_sao"])
     return {"tom_tat": sach(str(kq["tom_tat"]))[:700], "cong_thuc": ct, "ngach_nen_thu": [sach(x) for x in chu(kq.get("ngach_nen_thu"), 4)],
             "nen_tranh": [sach(x) for x in chu(kq.get("nen_tranh"), 3)],

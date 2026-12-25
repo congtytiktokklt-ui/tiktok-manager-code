@@ -34,6 +34,18 @@ function phDacDiem(x){const [dai]=phMuc[x.do],tot=x.ds.filter(y=>y.muc&&y.tot>0)
  <div class="ph-s">${ro.map(y=>`<span>${e(phHoa(y.ten))}</span><i class="${!y.muc?'':y.tot>0?'t':'x'}" style="width:${Math.max(1,100*(y.lan||0)/m)}%"></i><b>${f(y.lan,1)}</b>`).join('')}</div>
  <div class="nho">${ro.map(y=>f(y.so)).join(' / ')} nick.${x.ds.filter(y=>y.muc).every(y=>y.cung)?' Tuần trước cũng vậy.':''}${phMay([...x.ds].filter(y=>y.muc).sort((a,b)=>b.z-a.z)[0]||{})}</div>
  ${ADMIN?`<a class="nut phu" href="${phChat(`Về phát hiện "${x.nhom}": ${cau}. Đề xuất cách thử có đối chứng (ngắn): `)}">💬 Bàn cách thử</a>`:''}`)}
+/* 25/12: hashtag + dip lon (hashtag_do.py) */
+const phPt=x=>`${x.pt>0?'cao hơn':'thấp hơn'} ${f(Math.abs(x.pt))}%`;
+function phHashtag(h){if(!h||!h.bai)return '';
+ const co=[...h.so_tag,...h.loai].filter(x=>x.muc).sort((a,b)=>b.pt-a.pt),dong=x=>`<div class="ph-b"><span><b>${e(x.ten)}</b><br><small class="nho">${f(x.bai)} bài, ${f(x.nick)} nick${x.muc==='ro'?'':x.muc?', mới có dấu hiệu':', chưa rõ'}</small></span><span class="${!x.muc?'nho':x.pt>0?'len':'xuong'}">${x.muc?phPt(x):`từ ${f(x.thap)}% đến ${x.cao>0?'+':''}${f(x.cao)}%`}</span></div>`,
+  toi=h.sap_toi.filter(x=>x.nick),tr=h.trai_mua;
+ return `<div class="the"><h2>#️⃣ Hashtag và dịp lớn</h2><div class="nho">Lượt xem của bài có tag so với bài khác của chính nick đó, đăng gần ngày nhau. ${f(h.bai)} bài trong 28 ngày.</div>
+ ${co.map(dong).join('')||'<div>Chưa có khác biệt nào đủ chắc.</div>'}
+ ${h.dip.length?`<h3>Dịp lớn</h3>${h.dip.map(dong).join('')}`:''}
+ ${toi.length?`<h3>Sắp tới</h3>${toi.map(x=>`<div class="ph-b"><span><b>${e(x.ten)}</b><br><small class="nho">nên đăng từ ${ngayGon(x.tu)}</small></span><span>${ngayGon(x.ngay)}<br><small class="nho">${f(x.nick)} nick có sẵn video</small></span></div>`).join('')}`:''}
+ ${tr.length?`<div style="margin-top:8px">⚠️ 7 ngày tới có ${f(tr.reduce((a,b)=>a+b.bai,0))} video trái mùa sẽ lên: ${tr.slice(0,3).map(x=>`${e(x.ten)} ${f(x.bai)}`).join(', ')}.</div>`:''}
+ ${h.tot.length||h.kem.length?`<details data-k="ph-tag"><summary>Từng hashtag đáng chú ý (${f(h.tot.length+h.kem.length)})</summary>${[...h.tot,...h.kem].map(dong).join('')}<div class="nho">Đã xét ${f(h.da_xet)} hashtag, chỉ hiện cái lệch rõ.</div></details>`:''}
+ <div class="nho" style="margin-top:8px">Bài gắn tag Noel cũng là video Noel, nên chưa tách được công của tag. Lần chia nhóm thử 5–14/12 (19 nick thêm tag, 18 nick không) không thấy khác.</div></div>`}
 function vePH(ds){const d=ds.filter(x=>x?.may).sort((a,b)=>Object.keys(b.may).length-Object.keys(a.may).length||String(b.luc).localeCompare(a.luc))[0];
  if(!d||!d.nick)return '<div class="the">Chưa có số hôm nay. Máy tính lại mỗi sáng, khoảng 7 đến 9 giờ.</div>';
  const co=Object.keys(d.may),thieu=(d.can||[]).filter(m=>!co.includes(m)),ph=[...d.ngach.map(x=>[x,phNgach]),...d.dac_diem.map(x=>[x,phDacDiem])].sort((a,b)=>(b[0].muc==='ro')-(a[0].muc==='ro')||b[0].z-a[0].z),
@@ -43,6 +55,7 @@ function vePH(ds){const d=ds.filter(x=>x?.may).sort((a,b)=>Object.keys(b.may).le
  (ro.map(([x,h])=>h(x)).join('')||'<div class="the">Hôm nay chưa có khác biệt nào đủ chắc.</div>')+
  (dh.length?`<div class="the"><h2>Mới có dấu hiệu (${dh.length})</h2><div class="nho">Nên thử ít nick trước. Chạm để xem số.</div>${dh.map(([x,h])=>h(x)).join('')}</div>`:'')+
  (d.studio.length?`<div class="the"><h2>Xem xong có bấm theo dõi không?</h2><div class="nho">Follow có được trên mỗi 1.000 lượt xem, đo trong TikTok Studio.</div><div class="ph-s">${d.studio.slice(0,6).map(x=>`<span>${e(phCuoi(x.ten))}</span><i class="t" style="width:${Math.max(1,100*x.fl_1k/mS)}%"></i><b>${f(x.fl_1k,2)}</b>`).join('')}</div><div class="nho">Mỗi ngách mới đo ${f(Math.min(...d.studio.slice(0,6).map(x=>x.nick)))}–${f(Math.max(...d.studio.slice(0,6).map(x=>x.nick)))} nick, nên chỉ để tham khảo.</div></div>`:'')+
+ phHashtag(d.hashtag)+
  `<details class="the" data-k="ph-bang"><summary><b>Mọi ngách (${d.bang.length})</b></summary><div class="nho">Ngách có từ 15 nick. Tỷ lệ thô, chưa trừ tuổi nick.</div>${d.bang.map(x=>`<div class="ph-b"><span><b>${e(phCuoi(x.ten))}</b><br><small class="nho">${e(vn(x.ten.split(' › ')[0]))} · ${f(x.nick)} nick</small></span><span>${f(x.nhanh)} lên nhanh<br><small class="nho">${f(100*x.dung/x.nick)}% đứng im</small></span></div>`).join('')}</details>`+
  `<details class="the" data-k="ph-cach"><summary><b>Cách tính</b></summary><div class="nho" style="line-height:1.6">Mỗi nhóm chỉ so với nick cùng máy, cùng nhóm tuổi và cùng nhịp đăng. Đếm số nick lên được, không lấy trung bình, nên một nick nổ không kéo cả nhóm.<br>"Khá chắc": chênh lệch lớn, tuần trước cũng vậy và máy nào cũng thấy. "Mới có dấu hiệu": chênh lệch vừa phải, có thể do may rủi.${d.khong.length?`<br>Đã xét mà chưa thấy khác biệt: ${e(d.khong.join(', ').toLowerCase().replace('youtube','YouTube').replace('chrome','Chrome'))}.`:''}</div></details>`}
 """

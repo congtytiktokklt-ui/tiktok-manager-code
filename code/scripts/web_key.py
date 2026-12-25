@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Muc 'Key' cua trang Nghien cuu (25/12/2026). 3 phan: Dang lam (kiem_soat.cho_web: ngach dang chay + nick beta + viec can de y),
-Dang test (key_beta test + thi nghiem dang chay, ve bang chayTN cua web_thi_nghiem), Key moi (key_beta.cho_web: doi thu TikTok/YouTube)."""
+"""Muc 'Key' cua trang Nghien cuu. 25/12/2026 lam lai vi nguoi dung che roi: 1 trang tra loi "nen lam video gi, lam the nao"
+(cach lam do Gemini xem video that: key_beta.viet_cach), roi key dang lam, ngach nen them/bot (kiem_soat). Moi bang so nam trong muc gap cuoi trang."""
 
 CSS_KEY = """
 .ky-d{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.ky-d b:last-child{font-size:20px;font-variant-numeric:tabular-nums}
-.ky-n{border-top:1px solid #f1f5f9;padding-bottom:6px}.ky-n summary{padding:8px 0}.ky-p{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 12px}.ky-p button{min-height:44px;border:0;border-bottom:3px solid transparent;background:none;font-size:15px;color:#334155;cursor:pointer}.ky-p .on{border-color:#115e59;color:#115e59;font-weight:700}
+.ky-n{border-top:1px solid #f1f5f9;padding-bottom:6px}.ky-n summary{padding:8px 0}.ky-c p{margin:0 0 6px;line-height:1.55}.ky-c ol{margin:4px 0 0;padding-left:22px;line-height:1.55}.ky-c li{margin-bottom:6px}.ky-c summary b{font-size:17px}
 .ky-t{flex:1;min-width:0}.ky-d{margin-bottom:4px}.ky-t .nho{margin-top:6px}.chon button{flex:1 1 30%}.ky .dong a,.ky .dong{line-height:1.6}
 .ky a{color:#1d4ed8}.ky .dong{overflow-wrap:anywhere}.ky summary{min-height:44px;line-height:1.5}.ky h3{font-size:14px;margin:12px 0 2px}
 .ky form{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ky input,.ky select{min-height:44px;border:1px solid #94a3b8;border-radius:10px;padding:8px 10px;font-size:16px;box-sizing:border-box;flex:1 1 150px;min-width:0;background:#fff;color:#0f172a}
@@ -12,40 +12,41 @@ CSS_KEY = """
 """
 
 JS_KEY = r"""
-let KYD={},KYP=[new URLSearchParams(location.search).get('phan'),localStorage.ky_phan].find(x=>['lam','test','moi'].includes(x))||'lam';
+let KYD={};
 const kyLoai={tut:['Có dấu hiệu tụt','n-thua'],manh:['Đang tốt','n-thang'],deu:['Bình thường','n-ngang'],yeu:['Yếu','n-som'],it_so:['Ít nick, chưa xếp','n-ngang']};
-function kyChon(p){KYP=localStorage.ky_phan=p;$('#noi')._h=null;ve()}
 /* tai them so cho 1 phan roi ve lai; tra null khi chua co */
-function kyLay(api){const x=KYD[api];if(x)return x.ds;KYD[api]={ds:null};layMay(api,ds=>{KYD[api]={ds};if(MUC==='key'&&KYP!=='moi')ve()},40000);return null}
+function kyLay(api){const x=KYD[api];if(x)return x.ds;KYD[api]={ds:null};layMay(api,ds=>{KYD[api]={ds};if(MUC==='key')ve()},40000);return null}
 const kyNick=a=>a.map(x=>`${nk(x.may,x.pid)} ${x.cu!=null?f(x.cu,1)+' → ':''}<b class="${x.cu!=null&&x.fl<x.cu?'xuong':'len'}">${f(x.fl,1)}</b>`).join(' · ');
 function kyNgach(x){const mot=x.mot_nick>=60;
  return `<details class="ky-n" data-k="ks-${e(x.ten)}"><summary><div class="ky-t"><b>${e(phCuoi(x.ten))}</b>${mot?' <span class="nhan n-som">Nhờ 1 nick</span>':''}
  <div class="nho">${f(x.kha)}/${f(x.nick)} nick lên từ 3 follow/ngày, ${f(x.dung)} đứng im.${x.len+x.xuong?` So tuần trước: <span class="len">${f(x.len)} nhanh hơn</span>, <span class="xuong">${f(x.xuong)} chậm lại</span>.`:''}</div></div></summary>
  <div class="nho">${x.view!=null?`Bài thường ${f(x.view)} xem sau 48 giờ, tuần trước ${f(x.view_cu)}. `:''}${mot?`${f(x.mot_nick)}% follow tăng thêm là của 1 nick, nên chưa chắc cả ngách tốt. `:''}Đang dùng ${f(x.kenh)} kênh nguồn.</div>
  ${x.dau.length?`<div class="nho">Lên nhất (follow/ngày): ${kyNick(x.dau)}</div>`:''}${x.roi.length?`<div class="nho">Chậm lại nhiều nhất: ${kyNick(x.roi)}</div>`:''}</details>`}
-function kyLam(){const A=kyLay('kiem-soat'),B=kyLay('thi-nghiem');
- if(!A)return '<div class="tai">Đang tính…</div>';
- const d=A.filter(x=>x?.ngach?.length).sort((a,b)=>Object.keys(b.may).length-Object.keys(a.may).length)[0];
- if(!d)return '<div class="the">Chưa nhận được số ngách. Chọn lại mục để thử.</div>';
- const thieu=(d.can||[]).filter(m=>!d.may[m]),nhom=m=>d.ngach.filter(x=>x.loai===m),tut=nhom('tut'),bt=d.beta||[],bai=bt.reduce((a,b)=>a+b.bai,0),dai=bt.reduce((a,b)=>a+b.dai,0),
-  T=(B||[]).flatMap((x,i)=>(x?.ds||[]).filter(y=>!y.da_chot).map(y=>({...y,may:DS_MAY[i].ma}))),y=[];
- tut.forEach(x=>y.push(`Ngách <b>${e(phCuoi(x.ten))}</b> có dấu hiệu tụt: ${f(x.xuong)} nick chậm lại, ${f(x.len)} nick nhanh hơn.`));
- if(bt.length&&bai>=5&&dai<bai/2)y.push(`${f(bt.length)} nick beta đăng ${f(bai)} bài trong 7 ngày, ${dai?'chỉ '+f(dai):'chưa có'} bài nào trên 1 phút.`.replace('chỉ '+f(dai)+' bài nào','chỉ '+f(dai)+' bài'));
- T.forEach(t=>{const ten=`<b>${e(t.ten_gon||t.ten)}</b> (${e(t.may)})`,con=t.tong_ngay==null?null:t.tong_ngay-t.ngay_qua;
-  if(t.den_han)y.push(`Thử nghiệm ${ten} đã đến ngày chốt.`);
-  else if(t.ket_luan==='som_thua')y.push(`Thử nghiệm ${ten} đang nghiêng thua${con>0?', còn '+f(con)+' ngày':''}.`);
-  else if(t.con_thieu?.some(z=>/nick/.test(z)))y.push(`Thử nghiệm ${ten} có quá ít nick, khó kết luận.`)});
- const muc=(m,t,mo)=>{const a=nhom(m);return a.length?`<details class="the" data-k="ks-n-${m}" ${mo?'open':''}><summary><b>${t} (${a.length})</b></summary>${a.map(kyNgach).join('')}</details>`:''};
- return `${thieu.length?`<div class="the">Thiếu số ${e(thieu.join(', '))}, bảng dưới chỉ tính máy còn lại.</div>`:''}
- <div class="the"><h2>Cần để ý</h2>${y.length?y.map(t=>`<div class="dong">${t}</div>`).join(''):'Không có gì bất thường.'}${B?'':'<div class="nho">Đang tải số thử nghiệm…</div>'}</div>
- ${bt.length?`<div class="the"><h2>Nick beta</h2>${bt.map(b=>`<div class="dong"><b>${nk(b.may,b.pid)} · ${e(phCuoi(b.ngach)||'Chưa rõ ngách')}</b><div class="nho">${b.fl!=null?`${f(b.fl,1)} follow/ngày${b.truoc!=null?', tuần trước '+f(b.truoc,1):''}. `:'Chưa có số follow. '}7 ngày: ${f(b.bai)} bài, ${f(b.dai)} bài trên 1 phút.${b.view!=null?` Bài thường ${f(b.view)} xem.`:''}</div></div>`).join('')}</div>`:''}
- <h2>Ngách đang làm</h2><div class="nho" style="margin:0 2px 10px">${f(d.nick)} nick ở ${e(Object.keys(d.may).join(', '))}. Tính chung có ${f(d.kha)}% nick lên từ 3 follow/ngày, ${f(d.dung)}% đứng im. So tuần này với tuần trước của cùng nick, cùng kênh.</div>
- ${muc('tut','⬇️ Có dấu hiệu tụt',1)}${muc('manh','👍 Đang tốt',1)}${muc('deu','Bình thường')}${muc('yeu','👎 Yếu')}${muc('it_so','Dưới 8 nick, chưa xếp')}
- <details class="the" data-k="ks-cach"><summary><b>Cách xếp</b></summary><div class="nho">Đang tốt: tỷ lệ nick lên từ 3 follow/ngày cao hơn mức chung ít nhất 1,4 lần và không đứng im nhiều hơn.<br>Có dấu hiệu tụt: số nick chậm lại nhiều hơn số nick nhanh hơn, tệ hơn rõ so với các ngách khác, lặp ở ít nhất 2 trong 3 ngày gần nhất.<br>Yếu: tỷ lệ nick lên chỉ bằng nửa mức chung và đứng im nhiều hơn hẳn.<br>Máy chỉ báo, không tự đổi kênh theo bảng này.</div></details>`}
-function kyDangTest(T){const B=kyLay('thi-nghiem'),R=(B||[]).flatMap((d,i)=>(d?.ds||[]).filter(x=>!x.da_chot).map(x=>({...x,may:DS_MAY[i].ma}))).sort((a,b)=>(a.ngay_so||'9').localeCompare(b.ngay_so||'9')),
-  mat=B?DS_MAY.filter((m,i)=>!B[i]).map(m=>m.ma):[];
- return `<h2>Key bạn đang test (${T.length})</h2>${T.length?`<div class="the">${T.map(kyTestThe).join('')}</div>`:'<div class="the">Chưa có key nào. Vào Key mới, mở một key rồi nhập số nick để theo dõi.</div>'}
- <h2>Thử nghiệm máy đang chạy${B?` (${R.length})`:''}</h2>${mat.length?`<div class="the">Chưa nhận được số từ ${e(mat.join(', '))}.</div>`:''}${B?R.map(chayTN).join('')||'<div class="the">Không có thử nghiệm nào.</div>':'<div class="tai">Đang tải…</div>'}`}
+/* ngach nick dang chay: 2 dong ket luan + viec can de y, bang so nam o kyBang */
+function kySo(){const A=KYD['kiem-soat']?.ds;return A?A.filter(x=>x?.ngach?.length).sort((a,b)=>Object.keys(b.may).length-Object.keys(a.may).length)[0]||0:null}
+function kyLam(){kyLay('kiem-soat');const d=kySo();
+ if(d===null)return '<h2>Ngách nick đang chạy</h2><div class="tai">Đang tính…</div>';
+ if(!d)return '<h2>Ngách nick đang chạy</h2><div class="the">Chưa nhận được số. Chọn lại mục để thử.</div>';
+ const thieu=(d.can||[]).filter(m=>!d.may[m]),lay=(m,n)=>d.ngach.filter(x=>x.loai===m&&(m!=='manh'||x.mot_nick<60)).sort((a,b)=>m==='yeu'?a.kha/a.nick-b.kha/b.nick:b.kha/b.nick-a.kha/a.nick).slice(0,n),
+  dong=x=>`<div class="dong"><b>${e(phCuoi(x.ten))}</b><div class="nho">${x.loai==='tut'?`${f(x.xuong)} nick đang chậm lại, ${f(x.len)} nick nhanh hơn`:`${f(x.kha)} trong ${f(x.nick)} nick lên tốt`}</div></div>`,
+  tot=lay('manh',4),bot=[...lay('tut',2),...lay('yeu',3)].slice(0,4),bt=d.beta||[],bai=bt.reduce((a,b)=>a+b.bai,0),dai=bt.reduce((a,b)=>a+b.dai,0);
+ return `<h2>Ngách nick đang chạy</h2>${thieu.length?`<div class="the">Thiếu số ${e(thieu.join(', '))}, dưới đây chỉ tính máy còn lại.</div>`:''}
+ ${tot.length?`<div class="the"><b class="len">Nên làm thêm</b>${tot.map(dong).join('')}</div>`:''}${bot.length?`<div class="the"><b class="xuong">Nên bớt</b>${bot.map(dong).join('')}</div>`:''}
+ <div class="nho" style="margin:0 2px 12px">Lên tốt là từ 3 follow mỗi ngày. Tính chung cứ 100 nick có ${f(d.kha)} nick lên tốt.</div>
+ ${bt.length&&bai>=5&&dai<bai/2?`<div class="the"><b>Cần để ý</b><div class="dong">${f(bt.length)} nick beta (${bt.map(b=>nk(b.may,b.pid)).join(', ')}) tuần này đăng ${f(bai)} bài, ${dai?`chỉ ${f(dai)} bài`:'chưa có bài nào'} dài trên 1 phút.</div></div>`:''}`}
+function kyBang(){const d=kySo();if(!d)return '';
+ const muc=(m,t)=>{const a=d.ngach.filter(x=>x.loai===m);return a.length?`<h3>${t} (${a.length})</h3>${a.map(kyNgach).join('')}`:''};
+ return `<details class="the" data-k="ks-bang"><summary><b>Số từng ngách</b></summary>${muc('manh','Đang tốt')}${muc('tut','Có dấu hiệu tụt')}${muc('deu','Bình thường')}${muc('yeu','Yếu')}${muc('it_so','Dưới 8 nick, chưa xếp')}
+ <h3>Cách xếp</h3><div class="nho">Đang tốt: tỷ lệ nick lên tốt cao hơn mức chung ít nhất 1,4 lần và không đứng im nhiều hơn.<br>Có dấu hiệu tụt: nick chậm lại nhiều hơn nick nhanh hơn, tệ hơn rõ so với ngách khác, lặp ít nhất 2 trong 3 ngày gần nhất.<br>Yếu: tỷ lệ nick lên tốt chỉ bằng nửa mức chung.<br>Máy chỉ báo, không tự đổi kênh theo bảng này.</div></details>`}
+/* the "nen lam video gi": cach lam lay tu C.cach */
+function kyCach(x,c,mo){const v=x.mau[0];
+ return `<details class="the ky-c" data-k="kc-${e(x.ma)}" ${mo?'open':''}><summary><div class="ky-t"><b>${e(x.ten)}</b><div style="margin-top:4px">${e(c.mot_cau)}</div>
+ <div class="nho">${x.du?`${f(x.khoe)} trong ${f(x.du)} kênh làm loại này có bài dài thường trên 10 nghìn xem.`:''}</div></div></summary>
+ <h3>3 giây đầu</h3><p>${e(c.mo_dau)}</p><h3>Làm từng bước</h3><ol>${c.cac_buoc.map(t=>`<li>${e(t)}</li>`).join('')}</ol>
+ <h3>Lấy cảnh ở đâu</h3><p>${e(c.lay_canh)}</p>${c.can_tranh?`<h3>Tránh</h3><p>${e(c.can_tranh)}</p>`:''}${c.tieu_de.length?`<h3>Tiêu đề mẫu</h3><p>${c.tieu_de.map(e).join('<br>')}</p>`:''}
+ <h3>Xem mẫu</h3>${c.xem.map(y=>`<div class="dong"><a href="https://youtu.be/${encodeURIComponent(y.id)}" target="_blank" rel="noopener">${e(y.ten)}</a><div class="nho">YouTube, ${kyG(y.view)} xem, ${f(y.giay)} giây</div></div>`).join('')}${v?`<div class="dong">${kyU(v.u,v.id)}<div class="nho">TikTok, ${kyG(v.view)} xem, ${f(v.giay)} giây</div></div>`:''}
+ ${kyForm(x)}</details>`}
+const kyForm=x=>ADMIN?`<h3>Bạn làm loại này?</h3><form data-ma="${e(x.ma)}" onsubmit="kyTest(event)"><select name="may" aria-label="Máy">${DS_MAY.map(m=>`<option>${e(m.ma)}</option>`).join('')}</select><input name="pid" inputmode="numeric" placeholder="Số nick, ví dụ 490" aria-label="Số nick"><button class="nut">Theo dõi giúp tôi</button></form><div class="nho">Đăng đủ 8 bài dài, máy sẽ ghi ở đây nên làm tiếp hay đổi. Không đổi gì trên nick.</div>`:'';
 const kyTestThe=x=>`<div class="dong"><b>${nk(x.m.ma,x.pid)} · ${e(x.ten)}</b> <span class="nhan ${kyKL[x.kl][1]}">${kyKL[x.kl][0]}</span>
  <div class="nho">Từ ${e(x.ngay.slice(8)+'/'+x.ngay.slice(5,7))}: ${f(x.dai)} bài dài trên ${f(x.bai)} bài, ${f(x.du)}/8 bài đã qua 48 giờ.${x.tv!=null?` Thường ${kyG(x.tv)} xem, cao nhất ${kyG(x.cao)}.`:''}</div>${ADMIN?`<button class="bo" onclick="kyBo('${e(x.m.goc)}','${e(x.ma)}',${Number(x.pid)})">Bỏ theo dõi</button>`:''}</div>`;
 const kyMuc={test:['Nên test','n-thang'],doi:['Theo dõi thêm','n-som'],bo:['Chưa nên làm','n-thua'],chua:['Chưa đủ đối thủ để chấm','n-ngang']},
@@ -66,15 +67,17 @@ function kyThe(x){const d=x.truoc==null?0:x.diem-x.truoc,nho=x.kenh_nho+x.yt_nho
  ${x.mau.length?`<h3>Bài dài nổ trên TikTok</h3>${x.mau.map(v=>`<div class="dong">${kyU(v.u,v.id)} · <b>${kyG(v.view)} xem</b> · ${f(v.giay)} giây · ${f(v.ngay)} ngày trước<div class="nho">${e(v.chu)}</div></div>`).join('')}`:''}
  ${x.mau_yt.length?`<h3>Kênh YouTube nhỏ đang nổ</h3>${x.mau_yt.map(v=>`<div class="dong"><a href="https://youtu.be/${encodeURIComponent(v.id)}" target="_blank" rel="noopener">${e(v.ten)}</a><div class="nho">${e(v.kenh)}, ${kyG(v.sub)} đăng ký · ${kyG(v.view)} xem · ${f(v.giay)} giây</div></div>`).join('')}`:''}
  <h3>Từ để tìm và gắn thẻ</h3><div class="nho">${e(x.q)} · ${[x.tag0,...x.tag].filter((t,i,a)=>t&&a.indexOf(t)===i).map(t=>'#'+e(t)).join(' ')}</div>
- ${ADMIN?`<h3>Test key này</h3><form data-ma="${e(x.ma)}" onsubmit="kyTest(event)"><select name="may" aria-label="Máy">${DS_MAY.map(m=>`<option>${e(m.ma)}</option>`).join('')}</select><input name="pid" inputmode="numeric" placeholder="Số nick, ví dụ 490" aria-label="Số nick"><button class="nut">Theo dõi test</button></form><div class="nho">Chỉ ghi sổ để chấm bài bạn đăng từ hôm nay, không đổi gì trên nick.</div>`:''}</details>`}
-function veKey(ds){const c=ds.filter(x=>x?.key?.length).sort((a,b)=>b.luc.localeCompare(a.luc))[0],T=ds.flatMap((d,i)=>(d?.test||[]).map(x=>({...x,m:DS_MAY[i]})));
- const nhom=m=>(c?.key||[]).filter(x=>x.muc===m),the=(m,t,mo)=>{const a=nhom(m);return !a.length?'':mo?`<h2>${t} (${a.length})</h2>${a.map(kyThe).join('')}`:`<details class="the" data-k="ky-n-${m}"><summary><b>${t} (${a.length})</b></summary>${a.map(kyThe).join('')}</details>`};
- const dau=`<div class="ky"><div class="ky-p">${[['lam','Đang làm'],['test','Đang test'],['moi','Key mới']].map(([p,t])=>`<button class="${p===KYP?'on':''}" onclick="kyChon('${p}')">${t}</button>`).join('')}</div>`;
- if(KYP==='lam')return dau+kyLam()+'</div>';if(KYP==='test')return dau+kyDangTest(T)+'</div>';
- return dau+` ${!c?'<div class="the">Chưa có số. Máy đang soi đối thủ, xem lại sau 20 phút.</div>':`<div class="nho" style="margin:4px 2px 10px">Key cho video 1 đến 3 phút, soi từ kênh TikTok và YouTube tiếng Anh. Cập nhật ${e(c.luc.slice(11))} ngày ${e(c.luc.slice(8,10)+'/'+c.luc.slice(5,7))}. Bấm từng key để xem đối thủ.</div>
- ${the('test','Nên test',1)}${the('doi','Theo dõi thêm',1)}${the('chua','Chưa đủ đối thủ để chấm')}${the('bo','Chưa nên làm')}${c.chua_soi.length?`<div class="nho">Chưa soi: ${e(c.chua_soi.join(', '))}.</div>`:''}`}
- ${ADMIN?`<div class="the"><b>Thêm key của bạn</b><form data-goc="${e(DS_MAY[0].goc)}" onsubmit="kyThem(event)"><input name="ten" style="flex-basis:100%" maxlength="60" placeholder="Tên, ví dụ: Sửa đồng hồ" aria-label="Tên key"><input name="q" style="flex-basis:100%" maxlength="60" placeholder="Từ tiếng Anh: watch repair" aria-label="Từ tìm tiếng Anh"><button class="nut">Thêm</button></form><div class="nho">Máy soi key mới trong lượt 12:30 kế tiếp.</div></div>`:''}
- <details class="the" data-k="ky-cach"><summary><b>Cách chấm điểm</b></summary><div class="nho">Điểm tối đa 100: bài dài thường ngày của đối thủ (40), kênh TikTok nhỏ có bài dài nổ (20), kênh YouTube nhỏ có bài dài nổ (15), nick nhà mình (25). Thiếu phần nào thì chia lại và ghi rõ.<br>Nên test: từ 50 điểm, ít nhất 2 đối thủ khỏe. Kênh nhỏ là dưới 100.000 follow.<br>Chấm bài test: đủ 8 bài dài qua 48 giờ. Đạt khi bài thường từ 1.000 xem hoặc có 2 bài từ 10.000. Trượt khi thường dưới 300.<br>TikTok không cho biết nước của kênh, máy chỉ lọc theo ngôn ngữ tài khoản. Điểm giúp chọn key để thử, không bảo đảm có view.</div></details></div>`}
+ </details>`}
+function veKey(ds){const c=ds.filter(x=>x?.key?.length).sort((a,b)=>b.luc.localeCompare(a.luc))[0],T=ds.flatMap((d,i)=>(d?.test||[]).map(x=>({...x,m:DS_MAY[i]}))),C=c?.cach||{},may=x=>c.tai_may.includes(x.ma),
+  L=(c?.key||[]).filter(x=>C[x.ma]&&x.khoe>0&&(x.muc==='test'||x.muc==='doi')),tai=L.filter(may).slice(0,3),quay=L.filter(x=>!may(x)).slice(0,4),
+  nhom=(m,t)=>{const a=(c?.key||[]).filter(x=>x.muc===m);return a.length?`<h3>${t} (${a.length})</h3>${a.map(kyThe).join('')}`:''};
+ return `<div class="ky">${T.length?`<h2>Bạn đang làm</h2><div class="the">${T.map(kyTestThe).join('')}</div>`:''}
+ <h2>Nên làm video gì</h2>${tai.length?`<div class="nho" style="margin:0 2px 10px">Làm được trên máy tính, dài 1 đến 3 phút. Bấm vào để xem cách làm.</div>${tai.map((x,i)=>kyCach(x,C[x.ma],i===0)).join('')}`:'<div class="the">Chưa có gợi ý. Máy soi lại lúc 12:30 mỗi ngày.</div>'}
+ ${quay.length?`<h2>Nếu bạn quay được cảnh thật</h2>${quay.map(x=>kyCach(x,C[x.ma])).join('')}`:''}
+ ${kyLam()}<h2>Số chi tiết</h2>${kyBang()}
+ ${c?`<details class="the" data-k="ky-het"><summary><b>Tất cả ${f(c.key.length)} key đã soi</b></summary>${nhom('test','Nên test')}${nhom('doi','Theo dõi thêm')}${nhom('chua','Chưa đủ đối thủ để chấm')}${nhom('bo','Chưa nên làm')}
+ <h3>Cách chấm</h3><div class="nho">Tối đa 100 điểm: bài dài thường ngày của đối thủ (40), kênh TikTok nhỏ có bài dài nổ (20), kênh YouTube nhỏ có bài dài nổ (15), nick nhà mình (25). Thiếu phần nào thì chia lại và ghi rõ.<br>Chấm bài bạn làm: đủ 8 bài dài qua 48 giờ. Đạt khi bài thường từ 1.000 xem hoặc có 2 bài từ 10.000. Trượt khi thường dưới 300.<br>Cập nhật ${e(c.luc.slice(11))} ngày ${e(c.luc.slice(8,10)+'/'+c.luc.slice(5,7))}.</div></details>`:''}
+ ${ADMIN?`<details class="the" data-k="ky-them"><summary><b>Thêm key của bạn</b></summary><form data-goc="${e(DS_MAY[0].goc)}" onsubmit="kyThem(event)"><input name="ten" style="flex-basis:100%" maxlength="60" placeholder="Tên, ví dụ: Sửa đồng hồ" aria-label="Tên key"><input name="q" style="flex-basis:100%" maxlength="60" placeholder="Từ tiếng Anh: watch repair" aria-label="Từ tìm tiếng Anh"><button class="nut">Thêm</button></form><div class="nho">Máy soi key mới trong lượt 12:30 kế tiếp.</div></details>`:''}</div>`}
 """
 
 

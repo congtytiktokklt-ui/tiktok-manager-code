@@ -249,7 +249,7 @@ def viet_cach(ma_ds: list[str] | None = None, toi_da: int = 3) -> None:
     ds = [x for x in ds if ma_ds or not cu.get(x["ma"]) or (hom - dt.date.fromisoformat(cu[x["ma"]]["ngay"])).days >= 14][:toi_da]
     for x in ds:
         yt = sorted(((soi.get(x["ma"]) or {}).get("yt") or {}).get("video") or [], key=lambda v: ((v["sub"] or 9e9) >= NHO_FL, -v["view"])); thay = []
-        for v in yt[:5]:
+        for v in [v for v in yt if v["view"] >= 50000][:5]:   # duoi 50.000 xem thi khong dang hoc theo
             r = ly.xem({"id": v["id"], "title": v["ten"], "view": v["view"], "giay": v["giay"]},
                        "Có đúng chủ đề này không (bắt đầu câu trả lời bằng ĐÚNG hoặc SAI)? Kể từng đoạn theo giây: hình gì, lời đọc hay chữ gì, vì sao không lướt qua. Cảnh lấy từ đâu: tự quay, tư liệu cũ, clip người khác, hoạt hình hay AI?", x["ten"])
             if r.get("loi") or re.match(r"\W*sai", str(r.get("tra_loi") or ""), re.I): continue
@@ -259,6 +259,7 @@ def viet_cach(ma_ds: list[str] | None = None, toi_da: int = 3) -> None:
         cau = ("A Vietnamese beginner edits videos on a computer for US TikTok (61-180 seconds, needs own voiceover, ranking or story to count as original). Topic: " + json.dumps(x["ten"], ensure_ascii=False)
                + "\nWINNING VIDEOS REALLY WATCHED: " + json.dumps([{"ten": v["ten"], "xem": v["view"], "giay": v["giay"], **{k: r.get(k) for k in ("thay_gi", "mo_dau", "vi_sao_giu_nguoi", "kieu", "tra_loi")}} for v, r in thay], ensure_ascii=False)[:9000]
                + "\nWrite how to make ONE such video, only from what those videos show. Plain everyday Vietnamese a non-expert understands, no English jargon (no hook, POV, ASMR, retention). Short sentences. Concrete, not generic. "
+                 "Never claim what TikTok rules or pays. Never tell him to take other people's clips from the web as is: say film it yourself, public archives, licensed stock, or ask the owner. "
                  'Return ONLY JSON: {"mot_cau":"what the video is, max 18 words","mo_dau":"what to show and say in the first 3 seconds, with one example line","cac_buoc":["3 to 5 steps in order, each max 25 words, with seconds"],'
                  '"lay_canh":"where the footage comes from legally and what to add so it is his own work, max 35 words","tieu_de":["2 short English titles"],"can_tranh":"one main mistake or risk, max 25 words"}')
         r, tl, _ = g.gemini_goi([{"text": cau}], viec="luot_ket")

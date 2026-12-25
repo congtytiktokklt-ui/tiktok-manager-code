@@ -406,7 +406,7 @@ noi.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)retu
  if(b.matches('.hoi-lai')){const t=[...tin].reverse().find(x=>x.ai==='ban');if(t)gui(t.chu);return}
  if(b.matches('.chep')){const x=(tin[+b.dataset.i]||{}).chu||'',ok=()=>b.textContent='✅ Đã chép';
   if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(x).then(ok,()=>{});else{const a=document.createElement('textarea');a.value=x;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()}}});
-const co=()=>{o.style.height='auto';o.style.height=Math.min(o.scrollHeight,140)+'px'};
+const co=()=>{o.style.height='auto';o.style.height=Math.min(o.scrollHeight+2,140)+'px'};
 o.addEventListener('input',()=>{co();LS.setItem(khoaNhap(),o.value)});o.enterKeyHint=cam?'enter':'send';
 o.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&!ev.shiftKey&&!cam&&!ev.isComposing){ev.preventDefault();$('#f').requestSubmit()}});
 // iPhone: ban phim mo → khung vua phan nhin thay, an thanh tab (giong chat Claude)
@@ -423,6 +423,6 @@ def trang(qua_internet: bool) -> bytes:
     import web_chat
     go = (f'<form class="go" id="f"><div class="con" id="con" role="status"></div><div class="hang"><textarea id="o" rows="1" maxlength="{CHU_TOI_DA}" placeholder="Hỏi Gemini…" aria-label="Câu hỏi"></textarea>'
           '<button id="nut">Gửi</button></div></form>')
-    return web_app.khung("Chat Gemini", '<div id="noi"><div class="tai">Đang tải…</div></div>', "nc", True, qua_internet,
+    return web_app.khung("Gemini", '<div id="noi"><div class="tai">Đang tải…</div></div>', "nc", True, qua_internet,
                          js=f"const API={json.dumps(API)};" + web_chat.JS_MD + JS, css_them=web_chat.CSS_CHAT + CSS,
                          dau_phai='<button id="xoa" class="xoa" hidden>Xóa</button><button id="moi" class="moi" hidden>＋ Mới</button>', sau_main=go)

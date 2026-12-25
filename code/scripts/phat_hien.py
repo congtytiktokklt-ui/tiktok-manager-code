@@ -14,6 +14,9 @@ from __future__ import annotations
 
 import collections, datetime as dt, json, math, os, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import hashtag_do  # noqa: E402
+
 DA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IT_NHAT, RO, DAU_HIEU = 15, 3.0, 2.3
 DO = {"nhanh": lambda f: f >= 10, "kha": lambda f: f >= 3, "dung": lambda f: f <= .15}   # follow/ngay; dung = toi da 1 follow/tuan
@@ -44,7 +47,7 @@ def rieng() -> dict:
     for lui in range(3):
         ng = dt.date.today() - dt.timedelta(days=lui)
         nay = _doc(ng)
-        if nay: return {"ma": cum.may_nay()["ma_may"], "ngay": ng.isoformat(), "nay": nay, "truoc": _doc(ng - dt.timedelta(days=7)) or [], "studio": _studio()}
+        if nay: return {"ma": cum.may_nay()["ma_may"], "ngay": ng.isoformat(), "nay": nay, "truoc": _doc(ng - dt.timedelta(days=7)) or [], "studio": _studio(), "hashtag": hashtag_do.ban_luu()}
     return {"ma": cum.may_nay()["ma_may"], "ngay": None, "nay": [], "truoc": []}
 
 
@@ -155,7 +158,7 @@ def gop(cac_may: list[dict]) -> dict:
     st = [{"ten": t, "nick": sum(n for n, _ in v), "fl_1k": round(sum(n * f for n, f in v) / sum(n for n, _ in v), 2)} for t, v in st.items() if sum(n for n, _ in v) >= 5]
     return {"may": {m["ma"]: m["ngay"] for m in cac_may if m.get("ngay")}, "nick": len(nay), "nhanh": sum(DO["nhanh"](x["fl"]) for x in nay), "dung": sum(DO["dung"](x["fl"]) for x in nay),
             "ngach": ph, "dac_diem": dd, "khong": khong, "bang": sorted((x for x in bang if x["loai"] == "ngach"), key=lambda x: (-x["nhanh"] / x["nick"], x["dung"] / x["nick"])),
-            "studio": sorted(st, key=lambda x: -x["fl_1k"])}
+            "studio": sorted(st, key=lambda x: -x["fl_1k"]), "hashtag": hashtag_do.gop([m.get("hashtag") for m in cac_may])}
 
 
 # ---------- cho web: may nay + hoi may kia (may kia tat → dung ban da luu, trang ghi ro ngay) ----------

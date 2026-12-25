@@ -33,6 +33,10 @@ TEN_GON = {"xay_nha_2512": "Nick chết lượt xem chuyển sang ngách xây nh
            "gio1208b": "Đăng giờ trưa Mỹ, lần 2", "3bai_0812": "Nick ngôi sao đăng 4 bài thay vì 3 bài mỗi ngày",
            "hashtag_tran75_hashtag": "Thêm hashtag theo chủ đề", "hashtag_tran75_tran": "Cắt video tối đa 75 giây",
            "kenh_nho": "Kênh nguồn dưới 50 nghìn sub", "hashtag_m2": "Hashtag theo chủ đề ở M2"}
+# 25/12: cham bang CHI SO DA HEN TU DAU (cach_so trong tep), khong ep het ve follow/ngay — truoc do thu "tai san" bai hong 4% so 26%
+# ma web van bao "chua ket luan duoc". Thi nghiem moi: ghi "chinh" trong tep, 1 trong cac khoa CHINH; khong ghi = follow/ngay.
+CHINH = {"fl": ("Follow mỗi nick mỗi ngày", "", 1), "hong": ("Bài đăng bị hỏng", "%", -1), "pt_1k": ("Bài đạt từ 1.000 xem", "%", 1), "fl_bai": ("Follow trên mỗi bài đăng được", "", 1)}
+CHINH_CU = {"tai_truoc_2312": "hong", "video_hot_2312": "pt_1k", "clip_dai_2312": "fl_bai"}
 HIEN_CHOT = 21   # ngay: da chot lau hon thi thoi hien
 
 
@@ -64,7 +68,7 @@ def _tu_tep(p, d) -> list[dict] | None:
     ma = os.path.basename(p)[len("thi_nghiem_"):-5]
     chung = {"ma": ma, "ten": d.get("ten") or d.get("gia_thuyet") or ma, "bat_dau": str(d["bat_dau"])[:10],
              "ngay_so": str(d.get("so_ket_qua") or "")[:10], "trang_thai": d.get("trang_thai") or "dang_chay",
-             "nguon": os.path.basename(p), "loai": "nhanh", "cach_so": d.get("cach_so") or d.get("do") or "", "buoc_ap": "", "vao": {}}
+             "nguon": os.path.basename(p), "loai": "nhanh", "chinh": d.get("chinh"), "luc": d.get("bat_dau_luc"), "cach_so": d.get("cach_so") or d.get("do") or "", "buoc_ap": "", "vao": {}}
     nick = [x for x in d.get("nick") or [] if isinstance(x, dict) and x.get("pid") is not None]
     yeu_to = [k for k in ("hashtag", "tran") if nick and all(k in x for x in nick)]
     if yeu_to:   # thiet ke 2x2: moi yeu to 1 so sanh
@@ -114,6 +118,7 @@ def doc(goc: str | None = None) -> tuple[list[dict], list[str]]:
         if r: ra += r
         elif d.get("so_ket_qua") and not da_chot(d.get("trang_thai")): hong.append(ten)
     for t in ra:
+        t["chinh"] = next((k for k in (t.get("chinh"), CHINH_CU.get(t["ma"])) if k in CHINH), "fl")
         t["ten_gon"] = TEN_GON.get(t["ma"], t["ten"]); t["da_chot"] = da_chot(t["trang_thai"]); t["chot"] = loi_chot(t["trang_thai"])
     return [t for t in ra if not (t["da_chot"] and _qua_ngay(t["ngay_so"] or t["bat_dau"], HIEN_CHOT))], hong
 
@@ -192,13 +197,63 @@ def soat_ket_luan(kl, t_truoc, hon_truoc, cheo) -> str:
     return "dinh_cheo" if cheo else kl
 
 
-def bang(w=None) -> dict:
+def bai_dang(t, c) -> dict[int, tuple[int, int]]:
+    """{pid: (bai duoc, bai hong)} tu luc nick vao thi nghiem toi ngay so (post_history ghi gio UTC)."""
+    ra = {}; den = dt.datetime.fromisoformat(t["ngay_so"]).astimezone(dt.timezone.utc).isoformat()[:19] if t["ngay_so"] else "9999"
+    for p in [*t["T"], *t["C"]]:
+        vao = t["vao"].get(p)
+        # co ngay vao rieng: tinh tu hom sau, giong _nhom
+        goc = dt.datetime.fromisoformat(vao) + dt.timedelta(days=1) if vao else dt.datetime.fromisoformat(t.get("luc") or t["bat_dau"])
+        d = dict(c.execute("select result,count(*) from post_history where profile_id=? and substr(posted_at,1,19)>=? and substr(posted_at,1,19)<? group by result",
+                           (p, goc.astimezone(dt.timezone.utc).isoformat()[:19], den)).fetchall())
+        ra[p] = (d.get("success", 0), d.get("failed", 0))
+    return ra
+
+
+def so_chinh(t, w, kv, fl, dang) -> dict | None:
+    """So theo chi so da hen (khac follow/ngay) → {T, C: so hien, nT, nC: so nick tinh duoc, mT, mC: so bai, t (duong = nhom thu tot hon)}."""
+    k = t["chinh"]; o = {}
+    den = t["ngay_so"] or "9999"; fl_cat = {n: v for n, v in fl.items() if n <= den}
+    for g in "TC":
+        gt, tu, mau = [], 0, 0
+        for p in t[g]:
+            ok, hong = dang.get(p, (0, 0)); vao = t["vao"].get(p, t["bat_dau"])
+            if k == "hong": a, b = hong, ok + hong
+            elif k == "pt_1k":
+                vs = [v for r in kv.get(p, []) if vao < (r.get("ngay") or "") <= den and (v := w._view48(r)) is not None]
+                a, b = sum(v >= 1000 for v in vs), len(vs)
+            else:
+                f, ngay = w._fl_ngay(p, vao, fl_cat), max(fl_cat, default=vao)
+                a, b = (None if f is None else f * (dt.date.fromisoformat(ngay) - dt.date.fromisoformat(vao)).days), ok
+            if b and a is not None: gt.append(a / b); tu += a; mau += b
+        he = 100 if CHINH[k][1] == "%" else 1
+        o[g] = round(he * tu / mau, 1) if mau else None; o["n" + g] = len(gt); o["m" + g] = mau
+        o["_" + g] = [math.copysign(math.log1p(abs(x)), x) for x in gt] if k == "fl_bai" else gt
+    _, tt = w._welch(o.pop("_T"), o.pop("_C"))
+    return {**o, "t": round(tt * CHINH[k][2], 2) if tt is not None else None}
+
+
+def thieu_chinh(x) -> list[str]:
+    return [m for ten, g in (("nhóm thử", "T"), ("đối chứng", "C")) if (m := f"{ten} mới có {x['n' + g]} nick đủ số, cần 15" if x["n" + g] < 15 else
+                                                                      f"{ten} mới có {x['m' + g]} bài, cần 30" if x["m" + g] < 30 else "")]
+
+
+def con_bat_lich(t, c) -> dict:
+    bat = {r[0] for r in c.execute("select profile_id from profile_schedules where enabled=1")}
+    return {g: sum(p in bat for p in t[g]) for g in "TC"}
+
+
+def bang(w=None, c=None) -> dict:
     """Bang cho web. w = module web_do (nguon so do + thong ke)."""
     if w is None: import web_do as w
     kv, fl = w.kho_video(), w.fl_theo_ngay()
     ds, hong = doc()
     hom = dt.date.today(); hn = hom.isoformat(); ra = []
     chay = [t for t in ds if not t["da_chot"]]
+    if c is None and chay:
+        try:
+            import db_app; c = db_app.ket_noi()
+        except (Exception, SystemExit): c = None   # app dang sao luu DB: van hien phan con lai
     for t in ds:
         a, b = _nhom(w, t, "T", kv, fl), _nhom(w, t, "C", kv, fl)
         dv, tv = w._welch(a["_log"], b["_log"]); _, tf = w._welch(a["_fl"], b["_fl"])
@@ -212,6 +267,14 @@ def bang(w=None) -> dict:
         d_sau, _ = w._welch(a["_fl"], b["_fl"])
         cheo = [] if t["da_chot"] else lech_cheo(t, chay)
         kl = soat_ket_luan(kl, t_truoc, d_sau - d_truoc if None not in (d_sau, d_truoc) else None, cheo)
+        con, chinh, lich = [] if t["da_chot"] else con_thieu(a, b), None, None
+        if c is not None and not t["da_chot"]:
+            lich = con_bat_lich(t, c)
+            if t["chinh"] != "fl":
+                chinh = so_chinh(t, w, kv, fl, bai_dang(t, c)); con = thieu_chinh(chinh)
+                kl = "thieu_so" if con or T & C else w.ket_luan("fl", None, chinh["t"], du_ngay)
+                if t["chinh"] == "fl_bai": kl = soat_ket_luan(kl, t_truoc, None, cheo)
+        it_nick = min(len(T), len(C)) < 15   # chia it nick tu dau thi doi bao lau cung khong du
         trung = {} if t["da_chot"] else {o["ma"]: n for o in chay if o["ma"] != t["ma"]
                                          and (n := len((T | C) & (set(o["T"]) | set(o["C"]))))}
         ngay_dau = dt.date.fromisoformat(t["bat_dau"])
@@ -223,8 +286,8 @@ def bang(w=None) -> dict:
                      "t_view": round(tv, 2) if tv is not None else None, "t_fl": round(tf, 2) if tf is not None else None,
                      "t_truoc": round(t_truoc, 2) if t_truoc is not None else None,
                      "lech_san": t_truoc is not None and abs(t_truoc) >= 1.96, "trung": trung, "lech_cheo": cheo,
-                     "con_thieu": [] if t["da_chot"] else con_thieu(a, b),
-                     "chi_so_chinh": "fl", "ket_luan": kl, "den_han": du_ngay and not t["da_chot"],
+                     "con_thieu": con, "it_nick": it_nick, "lich": lich, "chinh": chinh, "ten_chinh": CHINH[t["chinh"]][0], "don_vi": CHINH[t["chinh"]][1],
+                     "chi_so_chinh": t["chinh"], "ket_luan": kl, "den_han": du_ngay and not t["da_chot"],
                      "ngay_qua": (hom - ngay_dau).days, "tong_ngay": tong})
     # dang chay truoc (gan den ngay so nhat len dau), da chot sau (moi nhat len dau)
     ra.sort(key=lambda x: x["ngay_so"] or "", reverse=True)
@@ -248,7 +311,9 @@ def doi_nghien_cuu() -> dict:
     return {"sap_thu": [{k: x.get(k, "") for k in ("ma", "ten", "vi_sao", "nhom", "chi_so")} for x in hang
                         if x.get("trang_thai") == "cho_cho"][:3],
             "lan_cuoi": time.strftime("%Y-%m-%d %H:%M", time.localtime(cuoi)) if cuoi else None,
-            "cau_hoi_cho": sum(1 for x in ch if x.get("trang_thai") == "cho")}
+            "cau_hoi_cho": sum(1 for x in ch if x.get("trang_thai") == "cho"),
+            "cau_hoi": sorted(({"hoi": x.get("hoi") or x.get("cau_hoi") or "", "ngay": x.get("ngay") or x.get("ngay_tao") or "", "uu_tien": x.get("uu_tien") or 3}
+                               for x in ch if x.get("trang_thai") == "cho"), key=lambda x: (x["uu_tien"], x["ngay"]))}
 
 
 if __name__ == "__main__":

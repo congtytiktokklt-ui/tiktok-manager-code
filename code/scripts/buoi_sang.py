@@ -214,7 +214,7 @@ def main():
                 chay(os.path.join(S, "theo_doi_thoat_shadow.py"))   # 17/12: do lai nick shadowban 7 ngay/lan, thoat → Can quyet
                 chay(os.path.join(S, "theo_doi_bai_dau.py"))   # 06/12: theo doi co shadow cua nick moi theo gio ke tu bai dau (data/bai_dau/bao_cao.md)
                 chay(os.path.join(S, "ngach_tot_kem.py"))   # 06/12: loc ngach tot/kem theo chu de moi sang (data/ngach_tot_kem_<ddmm>.md)
-                chay(os.path.join(S, "fl_don_bay.py")); chay(os.path.join(S, "lap_nick_bao_ve.py")); chay(os.path.join(S, "bung_no.py")); chay(os.path.join(S, "phan_ngach_noi_dung.py"))   # 14/12 bat nick/video no + phan ngach tieu de that (ngach_noi_dung_<ddmm>.md)   # 07/12 nick ngon cam doi kenh; 06/12 muc tieu cao nhat = tang FL: +fl/nick/ngay theo don bay (data/nghien_cuu/fl_don_bay_<ddmm>.md)
+                chay(os.path.join(S, "hashtag_do.py")); chay(os.path.join(S, "fl_don_bay.py")); chay(os.path.join(S, "lap_nick_bao_ve.py")); chay(os.path.join(S, "bung_no.py")); chay(os.path.join(S, "phan_ngach_noi_dung.py"))   # 14/12 bat nick/video no + phan ngach tieu de that (ngach_noi_dung_<ddmm>.md)   # 07/12 nick ngon cam doi kenh; 06/12 muc tieu cao nhat = tang FL: +fl/nick/ngay theo don bay (data/nghien_cuu/fl_don_bay_<ddmm>.md)
                 chay(os.path.join(S, "soi_khan_gia_studio.py"), "--so", "10"); chay(os.path.join(S, "gio_theo_khan_gia.py"), "--that")   # 07/12 nguoi dung: gio dang theo gio follower hoat dong (Studio), 10 nick/sang, moi nick doc lai sau 6 ngay
             soi_va_xoa_nick_hut()
             sua_loi_nhe()

@@ -123,7 +123,7 @@ def goi() -> dict:
     tn_gon = [{"chinh": x["chi_so_chinh"], "ma": x["ma"], "kl": x["ket_luan"], "so": x["ngay_so"], "view": [x["T"]["view_tv"], x["C"]["view_tv"], x["t_view"]],
                "fl": [x["T"]["fl_ngay"], x["C"]["fl_ngay"], x["t_fl"]],
                "nhom": [[x[k]["tang"],x[k]["nhanh"],x[k]["n_fl"]] for k in ("T","C")],
-               "truoc": [x["T"].get("fl_truoc"), x["C"].get("fl_truoc"), x.get("t_truoc")], "thieu": x.get("con_thieu") or [], "trung": x.get("trung") or {}} for x in tn]
+               "truoc": [x["T"].get("fl_truoc"), x["C"].get("fl_truoc"), x.get("t_truoc")], "thieu": x.get("con_thieu") or [], "it_nick": x.get("it_nick"), "lich": x.get("lich"), "chi_so_hen": x.get("chinh"), "trung": x.get("trung") or {}} for x in tn]
     for x in tn:
         if x["ngay_so"] and x["ngay_so"] <= dt.date.today().isoformat():
             canh.append(("VANG", f"Đến hạn {x['ma']} · {x['ket_luan']} · kiểm mẫu, không nhân rộng khi thiếu số hoặc chưa rõ"))
@@ -207,7 +207,15 @@ if __name__ == "__main__":
     for x in g["lo_nick"]:
         print(f"  {x['lo']} {x['nick']} {x['bat_lich']} {x['bai_ok']}/{x['bai_loi']} {x['nick_do']} {x['khong_xem']}/{x['bai_do']} {x['han_che']} {x['co_fl']} {x['fl_ngay']}")
     print("Thí nghiệm (mã kết_luận ngày_so | view T/C/t | fl T/C/t):")
+    import so_thi_nghiem, phat_hien
+    ch = so_thi_nghiem.doi_nghien_cuu()["cau_hoi"]
+    print(f"CÂU HỎI ĐANG CHỜ {len(ch)} (làm câu đầu tiên hôm nay):", " | ".join(f"[{x['ngay']}] {x['hoi'][:160]}" for x in ch) or "không có")
+    ph = phat_hien.cho_web(); h = ph.get("hashtag") or {}
+    print("Follow/1.000 xem trong Studio, trung vị theo nick, gộp máy (dùng số này, không dùng số tổng vì 1 video nổ kéo lệch):", [(x["ten"], x["fl_1k"], f"{x['nick']} nick") for x in ph.get("studio") or []])
+    if h: print("Hashtag và dịp lớn, % lượt xem so với bài khác cùng nick:", [(x["ten"], x["pt"], x["muc"] or "chưa rõ", f"{x['nick']} nick") for x in h["so_tag"] + h["loai"] + h["dip"]],
+                "| tag tốt", [x["ten"] for x in h["tot"]], "| tag kém", [x["ten"] for x in h["kem"]], "| trái mùa 7 ngày tới", h["trai_mua"], "| dịp sắp tới", h["sap_toi"])
     for x in g["thi_nghiem"]: print(f"  {x['ma']} chính={x['chinh']} {x['kl']} {x['so']} | {x['view']} | {x['fl']} | tăng, ≥10/ngày, mẫu T/C {x['nhom']}"
+                                     f" | chỉ số đã hẹn {x['chi_so_hen']} | quá ít nick {x['it_nick']} | còn bật lịch {x['lich']}"
                                      f" | 7 ngày TRƯỚC T/C/t {x.get('truoc')} | thiếu {x.get('thieu')} | trùng nick {x.get('trung')}")
     print("Chủ đề 3 ngày (tăng/mẫu, follow/ngày TB và trung vị, view TV, %1k view, xu%, trọng số, thử). Tuổi từ bài đầu, tăng và tăng ≥10/ngày trên mẫu. Chỉ tham khảo.")
     for x in g["chu_de"]:

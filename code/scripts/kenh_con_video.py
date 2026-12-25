@@ -55,6 +55,7 @@ def nhip(ds, ids, bay=None):
 
 def ket_luan(cho, bai_ngay, ids, biet, ds_ngay):
     chua = [i for i in ids if i not in biet]
+    if cho >= DU: return {"het": False, "ly_do": f"nick còn {cho} video chờ trong app", "chua_nap": len(chua)}
     if chua and cho + len(chua) >= DU:
         return {"het": False, "ly_do": f"kênh cũ còn {len(chua)} video app chưa nạp", "chua_nap": len(chua)}
     if not ids: return {"het": True, "ly_do": "kênh cũ không còn video nào", "chua_nap": 0}

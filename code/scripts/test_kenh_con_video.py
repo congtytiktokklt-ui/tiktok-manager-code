@@ -12,6 +12,9 @@ class Thu(unittest.TestCase):
     def test_con_video_chua_nap_thi_giu(self):
         self.assertFalse(k.ket_luan(8, 2, [f"d{i}" for i in range(588)], set(), [])["het"])
 
+    def test_con_nhieu_video_cho_thi_giu(self):
+        self.assertFalse(k.ket_luan(117, 1, ["a"], {"a"}, [])["het"])
+
     def test_het_that(self):
         ids = [f"v{i}" for i in range(50)]
         self.assertTrue(k.ket_luan(0, 3, ids, set(ids), ra(100, 200))["het"])

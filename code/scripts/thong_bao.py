@@ -174,6 +174,7 @@ def _tls() -> ssl.SSLContext:
 
 def gui(tieu_de: str, noi: str, duong: str = "/app", chi: str = "", nhan: str = "") -> tuple[int, int]:
     """→ (so may nhan duoc, so may dang ky). chi = chi gui toi 1 endpoint (nut thu)."""
+    if os.environ.get("TTM_TU_DONG") == "nhap": return 0, 0   # 25/12: ban nhap nang cap khong duoc nhan tin cho nguoi dung
     d = _doc(); ds = [(k, x) for k, x in d.get("may", {}).items() if not x.get("bo") and (not chi or x["endpoint"] == chi)]
     if not d.get("khoa") or not ds: return 0, len(ds)
     than = json.dumps({"t": tieu_de[:80], "n": noi[:400], "u": duong, "k": nhan, "l": int(time.time() * 1000)}, ensure_ascii=False).encode()

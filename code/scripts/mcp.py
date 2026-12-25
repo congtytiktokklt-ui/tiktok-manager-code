@@ -39,6 +39,8 @@ QUA_PROXY = {"proxy_refresh", "schedule_trigger", "post_video"}   # lenh app ra 
 def call(name, args=None, timeout=120):
     """01/12: browser_open/browser_close di qua bo dieu phoi (tool_profile/dieu_phoi.py): xin cho theo acc proxy."""
     from tool_profile import dieu_phoi as dp
+    from tool_profile.bao_ve_kenh import chan_tu_dong   # 25/12: phien AI tu chay chi duoc lenh an toan
+    if ld := chan_tu_dong(name): return {"result": {"isError": True, "content": [{"type": "text", "text": ld}]}}
     ps = dp.profiles_trong(args or {})
     p0 = ps[0] if ps else None
     if name not in ("browser_open", "browser_close"):

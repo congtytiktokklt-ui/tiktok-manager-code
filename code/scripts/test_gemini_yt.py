@@ -355,6 +355,7 @@ class ThuGemini(unittest.TestCase):
     def test_gemini_tu_luot(self):
         """25/12: Gemini tu lai; ma la, viec trung, qua tran deu bi bo; vi du bia khong lot vao bai hoc."""
         import luot_youtube as l
+        self.chan(l.diem_x, "ghi_viec", lambda *a: None)
         v = lambda i, c, view: dict(id=i, cid=c, kenh=c, title="t" + i, view=view, giay=20, ngay="2026-12-01")
         goi = []
         self.chan(l, "tim", lambda q: goi.append(q) or [v("a", "A", 5), v("b", "B", 9)])
@@ -371,6 +372,31 @@ class ThuGemini(unittest.TestCase):
         self.chan(g, "gemini_goi", lambda *a, **k: ({"tom_tat": "hay (v1)", "cong_thuc": [{"ten": "c", "vi_du": ["v3", "v9"]}]}, "", ""))
         b = l.ket_luan(s, "de")
         self.assertEqual((b["tom_tat"], [x["id"] for x in b["cong_thuc"][0]["vi_du"]], b["so"]["xem"]), ("hay", ["c"], 2))
+
+    def test_diem_x(self):
+        """25/12 thi nghiem x/VPH: moc bo video moi 2 ngay va chinh no, VPH that can 2 lan do, nhom C khong thay diem."""
+        import datetime as dt
+        import luot_youtube as l
+        d = l.diem_x
+        ngay = lambda n: (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=n)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        ks = [dict(id=f"s{i}", view=1000, dang=ngay(10 + i)) for i in range(9)] + [dict(id="moi", view=9_000_000, dang=ngay(0.5))]
+        nen = d.tinh_nen(ks)
+        self.assertEqual((nen["tv"], nen["n"]), (1000, 9))
+        self.assertEqual(d.diem(20_000, "z", nen), 20.0)
+        self.assertIsNone(d.tinh_nen(ks[:5]))
+        self.assertIsNone(d.vph_that([[0, 100]], 500, 3600))
+        self.assertEqual(d.vph_that([[0, 100]], 500, 4 * 3600), 100.0)
+        self.chan(d, "nen_kenh", lambda c, *a: {"A": nen}); self.chan(d, "ghi_moc", lambda vs: {"a": 7.0})
+        vs = d.cham([dict(id="a", cid="A", view=50_000, ngay="", dang=ngay(5)), dict(id="b", cid="A", view=50_000, ngay="2020-01-01"), dict(id="c", cid="A", view=5, ngay="", dang=ngay(5))])
+        self.assertEqual((vs[0]["x"], vs[0]["vph_that"]), (50.0, 7.0))
+        self.assertTrue(all("x" not in v for v in vs[1:]))
+        self.assertIn("x50 7 views/hour now", d.chu(vs[0])); self.assertEqual(d.chu(vs[1]), "")
+        hoi = []
+        self.chan(d, "ghi_viec", lambda *a: None)
+        self.chan(g, "gemini_goi", lambda parts, **k: hoi.append(parts[0]["text"]) or ({"viec": [], "xong": True}, "", ""))
+        for n in "TC":
+            self.chan(d, "nhom", lambda de: n); l.luot("de", vong=1)
+        self.assertIn("READING THE SCORES", hoi[0]); self.assertNotIn("READING THE SCORES", hoi[1])
 
     def test_luot_nhieu_dot_toi_khi_du_kenh(self):
         import luot_youtube as l

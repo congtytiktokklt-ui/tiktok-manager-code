@@ -136,8 +136,8 @@ def rut_gon(live: dict) -> dict:
 
 
 def may_nay() -> dict:
-    import cum, web_app
-    return {"ma": cum.may_nay()["ma_may"], "luc": time.time(), **rut_gon(web_app.live()), **du_lieu()}
+    import cum, nhat_ky_song, web_app
+    return {"ma": cum.may_nay()["ma_may"], "luc": time.time(), **rut_gon(web_app.live()), **du_lieu(), "nk": nhat_ky_song.du_lieu()}
 
 
 def _hoi(m: dict) -> dict | None:
@@ -244,14 +244,24 @@ function s1(){const o=(k,ten,t,ss='')=>{const x=tong(k);return `<div><b>${t(x.v)
  return `<section class="the tong"><div class="kpi2">${o('fl','follow tăng trong ngày',cong,soVoi(1))}${o('xem_tang','lượt xem trong 24 giờ',cong,soVoi(2))}${o('k1','nick đạt 1.000 follow',f)}${o('k10','nick đạt 10.000 follow',v=>f(v)+(d?'/'+f(d.dich):''))}</div>
  <div class="ghi">${!ng?'Đang chờ số quét sáng nay':(ng===homNay()?'Quét sáng nay':'Quét ngày '+ngv(ng))+(l==null?'':' · '+f(l)+' nick tăng')}${d?.con>=0?' · còn '+f(d.con)+' ngày tới đích':''}</div></section>`}
 const dongTT=(mau,ten,chu,nho,href)=>`<a class="tt" href="${href}"><i class="den ${mau}"></i><span class="g"><b>${ten}</b>${nho?`<small>${nho}</small>`:''}</span><span class="p">${chu}</span><u>›</u></a>`;
-function s2(){const q=demQuyet();
+// 25/12 nhat ky song: dang ket gi, dang lam gi, hom nay da tu lam gi. Cung 1 viec o nhieu may → 1 dong.
+function s6(){const q=demQuyet(),vang=q?`<a class="viec1" href="/can-quyet"><b>${f(q)} việc cần bạn quyết</b><span>Mở ›</span></a>`:'';
+ const lay=k=>MA.flatMap(m=>(Date.now()/1000-(D[m]?.luc||0)>1500?[]:D[m]?.nk?.[k]||[]).map(x=>({...x,m})));if(!ds().some(d=>d?.nk))return vang;
+ const goc=m=>DS_MAY.find(x=>x.ma===m)?.goc||'',xem=x=>ADMIN&&x.chat?` <a href="${goc(x.m)}/chat?c=${encodeURIComponent(x.chat)}">Xem</a>`:'';
+ const gopM=(l,k)=>{const n=new Map();l.forEach(x=>{const y=x.chu+'|'+(k?x[k]:'');n.has(y)?n.get(y).push(x):n.set(y,[x])});return [...n.values()]},ten=l=>l.map(x=>x.m).join(', ');
+ const kt=gopM(lay('ket'),'nho').map(l=>`<div class="nkd kt"><i></i><span><b>${e(l[0].chu)}</b><small>${l.map(x=>x.m+' '+e(x.ct)).join(' · ')}</small><small>${e(l[0].nho)}</small></span></div>`).join('');
+ const dl=gopM(lay('dang')).map(l=>`<div class="nkd${l.some(x=>x.xau)?' kt':''}"><i></i><span><b>${e(l[0].chu)}</b><small>${l.some(x=>x.nho)?l.map(x=>x.m+(x.nho?' · '+e(x.nho.replace('Bài gần nhất lên lúc','bài gần nhất')):'')).join('<br>'):ten(l)}${xem(l[0])}</small></span></div>`).join('');
+ const x=lay('xong').sort((a,b)=>b.gio.localeCompare(a.gio)),n=mo.nk?x.length:3;
+ const xl=x.slice(0,n).map(x=>`<div class="nkd"><u>${e(x.gio)}</u><span><b>${e(x.chu)}</b><small>${x.m}${x.nho?' · '+e(x.nho):''}${xem(x)}</small></span></div>`).join('');
+ return vang+`<section class="the"><h2>Máy đang tự làm gì</h2>${kt?'<h3>Đang kẹt</h3>'+kt:''}${dl?'<h3>Đang làm</h3>'+dl:''}<h3>Hôm nay đã tự làm</h3>${xl||rong}${x.length>3?`<button class="them" data-mo="nk">${mo.nk?'Thu gọn':'Xem thêm '+f(x.length-3)}</button>`:''}</section>`}
+function s2(){
  const dang=MA.map(m=>{const d=D[m];if(!d)return dongTT('vang','Đăng bài '+m,'chưa có số','','/chi-tiet');
   const cu=Date.now()/1000-d.luc>1500,te=d.gan?(d.gan-d.gan_ok)/d.gan:0;
   const [mau,chu]=cu?['do','Mất kết nối, số lúc '+gio(d.luc)]:d.cho?['do',d.cho==='ky'?'Lỗi ký web, máy tự đợi rồi đăng lại':'Nhiều nick không tải được video, máy tự thử lại']:d.gan&&!d.gan_ok?['do','Một giờ qua chưa lên bài nào']:te>=.3?['vang','Một giờ qua lỗi nhiều ('+Math.round(te*100)+'%)']:['xanh',''];
   return dongTT(mau,'Đăng bài '+m,`${f(d.ok)} lên · <span class="${d.loi?'xuong':''}">${f(d.loi)} lỗi</span>`,chu||(d.loi_top?`Hay gặp nhất: ${e(d.loi_top[0].toLowerCase())}`:''),'/chi-tiet')}).join('');
  const can=MA.reduce((a,m)=>a+(D[m]?.dem?.can||0),0),dung=MA.reduce((a,m)=>a+(D[m]?.dem?.dung||0),0),vao=ds().filter(d=>d?.vao),a=vao.reduce((s,d)=>s+d.vao[0],0),b=vao.reduce((s,d)=>s+d.vao[1],0);
  const tn=new Map(ds().flatMap(d=>d?.tn||[]).map(x=>[x[0],x])),gan=[...tn.values()].filter(x=>x[2]).sort((x,y)=>x[2].localeCompare(y[2]))[0];
- return `${q?`<a class="viec1" href="/can-quyet"><b>${f(q)} việc cần bạn quyết</b><span>Mở ›</span></a>`:''}<section class="the"><h2>Tình hình</h2>${dang}
+ return `<section class="the"><h2>Tình hình</h2>${dang}
  ${ds().some(d=>d?.dem)?dongTT(can?'vang':'xanh','Nick cần xử lý',f(can)+' nick',can?'Hết video hoặc lỗi 3 bài liền':'','/nick?nhom=can')+dongTT(dung?'vang':'xanh','Nick đứng im',f(dung)+' nick','Đăng từ 15 bài, 7 ngày không thêm follow','/nick?nhom=dung'):''}
  ${vao.length?dongTT(a<b?'vang':'xanh','Nick mới đăng nhập',f(a)+'/'+f(b),'Các lô trong 14 ngày'+(a<b?', còn '+f(b-a)+' nick chưa vào':''),'/chi-tiet'):''}
  ${tn.size?dongTT('xanh','Thí nghiệm',f(tn.size)+' đang chạy',gan?'Gần nhất chốt ngày '+ngv(gan[2]):'','/nghien-cuu?muc=tn'):''}</section>`}
@@ -263,7 +273,7 @@ function s4(){const no=chon.vd==='no',l=gopTop(chon.vd,no?'tang':'xem');
  return `<section class="the"><h2>Video nhiều lượt xem nhất</h2>${nut('vd',[['no','Đang lên'],['tong','Từ trước tới nay']])}<div>
  ${l.slice(0,5).map((x,i)=>hVid(x,i,no)).join('')||rong}</div><a class="them" href="/nick?nhom=${chon.vd}">Xem tất cả video</a></section>`}
 function veNay(){const t=ds().map(d=>d?.luc).filter(Boolean);if(!t.length)return;
- dat('#s1',s1());dat('#s2',s2());dat('#s5',s5());dat('#s3',s3());dat('#s4',s4());document.getElementById('luc').textContent=gio(Math.max(...t))}
+ dat('#s1',s1());dat('#s6',s6());dat('#s2',s2());dat('#s5',s5());dat('#s3',s3());dat('#s4',s4());document.getElementById('luc').textContent=gio(Math.max(...t))}
 """
 
 JS_NICK = JS_CH + r"""
@@ -278,7 +288,8 @@ function veNay(){const vd=chon.loai==='video',k=vd?chon.vx:chon.nk,tang=k==='fl1
  `<section class="the"><div class="nho">${NH[k][1]}${thieu.length?' · chưa có số '+thieu.join(', '):''}</div>${l.slice(0,n).map(hang).join('')||'<div class="nho rong">Không có gì ở nhóm này.</div>'}${l.length>15?`<button class="them" data-mo="ds">${mo.ds?'Thu gọn':'Xem thêm '+f(l.length-n)}</button>`:''}</section>`)}
 """
 CSS = """
-#noi,#ds,#bd{max-width:1180px;margin:auto}#s1,#s2,#s3,#s4,#s5{min-height:120px}
+.nkd{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:start;padding:7px 0}.nkd i{width:10px;height:10px;border-radius:50%;margin:6px 0 0 4px;background:#16a34a}.nkd.kt i{background:#dc2626}.nkd u{text-decoration:none;font-size:13px;color:#64748b;line-height:21px;font-variant-numeric:tabular-nums}.nkd b{display:block;font-size:15px;font-weight:600;line-height:21px}.nkd small{display:block;font-size:13px;color:#64748b;line-height:1.4;overflow-wrap:anywhere}#s6 h3{font-size:13px;font-weight:600;color:#475569;margin:10px 0 0}#s6 h2+h3{margin-top:2px}
+#noi,#ds,#bd{max-width:1180px;margin:auto}#s6,#s1,#s2,#s3,#s4,#s5{min-height:120px}
 .tong{background:#103c40;color:#fff}.kpi2{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
 .kpi2 b{display:block;font-size:27px;line-height:1.2;font-variant-numeric:tabular-nums}.kpi2 div:first-child b{color:#86efcd}.kpi2 span,.ghi{font-size:13px;color:#d5ebe8}.kpi2 em{display:block;font:600 13px/1.5 system-ui;color:#86efcd}
 .ghi{margin-top:14px;border-top:1px solid #ffffff30;padding-top:10px}
@@ -306,5 +317,5 @@ def nhung(phan_: str) -> str:
 
 def trang(admin: bool, qua_internet: bool) -> bytes:
     import web_app
-    than = '<div id="noi"><div id="s1"></div><div class="doi"><div id="s2"></div><div id="s5"></div><div id="s3"></div><div id="s4"></div></div></div>'
+    than = '<div id="noi"><div id="s1"></div><div class="doi"><div id="s6"></div><div id="s2"></div><div id="s5"></div><div id="s3"></div><div id="s4"></div></div></div>'
     return web_app.khung("Hôm nay", than, "app", admin, qua_internet, js=nhung("") + JS + JS_CHAY, css_them=CSS, dau_phai='<span class="phu" id="luc"></span>')

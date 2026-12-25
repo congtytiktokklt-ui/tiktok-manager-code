@@ -990,7 +990,7 @@ class XuLy(BaseHTTPRequestHandler):
             except ValueError as loi: r = {"tb": str(loi)}
             return self._gui(200, json.dumps(r, ensure_ascii=False).encode(), "application/json; charset=utf-8")
         f = {k: v[0] for k, v in parse_qs(than.decode("utf-8", "replace")).items()}
-        if u.path in ("/app/api/quyet", "/app/api/lenh", "/app/api/gemini-duyet", "/app/api/gemini-them-viec", "/app/api/thong-bao", "/app/api/key"):   # 12/12: web nhieu quyen — CHI ADMIN (noi bo = tin cay)
+        if u.path in ("/app/api/quyet", "/app/api/lenh", "/app/api/gemini-duyet", "/app/api/gemini-them-viec", "/app/api/thong-bao", "/app/api/key", "/app/api/nang-cap-lui"):   # 12/12: web nhieu quyen — CHI ADMIN (noi bo = tin cay)
             ai = "noi_bo"
             if net:
                 x = web_quyen.tra(self._cookie())
@@ -1003,6 +1003,9 @@ class XuLy(BaseHTTPRequestHandler):
                      if u.path == "/app/api/gemini-duyet"
                      else wa.gemini_them_viec(f.get("kieu", "chu_de"), f.get("noi_dung", ""), ai))
                 return self._gui(200, json.dumps(r, ensure_ascii=False).encode(), "application/json; charset=utf-8")
+            if u.path == "/app/api/nang-cap-lui":   # 25/12: quay lai truoc ban nang cap dem
+                import nang_cap
+                return self._gui(200, json.dumps(nang_cap.bam(f.get("ma", ""), True, lui=True), ensure_ascii=False).encode(), "application/json; charset=utf-8")
             if u.path == "/app/api/key":   # 25/12: ghi so test / them key
                 import web_key
                 return self._gui(200, json.dumps(web_key.luu(f), ensure_ascii=False).encode(), "application/json; charset=utf-8")
@@ -1025,7 +1028,7 @@ class XuLy(BaseHTTPRequestHandler):
         if u.path in ("/chat/api/gui", "/chat/api/dung"):
             import web_chat as wc
             if u.path == "/chat/api/dung": return self._gui(200, json.dumps({"tb": wc.dung(f.get("id", ""), f.get("bo_cho") == "1")}).encode(), "application/json")   # 20/12: bo_cho = bo tin dang xep hang
-            cid, tb = wc.gui(f.get("id") or None, f.get("chu", ""), f.get("mo", "sonnet"), f.get("nghi", "medium"), f.get("anh", "").split(","))
+            cid, tb = wc.gui(f.get("id") or None, f.get("chu", ""), f.get("mo", "sonnet"), f.get("nghi", "medium"), f.get("anh", "").split(","), "" if net else f.get("che_do", ""))
             return self._gui(200, json.dumps({"id": cid if tb == "ok" else None, "tb": tb}, ensure_ascii=False).encode(), "application/json; charset=utf-8")
         if u.path == "/xin-vao" and net:
             cu = web_quyen.tra(self._cookie())
@@ -1129,6 +1132,12 @@ class XuLy(BaseHTTPRequestHandler):
             import web_chat_gemini as wg
             if u.path == "/nghien-cuu/chat": return self._gui(200, wg.trang(net))
             return self._gui(200, json.dumps(wg.api(u.path[len(wg.API):], {k: v[0] for k, v in parse_qs(u.query).items()}), ensure_ascii=False).encode(), "application/json; charset=utf-8")
+        if u.path in ("/app/api/nang-cap", "/app/api/nang-cap-anh"):   # 25/12: ban nang cap may tu soan dem — chi admin
+            if self._qua_net() and getattr(self, "_vai", None) != "chu": return self._gui(403, b"403", "text/plain")
+            import nang_cap
+            if u.path == "/app/api/nang-cap": return self._gui(200, json.dumps(nang_cap.cho_web(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
+            q = parse_qs(u.query); b = nang_cap.anh(q.get("ma", [""])[0], q.get("ten", [""])[0])
+            return self._gui(200, b, "image/jpeg") if b else self._gui(404, b"404", "text/plain")
         if u.path in ("/app", "/chi-tiet", "/app/api/nay", "/app/api/hom-nay", "/can-quyet", "/them", "/app/api/live", "/app/api/do", "/nghien-cuu",
                       "/app/api/thi-nghiem", "/app/api/chu-de", "/app/api/phat-hien", "/app/api/key", "/app/api/kiem-soat", "/app/api/lo", "/app/api/gemini", "/app/api/han-muc", "/app/api/thong-bao"):   # 12/12: app dien thoai
             import web_app as wa

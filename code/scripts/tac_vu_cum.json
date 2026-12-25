@@ -362,6 +362,8 @@
    "gioi_han_phut": 10,
    "hien": "Canh nick kẹt",
    "mo_ta": "Tìm nick không đăng được, nguồn video chết"
-  }
+  },
+  {"ten": "tu xu ly den do", "may": "ca", "lenh": "scripts\\tu_xu_ly.py --that", "log": "data\\tu_xu_ly\\log.txt", "kieu": "lap", "gio": "00:10", "moi_phut": 30, "lech_may": 5, "gioi_han_phut": 10, "ghi_chu": "25/12 nguoi dung duyet: do 2 lan kiem lien → giao 1 phien Claude qua chat web, toi da 3 lan/ngay/may", "hien": "Tự xử lý khi đèn đỏ", "mo_ta": "Mục nào đỏ hai lần kiểm liền thì gọi AI tìm nguyên nhân và sửa, tối đa 3 lần mỗi ngày"},
+  {"ten": "nang cap dem", "may": "mot", "viec": "nang_cap", "lenh": "scripts\\nang_cap.py dem --that", "log": "data\\nang_cap\\log.txt", "kieu": "ngay", "gio": "01:10", "gioi_han_phut": 240, "ghi_chu": "25/12 nguoi dung duyet: moi dem AI soan 1 ban nang cap tren ban nhap, may kiem, cho nguoi dung bam Ap dung", "hien": "Tự nâng cấp ban đêm", "mo_ta": "AI soạn một bản cải tiến web hoặc công cụ, thử kỹ rồi chờ bạn bấm Áp dụng"}
  ]
 }

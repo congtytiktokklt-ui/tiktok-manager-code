@@ -506,6 +506,7 @@ def giu_nhanh(nhanh):
 
 
 def chay(that=False) -> int:
+    if cum.la_ban_nhap(): print("Bản nháp nâng cấp không được đồng bộ sang máy khác."); return 3   # 25/12
     ma = ma_may(); rieng = f"may-{ma}"
     print(f"[{time.strftime('%d/%m %H:%M')}] KHO CHUNG — may {ma} ({'THAT' if that else 'THU'})")
     os.makedirs(THU_MUC, exist_ok=True)

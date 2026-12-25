@@ -90,6 +90,7 @@ def lenh_tao_task(t: dict, so: int, py: str, pyw: str) -> str:
 
 
 def tao_tac_vu(that: bool, ma: str | None = None) -> None:
+    if cum.la_ban_nhap(): print("Bản nháp không được tạo task Windows."); return   # 25/12
     so = cum.so_may(ma or cum.may_nay()["ma_may"])
     py, pyw = tim_py()
     ds = json.load(open(os.path.join(S, "tac_vu_cum.json"), encoding="utf-8"))["ds"]

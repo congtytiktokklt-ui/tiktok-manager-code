@@ -17,6 +17,22 @@ def danh_sach():
     except (OSError, ValueError): return {}
 
 
+# 25/12: phien AI tu chay (khong co nguoi ngoi canh) mang bien TTM_TU_DONG → chi duoc goi lenh trong danh sach nay.
+# "sua" = tu_xu_ly.py (den do): doc + dang lai bai + go proxy. "nhap" = nang_cap.py (soan ban nang cap): chi doc.
+CHI_DOC = {"profiles_list", "folders_list", "browser_running", "nord_accounts", "nord_servers", "post_status", "post_history", "autopost_status",
+           "autopost_channels", "autopost_profile", "autopost_history", "schedule_dashboard", "schedule_get", "get_job", "list_jobs", "app_info"}
+TU_SUA = CHI_DOC | {"profiles_get", "proxy_lookup", "proxy_refresh", "browser_open", "browser_close", "browser_screenshot", "browser_read", "browser_goto",
+                    "browser_scroll", "browser_wait", "check_account", "check_info", "check_violations_detail", "check_user", "check_post", "schedule_trigger"}
+
+
+def chan_tu_dong(ten):
+    """Ly do chan khi AI tu chay goi lenh ngoai danh sach; None = cho. Phien co nguoi dung khong co bien nay → khong anh huong."""
+    kieu = os.environ.get("TTM_TU_DONG", "")
+    if not kieu or ten in (TU_SUA if kieu == "sua" else CHI_DOC): return None
+    return (f"MÁY TỰ CHẠY không được dùng lệnh {ten}. Đổi kênh, bật/tắt lịch, chuyển thư mục, xoá, sửa nick phải hỏi người dùng: "
+            "đưa vào Cần quyết rồi dừng.")
+
+
 def ly_do_chan(ten, tham_so):
     """Tra ve chuoi ly do neu phai chan, None neu cho."""
     if ten != "schedule_save" or not isinstance(tham_so, dict): return None

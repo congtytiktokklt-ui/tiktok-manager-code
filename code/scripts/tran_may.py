@@ -4,10 +4,10 @@ Lay so NHO NHAT trong CPU, RAM, o dia. Tinh 1 lan/ngay, nho o data/cong_ty/tran_
 
     py -X utf8 scripts/tran_may.py [--lai]
 
-He so do that 20-22/12 (2x Xeon E5-2680 v4, 64 GB), la UOC TINH tu mau ngan → do lai bang do_muot.py khi so nick tang:
-  CPU  : 472 giay-luong/bai (M2, gom ca trinh duyet; M1 322 khi khong mo trinh duyet), dung toi da 70%, gio cao diem = 1,65 x TB
+He so do that 20-25/12 (2x Xeon E5-2680 v4, 64 GB, card GTX 1050 Ti), la UOC TINH tu mau ngan → do lai bang do_muot.py khi so nick tang:
+  CPU  : 262 giay-luong/bai dang duoc (25/12 dung video bang card: M1 262, M2 230, gom moi thu dang chay; truoc khi co card 472), dung toi da 70%, gio cao diem = 1,65 x TB
   RAM  : ~20 MB/nick (M1 dang dung 23 GB cho 1.130 nick, gom ca Windows va app khac), dung toi da 85%
-  O dia: ~60 MB/nick khi don cache moi tuan (task 'don cache CN 15h10'), chua lai 25 GB
+  O dia: ~60 MB/nick khi don cache 2 lan/tuan (task 'don cache CN 15h10' + 'don cache T4 15h10'; M1 25/12 ~13 MB/nick/ngay, don 1 lan/tuan thi ~100 MB/nick), chua lai 25 GB
 """
 import datetime as dt, json, os, random, shutil, sys, time
 import psutil
@@ -15,7 +15,7 @@ S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.pat
 import db_app
 
 TEP = os.path.join(DA, "data", "cong_ty", "tran_may.json")
-CPU_BAI, CPU_DUNG, HE_SO_DINH = 472, 0.70, 1.65
+CPU_BAI, CPU_DUNG, HE_SO_DINH = 262, 0.70, 1.65
 RAM_NICK_GB, RAM_DUNG = 0.020, 0.85
 DIA_NICK_GB, DIA_CHUA_GB = 0.060, 25
 

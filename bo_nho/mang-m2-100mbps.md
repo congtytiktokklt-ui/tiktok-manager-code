@@ -1,6 +1,6 @@
 ---
 name: mang-m2-100mbps
-description: "20/12 đo lúc máy làm việc — nghẽn duy nhất là card mạng M2 chỉ chạy 100 Mbps (dây/cổng), lúc đăng video ping 1→400 ms, web chậm; CPU/RAM/đĩa dư; chờ người dùng thay dây"
+description: "25/12 ĐÃ HẾT (card M2 đạt 1 Gbps). Cũ: 20/12 đo lúc máy làm việc — nghẽn duy nhất là card mạng M2 chỉ chạy 100 Mbps (dây/cổng), lúc đăng video ping 1→400 ms, web chậm; CPU/RAM/đĩa dư; chờ người dùng thay dây"
 metadata:
   node_type: memory
   type: project
@@ -14,3 +14,5 @@ Giờ đăng bài M2 dày: 0h–11h và 18h–23h; 13h–17h gần như 0 bài �
 
 **Why:** người dùng nhìn web trên điện thoại — web chậm khi máy bận vì đường mạng, không phải vì máy yếu.
 **How to apply:** người dùng báo đã thay dây → kiểm `Get-NetAdapter` LinkSpeed M2 = 1 Gbps rồi đo lại `do_muot.py` giờ dày, xong `cho_duyet.py xong day_mang_m2`. Máy lag lần sau: chạy do_muot trước khi đoán. Liên quan [[mat-dien-va-che-do-nguon]].
+
+**Cập nhật 25/12/2026:** `Get-NetAdapter` M2 báo "Ethernet 2" 1 Gbps, đo 19:19–19:42 ping modem lớn nhất 2 ms → nghẽn dây đã hết, đừng nhắc thay dây nữa.

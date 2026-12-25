@@ -84,6 +84,10 @@ class NamIm(unittest.TestCase):
                 kq = ni.cuu(True, lambda c, p: (p == 1, "Sign in to confirm you're not a bot")); self.assertEqual((kq["hen"], kq["con"], kq["cho_phep"]), ([1], [4], [2, 3])); self.assertEqual(hen, [(tm, [1], 0)])
                 self.assertEqual({k: v for k, v in json.load(open(os.path.join(tm, "trang_thai.json"), encoding="utf-8"))["1"].items() if k in ("luu", "canh", "bat", "loi")}, {"luu": "ok", "canh": [], "bat": "de_tat"})
 
+    def test_chay_trong_web(self):   # pythonw: sys.stdout = None
+        r = subprocess.run([sys.executable, "-X", "utf8", "-c", "import sys;sys.path.insert(0,'scripts');sys.stdout=None\nimport nick_nam_im,hen_bat_lich,db_app"], cwd=DA, capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr[-400:])
+
     def test_ke_hoach_thieu_kenh(self):
         import gan_kenh_moi as gk
         self.assertEqual(gk.loc_ke_hoach_cu([{"pid": 7}], {}, {7})[1], {7: "kế hoạch thiếu kênh"})

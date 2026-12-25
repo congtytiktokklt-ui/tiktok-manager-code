@@ -11,7 +11,7 @@ Nick chua bat duoc thi thu lai moi gio; qua han 24 gio van chua bat -> ghi "can_
 """
 import json, os, sys, datetime as dt
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
-sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
+if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)   # web chay bang pythonw: khong co stdout
 import so_an_toan
 TEP = os.path.join(DA, "data", "hen_bat_lich.json")
 LOG = os.path.join(DA, "data", "hen_bat_lich_log.txt")

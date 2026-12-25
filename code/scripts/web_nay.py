@@ -205,10 +205,10 @@ JS_CH = r"""
 const f=n=>n==null?'…':Number(n).toLocaleString('vi-VN'),e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const gon=n=>n==null?'…':n>=1e6?(n/1e6).toLocaleString('vi-VN',{maximumFractionDigits:1})+' tr':n>=1e4?f(Math.round(n/1e3))+'k':f(n),cong=n=>n==null?'…':(n>0?'+':'')+(n>=1e6?gon(n):f(n)),ngv=s=>s?s.slice(8,10)+'/'+s.slice(5,7):'';
 const homNay=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'}).format(new Date()),gio=t=>new Date(t*1000).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
-let D={...BAN_DAU.may},chon={fl:'fl1',vd:'no',bd:'1',may:'',loai:'nick',nk:'fl1',vx:'no'},mo={};
+let D={...BAN_DAU.may},chon={fl:'fl1',vd:'no',bd:'1',bm:'',may:'',loai:'nick',nk:'fl1',vx:'no'},mo={};
 const HOP={fl:['fl1','fl7'],vd:['no','tong'],bd:['1','2','3'],loai:['nick','video'],nk:['fl1','fl7','sap','nhieu','dung','can'],vx:['no','moi','tong']};
 const MA=DS_MAY.map(m=>m.ma),ds=()=>MA.map(m=>D[m]);
-try{const c=JSON.parse(localStorage.getItem('chonNay')||'{}');Object.keys(HOP).forEach(k=>{if(HOP[k].includes(c[k]))chon[k]=c[k]});if(MA.includes(c.may))chon.may=c.may}catch(x){}
+try{const c=JSON.parse(localStorage.getItem('chonNay')||'{}');Object.keys(HOP).forEach(k=>{if(HOP[k].includes(c[k]))chon[k]=c[k]});['may','bm'].forEach(k=>{if(MA.includes(c[k]))chon[k]=c[k]})}catch(x){}
 // 2 may thay nhau tra trang, so lech nhau vai phut → giu ban moi nhat da thay, so khong nhay lui
 const nhoSo=()=>{try{const K='v1|nay|'+PHAN,c=JSON.parse(localStorage.getItem(K)||'{}'),nay=Date.now()/1000+90;MA.forEach(m=>{const x=c[m];if(x?.luc<nay&&x.ma===m&&(!D[m]||x.luc>D[m].luc))D[m]=x});localStorage.setItem(K,JSON.stringify(D))}catch(x){}};nhoSo();
 const tong=k=>{const c=MA.filter(m=>Number.isFinite(D[m]?.[k]));return{v:c.length?c.reduce((a,m)=>a+D[m][k],0):null,rieng:c.length&&c.length<MA.length?' (chỉ '+c.join(', ')+')':''}};
@@ -219,12 +219,12 @@ const hNick=(x,i,phai,ghi)=>`<a class="hang" href="/nick?may=${x.may}&id=${x.pid
 const hVid=(x,i,no)=>`<a class="hang" ${x.at?`href="https://www.tiktok.com/@${encodeURIComponent(x.at)}/video/${e(x.ma)}" target="_blank" rel="noopener"`:''}><i>${i+1}</i><span class="g"><b>${e((x.chu||'').replace(/#\S+/g,'').trim()||'Không rõ tiêu đề')}</b><small>${x.may} #${x.pid}${x.at?' · @'+e(x.at):''}</small></span><span class="p"><b>${gon(x.xem)}</b><small class="${no?'len':''}">${no?'+'+gon(x.tang):ngv(x.tao)}</small></span></a>`;
 // bieu do cot 14 ngay, cong cac may. Ngay thieu 1 may (may do truoc do da co so) → cot nhat, khong gia vo la tong.
 let cotChon=null;
-function cot(vt,mau){const n=new Map();MA.forEach(m=>(D[m]?.ngay14||[]).forEach(r=>{if(!n.has(r[0]))n.set(r[0],{});if(r[vt]!=null)n.get(r[0])[m]=r[vt]}));
- const N=[...n.keys()].sort().slice(-14),dau={};MA.forEach(m=>dau[m]=N.find(d=>n.get(d)[m]!=null));
- return N.map(d=>{const v=n.get(d),k=Object.keys(v);return{d,v:k.length?k.reduce((a,m)=>a+v[m],0):null,thieu:MA.filter(m=>!D[m]?.ngay14||dau[m]&&d>=dau[m]&&v[m]==null)}})}
-function bieuDo(vt,ten){const c=cot(vt),mx=Math.max(1,...c.map(x=>x.v||0)),W=336,H=112,b=W/Math.max(c.length,1),i=cotChon!=null&&c[cotChon]?cotChon:c.length-1,x=c[i];
+function cot(vt,may=''){const LM=MA.filter(m=>!may||m===may), n=new Map();MA.forEach(m=>(D[m]?.ngay14||[]).forEach(r=>{if(!n.has(r[0]))n.set(r[0],{});if(r[vt]!=null)n.get(r[0])[m]=r[vt]}));
+ const N=[...n.keys()].sort().slice(-14),dau={};LM.forEach(m=>dau[m]=N.find(d=>n.get(d)[m]!=null));
+ return N.map(d=>{const v=n.get(d),k=LM.filter(m=>v[m]!=null);return{d,rieng:v,v:k.length?k.reduce((a,m)=>a+v[m],0):null,thieu:LM.filter(m=>!D[m]?.ngay14||dau[m]&&d>=dau[m]&&v[m]==null)}})}
+function bieuDo(vt,ten,may=''){const so=v=>v==null?'chưa có số':cong(v).replace(/^\+/,vt===3?'':'+'),c=cot(vt,may),mx=Math.max(1,...c.map(x=>x.v||0)),W=336,H=112,b=W/Math.max(c.length,1),i=cotChon!=null&&c[cotChon]?cotChon:c.length-1,x=c[i];
  if(!c.some(x=>x.v))return rong;
- return `<div class="docso"><b>${x.v==null?'Không đo được':cong(x.v).replace(/^\+/,vt===3?'':'+')}</b> ${ten} · ${x.d===homNay()?'hôm nay':'ngày '+ngv(x.d)}${x.thieu.length?' · thiếu '+x.thieu.join(', '):''}</div>
+ return `<div class="docso"><b>${x.v==null?'Không đo được':so(x.v)}</b> ${ten}${may?' '+may:''} · ${x.d===homNay()?'hôm nay':'ngày '+ngv(x.d)}${x.thieu.length?' · thiếu '+x.thieu.join(', '):''}${!may&&MA.length>1?`<div class="tach">${MA.map(m=>`<span>${m} <b>${so(x.rieng[m])}</b></span>`).join('')}</div>`:''}</div>
  <svg viewBox="0 0 ${W} ${H+16}" role="img" aria-label="${ten} ${c.length} ngày gần nhất">${c.map((y,k)=>{const h=y.v?Math.max(3,y.v/mx*H):0;return `<g data-cot="${k}"><rect x="${k*b}" y="0" width="${b}" height="${H+16}" fill="transparent"/><rect x="${k*b+2}" y="${H-h}" width="${b-4}" height="${h}" rx="4" fill="${k===i?'#0b6b5c':'#8ccabd'}" opacity="${y.thieu.length?.45:1}"/>${k%3===(c.length-1)%3?`<text x="${k===c.length-1?W-1:k*b+b/2}" y="${H+13}" text-anchor="${k===c.length-1?'end':'middle'}" font-size="11" fill="#64748b">${ngv(y.d)}</text>`:''}</g>`}).join('')}</svg>`}
 document.addEventListener('click',ev=>{const g=ev.target.closest('[data-cot]');if(g){cotChon=+g.dataset.cot;return veNay()}
  const b=ev.target.closest('.chon button,.them');if(!b)return;
@@ -255,7 +255,7 @@ function s2(){const q=demQuyet();
  ${ds().some(d=>d?.dem)?dongTT(can?'vang':'xanh','Nick cần xử lý',f(can)+' nick',can?'Hết video hoặc lỗi 3 bài liền':'','/nick?nhom=can')+dongTT(dung?'vang':'xanh','Nick đứng im',f(dung)+' nick','Đăng từ 15 bài, 7 ngày không thêm follow','/nick?nhom=dung'):''}
  ${vao.length?dongTT(a<b?'vang':'xanh','Nick mới đăng nhập',f(a)+'/'+f(b),'Các lô trong 14 ngày'+(a<b?', còn '+f(b-a)+' nick chưa vào':''),'/chi-tiet'):''}
  ${tn.size?dongTT('xanh','Thí nghiệm',f(tn.size)+' đang chạy',gan?'Gần nhất chốt ngày '+ngv(gan[2]):'','/nghien-cuu?muc=tn'):''}</section>`}
-function s5(){const T={1:'follow',2:'lượt xem',3:'bài lên'};return `<section class="the"><h2>14 ngày gần đây</h2>${nut('bd',[['1','Follow'],['2','Lượt xem'],['3','Bài đăng']])}${bieuDo(+chon.bd,T[chon.bd])}</section>`}
+function s5(){const T={1:'follow',2:'lượt xem',3:'bài lên'};return `<section class="the"><h2>14 ngày gần đây</h2>${nut('bd',[['1','Follow'],['2','Lượt xem'],['3','Bài đăng']])}${MA.length>1?nut('bm',[['','Cả '+MA.length+' máy'],...MA.map(m=>[m,'Chỉ '+m])],'loc-may'):''}${bieuDo(+chon.bd,T[chon.bd],chon.bm)}</section>`}
 function s3(){const l=gopTop(chon.fl,'tang');
  return `<section class="the"><h2>Nick tăng follow nhiều nhất</h2>${nut('fl',[['fl1','1 ngày'],['fl7','7 ngày']])}<div>
  ${l.slice(0,5).map((x,i)=>hNick(x,i,`<b class="len">+${f(x.tang)}</b><small>${f(x.fl)} follow</small>`)).join('')||rong}</div><a class="them" href="/nick?nhom=${chon.fl}">Xem tất cả nick</a></section>`}
@@ -293,7 +293,7 @@ CSS = """
 .hang i{font-style:normal;color:#94a3b8;font-size:14px;text-align:center}.hang small{color:#64748b;font-size:13px;display:block}.hang .g{min-width:0}
 .hang .g>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hang .g b{display:block;font-size:15px;font-weight:600}.hang .g .canh{white-space:normal;color:#92400e}.hang .p{text-align:right;font-variant-numeric:tabular-nums}.hang .p b{font-size:16px}.hang small.len{color:#16a34a}
 .them{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;border:0;border-top:1px solid #f1f5f9;background:none;color:#125d55;font:600 14px system-ui;cursor:pointer;text-decoration:none}.rong{padding:14px 0}
-.docso{font-size:14px;color:#475569;margin:6px 0 8px}.docso b{font-size:20px;color:#0f172a;font-variant-numeric:tabular-nums}svg{width:100%;height:auto;display:block;touch-action:manipulation}[data-cot]{cursor:pointer}
+.docso{font-size:14px;color:#475569;margin:6px 0 8px}.docso b{font-size:20px;color:#0f172a;font-variant-numeric:tabular-nums}.docso .tach{display:flex;gap:18px;margin-top:2px}.docso .tach b{font-size:14.5px}svg{width:100%;height:auto;display:block;touch-action:manipulation}[data-cot]{cursor:pointer}
 .doi{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 16px;align-items:start}
 @media(min-width:800px){.kpi2{grid-template-columns:repeat(4,1fr)}}
 """

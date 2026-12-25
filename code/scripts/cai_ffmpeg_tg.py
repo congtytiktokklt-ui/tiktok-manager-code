@@ -47,10 +47,15 @@ def buoc():
     L.ps(f"Get-Process {L.TEN_TIEN_TRINH} | % {{ [void]$_.CloseMainWindow() }}")
     while L.pid_app() and time.time() - t0 < 90: time.sleep(0.5)
     if L.pid_app(): ghi("DUNG: app khong thoat, khong giet, chua doi gi"); return 2
-    loi = None
+    loi = None; import card_do_hoa as C
     try: go_tep() if GO else lap_tep()
     except Exception as e: loi = e; ghi(f"LOI, da tra tep goc: {e}")
-    import card_do_hoa as C
+    if not GO and not loi and C.KHOA not in C.cau_hinh():   # may chua co dong ep dung card: them dung 1 dong luc app dong
+        try:
+            C.sao_luu("sau_khi_tat.db")
+            if L.pid_app(): raise RuntimeError("app da bi mo lai, khong ghi")
+            C.ghi_dong(C.db_app.DB)
+        except Exception as e: loi = e; ghi(f"LOI them dong cai dat, khong doi gi trong DB: {e}")
     song = True if L.pid_app() else C.mo_app()
     ghi(f"{'app chay lai' if song else 'APP CHUA TRA LOI'} sau {time.time() - t0:.0f} giay; dang lap: {da_lap()}; {C.cau_hinh()}")
     return 0 if song and not loi else 3

@@ -199,8 +199,12 @@ main>*{max-width:860px;margin-inline:auto}.luuy{color:#995006;font-size:14px;fon
 """
 
 
-def trang(admin: bool, qua_internet: bool) -> bytes:
+def trang(admin: bool, qua_internet: bool, tim_nick: bool = True) -> bytes:
     import web_app
     than = ('<form class="timnick" onsubmit="timNick(event)"><input id="tim" placeholder="Số nick, @TikTok hoặc kênh" aria-label="Tìm nick" enterkeyhint="search" autocapitalize="off">'
             '<button class="nut">Tìm</button></form><div id="kq"></div>')
-    return web_app.khung("Tìm nick", than, "them", admin, qua_internet, js=JS, css_them=CSS)
+    if not tim_nick:   # 25/12: tab Nick = danh sach theo nhom, co san so nhu trang Hom nay
+        import web_nay as n
+        than = than.replace(' onsubmit="timNick(event)"', ' action="/nick"').replace('<input id="tim"', '<input name="tim"').replace('<div id="kq"></div>', '<div id="ds"></div>')
+        return web_app.khung("Nick", than, "nick", admin, qua_internet, js=n.nhung("nick") + n.JS_NICK + n.JS_CHAY, css_them=CSS + n.CSS)
+    return web_app.khung("Nick", than, "nick", admin, qua_internet, js=JS, css_them=CSS)

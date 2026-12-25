@@ -1118,7 +1118,7 @@ class XuLy(BaseHTTPRequestHandler):
                 return self._gui(200, b, kieu)
             u = urlparse(con)
         if u.path in DUONG_WEB_CU: return self._chuyen("/app")
-        if u.path in ("/app", "/chi-tiet", "/app/api/nay", "/app/api/hom-nay", "/can-quyet", "/them", "/app/api/live", "/app/api/do", "/nghien-cuu",
+        if u.path in ("/app", "/video", "/chi-tiet", "/app/api/nay", "/app/api/hom-nay", "/can-quyet", "/them", "/app/api/live", "/app/api/do", "/nghien-cuu",
                       "/app/api/thi-nghiem", "/app/api/chu-de", "/app/api/nghien-cuu", "/app/api/lo", "/app/api/luot-ai", "/app/api/gemini", "/app/api/han-muc", "/app/api/thong-bao"):   # 12/12: app dien thoai
             import web_app as wa
             net = self._qua_net(); ad = (not net) or getattr(self, "_vai", None) == "chu"
@@ -1142,13 +1142,13 @@ class XuLy(BaseHTTPRequestHandler):
             if u.path == "/nghien-cuu": return self._gui(200, wa.trang_nghien_cuu(ad, net), "text/html; charset=utf-8")
             if u.path in ("/app/api/nay", "/app/api/hom-nay"):
                 import web_nay
-                return self._gui(200, json.dumps(web_nay.may_nay() if u.path == "/app/api/nay" else web_nay.gop(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
+                return self._gui(200, json.dumps(web_nay.may_nay() if u.path == "/app/api/nay" else web_nay.phan(parse_qs(u.query).get("phan", [""])[0]), ensure_ascii=False).encode(), "application/json; charset=utf-8")
             if u.path == "/app/api/do": return self._gui(200, json.dumps(wa.chuoi_do(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
-            return self._gui(200, {"/app": wa.trang_hom_nay, "/chi-tiet": wa.trang_chi_tiet, "/can-quyet": wa.trang_can_quyet, "/them": wa.trang_them}[u.path](ad, net))
+            return self._gui(200, {"/app": wa.trang_hom_nay, "/video": wa.trang_video, "/chi-tiet": wa.trang_chi_tiet, "/can-quyet": wa.trang_can_quyet, "/them": wa.trang_them}[u.path](ad, net))
         if u.path in ("/nick", "/app/api/nick"):   # 23/12: trang rieng tung nick
             import web_nick
             net = self._qua_net(); ad = (not net) or getattr(self, "_vai", None) == "chu"
-            if u.path == "/nick": return self._gui(200, web_nick.trang(ad, net))
+            if u.path == "/nick": return self._gui(200, web_nick.trang(ad, net, any(parse_qs(u.query).get(k) for k in ("id", "tim"))))
             q = parse_qs(u.query); pid = q.get("id", [""])[0]
             try: d = web_nick.xem_ngay(int(pid)) if q.get("xem") and pid.isdigit() and len(pid) < 10 else (web_nick.so(int(pid)) or {}) if pid.isdigit() and len(pid) < 10 else {"ds": web_nick.tim(q.get("tim", [""])[0])}
             except Exception as loi: return self._gui(500, json.dumps({"loi": type(loi).__name__}).encode(), "application/json")

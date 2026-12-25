@@ -29,14 +29,15 @@ CSS = """
 html{-webkit-text-size-adjust:100%}
 body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;
  font:16px/1.45 -apple-system,system-ui,Segoe UI,Roboto,Arial;background:#f2f4f8;color:#0f172a}
-.dau{flex:none;display:flex;align-items:center;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:#fff;border-bottom:1px solid #e5e7eb}
+.dau{flex:none;display:flex;align-items:center;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 12px 6px 14px;background:#fff;border-bottom:1px solid #e5e7eb}
 .dau h1{font-size:18px;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dau .phu{font-size:12px;color:#64748b}
 main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 12px 18px}
 nav.tab{flex:none;display:flex;background:#fff;border-top:1px solid #e5e7eb;padding-bottom:env(safe-area-inset-bottom)}
 nav.tab a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 0 6px;font-size:10.5px;white-space:nowrap;color:#64748b;text-decoration:none;min-height:50px}
-nav.tab a b{font-size:21px;line-height:1.1;font-weight:400}nav.tab a.on{color:#2563eb;font-weight:600}
-nav.tab a .so{background:#dc2626;color:#fff;border-radius:9px;font-size:10px;padding:0 5px;margin-left:2px}
+nav.tab a b{font-size:21px;line-height:1.1;font-weight:400}nav.tab a.on{color:#0b6b5c;font-weight:700}nav.tab a:not(.on) b{filter:grayscale(.7);opacity:.75}
+.dau .so{background:#dc2626;color:#fff;border-radius:9px;font-size:12px;padding:1px 6px;margin-left:5px}
+.dq,.dm{flex:none;display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:10px;background:#eef2f6;color:#334155;text-decoration:none;font-weight:600;font-size:13.5px;padding:0 11px}.dm{min-width:42px;font-size:19px;padding:0}.dq.on,.dm.on{background:#d9efe9;color:#0b5a4d}
 .the{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px #0000000d}
 .the h2{font-size:15px;margin:0 0 8px;display:flex;align-items:center;gap:6px}
 .lon{font-size:30px;font-weight:700;letter-spacing:-.5px}.nho{font-size:13px;color:#64748b}
@@ -63,7 +64,7 @@ nav.tab{order:-1;border-bottom:1px solid #e2e8f0;padding:6px max(20px,calc((100%
 nav.tab a{flex-direction:row;justify-content:center;gap:8px;font-size:14px;min-height:44px;border-radius:9px}
 nav.tab a.on{color:#126455;background:#e4f4ef}nav.tab a:hover{background:#eef4f5}
 .dau{padding-inline:max(24px,calc((100% - 1180px)/2))}}
-@media(max-width:380px){nav.tab a{font-size:10px}nav.tab a .so{position:absolute;margin-top:-23px;margin-left:-5px}}
+@media(max-width:380px){nav.tab a{font-size:10px}.dq{padding:0 8px;font-size:12.5px}.dau .phu{display:none}}
 a.dong,.nut,nav.tab a{transition:transform .12s ease,background-color .2s}
 a.dong:active,.nut:active{transform:scale(.97)}nav.tab a:active{transform:scale(.9)}
 nav.tab a.on b{animation:nhun .3s ease}@keyframes nhun{40%{transform:scale(1.18)}}
@@ -75,8 +76,8 @@ details.mo>:not(summary){animation:len .26s ease both}
 @media (prefers-reduced-motion:reduce){*,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important}}
 """
 
-TAB = [("app", "🏠", "Hôm nay", "/app", False), ("nc", "🔬", "Nghiên cứu", "/nghien-cuu", False), ("chat", "💬", "Chat", "{may1}/chat", True),
-       ("quyet", "✅", "Cần quyết", "/can-quyet", False), ("them", "☰", "Thêm", "/them", False)]
+TAB = [("app", "🏠", "Hôm nay", "/app", False), ("nick", "👤", "Nick", "/nick", False), ("video", "🎬", "Video", "/video", False),
+       ("nc", "🔬", "Nghiên cứu", "/nghien-cuu", False), ("chat", "💬", "Chat", "{may1}/chat", True)]   # 25/12: Can quyet + Them len goc tren (moi trang deu thay)
 
 
 def _may_dau(qua_internet: bool) -> str:
@@ -89,12 +90,10 @@ def _may_dau(qua_internet: bool) -> str:
 
 def nav(tab: str, admin: bool, qua_internet: bool) -> str:
     may1 = _may_dau(qua_internet)
-    if tab == "mh": tab = "them"   # 22/12: Man hinh chuyen vao trang Them
     o = []
     for k, bt, ten, href, chi_admin in TAB:
         if chi_admin and not admin: continue
-        extra = '<span class="so" id="so-quyet" hidden></span>' if k == "quyet" else ""
-        o.append(f'<a href="{href.replace("{may1}", may1)}" class="{"on" if k == tab else ""}"><b>{bt}</b><span>{ten}{extra}</span></a>')
+        o.append(f'<a href="{href.replace("{may1}", may1)}" class="{"on" if k == tab else ""}"><b>{bt}</b><span>{ten}</span></a>')
     return '<nav class="tab">' + "".join(o) + "</nav>"
 
 
@@ -113,7 +112,7 @@ function taiHuyHieuQuyet(){if(document.visibilityState==='visible')soQuyet()}
  document.addEventListener('visibilitychange',taiHuyHieuQuyet);
 """
     return (f'{DAU_HTML}<title>{e(tieu_de)}</title><style>{CSS}{css_them}</style></head><body>'
-            f'<div class="dau"><h1>{e(tieu_de)}</h1>{dau_phai}</div><main {main_attr}>{than}</main>{sau_main}{nav(tab, admin, qua_internet)}'
+            f'<div class="dau"><h1>{e(tieu_de)}</h1>{dau_phai}<a class="dq{" on" if tab == "quyet" else ""}" href="/can-quyet">Cần quyết<span class="so" id="so-quyet" hidden></span></a><a class="dm{" on" if tab in ("them", "mh") else ""}" href="/them" aria-label="Thêm">☰</a></div><main {main_attr}>{than}</main>{sau_main}{nav(tab, admin, qua_internet)}'
             f'<script>{dau}{JS_CHUNG}{js}{dem_quyet}</script></body></html>').encode("utf-8")
 
 
@@ -751,12 +750,17 @@ def trang_hom_nay(admin: bool, qua_internet: bool) -> bytes:
     return web_nay.trang(admin, qua_internet)
 
 
+def trang_video(admin: bool, qua_internet: bool) -> bytes:
+    import web_nay
+    return web_nay.trang_video(admin, qua_internet)
+
+
 def trang_chi_tiet(admin: bool, qua_internet: bool) -> bytes:
     import web_chi_phi as tien, web_hieu_qua as hq
     # 23/12: tinh hinh dang bai len dau; luot Claude + dang nhap nick moi xuong duoi
     than = ('<div id="noi"><div class="tai">Đang tải…</div></div><div id="dn" class="hmc" hidden></div>'
             + ('<a id="hmc" class="hmc" href="{may1}/chat" hidden></a>'.replace("{may1}", _may_dau(qua_internet)) if admin else "") + (tien.HTML if admin else ""))
-    return khung("Chi tiết vận hành", than, "app", admin, qua_internet,
+    return khung("Vận hành", than, "them", admin, qua_internet,
                  js=(tien.JS if admin else "") + hq.JS + JS_HOM_NAY, css_them=tien.CSS+hq.CSS+"""
 .hmc{display:block;max-width:1180px;margin:0 auto 10px;padding:9px 12px;border-radius:12px;background:#fff;border:1px solid #dde7e8;color:#334155;text-decoration:none;font-size:13.5px;line-height:1.55}
 .hmc .nho{display:block;font-weight:600}.hmc b.vang{color:#d97706}.hmc b.len{color:#16a34a}.hmc b.xuong{color:#dc2626}
@@ -938,9 +942,10 @@ function veCD(ds){/* gop cac may: cong nick/bai, trung binh co trong so */
  const d0=ds.find(x=>x)||{},th=[].concat(...ds.map(d=>d?d.dang_thu||[]:[])),ls=[].concat(...ds.map(d=>d?d.lich_su||[]:[])).slice(0,10);
  const no=[].concat(...ds.map((d,i)=>d?(d.nick_no||[]).map(x=>({...x,may:DS_MAY[i].ma})):[])).sort((a,b)=>b.fl_ngay-a.fl_ngay).slice(0,12);
  const lech=ds.reduce((a,d)=>a+(d?d.lech_nhan||0:0),0),tsn=ds.reduce((a,d)=>a+(d?d.so_nick||0:0),0);
- return raSoatHTML(ds)+deXuat(ds)+`<div class="the danh-sach"><h2>Tỷ lệ nick tăng follow trong 3 ngày</h2>
+ return deXuat(ds)+`<div class="the danh-sach"><h2>Tỷ lệ nick tăng follow trong 3 ngày</h2>
  <div class="nho">${cungNgay?'Đến '+e(d0.ngay_quet):'Thiếu hoặc lệch ngày quét, xem riêng từng máy'} · ${ds.filter(Boolean).length}/${ds.length} máy. Xếp theo tỷ lệ tăng trong nhóm có từ 15 nick đủ số. Tuổi nick và lịch đăng có thể khác nhau. Chạm để xem từng máy và ngách.</div>
- <div class="ds-cd">${lon.map(dong).join('')}</div></div>`+
+ <div class="ds-cd">${lon.slice(0,8).map(dong).join('')}</div>${lon.length>8?`<details data-k="cd-them"><summary>Xem ${f(lon.length-8)} chủ đề còn lại</summary>${lon.slice(8).map(dong).join('')}</details>`:''}</div>`+
+  `<details class="the" data-k="ra-soat"><summary>Rà soát nick follow thấp, gợi ý đổi chủ đề</summary>${raSoatHTML(ds)}</details>`+
   `<details class="the" data-k="nho"><summary>Chưa đủ 15 nick có số (${nho.length} chủ đề)</summary>${nho.map(dong).join('')}</details>`+
   (no.length?`<details class="the" data-k="noi-bat"><summary>Nick nổi bật trong 3 ngày</summary>${no.map(x=>`<div class="dong"><b>${nk(x.may,x.pid)}</b> ${x.may} · <b>+${f(x.fl_ngay,1)} follow/ngày</b> · ${e(vn(x.chu_de)||'?')} › ${e(vn(x.ngach)||'?')}<br><small>${e(x.kenh||'')}${x.nhan_cu&&x.nhan_cu!==x.chu_de?' · nhãn cũ: '+e(vn(x.nhan_cu)):''}</small></div>`).join('')}</details>`:'')+
   (th.length?`<details class="the"><summary>📋 Danh sách chủ đề thử (${th.length})</summary>${th.map(x=>`<div class="dong"><b>${e(vn(x.chu_de))}</b> <span class="nhan ${x.trang_thai==='bo'?'n-ngang':'n-chay'}">${e(x.trang_thai)}</span><br><small>từ ${e(x.bat_dau_thu||x.bat_dau||'')} · ${e(x.ly_do||'')}</small></div>`).join('')}</details>`:'')+
@@ -1256,8 +1261,8 @@ def ten_js() -> str:
 
 
 def trang_nghien_cuu(admin: bool, qua_internet: bool) -> bytes:
-    than = ('<div class="chon"><button data-m="cd">🎯 Chủ đề</button><button data-m="tn">🧪 Thí nghiệm</button>'
-            '<button data-m="tl">💡 Phát hiện</button>' + ('<button data-m="gm">🎬 Gemini YT</button>' if admin else "") + '</div><div id="noi"><div class="tai">Đang tải…</div></div>')
+    than = ('<div class="chon"><button data-m="cd">Chủ đề</button><button data-m="tn">Thí nghiệm</button>'
+            '<button data-m="tl">Phát hiện</button>' + ('<button data-m="gm">Gemini</button>' if admin else "") + '</div><div id="noi"><div class="tai">Đang tải…</div></div>')
     return khung("Nghiên cứu", than, "nc", admin, qua_internet, js=ten_js() + JS_TN + JS_NC, css_them=CSS_NC)
 
 
@@ -1322,15 +1327,12 @@ tai();setInterval(taiKhiMo,30000);document.addEventListener('visibilitychange',t
 
 
 def trang_can_quyet(admin: bool, qua_internet: bool) -> bytes:
-    return khung("Cần bạn quyết", '<div id="noi"><div class="tai">Đang tải…</div></div>', "quyet", admin, qua_internet, js=JS_QUYET, css_them=".the{overflow-wrap:anywhere}")
+    return khung("Cần quyết", '<div id="noi"><div class="tai">Đang tải…</div></div>', "quyet", admin, qua_internet, js=JS_QUYET, css_them=".the{overflow-wrap:anywhere}")
 
 
 # ---------- trang Them ----------
 # ---------- muc cua web cu (12/12): "co nhieu tinh nang o web cu hay lam toi hay xem" → dua vao khung app ----------
 # 12/12 chuan doanh nghiep (goc nguoi dung): chi giu muc nguoi dung XEM; muc AI dung (bao cao chu, nhat ky, bai hoc, so tay) → Luu tru (admin)
-MUC_CU = [("Theo dõi", [("tong", "📈", "Tăng trưởng nick", "Mục tiêu, phễu follower, nick sắp 1.000, cái gì làm nick lên"),
-                        ("video", "🎬", "Video & View", "Bài đăng mỗi ngày, view theo ngày và theo tuổi, nick 0 view")]),
-          ("Trợ giúp", [("giaithich", "❓", "Giải thích", "Từ khó, cách đọc số, màu đèn")])]
 MUC_LUU_TRU = [("baocao", "📄", "Báo cáo cũ", "Bài viết của các phòng AI (đã ngừng viết)"), ("nhatky", "📓", "Nhật ký", "Mọi việc AI đã làm"),
                ("baihoc", "💡", "Bài học", "Luật AI tự rút ra"), ("sotay", "📘", "Sổ tay", "Quy trình công ty")]
 TEN_MUC = {"tong": "Tăng trưởng nick"}
@@ -1417,29 +1419,20 @@ def tin_gan_day() -> str:
 
 
 def trang_them(admin: bool, qua_internet: bool) -> bytes:
-    import web_bang as wb
-    co = {x[0] for x in wb.TABS}
-    import cum, web_dien_thoai as wdt
     dsm = json.loads(ds_may_json(qua_internet))
     goc = dsm[0]["goc"]   # qua Internet luon /may/<ma> (Cloudflare co the dua sang may kia)
-    # 16/12 audit: link Dien thoai tro nham M1 (502). Dien thoai chi cam o 1 may: may nay co -> may nay; khong -> may kia
-    toi = cum.may_nay()["ma_may"]
-    goc_dt = next((m["goc"] for m in dsm if (m["ma"] == toi) == wdt.co_dien_thoai()), None)
-    if goc_dt is not None: co = co | {"dienthoai"}
-    d = []
-    for nhom, ds in MUC_CU:
-        hang = (["""<a class="dong" href="/chi-tiet">🧭 <b>Chi tiết vận hành</b><br><small>Biểu đồ, đích 10.000, lỗi đăng, lô nick mới, thu chi, lượt AI</small></a>"""] if nhom == "Theo dõi" else []) + [f'<a class="dong" href="{goc_dt if k == "dienthoai" else goc}/muc/{k}">{b} <b>{e(t)}</b><br><small>{e(m)}</small></a>'
-                for k, b, t, m in ds if k in co]
-        d.append(f'<div class="the"><h2>{e(nhom)}</h2>{"".join(hang)}</div>')
-    if admin:
-        d.append(f'<div class="the"><h2>⚙️ Quản trị</h2><a class="dong" href="/man-hinh">🖥 <b>Màn hình máy</b><br><small>Xem trực tiếp màn hình máy tính</small></a><a class="dong" href="{goc}/lenh">⚡ <b>Lệnh nhanh</b><br><small>Chạy việc của máy bằng 1 nút (có hỏi lại)</small></a>'
-                 f'<a class="dong" href="{goc}/muc/lich">⏰ <b>Lịch tự động</b><br><small>Việc máy + nhân viên AI chạy giờ nào, lần cuối ra sao</small></a>'
-                 '<a class="dong" href="/quyen">👥 <b>Quyền vào web</b><br><small>Đồng ý / thu hồi thiết bị, cho làm admin</small></a></div>')
-        # 22/12 nguoi dung duyet lam gon: an nhom Luu tru (MUC_LUU_TRU) khoi menu, duong /muc/<ma> van mo duoc
-    d.append('<div class="the"><h2>📲 Cài như app</h2><div class="nho">iPhone (Safari): nút Chia sẻ ⬆ → <b>Thêm vào MH chính</b>. Android (Chrome): ⋮ → <b>Cài đặt ứng dụng</b>.</div></div>')
-    d.insert(0, '<div class="the"><h2>🔎 Tìm nick</h2><form action="/nick" style="display:flex;gap:8px"><input name="tim" placeholder="Số nick, @TikTok hoặc kênh" aria-label="Tìm nick" autocapitalize="off" '
-                'style="flex:1;min-width:0;font-size:16px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px"><button class="nut" style="margin:0">Tìm</button></form></div>')
+    def muc(href, ten, mo_ta): return f'<a class="muc" href="{href}"><b>{ten}</b><small>{mo_ta}</small></a>'
+    def khoi(ten, *ds): return f'<section class="the"><h2>{ten}</h2><div class="luoi-muc">{"".join(ds)}</div></section>'
+    hai = lambda k, ten, mo_ta: "".join(muc(f'{m["goc"]}/muc/{k}', f'{ten} {m["ma"]}' if len(dsm) > 1 else ten, mo_ta) for m in dsm)
+    d = [khoi("Theo dõi máy", muc("/chi-tiet", "Vận hành", "Lỗi đăng, lô nick mới, đích 10.000, thu chi"), *([muc("/man-hinh", "Màn hình máy", "Xem trực tiếp")] if admin else []),
+              hai("tong", "Tăng trưởng", "Phễu follow, tuổi nick"), hai("video", "Bảng lượt xem", "Theo ngày và tuổi video"),
+              *([hai("lich", "Lịch tự động", "Việc nào chạy giờ nào")] if admin else []))]
     if admin:   # 23/12: thong bao day len dien thoai
-        d.insert(1, '<div class="the"><h2>🔔 Thông báo</h2><div class="nho" id="tb-chu">Tổng kết mỗi sáng 7h15, việc bạn giao đã xong, việc cần bạn quyết, nick tốt gặp chuyện, và khi máy không đăng được bài quá 30 phút hoặc mất liên lạc (kể cả khi 2 máy cùng mất điện). Từ 23h đến 7h chỉ báo việc gấp và câu bạn đang chờ trả lời.</div>'
-                    '<button class="nut" id="tb-nut" onclick="batTB()">Bật thông báo trên máy này</button>' + tin_gan_day() + '</div>')
-    return khung("Thêm", "".join(d), "them", admin, qua_internet, js=JS_THONG_BAO if admin else "")
+        d.append('<section class="the"><h2>Thông báo</h2><div class="nho" id="tb-chu">Tổng kết 7h15 sáng, việc giao đã xong, việc cần bạn quyết và khi máy ngừng đăng. Từ 23h đến 7h chỉ báo việc gấp và câu bạn đang chờ trả lời.</div>'
+                 '<button class="nut" id="tb-nut" onclick="batTB()">Bật thông báo trên máy này</button>' + tin_gan_day() + '</section>')
+        d.append(khoi("Quản trị", muc(f"{goc}/lenh", "Lệnh nhanh", "Chạy việc bằng 1 nút, có hỏi lại"), muc("/quyen", "Quyền vào web", "Đồng ý, thu hồi thiết bị")))
+    d.append(khoi("Trợ giúp", muc(f"{goc}/muc/giaithich", "Giải thích", "Từ khó, cách đọc số")))
+    d.append('<div class="nho" style="padding:0 4px">Cài như app: iPhone bấm Chia sẻ rồi Thêm vào MH chính. Android bấm ⋮ rồi Cài đặt ứng dụng.</div>')
+    css = (".luoi-muc{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:8px}.muc{display:block;min-height:72px;padding:11px 12px;border-radius:12px;background:#f3f6f8;color:inherit;text-decoration:none}"
+           ".muc:active{background:#e2e9ee}.muc b{display:block;font-size:15px}.muc small{color:#64748b;font-size:13px;line-height:1.35;display:block}")
+    return khung("Thêm", "".join(d), "them", admin, qua_internet, js=JS_THONG_BAO if admin else "", css_them=css)

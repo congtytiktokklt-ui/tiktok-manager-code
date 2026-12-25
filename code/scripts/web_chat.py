@@ -94,6 +94,15 @@ def _ghi(c: dict) -> None:
             time.sleep(0.05)
 
 
+def ten_hien(c: dict) -> str:
+    """Ten de doc cho cuoc do nut Dong y tao: "Nguoi dung vua bam DONG Y ... 'ma': <viec>. De xuat..." → "Da duyet: <viec>"."""
+    ten = c.get("tieu_de", "")
+    if not ten.startswith("Người dùng vừa bấm"): return ten
+    chu = str(((c.get("tin") or [{}])[0] or {}).get("chu") or "")
+    viec = chu.partition("': ")[2].partition(". Đề xuất đã duyệt")[0].strip()
+    return "Đã duyệt: " + viec[:80] if viec else ten
+
+
 def danh_sach() -> list[dict]:
     with _khoa:
         chay = set(_chay)
@@ -105,7 +114,7 @@ def danh_sach() -> list[dict]:
             with open(f, encoding="utf-8") as h: c = json.load(h)
             tin = c.get("tin") or []
             cuoi = next((m for m in reversed(tin) if m.get("ai") == "ai"), {})
-            ra.append({"id": c["id"], "tieu_de": c.get("tieu_de", ""), "sua": c.get("sua", 0), "dang_chay": c["id"] in chay, "vi_tri": vi_tri.get(c["id"]),
+            ra.append({"id": c["id"], "tieu_de": ten_hien(c), "sua": c.get("sua", 0), "dang_chay": c["id"] in chay, "vi_tri": vi_tri.get(c["id"]),
                        "loi": bool(cuoi.get("loi")), "xem": " ".join((cuoi.get("chu") or "").split())[:100],
                        "so_tin": sum(1 for m in tin if m.get("ai") == "ban") + len(c.get("cho") or []), "tu_dong": c.get("tieu_de", "").startswith(TU_DONG)})
         except (OSError, ValueError, KeyError): pass
@@ -559,6 +568,6 @@ def trang(qua_internet: bool, admin: bool = True) -> bytes:
     go = (f'<form class="go" id="f"><div class="hm" id="hm"></div><div class="chon"><select id="mo" aria-label="Model">{chon_mo}</select>'
           f'<select id="ng" aria-label="Mức suy nghĩ">{chon_ng}</select></div>'
           '<div class="hang"><textarea id="o" rows="1" placeholder="Nhắn Claude…"></textarea><button id="nut">Gửi</button></div></form>')
-    return web_app.khung("Chat với Claude", canh + '<div class="nho" role="status" id="taiChat"></div><div id="noi"><div class="tai">Đang tải…</div></div>', "chat", admin, qua_internet,
+    return web_app.khung("Chat", canh + '<div class="nho" role="status" id="taiChat"></div><div id="noi"><div class="tai">Đang tải…</div></div>', "chat", admin, qua_internet,
                          js=f"const GOC={json.dumps(goc)};const TOI={json.dumps(toi)};const TOI_DA_CHAT={TOI_DA_CHAY};" + JS_CHAT, css_them=CSS_CHAT,
                          dau_phai=f'<a id="moi" class="moi" href="?" hidden>＋ Mới</a><span class="tabmay">{tabs}</span>', sau_main=go)

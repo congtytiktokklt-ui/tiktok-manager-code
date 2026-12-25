@@ -304,7 +304,7 @@ def gon_viec_gemini(ds: list) -> list:
     tot = {}
     for i, x in enumerate(ds):
         k = (x.get("noi_dung"), x.get("luc") or x.get("ly_do"))
-        diem = (x.get("trang_thai") == "xong", x.get("xong_luc") or "", int(x.get("lan_thu") or 0), x.get("trang_thai") == "dang_chay", i)
+        diem = (x.get("trang_thai") == "xong", x.get("xong_luc") or "", int(x.get("lan_thu") or 0), x.get("trang_thai") == "dang_chay", bool(x.get("phan_bien")), i)
         if k not in tot or diem > tot[k][0]: tot[k] = (diem, tot[k][1] if k in tot else i, x)
     return [v[2] for v in sorted(tot.values(), key=lambda v: v[1])]
 

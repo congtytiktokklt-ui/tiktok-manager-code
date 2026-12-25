@@ -24,6 +24,12 @@ class SoLieu(unittest.TestCase):
         self.assertEqual([x["pid"] for x in ds["dung"]], [1])   # 3 tat lich → khong tinh la dung im
         self.assertEqual((ds["can"][0]["ghi"], dem), ("Hết video", {"nhieu": 3, "sap": 1, "dung": 1, "can": 1})); self.assertEqual(n.xep_nick({}, {}, set(), {}, {}), ({}, {}))
 
+    def test_dem_len(self):
+        fl = {"2026-12-18": {1: 5, 2: 9, 9: 1}, "2026-12-24": {1: 7, 2: 9}, "2026-12-25": {1: 9, 2: 8, 3: 4, 9: 5}}
+        d, ds = n.dem_len(fl, {1: "a", 2: "b", 3: "c", 4: "d"}, {2: 6})   # 3 moi do 1 lan, 4 chua do lan nao, 9 da ban
+        self.assertEqual(d["1"], {"tong": 4, "len": 1, "khong": 1, "giam": 1, "chua": 2}); self.assertEqual(d["7"]["len"], 1)
+        self.assertEqual([(x["pid"], x["tang"], x["bai"]) for x in ds["kl1"]], [(2, -1, 6)]); self.assertEqual(n.dem_len({}, {}, {}), ({}, {}))
+
     def test_phan_gon(self):
         with patch.object(n, "gop", return_value={"may": {"M1": {"fl1": [1] * 40, "dung": [1], "moi": [1]}}, "dang": False}):
             self.assertEqual(n.phan()["may"]["M1"], {"fl1": [1] * 10}); self.assertEqual(set(n.phan("nick")["may"]["M1"]), {"fl1", "dung", "moi"})

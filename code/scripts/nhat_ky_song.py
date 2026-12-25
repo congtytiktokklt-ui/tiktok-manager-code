@@ -37,6 +37,8 @@ def dang(luc: float) -> list[dict]:
     if x: ra.append({"chu": "AI đang tự xử lý: " + x["ten"], "nho": "Từ " + _gio(x["luc"]), "chat": x.get("chat")})
     n = next((v for v in _json("nang_cap", "so.json").get("ds") or [] if v.get("tt") == "lam" and luc - v["luc"] < 4 * 3600), None)
     if n: ra.append({"chu": "AI đang soạn bản nâng cấp đêm", "nho": "Từ " + _gio(n["luc"])})
+    g = next((v for v in _json("gemini_yt", "hang_doi.json").get("ds") or [] if v.get("trang_thai") == "dang_chay" and str(v.get("chay_luc") or "") > dt.datetime.fromtimestamp(luc - 5400).isoformat()), None)
+    if g and os.path.exists(os.path.join(DA, "data", "gemini_yt", "hang_doi_dang_chay.json")): ra.append({"chu": "Gemini đang tìm kênh, ngách mới", "nho": str(g.get("noi_dung") or "")[:90]})
     hom = dt.datetime.fromtimestamp(luc).isoformat(timespec="seconds"); thay = set()
     for v in _json("khoa_viec.json", mac=[]):
         if str(v.get("het", "")) <= hom: continue

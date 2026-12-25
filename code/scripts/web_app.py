@@ -454,6 +454,13 @@ function gmKenh(k,x,phu){   // k = kenh trong ket qua, x = ban ghi duyet (co nut
 function gmHoc(b){if(!b)return'';const s=b.so||{},ds=(t,l)=>(l||[]).length?`<h3>${t}</h3><ul class="gm-ul">${l.map(x=>`<li>${e(x)}</li>`).join('')}</ul>`:'';
  return `<h3>Gemini rút ra</h3><div>${e(b.tom_tat)}</div>${(b.cong_thuc||[]).map(c=>`<div class="gm-k"><b>${e(c.ten)}</b><div class="nho">${e(c.vi_sao)}</div>${(c.vi_du||[]).map(v=>`<div class="nho">▶ <a href="https://www.youtube.com/shorts/${encodeURIComponent(v.id)}" target="_blank" rel="noopener">${e(v.ten)}</a> · ${f(v.view)} view</div>`).join('')}</div>`).join('')}
  ${ds('Ngách nên thử',b.ngach_nen_thu)}${ds('Nên tránh',b.nen_tranh)}<div class="nho">Dựa trên ${f(s.video||0)} video đã lướt, ${f(s.xem||0)} video xem kỹ.</div>`}
+// 26/12 vong tu mo rong: may chon cho dao → Gemini tim → Claude phan bien → dem nick dung kenh do co len khong
+const PB={thu:['Claude phản biện: đáng thử','n-thang'],bo:['Claude phản biện: không nên theo','n-thua'],chua_ro:['Claude phản biện: chưa đủ bằng chứng','n-ngang']};
+const gmPB=x=>{const p=x.phan_bien;return p&&PB[p.kq]?`<div class="gm-k"><span class="nhan ${PB[p.kq][1]}">${PB[p.kq][0]}</span><div class="nho">${e(p.chu)}</div></div>`:''};
+function gmDung(x){let n=0,l=0;(GMD||[]).forEach(d=>{const u=d?.mo_rong?.dung||{};(x.kenh_dat||[]).forEach(k=>{const v=u[String(k.handle||'').toLowerCase()]||u[String(k.cid||'').toLowerCase()];if(v){n+=v[0];l+=v[1]}})});
+ return n?`<div class="nho">${f(n)} nick đang dùng kênh từ lần tìm này, ${f(l)} nick lên follow trong 7 ngày.</div>`:''}
+function gmMoRong(ds){const k=ds.map(d=>d?.mo_rong?.ke).find(Boolean);if(!k)return '';
+ return `<div class="the"><h2>Máy tự mở rộng</h2><div class="nho">Lượt 22:30 kế tiếp · ${{dao_sau:'đào sâu ngách đang lên',chu_de_lon:'mở chủ đề lớn ít làm',ngach_moi:'thử ngách mới được gợi ý'}[k.kieu]||''}</div><div style="margin:4px 0"><b>${e(k.noi_dung)}</b></div><div class="nho">${e(k.vi_sao)}.</div>${ADMIN?`<button class="nut phu" onclick="giaoGm(this,${e(JSON.stringify(k.noi_dung))})">Tìm ngay</button>`:''}</div>`}
 // moi kenh Gemini da xem 1 ban ghi (gop cac may), tinh ca nut vua bam
 function gmGop(ds){const khs=new Map();ds.forEach((d,i)=>d&&(d.kenh_xem||[]).forEach(x=>{const c=khs.get(x.cid);if(!c||(!c.quyet&&x.quyet)||(!!c.quyet===!!x.quyet&&(x.luc||'')>(c.luc||'')))khs.set(x.cid,{...x,may:DS_MAY[i].ma,goc:DS_MAY[i].goc})}));
  khs.forEach((x,c)=>{if((GMB[c]||{}).q)x.quyet=GMB[c].q});return khs}
@@ -469,7 +476,8 @@ function veGM(ds){
   const kl=dat.length?`<span class="nhan n-thang">${dat.length} kênh dùng được${con&&con<dat.length?', còn '+con+' chưa chọn':''}</span>`
    :x.kieu==='kenh'&&!x.thong_ke?`<span class="nhan n-ngang">đã xem kênh</span>`
    :`<span class="nhan n-ngang">Chưa có kênh dùng được</span>${tk.length?` <small>${tk.length} kênh để tham khảo</small>`:''}`;
-  return `<details class="gm-v" data-k="gmv-${e(k)}"><summary><span><b>${e(x.ten_gon||x.noi_dung)}</b><br>${kl} <small>· ${gmGio(x.xong_luc||x.luc)}</small></span></summary>
+  return `<details class="gm-v" data-k="gmv-${e(k)}"><summary><span><b>${e(x.ten_gon||x.noi_dung)}</b><br>${x.tu_chon?'<small>Máy tự chọn · </small>':''}${kl} <small>· ${gmGio(x.xong_luc||x.luc)}</small></span></summary>
+  ${x.tu_chon?`<div class="nho">Máy tự chọn. ${e(x.tu_chon.vi_sao)}.</div>`:''}${gmPB(x)}${gmDung(x)}
   ${(x.kenh_mau||[]).map(c=>gmKenh(c,null,'Kênh bạn gửi'+(c.vuong?.length?'. Không dùng thẳng được: '+c.vuong.join('; '):''))).join('')}
   ${dat.map(c=>gmKenh(c,khs.get(c.cid),(c.bang_chung||[])[0])).join('')}
   ${tk.length?`<h3>Để tham khảo, không đăng được</h3>${tk.map(c=>gmKenh(c,null,c.ly_do)).join('')}`:''}
@@ -485,7 +493,7 @@ function veGM(ds){
  return (chay.length?`<div class="the"><h2>⏳ Đang làm</h2>${chay.map(x=>`<div class="gm-k"><b>${e(x.noi_dung)}</b><div class="nho" role="status">${x.trang_thai==='cho'?(e(x.ket_qua||'')||'Đang chờ tới lượt'):e(x.ket_qua||'Đang chạy')}${x.trang_thai==='dang_chay'&&x.chay_luc?' · bắt đầu '+gmGio(x.chay_luc).replace('vừa xong','vừa rồi'):''}</div>
    ${x.trang_thai==='dang_chay'?`<div class="thanh"><i style="width:${gmPt(x.ket_qua)}%"></i></div>`:''}${ADMIN&&x.trang_thai==='cho'&&x.lan_thu?`<button class="nut phu" onclick="giaoGm(this,${e(JSON.stringify(x.noi_dung))})">🔄 Thử ngay</button>`:''}</div>`).join('')}</div>`:'')+
   (cho.length?`<div class="the"><h2>👉 Chờ bạn chọn (${cho.length})</h2>${cho.map(x=>gmKenh(x,x,`“${x.de_bai}”${ngach(x)?' · '+ngach(x):''}${x.co_watermark?' · ⚠ dính logo':''}${x.ly_do?'. '+x.ly_do:''}`)).join('')}</div>`:'')+
-  `<div class="the"><h2>Kết quả đã tìm</h2>${xong.slice(0,5).map(the1).join('')+(xong.length>5?`<details class="gm-v" data-k="gm-cu"><summary>Xem ${f(xong.length-5)} lần tìm trước</summary>${xong.slice(5).map(the1).join('')}</details>`:'')||'<div class="nho">Chưa có. Gõ một chủ đề ở trên để bắt đầu.</div>'}</div>`+
+  gmMoRong(ds)+`<div class="the"><h2>Kết quả đã tìm</h2>${xong.slice(0,5).map(the1).join('')+(xong.length>5?`<details class="gm-v" data-k="gm-cu"><summary>Xem ${f(xong.length-5)} lần tìm trước</summary>${xong.slice(5).map(the1).join('')}</details>`:'')||'<div class="nho">Chưa có. Gõ một chủ đề ở trên để bắt đầu.</div>'}</div>`+
   `<details class="the" data-k="gmm"><summary>Việc máy tự làm và trạng thái</summary><div class="nho">${nguon}${qt.con!=null?`<br>YouTube: còn ${f(qt.con)}/${f(qt.tran)} lượt tìm hôm nay`:''}${g4.han_tuan!=null?`<br>Tài khoản Pro: còn ${Math.round(g4.han_tuan*100)}% hạn mức tuần`:''}<br>Đã xem video của ${f(st.da_xem||0)} kênh</div>
   ${muc('tu',`Máy tự tìm, Gemini cho qua (${tuDung.length})`,tuDung.map(x=>gmKenh(x,x,ngach(x)+(x.ly_do?'. '+x.ly_do:''))).join(''))}
   ${muc('q',`Kênh đã chọn hoặc bỏ (${quyet.length})`,quyet.map(x=>gmKenh(x,x,ngach(x))).join(''))}
@@ -605,7 +613,9 @@ def du_lieu_gemini() -> dict:
         diem = (1 if x.get("ten_gon") else 0, x.get("xong_luc") or "", i)
         if k not in tot or diem > tot[k][0]: tot[k] = (diem, x)
     hd = [v[1] for v in sorted(tot.values(), key=lambda v: v[0][2])]
-    return {"trang_thai": st, "kenh_xem": kenh_xem, "bung_no": bn[:8], "hang_doi": hd[-15:][::-1]}
+    import mo_rong
+    hd = hd[-15:][::-1]
+    return {"trang_thai": st, "kenh_xem": kenh_xem, "bung_no": bn[:8], "hang_doi": hd, "mo_rong": mo_rong.cho_web(hd)}
 
 
 def _dong_kho(tep, cid: str) -> dict | None:

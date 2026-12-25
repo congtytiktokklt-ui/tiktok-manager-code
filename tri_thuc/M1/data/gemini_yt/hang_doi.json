@@ -3622,6 +3622,123 @@
     }
    ],
    "xong_luc": "2026-12-24T22:49:14"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "nghiên cứu khoa học",
+   "trang_thai": "xong",
+   "nguoi_giao": "noi_bo",
+   "luc": "2026-12-25 11:00:29",
+   "ket_qua": "Tìm 116 kênh · 13 kênh đã xét trước đây (4 qua lọc) · Bỏ 48 kênh ít view/ít Shorts · 7 kênh khác kiểu · Xem video 5 · Đề xuất 0 · Chỉ tham khảo 4 · Lệch đề 1 · Chưa kiểm được 0",
+   "chay_luc": "2026-12-25T11:00:29",
+   "ten_gon": "Nghiên cứu khoa học",
+   "hop_luat": true,
+   "nhan_xet": "Nên tìm hiểu các dạng nội dung thí nghiệm trong phòng lab, hình ảnh minh họa phát hiện khoa học, mô phỏng hiện tượng tự nhiên và giải thích ngắn gọn cơ chế vật lý, hóa học, sinh học. Rủi ro khi tái sử dụng trên TikTok gồm khả năng bị đánh giá là nội dung không nguyên bản nếu cắt ghép lại video có sẵn, dính bản quyền khi dùng tư liệu từ phim tài liệu hoặc viện nghiên cứu, và dễ bị hạn chế hiển thị ",
+   "tu_khoa": [
+    "science research experiments shorts",
+    "laboratory discoveries explained shorts",
+    "amazing scientific research breakthroughs shorts",
+    "microscope science research footage shorts",
+    "physics and chemistry lab experiments shorts"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 116,
+    "da_biet": 13,
+    "co_san": 4,
+    "it_view": 48,
+    "loai_tieu_de": 7,
+    "da_xet": 5,
+    "dat": 0,
+    "tham_khao": 4,
+    "lech": 1,
+    "gemini_loi": 0,
+    "loi_tim": 0
+   },
+   "bo_vi": [
+    {
+     "handle": "@scientificamerican",
+     "ly_do": "Video quay cảnh phỏng vấn hai người trên podcast nói về rủi ro của AI/AGI so với bom nguyên tử, không phải nội dung nghiên cứu khoa học."
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UC9uD-W5zQHQuAVT2GdcLCvg",
+     "handle": "@InsiderScience",
+     "ten": "@InsiderScience",
+     "sub": 9650000,
+     "trung_vi": 105000,
+     "diem": 8.0,
+     "ngach": "kiến thức y học / cơ thể người",
+     "bang_chung": [
+      "Video hoạt hình 2D minh họa thận, bàng quang và cơ thắt niệu đạo để giải thích tác hại của việc nhịn tiểu, khớp với chủ đề nghiên cứu khoa học.",
+      "Video trình bày kiến thức khoa học về độ sâu đại dương, vùng tối, sinh vật gần miệng phun thủy nhiệt và cảnh robot nghiên cứu biển sâu, khớp với chủ đề nghiên c"
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@scienceinsider"
+    },
+    {
+     "cid": "UCdsOTr6SmDrxuWE7sJFrkhQ",
+     "handle": "@BBCEarthScience",
+     "ten": "@BBCEarthScience",
+     "sub": null,
+     "trung_vi": 13500,
+     "diem": 4.5,
+     "ngach": "cong nghe chong chay rung",
+     "bang_chung": [
+      "Video quay chuyen gia James Stewart gioi thieu 3 cong nghe khoa hoc chong chay rung gom robot BurnBot, cam bien Dryad va ve tinh FireSat.",
+      "Video cho thấy người dẫn chương trình BBC giải thích về sao xung (pulsar) và minh họa từ trường của ngôi sao khi chết, đúng với chủ đề nghiên cứu khoa học."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCuzOjV6VLdrwxYMDiHp4ggg",
+     "handle": "@classupacademy",
+     "ten": "@classupacademy",
+     "sub": null,
+     "trung_vi": 54000,
+     "diem": 3.5,
+     "ngach": "thi nghiem vat ly",
+     "bang_chung": [
+      "Thầy giáo đứng trước bảng làm thí nghiệm quả táo cắm dao minh họa định luật Newton thứ nhất, đúng chủ đề nghiên cứu khoa học.",
+      "Video quay cảnh một người đàn ông làm thí nghiệm con lắc Newton minh họa định luật bảo toàn động lượng tại bảo tàng khoa học, đúng chủ đề nghiên cứu khoa học."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UC7DdEm33SyaTDtWYGO2CwdA",
+     "handle": "@physicsgirl",
+     "ten": "@physicsgirl",
+     "sub": null,
+     "trung_vi": 491500,
+     "diem": 5.5,
+     "ngach": "vat ly vu tru",
+     "bang_chung": [
+      "Mot nguoi phu nu dung ngoai troi giai thich ve su gian no cua vu tru, thuyet tuong doi cua Einstein va Hubble Sphere kem hinh minh hoa, khop chu de nghien cuu k",
+      "Thấy người dẫn chương trình và nhà vũ trụ học Alan Guth giải thích trực tiếp về vấn đề chân trời (Horizon Problem) và thuyết lạm phát vũ trụ kèm hình minh họa, "
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    }
+   ],
+   "kho_co": [
+    {
+     "cid": "UCPrbh_9pghzmzkI1wJJRv7Q",
+     "handle": "@Science.Buddies"
+    },
+    {
+     "cid": "UC0rDDvHM7u_7aWgAojSXl1Q",
+     "handle": "@DaveHax"
+    },
+    {
+     "cid": "UCsT0YIqwnpJCM-mx7-gSA4Q",
+     "handle": "@TEDx"
+    },
+    {
+     "cid": "UCVgO39Bk5sMo66-6o6Spn6Q",
+     "handle": "@abcnewsaustralia"
+    }
+   ],
+   "xong_luc": "2026-12-25T11:03:41"
   }
  ]
 }

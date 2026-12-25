@@ -26,7 +26,7 @@ class SoLieu(unittest.TestCase):
 
     def test_phan_gon(self):
         with patch.object(n, "gop", return_value={"may": {"M1": {"fl1": [1] * 40, "dung": [1], "moi": [1]}}, "dang": False}):
-            self.assertEqual(n.phan()["may"]["M1"], {"fl1": [1] * 10}); self.assertEqual(set(n.phan("nick")["may"]["M1"]), {"fl1", "dung"}); self.assertEqual(set(n.phan("video")["may"]["M1"]), {"moi"})
+            self.assertEqual(n.phan()["may"]["M1"], {"fl1": [1] * 10}); self.assertEqual(set(n.phan("nick")["may"]["M1"]), {"fl1", "dung", "moi"})
 
     def test_may_kia_mat_giu_so_cu(self):
         import cum

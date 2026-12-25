@@ -101,7 +101,7 @@ def icon(co: int) -> bytes:
 # 25/12: MANG TRUOC. Truoc day tra ban luu truoc roi moi lay ban moi → vua doi web thi trang cu/trang moi lan lon, so la cua lan mo truoc.
 # Ban luu chi dung khi mat mang hoac may cho qua 6 giay. Doi cach luu thi tang so C → may dang mo tu tai lai 1 lan (tru trang dang go chu).
 # Bi chuyen ve trang dang nhap (thiet bi bi xoa) → xoa het ban luu.
-SW = """const C='app-v3';
+SW = """const C='app-v4';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil((async()=>{const k=(await caches.keys()).filter(x=>x!==C);await Promise.all(k.map(x=>caches.delete(x)));await self.clients.claim();
  if(k.length)for(const w of await self.clients.matchAll({type:'window'}))if(!/chat|quyen|man-hinh|lenh/.test(new URL(w.url).pathname))w.navigate(w.url).catch(()=>{})})()));

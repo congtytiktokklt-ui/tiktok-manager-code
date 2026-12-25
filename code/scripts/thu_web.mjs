@@ -20,4 +20,20 @@ let hong=0;for(const u of DS){loi.length=0;await cao(760);await g('Page.navigate
  console.log((xau?'XAU ':'ok  ')+u,JSON.stringify(v),[...new Set(loi)].join(' | '));
  await cao(Math.min(3200,Math.max(760,Math.round(v.man*650)+110)));await cho(500);
  fs.writeFileSync(G+'/'+(u.replace(/[^a-z0-9]+/gi,'_').replace(/^_/,'')||'goc')+'.png',Buffer.from((await g('Page.captureScreenshot',{format:'png'})).data,'base64'))}
+// bam nhu ngon tay: moi nut loc phai ra noi dung khac rong, tab phai toi dung trang, quay lai phai ve dung cho
+await cao(760);await g('Emulation.setTouchEmulationEnabled',{enabled:true});loi.length=0;
+const bam=async(x,t=1500)=>{const r=await js(`(()=>{const a=${x};if(!a)return null;a.scrollIntoView({block:'center'});const b=a.getBoundingClientRect();return[b.x+b.width/2,b.y+b.height/2]})()`);if(!r)return false;
+ await g('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:r[0],y:r[1]}]});await g('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await cho(t);return true};
+const kiem=(ten,ok,them='')=>{if(!ok)hong++;console.log((ok?'ok  ':'XAU ')+'bam '+ten,them)};
+if(process.argv[5]){
+ await g('Page.navigate',{url:B+'/nick'});await cho(2500);
+ for(const loai of ['nick','video']){await bam(`document.querySelector('[data-n=loai][data-k=${loai}]')`,300);
+  for(const k of await js(`[...document.querySelectorAll('.chon.ba button')].map(x=>x.dataset.k)`))for(const m of ['','M1','M2']){await bam(`document.querySelector('[data-n=may][data-k="${m}"]')`,120);await bam(`document.querySelector('.chon.ba [data-k=${k}]')`,200);
+   const v=await js(`({n:document.querySelectorAll('.hang').length,sai:[...document.querySelectorAll('.hang .g')].filter(x=>'${m}'&&!x.innerText.includes('${m} #')).length,on:document.querySelector('.chon.ba [data-k=${k}]').getAttribute('aria-pressed')})`);kiem(loai+' '+k+' '+(m||'ca 2'),v.on==='true'&&!v.sai&&(v.n>0||k==='can'),JSON.stringify(v))}}
+ await bam(`document.querySelector('[data-n=may][data-k=""]')`,120);await bam(`document.querySelector('[data-n=loai][data-k=nick]')`,300);await bam(`document.querySelector('.chon.ba [data-k=fl1]')`,300);await bam(`document.querySelector('.them')`,300);kiem('xem them',await js(`document.querySelectorAll('.hang').length`)>15);
+ await bam(`document.querySelectorAll('.hang')[17]`,3500);kiem('mo nick',(await js('location.search')).includes('id='));await js('history.back()');await cho(2000);kiem('quay lai danh sach',await js(`location.pathname==='/nick'&&document.querySelectorAll('.hang').length>0`));
+ for(const [i,d] of [[0,'/app'],[1,'/nick'],[2,'/nghien-cuu'],[3,'/can-quyet'],[4,'/chat']]){await bam(`document.querySelectorAll('nav.tab a')[${i}]`,2200);const v=await js(`location.pathname+' '+document.querySelector('nav.tab a.on')?.innerText.replace(/\\s+/g,' ')`);kiem('tab '+d,v.split(' ')[0].endsWith(d),v)}
+ await g('Page.navigate',{url:B+'/app'});await cho(2500);const n=await js(`document.querySelectorAll('.tt').length`);
+ for(let i=0;i<n;i++){await g('Page.navigate',{url:B+'/app'});await cho(1800);const ten=await js(`document.querySelectorAll('.tt')[${i}].querySelector('b').innerText`);await bam(`document.querySelectorAll('.tt')[${i}]`,2500);const v=await js(`location.pathname+location.search+' chu='+document.querySelector('main').innerText.length`);kiem('Tinh hinh: '+ten,!v.startsWith('/app')&&+v.split('chu=')[1]>150,v)}
+ if(loi.length){hong++;console.log('XAU loi khi bam',[...new Set(loi)].join(' | '))}}
 await g('Browser.close').catch(()=>{});c.kill();process.exit(hong?1:0);

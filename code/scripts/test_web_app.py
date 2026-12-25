@@ -14,29 +14,6 @@ class KiemThuWeb(unittest.TestCase):
         r = subprocess.run(["node", "-"], input=ma, encoding="utf-8", capture_output=True, timeout=10)
         self.assertEqual(r.returncode, 0, r.stderr)
 
-    def test_bieu_do_ngay_thieu_may(self):
-        bieu_do = web_app.JS_HOM_NAY.split("let DO_HTML=", 1)[1].split("let LO_HTML=", 1)[0]
-        self.chay_js("let DO_HTML=" + bieu_do + """
-const assert=require('node:assert/strict');
-const DS_MAY=[{ma:'M1'},{ma:'M2'}], document={getElementById(){}};
-const ketQua=new Map(), bdGoc=bd, dat=()=>{}, f=n=>n??'–';
-bd=(ten,ng,dong)=>{ketQua.set(ten,dong.map(d=>d.v));return ''};
-veDo([
- [{ngay:'2026-12-20',tong_fl:10,ok24:10,loi24:0,view_tv:0},
-  {ngay:'2026-12-21',tong_fl:11,ok24:10,loi24:0,view_tv:1},
-  {ngay:'2026-12-22',tong_fl:12,ok24:10,loi24:0,view_tv:2}],
- [{ngay:'2026-12-20',tong_fl:100,ok24:90,loi24:10,view_tv:100},
-  {ngay:'2026-12-22',tong_fl:102,ok24:90,loi24:10,view_tv:102}]
-]);
-assert.deepEqual(ketQua.get('Tổng follower'),[[110,null,114]]);
-assert.deepEqual(ketQua.get('Tỷ lệ lỗi đăng (%)'),[[9,null,9]]);
-assert.deepEqual(ketQua.get('Lượt xem trung vị mỗi video · từng máy'),[[0,1,2],[100,null,102]]);
-assert.ok(DO_HTML.includes('21/12 thiếu M2'));
-const h=bdGoc('Tổng follower',['2026-12-20','2026-12-21','2026-12-22'],[{ten:'fl',v:[110,null,114]}]);
-assert.equal((h.match(/<circle/g)||[]).length,2);
-assert.doesNotMatch(h,/<polyline/);
-""")
-
     def test_nut_quyet_tro_lai_khi_mang_loi(self):
         self.chay_js("""
 const assert=require('node:assert/strict');

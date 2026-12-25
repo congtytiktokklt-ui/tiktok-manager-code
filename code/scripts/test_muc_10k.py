@@ -106,28 +106,6 @@ class Thu(unittest.TestCase):
             self.assertEqual(tang_bai.tn_dang_chay(),{12})
             nh.assert_called_once_with()
 
-    @unittest.skipUnless(shutil.which("node"),"Can node")
-    def test_web(self):
-        import web_app
-        js=web_app.JS_HOM_NAY.split("function tinhHinh")[0]+r"""
-const assert=require('node:assert/strict'),DS_MAY=[{ma:'M1'},{ma:'M2'}],f=String,nk=(m,p)=>m+'#'+p;
-const k={ngay:'nay',doc:12,bat:14,dat:1,dich:50,han:'2027-01-23',con:2,du:4,kip:2,
-  vuong:[],dau:[{pid:3}],goi_y:[{cd:'<img>'}],thu:{},moc:[1,2,3]};
-const x={dieu_hanh:{dich:k}};
-const a=bang10k([x,x],'nay');
-assert.match(a,/2 \/ 50/);assert.match(a,/M2#3/);assert.doesNotMatch(a,/<img>/);
-assert.match(bang10k([x,null],'nay'),/Chưa tính tổng/);
-assert.doesNotMatch(bang10k([x,null],'nay'),/1 \/ 50/);
-assert.match(bang10k([x,x],'mai'),/Chưa có số quét/);
-k.phan={mau:1,kip:0,nhanh:[{pid:10,fl:9000,tang:300,he:5}],studio:0,
- nhom:[{mau:0},{mau:0}],sau:[{mau:0},{mau:0}]};
-k.dich=4;
-assert.match(bang10k([x,x],'nay'),/gấp 5 lần/);
-assert.doesNotMatch(bang10k([x,null],'nay'),/gấp 5 lần/);
-"""
-        r=subprocess.run(["node","-"],input=js,capture_output=True,encoding="utf8",timeout=10)
-        self.assertEqual(r.returncode,0,r.stderr)
-
     def test_khong_gui_lai_khi_mat_phan_hoi(self):
         import dang_bu
         c=sqlite3.connect(":memory:")

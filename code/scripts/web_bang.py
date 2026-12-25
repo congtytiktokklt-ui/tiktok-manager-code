@@ -826,13 +826,6 @@ def trang_chinh() -> bytes:
     return trang(than, "Công ty TikTok" + (f" · {ma}" if ma else ""))
 
 
-def phan_tab(k: str) -> bytes | None:
-    """/tab/<k>: noi dung 1 tab nang (tai khi mo lan dau)."""
-    for ma, _, _, ham, sau in TABS:
-        if ma == k and sau: return ham().encode("utf-8")
-    return None
-
-
 def trang_xem(rel: str) -> bytes | None:
     cho_phep = {r for _, r, _ in ds_bao_cao()}
     if rel not in cho_phep: return None
@@ -855,6 +848,7 @@ def trang_xem(rel: str) -> bytes | None:
 import re as _re
 
 TEN_MIEN_WEB = "congty.kienhieu.id.vn"
+DUONG_GOP = {"/video": "/nick?nhom=no", "/muc/video": "/nick?nhom=no", "/muc/tong": "/app"}   # 25/12: trang da gop, link cu van dung
 DUONG_WEB_CU = ("/", "/index.html", "/bang", "/ca-cum")   # 23/12 nguoi dung "don di": bo web kieu cu, link cu dua ve /app
 
 
@@ -894,15 +888,6 @@ def viet_lai_link(b: bytes, ma_trang: str) -> bytes:
         if dc: t = t.replace(f"http://{dc}/", f"/may/{ma}/")
     t = _re.sub(r'((?:href|src|data-luoi)=["\'])/(?!may/|ca-cum)', lambda m: f"{m.group(1)}/may/{ma_trang}/", t)
     return t.encode("utf-8")
-
-
-def email_duoc_xem(email: str) -> bool:
-    if not email: return False
-    try:
-        from cau_hinh import doc as _ch
-        ds = [x.strip().lower() for x in (_ch().get("web_email_cho_phep") or []) if x.strip()]
-    except Exception: ds = []
-    return not ds or email.strip().lower() in ds
 
 
 class XuLy(BaseHTTPRequestHandler):
@@ -1117,9 +1102,9 @@ class XuLy(BaseHTTPRequestHandler):
                 self._ma_trang = ma
                 return self._gui(200, b, kieu)
             u = urlparse(con)
-        if u.path in DUONG_WEB_CU: return self._chuyen("/app")
-        if u.path in ("/app", "/video", "/chi-tiet", "/app/api/nay", "/app/api/hom-nay", "/can-quyet", "/them", "/app/api/live", "/app/api/do", "/nghien-cuu",
-                      "/app/api/thi-nghiem", "/app/api/chu-de", "/app/api/nghien-cuu", "/app/api/lo", "/app/api/luot-ai", "/app/api/gemini", "/app/api/han-muc", "/app/api/thong-bao"):   # 12/12: app dien thoai
+        if u.path in DUONG_WEB_CU or u.path in DUONG_GOP: return self._chuyen(DUONG_GOP.get(u.path, "/app"))
+        if u.path in ("/app", "/chi-tiet", "/app/api/nay", "/app/api/hom-nay", "/can-quyet", "/them", "/app/api/live", "/app/api/do", "/nghien-cuu",
+                      "/app/api/thi-nghiem", "/app/api/chu-de", "/app/api/lo", "/app/api/gemini", "/app/api/han-muc", "/app/api/thong-bao"):   # 12/12: app dien thoai
             import web_app as wa
             net = self._qua_net(); ad = (not net) or getattr(self, "_vai", None) == "chu"
             if u.path == "/app/api/live": return self._gui(200, json.dumps(wa.live(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
@@ -1129,22 +1114,20 @@ class XuLy(BaseHTTPRequestHandler):
                 return self._gui(200, json.dumps({"khoa": tb.khoa_cong()}).encode(), "application/json; charset=utf-8")
             if u.path == "/app/api/gemini" and not ad: return self._gui(403, b"403", "text/plain")   # 22/12: co thong tin cau hinh may
             if u.path == "/app/api/gemini": return self._gui(200, json.dumps(wa.du_lieu_gemini(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
-            if u.path in ("/app/api/thi-nghiem", "/app/api/chu-de", "/app/api/nghien-cuu", "/app/api/lo"):
+            if u.path in ("/app/api/thi-nghiem", "/app/api/chu-de", "/app/api/lo"):
                 import web_do
-                ham = {"/app/api/thi-nghiem": web_do.thi_nghiem, "/app/api/chu-de": web_do.chu_de, "/app/api/nghien-cuu": web_do.nghien_cuu,
-                       "/app/api/lo": web_do.lo_nick}[u.path]
+                ham = {"/app/api/thi-nghiem": web_do.thi_nghiem, "/app/api/chu-de": web_do.chu_de, "/app/api/lo": web_do.lo_nick}[u.path]
                 return self._gui(200, json.dumps(ham(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
             if u.path == "/app/api/han-muc":   # 20/12: han muc Claude may nay tren trang Hom nay (chi admin)
                 if not ad: return self._gui(403, b"403", "text/plain")
                 import han_muc_claude as hm
                 return self._gui(200, json.dumps(hm.lay(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
-            if u.path == "/app/api/luot-ai": return self._gui(200, json.dumps(wa.luot_ai(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
             if u.path == "/nghien-cuu": return self._gui(200, wa.trang_nghien_cuu(ad, net), "text/html; charset=utf-8")
             if u.path in ("/app/api/nay", "/app/api/hom-nay"):
                 import web_nay
                 return self._gui(200, json.dumps(web_nay.may_nay() if u.path == "/app/api/nay" else web_nay.phan(parse_qs(u.query).get("phan", [""])[0]), ensure_ascii=False).encode(), "application/json; charset=utf-8")
             if u.path == "/app/api/do": return self._gui(200, json.dumps(wa.chuoi_do(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
-            return self._gui(200, {"/app": wa.trang_hom_nay, "/video": wa.trang_video, "/chi-tiet": wa.trang_chi_tiet, "/can-quyet": wa.trang_can_quyet, "/them": wa.trang_them}[u.path](ad, net))
+            return self._gui(200, {"/app": wa.trang_hom_nay, "/chi-tiet": wa.trang_chi_tiet, "/can-quyet": wa.trang_can_quyet, "/them": wa.trang_them}[u.path](ad, net))
         if u.path in ("/nick", "/app/api/nick"):   # 23/12: trang rieng tung nick
             import web_nick
             net = self._qua_net(); ad = (not net) or getattr(self, "_vai", None) == "chu"
@@ -1284,7 +1267,7 @@ def main() -> None:
             if lan % 16 == 0:   # 23/12: 32 phut/lan tinh san trang Nghien cuu (lan dau 9–11 giay)
                 try:
                     import web_do
-                    web_do.chu_de(); web_do.nghien_cuu(); web_do.thi_nghiem()
+                    web_do.chu_de(); web_do.thi_nghiem()
                 except (Exception, SystemExit): pass
             lan += 1
             try:

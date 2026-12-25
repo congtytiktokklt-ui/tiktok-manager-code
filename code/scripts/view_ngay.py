@@ -12,7 +12,7 @@ LX = os.path.join(DA, "data", "luot_xem"); RA = os.path.join(LX, "view_ngay.json
 
 def tinh(tep):
     """tep = [(giay do xong, duong dan)] tang dan theo gio → {ngay: {...}}. Lan do dau khong co gi de so."""
-    ra, cu, truoc, top, cuoi = {}, {}, None, [], None
+    ra, cu, truoc, top, cuoi, theo = {}, {}, None, [], None, {}
     for luc, p in tep:
         nick = {}
         with open(p, encoding="utf-8", errors="replace") as f:
@@ -20,21 +20,21 @@ def tinh(tep):
                 try: d = json.loads(l)
                 except ValueError: continue
                 if isinstance(d, dict) and d.get("ok") and isinstance(d.get("video"), list): nick[d.get("pid")] = d["video"]
-        tang = so = 0; hang = []
+        tang = so = 0; hang = []; rieng = {}
         for pid, vs in nick.items():
             for v in vs:
                 ma, xem = v.get("awemeId"), v.get("play")
                 if not ma or xem is None: continue
                 t = max(0, xem - cu[ma]) if ma in cu else xem if truoc and (v.get("createTime") or 0) >= truoc else 0
-                tang += t
+                tang += t; rieng[pid] = rieng.get(pid, 0) + t
                 if t and not v.get("isDelete") and not v.get("isPrivate"): hang.append((t, ma, [pid, ma, t, xem, v.get("createTime"), (v.get("desc") or "")[:80]]))
                 cu[ma] = max(xem, cu.get(ma, 0)); so += 1
         if truoc and luc - truoc >= 6 * 3600:
             gio = (luc - truoc) / 3600
-            cuoi = dt.datetime.fromtimestamp(luc).date().isoformat(); top = [x[2] for x in heapq.nlargest(30, hang)]
+            cuoi = dt.datetime.fromtimestamp(luc).date().isoformat(); top = [x[2] for x in heapq.nlargest(30, hang)]; theo = {str(p): v for p, v in rieng.items() if v}
             ra[cuoi] = {"tang": round(tang * 24 / gio), "gio": round(gio, 1), "video": so, "nick": len(nick)}
         truoc = luc
-    if cuoi: ra[cuoi]["top"] = top   # video tang nhieu nhat lan do cuoi → trang Hom nay
+    if cuoi: ra[cuoi]["top"] = top; ra[cuoi]["theo_nick"] = theo   # video tang nhieu nhat lan do cuoi → trang Hom nay
     return ra
 
 
@@ -53,7 +53,7 @@ def doc():
 
 def cap_nhat():
     """Chi tinh lai khi co lan do moi (cong_ty.py goi moi gio)."""
-    tep = cac_tep(); dau = [2] + [[os.path.basename(p), round(t)] for t, p in tep]   # so dau = ban cach tinh
+    tep = cac_tep(); dau = [3] + [[os.path.basename(p), round(t)] for t, p in tep]   # so dau = ban cach tinh
     try:
         with open(RA, encoding="utf-8") as f:
             x = json.load(f)

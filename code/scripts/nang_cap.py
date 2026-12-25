@@ -23,6 +23,7 @@ KHO = os.path.join(DA, "data", "nang_cap"); TEP = os.path.join(KHO, "so.json"); 
 CHEP = ("scripts", "tool_profile", "tai_lieu", "tac_vu_ai", "CLAUDE.md", "AGENTS.md", "chay.py", "doi_ho_so.py", "nhap_acc.py")
 TRAN_TEP, TRAN_DONG, TRAN_CHO, PHUT_AI = 12, 900, 3, 75
 AN = 0x08000000
+SONG = max(2, min(8, (os.cpu_count() or 4) // 6))   # so bai kiem chay cung luc, chua suc may cho viec dang bai
 MA = re.compile(r"\d{4}_\d{4}")
 
 
@@ -183,7 +184,7 @@ def _py(thu: str, *a, giay=240) -> tuple[int, str]:
 
 
 def _test(thu: str, ds: list[str]) -> dict:
-    with ThreadPoolExecutor(3) as x: return dict(zip(ds, x.map(lambda t: _py(thu, "scripts/" + t), ds)))
+    with ThreadPoolExecutor(SONG) as x: return dict(zip(ds, x.map(lambda t: _py(thu, "scripts/" + t), ds)))
 
 
 def _xau(ra: str) -> set[str]: return {re.sub(r"\{.*", "", l).strip() for l in ra.splitlines() if l.startswith("XAU")}
@@ -210,10 +211,10 @@ def kiem(ma: str, nhap: str | None = None) -> list[str]:
         cu = _test(DA, [t for t in hong if os.path.exists(os.path.join(S, t))])
         loi += [f"{t} hỏng: {kq[t][1].strip()[-500:]}" for t in hong if cu.get(t, (0,))[0] == 0]
     if loi: return loi
-    # web: di moi trang (chia 2 luot) + bam moi nut, 3 luot song song; co XAU moi doi chieu voi ma that
+    # web: di moi trang (chia nhieu luot) + bam moi nut, chay song song; co XAU moi doi chieu voi ma that
     import thu_web
-    t = thu_web.TRANG; phan = [("trang", ["--luot=6", *t[::2]]), ("trang", ["--luot=7", *t[1::2]]), ("bấm nút", ["--luot=8", "--bam"])]
-    with ThreadPoolExecutor(3) as x: kq = list(x.map(lambda p: _py(thu, "scripts/thu_web.py", *p[1], giay=600), phan))
+    t, n = thu_web.TRANG, max(2, SONG // 2); phan = [("bấm nút", ["--luot=11", "--bam"])] + [("trang", [f"--luot={12 + i}", *t[i::n]]) for i in range(n)]
+    with ThreadPoolExecutor(n + 1) as x: kq = list(x.map(lambda p: _py(thu, "scripts/thu_web.py", *p[1], giay=600), phan))
     for (ten, a), (m, ra) in zip(phan, kq):
         if "ok  " not in ra: loi.append(f"thử web ({ten}) không chạy được: {ra.strip()[-400:]}"); continue
         if m and (moi := _xau(ra) - _xau(_py(DA, "scripts/thu_web.py", "--luot=9", *a[1:], giay=600)[1])): loi.append(f"thử web ({ten}): " + "; ".join(sorted(moi)[:6]))
@@ -336,11 +337,11 @@ def doi_ma(ma: str, xuoi: bool, thu_lai=None) -> str:
             if cu[that] is not None:
                 p = os.path.join(luu_cu, os.path.relpath(that, DA)); os.makedirs(os.path.dirname(p), exist_ok=True)
                 with open(p, "wb") as f: f.write(cu[that])
+        thu = thu_lai or thu_that; tr = v.get("trang") or ""; san = thu(tep, tr)   # loi da co san truoc khi ap thi khong do cho ban nay
         for that, b in ds.items():
             with open(that + ".tam", "wb") as f: f.write(b)
             os.replace(that + ".tam", that)
-        loi = (thu_lai or thu_that)(tep, v.get("trang") or "")
-        if loi: raise RuntimeError(loi)
+        if loi := thu(tep, tr) - san: raise RuntimeError("; ".join(sorted(loi)[:4]))
         return ""
     except Exception as loi:
         for that, b in cu.items():
@@ -353,15 +354,14 @@ def doi_ma(ma: str, xuoi: bool, thu_lai=None) -> str:
     finally: khoa_viec.tha(phien)
 
 
-def thu_that(tep: list[str], trang: str) -> str:
+def thu_that(tep: list[str], trang: str) -> set[str]:
     """Thu ma that ngay sau khi ghi, truoc khi web nap: test cham toi tep vua doi + trang chinh tren man hinh dien thoai."""
     ten = {os.path.basename(k)[:-3] for k in tep if k.endswith(".py")}
     ds = [os.path.basename(t) for t in glob.glob(os.path.join(S, "test_*.py")) if any(re.search(rf"\b{re.escape(x)}\b", open(t, encoding="utf-8", errors="replace").read()) for x in ten) or os.path.basename(t)[:-3] in ten]
     with ThreadPoolExecutor(2) as x:
         a = x.submit(_test, DA, ds); m, ra = _py(DA, "scripts/thu_web.py", "/app", "/nghien-cuu", "/can-quyet", *([trang] if trang not in ("", "/app", "/nghien-cuu", "/can-quyet") else []), "--luot=9", giay=240)
-    hong = [t for t, (k, _) in a.result().items() if k]
-    if hong: return "bài kiểm hỏng: " + ", ".join(hong)
-    return "" if m == 0 else "thử web: " + ("; ".join(sorted(_xau(ra))[:4]) or ra.strip()[-200:])
+    loi = {"bài kiểm hỏng: " + t for t, (k, _) in a.result().items() if k} | _xau(ra)
+    return loi if "ok  " in ra or "XAU" in ra else loi | {"không mở được web để thử"}
 
 
 def lam(ma: str, xuoi: bool, that: bool) -> int:

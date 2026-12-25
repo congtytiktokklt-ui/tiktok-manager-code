@@ -190,8 +190,17 @@ def do_lai() -> list[dict]:
 
 
 # ---------- Hoi cuu: so voi view TikTok that ----------
+def nghich_dao(A: list[list[float]]) -> list[list[float]]:
+    n = len(A); M = [list(map(float, r)) + [float(i == j) for j in range(n)] for i, r in enumerate(A)]
+    for i in range(n):
+        q = max(range(i, n), key=lambda r: abs(M[r][i])); M[i], M[q] = M[q], M[i]
+        M[i] = [a / M[i][i] for a in M[i]]
+        for r in range(n):
+            if r != i: M[r] = [a - M[r][i] * b for a, b in zip(M[r], M[i])]
+    return [r[n:] for r in M]
+
+
 def hoi_cuu(ngay_goc: bool = False) -> None:
-    import numpy as np
     import db_app
     c = db_app.ket_noi(); cv = collections.defaultdict(dict)
     for p, v, vc in c.execute("select profile_id,video_id,view_count from channel_videos where source='youtube' and view_count>0"): cv[p][v] = vc
@@ -223,14 +232,24 @@ def hoi_cuu(ngay_goc: bool = False) -> None:
         for xa, xb in ((0, 5), (5, 1e12)): dong(f"tuoi {a}-{b:g} ngay, x {xa}-{xb:g}", [r for r in R if "tuoi" in r and a <= r["tuoi"] < b and xa <= r["x"] < xb])
 
     def hoi_quy(rs, cot, nick_rieng):
-        """OLS log10(view48+1), sai so gom theo nick; nick_rieng = so trong cung nick."""
-        P = np.array([r["p"] for r in rs]); Y = np.array([math.log10(r["y"] + 1) for r in rs]); X = np.array([[f(r) for _, f in cot] for r in rs], float)
+        """OLS log10(view48+1), sai so gom theo nick; nick_rieng = so trong cung nick. Khong dung numpy (M2 khong co)."""
+        nh = collections.defaultdict(list)
+        for r in rs: nh[r["p"]].append(([f(r) for _, f in cot] + ([] if nick_rieng else [1.0]), math.log10(r["y"] + 1)))
         if nick_rieng:
-            for p in set(P): i = P == p; Y[i] -= Y[i].mean(); X[i] -= X[i].mean(0)
-        else: X = np.c_[X, np.ones(len(X))]
-        B, *_ = np.linalg.lstsq(X, Y, rcond=None); e = Y - X @ B; I = np.linalg.pinv(X.T @ X); M = np.zeros_like(I)
-        for p in set(P): s = X[P == p].T @ e[P == p]; M += np.outer(s, s)
-        se = np.sqrt(np.diag(I @ M @ I))
+            for p, d in nh.items():
+                tx = [stt.fmean(c) for c in zip(*(x for x, _ in d))]; ty = stt.fmean(y for _, y in d)
+                nh[p] = [([a - b for a, b in zip(x, tx)], y - ty) for x, y in d]
+        k = len(cot) + (not nick_rieng); K = range(k)
+        A = [[sum(x[i] * x[j] for d in nh.values() for x, _ in d) for j in K] for i in K]
+        I = nghich_dao(A); xy = [sum(x[i] * y for d in nh.values() for x, y in d) for i in K]
+        B = [sum(I[i][j] * xy[j] for j in K) for i in K]
+        M = [[0.0] * k for _ in K]
+        for d in nh.values():
+            e = [y - sum(b * a for b, a in zip(B, x)) for x, y in d]
+            g = [sum(x[i] * u for (x, _), u in zip(d, e)) for i in K]
+            for i in K:
+                for j in K: M[i][j] += g[i] * g[j]
+        se = [math.sqrt(sum(I[i][a] * M[a][b] * I[b][i] for a in K for b in K)) for i in K]
         return " | ".join(f"{t} {b:+.3f} (t={b / s:+.1f})" for (t, _), b, s in zip(cot, B, se) if s > 0)
     lx = ("log x", lambda r: math.log10(r["x"])); lt = ("log bai thu", lambda r: math.log10(r["thu"])); lm = ("log trung vi kenh", lambda r: math.log10(r["m"]))
     print("moi nick:     ", hoi_quy(R, [lm, lx, lt], False)); print("trong 1 nick: ", hoi_quy(R, [lx, lt], True))

@@ -64,7 +64,7 @@ class Ve(unittest.TestCase):
              + "const BAN_DAU=" + json.dumps({"may": {"M1": may("M1", 10), "M2": may("M2", 20, 8)}}) + ";" + n.JS + """
 const assert=require('node:assert/strict');veNay();
 assert.ok(R['#s1'].includes('+200')&&R['#s1'].includes('+2 tr')&&R['#s1'].includes('2/50')&&!R['#s1'].includes('chỉ M1'));
-assert.ok(R['#s2'].includes('2 việc cần bạn quyết')&&R['#s2'].includes('lỗi nhiều (40%)')&&o['so-quyet'].textContent===2);
+assert.ok(R['#s6'].includes('2 việc cần bạn quyết')&&R['#s2'].includes('lỗi nhiều (40%)')&&o['so-quyet'].textContent===2);
 assert.ok(R['#s3'].indexOf('+20')<R['#s3'].indexOf('+10<')&&!R['#s3'].includes('a<b'));
 assert.ok(!R['#s4'].includes('<img>')&&!R['#s4'].includes('#tag')&&R['#s4'].includes('1,3 tr'));
 assert.ok(R['#s2'].includes('6/8')&&R['#s2'].includes('4 nick')&&R['#s2'].includes('1 đang chạy'));

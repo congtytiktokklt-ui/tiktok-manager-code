@@ -246,6 +246,19 @@
    "mo_ta": "Lấy lại chỗ trống ổ đĩa, giữ nguyên đăng nhập"
   },
   {
+   "ten": "don cache T4 15h10",
+   "may": "ca",
+   "lenh": "scripts\\don_cache.py --that",
+   "log": "data\\don_cache\\log_task.txt",
+   "kieu": "tuan",
+   "thu": "Wednesday",
+   "gio": "15:10",
+   "gioi_han_phut": 90,
+   "ghi_chu": "25/12 nguoi dung duyet (them di): don them 1 lan giua tuan, M1 mat ~15 GB/ngay vi bo nho dem.",
+   "hien": "Dọn bộ nhớ đệm giữa tuần",
+   "mo_ta": "Lấy lại chỗ trống ổ đĩa, giữ nguyên đăng nhập"
+  },
+  {
    "ten": "web bang dieu khien",
    "may": "ca",
    "kieu": "dang_nhap",

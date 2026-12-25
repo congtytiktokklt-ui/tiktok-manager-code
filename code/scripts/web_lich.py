@@ -23,7 +23,10 @@ RIENG = {"video hot 2312": ("Thử đăng video hot nhất kênh", "Thí nghiệ
          "theo doi proxy ytb": ("Theo dõi proxy YouTube", "Ghi lại proxy nào hay hỏng"),
          "theo doi 203": ("Theo dõi nick #203", "Theo dõi riêng một nick")}
 NHOM = [("lap", "🔁 Lặp lại trong ngày"), ("dem", "🌙 Đêm và sáng sớm"), ("sang", "☀️ Buổi sáng"), ("chieu", "🌤 Chiều và tối"),
-        ("tuan", "📅 Chủ nhật"), ("luon", "🔌 Luôn bật"), ("khac", "🧪 Thí nghiệm và việc riêng")]
+        ("tuan", "📅 Hằng tuần"), ("luon", "🔌 Luôn bật"), ("khac", "🧪 Thí nghiệm và việc riêng")]
+
+
+THU = {"Monday": "T2", "Tuesday": "T3", "Wednesday": "T4", "Thursday": "T5", "Friday": "T6", "Saturday": "T7"}
 
 
 def e(s) -> str: return html.escape(str(s), quote=True)
@@ -56,7 +59,7 @@ def gio_chay(t: dict, so_may: int) -> tuple[str, str, str]:
         nhip = f"{n} phút" if n < 60 else ("mỗi giờ" if n == 60 else f"{n // 60} giờ")
         h = t.get("trong_gio"); khung = f"{int(ds[0][:2])}–{min(24, int(ds[0][:2]) + h)}h" if h else "cả ngày"
         return "lap", f"{nhip}\n{khung}", f"{n:05d}"
-    if t.get("kieu") == "tuan": return "tuan", ds[0], ds[0]
+    if t.get("kieu") == "tuan": return "tuan", ("CN" if t.get("thu", "Sunday") == "Sunday" else THU.get(t["thu"], t["thu"])) + "\n" + ds[0], ds[0]
     h = int(ds[0][:2]); return ("dem" if h < 7 else "sang" if h < 12 else "chieu"), "\n".join(ds), ds[0]
 
 

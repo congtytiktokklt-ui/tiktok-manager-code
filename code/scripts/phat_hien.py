@@ -156,7 +156,7 @@ def gop(cac_may: list[dict]) -> dict:
     for m in cac_may:
         for x in m.get("studio") or []: st[x["chu_de"] + " › " + x["ngach"]].append((x["so_du"], x["fl_1k_tv"]))
     st = [{"ten": t, "nick": sum(n for n, _ in v), "fl_1k": round(sum(n * f for n, f in v) / sum(n for n, _ in v), 2)} for t, v in st.items() if sum(n for n, _ in v) >= 5]
-    return {"may": {m["ma"]: m["ngay"] for m in cac_may if m.get("ngay")}, "nick": len(nay), "nhanh": sum(DO["nhanh"](x["fl"]) for x in nay), "dung": sum(DO["dung"](x["fl"]) for x in nay),
+    return {"may": {m["ma"]: m["ngay"] for m in cac_may if m.get("ngay")}, "nick": len(nay), "so_cd": dict(collections.Counter(x["chu_de"] for x in nay if x["chu_de"])), "nhanh": sum(DO["nhanh"](x["fl"]) for x in nay), "dung": sum(DO["dung"](x["fl"]) for x in nay),
             "ngach": ph, "dac_diem": dd, "khong": khong, "bang": sorted((x for x in bang if x["loai"] == "ngach"), key=lambda x: (-x["nhanh"] / x["nick"], x["dung"] / x["nick"])),
             "studio": sorted(st, key=lambda x: -x["fl_1k"]), "hashtag": hashtag_do.gop([m.get("hashtag") for m in cac_may])}
 

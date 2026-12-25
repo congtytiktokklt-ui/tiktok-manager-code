@@ -1807,6 +1807,7 @@ def _xu_ly_hang_doi(that: bool, da_thu: set | None = None) -> int:
                     continue
                 hieu = {"ten_gon": muc, "hop_luat": False, "nhan_xet": "Gemini không phản hồi, đã tìm bằng chính câu bạn gõ.",
                         "tu_khoa": [muc]}
+            if item.get("tu_chon"): hieu["so_dot"] = 1   # viec may tu giao chi 1 dot, de danh han muc cho nguoi dung
             sua.update(nghien_cuu_chu_de(muc, hieu, that=that))
         sua["trang_thai"] = "xong"
         sua["xong_luc"] = dt.datetime.now().isoformat(timespec="seconds")
@@ -1840,7 +1841,12 @@ def dem(that: bool = False) -> dict:
             gm.lam(30, True)      # 25/12: 40 → 30, nhuong han muc cho Gemini tu luot YouTube
         except Exception as loi: print("soat kho manh loi:", repr(loi)[:200])
     bn = phan_tich_bung_no(5, that)
-    if that: giao_luot_tu_do()
+    if that:
+        giao_luot_tu_do()
+        try:   # 26/12: may tu chon cho can dao (ngach dang thang / chu de lon it lam / ngach Gemini goi y)
+            import mo_rong
+            mo_rong.giao(True)
+        except Exception as loi: print("mo rong loi:", repr(loi)[:200])
     hd = xu_ly_hang_doi(that)
     cd = tim_chu_de(None, so=15, that=that, luot=True)
     return {"tich_xanh": len(tx), "soat_kho": len(sk), "bung_no": len(bn), "hang_doi": hd, "tim_chu_de": len(cd)}

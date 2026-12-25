@@ -17,6 +17,7 @@ from tai_truoc import doc, ghi, hoi
 KHO = os.path.join(DA, "data", "beta_dai"); TEP = os.path.join(KHO, "nick.json"); SO = os.path.join(KHO, "so.json"); KENH = os.path.join(KHO, "kenh.json")
 tt.KHO, tt.PX = KHO, os.path.join(KHO, "suc_khoe_proxy.json")
 NICK = (162, 490, 504, 594, 885); IT, NHIEU, NGAY_TRU, TRAN_PHUT, MAX_CLIP, MOI_LUOT = 72, 170, 2, 22, 9, 2   # MOI_LUOT bai/nick/luot de 5 nick deu co bai truoc
+CHI_CC = {"footagefarm"}   # 25/12: kenh lay canh chi duoc lay video co giay phep Creative Commons
 
 
 def kenh(url):
@@ -33,8 +34,8 @@ def kenh(url):
         if not tk: break
     v = []
     for i in range(0, len(ids), 50):
-        r = g._yt_get("videos", {"part": "contentDetails,statistics,snippet", "id": ",".join(ids[i:i + 50])}) or {}
-        v += [{"id": y["id"], "giay": g._iso_giay(y["contentDetails"].get("duration", "")), "view": int(y["statistics"].get("viewCount", 0)), "ten": y["snippet"]["title"]} for y in r.get("items", [])]
+        r = g._yt_get("videos", {"part": "contentDetails,statistics,snippet,status", "id": ",".join(ids[i:i + 50])}) or {}
+        v += [{"id": y["id"], "giay": g._iso_giay(y["contentDetails"].get("duration", "")), "view": int(y["statistics"].get("viewCount", 0)), "ten": y["snippet"]["title"], "cc": y.get("status", {}).get("license") == "creativeCommon"} for y in r.get("items", [])]
     if not v: return x["v"] if x else []
     nho[h] = {"luc": time.time(), "v": v}; ghi(KENH, nho); return v
 
@@ -43,7 +44,8 @@ def con_lai(p, url, so):
     """Clip chua dang va chua ghep, nhieu view truoc. Bo ca clip tai_san.py da tai cho nick (da dang hoac dang cho)."""
     bo = {r[0] for r in hoi("select video_id from channel_videos where profile_id=? and status not in ('pending','error')", (p,))} | {r[0] for r in hoi("select video_id from post_history where profile_id=? and result='success'", (p,))}
     bo |= set(so.get(str(p), {}).get("clip", {})) | set(doc(os.path.join(DA, "data", "tai_san", "so_video.json"), {}).get(str(p), {}))
-    return sorted((v for v in kenh(url) if v["id"] not in bo and 5 <= v["giay"] <= NHIEU), key=lambda v: -v["view"])
+    chi_cc = re.search(r"@([^/]+)", url)[1].lower() in CHI_CC
+    return sorted((v for v in kenh(url) if v["id"] not in bo and 5 <= v["giay"] <= NHIEU and (v.get("cc") or not chi_cc)), key=lambda v: -v["view"])
 
 
 def chia(ds, dau=None):

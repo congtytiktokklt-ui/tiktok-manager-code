@@ -33,11 +33,37 @@ _QUAN_SU_SACH = _R(r"\b(military|us army|navy|marines|air force|fighter jet|airc
 _SUNG_DAN_SU = _R(r"firearm|gunsmith|girlswithguns|glock|pistol|revolver|shotgun|\bar-?1[25]\b|\bar22\b|carry gun|\bedc\b.*(gun|pistol)|deer hunt|dove hunt|hunting in action|\b(243|300 blk|9mm|5\.56)\b")
 
 
-def ly_do(k):
-    """k: dict danh_gia (handle, ten, mau). → chuoi ly do loai, hoac None."""
+# 25/12 nguoi dung: the thao, cat phim, noi dung tre em VAN LAM (viec Gemini tim tren web), nhung ngach DE GAY thi phai canh bao.
+# Bat bang ten + tieu de, them vao canh bao Gemini tu nhin video. Day la canh bao, KHONG phai ly do loai.
+NHOM_NGUOI_CHON = ("tre em", "phim / thuong hieu")     # kenh nguoi dung bam Dung thi khong chan 2 nhom nay nua
+DE_GAY = {
+    "cảnh trận đấu của giải lớn, chủ bản quyền hay quét gỡ": _R(
+        r"\bnba\b|\bnfl\b|\bufc\b|\bwwe\b|\bmlb\b|\bnhl\b|\bf1\b|formula ?1|motogp|premier ?league|la ?liga|champions ?league|world ?cup|\bfifa\b|olympics?\b|super ?bowl"),
+    "cảnh phim, hoạt hình của hãng lớn, dễ bị gỡ vì bản quyền": _R(
+        r"disney|pixar|marvel|avengers|star ?wars|harry ?potter|netflix|\bhbo\b|dreamworks|warner ?bros|spongebob|family ?guy|simpsons|pokemon|naruto|one ?piece|dragon ?ball|#?anime\b|movie ?(scene|clip)s?"),
+    "nhân vật thiếu nhi có hãng giữ bản quyền": _R(
+        r"cocomelon|pinkfong|baby ?shark|peppa|paw ?patrol|bluey|\bblippi|pj ?masks|barbie|sesame|\blego\b|nick ?jr|moonbug"),
+    "có trẻ em thật trong video, TikTok kiểm rất chặt": _R(
+        r"\bbab(y|ies)\b|\btoddlers?\b|\bkids?\b|\bchild(ren)?\b|newborn"),
+}
+
+
+def de_gay(k):
+    """→ canh bao ngach de gay (tieng Viet, hien tren web) hoac "". Ten kenh dinh, hoac >= 2 bai VA >= 20% tieu de dinh."""
+    ten = f"{k.get('handle') or ''} {k.get('ten') or ''}"
+    mau = [str(x[1] if isinstance(x, (list, tuple)) else x) for x in (k.get("mau") or k.get("mau_ai") or [])]
+    for ly, rx in DE_GAY.items():
+        n = sum(bool(rx.search(s)) for s in mau)
+        if rx.search(ten) or (n >= 2 and n * 5 >= len(mau)): return ly
+    return ""
+
+
+def ly_do(k, bo_nhom=()):
+    """k: dict danh_gia (handle, ten, mau). → chuoi ly do loai, hoac None. bo_nhom = nhom khong xet."""
     ten = f"{k.get('handle') or ''} {k.get('ten') or ''}"
     mau = [str(x[1] if isinstance(x, (list, tuple)) else x) for x in (k.get("mau") or k.get("mau_ai") or [])]
     for nhom, (re_ten, re_tit) in LUAT.items():
+        if nhom in bo_nhom: continue
         bai = mau
         if nhom == "sung that":
             if _VO_HAI.search(ten): continue

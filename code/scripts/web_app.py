@@ -524,7 +524,7 @@ const gmLink=k=>`<a href="https://www.youtube.com/${String(k.handle||'').startsW
 function gmKenh(k,x,phu){   // k = kenh trong ket qua, x = ban ghi duyet (co nut) neu co
  const t=GMB[k.cid]||{},q=x&&x.quyet;
  return `<div class="gm-k"><b>${gmLink(k)}</b>${k.trung_vi!=null?` <small>~${f(k.trung_vi)} view/video</small>`:''}${k.sub!=null?` <small>· ${f(k.sub)} sub</small>`:''}
- ${phu?`<div class="nho">${e(phu)}</div>`:''}
+ ${phu?`<div class="nho">${e(phu)}</div>`:''}${(x&&x.de_gay)||k.de_gay?`<div class="nho">⚠ Ngách dễ gãy: ${e((x&&x.de_gay)||k.de_gay)}</div>`:''}
  ${q?`<span class="nhan ${q==='ok'||q==='dung'?'n-thang':'n-ngang'}">${{ok:'✅ Đã chọn dùng',dung:'✅ Đang có nick dùng',khong:'Không dùng được'}[q]||'Đã bỏ'}</span>${q==='khong'&&x.vuong?` <small>${e(x.vuong)}</small>`:''}`
   :x&&x.dat&&ADMIN?`<div class="gm-nut"><button class="nut" onclick="duyetGm('${x.goc}','${e(x.cid)}','ok')">✅ Dùng</button><button class="nut phu" onclick="duyetGm('${x.goc}','${e(x.cid)}','bo')">✖ Bỏ</button></div>`:''}
  ${t.tb?`<div class="nho" role="status">${e(t.tb)}</div>`:''}</div>`}
@@ -617,6 +617,7 @@ def kiem_gemini() -> dict:
 
 
 def du_lieu_gemini() -> dict:
+    import loc_noi_dung
     try:
         import gemini_youtube as gy
         st = gy.trang_thai(kiem_gemini())
@@ -655,6 +656,7 @@ def du_lieu_gemini() -> dict:
             "ly_do": v.get("ly_do_vi") or v.get("ly_do"), "luc": v.get("luc"), "da_duyet": cid in da_duyet_set,
             "gemini4": bool(v.get("gemini4")), "de_bai": v.get("de_bai"),
             "quyet": quyet or None, "vuong": vuong,
+            "de_gay": (v.get("de_gay") or loc_noi_dung.de_gay(v.get("cho_chon") or {})) if v.get("de_bai") else "",
         })
     bn = []
     try:
@@ -752,8 +754,8 @@ def _gemini_duyet(cid: str, quyet: str, ai: str) -> dict:
                     return {"ok": False, "tb": tb, "quyet": ma_loi}
                 dg, cu = v["cho_chon"], _dong_kho(m.t.DANH_GIA, cid)
                 if not cu:
-                    with open(m.t.DANH_GIA, "a", encoding="utf-8") as f:
-                        f.write(json.dumps(dg, ensure_ascii=False) + "\n")
+                    with open(m.t.DANH_GIA, "a", encoding="utf-8") as f:   # nguoi_chon: kho_kenh khong chan vi the thao / phim / tre em
+                        f.write(json.dumps({**dg, "nguoi_chon": True}, ensure_ascii=False) + "\n")
             bo_ds.pop(cid, None)
             ok_ds.append(cid)
         else:

@@ -130,11 +130,12 @@ def kho(cho_soat=False):
         lon = k.get("sub") is None or k["sub"] >= c.SUB_TICH_XANH   # 23/12: chua ro sub → van phai soat chinh chu (truoc coi la 0: lot @BBC, @CBSMornings)
         if cho_soat and not (lon and k["cid"] not in tx): continue
         if not cho_soat and lon and tx.get(k["cid"]) != "giu": continue
-        if RE_LOAI_THEM.search((k.get("ten") or "") + " " + h): continue
-        if loc_noi_dung.ly_do(k): continue   # 14/12: tre em / sung that / phim / khong phai khan gia My / phan cam
+        chon = bool(k.get("nguoi_chon"))   # 25/12: nguoi dung bam Dung tren web → the thao / phim / tre em van lam; cac luat khac giu nguyen
+        if not chon and RE_LOAI_THEM.search((k.get("ten") or "") + " " + h): continue
+        if loc_noi_dung.ly_do(k, loc_noi_dung.NHOM_NGUOI_CHON if chon else ()): continue   # 14/12: tre em / sung that / phim / khong phai khan gia My / phan cam
         if (k.get("so_shorts_mau") or 0) < SHORTS_TOI_THIEU: continue   # 06/12: chi lam Short, kenh < 30 Shorts trong 60 moi nhat bi loai
         mau = k.get("mau") or []
-        if mau and sum(1 for s in mau if c.RE_LOAI_TIEU_DE.search(s)) >= max(2, len(mau) // 4): continue
+        if not chon and mau and sum(1 for s in mau if c.RE_LOAI_TIEU_DE.search(s)) >= max(2, len(mau) // 4): continue
         # 07/12: loc NGON NGU theo tieu de mau (lot kenh Hindi/Urdu chu Latin, kenh noi dung Tho Nhi Ky...) — chu_de_lon.tieng_anh
         if mau and not chu_de_lon.tieng_anh(mau)[0]: continue
         cd = c.dung_chu_de(k) or c.m.chu_de_cua(k)
@@ -146,7 +147,7 @@ def kho(cho_soat=False):
         elif mau:
             cd_moi, cd_lon, ngach_nho = chu_de_lon.chuan_hoa_nhan(mau, cd)
             if cd_moi: cd = cd_moi
-        if cd in cam: continue
+        if cd in cam and not chon: continue
         if loc_giau_mat.la_nau_an(cd) and loc_giau_mat.cham(k)[0] == "lo_mat": continue   # 06/12: nau an chi lay kenh giau mat
         ra.append({**k, "chu_de": cd, "chu_de_lon": cd_lon, "ngach_nho": ngach_nho})
     # 21/12 nguoi dung duyet: kenh nguon 20-100k sub len truoc (nick theo kenh >=100k dung 42%, 20-100k chi 13%; kenh nho khong cho soat tich xanh)

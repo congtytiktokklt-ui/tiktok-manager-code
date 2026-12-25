@@ -87,8 +87,9 @@ def loc_so_bo():
         ten, h = k.get('ten') or '', (k.get('handle') or '')
         ly = None
         if any(h.lower().startswith(x) for x in MANUAL_LOAI): ly = 'Claude doc tay: loai'
-        elif RE_TRE_EM.search(ten) or RE_TRE_EM.search(h): ly = 'kenh thieu nhi / hoat hinh tre em'
-        elif RE_BAN_QUYEN.search(ten) or RE_BAN_QUYEN.search(h): ly = 'chu de co ban quyen (giai dau / su kien)'
+        # 25/12: kenh nguoi dung tu bam Dung tren web (nguoi_chon) → khong chan vi tre em / giai dau
+        elif not k.get('nguoi_chon') and (RE_TRE_EM.search(ten) or RE_TRE_EM.search(h)): ly = 'kenh thieu nhi / hoat hinh tre em'
+        elif not k.get('nguoi_chon') and (RE_BAN_QUYEN.search(ten) or RE_BAN_QUYEN.search(h)): ly = 'chu de co ban quyen (giai dau / su kien)'
         elif RE_CHU_LA.search(ten): ly = 'ten chu la (Nga/Thai/Han...)'
         elif k.get('quoc_gia') in CAC_NUOC_LOAI: ly = 'kenh Nam A'
         elif any(w in (ten + ' ' + h).lower() for w in TU_AN): ly = 'ten kieu An / Nam A'

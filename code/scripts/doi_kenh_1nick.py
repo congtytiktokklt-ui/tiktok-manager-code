@@ -12,10 +12,12 @@ Chon kenh: kho_kenh.da_duyet() (da duyet OK, CHUA nam trong app may nay + cac ma
   sap trung vi view giam dan. Truoc khi lam that DEM SHORTS THAT bang yt-dlp (bai hoc 05/12: #20 gan kenh 11 Shorts) - < 30 thi thu kenh ke tiep.
 Lam that = doi_kenh_2nick_0512.mot_nick (sao luu lich data/sao_luu_doi_kenh/, xoa hang cho cu, nap Shorts, ep contentType short,
   thu tai, du >= 30 video moi BAT lai; thieu thi de TAT cho nguoi dung xem) roi ghi so kenh_youtube.json + link_DA_DUNG.txt.
+25/12: ly do "het video/het bai" thi DOC THANG kenh cu truoc (kenh_con_video.xem) — con video / van ra deu / khong doc duoc → GIU KENH,
+  khong doi. Co --kenh cung kiem. Chac chan muon doi: them --bo-kiem-kenh-cu.
 AN TOAN: bo acc da ban / folder ban-tat / lich dang tat; ne +-15 phut gio dang (mot_nick tu cho). DOI KENH LA VIEC PHAI HOI NGUOI DUNG
   (CLAUDE.md) — chi chay --that khi nguoi dung da duyet nick do.
 """
-import json, os, subprocess, sys
+import json, os, re, subprocess, sys
 from datetime import datetime
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
@@ -140,6 +142,11 @@ def main(a):
     k = m.kiem_truoc(db_app.ket_noi(), {"pid": pid}, m.da_ban())
     if k.get("canh"): print(f"#{pid}: ⚠ {'; '.join(k['canh'])}")
     if any("KHÔNG làm" in w for w in k.get("canh", [])): return 1
+    if re.search(r"hết (video|bài)|het (video|bai)", ly_do, re.I) and "--bo-kiem-kenh-cu" not in a:
+        import kenh_con_video
+        con = kenh_con_video.xem(pid)
+        if not con["het"]: print(f"GIỮ KÊNH: {con['ly_do']}"); return 1
+        print(f"Đã soi kênh cũ: {con['ly_do']}")
     tranh = [x.strip() for x in (a[a.index("--tranh-chu-de") + 1].split("|") if "--tranh-chu-de" in a else []) if x.strip()]
     ds = ung_vien(n["chu_de_cu"], handle, "--khac-chu-de" in a, tranh)
     print(f"#{pid} @{n['tiktok']} | kênh cũ {n['url_cu']} | chủ đề {n['chu_de_cu']} | {len(ds)} kênh ứng viên")

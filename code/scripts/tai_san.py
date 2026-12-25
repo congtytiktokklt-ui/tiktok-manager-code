@@ -34,12 +34,25 @@ def ve_youtube_duoc(hc, da):
     return bool(hc) and not (da.get(hc[0][0]) or {}).get("tep")
 
 
-def ung(p, hc, giu, da):
-    """Video duoc phep tu tai: theo thu tu hang cho, bo phan 'giu', bo cai da tai / da dang / trung ten."""
+def ten_da_co(p):
+    muc = os.path.join(KHO, "nick", str(p))
+    return ({r[0].casefold() for r in hoi("select title from channel_videos where profile_id=? and source='local'", (p,))}
+            | {f[:-4].casefold() for f in (os.listdir(muc) if os.path.isdir(muc) else []) if f.endswith(".mp4")})
+
+
+def dich_tep(p, td):
+    """Duong tep chua ai dung; trung ten thi them (2), (3)... de khong de len tep cu."""
+    goc = ten = tt.ten_tep(td); co = ten_da_co(p); i = 1
+    while ten.casefold() in co: i += 1; ten = f"{goc} ({i})"
+    return os.path.join(KHO, "nick", str(p), ten + ".mp4")
+
+
+def ung(p, hc, giu, da, trung=False):
+    """Video duoc phep tu tai: theo thu tu hang cho, bo phan 'giu', bo cai da tai / da dang / trung ten.
+    trung=True (co "trung_ten" cua nick, 25/12 #351): kenh dat cung 1 tieu de cho nhieu video KHAC nhau → van lay, ten tep them (2), (3)."""
     roi = {r[0] for r in hoi("select video_id from post_history where profile_id=? and result='success'", (p,))}
-    muc = os.path.join(KHO, "nick", str(p)); ten = {r[0].casefold() for r in hoi("select title from channel_videos where profile_id=? and source='local'", (p,))}
-    ten |= {f[:-4].casefold() for f in (os.listdir(muc) if os.path.isdir(muc) else []) if f.endswith(".mp4")}
-    return [r for r in hc if r[0] not in giu and r[0] not in da and r[0] not in roi and tt.ten_tep(r[1]).casefold() not in ten]
+    ten = ten_da_co(p)
+    return [r for r in hc if r[0] not in giu and r[0] not in da and r[0] not in roi and (trung or tt.ten_tep(r[1]).casefold() not in ten)]
 
 
 def loc(so, da_co=()):
@@ -111,7 +124,7 @@ def lam(that, chi=None):
         p = x["pid"]
         if lich[p][3] != x["url"]: continue
         sl = len(json.loads(lich[p][2])); thieu = max(sl * NGAY_TRU, 2) - len(tt.ton(p)) - len(tt.chua_nap(p))
-        u = ung(p, hang(p), set(x["giu"]), so.get(str(p), {})) if thieu > 0 else []
+        u = ung(p, hang(p), set(x["giu"]), so.get(str(p), {}), x.get("trung_ten")) if thieu > 0 else []
         if thieu > 0 and len(u) < sl * NGAY_TRU and that and not x.get("bao_it"): x["bao_it"] = True; ghi(TEP, tn); bao_dong(p, f"kênh nguồn sắp hết video (còn {len(u)})")
         viec.append([(p, *v) for v in u[:thieu]])
     con = sum(map(len, viec)); viec = [x[i] for i in range(max(map(len, viec), default=0)) for x in viec if i < len(x)][:TRAN_LUOT]   # chia deu, nick sap toi gio truoc
@@ -121,7 +134,7 @@ def lam(that, chi=None):
     os.makedirs(os.path.join(KHO, "dang_tai"), exist_ok=True); chan = 0
     for p, vid, td in viec:
         if time.time() - t0 > TRAN_PHUT * 60: print("  het gio, de luot sau"); break
-        dich = os.path.join(KHO, "nick", str(p), tt.ten_tep(td) + ".mp4")
+        dich = dich_tep(p, td)
         try: duong, loi, lan, nk = tt.tai(vid, dich, tt.proxy_dung()[:2])
         except Exception as e: duong, loi, lan, nk = None, f"loi {type(e).__name__}", 0, []
         tt.ghi_proxy(nk)

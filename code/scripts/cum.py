@@ -361,6 +361,11 @@ def co_the_day_web() -> bool:
 TEP_CHO_RANH = os.path.join(DA, "data", "web_cho_ranh.txt")
 
 
+def la_ban_nhap() -> bool:
+    """25/12: dang chay trong ban nhap cua nang_cap.py (ma rieng nhung CHUNG thu muc data) → cam day kho, tat web that, gui tin."""
+    return os.environ.get("TTM_TU_DONG") == "nhap" or "nang_cap_nhap" in DA.replace("\\", "/").split("/")
+
+
 def chat_dang_chay() -> int:
     """Dem ca chat dang cho. Neu khong chac web co ranh thi thu lai."""
     import urllib.error, urllib.request
@@ -382,6 +387,7 @@ def chat_dang_chay() -> int:
 def khoi_dong_lai_web(cho_ranh: bool = True) -> str:
     """Tat web 8686 dang chay (pythonw web_bang.py) roi bat lai task Windows — de web dung code moi sau khi kho_chung ghi.
     20/12: dang co chat web chay → KHONG tat ngang (chat dut giua chung); hen tien trinh nen doi het chat roi moi khoi dong lai."""
+    if la_ban_nhap(): return "bản nháp không được khởi động lại web thật"
     if cho_ranh and chat_dang_chay():
         try:
             if time.time() - os.path.getmtime(TEP_CHO_RANH) < 3 * 3600: return "web đang có chat chạy → đã hẹn khởi động lại khi hết chat"

@@ -195,6 +195,12 @@ def gemini_xong(ten, dat, tham_khao, khac=""):
     return f"🎬 Gemini tìm xong “{cat(sach(ten), 40)}”", noi, "/nghien-cuu?muc=gm"
 
 
+def nang_cap(ten, ap, loi=""):
+    ten = f"“{cat(sach(ten), 60)}”"
+    if loi: return "⚠️ Chưa " + ("áp được bản nâng cấp" if ap else "quay lại được bản cũ"), f"{ten}\nLý do: {cat(sach(loi), 180)}", "/can-quyet"
+    return ("✅ Đã áp dụng bản nâng cấp", f"{ten}\nKhông thích thì mở Cần quyết để quay lại bản cũ.", "/can-quyet") if ap else ("↩️ Đã quay lại bản cũ", ten, "/can-quyet")
+
+
 def dang_nhap_xong(may, tong, ok, hong):
     thu = tong - ok - hong
     if ok == tong: return f"✅ {may} đăng nhập xong {tong} nick", "Tất cả đều vào được.", "/app"

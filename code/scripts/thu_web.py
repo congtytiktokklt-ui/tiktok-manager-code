@@ -25,7 +25,7 @@ def mo_web():
 def main() -> int:
     import cum
     ma = cum.may_nay()["ma_may"]
-    chon = [x for x in sys.argv[1:] if not x.startswith("--")]
+    chon = ["/" + x.replace("\\", "/").split("/Git/", 1)[1] if "/Git/" in x.replace("\\", "/") else x for x in sys.argv[1:] if not x.startswith("--")]   # Git Bash doi "/app" thanh "C:/Program Files/Git/app"
     ds = [x.replace("{m}", ma) for x in (chon or (TRANG[:1] if BAM else TRANG))]
     shutil.rmtree(RA, ignore_errors=True); os.makedirs(RA)
     mo_web(); urllib.request.urlopen(f"http://127.0.0.1:{CONG}/app", timeout=60).read(); time.sleep(6)

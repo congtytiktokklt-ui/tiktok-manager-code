@@ -12,6 +12,7 @@ LUAT (moi phien, moi nhan vien AI): xu ly xong / nguoi dung da quyet 1 viec → 
   py -X utf8 scripts/cho_duyet.py                          liet ke (2 nhom)
   py -X utf8 scripts/cho_duyet.py xong <ma> "<ket qua>"    bo khoi danh sach (luu lich su data/cho_duyet_xong.jsonl) + day web ngay
   py -X utf8 scripts/cho_duyet.py them <ma> "<viec>" "<de xuat>" [--theo-doi]
+  py -X utf8 scripts/cho_duyet.py hoi <ma> "<viec>" "<de xuat>"   25/12: dang lam ma phai hoi lai → sua CHINH the do, KHONG them ma moi
   py -X utf8 scripts/cho_duyet.py loai <ma> quyet|theo_doi
   py -X utf8 scripts/cho_duyet.py han <ma> <yyyy-mm-dd> "<ly do>"   gia han viec theo doi (phai co ly do)
   22/12: viec theo_doi co HAN (--han=yyyy-mm-dd khi them, mac dinh tu_ngay + 3 ngay). Qua han → goi_so_ai bao tung viec
@@ -50,10 +51,48 @@ def loai(v: dict) -> str:
     return "theo_doi" if (v.get("da_duyet") or v.get("so_ket_qua")) else "quyet"
 
 
+NGUON = re.compile(r"kênh|nguồn|hết video|video chờ|nạp thêm", re.I)
+
+
+def gom(d: dict) -> dict[str, str]:
+    """25/12 (nguoi dung: "moi van de chi con mot the"): {ma phu: ma chinh}. Cung 1 nick + cung chuyen nguon video → 1 the.
+    The chinh = viec dang giao AI lam, khong co thi viec moi nhat. Viec nhieu nick hoac chuyen khac → khong gop."""
+    nhom: dict = {}
+    for k, v in d.items():
+        if not isinstance(v, dict) or v.get("nc") or not (loai(v) == "quyet" or v.get("phien_giao")): continue
+        chu = str(v.get("viec") or ""); p = set(re.findall(r"#(\d+)\b", chu))
+        if len(p) == 1 and NGUON.search(chu): nhom.setdefault(p.pop(), []).append(k)
+    ra = {}
+    for ds in nhom.values():
+        chinh = next((k for k in ds if d[k].get("phien_giao")), None) or max(ds, key=lambda k: (str(d[k].get("tu_ngay") or ""), list(d).index(k)))
+        ra.update({k: chinh for k in ds if k != chinh and loai(d[k]) == "quyet"})
+    return ra
+
+
+def dong(ma: str, kq: str) -> bool:
+    """Dong 1 viec tu trong ma (giong lenh `xong`, khong day web)."""
+    with khoa_so():
+        d = doc(); v = d.pop(ma, None)
+        if v is None: return False
+        with open(TEP_XONG, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"ma": ma, "luc": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "ket_qua": kq, **v}, ensure_ascii=False) + "\n")
+        ghi(d)
+    return True
+
+
+def dat_viec(ma: str, **v) -> None:
+    """Them / cap nhat 1 viec tu trong ma, giu ngay mo dau tien."""
+    with khoa_so():
+        d = doc(); cu = d.get(ma) or {}
+        d[ma] = {"loai": "quyet", "da_nhac_qua_han": False, **cu, "tu_ngay": cu.get("tu_ngay") or dt.date.today().isoformat(), **v}
+        ghi(d)
+
+
 def chia(d: dict | None = None) -> tuple[dict, dict]:
-    """→ (can quyet, theo doi)."""
+    """→ (can quyet, con lai). The phu da gop nam o nhom con lai."""
     d = doc() if d is None else d
-    q = {k: v for k, v in d.items() if isinstance(v, dict) and loai(v) == "quyet"}
+    phu = gom(d)
+    q = {k: v for k, v in d.items() if isinstance(v, dict) and loai(v) == "quyet" and k not in phu}
     return q, {k: v for k, v in d.items() if k not in q}
 
 
@@ -74,7 +113,7 @@ def qua_han(d: dict | None = None, nay: dt.date | None = None) -> list[tuple[str
     """→ [(ma, so ngay da mo, viec)] viec theo_doi den/qua han, cu nhat truoc. Khong doc duoc ngay → coi la qua han."""
     nay = nay or dt.date.today(); ra = []
     for k, v in chia(d)[1].items():
-        if not isinstance(v, dict): continue
+        if not isinstance(v, dict) or loai(v) == "quyet": continue   # quyet o day = the phu da gop
         tu = _ngay(v.get("tu_ngay"))
         han = _ngay(v.get("han")) or (tu + dt.timedelta(days=NGAY_THEO_DOI) if tu else nay)
         if han <= nay: ra.append((k, (nay - tu).days if tu else 999, v))
@@ -207,6 +246,8 @@ def xu_ly() -> int:
         q, t = chia(d)
         print(f"CẦN BẠN QUYẾT ({len(q)}):")
         for k, v in q.items(): print(f"  - {k}: {str(v.get('viec', ''))[:150]}")
+        phu = gom(d); t = {k: v for k, v in t.items() if k not in phu}
+        for k, c in phu.items(): print(f"    (gộp vào {c}: {k})")
         print(f"AI ĐANG THEO DÕI ({len(t)}):")
         for k, v in t.items(): print(f"  - {k}: {str(v.get('viec', ''))[:150]}")
         return 0
@@ -223,7 +264,7 @@ def xu_ly() -> int:
     elif lenh == "them" and len(a) >= 3:
         ma = a[1]
         if (d.get(ma) or {}).get("phien_giao"):
-            print("Việc đang chờ kết quả, giữ nguyên để tránh giao trùng.")
+            print("Việc đang chờ kết quả, giữ nguyên để tránh giao trùng. Cần hỏi lại người dùng: cho_duyet.py hoi <ma> \"<viec>\" \"<de_xuat>\"")
             return 1
         v = {"viec": gan_ten(a[2]), "de_xuat": a[3] if len(a) > 3 else "", "tu_ngay": dt.date.today().isoformat(),
              "loai": "theo_doi" if "--theo-doi" in sys.argv else "quyet", "da_nhac_qua_han": False}
@@ -233,6 +274,12 @@ def xu_ly() -> int:
             if not _ngay(han): print("Hạn phải dạng yyyy-mm-dd"); return 2
             v["han"] = han
         d[ma] = {**d.get(ma, {}), **v}; ghi(d); print(f"Đã ghi '{ma}' ({v['loai']}).")
+    elif lenh == "hoi" and len(a) >= 4:   # 25/12: dang lam ma phai hoi lai → sua CHINH the do, khong mo the moi
+        ma = a[1]
+        if ma not in d: print(f"Không có việc '{ma}'"); return 1
+        for k in ("phien_giao", "chat_giao", "giao_luc", "da_duyet", "ai_tra_loi"): d[ma].pop(k, None)
+        d[ma].update(viec=gan_ten(a[2]), de_xuat=a[3], loai="quyet", da_nhac_qua_han=False)
+        ghi(d); print(f"Đã hỏi lại trong thẻ '{ma}'.")
     elif lenh == "han" and len(a) >= 4:
         if a[1] not in d: print(f"Không có việc '{a[1]}'"); return 1
         if not _ngay(a[2]): print("Hạn phải dạng yyyy-mm-dd"); return 2

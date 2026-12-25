@@ -35,7 +35,7 @@ MO_DAU = ("Ban dang tra loi qua WEB tren DIEN THOAI cua nguoi dung (khong phai n
 MO_HINH = {"opus": "Opus 5.6", "sonnet": "Sonnet 5.6", "haiku": "Haiku 5.5", "gemini": "Gemini (YT/NC)"}      # khoa → ten hien. 16/12: bo Fable, them Gemini
 MA_MO_HINH = {"opus": "claude-opus-5-6", "sonnet": "claude-sonnet-5-6", "haiku": "claude-haiku-5-5"}   # 22/12 nguoi dung: dung model moi nhat (CLI alias van tro 5.5)
 MUC_NGHI = {"low": "Thấp", "medium": "Vừa", "high": "Cao", "xhigh": "Rất cao", "max": "Tối đa"}
-TU_DONG = ("Người dùng vừa bấm", "Về việc chờ quyết", "Thí nghiệm \"")   # cuoc do nut tren web tu tao (danh dau 🤖 trong danh sach)
+TU_DONG = ("Máy tự xử lý", "Người dùng vừa bấm", "Về việc chờ quyết", "Thí nghiệm \"")   # cuoc do nut tren web tu tao (danh dau 🤖 trong danh sach)
 _khoa = threading.Lock()
 _chay: dict = {}          # id → Popen | True (gemini)
 _cuoc: dict = {}          # 20/12: id → cuoc DANG CHAY (1 doi tuong chung cho luong doc + gui/xep hang → khong ghi de nhau)
@@ -70,6 +70,17 @@ def trang_thai_dang_nhap() -> dict:
         except Exception: pass
     _tt_nho.update(luc=time.time(), gt=gt)
     return gt
+
+
+# 25/12: phien may TU goi (tu_xu_ly.py, nang_cap.py), khong co nguoi canh → harness chan sua tep quyen / luat an toan va doc mat khau
+TEP_CAM = ("scripts/web_quyen.py", "scripts/web_bang.py", "scripts/web_lenh.py", "scripts/web_chat.py", "scripts/mcp.py", "scripts/khoa_viec.py", "scripts/kho_chung.py",
+           "scripts/cum.py", "scripts/vao_cum.py", "scripts/tu_xu_ly.py", "scripts/nang_cap.py", "scripts/canh_ngoai.py", "scripts/thong_bao.py", "scripts/cho_duyet.py",
+           "scripts/tac_vu_cum.json", "scripts/luu_tru.txt", "scripts/lap_nick_bao_ve.py", "tool_profile/**", "tac_vu_ai/**", "CLAUDE.md", "AGENTS.md", ".mcp.json", ".claude/**")
+DOC_CAM = ("data/bi_mat/**", "data/lo_*", ".mcp.json")
+
+
+def cai_dat_tu_dong() -> str:
+    return json.dumps({"permissions": {"deny": [f"Edit({x})" for x in TEP_CAM + ("data/nick_bao_ve.json", "data/web_quyen.json", "data/bi_mat/**")] + [f"Read({x})" for x in DOC_CAM]}})
 
 
 def _tep(cid: str) -> str:
@@ -163,7 +174,7 @@ def _tom_cong_cu(ten: str, vao: dict) -> str:
     return ten
 
 
-def gui(cid: str | None, chu: str, mo_hinh: str = "sonnet", nghi: str = "medium", anh: list[str] | None = None) -> tuple[str | None, str]:
+def gui(cid: str | None, chu: str, mo_hinh: str = "sonnet", nghi: str = "medium", anh: list[str] | None = None, che_do: str = "") -> tuple[str | None, str]:
     mo_hinh = mo_hinh if mo_hinh in MO_HINH else "sonnet"; nghi = nghi if nghi in MUC_NGHI else "medium"
     chu = (chu or "").strip()
     anh = [x for x in anh or [] if TEN_ANH.fullmatch(x) and os.path.exists(os.path.join(THU, "anh", x))][:ANH_TOI_DA]
@@ -182,7 +193,7 @@ def gui(cid: str | None, chu: str, mo_hinh: str = "sonnet", nghi: str = "medium"
             c = {"id": uuid.uuid4().hex[:12], "tieu_de": ("Gemini: " + chu[:50]) if mo_hinh == "gemini" else chu[:60] or "Ảnh",
                  "tao": time.time(), "phien": None, "tin": []}
         cid = c["id"]
-        c.setdefault("cho", []).append({"chu": chu, "luc": time.time(), "mo_hinh": mo_hinh, "nghi": nghi, **({"anh": anh} if anh else {})})
+        c.setdefault("cho", []).append({"chu": chu, "luc": time.time(), "mo_hinh": mo_hinh, "nghi": nghi, **({"anh": anh} if anh else {}), **({"che_do": "sua"} if che_do == "sua" else {})})
         c["sua"] = time.time()
         _ghi(c)
         if cid not in _chay:
@@ -202,12 +213,12 @@ def _chay_tiep() -> None:
         # Cac tin bo sung lien tiep cung cau hinh dung chung mot luot nhu truoc.
         dau = cho[0]
         n = 1
-        while n < len(cho) and all(cho[n].get(k) == dau.get(k) for k in ("mo_hinh", "nghi")):
+        while n < len(cho) and all(cho[n].get(k) == dau.get(k) for k in ("mo_hinh", "nghi", "che_do")):
             n += 1
         c["cho"] = cho[n:]
         try:
             _bat_dau(c, "\n\n".join(x["chu"] for x in cho[:n] if x["chu"]), dau.get("mo_hinh", "sonnet"), dau.get("nghi", "medium"),
-                     [a for x in cho[:n] for a in x.get("anh") or []])
+                     [a for x in cho[:n] for a in x.get("anh") or []], dau.get("che_do", ""))
         except Exception as loi:
             _cuoc.pop(cid, None)
             _chay.pop(cid, None)
@@ -219,12 +230,12 @@ def _chay_tiep() -> None:
             _doi[cid] = c
 
 
-def _bat_dau(c: dict, chu: str, mo_hinh: str, nghi: str, anh: list[str] | None = None) -> None:
+def _bat_dau(c: dict, chu: str, mo_hinh: str, nghi: str, anh: list[str] | None = None, che_do: str = "") -> None:
     """Them tin + bat tien trinh tra loi. GOI KHI DANG GIU _khoa."""
     ls_cu = list(c["tin"])
     c["tin"].append({"ai": "ban", "chu": chu, "luc": time.time(), **({"anh": anh} if anh else {})}); hoi = _loi_kem_anh(chu, anh or [])
     c["tin"].append({"ai": "ai", "chu": "", "cong_cu": ["Gemini + YouTube"] if mo_hinh == "gemini" else [], "luc": time.time(),
-                     "xong": False, "mo_hinh": mo_hinh, "nghi": nghi, "buoc": "Đang khởi động"})
+                     "xong": False, "mo_hinh": mo_hinh, "nghi": nghi, "buoc": "Đang khởi động", **({"che_do": che_do} if che_do else {})})
     c["sua"] = time.time(); _ghi(c)
     _cuoc[c["id"]] = c
     if mo_hinh == "gemini":
@@ -236,9 +247,10 @@ def _bat_dau(c: dict, chu: str, mo_hinh: str, nghi: str, anh: list[str] | None =
             "--model", MA_MO_HINH.get(mo_hinh, mo_hinh), "--effort", nghi, "--append-system-prompt", loi_dan() + f" Khi sua file chung hoac ghi app, dung khoa_viec.py giu voi ten phien chat-{c['id']}, xong thi tha."]
     if c.get("phien"): lenh += ["--resume", c["phien"]]
     else: lenh += ["--name", "Web: " + (chu[:40] or "anh")]
+    if che_do: lenh += ["--settings", cai_dat_tu_dong(), "--strict-mcp-config"]   # khong nap MCP cua app: chi di qua scripts/mcp.py co chot chan
     try:
         p = subprocess.Popen(lenh, cwd=DA, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
-                             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+                             env={**os.environ, "TTM_TU_DONG": che_do} if che_do else None, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
     except OSError as loi:
         c["tin"][-1].update(chu=f"⚠ Không chạy được Claude: {loi}", xong=True, loi=True); c["tin"][-1].pop("buoc", None)
         _ghi(c); _cuoc.pop(c["id"], None)
@@ -255,7 +267,7 @@ def bao_xong(c: dict, m: dict) -> bool:
     """24/12: cau tra loi mat qua 3 phut ma nguoi dung khong con mo cuoc do → thong bao day. Tu bam dung / con tin cho → khong bao."""
     cid = c["id"]
     if (time.time() - (m.get("luc") or time.time()) < BAO_SAU_GIAY or time.time() - _xem.get(cid, 0) < 20
-            or c.get("cho") or "⏹ Đã dừng" in (m.get("chu") or "")): return False
+            or c.get("cho") or m.get("che_do") or "⏹ Đã dừng" in (m.get("chu") or "")): return False   # che_do: may tu goi, tu_xu_ly.py bao rieng khi can nguoi dung
     import cum, loi_bao, thong_bao
     hoi = next((t.get("chu") or "" for t in reversed(c.get("tin") or []) if t.get("ai") == "ban"), c.get("tieu_de") or "")   # cau VUA hoi, khong phai ten cuoc
     threading.Thread(target=thong_bao.tin, args=(*loi_bao.chat_xong(cum.may_nay()["ma_may"], cid, hoi, m.get("chu") or "",

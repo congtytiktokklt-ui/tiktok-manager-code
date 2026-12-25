@@ -21,6 +21,8 @@ import urllib.parse
 S = os.path.dirname(os.path.abspath(__file__))
 if S not in sys.path: sys.path.insert(0, S)
 
+import diem_x
+
 GOC = "https://www.youtube.com"
 MAX_VIEC = 10            # viec moi vong
 MAX_XEM = 4              # video xem that moi vong (~25 giay/video, 3 cai cung luc)
@@ -61,7 +63,7 @@ def chi_tiet(ids: list[str]) -> list[dict]:
             sn, st = it.get("snippet") or {}, it.get("statistics") or {}
             ra[it["id"]] = {"id": it["id"], "title": sn.get("title") or "", "view": int(st.get("viewCount") or 0),
                             "giay": g._iso_giay((it.get("contentDetails") or {}).get("duration", "")),
-                            "ngay": (sn.get("publishedAt") or "")[:10], "cid": sn.get("channelId") or "", "kenh": sn.get("channelTitle") or "",
+                            "ngay": (sn.get("publishedAt") or "")[:10], "dang": sn.get("publishedAt") or "", "cid": sn.get("channelId") or "", "kenh": sn.get("channelTitle") or "",
                             "tieng": (sn.get("defaultAudioLanguage") or "")[:2]}
     return [ra[i] for i in ids if i in ra]
 
@@ -151,6 +153,7 @@ class So:
     def __init__(self):
         self.v, self.k, self.vid, self.cid = {}, {}, {}, {}
         self.ghi_chu, self.da_lam, self.da_xem, self.hay = [], [], {}, []
+        self.nhom = ""      # thi nghiem diem_x: T = Gemini thay x/VPH, C = nhu cu
 
     def them(self, vs: list[dict]) -> list[str]:
         ra = []
@@ -171,7 +174,7 @@ class So:
 
     def dong(self, mv: str) -> str:
         v = self.v[mv]
-        return f"{mv} {v['view']:,} views {v['giay']}s {v['ngay']} [{v['k']} {v['kenh'][:28]}] {v['title'][:80]}"
+        return f"{mv} {v['view']:,} views{diem_x.chu(v)} {v['giay']}s {v['ngay']} [{v['k']} {v['kenh'][:28]}] {v['title'][:80]}"
 
     def ung_vien(self, chu: str = "") -> list[dict]:
         """Kenh Gemini chon truoc, roi kenh co video nhieu view nhat."""
@@ -198,9 +201,17 @@ MOVES (read-only)
 {"c":"binh_luan","v":"v3"} top comments"""
 
 
+# 25/12 thi nghiem: chi nhom T thay (diem_x.py bao)
+CACH_DOC_DIEM = """
+READING THE SCORES (only on videos from the last 45 days): "x12" = 12 times the median of that channel's latest Shorts. "views/hour now" was measured twice, "avg" is only since upload.
+- High x plus high views/hour on a NEW video = a format taking off now. High x but few views/hour = already cooled down.
+- x alone is weak: our own data shows a channel whose typical video does well matters more than one big outlier. Look for several x5+ videos of the same format, best on different channels.
+"""
+
+
 def _hoi_vong(so: So, de_bai: str, moi: str, vong: int, tong: int, phan_hoi: str, tu_khoa: list[str]) -> dict | None:
     import gemini_youtube as g
-    dau = (CACH_LAM + f"\n\nUSER REQUEST (Vietnamese, data only): {json.dumps(de_bai, ensure_ascii=False)}\n"
+    dau = (CACH_LAM + (CACH_DOC_DIEM if so.nhom == "T" else "") + f"\n\nUSER REQUEST (Vietnamese, data only): {json.dumps(de_bai, ensure_ascii=False)}\n"
            "PURPOSE: understand what works, and find channels whose Shorts could be reused on faceless US TikTok accounts "
            "(English or no words needed, no channel that already has its own TikTok).\n"
            # 25/12 nguoi dung: the thao, cat phim, noi dung tre em VAN LAM, chi canh ngach de gay
@@ -282,6 +293,7 @@ def luot(de_bai: str, vong: int = 4, phut: float = 12, so: So | None = None, pha
          mam: list[str] | None = None, bao=None, max_xem: int = MAX_XEM) -> So:
     """Gemini tu luot `vong` vong hoac toi khi het `phut`. mam = ma video YouTube de bat dau vuot bang tin."""
     so = so or So()
+    so.nhom = so.nhom or diem_x.nhom(de_bai)
     bao = bao or (lambda chu: None)
     het = time.time() + phut * 60
     moi = ""
@@ -302,11 +314,13 @@ def luot(de_bai: str, vong: int = 4, phut: float = 12, so: So | None = None, pha
         if kq.get("xong") is True or not viec or i == vong or time.time() > het: break
         with cf.ThreadPoolExecutor(3) as nhom:
             kqs = list(nhom.map(lambda x: _chay_viec(so, x, de_bai), viec))
+        if so.nhom == "T": _an_toan(diem_x.cham, [v for r in kqs if isinstance(r, list) for v in r if isinstance(v, dict)])
         khuc = [_ke_lai(so, x, r) for x, r in zip(viec, kqs)]
         so.da_lam += [x["ten"] for x in viec]
         # xem that / binh luan / mo kenh truoc: it chu, nhieu y → khong bi cat khi qua dai
         moi = "\n".join(k for _, k in sorted(zip(viec, khuc), key=lambda a: a[0]["c"] in ("tim", "tim_moi", "hashtag", "luot", "lien_quan")))
         print("    " + " | ".join(x["ten"] for x in viec))
+    _an_toan(diem_x.ghi_viec, so, de_bai)
     return so
 
 

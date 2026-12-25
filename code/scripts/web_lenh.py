@@ -64,6 +64,11 @@ def quyet(ma: str, y: str, ghi: str = "", ai: str = "") -> dict:
     if y not in ("dong_y","khong"): return {"ok": False, "tb": "Lựa chọn không hợp lệ."}
     v = ds.get(ma)
     if not isinstance(v, dict): return {"ok": False, "tb": "Việc này đã được xử lý hoặc không còn."}
+    phu = [k for k, c in cd.gom(ds).items() if c == ma]   # the phu cung chuyen → dong theo the nay
+    if v.get("nc"):   # 25/12: ban nang cap dem → ap / bo bang may, 0 luot AI
+        import nang_cap
+        _ghi_log({"quyet": ma, "y": y, "ghi": ghi, "ai": ai})
+        return nang_cap.bam(v["nc"], y == "dong_y", ghi)
     luc = time.strftime("%d/%m %H:%M")
     kq = (f"Người dùng ĐỒNG Ý qua web {luc}" if y == "dong_y" else f"Người dùng KHÔNG đồng ý qua web {luc}") + (f": {ghi}" if ghi else "")
     if y != "dong_y":
@@ -71,13 +76,17 @@ def quyet(ma: str, y: str, ghi: str = "", ai: str = "") -> dict:
                            encoding="utf-8", errors="replace", timeout=60, creationflags=KHONG_CUA_SO)
         _ghi_log({"quyet": ma, "y": y, "ghi": ghi, "ai": ai})
         if r.returncode: return {"ok": False, "tb": "Không ghi được: " + (r.stderr or r.stdout)[-300:]}
+        for k in phu: cd.dong(k, f"Gộp vào việc '{ma}': {kq}")
         return {"ok": True, "tb": "Đã ghi: không làm việc này."}
     import web_chat
     lenh = (f"Người dùng vừa bấm ĐỒNG Ý trên web cho việc chờ quyết '{ma}': {v.get('viec', '')}. Đề xuất đã duyệt: {v.get('de_xuat', '')}."
             + (f" Người dùng ghi thêm: {ghi}." if ghi else "")
             + " Hãy làm đúng đề xuất này (đọc lại DB trước khi ghi, giữ khoá khoa_viec.py, theo CLAUDE.md)."
               f" Việc đang được theo dõi. Chỉ sau khi kiểm tra kết quả mới chạy scripts/cho_duyet.py xong {ma} với kết quả cụ thể."
-              " Nếu bị kẹt, giữ việc và nói rõ lý do. Trả lời tối đa 5 dòng.")
+              + f" Nếu phải hỏi lại người dùng: chạy scripts/cho_duyet.py hoi {ma} \"<việc, đang kẹt gì>\" \"<đề xuất mới>\" để sửa CHÍNH thẻ này, KHÔNG thêm mã mới."
+              " Trả lời tối đa 5 dòng.")
     r = cd.giao(ma, v, kq, lambda: web_chat.gui(None, lenh, "sonnet", "medium"))
+    if r["ok"]:
+        for k in phu: cd.dong(k, f"Gộp vào việc '{ma}' người dùng đã đồng ý {luc}")
     _ghi_log({"quyet": ma, "y": y, "ghi": ghi, "ai": ai, "chat": r.get("chat"), "ok": r["ok"]})
     return r

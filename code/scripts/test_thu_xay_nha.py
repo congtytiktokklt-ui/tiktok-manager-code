@@ -15,7 +15,7 @@ class Thu(unittest.TestCase):
     def setUp(self):
         self.d = tempfile.TemporaryDirectory(); self.lenh = []
         self.pp = [patch.object(tx, "TEP", os.path.join(self.d.name, "t.json")), patch.object(tx, "KENH", ["@A", "@B", "@Z"]), patch.object(tx, "NHAN_DEN", tx.dt.date(2099, 1, 1)),
-                   patch.object(cum, "may_nay", return_value={"ma_may": "M2"}), patch.object(kho_kenh, "da_duyet", return_value=[{"handle": "@a"}, {"handle": "@B"}]),
+                   patch.object(cum, "may_nay", return_value={"ma_may": "M2"}), patch.object(kho_kenh, "da_duyet", return_value=[{"handle": "@a", "cid": "1"}, {"handle": "@B", "cid": "2"}]),
                    patch.object(dk, "_kenh_hien_tai", return_value=("@cu", "hai - fail")), patch.object(nick_0fl, "them_doi"), patch.object(nick_0fl, "chu_de_da_thu", return_value=["game vui"])]
         for x in self.pp: x.start()
 

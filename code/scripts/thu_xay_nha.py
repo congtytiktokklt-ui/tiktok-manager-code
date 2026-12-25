@@ -7,14 +7,17 @@ T: sang kenh THO THAT DANG LAM VIEC (thach cao, trat tuong, xay gach, be tong, o
 C: doi kenh theo luat thuong, tranh chu de nha cua. Cung ngay, cung luat → chi khac ngach. So: data/thi_nghiem_xay_nha_2512.json (web tu so).
 Du MOI_NHOM hoac qua NHAN_DEN thi thoi nhan, luat doi kenh lai nhu cu.   py -X utf8 scripts/thu_xay_nha.py  # xem
 """
-import datetime as dt, json, os, sys
+import datetime as dt, json, os, re, sys
 
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
 TEP = os.path.join(DA, "data", "thi_nghiem_xay_nha_2512.json")
-TEN, MAY, MOI_NHOM = "xay_nha_2512", "M2", 20
+TEN, MAY, MOI_NHOM = "xay_nha_2512", "M2", 15
 NHAN_DEN, SO_NGAY = dt.date(2026, 12, 30), dt.date(2027, 1, 7)
 CHU_DE = "nha cua - xay dung"
-KENH = []   # @kenh da soat tung cai
+# Gemini da xem 2 video that tung kenh 25/12: canh lam that, khong nguoi noi truoc may
+KENH = ["@CraftManship-s8j", "@Reidstonemasonry", "@FinerFinishconcrete", "@NickPaves", "@titaniumwaterutilities4212", "@FloorDayByDay",
+        "@SolariTrick", "@huscroftflooring8192", "@diyalik", "@Oxford-k4p"]
+RE_GIA = re.compile(r"domino|science project|\bmini\b|animation|\bAI\b|lego|adamrose|roblox", re.I)   # do choi, mo hinh, tong hop: nick M1 dung kieu nay khong len
 
 
 def doc() -> dict:
@@ -36,8 +39,13 @@ def chia(pid: int, chu_de_cu: str) -> tuple[str | None, list[str]]:
     if any(x["pid"] == pid for x in nick) or sum(x["nhom"] == n for x in nick) >= MOI_NHOM: return None, []
     if n == "C": return "C", []
     import kho_kenh
-    con = {(k.get("handle") or "").lower() for k in kho_kenh.da_duyet()}   # chua nick nao cua ca cum dung
-    ds = [h for h in KENH if h.lower() in con][:4]
+    kho = kho_kenh.da_duyet()   # chua nick nao cua ca cum dung
+    con = {(k.get("handle") or "").lower() for k in kho}
+    ds = [h for h in KENH if h.lower() in con]
+    xem = kho_kenh.doc_json("gemini_yt/da_xem.json", {}) or {}   # het danh sach → kenh xay nha moi tim dem, Gemini may nay da xem va cho dat
+    ds += [k["handle"] for k in kho if k["handle"] not in KENH and k.get("chu_de") == CHU_DE and k.get("ngach_nho") == "xay nha / cong truong"
+           and (xem.get(k["cid"]) or {}).get("dat") is True and not RE_GIA.search(" ".join(k.get("mau") or []))]
+    ds = ds[:4]
     return ("T", ds) if ds else (None, [])
 
 

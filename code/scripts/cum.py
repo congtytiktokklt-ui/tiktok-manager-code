@@ -472,8 +472,10 @@ def dang_ky(ma: str, ip: str, cong: str) -> str:
 
 
 def _gop_duyet(cu: dict, moi: dict) -> dict:
-    bo = {**cu.get("bo", {}), **moi.get("bo", {})}
-    return {"ok": sorted((set(cu.get("ok", [])) | set(moi.get("ok", []))) - set(bo)), "bo": bo}
+    # 25/12: mo_lai {cid: ly do cu} = kenh da xem lai theo luat moi va cho qua → may kia khong keo ly do cu ve nua (bo vi ly do KHAC thi van bo)
+    mo = {**cu.get("mo_lai", {}), **moi.get("mo_lai", {})}
+    bo = {c: l for c, l in {**cu.get("bo", {}), **moi.get("bo", {})}.items() if c not in mo or mo[c] != l}
+    return {"ok": sorted((set(cu.get("ok", [])) | set(moi.get("ok", []))) - set(bo)), "bo": bo, **({"mo_lai": mo} if mo else {})}
 
 
 def dong_bo(that=False) -> int:

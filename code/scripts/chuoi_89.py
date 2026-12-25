@@ -68,8 +68,9 @@ def ten_gon(k):
     return re.sub(r'[^a-z0-9]', '', x)
 
 
-def loc_so_bo():
-    """Kenh dat -> loai kenh thieu nhi, chu la, kieu An, trung chu. Tra ve (con_lai, bi_loai {cid: ly_do})."""
+def loc_so_bo(noi=False):
+    """noi=True (kho_kenh, 25/12): kenh tre em / giai dau khong loai ngay ma danh dau can_xem → Gemini xem luat moi roi moi cho vao kho.
+    Kenh dat -> loai kenh thieu nhi, chu la, kieu An, trung chu. Tra ve (con_lai, bi_loai {cid: ly_do})."""
     dd, bo = t.da_giao(), t.doc_bo()
     dat = None
     try:
@@ -86,10 +87,11 @@ def loc_so_bo():
     for k in sorted(dat, key=lambda k: -(k.get('trung_vi_chung') or 0)):
         ten, h = k.get('ten') or '', (k.get('handle') or '')
         ly = None
+        can_xem = not k.get('nguoi_chon') and any(r.search(ten) or r.search(h) for r in (RE_TRE_EM, RE_BAN_QUYEN))
         if any(h.lower().startswith(x) for x in MANUAL_LOAI): ly = 'Claude doc tay: loai'
         # 25/12: kenh nguoi dung tu bam Dung tren web (nguoi_chon) → khong chan vi tre em / giai dau
-        elif not k.get('nguoi_chon') and (RE_TRE_EM.search(ten) or RE_TRE_EM.search(h)): ly = 'kenh thieu nhi / hoat hinh tre em'
-        elif not k.get('nguoi_chon') and (RE_BAN_QUYEN.search(ten) or RE_BAN_QUYEN.search(h)): ly = 'chu de co ban quyen (giai dau / su kien)'
+        elif can_xem and not noi and (RE_TRE_EM.search(ten) or RE_TRE_EM.search(h)): ly = 'kenh thieu nhi / hoat hinh tre em'
+        elif can_xem and not noi and (RE_BAN_QUYEN.search(ten) or RE_BAN_QUYEN.search(h)): ly = 'chu de co ban quyen (giai dau / su kien)'
         elif RE_CHU_LA.search(ten): ly = 'ten chu la (Nga/Thai/Han...)'
         elif k.get('quoc_gia') in CAC_NUOC_LOAI: ly = 'kenh Nam A'
         elif any(w in (ten + ' ' + h).lower() for w in TU_AN): ly = 'ten kieu An / Nam A'
@@ -100,11 +102,11 @@ def loc_so_bo():
             links = {re.sub(r'^https?://(www\.)?', '', l).lower().rstrip('/') for l in (k.get('links') or []) if re.search(r'instagram|twitter|x\.com|twitch|facebook', l)}
             if gon in thay_ten: ly = f'trung chu voi {thay_ten[gon]}'
             elif links & set(thay_link): ly = f"trung chu (chung link MXH) voi {thay_link[next(iter(links & set(thay_link)))]}"
-            else:
+            elif not can_xem:   # kenh chua chac duoc dung thi khong chiem cho cua kenh cung chu
                 thay_ten[gon] = k.get('handle')
                 for l in links: thay_link[l] = k.get('handle')
         if ly: loai[k['cid']] = ly
-        else: con.append(k)
+        else: con.append({**k, 'can_xem': True} if can_xem else k)
     return con, loai
 
 

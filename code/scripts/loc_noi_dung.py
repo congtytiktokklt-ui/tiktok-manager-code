@@ -58,6 +58,15 @@ def de_gay(k):
     return ""
 
 
+LUAT_MOI = 2512     # ban ghi da_xem co "luat" >= so nay = Gemini da xem theo luat the thao / phim / tre em moi
+
+
+def da_xem_luat_moi(x) -> bool | None:
+    """None = chua xem theo luat moi; True = cho qua; False = loai hoac ngach de gay."""
+    if not x or (x.get("luat") or 0) < LUAT_MOI: return None
+    return bool(x.get("dat")) and not x.get("de_gay")
+
+
 def ly_do(k, bo_nhom=()):
     """k: dict danh_gia (handle, ten, mau). → chuoi ly do loai, hoac None. bo_nhom = nhom khong xet."""
     ten = f"{k.get('handle') or ''} {k.get('ten') or ''}"

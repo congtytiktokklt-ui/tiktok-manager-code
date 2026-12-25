@@ -368,6 +368,9 @@ def main():
         hom["tang"] = sum(x > 0 for x in tang_1.values())
         hom["mau"] = len(tang_1)
     lich_su = [x for x in lich_su if x.get("ngay") != hom["ngay"]] + [hom]
+    try:   # 25/12: tong view tang them moi ngay cho bieu do web
+        import view_ngay; view_ngay.cap_nhat()
+    except Exception as loi: print("view_ngay:", type(loi).__name__)
     co = {x["ngay"] for x in lich_su}
     truoc_do = {}
     for ng, f in qs[:-1]:   # bu ngay cu chua co (chi so follower, phan dang bai de 0)

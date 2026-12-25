@@ -1147,7 +1147,7 @@ class XuLy(BaseHTTPRequestHandler):
             net = self._qua_net(); ad = (not net) or getattr(self, "_vai", None) == "chu"
             if u.path == "/nick": return self._gui(200, web_nick.trang(ad, net))
             q = parse_qs(u.query); pid = q.get("id", [""])[0]
-            try: d = (web_nick.so(int(pid)) or {}) if pid.isdigit() and len(pid) < 10 else {"ds": web_nick.tim(q.get("tim", [""])[0])}
+            try: d = web_nick.xem_ngay(int(pid)) if q.get("xem") and pid.isdigit() and len(pid) < 10 else (web_nick.so(int(pid)) or {}) if pid.isdigit() and len(pid) < 10 else {"ds": web_nick.tim(q.get("tim", [""])[0])}
             except Exception as loi: return self._gui(500, json.dumps({"loi": type(loi).__name__}).encode(), "application/json")
             return self._gui(200, json.dumps(d, ensure_ascii=False).encode(), "application/json; charset=utf-8")
         if u.path == "/lenh":   # 12/12: lenh nhanh (admin — cong Internet da chan vai xem)

@@ -332,9 +332,12 @@ def chuoi_do(so_ngay: int = 30) -> list[dict]:
                 if d.get("ngay"): theo[d["ngay"]] = d
     except OSError: return []
     ra = []
+    import view_ngay
+    vt = view_ngay.doc()
     for ng in sorted(theo)[-so_ngay:]:
         d = theo[ng]; mc = d.get("qua_moc") or {}
-        ra.append({"ngay": ng, **{k: d.get(k) for k in KHOA_DO}, "moc100": mc.get("100"), "moc1k": mc.get("1000")})
+        ra.append({"ngay": ng, **{k: d.get(k) for k in KHOA_DO}, "moc100": mc.get("100"), "moc1k": mc.get("1000"),
+                   "view_tang": (vt.get(ng) or {}).get("tang")})
         if d.get("du_doc") is False: ra[-1].update(dict.fromkeys(KHOA_QUET))   # 25/12: quet do dang → de trong, khong ve tong gia
     return ra
 
@@ -700,7 +703,9 @@ function veDo(ds){
   bd('Tỷ lệ lỗi đăng (%)',ng,[{ten:'% lỗi',v:pl}],{tu0:1})+
   bd('Số nick',ng,[{ten:'nick',v:c('nick_doc')},{ten:'bật lịch',v:c('bat_lich')},{ten:'đứng im',v:c('dung_yen')}],{tu0:1})+
   bd('Qua mốc so với đầu kỳ 7 ngày',ng,[{ten:'≥100 fl',v:c('moc100')},{ten:'≥1k fl',v:c('moc1k')}],{tu0:1})+
-  bd('Lượt xem trung vị mỗi video · từng máy',ng,view,{tu0:1});
+  bd('Lượt xem tăng thêm mỗi 24 giờ · từng máy',ng,theoMay.map((m,i)=>({ten:DS_MAY[i].ma,mau:MAU[i%MAU.length],v:ng.map(n=>m.get(n)?.view_tang??null)})),{tu0:1})+
+  bd('Lượt xem trung vị mỗi video · từng máy',ng,view,{tu0:1})+
+  '<div class="nho">Trung vị là bài đứng giữa của các bài 1–7 ngày tuổi nên ít nhúc nhích. Muốn biết view có lên không, xem biểu đồ tăng thêm.</div>';
  dat(document.getElementById('do'),DO_HTML)}
 let LO_HTML='';
 function veLo(ds){const R=[];ds.forEach((d,i)=>(d&&d.ds||[]).forEach(x=>R.push({...x,m:DS_MAY[i].ma})));R.sort((a,b)=>a.lo<b.lo?1:-1);

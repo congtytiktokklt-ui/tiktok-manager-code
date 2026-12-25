@@ -1,6 +1,7 @@
 """TRANG RIENG TUNG NICK (23/12) — /nick?may=M1&id=732. CHI DOC, 0 luot AI.
 
 /app/api/nick?id=<so>   so lieu 1 nick cua MAY NAY (so profile 2 may trung nhau → luon kem ten may)
+/app/api/nick?id=<so>&xem=1  view TUC THOI 30 bai gan nhat (25/12) — doc trang cong khai @nick, khong mo profile
 /app/api/nick?tim=<chu> tim theo so, @TikTok, ten hoac kenh YouTube (toi da 12)
 Chi lay cot can hien: khong doc email, mat khau, cookie, proxy.
 """
@@ -12,6 +13,8 @@ import os
 import re
 import statistics as st
 import sys
+import threading
+import time
 from contextlib import closing
 
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S)
@@ -36,6 +39,34 @@ def _json(ten, mac):
     try:
         with open(os.path.join(DA, "data", ten), encoding="utf-8") as f: return json.load(f)
     except (OSError, ValueError): return mac
+
+
+_XEM = {}; _KHOA_XEM = threading.Lock(); XEM_GIU = 300   # giu 5 phut, moi luc chi doc 1 nick → khong don dap TikTok
+
+
+def xem_ngay(pid: int) -> dict:
+    """{luc, xem: {ma video: view}} doc luc nay. Khong doc duoc → {loi}; web giu so lan quet, KHONG hien 0."""
+    def con():
+        x = _XEM.get(pid)
+        return x[1] if x and time.time() - x[0] < XEM_GIU else None
+    if con(): return con()
+    if not _KHOA_XEM.acquire(timeout=12): return {"loi": "ban"}
+    try:
+        if con(): return con()
+        import do_luot_xem as dl
+        r = dl.doc_ytdlp(pid)
+        xem = {str(v["awemeId"]): v["play"] for v in r.get("video") or [] if v.get("awemeId") and v.get("play") is not None}
+        if not r.get("ok") or not xem: return {"loi": "khong_doc_duoc"}
+        d = {"luc": dt.datetime.now().strftime("%H:%M"), "xem": xem}
+        _XEM[pid] = (time.time(), d)
+        if len(_XEM) > 200: _XEM.pop(next(iter(_XEM)))
+        return d
+    finally: _KHOA_XEM.release()
+
+
+def _luc_do() -> str:
+    try: return dt.datetime.fromtimestamp(os.path.getmtime(os.path.join(DA, "data", "kho_video", "kho_video.jsonl"))).strftime("%H:%M %d/%m")
+    except OSError: return ""
 
 
 def tim(chu: str) -> list[dict]:
@@ -114,7 +145,7 @@ def so(pid: int) -> dict | None:
          "tuoi": bai[-1].get("tuoi_nick_luc_dang") if bai else None, "tong_bai": len(bai), "bai7": sum(x["ngay"] >= tu7 for x in bai),
          "view_tv": round(st.median(v48)) if v48 else None, "so_v48": len(v48), "loi_lien": lien,
          "loi24": sum(x[1] == "failed" and (nay - gio_vn(x[0])).total_seconds() < 86400 for x in ls),
-         "bai": [{"tao": x["tao"][:16], "xem": x["play"], "v48": x.get("view_48h"), "tim": x["like"], "chu": (x.get("yt_title") or "")[:90],
+         "luc_do": _luc_do(), "bai": [{"ma": str(x["aweme"]), "tao": x["tao"][:16], "xem": x["play"], "v48": x.get("view_48h"), "tim": x["like"], "chu": (x.get("yt_title") or "")[:90],
                   "han_che": bool(x.get("trung")), "rieng": bool(x.get("rieng_tu")), "giay": x.get("giay"),
                   "link": f"https://www.tiktok.com/@{at}/video/{x['aweme']}" if at else ""} for x in reversed(bai[-12:])],
          "loi": [{"luc": gio_vn(x[0]).strftime("%d/%m %H:%M"), "chu": web_bang.an_nhay_cam(str(x[2] or ""))[:160]} for x in ls if x[1] == "failed"][:5],
@@ -126,7 +157,7 @@ def so(pid: int) -> dict | None:
 JS = r"""
 const f=n=>n==null?'–':Number(n).toLocaleString('vi-VN'),$=s=>document.querySelector(s),e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const Q=new URLSearchParams(location.search),dau=n=>n==null?'–':(n>0?'+':'')+f(n),ng=s=>s?s.slice(8,10)+'/'+s.slice(5,7):'';
-const lay=(m,q)=>{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),20000);return fetch(m.goc+'/app/api/nick?'+q,{cache:'no-store',signal:ac.signal,redirect:'manual'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).finally(()=>clearTimeout(t))};
+const lay=(m,q,cho=20000)=>{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),cho);return fetch(m.goc+'/app/api/nick?'+q,{cache:'no-store',signal:ac.signal,redirect:'manual'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).finally(()=>clearTimeout(t))};
 function bieuDo(c){if(c.length<2)return '';const W=340,H=110,v=c.map(x=>x[1]),mx=Math.max(...v),mn=Math.min(...v),k=mx-mn||1,
  t0=Date.parse(c[0][0]),t1=Date.parse(c[c.length-1][0])-t0||1,p=c.map(x=>[8+(Date.parse(x[0])-t0)/t1*(W-16),12+(mx-x[1])/k*(H-40)]);
  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Follow từ ${f(v[0])} đến ${f(v[v.length-1])}" style="width:100%;height:auto"><polyline points="${p.map(x=>x.join(',')).join(' ')}" fill="none" stroke="#0d9279" stroke-width="2.5"/><circle cx="${p[p.length-1][0]}" cy="${p[p.length-1][1]}" r="4" fill="#0d9279"/>
@@ -147,10 +178,13 @@ function veNick(d){
   <div class="dong"><b>${f(d.view_tv)} lượt xem</b> mỗi bài sau 48 giờ<br><small>Trung vị của ${f(d.so_v48)} bài đủ 48 giờ trong 20 bài gần nhất</small></div>
   ${d.tn.map(x=>`<div class="dong">Đang trong thí nghiệm<br><small>${e(x.ten)} · ${e(x.nhom)}</small></div>`).join('')}
   ${ADMIN?`<a class="nut phu" href="${d.goc}/chat?nhap=${encodeURIComponent(hoi)}">Hỏi Claude về nick này</a>`:''}</section>
- <section class="the"><h2>Bài gần đây</h2>${d.bai.map(x=>`<${x.link?`a href="${e(x.link)}" target="_blank" rel="noopener"`:'div'} class="dong bai"><span class="xem">${f(x.xem)}</span><span>${e(x.chu||'Không rõ tiêu đề nguồn')}<br><small>${ng(x.tao)} ${x.tao.slice(11)} · ${f(x.tim)} tim${x.giay?' · '+f(x.giay)+' giây':''}${x.han_che?' · bị hạn chế đề xuất':''}${x.rieng?' · chỉ mình tôi':''}</small></span></${x.link?'a':'div'}>`).join('')||'<div class="nho">Chưa đo được bài nào.</div>'}</section>
+ <section class="the"><h2>Bài gần đây</h2><div class="nho" id="luc-xem">Lượt xem đo lúc ${e(d.luc_do)}. Đang đọc số mới…</div>${d.bai.map(x=>`<${x.link?`a href="${e(x.link)}" target="_blank" rel="noopener"`:'div'} class="dong bai"><span class="xem" data-ma="${e(x.ma)}" data-cu="${x.xem??''}">${f(x.xem)}</span><span>${e(x.chu||'Không rõ tiêu đề nguồn')}<br><small>${ng(x.tao)} ${x.tao.slice(11)} · ${f(x.tim)} tim${x.giay?' · '+f(x.giay)+' giây':''}${x.han_che?' · bị hạn chế đề xuất':''}${x.rieng?' · chỉ mình tôi':''}</small></span></${x.link?'a':'div'}>`).join('')||'<div class="nho">Chưa đo được bài nào.</div>'}</section>
  ${d.loi.length?`<details class="the"><summary>Lỗi đăng gần đây (${f(d.loi24)} trong 24 giờ)</summary>${d.loi.map(x=>`<div class="dong"><b>${e(x.luc)}</b><br><small>${e(x.chu)}</small></div>`).join('')}</details>`:''}`}
+function xemMoi(m,d){const o=$('#luc-xem');lay(m,'id='+d.id+'&xem=1',45000).then(r=>{if(!r.xem)throw 0;
+ document.querySelectorAll('.xem[data-ma]').forEach(s=>{const v=r.xem[s.dataset.ma];if(v==null)return;const t=s.dataset.cu===''?0:v-Number(s.dataset.cu);s.innerHTML=f(v)+(t>0?`<br><b class="len" style="font-size:12px">+${f(t)}</b>`:'')});
+ o.textContent=`Lượt xem đọc trực tiếp lúc ${r.luc}. Số + là tăng thêm từ lần đo ${d.luc_do}.`}).catch(()=>{o.textContent=`Lượt xem đo lúc ${d.luc_do}. Chưa đọc được số mới, thử mở lại sau.`})}
 function mo(may,id){const m=DS_MAY.find(x=>x.ma===may)||DS_MAY[0];$('#kq').innerHTML='<div class="tai">Đang tải…</div>';
- lay(m,'id='+Number(id)).then(d=>d.id?veNick({...d,goc:m.goc}):$('#kq').innerHTML=`<div class="the">Không có nick #${Number(id)} trên ${e(m.ma)}.</div>`).catch(()=>$('#kq').innerHTML=`<div class="the">Chưa đọc được số từ ${e(m.ma)}. Kiểm tra mạng rồi thử lại.</div>`)}
+ lay(m,'id='+Number(id)).then(d=>d.id?(veNick({...d,goc:m.goc}),d.at&&d.bai.length?xemMoi(m,d):0):$('#kq').innerHTML=`<div class="the">Không có nick #${Number(id)} trên ${e(m.ma)}.</div>`).catch(()=>$('#kq').innerHTML=`<div class="the">Chưa đọc được số từ ${e(m.ma)}. Kiểm tra mạng rồi thử lại.</div>`)}
 async function timNick(ev){ev&&ev.preventDefault();const q=$('#tim').value.trim();if(!q)return;$('#kq').innerHTML='<div class="tai">Đang tìm…</div>';
  const kq=await Promise.all(DS_MAY.map(m=>lay(m,'tim='+encodeURIComponent(q)).then(d=>d.ds.map(x=>({...x,may:m.ma}))).catch(()=>null)));
  const ds=kq.filter(Boolean).flat(),mat=DS_MAY.filter((m,i)=>!kq[i]).map(m=>m.ma);

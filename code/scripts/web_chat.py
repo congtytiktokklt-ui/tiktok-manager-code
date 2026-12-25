@@ -118,7 +118,43 @@ def danh_sach() -> list[dict]:
                        "loi": bool(cuoi.get("loi")), "xem": " ".join((cuoi.get("chu") or "").split())[:100],
                        "so_tin": sum(1 for m in tin if m.get("ai") == "ban") + len(c.get("cho") or []), "tu_dong": c.get("tieu_de", "").startswith(TU_DONG)})
         except (OSError, ValueError, KeyError): pass
+    for f in glob.glob(os.path.join(THU, "anh", "*.jpg")):
+        try:
+            if time.time() - os.path.getmtime(f) > GIU_NGAY * 86400: os.remove(f)
+        except OSError: pass
     return sorted(ra, key=lambda x: -x["sua"])
+
+
+# ---------- anh gui kem (25/12) ----------
+TEN_ANH = re.compile(r"[0-9a-f]{12}\.jpg")
+ANH_TOI_DA, ANH_BYTE = 6, 8 * 1024 * 1024   # anh moi tin | co tep nhan vao (dien thoai da thu nho, thuong < 500 KB)
+
+
+def luu_anh(b: bytes) -> str:
+    """Kiem dung la anh, xoay dung chieu, thu nho, ghi lai thanh JPEG sach (bo vi tri chup). Tra ten tep. Loi → ValueError."""
+    import io
+    from PIL import Image, ImageOps
+    try:
+        im = Image.open(io.BytesIO(b))
+        if im.format not in ("JPEG", "PNG", "WEBP", "GIF") or im.width * im.height > 60_000_000: raise ValueError
+        im = ImageOps.exif_transpose(im).convert("RGB"); im.thumbnail((2000, 2000))
+    except Exception: raise ValueError("Ảnh này không đọc được. Thử chụp màn hình rồi gửi lại.") from None
+    os.makedirs(os.path.join(THU, "anh"), exist_ok=True)
+    ten = uuid.uuid4().hex[:12] + ".jpg"; im.save(os.path.join(THU, "anh", ten), "JPEG", quality=88)
+    return ten
+
+
+def doc_anh(ten: str) -> bytes | None:
+    if not TEN_ANH.fullmatch(ten or ""): return None
+    try:
+        with open(os.path.join(THU, "anh", ten), "rb") as f: return f.read()
+    except OSError: return None
+
+
+def _loi_kem_anh(chu: str, anh: list[str]) -> str:
+    if not anh: return chu
+    return (chu or "(Người dùng chỉ gửi ảnh, không ghi chữ.)") + f"\n\n[Người dùng gửi kèm {len(anh)} ảnh. Dùng công cụ Read xem hết trước khi trả lời:\n" + \
+        "\n".join(os.path.join(THU, "anh", x) for x in anh) + "]"
 
 
 def _tom_cong_cu(ten: str, vao: dict) -> str:
@@ -127,10 +163,12 @@ def _tom_cong_cu(ten: str, vao: dict) -> str:
     return ten
 
 
-def gui(cid: str | None, chu: str, mo_hinh: str = "sonnet", nghi: str = "medium") -> tuple[str | None, str]:
+def gui(cid: str | None, chu: str, mo_hinh: str = "sonnet", nghi: str = "medium", anh: list[str] | None = None) -> tuple[str | None, str]:
     mo_hinh = mo_hinh if mo_hinh in MO_HINH else "sonnet"; nghi = nghi if nghi in MUC_NGHI else "medium"
     chu = (chu or "").strip()
-    if not chu: return None, "Tin trống"
+    anh = [x for x in anh or [] if TEN_ANH.fullmatch(x) and os.path.exists(os.path.join(THU, "anh", x))][:ANH_TOI_DA]
+    if not chu and not anh: return None, "Tin trống"
+    if anh and mo_hinh == "gemini": return None, "Gemini ở đây chưa xem được ảnh. Đổi sang Sonnet hoặc Opus rồi gửi lại."
     if mo_hinh != "gemini":
         if not tim_claude(): return None, "Máy chưa cài Claude Code (winget install Anthropic.ClaudeCode)"
         if not trang_thai_dang_nhap()["dang_nhap"]:   # 13/12: truoc day van gui → tra "Not logged in" kho hieu
@@ -141,10 +179,10 @@ def gui(cid: str | None, chu: str, mo_hinh: str = "sonnet", nghi: str = "medium"
     with _khoa:
         c = _cuoc.get(cid) or _doi.get(cid) or (doc(cid) if cid else None)
         if not c:
-            c = {"id": uuid.uuid4().hex[:12], "tieu_de": ("Gemini: " + chu[:50]) if mo_hinh == "gemini" else chu[:60],
+            c = {"id": uuid.uuid4().hex[:12], "tieu_de": ("Gemini: " + chu[:50]) if mo_hinh == "gemini" else chu[:60] or "Ảnh",
                  "tao": time.time(), "phien": None, "tin": []}
         cid = c["id"]
-        c.setdefault("cho", []).append({"chu": chu, "luc": time.time(), "mo_hinh": mo_hinh, "nghi": nghi})
+        c.setdefault("cho", []).append({"chu": chu, "luc": time.time(), "mo_hinh": mo_hinh, "nghi": nghi, **({"anh": anh} if anh else {})})
         c["sua"] = time.time()
         _ghi(c)
         if cid not in _chay:
@@ -168,7 +206,8 @@ def _chay_tiep() -> None:
             n += 1
         c["cho"] = cho[n:]
         try:
-            _bat_dau(c, "\n\n".join(x["chu"] for x in cho[:n]), dau.get("mo_hinh", "sonnet"), dau.get("nghi", "medium"))
+            _bat_dau(c, "\n\n".join(x["chu"] for x in cho[:n] if x["chu"]), dau.get("mo_hinh", "sonnet"), dau.get("nghi", "medium"),
+                     [a for x in cho[:n] for a in x.get("anh") or []])
         except Exception as loi:
             _cuoc.pop(cid, None)
             _chay.pop(cid, None)
@@ -180,10 +219,10 @@ def _chay_tiep() -> None:
             _doi[cid] = c
 
 
-def _bat_dau(c: dict, chu: str, mo_hinh: str, nghi: str) -> None:
+def _bat_dau(c: dict, chu: str, mo_hinh: str, nghi: str, anh: list[str] | None = None) -> None:
     """Them tin + bat tien trinh tra loi. GOI KHI DANG GIU _khoa."""
     ls_cu = list(c["tin"])
-    c["tin"].append({"ai": "ban", "chu": chu, "luc": time.time()})
+    c["tin"].append({"ai": "ban", "chu": chu, "luc": time.time(), **({"anh": anh} if anh else {})}); hoi = _loi_kem_anh(chu, anh or [])
     c["tin"].append({"ai": "ai", "chu": "", "cong_cu": ["Gemini + YouTube"] if mo_hinh == "gemini" else [], "luc": time.time(),
                      "xong": False, "mo_hinh": mo_hinh, "nghi": nghi, "buoc": "Đang khởi động"})
     c["sua"] = time.time(); _ghi(c)
@@ -192,11 +231,11 @@ def _bat_dau(c: dict, chu: str, mo_hinh: str, nghi: str) -> None:
         _chay[c["id"]] = True
         threading.Thread(target=_chay_gemini, args=(c["id"], chu, ls_cu), daemon=True).start()
         return
-    lenh = [tim_claude(), "-p", (" " + chu) if chu.startswith("-") else chu,   # tin bat dau bang "-" bi CLI hieu nham la tuy chon
+    lenh = [tim_claude(), "-p", (" " + hoi) if hoi.startswith("-") else hoi,   # tin bat dau bang "-" bi CLI hieu nham la tuy chon
             "--output-format", "stream-json", "--verbose", "--include-partial-messages", "--permission-mode", "auto",
             "--model", MA_MO_HINH.get(mo_hinh, mo_hinh), "--effort", nghi, "--append-system-prompt", loi_dan() + f" Khi sua file chung hoac ghi app, dung khoa_viec.py giu voi ten phien chat-{c['id']}, xong thi tha."]
     if c.get("phien"): lenh += ["--resume", c["phien"]]
-    else: lenh += ["--name", "Web: " + chu[:40]]
+    else: lenh += ["--name", "Web: " + (chu[:40] or "anh")]
     try:
         p = subprocess.Popen(lenh, cwd=DA, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL,
                              creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
@@ -414,7 +453,7 @@ def tra_cuoc(cid: str, tu: int | None = None) -> dict:
 CSS_CHAT = """
 main{padding:10px 10px 4px;display:flex;flex-direction:column}
 .cuoc{display:block;background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px;color:inherit;text-decoration:none;box-shadow:0 1px 2px #0000000d}
-.cuoc small{color:#64748b}.cuoc .xem{display:block;color:#475569;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:2px 0}
+.cuoc small{color:#64748b;display:block}.cuoc .xem{display:block;color:#475569;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:2px 0}
 .tin{max-width:90%;width:fit-content;margin:5px 0;padding:10px 13px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere}
 .ban{margin-left:auto;background:#2563eb;color:#fff;border-bottom-right-radius:5px}.ai{background:#fff;border-bottom-left-radius:5px;box-shadow:0 1px 2px #0000000d}
 .tin.cho,.tin.tam{opacity:.6}.tin.cho .meta{color:#dbeafe}.tin.cho button{color:#fff;text-decoration:underline}
@@ -432,7 +471,11 @@ main{padding:10px 10px 4px;display:flex;flex-direction:column}
 .chon{display:flex;gap:6px;margin-bottom:5px}.chon select{flex:1;font-size:16px;padding:3px 8px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;color:#0f172a}
 .hang{display:flex;gap:6px;align-items:flex-end}.hang textarea{flex:1;resize:none;font:16px/1.4 -apple-system,system-ui;padding:9px 12px;border:1px solid #cbd5e1;border-radius:20px;max-height:140px;min-height:40px}
 .hang button{flex:none;height:40px;border:0;border-radius:20px;padding:0 16px;font:600 15px system-ui;background:#2563eb;color:#fff}
-.tabmay{display:flex;gap:6px}.tabmay a{padding:5px 12px;border-radius:14px;background:#e2e8f0;color:#334155;text-decoration:none;font-size:14px;font-weight:600}.tabmay a.on{background:#2563eb;color:#fff}
+.anh{display:flex;flex-wrap:wrap;gap:6px}.anh img{width:132px;height:132px;object-fit:cover;border-radius:12px;background:#dbe3ec;display:block;cursor:zoom-in}.ban .anh+span{display:block;margin-top:8px}
+.kem{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px}.kem:empty{display:none}.kem div{position:relative;flex:none}.kem img{width:64px;height:64px;object-fit:cover;border-radius:10px;display:block;background:#dbe3ec}
+.kem .dang-gui img{opacity:.4}.kem button{position:absolute;top:-2px;right:-2px;width:28px;height:28px;border:2px solid #fff;border-radius:50%;background:#334155;color:#fff;font:700 13px/1 system-ui;padding:0}.kem .hong::after{content:'Lỗi';position:absolute;inset:auto 0 0;background:#dc2626;color:#fff;font-size:12px;text-align:center;border-radius:0 0 10px 10px}
+.nut-anh{flex:none;width:42px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:20px;background:#e8eef3;font-size:20px;cursor:pointer}.nut-anh input{position:absolute;opacity:0;width:1px;height:1px}
+#xem-anh{position:fixed;inset:0;z-index:9;background:#000d;display:flex;align-items:center;justify-content:center;overflow:auto}#xem-anh img{max-width:100%;max-height:100%}
 .canh{padding:12px;background:#fef3c7;border-radius:10px;margin-bottom:8px;font-size:14px}.moi{font-size:14px;color:#2563eb;text-decoration:none;font-weight:600}
 .hm{font-size:12.5px;color:#475569;margin:0 4px 5px;line-height:1.35}.hm:empty{display:none}.hm .may{font-weight:600;color:#334155}
 .hm b.x{color:#16a34a}.hm b.v{color:#d97706}.hm b.d{color:#dc2626}.hm a{color:#2563eb;text-decoration:none}.hm .cu{color:#94a3b8}
@@ -461,7 +504,8 @@ function md(s){s=e(s);const ma=[];s=s.replace(/```[^\n]*\n?([\s\S]*?)```/g,(m,c)
  return s.replace(/\u0001(\d+)\u0001\n?/g,(m,i)=>ma[i])}
 const MH={opus:'Opus',sonnet:'Sonnet',haiku:'Haiku',gemini:'Gemini (YT/NC)'},NG={low:'thấp',medium:'vừa',high:'cao',xhigh:'rất cao',max:'tối đa'};
 function gio(s){s=Math.max(0,Math.round(s));return s<60?s+' giây':Math.floor(s/60)+' phút'+(s%60?' '+s%60+'s':'')}
-function veTin(m,i){if(m.ai==='ban')return `<div class="tin ban">${e(m.chu)}</div>`;
+const anhHTML=l=>(l||[]).length?`<div class="anh">${l.map(x=>`<img src="${/^(blob|data):/.test(x)?x:G+'/chat/anh/'+e(x)}" alt="Ảnh đã gửi">`).join('')}</div>`:'';
+function veTin(m,i){if(m.ai==='ban')return `<div class="tin ban">${anhHTML(m.anh)}${m.chu?`<span>${e(m.chu)}</span>`:''}</div>`;
  const cc=m.cong_cu||[],gc=cc.filter(x=>x.startsWith('💬')).length,bc=cc.length-gc;
  let h='<div class="tin ai">';
  if(cc.length)h+=`<details class="cc" data-k="cc${i}"><summary>🔧 ${bc} bước${gc?' · '+gc+' ghi chú':''}</summary>${cc.map(x=>'<div>'+e(x)+'</div>').join('')}</details>`;
@@ -474,7 +518,7 @@ function dongHo(){document.querySelectorAll('.dh').forEach(x=>x.textContent=gio(
 // chi ve lai tin nao DOI (chon/chep chu khong bi mat, khong giat)
 function ve(cho,viTri){const cuoi=k.scrollHeight-k.scrollTop-k.clientHeight<150;
  const trangThai=viTri?'Chờ lượt số '+viTri:chay?'Tự gửi khi đến lượt':'Web đã khởi động lại. Gửi thêm để tiếp tục';
- const H=ds.map(veTin).concat((cho||[]).map((x,i)=>`<div class="tin ban cho">${e(x.chu)}<div class="meta">⏳ ${trangThai}${i?'':' · <button type="button" class="bo">Hủy tin chờ'+(cho.length>1?' ('+cho.length+')':'')+'</button>'}</div></div>`));
+ const H=ds.map(veTin).concat((cho||[]).map((x,i)=>`<div class="tin ban cho">${anhHTML(x.anh)}<span>${e(x.chu)}</span><div class="meta">⏳ ${trangThai}${i?'':' · <button type="button" class="bo">Hủy tin chờ'+(cho.length>1?' ('+cho.length+')':'')+'</button>'}</div></div>`));
  if(!noi._chat){noi.innerHTML='';noi._chat=1}
  H.forEach((h,i)=>{let d=noi.children[i];if(!d){d=document.createElement('div');noi.appendChild(d)}if(d._h===h)return;
   const mo={};d.querySelectorAll('details[data-k]').forEach(x=>mo[x.dataset.k]=x.open);d.innerHTML=h;d._h=h;
@@ -498,7 +542,20 @@ function tai(){if(!cid)return;const lan=++lanTai;clearTimeout(hen);const tu=Math
   hen=setTimeout(tai,c.vi_tri?3000:chay?1000:6000)}).catch(()=>{if(lan===lanTai){$('#taiChat').textContent='Mất kết nối, đang thử lại…';hen=setTimeout(tai,3000)}})}
 function mo(){$('#moi').hidden=!cid;if(cid)tai();else veDs()}
 function goi(u,b){return fetch(G+u,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(b)})}
+// 25/12: gui anh. Thu nho ngay tren dien thoai, tai len lien, bam Gui thi cho anh len du
+let KEM=[];
+function veKem(){$('#kem').innerHTML=KEM.map((x,i)=>`<div class="${x.ten?'':x.loi?'hong':'dang-gui'}"><img src="${x.url}" alt=""><button type="button" data-bo="${i}" aria-label="Bỏ ảnh">✕</button></div>`).join('')}
+const thuNho=t=>new Promise(xong=>{const im=new Image(),u=URL.createObjectURL(t);im.onload=()=>{const r=Math.min(1,1800/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*r);c.height=Math.round(im.height*r);
+ const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>xong(b||t),'image/jpeg',.86)};im.onerror=()=>{URL.revokeObjectURL(u);xong(t)};im.src=u});
+const taiAnh=(goc,b)=>{const ac=new AbortController(),h=setTimeout(()=>ac.abort(),60000);return fetch(goc+'/chat/api/anh',{method:'POST',headers:{'Content-Type':'image/jpeg'},body:b,signal:ac.signal}).then(async r=>{const j=await r.json().catch(()=>({}));if(!j.ten)throw Error(j.tb||'Không tải được ảnh lên');return j.ten}).finally(()=>clearTimeout(h))};
+function themAnh(fs){const L=[...fs].filter(x=>/^image\//.test(x.type)||/\.(heic|jpe?g|png|webp)$/i.test(x.name||''));if(!L.length)return;
+ if(KEM.length+L.length>6)alert('Mỗi tin gửi tối đa 6 ảnh.');
+ L.slice(0,6-KEM.length).forEach(t=>{const x={url:URL.createObjectURL(t)};KEM.push(x);x.cho=thuNho(t).then(b=>{x.blob=b;return taiAnh(G,b)}).then(n=>{x.ten=n}).catch(l=>{x.loi=l.message||'lỗi'}).finally(veKem)});veKem()}
+$('#tep').onchange=function(){themAnh(this.files);this.value=''};
+o.addEventListener('paste',ev=>{const f=[...(ev.clipboardData?.files||[])];if(f.length){ev.preventDefault();themAnh(f)}});
+$('#kem').onclick=ev=>{const b=ev.target.closest('[data-bo]');if(b){KEM.splice(+b.dataset.bo,1);veKem()}};
 noi.addEventListener('click',ev=>{const t=ev.target;
+ if(t.matches('.anh img')){const d=document.createElement('div');d.id='xem-anh';d.innerHTML='<img alt="Ảnh phóng to">';d.firstChild.src=t.src;d.onclick=()=>d.remove();document.body.appendChild(d);return}
  if(t.closest('.dung,.bo')){const bo=t.closest('.bo');t.disabled=true;
   goi('/chat/api/dung',{id:cid,bo_cho:bo?'1':'0'}).then(r=>r.json()).then(j=>{if(j.tb!=='ok')alert(j.tb)})
    .catch(()=>alert('Chưa xác nhận được, đang kiểm tra lại.')).finally(()=>{t.disabled=false;tai()});return}
@@ -538,27 +595,29 @@ function hanMuc(moi){(DS_MAY.length?DS_MAY:[{ma:TOI,goc:G}]).forEach(m=>{if(moi&
  fetch(m.goc+'/chat/api/han-muc'+(moi?'?moi=1':''),{cache:'no-store'}).then(r=>r.ok?r.json():null)
  .then(d=>{if(d&&d.bay_gio){d.lech=Date.now()/1000-d.bay_gio;HM[m.ma]=d;veHM()}}).catch(()=>{})})}
 setInterval(()=>{if(!document.hidden)hanMuc()},180000);setInterval(veHM,30000);
-$('#f').onsubmit=ev=>{ev.preventDefault();const t=o.value.trim();if(!t||$('#nut').disabled)return;
- const mk=!cid&&$('#mo').value!=='gemini'&&mayKhac();if(mk){LS.removeItem(khoaNhap());location.href=mk.goc+'/chat?gui=1&nhap='+encodeURIComponent(t);return}
+$('#f').onsubmit=async ev=>{ev.preventDefault();const t=o.value.trim();if(!t&&!KEM.length||$('#nut').disabled)return;
+ if(KEM.length){const n=$('#nut');n.disabled=true;n.textContent='Đang tải ảnh';await Promise.all(KEM.map(x=>x.cho));n.disabled=false;n.textContent='Gửi';
+  const l=KEM.find(x=>x.loi);if(l){alert(l.loi.replace(/\.$/,'')+'. Bỏ ảnh đó hoặc chọn lại rồi gửi.');return}}
+ const mk=!cid&&$('#mo').value!=='gemini'&&mayKhac();if(mk){let q='';if(KEM.length)try{q='&anh='+(await Promise.all(KEM.map(x=>x.blob?taiAnh(mk.goc,x.blob):fetch(x.url).then(r=>r.blob()).then(b=>taiAnh(mk.goc,b))))).join(',')}catch(l){alert('Chưa chuyển được ảnh sang '+mk.ma+'. Thử lại.');return}
+  LS.removeItem(khoaNhap());location.href=mk.goc+'/chat?gui=1&nhap='+encodeURIComponent(t)+q;return}
+ const kem=KEM,anh=kem.map(x=>x.ten).join(',');
  $('#nut').disabled=true;
- if(!cid){noi.innerHTML='';noi._chat=1}const tam=document.createElement('div');tam.innerHTML=`<div class="tin ban tam">${e(t)}</div>`;noi.appendChild(tam);k.scrollTop=k.scrollHeight;
- goi('/chat/api/gui',{id:cid||'',chu:t,mo:$('#mo').value,nghi:$('#ng').value}).then(r=>r.json()).then(j=>{$('#nut').disabled=false;
+ if(!cid){noi.innerHTML='';noi._chat=1}const tam=document.createElement('div');tam.innerHTML=`<div class="tin ban tam">${anhHTML(kem.map(x=>x.url))}<span>${e(t)}</span></div>`;noi.appendChild(tam);k.scrollTop=k.scrollHeight;
+ goi('/chat/api/gui',{id:cid||'',chu:t,anh,mo:$('#mo').value,nghi:$('#ng').value}).then(r=>r.json()).then(j=>{$('#nut').disabled=false;
   if(!j.id){tam.remove();alert(j.tb);if(!cid)veDs();return}
-  LS.removeItem(khoaNhap());if(o.value.trim()===t){o.value='';co();if(cam)o.blur()}
+  KEM=KEM.filter(x=>!kem.includes(x));veKem();LS.removeItem(khoaNhap());if(o.value.trim()===t){o.value='';co();if(cam)o.blur()}
   if(cid!==j.id){cid=j.id;ds=[];history.replaceState(null,'','?c='+cid)}if(o.value)LS.setItem(khoaNhap(),o.value);mo()})
  .catch(()=>{tam.remove();$('#nut').disabled=false;alert('Không gửi được — kiểm mạng')})};
 mo();soQuyet();hanMuc();
-if(new URLSearchParams(location.search).get('gui')==='1'&&o.value.trim()){history.replaceState(null,'',location.pathname);setTimeout(()=>$('#f').requestSubmit(),400)}
+KEM=(new URLSearchParams(location.search).get('anh')||'').split(',').filter(x=>/^[0-9a-f]{12}\.jpg$/.test(x)).map(x=>({ten:x,url:G+'/chat/anh/'+x,cho:Promise.resolve()}));veKem();
+if(new URLSearchParams(location.search).get('gui')==='1'&&(o.value.trim()||KEM.length)){history.replaceState(null,'',location.pathname);setTimeout(()=>$('#f').requestSubmit(),400)}
 """
 
 
 def trang(qua_internet: bool, admin: bool = True) -> bytes:
     import cum, web_app
     toi = cum.may_nay()["ma_may"]
-    ds = cum.ds_may(ca_may_nay=True) or [{"ma": toi}]
     goc = f"/may/{toi}" if qua_internet else ""
-    tabs = "".join(f'<a class="{"on" if x["ma"] == toi else ""}" href="{f"/may/{x["ma"]}" if qua_internet else ("" if x["ma"] == toi else "http://" + str(x.get("dia_chi")))}/chat">{x["ma"]}</a>'
-                   for x in ds if qua_internet or x["ma"] == toi or x.get("dia_chi"))
     tt = trang_thai_dang_nhap(); canh = ""
     if not tt["co"]: canh = f'<div class="canh">Máy {toi} chưa cài Claude Code.</div>'
     elif not tt["dang_nhap"]: canh = (f'<div class="canh">Máy {toi} chưa đăng nhập Claude chạy nền. Ngồi ở máy {toi}, mở tệp '
@@ -567,7 +626,7 @@ def trang(qua_internet: bool, admin: bool = True) -> bytes:
     chon_ng = "".join(f'<option value="{k}"{" selected" if k == "medium" else ""}>Nghĩ {v.lower()}{" (tốn lượt)" if k in ("xhigh", "max") else ""}</option>' for k, v in MUC_NGHI.items())
     go = (f'<form class="go" id="f"><div class="hm" id="hm"></div><div class="chon"><select id="mo" aria-label="Model">{chon_mo}</select>'
           f'<select id="ng" aria-label="Mức suy nghĩ">{chon_ng}</select></div>'
-          '<div class="hang"><textarea id="o" rows="1" placeholder="Nhắn Claude…"></textarea><button id="nut">Gửi</button></div></form>')
+          '<div class="kem" id="kem"></div><div class="hang"><label class="nut-anh" aria-label="Gửi ảnh">📷<input id="tep" type="file" accept="image/*" multiple></label><textarea id="o" rows="1" placeholder="Nhắn Claude…"></textarea><button id="nut">Gửi</button></div></form>')
     return web_app.khung("Chat", canh + '<div class="nho" role="status" id="taiChat"></div><div id="noi"><div class="tai">Đang tải…</div></div>', "chat", admin, qua_internet,
                          js=f"const GOC={json.dumps(goc)};const TOI={json.dumps(toi)};const TOI_DA_CHAT={TOI_DA_CHAY};" + JS_CHAT, css_them=CSS_CHAT,
-                         dau_phai=f'<a id="moi" class="moi" href="?" hidden>＋ Mới</a><span class="tabmay">{tabs}</span>', sau_main=go)
+                         dau_phai='<a id="moi" class="moi" href="?" hidden>＋ Mới</a>', sau_main=go)

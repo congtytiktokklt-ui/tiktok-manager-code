@@ -3,7 +3,7 @@
 Nguoi dung dung iPhone 13 Pro, chan nut noi che bam → BO het nut noi. Moi trang dung chung KHUNG:
   body = cot doc cao 100dvh: [dau trang] [noi dung cuon] [thanh tab day — nam TRONG dong chay, khong fixed]
   → khong bao gio de len noi dung; chua vung tai tho / thanh vuot (safe-area).
-Tab: Hôm nay · Nick (ca video) · Nghiên cứu · Cần quyết · Chat; nut ☰ goc tren = Thêm   (vai "xem" khong thay Chat/Màn hình)
+Tab: Hôm nay · Nick (ca video) · Nghiên cứu · Cần quyết; goc tren: 💬 M1 M2 (chat) + ☰ Thêm   (vai "xem" khong thay Chat/Màn hình)
 
 So lieu: /app/api/live cua TUNG may (qua /may/<ma>/app/api/live) = tom tat may (web_cum.tom_tat_may_nay, nho 60 giay)
 + dem bai dang HOM NAY tinh toi phut nay (post_history) + so trinh duyet dang mo + chat dang chay. Trang hoi 20 giay/lan.
@@ -37,7 +37,8 @@ nav.tab{flex:none;display:flex;background:#fff;border-top:1px solid #e5e7eb;padd
 nav.tab a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 0 6px;font-size:10.5px;white-space:nowrap;color:#64748b;text-decoration:none;min-height:50px}
 nav.tab a b{font-size:21px;line-height:1.1;font-weight:400}nav.tab a.on{color:#0b6b5c;font-weight:700}nav.tab a:not(.on) b{filter:grayscale(.7);opacity:.75}
 nav.tab .so{background:#dc2626;color:#fff;border-radius:9px;font-size:11px;font-weight:700;padding:0 5px;margin-left:3px}
-.dm{flex:none;display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:10px;background:#eef2f6;color:#334155;text-decoration:none;font-weight:600;font-size:13.5px;padding:0 11px}.dm{min-width:42px;font-size:19px;padding:0}.dm.on{background:#d9efe9;color:#0b5a4d}
+.dm{flex:none;display:flex;align-items:center;justify-content:center;min-height:40px;border-radius:10px;background:#eef2f6;color:#334155;text-decoration:none;font-weight:600;font-size:13.5px;padding:0 11px}.nc{flex:none;display:flex;align-items:center;gap:3px;height:40px;padding:0 3px 0 9px;border-radius:12px;background:#dcebfd;font-size:17px}.nc a{display:flex;align-items:center;justify-content:center;min-width:38px;height:34px;border-radius:9px;color:#1d4ed8;text-decoration:none;font-size:14px;font-weight:700}.nc a.on{background:#2563eb;color:#fff}
+.dm{min-width:42px;font-size:19px;padding:0}.dm.on{background:#d9efe9;color:#0b5a4d}
 .the{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px #0000000d}
 .the h2{font-size:15px;margin:0 0 8px;display:flex;align-items:center;gap:6px}
 .lon{font-size:30px;font-weight:700;letter-spacing:-.5px}.nho{font-size:13px;color:#64748b}
@@ -74,7 +75,7 @@ details.mo>:not(summary){animation:len .26s ease both}
 """
 
 TAB = [("app", "🏠", "Hôm nay", "/app", False), ("nick", "👤", "Nick", "/nick", False), ("nc", "🔬", "Nghiên cứu", "/nghien-cuu", False),
-       ("quyet", "✅", "Cần quyết", "/can-quyet", False), ("chat", "💬", "Chat", "{may1}/chat", True)]   # 25/12: nick + video chung 1 tab; Them = nut ☰ goc tren
+       ("quyet", "✅", "Cần quyết", "/can-quyet", False)]   # 25/12: nick + video chung 1 tab; Chat (tung may) + Them = goc tren moi trang
 
 
 def _may_dau(qua_internet: bool) -> str:
@@ -100,6 +101,13 @@ DAU_HTML = ('<!doctype html><html lang="vi"><head><meta charset="utf-8">'
             '<meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="format-detection" content="telephone=no">')
 
 
+def nut_chat(tab: str, qua_internet: bool) -> str:
+    """Nut vao chat tung may, luon o goc tren (nguoi dung chat rat nhieu). Trang chat: to sang may dang mo."""
+    import cum
+    toi = cum.may_nay()["ma_may"] if tab == "chat" else ""
+    return '<span class="nc" aria-label="Chat với Claude">💬' + "".join(f'<a class="{"on" if m["ma"] == toi else ""}" href="{m["goc"]}/chat">{e(m["ma"])}</a>' for m in json.loads(ds_may_json(qua_internet))) + "</span>"
+
+
 def khung(tieu_de: str, than: str, tab: str, admin: bool, qua_internet: bool, js: str = "", css_them: str = "",
           dau_phai: str = "", main_attr: str = "", sau_main: str = "") -> bytes:
     """Trang day du theo khung chung. JS duoc san: DS_MAY, ADMIN, soQuyet()."""
@@ -110,7 +118,7 @@ function taiHuyHieuQuyet(){if(document.visibilityState==='visible')soQuyet()}
  document.addEventListener('visibilitychange',taiHuyHieuQuyet);
 """
     return (f'{DAU_HTML}<title>{e(tieu_de)}</title><style>{CSS}{css_them}</style></head><body>'
-            f'<div class="dau"><h1>{e(tieu_de)}</h1>{dau_phai}<a class="dm{" on" if tab in ("them", "mh") else ""}" href="/them" aria-label="Thêm">☰</a></div><main {main_attr}>{than}</main>{sau_main}{nav(tab, admin, qua_internet)}'
+            f'<div class="dau"><h1>{e(tieu_de)}</h1>{dau_phai}{nut_chat(tab, qua_internet) if admin else ""}<a class="dm{" on" if tab in ("them", "mh") else ""}" href="/them" aria-label="Thêm">☰</a></div><main {main_attr}>{than}</main>{sau_main}{nav(tab, admin, qua_internet)}'
             f'<script>{dau}{JS_CHUNG}{js}{dem_quyet}</script></body></html>').encode("utf-8")
 
 
@@ -914,13 +922,14 @@ def trang_muc(k: str, admin: bool, qua_internet: bool) -> bytes | None:
     try: nd = tab[3]()
     except Exception as loi: nd = f'<div class="the">Mục lỗi: {e(str(loi))}</div>'
     ds = json.loads(ds_may_json(qua_internet))
-    chip = "".join(f'<a class="chip" href="{m["goc"]}/muc/{k}">{e(m["ma"])}</a>' for m in ds) if len(ds) > 1 and k != "dienthoai" else ""   # dien thoai chi 1 may co
-    css = css_cu() + ".chip{padding:5px 12px;border-radius:16px;background:#e2e8f0;color:#0f172a;text-decoration:none;font-size:14px;font-weight:600}"
+    toi = __import__("cum").may_nay()["ma_may"]
+    chip = '<div class="chon-may">' + "".join(f'<a class="{"on" if m["ma"] == toi else ""}" href="{m["goc"]}/muc/{k}">Máy {e(m["ma"][1:])}</a>' for m in ds) + "</div>" if len(ds) > 1 and k in ("lich",) else ""
+    css = css_cu() + ".chon-may{display:flex;gap:4px;padding:3px;border-radius:12px;background:#e6ecf0;margin:0 0 10px}.chon-may a{flex:1;min-height:42px;display:flex;align-items:center;justify-content:center;border-radius:9px;color:#41566d;text-decoration:none;font-size:14px;font-weight:600}.chon-may a.on{background:#fff;color:#06584c}"
     goc = next((m["goc"] for m in ds if m["ma"] == __import__("cum").may_nay()["ma_may"]), "")
     js_link = ("document.querySelectorAll('.cu a[href^=\"#\"],.cu [data-t]').forEach(a=>{const k=(a.getAttribute('href')||'#'+a.dataset.t).slice(1);"
                "if(!k)return;const d=k==='homnay'?'/can-quyet':k==='tong'?'/app':'" + goc + "/muc/'+k;a.setAttribute('href',d);a.onclick=null});")
-    return khung(tab[2], f'<div class="cu" data-viet-lai>{nd}</div>', "them", admin, qua_internet, js=wb.JS_XEM + js_link,
-                 css_them=css, dau_phai=chip)
+    return khung(tab[2], chip + f'<div class="cu" data-viet-lai>{nd}</div>', "them", admin, qua_internet, js=wb.JS_XEM + js_link,
+                 css_them=css)
 
 
 def tin_gan_day() -> str:

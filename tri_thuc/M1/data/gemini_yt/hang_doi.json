@@ -6459,6 +6459,382 @@
     }
    ],
    "xong_luc": "2026-12-25T19:29:06"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "Lướt YouTube tự do 25/12",
+   "trang_thai": "xong",
+   "luc": "2026-12-25 22:44:06",
+   "ket_qua": "Gemini tự lướt 235 video, làm 17 lượt tìm/mở/xem · Tìm 152 kênh · 17 kênh đã xét trước đây (4 qua lọc) · Bỏ 27 kênh ít view/ít Shorts · 0 kênh khác kiểu · Xem video 15 · Đề xuất 1 · Chỉ tham khảo 14 · Lệch đề 0 · Chưa kiểm được 0",
+   "chay_luc": "2026-12-25T22:44:06",
+   "ten_gon": "Lướt YouTube tự do 25/12",
+   "hop_luat": true,
+   "nhan_xet": "",
+   "tu_khoa": [],
+   "de_bai": "Các kiểu Shorts đang lên mạnh gần đây với người xem Mỹ, không cần lộ mặt, xem hiểu bằng hình hoặc tiếng Anh. Chủ đề nào cũng được, miễn nhiều kênh khác nhau cùng đang có nhiều view.",
+   "thong_ke": {
+    "ung_vien": 152,
+    "da_biet": 17,
+    "co_san": 4,
+    "it_view": 27,
+    "loai_tieu_de": 0,
+    "da_xet": 15,
+    "dat": 1,
+    "tham_khao": 14,
+    "lech": 0,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 6
+   },
+   "bo_vi": [],
+   "kenh_dat": [
+    {
+     "cid": "UCDMQroHqPT1uEs8cvj-jnvQ",
+     "handle": "@waveranks",
+     "ten": "@waveranks",
+     "sub": 74400,
+     "trung_vi": 28500,
+     "diem": 8.0,
+     "ngach": "funny trumpet moments",
+     "de_gay": "Có sự xuất hiện của trẻ em trong phân cảnh đầu tiên.",
+     "bang_chung": [
+      "Xem được video tổng hợp các đoạn clip ngắn hài hước về kèn trumpet theo định dạng bảng xếp hạng.",
+      "Video hiển thị bảng xếp hạng các khoảnh khắc tai nạn hài hước tại nơi làm việc như quạt thổi bay bụi và điện thoại rơi vào chảo dầu."
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UCd6SeoLB8EStXHKsWln_k2A",
+     "handle": "@rankszy",
+     "ten": "@rankszy",
+     "sub": null,
+     "trung_vi": 140500,
+     "diem": 6.5,
+     "ngach": "baby moments ranking",
+     "de_gay": "Video có trẻ sơ sinh và trẻ nhỏ làm chủ đề chính, dễ bị giới hạn kiểm duyệt khi đăng lại trên TikTok.",
+     "bang_chung": [
+      "Tôi đã xem các phân cảnh em bé sơ sinh và trẻ nhỏ được xếp hạng theo từng mức độ dễ thương, khớp hoàn toàn với chủ đề mẹ và bé.",
+      "Video hiển thị các em bé đang ăn các loại thức ăn khác nhau với bảng xếp hạng từ level 1 đến level 5."
+     ],
+     "ly_do": "Video vi phạm chính sách sử dụng trẻ em làm nhân vật chính trong nội dung quay lại."
+    },
+    {
+     "cid": "UCACeuchFOKELIEVrWKIR7fQ",
+     "handle": "@laylaranks",
+     "ten": "@laylaranks",
+     "sub": 344000,
+     "trung_vi": 2500000,
+     "diem": 8.0,
+     "ngach": "Parkour",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị các tình huống parkour hài hước với góc nhìn POV và text xếp hạng từ 1 đến 7 đúng với chủ đề thể thao giải trí.",
+      "Video hiển thị các khoảnh khắc hài hước và bất ngờ trên tàu lượn siêu tốc đúng như tiêu đề Ranking Roller Coaster Moments."
+     ],
+     "ly_do": "Chưa xác minh đủ điều kiện nguồn."
+    },
+    {
+     "cid": "UCxpTFaT5SxMRTE_xBK3nk4g",
+     "handle": "@thegalix",
+     "ten": "@thegalix",
+     "sub": null,
+     "trung_vi": 19000,
+     "diem": 6.5,
+     "ngach": "kids room decor",
+     "de_gay": "Video có sự xuất hiện của trẻ em thực tế.",
+     "bang_chung": [
+      "Video hiển thị một em bé đang ngủ và mẹ dùng máy chiếu mặt trăng.",
+      "Video ghi lai qua trinh su dung den chieu hieu ung mat trrang va bau troi sao trong phong."
+     ],
+     "ly_do": "Video quay trẻ em thực tế có thể vi phạm chính sách về trẻ em."
+    },
+    {
+     "cid": "UCaeDyO0AeNXwoeG37RLIzbw",
+     "handle": "@guruexplaine",
+     "ten": "@guruexplaine",
+     "sub": 1000,
+     "trung_vi": 251000,
+     "diem": 8.0,
+     "ngach": "science animation",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hoạt hình 3D mô phỏng quá trình truyền điện từ ổ cắm vào điện thoại thông qua hamster chạy bánh xe.",
+      "Video ghi lại cảnh cô gái gom kẹo cao su và dùng ống bơm để thổi thành bong bóng khổng lồ."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCQgvhqDOBU9a7Q1agQzFh5g",
+     "handle": "@Trulala.CANDYART",
+     "ten": "@Trulala.CANDYART",
+     "sub": 3990000,
+     "trung_vi": 1450000,
+     "diem": 8.0,
+     "ngach": "candy making",
+     "de_gay": "Sử dụng hình ảnh nhân vật hoạt hình Minion có thể bị quét bản quyền.",
+     "bang_chung": [
+      "Tôi đã xem video một người đàn ông cắt các thanh kẹo thủ công màu tím lớn tạo ra âm thanh ASMR chân thực, đúng chủ đề đồ ăn và thỏa mãn thị giác.",
+      "Video hiển thị quá trình làm kẹo hình nhân vật hoạt hình Minion."
+     ],
+     "ly_do": "đã có TikTok @trulala.candyman (384,300 follow)"
+    },
+    {
+     "cid": "UCeb_-FlEyCalu3rLkqcQz4A",
+     "handle": "@callmecharizard",
+     "ten": "@callmecharizard",
+     "sub": null,
+     "trung_vi": 10000,
+     "diem": 6.5,
+     "ngach": "aura moments compilation",
+     "de_gay": "",
+     "bang_chung": [
+      "Tôi đã xem video tổng hợp các khoảnh khắc ngầu và hài hước, phù hợp với nội dung giải trí không lộ mặt.",
+      "Tôi đã xem video các khoảnh khắc hài hước hoặc thú vị của robot, khớp với chủ đề khoa học và công nghệ."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UCqKQ_Vz9LqWy89lpHtwlYow",
+     "handle": "@toptiershortsyts",
+     "ten": "@toptiershortsyts",
+     "sub": null,
+     "trung_vi": 65000,
+     "diem": 4.0,
+     "ngach": "bottle flip compilation",
+     "de_gay": "Video cósự xuắt hiện của trẻ em.",
+     "bang_chung": [
+      "Video tổng hợp các khoảnh khắc lật chai nước thành công của nhiều người khác nhau.",
+      "Tôi đã xem toàn bộ video ghi lại các khoảnh khắc ném bóng rổ ghi điểm sát giờ (buzzer beater) được xếp hạng từ 6 đến 1."
+     ],
+     "ly_do": "Video có hình ảnh trẻ em trong video nhưng mang tính chất nguy hiểm hoếc vô tri, không phù hợp tiêu chi an toan trẻ em."
+    },
+    {
+     "cid": "UCj6KQPHDUW2YsxmBS9FM9Zw",
+     "handle": "@Insane1Clips",
+     "ten": "@Insane1Clips",
+     "sub": 83800,
+     "trung_vi": 231500,
+     "diem": 8.0,
+     "ngach": "table tennis highlights",
+     "de_gay": "Video chứa các đoạn clip từ các trận đấu thể thao chuyên nghiệp có thể dính bản quyền từ các đài truyền hình.",
+     "bang_chung": [
+      "Video hiển thị các khoảnh khắc đánh bóng bàn ấn tượng được xếp hạng với góc quay cận cảnh và phản ứng hài hước.",
+      "Video hiển thị nội dung tổng hợp các pha bóng và cú đánh thể thao hiểm hóc đúng chủ đề thể thao."
+     ],
+     "ly_do": "đã có TikTok @insane1clips (insaneclips, 26 follower, 20 video)"
+    },
+    {
+     "cid": "UCEe5WjDN0vWqqVmj-UiD6Sw",
+     "handle": "@Rank_Zenith01",
+     "ten": "@Rank_Zenith01",
+     "sub": null,
+     "trung_vi": 94000,
+     "diem": 6.0,
+     "ngach": "PC setups",
+     "de_gay": "Video có chứa hình ảnh streamer phản ứng có thể dính bản quyền cá nhân.",
+     "bang_chung": [
+      "Video hiển thị một nam thanh niên đang xem và xếp hạng các hình ảnh máy tính, bàn làm việc kì lạ.",
+      "Video hiển thị các tình huống ngã và nhào lộn tại công viên lò xo đúng với chủ đề thể thao và giải trí.",
+      "Video hiển thị một nam streamer đang reaction các bảng screentime kỳ lạ trên điện thoại."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCVbQ_j_1zmlfYJ3OVmFl_tw",
+     "handle": "@relaxing1i1",
+     "ten": "@relaxing1i1",
+     "sub": null,
+     "trung_vi": 141500,
+     "diem": 7.0,
+     "ngach": "oddly satisfying compilation",
+     "de_gay": "",
+     "bang_chung": [
+      "Video tập hợp các cảnh quay thỏa mãn thị giác (satisfying) đúng với yêu cầu về nội dung không cần lộ mặt và dễ hiểu qua hình ảnh.",
+      "Video tổng hợp các khoảnh khắc đập đồ ăn cứng bằng nhiều dụng cụ khác nhau."
+     ],
+     "ly_do": "Video có chứa nội dung nguy hiểm khi dùng búa hoặc máy mài cắt đồ ăn cứng."
+    },
+    {
+     "cid": "UCHxxntAmzCI1KoyStOCPMlQ",
+     "handle": "@rankjumplo",
+     "ten": "@rankjumplo",
+     "sub": null,
+     "trung_vi": 4800000,
+     "diem": 8.0,
+     "ngach": "funny moments compilation",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị các khoảnh khắc hài hước khi chơi trò ghế âm nhạc được xếp hạng từ 1 đến 8.",
+      "Video hiển thị các tính năng kỳ lạ của xe hơi như cốc giữ nước, ngăn đựng kính và tính năng trên xe với văn bản xếp hạng."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UCdq0vUxPZMT24A9iX8R9gqQ",
+     "handle": "@5StarRankedReal",
+     "ten": "@5StarRankedReal",
+     "sub": 35600,
+     "trung_vi": 70000,
+     "diem": 8.0,
+     "ngach": "funny rock paper scissors challenges",
+     "de_gay": "",
+     "bang_chung": [
+      "Video tổng hợp các tình huống chơi oẳn tù tì hài hước theo kiểu POV đúng chủ đề giải trí.",
+      "Video hiển thị các cảnh ép trái cây khác nhau theo dạng xếp hạng từ 1 đến 5 với âm thanh ASMR và hiệu ứng trực quan rõ ràng."
+     ],
+     "ly_do": "đã có TikTok @star_ranks (26,800 follow)"
+    },
+    {
+     "cid": "UCPENCZ1cLImPrIbZjeGlsPQ",
+     "handle": "@TierZilla-i4x",
+     "ten": "@TierZilla-i4x",
+     "sub": 47500,
+     "trung_vi": 81000,
+     "diem": 8.0,
+     "ngach": "funny animals",
+     "de_gay": "",
+     "bang_chung": [
+      "Tôi thấy các đoạn clip ngắn về các loài chim khác nhau phát ra âm thanh và bảng xếp hạng trên màn hình.",
+      "Tôi đã xem video ghi lại cảnh xếp hạng các loài chim có tiếng kêu kỳ lạ kèm theo âm thanh thực tế của chúng."
+     ],
+     "ly_do": "đã có TikTok @tierzilla (TierZilla, 30 follower, 7 video)"
+    },
+    {
+     "cid": "UCUBQBXkNxskVS_HsSnvgNqw",
+     "handle": "@V2Ryth",
+     "ten": "@V2Ryth",
+     "sub": null,
+     "trung_vi": 123000,
+     "diem": 6.5,
+     "ngach": "funny compilation",
+     "de_gay": "",
+     "bang_chung": [
+      "Video tổng hợp các khoảnh khắc thỏa mãn và hài hước từ internet đúng với chủ đề giải trí.",
+      "Video hiển thị các cảnh unboxing squishy và các khoảnh khắc đám đông sân vận động hài hước được xếp hạng theo phần."
+     ],
+     "ly_do": "Video chứa watermark của các nền tảng khác nên không phù hợp để reup."
+    }
+   ],
+   "bai_hoc": {
+    "tom_tat": "Ngách video 'Ranking' (xếp hạng) không lộ mặt đang bùng nổ mạnh mẽ với khán giả Mỹ, đạt hàng chục triệu view nhờ tổng hợp khoảnh khắc kỳ quặc, động vật hoặc thú vị. Các chủ đề này không cần lộ mặt, dễ hiểu bằng hình ảnh hoặc tiếng Anh tối giản, mang lại cơ hội tiếp cận lượng người xem khổng lồ.",
+    "cong_thuc": [
+     {
+      "ten": "Ranking khoảnh khắc động vật",
+      "vi_sao": "Thu hút hàng chục triệu view nhờ hình ảnh dễ thương và hài hước của thú cưng, dễ xem không cần ngôn ngữ.",
+      "vi_du": [
+       {
+        "id": "ydncLPvMGJ4",
+        "ten": "Ranking Best Hamster Moments",
+        "view": 49208613
+       },
+       {
+        "id": "KDIVbjjObJ4",
+        "ten": "Ranking Best Animal When Wet",
+        "view": 22705350
+       },
+       {
+        "id": "Eg-GjC8vAxg",
+        "ten": "Ranking Best Dog Fart Moments",
+        "view": 24581176
+       }
+      ]
+     },
+     {
+      "ten": "Ranking tình huống thực tế bất ngờ",
+      "vi_sao": "Đạt hàng chục triệu view nhờ khai thác các chủ đề thực tế độc lạ như tổ ong, Mario Kart ngoài đời hay các khoảnh khắc khó đỡ.",
+      "vi_du": [
+       {
+        "id": "GyD9EScGnbQ",
+        "ten": "Ranking Satisfying Wasp Nest Removal 😭",
+        "view": 109741978
+       },
+       {
+        "id": "k4S0MIkHaK4",
+        "ten": "Ranking Best IRL Mario Kart Moments 💀",
+        "view": 60593397
+       },
+       {
+        "id": "YvVh2vSm5e4",
+        "ten": "Ranking Minecraft Items In Real Life 😭",
+        "view": 43383744
+       }
+      ]
+     },
+     {
+      "ten": "Ranking nội dung thư giãn và thỏa mãn (Oddly Satisfying/ASMR)",
+      "vi_sao": "Giữ chân người xem cực tốt với hàng chục triệu view nhờ các chuyển động mượt mà, cảm giác đã mắt và thư giãn.",
+      "vi_du": [
+       {
+        "id": "gg1kMk22VqU",
+        "ten": "Ranking Best Satisfying Moments #asmr #snow #funny #odlysatisfying #ice #satisfy",
+        "view": 30136724
+       },
+       {
+        "id": "GTh577WgLfc",
+        "ten": "This GIANT Candy Has an UNREAL Crunch! 🔊🤯 #asmr #funnyvideos #memes",
+        "view": 39610963
+       }
+      ]
+     },
+     {
+      "ten": "Ranking filter TikTok và video ấn tượng",
+      "vi_sao": "Khai thác các nội dung tương tác trên mạng xã hội đạt lượng view ổn định từ hàng chục triệu người xem.",
+      "vi_du": [
+       {
+        "id": "gTvkQlE072g",
+        "ten": "Ranking TikTok Prediction Filters",
+        "view": 37892353
+       },
+       {
+        "id": "b8TzzEj0ack",
+        "ten": "Ranking Random Impressive Videos",
+        "view": 37187378
+       },
+       {
+        "id": "8iujiwIxuzU",
+        "ten": "Ranking The Best Whitney Houston Challenge",
+        "view": 36185396
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Ngách Ranking động vật hài hước vì dễ thu hút lượng view tự nhiên lớn từ khán giả Mỹ.",
+     "Ngách Ranking các hiện tượng và tình huống thực tế độc lạ vì tính tò mò cao.",
+     "Ngách Ranking video thỏa mãn (Satisfying) vì dễ giữ chân người xem hết thời lượng ngắn."
+    ],
+    "nen_tranh": [
+     "Tránh sử dụng hình ảnh trẻ em làm nhân vật chính vì dễ vi phạm chính sách an toàn.",
+     "Tránh các video chứa logo hoặc dấu bản quyền từ nền tảng khác để hạn chế rủi ro.",
+     "Tránh các nội dung có yếu tố nguy hiểm như dùng dụng cụ sắc bén cắt đồ cứng."
+    ],
+    "so": {
+     "video": 235,
+     "kenh": 152,
+     "xem": 0,
+     "viec": 17
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UC6ce4tH-LztN3VKl0lRvr5A",
+     "handle": "@animalrankiing"
+    },
+    {
+     "cid": "UCP0yqWtqwQv_0khsdY-i2LA",
+     "handle": "Yee Yee Life"
+    },
+    {
+     "cid": "UCx8jC0DXu9Lv6daUdy-tlMQ",
+     "handle": "Xavero Ranks"
+    },
+    {
+     "cid": "UC5Wmtse1lI4gE8PgNnPGl7w",
+     "handle": "Army Edit"
+    }
+   ],
+   "xong_luc": "2026-12-25T22:50:22"
   }
  ]
 }

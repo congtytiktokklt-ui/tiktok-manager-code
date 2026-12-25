@@ -6835,6 +6835,63 @@
     }
    ],
    "xong_luc": "2026-12-25T22:50:22"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "Kênh có video vượt trội (thử điểm x 25/12)",
+   "luc": "2026-12-25 23:30:44",
+   "trang_thai": "xong",
+   "xong_luc": "2026-12-25T23:30:57",
+   "ten_gon": "Kênh có video vượt trội (thử điểm x 25/12)",
+   "hop_luat": true,
+   "nhan_xet": "",
+   "tu_khoa": [],
+   "kenh_dat": [
+    {
+     "cid": "UCrOg5wx4p4U5G4rGV6fyMoA",
+     "handle": "@Wildman1122",
+     "ten": "@Wildman1122",
+     "sub": 7420,
+     "trung_vi": 5900,
+     "diem": 8.5,
+     "ngach": "bushcraft shelter building",
+     "de_gay": "",
+     "bang_chung": [
+      "11/49 Shorts gấp từ 5 lần mức giữa"
+     ]
+    },
+    {
+     "cid": "UC6lOVGDIMWXukYQ-A4WvrcA",
+     "handle": "@BravexMilitary",
+     "ten": "@BravexMilitary",
+     "sub": 30100,
+     "trung_vi": 33000,
+     "diem": 8.0,
+     "ngach": "military humor",
+     "de_gay": "",
+     "bang_chung": [
+      "7/49 Shorts gấp từ 5 lần mức giữa"
+     ]
+    },
+    {
+     "cid": "UCC1DVgGF6kQQD953M7XoiAw",
+     "handle": "@Troopful",
+     "ten": "@Troopful",
+     "sub": 9950,
+     "trung_vi": 35000,
+     "diem": 7.5,
+     "ngach": "daily life of soldiers",
+     "de_gay": "",
+     "bang_chung": [
+      "2 video dưới 10 ngày gấp 112 và 214 lần mức giữa"
+     ],
+     "nghi_tiktok": "có TikTok tên gần giống: @thortful (30,900 follow)"
+    }
+   ],
+   "tham_khao": [],
+   "bo_vi": [],
+   "kho_co": [],
+   "ket_qua": "Claude tìm 12 cụm từ, chấm điểm x cho 256 video mới, soát 22 kênh · Gemini xem 4 kênh · Đề xuất 3"
   }
  ]
 }

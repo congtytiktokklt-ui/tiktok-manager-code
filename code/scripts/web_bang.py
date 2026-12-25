@@ -1279,8 +1279,6 @@ def main() -> None:
                 try:
                     import web_app
                     web_app.live()
-                    import web_nay
-                    web_nay.lam_moi()   # 25/12: so ca cum san trong trang → mo app la du
                     web_app.kiem_gemini()
                 except (Exception, SystemExit): pass
             if lan % 16 == 0:   # 23/12: 32 phut/lan tinh san trang Nghien cuu (lan dau 9–11 giay)
@@ -1298,7 +1296,14 @@ def main() -> None:
                 thong_bao.dong_bo()
             except Exception: pass
             time.sleep(120)
+    def _so_moi():   # 25/12: so ca cum nhung san trong trang; 1 phut/lan → hai may tra so gan nhu nhau
+        import web_nay
+        while True:
+            try: web_nay.lam_moi()
+            except (Exception, SystemExit): pass
+            time.sleep(60)
     threading.Thread(target=_giu_nong, daemon=True).start()
+    threading.Thread(target=_so_moi, daemon=True).start()
     sv.serve_forever()
 
 

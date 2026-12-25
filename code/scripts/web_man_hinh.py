@@ -98,24 +98,24 @@ def icon(co: int) -> bytes:
     return _nho_tam(f"icon{co}", 10 ** 9, ve)
 
 
-# 12/12 nhanh: bam tab hien NGAY trang da luu (khung app, so tai bang JS sau), roi lay ban moi cho lan sau.
-# Trang co so lieu nam san trong HTML (/muc, /lenh...) thi lay mang truoc, mang hong moi dung ban luu.
+# 25/12: MANG TRUOC. Truoc day tra ban luu truoc roi moi lay ban moi → vua doi web thi trang cu/trang moi lan lon, so la cua lan mo truoc.
+# Ban luu chi dung khi mat mang hoac may cho qua 6 giay. Doi cach luu thi tang so C → may dang mo tu tai lai 1 lan (tru trang dang go chu).
 # Bi chuyen ve trang dang nhap (thiet bi bi xoa) → xoa het ban luu.
-SW = br"""const C='app-v2',NHANH=/^\/(app|nghien-cuu|can-quyet|them|chat|man-hinh)\/?$/;
+SW = """const C='app-v3';
 self.addEventListener('install',e=>self.skipWaiting());
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
-function luu(rq,r){if(r.redirected||r.type==='opaqueredirect'||!r.ok||!(r.headers.get('content-type')||'').includes('text/html')){
-  if((r.redirected||r.type==='opaqueredirect')&&NHANH.test(new URL(rq.url).pathname))caches.delete(C);return r}
- const r2=r.clone();caches.open(C).then(c=>c.put(rq,r2));return r}
+self.addEventListener('activate',e=>e.waitUntil((async()=>{const k=(await caches.keys()).filter(x=>x!==C);await Promise.all(k.map(x=>caches.delete(x)));await self.clients.claim();
+ if(k.length)for(const w of await self.clients.matchAll({type:'window'}))if(!/chat|quyen|man-hinh|lenh/.test(new URL(w.url).pathname))w.navigate(w.url).catch(()=>{})})()));
+function luu(rq,r){if(r.redirected||r.type==='opaqueredirect'){caches.delete(C);return r}
+ if(r.ok&&(r.headers.get('content-type')||'').includes('text/html')){const r2=r.clone();caches.open(C).then(c=>c.put(rq,r2)).catch(()=>{})}return r}
+const HONG='<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><body style="font:17px system-ui;text-align:center;padding:30vh 24px 0;color:#334155"><p>Chưa vào được web. Kiểm tra mạng rồi thử lại.<p><button onclick="location.reload()" style="font:600 16px system-ui;padding:12px 22px;border:0;border-radius:10px;background:#0b6b5c;color:#fff">Thử lại</button>';
 self.addEventListener('fetch',e=>{const rq=e.request,u=new URL(rq.url);
  if(rq.method!=='GET'||rq.mode!=='navigate'||u.origin!==location.origin)return;
- const mang=fetch(rq).then(r=>luu(rq,r));
- if(NHANH.test(u.pathname)){e.respondWith(caches.match(rq).then(c=>{if(c){e.waitUntil(mang.catch(()=>{}));return c}return mang}));return}
- e.respondWith(mang.catch(()=>caches.match(rq).then(c=>c||Response.error())))});
+ const mang=fetch(rq).then(r=>luu(rq,r)),cu=()=>caches.match(rq);e.waitUntil(mang.catch(()=>{}));
+ e.respondWith(Promise.race([mang,new Promise(x=>setTimeout(x,6000)).then(cu)]).then(r=>r||mang).catch(()=>cu().then(c=>c||new Response(HONG,{headers:{'Content-Type':'text/html; charset=utf-8'}}))))});
 self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch(x){}
  e.waitUntil(self.registration.showNotification(d.t||'TikTok',{body:d.n||'',icon:'/icon-192.png',badge:'/icon-192.png',data:d.u||'/app',lang:'vi',...(d.l?{timestamp:d.l}:{}),...(d.k?{tag:d.k,renotify:true}:{})}))});
 self.addEventListener('notificationclick',e=>{e.notification.close();const u=new URL(e.notification.data||'/app',location.origin).href;
- e.waitUntil(clients.matchAll({type:'window'}).then(w=>w.length?w[0].focus().then(c=>c.navigate(u)).catch(()=>{}):clients.openWindow(u)))});"""
+ e.waitUntil(clients.matchAll({type:'window'}).then(w=>w.length?w[0].focus().then(c=>c.navigate(u)).catch(()=>{}):clients.openWindow(u)))});""".encode("utf-8")
 DAU_TRANG = ('<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#2563eb">'
              '<link rel="apple-touch-icon" href="/icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">'
              '<meta name="mobile-web-app-capable" content="yes">'

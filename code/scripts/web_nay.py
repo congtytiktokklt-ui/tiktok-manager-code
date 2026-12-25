@@ -214,6 +214,8 @@ let D={...BAN_DAU.may},chon={fl:'fl1',vd:'no',bd:'1',may:'',nk:'fl1',vx:'no'},mo
 const HOP={fl:['fl1','fl7'],vd:['no','tong'],bd:['1','2','3'],nk:['fl1','fl7','sap','nhieu','dung','can'],vx:['no','moi','tong']};
 const MA=DS_MAY.map(m=>m.ma),ds=()=>MA.map(m=>D[m]);
 try{const c=JSON.parse(localStorage.getItem('chonNay')||'{}');Object.keys(HOP).forEach(k=>{if(HOP[k].includes(c[k]))chon[k]=c[k]});if(MA.includes(c.may))chon.may=c.may}catch(x){}
+// 2 may thay nhau tra trang, so lech nhau vai phut → giu ban moi nhat da thay, so khong nhay lui
+const nhoSo=()=>{try{const K='v1|nay|'+PHAN,c=JSON.parse(localStorage.getItem(K)||'{}'),nay=Date.now()/1000+90;MA.forEach(m=>{const x=c[m];if(x?.luc<nay&&x.ma===m&&(!D[m]||x.luc>D[m].luc))D[m]=x});localStorage.setItem(K,JSON.stringify(D))}catch(x){}};nhoSo();
 const tong=k=>{const c=MA.filter(m=>Number.isFinite(D[m]?.[k]));return{v:c.length?c.reduce((a,m)=>a+D[m][k],0):null,rieng:c.length&&c.length<MA.length?' (chỉ '+c.join(', ')+')':''}};
 const gopTop=(k,s,n=10,may='')=>MA.filter(m=>!may||m===may).flatMap(m=>(D[m]?.[k]||[]).map(x=>({...x,may:m}))).sort((a,b)=>(b[s]??-1)-(a[s]??-1)).slice(0,n);
 const nut=(nhom,l,lop='')=>`<div class="chon ${lop}">${l.map(([k,t])=>`<button data-n="${nhom}" data-k="${k}" aria-pressed="${chon[nhom]===k}">${t}</button>`).join('')}</div>`;
@@ -236,7 +238,7 @@ function demQuyet(){const q=ds().reduce((a,d)=>a+(d?.quyet||0),0),b=document.get
 let ban=0,hen=0,dem=0;
 function tai(){clearTimeout(hen);if(ban||document.visibilityState==='hidden')return;ban=1;let nhanh=false;
  fetch('/app/api/hom-nay?phan='+PHAN,{cache:'no-store',redirect:'manual'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(r=>{
-  Object.entries(r.may||{}).forEach(([m,d])=>{if(!D[m]||d.luc>D[m].luc)D[m]=d});nhanh=r.dang&&++dem<6;if(!r.dang)dem=0;veNay()}).catch(()=>{})
+  Object.entries(r.may||{}).forEach(([m,d])=>{if(!D[m]||d.luc>D[m].luc)D[m]=d});nhanh=r.dang&&++dem<6;if(!r.dang)dem=0;nhoSo();veNay()}).catch(()=>{})
  .finally(()=>{ban=0;hen=setTimeout(tai,nhanh?3000:60000)})}
 """
 JS_CHAY = "\nveNay();tai();document.addEventListener('visibilitychange',tai);\n"

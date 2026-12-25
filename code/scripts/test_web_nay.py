@@ -1,5 +1,5 @@
 """Trang Hom nay: mo la co so ngay, gop dung cac may, may thieu so noi ro, khong chen chu nguy hiem."""
-import json, os, shutil, subprocess, sys, tempfile, time, unittest
+import datetime as dt, json, os, shutil, subprocess, sys, tempfile, time, unittest
 from unittest.mock import patch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import web_nay as n
@@ -17,6 +17,17 @@ class SoLieu(unittest.TestCase):
         self.assertEqual((d["fl"], d["k1"], d["k10"], d["quyet"], d["gan"]), (100, 2, 1, 1, 20))   # 4 luot trong 30 phut qua it → lay 60 phut
         self.assertIsNone(n.rut_gon(_live(doc=5))["fl"]); n.rut_gon({})   # quet do / thieu het van khong vo
 
+    def test_xep_nick(self):
+        fl = {"2026-12-18": {1: 5, 2: 400, 3: 0, 4: 7}, "2026-12-25": {1: 5, 2: 900, 3: 0, 4: 9}}; nick = {1: "a", 2: "b", 3: "c", 4: "d"}
+        ds, dem = n.xep_nick(fl, nick, {1, 2, 4}, {1: 20, 2: 20, 3: 99, 4: 20}, {4: "Hết video", 9: "da ban"})
+        self.assertEqual([x["pid"] for x in ds["nhieu"]], [2, 4, 1]); self.assertEqual([x["pid"] for x in ds["sap"]], [2])
+        self.assertEqual([x["pid"] for x in ds["dung"]], [1])   # 3 tat lich → khong tinh la dung im
+        self.assertEqual((ds["can"][0]["ghi"], dem), ("Hết video", {"nhieu": 3, "sap": 1, "dung": 1, "can": 1})); self.assertEqual(n.xep_nick({}, {}, set(), {}, {}), ({}, {}))
+
+    def test_phan_gon(self):
+        with patch.object(n, "gop", return_value={"may": {"M1": {"fl1": [1] * 40, "dung": [1], "moi": [1]}}, "dang": False}):
+            self.assertEqual(n.phan()["may"]["M1"], {"fl1": [1] * 10}); self.assertEqual(set(n.phan("nick")["may"]["M1"]), {"fl1", "dung"}); self.assertEqual(set(n.phan("video")["may"]["M1"]), {"moi"})
+
     def test_may_kia_mat_giu_so_cu(self):
         import cum
         with tempfile.TemporaryDirectory() as g, patch.object(n, "TEP", os.path.join(g, "x.json")), patch.dict(n._nho, {"gop": {"M2": {"ma": "M2", "luc": 1}}}, clear=True), \
@@ -26,7 +37,19 @@ class SoLieu(unittest.TestCase):
 
     def test_so_nam_san_trong_trang(self):
         with patch.object(n, "gop", return_value={"may": {"M1": {"ma": "M1", "x": "</script>"}}, "dang": False}):
-            b = n.trang(True, True).decode(); self.assertIn('const BAN_DAU={"may"', b); self.assertNotIn('"</script>"', b)
+            b = n.trang(True, True).decode(); self.assertIn('BAN_DAU={"may"', b); self.assertNotIn('"</script>"', b)
+
+
+@unittest.skipUnless(shutil.which("node"), "Can Node")
+class BoNhoTam(unittest.TestCase):
+    def test_mang_truoc_ban_luu_sau(self):
+        """25/12: dien thoai tung mo trang CU truoc trang moi → lan bo cuc cu/moi. Co mang thi phai ra ban moi, mat mang moi ra ban luu."""
+        import web_man_hinh as mh
+        ma = "const H={},location={origin:'http://x'},self={addEventListener:(k,f)=>H[k]=f,skipWaiting(){}};let luu='CU',mang=()=>Promise.resolve({ok:true,headers:new Map([['content-type','text/html']]),clone(){return 'MOI'},ten:'MOI'});" \
+             "globalThis.fetch=()=>mang();const caches={match:async()=>luu,open:async()=>({put:async()=>{}}),delete(){}};" + mh.SW.decode() + """
+const mo=async()=>{let r;H.fetch({request:{method:'GET',mode:'navigate',url:'http://x/app'},respondWith:p=>r=p,waitUntil(){}});return r};
+(async()=>{const a=require('node:assert/strict');a.equal((await mo()).ten,'MOI');mang=()=>Promise.reject(Error('mat mang'));a.equal(await mo(),'CU');luu=undefined;a.ok((await (await mo()).text()).includes('Thử lại'));process.exit(0)})().catch(e=>{console.error(e);process.exit(1)});"""
+        r = subprocess.run(["node", "-"], input=ma, encoding="utf-8", capture_output=True, timeout=20); self.assertEqual(r.returncode, 0, r.stderr[:1500])
 
 
 @unittest.skipUnless(shutil.which("node"), "Can Node")
@@ -35,14 +58,18 @@ class Ve(unittest.TestCase):
         bay = time.time()
         def may(ma, tang, te=0, luc=bay):
             return {"ma": ma, "luc": luc, **n.rut_gon(_live(te=te)), "xem_tang": 1000000, "ngay_fl": "2026-12-25", "fl1": [{"pid": 1, "at": "a<b", "tang": tang, "fl": 9}], "fl7": [],
+                    "ngay14": [["2026-12-24", 50, 100, 5], [dt.date.today().isoformat(), 100, 200, 6]], "vao": [3, 4], "dem": {"can": 2, "dung": 1}, "tn": [["a", "A", "2026-12-28"]],
                     "no": [{"pid": 1, "at": "z", "ma": "7", "xem": 1300000, "tang": 500000, "chu": "<img> hay #tag", "tao": "2026-12-24"}], "tong": []}
         ma = "const DS_MAY=[{ma:'M1'},{ma:'M2'}],localStorage={getItem(){return '{\"vd\":\"xau\"}'},setItem(){}},o={},document={addEventListener(){},getElementById:i=>o[i]??={},visibilityState:'visible'};let R={};const dat=(a,h)=>{R[a]=h};" \
-             + "const BAN_DAU=" + json.dumps({"may": {"M1": may("M1", 10), "M2": may("M2", 20, 8)}}) + ";" + n.JS.split("let ban=0")[0] + """
+             + "const BAN_DAU=" + json.dumps({"may": {"M1": may("M1", 10), "M2": may("M2", 20, 8)}}) + ";" + n.JS + """
 const assert=require('node:assert/strict');veNay();
 assert.ok(R['#s1'].includes('+200')&&R['#s1'].includes('+2 tr')&&R['#s1'].includes('2/50')&&!R['#s1'].includes('chỉ M1'));
 assert.ok(R['#s2'].includes('2 việc cần bạn quyết')&&R['#s2'].includes('lỗi nhiều (40%)')&&o['so-quyet'].textContent===2);
 assert.ok(R['#s3'].indexOf('+20')<R['#s3'].indexOf('+10<')&&!R['#s3'].includes('a<b'));
 assert.ok(!R['#s4'].includes('<img>')&&!R['#s4'].includes('#tag')&&R['#s4'].includes('1,3 tr'));
+assert.ok(R['#s2'].includes('6/8')&&R['#s2'].includes('4 nick')&&R['#s2'].includes('1 đang chạy'));
+assert.ok(R['#s1'].includes('▲ 100%')&&R['#s5'].includes('+200')&&!R['#s5'].includes('thiếu'));
+D.M2.ngay14=null;veNay();assert.ok(!R['#s1'].includes('▲')&&R['#s5'].includes('thiếu M2'));
 D.M2.luc-=9999;D.M1.fl=null;veNay();assert.ok(R['#s2'].includes('Mất kết nối')&&R['#s1'].includes('chỉ M2'));
 """
         r = subprocess.run(["node", "-"], input=ma, encoding="utf-8", capture_output=True, timeout=20)

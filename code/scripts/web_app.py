@@ -51,10 +51,7 @@ nav.tab a b{font-size:21px;line-height:1.1;font-weight:400}nav.tab a.on{color:#0
 .nk{color:inherit;text-decoration:underline;text-decoration-color:#94a3b8;text-underline-offset:3px}
 .tai{color:#94a3b8;text-align:center;padding:30px 0}
 /* 12/12 muot: hieu ung nhe, GPU (transform/opacity), tat khi may bat "giam chuyen dong" */
-@view-transition{navigation:auto}
-.dau{view-transition-name:dau}nav.tab{view-transition-name:tab}
-::view-transition-old(root){animation:.08s linear both mo-ra}::view-transition-new(root){animation:.1s linear both mo-vao}
-@keyframes mo-ra{to{opacity:0}}@keyframes mo-vao{from{opacity:0}}
+body.dang-di main{opacity:.45;transition:opacity .2s .25s}
 @keyframes len{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes sang{0%{background-position:-200px 0}100%{background-position:200px 0}}
 /* 25/12: bo hieu ung the truot len moi lan mo trang (nguoi dung thay kho chiu) */
@@ -73,7 +70,7 @@ details summary::before{content:'›';font-size:20px;line-height:1;color:#94a3b8
 details[open]>summary::before{transform:rotate(90deg)}
 details.mo>:not(summary){animation:len .26s ease both}
 .tai{background:linear-gradient(90deg,transparent,#e2e8f0aa,transparent) #f8fafc;background-size:200px 100%;background-repeat:no-repeat;animation:sang 1.2s linear infinite;border-radius:14px}
-@media (prefers-reduced-motion:reduce){*,::view-transition-old(root),::view-transition-new(root){animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 """
 
 TAB = [("app", "🏠", "Hôm nay", "/app", False), ("nick", "👤", "Nick", "/nick", False), ("video", "🎬", "Video", "/video", False),
@@ -146,10 +143,11 @@ function dat(el,h,moi){if(typeof el==='string')el=document.querySelector(el);if(
 // mo the (nguoi bam) → noi dung truot vao; mo lai do dat() ve lai thi khong
 document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS'||!d.open||Date.now()-(window._datLuc||0)<80)return;
  d.classList.remove('mo');void d.offsetWidth;d.classList.add('mo');setTimeout(()=>d.classList.remove('mo'),320)},true);
-// cham vao link → tai truoc trang (mo tab nhanh hon)
-(()=>{const da=new Set();const t=e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.origin!==location.origin||da.has(a.href)||a.href===location.href)return;
- da.add(a.href);const l=document.createElement('link');l.rel='prefetch';l.href=a.href;document.head.appendChild(l)};
- document.addEventListener('touchstart',t,{passive:true});document.addEventListener('mouseover',t)})();
+// bam tab → sang tab do ngay, trang mo dan khi mang cham; quay lai (nut Back) thi tra ve nhu cu
+(()=>{const T=[...document.querySelectorAll('nav.tab a')],on=T.find(a=>a.classList.contains('on')),dat=x=>T.forEach(a=>a.classList.toggle('on',a===x));
+ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey||e.button||a.target||a.origin!==location.origin||a.getAttribute('href')[0]==='#')return;
+  document.body.classList.add('dang-di');setTimeout(()=>document.body.classList.remove('dang-di'),8000);if(T.includes(a))dat(a)});
+ addEventListener('pageshow',()=>{document.body.classList.remove('dang-di');dat(on)})})();
 """
 
 

@@ -57,7 +57,8 @@ def ghi(lo):
 def lam(so, that):
     da = g._doc_json(g.DA_XEM, {}) or {}
     kho = kk.da_duyet()
-    ds = [k for k in kho if not (da.get(k["cid"]) or {}).get("gemini4")][:so]
+    # 25/12: kenh nguoi dung tu chon thi khong soat lai bang luat chat (the thao / phim / tre em)
+    ds = [k for k in kho if not k.get("nguoi_chon") and not (da.get(k["cid"]) or {}).get("gemini4")][:so]
     print(f"{dt.datetime.now():%d/%m %H:%M} kho gan duoc {len(kho)}, chua model manh xem → lam {len(ds)}")
     if not that: return
     g._viec_giao[0] = True      # dung tran luot 'giao' (500/ngay) + Gemini 4

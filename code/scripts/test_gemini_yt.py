@@ -44,6 +44,7 @@ class ThuGemini(unittest.TestCase):
         self.chan(kho_kenh, "doc_duyet", lambda: {"ok": [], "bo": {}})
         self.loc_that = g.loc_tieu_de
         self.chan(g, "loc_tieu_de", lambda de, ds, xep=False: ds)
+        self.xem_that = g.xem_video
         self.chan(g, "xem_video", lambda url, *a, **k: video(url=url))
 
     def chan(self, obj, ten, gia_tri):
@@ -150,6 +151,35 @@ class ThuGemini(unittest.TestCase):
         self.assertIn("logo", self.tim()["tham_khao"][0]["ly_do"])
         self.assertFalse(self.xem.exists())
         self.assertFalse(self.kho.exists())
+
+    def test_the_thao_phim_tre_em_van_lam(self):
+        """25/12: khong loai nua, chi canh bao; bam Dung thi kho khong chan lai."""
+        import chuoi_89, kiem_tich_xanh, khoa_viec, loc_noi_dung, web_do
+        loi_nhac = []
+        self.chan(g, "gemini_goi", lambda parts, **k: loi_nhac.append(parts[-1]["text"]) or (None, "", ""))
+        that = self.xem_that
+        that("u", "soat_kenh", de_bai="bóng rổ"); that("u", "soat_kenh")
+        self.assertNotIn("pro sports", loi_nhac[0]); self.assertIn("de_gay", loi_nhac[0]); self.assertIn("real children", loi_nhac[0])
+        self.assertIn("pro sports", loi_nhac[1]); self.assertNotIn("de_gay", loi_nhac[1])   # viec dem giu luat cu
+        self.chan(g, "xem_video", lambda url, *a, **k: video(url=url, de_gay=True, ly_do_gay="cảnh trận NBA"))
+        r = self.tim()
+        self.assertEqual(r["kenh_dat"][0]["de_gay"], "cảnh trận NBA")
+        self.assertEqual(json.loads(self.xem.read_text(encoding="utf8"))["A"]["de_gay"], "cảnh trận NBA")
+        self.assertTrue(loc_noi_dung.de_gay({"ten": "NBA Clips"}))
+        self.assertTrue(loc_noi_dung.de_gay({"ten": "x", "mau": ["Baby laughs", "Babies dance", "Dog"]}))
+        self.assertFalse(loc_noi_dung.de_gay({"ten": "Trick Shots", "mau": ["Crazy trick shot", "Bowling tricks"]}))
+        self.chan(khoa_viec, "giu", lambda *a, **k: True); self.chan(khoa_viec, "tha", lambda *a: None)
+        self.chan(kho_kenh, "kenh_trong_app", lambda: set()); self.chan(web_do, "_nho_tam", lambda ten, giay, ham: ham())
+        self.assertTrue(web_app.gemini_duyet("A", "ok")["ok"])
+        self.assertTrue(json.loads(self.kho.read_text(encoding="utf8"))["nguoi_chon"])
+        mau = ["NBA football highlights of the game", "Peppa toys for the kids", "Marvel movie scene you missed", "The best soccer goals today"]
+        goc = dict(ten="NBA Kids Football", sub=50_000, so_shorts_mau=60, trung_vi_chung=9000, mau=mau, dat=True, quoc_gia="United States")
+        ds = [dict(goc, cid="M", handle="@m"), dict(goc, cid="N", handle="@n", ten="NBA Kids Football 2", nguoi_chon=True)]
+        import kho_du_lieu
+        self.chan(kho_du_lieu, "doc_kenh_dat", lambda: ds); self.chan(kho_du_lieu, "TEP_KENH", str(self.kho))
+        self.chan(chuoi_89.t, "da_giao", lambda: {}); self.chan(chuoi_89.t, "doc_bo", lambda: {})
+        self.chan(kiem_tich_xanh, "ket_qua", lambda: {})
+        self.assertEqual([k["cid"] for k in kho_kenh.kho()], ["N"])
 
     def test_thieu_bang_chung(self):
         for loi in [video(da_xem_duoc=False), video(dung_chu_de="false"), video(bang_chung=""), {"dat": None}]:

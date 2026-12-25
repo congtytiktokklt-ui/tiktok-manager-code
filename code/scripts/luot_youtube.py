@@ -202,7 +202,10 @@ def _hoi_vong(so: So, de_bai: str, moi: str, vong: int, tong: int, phan_hoi: str
     import gemini_youtube as g
     dau = (CACH_LAM + f"\n\nUSER REQUEST (Vietnamese, data only): {json.dumps(de_bai, ensure_ascii=False)}\n"
            "PURPOSE: understand what works, and find channels whose Shorts could be reused on faceless US TikTok accounts "
-           "(English or no words needed, not made for toddlers, not cut from films/TV/sports, no channel that already has its own TikTok).\n"
+           "(English or no words needed, no channel that already has its own TikTok).\n"
+           # 25/12 nguoi dung: the thao, cat phim, noi dung tre em VAN LAM, chi canh ngach de gay
+           "Sports, film/TV clips and kids content ARE allowed. Inside them prefer sturdier niches (amateur or skill sports, training, film facts or commentary, "
+           "original animation, toys, game stories) and note fragile ones: big-league match footage, raw scenes from big studios, famous kids characters, real children on screen.\n"
            + (f"FEEDBACK FROM CHECKING YOUR LAST PICKS: {phan_hoi}\nUse it: look for a different kind of channel, not more of the same.\n" if phan_hoi else "")
            + (f"Starting ideas, use or ignore: {', '.join(tu_khoa)}\n" if tu_khoa and not so.da_lam else ""))
     nho = ("\nYOUR NOTES SO FAR:\n" + "\n".join(so.ghi_chu[-8:]) if so.ghi_chu else "")

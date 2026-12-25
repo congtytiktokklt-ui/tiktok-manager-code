@@ -30,7 +30,7 @@ MO_DAU = ("Ban dang tra loi qua WEB tren DIEN THOAI cua nguoi dung (khong phai n
           "Neu hoi tinh hinh hai may, doc py -X utf8 scripts/may_kia.py nhanh. May thieu so thi bao chua kiem. "
           "Lenh o may kia di qua scripts/may_kia.py va giu khoa tai may dich. Khong tu lap lenh ghi khi mat phan hoi. "
           # 22/12: 19-20/12 chat hen "tu bao sau 20-40 phut" ma khong the bao → nguoi dung phai hoi lai "sao roi"
-          "Moi cau tra loi xong la phien KET THUC (toi da 30 phut/cau): KHONG hua 'se bao lai', 'xong toi bao'. "
+          "Moi cau tra loi xong la phien KET THUC (toi da 2 tieng/cau): KHONG hua 'se bao lai', 'xong toi bao'. "
           "Viec dai: chay tach rieng khoi phien, ghi tasks/todo.md dong DANG CHAY, va noi ro nguoi dung xem ket qua o dau tren web hoac nhan cau gi de hoi tiep.")
 MO_HINH = {"opus": "Opus 5.6", "sonnet": "Sonnet 5.6", "haiku": "Haiku 5.5", "gemini": "Gemini (YT/NC)"}      # khoa → ten hien. 16/12: bo Fable, them Gemini
 MA_MO_HINH = {"opus": "claude-opus-5-6", "sonnet": "claude-sonnet-5-6", "haiku": "claude-haiku-5-5"}   # 22/12 nguoi dung: dung model moi nhat (CLI alias van tro 5.5)
@@ -41,7 +41,7 @@ _chay: dict = {}          # id → Popen | True (gemini)
 _cuoc: dict = {}          # 20/12: id → cuoc DANG CHAY (1 doi tuong chung cho luong doc + gui/xep hang → khong ghi de nhau)
 _doi: dict[str, dict] = {}  # Thu tu them vao dict la thu tu cho, moi cuoc chi co mot vi tri.
 _bi_dung: set = set()     # cuoc nguoi dung bam Dung (de bao dung ly do)
-TIMEOUT_CHAT = 1800   # 20/12: 600s cat ngang moi cau Opus nghi sau (4 lan loi 19–20/12) → 30 phut
+TIMEOUT_CHAT = 7200   # 20/12: 600s → 30 phut (cat ngang Opus nghi sau). 25/12 nguoi dung: "de lau them" → 2 tieng
 
 
 def loi_dan():

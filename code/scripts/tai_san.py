@@ -8,6 +8,7 @@ Giong tai_truoc.py (nap tu thu muc, videoSource='local', contentType='both'), kh
 
     py -X utf8 scripts/tai_san.py chon [--so 100] [--loi "<nguoi dung noi gi>"] [--that]    # 1 lan moi may
     py -X utf8 scripts/tai_san.py [--nick 1,2] [--that]       # task 30 phut/lan
+    py -X utf8 scripts/tai_san.py mo-them --so 20 --loi "<nguoi dung noi gi>" [--that]   # tong so nick mo them, task tu mo dan
     py -X utf8 scripts/tai_san.py bao                         # bai hong truoc / sau
     py -X utf8 scripts/tai_san.py tra-lai --that              # ve YouTube (chi an toan khi con video 'giu')
 """
@@ -178,7 +179,7 @@ def bao():
         for x in n2:
             r = dict(hoi("select result,count(*) from post_history where profile_id=? and posted_at>=? and (coalesce(video_id,'')='' or video_id like 'local_%') group by 1", (x["pid"], tt.utc(x["dot"] + ":00"))))
             h += r.get("failed", 0); t += sum(r.values())
-        print(f"mở thêm 24/12: {len(n2)}/{tn.get('mo_them')} nick, 7 ngày trước hỏng {sum(x['hong7'] for x in n2)}/{sum(x['dang7'] for x in n2)}, từ tệp sẵn {t} bài hỏng {h}")
+        print(f"mở thêm từ {n2[0]['dot'][:10]}: {len(n2)}/{tn.get('mo_them')} nick, 7 ngày trước hỏng {sum(x['hong7'] for x in n2)}/{sum(x['dang7'] for x in n2)}, từ tệp sẵn {t} bài hỏng {h}")
     tn = {**tn, "nick": [x for x in tn["nick"] if "dot" not in x]}
     ids = [x["pid"] for x in tn["nick"]]; m = ",".join(map(str, ids)); moc = tt.utc(tn["bat_dau"])
     print(f"7 ngày trước: hỏng {sum(x['hong7'] for x in tn['nick'])}/{sum(x['dang7'] for x in tn['nick'])}")
@@ -202,9 +203,10 @@ if __name__ == "__main__":
     a = sys.argv[1:]; that = "--that" in a
     if "chon" in a: chon(that, int(a[a.index("--so") + 1]) if "--so" in a else 100, *([a[a.index("--loi") + 1]] if "--loi" in a else []))
     elif "bao" in a: bao()
-    elif "mo-them" in a:   # dat dich mo rong; task tu them dan
+    elif "mo-them" in a:   # dat dich mo rong; task tu them dan. Lam that phai co --loi (25/12: truoc ghi cung loi duyet cua M1)
+        if that and "--loi" not in a: sys.exit('thieu --loi "<nguoi dung noi gi>"')
         n = int(a[a.index("--so") + 1]); tn = doc(TEP, None); ds = loc(n, {x["pid"] for x in tn["nick"]}); print(f"hop le luc nay {len(ds)}")
-        if that: tn["mo_them"] = n; tn.pop("mo_xong", None); tn["nguoi_dung_2"] = "24/12 'đúng' (tối đa 330 nick ngoài thí nghiệm)"; ghi(TEP, tn); print("da dat dich", n)
+        if that: tn["mo_them"] = n; tn.pop("mo_xong", None); tn["nguoi_dung_2"] = a[a.index("--loi") + 1]; ghi(TEP, tn); print("da dat dich", n)
     elif "tra-lai" in a: tra_lai(that)
     else:
         print(f"== {dt.datetime.now():%d/%m %H:%M}"); khoa = os.path.join(KHO, "dang_chay.txt")

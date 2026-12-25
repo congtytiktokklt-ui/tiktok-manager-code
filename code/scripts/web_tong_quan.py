@@ -339,7 +339,7 @@ def tab_tong_quan(cho: dict | None = None) -> str | None:
                   for x in sorted(c_.get("bang", []), key=lambda r: -(r.get("lech") or 0)) if x["do_tin"] != "ít"][:14]
         fb = (f'<details class="khoi gap" open><summary><h2>🧬 Đòn bẩy follower <small>(cái gì làm nick lên follower · ưu tiên số 1 · tính lúc {e(c_.get("luc", "")[11:])} {e(c_.get("luc", "")[8:10])}/{e(c_.get("luc", "")[5:7])})</small></h2></summary>'
               f'<p>{so(c_.get("n_nick"))} nick đang nuôi có đủ lần quét: tăng trung bình <b>+{so2(c_.get("tb"))}</b> fl/nick/ngày (nick ở giữa +{so2(c_.get("tv"))}) · '
-              f'<b>{so(c_.get("pt_dung_im"))}%</b> đứng im (≤0,05/ngày) · follower / 1.000 view ≈ <b>{so2(c_.get("fl_1k"))}</b> (mẫu {so(c_.get("n_fl_1k"))} nick).</p>'
+              f'<b>{so(c_.get("pt_dung_im"))}%</b> đứng im (≤0,05/ngày).</p>'
               f'<h3>Nhóm lệch nhiều so với cả máy</h3><ul class="cau">{nb_f}</ul>'
               f'<h3>Nick lên nhanh nhất</h3><ul class="cau">{top_f or "<li>Chưa có</li>"}</ul>'
               + (bang(["Đòn bẩy", "Nhóm", "Nick", "+fl/nick/ngày", "Đứng im", "fl/1k view", "Độ tin"], hang_f, {2, 3, 4, 5}) if hang_f else "")
@@ -358,7 +358,7 @@ def tab_tong_quan(cho: dict | None = None) -> str | None:
               f'Lô mới nhất ({e(str(b_.get("lo_moi") or "")[5:])}): {so(tl.get("video"))} video, view trung vị <b>{so(tl.get("view_tv"))}</b>, 0 view {so(tl.get("pt_0"))}%.</p>'
               f'<h3>Nhóm lệch nhiều so với cả máy</h3><ul class="cau">{nb or "<li>Chưa có</li>"}</ul>'
               f'<h3>So trong cùng nick (chắc hơn)</h3><ul class="cau">{cn}</ul>'
-              f'<small class="mo">Đây là tương quan, chưa chắc là nguyên nhân. Bảng đủ ở tab Báo cáo → Phòng Nghiên cứu. Muốn chắc thì làm thí nghiệm A/B.</small></details>')
+              f'<small class="mo">Đây là tương quan, chưa chắc là nguyên nhân. Muốn chắc thì làm thí nghiệm A/B.</small></details>')
     except (OSError, ValueError): pass
     return f"""{hero}
 <div class="luoi-so">{the}</div>

@@ -14,11 +14,16 @@ import re
 
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S)
 CHUA_CHAY, DANG_CHAY, BI_CAT, NHUONG, BO_LUOT = 267011, 267009, 267014, 9, 2147946720   # BO_LUOT: luot truoc con chay nen bo luot nay
-RIENG = {"duong ham web": ("Đường ra Internet của web", "Luôn bật"),   # task khong nam trong tac_vu_cum.json
+RIENG = {"video hot 2312": ("Thử đăng video hot nhất kênh", "Thí nghiệm: tải sẵn video nhiều view nhất của kênh nguồn"),
+         "tai san nick manh": ("Tải sẵn video cho nick mạnh", "Tải trước giờ đăng để không lỡ bài"),
+         "tai truoc video 2312": ("Thử tải trước video", "Thí nghiệm: tải trước so với để app tự tải"),
+         "clip dai 2312": ("Thử clip trên 15 giây", "Thí nghiệm: nick mạnh chỉ đăng clip dài hơn 15 giây"),
+         "card do hoa 2512": ("Bật card đồ hoạ", "Chờ lúc rảnh để app dùng card đồ hoạ"),
+         "duong ham web": ("Đường ra Internet của web", "Luôn bật"),   # task khong nam trong tac_vu_cum.json
          "theo doi proxy ytb": ("Theo dõi proxy YouTube", "Ghi lại proxy nào hay hỏng"),
          "theo doi 203": ("Theo dõi nick #203", "Theo dõi riêng một nick")}
 NHOM = [("lap", "🔁 Lặp lại trong ngày"), ("dem", "🌙 Đêm và sáng sớm"), ("sang", "☀️ Buổi sáng"), ("chieu", "🌤 Chiều và tối"),
-        ("tuan", "📅 Chủ nhật"), ("luon", "🔌 Luôn bật"), ("khac", "Khác")]
+        ("tuan", "📅 Chủ nhật"), ("luon", "🔌 Luôn bật"), ("khac", "🧪 Thí nghiệm và việc riêng")]
 
 
 def e(s) -> str: return html.escape(str(s), quote=True)

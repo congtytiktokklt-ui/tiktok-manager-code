@@ -88,3 +88,5 @@ scripts/doi_nguon_cho.py
 scripts/tran_video.py
 scripts/tran_3p.py
 scripts/xu_ly_hang_ngay.py
+scripts/chia_acc_nord.py.bak_1012_nord
+scripts/tao_lo_3acc.py.bak_2611

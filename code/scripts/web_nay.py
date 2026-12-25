@@ -78,14 +78,14 @@ function tongQuan(){
  const moc=LIVE.map(d=>d?.quet?.fl?.co_tep&&d.quet.fl.can&&d.quet.fl.doc<.95*d.quet.fl.can?null:d?.moc_1k),ngay=moc.map(k=>k?.ngay_quet).filter(Boolean).sort()[0];
  const m2=lay=>moc.length&&moc.every(k=>k&&Number.isFinite(lay(k)))?moc.reduce((a,k)=>a+lay(k),0):null;
  const fl=m2(k=>k.bien_dong?.rong),len=m2(k=>k.bien_dong?.tang),k1=m2(k=>k.tren+k.dung),dich=LIVE.map(d=>d?.dieu_hanh?.dich),d10=dich.length&&dich.every(k=>k&&k.doc>0)?dich.reduce((a,k)=>a+k.dat,0):null;
- const xem=NAY.length&&NAY.every(d=>Number.isFinite(d?.xem_tang))?NAY.reduce((a,d)=>a+d.xem_tang,0):null;
- return `<section class="the tong"><div class="kpi2"><div><b>${cong(fl)}</b><span>follow trong 1 ngày</span></div><div><b>${cong(xem)}</b><span>lượt xem mỗi 24 giờ</span></div>
+ const cx=NAY.map((d,i)=>({v:d?.xem_tang,ma:DS_MAY[i].ma})).filter(x=>Number.isFinite(x.v)),xem=cx.length?cx.reduce((a,x)=>a+x.v,0):null,riengXem=cx.length&&cx.length<DS_MAY.length?' · chỉ '+cx.map(x=>x.ma).join(' + '):'';
+ return `<section class="the tong"><div class="kpi2"><div><b>${cong(fl)}</b><span>follow trong 1 ngày</span></div><div><b>${cong(xem)}</b><span>lượt xem mỗi 24 giờ${riengXem}</span></div>
  <div><b>${f(k1)}</b><span>nick đạt 1.000</span></div><div><b>${f(d10)}${dich[0]?.dich?'/'+f(dich[0].dich):''}</b><span>nick đạt 10.000${dich[0]?.con>=0?' · còn '+f(dich[0].con)+' ngày':''}</span></div></div>
  <div class="ghi">${ngay?(ngay===homNay()?'Số quét sáng nay':'Số quét '+ngv(ngay)+', hôm nay chưa có'):'Đang chờ số quét'}${len==null?'':' · '+f(len)+' nick tăng follow'}</div></section>`}
 function dangBai(){
  const h=LIVE.map((d,i)=>{const ma=DS_MAY[i].ma;if(!d)return `<div class="may1"><b>${ma}</b><span>${LX[i]?'⚠️ chưa kết nối được':'đang tải'}</span></div>`;
-  const s=d.dieu_hanh?.su_co,n=s?.ngan||s?.gan,dn=d.dang_nay||{},te=n?.tong?(n.tong-n.ok)/n.tong:0;
-  const tt=s?.cho?['do',s.cho==='ky'?'Lỗi ký web, đang chờ dịch vụ':'Nhiều nick lỗi tải video']:!n?['vang','Chưa có số']:n.tong&&!n.ok?['do','30 phút nay chưa lên bài nào']:te>=.1?['vang','Đang đăng, '+Math.round(te*100)+'% lượt lỗi']:['xanh',n.tong?'Đăng ổn':'Chưa tới giờ đăng'];
+  const s=d.dieu_hanh?.su_co,n=s?.ngan?.tong>=10?s.ngan:s?.gan||s?.ngan,dn=d.dang_nay||{},te=n?.tong?(n.tong-n.ok)/n.tong:0;
+  const tt=s?.cho?['do',s.cho==='ky'?'Lỗi ký web, đang chờ dịch vụ':'Nhiều nick lỗi tải video']:!n?['vang','Chưa có số']:n.tong&&!n.ok?['do','Gần đây chưa lên bài nào']:te>=.1?['vang','Đang đăng, '+Math.round(te*100)+'% lượt lỗi']:['xanh',n.tong?'Đăng ổn':'Chưa tới giờ đăng'];
   return `<div class="may1"><b><i class="den ${tt[0]}"></i> ${ma} · ${tt[1]}</b><span>hôm nay ${f(dn.ok)} bài, ${f(dn.loi)} lỗi</span></div>`}).join('');
  return `<a class="the dang1" href="/chi-tiet">${h}</a>`}
 function nhac(){let h='';const q=LIVE.reduce((a,d)=>a+Object.values(d?.cho_duyet||{}).filter(v=>v.loai==='quyet').length,0);
@@ -100,7 +100,7 @@ function bangFL(){const k=chon.fl,ds=gopTop(k,'tang'),n=NAY.map(d=>d?.ngay_fl).f
 function bangVD(){const k=chon.vd,no=k==='no',ds=gopTop(k,no?'tang':'xem'),n=NAY.map(d=>d?.ngay_xem).filter(Boolean).sort()[0];
  return `<section class="the"><h2>🎬 Video nhiều lượt xem nhất</h2>${nut('vd',[['no','Đang lên'],['tong','Từ trước tới nay']])}
  ${ds.map((x,i)=>`<div class="hang"><i>${i+1}</i><a class="g" ${x.at?`href="https://www.tiktok.com/@${encodeURIComponent(x.at)}/video/${e(x.ma)}" target="_blank" rel="noopener"`:''}><b class="ten">${e(x.chu||'Không rõ tiêu đề')}</b></a><span class="p"><b>${gon(x.xem)}</b>${no?`<small class="tg">+${gon(x.tang)}</small>`:''}</span><small class="d">${nk(x.may,x.pid)} ${x.may}${x.at?' · @'+e(x.at):''} · đăng ${ngv(x.tao)}</small></div>`).join('')||'<div class="nho">Chưa có số để xếp.</div>'}
- <div class="nho">${no?'Xếp theo lượt xem tăng thêm từ lần đo trước. ':'Lượt xem ở lần đo cuối của từng video. '}${n?'Đo sáng '+ngv(n)+'. ':''}Bấm tiêu đề để mở TikTok.</div>${thieuMay(NAY,NX)}</section>`}
+ <div class="nho">${no?'Xếp theo lượt xem tăng thêm từ lần đo trước. ':'Lượt xem ở lần đo cuối của từng video. '}${n?'Đo sáng '+ngv(n)+'. ':''}Bấm tiêu đề để mở TikTok.</div>${thieuMay(no?NAY.map(d=>d?.no?.length?d:null):NAY,NX)}</section>`}
 function veNay(){if(!LIVE.some(Boolean)&&!NAY.some(Boolean)&&!LX.every(Boolean))return;
  dat('#noi',nhac()+tongQuan()+dangBai()+'<div class="doi">'+bangFL()+bangVD()+'</div><a class="the nhac1 nhe" href="/chi-tiet"><span>Biểu đồ và chi tiết vận hành</span><span>›</span></a>')}
 document.addEventListener('click',ev=>{const b=ev.target.closest('.chon button');if(!b)return;chon[b.dataset.n]=b.dataset.k;try{localStorage.setItem('chonNay',JSON.stringify(chon))}catch(x){}veNay()});

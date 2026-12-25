@@ -1325,21 +1325,21 @@ tai();setInterval(taiKhiMo,30000);document.addEventListener('visibilitychange',t
 
 
 def trang_can_quyet(admin: bool, qua_internet: bool) -> bytes:
-    return khung("Cần bạn quyết", '<div id="noi"><div class="tai">Đang tải…</div></div>', "quyet", admin, qua_internet, js=JS_QUYET)
+    return khung("Cần bạn quyết", '<div id="noi"><div class="tai">Đang tải…</div></div>', "quyet", admin, qua_internet, js=JS_QUYET, css_them=".the{overflow-wrap:anywhere}")
 
 
 # ---------- trang Them ----------
 # ---------- muc cua web cu (12/12): "co nhieu tinh nang o web cu hay lam toi hay xem" → dua vao khung app ----------
 # 12/12 chuan doanh nghiep (goc nguoi dung): chi giu muc nguoi dung XEM; muc AI dung (bao cao chu, nhat ky, bai hoc, so tay) → Luu tru (admin)
-MUC_CU = [("Theo dõi", [("tong", "📈", "Tăng trưởng nick", "Mục tiêu, phễu follower, nick sắp 1k, video top, lỗi đăng"),
-                        ("video", "🎬", "Video & View", "Bài đăng mỗi ngày, view theo tuổi, shadowban, nick 0 view"),
-                        ("dienthoai", "📱", "Điện thoại", "Khoa hồi sức (M2)")]),
+MUC_CU = [("Theo dõi", [("tong", "📈", "Tăng trưởng nick", "Mục tiêu, phễu follower, nick sắp 1.000, cái gì làm nick lên"),
+                        ("video", "🎬", "Video & View", "Bài đăng mỗi ngày, view theo ngày và theo tuổi, nick 0 view")]),
           ("Trợ giúp", [("giaithich", "❓", "Giải thích", "Từ khó, cách đọc số, màu đèn")])]
 MUC_LUU_TRU = [("baocao", "📄", "Báo cáo cũ", "Bài viết của các phòng AI (đã ngừng viết)"), ("nhatky", "📓", "Nhật ký", "Mọi việc AI đã làm"),
                ("baihoc", "💡", "Bài học", "Luật AI tự rút ra"), ("sotay", "📘", "Sổ tay", "Quy trình công ty")]
 TEN_MUC = {"tong": "Tăng trưởng nick"}
 # Tang truong nick: bo khoi trung voi tab khac (Hom nay / Nghien cuu / Can quyet) hoac chi AI can
-_BO_KHOI_TONG = ("Có việc chờ bạn", "Tổng follower theo ngày", "Tự kiểm", "Đèn các phòng", "Chủ đề nào đang ăn", "Thí nghiệm đang chạy")
+# 25/12: 2 bang xep hang da co o Hom nay (ca cum, bam duoc) → bo ban trung. Dien thoai: nguoi dung bo qua tu 16/12 → an khoi Them, /muc/dienthoai van mo duoc
+_BO_KHOI_TONG = ("Video nhiều view nhất", "Tăng mạnh nhất", "Có việc chờ bạn", "Tổng follower theo ngày", "Tự kiểm", "Đèn các phòng", "Chủ đề nào đang ăn", "Thí nghiệm đang chạy")
 
 
 def _loc_tong(nd: str) -> str:

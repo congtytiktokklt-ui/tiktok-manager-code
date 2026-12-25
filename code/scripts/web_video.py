@@ -123,7 +123,7 @@ def tab_video() -> str:
     tong_nick = ok_nick + loi_nick
     canh = (f'<div class="viec"><b>Đo lúc {luc:%H:%M %d/%m} ({gio_cu:.0f} giờ trước)</b>'
             f'<small>Đọc được {ok_nick}/{tong_nick} nick; <b>{loi_nick} nick không đọc được</b> (không tính là 0 view, chỉ là CHƯA BIẾT). '
-            f'Mỗi nick chỉ lấy ~6–10 video mới nhất nên số video ít hơn số bài đã đăng.</small></div>')
+            f'Mỗi nick lấy tối đa 30 video mới nhất.</small></div>')
     # 22/12: tu 21/12 TikTok khong tra co "bop" → khong co co KHAC sach. Duoi nua so video co co thi ghi "chưa rõ", khong ghi 0%.
     co_co = sum(1 for _, v in vs if v.get("shadow") in ("yes", "no")); ro_bop = bool(vs) and co_co >= 0.5 * len(vs)
     theo_ngay = collections.defaultdict(list)
@@ -141,8 +141,10 @@ def tab_video() -> str:
         chua = "" if da_du else ' <span class="nhan xam">chưa đủ 24h</span>'
         hang.append([d[8:] + "/" + d[5:7] + chua, _so(len(a)), _so(statistics.median(pl)), _so(sum(pl)),
                      f"{100 * z / len(a):.1f}% ({z})", f"{100 * k1 / len(a):.1f}%", str(k10), f"{100 * bop / len(a):.1f}%" if ro_bop else "chưa rõ"])
+    COT = ["Ngày đăng", "Video đo", "View trung vị", "Tổng view", "0 view", "≥1k view", "≥10k", "Bị bóp"]
+    if not ro_bop: COT = COT[:-1]; hang = [h[:-1] for h in hang]   # 25/12: TikTok khong cho doc co → bo cot "chưa rõ"
     ra.append('<div class="khoi"><h2>👁 View theo ngày đăng <small>(video mới nhất của mỗi nick)</small></h2>' + canh
-              + _bang(["Ngày đăng", "Video đo", "View trung vị", "Tổng view", "0 view", "≥1k view", "≥10k", "Bị bóp"], hang)
+              + _bang(COT, hang[:4]) + (f'<details><summary>Xem {len(hang) - 4} ngày trước đó</summary>{_bang(COT, hang[4:])}</details>' if len(hang) > 4 else "")
               + '<small class="mo">0 view cao bất thường = nghi bị bóp hoặc trùng video. Ngày "chưa đủ 24h" đừng so với ngày khác.</small></div>')
 
     # ---- 2b. theo TUOI video luc do (so sanh cong bang: video moi dang chua du view) ----
@@ -166,7 +168,7 @@ def tab_video() -> str:
         if not a: return ("0", "—", "—", "—")
         return (str(len(d)), _so(len(a)), f"{100 * sum(1 for v in a if v['play'] == 0) / len(a):.1f}%", f"{100 * sum(1 for v in a if v.get('shadow') == 'yes') / len(a):.1f}%" if ro_bop else "chưa rõ")
     ra.append('<div class="khoi"><h2>🆕 Nick mới vs nick lâu năm <small>(chỉ video ≥24h)</small></h2>'
-              + _bang(["Nhóm", "Số nick", "Video", "0 view", "Bị bóp"], [["Nick mới (≤6 video)", *_tk(moi_n)], ["Nick lâu (>6 video)", *_tk(lau_n)]])
+              + _bang(["Nhóm", "Số nick", "Video", "0 view", "Bị bóp"][:5 if ro_bop else 4], [[t, *_tk(n)][:5 if ro_bop else 4] for t, n in (("Nick mới (≤6 video)", moi_n), ("Nick lâu (>6 video)", lau_n))])
               + '<small class="mo">Nếu nick mới ~100% 0 view/bị bóp còn nick lâu chỉ vài % → vấn đề nằm ở LÔ nick mới (acc/proxy/Chrome), không phải cả hệ thống. '
                 'Máy dò "jail" cần ≥3 video ≥48h mới báo nên nick mới bị phát hiện chậm 1–2 ngày.</small></div>')
 
@@ -192,10 +194,7 @@ def tab_video() -> str:
                 'Lô nick mới có thể bị cờ HÀNG LOẠT trong một khoảng thời gian rồi hết cùng lúc.</small></div>')
 
     # ---- 3. top video + nick ----
-    top = sorted(vs, key=lambda x: -x[1]["play"])[:10]
-    hang = [[f"#{p}", _so(v["play"]), _so(v.get("like", 0)), dt.datetime.fromtimestamp(v["createTime"], VN).strftime("%d/%m"),
-             _e((v.get("desc") or "")[:70])] for p, v in top]
-    ra.append('<div class="khoi"><h2>🏆 10 video nhiều view nhất</h2>' + _bang(["Nick", "View", "Like", "Đăng", "Nội dung"], hang) + "</div>")
+    ra.append('<div class="khoi"><a href="/app">🏆 Video nhiều lượt xem nhất nằm ở trang Hôm nay ›</a></div>')
 
     tong_nick_view = collections.defaultdict(lambda: [0, 0, 0])
     for p, v in vs:

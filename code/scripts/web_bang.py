@@ -1117,7 +1117,7 @@ class XuLy(BaseHTTPRequestHandler):
             u = urlparse(con)
         if u.path in DUONG_WEB_CU or u.path in DUONG_GOP: return self._chuyen(DUONG_GOP.get(u.path, "/app"))
         if u.path in ("/app", "/chi-tiet", "/app/api/nay", "/app/api/hom-nay", "/can-quyet", "/them", "/app/api/live", "/app/api/do", "/nghien-cuu",
-                      "/app/api/thi-nghiem", "/app/api/chu-de", "/app/api/phat-hien", "/app/api/key", "/app/api/lo", "/app/api/gemini", "/app/api/han-muc", "/app/api/thong-bao"):   # 12/12: app dien thoai
+                      "/app/api/thi-nghiem", "/app/api/chu-de", "/app/api/phat-hien", "/app/api/key", "/app/api/kiem-soat", "/app/api/lo", "/app/api/gemini", "/app/api/han-muc", "/app/api/thong-bao"):   # 12/12: app dien thoai
             import web_app as wa
             net = self._qua_net(); ad = (not net) or getattr(self, "_vai", None) == "chu"
             if u.path == "/app/api/live": return self._gui(200, json.dumps(wa.live(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
@@ -1127,6 +1127,10 @@ class XuLy(BaseHTTPRequestHandler):
                 return self._gui(200, json.dumps({"khoa": tb.khoa_cong()}).encode(), "application/json; charset=utf-8")
             if u.path == "/app/api/gemini" and not ad: return self._gui(403, b"403", "text/plain")   # 22/12: co thong tin cau hinh may
             if u.path == "/app/api/gemini": return self._gui(200, json.dumps(wa.du_lieu_gemini(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
+            if u.path == "/app/api/kiem-soat":   # 25/12: ngach dang lam + nick beta; ?rieng=1 = so tho may nay (may kia goi)
+                import kiem_soat, web_do
+                r = web_do._nho_tam("kiem_soat_rieng", 1800, kiem_soat.rieng) if parse_qs(u.query).get("rieng") else kiem_soat.cho_web()
+                return self._gui(200, json.dumps(r, ensure_ascii=False).encode(), "application/json; charset=utf-8")
             if u.path == "/app/api/key":
                 import key_beta
                 return self._gui(200, json.dumps(key_beta.cho_web(), ensure_ascii=False).encode(), "application/json; charset=utf-8")

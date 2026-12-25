@@ -607,7 +607,7 @@ function ve(){const api={key:'key',cd:'chu-de',tn:'thi-nghiem',ph:'phat-hien',gm
  if(noi.dataset.muc!==k){noi.dataset.muc=k;noi._h=null;noi.innerHTML='<div class="tai">Đang tính…</div>'}
  layMay(api,ds=>{if(ds.every(Boolean))DL[k]=ds;if(MUC===k)dat('#noi',ds.some(Boolean)?(ds.every(Boolean)||k==='ph'||k==='key'?'':'<div class="the danh-sach">Thiếu dữ liệu từ một máy. Chọn lại mục này để thử lại.</div>')+fn(ds):'<div class="the">Chưa nhận được dữ liệu. Chọn lại mục để thử.</div>')})}
 document.querySelectorAll('.chon button').forEach(b=>b.onclick=()=>chon(b.dataset.m));chon(MUC);
-setInterval(()=>{if(document.visibilityState==='visible'){DL={};ve()}},600000);
+setInterval(()=>{if(document.visibilityState==='visible'){DL={};KYD={};ve()}},600000);
 """
 
 

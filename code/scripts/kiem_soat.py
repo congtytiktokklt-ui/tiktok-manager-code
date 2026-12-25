@@ -89,7 +89,7 @@ def _huong(rs: list, tat: list) -> tuple[int, int, float]:
 
 def _trang_thai(rs: list, tat: list) -> str:
     l, x, z = _huong(rs, tat)
-    return "tut" if x > l and z <= -1.3 else "len" if l > x and z >= 1.3 else ""
+    return "tut" if x > l and z <= -1.64 else "len" if l > x and z >= 1.64 else ""
 
 
 def gop(cac: list[dict]) -> dict:

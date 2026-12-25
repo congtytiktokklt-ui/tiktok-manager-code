@@ -32,7 +32,8 @@ TEN_GON = {"xay_nha_2512": "Nick chết lượt xem chuyển sang ngách xây nh
            "ai0912": "Caption và hashtag do AI viết", "cta1208": "Thêm câu mời theo dõi vào caption", "gio_0812": "Đăng giờ trưa Mỹ, lần 1",
            "gio1208b": "Đăng giờ trưa Mỹ, lần 2", "3bai_0812": "Nick ngôi sao đăng 4 bài thay vì 3 bài mỗi ngày",
            "hashtag_tran75_hashtag": "Thêm hashtag theo chủ đề", "hashtag_tran75_tran": "Cắt video tối đa 75 giây",
-           "kenh_nho": "Kênh nguồn dưới 50 nghìn sub", "hashtag_m2": "Hashtag theo chủ đề ở M2"}
+           "kenh_nho": "Kênh nguồn dưới 50 nghìn sub", "hashtag_m2": "Hashtag theo chủ đề ở M2",
+           "tai_truoc_2312": "Tải video sẵn trước giờ đăng", "video_hot_2312": "Đăng video hot nhất của chính kênh", "clip_dai_2312": "Nick mạnh chỉ đăng clip trên 15 giây"}
 # 25/12: cham bang CHI SO DA HEN TU DAU (cach_so trong tep), khong ep het ve follow/ngay — truoc do thu "tai san" bai hong 4% so 26%
 # ma web van bao "chua ket luan duoc". Thi nghiem moi: ghi "chinh" trong tep, 1 trong cac khoa CHINH; khong ghi = follow/ngay.
 CHINH = {"fl": ("Follow mỗi nick mỗi ngày", "", 1), "hong": ("Bài đăng bị hỏng", "%", -1), "pt_1k": ("Bài đạt từ 1.000 xem", "%", 1), "fl_bai": ("Follow trên mỗi bài đăng được", "", 1)}

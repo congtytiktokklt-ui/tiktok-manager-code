@@ -35,6 +35,12 @@ class Thu(unittest.TestCase):
                         (ket(1, "a UC1\n", "HTTP Error 404"), None), (ket(0, "a UC1\nb UC1\n"), ["a", "b"])):
             with patch.object(k.subprocess, "run", return_value=r): self.assertEqual(k.doc_tab("x", "shorts")[0], mong)
 
+    def test_doc_hai_lan_gop(self):
+        with patch.object(k, "doc_tab", side_effect=[(["a"], "UC1"), (["a", "b"], "UC1")]), patch.object(k.time, "sleep"):
+            self.assertEqual(k.doc_kenh("x", ("shorts",)), (["a", "b"], "UC1"))
+        with patch.object(k, "doc_tab", side_effect=[(["a"], "UC1"), (None, None)]), patch.object(k.time, "sleep"):
+            self.assertIsNone(k.doc_kenh("x", ("shorts",))[0])
+
     def test_loi_mang_khong_doi_kenh(self):
         with patch.object(k.subprocess, "run", side_effect=subprocess.TimeoutExpired("x", 1)): self.assertIsNone(k.doc_tab("x", "shorts")[0])
 

@@ -66,6 +66,7 @@ GOP_NGUYEN_KHOA = ("data/tich_xanh_2210/quyet_dinh.json",)
 # 23/12: anh chup ket qua 1 lan chay → lay NGUYEN BAN moi hon theo "luc" (gop3 noi danh sach 2 may + ngay cu: web bao "dat 1" ma liet ke 5 kenh, co ca @BBC cu)
 BAN_MOI_NHAT = ("data/nghien_cuu/san_kenh_no_moi_nhat.json",)
 GIOI_HAN_KHO_KENH = 8 * 1024 * 1024
+TEP_LON = ("data/gemini_yt/da_xem.json",)   # 25/12: vuot 2 MB nen lang le ngung dong bo → may kia khong biet Gemini da xem gi
 BO_QUA = (".bak", ".pyc", ".log", ".tam")
 
 
@@ -164,7 +165,7 @@ def tep_may_nay() -> dict[str, str | bytes]:
         pass
     for rel in cum.TRI_THUC + cum.GOP:
         f = os.path.join(DA, rel)
-        if os.path.isfile(f) and os.path.getsize(f) <= (GIOI_HAN_KHO_KENH if rel in GOP_THEO_CID else GIOI_HAN): ra[f"tri_thuc/{ma}/{rel}"] = f
+        if os.path.isfile(f) and os.path.getsize(f) <= (GIOI_HAN_KHO_KENH if rel in GOP_THEO_CID + TEP_LON else GIOI_HAN): ra[f"tri_thuc/{ma}/{rel}"] = f
     ra.update(ai_xuat())   # prompt nhan vien AI vua sua o may nay (bytes, chua ghi vao du an)
     # 12/12: bo nho Claude CHUNG (truoc: M1 31 muc, M2 5 muc → phien may nay khong biet nguoi dung da dan gi o may kia)
     if os.path.isdir(BO_NHO):

@@ -673,7 +673,7 @@ def kiem_http(k):
     lon = lambda ds: sorted(ds, key=lambda x: -(x['follower'] or 0))
     return dict(
         cid=k['cid'], handle=k.get('handle'), ten=k.get('ten'), sub=k.get('sub'), link=t.link(k),
-        ket_luan=kl, xanh=lon(xanh), chu=lon(chu), so_tk=len(tk), nguon=nguon, ddg_loi=tu_ddg is None,
+        ket_luan=kl, xanh=lon(xanh), chu=lon(chu), gan=lon(chinh_chu_nho), so_tk=len(tk), nguon=nguon, ddg_loi=tu_ddg is None,
         luc=time.strftime('%Y-%m-%d %H:%M'),
     )
 

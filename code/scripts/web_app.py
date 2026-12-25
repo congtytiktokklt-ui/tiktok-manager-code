@@ -524,7 +524,7 @@ const gmLink=k=>`<a href="https://www.youtube.com/${String(k.handle||'').startsW
 function gmKenh(k,x,phu){   // k = kenh trong ket qua, x = ban ghi duyet (co nut) neu co
  const t=GMB[k.cid]||{},q=x&&x.quyet;
  return `<div class="gm-k"><b>${gmLink(k)}</b>${k.trung_vi!=null?` <small>~${f(k.trung_vi)} view/video</small>`:''}${k.sub!=null?` <small>· ${f(k.sub)} sub</small>`:''}
- ${phu?`<div class="nho">${e(phu)}</div>`:''}${(x&&x.de_gay)||k.de_gay?`<div class="nho">⚠ Ngách dễ gãy: ${e((x&&x.de_gay)||k.de_gay)}</div>`:''}
+ ${phu?`<div class="nho">${e(phu)}</div>`:''}${(x&&x.de_gay)||k.de_gay?`<div class="nho">⚠ Ngách dễ gãy: ${e((x&&x.de_gay)||k.de_gay)}</div>`:''}${(x&&x.nghi_tiktok)||k.nghi_tiktok?`<div class="nho">⚠ TikTok: ${e((x&&x.nghi_tiktok)||k.nghi_tiktok)}</div>`:''}
  ${q?`<span class="nhan ${q==='ok'||q==='dung'?'n-thang':'n-ngang'}">${{ok:'✅ Đã chọn dùng',dung:'✅ Đang có nick dùng',khong:'Không dùng được'}[q]||'Đã bỏ'}</span>${q==='khong'&&x.vuong?` <small>${e(x.vuong)}</small>`:''}`
   :x&&x.dat&&ADMIN?`<div class="gm-nut"><button class="nut" onclick="duyetGm('${x.goc}','${e(x.cid)}','ok')">✅ Dùng</button><button class="nut phu" onclick="duyetGm('${x.goc}','${e(x.cid)}','bo')">✖ Bỏ</button></div>`:''}
  ${t.tb?`<div class="nho" role="status">${e(t.tb)}</div>`:''}</div>`}
@@ -656,6 +656,7 @@ def du_lieu_gemini() -> dict:
             "ly_do": v.get("ly_do_vi") or v.get("ly_do"), "luc": v.get("luc"), "da_duyet": cid in da_duyet_set,
             "gemini4": bool(v.get("gemini4")), "de_bai": v.get("de_bai"),
             "quyet": quyet or None, "vuong": vuong,
+            "nghi_tiktok": (v.get("cho_chon") or {}).get("nghi_tiktok") or "",
             "de_gay": (v.get("de_gay") or loc_noi_dung.de_gay(v.get("cho_chon") or {})) if v.get("de_bai") else "",
         })
     bn = []
@@ -713,6 +714,9 @@ def _vuong_kenh(cid: str, v: dict, dang_dung: set) -> tuple[str, str]:
     cu = _dong_kho(m.t.DANH_GIA, cid)
     if cu and not cu.get("dat"):
         return "khong", "Kênh bị loại khi kiểm tra kho."
+    import kiem_tich_xanh as kx, web_do      # 25/12: soat TikTok theo ten truoc khi moi chon
+    if web_do._nho_tam("gem_tiktok_bo", 120, lambda: {c for c, x in kx.ket_qua().items() if x.get("ket_luan") == "bo"}) & {cid}:
+        return "khong", "Kênh này đã có TikTok chính chủ."
     return "", ""
 
 

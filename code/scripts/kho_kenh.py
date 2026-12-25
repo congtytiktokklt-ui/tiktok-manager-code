@@ -107,13 +107,15 @@ def kenh_trong_app():
     return ra
 
 
-def kho(cho_soat=False):
+def kho(cho_soat=False, cho_xem=False):
     """→ list kenh dung duoc (dict danh_gia + 'chu_de'), sap theo trung vi view giam dan.
+    cho_xem=True (25/12): kenh the thao / phim / tre em qua moi luat khac, ten khong thuoc ngach de gay, CHO Gemini xem theo luat moi.
     cho_soat=True: kenh >=100k sub CHUA soat tich xanh nhung da qua moi bo loc khac (22/12, cho kiem_tich_xanh.soat_kho)."""
     import chuoi_89 as c
     import loc_noi_dung
     import kiem_tich_xanh as kx
-    con, _ = c.loc_so_bo()
+    con, _ = c.loc_so_bo(noi=True)
+    da_xem = doc_json("gemini_yt/da_xem.json", {}) or {}
     tx = {x["cid"]: x["ket_luan"] for x in kx.ket_qua().values()}
     trong_app, cam = kenh_trong_app(), set(doc_danh_gia_cd()["cam"])
     # 06/12: may chia nuoc rieng (data/may.json: "quoc_gia_chi": [...] chi lay nuoc nay / "quoc_gia_loai": [...] bo nuoc nay;
@@ -129,13 +131,21 @@ def kho(cho_soat=False):
         if h in trong_app or f"channel/{k['cid']}".lower() in trong_app: continue
         lon = k.get("sub") is None or k["sub"] >= c.SUB_TICH_XANH   # 23/12: chua ro sub → van phai soat chinh chu (truoc coi la 0: lot @BBC, @CBSMornings)
         if cho_soat and not (lon and k["cid"] not in tx): continue
-        if not cho_soat and lon and tx.get(k["cid"]) != "giu": continue
+        if cho_xem and tx.get(k["cid"]) in ("bo", "xem"): continue
+        if not cho_soat and not cho_xem and lon and tx.get(k["cid"]) != "giu": continue
         chon = bool(k.get("nguoi_chon"))   # 25/12: nguoi dung bam Dung tren web → the thao / phim / tre em van lam; cac luat khac giu nguyen
-        if not chon and RE_LOAI_THEM.search((k.get("ten") or "") + " " + h): continue
-        if loc_noi_dung.ly_do(k, loc_noi_dung.NHOM_NGUOI_CHON if chon else ()): continue   # 14/12: tre em / sung that / phim / khong phai khan gia My / phan cam
+        if loc_noi_dung.ly_do(k, loc_noi_dung.NHOM_NGUOI_CHON): continue   # 14/12: tre em / sung that / phim / khong phai khan gia My / phan cam
         if (k.get("so_shorts_mau") or 0) < SHORTS_TOI_THIEU: continue   # 06/12: chi lam Short, kenh < 30 Shorts trong 60 moi nhat bi loai
         mau = k.get("mau") or []
-        if not chon and mau and sum(1 for s in mau if c.RE_LOAI_TIEU_DE.search(s)) >= max(2, len(mau) // 4): continue
+        # 25/12 nguoi dung duyet noi kho dem: the thao / phim / tre em chi vao kho khi ten khong de gay VA Gemini da xem video theo luat moi
+        nguong = max(2, len(mau) // 4)
+        if not chon and mau and sum("prank" in s.lower() for s in mau) >= nguong: continue
+        can_xem = not chon and bool(k.get("can_xem") or RE_LOAI_THEM.search((k.get("ten") or "") + " " + h) or loc_noi_dung.ly_do(k)
+                                    or (mau and sum(1 for s in mau if c.RE_LOAI_TIEU_DE.search(s)) >= nguong))
+        if can_xem and loc_noi_dung.de_gay(k): continue
+        moi = loc_noi_dung.da_xem_luat_moi(da_xem.get(k["cid"]))
+        if cho_xem and not (can_xem and moi is None): continue
+        if not cho_xem and can_xem and not moi: continue
         # 07/12: loc NGON NGU theo tieu de mau (lot kenh Hindi/Urdu chu Latin, kenh noi dung Tho Nhi Ky...) — chu_de_lon.tieng_anh
         if mau and not chu_de_lon.tieng_anh(mau)[0]: continue
         cd = c.dung_chu_de(k) or c.m.chu_de_cua(k)

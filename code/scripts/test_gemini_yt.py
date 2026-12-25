@@ -44,7 +44,10 @@ class ThuGemini(unittest.TestCase):
         self.chan(kho_kenh, "doc_duyet", lambda: {"ok": [], "bo": {}})
         self.loc_that = g.loc_tieu_de
         self.chan(g, "loc_tieu_de", lambda de, ds, xep=False: ds)
-        self.xem_that = g.xem_video
+        self.xem_that, self.tt_that = g.xem_video, g.soat_tiktok_ten
+        import kiem_tich_xanh
+        self.chan(g, "soat_tiktok_ten", lambda k, that=False: ("", ""))     # khong goi mang
+        self.chan(kiem_tich_xanh, "ket_qua", lambda: {})
         self.chan(g, "xem_video", lambda url, *a, **k: video(url=url))
 
     def chan(self, obj, ten, gia_tri):
@@ -154,13 +157,13 @@ class ThuGemini(unittest.TestCase):
 
     def test_the_thao_phim_tre_em_van_lam(self):
         """25/12: khong loai nua, chi canh bao; bam Dung thi kho khong chan lai."""
-        import chuoi_89, kiem_tich_xanh, khoa_viec, loc_noi_dung, web_do
+        import chuoi_89, khoa_viec, loc_noi_dung, web_do
         loi_nhac = []
         self.chan(g, "gemini_goi", lambda parts, **k: loi_nhac.append(parts[-1]["text"]) or (None, "", ""))
         that = self.xem_that
         that("u", "soat_kenh", de_bai="bóng rổ"); that("u", "soat_kenh")
         self.assertNotIn("pro sports", loi_nhac[0]); self.assertIn("de_gay", loi_nhac[0]); self.assertIn("real children", loi_nhac[0])
-        self.assertIn("pro sports", loi_nhac[1]); self.assertNotIn("de_gay", loi_nhac[1])   # viec dem giu luat cu
+        self.assertNotIn("pro sports", loi_nhac[1]); self.assertIn("de_gay", loi_nhac[1])   # 25/12 chieu: kho dem cung luat moi
         self.chan(g, "xem_video", lambda url, *a, **k: video(url=url, de_gay=True, ly_do_gay="cảnh trận NBA"))
         r = self.tim()
         self.assertEqual(r["kenh_dat"][0]["de_gay"], "cảnh trận NBA")
@@ -178,8 +181,45 @@ class ThuGemini(unittest.TestCase):
         import kho_du_lieu
         self.chan(kho_du_lieu, "doc_kenh_dat", lambda: ds); self.chan(kho_du_lieu, "TEP_KENH", str(self.kho))
         self.chan(chuoi_89.t, "da_giao", lambda: {}); self.chan(chuoi_89.t, "doc_bo", lambda: {})
-        self.chan(kiem_tich_xanh, "ket_qua", lambda: {})
         self.assertEqual([k["cid"] for k in kho_kenh.kho()], ["N"])
+        # Kho dem: ten khong de gay thi cho Gemini xem theo luat moi, xem dat moi vao kho; ten de gay thi khong bao gio tu vao
+        ds[:] = [dict(goc, cid="S", handle="@s", ten="Street Soccer", mau=["Soccer drill for you", "Soccer trick at home", "Best pass", "Easy goal"]), ds[0]]
+        xem = {}
+        doc = kho_kenh.doc_json
+        self.chan(kho_kenh, "doc_json", lambda ten, mac=None: xem if ten == "gemini_yt/da_xem.json" else {} if ten == "may.json" else doc(ten, mac))
+        self.assertEqual(kho_kenh.kho(), []); self.assertEqual([k["cid"] for k in kho_kenh.kho(cho_xem=True)], ["S"])
+        for ban, co in ((dict(dat=True), []), (dict(dat=True, luat=2512, de_gay="x"), []), (dict(dat=False, luat=2512), []), (dict(dat=True, luat=2512, de_gay=""), ["S"])):
+            xem["S"] = ban
+            self.assertEqual([k["cid"] for k in kho_kenh.kho()], co)
+        self.assertEqual(kho_kenh.kho(cho_xem=True), [])
+
+    def test_kho_dem_khong_lay_ngach_de_gay(self):
+        import gemini_soat_kho_manh as gm
+        self.chan(g, "yt_lay_video_mau", lambda c, so=2: [dict(url="u1", title="a"), dict(url="u2", title="b")])
+        self.assertTrue(g.xem_kenh("C")["dat"])
+        self.chan(g, "xem_video", lambda url, *a, **k: video(url=url, de_gay=True, ly_do_gay="cảnh NBA"))
+        self.assertFalse(g.xem_kenh("C")["dat"]); self.assertIn("NBA", g.xem_kenh("C")["ly_do"])
+        self.assertTrue(gm.xet(video(de_gay=True))[0]); self.assertFalse(gm.xet(video(de_gay=False))[0])
+
+    def test_mo_lai_khong_bi_may_kia_keo_ve(self):
+        import cum
+        m1 = {"ok": [], "bo": {"B": "x"}, "mo_lai": {"A": "ly do cu"}}
+        self.assertEqual(cum._gop_duyet(m1, {"ok": [], "bo": {"A": "ly do cu"}})["bo"], {"B": "x"})
+        self.assertIn("A", cum._gop_duyet(m1, {"ok": [], "bo": {"A": "ly do MOI"}})["bo"])
+
+    def test_soat_tiktok_truoc_khi_hien(self):
+        import kiem_tich_xanh as kx
+        self.chan(g, "soat_tiktok_ten", self.tt_that); self.chan(kx, "KQ", str(self.goc / "kq.jsonl"))
+        kq = dict(cid="A", ket_luan="bo", ddg_loi=False, xanh=[dict(u="that", follower=9000)], chu=[], gan=[])
+        self.chan(kx, "kiem_http", lambda k: kq)
+        self.chan(kx, "luu_quyet_dinh", lambda d: None)
+        ai = {}; self.chan(g, "_ai_so_chu", lambda ds: ai)
+        ai["A"] = ("giu", None, ""); self.assertEqual(len(self.tim()["kenh_dat"]), 1); ai.clear()     # khac nguoi → khong loai oan
+        self.assertIn("@that", self.tim()["tham_khao"][0]["ly_do"])
+        kq.update(ket_luan="xem")
+        self.assertIn("@that", self.tim()["kenh_dat"][0]["nghi_tiktok"])
+        kq.update(ddg_loi=True); (self.goc / "kq.jsonl").unlink()
+        self.assertIn("chưa tìm được", self.tim()["kenh_dat"][0]["nghi_tiktok"]); self.assertFalse((self.goc / "kq.jsonl").exists())
 
     def test_thieu_bang_chung(self):
         for loi in [video(da_xem_duoc=False), video(dung_chu_de="false"), video(bang_chung=""), {"dat": None}]:

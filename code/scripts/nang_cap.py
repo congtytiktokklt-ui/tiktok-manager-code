@@ -271,8 +271,7 @@ def ket_qua(thu: str) -> dict:
 
 def dem(that: bool) -> int:
     import cho_duyet, tu_xu_ly
-    for v in doc()["ds"]:   # tien trinh ap bi tat giua chung (mat dien) → noi ro, khong de "dang ap" mai
-        if that and v["tt"] == "dang_ap" and time.time() - v.get("bam_luc", 0) > 3600: luu(v["ma"], tt="loi_ap", ly_do="Dừng giữa chừng, cần kiểm lại")
+    if that: cuu_do_dang()
     cho = [v for v in doc()["ds"] if v["tt"] == "cho"]
     ly = f"đang có {len(cho)} bản chờ bạn xem" if len(cho) >= TRAN_CHO else tu_xu_ly.du_luot()
     if any(v["tt"] == "lam" and time.time() - v["luc"] < 4 * 3600 for v in doc()["ds"]): ly = "đang soạn 1 bản"
@@ -338,6 +337,9 @@ def doi_ma(ma: str, xuoi: bool, thu_lai=None) -> str:
                 p = os.path.join(luu_cu, os.path.relpath(that, DA)); os.makedirs(os.path.dirname(p), exist_ok=True)
                 with open(p, "wb") as f: f.write(cu[that])
         thu = thu_lai or thu_that; tr = v.get("trang") or ""; san = thu(tep, tr)   # loi da co san truoc khi ap thi khong do cho ban nay
+        for that, b in ds.items():   # giu ban sap ghi de biet luc cuu: tep con dung la ban do thi moi duoc tra ve
+            p = os.path.join(kho, "da_ghi", os.path.relpath(that, DA)); os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p, "wb") as f: f.write(b)
         for that, b in ds.items():
             with open(that + ".tam", "wb") as f: f.write(b)
             os.replace(that + ".tam", that)
@@ -352,6 +354,29 @@ def doi_ma(ma: str, xuoi: bool, thu_lai=None) -> str:
                 os.replace(that + ".tam", that)
         return f"thử trên mã thật bị lỗi nên đã trả về bản cũ ({str(loi)[:200]})"
     finally: khoa_viec.tha(phien)
+
+
+def cuu_do_dang(phut: float = 30) -> list[str]:
+    """26/12: mat dien / bi tat luc dang ap → tra ma ve ban truoc khi ap, the het ket "dang ap". tu_xu_ly.py goi moi 30 phut."""
+    ra = []
+    for v in doc()["ds"]:
+        if v["tt"] != "dang_ap" or time.time() - v.get("bam_luc", 0) < phut * 60: continue
+        kho = os.path.join(KHO, v["ma"]); lui = bool(v.get("ap_luc")); luu_cu = os.path.join(kho, "cu_lui" if lui else "cu_ap"); lech = []
+        def d(p):
+            try:
+                with open(p, "rb") as f: return f.read()
+            except OSError: return None
+        for k in v.get("tep") or []:
+            that = os.path.join(DA, k); nay, sap, cu = d(that), d(os.path.join(kho, "da_ghi", k)), d(os.path.join(luu_cu, k))
+            if sap is None or nay is None or nay == cu: continue   # chua kip ghi tep nay
+            if nay != sap: lech.append(os.path.basename(k)); continue
+            if cu is None and (lui or os.path.exists(os.path.join(kho, "goc", k))): continue   # chua kip luu ban cu = chua ghi gi
+            if cu is None: os.replace(that, os.path.join(kho, "bo_" + os.path.basename(that))); continue
+            with open(that + ".tam", "wb") as f: f.write(cu)
+            os.replace(that + ".tam", that)
+        luu(v["ma"], tt="ap" if lui else "loi_ap", ly_do="Máy tắt giữa lúc " + ("quay lại bản cũ, bản này vẫn đang dùng" if lui else "áp, đã trả về bản cũ") + (f". Cần xem tay: {', '.join(lech)}" if lech else ""))
+        ra.append(v["ma"])
+    return ra
 
 
 def thu_that(tep: list[str], trang: str) -> set[str]:
@@ -374,6 +399,7 @@ def lam(ma: str, xuoi: bool, that: bool) -> int:
     if not loi:
         if any(k.startswith("scripts/web_") or k.endswith("phat_hien.py") for k in v["tep"]): print(cum.khoi_dong_lai_web())
         r = subprocess.run([sys.executable.replace("pythonw.exe", "python.exe"), "-X", "utf8", os.path.join(S, "kho_chung.py"), "--that"], cwd=DA, capture_output=True, creationflags=AN); print("kho chung", r.returncode)
+        if r.returncode: luu(ma, ly_do="Máy này đã xong, máy kia chưa nhận được, sẽ tự gửi lại trong 30 phút")
     thong_bao.tin(*loi_bao.nang_cap(v.get("ten", ""), xuoi, loi), ngay=True, nhan="nang_cap")
     return int(bool(loi))
 

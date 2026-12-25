@@ -12,18 +12,18 @@ Nick chua bat duoc thi thu lai moi gio; qua han 24 gio van chua bat -> ghi "can_
 import json, os, sys, datetime as dt
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
+import so_an_toan
 TEP = os.path.join(DA, "data", "hen_bat_lich.json")
 LOG = os.path.join(DA, "data", "hen_bat_lich_log.txt")
 QUA_HAN_GIO = 24
 
 
 def doc():
-    try: return json.load(open(TEP, encoding="utf-8"))
-    except (OSError, ValueError): return []
+    return so_an_toan.doc(TEP, [])
 
 
 def luu(ds):
-    json.dump(ds, open(TEP, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    so_an_toan.ghi(TEP, ds)
 
 
 def ghi(m):
@@ -64,7 +64,7 @@ def danh_dau_so(pids):
     k = json.load(open(tep, encoding="utf-8")); n = 0
     for e in k.get("phan_cong", []):
         if e.get("profile_id") in pids and e.get("bat") != "ok": e["bat"] = "ok"; e["bat_luc"] = dt.datetime.now().isoformat(timespec="minutes"); n += 1
-    if n: json.dump(k, open(tep, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    if n: so_an_toan.ghi(tep, k, 2)
 
 
 def main():

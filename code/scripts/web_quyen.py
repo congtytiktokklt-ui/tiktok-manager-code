@@ -20,6 +20,7 @@ import html
 import json
 import os
 import secrets
+import so_an_toan
 import sys
 import threading
 import time
@@ -40,16 +41,17 @@ def bam(token: str) -> str:
     return hashlib.sha256(("tt-quyen|" + token).encode()).hexdigest()
 
 
+_ban_tot: dict = {}   # 26/12: ban doc duoc gan nhat; tep dang ghi / hong thi dung ban nay, khong coi thiet bi da duyet la khach la
+
+
 def _doc() -> dict:
-    try:
-        with open(TEP, encoding="utf-8") as f: return json.load(f)
-    except (OSError, ValueError): return {}
+    try: d = so_an_toan.doc(TEP, {})
+    except (OSError, ValueError): return json.loads(json.dumps(_ban_tot.get(TEP) or {}))
+    if isinstance(d, dict): _ban_tot[TEP] = json.loads(json.dumps(d)); return d
+    return {}
 
 
-def _ghi(d: dict) -> None:
-    tam = TEP + ".tam"
-    with open(tam, "w", encoding="utf-8") as f: json.dump(d, f, ensure_ascii=False, indent=1)
-    os.replace(tam, TEP)
+def _ghi(d: dict) -> None: so_an_toan.ghi(TEP, d)
 
 
 def hop_nhat(ds: dict) -> bool:

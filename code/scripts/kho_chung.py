@@ -435,6 +435,36 @@ def _hong(d, moi) -> str:
     return ""
 
 
+def _khoa_duong(p: str) -> str: return os.path.normcase(os.path.normpath(p))
+
+
+def _ban_chup(ds: dict) -> dict:
+    """{duong dan that: noi dung vua chep vao cay git} cho code, skill, bo nho (tri thuc thi gop bang ban doc ngay luc do)."""
+    return {_khoa_duong(f): doc(os.path.join(GIT_DIR, rel)) for rel, f in ds.items() if isinstance(f, str) and rel.startswith(("code/", "skill/", "bo_nho/"))}
+
+
+def sua_giua_chung(doi, chup: dict) -> tuple[list, list, list]:
+    """26/12: tep nguoi/phien khac vua sua SAU luc chup thi KHONG ghi de (23/12 tai_truoc.py, 24/12 loi_bao.py bi mat phan vua sua).
+    chup = {duong dan that: noi dung luc chup}. → (ghi duoc, giu: chi may nay sua, lech: ca 2 may cung sua)."""
+    ghi, giu, lech = [], [], []
+    for d, moi in doi:
+        k = _khoa_duong(d)
+        if k not in chup or giong(doc(d), chup[k]): ghi.append((d, moi))
+        elif giong(moi, chup[k]): giu.append(d)
+        else: lech.append(d)
+    return ghi, giu, lech
+
+
+def cho_ap_nang_cap(phut=12) -> bool:
+    """26/12: nang_cap.py dang thu ban moi tren ma that (vai phut) → doi xong moi chup, khong day ban chua biet dat hay hong."""
+    import khoa_viec
+    het = time.time() + phut * 60
+    while any(str(x.get("phien", "")).startswith("nang-cap-") for x in khoa_viec._doc()):
+        if time.time() > het: return False
+        time.sleep(10)
+    return True
+
+
 def ghi_ve_may(doi) -> str:
     import gon_may
     hong = [(d, _hong(d, moi)) for d, moi in doi]
@@ -515,6 +545,7 @@ def chay(that=False) -> int:
     if not os.path.isdir(os.path.join(GIT_DIR, ".git")):
         subprocess.run(["git", "clone", "--quiet", KHO, GIT_DIR], check=True)
     if not kiem_kho(): return 2
+    if that and not cho_ap_nang_cap(): print("  Đang áp bản nâng cấp quá lâu → để lượt sau."); return 0
     for lan_f in range(4):   # 11/12: 10/12 + 11/12 luc 06:00/06:15 ca 2 may sap o buoc nay (nghi mang/GitHub chap chon) → thu lai, khong bo cuoc ngay
         try:
             git("fetch", "--quiet", "origin"); break
@@ -538,7 +569,8 @@ def chay(that=False) -> int:
     except Exception as loi: print(f"  [!] gon so loi: {loi}")
     lt = luu_tru_cuc_bo(that)
     if lt: print(f"  Luu tru (data/luu_tru/): {len(lt)} tep{'' if that else ' (THU: chua chuyen)'}")
-    n = ghi_vao_cay(tep_may_nay())
+    may_nay_co = tep_may_nay(); n = ghi_vao_cay(may_nay_co)
+    chup = _ban_chup(may_nay_co)
     for rel in ds_luu_tru():   # go khoi nhanh → gop vao chung = xoa o chung → may kia cung luu tru
         if os.path.isfile(os.path.join(GIT_DIR, _nhanh_cua(rel))):
             git("rm", "-q", "--cached", "--ignore-unmatch", _nhanh_cua(rel)); os.remove(os.path.join(GIT_DIR, _nhanh_cua(rel))); n += 1
@@ -578,6 +610,8 @@ def chay(that=False) -> int:
         if ai: print(f"  Nhan vien AI se cap nhat loi dan: {ai}")
         print("  (THU) chua day GitHub, chua ghi gi. Them --that de lam that.")
         return 0
+    doi, giu, lech = sua_giua_chung(doi, chup)   # doc lai NGAY truoc khi ghi
+    if giu or lech: print("  Giu ban vua sua tren may nay (luot sau gui): " + ", ".join(os.path.basename(x) for x in giu + lech))
     if doi: print(f"  Da ghi {len(doi)} tep. Ban cu: {ghi_ve_may(doi)}")
     ml = muc_luc_bo_nho()
     if ml: print(f"  Bo nho Claude: them {len(ml)} muc vao MEMORY.md")
@@ -589,8 +623,10 @@ def chay(that=False) -> int:
         with open(os.path.join(THU_MUC, "ai_thieu.txt"), "w", encoding="utf-8") as f: f.write("\n".join(thieu) + "\n")
     elif os.path.exists(os.path.join(THU_MUC, "ai_thieu.txt")): os.remove(os.path.join(THU_MUC, "ai_thieu.txt"))
     # nhanh rieng theo kip chung (lan sau chi tinh phan may nay MOI sua)
-    git("checkout", "--quiet", rieng); git("merge", "--quiet", "--ff-only", CHUNG)
-    git("push", "--quiet", "origin", rieng)
+    # Ca 2 may cung sua 1 tep trong luc chay → de nhanh rieng dung cho cu, luot sau git gop 3 chieu (theo kip ngay = xoa phan may kia)
+    if not lech:
+        git("checkout", "--quiet", rieng); git("merge", "--quiet", "--ff-only", CHUNG)
+        git("push", "--quiet", "origin", rieng)
     # 12/12: moi scripts/web_*.py (web_app, web_quyen, web_chat…) cung can khoi dong lai, khong chi CODE_WEB
     if any((r := os.path.relpath(d, DA).replace("\\", "/")) in CODE_WEB or r.startswith("scripts/web_")
            for d, _ in doi if d.startswith(DA)):

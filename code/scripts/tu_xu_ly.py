@@ -163,17 +163,30 @@ def main() -> int:
     import cum
     d, luc, may = doc(), time.time(), cum.may_nay()["ma_may"]
     chot(d, luc); moc, do = muc_do(); dem(d, moc, do)
-    khoa, ly = chon(d, luc)
+    khoa, ly = chon(d, luc) if moc else ("", "bảng kiểm cũ quá 3 giờ, chờ lần kiểm mới")   # 26/12: khong goi AI theo den do cu
     if khoa: ly = du_luot()
     print(f"{dt.datetime.now():%d/%m %H:%M} đỏ: " + (", ".join(f"{k} x{v['dem']}" + (f" ({v['biet']})" if v.get("biet") else "") for k, v in d["do"].items()) or "không") + " · " + (f"GỌI AI: {khoa}" if khoa and not ly else ly))
     if not that: return 0
+    try:
+        import nang_cap
+        if x := nang_cap.cuu_do_dang(): print("trả lại bản cũ cho bản nâng cấp bị đứt giữa chừng:", x)
+    except Exception as loi: print("cuu_do_dang lỗi:", repr(loi)[:200])
     if khoa and not ly:
         v = d["do"][khoa]; ma = f"x{dt.datetime.now():%d%m_%H%M}"
         try: cid, tb = giao(loi_giao(ma, v, may))
         except OSError as loi: cid, tb = None, f"web không trả lời ({type(loi).__name__})"
         if tb == "ok": d["viec"].append({"ma": ma, "khoa": khoa, "ten": v["ten"], "ct": v["ct"], "luc": luc, "chat": cid, "tt": "dang"})
         else: print("chưa giao được:", tb)
-    ghi(d); return 0
+    ghi(gop(d, doc())); return 0
+
+
+def gop(d: dict, moi: dict) -> dict:
+    """26/12: AI bao ket qua (lenh `xong`) dung luc main dang chay → giu ket qua do, khong ghi de bang ban doc truoc."""
+    da = {v["ma"]: v for v in moi["viec"] if v["tt"] != "dang"}
+    for i, v in enumerate(d["viec"]):
+        m = da.get(v["ma"])
+        if m and m != v: d["viec"][i] = m; d["nghi"][v["khoa"]] = moi["nghi"].get(v["khoa"], 0)
+    return d
 
 
 if __name__ == "__main__":

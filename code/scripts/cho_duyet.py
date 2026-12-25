@@ -29,21 +29,20 @@ import subprocess
 import sys
 
 DA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(DA, "scripts"))
+import so_an_toan  # noqa: E402
 TEP = os.path.join(DA, "data", "cho_duyet.json")
 TEP_XONG = os.path.join(DA, "data", "cho_duyet_xong.jsonl")
 
 
 def doc() -> dict:
-    try:
-        with open(TEP, encoding="utf-8") as f: d = json.load(f)
-        return d if isinstance(d, dict) else {}
-    except (OSError, ValueError): return {}
+    """Chua co tep → {}. Tep dang ghi → cho. Tep HONG → bao loi, khong tra rong (26/12: tra rong roi ghi tiep la mat het the)."""
+    d = so_an_toan.doc(TEP, {})
+    return d if isinstance(d, dict) else {}
 
 
 def ghi(d: dict) -> None:
-    tam = TEP + ".tam"
-    with open(tam, "w", encoding="utf-8") as f: json.dump(d, f, ensure_ascii=False, indent=1)
-    os.replace(tam, TEP)
+    so_an_toan.ghi(TEP, d)
 
 
 def loai(v: dict) -> str:
@@ -78,6 +77,16 @@ def dong(ma: str, kq: str) -> bool:
             f.write(json.dumps({"ma": ma, "luc": dt.datetime.now().strftime("%Y-%m-%d %H:%M"), "ket_qua": kq, **v}, ensure_ascii=False) + "\n")
         ghi(d)
     return True
+
+
+def sua_the(sua: dict) -> None:
+    """Script cap nhat the cua minh: {ma: noi dung | None (go the)}. Doc–sua–ghi trong 1 lan khoa (26/12)."""
+    with khoa_so():
+        d = doc()
+        for ma, v in sua.items():
+            if v is None: d.pop(ma, None)
+            else: d[ma] = {**({} if "tu_ngay" in v else {"tu_ngay": dt.date.today().isoformat(), "da_nhac_qua_han": False, **(d.get(ma) or {})}), **v}
+        ghi(d)
 
 
 def dat_viec(ma: str, **v) -> None:

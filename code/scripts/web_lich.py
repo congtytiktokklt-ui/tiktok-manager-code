@@ -21,6 +21,8 @@ RIENG = {"video hot 2312": ("Thử đăng video hot nhất kênh", "Thí nghiệ
          "card do hoa 2512": ("Bật card đồ hoạ", "Chờ lúc rảnh để app dùng card đồ hoạ"),
          "duong ham web": ("Đường ra Internet của web", "Luôn bật"),   # task khong nam trong tac_vu_cum.json
          "theo doi proxy ytb": ("Theo dõi proxy YouTube", "Ghi lại proxy nào hay hỏng"),
+         "beta bai dai": ("Đăng bài dài cho nick beta", "Nick beta đăng video trên 1 phút"), "beta bai dai mai": ("Đăng bài dài cho nick beta (ngày mai)", "Nick beta đăng video trên 1 phút"),
+         "diem x do lai 2612": ("Đo lại điểm vượt trội", "Thí nghiệm: xem video vượt trội trên YouTube có lên trên TikTok không"),
          "theo doi 203": ("Theo dõi nick #203", "Theo dõi riêng một nick")}
 NHOM = [("lap", "🔁 Lặp lại trong ngày"), ("dem", "🌙 Đêm và sáng sớm"), ("sang", "☀️ Buổi sáng"), ("chieu", "🌤 Chiều và tối"),
         ("tuan", "📅 Hằng tuần"), ("luon", "🔌 Luôn bật"), ("khac", "🧪 Thí nghiệm và việc riêng")]

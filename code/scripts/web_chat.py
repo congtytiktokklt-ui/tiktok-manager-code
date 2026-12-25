@@ -80,7 +80,10 @@ DOC_CAM = ("data/bi_mat/**", "data/lo_*", ".mcp.json")
 
 
 def cai_dat_tu_dong() -> str:
-    return json.dumps({"permissions": {"deny": [f"Edit({x})" for x in TEP_CAM + ("data/nick_bao_ve.json", "data/web_quyen.json", "data/bi_mat/**")] + [f"Read({x})" for x in DOC_CAM]}})
+    """26/12: them cam dong lenh di vong — sang may kia, go bien chot chan."""
+    lenh = [f"{c}({m})" for c in ("Bash", "PowerShell") for m in ("*may_kia*", "ssh *", "*ssh.exe*", "*TTM_TU_DONG*")]
+    return json.dumps({"permissions": {"deny": [f"Edit({x})" for x in TEP_CAM + ("scripts/may_kia.py", "scripts/so_an_toan.py", "data/nick_bao_ve.json", "data/web_quyen.json", "data/nick_moi/nam_im.json", "data/bi_mat/**")]
+                                              + [f"Read({x})" for x in DOC_CAM] + lenh}})
 
 
 def _tep(cid: str) -> str:

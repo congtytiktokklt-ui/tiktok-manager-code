@@ -507,6 +507,9 @@ def main(a):
         if len(a) < 2: print("cần tên việc, vd: cum.py phu-trach tim_kenh"); return 2
         can = "co_the_day_web" if a[1] == "day_web" else None
         ai = ai_phu_trach(a[1], can); toi = may_nay()["ma_may"]
+        for _ in range(3):   # 26/12: sap lam THAY may dung truoc → hoi lai 3 lan cach 1 phut (dem kho_chung nghi, web kia co the chi dang khoi dong lai)
+            if ai != toi or thu_tu_viec(a[1])[0] == toi or a[1] in tu_lam() or "--ngay" in a: break
+            time.sleep(60); _CACHE_SONG.clear(); ai = ai_phu_trach(a[1], can)
         print(f"{'CO' if ai == toi else 'KHONG'} — việc {a[1]}: máy {ai or '(không máy nào làm được)'} phụ trách" + ("" if ai == toi else f", máy này ({toi}) bỏ qua")
               + (" (máy này TỰ LÀM RIÊNG cho nick của mình — xem lời dặn)" if a[1] in tu_lam() else ""))
         return 0 if ai == toi else MA_NHUONG

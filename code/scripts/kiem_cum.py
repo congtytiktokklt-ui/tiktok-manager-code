@@ -7,6 +7,7 @@ import statistics
 from pathlib import Path
 
 GOC = Path(__file__).resolve().parents[1]
+XONG_1_LAN = {"card do hoa 2512"}   # viec chay 1 lan da xong, ket qua cu khong phai loi dang xay ra
 
 
 def doc(tep):
@@ -93,6 +94,11 @@ def hien_tai(goc=GOC):
         return {}
     k = tinh(d.get("nhan_vien") or [], luc, goc)
     # Tac vu thu ky 60 phut/lan. Cho them 30 phut de tranh bao nham khi may ban.
+    # 26/12: bang mau vua doi SAU luc chup danh sach task → viec chua thay la viec moi cai, khong phai thieu
+    try:
+        if (goc / "scripts/tac_vu_cum.json").stat().st_mtime > luc.timestamp(): k["moi_cai"], k["thieu"] = k["thieu"], []
+    except OSError: pass
+    k["loi"] = [t for t in k["loi"] if t not in XONG_1_LAN]
     cach = (dt.datetime.now(tz=luc.tzinfo) - luc).total_seconds()
     k["cu"] = cach > 5400 or cach < -300
     return k

@@ -128,6 +128,14 @@ het = [(p, n) for p, n in c.execute("select s.profile_id, (select count(*) from 
 muc("Lịch", "Nick sắp hết video chờ (<10)", "ok" if not het else "nghi", f"{len(het)} nick" + (f": {[f'#{p}={n}' for p, n in het[:12]]}" if het else ""),
     "" if not het else "Đổi/thêm kênh nguồn trước khi hết (kho kênh đã duyệt)")
 
+# - 26/12: nick da dang nhap + gan kenh ma lich tat, chua len bai nao (truoc day 54 nick nam im 2 tuan khong ai biet)
+try:
+    import nick_nam_im
+    ni = nick_nam_im.dem_web()
+    muc("Nick mới", "Đã đăng nhập mà chưa đăng bài nào", "ok" if not ni["so"] else "nghi", f"{ni['so']} nick lịch đang tắt" + (": " + ", ".join(f"{n} {v}" for v, n in ni["vi"]) if ni["so"] else ""),
+        "" if not ni["so"] else "Máy tự thử lại mỗi lượt nhập nick; nick cũ và việc đổi kênh cần người dùng cho phép (nick_nam_im.py)")
+except Exception as ex: muc("Nick mới", "Đã đăng nhập mà chưa đăng bài nào", "nghi", f"không đếm được: {type(ex).__name__}")
+
 # ===== 2c. NICK GIAM BAI LAU VAN CHUA SACH → ung vien doi kenh (05/12, y tuong tu may doc lap: nghi/giam roi van bi → doi kenh)
 # dieu_tiet_bai tu tra 2 bai khi da giam >= 7 ngay VA sach (>= 3 video moi, 0 co bop, khong 141). Con nam trong trang thai sau
 # >= 10 ngay = chua sach → nen doi kenh (scripts/doi_kenh_1nick.py, PHAI hoi nguoi dung). Ghi danh sach cho Phong Ky thuat.

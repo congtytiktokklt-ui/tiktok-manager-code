@@ -18,6 +18,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # để import too
 
 
 def rpc(method, params=None, timeout=120):
+    if method == "tools/call":   # 26/12: chot o day de goi thang rpc() cung bi chan
+        from tool_profile.bao_ve_kenh import chan_tu_dong
+        if ld := chan_tu_dong((params or {}).get("name")): return {"result": {"isError": True, "content": [{"type": "text", "text": ld}]}}
     ep = json.loads(TEP_ENDPOINT.read_text(encoding="utf-8"))
     body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params or {}}).encode()
     req = urllib.request.Request(f"http://127.0.0.1:{ep['port']}/mcp", data=body, headers={
@@ -39,7 +42,7 @@ QUA_PROXY = {"proxy_refresh", "schedule_trigger", "post_video"}   # lenh app ra 
 def call(name, args=None, timeout=120):
     """01/12: browser_open/browser_close di qua bo dieu phoi (tool_profile/dieu_phoi.py): xin cho theo acc proxy."""
     from tool_profile import dieu_phoi as dp
-    from tool_profile.bao_ve_kenh import chan_tu_dong   # 25/12: phien AI tu chay chi duoc lenh an toan
+    from tool_profile.bao_ve_kenh import chan_tu_dong   # 25/12: phien AI tu chay chi duoc lenh an toan (chan truoc khi xin cho dieu phoi)
     if ld := chan_tu_dong(name): return {"result": {"isError": True, "content": [{"type": "text", "text": ld}]}}
     ps = dp.profiles_trong(args or {})
     p0 = ps[0] if ps else None

@@ -51,7 +51,7 @@ def he_so_gio():
                 tu[int(e["profile_id"])] = dt.datetime.fromisoformat(e["ngay_gan"]).timestamp()
     except Exception: pass
     bay_gio, khung, thay = time.time(), {}, set()
-    for f in sorted(glob.glob(os.path.join(DA, "data", "luot_xem", "[0-9]*.jsonl")))[-7:]:   # 7 lan do gan nhat
+    for f in sorted(glob.glob(os.path.join(DA, "data", "luot_xem", "[0-9]*.jsonl")), key=os.path.getmtime)[-7:]:   # 7 lan do gan nhat (26/12: theo luc ghi; ten ddmm xep sai khi qua thang/nam)
         for d in open(f, encoding="utf-8"):
             x = json.loads(d)
             for v in x.get("video", []):

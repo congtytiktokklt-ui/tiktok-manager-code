@@ -95,21 +95,18 @@ def main():
             ghi(f"TẮT LỊCH {mo(x)}"); da_tat.append(x["pid"])
         elif kq == "hoan": ghi(f"#{x['pid']}: hoãn (sát giờ đăng) — lượt sau tắt"); hoan.append(x["pid"])
         else: ghi(f"#{x['pid']}: {kq}")
-    cd = json.load(open(CHO_DUYET, encoding="utf-8")) if os.path.exists(CHO_DUYET) else {}
+    cd = {"nick_chet": None, "nick_nghi_chet": None}   # None = go the
     tat_het = sorted(map(int, tt))
     # 22/12 nguoi dung: shop chi bao hanh nick trong 3 ngay gan day; nick chet can >= 8 video nen da qua han → khong hoi bao hanh
     can_hoi = sorted(int(k) for k, v in tt.items() if not v.get("da_xu_ly"))   # da chuyen folder/bao hanh thi thoi hoi
-    if not can_hoi: cd.pop("nick_chet", None)
-    else:
-        cd.setdefault("nick_chet", {"tu_ngay": f"{dt.date.today()}", "da_nhac_qua_han": False})
-        cd["nick_chet"].update({"viec": f"{len(can_hoi)} nick CHẾT (0 view từ bài đầu, đổi kênh vẫn chết) — máy đã TỰ TẮT LỊCH: {can_hoi}",
+    if can_hoi:
+        cd["nick_chet"] = ({"viec": f"{len(can_hoi)} nick CHẾT (0 view từ bài đầu, đổi kênh vẫn chết) — máy đã TỰ TẮT LỊCH: {can_hoi}",
                                 "de_xuat": "Chuyển sang folder 'Acc tắt lịch'? (lịch đã tắt, chỉ còn việc này)"})
     if nghi:
-        cd.setdefault("nick_nghi_chet", {"tu_ngay": f"{dt.date.today()}", "da_nhac_qua_han": False})
-        cd["nick_nghi_chet"].update({"viec": f"{len(nghi)} nick NGHI CHẾT (0 view, chưa đổi kênh): {[x['pid'] for x in nghi]}",
+        cd["nick_nghi_chet"] = ({"viec": f"{len(nghi)} nick NGHI CHẾT (0 view, chưa đổi kênh): {[x['pid'] for x in nghi]}",
                                      "de_xuat": "Đổi kênh 1 lần sang kênh đã duyệt; đổi rồi vẫn chết thì máy tự tắt lịch"})
-    else: cd.pop("nick_nghi_chet", None)
-    json.dump(cd, open(CHO_DUYET, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    import cho_duyet
+    cho_duyet.sua_the(cd)
     bc = [f"# Nick chết — {dt.datetime.now():%d/%m %H:%M} (nguồn {tep})", "",
           "Nick chết = từ bài đầu chưa video nào quá 10 view, mọi video bị TikTok gắn cờ / 0 view, đã đổi kênh mà vẫn vậy → lỗi ở TÀI KHOẢN, đăng thêm chỉ phí.", "",
           f"## Hôm nay tự tắt lịch: {len(da_tat)}", *[f"- {mo(x)}" for x in chet if x['pid'] in da_tat],

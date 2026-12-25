@@ -815,7 +815,7 @@ function tai(){if(dangQuyet)return;const so=++dot;layMay('live',(ds,xong)=>{
  const tuoi=x=>{const n=Math.floor((Date.now()-new Date(x.tu_ngay))/864e5);return n>=3?` · <b class="xuong">đã ${n} ngày</b>`:''};t.sort((a,b)=>(a.tu_ngay||'').localeCompare(b.tu_ngay||''));
  const xongGan=ds.flatMap((d,i)=>(d?.da_lam||[]).map(v=>({...v,may:DS_MAY[i].ma}))).sort((a,b)=>b.luc.localeCompare(a.luc)).slice(0,5);
  const thieu=ds.map((d,i)=>d?'':DS_MAY[i].ma+(xong[i]?' chưa kết nối':' đang tải')).filter(Boolean);
- dat('#noi',(thieu.length?'<div class="the">'+thieu.join(' · ')+'</div>':'')+(q.length?q.map(the).join(''):thieu.length?'':'<div class="the">✅ Không có việc nào cần bạn quyết.</div>')+
+ dat('#noi',(thieu.length?'<div class="the">'+thieu.join(' · ')+'</div>':'')+(q.length?q.map(the).join(''):thieu.length?'':'<div class="the">✅ Không có việc nào cần bạn quyết.<div class="nho">Kênh Gemini tìm được và thử nghiệm chờ bạn chọn nằm ở <a href="/nghien-cuu">Nghiên cứu</a>.</div></div>')+
   (t.length?`<details class="the" data-k="td"><summary>Đang làm và theo dõi (${t.length})</summary>${t.map(x=>`<div class="dong"><b>${e(x.viec)}</b><br><small>${x.m.ma}${tuoi(x)} · ${x.giao_luc?'Chờ kết quả từ '+e(x.giao_luc.replace('T',' ')):e(x.de_xuat)}</small>${ADMIN&&x.chat_giao?` <a href="${x.m.goc}/chat?c=${encodeURIComponent(x.chat_giao)}">Xem tiến độ</a>`:''}</div>`).join('')}</details>`:'')+
  quaNC()+(xongGan.length?`<details class="the" data-k="ketqua"><summary>Kết quả gần đây</summary>${xongGan.map(x=>`<div class="dong"><small>${e(x.may)} · ${e(x.luc)}</small><br><b>${e(x.viec)}</b><div>${e(x.ket_qua)}</div></div>`).join('')}</details>`:''));
  const b=document.getElementById('so-quyet');if(b){b.hidden=!q.length;b.textContent=q.length}})}

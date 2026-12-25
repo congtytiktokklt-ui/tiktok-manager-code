@@ -83,7 +83,9 @@ def _ngay_tu_ten(ten):
     """'2312.json' -> date(2026,12,23) (nam lay tu hom nay; bo qua ten la)."""
     b = os.path.basename(ten)[:4]
     if len(b) == 4 and b.isdigit():
-        try: return dt.date(dt.date.today().year, int(b[2:]), int(b[:2]))
+        nay = dt.date.today()
+        try:   # 26/12: sang nam moi, tep "2312" la cua nam truoc
+            n = dt.date(nay.year, int(b[2:]), int(b[:2])); return n if n <= nay else n.replace(year=n.year - 1)
         except ValueError: return None
     return None
 

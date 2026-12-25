@@ -23,6 +23,7 @@ from mcp import call
 from db_app import DB
 import soi_studio as ss
 from do_luot_xem import tep_do_xong, mat_co
+import so_an_toan
 
 OUT = os.path.join(DA, "data", "0view"); os.makedirs(OUT, exist_ok=True)
 TT, LOG = os.path.join(OUT, "trang_thai.json"), os.path.join(OUT, "log.txt")
@@ -131,6 +132,9 @@ def main():
 
     # 1) BAT LAI nick da nghi du
     bat_lai = [int(p) for p, e in tt.items() if time.time() >= e.get("mo_lai_luc", 0)]
+    from hen_bat_lich import con_hop_le   # 26/12: nick da ban / chuyen folder / mat dang nhap trong luc nghi thi KHONG tu bat lai
+    khong_bat = con_hop_le(bat_lai) if bat_lai else {}; bat_lai = [p for p in bat_lai if p not in khong_bat]
+    if khong_bat: print(f"KHÔNG bật lại: {khong_bat}")
     # 2) BAT 0-view jail moi (chua dung)
     jail = []
     for pid, slots in lich.items():
@@ -169,6 +173,9 @@ def main():
     if co_som:
         dong.append(f"- CỜ SỚM {len(co_som)} nick (≥{CO_SOM_TOI_THIEU} video bị cờ, ≥{int(CO_SOM_TY_LE*100)}%): " + ", ".join(f"#{p} ({y}/{n})" for p, n, y in co_som)
                     + ("" if dung_co_som else " — CHỈ BÁO, chưa dừng; cần người dùng quyết dừng hay không"))
+    for pid, ly in khong_bat.items():
+        if ly == "mất đăng nhập": continue   # dang nhap lai duoc thi van bat
+        tt.pop(str(pid)); ghi(f"#{pid}: thôi hẹn bật lại — {ly}")
     for pid in bat_lai:
         if nuoi_lai:
             subprocess.run([sys.executable, "-X", "utf8", "-u", os.path.join(S, "nuoi_profile.py"), str(pid), "--that"], cwd=DA)
@@ -176,7 +183,7 @@ def main():
             e = tt.pop(str(pid)); ghi(f"#{pid}: BẬT LẠI lịch (đã nghỉ từ {e.get('ngay')}" + (", đã nuôi lại" if nuoi_lai else "") + ")")
             dong.append(f"- #{pid}: bật lại lịch sau nghỉ")
         else: ghi(f"#{pid}: LỖI bật lại lịch")
-    json.dump(tt, open(TT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    so_an_toan.ghi(TT, tt)
 
     if dung_co_som:
         for pid, n, y in co_som: jail.append((pid, n, None, y))   # dung chung duong tam dung voi jail
@@ -185,7 +192,7 @@ def main():
         if dat_bat(pid, False):
             tt[str(pid)] = {"dung_luc": time.time(), "ngay": f"{dt.date.today()}", "mo_lai_luc": time.time() + PAUSE_NGAY * 86400,
                             "so_bai": n, "view_tv": med, "ly_do": f"{near0}/{n} video ~0 view"}
-            json.dump(tt, open(TT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            so_an_toan.ghi(TT, tt)
             ghi(f"#{pid}: TẠM DỪNG {PAUSE_NGAY} ngày ({near0}/{n} video ~0 view, trung vị {med}) — sẽ tự bật lại {dt.date.today() + dt.timedelta(days=PAUSE_NGAY)}")
             dong.append(f"- #{pid}: tạm dừng {PAUSE_NGAY} ngày — {near0}/{n} video ~0 view")
         else: ghi(f"#{pid}: LỖI tạm dừng lịch")

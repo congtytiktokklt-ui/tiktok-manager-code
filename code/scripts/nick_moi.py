@@ -24,6 +24,7 @@ S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.pat
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 import db_app
 import buoi_sang as bs
+import so_an_toan
 
 HOP_THU = os.path.join(os.path.expanduser("~"), "Downloads", "Acc tik tok")   # người dùng chọn 29/11
 OUT = os.path.join(DA, "data", "nick_moi"); os.makedirs(OUT, exist_ok=True)
@@ -202,6 +203,7 @@ def nhan_file(that, tt):
             for p, n in gan:
                 tt[str(p)] = {"lo": os.path.relpath(lo, DA), "nhan_luc": dt.datetime.now().isoformat(timespec="minutes"),
                               "trang_thai": "cho_dang_nhap", "lan": 0, "phase": 12}
+            so_an_toan.ghi(TT, tt)   # 26/12: ghi so TRUOC khi doi tep; dut giua chung thi nick van con trong so
         os.makedirs(os.path.join(HOP_THU, "da_nhan"), exist_ok=True)
         shutil.move(tep, duong_moi(os.path.join(HOP_THU, "da_nhan", f"{dt.datetime.now():%d%m_%H%M}_{os.path.basename(tep)}")))
         if thieu:   # nick chua co cho → tra lai hop thu de lan sau gan tiep
@@ -304,10 +306,18 @@ def chay_gan_kenh(*tham_so):
 
 def gan_kenh(tt):
     """Gan kenh + hen bat lich cho moi nick 'dang_nhap_ok' (gan_kenh_moi.py --that), cap nhat trang thai vao TT."""
+    # 26/12: nick vuong lan truoc (YouTube chan luc thu tai...) → thu lai, dat thi hen bat (truoc day nam im mai, 54 nick)
+    try:
+        import nick_nam_im
+        kq = nick_nam_im.cuu(True)
+        for p in kq["hen"]:
+            if str(p) in tt: tt[str(p)].update(trang_thai="xong_bat_lich", hen_bat=True)
+        if kq["hen"]: so_an_toan.ghi(TT, tt); ghi_bc([f"## {now()} Cứu nick nằm im: hẹn bật {len(kq['hen'])} nick {kq['hen']}"])
+    except Exception as e: print("nick_nam_im lỗi:", repr(e)[:300])
     # 22/12: luot truoc bi cat giua chung (task het 5 gio / mat dien) → lam NOT truoc, neu khong nick co kenh ma khong ai hen bat lich
     for kq in chay_gan_kenh("--tiep-do-dang"):
         n = nhan_ket_qua(tt, kq)
-        json.dump(tt, open(TT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        so_an_toan.ghi(TT, tt)
         ghi_bc([f"## {now()} Làm nốt lượt gắn kênh bị cắt: {len(n)} nick, HẸN bật {len(kq.get('hen_bat', []))}, để TẮT (cảnh báo) {len(kq.get('de_tat', {}))}"])
     can_kenh = [int(p) for p, x in tt.items() if x["trang_thai"] == "dang_nhap_ok"]
     if not can_kenh: return
@@ -315,7 +325,7 @@ def gan_kenh(tt):
     if not kqs:
         ghi_bc([f"## {now()} Gắn kênh {len(can_kenh)} nick: **LỖI — gan_kenh_moi không ra kết quả** (giữ 'dang_nhap_ok', lượt sau gắn lại)"]); return
     kq = kqs[-1]; nhan_ket_qua(tt, kq)
-    json.dump(tt, open(TT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    so_an_toan.ghi(TT, tt)
     ghi_bc([f"## {now()} Gắn kênh {len(can_kenh)} nick: BẬT lịch {len(kq.get('bat', []))}, HẸN bật sau {bs.doc_cau_hinh().get('nick_moi_cho_ngay', 0)} ngày {len(kq.get('hen_bat', []))}, để TẮT (cảnh báo) {len(kq.get('de_tat', {}))}"
             + (f", **thiếu kênh đã duyệt {len(kq.get('thieu_kenh', []))}** (chờ Claude duyệt kênh tối nay)" if kq.get("thieu_kenh") else "")
             + (f", **kẹt giờ xếp lịch {len(kq.get('ket_gio', []))}**" if kq.get("ket_gio") else "")])
@@ -343,7 +353,7 @@ def main():
     if "--viec-nhe" in sys.argv:
         if not that: print("THỬ — sẽ bật lịch đến hạn + đăng bù; thêm --that"); return
         sys.exit(viec_nhe())
-    tt = doc(TT, {})
+    tt = so_an_toan.doc(TT, {})
     if "--chi-gan-kenh" in sys.argv:   # 20/12: chi gan kenh cho nick 'dang_nhap_ok' (vd luot truoc gan_kenh_moi vo)
         print("Cần gắn kênh:", [p for p, x in tt.items() if x["trang_thai"] == "dang_nhap_ok"])
         if not that: return
@@ -373,7 +383,7 @@ def main():
             print("Lượt nick_moi khác đang chạy → thoát"); return
     open(KHOA, "w").write(str(os.getpid())); tin_xong = None
     try:
-        bc = nhan_file(True, tt); json.dump(tt, open(TT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        bc = nhan_file(True, tt); so_an_toan.ghi(TT, tt)
         if bc: ghi_bc([f"## {now()} Nhận nick", *bc])
         pids = can_dang_nhap(tt)
         # 16/12 (nguoi dung dong y): Nord tu choi proxy → data/nick_moi/han_che.json {"tu": gio bat dau lai, "toi_da": so nick/dot}
@@ -399,7 +409,7 @@ def main():
                     gio = 1 if "bỏ qua vì profile khác" in chu else CHO_THU_LAI_GIO
                     x["thu_lai_luc"] = (dt.datetime.now() + dt.timedelta(hours=gio)).isoformat(timespec="minutes")
                     dong.append(f"- #{p}: lỗi «{chu}» → thử lại phase {x['phase']} lúc {x['thu_lai_luc'][11:16]}")
-            json.dump(tt, open(TT, "w", encoding="utf-8"), ensure_ascii=False, indent=1); ghi_bc(dong)
+            so_an_toan.ghi(TT, tt); ghi_bc(dong)
             tin_xong = (len(pids), len(ok), sum(tt[str(p)]["trang_thai"] == "can_nguoi_xem" for p in pids))
         gan_kenh(tt)
         # 04/12: lich da hen "chua dang voi" (gan_kenh_moi --hen-bat-ngay) -> toi han thi bat (scripts/hen_bat_lich.py)

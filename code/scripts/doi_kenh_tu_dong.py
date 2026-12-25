@@ -207,14 +207,12 @@ def main(that=None):
     n = sum(1 for v in kq.values() if v.get("xong"))
     try:
         import cho_duyet as cd
-        d = cd.doc()
-        d["doi_kenh_tu_dong"] = {"viec": f"Luật đổi kênh nick chết view: hôm nay {dt.datetime.now():%d/%m} đổi {n} nick "
+        cd.sua_the({"doi_kenh_tu_dong": {"viec": f"Luật đổi kênh nick chết view: hôm nay {dt.datetime.now():%d/%m} đổi {n} nick "
                                          f"(còn {max(0, len(ds) - n)} nick chờ lượt sau). Nick 0 fl: đổi CHỦ ĐỀ (khác chủ đề, không lặp); "
                                          f"quá mức (≥14 ngày đã đổi, hoặc ≥21 ngày) → đề xuất bỏ cho bạn quyết. "
                                          f"Chi tiết data/doi_kenh_tu_dong/{dt.datetime.now():%d%m}.json",
                                  "de_xuat": "Không cần làm gì — máy tự làm 10:40 + 14:40 (sau khi đo view xong), tối đa 25 nick/ngày.",
-                                 "tu_ngay": f"{dt.date.today()}", "loai": "theo_doi"}
-        cd.ghi(d)
+                                 "tu_ngay": f"{dt.date.today()}", "loai": "theo_doi"}})
     except Exception as loi: print("không ghi được cho_duyet:", loi)
     # 23/12: bao cao luat nick 0 fl + cap nhat de xuat bo tren web
     try:

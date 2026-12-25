@@ -130,16 +130,14 @@ def main(that=None):
     ket = [k for k, v in kq.items() if not v.get("xong") and not v.get("giu")]
     try:
         import cho_duyet as cd
-        d = cd.doc()
         if ket or n or giu:
-            d["doi_kenh_het_video"] = {"viec": f"Luật thay kênh nick hết video ({dt.datetime.now():%d/%m}): xong {n} nick"
+            cd.sua_the({"doi_kenh_het_video": {"viec": f"Luật thay kênh nick hết video ({dt.datetime.now():%d/%m}): xong {n} nick"
                                                + (f"; {len(ket)} nick chưa có kênh cùng chủ đề: #{', #'.join(ket[:15])} → kho kênh duyệt thiếu" if ket else "")
                                                + (f"; giữ kênh cũ {len(giu)} nick vì kênh còn video hoặc chưa đọc được: #{', #'.join(giu[:15])}" if giu else "")
                                                + f". Chi tiết data/doi_kenh_het_video/{dt.datetime.now():%d%m}.json",
                                        "de_xuat": "Không cần làm gì — máy tự làm 10:40 + 14:40; kho kênh được AI duyệt thêm mỗi đêm.",
-                                       "tu_ngay": f"{dt.date.today()}", "loai": "theo_doi"}
-        else: d.pop("doi_kenh_het_video", None)
-        cd.ghi(d)
+                                       "tu_ngay": f"{dt.date.today()}", "loai": "theo_doi"}})
+        else: cd.sua_the({"doi_kenh_het_video": None})
     except Exception as loi: print("không ghi được cho_duyet:", loi)
     return kq
 

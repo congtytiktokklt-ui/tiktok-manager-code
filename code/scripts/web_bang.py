@@ -152,6 +152,7 @@ _RE_AN = [
     (re.compile(r"(?i)((?:pass(?:word)?|mật khẩu|mat khau|\bmk|token|cookie|secret)\s*[:=]\s*)\S+"), r"\1•••"),
     (re.compile(r"\b([A-Za-z0-9._%+-]{1,64})@([A-Za-z0-9.-]+\.[A-Za-z]{2,})\b"), lambda m: m.group(1)[:2] + "•••@" + m.group(2)),
     (re.compile(r"\b[A-Za-z0-9_\-]{40,}\b"), "•••"),
+    (re.compile(r"\b(?:100\.(?:6[4-9]|[7-9]\d|1[01]\d|12[0-7])|192\.168|10\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01]))\.\d{1,3}\.\d{1,3}(?::\d+)?\b"), "[địa chỉ máy]"),   # 26/12
 ]
 
 

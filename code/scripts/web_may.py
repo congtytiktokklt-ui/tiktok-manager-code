@@ -11,8 +11,10 @@ function veMay(ds,xong){if(!ds.some(Boolean)&&!xong.every(Boolean))return;soQuye
   const c=d.may?.chi_so||{},h=d.dieu_hanh||{},n=d.dang_nay||{},s=h.su_co?.gan||{},t=(n.ok||0)+(n.loi||0),k=d.kiem||{},hong=[...(k.loi||[]),...(k.thieu||[])],xau=s.tong>=10&&s.ok/s.tong<.7;
   return `<section class="the"><h2><i class="den ${xau||hong.length?'vang':'xanh'}"></i>${ma}</h2>
   ${dg('Bài hôm nay',f(n.ok)+' lên · <span class="xuong">'+f(n.loi)+' lỗi</span>',t?'Lỗi '+f(100*n.loi/t)+'%'+(h.bu?.tong?', đã đăng bù được '+f(h.bu.ok)+'/'+f(h.bu.tong)+' bài':''):'')}
+  ${h.bu?.thieu?.bai?dg('Bài còn thiếu hôm nay',f(h.bu.thieu.bai),f(h.bu.thieu.nick)+' nick lỗi chưa có bài thay'+(h.bu.thieu.chua_bu?', '+f(h.bu.thieu.chua_bu)+' nick chưa tới lượt đăng bù':''),'xuong'):''}
   ${s.tong?dg('60 phút gần nhất',f(s.ok)+'/'+f(s.tong)+' bài lên','',xau?'xuong':''):''}
   ${dg('Nick đang bật lịch',f(h.bat),f(c.nick_doc)+' nick đọc được follow')}
+  ${h.nam_im?.so?dg('Nick đã vào nhưng chưa đăng bài nào',f(h.nam_im.so),'Lịch đang tắt. '+h.nam_im.vi.map(x=>f(x[1])+' nick '+e(x[0])).join(', '),'xuong'):''}
   ${dg('Proxy YouTube',f(h.proxy))}
   ${dg('Ổ đĩa còn trống',f(c.o_trong_gb)+' GB','RAM đang dùng '+f(c.ram_pct)+'%',c.o_trong_gb<30?'xuong':'')}
   ${dg('Việc tự động',hong.length?f(hong.length)+' việc trục trặc':'Đều ổn',hong.map(e).join(', '),hong.length?'xuong':'len')}

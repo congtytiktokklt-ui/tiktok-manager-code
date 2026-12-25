@@ -282,6 +282,7 @@
   {
    "ten": "soi key video dai 12h30",
    "may": "mot",
+   "viec": "soi_key",
    "lenh": "scripts\\key_beta.py quet",
    "log": "data\\key_beta\\log_task.txt",
    "kieu": "ngay",

@@ -136,8 +136,9 @@ def loc_ke_hoach_cu(gan, lich, hop_le):
         if cua(u): chu[cua(u)].add(p)
     con, bo = [], {}
     for x in gan:
-        p = x["pid"]; k = cua(x["kenh"]) or unquote(x["handle"] or "").lower(); dang = cua(lich.get(p))
-        if p not in hop_le: bo[p] = "không còn hợp lệ"
+        p = x["pid"]; k = cua(x.get("kenh")) or unquote(x.get("handle") or "").lower(); dang = cua(lich.get(p))
+        if not k: bo[p] = "kế hoạch thiếu kênh"
+        elif p not in hop_le: bo[p] = "không còn hợp lệ"
         elif dang and dang != k: bo[p] = "đã đổi sang kênh khác"
         elif chu[k] - {p}: bo[p] = "kênh đã gắn cho nick khác"
         else: con.append(x)
@@ -216,7 +217,8 @@ def ghi_so(kh, tt):
                 tn_moi.append({"pid": x["pid"], "lon": x["lon"], "ngach": x["ngach"], "cid": x["cid"], "handle": x["handle"],
                                "kenh": x["kenh"], "chu_de": x["chu_de"], "sub": x["sub"], "ngay_gan": hom_nay})
             f.write(f"{x['kenh']}\tprofile {x['pid']}\tlay {hom_nay} (gan_kenh_moi)\n"); r["ghi"] = True; n += 1
-    json.dump(k, open(tep, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    import so_an_toan
+    so_an_toan.ghi(tep, k, 2)
     if tn_moi:
         import thi_nghiem_chu_de_lon as tn
         print(f"Thí nghiệm chủ đề lớn: ghi nhận {tn.ghi_nhan(tn_moi)} nick → {tn.TEP}")
@@ -283,8 +285,11 @@ if __name__ == "__main__":
     so = [a for a in sys.argv[1:] if not a.startswith("--")]
     if "--tiep-do-dang" in sys.argv:
         if dang_chay_khac(): print("Lượt gắn kênh khác đang chạy → chưa làm nốt"); sys.exit(0)
-        for t in luot_do_dang(): lam_not(t, "--that" in sys.argv, int(doc_cau_hinh().get("nick_moi_cho_ngay", 0) or 0))
-        sys.exit(0)
+        hong = 0
+        for t in luot_do_dang():   # 26/12: 1 thu muc hong khong lam dung cac thu muc sau
+            try: lam_not(t, "--that" in sys.argv, int(doc_cau_hinh().get("nick_moi_cho_ngay", 0) or 0))
+            except Exception as e: hong += 1; print(f"LÀM NỐT {os.path.basename(t)} lỗi: {e!r}"[:300])
+        sys.exit(1 if hong else 0)
     if not so: sys.exit(__doc__)
     pids = [int(x) for x in so[0].split(",") if x.strip()]
     thu_muc = os.path.join(DA, "data", "gan_kenh", dt.datetime.now().strftime("%d%m_%H%M"))

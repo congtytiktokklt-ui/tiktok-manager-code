@@ -21,7 +21,7 @@ from mcp import call
 from db_app import DB
 import soi_studio as ss
 from do_luot_xem import co_bop, chua_ro_bop, tep_do_xong
-import xep_gio
+import xep_gio, so_an_toan
 
 OUT = os.path.join(DA, "data", "dieu_tiet"); os.makedirs(OUT, exist_ok=True)
 TT, LOG = os.path.join(OUT, "trang_thai.json"), os.path.join(OUT, "log.txt")
@@ -139,14 +139,14 @@ def main():
         ok, r = luu_slot(pid, [giu])
         if ok:
             tt[str(pid)] = {"giam_luc": time.time(), "ngay": f"{dt.date.today()}", "slot_cu": slots, "slot_giu": giu, "ly_do": ly_do}
-            json.dump(tt, open(TT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            so_an_toan.ghi(TT, tt)
             ghi(f"#{pid}: GIẢM 2→1 bài/ngày, giữ {giu} ({ly_do})")
         else: ghi(f"#{pid}: LỖI lưu lịch, DB = {r}")
     for pid, e in tra:
         if ss.sat_gio_dang(lich[pid], 15): ghi(f"#{pid}: hoãn trả lại (sát giờ đăng)"); continue
         ok, r = luu_slot(pid, e["slot_cu"])
         if ok:
-            tt.pop(str(pid)); json.dump(tt, open(TT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            tt.pop(str(pid)); so_an_toan.ghi(TT, tt)
             ghi(f"#{pid}: TRẢ LẠI 2 bài/ngày {e['slot_cu']} (đã sạch ≥ {NGAY_GIAM_TOI_THIEU} ngày)")
         else: ghi(f"#{pid}: LỖI trả lịch, DB = {r}")
 

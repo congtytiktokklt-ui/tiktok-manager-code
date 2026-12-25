@@ -35,8 +35,11 @@ def _doc():
     try:
         with open(TEP, encoding="utf-8") as f:
             ds = json.load(f)
+        if not isinstance(ds, list): raise ValueError("khong phai danh sach")
     except FileNotFoundError:
         ds = []
+    except ValueError as loi:   # 26/12: mat dien luc ghi → tep hong; de rieng, coi nhu trong, khong lam dung moi script
+        os.replace(TEP, TEP + ".hong"); print(f"⚠ Sổ giữ chỗ hỏng ({loi}) → để riêng, bắt đầu sổ mới", file=sys.stderr); ds = []
     bay = datetime.now().isoformat(timespec="seconds")
     return [x for x in ds if x.get("het", "") > bay]   # bo cho giu da het han
 
@@ -44,7 +47,7 @@ def _doc():
 def _ghi(ds):
     tam = TEP + ".tmp"
     with open(tam, "w", encoding="utf-8") as f:
-        json.dump(ds, f, ensure_ascii=False, indent=1)
+        json.dump(ds, f, ensure_ascii=False, indent=1); f.flush(); os.fsync(f.fileno())
     os.replace(tam, TEP)
 
 

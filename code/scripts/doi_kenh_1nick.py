@@ -125,7 +125,8 @@ def ghi_so(x, t, ly_do):
         muc.update(moi); muc.pop("canh_bao", None); muc.pop("ngoai_le", None)
     else:
         k["phan_cong"].append({"profile_id": x["pid"], "tiktok": x["tiktok"], **moi})
-    json.dump(k, open(tep, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    import so_an_toan
+    so_an_toan.ghi(tep, k, 2)
     with open(os.path.join(DA, "data", "tim_link_2110", "link_DA_DUNG.txt"), "a", encoding="utf-8") as f:
         f.write(f"{x['kenh']}\tprofile {x['pid']}\t{x['tiktok']}\tlấy {datetime.now():%Y-%m-%d} ({ly_do})\n")
     t["ghi"] = True

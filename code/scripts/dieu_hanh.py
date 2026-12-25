@@ -104,8 +104,31 @@ def so_khung(raw):
     return 0
 
 
+def thieu_bai(c, ban, da_bu, nay):
+    """26/12: web truoc day chi noi phan DA dang bu nen ngay thieu 827 bai trong van gan on.
+    → {bai, nick, chua_bu: nick chua duoc thu bu}. Chi nick co bai loi hom nay va con it bai len hon so khung da qua."""
+    dau = nay.replace(hour=0, minute=0, second=0, microsecond=0).astimezone(dt.timezone.utc).isoformat()[:19]
+    ok, loi = Counter(), Counter()
+    for p, kq in c.execute("select profile_id,result from post_history where posted_at>=? and (result='success' or (result='failed' and source='scheduler'))", (dau,)):
+        (ok if kq == "success" else loi)[p] += 1
+    ra = dict(bai=0, nick=0, chua_bu=0); gio_nay = nay.strftime("%H:%M")
+    for p, raw in c.execute("select s.profile_id,s.time_slots from profile_schedules s join profiles p on s.profile_id=p.id where s.enabled=1 and p.deleted_at is null"):
+        if p in ban or not loi[p]: continue
+        try: qua = len({x for x in json.loads(raw or "[]") if isinstance(x, str) and x <= gio_nay})
+        except (ValueError, TypeError): continue
+        n = min(qua - ok[p], loi[p])
+        if n > 0: ra["bai"] += n; ra["nick"] += 1; ra["chua_bu"] += str(p) not in da_bu
+    return ra
+
+
+def ngay_so_lieu(fl, hom):
+    """26/12: tu nua dem toi luc quet xong (~8 gio) chua co so hom nay → dung so hom qua, khong hien 0 nick. Hom qua cung thieu thi giu hom nay."""
+    qua = hom - dt.timedelta(days=1); a, b = len(fl.get(hom.isoformat()) or {}), len(fl.get(qua.isoformat()) or {})
+    return qua if b and a < b / 2 else hom
+
+
 def tinh(c, fl, kv, nay, can_soi=None):
-    ngay = nay.date()
+    ngay = ngay_so_lieu(fl, nay.date())
     ban = acc_da_ban(c)
     lich = {p: so_khung(raw) for p, raw in c.execute(
         "select s.profile_id,s.time_slots from profile_schedules s join profiles p on s.profile_id=p.id "
@@ -168,6 +191,7 @@ def tinh(c, fl, kv, nay, can_soi=None):
     import muc_10k
     try:
         dich = muc_10k.tong_hop(lich,fl,ngay,kho,cuoi,luot,kv)
+        dich["con"] = (muc_10k.HAN - nay.date()).days
         dich["thu"] = muc_10k.giao_nhau(lich)
     except (Exception, SystemExit) as loi_do:
         dich = {"loi":type(loi_do).__name__}
@@ -177,9 +201,9 @@ def tinh(c, fl, kv, nay, can_soi=None):
     except (ValueError,TypeError,KeyError,OSError):
         dich["mo_bai"]=None
     try:
-        _, tt = muc_10k.doc_ngay(ngay)
+        _, tt = muc_10k.doc_ngay(nay.date())
         muc_10k.doi_chieu(c,tt)
-        bu = muc_10k.tinh_bu({p:x for p,x in tt.items() if int(p) not in ban})
+        bu = dict(muc_10k.tinh_bu({p:x for p,x in tt.items() if int(p) not in ban}), thieu=thieu_bai(c, ban, tt, nay))
     except (ValueError, OSError, KeyError):
         bu = None
     return dict(dich=dich, bu=bu, ngay=moc[0], bat=len(lich), da_do=len(gia), tu_1k=sum(1000<=x<10000 for x in gia),
@@ -199,6 +223,10 @@ def doc():
         suc = su_co_dang.doc(c, nay)
         d["su_co"] = dict(suc, han=su_co_dang.han_muc(suc))
         d["quy_tac"] = quy_tac()
+        try:
+            import nick_nam_im
+            d["nam_im"] = nick_nam_im.dem_web()
+        except (Exception, SystemExit): d["nam_im"] = None
         try:
             import gon_may
             d["kho_may"] = gon_may.hien_tai()

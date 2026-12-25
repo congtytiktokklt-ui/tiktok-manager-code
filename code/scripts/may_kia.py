@@ -25,7 +25,7 @@ import subprocess
 import sys
 
 if sys.stdout and hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8")
-S = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, S)
+S = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [S, os.path.dirname(S)]
 import cum  # noqa: E402
 
 NGUOI_DUNG = {"M1": "gleee", "M2": "8"}     # ten dang nhap Windows tung may
@@ -40,6 +40,8 @@ def _dia_chi(ma: str) -> str:
 
 def chay(ma: str, lenh: str, cho: int = 600) -> tuple[int, str]:
     """Chay `lenh` (PowerShell) o thu muc du an cua may `ma`. → (ma thoat, chu in ra)."""
+    from tool_profile.bao_ve_kenh import kieu_tu_dong   # 26/12: chot chan phien AI tu chay khong theo duoc sang may kia → cam han
+    if kieu_tu_dong(): raise SystemExit("MÁY TỰ CHẠY không được chạy lệnh ở máy kia. Đưa vào Cần quyết rồi dừng.")
     if ma not in NGUOI_DUNG: raise SystemExit(f"Chưa biết tên đăng nhập của {ma} (thêm vào NGUOI_DUNG trong scripts/may_kia.py)")
     ps = ("$ProgressPreference='SilentlyContinue'; [Console]::OutputEncoding=[Text.Encoding]::UTF8; $OutputEncoding=[Text.Encoding]::UTF8; "
           f"Set-Location -LiteralPath '{THU_MUC}' -ErrorAction Stop; "

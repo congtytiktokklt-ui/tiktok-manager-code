@@ -6,6 +6,7 @@ Nguoi dung duyet 20/12 ("duyet ca 2 ... dam bao nhung lan sau hoat dong muot"): 
 < NGUONG video, nap lai kenh cu khong du → doi_kenh_1nick CUNG CHU DE (khong tu doi chu de: nick ngon cam doi chu de 07/12).
 Bo qua: acc da ban / beta / nick bao ve / thi nghiem dang chay. Nick nhom DOI CHUNG A/B doi kenh (thi_nghiem_doi_kenh_1912)
 het video van phai co kenh moi → doi + ghi 'bo' khoi A/B (de C khong bi tinh sai la nick ngung dang).
+25/12: truoc khi doi, doi_kenh_1nick doc thang kenh cu tren YouTube (kenh_con_video.py): con video / van ra deu / khong doc duoc → GIU KENH.
 Goi tu doi_kenh_tu_dong.py (task 10:40 + 14:40) TRUOC phan nick chet view (nick het video = khong dang duoc gi, can hon).
     py -X utf8 scripts/doi_kenh_het_video.py          # THU: in danh sach
     py -X utf8 scripts/doi_kenh_het_video.py --that
@@ -77,6 +78,8 @@ def doi(p):
                         "--ly-do", "kênh cũ hết video (luật 20/12, người dùng duyệt)"],
                        capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=DA)
     out = r.stdout + r.stderr
+    giu = re.search(r"^GIỮ KÊNH: (.*)", out, re.M)
+    if giu: return {"xong": False, "giu": True, "ghi_chu": f"giữ kênh: {giu[1].strip()}"[:160]}
     if "Đã ghi sổ" not in out:
         return {"xong": False, "ghi_chu": (out.strip().splitlines() or [""])[-1][:160]}
     bat = bool(re.search(rf"{p} BẬT ok", out)); gc = ""
@@ -123,13 +126,15 @@ def main(that=None):
         with open(f + ".tmp", "w", encoding="utf-8") as g: json.dump(kq, g, ensure_ascii=False, indent=1)
         os.replace(f + ".tmp", f)
         print(f"#{p}: {kq[str(p)]}")
-    n = sum(1 for v in kq.values() if v.get("xong")); ket = [k for k, v in kq.items() if not v.get("xong")]
+    n = sum(1 for v in kq.values() if v.get("xong")); giu = [k for k, v in kq.items() if v.get("giu")]
+    ket = [k for k, v in kq.items() if not v.get("xong") and not v.get("giu")]
     try:
         import cho_duyet as cd
         d = cd.doc()
-        if ket or n:
+        if ket or n or giu:
             d["doi_kenh_het_video"] = {"viec": f"Luật thay kênh nick hết video ({dt.datetime.now():%d/%m}): xong {n} nick"
                                                + (f"; {len(ket)} nick chưa có kênh cùng chủ đề: #{', #'.join(ket[:15])} → kho kênh duyệt thiếu" if ket else "")
+                                               + (f"; giữ kênh cũ {len(giu)} nick vì kênh còn video hoặc chưa đọc được: #{', #'.join(giu[:15])}" if giu else "")
                                                + f". Chi tiết data/doi_kenh_het_video/{dt.datetime.now():%d%m}.json",
                                        "de_xuat": "Không cần làm gì — máy tự làm 10:40 + 14:40; kho kênh được AI duyệt thêm mỗi đêm.",
                                        "tu_ngay": f"{dt.date.today()}", "loai": "theo_doi"}

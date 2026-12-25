@@ -3162,17 +3162,17 @@
  "UCvPXiKxH-eH9xq-80vpgmKQ": [
   "bo",
   "@epichistorytv",
-  "Gemini AI (0.95): Handle and content description directly match Epic History TV."
+  "Gemini AI (0.9): Matches exact YouTube channel name and content description."
  ],
  "UC274PEnFIQktbCbxDzzS-7Q": [
   "bo",
   "@deeppocketmonster",
-  "Gemini AI (0.95): Matches Deep Pocket Monster YouTube channel."
+  "Gemini AI (0.95): Name and business email match the YouTube channel Deep Pocket Monster."
  ],
  "UCHUbS_UKnPBjJndXpTff4Sg": [
   "bo",
   "@woodsboundoutdoors",
-  "Gemini AI (0.95): Matches Woodsbound Outdoors name and bio reference."
+  "Gemini AI (0.95): Exact handle match and mentions the YouTube channel in bio."
  ],
  "UCE4k0zJyBQa-PFrclsUqEhw": [
   "bo",
@@ -3182,12 +3182,12 @@
  "UC4zNtKX3XTplYQWNFPorvXQ": [
   "bo",
   "@_kirincamp_",
-  "Gemini AI (0.95): Matches Kirin Camp channel name."
+  "Gemini AI (0.85): Matching channel name Kirin Camp"
  ],
  "UCLZnFlEl_FgKKy01icOAxoQ": [
   "bo",
   "@smokeebee_",
-  "Gemini AI (0.9): Exact match for SmokeeBee with high follower count matching niche"
+  "Gemini AI (0.9): Matching name SmokeeBee"
  ],
  "UC0SFwkGlQonlP69Lb9Gdb-w": [
   "giu",
@@ -3197,27 +3197,27 @@
  "UCTMIVn7v9e2r0tOr2cI2v5w": [
   "bo",
   "@bowmarbowhunting",
-  "Gemini AI (0.95): Explicitly mentions YouTube subscriber count and names in bio"
+  "Gemini AI (0.95): Exact match for Josh & Sarah Bowmar"
  ],
  "UCLgfWSKeXKKix3EuDOKb-ZA": [
   "bo",
   "@jjeverettrose",
-  "Gemini AI (0.95): Matching name, email, and content style (comedy skits)"
+  "Gemini AI (0.95): Exact match for JJEverettRose"
  ],
  "UCHjVCR-fV_X789MsE7GRFqQ": [
   "bo",
   "@guldies",
-  "Gemini AI (0.95): Exact handle and matching animator/plushie branding"
+  "Gemini AI (0.95): Exact match for Guldies"
  ],
  "UCJibHQKGbAb3PT6aCctYg2w": [
   "bo",
   "@official_lancethirtyacre",
-  "Gemini AI (0.95): Bio explicitly confirms identity as Lance Thirtyacre from YouTube"
+  "Gemini AI (0.95): Exact match for Lance Thirtyacre"
  ],
  "UC_tCuH9uVrUP-BqN4lSRwyg": [
   "bo",
   "@slimecicle",
-  "Gemini AI (0.95): Matches creator Slimecicle"
+  "Gemini AI (0.95): Matching Slimecicle brand"
  ],
  "UCL44k-cLrlsdr7PYuMU4yIw": [
   "bo",
@@ -3227,12 +3227,12 @@
  "UCTNGD4xzxWOWWNAoZnXxhbA": [
   "bo",
   "@vladimir_ncl",
-  "Gemini AI (0.9): Matches Vlad Ncl channel branding"
+  "Gemini AI (0.9): Matching Vlad Ncl & Natalia"
  ],
  "UC02ZfEFODvZ7UZKYNX1q3rA": [
   "bo",
   "@maskmagik",
-  "Gemini AI (0.85): Matching email domain and magic reveal niche"
+  "Gemini AI (0.9): Matching Magic Tricks Revealed branding"
  ],
  "UCzRqgmYXlmnkpFuJ8pbUCzQ": [
   "giu",
@@ -3242,17 +3242,17 @@
  "UCv7tyVGWpJMiPIQXBHQ308Q": [
   "bo",
   "@diycraftstvofficial",
-  "Gemini AI (0.9): Matches DIY Crafts TV name and content niche"
+  "Gemini AI (0.9): Exact match for DIY Crafts TV"
  ],
  "UCIJsf5YCQmi6gN_uEcAH0ng": [
   "bo",
   "@kl_cool_gadgets",
-  "Gemini AI (0.95): Exact match for KL Cool Gadgets brand"
+  "Gemini AI (0.95): Exact match for KL Cool Gadgets"
  ],
  "UCthLVzVcZnGrdYT3yPUl0dw": [
   "bo",
   "@nevermyfault1",
-  "Gemini AI (0.95): Matching management email and channel name"
+  "Gemini AI (0.95): Exact match for NeverMyFault"
  ],
  "UCBS1NUWY7oC6FFHaXQy4zAA": [
   "bo",

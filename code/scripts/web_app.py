@@ -788,7 +788,7 @@ let dangQuyet=0;
 // 25/12: ban nang cap may tu soan ban dem — xem anh truoc/sau roi Ap dung | Bo, ap roi van quay lai duoc
 let NC={};const anhNC=(g,ma,t)=>`<a href="${g}/app/api/nang-cap-anh?ma=${ma}&ten=${t}" target="_blank" rel="noopener"><img loading="lazy" alt="Màn hình ${t==='sau'?'sau':'trước'} khi đổi" src="${g}/app/api/nang-cap-anh?ma=${ma}&ten=${t}"></a>`;
 function taiNC(){if(!ADMIN)return;Promise.all(DS_MAY.map(m=>fetch(m.goc+'/app/api/nang-cap',{cache:'no-store',redirect:'manual'}).then(r=>r.ok?r.json():null).then(d=>{if(d)NC[m.ma]=d}).catch(()=>{}))).then(()=>tai())}
-const theNC=x=>{const n=NC[x.m.ma]?.cho?.[x.nc]||{},o=(t,k)=>`<div><b>${t}</b><p>${e(n[k])}</p>${n.anh?anhNC(x.m.goc,x.nc,k):''}</div>`;
+const theNC=x=>{const cho=ADMIN&&!NC[x.m.ma],n=NC[x.m.ma]?.cho?.[x.nc]||(cho?{ten:x.viec.replace('Bản nâng cấp mới: ',''),vi_sao:x.de_xuat}:{}),o=(t,k)=>`<div><b>${t}</b><p>${cho?'Đang mở…':e(n[k])}</p>${cho?'<i class="cho"></i>':n.anh?anhNC(x.m.goc,x.nc,k):''}</div>`;
  return `<div class="the"><div class="nho">🌙 Máy tự soạn đêm ${e(x.nc.slice(0,2)+'/'+x.nc.slice(2,4))}, chưa áp dụng</div><div style="margin:4px 0 6px"><b>${e(n.ten||x.viec)}</b></div><div class="nho">Vì sao: ${e(n.vi_sao||x.de_xuat)}</div>${n.ten?`<div class="nc2">${o('Trước','truoc')}${o('Sau','sau')}</div>${n.rui_ro?`<div class="nho">Cần để ý: ${e(n.rui_ro)}</div>`:''}`:''}
  ${ADMIN?`<div id="q-${e(x.m.ma)}-${e(x.k)}"><button class="nut" onclick="quyet('${x.m.goc}','${x.m.ma}','${x.k}','dong_y',1)">✅ Áp dụng</button> <button class="nut phu" onclick="quyet('${x.m.goc}','${x.m.ma}','${x.k}','khong',1)">✖ Bỏ</button> <a class="nut phu" href="${x.m.goc}/chat?nhap=${encodeURIComponent('Về bản nâng cấp đêm "'+(n.ten||x.viec)+'" (mã '+x.nc+'): ')}">💬 Bàn</a></div>`:''}</div>`};
 const quaNC=()=>{const l=DS_MAY.flatMap(m=>(NC[m.ma]?.qua||[]).map(v=>({...v,m})));return l.length?`<details class="the" data-k="ncqua"><summary>Bản nâng cấp trước (${l.length})</summary>${l.map(v=>`<div class="dong"><small>${e(v.luc)} · ${e(v.tt_chu)}</small><br><b>${e(v.ten||'Chưa đặt tên')}</b>${v.ly_do?`<div class="nho">${e(v.ly_do)}</div>`:''}${v.tt==='ap'?` <button class="nut phu" onclick="luiNC(this,'${v.m.goc}','${v.ma}')">↩️ Quay lại bản cũ</button>`:''}</div>`).join('')}</details>`:''};
@@ -826,7 +826,7 @@ tai();taiNC();setInterval(taiKhiMo,30000);document.addEventListener('visibilityc
 
 
 def trang_can_quyet(admin: bool, qua_internet: bool) -> bytes:
-    return khung("Cần quyết", '<div id="noi"><div class="tai">Đang tải…</div></div>', "quyet", admin, qua_internet, js=JS_QUYET, css_them=".the{overflow-wrap:anywhere}.nc2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.nc2 p{margin:2px 0 6px;font-size:14px;line-height:1.4}.nc2 img{width:100%;max-height:340px;object-fit:cover;object-position:top;border:1px solid #dbe3ea;border-radius:10px;display:block}")
+    return khung("Cần quyết", '<div id="noi"><div class="tai">Đang tải…</div></div>', "quyet", admin, qua_internet, js=JS_QUYET, css_them=".the{overflow-wrap:anywhere}.nc2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.nc2 p{margin:2px 0 6px;font-size:14px;line-height:1.4;min-height:40px}.nc2 .cho{display:block;height:340px}.nc2 img{width:100%;height:340px;object-fit:cover;object-position:top;border:1px solid #dbe3ea;border-radius:10px;display:block}")
 
 
 # ---------- trang Them ----------

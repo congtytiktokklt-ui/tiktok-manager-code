@@ -282,6 +282,56 @@ class ThuGemini(unittest.TestCase):
         self.chan(g, "gemini_goi", lambda *a, **b: (None, "", ""))
         g.hieu_kenh_mau("kenh nhu nay", [k])    # khong duoc KeyError
 
+    def test_gemini_tu_luot(self):
+        """25/12: Gemini tu lai; ma la, viec trung, qua tran deu bi bo; vi du bia khong lot vao bai hoc."""
+        import luot_youtube as l
+        v = lambda i, c, view: dict(id=i, cid=c, kenh=c, title="t" + i, view=view, giay=20, ngay="2026-12-01")
+        goi = []
+        self.chan(l, "tim", lambda q: goi.append(q) or [v("a", "A", 5), v("b", "B", 9)])
+        self.chan(l, "luot_bang_tin", lambda i: [v("c", "C", 100)])
+        self.chan(l, "xem", lambda *a: {"da_xem_duoc": True, "thay_gi": "x"})
+        tl = [{"nhan_dinh": "n1", "viec": [{"c": "tim", "q": "x"}, {"c": "tim", "q": "x"}, {"c": "xem", "v": "v99"}, {"c": "xoa", "q": "x"}, "hong"]},
+              {"nhan_dinh": "n2", "viec": [{"c": "tim", "q": "x"}, {"c": "luot", "v": "v1"}] + [{"c": "xem", "v": f"v{i}"} for i in (1, 2)], "kenh_hay": ["k1", "k77"]},
+              {"nhan_dinh": "n3", "viec": [], "xong": True}]
+        self.chan(g, "gemini_goi", lambda *a, **k: (tl.pop(0), "", ""))
+        s = l.luot("de", vong=5)
+        self.assertEqual(goi, ["x"])
+        self.assertEqual(s.da_lam, ["tim x", "luot v1", "xem v1", "xem v2"])
+        self.assertEqual([k["cid"] for k in s.ung_vien()], ["A", "C", "B"])
+        self.chan(g, "gemini_goi", lambda *a, **k: ({"tom_tat": "hay (v1)", "cong_thuc": [{"ten": "c", "vi_du": ["v3", "v9"]}]}, "", ""))
+        b = l.ket_luan(s, "de")
+        self.assertEqual((b["tom_tat"], [x["id"] for x in b["cong_thuc"][0]["vi_du"]], b["so"]["xem"]), ("hay", ["c"], 2))
+
+    def test_luot_nhieu_dot_toi_khi_du_kenh(self):
+        import luot_youtube as l
+        self.chan(g, "_viec_giao", [True])
+        self.chan(l, "ket_luan", lambda *a: {"tom_tat": "ok"})
+        phan = []
+        def luot(de, so=None, phan_hoi="", **k):
+            phan.append(phan_hoi); so = so or l.So()
+            so.them([dict(id=f"i{len(phan)}{j}", cid=f"L{len(phan)}{j}", kenh="x", title="t", view=9, giay=9, ngay="") for j in range(2)])
+            return so
+        self.chan(l, "luot", luot)
+        self.chan(g, "do_nhieu_kenh", lambda ds, v, n: [{**k, **kenh(k["cid"])} for k in ds])
+        r = self.tim(so=3)
+        self.assertEqual((len(phan), phan[0]), (2, ""))
+        self.assertIn("3 channels usable", phan[1])
+        self.assertEqual((r["thong_ke"]["dat"], r["bai_hoc"]["tom_tat"]), (6, "ok"))
+        phan.clear(); self.tim(False)
+        self.assertEqual(len(phan), 1)
+
+    def test_video_thu_ba_phan_xu(self):
+        k3 = dict(cid="A", handle="@a", ten="A", video_mau=[dict(url=f"A{i}", view=i) for i in (1, 2, 3)])
+        self.chan(g, "xem_video", lambda url, *a, **k: video(url=url, kieu_noi_dung="talking_head" if url == "A3" else "asmr", dung_chu_de=True, dat=url != "A3"))
+        self.assertTrue(g.xem_kenh("A", thong_tin=k3, de_bai="x")["dat"])
+        self.chan(g, "xem_video", lambda url, *a, **k: video(url=url, dung_chu_de=url == "A3"))
+        self.assertTrue(g.xem_kenh("A", thong_tin=k3, de_bai="x")["lech"])
+
+    def test_luot_tu_do(self):
+        self.assertTrue(g.la_luot_tu_do("Lướt YouTube tự do 25/12"))
+        self.assertTrue(g.la_luot_tu_do("tự lướt ytb"))
+        self.assertFalse(g.la_luot_tu_do("lướt sóng"))
+
     def test_gon_hang_doi(self):
         v = lambda t, x="": dict(noi_dung="a", luc="1", trang_thai=t, xong_luc=x)
         g._ghi_json(g.HANG_DOI, {"ds": [v("xong", "1"), v("dang_chay"), dict(noi_dung="b", luc="2", trang_thai="cho"), v("xong", "2"), v("cho")]})

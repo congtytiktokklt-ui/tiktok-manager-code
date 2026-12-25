@@ -280,7 +280,9 @@ def _chay_gemini(cid: str, chu: str, ls_cu: list[dict]) -> None:
     m = c["tin"][-1]
     try:
         import gemini_youtube as gy
-        kq, loi = gy.chat_nhanh(chu, ls_cu), False
+        def bao(buoc: str) -> None:
+            with _khoa: m["buoc"] = buoc; c["sua"] = time.time()
+        kq, loi = gy.chat_nhanh(chu, ls_cu, bao), False
     except Exception as e:
         kq, loi = f"⚠ Gemini lỗi: {e}", True
     try:

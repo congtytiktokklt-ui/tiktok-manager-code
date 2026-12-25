@@ -401,7 +401,7 @@ main{overflow-wrap:anywhere}main>.chon,main>#noi{max-width:1180px;margin-inline:
 .gm form input{display:block;width:100%;box-sizing:border-box;min-height:48px;padding:10px 12px;border:1px solid #94a3b8;border-radius:10px;font-size:16px;margin:8px 0}
 .gm form .nut{width:100%;min-height:48px;font-size:16px}#gm_tb:not(:empty){margin-top:10px;font-size:14px;color:#0f172a}
 .gm .nut{min-height:44px;cursor:pointer}.gm .nut:disabled{opacity:.55}.gm-k{padding:12px 0;border-top:1px solid #f1f5f9;line-height:1.5}.gm h2+.gm-k,.gm h2+.gm-v{border-top:0}
-.gm-nut{display:flex;gap:8px}.gm-nut .nut{flex:1}.gm-v{border-top:1px solid #f1f5f9}.gm summary{min-height:48px;line-height:1.6}
+.gm-ul{margin:4px 0;padding-left:20px;line-height:1.5}.gm-nut{display:flex;gap:8px}.gm-nut .nut{flex:1}.gm-v{border-top:1px solid #f1f5f9}.gm summary{min-height:48px;line-height:1.6}
 """
 
 from web_thi_nghiem import JS_TN  # noqa: E402  (22/12: muc Thu nghiem, ham veTN)
@@ -527,6 +527,10 @@ function gmKenh(k,x,phu){   // k = kenh trong ket qua, x = ban ghi duyet (co nut
  ${q?`<span class="nhan ${q==='ok'||q==='dung'?'n-thang':'n-ngang'}">${{ok:'✅ Đã chọn dùng',dung:'✅ Đang có nick dùng',khong:'Không dùng được'}[q]||'Đã bỏ'}</span>${q==='khong'&&x.vuong?` <small>${e(x.vuong)}</small>`:''}`
   :x&&x.dat&&ADMIN?`<div class="gm-nut"><button class="nut" onclick="duyetGm('${x.goc}','${e(x.cid)}','ok')">✅ Dùng</button><button class="nut phu" onclick="duyetGm('${x.goc}','${e(x.cid)}','bo')">✖ Bỏ</button></div>`:''}
  ${t.tb?`<div class="nho" role="status">${e(t.tb)}</div>`:''}</div>`}
+// 25/12: bai hoc Gemini rut ra sau khi tu luot YouTube, vi du bam vao xem duoc
+function gmHoc(b){if(!b)return'';const s=b.so||{},ds=(t,l)=>(l||[]).length?`<h3>${t}</h3><ul class="gm-ul">${l.map(x=>`<li>${e(x)}</li>`).join('')}</ul>`:'';
+ return `<h3>Gemini rút ra</h3><div>${e(b.tom_tat)}</div>${(b.cong_thuc||[]).map(c=>`<div class="gm-k"><b>${e(c.ten)}</b><div class="nho">${e(c.vi_sao)}</div>${(c.vi_du||[]).map(v=>`<div class="nho">▶ <a href="https://www.youtube.com/shorts/${encodeURIComponent(v.id)}" target="_blank" rel="noopener">${e(v.ten)}</a> · ${f(v.view)} view</div>`).join('')}</div>`).join('')}
+ ${ds('Ngách nên thử',b.ngach_nen_thu)}${ds('Nên tránh',b.nen_tranh)}<div class="nho">Dựa trên ${f(s.video||0)} video đã lướt, ${f(s.xem||0)} video xem kỹ.</div>`}
 function veGM(ds){
  const st=(ds.find(x=>x&&x.trang_thai)||{}).trang_thai||{},g4=st.gemini4||{},qt=st.yt_quota||{};
  const khs=new Map();ds.forEach((d,i)=>d&&(d.kenh_xem||[]).forEach(x=>{const c=khs.get(x.cid);if(!c||(!c.quyet&&x.quyet)||(!!c.quyet===!!x.quyet&&(x.luc||'')>(c.luc||'')))khs.set(x.cid,{...x,may:DS_MAY[i].ma,goc:DS_MAY[i].goc})}));
@@ -545,6 +549,7 @@ function veGM(ds){
   ${tk.length?`<h3>Để tham khảo, không đăng được</h3>${tk.map(c=>gmKenh(c,null,c.ly_do)).join('')}`:''}
   ${kho.length?`<h3>Đã có sẵn trong kho</h3><div class="nho">${kho.map(gmLink).join(' · ')}</div>`:''}
   ${!dat.length&&!tk.length?`<div class="nho">${e(x.ket_qua||'')}</div>`:''}
+  ${gmHoc(x.bai_hoc)}
   ${x.nhan_xet?`<h3>Gemini nhận xét</h3><div class="nho">${e(x.nhan_xet)}</div>`:''}
   <details data-k="gmc-${e(k)}"><summary>Máy đã tìm thế nào</summary><div class="nho">${e(x.ket_qua||'')}${x.tu_khoa?'<br>Từ khóa: '+e(x.tu_khoa.join(' · ')):''}${lech.length?'<br>Lệch đề: '+lech.map(c=>e(c.handle)+' ('+e(c.ly_do)+')').join('; '):''}</div></details>
   ${ADMIN?`<button class="nut phu" onclick="giaoGm(this,${e(JSON.stringify(x.noi_dung))})">🔄 Tìm lại</button>`:''}</details>`};
@@ -588,7 +593,7 @@ function giaoGm(nut,v){if(nut.disabled)return;nut.disabled=true;gmBao('⏳ Đang
 function themGm(ev){ev.preventDefault();const o=$('#gm_in'),v=o.value.trim();if(!v){o.focus();return}
  const p=giaoGm(ev.target.querySelector('button'),v);if(p)p.then(ok=>{if(ok&&o.value.trim()===v){o.value='';o.blur()}})}
 function moGM(){const noi=$('#noi');if($('#gm_than'))return;noi._h=null;noi.dataset.muc='gm';
- noi.innerHTML=`<div class="gm">${ADMIN?`<form class="the" onsubmit="themGm(event)"><h2>Tìm kênh theo chủ đề</h2><input id="gm_in" maxlength="300" enterkeyhint="search" autocomplete="off" placeholder="Ví dụ: sửa đồ cũ" aria-label="Chủ đề hoặc link kênh"><div class="nho">Gõ chủ đề, hoặc dán link kênh YouTube để tìm kênh giống vậy.</div><button class="nut">Tìm kênh</button><div id="gm_tb" class="nho" role="status"></div></form>`:''}<div id="gm_than"><div class="tai">Đang tải…</div></div></div>`}
+ noi.innerHTML=`<div class="gm">${ADMIN?`<form class="the" onsubmit="themGm(event)"><h2>Tìm kênh theo chủ đề</h2><input id="gm_in" maxlength="300" enterkeyhint="search" autocomplete="off" placeholder="Ví dụ: sửa đồ cũ" aria-label="Chủ đề hoặc link kênh"><div class="nho">Gõ chủ đề, dán link kênh YouTube để tìm kênh giống vậy, hoặc gõ “lướt youtube” để Gemini tự đi tìm thứ đang nổi.</div><button class="nut">Tìm kênh</button><div id="gm_tb" class="nho" role="status"></div></form>`:''}<div id="gm_than"><div class="tai">Đang tải…</div></div></div>`}
 function ve(){const api={cd:'chu-de',tn:'thi-nghiem',gm:'gemini'}[MUC]||'chu-de';const k=MUC;
  const fn={cd:veCD,tn:veTN}[k]||veCD;
  if(k==='gm'){moGM();if(GMD)gmVe();
@@ -793,7 +798,7 @@ def gemini_them_viec(kieu: str, noi_dung: str, ai: str = "") -> dict:
                              cwd=DA, stdout=log, stderr=subprocess.STDOUT, creationflags=0x08000000)
     except OSError:
         return {"ok": True, "tb": "Đã nhận nhưng chưa chạy ngay được, máy sẽ làm tối nay."}
-    return {"ok": True, "tb": "Đã nhận, đang chạy. Thường mất 2–10 phút, trang tự cập nhật."}
+    return {"ok": True, "tb": "Đã nhận, đang chạy. Gemini tự lướt YouTube nên mất khoảng 10–35 phút, trang tự cập nhật."}
 
 
 def ten_js() -> str:

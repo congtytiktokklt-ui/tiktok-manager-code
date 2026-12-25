@@ -6,7 +6,7 @@ video dai) → van tinh la het → doi kenh oan. Gio: doc THANG kenh tren YouTub
     from kenh_con_video import xem                     # → {"het": bool, "ly_do": str, ...}
 GIU kenh (het=False) khi: khong doc duoc kenh | con du video app chua nap | kenh van ra deu (>= nua so bai nick dang moi ngay).
 """
-import datetime as dt, json, os, re, subprocess, sys, urllib.request
+import datetime as dt, json, os, re, subprocess, sys, time, urllib.request
 S = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, S)
 if sys.stdout and hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 
@@ -32,6 +32,18 @@ def doc_tab(goc, tab):
     if r.returncode != 0:   # doc do dang cung tinh la khong doc duoc, tru khi YouTube noi ro kenh/tab khong co
         return ([], None) if not dong and any(x in (r.stderr or "") for x in TRONG_THAT) else (None, None)
     return [d[0] for d in dong], next((d[1] for d in dong if len(d) > 1 and d[1].startswith("UC")), None)
+
+
+def doc_kenh(goc, tabs, lan=2):
+    """Doc 'lan' lan roi gop: YouTube co luc tra danh sach THIEU ma khong bao loi (25/12 @Army_Vibes_YT: 19 roi 49). Lan nao hong → None."""
+    ids, cid = {}, None
+    for i in range(lan):
+        if i: time.sleep(3)
+        for tab in tabs:
+            them, k = doc_tab(goc, tab)
+            if them is None: return None, None
+            ids.update(dict.fromkeys(them)); cid = cid or k
+    return list(ids), cid
 
 
 def ngay_ra(cid):
@@ -77,11 +89,8 @@ def xem(pid):
     finally: c.close()
     goc = goc_kenh(r[0])
     if not goc: return {"het": False, "ly_do": f"không nhận ra link kênh cũ {r[0]!r}"} if r[0] else {"het": True, "ly_do": "nick chưa có kênh"}
-    ids, cid = [], None
-    for tab in {"short": ("shorts",), "video": ("videos",)}.get(r[1], ("shorts", "videos")):
-        them, k = doc_tab(goc, tab)
-        if them is None: return {"het": False, "ly_do": "không đọc được kênh cũ trên YouTube, lượt sau xem lại"}
-        ids += them; cid = cid or k
+    ids, cid = doc_kenh(goc, {"short": ("shorts",), "video": ("videos",)}.get(r[1], ("shorts", "videos")))
+    if ids is None: return {"het": False, "ly_do": "không đọc được kênh cũ trên YouTube, lượt sau xem lại"}
     return ket_luan(cho, len(json.loads(r[2] or "[]")), ids, biet, ngay_ra(cid) if cid else None)
 
 

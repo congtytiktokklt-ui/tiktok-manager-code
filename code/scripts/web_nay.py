@@ -219,7 +219,7 @@ const hNick=(x,i,phai,ghi)=>`<a class="hang" href="/nick?may=${x.may}&id=${x.pid
 const hVid=(x,i,no)=>`<a class="hang" ${x.at?`href="https://www.tiktok.com/@${encodeURIComponent(x.at)}/video/${e(x.ma)}" target="_blank" rel="noopener"`:''}><i>${i+1}</i><span class="g"><b>${e((x.chu||'').replace(/#\S+/g,'').trim()||'Không rõ tiêu đề')}</b><small>${x.may} #${x.pid}${x.at?' · @'+e(x.at):''}</small></span><span class="p"><b>${gon(x.xem)}</b><small class="${no?'len':''}">${no?'+'+gon(x.tang):ngv(x.tao)}</small></span></a>`;
 // bieu do cot 14 ngay, cong cac may. Ngay thieu 1 may (may do truoc do da co so) → cot nhat, khong gia vo la tong.
 let cotChon=null;
-function cot(vt,may=''){const LM=MA.filter(m=>!may||m===may), n=new Map();MA.forEach(m=>(D[m]?.ngay14||[]).forEach(r=>{if(!n.has(r[0]))n.set(r[0],{});if(r[vt]!=null)n.get(r[0])[m]=r[vt]}));
+function cot(vt,may=''){const LM=MA.filter(m=>!may||m===may),n=new Map();MA.forEach(m=>(D[m]?.ngay14||[]).forEach(r=>{if(!n.has(r[0]))n.set(r[0],{});if(r[vt]!=null)n.get(r[0])[m]=r[vt]}));
  const N=[...n.keys()].sort().slice(-14),dau={};LM.forEach(m=>dau[m]=N.find(d=>n.get(d)[m]!=null));
  return N.map(d=>{const v=n.get(d),k=LM.filter(m=>v[m]!=null);return{d,rieng:v,v:k.length?k.reduce((a,m)=>a+v[m],0):null,thieu:LM.filter(m=>!D[m]?.ngay14||dau[m]&&d>=dau[m]&&v[m]==null)}})}
 function bieuDo(vt,ten,may=''){const so=v=>v==null?'chưa có số':cong(v).replace(/^\+/,vt===3?'':'+'),c=cot(vt,may),mx=Math.max(1,...c.map(x=>x.v||0)),W=336,H=112,b=W/Math.max(c.length,1),i=cotChon!=null&&c[cotChon]?cotChon:c.length-1,x=c[i];

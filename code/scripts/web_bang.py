@@ -990,7 +990,7 @@ class XuLy(BaseHTTPRequestHandler):
             except ValueError as loi: r = {"tb": str(loi)}
             return self._gui(200, json.dumps(r, ensure_ascii=False).encode(), "application/json; charset=utf-8")
         f = {k: v[0] for k, v in parse_qs(than.decode("utf-8", "replace")).items()}
-        if u.path in ("/app/api/quyet", "/app/api/lenh", "/app/api/gemini-duyet", "/app/api/gemini-them-viec", "/app/api/thong-bao"):   # 12/12: web nhieu quyen — CHI ADMIN (noi bo = tin cay)
+        if u.path in ("/app/api/quyet", "/app/api/lenh", "/app/api/gemini-duyet", "/app/api/gemini-them-viec", "/app/api/thong-bao", "/app/api/key"):   # 12/12: web nhieu quyen — CHI ADMIN (noi bo = tin cay)
             ai = "noi_bo"
             if net:
                 x = web_quyen.tra(self._cookie())
@@ -1003,6 +1003,9 @@ class XuLy(BaseHTTPRequestHandler):
                      if u.path == "/app/api/gemini-duyet"
                      else wa.gemini_them_viec(f.get("kieu", "chu_de"), f.get("noi_dung", ""), ai))
                 return self._gui(200, json.dumps(r, ensure_ascii=False).encode(), "application/json; charset=utf-8")
+            if u.path == "/app/api/key":   # 25/12: ghi so test / them key
+                import web_key
+                return self._gui(200, json.dumps(web_key.luu(f), ensure_ascii=False).encode(), "application/json; charset=utf-8")
             if u.path == "/app/api/thong-bao":   # 23/12: dien thoai dang ky nhan thong bao day, gui luon 1 tin thu
                 import thong_bao as tb
                 loi = tb.dang_ky(f.get("endpoint", ""), f.get("p256dh", ""), f.get("auth", ""), ai)
@@ -1114,7 +1117,7 @@ class XuLy(BaseHTTPRequestHandler):
             u = urlparse(con)
         if u.path in DUONG_WEB_CU or u.path in DUONG_GOP: return self._chuyen(DUONG_GOP.get(u.path, "/app"))
         if u.path in ("/app", "/chi-tiet", "/app/api/nay", "/app/api/hom-nay", "/can-quyet", "/them", "/app/api/live", "/app/api/do", "/nghien-cuu",
-                      "/app/api/thi-nghiem", "/app/api/chu-de", "/app/api/phat-hien", "/app/api/lo", "/app/api/gemini", "/app/api/han-muc", "/app/api/thong-bao"):   # 12/12: app dien thoai
+                      "/app/api/thi-nghiem", "/app/api/chu-de", "/app/api/phat-hien", "/app/api/key", "/app/api/lo", "/app/api/gemini", "/app/api/han-muc", "/app/api/thong-bao"):   # 12/12: app dien thoai
             import web_app as wa
             net = self._qua_net(); ad = (not net) or getattr(self, "_vai", None) == "chu"
             if u.path == "/app/api/live": return self._gui(200, json.dumps(wa.live(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
@@ -1124,6 +1127,9 @@ class XuLy(BaseHTTPRequestHandler):
                 return self._gui(200, json.dumps({"khoa": tb.khoa_cong()}).encode(), "application/json; charset=utf-8")
             if u.path == "/app/api/gemini" and not ad: return self._gui(403, b"403", "text/plain")   # 22/12: co thong tin cau hinh may
             if u.path == "/app/api/gemini": return self._gui(200, json.dumps(wa.du_lieu_gemini(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
+            if u.path == "/app/api/key":
+                import key_beta
+                return self._gui(200, json.dumps(key_beta.cho_web(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
             if u.path == "/app/api/phat-hien":   # 25/12: ?rieng=1 = so tho may nay (may kia goi), khong co = da gop ca cum
                 import phat_hien
                 return self._gui(200, json.dumps(phat_hien.rieng() if parse_qs(u.query).get("rieng") else phat_hien.cho_web(), ensure_ascii=False).encode(), "application/json; charset=utf-8")

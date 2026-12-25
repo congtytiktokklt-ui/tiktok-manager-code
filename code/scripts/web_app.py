@@ -405,11 +405,12 @@ main{overflow-wrap:anywhere}main>.chon,main>#noi{max-width:1180px;margin-inline:
 """
 
 from web_phat_hien import CSS_PH, JS_PH  # noqa: E402  (25/12: muc Phat hien xay lai, ham vePH)
+from web_key import CSS_KEY, JS_KEY  # noqa: E402  (25/12: muc Key, ham veKey)
 from web_thi_nghiem import JS_TN  # noqa: E402  (22/12: muc Thu nghiem, ham veTN)
 JS_NC = r"""
 const f=(n,d=0)=>n==null?'–':Number(n).toLocaleString('vi-VN',{maximumFractionDigits:d}),$=s=>document.querySelector(s),
  e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let MUC=new URLSearchParams(location.search).get('muc')||localStorage.nc_muc,DL={};if(!['cd','tn','ph',...(ADMIN?['gm']:[])].includes(MUC))MUC='cd';
+let MUC=new URLSearchParams(location.search).get('muc')||localStorage.nc_muc,DL={};if(!['key','cd','tn','ph',...(ADMIN?['gm']:[])].includes(MUC))MUC='key';
 const NHAN={thang:['✅ THẮNG','n-thang'],thua:['❌ THUA','n-thua'],trai_chieu:['↕ Trái chiều','n-ngang'],ngang:['Chưa rõ khác biệt','n-ngang'],
  lech_san:['⚖️ Hai nhóm lệch sẵn, chưa kết luận được','n-ngang'],dinh_cheo:['Dính thử nghiệm khác, chưa kết luận được','n-ngang'],
  som_thang:['↗ Nghiêng thắng (chưa đủ ngày)','n-som'],som_thua:['↘ Nghiêng thua (chưa đủ ngày)','n-som'],som_trai_chieu:['↕ Trái chiều (sớm)','n-som'],
@@ -595,8 +596,8 @@ function themGm(ev){ev.preventDefault();const o=$('#gm_in'),v=o.value.trim();if(
  const p=giaoGm(ev.target.querySelector('button'),v);if(p)p.then(ok=>{if(ok&&o.value.trim()===v){o.value='';o.blur()}})}
 function moGM(){const noi=$('#noi');if($('#gm_than'))return;noi._h=null;noi.dataset.muc='gm';
  noi.innerHTML=`<div class="gm">${ADMIN?`<form class="the" onsubmit="themGm(event)"><h2>Tìm kênh theo chủ đề</h2><input id="gm_in" maxlength="300" enterkeyhint="search" autocomplete="off" placeholder="Ví dụ: sửa đồ cũ" aria-label="Chủ đề hoặc link kênh"><div class="nho">Gõ chủ đề, dán link kênh YouTube để tìm kênh giống vậy, hoặc gõ “lướt youtube” để Gemini tự đi tìm thứ đang nổi.</div><button class="nut">Tìm kênh</button><div id="gm_tb" class="nho" role="status"></div></form>`:''}<div id="gm_than"><div class="tai">Đang tải…</div></div></div>`}
-function ve(){const api={cd:'chu-de',tn:'thi-nghiem',ph:'phat-hien',gm:'gemini'}[MUC]||'chu-de';const k=MUC;
- const fn={cd:veCD,tn:veTN,ph:d=>'<div class="ph">'+vePH(d)+'</div>'}[k]||veCD;
+function ve(){const api={key:'key',cd:'chu-de',tn:'thi-nghiem',ph:'phat-hien',gm:'gemini'}[MUC]||'chu-de';const k=MUC;
+ const fn={key:veKey,cd:veCD,tn:veTN,ph:d=>'<div class="ph">'+vePH(d)+'</div>'}[k]||veCD;
  if(k==='gm'){moGM();if(GMD)gmVe();
   layMay(api,ds=>{if(!ds.some(Boolean)){if(!GMD)dat('#gm_than','<div class="the">Chưa nhận được dữ liệu từ máy. <button class="nut" onclick="ve()">Thử lại</button></div>');return}
    GMD=ds.map((d,i)=>d||(GMD&&GMD[i])||null);gmVe();gmHoi()});return}
@@ -604,7 +605,7 @@ function ve(){const api={cd:'chu-de',tn:'thi-nghiem',ph:'phat-hien',gm:'gemini'}
  if(DL[k]){$('#noi').dataset.muc=k;dat('#noi',fn(DL[k]),1);return}
  const noi=$('#noi');
  if(noi.dataset.muc!==k){noi.dataset.muc=k;noi._h=null;noi.innerHTML='<div class="tai">Đang tính…</div>'}
- layMay(api,ds=>{if(ds.every(Boolean))DL[k]=ds;if(MUC===k)dat('#noi',ds.some(Boolean)?(ds.every(Boolean)||k==='ph'?'':'<div class="the danh-sach">Thiếu dữ liệu từ một máy. Chọn lại mục này để thử lại.</div>')+fn(ds):'<div class="the">Chưa nhận được dữ liệu. Chọn lại mục để thử.</div>')})}
+ layMay(api,ds=>{if(ds.every(Boolean))DL[k]=ds;if(MUC===k)dat('#noi',ds.some(Boolean)?(ds.every(Boolean)||k==='ph'||k==='key'?'':'<div class="the danh-sach">Thiếu dữ liệu từ một máy. Chọn lại mục này để thử lại.</div>')+fn(ds):'<div class="the">Chưa nhận được dữ liệu. Chọn lại mục để thử.</div>')})}
 document.querySelectorAll('.chon button').forEach(b=>b.onclick=()=>chon(b.dataset.m));chon(MUC);
 setInterval(()=>{if(document.visibilityState==='visible'){DL={};ve()}},600000);
 """
@@ -817,9 +818,9 @@ def ten_js() -> str:
 
 
 def trang_nghien_cuu(admin: bool, qua_internet: bool) -> bytes:
-    than = ('<div class="chon"><button data-m="cd">Chủ đề</button><button data-m="tn">Thí nghiệm</button>'
+    than = ('<div class="chon"><button data-m="key">Key</button><button data-m="cd">Chủ đề</button><button data-m="tn">Thí nghiệm</button>'
             '<button data-m="ph">Phát hiện</button>' + ('<button data-m="gm">Gemini</button>' if admin else "") + '</div><div id="noi"><div class="tai">Đang tải…</div></div>')
-    return khung("Nghiên cứu", than, "nc", admin, qua_internet, js=ten_js() + JS_TN + JS_PH + JS_NC, css_them=CSS_NC + CSS_PH)
+    return khung("Nghiên cứu", than, "nc", admin, qua_internet, js=ten_js() + JS_TN + JS_PH + JS_KEY + JS_NC, css_them=CSS_NC + CSS_PH + CSS_KEY)
 
 
 # ---------- trang Lenh nhanh (12/12, admin) ----------

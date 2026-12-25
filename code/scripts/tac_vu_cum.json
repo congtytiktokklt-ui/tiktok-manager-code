@@ -267,6 +267,18 @@
    "mo_ta": "So Máy 1 với Máy 2"
   },
   {
+   "ten": "soi key video dai 12h30",
+   "may": "mot",
+   "lenh": "scripts\\key_beta.py quet",
+   "log": "data\\key_beta\\log_task.txt",
+   "kieu": "ngay",
+   "gio": "12:30",
+   "gioi_han_phut": 60,
+   "ghi_chu": "25/12 nguoi dung: tap trung nghien cuu + test key video tren 1 phut. Chi doc TikTok/YouTube, 0 luot AI, khong dung app.",
+   "hien": "Soi key và đối thủ",
+   "mo_ta": "Đọc kênh TikTok, YouTube đối thủ và chấm key video trên 1 phút"
+  },
+  {
    "ten": "antigravity dem 22h30",
    "may": "ca",
    "lenh": "scripts\\gemini_youtube.py dem --that",

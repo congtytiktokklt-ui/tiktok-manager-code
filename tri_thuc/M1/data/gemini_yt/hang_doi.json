@@ -5367,11 +5367,573 @@
   {
    "kieu": "chu_de",
    "noi_dung": "amine",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "nguoi_giao": "noi_bo",
    "luc": "2026-12-25 16:35:00",
-   "ket_qua": "Bước 4/4 · Đợt 2: Gemini xem video, 14/15 kênh",
-   "chay_luc": "2026-12-25T16:35:00"
+   "ket_qua": "Gemini tự lướt 311 video, làm 27 lượt tìm/mở/xem · Tìm 716 kênh · 8 kênh đã xét trước đây (3 qua lọc) · Bỏ 46 kênh ít view/ít Shorts · 8 kênh khác kiểu · Xem video 30 · Đề xuất 0 · Chỉ tham khảo 29 · Lệch đề 0 · Chưa kiểm được 1",
+   "chay_luc": "2026-12-25T16:35:00",
+   "ten_gon": "Anime trên YouTube Shorts",
+   "hop_luat": true,
+   "nhan_xet": "Nghiên cứu các phân đoạn cao trào, biến đổi hình ảnh (edits) và tóm tắt cốt truyện. Rủi ro khi đăng lại (reup) trên TikTok rất cao do hệ thống quét bản quyền hình ảnh và âm thanh của các studio Nhật Bản rất nghiêm ngặt. Các phân khúc dễ bị đánh gậy bản quyền nhất là các đoạn phim gốc chưa qua chỉnh sửa (raw clips) và nhạc nền anime có bản quyền.",
+   "tu_khoa": [
+    "anime shorts viral",
+    "anime edit 4k",
+    "best anime moments",
+    "anime recommendations",
+    "anime fight scenes",
+    "satisfying anime clips",
+    "anime aesthetic shorts",
+    "funny anime moments",
+    "anime transformation",
+    "#animetiktok"
+   ],
+   "nguon": "gemini_api",
+   "thong_ke": {
+    "ung_vien": 716,
+    "da_biet": 8,
+    "co_san": 3,
+    "it_view": 46,
+    "loai_tieu_de": 8,
+    "da_xet": 30,
+    "dat": 0,
+    "tham_khao": 29,
+    "lech": 0,
+    "gemini_loi": 1,
+    "loi_tim": 0,
+    "phut": 27
+   },
+   "bo_vi": [],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UC8veJQRhuzKe-JG9SMx8O2Q",
+     "handle": "@yuwi_bravos",
+     "ten": "@yuwi_bravos",
+     "sub": 230000,
+     "trung_vi": 658500,
+     "diem": 8.0,
+     "ngach": "anime battle comparison",
+     "de_gay": "Nội dung sử dụng hình ảnh từ anime nổi tiếng có bản quyền, dễ bị hạn chế khi đăng lại.",
+     "bang_chung": [
+      "Video so sánh sức mạnh giữa hai nhân vật Yoriichi và Tanjiro trong anime Demon Slayer.",
+      "Video tập trung hoàn toàn vào nhân vật L từ anime Death Note với các sự thật thú vị."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCWSc-suEjXXdk3-pCO3GMuA",
+     "handle": "@animentog",
+     "ten": "@animentog",
+     "sub": 1000000,
+     "trung_vi": 94000,
+     "diem": 8.0,
+     "ngach": "anime analysis",
+     "de_gay": "Video sử dụng hình ảnh từ anime Black Clover có bản quyền, dễ bị đánh gậy bản quyền khi đăng lại.",
+     "bang_chung": [
+      "Video phân tích các nhân vật trong anime Black Clover, khớp với chủ đề anime được yêu cầu.",
+      "Video phân tích các tình tiết trong anime Black Clover, khớp với chủ đề anime được yêu cầu."
+     ],
+     "ly_do": "đã có TikTok @animentog (Animent OG, 151 follower, 18 video)"
+    },
+    {
+     "cid": "UC2YjALRP9u36HJ5qx9Q-b4w",
+     "handle": "@VisionaryExplainer",
+     "ten": "@VisionaryExplainer",
+     "sub": 1740,
+     "trung_vi": 20000,
+     "diem": 8.0,
+     "ngach": "anime facts",
+     "de_gay": "Video sử dụng các đoạn cắt từ anime One Piece có bản quyền.",
+     "bang_chung": [
+      "Video tập trung vào các giả thuyết và thông tin về nhân vật Shanks trong anime One Piece.",
+      "Video sử dụng các đoạn clip từ anime One Piece để giải thích về nguồn gốc trái ác quỷ Nika."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCYM3InljZofXn7iUH2cM5Ew",
+     "handle": "@BeyondTheAryanVerseExtra",
+     "ten": "@BeyondTheAryanVerseExtra",
+     "sub": null,
+     "trung_vi": 26000,
+     "diem": 5.0,
+     "ngach": "anime facts",
+     "de_gay": "Sử dụng nhiều đoạn clip từ anime Dragon Ball có bản quyền mà không có sự biến đổi đáng kể.",
+     "bang_chung": [
+      "Video nói về các sự thật thú vị liên quan đến tác giả Akira Toriyama và quá trình sáng tác Dragon Ball.",
+      "Video giải thích về quy trình sản xuất anime của studio Ufotable, đúng với chủ đề anime được yêu cầu."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCWeBZm7cwhEVeQNeRbAIBtQ",
+     "handle": "@YUJI-AZ",
+     "ten": "@YUJI-AZ",
+     "sub": 1000000,
+     "trung_vi": 984000,
+     "diem": 8.0,
+     "ngach": "anime edit",
+     "de_gay": "Video sử dụng các đoạn phim anime có bản quyền mà không có bình luận hoặc chỉnh sửa đáng kể.",
+     "bang_chung": [
+      "Video tổng hợp các phân cảnh buồn từ nhiều bộ anime nổi tiếng như Jujutsu Kaisen, Naruto, Chainsaw Man và Vinland Saga.",
+      "Video hiển thị các đoạn cắt nhân vật Sukuna từ Jujutsu Kaisen, khớp với chủ đề anime."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UC7cEjUoolpwlSSmpxLkD0KA",
+     "handle": "@KiyoKouji",
+     "ten": "@KiyoKouji",
+     "sub": null,
+     "trung_vi": 80500,
+     "diem": 3.5,
+     "ngach": "anime edit",
+     "de_gay": "Sử dụng hình ảnh anime có bản quyền từ các studio lớn.",
+     "bang_chung": [
+      "Video chứa các đoạn phim hoạt hình anime về nhân vật Gojo và Waguri, đúng với chủ đề anime.",
+      "Video tổng hợp các nhân vật anime nam nữ đi kèm chữ đánh giá chất lượng."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UC6YCdcEWpbsU6Gg46CcaM8g",
+     "handle": "@mayuriedits",
+     "ten": "@mayuriedits",
+     "sub": null,
+     "trung_vi": 197500,
+     "diem": 2.5,
+     "ngach": "anime edits",
+     "de_gay": "Video chứa cảnh phim hoạt hình nguyên bản từ anime The Apothecary Diaries không có bình luận gốc.",
+     "bang_chung": [
+      "Tôi thấy các phân cảnh nhân vật Maomao và Lahan trong anime The Apothecary Diaries khớp với chủ đề anime.",
+      "Video hiển thị các nhân vật anime trong The Apothecary Diaries đang tương tác và suy nghĩ về nhau."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UC39SGANmGrCXy5xpadQzvSw",
+     "handle": "@Aniverse-b7i",
+     "ten": "@Aniverse-b7i",
+     "sub": null,
+     "trung_vi": 81500,
+     "diem": 5.0,
+     "ngach": "anime battle",
+     "de_gay": "Video chứa cảnh cắt từ anime nổi tiếng dễ bị quét bản quyền.",
+     "bang_chung": [
+      "Video hiển thị hình ảnh Goku và Yujiro Hanma đối đầu nhau trong các trạng thái khác nhau.",
+      "Video hiển thị các nhân vật Yujiro Hanma và Itadori Yuji so tài trong một trận đấu anime."
+     ],
+     "ly_do": "Video sử dụng cảnh phim anime chỉnh sửa, vi phạm bản quyền khi reup."
+    },
+    {
+     "cid": "UCfNEjQtaUwNqu4kus6AvqtA",
+     "handle": "@Animearmforce",
+     "ten": "@Animearmforce",
+     "sub": null,
+     "trung_vi": 48000,
+     "diem": 4.0,
+     "ngach": "anime voice actor compilation",
+     "de_gay": "Video chứa các đoạn clip anime có bản quyền gốc từ nhà sản xuất.",
+     "bang_chung": [
+      "Video hiển thị các đoạn clip so sánh giữa diễn viên lồng tiếng trong phòng thu và nhân vật anime tương ứng.",
+      "Video hiển thị các nhân vật anime nổi tiếng như Goku và Sung Jin-Woo kết hợp nhạc phonk đúng với chủ đề anime edit."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UCwnq6Fcp2ergS6skyJsgKzw",
+     "handle": "@OtakuOverdrive462",
+     "ten": "@OtakuOverdrive462",
+     "sub": null,
+     "trung_vi": 32500,
+     "diem": 6.5,
+     "ngach": "anime power scaling",
+     "de_gay": "Video sử dụng hình ảnh gốc từ anime bản quyền mà không có bình luận gốc hoặc biến đổi đáng kể.",
+     "bang_chung": [
+      "Video hiển thị các nhân vật trong anime Demon Slayer đối đầu nhau theo dạng so sánh sức mạnh.",
+      "Video hiển thị các vĩ thú và nhân vật Naruto xuất hiện liên tục trên màn hình đúng với chủ đề anime."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UC5FaQ6MTY1Uc3W6Bq2K-pBw",
+     "handle": "@やあ1",
+     "ten": "@やあ1",
+     "sub": 115000,
+     "trung_vi": 124000,
+     "diem": 8.0,
+     "ngach": "anime comparison",
+     "de_gay": "Video chứa đoạn trích từ anime nổi tiếng có thể gặp vấn đề bản quyền.",
+     "bang_chung": [
+      "Video hiển thị cảnh so sánh giữa anime và bản sân khấu của Chihiro với âm thanh và phụ đề tiếng Nhật.",
+      "Tôi đã xem các cảnh so sánh anime Dược Sư Tự Cự giữa bản drama CD và bản anime."
+     ],
+     "ly_do": "Chưa xác minh đủ điều kiện nguồn."
+    },
+    {
+     "cid": "UCGBymfnShNaW2pp5xtOmBrg",
+     "handle": "@anivoice-d3j",
+     "ten": "@anivoice-d3j",
+     "sub": 41400,
+     "trung_vi": 9650,
+     "diem": 8.0,
+     "ngach": "anime voice comparison",
+     "de_gay": "Video chứa phân cảnh anime bản quyền từ Demon Slayer có nguy cơ bị quét bản quyền.",
+     "bang_chung": [
+      "Tôi đã xem video so sánh giọng lồng tiếng nhân vật Mitsuri trong Demon Slayer qua các phiên bản Mỹ, Ấn Độ và Nhật Bản.",
+      "Tôi đã xem video so sánh lồng tiếng nhân vật All Might trong My Hero Academia bằng tiếng Anh, Ấn Độ và Nhật Bản."
+     ],
+     "ly_do": "đã có TikTok @anivoiceee (12,800 follow)"
+    },
+    {
+     "cid": "UCvzWIr2mgrhByErDtXhxb2w",
+     "handle": "@Will_serforteditsl56",
+     "ten": "@Will_serforteditsl56",
+     "sub": null,
+     "trung_vi": 62500,
+     "diem": 4.0,
+     "ngach": "anime edit",
+     "de_gay": "Video lấy từ cảnh phim hoạt hình nổi tiếng dễ bị quét bản quyền.",
+     "bang_chung": [
+      "Tôi đã xem cảnh Ash và Pikachu trong anime Pokémon.",
+      "Video hiển thị các phân cảnh hoạt hình anime Wolf Children và âm nhạc cảm xúc."
+     ],
+     "ly_do": "Video chứa watermark của nền tảng khác."
+    },
+    {
+     "cid": "UCettc8LjBHEBiAOhYuz-SSg",
+     "handle": "@zsy-9",
+     "ten": "@zsy-9",
+     "sub": 566000,
+     "trung_vi": 138000,
+     "diem": 8.0,
+     "ngach": "anime comparison",
+     "de_gay": "Video chứa nội dung anime bản quyền có thể bị quét bản quyền khi đăng lại.",
+     "bang_chung": [
+      "Video hiển thị cảnh so sánh lồng tiếng cũ và mới của các nhân vật trong One Piece.",
+      "Video hiển thị các nhân vật Zoro, Sanji và Chopper trong One Piece."
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@zsymv9?is_from_webapp=1&sender_device=pc"
+    },
+    {
+     "cid": "UC-W1V_emH2Jfy5nZFd-BN7Q",
+     "handle": "@BakaBoomES",
+     "ten": "@BakaBoomES",
+     "sub": null,
+     "trung_vi": 277500,
+     "diem": 6.5,
+     "ngach": "anime comedy",
+     "de_gay": "Video chứa trọn vẹn cảnh anime có bản quyền thương mại.",
+     "bang_chung": [
+      "Video hiển thị truyện tranh và hoạt hình My Hero Academia đúng chủ đề amine yêu cầu.",
+      "Video hoạt hình ngắn hài hước về các nhân vật anime My Hero Academia."
+     ],
+     "ly_do": "Video chứa nội dung anime có bản quyền từ MHA nên không phù hợp để đăng lại trên kênh chính thống."
+    },
+    {
+     "cid": "UCHUj7-tp5HHgZuq8qWvWdOQ",
+     "handle": "@jecki-chann",
+     "ten": "@jecki-chann",
+     "sub": 2220,
+     "trung_vi": 62500,
+     "diem": 8.0,
+     "ngach": "anime facts",
+     "de_gay": "Video có chứa hình ảnh và clip cắt từ anime Attack on Titan có bản quyền.",
+     "bang_chung": [
+      "Tôi đã xem video thảo luận về người xem anime ở Triều Tiên, khớp với chủ đề amine.",
+      "Video sử dụng hình ảnh từ anime One Piece để so sánh phiên bản gốc của Nhật và bản kiểm duyệt của Mỹ."
+     ],
+     "ly_do": "đã có TikTok @jecki (jecki, 440 follower, 9 video)"
+    },
+    {
+     "cid": "UCQap4_CeZAtoRbIdalPQcMw",
+     "handle": "@thecozykitchen-n7l",
+     "ten": "@thecozykitchen-n7l",
+     "sub": 18200,
+     "trung_vi": 46000,
+     "diem": 8.0,
+     "ngach": "anime cricket match",
+     "de_gay": "Sử dụng phong cách hoạt hình anime có thể liên quan đến bản quyền.",
+     "bang_chung": [
+      "Video hoạt hình anime kể về đám trẻ chơi cricket và cậu bé về nhà bị mẹ mắng.",
+      "Video hoạt hình vẽ tay kể về cậu bé tìm thấy túi bi và chơi cùng bạn bè."
+     ],
+     "ly_do": "kênh Nam Á (Sri Lanka)"
+    },
+    {
+     "cid": "UCgu_tv6Ssgy7fxjc8x3SxQw",
+     "handle": "@kamadofx",
+     "ten": "@kamadofx",
+     "sub": 42300,
+     "trung_vi": 66500,
+     "diem": 8.0,
+     "ngach": "anime edit",
+     "de_gay": "Sử dụng hình ảnh từ anime có bản quyền.",
+     "bang_chung": [
+      "Video hiển thị các phân cảnh anime Demon Slayer và nhân vật Kotetsu cầm kiếm chiến đấu.",
+      "Video hoạt hình Demon Slayer có lồng ghép yếu tố hài hước."
+     ],
+     "ly_do": "đã có TikTok @kamadofx (Kamado, 1 follower, 3 video)"
+    },
+    {
+     "cid": "UCBHQks_NnqsGME-MlXRJFow",
+     "handle": "@dtriofact",
+     "ten": "@dtriofact",
+     "sub": null,
+     "trung_vi": 202500,
+     "diem": 2.5,
+     "ngach": "anime review",
+     "de_gay": "Su dung hinh anh anime co ban quyen truc tiep tu phim.",
+     "bang_chung": [
+      "Video phan tich hoat hinh anime Himouto Umaru chan ket hop khuon mat nguoi binh luan.",
+      "Video phân tích về gia đình Zoldyck trong anime Hunter x Hunter, khớp với chủ đề anime được yêu cầu."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCsoCt633h3ieNFq0l61r7mQ",
+     "handle": "@Arm_senpai",
+     "ten": "@Arm_senpai",
+     "sub": null,
+     "trung_vi": 13000,
+     "diem": 5.0,
+     "ngach": "Anime edit",
+     "de_gay": "Video sử dụng đoạn cắt anime gốc từ Demon Slayer không có bình luận, dễ bị đánh gậy bản quyền.",
+     "bang_chung": [
+      "Tôi nhìn thấy các nhân vật trong anime Demon Slayer như Tanjiro và Shinobu với phụ đề tiếng Anh, khớp với chủ đề anime.",
+      "Tôi đã thấy các phân cảnh cắt từ anime Akame ga Kill đúng như yêu cầu về chủ đề anime."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UCyuraeH1cBhFstn4P1bsjXQ",
+     "handle": "@Animexedit-j5n",
+     "ten": "@Animexedit-j5n",
+     "sub": 5000,
+     "trung_vi": 10000,
+     "diem": 7.5,
+     "ngach": "anime edit",
+     "de_gay": "Sử dụng cảnh phim anime nổi tiếng Naruto không có giọng bình luận, dễ bị quét bản quyền hình ảnh.",
+     "bang_chung": [
+      "Video là clip edit hoạt hình anime Naruto đối đầu Sasuke trên nền nhạc sôi động.",
+      "Video chứa các đoạn cắt từ hoạt hình Tom & Jerry và anime, đúng với yêu cầu về nội dung anime."
+     ],
+     "ly_do": "kênh Nam Á (Bangladesh)"
+    },
+    {
+     "cid": "UCuUjRfE-HyMSF0MU-I1ZVWQ",
+     "handle": "@Wixteriaa",
+     "ten": "@Wixteriaa",
+     "sub": 135000,
+     "trung_vi": 387000,
+     "diem": 7.5,
+     "ngach": "anime meme",
+     "de_gay": "Sử dụng hình ảnh anime My Hero Academia có thể dính bản quyền",
+     "bang_chung": [
+      "Video hiển thị meme chỉnh sửa kiểm duyệt các nhân vật trong anime My Hero Academia.",
+      "Video ghép hình vẽ các nhân vật anime Jujutsu Kaisen bằng keo và băng keo cá nhân theo phong cách meme."
+     ],
+     "ly_do": "đã có TikTok @wisteriabloomn (42,400 follow)"
+    },
+    {
+     "cid": "UCNY6wgQxC59Kcr-MxcL5H4w",
+     "handle": "@FenixZI",
+     "ten": "@FenixZI",
+     "sub": 116000,
+     "trung_vi": 59000,
+     "diem": 7.5,
+     "ngach": "anime edit",
+     "de_gay": "Trích đoạn anime gốc không có lồng tiếng phân tích dễ bị quét bản quyền.",
+     "bang_chung": [
+      "Video là trích đoạn phim anime Nhật Bản chuẩn theo yêu cầu tìm kiếm amine.",
+      "Video là trích đoạn phim hoạt hình anime KonoSuba, khớp đúng chủ đề anime."
+     ],
+     "ly_do": "đã có TikTok @feniixzip (16,500 follow)"
+    },
+    {
+     "cid": "UCoDR8_cOU2oy2oCdoLi80Mw",
+     "handle": "@MR.TOM_AMV",
+     "ten": "@MR.TOM_AMV",
+     "sub": null,
+     "trung_vi": 123500,
+     "diem": 3.5,
+     "ngach": "anime edit",
+     "de_gay": "Cắt ghép cảnh phim Jujutsu Kaisen từ studio lớn dễ bị dính bản quyền.",
+     "bang_chung": [
+      "Video trích đoạn anime Jujutsu Kaisen với nhân vật Gojo Satoru.",
+      "Video hiển thị nhân vật Saitama đánh nhau với quái vật trong anime One Punch Man."
+     ],
+     "ly_do": "Video chủ yếu là phim lồng tiếng Hindi không phù hợp với khán giả Mỹ."
+    },
+    {
+     "cid": "UCAc72m1Yp9K3GZu9-VaFrOQ",
+     "handle": "@lisz.Animes",
+     "ten": "@lisz.Animes",
+     "sub": null,
+     "trung_vi": 185500,
+     "diem": 4.0,
+     "ngach": "anime edit",
+     "de_gay": "Trích đoạn anime One Piece có bản quyền từ Toei Animation.",
+     "bang_chung": [
+      "Video là trích đoạn phim anime One Piece cảnh Zoro thử vận may với thanh kiếm Kitetsu.",
+      "Video hiển thị các nhân vật Goku, Krillin và Tien Shinhan trong một cảnh phim Dragon Ball, đúng với chủ đề anime."
+     ],
+     "ly_do": "Video lồng tiếng và phụ đề tiếng Bồ Đào Nha không phù hợp cho kênh US."
+    },
+    {
+     "cid": "UCCIm7_gUT8rBfGiuT_p-Cdw",
+     "handle": "@NightAssassin_edits",
+     "ten": "@NightAssassin_edits",
+     "sub": null,
+     "trung_vi": 28000,
+     "diem": 6.5,
+     "ngach": "Anime edits",
+     "de_gay": "Cắt trực tiếp cảnh phim anime nổi tiếng mà không có bình luận hoặc biến đổi lớn, dễ bị giới hạn bản quyền.",
+     "bang_chung": [
+      "Video hiển thị các cảnh chiến đấu và nhân vật từ anime Demon Slayer đúng như yêu cầu về anime.",
+      "Tôi nhìn thấy các nhân vật trong anime Demon Slayer xuất hiện xuyên suốt video."
+     ],
+     "ly_do": "Video chứa nội dung cắt ghép từ anime Demon Slayer thuộc bản quyền của studio lớn mà không có sự biến đổi đáng kể."
+    },
+    {
+     "cid": "UCRlU0PK-L5F9jY2N6w8Ofmw",
+     "handle": "@yoinoka",
+     "ten": "@yoinoka",
+     "sub": null,
+     "trung_vi": 81000,
+     "diem": 6.5,
+     "ngach": "phim hoạt hình",
+     "de_gay": "Sử dụng hình ảnh nhân vật hoạt hình nổi tiếng có bản quyền của hãng lớn.",
+     "bang_chung": [
+      "Video hiển thị nhân vật Boss Baby đang nói chuyện điện thoại với các ngôn ngữ khác nhau.",
+      "Video so sánh hai diễn viên lồng tiếng của Lupin trong anime Lupin the Third."
+     ],
+     "ly_do": "Video sử dụng nhân vật hoạt hình nổi tiếng Boss Baby có bản quyền thuộc hãng lớn."
+    },
+    {
+     "cid": "UCz-z_j0PrbV2jQ-X10qH_yw",
+     "handle": "@JashwanthYtGamer",
+     "ten": "@JashwanthYtGamer",
+     "sub": 44900,
+     "trung_vi": 31000,
+     "diem": 7.5,
+     "ngach": "Anime edit",
+     "de_gay": "Video chứa nội dung anime bản quyền có thể bị quét bản quyền khi đăng lại.",
+     "bang_chung": [
+      "Video hoạt hình Pokémon có sự xuất hiện của các nhân vật và cảnh chiến đấu anime.",
+      "Video hiển thị các cảnh quay từ anime Pokemon với nhân vật Wobbuffet, đúng với chủ đề anime."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCNHkjQC_va0_tAWOR3ZFlsQ",
+     "handle": "@sami_editzzz",
+     "ten": "@sami_editzzz",
+     "sub": null,
+     "trung_vi": 50000,
+     "diem": 6.5,
+     "ngach": "anime edit streaming",
+     "de_gay": "Sử dụng cảnh anime có bản quyền mà không có bình luận gốc đáng kể.",
+     "bang_chung": [
+      "Video hiển thị cảnh streamer chơi game kết hợp với edit nhân vật anime Whitebeard trong One Piece.",
+      "Tôi nhìn thấy nhân vật anime David Martinez từ Cyberpunk Edgerunners bị đạp ngã và chuyển cảnh theo nhạc."
+     ],
+     "ly_do": "Video chứa nội dung clip streamer reaction không phù hợp để reup kênh faceless TikTok."
+    }
+   ],
+   "bai_hoc": {
+    "tom_tat": "Từ khóa anime có lượng tìm kiếm khổng lồ nhưng rủi ro bản quyền và cạnh tranh rất cao. Dữ liệu cho thấy các nội dung ngách như so sánh lồng tiếng đa ngôn ngữ, hoạt hình phong cách Ghibli và chi tiết ẩn đạt từ 1,7 triệu đến hơn 6 triệu lượt xem, nhưng hầu hết các kênh tiềm năng đều đã có mặt trên TikTok hoặc vướng vấn đề khu vực.",
+    "cong_thuc": [
+     {
+      "ten": "So sánh lồng tiếng đa ngôn ngữ (Voice Comparison)",
+      "vi_sao": "Chia màn hình thành các phần để so sánh chất giọng và sắc thái cảm xúc của các nhân vật anime nổi tiếng giữa các quốc gia, tạo sự tò mò và lôi cuốn người xem muốn biết phiên bản nào hay nhất. Dữ liệu ghi nhận video của AniVoice đạt hơn 4 triệu view.",
+      "vi_du": [
+       {
+        "id": "4iRwu8mzsnk",
+        "ten": "“This Is Perfect!” 👁️ | Death Note #shorts #anime #voiceratings #multilingualani",
+        "view": 4052363
+       },
+       {
+        "id": "7KpokLOAdKc",
+        "ten": "Deku Saves All Might With a Smash! 💥 | My Hero Academia #shorts #anime #voicerat",
+        "view": 48445
+       }
+      ]
+     },
+     {
+      "ten": "Hoạt hình phong cách Ghibli và ký ức tuổi thơ (Cozy Animation)",
+      "vi_sao": "Khai thác hình ảnh hoài niệm, âm thanh nhẹ nhàng và không gian ấm cúng mang phong cách Ghibli, giúp giữ chân người xem rất tốt với lượng tương tác cao. Các video dạng này đạt từ 1,7 triệu đến hơn 6 triệu view.",
+      "vi_du": [
+       {
+        "id": "l8ZxpZyrXwo",
+        "ten": "It was a hot summer night... Until the power cut #ghibli #light #shorts",
+        "view": 6483328
+       },
+       {
+        "id": "vxLpZLZEJhM",
+        "ten": "Do you remember this childhood fear? 😰 #ghibli #shorts #childhood #anime",
+        "view": 6321502
+       },
+       {
+        "id": "wxUCAAEcAV4",
+        "ten": "Did you steal this things in your childhood too?♥️😅 #ghibli #shorts #anime #chil",
+        "view": 5957531
+       }
+      ]
+     },
+     {
+      "ten": "Khám phá chi tiết ẩn trong anime (Hidden Details)",
+      "vi_sao": "Tập trung chỉ ra các chi tiết nhỏ mà người xem thường bỏ lỡ ở các bộ anime nổi tiếng, kích thích sự chú ý và tương tác ngay từ những giây đầu tiên. Video của Kamado FX đạt hơn 4,3 triệu view.",
+      "vi_du": [
+       {
+        "id": "6S30ndvUTbI",
+        "ten": "Did you Notice this hidden details? #spyxfamily #shorts #anime #anya #fyp",
+        "view": 4392876
+       }
+      ]
+     },
+     {
+      "ten": "Sự thật thú vị về nhân vật (Anime Facts)",
+      "vi_sao": "Cung cấp thông tin kỳ quặc, phân tích sức mạnh hoặc xếp hạng nhân vật với nhịp độ nhanh, hài hước và lôi cuốn. Kênh Yuwi đạt hơn 6,5 triệu view với chủ đề về nhân vật L trong Death Note.",
+      "vi_du": [
+       {
+        "id": "oULdfLOI1Ow",
+        "ten": "L is Death Note Smartest Character📈🔥",
+        "view": 6584032
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Anime animation loops sạch chưa xuất hiện trên TikTok: Tìm kiếm các đoạn hoạt hình ngắn lặp lại với chất lượng cao để xây dựng nội dung không lời hoặc dễ bản địa hóa cho thị trường US.",
+     "Anime hidden details độc quyền: Khai thác các phân tích chi tiết nhỏ trong các bộ anime ít bị cạnh tranh để tạo sự khác biệt."
+    ],
+    "nen_tranh": [
+     "Kênh Anime Edit truyền thống (như Yuwi, Jecki, Animent OG): Dù đạt lượt xem rất cao từ 2 triệu đến hơn 7 triệu view, các kênh này hầu hết đã có mặt trên TikTok hoặc vướng rủi ro bản quyền âm thanh và footage gốc từ studio lớn.",
+     "Kênh Nam Á hoặc chứa watermark platform khác: Nhiều kênh có lượng view lớn nhưng thuộc khu vực Nam Á hoặc dính logo nền tảng khác, không phù hợp cho mục tiêu phát triển kênh hướng đến khán giả Mỹ."
+    ],
+    "so": {
+     "video": 311,
+     "kenh": 175,
+     "xem": 5,
+     "viec": 27
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UCahRghBkidF24RvCXLL4ezA",
+     "handle": "@KotteAnimation"
+    },
+    {
+     "cid": "UCH4QoVhhRAiw401vZQUspCQ",
+     "handle": "@jwhg"
+    },
+    {
+     "cid": "UCaWd5_7JhbQBe4dknZhsHJg",
+     "handle": "WatchMojo.com"
+    }
+   ],
+   "xong_luc": "2026-12-25T17:02:14"
   }
  ]
 }

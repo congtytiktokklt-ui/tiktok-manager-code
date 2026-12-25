@@ -1,26 +1,49 @@
-"""Trang Hom nay gon: gop 2 may dung thu tu, may thieu so thi noi ro, khong cong thieu."""
-import os, shutil, subprocess, sys, unittest
+"""Trang Hom nay: mo la co so ngay, gop dung cac may, may thieu so noi ro, khong chen chu nguy hiem."""
+import json, os, shutil, subprocess, sys, tempfile, time, unittest
+from unittest.mock import patch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import web_nay
+import web_nay as n
+
+
+def _live(doc=10, te=0):
+    return {"cho_duyet": {"a": {"loai": "quyet"}, "b": {"loai": "theo_doi"}}, "dang_nay": {"ok": 5, "loi": 1}, "quet": {"fl": {"co_tep": True, "can": 10, "doc": doc}},
+            "moc_1k": {"ngay_quet": "2026-12-25", "tren": 2, "dung": 0, "bien_dong": {"rong": 100, "tang": 3}},
+            "dieu_hanh": {"dich": {"doc": 9, "dat": 1, "dich": 50, "con": 29}, "su_co": {"ngan": {"tong": 4, "ok": 0}, "gan": {"tong": 20, "ok": 20 - te}}}}
+
+
+class SoLieu(unittest.TestCase):
+    def test_rut_gon(self):
+        d = n.rut_gon(_live())
+        self.assertEqual((d["fl"], d["k1"], d["k10"], d["quyet"], d["gan"]), (100, 2, 1, 1, 20))   # 4 luot trong 30 phut qua it → lay 60 phut
+        self.assertIsNone(n.rut_gon(_live(doc=5))["fl"]); n.rut_gon({})   # quet do / thieu het van khong vo
+
+    def test_may_kia_mat_giu_so_cu(self):
+        import cum
+        with tempfile.TemporaryDirectory() as g, patch.object(n, "TEP", os.path.join(g, "x.json")), patch.dict(n._nho, {"gop": {"M2": {"ma": "M2", "luc": 1}}}, clear=True), \
+             patch.object(n, "may_nay", return_value={"ma": "M1", "luc": 9}), patch.object(n, "_hoi", return_value=None), patch.object(cum, "ds_may", return_value=[{"ma": "M2", "dia_chi": "x"}]):
+            n.lam_moi(); self.assertEqual(n.gop(), {"may": {"M2": {"ma": "M2", "luc": 1}, "M1": {"ma": "M1", "luc": 9}}, "dang": False})
+            self.assertEqual(set(n._doc_dia()), {"M1", "M2"})
+
+    def test_so_nam_san_trong_trang(self):
+        with patch.object(n, "gop", return_value={"may": {"M1": {"ma": "M1", "x": "</script>"}}, "dang": False}):
+            b = n.trang(True, True).decode(); self.assertIn('const BAN_DAU={"may"', b); self.assertNotIn('"</script>"', b)
 
 
 @unittest.skipUnless(shutil.which("node"), "Can Node")
-class TrangNay(unittest.TestCase):
+class Ve(unittest.TestCase):
     def test_gop_hai_may(self):
-        js = web_nay.JS.split("taiLive();taiNay()")[0]
-        ma = """const DS_MAY=[{ma:'M1'},{ma:'M2'}],ADMIN=true,localStorage={getItem(){return null},setItem(){}},document={addEventListener(){},visibilityState:'visible'};
-let RA='';const dat=(a,h)=>{RA=h},layMay=()=>Promise.resolve(),soQuyet=()=>{},nk=(m,p)=>m+'#'+p;
-""" + js + """
-const assert=require('node:assert/strict');
-const may=(tang,te)=>({cho_duyet:{a:{loai:'quyet'}},dang_nay:{ok:5,loi:1},quet:{fl:{co_tep:true,can:10,doc:10}},moc_1k:{ngay_quet:homNay(),tren:2,dung:0,bien_dong:{rong:tang,tang:3}},
- dieu_hanh:{dich:{doc:9,dat:1,dich:50,con:29},su_co:{ngan:{tong:10,ok:10-te}}}});
-const nay=(t,x)=>({ngay_fl:'2026-12-25',ngay_xem:'2026-12-25',xem_tang:x,fl1:[{pid:1,at:'a<b',tang:t,fl:9}],fl7:[],no:[{pid:1,at:'z',ma:'7',xem:1300000,tang:5e5,chu:'<img>',tao:'2026-12-24'}],tong:[]});
-LIVE=[may(100,0),may(50,2)];LX=[1,1];NAY=[nay(10,1e6),nay(20,2e6)];NX=[1,1];veNay();
-assert.ok(RA.includes('+150')&&RA.includes('+3 tr')&&RA.includes('2/50')&&RA.includes('2 việc cần bạn quyết'));
-assert.ok(RA.indexOf('+20')<RA.indexOf('+10<')&&RA.includes('Đăng ổn')&&RA.includes('20% lượt lỗi'));
-assert.ok(!RA.includes('<img>')&&!RA.includes('a<b'));
-LIVE=[may(100,0),null];NAY=[nay(10,1e6),null];veNay();
-assert.ok(RA.includes('Chưa có số M2')&&RA.includes('chưa kết nối được')&&!RA.includes('+100<'));
+        bay = time.time()
+        def may(ma, tang, te=0, luc=bay):
+            return {"ma": ma, "luc": luc, **n.rut_gon(_live(te=te)), "xem_tang": 1000000, "ngay_fl": "2026-12-25", "fl1": [{"pid": 1, "at": "a<b", "tang": tang, "fl": 9}], "fl7": [],
+                    "no": [{"pid": 1, "at": "z", "ma": "7", "xem": 1300000, "tang": 500000, "chu": "<img> hay #tag", "tao": "2026-12-24"}], "tong": []}
+        ma = "const DS_MAY=[{ma:'M1'},{ma:'M2'}],localStorage={getItem(){return '{\"vd\":\"xau\"}'},setItem(){}},o={},document={addEventListener(){},getElementById:i=>o[i]??={},visibilityState:'visible'};let R={};const dat=(a,h)=>{R[a]=h};" \
+             + "const BAN_DAU=" + json.dumps({"may": {"M1": may("M1", 10), "M2": may("M2", 20, 8)}}) + ";" + n.JS.split("let ban=0")[0] + """
+const assert=require('node:assert/strict');veNay();
+assert.ok(R['#s1'].includes('+200')&&R['#s1'].includes('+2 tr')&&R['#s1'].includes('2/50')&&!R['#s1'].includes('chỉ M1'));
+assert.ok(R['#s2'].includes('2 việc cần bạn quyết')&&R['#s2'].includes('lỗi nhiều (40%)')&&o['so-quyet'].textContent===2);
+assert.ok(R['#s3'].indexOf('+20')<R['#s3'].indexOf('+10<')&&!R['#s3'].includes('a<b'));
+assert.ok(!R['#s4'].includes('<img>')&&!R['#s4'].includes('#tag')&&R['#s4'].includes('1,3 tr'));
+D.M2.luc-=9999;D.M1.fl=null;veNay();assert.ok(R['#s2'].includes('Mất kết nối')&&R['#s1'].includes('chỉ M2'));
 """
         r = subprocess.run(["node", "-"], input=ma, encoding="utf-8", capture_output=True, timeout=20)
         self.assertEqual(r.returncode, 0, r.stderr[:1500])

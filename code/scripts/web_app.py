@@ -52,15 +52,12 @@ nav.tab a .so{background:#dc2626;color:#fff;border-radius:9px;font-size:10px;pad
 /* 12/12 muot: hieu ung nhe, GPU (transform/opacity), tat khi may bat "giam chuyen dong" */
 @view-transition{navigation:auto}
 .dau{view-transition-name:dau}nav.tab{view-transition-name:tab}
-::view-transition-old(root){animation:.16s ease both mo-ra}::view-transition-new(root){animation:.22s ease both mo-vao}
-@keyframes mo-ra{to{opacity:0}}@keyframes mo-vao{from{opacity:0;transform:translateY(6px)}}
+::view-transition-old(root){animation:.08s linear both mo-ra}::view-transition-new(root){animation:.1s linear both mo-vao}
+@keyframes mo-ra{to{opacity:0}}@keyframes mo-vao{from{opacity:0}}
 @keyframes len{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes sang{0%{background-position:-200px 0}100%{background-position:200px 0}}
-@supports not (view-transition-name:a){main{animation:len .28s ease both}}
-.hien>.the,.hien>div>.the,.hien>details{animation:len .32s cubic-bezier(.2,.7,.3,1) both}
-.hien>:nth-child(2),.hien>div:nth-child(2)>.the{animation-delay:.04s}.hien>:nth-child(3){animation-delay:.08s}
-.hien>:nth-child(4){animation-delay:.12s}.hien>:nth-child(n+5){animation-delay:.16s}
-.xong>.the,.xong>div>.the,.xong>details{animation:none}
+/* 25/12: bo hieu ung the truot len moi lan mo trang (nguoi dung thay kho chiu) */
+#noi>.tai:only-child{min-height:75vh}
 @media(min-width:900px){
 nav.tab{order:-1;border-bottom:1px solid #e2e8f0;padding:6px max(20px,calc((100% - 1180px)/2))}
 nav.tab a{flex-direction:row;justify-content:center;gap:8px;font-size:14px;min-height:44px;border-radius:9px}

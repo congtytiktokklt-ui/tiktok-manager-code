@@ -27,7 +27,7 @@ NHOM_C = {"c", "doi_chung", "doichung", "giu", "khong", "3p", "cu", "b", "giu_ng
 DA_CHOT = ("da_chot", "xong", "huy", "dong")
 CHUA_MO = ("cho_duyet", "dang_gan")   # chu_de_lon: chia nick moi theo chu de, khong co nhom doi chung → trang Chu de lo
 # Ten ngan cho nguoi dung. Thi nghiem moi: ghi 'ten' de hieu ngay trong tep, khong can them o day.
-TEN_GON = {"doi_kenh_1912": "Đổi kênh cho nick chết lượt xem", "ten_theo_clip_2112": "Đổi tên và bio theo clip nổi nhất của nick",
+TEN_GON = {"xay_nha_2512": "Nick chết lượt xem chuyển sang ngách xây nhà", "doi_kenh_1912": "Đổi kênh cho nick chết lượt xem", "ten_theo_clip_2112": "Đổi tên và bio theo clip nổi nhất của nick",
            "tach_server_2212": "Mỗi nick một server Nord riêng thay vì hai nick chung", "cap_ai2012": "Caption AI cho các nick còn lại",
            "ai0912": "Caption và hashtag do AI viết", "cta1208": "Thêm câu mời theo dõi vào caption", "gio_0812": "Đăng giờ trưa Mỹ, lần 1",
            "gio1208b": "Đăng giờ trưa Mỹ, lần 2", "3bai_0812": "Nick ngôi sao đăng 4 bài thay vì 3 bài mỗi ngày",

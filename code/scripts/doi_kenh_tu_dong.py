@@ -125,6 +125,15 @@ def doi(p, zero=False):
     else:
         them_list = [[], ["--khac-chu-de"]]
     kenh_cu, cd_cu = _kenh_hien_tai(p)
+    try:   # 25/12 thu ngach xay nha (thu_xay_nha.py): T → kenh da chon san, C → doi nhu thuong nhung tranh nha cua
+        import thu_xay_nha as tx
+        n_thu, ds_thu = tx.chia(p, cd_cu)
+    except Exception as loi: print("  [thu_xay_nha] bỏ qua:", repr(loi)[:160]); n_thu, ds_thu = None, []
+    if n_thu == "T": them_list = [["--kenh", h] for h in ds_thu]; ly = "thử ngách xây nhà 25/12 (người dùng duyệt)"
+    elif n_thu == "C":
+        for t in them_list:
+            if "--tranh-chu-de" in t: t[t.index("--tranh-chu-de") + 1] += "|" + tx.CHU_DE
+            else: t += ["--tranh-chu-de", tx.CHU_DE]
     for them in them_list:
         r = subprocess.run([sys.executable, "-X", "utf8", os.path.join(S, "doi_kenh_1nick.py"), str(p), "--that", "--ly-do", ly, *them],
                            capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=DA)
@@ -132,20 +141,24 @@ def doi(p, zero=False):
         if "Đã ghi sổ" not in out:
             # 12/12: doi_kenh_1nick bao "Het kenh cung chu de ... → khong doi" (khong phai "Khong co kenh") → truoc day KHONG thu
             # --khac-chu-de nen 11/18 nick chet view ket lai moi sang. Ca 2 cau deu phai thu khac chu de.
+            if n_thu == "T" and them is not them_list[-1]: continue   # kenh nay het Shorts / tai loi / vua co nick khac lay → thu kenh ke tiep
             if zero:
                 return {"xong": False, "khac_chu_de": True,
                         "ghi_chu": (out.strip().splitlines() or [""])[-1][:160]}
-            if ("Không có kênh" in out or "Hết kênh cùng chủ đề" in out) and not them: continue
+            if ("Không có kênh" in out or "Hết kênh cùng chủ đề" in out) and "--khac-chu-de" not in them and them is not them_list[-1]: continue
             return {"xong": False, "ghi_chu": (out.strip().splitlines() or [""])[-1][:160]}
         chon = (re.findall(r"→ chọn (\S+)", out) or [""])[-1]
-        bat = bool(re.search(rf"{p} BẬT ok", out)); gc = "khác chủ đề" if them else ""
+        bat = bool(re.search(rf"{p} BẬT ok", out)); gc = "khác chủ đề" if "--khac-chu-de" in them else "thử xây nhà" if n_thu == "T" else ""
         if not bat and "CHƯA BẬT" in out:
             canh = (re.findall(r"⚠ (.*)", out) or [""])[-1].strip()
             if re.fullmatch(r"\d+ video dài lọt", canh): bat = bat_short(p); gc += " bật ct=short"
             else: gc += " để TẮT: " + canh
         kenh_moi, cd_moi = _kenh_hien_tai(p)
+        if n_thu and bat:
+            try: tx.ghi(p, n_thu, kenh_moi or chon)
+            except Exception as loi: print(f"  [thu_xay_nha] không ghi được #{p}: {loi}")
         try:
-            nick_0fl.them_doi(p, kenh_cu, kenh_moi or chon, cd_cu, cd_moi, "--khac-chu-de" in them,
+            nick_0fl.them_doi(p, kenh_cu, kenh_moi or chon, cd_cu, cd_moi, "--khac-chu-de" in them or n_thu == "T",
                               f"{ly} | {gc}".strip())
         except Exception as loi:
             print(f"  [nick_0fl] không ghi được lịch sử #{p}: {loi}")

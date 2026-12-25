@@ -11,3 +11,5 @@ Lỗi đăng bài của hai máy gần như toàn bộ là lỗi tải video You
 
 **Why:** M2 không có dải 160.187 nên chỉ 4/50 proxy làm được việc; video tải sẵn hỏng 1% so với ~15% khi app tự tải.
 **How to apply:** đo lại bằng `scripts/do_proxy_yt_that.py` trước khi kết luận (YouTube đổi chặn theo ngày). Gỡ proxy vẫn phải hỏi trước, xem [[khong-tu-xoa-proxy]].
+
+25/12 10:07 người dùng cho chia dải 160.187: M1 giữ 7 cái, M2 nhận 6 cái. Nhà cung cấp cho dùng ở cả hai mạng (thử thật từ 2 máy ra kết quả gần như nhau).

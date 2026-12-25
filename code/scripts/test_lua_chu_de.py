@@ -104,10 +104,10 @@ with patch("db_app.ket_noi",return_value=KetNoi()), patch.object(l,"kiem_lich",r
             self.assertEqual([x["cid"] for x in g.chon_kenh(4,True)],["xe dap"])
 
     def test_tra_ma_dung_may(self):
-        import shutil, subprocess, web_app
+        import shutil, subprocess, web_chu_de
         if not shutil.which("node"):
             self.skipTest("Can node")
-        js=web_app.JS_NC.split("let MUC=")[0]+"\nlet locRaSoat="+web_app.JS_NC.split("let locRaSoat=")[1].split("document.addEventListener")[0]
+        js=web_chu_de.JS_DAU.split("phHoa=")[0].rstrip().rstrip(",")+"\nlet locRaSoat="+web_chu_de.JS_CD.split("let locRaSoat=")[1].split("document.addEventListener")[0]
         r=subprocess.run(["node","-"],input=js+"""
 const DS_MAY=[{ma:'M1'},{ma:'M2'}];
 const nk=(may,pid)=>'#'+pid,vn=s=>s;   // ham chung cua web_app

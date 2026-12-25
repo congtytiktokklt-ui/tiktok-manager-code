@@ -1163,10 +1163,16 @@ class XuLy(BaseHTTPRequestHandler):
                 import web_nay
                 return self._gui(200, json.dumps(web_nay.may_nay() if u.path == "/app/api/nay" else web_nay.phan(parse_qs(u.query).get("phan", [""])[0]), ensure_ascii=False).encode(), "application/json; charset=utf-8")
             if u.path == "/app/api/do": return self._gui(200, json.dumps(wa.chuoi_do(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
+            if u.path == "/chi-tiet" and parse_qs(u.query).get("muc") == ["chu-de"]:
+                import web_chu_de
+                return self._gui(200, web_chu_de.trang_so(ad, net))
             return self._gui(200, {"/app": wa.trang_hom_nay, "/chi-tiet": wa.trang_chi_tiet, "/can-quyet": wa.trang_can_quyet, "/them": wa.trang_them}[u.path](ad, net))
         if u.path in ("/nick", "/app/api/nick"):   # 23/12: trang rieng tung nick
             import web_nick
             net = self._qua_net(); ad = (not net) or getattr(self, "_vai", None) == "chu"
+            if u.path == "/nick" and parse_qs(u.query).get("muc") == ["ra-soat"]:   # 25/12: tach khoi tab Nghien cuu
+                import web_chu_de
+                return self._gui(200, web_chu_de.trang_ra_soat(ad, net))
             if u.path == "/nick": return self._gui(200, web_nick.trang(ad, net, any(parse_qs(u.query).get(k) for k in ("id", "tim"))))
             q = parse_qs(u.query); pid = q.get("id", [""])[0]
             try: d = web_nick.xem_ngay(int(pid)) if q.get("xem") and pid.isdigit() and len(pid) < 10 else (web_nick.so(int(pid)) or {}) if pid.isdigit() and len(pid) < 10 else {"ds": web_nick.tim(q.get("tim", [""])[0])}

@@ -372,8 +372,13 @@ def trang_chi_tiet(admin: bool, qua_internet: bool) -> bytes:
     return web_may.trang(admin, qua_internet)
 
 
-# ---------- trang Nghien cuu (12/12): chu de · thi nghiem · tai lieu — so do web_do.py tinh, khong ton luot AI ----------
-CSS_NC = """
+# ---------- trang Nghien cuu (25/12: 4 muc Ket luan · Lam video · Thu nghiem · Gemini) — so do web_do.py tinh, khong ton luot AI ----------
+CSS_MUC = """
+.chon{display:grid;gap:4px;margin:0 0 12px}.chon a{font-size:13px;padding:4px 2px}
+.chon button,.chon a{font-weight:600;white-space:nowrap}.chon a{display:flex;align-items:center;justify-content:center;min-height:44px;border-radius:10px;background:#e2e8f0;color:#0f172a;text-decoration:none;font-size:14px}.chon a.on{background:#125d55;color:#fff}
+.doi-gm{display:flex;gap:4px;padding:3px;border-radius:12px;background:#e6ecf0;margin:0 0 12px}.doi-gm a{flex:1;display:flex;align-items:center;justify-content:center;min-height:42px;border-radius:9px;font-size:14px;font-weight:600;color:#41566d;text-decoration:none}.doi-gm a.on{background:#fff;color:#06584c;box-shadow:0 1px 3px #16363a26}
+"""   # thanh 4 muc + 2 nut cua Gemini, trang chat Gemini dung chung
+CSS_NC = CSS_MUC + """
 .chon{display:flex;gap:6px;margin:0 0 12px;overflow-x:auto;scrollbar-width:none}.chon::-webkit-scrollbar{display:none}.chon button{flex:none;border:0;border-radius:18px;padding:8px 14px;font-size:14px;background:#e2e8f0;color:#0f172a}
 .chon button.on{background:#125d55;color:#fff}
 .goiy{border:1px solid #d7e7e2;border-radius:14px;padding:14px;margin-top:12px;font-size:14px}
@@ -383,7 +388,10 @@ CSS_NC = """
 .danh-sach .dong summary:before{margin-right:6px}
 main{overflow-wrap:anywhere}main>.chon,main>#noi{max-width:1180px;margin-inline:auto}
 .chon{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.chon button{min-height:44px;border-radius:10px;padding:6px;cursor:pointer}
-@media(max-width:560px){.chon{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.chon{gap:4px}.chon button,.chon a{font-size:13px;padding:4px 2px}}
+.hg{border-top:1px solid #f1f5f9}h2+.hg,.nho+.hg.dau1{border-top:0}.hg>summary{min-height:54px;padding:6px 0;color:#0f172a;gap:8px}.hg>summary .g{flex:1;min-width:0}.hg .g b{display:block;font-size:15px;font-weight:600;line-height:1.35}.hg .g small{display:block;color:#64748b;font-size:13px;line-height:1.4}
+.hg>summary .nhan,.hg>summary .phai{flex:none;white-space:nowrap}.hg .phai{font-size:13px;color:#64748b}.hg-t{padding:0 0 14px 20px}.hang-nut{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:48px;border:0;border-top:1px solid #f1f5f9;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:6px 0;text-decoration:none}h2+.hang-nut{border-top:0}.hang-nut u{text-decoration:none;color:#94a3b8;font-size:20px}
+.ph,.ky{display:contents}
 #noi input,.ss>*{min-width:0}.dong summary{flex-wrap:wrap}.dong summary .thanh{width:100%}
 #noi .the{min-width:0}.dong summary{min-height:44px}
 @media(min-width:900px){#noi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;align-items:start}
@@ -404,113 +412,23 @@ main{overflow-wrap:anywhere}main>.chon,main>#noi{max-width:1180px;margin-inline:
 .gm-ul{margin:4px 0;padding-left:20px;line-height:1.5}.gm-nut{display:flex;gap:8px}.gm-nut .nut{flex:1}.gm-v{border-top:1px solid #f1f5f9}.gm summary{min-height:48px;line-height:1.6}
 """
 
-from web_phat_hien import CSS_PH, JS_PH  # noqa: E402  (25/12: muc Phat hien xay lai, ham vePH)
-from web_key import CSS_KEY, JS_KEY  # noqa: E402  (25/12: muc Key, ham veKey)
+from web_chu_de import JS_DAU  # noqa: E402  (25/12: ham chung + so tung chu de, trang rieng)
+from web_phat_hien import CSS_PH, JS_PH  # noqa: E402  (25/12: muc Ket luan, ham veKL)
+from web_key import CSS_KEY, JS_KEY  # noqa: E402  (25/12: muc Lam video, ham veKey)
 from web_thi_nghiem import JS_TN  # noqa: E402  (22/12: muc Thu nghiem, ham veTN)
 JS_NC = r"""
-const f=(n,d=0)=>n==null?'–':Number(n).toLocaleString('vi-VN',{maximumFractionDigits:d}),$=s=>document.querySelector(s),
- e=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let MUC=new URLSearchParams(location.search).get('muc')||localStorage.nc_muc,DL={};if(!['key','cd','tn','ph',...(ADMIN?['gm']:[])].includes(MUC))MUC='key';
+/* 25/12 toi: 4 muc kl (Ket luan) · lv (Lam video) · tn (Thu nghiem) · gm (Gemini). Link cu key/cd/ph tu chuyen. */
+const MUC_CU={key:'lv',cd:'kl',ph:'kl'};
+let MUC=new URLSearchParams(location.search).get('muc'),DL={};MUC=MUC_CU[MUC]||MUC;if(!['kl','lv','tn',...(ADMIN?['gm']:[])].includes(MUC))MUC='kl';
 const NHAN={thang:['✅ THẮNG','n-thang'],thua:['❌ THUA','n-thua'],trai_chieu:['↕ Trái chiều','n-ngang'],ngang:['Chưa rõ khác biệt','n-ngang'],
  lech_san:['⚖️ Hai nhóm lệch sẵn, chưa kết luận được','n-ngang'],dinh_cheo:['Dính thử nghiệm khác, chưa kết luận được','n-ngang'],
  som_thang:['↗ Nghiêng thắng (chưa đủ ngày)','n-som'],som_thua:['↘ Nghiêng thua (chưa đủ ngày)','n-som'],som_trai_chieu:['↕ Trái chiều (sớm)','n-som'],
  dang_chay:['⏳ Đang chạy','n-chay'],thieu_so:['… Chưa đủ số','n-ngang']};
-function chon(m){if(m==='chat'){location.href='/nghien-cuu/chat';return}MUC=m;localStorage.nc_muc=m;document.querySelectorAll('.chon button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));ve()}
+function chon(m){MUC=m;history.replaceState(null,'','?muc='+m);document.querySelectorAll('.chon button').forEach(b=>{b.classList.toggle('on',b.dataset.m===m);b.setAttribute('aria-pressed',b.dataset.m===m)});const o=$('main');if(o)o.scrollTop=0;ve()}
+/* tai them so cua muc khac roi ve lai muc dang mo; tra null khi chua co */
+let KYD={};
+function kyLay(api){const x=KYD[api],m=MUC;if(x)return x.ds;KYD[api]={ds:null};layMay(api,ds=>{KYD[api]={ds};if(MUC===m&&$('#noi').dataset.muc===m)veLai()},40000);return null}
 
-function deXuat(ds){
- return `<section class="the danh-sach"><h2>Tăng đều qua hai kỳ 3 ngày</h2>
- <div class="nho">Tỷ lệ nick tăng cao hơn các nhóm cùng tuổi trên từng máy trong cả hai kỳ. Mỗi kỳ có ít nhất 15 nick giữ nguyên kênh. Cần thử có đối chứng trước khi nhân rộng.</div>
- <div class="ds-cd">${ds.map((d,i)=>{
- const nhom=d?.de_xuat||[];
- return `<div class="goiy"><h2>${e(DS_MAY[i].ma)} <small>${e(ngayGon(d?.ngay_quet))}</small></h2>
- ${!d?.du_quet?'Chưa đủ dữ liệu quét hôm nay':!nhom.length?'Chưa có nhóm đủ điều kiện':nhom.slice(0,5).map(x=>
- `<div class="dong"><b>${e(vn(x.ngach||x.cd))}</b>${x.ngach?' · '+e(vn(x.cd)):''}
- <div class="nho">${f(x.tang)}/${f(x.mau)} nick tăng · ${f(x.nhanh)} tăng từ 10/ngày · ${x.lech>0?'+':''}${f(x.lech,1)} điểm % so với nhóm khác cùng tuổi</div></div>`).join('')}</div>`
- }).join('')}</div>
- <details data-k="tinh"><summary>Cách chọn nhóm</summary><div class="nho">Điểm mỗi kỳ lấy 70% chênh lệch tỷ lệ nick tăng và 30% chênh lệch tỷ lệ tăng từ 30 follow trong 3 ngày. Nhân với số nick chia cho số nick cộng 20 để giảm ảnh hưởng của mẫu nhỏ. Hiện tối đa 5 nhóm có điểm dương cả hai kỳ và bình quân từ 2 điểm, ưu tiên ngách cụ thể.</div></details></section>`
-}
-let locRaSoat='',raSoatGan=[];
-const ngayGon=s=>/^\d{4}-\d\d-\d\d$/.test(s||'')?s.slice(8)+'/'+s.slice(5,7):s||'';
-function raSoatHTML(ds){
- raSoatGan=ds;
- const tim=locRaSoat.trim().replace(/^#/,'').toLowerCase();
- const dong=(x)=>`<div class="dong" style="overflow-wrap:anywhere"><b>${nk(x.may,x.pid)} · ${e(x.ten_nho||vn(x.cd)||'Chưa rõ chủ đề')}</b>
-  ${x.doi?'<span class="len"> → '+(x.thu?'Thử ':'')+e(vn(x.doi))+'</span>':''}
-  <div>${x.tang>0?'+':''}${f(x.tang)} follow/7 ngày · ${f(x.bai)} bài · ${f(x.xem)} lượt xem</div>
-  <div class="nho">${e(x.kenh)} · ${f(x.fl)} follow hiện tại · ${e(x.ly_do)}</div>
-  ${x.doi?'<div class="nho">'+f(x.so_tang)+'/'+f(x.mau)+' nick ở nhóm đích tăng, trung vị +'+f(x.tv,1)+'/tuần'+(x.goi?'<br>Ngách gợi ý · '+e(x.goi.ten)+' ('+f(x.goi.mau)+' nick, trung vị +'+f(x.goi.tv,1)+')':'')+'</div>':''}</div>`;
- const may=ds.map((d,i)=>{
-  const r=d?.ra_soat,ma=DS_MAY[i].ma;
-  if(!r||r.loi_doc)return `<div class="the"><b>${e(ma)}</b><div class="nho">Chưa đủ dữ liệu rà soát${r?.loi_doc?' · '+e(r.loi_doc):''}</div></div>`;
-  const dsNick=(r.ds||[]).map(x=>({...x,may:ma})), uu=dsNick.filter(x=>x.uu_tien), thu=dsNick.filter(x=>x.thu), theo=dsNick.filter(x=>!x.uu_tien&&!x.thu);
-  const khop=x=>!tim||String(x.pid)===tim;
-  const hien=(a)=>{const b=a.filter(khop);return b.slice(0,4).map(dong).join('')+(b.length>4?'<details><summary>Xem '+f(b.length-4)+' nick còn lại</summary>'+b.slice(4).map(dong).join('')+'</details>':'')||'<div class="nho">Không có nick phù hợp.</div>'};
-  const nhom=(a)=>a.map(x=>`${e(vn(x.cd))} (${f(x.mau)} nick · trung vị ${f(x.tv,1)}/7 ngày)`).join(' · ');
-  return `<section class="the danh-sach"><h3>${e(ma)} · ${e(ngayGon(r.tu))} đến ${e(ngayGon(r.den))}</h3>
-   <div><b class="xuong">${f(uu.length)} ưu tiên xem đổi</b> · ${f(thu.length)} có hướng thử · ${f(theo.length)} theo dõi</div>
-   <div class="nho">${f(r.du)}/${f(r.tong)} nick đủ điều kiện xét · ${f(r.giu)} giữ nguyên · ${f(r.thieu)} mới hoặc thiếu số · ${f(r.loi)} nghi lỗi vận hành</div>
-   <details ${uu.length&&(!tim||uu.some(khop))?'open':''}><summary>Ưu tiên xem đổi (${f(uu.length)})</summary>${hien(uu)}</details>
-   ${thu.length?`<details ${(!tim&&!uu.length)||(tim&&thu.some(khop))?'open':''}><summary>Có hướng thử (${f(thu.length)})</summary><div class="nho">Chỉ nên thử ít nick, chưa có bằng chứng tăng đều.</div>${hien(thu)}</details>`:''}
-   <details ${tim&&theo.some(khop)?'open':''}><summary>Theo dõi thêm (${f(theo.length)})</summary>${hien(theo)}</details>
-   <details ${tim&&(r.loi_ids||[]).some(p=>String(p)===tim)?'open':''}><summary>Lỗi vận hành và nhóm chủ đề</summary>
-    <div class="nho">Nghi lỗi vận hành · ${(r.loi_ids||[]).filter(p=>!tim||String(p)===tim).map(p=>nk(ma,p)).join(', ')||'chưa có'}</div>
-    <div class="nho">Chủ đề mạnh · ${nhom(r.manh||[])||'chưa đủ số'}</div>
-    <div class="nho">Chủ đề yếu · ${nhom(r.yeu||[])||'chưa đủ số'}</div>
-   </details><details><summary>Cách tính</summary><div class="nho">${e(r.ghi_chu||'')}</div></details></section>`;
- });
- return `<section class="the danh-sach"><h2>Rà soát follow thấp</h2>
-  <div class="nho">Chỉ đề xuất, chưa đổi kênh hay lịch. Số liệu từng máy, không dự báo mức tăng.</div>
-  <form id="form-ra-soat"><label class="nho">Tra mã nick <input id="tim-ra-soat" inputmode="numeric" placeholder="Ví dụ 369" value="${e(locRaSoat)}" style="display:block;width:100%;max-width:260px;padding:8px;margin:5px 0"></label>
-   <button type="submit" class="nut phu">Tra nick</button></form>
-  <div class="ds-cd">${may.join('')}</div></section>`;
-}
-document.addEventListener('input',ev=>{if(ev.target.id==='tim-ra-soat')locRaSoat=ev.target.value});
-document.addEventListener('submit',ev=>{if(ev.target.id==='form-ra-soat'){ev.preventDefault();locRaSoat=ev.target.querySelector('input').value;const a=ev.target.closest('section');if(a)a.outerHTML=raSoatHTML(raSoatGan)}});
-function veCD(ds){/* gop cac may: cong nick/bai, trung binh co trong so */
- const g=new Map(),ngay=new Set(ds.filter(Boolean).map(d=>d.ngay_quet));
- const coCu=ds.some(d=>d&&!d.ngay_quet);
- if(coCu&&ds.some(d=>d?.ngay_quet)){
-  return '<div class="the danh-sach">Chỉ xếp các máy có số mới. Máy còn lại chưa có dữ liệu cùng định dạng.</div>'+veCD(ds.map(d=>d?.ngay_quet?d:null))
- }
- const cungNgay=ngay.size===1&&!ngay.has(undefined);
- ds.forEach((d,i)=>(d?.ds||[]).forEach(x=>{
-  if(!g.has(x.chu_de))g.set(x.chu_de,{...x,nick:0,bai:0,_v:0,_1k:0,_fl:0,_nfl:0,_tang:0,_ng:new Map(),_top:[],may:[],chiTiet:[]});
-  const o=g.get(x.chu_de),ma=DS_MAY[i].ma;
-  o.nick+=x.nick;o.bai+=x.bai;o.may.push(ma);
-  if(x.n_view){o._v+=x.n_view;o._1k+=x.pt_1k*x.n_view}
-  if(x.fl_ngay!=null&&x.n_fl){o._fl+=x.fl_ngay*x.n_fl;o._nfl+=x.n_fl;o._tang+=x.n_tang??0}
-  o.chiTiet.push(`${e(ma)} · ${f(x.n_tang)}/${f(x.n_fl)} nick tăng · Trung vị ${f(x.fl_trung_vi,2)} follow/ngày và ${f(x.view_tv)} lượt xem sau 48 giờ${x.xu_huong_pt==null?'':' · '+(x.xu_huong_pt>0?'+':'')+f(x.xu_huong_pt,1)+'% so với tuần trước'}`);
-  if(x.theo_tuoi?.length)o.chiTiet.push('Tuổi từ bài đầu · '+x.theo_tuoi.map(a=>`${e(a.nhom)} ngày · ${f(a.tang)}/${f(a.mau)} tăng, ${f(a.nhanh)} tăng từ 10/ngày`).join('<br>'));
-  (x.ngach||[]).forEach(n=>{
-    if(!o._ng.has(n.ngach))o._ng.set(n.ngach,{ngach:n.ngach,nick:0,_f:0,_n:0});
-    const q=o._ng.get(n.ngach);q.nick+=n.nick;
-    if(n.fl_ngay!=null&&n.n_fl){q._f+=n.fl_ngay*n.n_fl;q._n+=n.n_fl}
-  });
-  o._top.push(...(x.top_nick||[]).map(t=>({...t,may:ma})))
- }));
- const R=Array.from(g.values(),o=>({...o,pt_1k:o._v?o._1k/o._v:null,fl_ngay:cungNgay&&o._nfl?o._fl/o._nfl:null,
-    tyLe:cungNgay&&o._nfl?100*o._tang/o._nfl:null})).sort((a,b)=>(b.tyLe??-1)-(a.tyLe??-1)||b._nfl-a._nfl);
- const lon=R.filter(o=>o._nfl>=15),nho=R.filter(o=>o._nfl<15);
- const dong=o=>`<details class="dong"><summary style="color:inherit"><b>${e(vn(o.chu_de))}</b>
- <div class="nho">${o.tyLe==null?'Chưa đủ số so sánh':`<b class="len">${f(o.tyLe,1)}%</b> tăng · ${f(o._tang)}/${f(o._nfl)} nick · TB ${f(o.fl_ngay,2)} follow/ngày`}</div>
- <div class="thanh"><i style="width:${o.tyLe||0}%;background:#0f8a77"></i></div></summary>
- <div class="nho">${o.chiTiet.join('<br>')}<br>${f(o.pt_1k,1)}% bài đạt 1.000 lượt xem sau 48 giờ</div>
- ${o._ng.size?`<div class="nho" style="margin-top:6px">Ngách · ${[...o._ng.values()].sort((a,b)=>b._n-a._n).map(q=>`${e(vn(q.ngach))} <b>${q.nick}</b> nick${q._n&&cungNgay?' · '+f(q._f/q._n,1)+' follow/ngày ('+q._n+' nick có số)':''}`).join(' | ')}</div>`:''}
-  ${o._top&&o._top.length?`<div class="nho">Nick mạnh nhất: ${o._top.sort((a,b)=>b.fl_ngay-a.fl_ngay).slice(0,3).map(t=>`${nk(t.may,t.pid)} (${t.may}) +${f(t.fl_ngay,1)}/ngày ${e(t.kenh||'')}`).join(' · ')}</div>`:''}
-  ${o.nhan_cu?`<div class="nho">Nhãn cũ lúc gắn kênh: ${Object.entries(o.nhan_cu).map(([k,v])=>e(vn(k))+' '+v).join(', ')}</div>`:''}
-  <div class="nho" style="margin-top:6px">Trọng số đăng: <b>${o.trong_so??'–'}</b> · ${o.bai} bài/10 ngày · máy ${[...new Set(o.may)].join(', ')}${o.ly_do?'<br>📝 '+e(o.ly_do):''}</div></details>`;
- const d0=ds.find(x=>x)||{},th=[].concat(...ds.map(d=>d?d.dang_thu||[]:[])),ls=[].concat(...ds.map(d=>d?d.lich_su||[]:[])).slice(0,10);
- const no=[].concat(...ds.map((d,i)=>d?(d.nick_no||[]).map(x=>({...x,may:DS_MAY[i].ma})):[])).sort((a,b)=>b.fl_ngay-a.fl_ngay).slice(0,12);
- const lech=ds.reduce((a,d)=>a+(d?d.lech_nhan||0:0),0),tsn=ds.reduce((a,d)=>a+(d?d.so_nick||0:0),0);
- return deXuat(ds)+`<div class="the danh-sach"><h2>Tỷ lệ nick tăng follow trong 3 ngày</h2>
- <div class="nho">${cungNgay?'Đến '+e(d0.ngay_quet):'Thiếu hoặc lệch ngày quét, xem riêng từng máy'} · ${ds.filter(Boolean).length}/${ds.length} máy. Xếp theo tỷ lệ tăng trong nhóm có từ 15 nick đủ số. Tuổi nick và lịch đăng có thể khác nhau. Chạm để xem từng máy và ngách.</div>
- <div class="ds-cd">${lon.slice(0,8).map(dong).join('')}</div>${lon.length>8?`<details data-k="cd-them"><summary>Xem ${f(lon.length-8)} chủ đề còn lại</summary>${lon.slice(8).map(dong).join('')}</details>`:''}</div>`+
-  `<details class="the" data-k="ra-soat"><summary>Rà soát nick follow thấp, gợi ý đổi chủ đề</summary>${raSoatHTML(ds)}</details>`+
-  `<details class="the" data-k="nho"><summary>Chưa đủ 15 nick có số (${nho.length} chủ đề)</summary>${nho.map(dong).join('')}</details>`+
-  (no.length?`<details class="the" data-k="noi-bat"><summary>Nick nổi bật trong 3 ngày</summary>${no.map(x=>`<div class="dong"><b>${nk(x.may,x.pid)}</b> ${x.may} · <b>+${f(x.fl_ngay,1)} follow/ngày</b> · ${e(vn(x.chu_de)||'?')} › ${e(vn(x.ngach)||'?')}<br><small>${e(x.kenh||'')}${x.nhan_cu&&x.nhan_cu!==x.chu_de?' · nhãn cũ: '+e(vn(x.nhan_cu)):''}</small></div>`).join('')}</details>`:'')+
-  (th.length?`<details class="the"><summary>📋 Danh sách chủ đề thử (${th.length})</summary>${th.map(x=>`<div class="dong"><b>${e(vn(x.chu_de))}</b> <span class="nhan ${x.trang_thai==='bo'?'n-ngang':'n-chay'}">${e(x.trang_thai)}</span><br><small>từ ${e(x.bat_dau_thu||x.bat_dau||'')} · ${e(x.ly_do||'')}</small></div>`).join('')}</details>`:'')+
-  (ls.length?`<details class="the"><summary>🕘 Thay đổi chủ đề gần đây</summary>${ls.map(x=>`<div class="dong"><b>${e(vn(x.chu_de))}</b>: ${e(x.tu)} → ${e(x.toi)}<br><small>${e(x.ngay)} · ${e(x.so_lieu||'')}</small></div>`).join('')}</details>`:'')+
-  `<div class="nho">Số lúc ${e(d0.luc||'')} · trọng số cập nhật ${e(d0.cap_nhat_trong_so||'?')}</div>`}
 // 24/12 lam lai muc Gemini: o nhap co dinh (khong bi ve lai luc dang go), viec dang chay tu cap nhat, ket qua gon theo tung chu de
 let GMD=null,GMB={},GMH=0,GMX={};   // GMD = so moi nhat tung may, GMB = trang thai nut tung kenh, GMX = viec dang theo doi
 const gmChay=x=>x.trang_thai==='cho'||x.trang_thai==='dang_chay',gmKhoa=x=>x.noi_dung+'|'+(x.luc||x.ly_do||'');
@@ -533,12 +451,15 @@ function gmKenh(k,x,phu){   // k = kenh trong ket qua, x = ban ghi duyet (co nut
 function gmHoc(b){if(!b)return'';const s=b.so||{},ds=(t,l)=>(l||[]).length?`<h3>${t}</h3><ul class="gm-ul">${l.map(x=>`<li>${e(x)}</li>`).join('')}</ul>`:'';
  return `<h3>Gemini rút ra</h3><div>${e(b.tom_tat)}</div>${(b.cong_thuc||[]).map(c=>`<div class="gm-k"><b>${e(c.ten)}</b><div class="nho">${e(c.vi_sao)}</div>${(c.vi_du||[]).map(v=>`<div class="nho">▶ <a href="https://www.youtube.com/shorts/${encodeURIComponent(v.id)}" target="_blank" rel="noopener">${e(v.ten)}</a> · ${f(v.view)} view</div>`).join('')}</div>`).join('')}
  ${ds('Ngách nên thử',b.ngach_nen_thu)}${ds('Nên tránh',b.nen_tranh)}<div class="nho">Dựa trên ${f(s.video||0)} video đã lướt, ${f(s.xem||0)} video xem kỹ.</div>`}
+// moi kenh Gemini da xem 1 ban ghi (gop cac may), tinh ca nut vua bam
+function gmGop(ds){const khs=new Map();ds.forEach((d,i)=>d&&(d.kenh_xem||[]).forEach(x=>{const c=khs.get(x.cid);if(!c||(!c.quyet&&x.quyet)||(!!c.quyet===!!x.quyet&&(x.luc||'')>(c.luc||'')))khs.set(x.cid,{...x,may:DS_MAY[i].ma,goc:DS_MAY[i].goc})}));
+ khs.forEach((x,c)=>{if((GMB[c]||{}).q)x.quyet=GMB[c].q});return khs}
+const gmCho=x=>x.dat&&!x.quyet&&x.de_bai;
 function veGM(ds){
  const st=(ds.find(x=>x&&x.trang_thai)||{}).trang_thai||{},g4=st.gemini4||{},qt=st.yt_quota||{};
- const khs=new Map();ds.forEach((d,i)=>d&&(d.kenh_xem||[]).forEach(x=>{const c=khs.get(x.cid);if(!c||(!c.quyet&&x.quyet)||(!!c.quyet===!!x.quyet&&(x.luc||'')>(c.luc||'')))khs.set(x.cid,{...x,may:DS_MAY[i].ma,goc:DS_MAY[i].goc})}));
- khs.forEach((x,c)=>{if((GMB[c]||{}).q)x.quyet=GMB[c].q});
+ const khs=gmGop(ds);
  const kx=[...khs.values()].sort((a,b)=>(b.luc||'').localeCompare(a.luc||'')),viec=gmViec(ds),chay=viec.filter(gmChay),xong=viec.filter(x=>!gmChay(x));
- const cho=kx.filter(x=>x.dat&&!x.quyet&&x.de_bai),tuDung=kx.filter(x=>x.dat&&!x.quyet&&!x.de_bai),quyet=kx.filter(x=>x.quyet),loai=kx.filter(x=>!x.dat&&!x.quyet);
+ const cho=kx.filter(gmCho),tuDung=kx.filter(x=>x.dat&&!x.quyet&&!x.de_bai),quyet=kx.filter(x=>x.quyet),loai=kx.filter(x=>!x.dat&&!x.quyet);
  const ngach=x=>[vn(x.chu_de_lon),vn(x.ngach_nho)].filter(Boolean).join(' › ');
  const the1=x=>{const dat=x.kenh_dat||[],tk=x.tham_khao||[],kho=x.kho_co||[],lech=x.bo_vi||[],k=gmKhoa(x);
   const con=dat.filter(c=>!(khs.get(c.cid)||{}).quyet).length;
@@ -561,7 +482,7 @@ function veGM(ds){
  return (chay.length?`<div class="the"><h2>⏳ Đang làm</h2>${chay.map(x=>`<div class="gm-k"><b>${e(x.noi_dung)}</b><div class="nho" role="status">${x.trang_thai==='cho'?(e(x.ket_qua||'')||'Đang chờ tới lượt'):e(x.ket_qua||'Đang chạy')}${x.trang_thai==='dang_chay'&&x.chay_luc?' · bắt đầu '+gmGio(x.chay_luc).replace('vừa xong','vừa rồi'):''}</div>
    ${x.trang_thai==='dang_chay'?`<div class="thanh"><i style="width:${gmPt(x.ket_qua)}%"></i></div>`:''}${ADMIN&&x.trang_thai==='cho'&&x.lan_thu?`<button class="nut phu" onclick="giaoGm(this,${e(JSON.stringify(x.noi_dung))})">🔄 Thử ngay</button>`:''}</div>`).join('')}</div>`:'')+
   (cho.length?`<div class="the"><h2>👉 Chờ bạn chọn (${cho.length})</h2>${cho.map(x=>gmKenh(x,x,`“${x.de_bai}”${ngach(x)?' · '+ngach(x):''}${x.co_watermark?' · ⚠ dính logo':''}${x.ly_do?'. '+x.ly_do:''}`)).join('')}</div>`:'')+
-  `<div class="the"><h2>Kết quả đã tìm</h2>${xong.map(the1).join('')||'<div class="nho">Chưa có. Gõ một chủ đề ở trên để bắt đầu.</div>'}</div>`+
+  `<div class="the"><h2>Kết quả đã tìm</h2>${xong.slice(0,5).map(the1).join('')+(xong.length>5?`<details class="gm-v" data-k="gm-cu"><summary>Xem ${f(xong.length-5)} lần tìm trước</summary>${xong.slice(5).map(the1).join('')}</details>`:'')||'<div class="nho">Chưa có. Gõ một chủ đề ở trên để bắt đầu.</div>'}</div>`+
   `<details class="the" data-k="gmm"><summary>Việc máy tự làm và trạng thái</summary><div class="nho">${nguon}${qt.con!=null?`<br>YouTube: còn ${f(qt.con)}/${f(qt.tran)} lượt tìm hôm nay`:''}${g4.han_tuan!=null?`<br>Tài khoản Pro: còn ${Math.round(g4.han_tuan*100)}% hạn mức tuần`:''}<br>Đã xem video của ${f(st.da_xem||0)} kênh</div>
   ${muc('tu',`Máy tự tìm, Gemini cho qua (${tuDung.length})`,tuDung.map(x=>gmKenh(x,x,ngach(x)+(x.ly_do?'. '+x.ly_do:''))).join(''))}
   ${muc('q',`Kênh đã chọn hoặc bỏ (${quyet.length})`,quyet.map(x=>gmKenh(x,x,ngach(x))).join(''))}
@@ -594,10 +515,12 @@ function giaoGm(nut,v){if(nut.disabled)return;nut.disabled=true;gmBao('⏳ Đang
   .catch(()=>{gmBao('⚠ Mất kết nối. Bấm lại, không bị trùng.');return false}).finally(()=>{clearTimeout(h);nut.disabled=false})}
 function themGm(ev){ev.preventDefault();const o=$('#gm_in'),v=o.value.trim();if(!v){o.focus();return}
  const p=giaoGm(ev.target.querySelector('button'),v);if(p)p.then(ok=>{if(ok&&o.value.trim()===v){o.value='';o.blur()}})}
+const GM_DOI=`<div class="doi-gm"><a class="on">Tìm kênh</a><a href="/nghien-cuu/chat">💬 Chat</a></div>`;
 function moGM(){const noi=$('#noi');if($('#gm_than'))return;noi._h=null;noi.dataset.muc='gm';
- noi.innerHTML=`<div class="gm">${ADMIN?`<form class="the" onsubmit="themGm(event)"><h2>Tìm kênh theo chủ đề</h2><input id="gm_in" maxlength="300" enterkeyhint="search" autocomplete="off" placeholder="Ví dụ: sửa đồ cũ" aria-label="Chủ đề hoặc link kênh"><div class="nho">Gõ chủ đề, dán link kênh YouTube để tìm kênh giống vậy, hoặc gõ “lướt youtube” để Gemini tự đi tìm thứ đang nổi.</div><button class="nut">Tìm kênh</button><div id="gm_tb" class="nho" role="status"></div></form>`:''}<div id="gm_than"><div class="tai">Đang tải…</div></div></div>`}
-function ve(){const api={key:'key',cd:'chu-de',tn:'thi-nghiem',ph:'phat-hien',gm:'gemini'}[MUC]||'chu-de';const k=MUC;
- const fn={key:veKey,cd:veCD,tn:veTN,ph:d=>'<div class="ph">'+vePH(d)+'</div>'}[k]||veCD;
+ noi.innerHTML=`<div class="gm">${ADMIN?GM_DOI:''}${ADMIN?`<form class="the" onsubmit="themGm(event)"><h2>Tìm kênh theo chủ đề</h2><input id="gm_in" maxlength="300" enterkeyhint="search" autocomplete="off" placeholder="Ví dụ: sửa đồ cũ" aria-label="Chủ đề hoặc link kênh"><div class="nho">Gõ chủ đề, dán link kênh YouTube để tìm kênh giống vậy, hoặc gõ “lướt youtube” để Gemini tự đi tìm thứ đang nổi.</div><button class="nut">Tìm kênh</button><div id="gm_tb" class="nho" role="status"></div></form>`:''}<div id="gm_than"><div class="tai">Đang tải…</div></div></div>`}
+const VE={kl:d=>'<div class="ph">'+veKL(d)+'</div>',lv:d=>veKey(d),tn:d=>veTN(d)};
+function veLai(){if(DL[MUC])dat('#noi',VE[MUC](DL[MUC]));else ve()}
+function ve(){const k=MUC,api={kl:'phat-hien',lv:'key',tn:'thi-nghiem',gm:'gemini'}[k],fn=VE[k];
  if(k==='gm'){moGM();if(GMD)gmVe();
   layMay(api,ds=>{if(!ds.some(Boolean)){if(!GMD)dat('#gm_than','<div class="the">Chưa nhận được dữ liệu từ máy. <button class="nut" onclick="ve()">Thử lại</button></div>');return}
    GMD=ds.map((d,i)=>d||(GMD&&GMD[i])||null);gmVe();gmHoi()});return}
@@ -605,7 +528,7 @@ function ve(){const api={key:'key',cd:'chu-de',tn:'thi-nghiem',ph:'phat-hien',gm
  if(DL[k]){$('#noi').dataset.muc=k;dat('#noi',fn(DL[k]),1);return}
  const noi=$('#noi');
  if(noi.dataset.muc!==k){noi.dataset.muc=k;noi._h=null;noi.innerHTML='<div class="tai">Đang tính…</div>'}
- layMay(api,ds=>{if(ds.every(Boolean))DL[k]=ds;if(MUC===k)dat('#noi',ds.some(Boolean)?(ds.every(Boolean)||k==='ph'||k==='key'?'':'<div class="the danh-sach">Thiếu dữ liệu từ một máy. Chọn lại mục này để thử lại.</div>')+fn(ds):'<div class="the">Chưa nhận được dữ liệu. Chọn lại mục để thử.</div>')})}
+ layMay(api,ds=>{if(ds.every(Boolean))DL[k]=ds;if(MUC===k)dat('#noi',ds.some(Boolean)?(ds.every(Boolean)||k!=='tn'?'':'<div class="the danh-sach">Thiếu dữ liệu từ một máy. Chọn lại mục này để thử lại.</div>')+fn(ds):'<div class="the">Chưa nhận được dữ liệu. Chọn lại mục để thử.</div>')})}
 document.querySelectorAll('.chon button').forEach(b=>b.onclick=()=>chon(b.dataset.m));chon(MUC);
 setInterval(()=>{if(document.visibilityState==='visible'){DL={};KYD={};ve()}},600000);
 """
@@ -818,9 +741,15 @@ def ten_js() -> str:
 
 
 def trang_nghien_cuu(admin: bool, qua_internet: bool) -> bytes:
-    than = ('<div class="chon"><button data-m="key">Key</button><button data-m="cd">Chủ đề</button><button data-m="tn">Thí nghiệm</button>'
-            '<button data-m="ph">Phát hiện</button>' + ('<button data-m="gm">Gemini</button><button data-m="chat">💬 Chat Gemini</button>' if admin else "") + '</div><div id="noi"><div class="tai">Đang tải…</div></div>')
-    return khung("Nghiên cứu", than, "nc", admin, qua_internet, js=ten_js() + JS_TN + JS_PH + JS_KEY + JS_NC, css_them=CSS_NC + CSS_PH + CSS_KEY)
+    than = thanh_muc(admin) + '<div id="noi"><div class="tai">Đang tải…</div></div>'
+    return khung("Nghiên cứu", than, "nc", admin, qua_internet, js=ten_js() + JS_DAU + JS_TN + JS_PH + JS_KEY + JS_NC, css_them=CSS_NC + CSS_PH + CSS_KEY)
+
+
+def thanh_muc(admin: bool, dang: str = "") -> str:
+    """4 muc cua tab Nghien cuu. dang = trang rieng (chat Gemini): nut thanh link."""
+    ds = [("kl", "Kết luận"), ("lv", "Làm video"), ("tn", "Thử nghiệm")] + ([("gm", "Gemini")] if admin else [])
+    nut = (f'<a class="{"on" if m == dang else ""}" href="/nghien-cuu?muc={m}">{t}</a>' if dang else f'<button data-m="{m}">{t}</button>' for m, t in ds)
+    return f'<div class="chon" style="grid-template-columns:repeat({len(ds)},1fr)">' + "".join(nut) + "</div>"
 
 
 # ---------- trang Lenh nhanh (12/12, admin) ----------

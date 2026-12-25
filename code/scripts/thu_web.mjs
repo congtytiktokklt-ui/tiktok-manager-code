@@ -1,8 +1,8 @@
 // Goi tu thu_web.py: node thu_web.mjs <goc> <thu muc ra> <json ds trang>
 import {spawn} from 'node:child_process';import fs from 'node:fs';
-const [B,G,DS]=[process.argv[2],process.argv[3],JSON.parse(process.argv[4])],cho=t=>new Promise(r=>setTimeout(r,t));
-const c=spawn('C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless=new','--disable-gpu','--no-first-run','--remote-debugging-port=9334','--user-data-dir='+G+'/ho_so','about:blank'],{stdio:'ignore'});
-let ds;for(let i=0;i<40;i++){try{ds=await (await fetch('http://127.0.0.1:9334/json')).json();if(ds.some(x=>x.type==='page'))break}catch{}await cho(300)}
+const PC=process.argv[6]||'9334',[B,G,DS]=[process.argv[2],process.argv[3],JSON.parse(process.argv[4])],cho=t=>new Promise(r=>setTimeout(r,t));
+const c=spawn('C:/Program Files/Google/Chrome/Application/chrome.exe',['--headless=new','--disable-gpu','--no-first-run','--remote-debugging-port='+PC,'--user-data-dir='+G+'/ho_so','about:blank'],{stdio:'ignore'});
+let ds;for(let i=0;i<40;i++){try{ds=await (await fetch('http://127.0.0.1:'+PC+'/json')).json();if(ds.some(x=>x.type==='page'))break}catch{}await cho(300)}
 const ws=new WebSocket(ds.find(x=>x.type==='page').webSocketDebuggerUrl);await new Promise(r=>ws.onopen=r);
 let id=0;const doi={},loi=[];ws.onmessage=m=>{const d=JSON.parse(m.data);if(d.id){doi[d.id]?.(d.result);delete doi[d.id]}
  if(d.method==='Runtime.exceptionThrown')loi.push('JS '+d.params.exceptionDetails.exception?.description?.slice(0,160));
@@ -33,6 +33,12 @@ if(process.argv[5]){
  await bam(`document.querySelector('[data-n=may][data-k=""]')`,120);await bam(`document.querySelector('[data-n=loai][data-k=nick]')`,300);await bam(`document.querySelector('.chon.ba [data-k=fl1]')`,300);await bam(`document.querySelector('.them')`,300);kiem('xem them',await js(`document.querySelectorAll('.hang').length`)>15);
  await bam(`document.querySelectorAll('.hang')[17]`,3500);kiem('mo nick',(await js('location.search')).includes('id='));await js('history.back()');await cho(2000);kiem('quay lai danh sach',await js(`location.pathname==='/nick'&&document.querySelectorAll('.hang').length>0`));
  for(const [i,d] of [[0,'/app'],[1,'/nick'],[2,'/nghien-cuu'],[3,'/can-quyet']]){await bam(`document.querySelectorAll('nav.tab a')[${i}]`,2200);const v=await js(`location.pathname+' '+document.querySelector('nav.tab a.on')?.innerText.replace(/\\s+/g,' ')`);kiem('tab '+d,v.split(' ')[0].endsWith(d),v)}
+ // Nghien cuu: 4 muc, mo tung dong phai co chu; link cu ve dung muc; bam qua lai Gemini - Chat
+ await g('Page.navigate',{url:B+'/nghien-cuu'});await cho(4000);
+ for(const m of ['lv','tn','gm','kl']){await bam(`document.querySelector('.chon [data-m=${m}]')`,3500);const v=await js(`(()=>{const D=[...document.querySelectorAll('#noi details.hg')];D.forEach(d=>d.open=true);return{on:document.querySelector('.chon .on')?.dataset.m,url:location.search,dong:D.length,rong:D.filter(d=>d.innerText.trim().length<30).length,chu:document.querySelector('#noi').innerText.length,xau:/undefined|NaN|\\[object/.test(document.querySelector('#noi').innerText),tran:[...document.querySelectorAll('#noi *')].filter(x=>x.getBoundingClientRect().right>391).length}})()`);
+  kiem('Nghien cuu '+m,v.on===m&&v.url==='?muc='+m&&!v.rong&&!v.xau&&!v.tran&&v.chu>200&&(m==='gm'||v.dong>2),JSON.stringify(v))}
+ for(const [c,m] of [['key','lv'],['cd','kl'],['ph','kl'],['tn','tn'],['gm','gm']]){await g('Page.navigate',{url:B+'/nghien-cuu?muc='+c});await cho(1500);kiem('link cu '+c,await js(`document.querySelector('.chon .on')?.dataset.m`)===m)}
+ await cho(1500);await bam(`document.querySelector('.doi-gm a[href]')`,3000);kiem('sang chat Gemini',await js(`location.pathname==='/nghien-cuu/chat'&&!document.querySelector('#dau-gm').hidden`));await bam(`document.querySelector('.doi-gm a[href]')`,3500);kiem('ve tim kenh',await js(`location.search==='?muc=gm'&&!!document.querySelector('#gm_in')`));
  await g('Page.navigate',{url:B+'/app'});await cho(2500);const n=await js(`document.querySelectorAll('.tt').length`);
  for(let i=0;i<n;i++){await g('Page.navigate',{url:B+'/app'});await cho(1800);const ten=await js(`document.querySelectorAll('.tt')[${i}].querySelector('b').innerText`);await bam(`document.querySelectorAll('.tt')[${i}]`,2500);const v=await js(`location.pathname+location.search+' chu='+document.querySelector('main').innerText.length`);kiem('Tinh hinh: '+ten,!v.startsWith('/app')&&+v.split('chu=')[1]>150,v)}
  if(loi.length){hong++;console.log('XAU loi khi bam',[...new Set(loi)].join(' | '))}}

@@ -2,11 +2,14 @@
 di tung trang, chup anh, bao loi JS / tran ngang / nut nho / khoi nhay / trang trong; roi bam tung nut loc, tab, quay lai. Chi doc, khong bam nut ghi.
     py -X utf8 scripts/thu_web.py                  # moi trang chinh
     py -X utf8 scripts/thu_web.py /app /nick       # vai trang; anh o data/thu_web/
+    ... --luot=1 /app /nick   va   --luot=2 --bam   # chay song song nhieu luot, anh o data/thu_web_1, _2
 """
 import json, os, shutil, subprocess, sys, threading, time, urllib.request
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
-CONG, RA = 8799, os.path.join(DA, "data", "thu_web")
-TRANG = ["/app", "/nick", "/nghien-cuu?muc=key", "/nghien-cuu?muc=cd", "/nghien-cuu?muc=tn", "/nghien-cuu?muc=ph", "/nghien-cuu?muc=gm", "/nghien-cuu/chat", "/can-quyet", "/them", "/chi-tiet", "/lenh", "/quyen",
+LUOT = next((int(x[7:]) for x in sys.argv[1:] if x.startswith("--luot=")), 0)   # chay song song: moi luot 1 cong + 1 thu muc anh rieng
+CONG, RA = 8799 - LUOT, os.path.join(DA, "data", "thu_web" + (f"_{LUOT}" if LUOT else ""))
+BAM = "--bam" in sys.argv   # chi thu bam nut, khong di tung trang
+TRANG = ["/app", "/nick", "/nghien-cuu", "/nghien-cuu?muc=lv", "/nghien-cuu?muc=tn", "/nghien-cuu?muc=gm", "/nghien-cuu/chat", "/nick?muc=ra-soat", "/chi-tiet?muc=chu-de", "/can-quyet", "/them", "/chi-tiet", "/lenh", "/quyen",
          "/may/{m}/chat", "/may/{m}/muc/lich", "/may/{m}/muc/giaithich"]
 
 
@@ -22,10 +25,11 @@ def mo_web():
 def main() -> int:
     import cum
     ma = cum.may_nay()["ma_may"]
-    ds = [x.replace("{m}", ma) for x in (sys.argv[1:] or TRANG)]
+    chon = [x for x in sys.argv[1:] if not x.startswith("--")]
+    ds = [x.replace("{m}", ma) for x in (chon or (TRANG[:1] if BAM else TRANG))]
     shutil.rmtree(RA, ignore_errors=True); os.makedirs(RA)
     mo_web(); urllib.request.urlopen(f"http://127.0.0.1:{CONG}/app", timeout=60).read(); time.sleep(6)
-    try: return subprocess.run(["node", os.path.join(S, "thu_web.mjs"), f"http://localhost:{CONG}", RA, json.dumps(ds), "" if sys.argv[1:] else "bam"], timeout=600).returncode
+    try: return subprocess.run(["node", os.path.join(S, "thu_web.mjs"), f"http://localhost:{CONG}", RA, json.dumps(ds), "" if chon else "bam", str(9334 + LUOT)], timeout=600).returncode
     finally: shutil.rmtree(os.path.join(RA, "ho_so"), ignore_errors=True)
 
 

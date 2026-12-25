@@ -33,11 +33,11 @@ taiMay();taiCham();setInterval(taiMay,30000);setInterval(taiCham,180000);documen
 CSS = """
 main>*{max-width:1180px;margin-inline:auto}#may,.doi2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 16px;align-items:start}
 .d2{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px;padding:6px 0;border-top:1px solid #f1f5f9;font-size:15px}h2+.d2,h3+.d2{border-top:0}
-.d2 small{display:block;color:#64748b;font-size:13px;line-height:1.35}.d2 b{text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}.the h3{font-size:14px;margin:12px 0 0;color:#475569}details summary{min-height:44px}
+.d2 small{display:block;color:#64748b;font-size:13px;line-height:1.35}.d2 b{text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}.the h3{font-size:14px;margin:12px 0 0;color:#475569}details summary{min-height:44px}.so-cd{display:block;color:inherit;text-decoration:none}.so-cd small{display:block;color:#64748b;font-size:13px}
 """
 
 
 def trang(admin: bool, qua_internet: bool) -> bytes:
     import web_app, web_chi_phi as tien
-    than = '<div id="may"><div class="tai">Đang tải…</div></div><div id="duoi" hidden><div class="doi2"><div id="dich"></div><div id="lo"></div><div id="hm"></div></div>' + (tien.HTML if admin else "") + "</div>"
+    than = '<div id="may"><div class="tai">Đang tải…</div></div><div id="duoi" hidden><div class="doi2"><div id="dich"></div><div id="lo"></div><div id="hm"></div></div><a class="the so-cd" href="/chi-tiet?muc=chu-de"><b>Số từng chủ đề</b><small>Tỷ lệ nick tăng, ngách, chủ đề đang thử, lịch sử thay đổi</small></a>' + (tien.HTML if admin else "") + "</div>"
     return web_app.khung("Vận hành", than, "them", admin, qua_internet, js=JS + (tien.JS if admin else ""), css_them=(tien.CSS if admin else "") + CSS)

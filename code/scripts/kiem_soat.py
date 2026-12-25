@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """KIEM SOAT NGACH DANG LAM + NICK BETA (25/12/2026, nguoi dung: "khong chi cac cai moi tim, cac cai dang lam va test cung phai kiem soat").
-Chi doc, 0 luot AI, khong tu doi gi. Web: Nghien cuu → Key → Dang lam (web_key.py).
+Chi doc, 0 luot AI, khong tu doi gi. Web: /chi-tiet?muc=chu-de (web_chu_de.py) + o nick beta o Nghien cuu → Lam video.
 
     py -X utf8 scripts/kiem_soat.py          # in bang ca cum
 

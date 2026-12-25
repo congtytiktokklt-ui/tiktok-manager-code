@@ -195,7 +195,7 @@ if(Q.get('id'))mo(Q.get('may'),Q.get('id'));else if(Q.get('tim')){$('#tim').valu
 CSS = """
 .timnick{display:flex;gap:8px;margin:0 0 12px}.timnick input{flex:1;min-width:0;font-size:16px;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px}.timnick .nut{margin:0}
 main>*{max-width:860px;margin-inline:auto}.luuy{color:#995006;font-size:14px;font-weight:600;margin-top:10px}#kq .nho a,#kq small a{color:#125d55}
-.bai{display:flex;gap:12px}.bai .xem{flex:none;width:74px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.bai span+span{min-width:0;overflow-wrap:anywhere}
+.ra-soat{display:block;color:inherit;text-decoration:none}.ra-soat small{display:block;color:#64748b;font-size:13px}.bai{display:flex;gap:12px}.bai .xem{flex:none;width:74px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.bai span+span{min-width:0;overflow-wrap:anywhere}
 """
 
 
@@ -205,6 +205,6 @@ def trang(admin: bool, qua_internet: bool, tim_nick: bool = True) -> bytes:
             '<button class="nut">Tìm</button></form><div id="kq"></div>')
     if not tim_nick:   # 25/12: tab Nick = danh sach theo nhom, co san so nhu trang Hom nay
         import web_nay as n
-        than = than.replace(' onsubmit="timNick(event)"', ' action="/nick"').replace('<input id="tim"', '<input name="tim"').replace('<div id="kq"></div>', '<div id="ds"></div>')
+        than = than.replace(' onsubmit="timNick(event)"', ' action="/nick"').replace('<input id="tim"', '<input name="tim"').replace('<div id="kq"></div>', '<div id="ds"></div><a class="the ra-soat" href="/nick?muc=ra-soat"><b>Rà soát nick follow thấp</b><small>Gợi ý nick nào nên đổi chủ đề</small></a>')
         return web_app.khung("Nick", than, "nick", admin, qua_internet, js=n.nhung("nick") + n.JS_NICK + n.JS_CHAY, css_them=CSS + n.CSS)
     return web_app.khung("Nick", than, "nick", admin, qua_internet, js=JS, css_them=CSS)

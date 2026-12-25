@@ -346,6 +346,7 @@ def api(viec: str, f: dict) -> dict:
 
 
 CSS = """
+#dau-gm{width:100%;max-width:820px;margin-inline:auto}#dau-gm .chon{display:grid;gap:4px;margin:0 0 12px;padding:0;background:none}
 .go .hang{align-items:flex-end}.con{font-size:12.5px;color:#64748b;margin:0 4px 5px}.con:empty{display:none}
 .cuoc{position:relative;width:100%;text-align:left;border:0;font:inherit;cursor:pointer}.hoi-lai,.xoa{border:0;background:none;color:#2563eb;font:600 14px system-ui;min-height:44px;padding:0 4px;cursor:pointer}.xoa{color:#b91c1c}
 .goi-y{display:flex;flex-direction:column;gap:8px;margin:4px 0 16px}.goi-y button{min-height:44px;text-align:left;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#0f172a;font:15px/1.35 system-ui;padding:9px 13px;cursor:pointer}
@@ -386,7 +387,7 @@ function taiDs(){return Promise.all(DS_MAY.map(m=>api(m,'ds').catch(()=>null))).
  if(L.every(x=>!x)){noi.innerHTML='<div class="the">Chưa kết nối được máy. Kiểm mạng rồi mở lại trang này.</div>';return}
  const i=L.findIndex(x=>x&&x.con>0);may=DS_MAY[i<0?L.findIndex(Boolean):i];conChu(i<0?0:L[i].con);veDs()})}
 function mo(m,c,day){may=m;cid=c;tin=[];chay=false;luot++;clearTimeout(hen);const u=c?'?may='+encodeURIComponent(m.ma)+'&c='+c:location.pathname;if(day)history.pushState(null,'',u);else history.replaceState(null,'',u);
- $('#moi').hidden=!c;$('#xoa').hidden=!c;noi._chat=0;noi.innerHTML='<div class="tai">Đang tải…</div>';o.value=LS.getItem(khoaNhap())||'';co();nutGui();bao('');if(c)tai();else{if(ds)veDs();taiDs()}}
+ $('#moi').hidden=!c;$('#xoa').hidden=!c;$('#dau-gm').hidden=!!c;noi._chat=0;noi.innerHTML='<div class="tai">Đang tải…</div>';o.value=LS.getItem(khoaNhap())||'';co();nutGui();bao('');if(c)tai();else{if(ds)veDs();taiDs()}}
 addEventListener('popstate',()=>{const q=new URLSearchParams(location.search);const m=DS_MAY.find(x=>x.ma===q.get('may'))||DS_MAY[0];mo(m,q.get('c'))});
 function gui(t){t=t.trim();if(!t||chay||gui1)return;const luc=Date.now()/1000-lech,moi=!cid,m=may,ma=Math.random().toString(36).slice(2)+Date.now();gui1={t};nutGui();luot++;clearTimeout(hen);
  const cu=tin.slice();tin=[...tin,{ai:'ban',chu:t},{ai:'ai',chu:'',luc,buoc:'Đang gửi'}];ve();k.scrollTop=k.scrollHeight;
@@ -394,7 +395,7 @@ function gui(t){t=t.trim();if(!t||chay||gui1)return;const luc=Date.now()/1000-le
  const lan=n=>api(m,'gui',{id:cid||'',chu:t,ma,_post:1},25000).catch(x=>{if(n&&typeof x!=='number')return new Promise(r=>setTimeout(r,1500)).then(()=>lan(n-1));throw x});
  if(o.value.trim()===t){o.value='';co();if(cam)o.blur()}
  lan(2).then(j=>{if(j.tb!=='ok')return hong(j.tb||'Chưa gửi được, thử lại.');LS.removeItem(khoaNhap());gui1=null;chay=true;
-  if(moi){cid=j.id;history.pushState(null,'','?may='+encodeURIComponent(m.ma)+'&c='+cid);LS.removeItem('gchat_nhap|moi');$('#moi').hidden=$('#xoa').hidden=false;ds=null}nutGui();tai()})
+  if(moi){cid=j.id;history.pushState(null,'','?may='+encodeURIComponent(m.ma)+'&c='+cid);LS.removeItem('gchat_nhap|moi');$('#moi').hidden=$('#xoa').hidden=false;$('#dau-gm').hidden=true;ds=null}nutGui();tai()})
  .catch(()=>hong('Chưa gửi được. Kiểm mạng rồi bấm Gửi lại.'))}
 $('#f').onsubmit=ev=>{ev.preventDefault();gui(o.value)};
 $('#moi').onclick=()=>{mo(DS_MAY[0],null,1);if(!cam)o.focus()};
@@ -423,6 +424,7 @@ def trang(qua_internet: bool) -> bytes:
     import web_chat
     go = (f'<form class="go" id="f"><div class="con" id="con" role="status"></div><div class="hang"><textarea id="o" rows="1" maxlength="{CHU_TOI_DA}" placeholder="Hỏi Gemini…" aria-label="Câu hỏi"></textarea>'
           '<button id="nut">Gửi</button></div></form>')
-    return web_app.khung("Gemini", '<div id="noi"><div class="tai">Đang tải…</div></div>', "nc", True, qua_internet,
-                         js=f"const API={json.dumps(API)};" + web_chat.JS_MD + JS, css_them=web_chat.CSS_CHAT + CSS,
+    dau = ('<div id="dau-gm">' + web_app.thanh_muc(True, "gm") + '<div class="doi-gm"><a href="/nghien-cuu?muc=gm">Tìm kênh</a><a class="on">💬 Chat</a></div></div>')   # 25/12 toi: chung muc Gemini cua tab Nghien cuu
+    return web_app.khung("Gemini", dau + '<div id="noi"><div class="tai">Đang tải…</div></div>', "nc", True, qua_internet,
+                         js=f"const API={json.dumps(API)};" + web_chat.JS_MD + JS, css_them=web_app.CSS_MUC + web_chat.CSS_CHAT + CSS,
                          dau_phai='<button id="xoa" class="xoa" hidden>Xóa</button><button id="moi" class="moi" hidden>＋ Mới</button>', sau_main=go)

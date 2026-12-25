@@ -7,7 +7,7 @@ description: Vận hành hàng trăm profile TikTok trong app Tiktok Manager b�
 
 ## Nghiên cứu chủ đề và chọn nguồn
 - Xem [mục 2.1](references/02_setup_acc.md) khi người dùng hỏi Gemini, ngách, kênh nguồn. Giữ đúng ý gốc cả khi chủ đề có rủi ro. Phân biệt kênh để học cách làm với kênh đủ điều kiện dùng.
-- Web Nghiên cứu → Gemini YT. Chạy thử bằng `py -X utf8 scripts/gemini_youtube.py tim-chu-de --chu-de "<ý gốc>" --so 2`. Tốn lượt tìm và xem video. Nếu `py` báo không thấy Python, dùng `python -X utf8` khi có Python 3.
+- Web Nghiên cứu có 4 mục: Kết luận, Làm video, Thử nghiệm, Gemini (tìm kênh + chat). Rà soát nick follow thấp ở /nick?muc=ra-soat, số từng chủ đề ở /chi-tiet?muc=chu-de. Tìm kênh ở mục Gemini. Chạy thử bằng `py -X utf8 scripts/gemini_youtube.py tim-chu-de --chu-de "<ý gốc>" --so 2`. Tốn lượt tìm và xem video. Nếu `py` báo không thấy Python, dùng `python -X utf8` khi có Python 3.
 - Nghiên cứu không cho phép gán kênh, thay lịch hay đổi hồ sơ. Giữ quy trình duyệt và các giới hạn vận hành hiện có.
 
 

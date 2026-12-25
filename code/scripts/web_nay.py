@@ -274,8 +274,7 @@ function veNay(){const vd=chon.loai==='video',k=vd?chon.vx:chon.nk,tang=k==='fl1
  const l=gopTop(k,tang?'tang':vd?'xem':k==='dung'?'bai':'fl',80,chon.may),n=mo.ds?l.length:Math.min(15,l.length),thieu=MA.filter(m=>!D[m]?.[k]);
  const tg=x=>x.tang==null?'chưa đủ 7 ngày':(x.tang>0?'+':'')+f(x.tang)+' /7 ngày';
  const hang=(x,i)=>vd?hVid(x,i,k==='no'):hNick(x,i,tang?`<b class="len">+${f(x.tang)}</b><small>${f(x.fl)} follow</small>`:`<b>${f(x.fl)}</b><small class="${x.tang>0?'len':''}">${tg(x)}</small>`,x.ghi);
- if(MA.length>1)dat('#loc-may',nut('may',[['','Cả '+MA.length],...MA.map(m=>[m,m])]));
- dat('#ds',nut('loai',[['nick','Nick'],['video','Video']])+nut(vd?'vx':'nk',Object.entries(NH).map(([a,b])=>[a,b[0]+(!vd&&['sap','dung','can'].includes(a)&&so(a)?` <s>${f(so(a))}</s>`:'')]),'ba')+
+ dat('#ds',nut('loai',[['nick','Nick'],['video','Video']])+nut(vd?'vx':'nk',Object.entries(NH).map(([a,b])=>[a,b[0]+(!vd&&['sap','dung','can'].includes(a)&&so(a)?` <s>${f(so(a))}</s>`:'')]),'ba')+(MA.length>1?nut('may',[['','Cả '+MA.length+' máy'],...MA.map(m=>[m,'Chỉ '+m])],'loc-may'):'')+
  `<section class="the"><div class="nho">${NH[k][1]}${thieu.length?' · chưa có số '+thieu.join(', '):''}</div>${l.slice(0,n).map(hang).join('')||'<div class="nho rong">Không có gì ở nhóm này.</div>'}${l.length>15?`<button class="them" data-mo="ds">${mo.ds?'Thu gọn':'Xem thêm '+f(l.length-n)}</button>`:''}</section>`)}
 """
 CSS = """
@@ -289,7 +288,7 @@ CSS = """
 .viec1{display:flex;justify-content:space-between;align-items:center;min-height:50px;margin-bottom:12px;padding:0 14px;border-radius:14px;background:#ffe9b8;color:#6b3b00;text-decoration:none;font-size:16px}.viec1 span{font-weight:600;font-size:14px}
 .chon{display:flex;gap:4px;padding:3px;border-radius:12px;background:#e6ecf0;margin:0 0 8px}
 .chon button{flex:1;background:none;min-height:42px;border:0;font:600 14px system-ui;color:#41566d;border-radius:9px;cursor:pointer;padding:0 4px}.chon button[aria-pressed=true]{background:#fff;color:#06584c;box-shadow:0 1px 3px #16363a26}
-.chon.ba{display:grid;grid-template-columns:repeat(3,1fr)}.chon s{text-decoration:none;font-size:12px;color:#92400e;background:#fdeecb;border-radius:8px;padding:1px 6px;margin-left:2px}#loc-may .chon{margin:0;padding:2px}#loc-may button{min-height:36px;min-width:38px;font-size:13.5px}
+.chon.ba{display:grid;grid-template-columns:repeat(3,1fr)}.chon s{text-decoration:none;font-size:12px;color:#92400e;background:#fdeecb;border-radius:8px;padding:1px 6px;margin-left:2px}.chon.loc-may button{min-height:36px;font-size:13.5px}
 .hang{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:0 10px;align-items:center;min-height:58px;padding:8px 0;border-top:1px solid #f1f5f9;color:inherit;text-decoration:none}.hang:first-child{border-top:0}
 .hang i{font-style:normal;color:#94a3b8;font-size:14px;text-align:center}.hang small{color:#64748b;font-size:13px;display:block}.hang .g{min-width:0}
 .hang .g>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hang .g b{display:block;font-size:15px;font-weight:600}.hang .g .canh{white-space:normal;color:#92400e}.hang .p{text-align:right;font-variant-numeric:tabular-nums}.hang .p b{font-size:16px}.hang small.len{color:#16a34a}

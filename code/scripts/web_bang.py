@@ -953,10 +953,15 @@ class XuLy(BaseHTTPRequestHandler):
             return self._gui(403, b"403 origin", "text/plain")
         self._ma_trang = None; self._vai = None
         n = int(self.headers.get("Content-Length") or 0)
-        if n > 65536: return self._gui(413, b"413", "text/plain")
-        than = self.rfile.read(n)
         u = urlparse(self.path); net = bool(self.headers.get("Cf-Connecting-Ip"))
         import web_quyen
+        if n > 65536:   # 25/12: chi anh chat duoc to, va phai la admin roi moi doc
+            import web_chat
+            x = web_quyen.tra(self._cookie()) if net else {"trang_thai": "duyet", "vai": "chu"}
+            if not re.fullmatch(r"(/may/[A-Za-z0-9]+)?/chat/api/anh", u.path) or n > web_chat.ANH_BYTE or not (x and x.get("trang_thai") == "duyet" and x.get("vai") == "chu"):
+                self.close_connection = True
+                return self._gui(413, json.dumps({"tb": "Ảnh quá lớn (tối đa 8 MB)"}).encode(), "application/json")
+        than = self.rfile.read(n)
         if u.path == "/api/quyen-dong-bo":
             if net: return self._gui(403, b"403", "text/plain")
             try: web_quyen.hop_nhat(json.loads(than))
@@ -979,6 +984,11 @@ class XuLy(BaseHTTPRequestHandler):
                     with _ur.urlopen(rq, timeout=30) as r: return self._gui(200, r.read(), r.headers.get("Content-Type", "application/json"))
                 except Exception as loi: return self._gui(502, json.dumps({"tb": f"Máy {ma} không trả lời ({type(loi).__name__})"}).encode(), "application/json")
             u = urlparse(con)
+        if u.path == "/chat/api/anh":
+            import web_chat as wc
+            try: r = {"ten": wc.luu_anh(than)}
+            except ValueError as loi: r = {"tb": str(loi)}
+            return self._gui(200, json.dumps(r, ensure_ascii=False).encode(), "application/json; charset=utf-8")
         f = {k: v[0] for k, v in parse_qs(than.decode("utf-8", "replace")).items()}
         if u.path in ("/app/api/quyet", "/app/api/lenh", "/app/api/gemini-duyet", "/app/api/gemini-them-viec", "/app/api/thong-bao"):   # 12/12: web nhieu quyen — CHI ADMIN (noi bo = tin cay)
             ai = "noi_bo"
@@ -1005,7 +1015,7 @@ class XuLy(BaseHTTPRequestHandler):
         if u.path in ("/chat/api/gui", "/chat/api/dung"):
             import web_chat as wc
             if u.path == "/chat/api/dung": return self._gui(200, json.dumps({"tb": wc.dung(f.get("id", ""), f.get("bo_cho") == "1")}).encode(), "application/json")   # 20/12: bo_cho = bo tin dang xep hang
-            cid, tb = wc.gui(f.get("id") or None, f.get("chu", ""), f.get("mo", "sonnet"), f.get("nghi", "medium"))
+            cid, tb = wc.gui(f.get("id") or None, f.get("chu", ""), f.get("mo", "sonnet"), f.get("nghi", "medium"), f.get("anh", "").split(","))
             return self._gui(200, json.dumps({"id": cid if tb == "ok" else None, "tb": tb}, ensure_ascii=False).encode(), "application/json; charset=utf-8")
         if u.path == "/xin-vao" and net:
             cu = web_quyen.tra(self._cookie())
@@ -1148,6 +1158,10 @@ class XuLy(BaseHTTPRequestHandler):
             import han_muc_claude as hm
             moi = parse_qs(u.query).get("moi") == ["1"]   # vua chat xong → so moi (toi thieu 20 giay/lan)
             return self._gui(200, json.dumps(hm.lay(20 if moi else hm.NHO_GIAY), ensure_ascii=False).encode(), "application/json; charset=utf-8")
+        if u.path.startswith("/chat/anh/"):   # 25/12: anh da gui trong chat (cong Internet da chan vai khac admin)
+            import web_chat as wc
+            b = wc.doc_anh(u.path[10:])
+            return self._gui(200, b, "image/jpeg") if b else self._gui(404, b"404", "text/plain")
         if u.path in ("/chat", "/chat/api/ds", "/chat/api/cuoc"):   # 12/12: chat voi Claude cua may nay
             import web_chat as wc
             if u.path == "/chat":

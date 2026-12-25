@@ -23,6 +23,35 @@ class ThuChat(unittest.TestCase):
         self.enterContext(patch.object(w, "trang_thai_dang_nhap", return_value={"dang_nhap": True}))
         self.enterContext(patch.object(w, "loi_dan", return_value="thu"))
 
+    def test_anh(self):
+        import io
+        from PIL import Image
+        b = io.BytesIO(); im = Image.new("RGB", (3000, 1000)); ex = im.getexif(); ex[274] = 6; im.save(b, "JPEG", exif=ex)
+        ten = w.luu_anh(b.getvalue()); ra = Image.open(io.BytesIO(w.doc_anh(ten)))
+        self.assertEqual((ra.height, len(ra.getexif())), (2000, 0))   # xoay dung chieu, thu nho, bo thong tin chup
+        with self.assertRaises(ValueError): w.luu_anh(b"khong phai anh")
+        for xau in ("../x.json", "..\\x.jpg", "", ten + "/..", "a" * 12 + ".png"): self.assertIsNone(w.doc_anh(xau))
+        with patch.object(w.threading, "Thread"), patch.object(w.subprocess, "Popen", return_value=Mock()) as mo:
+            cid = w.gui(None, "", "haiku", "low", [ten, "../x.jpg"])[0]
+            self.assertIn(os.path.join(self.tam, "anh", ten), mo.call_args[0][0][2]); self.assertNotIn("../x", mo.call_args[0][0][2])
+            self.assertEqual((w._cuoc[cid]["tin"][0]["anh"], w._cuoc[cid]["tieu_de"]), ([ten], "Ảnh"))
+        self.assertIsNone(w.gui(None, "xem", "gemini", "low", [ten])[0]); self.assertIsNone(w.gui(None, "", "haiku")[0])
+
+    def test_nguoi_la_khong_gui_duoc_anh(self):
+        import http.client, web_bang
+        sv = web_bang.ThreadingHTTPServer(("127.0.0.1", 0), web_bang.XuLy); self.addCleanup(sv.server_close); self.addCleanup(sv.shutdown)
+        threading.Thread(target=sv.serve_forever, daemon=True).start()
+        def goi(cach, duong, than=None, **h):
+            k = http.client.HTTPConnection("127.0.0.1", sv.server_address[1], timeout=20)
+            try: k.request(cach, duong, than, h); return k.getresponse().status
+            finally: k.close()
+        la = {"Cf-Connecting-Ip": "1.2.3.4"}
+        self.assertEqual(goi("POST", "/chat/api/anh", b"x" * 100, **la), 403); self.assertIn(goi("GET", "/chat/anh/" + "a" * 12 + ".jpg", **la), (303, 403))
+        for duong, h in (("/chat/api/anh", la), ("/chat/api/gui", {})):   # tep to: nguoi la va duong khac deu bi chan truoc khi doc
+            try: self.assertEqual(goi("POST", duong, b"x" * 70000, **h), 413)
+            except ConnectionError: pass
+        self.assertEqual(goi("POST", "/chat/api/anh", b"x" * 70000), 200); self.assertFalse(os.path.exists(os.path.join(self.tam, "anh")))
+
     def test_6_cuoc(self):
         with patch.object(w.threading, "Thread"):
             ds = [w.gui(None, str(i), "gemini")[0] for i in range(6)]

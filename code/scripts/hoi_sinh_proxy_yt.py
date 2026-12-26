@@ -254,6 +254,7 @@ def xoa_dan() -> str:
     finally: du = tra_do_dang()
     print("xoá + dán lại:", chu or "app không phản hồi")
     if not du: return "thiếu proxy sau khi dán lại"
+    if "KIEM TRA LAI" in chu: return "dán lại xong nhưng Kiểm tra lần 2 chưa xong"   # co loi → chay() bam Kiem tra lai
     return "" if "DA DAN" in chu or "KHONG THAY" in chu else (chu[:200] or "cửa sổ app không phản hồi")
 
 

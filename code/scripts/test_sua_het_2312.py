@@ -122,6 +122,16 @@ class CuuProxy(unittest.TestCase):
                 hs.chay(True)
             self.assertEqual(hs.HUT, hut)
 
+    def test_dan_xong_phai_kiem_tra_lai(self):
+        import hoi_sinh_proxy_yt as hs, tempfile
+        ps = hs.PS_XOA_DAN; self.assertLess(ps.index("SetValue($v)"), ps.rindex("(Kiem)"))      # dan xong moi Kiem tra lan 2
+        with tempfile.TemporaryDirectory() as t:
+            for chu, hong in (("DA DAN 5", False), ("DA DAN 5\nKIEM TRA LAI KHONG XONG", True)):
+                with patch.object(hs, "SAO_LUU_NGOAI", t), patch.object(hs, "TEP_DO_DANG", os.path.join(t, "d.txt")), \
+                     patch.object(hs, "doc_cau_hinh", lambda: ("u:p@1.1.1.1:80", set(), True)), \
+                     patch.object(hs.subprocess, "run", lambda *a, **k: type("R", (), {"stdout": chu})()):
+                    self.assertEqual(bool(hs.xoa_dan()), hong)
+
     def test_xoa_dan_khong_mat_proxy(self):
         import bo_dai_proxy_yt as bd, hoi_sinh_proxy_yt as hs, tempfile
         ds = [f"u:p@1.1.1.{i}:80" for i in range(5)]

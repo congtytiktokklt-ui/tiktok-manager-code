@@ -84,7 +84,7 @@ def xem(pid):
     try:
         r = c.execute("select youtube_url, content_type, time_slots from profile_schedules where profile_id=?", (pid,)).fetchone()
         if not r: return {"het": False, "ly_do": "không thấy lịch của nick"}
-        cho = c.execute("select count(*) from channel_videos where profile_id=? and auto=0 and status='pending'", (pid,)).fetchone()[0]
+        cho = c.execute("select count(*) from channel_videos v join profile_schedules s on s.profile_id=v.profile_id where v.profile_id=? and v.auto=0 and v.status='pending' and (v.source='youtube' or s.video_source='local')", (pid,)).fetchone()[0]
         biet = {x[0] for x in c.execute("select video_id from channel_videos where profile_id=? union select video_id from post_history where profile_id=? and result='success'", (pid, pid))}
     finally: c.close()
     goc = goc_kenh(r[0])

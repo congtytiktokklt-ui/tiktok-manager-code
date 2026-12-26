@@ -32,12 +32,12 @@ MO_DAU = ("Ban dang tra loi qua WEB tren DIEN THOAI cua nguoi dung (khong phai n
           # 22/12: 19-20/12 chat hen "tu bao sau 20-40 phut" ma khong the bao → nguoi dung phai hoi lai "sao roi"
           "Moi cau tra loi xong la phien KET THUC (toi da 2 tieng/cau): KHONG hua 'se bao lai', 'xong toi bao'. "
           "Viec dai: chay tach rieng khoi phien, ghi tasks/todo.md dong DANG CHAY, va noi ro nguoi dung xem ket qua o dau tren web hoac nhan cau gi de hoi tiep.")
-MO_HINH = {"opus": "Opus 5.6", "sonnet": "Sonnet 5.6", "haiku": "Haiku 5.5", "gemini": "Gemini (YT/NC)"}      # khoa → ten hien. 16/12: bo Fable, them Gemini
+MO_HINH = {"opus": "Opus 5.6", "sonnet": "Sonnet 5.6", "haiku": "Haiku 5.5", "gemini": "Gemini"}      # khoa → ten hien. 16/12: bo Fable, them Gemini
 MA_MO_HINH = {"opus": "claude-opus-5-6", "sonnet": "claude-sonnet-5-6", "haiku": "claude-haiku-5-5"}   # 22/12 nguoi dung: dung model moi nhat (CLI alias van tro 5.5)
 MUC_NGHI = {"low": "Thấp", "medium": "Vừa", "high": "Cao", "xhigh": "Rất cao", "max": "Tối đa"}
 TU_DONG = ("Máy tự xử lý", "Người dùng vừa bấm", "Về việc chờ quyết", "Thí nghiệm \"")   # cuoc do nut tren web tu tao (danh dau 🤖 trong danh sach)
 _khoa = threading.Lock()
-_chay: dict = {}          # id → Popen | True (gemini)
+_chay: dict = {}          # id → Popen | {"p": Popen agy, "dung": bool} (gemini)
 _cuoc: dict = {}          # 20/12: id → cuoc DANG CHAY (1 doi tuong chung cho luong doc + gui/xep hang → khong ghi de nhau)
 _doi: dict[str, dict] = {}  # Thu tu them vao dict la thu tu cho, moi cuoc chi co mot vi tri.
 _bi_dung: set = set()     # cuoc nguoi dung bam Dung (de bao dung ly do)
@@ -182,7 +182,6 @@ def gui(cid: str | None, chu: str, mo_hinh: str = "sonnet", nghi: str = "medium"
     chu = (chu or "").strip()
     anh = [x for x in anh or [] if TEN_ANH.fullmatch(x) and os.path.exists(os.path.join(THU, "anh", x))][:ANH_TOI_DA]
     if not chu and not anh: return None, "Tin trống"
-    if anh and mo_hinh == "gemini": return None, "Gemini ở đây chưa xem được ảnh. Đổi sang Sonnet hoặc Opus rồi gửi lại."
     if mo_hinh != "gemini":
         if not tim_claude(): return None, "Máy chưa cài Claude Code (winget install Anthropic.ClaudeCode)"
         if not trang_thai_dang_nhap()["dang_nhap"]:   # 13/12: truoc day van gui → tra "Not logged in" kho hieu
@@ -237,13 +236,13 @@ def _bat_dau(c: dict, chu: str, mo_hinh: str, nghi: str, anh: list[str] | None =
     """Them tin + bat tien trinh tra loi. GOI KHI DANG GIU _khoa."""
     ls_cu = list(c["tin"])
     c["tin"].append({"ai": "ban", "chu": chu, "luc": time.time(), **({"anh": anh} if anh else {})}); hoi = _loi_kem_anh(chu, anh or [])
-    c["tin"].append({"ai": "ai", "chu": "", "cong_cu": ["Gemini + YouTube"] if mo_hinh == "gemini" else [], "luc": time.time(),
+    c["tin"].append({"ai": "ai", "chu": "", "cong_cu": [], "luc": time.time(),
                      "xong": False, "mo_hinh": mo_hinh, "nghi": nghi, "buoc": "Đang khởi động", **({"che_do": che_do} if che_do else {})})
     c["sua"] = time.time(); _ghi(c)
     _cuoc[c["id"]] = c
     if mo_hinh == "gemini":
-        _chay[c["id"]] = True
-        threading.Thread(target=_chay_gemini, args=(c["id"], chu, ls_cu), daemon=True).start()
+        _chay[c["id"]] = {"p": None, "dung": False}
+        threading.Thread(target=_chay_gemini, args=(c["id"], chu, ls_cu, anh or []), daemon=True).start()
         return
     lenh = [tim_claude(), "-p", (" " + hoi) if hoi.startswith("-") else hoi,   # tin bat dau bang "-" bi CLI hieu nham la tuy chon
             "--output-format", "stream-json", "--verbose", "--include-partial-messages", "--permission-mode", "auto",
@@ -289,17 +288,23 @@ def _ket_thuc(cid: str) -> None:
         _chay_tiep()
 
 
-def _chay_gemini(cid: str, chu: str, ls_cu: list[dict]) -> None:
+def _chay_gemini(cid: str, chu: str, ls_cu: list[dict], anh: list[str] | None = None) -> None:
+    """26/12: dung chung dong co co cong cu voi Chat Gemini (web_chat_gemini.py): do kenh, xem video, so lieu, xem anh. Chi xem, khong sua."""
     t0 = time.time()
-    with _khoa: c = _cuoc.get(cid) or doc(cid)
+    with _khoa: c = _cuoc.get(cid) or doc(cid); dang = _chay.get(cid)
+    if not isinstance(dang, dict): dang = {"p": None, "dung": False}
     m = c["tin"][-1]
     try:
-        import gemini_youtube as gy
-        def bao(buoc: str) -> None:
-            with _khoa: m["buoc"] = buoc; c["sua"] = time.time()
-        kq, loi = gy.chat_nhanh(chu, ls_cu, bao), False
+        import web_chat_gemini as wg
+        def viet(chu=None, buoc=None, cong_cu=None) -> None:
+            with _khoa:
+                if chu is not None: m["chu"] = chu
+                if buoc: m["buoc"] = buoc
+                if cong_cu and len(m["cong_cu"]) < wg.BUOC_TOI_DA: m["cong_cu"].append(cong_cu)
+                c["sua"] = time.time()
+        kq, loi = wg.tra_loi_chung(ls_cu, wg.kem_anh(chu, anh or []), viet, dang)
     except Exception as e:
-        kq, loi = f"⚠ Gemini lỗi: {e}", True
+        kq, loi = f"⚠ Gemini lỗi: {type(e).__name__}", True
     try:
         with _khoa:
             m.update(chu=kq, loi=loi, xong=True, giay=round(time.time() - t0)); m.pop("buoc", None)
@@ -436,7 +441,10 @@ def dung(cid: str, bo_cho: bool = False) -> str:
             c["sua"] = time.time(); _ghi(c)
         return "ok"
     with _khoa: p = _chay.get(cid)
-    if not p or p is True: return "Không dừng được hoặc không có tiến trình đang chạy"
+    if not p: return "Không dừng được hoặc không có tiến trình đang chạy"
+    if isinstance(p, dict):
+        import web_chat_gemini as wg
+        p["dung"] = True; wg._giet(p["p"]); return "ok"
     _bi_dung.add(cid)
     try: subprocess.run(["taskkill", "/PID", str(p.pid), "/T", "/F"], capture_output=True, timeout=15)
     except Exception: p.kill()
@@ -523,7 +531,7 @@ const LS=localStorage,cam=matchMedia('(pointer:coarse)').matches,o=$('#o'),noi=$
 ['mo','ng'].forEach(x=>{const v=LS.getItem('chat_'+x);if(v&&!(x==='ng'&&/^(xhigh|max)$/.test(v)))$('#'+x).value=v;$('#'+x).onchange=function(){LS.setItem('chat_'+x,this.value)}});
 const khoaNhap=()=> 'chat_nhap|'+TOI+'|'+(cid||'moi');
 const nhap=new URLSearchParams(location.search).get('nhap');o.value=nhap||LS.getItem(khoaNhap())||'';
-""" + JS_MD + r"""const MH={opus:'Opus',sonnet:'Sonnet',haiku:'Haiku',gemini:'Gemini (YT/NC)'},NG={low:'thấp',medium:'vừa',high:'cao',xhigh:'rất cao',max:'tối đa'};
+""" + JS_MD + r"""const MH={opus:'Opus',sonnet:'Sonnet',haiku:'Haiku',gemini:'Gemini'},NG={low:'thấp',medium:'vừa',high:'cao',xhigh:'rất cao',max:'tối đa'};
 function gio(s){s=Math.max(0,Math.round(s));return s<60?s+' giây':Math.floor(s/60)+' phút'+(s%60?' '+s%60+'s':'')}
 const anhHTML=l=>(l||[]).length?`<div class="anh">${l.map(x=>`<img src="${/^(blob|data):/.test(x)?x:G+'/chat/anh/'+e(x)}" alt="Ảnh đã gửi">`).join('')}</div>`:'';
 function veTin(m,i){if(m.ai==='ban')return `<div class="tin ban">${anhHTML(m.anh)}${m.chu?`<span>${e(m.chu)}</span>`:''}</div>`;
@@ -531,7 +539,7 @@ function veTin(m,i){if(m.ai==='ban')return `<div class="tin ban">${anhHTML(m.anh
  let h='<div class="tin ai">';
  if(cc.length)h+=`<details class="cc" data-k="cc${i}"><summary>🔧 ${bc} bước${gc?' · '+gc+' ghi chú':''}</summary>${cc.map(x=>'<div>'+e(x)+'</div>').join('')}</details>`;
  if(m.chu)h+=md(m.chu);
- if(!m.xong)h+=`<div class="dang"><span class="cham"></span><span class="bc">${e(m.buoc||'Đang làm')}</span><span class="dh" data-luc="${m.luc||0}"></span>${m.mo_hinh==='gemini'?'':'<button type="button" class="dung">■ Dừng</button>'}</div>`;
+ if(!m.xong)h+=`<div class="dang"><span class="cham"></span><span class="bc">${e(m.buoc||'Đang làm')}</span><span class="dh" data-luc="${m.luc||0}"></span><button type="button" class="dung">■ Dừng</button></div>`;
  if(m.xong&&m.loi)h+='<div class="loi">⚠ có lỗi</div>';
  if(m.xong)h+=`<div class="meta">${MH[m.mo_hinh]||m.mo_hinh||''}${m.nghi&&m.mo_hinh!=='gemini'?' · nghĩ '+(NG[m.nghi]||m.nghi):''}${m.giay?' · '+gio(m.giay):''}${m.ton!=null?' · tốn ~'+(m.ton<1?'<1':Math.round(m.ton))+'% lượt 5 giờ':''}${m.chu?` · <button type="button" class="chep" data-i="${i}">📋 Chép</button>`:''}</div>`;
  return h+'</div>'}

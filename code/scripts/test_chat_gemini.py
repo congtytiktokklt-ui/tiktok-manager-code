@@ -57,15 +57,29 @@ class ThuChatGemini(unittest.TestCase):
         g = self.agy("Bạn tên Lan"); w.gui(r["id"], "Tôi tên gì?"); c = self.xong(r["id"]); gui = g.stdin.getvalue().decode()
         for x in ("Tôi tên Lan", "Chào Lan", "Tôi tên gì?"): self.assertIn(x, gui)
         self.assertEqual((len(c["tin"]), len(w.danh_sach()["ds"]), w.danh_sach()["ds"][0]["so"]), (4, 1, 2))
-        for x in ("follow", "kênh nguồn", "ngách"): self.assertNotIn(x, gui + w.LOI_DAN)   # hoi dap tu do, khong ep khung du an
+        self.assertIn("kể cả chuyện ngoài dự án", w.LOI_DAN)
 
-    def test_chi_tra_loi_chu(self):
+    def test_chi_xem_khong_sua(self):
         with patch.dict(os.environ, {"GEMINI_API_KEY": KHOA}): g = self.agy(); self.xong(w.gui(None, "a; rm -rf /")["id"])
         lenh, kw = g.goi; self.assertEqual(lenh[1:3], ["--agent", "hoidap"])
         self.assertFalse([x for x in lenh if "skip-permissions" in x or "rm -rf" in x]); self.assertNotIn(KHOA, str(kw["env"]))
         with open(os.path.join(kw["cwd"], ".agents", "agents", "hoidap.md"), encoding="utf-8") as f: self.assertIn("\ntools: [search_web]\n", f.read())
-        with open(lenh[lenh.index("--settings") + 1], encoding="utf-8") as f: cam = json.load(f)["permissions"]["deny"]
-        for x in ("command(*)", "write_file(*)", "read_file(*)", "mcp(*)"): self.assertIn(x, cam)
+        with open(lenh[lenh.index("--settings") + 1], encoding="utf-8") as f: q = json.load(f)["permissions"]
+        self.assertEqual(q["allow"], ["mcp(du_an/*)"])
+        for x in ("command(*)", "write_file(*)", "read_file(*)", "execute_url(*)"): self.assertIn(x, q["deny"])
+        with open(os.path.join(kw["cwd"], ".agents", "mcp_config.json"), encoding="utf-8") as f: mc = json.load(f)["mcpServers"]
+        self.assertEqual(list(mc), ["du_an"]); self.assertTrue(os.path.isfile(mc["du_an"]["args"][-1])); self.assertFalse(mc["du_an"]["command"].endswith("pythonw.exe"))
+
+    def test_buoc_va_anh(self):
+        d = dong("xong", "hoidap_anh"); d[1:1] = [{"event": "step_update", "step_update": {"step_type": "tool", "state": tt, "step_index": 2, "tool_info": {"parameters": {"ServerName": "du_an", "ToolName": "yt_kenh", "Arguments": {"kenh": ["https://www.youtube.com/@a", "@b"]}}}}} for tt in ("ACTIVE", "ACTIVE", "DONE")]
+        g = AgyGia(d); ten = "a" * 12 + ".jpg"
+        with patch.object(w.subprocess, "Popen", return_value=g), patch("web_chat.doc_anh", side_effect=lambda x: b"x" if x == ten else None):
+            c = self.xong(w.gui(None, "", "m", ten + ",../x.jpg")["id"])
+        self.assertEqual((c["tin"][1]["cong_cu"], c["tin"][0]["anh"], c["tieu_de"]), (["Đo kênh YouTube: @a, @b"], [ten], "Ảnh")); self.assertIn("/anh/", g.stdin.getvalue().decode())
+        self.assertEqual(os.listdir(os.path.join(self.tam, "agy", "anh")), [])      # xong thi xoa ban chep
+        for f, doc_tep in (("hoidap.md", False), ("hoidap_anh.md", True)):
+            with open(os.path.join(self.tam, "agy", ".agents", "agents", f), encoding="utf-8") as h: self.assertEqual("read_file" in h.read().split("---")[1], doc_tep)
+        self.assertNotIn("read_file", str(w.CAM_ANH["permissions"]["allow"]))
 
     def test_tac_tu_la_thi_khong_nhan(self):
         self.agy("đã chạy lệnh", tac_tu="default")

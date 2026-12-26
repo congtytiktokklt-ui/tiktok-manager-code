@@ -35,7 +35,9 @@ class ThuChat(unittest.TestCase):
             cid = w.gui(None, "", "haiku", "low", [ten, "../x.jpg"])[0]
             self.assertIn(os.path.join(self.tam, "anh", ten), mo.call_args[0][0][2]); self.assertNotIn("../x", mo.call_args[0][0][2])
             self.assertEqual((w._cuoc[cid]["tin"][0]["anh"], w._cuoc[cid]["tieu_de"]), ([ten], "Ảnh"))
-        self.assertIsNone(w.gui(None, "xem", "gemini", "low", [ten])[0]); self.assertIsNone(w.gui(None, "", "haiku")[0])
+        with patch.object(w.threading, "Thread") as th:      # 26/12: Gemini xem duoc anh
+            w.gui(None, "xem", "gemini", "low", [ten]); self.assertEqual(th.call_args.kwargs["args"][3], [ten])
+        self.assertIsNone(w.gui(None, "", "haiku")[0])
 
     def test_nguoi_la_khong_gui_duoc_anh(self):
         import http.client, web_bang
@@ -51,6 +53,25 @@ class ThuChat(unittest.TestCase):
             try: self.assertEqual(goi("POST", duong, b"x" * 70000, **h), 413)
             except ConnectionError: pass
         self.assertEqual(goi("POST", "/chat/api/anh", b"x" * 70000), 200); self.assertFalse(os.path.exists(os.path.join(self.tam, "anh")))
+
+    def test_gemini_dung_chung_dong_co(self):
+        import web_chat_gemini as wg
+        def gia(ls, hoi, viet, dang):
+            viet(buoc="Đo kênh", cong_cu="Đo kênh"); viet(chu="dở"); cho.wait(5); return ("⏹ Đã dừng theo yêu cầu.", True) if dang["dung"] else ("xong", False)
+        for bam in (False, True):
+            cho = threading.Event()
+            with patch.object(wg, "tra_loi_chung", side_effect=gia), patch.object(wg, "_giet", side_effect=lambda p: cho.set()):
+                cid = w.gui(None, "x", "gemini")[0]
+                for _ in range(200):
+                    if w.tra_cuoc(cid)["tin"][1].get("chu") == "dở": break
+                    time.sleep(.01)
+                self.assertEqual(w.tra_cuoc(cid)["tin"][1]["cong_cu"], ["Đo kênh"])
+                if bam: self.assertEqual(w.dung(cid), "ok")
+                else: cho.set()
+                for _ in range(200):
+                    if not w.tra_cuoc(cid)["dang_chay"]: break
+                    time.sleep(.01)
+            m = w.tra_cuoc(cid)["tin"][1]; self.assertEqual((m["loi"], m["xong"]), (bam, True)); self.assertIn("dừng" if bam else "xong", m["chu"])
 
     def test_6_cuoc(self):
         with patch.object(w.threading, "Thread"):
@@ -94,7 +115,7 @@ class ThuChat(unittest.TestCase):
 
     def test_12_cuoc_song_song(self):
         cong = threading.Event()
-        def gia_lap(cid, chu, ls_cu):
+        def gia_lap(cid, chu, ls_cu, *_):
             cong.wait(5)
             with w._khoa:
                 c = w._cuoc[cid]

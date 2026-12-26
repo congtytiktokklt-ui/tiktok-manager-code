@@ -123,7 +123,7 @@ lot = [p for (p,) in c.execute("select distinct s.profile_id from profile_schedu
                                 "and v.status = 'pending' and v.video_type = 'video' where s.enabled = 1 and s.split_enabled = 0") if p not in ban]
 muc("Lịch", "Video dài lọt vào nick không chia phần", "ok" if not lot else "loi", f"{len(lot)} nick" + (f": {lot[:12]}" if lot else ""),
     "" if not lot else "Xoá video dài khỏi hàng chờ / ép contentType='short' (bẫy nap68)")
-het = [(p, n) for p, n in c.execute("select s.profile_id, (select count(*) from channel_videos v where v.profile_id = s.profile_id and v.status = 'pending') "
+het = [(p, n) for p, n in c.execute("select s.profile_id, (select count(*) from channel_videos v where v.profile_id = s.profile_id and v.status = 'pending' and (v.source = 'youtube' or s.video_source = 'local')) "
                                      "from profile_schedules s where s.enabled = 1") if n < 10 and p not in ban]
 muc("Lịch", "Nick sắp hết video chờ (<10)", "ok" if not het else "nghi", f"{len(het)} nick" + (f": {[f'#{p}={n}' for p, n in het[:12]]}" if het else ""),
     "" if not het else "Đổi/thêm kênh nguồn trước khi hết (kho kênh đã duyệt)")

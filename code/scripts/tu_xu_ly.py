@@ -69,6 +69,7 @@ def log_gan(ds: list[str], nay: dt.datetime | None = None, gio: float = 4) -> st
 
 def da_biet(khoa: str, dong=None, log: str | None = None) -> str:
     """Nguyen nhan da biet, AI khong tu het duoc → ly do; '' = can AI xem. Loi dang: >=80% la loi tai VA nhat ky app co dau YouTube chan."""
+    if khoa == "Đăng bài|Proxy YouTube": return YT_CHAN   # 26/12: AI vao 2 lan deu ket luan khong tu het duoc; nguoi dung "ke loi, de toi mua proxy khac"
     if khoa != "Đăng bài|3 giờ gần nhất": return ""
     try:
         if dong is None:
@@ -79,7 +80,7 @@ def da_biet(khoa: str, dong=None, log: str | None = None) -> str:
             with open(os.path.join(DA, "data", "canh_app", "log.txt"), encoding="utf-8", errors="replace") as f: log = log_gan(f.readlines()[-200:])
     except Exception: return ""
     tai = sum("tải video" in x for x in dong); chan = [int(x) for x in re.findall(r"'not a bot': (\d+)", log)]
-    return YT_CHAN if len(dong) >= 10 and tai >= .8 * len(dong) and chan and chan[-1] >= 20 else ""
+    return YT_CHAN if len(dong) >= 10 and tai >= .8 * len(dong) and chan and max(chan[-3:]) >= 20 else ""
 
 
 def dem(d: dict, moc: str, do: dict) -> None:

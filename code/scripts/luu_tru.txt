@@ -154,3 +154,4 @@ bo_nho/ssh-hai-may.md
 bo_nho/the-thao-phim-tre-em-van-lam.md
 bo_nho/tool-edit-video-de-sau.md
 bo_nho/tran-nick-chi-cau-hinh-may.md
+scripts/nguon_mo.py

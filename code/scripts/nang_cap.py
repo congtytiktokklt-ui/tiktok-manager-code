@@ -269,11 +269,22 @@ def ket_qua(thu: str) -> dict:
     except (OSError, ValueError): return {}
 
 
+def cho_luot(toi_da: int = 4 * 3600, ngu=time.sleep) -> str:
+    """26/12: dem dau bo luot vi het luot 5 gio (72%) → mat ca dem. Nay doi luot 5 gio mo lai roi moi bo. Luot TUAN het thi khong doi."""
+    import tu_xu_ly
+    het = time.time() + toi_da
+    while (ly := tu_xu_ly.du_luot()) and time.time() + 900 < het:
+        so = re.search(r"tuần ([\d.]+)%", ly)
+        if so and float(so[1]) >= tu_xu_ly.LUOT_TUAN: break
+        print(f"{dt.datetime.now():%d/%m %H:%M} đợi: {ly}", flush=True); ngu(900)
+    return ly
+
+
 def dem(that: bool) -> int:
     import cho_duyet, tu_xu_ly
     if that: cuu_do_dang()
     cho = [v for v in doc()["ds"] if v["tt"] == "cho"]
-    ly = f"đang có {len(cho)} bản chờ bạn xem" if len(cho) >= TRAN_CHO else tu_xu_ly.du_luot()
+    ly = f"đang có {len(cho)} bản chờ bạn xem" if len(cho) >= TRAN_CHO else (cho_luot() if that else tu_xu_ly.du_luot())
     if any(v["tt"] == "lam" and time.time() - v["luc"] < 4 * 3600 for v in doc()["ds"]): ly = "đang soạn 1 bản"
     print(f"{dt.datetime.now():%d/%m %H:%M} tự nâng cấp: " + (("bỏ lượt: " + ly) if ly else "làm"), flush=True)
     if not that: print(goi()[:6000]); return 0

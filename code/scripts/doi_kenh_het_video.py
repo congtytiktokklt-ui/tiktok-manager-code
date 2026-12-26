@@ -33,7 +33,7 @@ def danh_sach():
     tn = tn_dang_chay()
     ds = c.execute("""select s.profile_id, p.folder_id, coalesce(sum(v.status='pending'),0)
                       from profile_schedules s join profiles p on p.id=s.profile_id
-                      left join channel_videos v on v.profile_id=s.profile_id and v.auto=0
+                      left join channel_videos v on v.profile_id=s.profile_id and v.auto=0 and (v.source='youtube' or s.video_source='local')
                       where s.enabled=1 and p.deleted_at is null group by 1, 2
                       having coalesce(sum(v.status='pending'),0) < ?""", (NGUONG,)).fetchall()
     ra, bo = [], []

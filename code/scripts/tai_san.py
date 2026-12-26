@@ -215,7 +215,3 @@ if __name__ == "__main__":
         try: lam(that, {int(i) for i in a[a.index("--nick") + 1].split(",")} if "--nick" in a else None)
         finally:
             if that and os.path.exists(khoa): os.remove(khoa)
-        if that and "--nick" not in a:   # 26/12: thu nguon video cong cong, di nho luot nay (khong them task)
-            try:
-                import nguon_mo; nguon_mo.lam(True)
-            except Exception as e: print(f"nguon_mo LOI {type(e).__name__}: {str(e)[:160]}")

@@ -69317,8 +69317,8 @@
   "cid": "UCvfqpaehdaqtkXPNhvJRyGA",
   "handle": "@DashCamOwnersAustralia",
   "ten": "Dash Cam Owners Australia",
-  "dat": false,
-  "diem": 6.5,
+  "dat": true,
+  "diem": 8.0,
   "chu_de_lon": "xe / may moc",
   "ngach_nho": "dashcam traffic violations",
   "faceless": true,
@@ -69327,9 +69327,20 @@
    "dangerous footage"
   ],
   "hook_3s": "Cyclists riding through a red light captured on dashcam.",
-  "goi_y_caption": "Red lights apply to cyclists too! 🚲🚦 #dashcam #traffic #cyclists",
-  "ly_do": "Video ghi lại cảnh lái xe lao xuống sông ngập nước nguy hiểm.",
-  "gemini4": null,
+  "goi_y_caption": "Red lights apply to everyone on the road! 🚴‍♂️ #dashcam #traffic #cyclists",
+  "ly_do": "Video ghi lại tình huống giao thông thực tế từ camera hành trình, phù hợp phát triển kênh.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Clip dashcam thuc te xe lao xuong song ngap, tinh huong kich tinh de hut view.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "pov",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
   "de_gay": "",
   "luat": 2512,
   "videos": [
@@ -69368,24 +69379,58 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=JH2DbNw396o",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "dashcam traffic violations",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Cyclists riding through a red light captured on dashcam.",
+    "goi_y_caption": "Red lights apply to everyone on the road! 🚴‍♂️ #dashcam #traffic #cyclists",
+    "ly_do": "Video ghi lại tình huống giao thông thực tế từ camera hành trình, phù hợp phát triển kênh.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=tIABDgFC8Yc",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "xe / may moc, xe nho",
+    "ngach_nho": "tai nạn xe ô tô",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Xe lái thẳng xuống dòng sông nước ngập sâu bất ngờ.",
+    "goi_y_caption": "Lái xe qua đường ngập nước và cái kết hú hồn!",
+    "ly_do": "Video POV thực tế ghi lại tình huống tai nạn ngập nước độc đáo và bất ngờ.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=JH2DbNw396o",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:31:50"
+  "luc": "2026-12-26T22:32:57"
  },
  "UC5Hmh4CCBALqOfT0uaenFdA": {
   "cid": "UC5Hmh4CCBALqOfT0uaenFdA",
   "handle": "@CozyVillageWhispers-son",
   "ten": "Cozy Village Whispers",
-  "dat": true,
+  "dat": false,
   "diem": 8.0,
   "chu_de_lon": "do an",
-  "ngach_nho": "bắt cá và chế biến món ăn đồng quê",
+  "ngach_nho": "bắt cá và nấu ăn",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "cảnh dòng sông cạn lộ ra đàn cá lớn",
-  "goi_y_caption": "Bắt cá khổng lồ nấu ăn cùng gia đình siêu hấp dẫn!",
-  "ly_do": "Video nấu ăn đồng quê bằng đồ hoạ AI sinh động, thu hút người xem tốt.",
+  "hook_3s": "cảnh dòng sông cạn lộ ra những con cá khổng lồ",
+  "goi_y_caption": "Bắt cá khủng ở sông cạn và nấu món ăn hấp dẫn cùng gia đình.",
+  "ly_do": "Ngách dễ gãy: Video sử dụng hình ảnh hoạt hình AI có thể bị giới hạn phân phối.",
   "gemini4": {
    "dat": true,
    "ly_do": "Video hoạt hình AI ấm áp, âm thanh ASMR bắt mắt và không vi phạm quy tắc.",
@@ -69398,7 +69443,7 @@
     "can_nghe_loi": false
    }
   },
-  "de_gay": "",
+  "de_gay": "Video sử dụng hình ảnh hoạt hình AI có thể bị giới hạn phân phối.",
   "luat": 2512,
   "videos": [
    {
@@ -69434,9 +69479,43 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=ADQt-Ms18X0",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "do an",
+    "ngach_nho": "bắt cá và nấu ăn",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "cảnh dòng sông cạn lộ ra những con cá khổng lồ",
+    "goi_y_caption": "Bắt cá khủng ở sông cạn và nấu món ăn hấp dẫn cùng gia đình.",
+    "ly_do": "Video nấu ăn và bắt cá hấp dẫn, phù hợp để phát triển kênh.",
+    "de_gay": true,
+    "ly_do_gay": "Video sử dụng hình ảnh hoạt hình AI có thể bị giới hạn phân phối.",
+    "url": "https://www.youtube.com/watch?v=Iz-YUVtPyYI",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "bamboo trap fishing",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Grandpa catches a colossal golden mahseer in the river.",
+    "goi_y_caption": "Grandpa catches a giant golden mahseer using an ancient bamboo trap after a flood! 🎣✨ #fishing #survival #shorts",
+    "ly_do": "Video hướng dẫn câu cá bằng bẫy tre truyền thống hấp dẫn, không vi phạm chính sách.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=ADQt-Ms18X0",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:32:42"
+  "luc": "2026-12-26T22:33:37"
  },
  "UC6xBhF4QYIPPF2_-ExZzd2w": {
   "cid": "UC6xBhF4QYIPPF2_-ExZzd2w",
@@ -69445,13 +69524,13 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "quan su",
-  "ngach_nho": "military combat footage",
+  "ngach_nho": "đấu súng quân sự",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "",
-  "goi_y_caption": "Cartel rams a monster truck through army patrol.",
-  "ly_do": "Video quay cảnh quân sự thực tế, phù hợp làm nội dung faceless không vi phạm chính sách.",
+  "hook_3s": "cảnh đấu súng căng thẳng trên đường phố",
+  "goi_y_caption": "Xe bọc thép của cartel tông thẳng vào lực lượng quân đội",
+  "ly_do": "Video ghi lại cảnh đấu súng thực tế giữa quân đội và cartel, phù hợp với chủ đề quân sự.",
   "gemini4": null,
   "de_gay": "",
   "luat": 2512,
@@ -69478,9 +69557,32 @@
     "loi": "Ca 3 tang Gemini deu chua san sang: (1) chua dan gemini_api_key; (2) agy M2 chua dang nhap lai; (3) Chrome Gemini Pro chua dang nhap (chay: py -X utf8 scripts/gemini_web.py dang-nhap).",
     "url": "https://www.youtube.com/watch?v=QDQqScTlvgY",
     "nguon": "none"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "đấu súng quân sự",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "cảnh đấu súng căng thẳng trên đường phố",
+    "goi_y_caption": "Xe bọc thép của cartel tông thẳng vào lực lượng quân đội",
+    "ly_do": "Video ghi lại cảnh đấu súng thực tế giữa quân đội và cartel, phù hợp với chủ đề quân sự.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=MTzN1JxvjrQ",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": null,
+    "loi": "Gemini Pro web khong tra noi dung trong thoi gian cho.",
+    "url": "https://www.youtube.com/watch?v=QDQqScTlvgY",
+    "nguon": "gemini_web_loi"
    }
   ],
-  "luc": "2026-12-26T22:33:55"
+  "luc": "2026-12-26T22:51:29"
  },
  "UCUKAa1d4unH1NpydfJSPZog": {
   "cid": "UCUKAa1d4unH1NpydfJSPZog",
@@ -69493,12 +69595,12 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Bật light saber hù dọa bà nội cực hài hước và lầy lội",
-  "goi_y_caption": "Top những khoảnh khắc light saber cười xỉu up xỉu down! #shorts #lightsaber #funny",
-  "ly_do": "Video hài hước tổng hợp các khoảnh khắc light saber giải trí tốt, không vi phạm chính sách.",
+  "hook_3s": "Ranking funniest light saber moments with grandma flashing",
+  "goi_y_caption": "Top funniest lightsaber moments that will make you laugh! 💀 #shorts",
+  "ly_do": "Video hài hước tổng hợp các khoảnh khắc lightsaber meme.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video tổng hợp 5 khoảnh khắc trượt patin hài hước kèm hiệu ứng âm thanh meme, không có watermark hay vi phạm.",
+   "ly_do": "Tổng hợp 5 khoảnh khắc trượt patin hài hước dạng bảng xếp hạng có meme và hiệu ứng âm thanh, không vi phạm tiêu chí và không có watermark.",
    "diem": 8,
    "tho": {
     "dat": true,
@@ -69544,9 +69646,43 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=-_1TBGJ1YjA",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "meme light saber",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Ranking funniest light saber moments with grandma flashing",
+    "goi_y_caption": "Top funniest lightsaber moments that will make you laugh! 💀 #shorts",
+    "ly_do": "Video hài hước tổng hợp các khoảnh khắc lightsaber meme.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=ySmCYrAxVBQ",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "roller skating fails",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video tổng hợp các tình huống trượt patin hài hước và ngã xe bất ngờ.",
+    "goi_y_caption": "Những khoảnh khắc trượt patin cười ra nước mắt! Bạn thích pha số mấy nhất? 😂 #patin #haihuoc #shorts",
+    "ly_do": "Video tổng hợp các tình huống hài hước về trượt patin, không vi phạm chính sách.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=-_1TBGJ1YjA",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:34:39"
+  "luc": "2026-12-26T22:52:32"
  },
  "UCE9t6eRtO-r4ZTKmVPrnN-A": {
   "cid": "UCE9t6eRtO-r4ZTKmVPrnN-A",
@@ -69555,16 +69691,16 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "meo vat / DIY",
-  "ngach_nho": "nong nghiep doc dao",
+  "ngach_nho": "nong nghiep truyen thong",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Video mo dau bang hinh anh nguoi nong dan do ca vao ruong lua cung cau hoi thu vi.",
-  "goi_y_caption": "Nuoi ca trong ruong lua - Bi quyet nong nghiep co xua cua Trung Quoc #nongnghiep #khampha #shorts",
-  "ly_do": "Video noi dung ve nong nghiep doc dao, chat luong tot, phu hop de phat trien kenh TikTok.",
+  "hook_3s": "Video mo dau bang cau hoi thac mac va hinh anh tha ca vao ruong lua rat sinh dong",
+  "goi_y_caption": "Nuoi ca trong ruong lua - Nghe nong nghiep co xua day thu vi #farming #fish #thiennhien #meovat",
+  "ly_do": "Video noi dung nong nghiep thu vi, hinh anh ro net, phu hop reup TikTok.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Nội dung kiến thức nông nghiệp thú vị, hình ảnh thật dễ hiểu, có lồng tiếng tiếng Anh và không có watermark nặng.",
+   "ly_do": "Video quay thuc te cach trong va thu hoach mia trang giong nhu cay than go, noi dung thu vi va de len xu huong.",
    "diem": 8,
    "tho": {
     "dat": true,
@@ -69610,9 +69746,43 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=lgppkmcuaXE",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "nong nghiep truyen thong",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video mo dau bang cau hoi thac mac va hinh anh tha ca vao ruong lua rat sinh dong",
+    "goi_y_caption": "Nuoi ca trong ruong lua - Nghe nong nghiep co xua day thu vi #farming #fish #thiennhien #meovat",
+    "ly_do": "Video noi dung nong nghiep thu vi, hinh anh ro net, phu hop reup TikTok.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=FgxN4hJzt7g",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "su that thu vi ve nong nghiep",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Do you know what these farmers are cutting down at first glance?",
+    "goi_y_caption": "Cây mía trắng khổng lồ được trồng và chăm sóc độc đáo như thế nào? #sugarcane #farming #farmlife #knowledge",
+    "ly_do": "Video noi ve qua trinh trong va cham soc cay mia trang rat hap dan va phu hop reup TikTok.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=lgppkmcuaXE",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:35:17"
+  "luc": "2026-12-26T22:53:40"
  },
  "UCRNO-SGEQfl0iVmQ6f8Y85g": {
   "cid": "UCRNO-SGEQfl0iVmQ6f8Y85g",
@@ -69669,20 +69839,20 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "quan su",
-  "ngach_nho": "Arma 3 gameplay",
+  "ngach_nho": "milsim arma 3 gameplay",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Game chiến sự Arma 3 góc nhìn ống ngắm bắn hạ mục tiêu.",
-  "goi_y_caption": "Độ chính xác cực cao trong Arma 3. #arma3 #quanxu",
-  "ly_do": "Video gameplay quân sự từ Arma 3 phù hợp làm kênh faceless.",
+  "hook_3s": "Tên lửa bắn trúng máy bay chiến đấu trên bầu trời.",
+  "goi_y_caption": "Một khoảnh khắc mãn nhãn trong Arma 3 khi máy bay bị tên lửa hạ gục. #quan #su #game #arma3 #shorts",
+  "ly_do": "Video gameplay mô phỏng quân sự chất lượng cao, phù hợp để phát triển kênh faceless.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video game Arma 3 góc nhìn ống ngắm nhiệt bắn tên lửa rõ nét, không có watermark hay lời thoại, không vi phạm quy tắc.",
-   "diem": 7,
+   "ly_do": "Clip game mô phỏng quân sự Arma 3 ngắn gọn, không lời, không vi phạm, có cảnh nổ nhưng nhịp chờ hơi chậm.",
+   "diem": 6,
    "tho": {
     "dat": true,
-    "kieu_noi_dung": "pov",
+    "kieu_noi_dung": "faceless_visual",
     "vi_pham": [],
     "co_watermark": false,
     "can_nghe_loi": false
@@ -69724,24 +69894,58 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=hvx8WbkvVQg",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "milsim arma 3 gameplay",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Tên lửa bắn trúng máy bay chiến đấu trên bầu trời.",
+    "goi_y_caption": "Một khoảnh khắc mãn nhãn trong Arma 3 khi máy bay bị tên lửa hạ gục. #quan #su #game #arma3 #shorts",
+    "ly_do": "Video gameplay mô phỏng quân sự chất lượng cao, phù hợp để phát triển kênh faceless.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=UMDF9vpOaU8",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "Arma 3 gameplay",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Góc nhìn ngắm bắn tên lửa tiêu diệt mục tiêu từ xa trong game Arma 3.",
+    "goi_y_caption": "Cú ngắm bắn chuẩn xác từ xa trong Arma 3 #Arma3 #Shorts",
+    "ly_do": "Video gameplay trò chơi Arma 3 không vi phạm tiêu chuẩn nào.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=jw3ex44UN9Q",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:36:00"
+  "luc": "2026-12-26T22:56:41"
  },
  "UCy7i70GpNaaatvxJNtRoDqQ": {
   "cid": "UCy7i70GpNaaatvxJNtRoDqQ",
   "handle": "@DYKMediaa",
   "ten": "DYKM",
   "dat": true,
-  "diem": 8.5,
+  "diem": 8.0,
   "chu_de_lon": "quan su",
-  "ngach_nho": "artillery and military equipment",
+  "ngach_nho": "phao binh",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Quá trình nạp đạn và khai hỏa pháo tự hành Caesar diễn ra cực kỳ ấn tượng.",
-  "goi_y_caption": "Xem quy trình nạp đạn và khai hỏa pháo tự hành Caesar cực chuyên nghiệp! #military #technology #artillery",
-  "ly_do": "Video ngắn trình diễn vũ khí quân sự rõ nét, không vi phạm tiêu chuẩn nào.",
+  "hook_3s": "Qua trinh nap dan va khai hoa cua phao tu hanh Caesar.",
+  "goi_y_caption": "Suc manh phao tu hanh Caesar #military #technology #artillery",
+  "ly_do": "Video quan su hop le, khong co vi pham va phu hop reup TikTok.",
   "gemini4": {
    "dat": true,
    "ly_do": "Canh quay quan su that ve viec tha du xe thiet giap rat cuon hut, khong co watermark lon va khong vi pham quy tac.",
@@ -69790,28 +69994,62 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=krAjRryUDgI",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "phao binh",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Qua trinh nap dan va khai hoa cua phao tu hanh Caesar.",
+    "goi_y_caption": "Suc manh phao tu hanh Caesar #military #technology #artillery",
+    "ly_do": "Video quan su hop le, khong co vi pham va phu hop reup TikTok.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=BqP7rvhxFp0",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "military equipment and airdrop",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "This is how Russia drops a 13-ton armored vehicle out of an IL-76 transport plane.",
+    "goi_y_caption": "How Russian military airdrops a 13-ton armored vehicle from the sky! 🪂🇷🇺 #military #shorts",
+    "ly_do": "Video quan su hop le, khong vi pham chinh sach.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=krAjRryUDgI",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:36:31"
+  "luc": "2026-12-26T22:58:31"
  },
  "UCKSRz0GevsN30HDaz-ExKtw": {
   "cid": "UCKSRz0GevsN30HDaz-ExKtw",
   "handle": "@Kryptonian-8520",
   "ten": "Kryptonian",
   "dat": false,
-  "diem": 4.0,
-  "chu_de_lon": "me va be",
-  "ngach_nho": "kids and pets",
+  "diem": 8.0,
+  "chu_de_lon": "the thao",
+  "ngach_nho": "kayaking",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [
    "humiliating or dangerous footage of real children"
   ],
-  "hook_3s": "Học sinh đếm ngược để giáo viên đi trễ, và cái kết bất ngờ.",
-  "goi_y_caption": "Cú lừa đỉnh cao đến từ vị trí thầy giáo! 😂 #funny #shorts",
-  "ly_do": "Video quay trẻ em khóc và đang buồn, có thể gây tranh cãi về mặt quyền trẻ em.",
+  "hook_3s": "Things got serious when this kayaker flipped over",
+  "goi_y_caption": "Khoảnh khắc nghẹt thở khi chèo thuyền vượt thác #shorts #kayaking",
+  "ly_do": "Ngách dễ gãy: Video có sự xuất hiện của học sinh và trường học, có thể bị giới hạn nhẹ do bản quyền hình ảnh học đường.",
   "gemini4": null,
-  "de_gay": "Video có trẻ em làm nhân vật chính.",
+  "de_gay": "Video có sự xuất hiện của học sinh và trường học, có thể bị giới hạn nhẹ do bản quyền hình ảnh học đường.",
   "luat": 2512,
   "videos": [
    {
@@ -69849,9 +70087,43 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=7xUn1Z76zJk",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "kayaking",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Things got serious when this kayaker flipped over",
+    "goi_y_caption": "Khoảnh khắc nghẹt thở khi chèo thuyền vượt thác #shorts #kayaking",
+    "ly_do": "Video ghi lại tình huống cứu hộ chèo thuyền mạo hiểm ly kỳ, phù hợp đăng kênh giải trí.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=cuBB1mIXZaA",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "funny school moments",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Học sinh có những hành động lầy lội khi nhận bằng tốt nghiệp",
+    "goi_y_caption": "Những khoảnh khắc bá đạo của học sinh khi lên nhận bằng tốt nghiệp khiến ai cũng bật cười #shorts #funny #school",
+    "ly_do": "Video hài hước về học sinh nhận bằng tốt nghiệp, không vi phạm chính sách.",
+    "de_gay": true,
+    "ly_do_gay": "Video có sự xuất hiện của học sinh và trường học, có thể bị giới hạn nhẹ do bản quyền hình ảnh học đường.",
+    "url": "https://www.youtube.com/watch?v=_qlbK3aH68U",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:36:43"
+  "luc": "2026-12-26T22:58:43"
  },
  "UCPziwO1v23xPp427UHM6jmQ": {
   "cid": "UCPziwO1v23xPp427UHM6jmQ",
@@ -69860,16 +70132,16 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "hai",
-  "ngach_nho": "Sonic",
+  "ngach_nho": "vfx comedy",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Nhân vật Sonic xuất hiện và chạy qua lại hài hước.",
-  "goi_y_caption": "Sonic chạy trốn siêu tốc độ! #sonic #haihuoc",
-  "ly_do": "Video hoạt hình ngắn hài hước về Sonic, không vi phạm chính sách.",
+  "hook_3s": "Nhân vật hoạt hình Sonic xuất hiện vui nhộn",
+  "goi_y_caption": "Sonic và những người bạn hài hước trong nhà!",
+  "ly_do": "Video hoạt hình hài hước giải trí tốt, không vi phạm chính sách.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video ghép hiệu ứng hài hước ngắn với búp bê Squid Game, không có vi phạm và không dính watermark.",
+   "ly_do": "Video hai ngan dung VFX don gian khong vi pham, khong co watermark nen tang khac nhung chat luong edit kha cu va boi canh Viet Nam.",
    "diem": 5,
    "tho": {
     "dat": true,
@@ -69915,9 +70187,43 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=TUXviVdH6qw",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_noh": "hoat hinh sonic",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Nhân vật hoạt hình Sonic xuất hiện vui nhộn",
+    "goi_y_caption": "Sonic và những người bạn hài hước trong nhà!",
+    "ly_do": "Video hoạt hình hài hước giải trí tốt, không vi phạm chính sách.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=OuaGf_tjMso",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "vfx comedy",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Nhân vật hoạt hình nhảy lò xo tấu hài.",
+    "goi_y_caption": "Khi bố chơi đùa cùng búp bê Squid Game cực hài hước! 😂 #shorts",
+    "ly_do": "Video hài hước về kỹ xảo và tương tác vui nhộn, hoàn toàn phù hợp đăng lại.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=TUXviVdH6qw",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:37:18"
+  "luc": "2026-12-26T22:59:28"
  },
  "UC95iKOsnQbrqHEoiroKAZ3Q": {
   "cid": "UC95iKOsnQbrqHEoiroKAZ3Q",
@@ -72736,5 +73042,328 @@
    }
   ],
   "luc": "2026-12-26T23:05:53"
+ },
+ "UC2vPsHEQ86SooeHEL0MPnWw": {
+  "cid": "UC2vPsHEQ86SooeHEL0MPnWw",
+  "handle": "@5sCrafts",
+  "ten": "5s Crafts",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "do an",
+  "ngach_nho": "traditional candy making",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Cutting traditional malt candy neatly",
+  "goi_y_caption": "Traditional malt candy cutting with precision!",
+  "ly_do": "Video cắt kẹo mạch nha truyền thống rất thích mắt, phù hợp làm nội dung faceless.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video thực tế quay mẹo lùa heo bằng tấm chắn ngắn gọn, dễ hiểu, không cần nghe lời và không vi phạm.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "de_gay": "",
+  "luat": 2512,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "do an",
+    "ngach_nho": "traditional candy making",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Cutting traditional malt candy neatly",
+    "goi_y_caption": "Traditional malt candy cutting with precision!",
+    "ly_do": "Video cắt kẹo mạch nha truyền thống rất thích mắt, phù hợp làm nội dung faceless.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=8JR2ea2QFnU",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "nuoi day va huan luyen thu vat",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Nguoi dan ong dung tam chan de lua va dan duong cho con heo di chuyen.",
+    "goi_y_caption": "Meo hay dan duong cho heo ma khong can dung vu luc! #thucung #channuoi #meovhay",
+    "ly_do": "Video huong dan meo chan nuoi thu cung thuc te, thu hút va khong vi pham chinh sach.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=gSKarAOZKMU",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-26T22:33:28"
+ },
+ "UCkw0vFV0RbboQUWg4iM744w": {
+  "cid": "UCkw0vFV0RbboQUWg4iM744w",
+  "handle": "@Seyha-record",
+  "ten": "Seyha-record",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "sinh ton / cau ca",
+  "ngach_nho": "giai cuu dong vat",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Hành động cứu chú cá nhỏ bị mắc kẹt",
+  "goi_y_caption": "Trapped in Plastic! I Had to Save This Fish 🐟",
+  "ly_do": "Video ngắn nội dung cứu trợ động vật dễ thu hút tương tác trên TikTok.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video thuc te quay canh giai cuu ca nho mac ket tren da, khong co watermark hay vi pham.",
+   "diem": 6,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "pov",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "de_gay": "",
+  "luat": 2512,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "giai cuu dong vat",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Hành động cứu chú cá nhỏ bị mắc kẹt",
+    "goi_y_caption": "Trapped in Plastic! I Had to Save This Fish 🐟",
+    "ly_do": "Video ngắn nội dung cứu trợ động vật dễ thu hút tương tác trên TikTok.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=90WoYhxhvjI",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thuy sinh",
+    "ngach_nho": "cứu hộ động vật",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người dùng nhết con cá bị mắc kết trên đá ra khỏi và thả về lại dưới nước.",
+    "goi_y_caption": "Giải cứu một chúc cá nhỏ mắc kết trên cạn đá.",
+    "ly_do": "Video cứu hộ cá gây cảm xúc tốt và phù hợp với ngách thủy sinh.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=cTctQsXHf6w",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-26T22:54:41"
+ },
+ "UCLvF14IATpRL64cuULnKIwA": {
+  "cid": "UCLvF14IATpRL64cuULnKIwA",
+  "handle": "@WildGlimpsesTV",
+  "ten": "Wild Glimpses",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "cau ca",
+  "ngach_nho": "bass fishing underwater",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Canh quay dưới nước ghi lại khoảnh khắc cá bass đớp mồi câu spinnerbait cực kỳ mãn nhãn.",
+  "goi_y_caption": "Góc quay dưới nước quá đỉnh khi câu được con largemouth bass này! #LargemouthBass #BassFishing #Spinnerbait",
+  "ly_do": "Video quay cảnh câu cá dưới nước chân thực, không vi phạm chính sách và phù hợp đăng lại trên TikTok.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Cảnh quay dưới nước sắc nét, không watermark, rất cuốn hút cho ngách câu cá faceless.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "de_gay": "",
+  "luat": 2512,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "cau ca",
+    "ngach_nho": "bass fishing underwater",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Canh quay dưới nước ghi lại khoảnh khắc cá bass đớp mồi câu spinnerbait cực kỳ mãn nhãn.",
+    "goi_y_caption": "Góc quay dưới nước quá đỉnh khi câu được con largemouth bass này! #LargemouthBass #BassFishing #Spinnerbait",
+    "ly_do": "Video quay cảnh câu cá dưới nước chân thực, không vi phạm chính sách và phù hợp đăng lại trên TikTok.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=alDRVSNn7g0",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "cau ca",
+    "ngach_nho": "surf fishing",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "cá mập đuổi bắt mồi dưới nước",
+    "goi_y_caption": "Câu cá bờ biển tuyệt đẹp",
+    "ly_do": "Video câu cá dưới nước chân thực, không vi phạm.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=gW28oh-g58g",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-26T22:55:46"
+ },
+ "UCp_o5yKduEDacPMAKpV8jwg": {
+  "cid": "UCp_o5yKduEDacPMAKpV8jwg",
+  "handle": "@YikbcsschokbvdsJjbbfsxhj",
+  "ten": "Yikbcsschokbvds Jjbbfsxhj",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "nha may / san xuat",
+  "ngach_nho": "cleaning and processing agricultural products",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "This job is going to pay me $6,000, but I never expected washing two tons of carrots to be this much work.",
+  "goi_y_caption": "Washing thousands of carrots is way harder than it looks! 🥕💦 #satisfying #work #carrots",
+  "ly_do": "Video noi dung ve quy trình lam viec thoa man nguoi xem, khong vi pham chinh sach nao.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video tổng hợp cảnh thật gỡ dây thường xuân bám tường rất cuốn hút, lồng tiếng Anh rõ ràng, không vi phạm hay watermark.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "compilation",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "de_gay": "",
+  "luat": 2512,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nha may / san xuat",
+    "ngach_nho": "cleaning and processing agricultural products",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "This job is going to pay me $6,000, but I never expected washing two tons of carrots to be this much work.",
+    "goi_y_caption": "Washing thousands of carrots is way harder than it looks! 🥕💦 #satisfying #work #carrots",
+    "ly_do": "Video noi dung ve quy trình lam viec thoa man nguoi xem, khong vi pham chinh sach nao.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=gtMjLhCmH-g",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "bảo trì nhà cửa và tác hại của cây dây leo",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Ivy makes a house look like a fairy tale castle, so why do homeowners remove it?",
+    "goi_y_caption": "Cây dây leo phủ tường đẹp nhưng ẩn chứa nhiều rủi ro cho ngôi nhà! 🌿🏠 #IvyOnHouses #HomeMaintenance #OldHomes #BuildingTips",
+    "ly_do": "Video chia sẻ kiến thức hữu ích về việc bảo trì nhà cửa với hình ảnh trực quan rõ ràng.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=N2_GlhJ7y9w",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-26T22:57:38"
+ },
+ "UCCA9jYYLcoteMaqynrIAylA": {
+  "cid": "UCCA9jYYLcoteMaqynrIAylA",
+  "handle": "@STREETBEEFS_",
+  "ten": "STREETBEEFS",
+  "dat": false,
+  "diem": 6.5,
+  "chu_de_lon": "the thao",
+  "ngach_nho": "street fighting",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "real civilian gun violence/gore/sexual"
+  ],
+  "hook_3s": "Trận đấu boxing ngoài trời kịch tính với cú đấm knock-out mạnh mẽ ngay đầu video.",
+  "goi_y_caption": "Kết thúc ngày Giáng sinh bằng một trận đấu boxing không thể kịch tính hơn! 🎅🥊🎄",
+  "ly_do": "Video ghi lại cảnh ẩu đả bạo lực đường phố không phù hợp để đăng tải.",
+  "gemini4": null,
+  "de_gay": "",
+  "luat": 2512,
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 5,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "street fighting",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "real civilian gun violence/gore/sexual"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video ghi lại cảnh ẩu đả bạo lực đường phố không phù hợp để đăng tải.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=BRBWgoqaU6o",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "street boxing",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Trận đấu boxing ngoài trời kịch tính với cú đấm knock-out mạnh mẽ ngay đầu video.",
+    "goi_y_caption": "Kết thúc ngày Giáng sinh bằng một trận đấu boxing không thể kịch tính hơn! 🎅🥊🎄",
+    "ly_do": "Video thể thao đường phố quay góc cận chân thực, thu hút người xem tốt.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=5tGtLgaoMCA",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-26T22:57:48"
  }
 }

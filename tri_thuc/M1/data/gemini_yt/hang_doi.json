@@ -6913,6 +6913,524 @@
    "bo_vi": [],
    "kho_co": [],
    "ket_qua": "Claude tìm 12 cụm từ, chấm điểm x cho 256 video mới, soát 22 kênh · Gemini xem 4 kênh · Đề xuất 2"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "Lướt YouTube tự do 26/12",
+   "trang_thai": "xong",
+   "luc": "2026-12-26 23:14:31",
+   "ket_qua": "Gemini tự lướt 235 video, làm 17 lượt tìm/mở/xem · Tìm 160 kênh · 17 kênh đã xét trước đây (4 qua lọc) · Bỏ 66 kênh ít view/ít Shorts · 0 kênh khác kiểu · Xem video 15 · Đề xuất 1 · Chỉ tham khảo 12 · Lệch đề 2 · Chưa kiểm được 0",
+   "chay_luc": "2026-12-26T23:14:34",
+   "ten_gon": "Lướt YouTube tự do 26/12",
+   "hop_luat": true,
+   "nhan_xet": "",
+   "tu_khoa": [],
+   "de_bai": "Các kiểu Shorts đang lên mạnh gần đây với người xem Mỹ, không cần lộ mặt, xem hiểu bằng hình hoặc tiếng Anh. Chủ đề nào cũng được, miễn nhiều kênh khác nhau cùng đang có nhiều view.",
+   "thong_ke": {
+    "ung_vien": 160,
+    "da_biet": 17,
+    "co_san": 4,
+    "it_view": 66,
+    "loai_tieu_de": 0,
+    "da_xet": 15,
+    "dat": 1,
+    "tham_khao": 12,
+    "lech": 2,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 7
+   },
+   "bo_vi": [
+    {
+     "handle": "@Roblox",
+     "ly_do": "Video hiển thị lịch tháng 12 từ ngày 3 đến 7 và dòng chữ mark your calendar, không khớp với chủ đề nấu ăn hay đồ ăn."
+    },
+    {
+     "handle": "@WowKidzOfficialTV",
+     "ly_do": "Video là một đoạn phim hoạt hình 3D về nhân vật Vir, không phải là nội dung sáng tạo không lộ mặt theo xu hướng Shorts Mỹ mà người dùng yêu cầu."
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCeBuvga6am7Bl-g-1JiRlcQ",
+     "handle": "@nooby_animations",
+     "ten": "@nooby_animations",
+     "sub": 146000,
+     "trung_vi": 43500,
+     "diem": 8.0,
+     "ngach": "Roblox meme animation",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị hoạt hình nhân vật Roblox đang hát bài 'If you're happy and you know it'.",
+      "Video hiển thị hoạt hình phong cách Roblox đúng với chủ đề yêu cầu."
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UCPrLc-QdZDWpiOAJTNcnBCA",
+     "handle": "@hayanura",
+     "ten": "@hayanura",
+     "sub": null,
+     "trung_vi": 859000,
+     "diem": 6.5,
+     "ngach": "countryballs edit",
+     "de_gay": "",
+     "bang_chung": [
+      "Tôi đã thấy các nhân vật countryballs đại diện cho Ấn Độ và Pakistan trong các cảnh chiến đấu và hiệu ứng nổ.",
+      "Video hiển thị bản đồ thế giới với các quốc gia sở hữu vũ khí hạt nhân và số lượng đầu đạn."
+     ],
+     "ly_do": "Video liên quan đến chính trị và vũ khí hạt nhân, vi phạm chính sách."
+    },
+    {
+     "cid": "UCpSTRwCip6T2Cnn621Wd1Mw",
+     "handle": "@Countryballs_and_Countryhumans",
+     "ten": "@Countryballs_and_Countryhumans",
+     "sub": 138000,
+     "trung_vi": 313000,
+     "diem": 8.0,
+     "ngach": "countryballs animation",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hoạt hình vẽ quả bơ mở ra chứa các quả bóng quốc gia.",
+      "Tôi thấy các nhân vật countryballs ăn kem và có biểu cảm hài hước."
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@cute_country_balls"
+    },
+    {
+     "cid": "UCE0Sn96-8lqUCvQV-IsKXsg",
+     "handle": "@zevireth",
+     "ten": "@zevireth",
+     "sub": null,
+     "trung_vi": 6550000,
+     "diem": 6.5,
+     "ngach": "roblox animation",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hoạt hình Roblox có nhân vật di chuyển trên đường ray.",
+      "Tôi đã xem video hoạt hình Roblox có nhân vật chiến đấu với quái vật rùng rợn trong rừng."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UCgh88GWJmoHK939sOyPy4Hw",
+     "handle": "@izyltex",
+     "ten": "@izyltex",
+     "sub": null,
+     "trung_vi": 325500,
+     "diem": 7.5,
+     "ngach": "Roblox animation",
+     "de_gay": "",
+     "bang_chung": [
+      "Video là một đoạn hoạt hình ngắn về nhân vật Roblox, khớp với chủ đề nội dung sáng tạo không lộ mặt.",
+      "Video là một đoạn hoạt hình Roblox có nhân vật nhảy múa theo nhạc, phù hợp với các nội dung giải trí không cần lộ mặt đang phổ biến."
+     ],
+     "ly_do": "Xem lại: Video sử dụng hình ảnh hoạt hình Roblox và nhạc, không vi phạm nhưng có chứa watermarks sáng tạo nhỏ."
+    },
+    {
+     "cid": "UCO3VV-hOqzCL-TyTBNm4QXA",
+     "handle": "@drowsyrbx",
+     "ten": "@drowsyrbx",
+     "sub": 300000,
+     "trung_vi": 488500,
+     "diem": 8.0,
+     "ngach": "Roblox animation",
+     "de_gay": "",
+     "bang_chung": [
+      "Video là một đoạn phim hoạt hình ngắn được tạo từ Roblox, đúng với các nội dung giải trí không lộ mặt đang phổ biến.",
+      "Video hoạt hình Roblox hài hước giữa Guest và Elliot."
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@drowsy.rbx"
+    },
+    {
+     "cid": "UCEOgvS0X5OaXIsIDeEqQP3A",
+     "handle": "@flamefaroff",
+     "ten": "@flamefaroff",
+     "sub": null,
+     "trung_vi": 14000,
+     "diem": 6.5,
+     "ngach": "Minecraft parkour transitions",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị màn hình chơi game Minecraft thực hiện các cú parkour và chuyển cảnh khớp với nhạc.",
+      "Video hiển thị gameplay Minecraft thực hiện các cú MLG water bucket nhảy từ trên cao xuống theo nhạc."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UCvTvdTEgAGehOUedO1j_U3A",
+     "handle": "@ZARAN.AEP.",
+     "ten": "@ZARAN.AEP.",
+     "sub": null,
+     "trung_vi": 266000,
+     "diem": 6.5,
+     "ngach": "Islamic history edit",
+     "de_gay": "Cảnh quay lấy trực tiếp từ phim điện ảnh Hollywood có bản quyền lớn.",
+     "bang_chung": [
+      "Video cắt ghép các cảnh phim lịch sử Hồi giáo với phụ đề tiếng Anh và nhạc nền.",
+      "Video hiển thị các cảnh phim lịch sử chiến trận và nhân vật nam đang nói về Jerusalem."
+     ],
+     "ly_do": "Video là edit phim điện ảnh Kingdom of Heaven, thuộc dạng film edit có rủi ro bản quyền cao từ studio lớn."
+    },
+    {
+     "cid": "UCJro9Zlzy7T_dGSMttuHKvw",
+     "handle": "@Mian_Makeup",
+     "ten": "@Mian_Makeup",
+     "sub": 217000,
+     "trung_vi": 229000,
+     "diem": 8.0,
+     "ngach": "makeup tutorial",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị rõ quá trình trang điểm chi tiết từ bước dưỡng da đến hoàn thiện khuôn mặt.",
+      "Video hiển thị cận cảnh quá trình trang điểm và làm đẹp của một cô gái."
+     ],
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    },
+    {
+     "cid": "UCHuShb-jwSJ4dv69gydLTyg",
+     "handle": "@netVel_",
+     "ten": "@netVel_",
+     "sub": 165000,
+     "trung_vi": 648500,
+     "diem": 8.0,
+     "ngach": "countryballs historical animation",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hoạt hình countryballs kể về chiến dịch lịch sử của Napoleon.",
+      "Video hoạt hình dạng countryball về lịch sử quân sự Đức."
+     ],
+     "ly_do": "đã có TikTok @netvel (netvel, 171 follower, 8 video)"
+    },
+    {
+     "cid": "UCbGyiGRqgWZn9eN_eUpoA6w",
+     "handle": "@TheRealTarZus",
+     "ten": "@TheRealTarZus",
+     "sub": 398,
+     "trung_vi": 99000,
+     "diem": 8.0,
+     "ngach": "roblox comedy animation",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hoạt hình Roblox hài hước phù hợp với chủ đề giải trí.",
+      "Tôi thấy các nhân vật hoạt hình Roblox trò chuyện và di chuyển trong bối cảnh trò chơi, đúng định dạng hoạt hình game."
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@therealtarzus"
+    },
+    {
+     "cid": "UClx0Lao_YtRT2foAmQ_VpyA",
+     "handle": "@TriTran-mc9cb",
+     "ten": "@TriTran-mc9cb",
+     "sub": 12600,
+     "trung_vi": 20000,
+     "diem": 8.0,
+     "ngach": "countryballs history animation",
+     "de_gay": "",
+     "bang_chung": [
+      "Tôi đã xem hoạt hình countryballs về các quốc gia và lịch sử Việt Nam, phù hợp với chủ đề lịch sử.",
+      "Video hoạt hình các quả bóng quốc gia Nga và Liên Xô trò chuyện trong khung cảnh tuyết trắng."
+     ],
+     "ly_do": "Chưa xác minh đủ điều kiện nguồn."
+    },
+    {
+     "cid": "UCk2jmarg7Szhdgii-AaJURA",
+     "handle": "@Jordinary",
+     "ten": "@Jordinary",
+     "sub": null,
+     "trung_vi": 19500,
+     "diem": 8.0,
+     "ngach": "animation meme",
+     "de_gay": "Video hoạt hình có thể dính bản quyền từ tác giả gốc.",
+     "bang_chung": [
+      "Video hiển thị hoạt hình các nhân vật phong cách Dandy's World nhảy múa theo nhạc.",
+      "Tôi thấy video hoạt hình nhân vật lông xù (furry) tương tác lãng mạn và tặng quà bên bờ biển."
+     ],
+     "ly_do": "Xem lại: Video có logo hoặc dấu của nền tảng khác."
+    }
+   ],
+   "bai_hoc": {
+    "tom_tat": "Các dạng video ngắn không lộ mặt kết hợp hoạt hình trò chơi và cốt truyện hài hước đang đạt hàng chục triệu lượt xem tại thị trường Mỹ nhờ tính trực quan cao. Các chủ đề như hoạt hình Minecraft và Roblox dễ dàng thu hút khán giả quốc tế mà không cần ngôn ngữ phức tạp.",
+    "cong_thuc": [
+     {
+      "ten": "Hoạt hình Minecraft kết hợp cốt truyện và parkour",
+      "vi_sao": "Dạng video này thu hút nhờ hình ảnh chuyển động liên tục kết hợp nội dung hài hước, dễ hiểu bằng hình ảnh.",
+      "vi_du": [
+       {
+        "id": "TKv74nlJCXs",
+        "ten": "Crafting Circles in Minecraft! 😂😂",
+        "view": 47000000
+       },
+       {
+        "id": "GFMQV5TiUSw",
+        "ten": "Bridging in Minecraft REANIMATED",
+        "view": 118000000
+       }
+      ]
+     },
+     {
+      "ten": "Hoạt hình Roblox ngắn",
+      "vi_sao": "Khai thác các meme và tình huống quen thuộc trong game Roblox, đạt lượng view lớn từ khán giả trẻ tại Mỹ.",
+      "vi_du": [
+       {
+        "id": "VpRfBDcs4Is",
+        "ten": "⚔️Roblox Bladeball 🔴 Compilation🎬| Zevireth Animations",
+        "view": 13574024
+       },
+       {
+        "id": "mdwNb532uds",
+        "ten": "BANG BANG BANG [roblox animation]",
+        "view": 6501579
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Minecraft Parkour Animation: Dễ thu hút nhờ lối chơi kết hợp cốt truyện hài hước.",
+     "Roblox Meme Animation: Dựa trên các xu hướng và tình huống hài hước trong game."
+    ],
+    "nen_tranh": [
+     "Countryballs: Nhiều kênh có liên kết mạng xã hội khác hoặc nội dung nhạy cảm, dễ gặp rủi ro chính sách.",
+     "Edit phim điện ảnh từ studio lớn: Rủi ro bản quyền cao."
+    ],
+    "so": {
+     "video": 235,
+     "kenh": 160,
+     "xem": 0,
+     "viec": 17
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UC22BdTgxefuvUivrjesETjg",
+     "handle": "@HistoryMatters"
+    },
+    {
+     "cid": "UCQ4AvkoyUTweQqMsMno24zA",
+     "handle": "@GarrettTheCarrot"
+    },
+    {
+     "cid": "UCK6ybmEa5Dh180sBqR-o_nQ",
+     "handle": "@Staleningrad"
+    },
+    {
+     "cid": "UCD4VtF0FHmpli-J1L34C5sA",
+     "handle": "@HistoryBoxChannel"
+    }
+   ],
+   "xong_luc": "2026-12-26T23:21:28"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "Ngách nhỏ kề bên “vũ khí/xe tăng” (quân sự): cùng kiểu người xem Mỹ nhưng khác nội dung đang làm",
+   "trang_thai": "xong",
+   "luc": "2026-12-26 23:14:34",
+   "tu_chon": {
+    "kieu": "dao_sau",
+    "khoa": "quân sự › vu khi / xe tang",
+    "vi_sao": "4/21 nick của bạn ở ngách này đang tăng từ 10 follow mỗi ngày"
+   },
+   "ket_qua": "Gemini tự lướt 237 video, làm 15 lượt tìm/mở/xem · Tìm 295 kênh · 42 kênh đã xét trước đây (2 qua lọc) · Bỏ 78 kênh ít view/ít Shorts · 5 kênh khác kiểu · Xem video 7 · Đề xuất 2 · Chỉ tham khảo 3 · Lệch đề 2 · Chưa kiểm được 0",
+   "chay_luc": "2026-12-26T23:21:28",
+   "ten_gon": "Ngách quân sự thay thế vũ khí và xe tăng trên YouTube Shorts",
+   "hop_luat": true,
+   "nhan_xet": "Nội dung quân sự thay thế vũ khí và xe tăng có nguy cơ vi phạm chính sách bạo lực và nội dung nhạy cảm của TikTok nếu mô tả cảnh chiến đấu thực tế hoặc thương vong. Cần tập trung vào hậu cần, đời sống quân nhân hoặc công nghệ không chiến đấu để an toàn khi tái sử dụng.",
+   "tu_khoa": [
+    "military logistics shorts",
+    "day in the life of a us soldier",
+    "military MRE review viral",
+    "us army training fails",
+    "military history facts shorts",
+    "#militarylife",
+    "hidden military bases explained",
+    "how military equipment works"
+   ],
+   "nguon": "gemini_api",
+   "thong_ke": {
+    "ung_vien": 295,
+    "da_biet": 42,
+    "co_san": 2,
+    "it_view": 78,
+    "loai_tieu_de": 5,
+    "da_xet": 7,
+    "dat": 2,
+    "tham_khao": 3,
+    "lech": 2,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 4
+   },
+   "bo_vi": [
+    {
+     "handle": "@telegraph",
+     "ly_do": "Toi da xem video va thay cac chinh tri gia dang phat bieu, khong phai noi dung ve quan su hay vu khi."
+    },
+    {
+     "handle": "@AmericanBattlefieldTrust",
+     "ly_do": "Video có một chuyên gia đứng nói chuyện trước ống kính giới thiệu về các địa danh lịch sử trên đại lộ Pennsylvania, không liên quan đến ngách quân sự vũ khí xe tăng."
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCs6bj7e__tT_m3s8xxhazhA",
+     "handle": "@usarmy",
+     "ten": "@usarmy",
+     "sub": 316000,
+     "trung_vi": 6800,
+     "diem": 8.0,
+     "ngach": "bộ binh huấn luyện",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị cảnh binh lính quân đội Mỹ cầm súng huấn luyện trong rừng và tấn công giả định vào tòa nhà.",
+      "Video hiển thị cảnh lính Mỹ lắp đạn và bắn súng máy trong thao trường quân sự, đúng ngách vũ khí."
+     ]
+    },
+    {
+     "cid": "UClmsPZM64f-WDZ_WREdXLfQ",
+     "handle": "@DefenceAustralia",
+     "ten": "@DefenceAustralia",
+     "sub": 101000,
+     "trung_vi": 9800,
+     "diem": 8.0,
+     "ngach": "quan su hien dai / hau can",
+     "de_gay": "Video có chứa logo đơn vị quân đội chính thức.",
+     "bang_chung": [
+      "Toi da thay cac nguoi linh mac quan ao ngụy trang dang dung xeng dao dat va lam bao cat, dung voi ngach quan su.",
+      "Video hiển thị góc nhìn từ buồng lái máy bay F/A-18F Super Hornet của phi công, đúng chủ đề quân sự."
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UCIzXayRP7-P0ANpq-nD-h5g",
+     "handle": "@thesun",
+     "ten": "@thesun",
+     "sub": null,
+     "trung_vi": 28500,
+     "diem": 6.5,
+     "ngach": "tin tuc quan su vu trang",
+     "de_gay": "",
+     "bang_chung": [
+      "Video co hinh anh quan nhan va xe tang phu hop voi ngach quan su.",
+      "Video hiển thị Vladimir Putin và cảnh quân đội Nga, đúng chủ đề vũ khí và quân sự."
+     ],
+     "ly_do": "Video chứa nội dung chính trị liên quan đến Putin và chiến tranh NATO, thuộc danh mục vi phạm chính sách."
+    },
+    {
+     "cid": "UCq_IooL5-mnPOXnjxxfRMrA",
+     "handle": "@mandatoryfunday",
+     "ten": "@mandatoryfunday",
+     "sub": null,
+     "trung_vi": 21500,
+     "diem": 5.0,
+     "ngach": "humor quan su",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lai canh mot nguoi dan ong mac ao quan su noi ve dao tao truc tuyen cua cong ty.",
+      "Video hiển thị một người đàn ông ngồi trong xe ô tô nói chuyện về sự chuyên nghiệp trong quân đội, đúng chủ đề quân sự."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCRvB7vscpepPN38-ECZjcTQ",
+     "handle": "@specialforcestv",
+     "ten": "@specialforcestv",
+     "sub": null,
+     "trung_vi": 7950,
+     "diem": 8.0,
+     "ngach": "đánh giá lực lượng đặc nhiệm quân đội",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị hình ảnh lính đặc nhiệm và cựu binh Mỹ đánh giá lực lượng SAS của Anh, đúng chủ đề quân sự.",
+      "Toi da xem video co chu de quan su va huong dan ky nang dac nhiem, dung voi ngach yeu cau."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    }
+   ],
+   "bai_hoc": {
+    "tom_tat": "Ngách nội dung về huấn luyện, đời sống quân nhân và hậu cần quân đội Mỹ thu hút lượng người xem cực lớn trên YouTube nhưng ít cạnh tranh về vũ khí nặng. Chủ kênh TikTok US có thể tận dụng các video hướng dẫn kỹ năng, huấn luyện tân binh và hậu trường quân ngũ để giữ chân người xem hiệu quả.",
+    "cong_thuc": [
+     {
+      "ten": "Đời sống và thử thách tân binh",
+      "vi_sao": "Khán giả tò mò về môi trường kỷ luật khắc nghiệt và quy trình huấn luyện thực tế trong quân đội.",
+      "vi_du": [
+       {
+        "id": "YebQaZg26xQ",
+        "ten": "Why Army Recruits Train Inside A Tear Gas Chamber In Boot Camp | Boot Camp | Bus",
+        "view": 7969000
+       },
+       {
+        "id": "11TECEYk0ic",
+        "ten": "Life at Kapooka",
+        "view": 510487
+       },
+       {
+        "id": "Mm0f0i_Xw2Q",
+        "ten": "National Guard | BCT - Basic Training Day 1",
+        "view": 518430
+       }
+      ]
+     },
+     {
+      "ten": "Mẹo vặt và kỹ năng nhà binh",
+      "vi_sao": "Các video hướng dẫn gấp đồ, mẹo sinh hoạt thực tế mang lại giá trị trực tiếp và giữ chân người xem tốt.",
+      "vi_du": [
+       {
+        "id": "DSGvADDbNoU",
+        "ten": "Army Packing Hack: How to Ranger Roll Shorts or Boxers - Basic Training APFU Uni",
+        "view": 517112
+       }
+      ]
+     },
+     {
+      "ten": "Tuyển dụng và cứu hộ quy mô lớn",
+      "vi_sao": "Các chiến dịch truyền thông và video cứu hộ của lực lượng vệ binh quốc gia đạt lượng view khổng lồ nhờ tính cảm xúc.",
+      "vi_du": [
+       {
+        "id": "e0ZOBzOwQII",
+        "ten": "ABOVE THE FLOOD | UNCOMMON IS CALLING | ARMY NATIONAL GUARD",
+        "view": 96000000
+       },
+       {
+        "id": "uo-59Yuf6P4",
+        "ten": "TURN ON THE LIGHTS | UNCOMMON IS CALLING | ARMY NATIONAL GUARD",
+        "view": 88000000
+       },
+       {
+        "id": "mz0hfKlOjbs",
+        "ten": "SEARCH AND RESCUE | UNCOMMON IS CALLING | ARMY NATIONAL GUARD",
+        "view": 83000000
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Hậu cần và mẹo sắp xếp đồ đạc trong quân đội (như cách cuộn đồ của lính Ranger từ kênh armygringo) vì tính thực tế cao.",
+     "Hậu trường huấn luyện tân binh và phòng hơi cay (từ kênh Business Insider) vì sự tò mò của khán giả phổ thông.",
+     "Đời sống ngày đầu tại trung tâm huấn luyện cơ bản (như kênh ADF Careers và National Guard)."
+    ],
+    "nen_tranh": [
+     "Các video chứa nội dung chính trị nhạy cảm hoặc liên quan đến nguyên thủ quốc gia (như kênh The Sun) vì dễ vi phạm chính sách kiểm duyệt.",
+     "Các video có người nói chuyện trực tiếp trước máy quay (như kênh Mandatory Funday) thường kém thu hút thị giác trên nền tảng ngắn.",
+     "Các video chứa logo hoặc dấu ấn bản quyền từ nền tảng khác (như kênh Special Forces TV) rủi ro bị quét bản quyền cao."
+    ],
+    "so": {
+     "video": 237,
+     "kenh": 145,
+     "xem": 0,
+     "viec": 15
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UCO-cHyTQ12IJ_fBLUfDb40g",
+     "handle": "@marinecorps"
+    },
+    {
+     "cid": "UCIQYGsyTh6WOJ-k5kxj4NVA",
+     "handle": "@nikkoortiz"
+    }
+   ],
+   "xong_luc": "2026-12-26T23:25:18"
   }
  ]
 }

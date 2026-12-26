@@ -238,11 +238,12 @@ def _tom_tat(lam_moi=False):
 
 
 def _truc_tiep(tt):
-    import cho_duyet, web_bang
+    import cho_duyet, lua_chon, web_bang
     # Doc rieng so viec nho de khong cho bo nho dem 60 giay.
     def muc(k, v):
         loc = web_bang.an_nhay_cam
-        return dict(viec=loc(str(v.get("viec", k))), de_xuat=loc(str(v.get("de_xuat", ""))),
+        dx = loc(str(v.get("de_xuat", "")))
+        return dict(viec=loc(str(v.get("viec", k))), de_xuat=dx, chon=None if v.get("nc") else lua_chon.tach(dx),   # 26/12: moi cach 1 nut
                     tu_ngay=v.get("tu_ngay", ""), loai=cho_duyet.loai(v),
                     giao_luc=v.get("giao_luc"), chat_giao=v.get("chat_giao"),
                     ai_tra_loi=loc(str(v.get("ai_tra_loi") or "")), chat_cu=v.get("chat_cu"), nc=v.get("nc"))
@@ -804,13 +805,24 @@ const theNC=x=>{const cho=ADMIN&&!NC[x.m.ma],n=NC[x.m.ma]?.cho?.[x.nc]||(cho?{te
 const quaNC=()=>{const l=DS_MAY.flatMap(m=>(NC[m.ma]?.qua||[]).map(v=>({...v,m})));return l.length?`<details class="the" data-k="ncqua"><summary>Bản nâng cấp trước (${l.length})</summary>${l.map(v=>`<div class="dong"><small>${e(v.luc)} · ${e(v.tt_chu)}</small><br><b>${e(v.ten||'Chưa đặt tên')}</b>${v.ly_do?`<div class="nho">${e(v.ly_do)}</div>`:''}${v.tt==='ap'?` <button class="nut phu" onclick="luiNC(this,'${v.m.goc}','${v.ma}')">↩️ Quay lại bản cũ</button>`:''}</div>`).join('')}</details>`:''};
 function luiNC(b,goc,ma){if(!confirm('Quay lại như trước khi áp bản này?'))return;b.disabled=true;b.textContent='Đang gửi…';
  fetch(goc+'/app/api/nang-cap-lui',{method:'POST',body:new URLSearchParams({ma})}).then(r=>r.json()).then(d=>b.outerHTML='<span class="nho">'+e(d.tb)+'</span>').catch(()=>{b.disabled=false;b.textContent='Chưa gửi được, bấm lại'})}
+// 26/12: de xuat co nhieu cach / nhieu viec → moi cach 1 nut, moi viec 1 o danh dau (truoc chi 1 nut Dong y, may khong biet chon cach nao)
+const LC={};
+function nutChon(x){const id=x.m.ma+'-'+x.k,c=x.chon,goi=`'${x.m.goc}','${x.m.ma}','${x.k}'`;
+ if(LC[id]?.dx!==x.de_xuat)LC[id]={dx:x.de_xuat,ds:c.ds,bo:new Set()};   // the doi noi dung → danh dau lai tu dau
+ return c.nhieu?`<div class="nho lc">Bỏ dấu việc bạn không muốn làm:</div>${c.ds.map((t,i)=>`<label class="lc-o"><input type="checkbox" ${LC[id].bo.has(i)?'':'checked'} onchange="danhDau('${id}',${i},this)"><span>${e(t)}</span></label>`).join('')}<button class="nut" id="lc-${e(id)}" ${LC[id].bo.size===c.ds.length?'disabled':''} onclick="chonViec(${goi})">${chuNut(id)}</button> `
+ :`<div class="nho lc">Bấm cách bạn chọn:</div>${c.ds.map((t,i)=>`<button class="nut lc-n" onclick="chonCach(${goi},${i})"><span>${e(t)}</span><b>›</b></button>`).join('')}`}
+const chuNut=id=>{const n=LC[id].ds.length,k=n-LC[id].bo.size;return k===n?`✅ Làm cả ${n} việc`:k?`✅ Chỉ làm ${k} việc đã đánh dấu`:'Chưa đánh dấu việc nào'};
+function danhDau(id,i,o){o.checked?LC[id].bo.delete(i):LC[id].bo.add(i);o.toggleAttribute('checked',o.checked);const b=document.getElementById('lc-'+id);b.innerHTML=chuNut(id);b.disabled=LC[id].bo.size===LC[id].ds.length}
+function chonCach(goc,may,ma,i){const t=LC[may+'-'+ma].ds[i];quyet(goc,may,ma,'dong_y',0,{hoi:'Chọn cách này?\n\n'+t,ghi:'CHỈ CHỌN cách này: "'+t+'". KHÔNG làm các cách còn lại'})}
+function chonViec(goc,may,ma){const {ds,bo}=LC[may+'-'+ma],so=co=>ds.map((_,i)=>i).filter(i=>bo.has(i)!==co).map(i=>'('+(i+1)+')').join(', ');if(bo.size===ds.length)return;
+ quyet(goc,may,ma,'dong_y',0,{hoi:(bo.size?'Chỉ làm':'Làm cả '+ds.length+' việc')+':\n\n'+ds.filter((_,i)=>!bo.has(i)).map(t=>'• '+t).join('\n'),ghi:bo.size?'CHỈ làm việc số '+so(true)+' trong đề xuất. KHÔNG làm việc số '+so(false):'Làm cả '+ds.length+' việc'})}
 function tai(){if(dangQuyet)return;const so=++dot;layMay('live',(ds,xong)=>{
  if(so!==dot)return;
  const q=[],t=[];ds.forEach((d,i)=>{if(!d)return;Object.entries(d.cho_duyet||{}).forEach(([k,v])=>v.loai!=='gop'&&(v.loai==='quyet'?q:t).push({k,...v,m:DS_MAY[i]}))});
- const the=x=>x.nc?theNC(x):`<div class="the"><div class="nho">${x.m.ma} · từ ${e(x.tu_ngay)}</div><div style="margin:4px 0 6px"><b>${e(x.viec)}</b></div><div class="nho">Đề xuất: ${e(x.de_xuat)}</div>`+
+ const the=x=>x.nc?theNC(x):`<div class="the"><div class="nho">${x.m.ma} · từ ${e(x.tu_ngay)}</div><div style="margin:4px 0 6px"><b>${e(x.viec)}</b></div>${ADMIN&&x.chon?[x.chon.dau,x.chon.cuoi].filter(Boolean).map(t=>`<div class="nho">${e(t)}</div>`).join(''):`<div class="nho">Đề xuất: ${e(x.de_xuat)}</div>`}`+
   (x.gop?`<details data-k="gop-${e(x.k)}"><summary class="nho">Cùng chuyện này, đã gộp ${x.gop.length} thẻ</summary>${x.gop.map(g=>`<div class="nho">${e(g)}</div>`).join('')}</details>`:'')+
   (x.ai_tra_loi?`<div class="nho" style="background:#fff6e2;color:#754100;border-radius:10px;padding:8px 10px;margin-top:6px"><b>Bạn đã đồng ý nhưng AI chưa làm xong:</b> ${e(x.ai_tra_loi)}${ADMIN&&x.chat_cu?` <a href="${x.m.goc}/chat?c=${encodeURIComponent(x.chat_cu)}">Trả lời AI</a>`:''}</div>`:'')+
-  (ADMIN?`<div id="q-${e(x.m.ma)}-${e(x.k)}"><button class="nut" onclick="quyet('${x.m.goc}','${x.m.ma}','${x.k}','dong_y')">✅ Đồng ý</button> <button class="nut phu" onclick="quyet('${x.m.goc}','${x.m.ma}','${x.k}','khong')">✖ Không</button>
+  (ADMIN?`<div id="q-${e(x.m.ma)}-${e(x.k)}">${x.chon?nutChon(x):`<button class="nut" onclick="quyet('${x.m.goc}','${x.m.ma}','${x.k}','dong_y')">✅ Đồng ý</button> `}<button class="nut phu" onclick="quyet('${x.m.goc}','${x.m.ma}','${x.k}','khong')">✖ Không${x.chon&&!x.chon.nhieu?' làm':''}</button>
    <a class="nut phu" href="${x.m.goc}/chat?nhap=${encodeURIComponent('Về việc chờ quyết "'+x.k+'" ('+x.viec+'): ')}">💬 Bàn</a></div>`:'')+`</div>`;
  const tuoi=x=>{const n=Math.floor((Date.now()-new Date(x.tu_ngay))/864e5);return n>=3?` · <b class="xuong">đã ${n} ngày</b>`:''};t.sort((a,b)=>(a.tu_ngay||'').localeCompare(b.tu_ngay||''));
  const xongGan=ds.flatMap((d,i)=>(d?.da_lam||[]).map(v=>({...v,may:DS_MAY[i].ma}))).sort((a,b)=>b.luc.localeCompare(a.luc)).slice(0,5);
@@ -819,7 +831,7 @@ function tai(){if(dangQuyet)return;const so=++dot;layMay('live',(ds,xong)=>{
   (t.length?`<details class="the" data-k="td"><summary>Đang làm và theo dõi (${t.length})</summary>${t.map(x=>`<div class="dong"><b>${e(x.viec)}</b><br><small>${x.m.ma}${tuoi(x)} · ${x.giao_luc?'Chờ kết quả từ '+e(x.giao_luc.replace('T',' ')):e(x.de_xuat)}</small>${ADMIN&&x.chat_giao?` <a href="${x.m.goc}/chat?c=${encodeURIComponent(x.chat_giao)}">Xem tiến độ</a>`:''}</div>`).join('')}</details>`:'')+
  quaNC()+(xongGan.length?`<details class="the" data-k="ketqua"><summary>Kết quả gần đây</summary>${xongGan.map(x=>`<div class="dong"><small>${e(x.may)} · ${e(x.luc)}</small><br><b>${e(x.viec)}</b><div>${e(x.ket_qua)}</div></div>`).join('')}</details>`:''));
  const b=document.getElementById('so-quyet');if(b){b.hidden=!q.length;b.textContent=q.length}})}
-function quyet(goc,may,ma,y,nc){const ghi=nc?(y==='dong_y'?(confirm('Áp dụng bản này cho cả hai máy? Không thích thì quay lại được.')?'':null):prompt('Bỏ bản này. Ghi lý do để máy rút kinh nghiệm (để trống cũng được)','')):y==='dong_y'?prompt('Đồng ý — Claude sẽ làm theo đề xuất. Ghi thêm gì không? (để trống cũng được)',''):'';if(ghi===null)return;
+function quyet(goc,may,ma,y,nc,san){const ghi=san?(confirm(san.hoi)?san.ghi:null):nc?(y==='dong_y'?(confirm('Áp dụng bản này cho cả hai máy? Không thích thì quay lại được.')?'':null):prompt('Bỏ bản này. Ghi lý do để máy rút kinh nghiệm (để trống cũng được)','')):y==='dong_y'?prompt('Đồng ý — Claude sẽ làm theo đề xuất. Ghi thêm gì không? (để trống cũng được)',''):'';if(ghi===null)return;
  if(!nc&&y==='khong'&&!confirm('Không làm việc này?'))return;
  const o=document.getElementById('q-'+may+'-'+ma);if(!o)return;
  ++dot;++dangQuyet;o.querySelector('[role=status]')?.remove();
@@ -836,7 +848,7 @@ tai();taiNC();setInterval(taiKhiMo,30000);document.addEventListener('visibilityc
 
 
 def trang_can_quyet(admin: bool, qua_internet: bool) -> bytes:
-    return khung("Cần quyết", '<div id="noi"><div class="tai">Đang tải…</div></div>', "quyet", admin, qua_internet, js=JS_QUYET, css_them=".the{overflow-wrap:anywhere}.nc2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.nc2 p{margin:2px 0 6px;font-size:14px;line-height:1.4;min-height:40px}.nc2 .cho{display:block;height:340px}.nc2 img{width:100%;height:340px;object-fit:cover;object-position:top;border:1px solid #dbe3ea;border-radius:10px;display:block}")
+    return khung("Cần quyết", '<div id="noi"><div class="tai">Đang tải…</div></div>', "quyet", admin, qua_internet, js=JS_QUYET, css_them=".the{overflow-wrap:anywhere}.lc{margin-top:8px}.lc-n{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;text-align:left;font:inherit;font-size:15px;font-weight:600;line-height:1.35;padding:12px 14px;min-height:48px;background:#e8f0fe;color:#1e3a8a}.lc-n b{font-size:20px}.lc-o{display:flex;gap:10px;align-items:flex-start;padding:10px 0;min-height:44px;font-size:15px;line-height:1.35;border-bottom:1px solid #f1f5f9}.lc-o input{flex:none;width:22px;height:22px;margin:0;accent-color:#2563eb}.nut:disabled{opacity:.5}.nc2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.nc2 p{margin:2px 0 6px;font-size:14px;line-height:1.4;min-height:40px}.nc2 .cho{display:block;height:340px}.nc2 img{width:100%;height:340px;object-fit:cover;object-position:top;border:1px solid #dbe3ea;border-radius:10px;display:block}")
 
 
 # ---------- trang Them ----------

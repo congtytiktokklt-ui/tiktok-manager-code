@@ -84,6 +84,20 @@ class NamIm(unittest.TestCase):
                 kq = ni.cuu(True, lambda c, p: (p == 1, "Sign in to confirm you're not a bot")); self.assertEqual((kq["hen"], kq["con"], kq["cho_phep"]), ([1], [4], [2, 3])); self.assertEqual(hen, [(tm, [1], 0)])
                 self.assertEqual({k: v for k, v in json.load(open(os.path.join(tm, "trang_thai.json"), encoding="utf-8"))["1"].items() if k in ("luu", "canh", "bat", "loi")}, {"luu": "ok", "canh": [], "bat": "de_tat"})
 
+    def test_thu_tai_qua_video_rieng_tu(self):
+        import ap_dung_2411 as ad
+        def chay(kq):
+            goi = []
+            with mock.patch.object(ad, "hang_doi", lambda c, p: ([(0, 0, u) for u in kq], {})), mock.patch.object(ad, "thu_tai", lambda u: goi.append(u) or kq[u]): return ni.thu_tai(None, 1), len(goi)
+        rieng = (False, "Private video. Sign in if you've been granted access"); chan = (False, "Sign in to confirm you're not a bot")
+        self.assertEqual(chay({"a": rieng, "b": (True, "")}), ((True, ""), 2)); self.assertEqual(chay({"a": chan, "b": (True, "")}), (chan, 1)); self.assertFalse(ni.bi_chan(rieng[1]))
+
+    def test_lap_ke_hoach(self):
+        c = sqlite3.connect(":memory:"); c.execute("create table profile_schedules(profile_id,time_slots,content_type)"); c.execute("insert into profile_schedules values(5,'[\"08:00\"]','short')")
+        with tempfile.TemporaryDirectory() as t, mock.patch.object(ni, "DA", t):
+            d = ni._lap_ke_hoach(c, 5, "https://www.youtube.com/@Ab%20c/shorts"); x = json.loads(doc(os.path.join(d, "ke_hoach.json")))["gan"][0]
+            self.assertEqual((x["handle"], x["gio"], x["chia"]), ("@Ab c", ["08:00"], False)); self.assertTrue(os.path.exists(os.path.join(d, "ket_qua.json"))); self.assertIsNone(ni._lap_ke_hoach(c, 9, "https://www.youtube.com/@a"))
+
     def test_chay_trong_web(self):   # pythonw: sys.stdout = None
         r = subprocess.run([sys.executable, "-X", "utf8", "-c", "import sys;sys.path.insert(0,'scripts');sys.stdout=None\nimport nick_nam_im,hen_bat_lich,db_app"], cwd=DA, capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(r.returncode, 0, r.stderr[-400:])

@@ -10,7 +10,7 @@ Mac dinh chi cuu nick nhan tu 26/12 (dung quy trinh nick moi da duyet). Nick cu 
 nick_moi.py goi cuu() moi luot nhap nick. YouTube chan 3 lan lien → dung, luot sau thu tiep. Khong mo profile, khong dang bai."""
 from __future__ import annotations
 
-import collections, datetime as dt, glob, json, os, subprocess, sys
+import collections, datetime as dt, glob, json, os, re, subprocess, sys
 from contextlib import closing
 from urllib.parse import unquote
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S)
@@ -60,11 +60,28 @@ def _ke_hoach(pid: int, kenh: str) -> str | None:
     return None
 
 
+def bi_chan(loi: str) -> bool: return "not a bot" in loi or "confirm you" in loi
+
+
+def _lap_ke_hoach(c, pid: int, kenh: str) -> str | None:
+    """Nick khong con ke hoach cu (da doi kenh, lo lam tay): lap ke hoach tu chinh lich dang luu trong app, khong doi gi trong lich."""
+    m = re.search(r"youtube\.com/(?:channel/)?(@[^/?]+|UC[\w-]+)", kenh or ""); r = c.execute("select time_slots, content_type from profile_schedules where profile_id=?", (pid,)).fetchone()
+    if not m or not r or not json.loads(r[0] or "[]"): return None
+    t = os.path.join(DA, "data", "gan_kenh", f"cuu_{dt.datetime.now():%d%m}_{pid}"); os.makedirs(t, exist_ok=True)
+    so_an_toan.ghi(os.path.join(t, "ke_hoach.json"), {"gan": [{"pid": pid, "handle": unquote(m[1]), "kenh": kenh, "gio": json.loads(r[0]), "chia": r[1] == "both"}], "thieu_kenh": [], "bo": {}})
+    so_an_toan.ghi(os.path.join(t, "ket_qua.json"), {"bat": [], "hen_bat": [], "de_tat": {}, "bo": {}, "thieu_kenh": []})   # co ket qua = khong phai luot do dang
+    return t
+
+
 def thu_tai(c, pid: int) -> tuple[bool, str]:
     import ap_dung_2411 as ad
-    rows, _ = ad.hang_doi(c, pid)
-    try: return ad.thu_tai(rows[0][2]) if rows else (False, "không có video chờ")
-    except subprocess.TimeoutExpired: return False, "tải thử quá lâu"
+    """Thu toi da 5 video dau: video rieng tu / da xoa thi thu cai sau (app cung tu qua), YouTube chan thi dung ngay."""
+    rows, _ = ad.hang_doi(c, pid); loi = "không có video chờ"
+    for r in rows[:5]:
+        try: ok, loi = ad.thu_tai(r[2])
+        except subprocess.TimeoutExpired: return False, "tải thử quá lâu"
+        if ok or bi_chan(loi): return ok, loi
+    return False, loi
 
 
 def cuu(that=False, thu=thu_tai) -> dict:
@@ -81,8 +98,8 @@ def cuu(that=False, thu=thu_tai) -> dict:
                 r = subprocess.run([sys.executable, "-X", "utf8", os.path.join(S, "doi_kenh_1nick.py"), str(p), "--that", "--ly-do", "nick mới chưa đăng, kênh quá ít video (người dùng cho)"],
                                    capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=DA)
                 kq["doi" if "Đã ghi sổ" in r.stdout else "con"].append(p); print(f"#{p}: đổi kênh →", (r.stdout.strip().splitlines() or ["?"])[-1][:150]); continue
-            ok, loi = thu(c, p); chan = 0 if ok else chan + ("not a bot" in loi or "Sign in" in loi)
-            t = _ke_hoach(p, x["kenh"]) if ok else None
+            ok, loi = thu(c, p); chan = 0 if ok else chan + bi_chan(loi)
+            t = (_ke_hoach(p, x["kenh"]) or _lap_ke_hoach(c, p, x["kenh"])) if ok else None
             if not t: kq["con"].append(p); print(f"#{p}: chưa được — {loi[:90] if not ok else 'không thấy kế hoạch gắn kênh'}"); continue
             tep = os.path.join(t, "trang_thai.json"); d = so_an_toan.doc(tep, {}); r = d.setdefault(str(p), {})
             r.update(luu="ok", canh=[], bat="de_tat", thu={**(r.get("thu") or {}), "ok": True, "loi": ""}, cuu_luc=dt.datetime.now().isoformat(timespec="minutes")); r.pop("loi", None)

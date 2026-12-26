@@ -3,6 +3,7 @@
 1. Chuoi loi tai (su_co_dang: >= 5 nick lien tiep loi tai, chua co bai nao thanh cong) hoac loi tai chiem da so 15 phut qua
    → bam 'Kiem tra' go proxy YouTube bi app ghi chet oan NGAY, khong cho toi gio.
    Binh thuong: 2 gio/lan nhu cu. Tran 12 lan/ngay (nguoi dung chot 22/12), hai lan cach nhau >= 20 phut.
+   26/12: 30 phut qua dang bai tai duoc tot thi KHONG bam theo gio (bam luc do lam song lai proxy YouTube dang chan → loi tai tang lai).
 2. Ngung dang QUA 30 PHUT / dang lai duoc / may kia khong tra loi → thong bao day len dien thoai (thong_bao.py).
    24/12: 7 ngay 13 lan ngung dang thi 11 lan tu het trong 30 phut → khong bao. Bo han tin "loi tai keo dai / da giam".
 6. Ca 2 may cung mat dien: canh_ngoai.py (Cloudflare) bao thay; o day chi giu danh sach dien thoai cua no cho moi.
@@ -22,11 +23,11 @@ TRAN_NGAY, CACH_PHUT, DEU_PHUT = 12, 20, 120
 NGUNG_PHUT = 30
 
 
-def nen_bam(chet_pt, chuoi, so_bam, phut_tu_lan_truoc, nguong=10):
+def nen_bam(chet_pt, chuoi, so_bam, phut_tu_lan_truoc, nguong=10, tai_tot=False):
     """→ ly do bam ('' = khong bam)."""
     if chet_pt < nguong or so_bam >= TRAN_NGAY or phut_tu_lan_truoc < CACH_PHUT: return ""
     if chuoi: return "chuỗi lỗi tải"
-    return "đến giờ 2 tiếng" if phut_tu_lan_truoc >= DEU_PHUT else ""
+    return "đến giờ 2 tiếng" if phut_tu_lan_truoc >= DEU_PHUT and not tai_tot else ""
 
 
 def dang_loi_tai(c, nay=None):
@@ -37,6 +38,16 @@ def dang_loi_tai(c, nay=None):
                                               ((nay - dt.timedelta(minutes=15)).strftime("%Y-%m-%dT%H:%M:%S"),))]
     n = ds.count("tai")
     return n >= 6 and n >= .6 * len(ds)
+
+
+def dang_tai_tot(c, nay=None):
+    """26/12: 30 phut qua >= 8 luot va loi tai <= 20%. Nhat ky M2 24-26/12: trich link qua proxy duoc 27%, qua IP may (app tu dung khi
+    het proxy) duoc 87% → dang tai tot thi de yen, khong ep app quay lai proxy hong."""
+    import su_co_dang as sc
+    nay = nay or dt.datetime.now(dt.timezone.utc)
+    ds = [sc.ma_loi(k, e) for k, e in c.execute("select result, error from post_history where source='scheduler' and result in ('success','failed') and posted_at>=?",
+                                              ((nay - dt.timedelta(minutes=30)).strftime("%Y-%m-%dT%H:%M:%S"),))]
+    return len(ds) >= 8 and ds.count("tai") <= .2 * len(ds)
 
 
 def doc_nho():
@@ -200,11 +211,11 @@ def main():
     that = "--that" in sys.argv
     import cum, db_app, hoi_sinh_proxy_yt as hs, su_co_dang as sc, thong_bao as tb
     may = cum.may_nay()["ma_may"]; d = doc_nho()
-    with closing(db_app.ket_noi()) as c: suc, day = sc.doc(c), dang_loi_tai(c)
+    with closing(db_app.ket_noi()) as c: suc, day, tot = sc.doc(c), dang_loi_tai(c), dang_tai_tot(c)
     tong, chet, bat = hs.dem_chet()
     cuoi = max(d.get("luc_bam", 0), os.path.getmtime(hs.TEP_BAM) if os.path.exists(hs.TEP_BAM) else 0)
-    ly_do = nen_bam(100 * chet / tong if bat and tong else 0, suc["cho"] == "tai" or day, d["so"], (time.time() - cuoi) / 60)
-    print(f"{dt.datetime.now():%d/%m %H:%M} proxy chết {chet}/{tong} · sự cố '{suc['cho'] or '-'}' · lỗi tải dày {day} · đã bấm {d['so']}/{TRAN_NGAY} · {'BẤM: ' + ly_do if ly_do else 'không bấm'}")
+    ly_do = nen_bam(100 * chet / tong if bat and tong else 0, suc["cho"] == "tai" or day, d["so"], (time.time() - cuoi) / 60, tai_tot=tot)
+    print(f"{dt.datetime.now():%d/%m %H:%M} proxy chết {chet}/{tong} · sự cố '{suc['cho'] or '-'}' · lỗi tải dày {day} · tải tốt {tot} · đã bấm {d['so']}/{TRAN_NGAY} · {'BẤM: ' + ly_do if ly_do else 'không bấm'}")
     if not that:
         with closing(db_app.ket_noi()) as c: print("ngừng đăng:", do_ngung(c))
         return 0

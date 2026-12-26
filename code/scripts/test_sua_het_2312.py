@@ -100,6 +100,16 @@ class CuuProxy(unittest.TestCase):
         self.assertEqual(b(60, False, 0, 30), "")
         self.assertEqual(b(60, False, 0, 121), "đến giờ 2 tiếng")
         for a in ((5, True, 0, 999), (60, True, 12, 999), (60, True, 0, 10)): self.assertEqual(b(*a), "")
+        self.assertEqual(b(60, False, 0, 121, tai_tot=True), "")
+        self.assertEqual(b(60, True, 0, 25, tai_tot=True), "chuỗi lỗi tải")
+
+    def test_dang_tai_tot(self):
+        import datetime as dt, sqlite3
+        nay = dt.datetime(2026, 12, 26, tzinfo=dt.timezone.utc); luc = "2026-12-25T23:50:00"
+        for ok, hong, dung in ((10, 1, True), (10, 5, False), (3, 0, False)):
+            c = sqlite3.connect(":memory:"); c.execute("create table post_history(result, error, source, posted_at)")
+            c.executemany("insert into post_history values(?,?,'scheduler',?)", [("success", None, luc)] * ok + [("failed", "Không thể tải video", luc)] * hong)
+            self.assertEqual(canh_dang.dang_tai_tot(c, nay), dung)
 
 
 if __name__ == "__main__": unittest.main()

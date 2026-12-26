@@ -9,7 +9,7 @@ Kiem:
      Toi da 4 lan/ngay. App CO tien trinh nhung API khong tra loi → chi GHI CANH BAO, KHONG giet (tranh hong DB).
   2. Lich bat ma >= 90 phut khong co luot dang nao (OK hay loi) trong so dang → GHI CANH BAO (khong tu lam gi).
   4. (08/12) canh_ai.py: nhan vien AI qua han chua co bao cao / lenh cu cua phien Claude chay ngam > 24h → len web.
-  3. Proxy YouTube: bi app ghi 'chet' nhieu → bam 'Kiem tra' (hoi_sinh_proxy_yt); nhieu loi tai → GHI CANH BAO (kiem_proxy_yt).
+  3. Proxy YouTube: bi app ghi 'chet' nhieu → task 'cuu proxy ytb' lo; o day nhieu loi tai → GHI CANH BAO (kiem_proxy_yt).
 Khong chay khi lam_moi_app dang tat/mo app (06:10–06:58) hoac dang chay.
 Ket qua: data/canh_app/log.txt; canh bao: data/canh_app/canh_bao_<ddmm>.md (bao cao 8:00 doc).
 """
@@ -101,8 +101,8 @@ def so_slot_da_toi(p):
 
 
 def kiem_proxy_yt():
-    """22/12 viet lai: task rieng 'cuu proxy ytb' (hoi_sinh_proxy_yt.py) bam 'Kiem tra' 2 gio/lan. O day chi goi them 1 luot
-    khi can va CANH BAO dung ly do: con proxy chet / proxy du nhung YouTube chan / loi khac."""
+    """22/12 viet lai: task rieng 'cuu proxy ytb' (hoi_sinh_proxy_yt.py) bam 'Kiem tra'. 26/12: o day KHONG bam nua
+    (moi gio bam them, khong tinh vao tran 12 lan/ngay nguoi dung chot → 25/12 M2 bam 33 lan), chi CANH BAO dung ly do: con proxy chet / proxy du nhung YouTube chan / loi khac."""
     import hoi_sinh_proxy_yt as hs
     tong, chet, bat = hs.dem_chet()
     if not bat or not tong: return
@@ -111,10 +111,8 @@ def kiem_proxy_yt():
         loi_tai = c.execute("select count(*) from post_history where result!='success' and error like '%tải video%' "
                             "and posted_at >= strftime('%Y-%m-%dT%H:%M:%S', 'now', '-60 minutes')").fetchone()[0]
     dat = chet * 100 < tong * hs.NGUONG_PT
-    if not dat and "--that" in sys.argv:
-        dat = hs.chay(True); tong, chet, _ = hs.dem_chet()
-    if not dat:
-        ghi(f"🔴 Proxy YouTube: app vẫn ghi {chet}/{tong} 'chết' sau khi bấm 'Kiểm tra', lỗi tải 60' = {loi_tai}", True)
+    if not dat and loi_tai >= LOI_TAI_GIO:
+        ghi(f"🔴 Proxy YouTube: app ghi {chet}/{tong} 'chết', lỗi tải 60' = {loi_tai}", True)
     elif loi_tai >= LOI_TAI_GIO:
         from dieu_hanh import tin_hieu_tai
         ghi(f"🟡 Lỗi tải 60 phút = {loi_tai}, proxy app ghi chết {chet}/{tong}. "

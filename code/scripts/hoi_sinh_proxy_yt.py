@@ -5,7 +5,9 @@ proxy → tai bang IP may → YouTube chan → loi tai hang loat (22/12 14:00-14
 
 Do tung buoc 22/12 15:00 tren M1: 'bo dong chet → dan lai' KHONG doi gi (20 → 20 chet), chi nut 'Kiem tra' go duoc
 (20 → 0 sau ~6 giay). Nen ban nay CHI bam 'Kiem tra', KHONG sua o danh sach (het nguy co mat proxy giua chung).
-27/12 thu lai: cat HET danh sach roi dan lai nguyen van cung KHONG xoa dau chet (app nho theo ip:cong, 2 → 2).
+27/12 cach cua nguoi dung (da duyet, 94/94 song): chep danh sach → bam 'Bo N proxy chet' → dan lai → 'Kiem tra'. Nut do CHI hien khi Kiem tra
+xong van con cai chet. Tu sua o chu (khong bam nut do) thi dau chet VAN con. → bam Kiem tra truoc, con sot >= 5% thi xoa_dan().
+Khong mat proxy: ghi truoc danh sach vao TEP_DO_DANG, dan xong doi chieu DB tung dong, thieu thi tra lai; dut giua chung thi luot sau tra lai.
 Khong go duoc nhom 'dang nghi 30 phut' (YouTube chan that) — nhom do phai cho hoac them proxy.
 
     py -X utf8 scripts/hoi_sinh_proxy_yt.py               # THU: chi in so
@@ -27,12 +29,13 @@ SAO_LUU_NGOAI = os.path.join(os.environ.get("LOCALAPPDATA", os.path.expanduser("
 KHOA = os.path.join(OUT, "hoi_sinh_yt.lock")
 TEP_BAM = os.path.join(OUT, "bam_proxy_yt.luc")   # moc lan bam gan nhat (canh_dang.py doc)
 NGUONG_PT = 10      # >= 10% bi ghi chet thi bam
+NGUONG_XOA = 5      # bam Kiem tra xong con >= 5% chet thi xoa cai chet + dan lai
 SO_LAN = 3          # con >= nguong thi bam lai
 NGHI_GIAY = 45      # nghi giua 2 lan bam
 CHO_GIAY = 45       # cho app ghi ket qua toi da moi lan
 HONG = False        # 22/12: bam roi van con nhieu proxy chet → ma thoat 1, web bao do (truoc hong van xanh)
 HUT = False         # 27/12: ca luot KHONG bam duoc lan nao (khong thay cua so app...) → canh_dang tra lai luot, khong tru vao tran 12
-KHOA_CU_GIAY = 600  # khoa cu hon 10 phut = phien truoc chet giua chung
+KHOA_CU_GIAY = 1200  # khoa cu hon 20 phut = phien truoc chet giua chung (1 luot co xoa + dan lai toi da ~12 phut)
 
 # Mo trang → bam nut → doi tep co hieu (python thay ket qua trong DB thi tao) → tra lai trang cu + thu nho nhu cu.
 # Lam tron trong 1 tien trinh: ten trang tieng Viet khong di qua stdout nen khong hong dau (loi ban cu).
@@ -170,6 +173,90 @@ def bam_kiem_tra() -> str:
     return "" if "DA BAM" in chu else (chu.replace("\n", " · ")[:200] or "cửa sổ app không phản hồi")
 
 
+TEP_DO_DANG = os.path.join(SAO_LUU_NGOAI, "dang_xoa_dan.txt")   # co tep nay = lan xoa + dan truoc bi dut giua chung
+
+PS_XOA_DAN = PS_BAM.split('  $ten = "Ki"')[0] + r"""
+  $BT=[System.Windows.Automation.ControlType]::Button; $VP=[System.Windows.Automation.ValuePattern]::Pattern
+  $ten = "Ki" + [char]0x1EC3 + "m tra"; $chet = "ch" + [char]0x1EBF + "t"; $xoa = " proxy "
+  function Cac($loc) { foreach ($e in $w.FindAll($CD, (Loc $A::ControlTypeProperty $BT))) { if (& $loc $e.Current) { return $e } } }
+  function NutKiem() { Cac { param($x) $x.Name -eq $ten -and $x.IsEnabled -and $x.ClassName -like "*ui-btn-primary*" } }
+  function NutXoa() { Cac { param($x) $x.Name -like "*$xoa*$chet" -and $x.IsEnabled -and $x.ClassName -like "*ui-btn-danger-outline*" } }
+  function O() { $w.FindFirst($CD, (Loc $A::ClassNameProperty "ui-textarea ytp-ta")) }
+  function Dem() { @((O).GetCurrentPattern($VP).Current.Value -split "`r?`n" | Where-Object { $_.Trim() }).Count }
+  function Kiem() {
+    $n = $null; for ($i = 0; $i -lt 20 -and -not $n; $i++) { $n = NutKiem; if (-not $n) { Start-Sleep -Milliseconds 500 } }
+    if (-not $n) { return $false }
+    Bam $n; Start-Sleep -Milliseconds 1200
+    for ($i = 0; $i -lt 90; $i++) { if (NutKiem) { return $true }; Start-Sleep -Milliseconds 500 }
+    return $false
+  }
+  for ($i = 0; $i -lt 20 -and -not (O); $i++) { Start-Sleep -Milliseconds 500 }
+  if (-not (O)) { "LOI: khong thay o danh sach"; exit 4 }
+  $v = [IO.File]::ReadAllText($tep, [Text.Encoding]::UTF8); $tong = @($v -split "`n" | Where-Object { $_.Trim() }).Count
+  if ((Dem) -ne $tong) { "LOI: o danh sach co $(Dem) dong, khac DB $tong"; exit 5 }
+  $x = NutXoa
+  if (-not $x) { if (-not (Kiem)) { "LOI: Kiem tra khong xong"; exit 6 }; Start-Sleep -Seconds 1; $x = NutXoa }
+  if (-not $x) { "KHONG THAY NUT XOA"; exit 0 }
+  Bam $x
+  for ($i = 0; $i -lt 20 -and (Dem) -ge $tong; $i++) { Start-Sleep -Milliseconds 500 }
+  $con = Dem
+  if ($con -ge $tong) { "LOI: bam xoa ma danh sach khong doi"; exit 7 }
+  Start-Sleep -Seconds 2
+  $o = O; $o.SetFocus(); $o.GetCurrentPattern($VP).SetValue($v); Start-Sleep -Seconds 1
+  $w.FindFirst($CD, (Loc $A::NameProperty "Proxy YouTube")).SetFocus(); Start-Sleep -Seconds 3
+  "DA DAN $tong → xoa con $con → dan lai $(Dem)"
+  if (-not (Kiem)) { "KIEM TRA LAI KHONG XONG" }
+  Start-Sleep -Seconds 2
+} finally {
+  if ($cu -and $cu -ne "Proxy YouTube") { $b = $w.FindFirst($CD, (Loc $A::NameProperty $cu)); if ($b) { Bam $b } }
+  if ($nho) { [void][P.W]::ShowWindowAsync($h, 7) }
+}
+"""
+
+
+def tra_du(ds) -> bool:
+    """Danh sach trong app phai co DU cac dong cua ds; thieu thi dat lai (toi 3 lan)."""
+    import bo_dai_proxy_yt as bd
+    can = [x.strip() for x in ds]
+    for lan in range(4):
+        for _ in range(5):
+            nay = [x.strip() for x in _dong(doc_cau_hinh()[0])]
+            if set(can) <= set(nay): return True
+            time.sleep(1)
+        if lan < 3: bd.dat(can + [x for x in nay if x not in set(can)])
+    return False
+
+
+def tra_do_dang() -> bool:
+    """Lan xoa + dan truoc bi dut (mat dien, tat may) → tra lai cho du. True = khong con do dang."""
+    if not os.path.exists(TEP_DO_DANG): return True
+    with open(TEP_DO_DANG, encoding="utf-8") as f: ds = _dong(f.read())
+    if not tra_du(ds): ghi_log(f"🔴 Danh sách proxy YouTube đang THIẾU so với {len(ds)} cái trước khi xoá + dán, chưa trả lại được. Bản đủ: {TEP_DO_DANG}"); return False
+    os.remove(TEP_DO_DANG); return True
+
+
+def xoa_dan() -> str:
+    """Chep → 'Xoa proxy chet' → dan lai → 'Kiem tra'. Tra ve '' neu xong va du proxy, khong thi cau loi."""
+    ds = _dong(doc_cau_hinh()[0])
+    if not ds: return "danh sách trống"
+    os.makedirs(SAO_LUU_NGOAI, exist_ok=True)
+    with open(TEP_DO_DANG, "w", encoding="utf-8") as f: f.write("\n".join(ds))
+    chu = ""
+    try:
+        with tempfile.TemporaryDirectory(prefix="xoa_dan_yt_") as tam:
+            tep, ps1 = os.path.join(tam, "ds.txt"), os.path.join(tam, "xd.ps1")
+            with open(tep, "w", encoding="utf-8", newline="\n") as f: f.write("\n".join(x.strip() for x in ds))
+            with open(ps1, "w", encoding="utf-8-sig") as f: f.write("$tep = '" + tep.replace("'", "''") + "'\n" + PS_XOA_DAN)
+            r = subprocess.run(["powershell", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", ps1], capture_output=True, text=True,
+                               encoding="utf-8", errors="replace", timeout=240, creationflags=0x08000000)
+        chu = " · ".join(l.strip() for l in (r.stdout or "").splitlines() if l.startswith(("LOI", "DA DAN", "KHONG THAY", "KIEM TRA")))
+    except (subprocess.TimeoutExpired, OSError) as e: chu = "LOI: " + type(e).__name__
+    finally: du = tra_do_dang()
+    print("xoá + dán lại:", chu or "app không phản hồi")
+    if not du: return "thiếu proxy sau khi dán lại"
+    return "" if "DA DAN" in chu or "KHONG THAY" in chu else (chu[:200] or "cửa sổ app không phản hồi")
+
+
 def _giu_khoa() -> bool:
     try:
         if time.time() - os.path.getmtime(KHOA) > KHOA_CU_GIAY: os.remove(KHOA)
@@ -180,6 +267,7 @@ def _giu_khoa() -> bool:
 
 def chay(that: bool, ep: bool = False) -> bool:
     """True = sau khi lam, so proxy bi ghi chet duoi nguong."""
+    global HONG, HUT
     tong, chet, bat = dem_chet()
     if not bat or not tong: print("Proxy YouTube đang tắt/trống — bỏ qua"); return False
     print(f"Proxy YouTube: {chet}/{tong} bị app ghi 'chết'")
@@ -193,19 +281,23 @@ def chay(that: bool, ep: bool = False) -> bool:
         sao_luu(doc_cau_hinh()[0])
         open(TEP_BAM, "w").close()
         so = [chet]; loi = ""; bam = 0
+        xd = 0
+        if not tra_do_dang(): HONG = True; return False
         for lan in range(SO_LAN):
-            if lan: time.sleep(NGHI_GIAY)
-            loi = bam_kiem_tra(); bam += not loi
+            if loi or xd: time.sleep(NGHI_GIAY)
+            if not lan or loi: loi = bam_kiem_tra()
+            else: loi = xoa_dan(); xd += not loi
+            bam += not loi
             so.append(dem_chet()[1])
-            if not loi and so[-1] * 100 < tong * NGUONG_PT: break
+            if not loi and so[-1] * 100 < tong * NGUONG_XOA: break
         ds_chu, tap, _ = doc_cau_hinh()
         con = [x for x in _dong(ds_chu) if _la_chet(x, tap)]
         dat = not loi and len(con) * 100 < tong * NGUONG_PT
-        global HONG, HUT; HONG = not dat; HUT = not bam
-        them = ""
+        HONG = not dat; HUT = not bam
+        them = f" · xoá cái chết + dán lại {xd} lần" if xd else ""
         if con and not dat:
             with ThreadPoolExecutor(5) as ex: song = sum(ex.map(thu_song, con))
-            them = f" · thử thật {len(con)} cái còn lại: {song} kết nối được, {len(con) - song} hỏng thật"
+            them += f" · thử thật {len(con)} cái còn lại: {song} kết nối được, {len(con) - song} hỏng thật"
         ghi_log(f"{'🟢' if dat else '🔴'} Hồi sinh proxy YouTube: chết {' → '.join(map(str, so))}/{tong}{them}" + (f" · LỖI: {loi}" if loi else ""))
         return dat
     finally:

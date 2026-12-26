@@ -113,14 +113,34 @@ class CuuProxy(unittest.TestCase):
     def test_hut_khi_khong_thay_cua_so(self):
         import hoi_sinh_proxy_yt as hs, canh_app
         from unittest.mock import patch
-        for tl, hut in ((["LOI"] * 3, True), (["LOI", "", "LOI"], False), ([""] * 3, False)):
+        for tl, hut in ((["LOI"] * 3, True), (["LOI", ""], False), ([""], False)):
             with patch.object(hs, "doc_cau_hinh", lambda: ("\n".join(f"u:p@1.1.1.{i}:80" for i in range(30)), {f"1.1.1.{i}:80" for i in range(20)}, True)), \
-                 patch.object(hs, "bam_kiem_tra", side_effect=tl), patch.object(hs, "thu_song", lambda x: True), patch.object(hs, "sao_luu"), \
+                 patch.object(hs, "bam_kiem_tra", side_effect=tl), patch.object(hs, "xoa_dan", lambda: ""), patch.object(hs, "tra_do_dang", lambda: True), patch.object(hs, "thu_song", lambda x: True), patch.object(hs, "sao_luu"), \
                  patch.object(hs, "ghi_log"), patch.object(hs, "_giu_khoa", lambda: True), patch.object(hs, "tam_dung", lambda: False), \
                  patch.object(hs, "TEP_BAM", os.devnull), patch.object(hs, "KHOA", "khong_co_tep_nay"), patch.object(hs, "NGHI_GIAY", 0), \
                  patch.object(canh_app, "lam_moi_dang_chay", lambda: False):
                 hs.chay(True)
             self.assertEqual(hs.HUT, hut)
+
+    def test_xoa_dan_khong_mat_proxy(self):
+        import bo_dai_proxy_yt as bd, hoi_sinh_proxy_yt as hs, tempfile
+        ds = [f"u:p@1.1.1.{i}:80" for i in range(5)]
+        with tempfile.TemporaryDirectory() as t:
+            tep = os.path.join(t, "d.txt")
+            for dut, dat_duoc in ((False, True), (True, True), (True, False)):
+                app = {"ds": list(ds)}
+                def ps(*a, **k):
+                    app["ds"] = ds[:2] if dut else list(ds)      # dut: xoa xong chua dan lai
+                    return type("R", (), {"stdout": "LOI: dut" if dut else "DA DAN"})()
+                def dat(x): app["ds"] = list(x) if dat_duoc else app["ds"]; return dat_duoc, ""
+                with patch.object(hs, "SAO_LUU_NGOAI", t), patch.object(hs, "TEP_DO_DANG", tep), patch.object(hs.subprocess, "run", ps), patch.object(bd, "dat", dat), \
+                     patch.object(hs.time, "sleep"), patch.object(hs, "ghi_log"), patch.object(hs, "doc_cau_hinh", lambda: ("\n".join(app["ds"]), set(), True)):
+                    loi = hs.xoa_dan()
+                    self.assertEqual(bool(loi), dut)
+                    self.assertEqual((sorted(app["ds"]) == ds, os.path.exists(tep)), (dat_duoc, not dat_duoc))
+                    if not dat_duoc:                             # luot sau tra lai duoc, giu ca dong nguoi dung moi them
+                        app["ds"].append("moi"); dat_duoc = True
+                        self.assertTrue(hs.tra_do_dang()); self.assertEqual(set(app["ds"]), {*ds, "moi"}); self.assertFalse(os.path.exists(tep))
 
     def test_dang_tai_tot(self):
         import datetime as dt, sqlite3

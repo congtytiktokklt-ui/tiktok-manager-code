@@ -21,6 +21,7 @@ if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", 
 NHO = os.path.join(DA, "data", "canh_app", "canh_dang.json")
 TRAN_NGAY, CACH_PHUT, DEU_PHUT = 12, 20, 120
 NGUNG_PHUT = 30
+TRAN_TRA = 6     # 27/12: toi da 6 luot bam hut/ngay duoc tra lai
 
 
 def nen_bam(chet_pt, chuoi, so_bam, phut_tu_lan_truoc, nguong=10, tai_tot=False):
@@ -28,6 +29,13 @@ def nen_bam(chet_pt, chuoi, so_bam, phut_tu_lan_truoc, nguong=10, tai_tot=False)
     if chet_pt < nguong or so_bam >= TRAN_NGAY or phut_tu_lan_truoc < CACH_PHUT: return ""
     if chuoi: return "chuỗi lỗi tải"
     return "đến giờ 2 tiếng" if phut_tu_lan_truoc >= DEU_PHUT and not tai_tot else ""
+
+
+def tra_luot(d, hut):
+    """27/12: 26/12 bam hut 4 luot (app khong hien cua so) van tru vao tran 12 → 22:50 het luot, loi don toi nua dem. Hut thi tra lai luot,
+    van cach nhau >= 20 phut (luc_bam giu nguyen)."""
+    if hut and d.get("tra", 0) < TRAN_TRA and d["so"] > 0: d["so"] -= 1; d["tra"] = d.get("tra", 0) + 1; return True
+    return False
 
 
 def dang_loi_tai(c, nay=None):
@@ -55,7 +63,7 @@ def doc_nho():
         with open(NHO, encoding="utf-8") as f: d = json.load(f)
     except (OSError, ValueError): d = {}
     hom = dt.date.today().isoformat()
-    if d.get("ngay") != hom: d.update(ngay=hom, so=0)
+    if d.get("ngay") != hom: d.update(ngay=hom, so=0, tra=0)
     return d
 
 
@@ -232,6 +240,7 @@ def main():
     if ly_do:
         d["so"] += 1; d["luc_bam"] = time.time(); ghi_nho(d)
         hs.chay(True)
+        if tra_luot(d, hs.HUT): ghi_nho(d); print(f"bấm hụt, trả lại lượt: {d['so']}/{TRAN_NGAY}")
     try: canh_may_kia(d)
     except Exception as loi: print("canh may kia loi", type(loi).__name__)
     try: canh_can_quyet(d, may, tb)

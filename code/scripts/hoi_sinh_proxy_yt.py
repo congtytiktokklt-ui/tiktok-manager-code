@@ -5,6 +5,7 @@ proxy → tai bang IP may → YouTube chan → loi tai hang loat (22/12 14:00-14
 
 Do tung buoc 22/12 15:00 tren M1: 'bo dong chet → dan lai' KHONG doi gi (20 → 20 chet), chi nut 'Kiem tra' go duoc
 (20 → 0 sau ~6 giay). Nen ban nay CHI bam 'Kiem tra', KHONG sua o danh sach (het nguy co mat proxy giua chung).
+27/12 thu lai: cat HET danh sach roi dan lai nguyen van cung KHONG xoa dau chet (app nho theo ip:cong, 2 → 2).
 Khong go duoc nhom 'dang nghi 30 phut' (YouTube chan that) — nhom do phai cho hoac them proxy.
 
     py -X utf8 scripts/hoi_sinh_proxy_yt.py               # THU: chi in so
@@ -30,6 +31,7 @@ SO_LAN = 3          # con >= nguong thi bam lai
 NGHI_GIAY = 45      # nghi giua 2 lan bam
 CHO_GIAY = 45       # cho app ghi ket qua toi da moi lan
 HONG = False        # 22/12: bam roi van con nhieu proxy chet → ma thoat 1, web bao do (truoc hong van xanh)
+HUT = False         # 27/12: ca luot KHONG bam duoc lan nao (khong thay cua so app...) → canh_dang tra lai luot, khong tru vao tran 12
 KHOA_CU_GIAY = 600  # khoa cu hon 10 phut = phien truoc chet giua chung
 
 # Mo trang → bam nut → doi tep co hieu (python thay ket qua trong DB thi tao) → tra lai trang cu + thu nho nhu cu.
@@ -190,16 +192,16 @@ def chay(that: bool, ep: bool = False) -> bool:
     try:
         sao_luu(doc_cau_hinh()[0])
         open(TEP_BAM, "w").close()
-        so = [chet]; loi = ""
+        so = [chet]; loi = ""; bam = 0
         for lan in range(SO_LAN):
             if lan: time.sleep(NGHI_GIAY)
-            loi = bam_kiem_tra()
+            loi = bam_kiem_tra(); bam += not loi
             so.append(dem_chet()[1])
             if not loi and so[-1] * 100 < tong * NGUONG_PT: break
         ds_chu, tap, _ = doc_cau_hinh()
         con = [x for x in _dong(ds_chu) if _la_chet(x, tap)]
         dat = not loi and len(con) * 100 < tong * NGUONG_PT
-        global HONG; HONG = not dat
+        global HONG, HUT; HONG = not dat; HUT = not bam
         them = ""
         if con and not dat:
             with ThreadPoolExecutor(5) as ex: song = sum(ex.map(thu_song, con))

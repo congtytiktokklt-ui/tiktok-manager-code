@@ -103,6 +103,25 @@ class CuuProxy(unittest.TestCase):
         self.assertEqual(b(60, False, 0, 121, tai_tot=True), "")
         self.assertEqual(b(60, True, 0, 25, tai_tot=True), "chuỗi lỗi tải")
 
+    def test_bam_hut_tra_luot(self):
+        d = {"so": 12, "luc_bam": 5}
+        self.assertTrue(canh_dang.tra_luot(d, True)); self.assertEqual((d["so"], d["tra"], d["luc_bam"]), (11, 1, 5))
+        self.assertFalse(canh_dang.tra_luot(d, False)); self.assertEqual(d["so"], 11)
+        for _ in range(9): canh_dang.tra_luot(d, True)
+        self.assertEqual((d["so"], d["tra"]), (6, canh_dang.TRAN_TRA))
+
+    def test_hut_khi_khong_thay_cua_so(self):
+        import hoi_sinh_proxy_yt as hs, canh_app
+        from unittest.mock import patch
+        for tl, hut in ((["LOI"] * 3, True), (["LOI", "", "LOI"], False), ([""] * 3, False)):
+            with patch.object(hs, "doc_cau_hinh", lambda: ("\n".join(f"u:p@1.1.1.{i}:80" for i in range(30)), {f"1.1.1.{i}:80" for i in range(20)}, True)), \
+                 patch.object(hs, "bam_kiem_tra", side_effect=tl), patch.object(hs, "thu_song", lambda x: True), patch.object(hs, "sao_luu"), \
+                 patch.object(hs, "ghi_log"), patch.object(hs, "_giu_khoa", lambda: True), patch.object(hs, "tam_dung", lambda: False), \
+                 patch.object(hs, "TEP_BAM", os.devnull), patch.object(hs, "KHOA", "khong_co_tep_nay"), patch.object(hs, "NGHI_GIAY", 0), \
+                 patch.object(canh_app, "lam_moi_dang_chay", lambda: False):
+                hs.chay(True)
+            self.assertEqual(hs.HUT, hut)
+
     def test_dang_tai_tot(self):
         import datetime as dt, sqlite3
         nay = dt.datetime(2026, 12, 26, tzinfo=dt.timezone.utc); luc = "2026-12-25T23:50:00"

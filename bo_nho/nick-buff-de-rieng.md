@@ -11,3 +11,5 @@ Cùng ngày người dùng bảo chuyển thêm 20 nick M1 vào folder "beta buf
 
 **Why:** ngày đó 5 nick chiếm +56.672 trong +66.362 follow, làm sai tổng, top tăng, số nick 10k và số chủ đề.
 **How to apply:** nick trong folder tên có chữ "buff" tự bị bỏ khỏi số chung (`scripts/nick_buff.py`); script mới đọc thẳng tệp quét follow phải lọc qua `nick_buff.bo`. Xem riêng ở web Nick → "Nick buff". Liên quan [[muc-tieu-toi-cao-tang-fl]], [[video-tren-1p-lam-beta]].
+
+26/12/2026: người dùng chia 25 nick này thành 5 nhóm, mỗi nhóm 5 nick đăng nhập vào một điện thoại, ghi ở đầu tên profile: "m1 US161"… "m5 US39". Ở đây m1–m5 = điện thoại, KHÔNG phải máy M1/M2. Liên quan [[bo-qua-dien-thoai-tap-trung-nick-moi]].

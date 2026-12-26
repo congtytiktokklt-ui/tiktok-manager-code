@@ -9,3 +9,5 @@ metadata:
 
 **Why:** cho tự lướt thì cùng chủ đề "khoa học" 0 → 5 kênh.
 **How to apply:** kết quả kém thì nới cách nghĩ/công cụ (`scripts/luot_youtube.py`, `CACH_LAM`) trước khi thêm luật cấm. Việc giao chạy qua `agy` (Pro), model `gemini-helium-*`; API miễn phí (`data/bi_mat/api_keys.json`) 20 lượt/ngày chỉ dự phòng, tự lùi model khi hết. Model theo việc: `MODEL_THEO_VIEC` trong `cau_hinh_ai`. Đo 25/12: ~210 lượt = 9,6% hạn mức tuần; tính tổng HAI máy trước khi nâng trần, xem bằng `agy usage --json`. Liên quan [[chu-de-lon-ngach-nho]].
+
+26/12/2026: chê tiếp chat Gemini (chỉ trả lời chữ, không đo được, đòi vidIQ), muốn nó "ngon như Claude": tự đo, tự kiểm TikTok rồi mới đưa kênh. Đã nối công cụ chỉ đọc `scripts/gem_cong_cu.py`; thiếu gì thì thêm công cụ ở đó, việc ghi vào máy vẫn để Claude làm.

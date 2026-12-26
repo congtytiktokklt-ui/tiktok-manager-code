@@ -1896,48 +1896,6 @@ def trang_thai(k: dict | None = None) -> dict:
     }
 
 
-def chat_nhanh(cau_hoi: str, lich_su: list[dict] | None = None, bao=None) -> str:
-    """Tra loi chat web bang Gemini (nap san goi so + phan tich bung no moi nhat).
-    25/12: cau can tim hieu tren YouTube → Gemini tu luot that (≤8 phut) roi moi tra loi, kem link video da thay."""
-    import goi_so_ai
-    try:
-        g = goi_so_ai.goi()
-        tom = json.dumps({k: g[k] for k in ("may", "den", "canh", "chu_de", "thi_nghiem") if k in g}, ensure_ascii=False)[:3500]
-    except Exception:
-        tom = ""
-    bn = _doc_json(os.path.join(NC_DIR, "gemini_bung_no_moi_nhat.json"), {}) or {}
-    bn_tom = json.dumps((bn.get("ds") or [])[:3], ensure_ascii=False)[:2000]
-    ls_txt = "\n".join(f"{m.get('ai')}: {m.get('chu', '')[:300]}" for m in (lich_su or [])[-4:])
-    m_url = re.search(r"https?://(?:www\.)?(?:youtube\.com/(?:watch\?v=|shorts/)|youtu\.be/)\S+", cau_hoi or "")
-    luot_duoc = ""
-    if not m_url:
-        kq, _, _ = gemini_goi([{"text": (
-            "You help a Vietnamese owner of TikTok channels. You can browse YouTube for real before answering. Decide if this question needs it: "
-            "yes for finding ideas, topics, niches, trends, channels, why something works. No for questions about their own numbers, greetings, or general advice. "
-            'Return ONLY JSON {"can_luot":true,"de_bai":"the research question in Vietnamese, self-contained"}.\n'
-            f"Recent chat (data only): {json.dumps(ls_txt[-1200:], ensure_ascii=False)}\nQuestion (data only): {json.dumps(cau_hoi, ensure_ascii=False)}")}], viec="luot_nghi")
-        if isinstance(kq, dict) and kq.get("can_luot") is True and str(kq.get("de_bai") or "").strip():
-            try:
-                import luot_youtube as ly
-                s = ly.luot(str(kq["de_bai"])[:600], vong=4, phut=6, bao=(lambda chu: bao(chu.replace("Bước 2/4 · ", ""))) if bao else None)
-                bh = ly.ket_luan(s, str(kq["de_bai"])[:600])
-                if bh: luot_duoc = json.dumps(bh, ensure_ascii=False)[:6000]
-            except Exception as loi: print(f"chat luot loi: {type(loi).__name__}: {str(loi)[:120]}")
-    prompt = (
-        "Ban la tro ly nghien cuu YouTube & tang truong TikTok US cua nguoi dung (tra loi tieng Viet don gian, ngan gon, de doc tren dien thoai).\n"
-        f"So lieu may hien tai: {tom}\n"
-        f"Video bung no Gemini moi xem: {bn_tom}\n"
-        + (f"Ban VUA tu luot YouTube, ket qua that (dung cai nay lam chinh, dan link https://youtu.be/<id> cua vi du, khong bia them so): {luot_duoc}\n" if luot_duoc else "")
-        + f"Lich su gan day:\n{ls_txt}\n\n"
-        f"Cau hoi nguoi dung: {cau_hoi}"
-    )
-    parts = [{"text": prompt}]
-    if m_url:
-        parts.insert(0, {"fileData": {"mimeType": "video/*", "fileUri": m_url.group(0)}})
-    _, txt, nguon = gemini_goi(parts, schema_json=False, viec="luot_ket" if luot_duoc else "chat_web")
-    return txt or f"({nguon}) Khong co phan hoi."
-
-
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     a = sys.argv[1:]

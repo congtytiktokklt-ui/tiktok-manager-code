@@ -215,6 +215,7 @@ def main():
     tong, chet, bat = hs.dem_chet()
     cuoi = max(d.get("luc_bam", 0), os.path.getmtime(hs.TEP_BAM) if os.path.exists(hs.TEP_BAM) else 0)
     ly_do = nen_bam(100 * chet / tong if bat and tong else 0, suc["cho"] == "tai" or day, d["so"], (time.time() - cuoi) / 60, tai_tot=tot)
+    if hs.tam_dung(): ly_do = ""   # 26/12 nguoi dung duyet: ngung tu bam den het ngay ghi trong tep
     print(f"{dt.datetime.now():%d/%m %H:%M} proxy chết {chet}/{tong} · sự cố '{suc['cho'] or '-'}' · lỗi tải dày {day} · tải tốt {tot} · đã bấm {d['so']}/{TRAN_NGAY} · {'BẤM: ' + ly_do if ly_do else 'không bấm'}")
     if not that:
         with closing(db_app.ket_noi()) as c: print("ngừng đăng:", do_ngung(c))

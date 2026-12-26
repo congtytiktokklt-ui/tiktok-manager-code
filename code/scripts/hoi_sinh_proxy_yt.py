@@ -82,6 +82,16 @@ try {
 """
 
 
+TEP_TAM_DUNG = os.path.join(OUT, "tam_dung_bam.txt")   # ngay cuoi con tam dung TU bam (rieng tung may; nut tren web van bam duoc)
+
+
+def tam_dung(nay=None) -> bool:
+    try:
+        with open(TEP_TAM_DUNG, encoding="utf-8") as f: den = dt.date.fromisoformat(f.read().strip())
+    except (OSError, ValueError): return False
+    return (nay or dt.date.today()) <= den
+
+
 def doc_cau_hinh():
     c = db_app.ket_noi()
     try: cf = dict(c.execute("select key, value from config where key like 'ytextract_proxy%'"))
@@ -172,6 +182,7 @@ def chay(that: bool, ep: bool = False) -> bool:
     if not bat or not tong: print("Proxy YouTube đang tắt/trống — bỏ qua"); return False
     print(f"Proxy YouTube: {chet}/{tong} bị app ghi 'chết'")
     if not ep and chet * 100 < tong * NGUONG_PT: return True
+    if not ep and tam_dung(): print("Bỏ qua: đang tạm dừng tự bấm"); return False
     if not that: print("THỬ — thêm --that để bấm 'Kiểm tra' trong app"); return False
     import canh_app
     if canh_app.lam_moi_dang_chay(): print("Bỏ qua: đang trong giờ làm mới app"); return False

@@ -56,6 +56,17 @@ def muc_do(kiem: dict | None = None, task_loi: list | None = None) -> tuple[str,
     return str(kiem.get("luc") or ""), ra
 
 
+def log_gan(ds: list[str], nay: dt.datetime | None = None, gio: float = 4) -> str:
+    """Dong nhat ky trong `gio` gio gan nhat. 26/12: truoc chi doc 6 dong cuoi, vai dong 🔴 (khong co so 'not a bot') day dong 🟡 ra ngoai → goi AI thua luc 05:40."""
+    nay = nay or dt.datetime.now(); ra = []
+    for l in ds:
+        try: t = dt.datetime.strptime(f"{nay.year}/{l[:11]}", "%Y/%d/%m %H:%M")
+        except ValueError: continue
+        if t > nay + dt.timedelta(days=1): t = t.replace(year=nay.year - 1)   # dem giao thua
+        if nay - dt.timedelta(hours=gio) <= t: ra.append(l)
+    return "".join(ra)
+
+
 def da_biet(khoa: str, dong=None, log: str | None = None) -> str:
     """Nguyen nhan da biet, AI khong tu het duoc → ly do; '' = can AI xem. Loi dang: >=80% la loi tai VA nhat ky app co dau YouTube chan."""
     if khoa != "Đăng bài|3 giờ gần nhất": return ""
@@ -65,7 +76,7 @@ def da_biet(khoa: str, dong=None, log: str | None = None) -> str:
             tu = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=3)).strftime("%Y-%m-%dT%H:%M:%S")
             with closing(db_app.ket_noi()) as c: dong = [x or "" for x, in c.execute("select error from post_history where result='failed' and posted_at>=?", (tu,))]
         if log is None:
-            with open(os.path.join(DA, "data", "canh_app", "log.txt"), encoding="utf-8", errors="replace") as f: log = "".join(f.readlines()[-6:])
+            with open(os.path.join(DA, "data", "canh_app", "log.txt"), encoding="utf-8", errors="replace") as f: log = log_gan(f.readlines()[-200:])
     except Exception: return ""
     tai = sum("tải video" in x for x in dong); chan = [int(x) for x in re.findall(r"'not a bot': (\d+)", log)]
     return YT_CHAN if len(dong) >= 10 and tai >= .8 * len(dong) and chan and chan[-1] >= 20 else ""

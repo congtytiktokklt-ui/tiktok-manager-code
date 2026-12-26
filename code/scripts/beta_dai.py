@@ -17,7 +17,8 @@ from tai_truoc import doc, ghi, hoi
 KHO = os.path.join(DA, "data", "beta_dai"); TEP = os.path.join(KHO, "nick.json"); SO = os.path.join(KHO, "so.json"); KENH = os.path.join(KHO, "kenh.json")
 tt.KHO, tt.PX = KHO, os.path.join(KHO, "suc_khoe_proxy.json")
 NICK = (162, 490, 504, 594, 885); IT, NHIEU, NGAY_TRU, TRAN_PHUT, MAX_CLIP, MOI_LUOT = 72, 170, 2, 22, 9, 2   # MOI_LUOT bai/nick/luot de 5 nick deu co bai truoc
-CHI_CC = {"footagefarm"}   # 25/12: kenh lay canh chi duoc lay video co giay phep Creative Commons
+CHI_CC = {"footagefarm", "allaccessconstruction", "mikedayconcrete", "mammothmountain", "solitudemountain", "fluidmasterinc", "flatroofdoctor", "azfloraeng", "growtheearth"}   # 25/12: kenh lay canh chi duoc lay video co giay phep Creative Commons
+PHU = {490: "mikedayconcrete", 504: "solitudemountain", 594: "flatroofdoctor", 885: "growtheearth"}   # 26/12: kenh chinh het bai moi lay kenh phu, khong tron 2 kenh trong 1 bai
 
 
 def kenh(url):
@@ -40,7 +41,19 @@ def kenh(url):
     nho[h] = {"luc": time.time(), "v": v}; ghi(KENH, nho); return v
 
 
+def nguon(p, url): return [url] + ([f"https://www.youtube.com/@{PHU[p]}/shorts"] if p in PHU and re.search(r"@([^/]+)", url)[1].lower() in CHI_CC else [])
+
+
 def con_lai(p, url, so):
+    """Kenh chinh con ghep duoc thi lay kenh chinh, khong thi kenh phu."""
+    cl = []
+    for u in nguon(p, url):
+        cl = clip_con(p, u, so)
+        if chia(cl): break
+    return cl
+
+
+def clip_con(p, url, so):
     """Clip chua dang va chua ghep, nhieu view truoc. Bo ca clip tai_san.py da tai cho nick (da dang hoac dang cho)."""
     bo = {r[0] for r in hoi("select video_id from channel_videos where profile_id=? and status not in ('pending','error')", (p,))} | {r[0] for r in hoi("select video_id from post_history where profile_id=? and result='success'", (p,))}
     bo |= set(so.get(str(p), {}).get("clip", {})) | set(doc(os.path.join(DA, "data", "tai_san", "so_video.json"), {}).get(str(p), {}))
@@ -126,7 +139,7 @@ def lam(that, chi=None):
                 s["bai"].append({"tep": os.path.basename(dich), "giay": g, "clip": [v["id"] for v in b], "luc": f"{dt.datetime.now():%Y-%m-%d %H:%M}"}); lam_nay -= 1; print(f"  ghep {len(b)} clip {g} giay: {b[0]['ten'][:60]}")
                 if cu: s["thay"].append(cu.pop(0)); co.append(1)
             hong += not g; ghi(SO, so)
-        bai = chia([x for x in con_lai(p, url, so)])
+        bai = [b for u in nguon(p, url) for b in chia(clip_con(p, u, so))]
         if not tt.chua_nap(p) and not co: print("   chua co bai nao de nap"); continue
         if ss.sat_gio_dang(gio, 10): print("   sat gio dang, de luot sau"); continue
         phien = f"beta-dai-{os.getpid()}"

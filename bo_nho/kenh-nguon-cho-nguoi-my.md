@@ -11,4 +11,6 @@ metadata:
 26/12/2026 nhận danh sách 22 kênh short trên 1 phút, người dùng đáp: "tìm nội dung cho người mỹ xem".
 
 **Why:** nhiều kênh khai nước Mỹ, tiêu đề tiếng Anh nhưng người xem là Nam Á, Đông Nam Á, Nga; ô quốc gia trên YouTube hay khai giả.
+Cùng ngày, khi tôi liệt kê 4 kênh "rủi ro" (cắt từ chương trình TV, hình AI, lấy lại clip người khác), người dùng bảo "bỏ 4 kênh rủi ro đi, tìm thêm kênh khác": loại hẳn các loại này, đừng đưa vào danh sách kèm cảnh báo.
+
 **How to apply:** tìm kênh nguồn thì chấm người xem Mỹ trước khi đưa danh sách: đọc bình luận đầu của 3 video nhiều view nhất, lấy kênh từ 7/10 trở lên. Kênh Mỹ thật thường có người nói trước máy quay hoặc đã có TikTok riêng nên rớt nhiều, cần tìm rộng. Liên quan [[video-tren-1p-lam-beta]], [[chu-de-lon-ngach-nho]].

@@ -34,7 +34,8 @@ def quet_fl():
             if r.get("code") == 0 and r.get("fl") is not None and r.get("luc"):
                 luc = dt.datetime.fromisoformat(r["luc"].replace("Z", "+00:00")).replace(tzinfo=None) + dt.timedelta(hours=7)
                 ra[r["pid"]].append((luc, r["fl"]))
-    return {p: sorted(v) for p, v in ra.items()}
+    import nick_buff
+    return nick_buff.bo({p: sorted(v) for p, v in ra.items()})   # 26/12: follow mua khong tinh
 
 
 def video(pids):

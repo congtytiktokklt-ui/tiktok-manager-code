@@ -113,8 +113,9 @@ def bo_so_0_sai(ra: dict) -> dict:
     return ra
 
 
-def fl_theo_ngay() -> dict[str, dict[int, int]]:
-    """{'2026-12-12': {pid: fl}} tu data/sheet_tt_us/quet_<ddmm>.jsonl (21 tep moi nhat)."""
+def fl_theo_ngay(ca_buff: bool = False) -> dict[str, dict[int, int]]:
+    """{'2026-12-12': {pid: fl}} tu data/sheet_tt_us/quet_<ddmm>.jsonl (21 tep moi nhat).
+    26/12: BO nick buff (follow mua, xem nick_buff.py); ca_buff=True chi dung cho trang rieng cua nick do."""
     def lam():
         ra = {}
         from chat_luong_quet import hop_le
@@ -144,7 +145,11 @@ def fl_theo_ngay() -> dict[str, dict[int, int]]:
                             m[pid] = d["fl"]
             if m and ngay: ra[ngay] = m
         return bo_so_0_sai(ra)
-    return _nho_tam("fl", 600, lam)
+    ra = _nho_tam("fl", 600, lam)
+    if ca_buff: return ra
+    import nick_buff
+    b = nick_buff.ds()
+    return {ng: nick_buff.bo(m, b) for ng, m in ra.items()}
 
 
 def _view48(r) -> float | None:

@@ -119,7 +119,7 @@ def so(pid: int) -> dict | None:
         if x[1] == "success": break
         lien += 1
     bai = sorted(w.kho_video().get(pid, []), key=lambda x: x["tao"])
-    fl = w.fl_theo_ngay(); ng = [n for n in sorted(fl) if pid in fl[n]][-30:]
+    fl = w.fl_theo_ngay(ca_buff=True); ng = [n for n in sorted(fl) if pid in fl[n]][-30:]
     chuoi = [[n, fl[n][pid]] for n in ng]
     def tang(so_ngay):
         if not chuoi: return None

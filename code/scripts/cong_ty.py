@@ -188,6 +188,8 @@ def main():
     fl_kia = doc_quet(qs[-3][1])[0] if len(qs) >= 3 else {}
     fl_qua = {p: v for p, v in fl_qua.items() if v or fl_kia.get(p, 0) < 10}
     fl = {p: v for p, v in fl.items() if v or fl_qua.get(p, 0) < 10}
+    import nick_buff
+    fl_ca = fl; fl = nick_buff.bo(fl)   # 26/12: nick buff (follow mua) khong tinh vao so chung; fl_ca chi de canh nick tut / mat
     chung = [p for p in fl if p in fl_qua]
     tang_1 = {p: fl[p] - fl_qua[p] for p in chung}
     chung7 = [p for p in fl if p in fl_7]
@@ -331,8 +333,8 @@ def main():
     lien = bool(ngay_qua and (ngay_q - ngay_qua).days == 1)
     qua_moc_1n = {m: sum(1 for p, v in fl.items() if 0 < fl_qua.get(p, 0) < m <= v) for m in (500, 1000, 2000)} if lien else None
     top_1n = max(((g, p) for p, g in tang_1.items() if g > 0 and fl_qua.get(p, 0) > 0 and p not in ban), default=None) if lien else None
-    ngon = {"ngay": str(ngay_q), "nick": {p: v for p, v in fl.items() if v >= 500},
-            "tut": {p: {"fl": v, "qua": fl_qua[p]} for p, v in fl.items() if v > 0 and fl_qua.get(p, 0) >= 500 and fl_qua[p] - v >= max(30, .05 * fl_qua[p])},
+    ngon = {"ngay": str(ngay_q), "nick": {p: v for p, v in fl_ca.items() if v >= 500},
+            "tut": {p: {"fl": v, "qua": fl_qua[p]} for p, v in fl_ca.items() if v > 0 and fl_qua.get(p, 0) >= 500 and fl_qua[p] - v >= max(30, .05 * fl_qua[p])},
             "mat": {p: fl_qua[p] for p in chet if p not in ban and fl_qua.get(p, 0) >= 500}}
     with open(os.path.join(RA, "nick_500.json.tam"), "w", encoding="utf-8") as f: json.dump(ngon, f)
     os.replace(os.path.join(RA, "nick_500.json.tam"), os.path.join(RA, "nick_500.json"))

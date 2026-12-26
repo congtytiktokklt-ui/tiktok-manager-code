@@ -51,6 +51,14 @@ def dem_len(fl: dict, nick: dict, so_bai: dict) -> tuple[dict, dict]:
     return dem, ds
 
 
+def xep_buff(fl: dict, nick: dict, buff, so_bai: dict, can: dict) -> list[dict]:
+    """26/12: nick buff (follow mua) dung rieng 1 nhom, khong lan vao top / tong. Co loi dang thi ghi loi."""
+    if not fl: return [{"pid": p, "at": nick[p], "fl": None, "tang": None, "ghi": can.get(p) or f"đã đăng {so_bai.get(p, 0)} bài"} for p in sorted(buff) if p in nick]
+    cuoi = max(fl); b = fl[cuoi]
+    return [{"pid": p, "at": nick[p], "fl": b.get(p), "tang": None, "ghi": can.get(p) or f"đã đăng {so_bai.get(p, 0)} bài"}
+            for p in sorted((p for p in buff if p in nick), key=lambda p: (-(b.get(p) or 0), p))]
+
+
 def _dang_bai() -> tuple[set, dict, dict]:
     """(nick bat lich, {pid: so bai da len}, {pid: ly do can xu ly}) tu DB app."""
     import db_app, web_tong_quan as wt
@@ -100,9 +108,9 @@ def _phu() -> dict:
 
 
 def _tinh() -> dict:
-    import view_ngay, web_do as w
+    import nick_buff, view_ngay, web_do as w
     from web_nick import _chu_de
-    nick, fl, kv = _nick(), w.fl_theo_ngay(), w.kho_video()
+    moi_nick, buff, fl, kv = _nick(), nick_buff.ds(), w.fl_theo_ngay(), w.kho_video(); nick = nick_buff.bo(moi_nick, buff)
     ngach = {}
     def nh(p):
         if p not in ngach:
@@ -114,6 +122,7 @@ def _tinh() -> dict:
         bat, so_bai, can = _dang_bai(); ds, dem = xep_nick(fl, nick, bat, so_bai, can)
     except Exception: ds, dem = {}, {}
     dem_fl, kl = dem_len(fl, nick, so_bai); ds.update(kl)
+    ds["buff"] = xep_buff(w.fl_theo_ngay(ca_buff=True), moi_nick, buff, so_bai, can); dem["buff"] = len(ds["buff"])
     vt = view_ngay.doc(); cuoi = vt.get(max(vt)) if vt else {}; xem = cuoi.get("theo_nick") or {}
     for x in f1 + f7 + [x for l in ds.values() for x in l]: x.update(cd=nh(x["pid"]), xem=xem.get(str(x["pid"]), 0) if xem else None)
     def bai(p, ma, xem, tao, chu, tang=None):
@@ -207,7 +216,7 @@ def phan(ten: str = "") -> dict:
     """So cho 1 trang: "nick" = du; "" (Hom nay) = chi 10 dong dau moi bang → trang nhe."""
     d = gop()
     if ten == "nick": return d
-    return {**d, "may": {ma: {k: v[:SO] if k in ("fl1", "fl7", "no", "tong") else v for k, v in m.items() if k not in ("nhieu", "sap", "dung", "can", "moi", "kl1", "kl7")} for ma, m in d["may"].items()}}
+    return {**d, "may": {ma: {k: v[:SO] if k in ("fl1", "fl7", "no", "tong") else v for k, v in m.items() if k not in ("nhieu", "sap", "dung", "can", "moi", "kl1", "kl7", "buff")} for ma, m in d["may"].items()}}
 
 
 def gop() -> dict:
@@ -223,7 +232,7 @@ const f=n=>n==null?'…':Number(n).toLocaleString('vi-VN'),e=s=>String(s??'').re
 const gon=n=>n==null?'…':n>=1e6?(n/1e6).toLocaleString('vi-VN',{maximumFractionDigits:1})+' tr':n>=1e4?f(Math.round(n/1e3))+'k':f(n),cong=n=>n==null?'…':(n>0?'+':'')+(n>=1e6?gon(n):f(n)),ngv=s=>s?s.slice(8,10)+'/'+s.slice(5,7):'';
 const homNay=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'}).format(new Date()),gio=t=>new Date(t*1000).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
 let D={...BAN_DAU.may},chon={fl:'fl1',vd:'no',bd:'1',bm:'',may:'',loai:'nick',nk:'fl1',ky:'1',vx:'no'},mo={};
-const HOP={fl:['fl1','fl7'],vd:['no','tong'],bd:['1','2','3'],loai:['nick','video'],nk:['fl1','fl7','kl1','kl7','sap','nhieu','dung','can'],ky:['1','7'],vx:['no','moi','tong']};
+const HOP={fl:['fl1','fl7'],vd:['no','tong'],bd:['1','2','3'],loai:['nick','video'],nk:['fl1','fl7','kl1','kl7','sap','nhieu','dung','can','buff'],ky:['1','7'],vx:['no','moi','tong']};
 const MA=DS_MAY.map(m=>m.ma),ds=()=>MA.map(m=>D[m]);
 try{const c=JSON.parse(localStorage.getItem('chonNay')||'{}');Object.keys(HOP).forEach(k=>{if(HOP[k].includes(c[k]))chon[k]=c[k]});['may','bm'].forEach(k=>{if(MA.includes(c[k]))chon[k]=c[k]})}catch(x){}
 // 2 may thay nhau tra trang, so lech nhau vai phut → giu ban moi nhat da thay, so khong nhay lui
@@ -294,7 +303,7 @@ function veNay(){const t=ds().map(d=>d?.luc).filter(Boolean);if(!t.length)return
 """
 
 JS_NICK = JS_CH + r"""
-const NHOM={fl1:['Lên','Tăng follow nhiều nhất so với lần quét hôm trước'],fl7:['Lên','Tăng follow nhiều nhất trong 7 ngày'],kl1:['Không lên','Không thêm follow so với lần quét hôm trước. Đăng nhiều xếp trước'],kl7:['Không lên','7 ngày không thêm follow. Đăng nhiều xếp trước'],nhieu:['Nhiều follow','Tổng follow cao nhất'],sap:['Sắp 1.000','Đang có 300 đến 999 follow'],dung:['Đứng im','Đã đăng từ 15 bài, 7 ngày không thêm follow. Đăng nhiều xếp trước'],can:['Cần xử lý','Đang bật lịch nhưng hết video, hoặc 3 bài gần nhất đều lỗi']};
+const NHOM={fl1:['Lên','Tăng follow nhiều nhất so với lần quét hôm trước'],fl7:['Lên','Tăng follow nhiều nhất trong 7 ngày'],kl1:['Không lên','Không thêm follow so với lần quét hôm trước. Đăng nhiều xếp trước'],kl7:['Không lên','7 ngày không thêm follow. Đăng nhiều xếp trước'],nhieu:['Nhiều follow','Tổng follow cao nhất'],sap:['Sắp 1.000','Đang có 300 đến 999 follow'],dung:['Đứng im','Đã đăng từ 15 bài, 7 ngày không thêm follow. Đăng nhiều xếp trước'],can:['Cần xử lý','Đang bật lịch nhưng hết video, hoặc 3 bài gần nhất đều lỗi'],buff:['Nick buff','Follow mua, để riêng. Không tính vào tổng follow, top tăng hay mốc 10.000']};
 const NHV={no:['Đang nổ','Tăng lượt xem nhiều nhất giữa hai lần đo gần nhất'],moi:['Mới đăng','Đăng trong 3 ngày qua, nhiều lượt xem nhất'],tong:['Xem nhiều nhất','Nhiều lượt xem nhất từ trước tới nay']};
 {const q=new URLSearchParams(location.search).get('nhom');if(NHOM[q]){chon.loai='nick';chon.nk=q}else if(NHV[q]){chon.loai='video';chon.vx=q}
  const k=/^(?:fl|kl)([17])$/.exec(chon.nk);if(k)chon.ky=k[1]}
@@ -305,9 +314,9 @@ function oTong(){const LM=MA.filter(m=>(!chon.may||m===chon.may)&&D[m]?.dem_fl?.
  ${LM.length>1?`<div class="nho">${LM.map(m=>`${m}: ${f(x(m,'tong'))} nick, ${f(x(m,'len'))} lên, ${f(x(m,'khong'))} không lên`).join('<br>')}</div>`:''}${thieu.length?`<div class="nho">Chưa có số ${thieu.join(', ')}</div>`:''}</section>`}
 function veNay(){if(/^[fk]l\d$/.test(chon.nk))chon.nk=chon.nk.slice(0,2)+chon.ky;const vd=chon.loai==='video',k=vd?chon.vx:chon.nk,tang=k==='fl1'||k==='fl7'||k==='no',NH=vd?NHV:NHOM,so=x=>MA.filter(m=>!chon.may||m===chon.may).reduce((a,m)=>a+(D[m]?.dem?.[x]||0),0);demQuyet();
  const l=gopTop(k,tang?'tang':vd?'xem':k==='dung'||k[0]==='k'?'bai':'fl',80,chon.may),n=mo.ds?l.length:Math.min(15,l.length),thieu=MA.filter(m=>!D[m]?.[k]);
- const tg=x=>x.tang==null?'chưa đủ 7 ngày':(x.tang>0?'+':'')+f(x.tang)+(k==='kl1'?' /1 ngày':' /7 ngày');
+ const tg=x=>k==='buff'?'follow buff':x.tang==null?'chưa đủ 7 ngày':(x.tang>0?'+':'')+f(x.tang)+(k==='kl1'?' /1 ngày':' /7 ngày');
  const hang=(x,i)=>vd?hVid(x,i,k==='no'):hNick(x,i,tang?`<b class="len">+${f(x.tang)}</b><small>${f(x.fl)} follow</small>`:`<b>${f(x.fl)}</b><small class="${x.tang>0?'len':''}">${tg(x)}</small>`,x.ghi);
- dat('#ds',nut('loai',[['nick','Nick'],['video','Video']])+(vd?'':oTong())+nut(vd?'vx':'nk',Object.entries(NH).filter(([a])=>vd||['sap','dung','can'].includes(a)).map(([a,b])=>[a,b[0]+(!vd&&['sap','dung','can'].includes(a)&&so(a)?` <s>${f(so(a))}</s>`:'')]),'ba')+(MA.length>1?nut('may',[['','Cả '+MA.length+' máy'],...MA.map(m=>[m,'Chỉ '+m])],'loc-may'):'')+
+ dat('#ds',nut('loai',[['nick','Nick'],['video','Video']])+(vd?'':oTong())+nut(vd?'vx':'nk',Object.entries(NH).filter(([a])=>vd||['sap','dung','can','buff'].includes(a)).map(([a,b])=>[a,b[0]+(!vd&&['sap','dung','can','buff'].includes(a)&&so(a)?` <s>${f(so(a))}</s>`:'')]),vd?'ba':'ba hai')+(MA.length>1?nut('may',[['','Cả '+MA.length+' máy'],...MA.map(m=>[m,'Chỉ '+m])],'loc-may'):'')+
  `<section class="the"><div class="nho">${NH[k][1]}${thieu.length?' · chưa có số '+thieu.join(', '):''}</div>${l.slice(0,n).map(hang).join('')||'<div class="nho rong">Không có gì ở nhóm này.</div>'}${l.length>15?`<button class="them" data-mo="ds">${mo.ds?'Thu gọn':'Xem thêm '+f(l.length-n)}</button>`:''}</section>`)}
 """
 CSS = """
@@ -322,7 +331,7 @@ CSS = """
 .viec1{display:flex;justify-content:space-between;align-items:center;min-height:50px;margin-bottom:12px;padding:0 14px;border-radius:14px;background:#ffe9b8;color:#6b3b00;text-decoration:none;font-size:16px}.viec1 span{font-weight:600;font-size:14px}
 .chon{display:flex;gap:4px;padding:3px;border-radius:12px;background:#e6ecf0;margin:0 0 8px}
 .chon button{flex:1;background:none;min-height:42px;border:0;font:600 14px system-ui;color:#41566d;border-radius:9px;cursor:pointer;padding:0 4px}.chon button[aria-pressed=true]{background:#fff;color:#06584c;box-shadow:0 1px 3px #16363a26}
-.chon.ba{display:grid;grid-template-columns:repeat(3,1fr)}.chon s{text-decoration:none;font-size:12px;color:#92400e;background:#fdeecb;border-radius:8px;padding:1px 6px;margin-left:2px}.chon.so3{display:grid;grid-template-columns:repeat(3,1fr);margin:0}.chon.so3 button{padding:8px 4px;font-size:13px;line-height:1.35}.chon.so3 b{display:block;font-size:22px;line-height:1.25;color:#0f172a;font-variant-numeric:tabular-nums}.chon.so3 b.len{color:#15803d}.chon.so3 b.xuong{color:#b91c1c}.chon.so3 small{display:block;font-weight:500;font-size:12.5px;color:#64748b}.chon.so3+.nho{margin-top:8px}.chon.loc-may button{min-height:36px;font-size:13.5px}
+.chon.ba{display:grid;grid-template-columns:repeat(3,1fr)}.chon.hai{grid-template-columns:repeat(2,1fr)}.chon s{text-decoration:none;font-size:12px;color:#92400e;background:#fdeecb;border-radius:8px;padding:1px 6px;margin-left:2px}.chon.so3{display:grid;grid-template-columns:repeat(3,1fr);margin:0}.chon.so3 button{padding:8px 4px;font-size:13px;line-height:1.35}.chon.so3 b{display:block;font-size:22px;line-height:1.25;color:#0f172a;font-variant-numeric:tabular-nums}.chon.so3 b.len{color:#15803d}.chon.so3 b.xuong{color:#b91c1c}.chon.so3 small{display:block;font-weight:500;font-size:12.5px;color:#64748b}.chon.so3+.nho{margin-top:8px}.chon.loc-may button{min-height:36px;font-size:13.5px}
 .hang{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:0 10px;align-items:center;min-height:58px;padding:8px 0;border-top:1px solid #f1f5f9;color:inherit;text-decoration:none}.hang:first-child{border-top:0}
 .hang i{font-style:normal;color:#94a3b8;font-size:14px;text-align:center}.hang small{color:#64748b;font-size:13px;display:block}.hang .g{min-width:0}
 .hang .g>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hang .g b{display:block;font-size:15px;font-weight:600}.hang .g .canh{white-space:normal;color:#92400e}.hang .p{text-align:right;font-variant-numeric:tabular-nums}.hang .p b{font-size:16px}.hang small.len{color:#16a34a}

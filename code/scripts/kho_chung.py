@@ -465,8 +465,10 @@ def cho_ap_nang_cap(phut=12) -> bool:
     return True
 
 
-def ghi_ve_may(doi) -> str:
+def ghi_ve_may(doi, sot: list | None = None) -> str:
+    """sot: nhan ten tep KHONG ghi vi vua bi sua trong luc nen ban sao (may giay) — doc lai ngay truoc khi thay tung tep."""
     import gon_may
+    truoc = {d: doc(d) for d, _ in doi}
     hong = [(d, _hong(d, moi)) for d, moi in doi]
     hong = [(d, l) for d, l in hong if l]
     if hong:
@@ -490,7 +492,13 @@ def ghi_ve_may(doi) -> str:
     ban_cu = gon_may.sao_code(moc, ds) if ds else "không có tệp cũ"
     for d, moi in doi:
         os.makedirs(os.path.dirname(d), exist_ok=True)
-        tam = d + ".tam"; open(tam, "wb").write(moi); os.replace(tam, d)
+        tam = d + ".tam"
+        with open(tam, "wb") as f: f.write(moi)
+        if not giong(doc(d), truoc[d]):
+            os.remove(tam)
+            if sot is not None: sot.append(d)
+            continue
+        os.replace(tam, d)
     return ban_cu
 
 
@@ -611,8 +619,10 @@ def chay(that=False) -> int:
         print("  (THU) chua day GitHub, chua ghi gi. Them --that de lam that.")
         return 0
     doi, giu, lech = sua_giua_chung(doi, chup)   # doc lai NGAY truoc khi ghi
+    sot = []; ban_cu = ghi_ve_may(doi, sot) if doi else ""
+    lech += sot; doi = [(d, m) for d, m in doi if d not in sot]   # sot = ca 2 may cung sua → luot sau git gop
     if giu or lech: print("  Giu ban vua sua tren may nay (luot sau gui): " + ", ".join(os.path.basename(x) for x in giu + lech))
-    if doi: print(f"  Da ghi {len(doi)} tep. Ban cu: {ghi_ve_may(doi)}")
+    if doi: print(f"  Da ghi {len(doi)} tep. Ban cu: {ban_cu}")
     ml = muc_luc_bo_nho()
     if ml: print(f"  Bo nho Claude: them {len(ml)} muc vao MEMORY.md")
     ai = ai_nhap(True)

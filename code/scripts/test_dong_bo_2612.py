@@ -2,7 +2,7 @@
 import contextlib, datetime as dt, io, json, os, re, sqlite3, subprocess, sys, tempfile, time, unittest
 from unittest import mock
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path[:0] = [S, DA]
-import cum, kho_chung as kc
+import cum, gon_may, kho_chung as kc
 
 
 def ghi(p, s):
@@ -55,6 +55,15 @@ class DongBo(unittest.TestCase):
 
         # 3. binh thuong
         ghi(self.tep("M2"), doc(self.tep("M2")) + "x = 2\n"); self.chay("M2"); self.chay("M1"); self.assertIn("x = 2", doc(self.tep("M1")))
+
+        # 4. sua dung luc dang nen ban sao luu (sau buoc so tep)
+        self.chay("M2"); goc = doc(self.tep("M2")); that = gon_may.sao_code
+        ghi(self.tep("M2"), goc.replace("d3 = 3\n", "d3 = 'M2'\n")); self.chay("M2")
+        def sao(*a):
+            r = that(*a); ghi(self.tep("M1"), goc.replace("d8 = 8\n", "d8 = 'M1'\n")); return r
+        with mock.patch.object(gon_may, "sao_code", sao): self.assertIn("Giu ban vua sua", self.chay("M1"))
+        self.assertIn("d8 = 'M1'", doc(self.tep("M1"))); self.chay("M1"); self.chay("M2")
+        for m in ("M1", "M2"): self.assertIn("d8 = 'M1'", doc(self.tep(m))); self.assertIn("d3 = 'M2'", doc(self.tep(m)))
 
 
 if __name__ == "__main__": unittest.main()

@@ -73,6 +73,11 @@ class TuXuLy(unittest.TestCase):
         self.assertEqual(tx.da_biet(k, loi, "{'not a bot': 128}"), tx.YT_CHAN); self.assertEqual(tx.da_biet(k, loi, "{'not a bot': 2}"), "")
         self.assertEqual(tx.da_biet(k, ["khác"] * 10, "{'not a bot': 128}"), ""); self.assertEqual(tx.da_biet("Khác", loi, "{'not a bot': 128}"), "")
 
+    def test_log_gan(self):
+        vang = "26/12 03:25 🟡 Lỗi tải: {'not a bot': 42}\n"; do = ["26/12 05:27 🔴 Proxy YouTube\n"] * 8
+        self.assertIn("42", tx.log_gan([vang] + do, dt.datetime(2026, 12, 26, 5, 40))); self.assertNotIn("42", tx.log_gan([vang] + do, dt.datetime(2026, 12, 26, 9, 0)))
+        self.assertIn("7", tx.log_gan(["31/12 23:25 {'not a bot': 7}\n", "dòng lạ\n"], dt.datetime(2027, 1, 1, 0, 40)))
+
     def test_het_luot(self):
         import han_muc_claude as hm
         for muc, du in (([{"ma": "phien", "dung": 20}, {"ma": "tuan", "dung": 55}], True), ([{"ma": "phien", "dung": 75}], False), ([{"ma": "phien", "dung": 1}, {"ma": "tuan", "dung": 90}], False), ([], False)):

@@ -570,7 +570,7 @@ py -X utf8 scripts/kiem_trung_nord.py
 
 ### Tài liệu / bài học
 - `tasks/lessons.md:5` (Nord chặn tài khoản khi mở nhiều), `:40` (2 profile/acc → 407)
-- `tasks/lessons_M1.md:34,50` (đừng lọc "407" toàn JSON)
+- skill `references/07_bai_hoc.md` nhóm F (đừng lọc "407" toàn JSON)
 - `tasks/todo.md:29` (profiles_get không có user/pass), `:350` (JP 119/KR 32 server), `:383` (M2 1 acc dùng chung), `:403` (sự cố lộ credential)
 - `tai_lieu/cong_ty/00_tong_quan.md:73` (1 acc = 1 trình duyệt)
 - `tai_lieu/cum/BAT_DAU_O_DAY.md:8,72` (1 acc Nord = 1 máy)
@@ -587,4 +587,4 @@ Cơ chế Nord của Tiktok Manager có thể tóm gọn thành 5 câu:
 4. **1 acc = 1 trình duyệt**, toàn máy ≤ 10 trình duyệt, 407 → nghỉ 15 phút.
 5. **Xoay server giữ acc**, gọi `proxy_refresh` từng nick cách 5 giây, luôn kiểm IP thật.
 
-Phần "áp dụng cho dự án điện thoại" nằm ở file `01_ap_dung_phone_tiktok.md`.
+Phần "áp dụng cho dự án điện thoại" đã cất: `data/luu_tru/tai_lieu/nord/01_ap_dung_phone_tiktok.md`.

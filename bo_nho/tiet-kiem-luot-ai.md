@@ -1,13 +1,13 @@
 ---
 name: tiet-kiem-luot-ai
-description: 12/12 — người dùng không đọc báo cáo chữ, chỉ xem web /app + app; tiết kiệm lượt AI, số liệu để script tính
+description: "Người dùng chỉ xem web /app + chat, không đọc báo cáo chữ; chat web không hứa báo lại; trước khi nói ổn phải đọc nhật ký thật"
 metadata:
   type: feedback
 ---
-Người dùng chỉ theo dõi qua web congty (/app, biểu đồ Đo) và app Tiktok Manager; báo cáo chữ "tốn quota, tôi chẳng xem".
 
-Người dùng VẪN cần theo dõi trên web: view, FL, chủ đề, đội nghiên cứu, thí nghiệm (12/12) — bỏ chữ chứ không bỏ thông tin. Muốn được bàn phương án trước khi đổi lớn.
+12/12/2026: báo cáo chữ "tốn quota, tôi chẳng xem". Bỏ CHỮ chứ không bỏ THÔNG TIN: view, follow, chủ đề, đội nghiên cứu, thí nghiệm vẫn phải thấy trên web. Muốn được bàn phương án trước khi đổi lớn.
+16/12: "chủ động báo kết quả nhé, không cần đợi tôi hỏi". Ngoại lệ 25/12: chat qua WEB trả lời xong là phiên kết thúc → KHÔNG hứa "xong tôi báo".
+22/12: chê "làm việc chưa kĩ" vì báo ổn mà vẫn còn nhiều vấn đề.
 
-**Why:** mỗi máy 1 tài khoản Claude, lượt có hạn; text dài không ai đọc.
-Đo 12/12 (3 ngày): phiên người dùng hỏi tình hình chiếm ~60% M1/~75% M2 (phiên dài Opus nặng nhất); task AI tự chạy ~37% M1; task đã tạm dừng ở M2 vẫn khởi động phiên.
-**How to apply:** không viết file báo cáo .md mới; số liệu → script + web; sổ todo ≤3 dòng/việc; trả lời ≤5 dòng; việc lặp lại → script thay AI; tắt task AI chỉ để viết chữ. Liên quan [[web-cloudflare]], [[model-opus-dau-oc-sonnet-tay-chan]].
+**Why:** lượt AI có hạn, chữ dài không ai đọc; đèn xanh / mã thoát 0 không có nghĩa việc làm được.
+**How to apply:** số liệu → script + web; việc lặp lại → script thay AI; trả lời ≤5 dòng. Trong app Claude: việc nền tới mốc thì tự báo. Chat web: chạy tách khỏi phiên, ghi dòng ĐANG CHẠY vào todo, chỉ chỗ xem trên web. Trước khi nói "ổn": đọc nhật ký + kết quả thật ở cả hai máy, nói rõ chỗ chưa kiểm. Liên quan [[web-cloudflare]], [[model-opus-dau-oc-sonnet-tay-chan]], [[thong-bao-dien-thoai]].

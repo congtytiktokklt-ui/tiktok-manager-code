@@ -1,17 +1,14 @@
 ---
 name: doi-proxy-ytb
-description: "Proxy YouTube — bỏ chết + dán lại đã có script tự làm; thay lô proxy mới thì làm ban đêm, người dùng tự dán"
+description: "Proxy YouTube: không gỡ khi chưa được gật, cứu trần 12 lần/ngày, đổi lô mới làm ban đêm và người dùng tự dán; dải 160.187 tốt, 163.61 kém"
 metadata:
-  node_type: memory
   type: feedback
-  originSessionId: 0a1f2662-efb6-41ad-81a9-fe7199d80333
-  modified: 2026-12-14T03:25:52.670Z
 ---
 
-Người dùng dặn (13/12): đổi proxy YouTube làm **ban đêm**: copy → bỏ proxy chết → bôi đen số còn lại → dán đè → kiểm tra lại.
+- 13/12/2026: thay lô proxy làm **ban đêm**; lô mới (có mật khẩu) Claude chỉ chuẩn bị tệp + kiểm, người dùng dán.
+- 22/12: việc cứu proxy chỉ **12 lần/ngày**, chê 5 phút/lần là quá nhiều. 23/12 cho bấm ngay khi có chuỗi lỗi tải, vẫn trần 12.
+- 23/12 trách vì 39 proxy hỏng bị gỡ sau câu "xử lý hết đi": "cũng để hết đấy cho tôi chứ sao lại xoá, cùng lắm là dán ra đâu đó".
+- 25/12 cho chia dải 160.187: M1 giữ 7 cái, M2 nhận 6 cái.
 
-**Why:** đổi ban ngày đụng lúc đang tải bài.
-
-**How to apply:** việc làm sống lại danh sách đang có đã do `scripts/hoi_sinh_proxy_yt.py` tự chạy trên M1 (nhật ký `data/canh_app/log.txt`) — kiểm nhật ký đó trước khi bảo người dùng làm tay. Lô proxy MỚI (dòng có mật khẩu) Claude chỉ chuẩn bị file + kiểm, người dùng dán.
-
-16/12: lô mới M1 72 + M2 100, hạn 19/12; người dùng: chỉ nhắc ở máy 1 (scripts/theo_doi_proxy_yt.py, data/canh_app/proxy_lo_yt.json, trường "kem" ghi lô máy 2). Lô sau: `theo_doi_proxy_yt.py lo-moi <hạn> <tệp sao lưu cũ> --that`. (26/12: script theo_doi_proxy_yt.py đã cất, lô đó đã qua hạn; việc cứu proxy nay do `canh_dang.py` lo.)
+**Why:** proxy là đồ họ bỏ tiền mua; số tụt mà không ai báo thì tưởng mất.
+**How to apply:** không gỡ khi chưa gật ĐÚNG việc đó; được gật thì chép cái gỡ ra tệp trên Desktop máy đó và báo số lượng + chỗ để. Không tự nâng trần 12. Đo 25/12: dải 160.187 tải được ~92%, 161.248 ~50–70%, 163.61 gần 0; đo lại bằng `do_proxy_yt_that.py` trước khi mua/gỡ vì YouTube đổi chặn theo ngày. Khi mọi proxy chết, app tự tải bằng IP máy → gỡ bớt có thể làm tệ hơn. Cách xử lý: skill `references/05_su_co.md`.

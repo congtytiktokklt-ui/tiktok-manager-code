@@ -1,4 +1,4 @@
-"""TRANG MAN HINH + CAI WEB NHU APP (12/12, buoc 1 phan mem dieu hanh — tai_lieu/cong_ty/09_phan_mem_dieu_hanh_1212.md).
+"""TRANG MAN HINH + CAI WEB NHU APP (12/12, buoc 1 phan mem dieu hanh — ke hoach cu: data/luu_tru/tai_lieu/cong_ty/09_phan_mem_dieu_hanh_1212.md).
 
 - /man-hinh            trang xem man hinh moi may trong cum (CHI ADMIN khi vao tu Internet), tu lam moi 5 giay
                        khi trang dang mo (an tab/khoa may → dung chup), kem anh cac profile dang mo trinh duyet

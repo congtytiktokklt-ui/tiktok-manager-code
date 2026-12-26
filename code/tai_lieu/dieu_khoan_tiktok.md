@@ -3,7 +3,7 @@
 - **Cập nhật lần cuối:** 01/12/2026 (Claude đọc trang chính thức của TikTok)
 - **Bản điều khoản đang hiệu lực:** Nguyên tắc cộng đồng phát hành 25/08/2026, **hiệu lực 24/09/2026**. Điều khoản dịch vụ (Mỹ) cập nhật 15/07/2026.
 - **Mức tin cậy:** **[CT]** = đọc từ trang chính thức của TikTok · **[PH]** = từ báo/blog, chưa đối chiếu được trang chính thức (trang hỗ trợ của TikTok không mở được từ máy này).
-- **Lần cập nhật kế:** ngày 1 hằng tháng (máy tự nhắc Claude đọc lại). Thấy TikTok ra bản mới thì ghi vào mục 5 "Thay đổi" ở cuối file.
+- **Cập nhật:** không còn tự động (việc hằng tháng đã bỏ 12/12). Trước khi quyết chuyện lớn dựa vào tệp này mà bản đã cũ hơn 1 tháng → đọc lại trang chính thức ở mục 4, ghi vào mục 5.
 
 ---
 

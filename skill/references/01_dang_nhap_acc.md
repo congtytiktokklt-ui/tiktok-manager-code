@@ -18,7 +18,7 @@ py -X utf8 nhap_acc.py                 # mở trang web cục bộ 127.0.0.1; l�
 py -X utf8 nhap_acc.py data/lo_2.json  # ghi vào file khác
 ```
 - Người dùng dán nhiều dòng `user|mk_tiktok|email|mk_email|...` (cột 5 trở đi bỏ qua; acc của người dùng khác thứ tự thì Claude sắp lại cột trước khi dán) → **Tách acc** → gán profile ID (gõ tay hoặc "Điền liên tiếp từ ID") → **Lưu**.
-- Trang tự chặn: thiếu/trùng ID, trùng email, ID không có hoặc đã đăng nhập TikTok, acc đã đăng nhập ở profile khác.
+- Trang tự chặn: thiếu/trùng ID, trùng email, ID không có hoặc đã đăng nhập TikTok, acc đã đăng nhập ở profile khác. App chưa mở thì vẫn lưu được nhưng CHƯA đối chiếu ID → mở app, bấm Tải lại.
 - File `data/lo_*.json` (profile_id, ten_dang_nhap, mat_khau, email, mat_khau_outlook) là **nguồn mật khẩu duy nhất** về sau (app không lưu email/mật khẩu) → giữ kỹ, không xoá, không gửi đi.
 - Ghi vào `tasks/todo.md`: file lô nào ↔ dải profile nào.
 
@@ -31,6 +31,7 @@ py -X utf8 chay.py data/lo_<...>.json --phase 12 --cung-luc 2 --dong-sau --thu-l
 ```
 - Lượt dài → chạy nền, log ra file. **Không dùng `--kiem-proxy` cho lô lớn** (mỗi lần kiểm tính vào giới hạn Nord).
 - Tool chặn `--cung-luc` > 10 và thời gian chờ proxy < 15 phút — đừng tìm cách lách.
+- Phase 1 lỗi thì profile đó không sang Phase 2; Phase 2 dùng luôn trình duyệt đang mở. `--web` đổi địa chỉ trang đăng nhập (mặc định `data/web.json`); `--laya` bật đọc màn hình bằng OCR khi nhận trang bằng chữ không được.
 - Chia lô theo tài khoản Nord: mỗi acc Nord một lệnh, lệnh sau khởi động trễ ~10 giây.
 
 ## Bước 3 — Đọc kết quả
@@ -40,7 +41,7 @@ py -X utf8 chay.py data/lo_<...>.json --phase 12 --cung-luc 2 --dong-sau --thu-l
 - **Tự gửi lại mã**: khi tới bước nhập mã mà hộp smvmail tải 2 lần vẫn chưa có mã (Microsoft đôi khi chưa gửi), tool tự bấm "gửi lại mã" bên Hotmail rồi chờ mã mới (tối đa 2 lần). Không cần can thiệp tay nữa.
 - **Tự đồng ý cookie Outlook (Phase 2)**: có nick khi lấy mã TikTok, Outlook bật hộp "We and our ... partners process data" che hộp thư, tải lại không mất → tool tự bấm **Accept all** để vào đọc mã. Không cần can thiệp tay nữa.
 - Ảnh lỗi `loi-profile-<id>.jpg` trong cùng thư mục: mở xem khi lỗi lạ.
-- **Xác nhận thật**: đếm profile đã có @ trong DB (đọc `tiktok_account` → `user.uniqueId`). Đừng tin chữ "Xong" trong log. Với acc quan trọng: đăng thử 1 bài (`schedule_trigger`).
+- **Xác nhận thật**: DB có đủ `uniqueId` + `cookie` + `sec_uid` (cả ba khác rỗng). Đừng tin chữ "Xong" trong log. Với acc quan trọng: đăng thử 1 bài (`schedule_trigger`).
 
 ## Xử lý lỗi đăng nhập
 | Thấy | Làm |

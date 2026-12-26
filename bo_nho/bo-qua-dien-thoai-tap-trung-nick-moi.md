@@ -1,15 +1,16 @@
 ---
 name: bo-qua-dien-thoai-tap-trung-nick-moi
-description: "16/12 người dùng chán phần điện thoại — bỏ qua toàn bộ điện thoại, dồn sức cho nick mới + Tiktok Manager ở M2 cho tốt như M1"
+description: "16/12 bỏ qua toàn bộ phần điện thoại (khoa hồi sức ở M2), chỉ đụng khi người dùng tự nhắc; kèm các dặn dò cũ để dùng lúc đó"
 metadata:
-  node_type: memory
   type: feedback
-  originSessionId: fe8b63e6-d4b2-42e1-bb29-0744a7cda6ca
-  modified: 2026-12-16T10:16:43.233Z
 ---
 
 16/12/2026 người dùng (bực): "bỏ qua toàn bộ điện thoại, tập trung vào các nick mới và dự án tiktok manager để làm cho tốt như máy 1".
 
-**Why:** phần điện thoại (bệnh viện, opencode) tốn công mà không ra kết quả; M2 thua M1 xa (16/12: M2 638 nick / 408 fl, M1 976 nick / 29.450 fl).
-
-**How to apply:** không đề xuất/báo/sửa gì về điện thoại trừ khi người dùng tự nhắc (thay cho [[benh-vien-doi-kenh-moi]], [[dien-thoai-giao-opencode]]). Ưu tiên: nick M2 đăng đều như M1 (lỗi proxy Nord, lỗi tải video, nick mới lên lịch). Khi so, lấy số M1 cùng lệnh (`may_kia.py M1 ...`).
+**Why:** phần điện thoại tốn công mà không ra kết quả.
+**How to apply:** không đề xuất/báo/sửa gì về điện thoại. CHỈ khi họ tự nhắc thì dùng các dặn dò cũ:
+- "Bệnh viện" = 10 điện thoại thật ở M2 (`scripts/dien_thoai.py`, app `C:\code\phone_tiktok`, đọc `HUONG_DAN_AI.md` ở đó), không phải folder trên PC (09/12).
+- Máy rớt USB lúc được lúc không là bình thường, đừng giục cắm lại (12/12).
+- Mọi việc điện thoại giao OpenCode bằng 1 câu lệnh ngắn, nó được tự nghiên cứu và sửa; Claude không tự mò (15–16/12): ở M2 `tools\truc_opencode.py --phut 180 --lenh "<1 câu>"`, xem `data\opencode_benh_vien.log`.
+- "Verify it's really you" / "No internet connection": tự xử lý. Chỉ báo khi Maximum attempts, bị khoá, 2FA về email lạ (15/12).
+- Tài liệu cũ: `data/luu_tru/tai_lieu/` (doi_info_chuan, quy_trinh_thay_acc, nord/01_ap_dung_phone_tiktok).

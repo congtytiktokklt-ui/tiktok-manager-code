@@ -5,7 +5,7 @@ Nguoi dung duyet: "doi viec dat ten/bio sang DeepSeek". Chay bang Windows task m
   py -X utf8 scripts/ho_so_tu_dong.py --ten     # THU co goi DeepSeek dat ten (in bang, khong chay doi)
   py -X utf8 scripts/ho_so_tu_dong.py --that    # lam that: dat ten (DeepSeek) → data/doi_ho_so_<ddmm>.tsv → chay nen doi_hang_loat.py
 
-Luat (giu nguyen nhu task AI cu, tac_vu_ai/doi-ho-so-nick-moi.md):
+Luat (giu nguyen nhu task AI cu, data/luu_tru/tac_vu_ai/cu_1212/doi-ho-so-nick-moi.md):
 1. Kiem lan truoc: ket qua data/doi_ho_so_*.ket_qua.jsonl 3 ngay. Viec nen lan truoc con chay (log ghi trong 15 phut) → dung.
 2. Lam lai nick hong (chua dung tren DB); hong >= 2 lan → bo, ghi data/ho_so_tu_dong/bo.json.
 3. Lo moi: dang nhap >= 24h, co kenh, chua doi @/ten (cung cach tinh voi dem_ho_so.py), khong phai acc da ban. Toi da 40/lan.

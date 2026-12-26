@@ -8,7 +8,7 @@ Bộ tài liệu **dịch ngược** (chỉ đọc, không sửa phần mềm) v
 | `01_REA_lich_dang.md` | 3 hệ lịch (lịch ngày, Lịch tháng MP4, autopost), thuật toán xếp giờ, luật giãn cách |
 | `02_REA_api_sql_bang_chung.md` | Hợp đồng API TikTok (auth/apply/upload/post), SQL gốc + offset, tên hàm frontend từ V8 cache, bằng chứng log, điều chưa rõ |
 
-Tài liệu Nord cũ: `../nord/00_REA_nord_tiktok_manager.md`, `../nord/01_ap_dung_phone_tiktok.md`.
+Tài liệu Nord cũ: `../nord/00_REA_nord_tiktok_manager.md`, `data/luu_tru/tai_lieu/nord/01_ap_dung_phone_tiktok.md`.
 
 ---
 

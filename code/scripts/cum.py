@@ -52,7 +52,7 @@ NHO_KENH = os.path.join(DA, "data", "cum", "kenh_may_khac.json")
 SKILL = os.path.join(os.path.expanduser("~"), ".claude", "skills", "tiktok-manager-van-hanh")
 
 # Code: thu muc/tep goc trong du an, chung cho moi may (kho_chung.py gop). Khong co data rieng, khong mat khau.
-CODE = ["scripts", "tool_profile", "tai_lieu", "tac_vu_ai", "chay.py", "chay.md", "doi_ho_so.py", "nhap_acc.py", "requirements.txt", "CLAUDE.md"]
+CODE = ["scripts", "tool_profile", "tai_lieu", "tac_vu_ai", "chay.py", "chay.md", "doi_ho_so.py", "nhap_acc.py", "requirements.txt", "CLAUDE.md", "AGENTS.md"]
 BO_QUA = ("__pycache__", ".pyc", ".bak", ".log")
 # Tri thuc chung (may nao cung tao/sua duoc): kho_chung.py gop 3 chieu theo tung khoa (may kia SUA khoa nao thi nhan khoa do).
 # kho_kenh_duyet.json thi GOP rieng (hop danh sach duyet, "bo" thang).

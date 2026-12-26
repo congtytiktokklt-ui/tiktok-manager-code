@@ -1,11 +1,12 @@
 ---
 name: muc-tieu-toi-cao-tang-fl
-description: "06/12 người dùng: mọi nghiên cứu/thí nghiệm hướng vào MỤC TIÊU CAO NHẤT = tăng follower nhanh nhất; được toàn quyền cách làm; 'có lẽ/có vẻ' = giả thuyết cần test, không phải lệnh"
+description: "Mục tiêu cao nhất = nhiều nick đạt 10.000 follow nhanh nhất; đích 50 nick trước ~23/01/2027; có lẽ / có vẻ = giả thuyết"
 metadata:
   type: feedback
 ---
 
-06/12/2026 người dùng: "mọi nghiên cứu tập trung vào mục tiêu cao nhất là tăng FL, cứ làm sao thì làm, tăng FL nhanh nhất là được, mục tiêu cuối cùng". Thước đo chính = **+fl/nick/ngày** (không phải view). Công cụ: `scripts/fl_don_bay.py` → data/nghien_cuu/fl_don_bay_<ddmm>.md (chạy mỗi sáng trong buoi_sang).
+06/12/2026 người dùng: "mọi nghiên cứu tập trung vào mục tiêu cao nhất là tăng FL… tăng FL nhanh nhất là được". Thước đo chính = +follow/nick/ngày, không phải view.
+23/12/2026: "90 ngày có mà điên à? trong 1 tháng nữa phải có ít nhất 50 nick 10k, làm cách nào thì làm, tìm mọi cách… mẹo, có thể tương tác các thứ hoặc tối ưu nội dung chủ đề". Hạn ~23/01/2027, tính theo SỐ NICK chạm 10k.
 
-**Why:** mục tiêu công ty ([[muc-tieu-cong-ty]]) là nick đủ giỏ hàng ~1k fl / Creator Rewards; FL lệch rất mạnh (TB 3,2, trung vị 0,8; top vài nick +15–130/ngày).
-**How to apply:** thí nghiệm/xếp hạng ngách/chọn kênh thay xếp theo +fl; vẫn hỏi trước việc rủi ro (xoá vĩnh viễn, acc đã bán, tiền). Câu có "có lẽ/có vẻ" là giả thuyết → lôi số liệu ra, test trên nhóm TEST, không áp cả máy (06/12 đã áp trần 1p nhầm rồi hoàn tác). Giữ A/B Chrome 150/158 sạch (nick mới chia đôi).
+**Why:** nick đủ 1k (giỏ hàng) / 10k (Creator Rewards) mới bán hoặc kiếm tiền được; người dùng không chấp nhận đưa đà cũ kéo dài làm kế hoạch.
+**How to apply:** đưa cách tăng tốc, không chỉ dự báo; vẫn nói thật số khả thi (23/12: giữ đà cũ được 1 nick, nhanh gấp 10 mới 32 nick sau 30 ngày). Không mua follow/tương tác ảo; nick buff không tính ([[nick-buff-de-rieng]]). Câu có "có lẽ / có vẻ / tôi thấy" là giả thuyết → đưa số, thử nhóm nhỏ (06/12 đã áp trần 1 phút cho 364 nick rồi phải hoàn tác). Việc rủi ro vẫn hỏi. Liên quan [[ke-hoach-10k-luat-thuong-truc]], [[nghien-cuu-chi-de-xuat]].

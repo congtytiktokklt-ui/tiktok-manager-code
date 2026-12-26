@@ -1,1 +1,0 @@
-【TẠM DỪNG từ 12/12/2026 — người dùng: 'dẹp hết báo cáo, tôi chỉ xem web + chat'. Số liệu xem ở web /app (script tự tính). Lời dặn cũ: tac_vu_ai/cu_1212/】Nếu bạn đang chạy task này: KHÔNG làm gì, KHÔNG ghi file, kết thúc ngay.

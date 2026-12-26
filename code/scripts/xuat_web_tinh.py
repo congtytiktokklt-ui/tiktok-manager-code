@@ -19,7 +19,7 @@ Chay:
   py -X utf8 scripts/xuat_web_tinh.py --that       tao file + day len Cloudflare (can da cai, xem duoi)
   py -X utf8 scripts/xuat_web_tinh.py --tu-dong    goi tu cong_ty.py moi gio: chi day khi bat + du gian cach
 
-Cai lan dau (lam 1 lan, xem tai_lieu/cong_ty/web_cloudflare.md):
+Cai lan dau (lam 1 lan, xem data/luu_tru/tai_lieu/cong_ty/web_cloudflare.md):
   1. npx wrangler login                                   (mo trinh duyet, ban tu dang nhap Cloudflare)
   2. py -X utf8 scripts/xuat_web_tinh.py --tao-du-an       (tao du an Pages ten trong data/cloudflare.json)
   3. npx wrangler pages secret put MAT_KHAU --project-name <ten>   (ban tu go mat khau xem web)

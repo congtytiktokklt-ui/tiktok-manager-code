@@ -13,7 +13,7 @@ CACH SO (05/12, nguoi dung: "lay duoc gi lay het de danh gia va test toi uu tung
   - Don bay co/khong: them so "CUNG NICK" (bo anh huong cua kenh/nick).
   - GIU CHAN (Studio, soi_chi_so_studio.py, cot st_*): video co so Studio trong 7 ngay → TV tung chi so o nhom view 48h >= 1k
     vs < 1k + tuong quan hang (Spearman) voi view 48h; it hon 12 video thi ghi "chua du".
-LUU Y: TUONG QUAN, chua phai nhan qua — muon chac thi A/B (tai_lieu/cong_ty/03_so_thi_nghiem.md).
+LUU Y: TUONG QUAN, chua phai nhan qua — muon chac thi A/B (data/thi_nghiem_*.json, scripts/so_thi_nghiem.py).
 """
 import collections, datetime as dt, json, os, statistics as st, sys
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)

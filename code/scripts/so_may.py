@@ -4,7 +4,7 @@ danh dau chi so nao may nay KEM ro (>= 30% te hon). Ghi:
   - data/so_may/<ddmm>.md   (bang de nguoi + task AI doc)
   - data/so_may/lich_su.jsonl (1 dong/lan chay → xem xu huong khoang cach co hep lai khong)
 Dung:  py -X utf8 scripts/so_may.py          (in bang + ghi file)
-Task bao-cao-buoi-sang / danh-gia-cuoi-ngay / bao-cao-tuan doc file nay (tai_lieu/cong_ty/05_quy_trinh_chuan.md)."""
+AI Van hanh / Tang truong doc file nay (tai_lieu/luat_bao_cao.md muc 5)."""
 from __future__ import annotations
 
 import datetime as dt
@@ -80,7 +80,7 @@ def main():
     if not khac: dong += ["", "⚠ Không đọc được máy nào khác (tắt / Tailscale rớt) → chưa so được."]
     dong += ["", f"**Chỉ số KÉM rõ:** {', '.join(ghi['kem']) or 'không'}",
              "Việc tiếp: mỗi chỉ số KÉM phải có 1 dòng trong data/cho_duyet.json hoặc 1 thí nghiệm đang chạy "
-             "(tai_lieu/cong_ty/03_so_thi_nghiem.md) — không có thì báo 'chưa ai lo'."]
+             "(data/thi_nghiem_*.json) — không có thì báo 'chưa ai lo'."]
     os.makedirs(THU_MUC, exist_ok=True)
     open(os.path.join(THU_MUC, f"{hom:%d%m}.md"), "w", encoding="utf-8").write("\n".join(dong) + "\n")
     with open(os.path.join(THU_MUC, "lich_su.jsonl"), "a", encoding="utf-8") as f:

@@ -17,6 +17,7 @@ Nguồn để chẩn đoán: báo cáo `tinh_hinh_dang_bai.py`, log app `%APPDAT
 | 11 | "Community Guideline violations, temporarily prevented from posting" (code 21) | Bị cấm đăng tạm | Đưa vào `cho_duyet` (đề xuất tắt lịch), soi Studio xem video nào bị gõ; KHÔNG tự tắt, KHÔNG tự xoá (file 03). Bật lại chỉ khi người dùng kiểm tay thấy hết phạt |
 | 12 | "temporarily suspended" / "Your account was banned" | Acc bị khoá / ban | Đưa vào `cho_duyet` (đề xuất tắt lịch + chuyển folder "tắt lịch"), người dùng gật mới tắt (`schedule_save enabled=false`, giữ cấu hình). Không đăng nhập để lách |
 | 13 | Video "Only me + Content under review" (status 141) | TikTok giữ video | GIỮ nguyên "Only me", không xoá (người dùng chốt 03/12; chỉ xoá khi có lệnh rõ, file 03). Nhiều video cùng chủ đề → đề xuất đổi kênh |
+| 13b | Hai máy cùng chết một giờ, không có dòng lỗi | Mất điện (từng 15, 19, 20/12) | So giờ Kernel-Power 41 của hai máy trước khi tìm lỗi code. Máy mới: đặt nguồn không tự ngủ |
 | 14 | Trang TikTok của nick trả mã 10221 | TikTok không trả trang | Ghi nhận; kiểm @ trong app có phải @ cũ không. Không kết luận "bị ban" |
 | 15 | Microsoft "too many times" / 429 | Chặn theo IP | `doi_server_chan_ip.py --id=<id> --that` rồi chạy lại đăng nhập |
 | 16 | "Password sign-in isn't available" | Chặn theo acc | Chờ 1–2 ngày, chạy lại 1 lần. Không đổi server |
@@ -26,7 +27,7 @@ Nguồn để chẩn đoán: báo cáo `tinh_hinh_dang_bai.py`, log app `%APPDAT
 | 20 | Outlook đứng mãi ở màn logo | Proxy chậm / không tới máy chủ Microsoft | Đổi server rồi chạy lại |
 | 20b | Outlook bật hộp "We and our ... partners process data" che hộp thư, không lấy được mã | Hộp đồng ý cookie của Outlook, tải lại không mất | Tool đã tự bấm **Accept all** (từ bản vá 26/11). Nếu vẫn kẹt, bấm tay Accept all một lần cho profile đó |
 | 21 | Server Nord ra IP ngoài Mỹ | Server không ở Mỹ | Đổi sang server Mỹ |
-| 22 | Hàng chờ Shorts lẫn video dài | Nạp kênh lọt tab /videos | Đếm `video_type='video'` → `schedule_videos` action `clear` → nạp lại |
+| 22 | Nghi hàng chờ Shorts lẫn video dài | Nạp kênh lọt tab /videos | App ghi nhãn `video_type='video'` cho cả Shorts, đừng đếm nhãn. Xem độ dài thật vài video; lọt thật thì `schedule_videos` `clear` rồi nạp lại (dấu "đã đăng" mất theo → so `post_history`) |
 | 23 | Upload timeout / ENOTFOUND rải rác buổi tối | Nord/DNS trục trặc tạm | Bỏ qua nếu lẻ tẻ |
 | 24 | `doc_bio.py` dừng sau 3 lỗi liền | TikTok chặn tạm profile đọc | Đợi 15 phút, chạy lại đúng lệnh (tự đọc tiếp) |
 | 25 | `soi_studio.py` / `xoa_video_an.py` báo "DỪNG …" | Chốt an toàn | Để nguyên, báo người dùng. Không bấm tay trong Studio để lách |
@@ -39,7 +40,7 @@ Nguồn để chẩn đoán: báo cáo `tinh_hinh_dang_bai.py`, log app `%APPDAT
 1. Tìm nguyên nhân gốc trước (đọc log, xem ảnh lỗi), không thử bừa.
 2. Thử trên 1 profile trước, đúng rồi mới làm cả nhóm.
 3. Lỗi lặp lại ở nhiều profile cùng acc Nord / cùng giờ → nghĩ tới proxy trước, không phải acc.
-4. Sửa xong ghi `tasks/lessons.md`: thấy gì → nguyên nhân → cách xử lý → ngày.
+4. Sửa xong ghi 1 dòng `tasks/lessons.md`: thấy gì → nguyên nhân → cách xử lý → ngày. Các bẫy cũ: `07_bai_hoc.md`.
 
 ## Lỗi "Không thể tải video — tải trực tiếp, dlsrv lẫn yt-dlp đều thất bại" dồn cục (03/12)
 - Hay gặp nhất: app ghi proxy YouTube là "chết" (config `ytextract_proxy_dead`) rồi KHÔNG tự thử lại → mọi lượt tải chạy bằng IP máy → YouTube chặn "not a bot". 03/12: 39/42 bị ghi chết nhưng thử thì vẫn sống.

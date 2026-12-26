@@ -1,19 +1,16 @@
 ---
 name: ke-hoach-10k-luat-thuong-truc
-description: "08/12 người dùng: mục tiêu nhiều nick lên 10k fl nhanh nhất; duyệt hết — luật thường trực tăng bài, tự đổi kênh nick chết view, áp nhanh nửa máy thay thí nghiệm nhỏ"
+description: "Luật thường trực đã duyệt: tăng số bài, tự đổi kênh nick chết view (A/B so 28/12), mọi nick đứng im phải có luật xử lý, chưa thử đổi chủ đề thì đừng đề xuất bỏ"
 metadata:
-  node_type: memory
   type: feedback
-  originSessionId: 0c881604-54ca-43aa-9874-25b2139b5562
-  modified: 2026-12-19T15:27:41.179Z
 ---
 
-08/12 người dùng thấy "kém thế" (view lên nhưng +fl/nick/ngày đứng yên vì đòn bẩy tìm từ 04/12 không được áp). Mục tiêu: "tăng fl lên 10k nhanh nhất có thể". Đã "duyệt hết":
-- Nick qua 7 ngày sạch → 2 bài/ngày; nhóm ngôi sao (video ≥10k hoặc +≥10 fl/ngày) thử 3 bài/ngày nửa T/nửa C (so 15/12).
-- Máy TỰ đổi kênh nick chết view ≥7 ngày (0 video ≥1k, view TV <150, fl <100, không nick bảo vệ/thí nghiệm), ≤25/ngày, không hỏi từng lần.
-- Hashtag chủ đề cho mọi lịch; chọn kênh <50k sub, chỉ Shorts; nick cắt khúc video dài → kênh Shorts.
-- Nghiên cứu: phát hiện hoàn tác được → áp cho MỘT NỬA máy ngay, so 3–4 ngày, thắng → cả máy; bỏ "chờ chỗ"/20 nick/7 ngày; việc kẹt → cho_duyet ngay.
+08/12/2026 người dùng thấy "kém thế", "duyệt hết":
+- Nick qua 7 ngày sạch → 2 bài/ngày; nick ngôi sao thử 3 bài.
+- Máy TỰ đổi kênh nick chết view, ≤25/ngày/máy, không hỏi từng lần. Vẫn hỏi với nick ≥100 follow, nick bảo vệ, acc bán.
+- Hashtag chủ đề cho mọi lịch; chọn kênh nhỏ, chỉ Shorts.
 
-**Why:** 10 ngày mở 11 thí nghiệm, đóng 2, không áp gì → mất đà; follower đến từ video hit (số vé = bài × nick).
+19/12: "phải có biện pháp cho toàn bộ nick đứng im và lên chậm". 21/12 "duyệt hết làm đi": nick ≥14 ngày đứng phải có luật xử lý chạy được, không chỉ báo cáo; đổi tên/bio theo clip nổ. 23/12: KHÔNG đồng ý ngừng nuôi nick 0 follow khi chưa tối ưu → đổi chủ đề khác trước, quá mức mới đề xuất bỏ (`bo_nick_0fl`), tắt lịch vẫn phải duyệt.
 
-**How to apply:** 19/12: đổi kênh tự động chạy task riêng 10:40+14:40 và đang A/B tới 28/12 ([[nick-dung-im-bien-phap-1912]]). Đổi kênh nick có fl ≥100 / nick bảo vệ / acc bán / tiền vẫn hỏi. Việc chỉ người dùng làm: token DeepSeek, proxy YouTube, mua nick. Code: scripts/tang_bai.py, doi_kenh_tu_dong.py (hook cuối dieu_tiet_bai.py). Thay phần "1 bài/ngày giữ luôn" trong [[hen-bat-lich-nick-moi]]; cập nhật [[muc-tieu-toi-cao-tang-fl]], [[nick-ngon-cam-doi-kenh]].
+**Why:** 10 ngày mở 11 thí nghiệm mà không áp gì thì mất đà; follow đến từ clip nổ. 19/12 lộ ra hai luật "đã duyệt" gần như không chạy vì kẹt.
+**How to apply:** 28/12 so A/B đổi kênh (`data/thi_nghiem_doi_kenh_1912.json`, id lẻ đổi, chẵn giữ; hạn `AB_DEN`) rồi mới giữ/bỏ luật; tới 18/12 đo thấy đổi và không đổi tăng ngang nhau. `soat_luat.py` 11:30 báo luật nào chạy mà không ra việc. Nick dưới ~10 ngày đứng im là thường. "Áp nhanh nửa máy" KHÔNG áp cho task nghiên cứu ([[nghien-cuu-chi-de-xuat]]). Liên quan [[nick-ngon-cam-doi-kenh]], [[hen-bat-lich-nick-moi]].

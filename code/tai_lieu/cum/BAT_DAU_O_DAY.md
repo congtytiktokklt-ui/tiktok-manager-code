@@ -55,7 +55,7 @@ Kho: `congtytiktokklt-ui/tiktok-manager-code`. Máy cần git đẩy được l�
 - Kiểm tài khoản Nord trong app: `py -X utf8 scripts/doc_may.py`.
 
 ### 4. Nhân viên AI (giống mọi máy)
-Đọc `tac_vu_ai/tac_vu_ai.json`. Chỉ tạo task KHÔNG có `tam_dung` (hiện là `phong-ky-thuat` và `phong-nghien-cuu`) bằng công cụ scheduled-tasks (`create_scheduled_task`): taskId, cronExpression, title, description như file, prompt = nội dung `tac_vu_ai/<taskId>.md`.
+Đọc `tac_vu_ai/tac_vu_ai.json`. Tạo 2 task trong đó (`phong-ky-thuat`, `phong-nghien-cuu`) bằng công cụ scheduled-tasks (`create_scheduled_task`): taskId, cronExpression, title, description như file, prompt = nội dung `tac_vu_ai/<taskId>.md`.
 - `"may": "ca"`: việc mỗi máy tự làm cho nick của mình (Vận hành).
 - `"may": "mot"`: việc chung — prompt đã có BƯỚC 0 `cum.py phu-trach <viec>`, máy không phụ trách tự dừng. Vẫn phải tạo để khi máy đứng trước tắt thì máy này làm thay.
 Ghi lịch đã tạo vào `data/cong_ty/lich_ai.json` để web hiện. Từ đó lời dặn được giữ giống nhau (`kho_chung.py`, 30 phút/lần); máy nào sửa lời dặn thì máy khác nhận. `data/kho_chung/ai_thieu.txt` có tên task = máy này còn thiếu task đó → tạo thêm.

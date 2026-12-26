@@ -1,1 +1,0 @@
-【TẠM DỪNG từ 11/12/2026】Người dùng duyệt gọn nhân viên AI 10→4: việc này đã GỘP vào task `phong-nghien-cuu` (tac_vu_ai/phong-nghien-cuu.md). Nếu bạn đang chạy task này: KHÔNG làm gì, kết thúc ngay (ghi 1 dòng "task nghien-cuu-chu-de đã gộp, bỏ qua" vào tasks/todo.md nếu là lượt đầu). Lời dặn cũ: tac_vu_ai/cu_1112/nghien-cuu-chu-de.md.

@@ -1,1 +1,0 @@
-【TẠM DỪNG từ 11/12/2026】Người dùng duyệt gọn nhân viên AI 10→4: việc này đã GỘP vào task `phong-ky-thuat` (tac_vu_ai/phong-ky-thuat.md). Nếu bạn đang chạy task này: KHÔNG làm gì, kết thúc ngay (ghi 1 dòng "task chuyen-gia-suc-khoe-nick đã gộp, bỏ qua" vào tasks/todo.md nếu là lượt đầu). Lời dặn cũ: tac_vu_ai/cu_1112/chuyen-gia-suc-khoe-nick.md.

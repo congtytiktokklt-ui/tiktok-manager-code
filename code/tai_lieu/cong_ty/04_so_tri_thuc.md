@@ -1,29 +1,37 @@
-# Sổ tri thức — điều đã biết về view/follower (Phòng Nghiên cứu giữ, mới nhất trên)
-✅ = đã chứng minh (A/B, hoặc so cùng nick ≥ 15 nick, lặp ≥ 2 lần đo) · 🔶 = giả thuyết mạnh · ❌ = đã bác bỏ
+# Sổ tri thức: cái gì làm tăng view / follow (gộp 26/12/2026)
 
-| | Luật | Bằng chứng | Ngày |
-|---|---|---|---|
-| 🔶 | Hashtag chủ đề trên nick CŨ không kéo thêm follower rõ: chốt A/B 20 cặp — +fl/ngày T 0,99 vs C 0,87 (TV ngang 0,25), view TV T 301 vs C 220 nhưng TB thấp hơn, thắng 11/20 cặp → giữ áp (không hại), KHÔNG coi là đòn bẩy fl | so_ket_qua_hashtag_cu.py 11/12 (bẩn: AI đè caption cả 2 nhánh từ 09/12 11h) | 11/12 |
-| ❌ | Nguồn Shorts tự nó làm +fl cao hơn video dài cắt khúc (bảng fl_don_bay 4,13 vs 2,02 là do nick non) | nick ≥7 ngày: Shorts +3,9→4,8 fl/ngày (203 nick) vs cắt khúc 5,8→3,5 (54); fl/1k view TV 0,61 vs 0,60; trong cùng chủ đề Shorts chỉ thắng 3/8 | 10/12 |
-| 🔶 | Nick có video TV >120s lên fl rất chậm (+0,77/ngày vs ~4,2 nick ≤120s, 33 nick ≥7 ngày) nhưng do KÊNH dài, không do nút độ dài: trong cùng nick video >120s chỉ kém 7% view (18/29) → sửa = đổi kênh Shorts, không phải cắt ngắn | kho_video 01–08/12 + quét fl 03→10/12; 45 nick bật lịch còn loại này | 10/12 |
-| ✅ | Đăng 2 bài/ngày thay 1 → +fl/ngày cao hơn rõ dù view/bài giảm ~15% (tổng view ~1,7×) → giữ luật 2 bài; bài hụt (khung không chạy) là mất fl thật | cùng nick: ngày 2 bài vs 1 bài 126 cao/62 thấp (237 nick, TB +1,7 fl/ngày); nick ≥8 ngày tuổi 44/18 (+1,8); lặp 2 đợt: 03–06/12 64/40 (+1,9), 06–09/12 56/18 (+0,9). 3 vs 2 bài: 8/7 (15 nick, chưa rõ — chờ thí nghiệm 15/12) | 09/12 |
-| ✅ | Hashtag ĐÚNG CHỦ ĐỀ (≥1 tag chủ đề, 3–5 tag là đủ) kéo view gấp ~2 lần và tỷ lệ hit ≥10k gấp ~3,5 lần so với 0 tag → đã áp cả máy 08/12 | 7 ngày 29/11–06/12, bỏ Part/>3p: tag chủ đề TV 634–644, ≥10k 3,1–3,3% vs 0 tag 289, 0,9%; cùng nick 63/35 (98 nick); lặp: 04/12 26/17, 08/12 61/36; A/B nick cũ sơ bộ 11/19 cặp thắng | 08/12 |
-| 🔶 | Hashtag KHÔNG kéo follow: follower/1k view ~0,52–0,57 dù nick ít hay nhiều bài có hashtag → cần đòn khác cho fl/1k view (câu mời theo dõi, hồ sơ khớp chủ đề) | 258 nick ≥5k view; A/B nick cũ +fl/ngày T 1,40 vs C 1,45 (sơ bộ 2 ngày) | 08/12 |
-| 🔶 | Reup nguyên Short YouTube gần như không ăn Creator Rewards (TikTok chấm "nguyên bản", loại video dùng lại ít chỉnh sửa; cần 10k fl, ≥1 phút) → tiền chính = bán acc/giỏ hàng | newsroom TikTok 2024 + nguồn ngoài 2026 (chưa thấy trang chính thức nói thẳng reup) | 08/12 |
-| 🔶 | Chờ ≥2 ngày sau đăng nhập mới đăng → bài đầu KHÔNG bị bóp (giữ luật); bóp bài đầu trước đây là lô fvia đăng sớm (Trùng/phạt 61%) + lô uk chết cả lô | lô chờ ≥2 ngày 407–700: bài 1–3 Trùng/phạt 0–4%, 0-view 1–3% (~410 bài, 4 lô) = nick cũ; không tách được do giờ hay loại acc; TikTok không có luật chờ chính thức | 10/12 |
-| 🔶 | Chấm chủ đề/kênh phải bỏ bài ngày đầu bị bóp và lô acc chết, nếu không chủ đề mới bị chấm oan | trang trại view TV 180→525, bóp 36→5%; hàng không 14→146 (2–8 nick, sơ bộ) | 07/12 |
-| 🔶 | TikTok không đưa lên For You video dùng lại mà không thêm gì mới; chỉ đổi caption nhiều khả năng không đủ (suy luận) | luật chính thức tiktok.com integrity-authenticity, hiệu lực 24/09/2026, không nhắc caption | 07/12 |
-| 🔶 | Nick TOP (+fl ≥10/ngày) = có video HIT ≥10k (19/22); công thức test: Short ≤2p kênh <100k sub, ≥3 hashtag, caption >80 ký tự, giờ Mỹ 12–14h, chủ đề quân sự/DIY/thiên nhiên | 22 nick top vs 180 thấp (diem_chung_nick_top_0612) | 06/12 |
-| ❌ | Chrome 158 làm view cao hơn 150 — bỏ hẳn, chỉ giữ 158 cho nick mới vì vô hại | CÙNG lô 6t0 (407–466): 158 view 48h TV 82,5 (27 nick, 50 bài) vs 150 82,0 (29 nick, 54 bài); lô uk_acc 656 vs 662; chênh cũ do khối id | 10/12 |
-| ❌ | Nick đăng nhiều bài (11+) hoặc già hơn (4–7 ngày) thì view tụt | cùng nick, bỏ Part/>3p: bài 11+ vs 4–10 = 14/17 (31 nick); tuổi 4+ vs 0–3 = 44/40 (85 nick); bài 4–10 vs 1–3 nhích lên 142/109 | 05/12 |
-| 🔶 | Kênh YouTube nguồn NHỎ (<50k sub) thắng kênh lớn; kênh 50k–1M bị Trùng nhiều | link shorts: <50k view TV 645, Trùng 5% (169 nick) vs 50–200k 275, Trùng 20% (49 nick); đúng cả kênh chia_phan (184 vs 26) | 04/12 |
-| 🔶 | View dồn vào vài nick: top 10% nick = 74% tổng view → chọn kênh trúng quan trọng hơn mọi chỉnh nhỏ | 332 nick, 2.383 video | 04/12 |
-| 🔶 | Quốc gia kênh nguồn (Mỹ hay không) không ảnh hưởng view | Mỹ 268 / không rõ 314 / khác 284, 0-view & Trùng như nhau | 04/12 |
-| 🔶 | Độ dài tự nó KHÔNG làm view kém: Short nguồn bỏ Part 16s–3p đều view TV 532–642 (0-view ≤3%); 61–120s vs ≤60s cùng nick 20 cao/28 thấp (hòa). Kém thật chỉ là: >3p (TV 78), có Part (78), video dài cắt khúc 2–3p (228), nguồn không rõ | Shorts 1.569 video/bỏ Part, 11/27–12/04; thay dòng 04/12 | 06/12 |
-| ❌ | #shorts/#fyp/#viral tự nó kéo view; nhiều tag hơn (6+) tốt hơn 3–5 | cùng nick: #shorts 54/51, có #fyp/#viral 18/15, 6+ vs <6 17/17 (đều hòa); chỉ #fyp/#shorts không tag chủ đề: TV 372, ≥10k 1,6% (thay dòng #shorts 04/12) | 08/12 |
-| 🔶 | Giờ đăng: chênh giữa các nick (00–02h & 12–14h ET TV 571–619 vs 18–20h 352) phần lớn là do NICK/KÊNH, không phải giờ — trong cùng nick các khung 3h chỉ lệch ±5% (0,96–1,05); 18–23h ET vs 06–11h cùng nick 0,94 (63/93, 156 nick). Lịch cố định 2 khung cách 12h nên chỉ thí nghiệm dời giờ (so 12/12 sơ bộ, 18–20/12) mới trả lời được | kho_video 7 ngày 30/11–08/12; thay dòng 04/12 | 09/12 |
-| ✅ | Caption = nguyên tiêu đề YouTube cho 100% bài: AI caption KHÔNG chạy vì app chưa có token DeepSeek | 883/883 bài 03–04/12; 3.806/3.806 bài từ 28/11 (đo lại 07/12); generate_content trả "Chưa cấu hình token DeepSeek" | 07/12 |
-| ✅ | Flop theo KÊNH, không theo chủ đề/render | cùng quân sự: Frontline USA 70.644 view vs Military Vexaro 0 | 30/11 |
-| ✅ | 0 view của nick vừa đổi kênh là do video kênh cũ — chỉ tính video sau ngày gắn kênh | 5 nick đổi kênh 03/12 | 04/12 |
-| 🔶 | Quân sự bị gõ 141 gấp ~3 lần chủ đề khác; dồn vào WW2/Đức Quốc xã + cảnh bắn đạn thật (máy TikTok quét vũ khí/biểu tượng trong khung hình) → chọn kênh quân sự hiện đại/tôn vinh lính, tránh WW2 | Studio 28/11–05/12: 15/188 video quân sự (8%) vs ~2,6% chủ đề khác; 5/15 WW2/Đức, 3/15 bắn thật; luật vũ khí TikTok 2024–2025 | 05/12 |
-| ❌ | [M2 thí nghiệm 08/12] FR + UK KẾT THÚC (người dùng đổi hướng sang Mỹ/Nhật/Hàn) — KHÔNG có key thắng; máy khác đừng thử lại FR/UK với cách nuôi này | FR 5 ngày 03–08/12, 42 nick: cả máy +0,20 fl/nick/ngày; thú cưng 0,33 (11 nick, nửa fl từ 1 nick), satisfying 0,21 (17 nick, view max TV 560 cao nhất), trang trại 0,20 (5), thiên nhiên 0,16 (5), nấu ăn 0,05 (4); 15 nick bị bóp 100% từ video đầu ở mọi chủ đề (lỗi nick, không phải chủ đề); UK 7 nick 4 ngày: 0 fl | 08/12 |
+✅ đã chứng minh trên máy (≥15 nick, đo lặp lại) · 🔶 tin nhiều nhưng chưa chắc · ❌ đã bác, đừng thử lại. Thêm dòng mới ở TRÊN CÙNG nhóm, kèm số + ngày. Bằng chứng chi tiết trước 26/12: `data/luu_tru/tai_lieu/cong_ty/`.
+
+## Làm tăng
+- ✅ **2 bài/ngày hơn 1 bài**: cùng nick, +0,9 tới +1,9 follow/ngày, dù view mỗi bài giảm ~15%. 3 bài so với 2: chưa rõ. (09/12)
+- ✅ **Follow đến từ clip nổ.** Nick +≥10/ngày gần như đều có clip ≥10.000 view (19/22). Top 10% nick chiếm 74% view → chọn trúng kênh quan trọng hơn mọi chỉnh nhỏ. Nick 100–999 follow: 65% có clip ≥10k; nick <10 follow: 3%. (04/12, 06/12, 21/12)
+- ✅ **Hơn kém do KÊNH/ngách nhỏ, không do chủ đề lớn.** Cùng chủ đề, kênh tốt/xấu chênh 5–10 lần; chủ đề chỉ giải thích ~7%. (30/11, 07/12)
+- ✅ **Có hashtag đúng chủ đề hơn không có**: không tag −34% view trong cùng nick; 3–5 tag là đủ. Hashtag KHÔNG kéo thêm follow trên mỗi view. (08/12, đo lại 25/12)
+- 🔶 **Kênh nguồn nhỏ tốt hơn kênh lớn.** Kho ưu tiên 20.000 – dưới 100.000 sub: nick ≥14 ngày đứng im 13%, kênh ≥100k 42% (21/12, quan sát). Thử nhỏ 15 nick mỗi bên 14/12: ngang.
+- 🔶 Video đúng dịp Noel +14% (chưa rõ); Halloween đăng tháng 12: −33% → tránh video trái mùa. (25/12)
+- 🔶 Follow trên 1.000 view khác nhau nhiều theo ngách. Dùng TRUNG VỊ theo nick, ≥5 nick (quân đội chung: tổng 0,27, trung vị 0,74 vì 1 video 9 triệu view). (25/12)
+
+## Không đáng kể hoặc đã bác
+- ❌ #fyp, #viral, #shorts giúp view: hoà hoặc kém. (08/12, 25/12: −12 tới −14%)
+- ❌ Chrome 158 hơn 150. Trần 75 giây cho video. Quốc gia của kênh nguồn. Nick đăng nhiều hoặc già thì tụt view. (04–14/12)
+- 🔶 Giờ đăng: trong cùng nick chỉ lệch ±5%. (09/12)
+- 🔶 Độ dài tự nó không hại tới 3 phút. Kém thật là: trên 3 phút, có chữ "Part", video dài cắt khúc. (06/12)
+- ❌ Khán giả Pháp, Anh: 42 nick Pháp +0,20 follow/ngày, 7 nick Anh 0. (08/12)
+- 🔶 Đổi kênh nick chết view: 09–18/12 chưa thấy hơn không đổi (0,93 so với 0,85). A/B `doi_kenh_1912` so ngày 28/12.
+- 🔶 "Popular" thực ra đang đăng video mới nhất trước (từ 10–11/12 app nạp Shorts với view = 0). (22/12)
+
+## Nick mới, nick đứng, nick bị bóp
+- 🔶 Chờ ≥1 ngày sau gán kênh rồi 1 bài/ngày trong 7 ngày: bài đầu gần như không bị bóp (0–4% khi chờ ≥2 ngày; người dùng rút xuống 1 ngày 11/12).
+- ✅ Nick 7–10 ngày tuổi đứng im là thường. Nick đứng chỉ thoát khi có clip ≥1.000 view (41% so với 1,5%); đăng ≥12 video/tuần thì 40% có clip như vậy. (19/12)
+- 🔶 Cờ bóp trong 48 giờ đầu thường tự hết. Bị bóp hoặc 141: 1 bài/ngày trong 5–7 ngày, 18/19 nick hồi. (08/12, 11/12)
+- 🔶 0 view từ bài đầu / shadowban: ngâm 7 ngày không đủ (23/26 vẫn 0 view) → tắt lịch, không chờ. (11/12, người dùng chốt 17/12)
+- ✅ 0 view của nick vừa đổi kênh là bài kênh cũ: chỉ tính bài sau ngày gán. (04/12)
+
+## Rủi ro nội dung
+- 🔶 Quân sự bị gõ 141 gấp ~3 lần, dồn vào Thế chiến 2 / Đức Quốc xã và cảnh bắn thật → chọn lính hiện đại, máy móc. (05/12)
+- 🔶 Đăng lại nguyên Short YouTube khó được Creator Rewards (TikTok chấm "nguyên bản") → tiền chính là bán acc / giỏ hàng, trừ khi có nội dung tự làm. (08/12)
+- 🔶 TikTok không đưa lên For You video dùng lại mà không thêm gì mới; đổi caption nhiều khả năng không đủ. (07/12)
+- ✅ Video lấy từ tệp có sẵn hầu như không lỗi đăng (1/710), tải từ YouTube lỗi 608/1.473. (25/12)
+
+## TikTok chấm video thế nào (nguồn ngoài, TikTok không công bố trọng số)
+Xem hết, xem lại, chia sẻ, lưu mạnh hơn like/comment. Video đưa cho nhóm nhỏ trước, giữ được người xem mới mở rộng → 3 giây đầu quyết định. Vi phạm lặp lại thì mất For You, có thể lan sang tài khoản liên quan (`tai_lieu/dieu_khoan_tiktok.md`).

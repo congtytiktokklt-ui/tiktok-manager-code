@@ -1,17 +1,13 @@
 ---
 name: nord-het-server-2-nick-chung
-description: 16/12 Nord Mỹ hết server thường cho cả cụm — người dùng chọn cho 2 nick chung 1 server (scripts/chung_server_nord.py)
+description: "Nord Mỹ hết server thường: người dùng cho 2 nick chung 1 server (cả nick mới); canh hạn acc Nord, chưa biết ngày hết hạn"
 metadata:
-  node_type: memory
   type: project
-  originSessionId: fe8b63e6-d4b2-42e1-bb29-0744a7cda6ca
-  modified: 2026-12-18T11:21:40.057Z
 ---
 
-16/12/2026: cụm đã dùng hết ~1586 server Nord Mỹ thường; nhóm "Dedicated IP" (~690 server) từ chối mọi acc. Người dùng chọn phương án **2 nick chung 1 server** (không mua thêm proxy, không đổi nước).
+16/12/2026 cụm đã dùng hết ~1586 server Nord Mỹ thường; người dùng chọn **2 nick chung 1 server** (không mua thêm proxy, không đổi nước). 18/12 đồng ý cho cả nick MỚI.
+25/12 dặn: "để ý hạn tài khoản nord". Ngày hết hạn thật CHƯA biết (đã hỏi, chờ trả lời); đã tìm hết hai máy, không có, đừng tìm lại.
+Ngày THÊM vào app (không phải hạn): M1 Acc 1 25/11, Acc 2 26/11, Acc 3+4 27/11, Acc 5+6 18/12. M2 Acc 1 28/11, Acc 2+3+4 09/12.
 
-**Why:** 260 profile M2 kẹt trên server hỏng, 44 nick đứng đăng từ 14/12.
-
-18/12/2026: người dùng đồng ý chung server cả cho **nick MỚI** (thêm 500 profile M1 trên Acc Nord 5/6, chỉ còn 82 server trống) → `tao_lo_3acc.py <từ> <đến> --chung-server`; xep_gio giữ 2 nick cùng server cách ≥60'.
-
-**How to apply:** nick/profile hỏng server → `py -X utf8 scripts/chung_server_nord.py` (thử) rồi `--that`: tối đa 2 profile/server, ghép với nick ít view, không ghép 10% nick nhiều view nhất, giờ đăng cách ≥60 phút, không dò proxy hàng loạt. Liên quan [[lo-nick-moi-chuyen-may-2]], [[bo-qua-dien-thoai-tap-trung-nick-moi]].
+**Why:** mỗi acc Nord gánh ~250 profile, hết hạn là cả nhóm ngừng đăng cùng lúc.
+**How to apply:** có ngày hết hạn thì ghi vào đây và làm phần nhắc trước; `canh_nord.py` chỉ báo SAU khi acc đã ngừng. Cách làm: skill `references/06_nord.md`. Thêm loại tin báo điện thoại phải hỏi: [[thong-bao-dien-thoai]].

@@ -1,7 +1,7 @@
 """BANG TRACH NHIEM — muc tieu + chu + hau qua (09/12, nguoi dung: "luc nao cung phai di len, nhieu acc dung im la bao dong,
 lam viec phai co hau qua va muc tieu nhu cong ty lon").
 
-Moi ngay cham 5 chi so theo MUC TIEU trong tai_lieu/cong_ty/07_muc_tieu_trach_nhiem.md, moi chi so co 1 PHONG CHIU TRACH NHIEM.
+Moi ngay cham 5 chi so theo MUC TIEU trong CHI_SO ben duoi, moi chi so co 1 PHONG CHIU TRACH NHIEM.
   🟢 dat muc tieu · 🟡 chua dat nhung tot hon lan cham truoc · 🔴 chua dat va khong tien bo
   HAU QUA: 🔴 2 lan cham lien → them muc "Can ban quyet" tren web (truot_<chi so>) + phong do phien ke PHAI lam ke hoach khac phuc
            truoc moi viec khac (loi dan phong da ghi). 🔴 ca tuan → giam doc CN viet lai quy trinh phong do (sổ quyết định).
@@ -23,7 +23,7 @@ OUT = os.path.join(DA, "data", "trach_nhiem"); os.makedirs(OUT, exist_ok=True)
 DI = os.path.join(OUT, "dung_im.json")          # {pid: {"tu": iso, "kenh": url luc bat dau dung im}}
 HOM_NAY = dt.datetime.now()
 
-# Muc tieu (sua o day + ghi lai trong 07_muc_tieu_trach_nhiem.md). huong: "len" = cang cao cang tot, "xuong" = cang thap cang tot
+# Muc tieu (chi sua o day). huong: "len" = cang cao cang tot, "xuong" = cang thap cang tot
 CHI_SO = {
     "fl_ngay":   dict(ten="+Follower/ngày (M1)", chu="Giám đốc điều hành (bao-cao-tuan) + Trưởng ca", muc=1600, huong="len"),
     "fl_nick":   dict(ten="+Follower/nick/ngày (mọi máy, M1 đang ~3,0)", chu="Giám đốc điều hành (bao-cao-tuan) + Trưởng ca", muc=3.0, huong="len"),

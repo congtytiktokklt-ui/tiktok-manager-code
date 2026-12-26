@@ -4,39 +4,35 @@ Thứ tự cho 1 lô acc mới: đăng nhập xong (file 01) → tìm/chọn kê
 
 ---
 
-## 2.1 Tìm link kênh YouTube nguồn
-
-### Nghiên cứu theo đề bài (Gemini YT)
-- **Khi tìm CHỦ ĐỀ / ngách mới cho kênh** (và chỉ lúc đó): đọc trước `C:\code\du-an-tool-profile v2\tai_lieu\dieu_khoan_tiktok.md` (điều khoản TikTok tóm tắt, tự cập nhật ngày 1 hằng tháng) — nhất là mục AI, nội dung không nguyên bản, tin sai. Việc khác không cần đọc file này.
-- Giữ người, sự kiện, chủ đề và kiểu nội dung người dùng yêu cầu. Nếu có nhiều ý, tìm lần lượt xen kẽ. Cho nghiên cứu cả podcast, streamer, người nói trước máy quay, review phim. Cảnh báo rủi ro riêng, không tự chuyển sang chủ đề khác.
-- Người dùng dán link/@ kênh → `hieu_viec` mở kênh thật (tiêu đề, thẻ, xem 2 phút video) rồi mới tìm kênh cùng kiểu; không đoán theo tên kênh. Không mở được link thì báo lỗi, không tìm mò. Kênh ứng viên bị lọc theo tiêu đề thật trước khi xem video.
-- Việc người dùng giao chạy Gemini 4 bằng tài khoản Pro (`agy`) ở mọi bước, trần riêng `AGY_GIAO_TRAN_NGAY`; việc nền dùng `AGY_VIDEO_TRAN_NGAY`. Gói API miễn phí 20 lượt/ngày chỉ là dự phòng. Kiểm đăng nhập `agy` qua SSH luôn sai, hỏi web của máy đó.
-- **Gemini tự lướt YouTube (25/12, `scripts/luot_youtube.py`)**: việc giao trên web chạy tối đa 3 đợt, mỗi đợt Gemini tự chọn tìm / vuốt bảng tin Shorts / mở kênh / xem video / đọc bình luận, biết vì sao kênh đợt trước bị loại rồi đổi hướng; dừng khi đủ 6 kênh hoặc quá 25 phút; cuối cùng viết `bai_hoc` hiện trên web. Gõ "lướt youtube" = lướt tự do. Muốn Gemini giỏi hơn thì sửa `CACH_LAM` (cách nghĩ), đừng thêm luật cấm.
-- **Thể thao, cắt phim, nội dung trẻ em (25/12, người dùng: "vẫn làm, nhưng có ngách dễ gãy nên cần chú ý")**: việc giao trên web KHÔNG loại 3 loại này nữa, chỉ gắn "⚠ Ngách dễ gãy" (`de_gay`: Gemini thấy trong video + `loc_noi_dung.de_gay` theo tên/tiêu đề). Người dùng bấm Dùng → kênh có `nguoi_chon`, kho không chặn vì 3 loại này. Kho tự động ban đêm (duyệt chiều 25/12) cũng nhận 3 loại này nhưng KHÔNG lấy ngách dễ gãy, và chỉ vào kho sau khi Gemini xem video theo luật mới (`da_xem.luat` ≥ 2512; mỗi đêm tối đa 15 kênh/máy). Mở lại kênh từng bỏ: ghi `mo_lai` trong kho_kenh_duyet.json, không xoá tay (máy kia sẽ kéo về). Kênh Gemini đề xuất được tìm TikTok theo tên + Gemini so hồ sơ (`soat_tiktok_ten`) TRƯỚC khi hiện để chọn. Vẫn loại hẳn: hình trẻ em thật bị gợi dục, làm nhục, gặp nguy hiểm.
-- Muốn kết luận đúng đề cần 2 video khác nhau có bằng chứng đúng đề; 2 video trái nhau thì xem thêm video thứ 3 rồi theo số đông. Lệch đề thì loại khỏi lần tìm đó. Thiếu dữ liệu thì báo chưa kiểm được. Điểm tiềm năng không thay thế bằng chứng.
-- Chỉ tham khảo khi đúng đề nhưng vướng điều kiện nguồn, có rủi ro sử dụng lại hoặc đã có trong dữ liệu. Không đưa các kết quả này vào kho. Kênh mới do người dùng giao nghiên cứu chờ chọn trên web, sau đó vẫn qua bộ lọc kho. Các kết quả cũ chưa kiểm độ đúng đề cần xem lại.
-- Chạy thử `py -X utf8 scripts/gemini_youtube.py tim-chu-de --chu-de "<ý gốc>" --so 2`. Tìm nguồn tự động ban đêm là luồng riêng.
+## 2.1 Kênh YouTube nguồn
 
 ### Luật chọn kênh để dùng
-- Người Mỹ xem hiểu: **tiếng Anh hoặc không lời**. Loại kênh Nam Á (Ấn, Pakistan…), kể cả tiêu đề tiếng Anh nhưng khán giả Ấn.
-- **Chưa có TikTok riêng**: trang About không có link TikTok; @ cùng tên trên TikTok không phải tài khoản đang hoạt động; kênh ≥ 100k sub phải qua `kiem_tich_xanh.py` (có TikTok tích xanh / chính chủ ≥ 100k follower thì bỏ).
-- **Chỉ nhận Shorts**. Theo `tim_99_link.py` và `tim_link_yt.py`, kiểm ít nhất 41 video dùng được, tối thiểu 10 video đạt 5.000 lượt xem và trung vị từ 5.000. Kho còn kiểm tối thiểu 30 Shorts, ngôn ngữ, khán giả và nội dung. Đọc ngưỡng đang chạy nếu có thay đổi. Không dùng video dài chia phần để bù.
-- Ưu tiên nguồn 20.000 đến dưới 100.000 người đăng ký khi chọn trong kho. Xác minh quyền sử dụng nội dung trước khi đăng.
-- Bỏ kênh tiêu đề lặp / chỉ có hashtag.
-- **Ngách dễ gãy** (giải thể thao lớn có bản quyền như MotoGP, F1, bóng đá giải lớn; cảnh phim hãng lớn; nhân vật thiếu nhi nổi tiếng; clip streamer nổi tiếng): không tự lấy, chỉ dùng khi người dùng tự bấm chọn. Thể thao, cắt phim, trẻ em nói chung vẫn làm (25/12). Tránh: rượu, tin chính trị.
-- **Không trùng** kênh nào đang dùng (sổ `data/kenh_youtube.json` + lịch trong app; có máy khác thì cả máy khác).
-- Số sub không có trần, nhưng kênh ≥ 100k phải soát tích xanh trước.
+- Người Mỹ xem hiểu: **tiếng Anh hoặc không lời**. Loại kênh Nam Á, kể cả tiêu đề tiếng Anh mà khán giả Ấn.
+- **Chỉ Shorts.** Tối thiểu 30 Shorts trong kho; tìm mới cần ≥41 video dùng được, ≥10 video đạt 5.000 view, trung vị ≥5.000 (ngưỡng đang chạy nằm trong `tim_99_link.py`, `tim_link_yt.py`). Không lấy video dài chia phần để bù.
+- **Ưu tiên 20.000 – dưới 100.000 người đăng ký.** Kênh ≥100k phải qua `kiem_tich_xanh.py` trước.
+- **Chưa có TikTok riêng:** trang About không có link TikTok; @ cùng tên trên TikTok không phải tài khoản đang hoạt động của họ.
+- **Không trùng** kênh đang dùng ở bất kỳ máy nào (lịch trong app + `data/kenh_youtube.json`).
+- Bỏ kênh tiêu đề lặp, chỉ có hashtag, rượu, tin chính trị, tin giả. Tìm chủ đề/ngách mới thì đọc trước `tai_lieu/dieu_khoan_tiktok.md` (mục AI, không nguyên bản).
+- Chủ đề LỚN không bao giờ bỏ, chỉ bỏ ngách/kênh xấu. Thể thao, cắt phim, trẻ em **vẫn làm** (người dùng 25/12). **Ngách dễ gãy** (giải thể thao lớn có bản quyền, cảnh phim hãng lớn, nhân vật thiếu nhi nổi tiếng, clip streamer nổi tiếng): máy không tự lấy, chỉ dùng khi người dùng tự bấm chọn. Loại hẳn: trẻ em thật bị gợi dục, làm nhục, gặp nguy hiểm.
+- Người dùng tự đưa link: vẫn soát đủ các luật trên trước khi gán.
 
-### Kiểm tra kho
-- Dùng `py -X utf8 scripts/kho_kenh.py cho-duyet 20` để xem mẫu kênh. Luồng tìm nguồn dùng `data/tim_link_99/`. Đừng sửa danh sách từ khóa tìm tự động chỉ vì người dùng muốn nghiên cứu một ý tưởng.
-- Người dùng tự đưa danh sách link: vẫn phải soát đủ luật trên (TikTok riêng, trùng, kho) trước khi gán.
+### Người dùng giao Gemini nghiên cứu
+- Giữ ĐÚNG đề (người, sự kiện, kiểu nội dung). Có rủi ro thì cảnh báo riêng, không tự chuyển đề. Dán link/@ → mở kênh thật rồi mới tìm kênh cùng kiểu; không mở được thì báo lỗi.
+- Chạy: `py -X utf8 scripts/gemini_youtube.py tim-chu-de --chu-de "<ý gốc>" --so 2`, hoặc trên web: Nghiên cứu → Gemini (tìm kênh + chat).
+- Gemini tự lướt YouTube tối đa 3 đợt / 25 phút (`luot_youtube.py`). Kết quả kém → sửa `CACH_LAM` (cách nghĩ), đừng thêm luật cấm.
+- Đúng đề cần 2 video có bằng chứng; trái nhau thì xem video thứ 3. Lệch đề thì loại. Thiếu dữ liệu thì báo chưa kiểm.
+- Việc giao dùng tài khoản Pro (`agy`), hai máy CHUNG hạn mức: 1 việc ≈ 5% hạn mức tuần. Xem hạn mức thật bằng `agy usage --json`. API miễn phí 20 lượt/ngày chỉ dự phòng.
+- Kênh tìm được chờ người dùng bấm Dùng trên web, sau đó vẫn qua bộ lọc kho. Nghiên cứu KHÔNG cho phép tự gán kênh, đổi lịch, đổi hồ sơ.
 
-- Từ khoá mới + chủ đề mới mỗi đêm: `scripts/nghi_tu_khoa.py` (Gemini Pro, `kho_kenh.py tim` tự gọi lúc 18:30). Chủ đề mới vào `thu_chu_de.json` trạng thái `tim_kenh`.
-- Đánh dấu `bo` phải ghi đúng lý do riêng của kênh. Sai nhãn chủ đề thì sửa `kho_kenh_nhan_sua.json`, KHÔNG bỏ kênh (22/12: 59/246 kênh bỏ theo lô nhìn tiêu đề là kênh tốt).
+### Kho kênh (máy tự tìm mỗi đêm)
+- 18:30 `kho_kenh.py tim` (từ khoá mới do `nghi_tu_khoa.py`) → 22:30 Gemini xem video → 01:30 soát tích xanh. Xem mẫu: `py -X utf8 scripts/kho_kenh.py cho-duyet 20`.
+- Kho đêm nhận thể thao/phim/trẻ em nhưng không lấy ngách dễ gãy, và chỉ sau khi Gemini xem video theo luật mới (`da_xem.luat` ≥ 2512).
+- Đánh dấu `bo` phải ghi lý do riêng của kênh đó. Sai nhãn chủ đề → sửa `kho_kenh_nhan_sua.json`, KHÔNG bỏ kênh. Mở lại kênh từng bỏ: ghi `mo_lai` trong `kho_kenh_duyet.json`, không xoá tay (máy kia sẽ kéo về).
+- "Hết kênh" → đếm rơi ở từng bộ lọc của `kho_kenh.kho()` trước khi đi tìm thêm.
 
-### Kênh đã chết / hết video
-- `py -X utf8 scripts/kiem_rieng_tu.py` → kênh nguồn bị riêng tư (403) / bị xoá (404) → cần thay kênh.
-- `tinh_hinh_dang_bai.py` có mục "Hết video / còn < 9 video" → thay hoặc nạp thêm kênh trong ngày.
+### Kênh chết / hết video
+- `py -X utf8 scripts/kiem_rieng_tu.py` → riêng tư (403) / bị xoá (404) → thay kênh.
+- Trước khi nói "hết video": `py -X utf8 scripts/kenh_con_video.py <pid>` (đọc thẳng YouTube). Không đọc được = chưa biết, giữ kênh.
 
 ---
 
@@ -73,7 +69,7 @@ may.json_tool('schedule_get', {'profile': pid})           # 3. đọc lại: so 
 - Kiểm (chỉ đọc): `py -X utf8 scripts/kiem_gian_cach_0311.py <id,id,...>` → không được có vi phạm mới. Cần `data/nord_thanh_pho_us.json` + `data/sheet_tt_us/nord_host_city.json` (bảng server Nord → thành phố; proxy không phải Nord thì thành phố để trống, chỉ kiểm chung server + khung 3 phút).
 
 ### Thay kênh cho profile đang chạy
-1 nick: `scripts/doi_kenh_1nick.py` (đọc docstring; THỬ trước, `--that` sau; nick bảo vệ bị chặn). Nick chết view thì `doi_kenh_tu_dong.py` tự làm hằng ngày. Cả lô theo bảng riêng: bản mẫu cũ `scripts/ap_dung_2411.py`. Các bước giống nhau: mỗi nick sao lưu lịch → lưu TẮT kênh mới (giữ giờ cũ) → nạp → kiểm → thử tải → BẬT lại; né ±15 phút giờ đăng. Bảng kế hoạch: `{"<pid>": [ {handle, cid, ten, sub, quoc_gia, link, chia_phan, kho_that, ...} ]}` (phần tử đầu = kênh chính) + file `.tsv` cùng tên (cột: pid, @tiktok, handle, …, link ở cột 7).
+1 nick: `scripts/doi_kenh_1nick.py` (đọc docstring; THỬ trước, `--that` sau; nick bảo vệ bị chặn). Nick chết view thì `doi_kenh_tu_dong.py` tự làm hằng ngày. Cả lô theo bảng riêng: bản mẫu cũ `scripts/ap_dung_2411.py` (dạng bảng xem docstring). Thứ tự an toàn: thử tải kênh mới TRƯỚC → sao lưu lịch → lưu TẮT kênh mới (giữ giờ cũ) → nạp → kiểm → BẬT lại; né ±15 phút giờ đăng.
 
 ### Ghi sổ (bắt buộc)
 - Sao lưu rồi ghi `data/kenh_youtube.json` mục `phan_cong`: `{profile_id, tiktok, kenh, channel_id, ten_kenh, sub, ...}` — mỗi kênh chỉ thuộc 1 profile.
@@ -89,6 +85,7 @@ may.json_tool('schedule_get', {'profile': pid})           # 3. đọc lại: so 
 - Tên ≤ 30 ký tự, bio ≤ 80 ký tự (emoji tính 2–3), @ 2–24 ký tự `a-z 0-9 _ .`.
 - Hồ sơ hợp ngách kênh nguồn và ngôn ngữ khán giả; kiểu đặt @/tên/bio **hỏi người dùng** (đưa 3–5 phương án cho họ chọn), không áp kiểu cố định.
 - Không trùng: soát gốc @ (bỏ phần đuôi chung, bỏ "s" cuối) và độ giống tên ≥ 0,85 với mọi acc đã có.
+- Tên/@ KHÔNG chứa tên người hay tên kênh nguồn (#13 bị ban mạo danh, 09/12).
 - Đổi avatar trước, hoặc cách lần đổi tên/bio ≥ 48 giờ.
 
 ### Lệnh

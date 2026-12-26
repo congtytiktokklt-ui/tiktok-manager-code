@@ -1,5 +1,7 @@
 # Luật lọc báo cáo (người dùng chốt 01/12/2026, gọn lại 04/12)
 
+> (26/12) Từ 12/12 người dùng chỉ xem web + chat: mục 2 và 4 (tin nhắn sáng/tối/tuần/tháng) KHÔNG còn chạy. Còn hiệu lực: mục 1 (đèn), mục 3 (chờ duyệt), mục 5 (kiểm kỹ trước khi kết luận). "Trưởng ca", "các phòng" = AI Vận hành và AI Tăng trưởng.
+
 Người dùng muốn **ít phải quan tâm**: máy tự lọc, chỉ báo cái quan trọng. Chi tiết đầy đủ luôn ghi FILE; tin nhắn trong chat phải NGẮN.
 
 ## 1. Đèn cả máy (dòng đầu mọi tin nhắn)

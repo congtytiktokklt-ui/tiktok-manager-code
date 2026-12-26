@@ -1,5 +1,7 @@
 # Kiểm tra toàn bộ & kế hoạch tối ưu — 11/12/2026 (M1, Opus + 4 trợ lý Sonnet)
 
+> (26/12) Kế hoạch cũ ngày 11/12, giữ để tra lý do. Số liệu và việc trong này không còn đúng hiện tại.
+
 ## Tóm tắt (đọc 1 phút)
 - **Máy chạy được nhưng không lớn lên.** +1.300–1.600 fl/ngày suốt 10 ngày. Mới **1 nick qua 1.000 fl** (#15, 1.102), 5 nick qua 500. Nick nhanh nhất (#251) +127 fl/ngày → **74 ngày nữa mới 10k**. Cứ như hiện tại, 1 tháng nữa **không nick nào** lên 10k — bạn nói đúng.
 - **Gốc rễ:** hệ thống dồn sức vào *báo cáo + thí nghiệm nhỏ* (mỗi cái chỉ ±5–15% view) thay vì vào **3 việc kéo fl thật**: (1) đăng nhiều hơn trên nick đang lên, (2) chỉ nuôi ngách đang thắng, (3) đưa thêm nick vào chạy.

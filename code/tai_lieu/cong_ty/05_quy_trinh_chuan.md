@@ -1,5 +1,7 @@
 # Quy trình chuẩn kiểu công ty truyền thông + vòng đánh giá liên tục (06/12/2026)
 
+> (26/12) TÀI LIỆU LỊCH SỬ 06/12: phòng ban, giờ họp, số M1/M2 và bảng việc M2 trong này đã cũ. Lịch và người làm hiện hành: `00_tong_quan.md` mục 2–3. Còn dùng: ý "đo → so → thử → chốt" và `so_may.py`.
+
 Người dùng (06/12, ở M2): "học hỏi máy 1, nghiên cứu lại quy trình làm việc cho chuẩn công ty truyền thông chuyên nghiệp, nghiên cứu tối ưu đánh giá liên tục".
 Sơ đồ phòng ban + lịch giờ vẫn ở `00_tong_quan.md` (nguồn duy nhất). File này thêm 4 thứ mà một agency nội dung chuyên nghiệp luôn có, còn công ty mình đang thiếu hoặc làm lỏng.
 

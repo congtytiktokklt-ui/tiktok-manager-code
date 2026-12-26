@@ -9,6 +9,7 @@ kho_chung.py tu goi moi lan chay khi so > NGUONG_KB (ca 2 may, khong ton luot AI
 from __future__ import annotations
 
 import os
+import re
 import sys
 import time
 
@@ -16,6 +17,7 @@ DA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SO = os.path.join(DA, "tasks", "todo.md")
 NGUONG_KB = 25
 GIU_CUOI = 80
+DAU_MUC = re.compile(r"## |- (\*\*)?\d{1,2}/\d{1,2}\b")
 
 
 def gon(that: bool = False, bat_buoc: bool = False) -> int:
@@ -28,7 +30,8 @@ def gon(that: bool = False, bat_buoc: bool = False) -> int:
         muc = [i for i, d in enumerate(dong) if d.startswith("## ")]
         dau = muc[1] if len(muc) > 1 else min(12, len(dong))
     cuoi = max(dau, len(dong) - GIU_CUOI)
-    while cuoi > dau and not dong[cuoi].startswith("## "): cuoi -= 1   # cat dung dau 1 muc, khong cat giua viec
+    # cat dung dau 1 muc, khong cat giua viec. 26/12: so ghi bang gach dau dong "- 26/12 ..." nen chi tim "## " la khong bao gio cat duoc (so phinh 120 KB)
+    while cuoi > dau and not DAU_MUC.match(dong[cuoi]): cuoi -= 1
     giua = dong[dau:cuoi]
     if not any(d.strip() for d in giua): return 0
     if that:

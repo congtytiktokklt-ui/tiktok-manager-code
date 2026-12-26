@@ -6,17 +6,17 @@ Bộ cài nằm ở gói zip (`goi_skill_tiktok_manager` trên Desktop): `CAI_DA
 powershell -NoProfile -ExecutionPolicy Bypass -File "$env:USERPROFILE\Desktop\goi_skill_tiktok_manager\cai_dat_may_moi.ps1" [-ChiKiem]
 ```
 Nó tự: cài Python 3.12 / Node.js LTS / Git nếu thiếu (winget, không có thì tải bản cài chính thức), chép skill, chép code vào `C:\code\du-an-tool-profile v2` (đã có thì không ghi đè), `pip install`, kiểm Tiktok Manager có cổng API. In `[OK]` / `[THIEU]` từng mục.
-- Không có gói zip nữa mà cần cài lại thư viện: `cd "C:\code\du-an-tool-profile v2"; python -m pip install -r requirements.txt`.
-- Vừa cài Python mà lệnh `python` chưa nhận: mở lại Claude Desktop (PATH mới chỉ có ở cửa sổ mới).
+- Không có gói zip nữa mà cần cài lại thư viện: `cd "C:\code\du-an-tool-profile v2"; py -m pip install -r requirements.txt`.
+- Mọi lệnh dùng `py -X utf8` (không dùng `python`). Vừa cài Python mà lệnh `py` chưa nhận: mở lại Claude Desktop (PATH mới chỉ có ở cửa sổ mới).
 - `python` mở Microsoft Store: đó là lối tắt giả của Windows → dùng đường dẫn thật `%LOCALAPPDATA%\Programs\Python\Python312\python.exe`, hoặc tắt "App execution aliases" cho python trong Settings.
 
 ## B. Kiểm nối được app
 ```powershell
 cd "C:\code\du-an-tool-profile v2"
-python -X utf8 scripts/db_app.py                  # in đường dẫn DB + "có: True"
-python -X utf8 scripts/mcp.py list browser        # phải có browser_open, browser_goto, browser_eval, browser_close, browser_running
-python -X utf8 scripts/mcp.py list schedule       # schedule_get, schedule_save, schedule_import_channel...
-python -X utf8 scripts/doc_may.py                 # tóm tắt máy (chỉ đọc)
+py -X utf8 scripts/db_app.py                  # in đường dẫn DB + "có: True"
+py -X utf8 scripts/mcp.py list browser        # phải có browser_open, browser_goto, browser_eval, browser_close, browser_running
+py -X utf8 scripts/mcp.py list schedule       # schedule_get, schedule_save, schedule_import_channel...
+py -X utf8 scripts/doc_may.py                 # tóm tắt máy (chỉ đọc)
 ```
 - "KHÔNG thấy DB": app đã chuyển thư mục dữ liệu → tạo `%APPDATA%\tiktokmanager\datadir.txt`, dòng đầu là thư mục chứa `profiles.db`.
 - "Không nối được Tiktok Manager": app chưa mở hoặc đang tự cập nhật → mở app rồi thử lại.
@@ -28,8 +28,8 @@ Folder, profile đọc, kiểu tên profile, proxy, các trường khi bán acc�
 - Proxy YouTube (trang Proxy YouTube trong app): app tải video nguồn qua đây. Lỗi tải hàng loạt → `05_su_co.md`.
 
 ## D. Thử 1 vòng nhỏ trước khi chạy lớn
-- `python -X utf8 scripts/soi_studio.py <1 pid đã đăng nhập, có nhiều video>` → phải in "N bài, M bị ẩn". Lỗi thì DỪNG, báo người dùng.
-- `python -X utf8 scripts/tinh_hinh_dang_bai.py` → tóm tắt cho người dùng.
+- `py -X utf8 scripts/soi_studio.py <1 pid đã đăng nhập, có nhiều video>` → phải in "N bài, M bị ẩn". Lỗi thì DỪNG, báo người dùng.
+- `py -X utf8 scripts/tinh_hinh_dang_bai.py` → tóm tắt cho người dùng.
 
 ## Ghi chú về bộ code
 - **Chạy ngay ở mọi máy**: `db_app`, `mcp`, `cau_hinh`, `doc_may`, `tinh_hinh_dang_bai`, `quet_hang_ngay`, `lap_ds_quet_follower`, `doc_bio`, `soi_video_an`, `lap_ds_soi_vi_pham`, `soi_studio`, `soi_studio_ca_lo`, `xoa_sau_soi`, `xoa_video_an`, `quet_vi_pham_nhanh`, `xuat_acc_ban`, `xuat_bang_tong`, `kiem_gian_cach_0311`, `doi_server_chan_ip`, `doi_hang_loat`, `kiem_at_trong`, `check_info_lai`, `tim_link_yt`, `kiem_tich_xanh`, `xuat_kho_link`, `kiem_rieng_tu`.

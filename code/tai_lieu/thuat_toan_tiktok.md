@@ -1,5 +1,7 @@
 # Thuật toán TikTok + cách máy này áp dụng
 
+> (26/12) Lập 04/12. Mục 1 (cách TikTok chấm) còn dùng; cột "Máy đang làm" ở mục 3–4 đã cũ: `tran_video.py`, `xu_ly_hang_ngay.py` đã cất, trần hiện tại 3 phút, nick mới 1 bài/ngày. Tệp `nghien-cuu-niche-tiktok.md` không còn.
+
 - **Lập:** 04/12/2026. **Độ tin cậy:** [CT] = trang chính thức TikTok · [PH] = blog/nghiên cứu bên thứ ba (TikTok KHÔNG công bố trọng số, mọi thứ [PH] chỉ là xấp xỉ — phải kiểm bằng số của chính máy này).
 - Đi cùng: `tai_lieu/dieu_khoan_tiktok.md` (luật, gậy, kháng nghị) và `nghien-cuu-niche-tiktok.md` (chủ đề, nước, giờ đăng, bản quyền).
 - Cập nhật: task `cap-nhat-dieu-khoan-tiktok` (ngày 1) đọc lại; task `nghien-cuu-chu-de` (T3, T6) kiểm các giả thuyết ở mục 3 bằng số liệu thật.

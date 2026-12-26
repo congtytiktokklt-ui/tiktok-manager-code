@@ -1,5 +1,7 @@
 # Phần mềm điều hành — biến web thành "văn phòng từ xa" (đề xuất 12/12/2026)
 
+> (26/12) Đề xuất cũ ngày 12/12. Web chat, màn hình, thông báo điện thoại đã làm xong theo cách khác một phần, xem web /app.
+
 ## Tóm tắt (1 phút)
 Web `congty.kienhieu.id.vn` hiện chỉ để **xem**. Đề xuất nâng thành **1 phần mềm** bạn cài lên màn hình điện thoại (như app), làm được 5 việc:
 

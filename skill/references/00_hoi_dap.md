@@ -11,8 +11,8 @@ Mỗi người vận hành một kiểu: loại acc, proxy, cách đặt tên, k
 ## Bước 1 — Tự đọc máy (chỉ đọc, không hỏi)
 ```powershell
 cd "C:\code\du-an-tool-profile v2"
-python -X utf8 scripts/doc_may.py              # folder, số profile, đăng nhập, lịch, proxy, profile chưa đăng nhập
-python -X utf8 scripts/tinh_hinh_dang_bai.py   # máy đang đăng bài thế nào
+py -X utf8 scripts/doc_may.py              # folder, số profile, đăng nhập, lịch, proxy, profile chưa đăng nhập
+py -X utf8 scripts/tinh_hinh_dang_bai.py   # máy đang đăng bài thế nào
 ```
 Tóm tắt cho người dùng 3–5 dòng: có bao nhiêu profile, bao nhiêu đã đăng nhập TikTok, bao nhiêu đang bật lịch, folder nào, proxy loại gì, máy đăng có đều không.
 
@@ -24,7 +24,7 @@ Tóm tắt cho người dùng 3–5 dòng: có bao nhiêu profile, bao nhiêu đ
 
 **Nhóm B — Acc**
 1. Acc mua về có dạng thế nào? Nhờ dán **1 dòng mẫu, đã che mật khẩu bằng \*\*\***, để xác định thứ tự cột (user, mật khẩu TikTok, email, mật khẩu email, email khôi phục, cột khác…).
-2. Email của acc là loại gì? → Tool tự đăng nhập cần **@hotmail.com**; email loại khác thì phải đăng nhập tay.
+2. Email của acc là loại gì? → Tool tự đăng nhập cần **@hotmail.com** hoặc **@outlook.com**; email loại khác thì phải đăng nhập tay.
 3. **Đuôi mail khôi phục riêng**: tool thêm email khôi phục dạng `<tên hotmail><đuôi>@smvmail.com`. Nhờ người dùng tự nghĩ 1 đuôi 3–8 chữ thường/số, dễ nhớ, dùng cố định cho mọi acc (vd tên viết tắt + số). Không gợi ý đuôi cụ thể nào, không dùng lại đuôi của ai khác.
 4. Các acc đang có trong app: đã đăng nhập bằng gì, còn giữ file acc gốc không? (cần để khớp acc ↔ profile, phục vụ bán acc về sau)
 
@@ -64,12 +64,12 @@ Tóm tắt cho người dùng 3–5 dòng: có bao nhiêu profile, bao nhiêu đ
      "nuoc_khan_gia": "US",
      "loai_proxy": "nord",
      "tu_xoa_video_bi_go": false,
-     "gio_quet": "13:30",
+     "gio_quet": "07:00",
      "duoi_at_thay_the": ["_1", "_2"],
      "xung_ho": "bạn"
    }
    ```
-   `truong_ban` chỉ nhận: `username`, `mat_khau_tiktok`, `email`, `mat_khau_email`, `email_khoi_phuc`; số cột `tieu_de_ban` phải bằng số trường.
+   `gio_quet` chỉ để ghi nhớ; giờ chạy thật nằm ở `scripts/tac_vu_cum.json`. `truong_ban` chỉ nhận: `username`, `mat_khau_tiktok`, `email`, `mat_khau_email`, `email_khoi_phuc`; số cột `tieu_de_ban` phải bằng số trường.
 3. Ghi số profile đọc vào `data/sheet_tt_us/profile_doc.txt`.
 4. Tạo folder còn thiếu (hỏi trước), qua `folders_create`.
 5. Ghi mục `## Hồ sơ máy (hỏi đáp <ngày>)` vào đầu `tasks/todo.md`: tóm tắt mọi câu trả lời (KHÔNG ghi mật khẩu).

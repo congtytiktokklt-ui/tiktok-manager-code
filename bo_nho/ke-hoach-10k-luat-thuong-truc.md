@@ -16,4 +16,4 @@ metadata:
 
 **Why:** 10 ngày mở 11 thí nghiệm, đóng 2, không áp gì → mất đà; follower đến từ video hit (số vé = bài × nick).
 
-**How to apply:** 19/12: đổi kênh tự động chạy task riêng 10:40+14:40 và đang A/B tới 27/12 ([[nick-dung-im-bien-phap-1912]]). Đổi kênh nick có fl ≥100 / nick bảo vệ / acc bán / tiền vẫn hỏi. Việc chỉ người dùng làm: token DeepSeek, proxy YouTube, mua nick. Code: scripts/tang_bai.py, doi_kenh_tu_dong.py (hook cuối dieu_tiet_bai.py). Thay phần "1 bài/ngày giữ luôn" trong [[hen-bat-lich-nick-moi]]; cập nhật [[muc-tieu-toi-cao-tang-fl]], [[nick-ngon-cam-doi-kenh]].
+**How to apply:** 19/12: đổi kênh tự động chạy task riêng 10:40+14:40 và đang A/B tới 28/12 ([[nick-dung-im-bien-phap-1912]]). Đổi kênh nick có fl ≥100 / nick bảo vệ / acc bán / tiền vẫn hỏi. Việc chỉ người dùng làm: token DeepSeek, proxy YouTube, mua nick. Code: scripts/tang_bai.py, doi_kenh_tu_dong.py (hook cuối dieu_tiet_bai.py). Thay phần "1 bài/ngày giữ luôn" trong [[hen-bat-lich-nick-moi]]; cập nhật [[muc-tieu-toi-cao-tang-fl]], [[nick-ngon-cam-doi-kenh]].

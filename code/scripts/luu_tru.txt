@@ -92,3 +92,4 @@ scripts/chia_acc_nord.py.bak_1012_nord
 scripts/tao_lo_3acc.py.bak_2611
 scripts/web_hieu_qua.py
 scripts/luot_ai.py
+tasks/prompt_thi_nghiem_kenh_nho.md

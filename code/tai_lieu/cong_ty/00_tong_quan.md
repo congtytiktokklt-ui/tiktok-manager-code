@@ -1,4 +1,4 @@
-# Sổ tay công ty — tổng quan (cập nhật 22/12/2026)
+# Sổ tay công ty — tổng quan (cập nhật 26/12/2026)
 
 ## 1. Mục đích (người dùng chốt 01/12)
 Xưởng nuôi nick TikTok khán giả Mỹ. **Thành phẩm** = nick đủ điều kiện:
@@ -9,6 +9,8 @@ Số quan trọng nhất **không phải số nick đang nuôi, mà là số nic
 Quy mô: hết 12/2026 khoảng 2.000–3.000 nick là trần cao; 10.000 là mục tiêu xa. Chi phí không theo dõi.
 
 > 06/12: chuẩn agency + vòng đánh giá liên tục (so máy, test-and-learn, "xong" đúng nghĩa): `05_quy_trinh_chuan.md`.
+
+**Đích đang chạy (23/12):** ít nhất 50 nick đạt 10.000 follow trước ~23/01/2027, không tính nick buff.
 
 ## 2. Ai làm gì (cập nhật 22/12 — bỏ sơ đồ 11 phòng cũ, đã gộp từ 11–12/12)
 | Ai | Việc | Giờ |
@@ -21,10 +23,11 @@ Quy mô: hết 12/2026 khoảng 2.000–3.000 nick là trần cao; 10.000 là m�
 Các task AI khác trong `tac_vu_ai/tac_vu_ai.json` đều có `tam_dung` (kể cả Bác sĩ điện thoại, bỏ từ 17/12). Tên phòng cũ trong tài liệu khác = 1 trong 2 AI trên.
 
 ## 3. Lịch vận hành chuẩn (NGUỒN DUY NHẤT — giờ thật nằm ở `scripts/tac_vu_cum.json`; tên task Windows giữ giờ cũ, đừng tin giờ trong tên)
-**Mỗi ngày:** 01:10 tự nâng cấp (`nang_cap.py`, 1 máy: AI soạn trên bản nháp, máy kiểm, chờ người dùng bấm Áp dụng ở Cần quyết) → 01:30 soát tích xanh → 03:30 sao lưu → 04:00 chép bản sao lưu của máy kia (`chep_sao_luu.py`) → 06:15 làm mới app → 07:00 buổi sáng (quét follower, đo view) → 09:30 bảng điểm cụm → 10:30 soi chỉ số Studio → 10:40 + 14:40 đổi kênh nick chết view → 10:45 + 13:10 điều tiết bài → 10:55 + 13:20 soi 0 view → 11:30 soát luật → **12:00 AI Vận hành** → **15:30 AI Tăng trưởng** → 16:30 đổi hồ sơ → 18:30 tìm kênh → 20:00 cập nhật trọng số → 22:30 Gemini xem video.
+**Mỗi ngày:** 01:10 tự nâng cấp (`nang_cap.py`, 1 máy: AI soạn trên bản nháp, máy kiểm, chờ người dùng bấm Áp dụng ở Cần quyết) → 01:30 soát tích xanh → 03:30 sao lưu → 04:00 làm mới app + chép bản sao lưu của máy kia (`chep_sao_luu.py`) → 04:30 buổi sáng (quét follower, đo view; 23/12 dời sớm để 7:40 có số mới) → 09:30 bảng điểm cụm → 10:30 soi chỉ số Studio → 10:40 + 14:40 đổi kênh nick chết view → 10:45 + 13:10 điều tiết bài → 10:55 + 13:20 soi 0 view → 11:30 soát luật → **12:00 AI Vận hành** → 12:30 soi key và đối thủ → **15:30 AI Tăng trưởng** → 16:30 đổi hồ sơ → 18:30 tìm kênh → 20:00 cập nhật trọng số → 22:30 Gemini xem video.
 **Vòng nghiên cứu:** 22:30 `mo_rong.py` tự chọn 1 chỗ đào (ngách đang lên / chủ đề lớn ít làm / ngách Gemini gợi ý) → Gemini tìm kênh → người dùng bấm Dùng/Bỏ → 15:30 Claude phản biện (`mo_rong.py phan-bien`) → web đếm nick đang dùng có lên không.
-**Lặp:** 30 phút kho chung (06–24h) · 30 phút tự xử lý khi đèn đỏ (`tu_xu_ly.py`: mục đỏ 2 lần kiểm liền → gọi AI sửa, ≤3 lần/ngày/máy) · 2 giờ cứu proxy YouTube (12 lần/ngày, người dùng chốt 22/12) · mỗi giờ canh app, thư ký, đăng bù bài lỗi (08–22h) · nhập nick mới 08:00 và 20:00 (người dùng chốt 22/12) · 2 giờ canh nick kẹt (07–23h).
+**Lặp:** 30 phút kho chung (06–24h) · 30 phút tự xử lý khi đèn đỏ (`tu_xu_ly.py`: mục đỏ 2 lần kiểm liền → gọi AI sửa, ≤3 lần/ngày/máy) · 5 phút canh đăng bài, chỉ bấm cứu proxy YouTube khi có chuỗi lỗi tải hoặc quá 2 giờ (trần 12 lần/ngày) · mỗi giờ canh app, thư ký, đăng bù bài lỗi (08–22h) · nhập nick mới 08:00 và 20:00 (người dùng chốt 22/12) · 2 giờ canh nick kẹt (07–23h).
 **Chủ nhật:** 00:30 soi toàn bộ Studio · 04:30 dọn rác (chỉ chuyển vào lưu trữ) · 15:10 dọn cache trình duyệt (thêm 1 lần thứ Tư 15:10).
+M2 chạy lệch vài phút tới 20 phút so với M1 (`lech_may`). M1 còn vài việc thử nghiệm riêng ngoài danh sách chung, xem bằng `Get-ScheduledTask`.
 **Web cho người dùng:** https://congty.kienhieu.id.vn (→ /app). Không đưa link localhost.
 
 ## 3b. 5 CHỈ SỐ CHÍNH (dòng đầu mọi báo cáo, cùng thứ tự)
@@ -41,7 +44,7 @@ Mọi đề xuất phải nói nó đẩy chỉ số nào.
 - Báo cáo chi tiết ở file; chat chỉ bản lọc.
 
 ## 4. Luật tiết kiệm token cho AI
-0. **Chọn model (08/12 người dùng):** Opus = ĐẦU ÓC (nghiên cứu, đánh giá, quyết định, so kết quả thí nghiệm: Phòng Nghiên cứu, Nội dung, Tối ưu, Trưởng ca tối, Giám đốc tuần/tháng, task so-ket-qua-*). Sonnet (hoặc Haiku cho việc rất đơn giản) = TAY CHÂN (báo cáo theo mẫu, đọc số, chạy script, quét lại, làm lại việc hỏng: Trưởng ca sáng, Kỹ thuật, Hồ sơ, phiên con chạy lại). KHÔNG dùng Fable. Model ghi ở `tac_vu_ai/tac_vu_ai.json` ("model"); app lưu model riêng từng máy → máy nào cũng phải tự đặt (`update_scheduled_task`). Task mới/phiên con: chọn theo luật này.
+0. **Chọn model:** Opus = nghĩ/quyết, Sonnet hoặc Haiku = chạy/quét, KHÔNG dùng Fable (08/12 người dùng). Riêng task hẹn giờ đều Opus (16/12: Sonnet kẹt chờ bấm cho phép). Model ghi ở `tac_vu_ai/tac_vu_ai.json`, app lưu riêng từng máy nên máy nào cũng phải tự đặt.
 1. Việc lặp lại → script. AI chỉ làm việc cần phán đoán.
 2. AI đọc `data/cong_ty/tom_tat.md` TRƯỚC (~50 dòng). Chỉ mở file chi tiết cho mục 🟡/🔴.
 3. Không đọc lại log dài, không in bảng to vào chat; chi tiết ghi file.
@@ -65,12 +68,5 @@ Mọi đề xuất phải nói nó đẩy chỉ số nào.
 - Trình duyệt cho đăng nhập/soi/nuôi 10.000 nick: 20–40 luồng → RAM 128 GB.
 - Kết luận: có thể chỉ cần **1–2 máy** (nâng RAM 128 GB + ổ 2 TB + cáp 1 Gbps) thay vì 5 máy như ước cũ. Chưa biết: app 1 bản có chịu 10.000 profile/1 DB không → kiểm khi qua 3.000.
 
-## 6. Việc tối ưu đang mở (giám đốc điều hành cập nhật mỗi CN; xong thì xoá dòng, ghi sổ quyết định)
-- (22/12) Ổ C mất ~11–20 GB/ngày do cache trình duyệt → đã có task dọn cache Chủ nhật 15:10.
-- Tồn 426 nick chưa đổi hồ sơ, đổi 40/ngày (~11 ngày) → đề xuất nâng 80/ngày.
-- Lỗi tải YouTube vẫn là lỗi đăng số 1 (đợt 05/12: 124 bài) → thêm proxy YouTube khi quá ~700 bài/ngày.
-- Chưa nick nào đủ 1k; #15 (883 fl) ~2 ngày nữa → chưa có bước tự đánh dấu nick đạt chuẩn giỏ hàng / xếp hạng bán.
-- Creator Rewards cần video >1 phút + nguyên bản → thí nghiệm Short 61–120s (chờ chỗ sau 11/12).
-- 130 nick đứng yên ≥7 ngày; nấu ăn/thú cưng/thể hình +fl thấp → Phòng Nội dung đề xuất đổi kênh, giám đốc chốt.
-- 141 dồn quân sự (6 nick gõ lặp) → theo dõi, đúng chốt 04/12 (không đổi hàng loạt).
-- (10/12 Phòng Nội dung) KHO CẠN chủ đề thắng: quân sự 0, hài 0, thiên nhiên 0 kênh dùng được (đã gán hết; kênh còn lại bị bỏ vì súng/reup/lệch nhãn) → nick mới đang rơi vào vẽ/nhà cửa/thể thao (+fl thấp). Đã thêm 30 từ khoá; nếu tìm kênh 23:00 vẫn ra 0 → cần đổi cách tìm (kênh nhỏ <50k theo kênh mẫu đang thắng).
+## 6. Việc đang mở
+Không ghi ở đây nữa (bản 05–22/12 đã lỗi thời). Xem web "Cần quyết" (`cho_duyet.py`) và cuối `tasks/todo.md`.

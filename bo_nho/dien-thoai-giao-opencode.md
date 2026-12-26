@@ -8,6 +8,9 @@ metadata:
   modified: 2026-12-15T09:44:42.175Z
 ---
 
+**(16/12) TẠM BỎ:** người dùng dặn bỏ qua mọi việc điện thoại ([[bo-qua-dien-thoai-tap-trung-nick-moi]]). Chỉ dùng tệp này khi họ tự nhắc tới điện thoại.
+
+
 Mọi vấn đề điện thoại (khoa hồi sức M2, C:\code\phone_tiktok) → giao opencode, Claude không tự mò sửa.
 
 **Why:** 15/12 người dùng nói "tất cả các vấn đề về phone bảo opencode xử lý hết, chỉ gửi nó câu lệnh đơn giản ngắn gọn" — tiết kiệm lượt Claude.

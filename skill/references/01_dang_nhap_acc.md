@@ -5,17 +5,17 @@
 - **Phase 2**: vào trang đăng nhập TikTok (`data/web.json`), điền **username TikTok** (07/12: điền email bị "Maximum number of attempts" ngay lần đầu; không có username mới dùng email) + mật khẩu TikTok, lấy mã 6 số trong hộp thư Outlook vừa đăng nhập ở Phase 1.
 Xong thì app có cookie + @ của acc. Acc mới chạy `--phase 12` (cả hai). Hotmail đã có email khôi phục và đã đăng nhập sẵn trong profile → chỉ `--phase 2`.
 
-**Điều kiện**: email của acc là **@hotmail.com** (tool kiểm khi nhập acc). Acc dùng email khác → không tự đăng nhập được, người dùng đăng nhập tay.
+**Điều kiện**: email của acc là **@hotmail.com** hoặc **@outlook.com** (tool kiểm khi nhập acc). Lô có mail khôi phục của shop (vd @fviainboxes.com) phải giữ cột đó khi nhập, thiếu thì Phase 1 bị bỏ qua. Acc dùng email khác → không tự đăng nhập được, người dùng đăng nhập tay.
 
 ## Bước 0 — Có profile trong app
-- Mỗi profile 1 acc, proxy đúng nước khán giả, mỗi profile 1 server proxy riêng nếu được.
+- Mỗi profile 1 acc, proxy đúng nước khán giả, mỗi profile 1 server proxy riêng nếu được (hết server Mỹ thì tối đa 2 nick/server, xem `06_nord.md`).
 - Ít profile: người dùng tạo tay trong app. Nhiều profile (Nord): bản mẫu `scripts/tao_lo_3acc.py <từ> <đến> --thu` (tên theo `tien_to_ten_profile` trong `data/cau_hinh.json`; sửa `ACC_THEO_DU`, `FOLDER_ID` trước — xem docstring).
 
 ## Bước 1 — Nhập acc, gán vào profile
 ```powershell
 cd "C:\code\du-an-tool-profile v2"
-python -X utf8 nhap_acc.py                 # mở trang web cục bộ 127.0.0.1; lưu vào data/lo_<...>.json
-python -X utf8 nhap_acc.py data/lo_2.json  # ghi vào file khác
+py -X utf8 nhap_acc.py                 # mở trang web cục bộ 127.0.0.1; lưu vào data/lo_<...>.json
+py -X utf8 nhap_acc.py data/lo_2.json  # ghi vào file khác
 ```
 - Người dùng dán nhiều dòng `user|mk_tiktok|email|mk_email|...` (cột 5 trở đi bỏ qua; acc của người dùng khác thứ tự thì Claude sắp lại cột trước khi dán) → **Tách acc** → gán profile ID (gõ tay hoặc "Điền liên tiếp từ ID") → **Lưu**.
 - Trang tự chặn: thiếu/trùng ID, trùng email, ID không có hoặc đã đăng nhập TikTok, acc đã đăng nhập ở profile khác.
@@ -25,7 +25,7 @@ python -X utf8 nhap_acc.py data/lo_2.json  # ghi vào file khác
 ## Bước 2 — Chạy đăng nhập
 ```powershell
 # Lô lớn (khuyên dùng): 2 profile song song, đóng sau mỗi profile, lỗi proxy tự chờ 15 phút thử lại tối đa 6 vòng
-python -X utf8 chay.py data/lo_<...>.json --phase 12 --cung-luc 2 --dong-sau --thu-lai-proxy 6
+py -X utf8 chay.py data/lo_<...>.json --phase 12 --cung-luc 2 --dong-sau --thu-lai-proxy 6
 # Chỉ 1 tài khoản proxy: --cung-luc 1
 # Hotmail đã có email khôi phục + đã đăng nhập sẵn trong profile: --phase 2
 ```
@@ -45,7 +45,7 @@ python -X utf8 chay.py data/lo_<...>.json --phase 12 --cung-luc 2 --dong-sau --t
 ## Xử lý lỗi đăng nhập
 | Thấy | Làm |
 |---|---|
-| Microsoft "too many times" / 429 | Bị chặn theo IP → `python -X utf8 scripts/doi_server_chan_ip.py --id=<id,...>` (xem kế hoạch) rồi thêm `--that`, chạy lại acc đó |
+| Microsoft "too many times" / 429 | Bị chặn theo IP → `py -X utf8 scripts/doi_server_chan_ip.py --id=<id,...>` (xem kế hoạch) rồi thêm `--that`, chạy lại acc đó |
 | "Password sign-in isn't available" | Chặn theo acc → chờ 1–2 ngày, chạy lại 1 lần. Không đổi server |
 | TikTok "Maximum number of attempts reached" | Nghỉ 1–2 giờ rồi chạy `--phase 2` |
 | Outlook đứng mãi ở màn logo | Proxy chậm / không tới máy chủ Microsoft → đổi server rồi chạy lại |
@@ -59,7 +59,7 @@ Chạy lại hàng loạt acc bị chặn: thử mẫu 15–20 acc trước, t�
 ## Đăng nhập lại profile "Login expired" (hết phiên)
 1. Lấy acc của profile đó từ `data/lo_*.json`, ghi ra `data/dang_nhap_lai_<ids>_<ddmm>.json` (cùng định dạng).
 2. Kiểm giờ đăng kế tiếp của profile còn xa (≥ 25 phút).
-3. `python -X utf8 chay.py data/dang_nhap_lai_<...>.json --phase 2 --cung-luc 1 --dong-sau`
+3. `py -X utf8 chay.py data/dang_nhap_lai_<...>.json --phase 2 --cung-luc 1 --dong-sau`
 4. Xác nhận bằng 1 bài đăng thử.
 
 ## Acc ĐÃ đăng nhập sẵn trong app từ trước (chưa qua tool)

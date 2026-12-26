@@ -1,5 +1,7 @@
 # Mục tiêu + trách nhiệm + hậu quả (09/12/2026)
 
+> (26/12) Mục tiêu số 09/12 và tên phòng đã cũ: đích hiện hành là 50 nick 10k tới ~23/01/2027, chỉ còn 2 AI (Vận hành, Tăng trưởng). Xử lý nick đứng im theo skill `references/03_hang_ngay.md` mục 5: tắt lịch là ĐỀ XUẤT, không tự làm.
+
 Người dùng 09/12: *"lúc nào cũng phải đi lên, việc nhiều acc đứng im là báo động, làm việc phải có hậu quả và mục tiêu thì mới đi lên được, như các công ty lớn."*
 
 Trước 09/12 công ty có báo cáo, có thí nghiệm, có kế hoạch 10k đã duyệt, nhưng **không ai chịu trách nhiệm về một con số**. Ví dụ: kế hoạch duyệt "nick qua 7 ngày lên 2 bài/ngày" mà 103 nick trưởng thành vẫn 1 bài; luật "tự đổi kênh nick chết view" đặt ngưỡng quá chặt nên mỗi ngày chỉ đổi 2 nick trong khi 64 nick đứng im.

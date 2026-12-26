@@ -18,4 +18,4 @@ Từ 01/12/2026 người dùng muốn không chỉ chấm chủ đề lớn mà 
 
 **Kết quả 01/12:** 1 ngách xấu (#68 Quick WW2 Facts, quân sự: bóp 6/7, max 1 view) + 2 yếu (#200, #115). Dữ liệu view còn mỏng (~2 ngày, quét 01/12 dừng sớm vì proxy) nên lọc ngách cần thêm ngày mới chắc — giống luật chấm chủ đề (≥3 ngày, ≥5 nick, xem [[thi-nghiem-newest-chong-trung]] về giữ post_order).
 
-**01/12 ĐÃ GẮN** vào task `danh-gia-cuoi-ngay` (bước B): mỗi đêm 21:30 tự chạy loc_ngach → ngách XẤU vào danh sách "đề xuất đổi kênh" cho duyệt (không tự đổi — luật vàng). loc_ngach tự lấy 3 file diem mới nhất (theo mtime) nên tự cuộn ngày. #68 sẽ được đề xuất đổi kênh tối nay chứ chưa tự đổi.
+**(26/12)** Task `danh-gia-cuoi-ngay` từng chạy việc này đã bỏ từ 12/12. Nay `cong_ty.py` và `kho_kenh.py` dùng kết quả lọc ngách, đổi kênh nick chết view do `doi_kenh_tu_dong.py` lo.

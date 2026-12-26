@@ -63,7 +63,7 @@ Sau khi chạy: kiểm lại mục 3, số phải gần đều; nếu có profil
 
 ## 6. Máy khác / máy mới hiểu và làm được
 
-Bộ code + skill + tài liệu được gộp tự động qua `scripts/kho_chung.py` (mỗi sáng). Máy khác nhận được:
+Bộ code + skill + tài liệu được gộp tự động qua `scripts/kho_chung.py` (30 phút/lần). Máy khác nhận được:
 - `scripts/chia_acc_nord.py` (dùng chung, đọc DB của chính máy đó);
 - `tai_lieu/nord/*` (REA + áp dụng điện thoại + module mẫu);
 - file này (`references/06_nord.md`) và dòng trỏ trong `SKILL.md`.
@@ -121,4 +121,4 @@ Lưu ý: API chỉ mở trong mạng nhà/Tailscale (web 8686 đã lọc IP). Sa
 
 ## 9. Câu chốt để trả lời người dùng
 
-"Tiktok Manager không tự chia acc Nord. Bộ script chia đều bằng `id % số acc`, mỗi profile 1 server riêng, giữ server khi chia. Mỗi máy tự chia pool của máy đó; code + tài liệu đã có trên các máy qua kho chung. Chia lại chỉ đổi user/pass, không đổi IP."
+"Tiktok Manager không tự chia acc Nord. Bộ script chia đều bằng `id % số acc`, ưu tiên mỗi profile 1 server riêng (hết server Mỹ thì tối đa 2 nick/server), giữ server khi chia. Mỗi máy tự chia pool của máy đó; code + tài liệu đã có trên các máy qua kho chung. Chia lại chỉ đổi user/pass, không đổi IP."

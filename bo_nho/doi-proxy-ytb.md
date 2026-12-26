@@ -14,4 +14,4 @@ Người dùng dặn (13/12): đổi proxy YouTube làm **ban đêm**: copy → 
 
 **How to apply:** việc làm sống lại danh sách đang có đã do `scripts/hoi_sinh_proxy_yt.py` tự chạy trên M1 (nhật ký `data/canh_app/log.txt`) — kiểm nhật ký đó trước khi bảo người dùng làm tay. Lô proxy MỚI (dòng có mật khẩu) Claude chỉ chuẩn bị file + kiểm, người dùng dán.
 
-16/12: lô mới M1 72 + M2 100, hạn 19/12; người dùng: chỉ nhắc ở máy 1 (scripts/theo_doi_proxy_yt.py, data/canh_app/proxy_lo_yt.json, trường "kem" ghi lô máy 2). Lô sau: `theo_doi_proxy_yt.py lo-moi <hạn> <tệp sao lưu cũ> --that`.
+16/12: lô mới M1 72 + M2 100, hạn 19/12; người dùng: chỉ nhắc ở máy 1 (scripts/theo_doi_proxy_yt.py, data/canh_app/proxy_lo_yt.json, trường "kem" ghi lô máy 2). Lô sau: `theo_doi_proxy_yt.py lo-moi <hạn> <tệp sao lưu cũ> --that`. (26/12: script theo_doi_proxy_yt.py đã cất, lô đó đã qua hạn; việc cứu proxy nay do `canh_dang.py` lo.)

@@ -23,9 +23,9 @@ Thứ tự cho 1 lô acc mới: đăng nhập xong (file 01) → tìm/chọn kê
 - **Chỉ nhận Shorts**. Theo `tim_99_link.py` và `tim_link_yt.py`, kiểm ít nhất 41 video dùng được, tối thiểu 10 video đạt 5.000 lượt xem và trung vị từ 5.000. Kho còn kiểm tối thiểu 30 Shorts, ngôn ngữ, khán giả và nội dung. Đọc ngưỡng đang chạy nếu có thay đổi. Không dùng video dài chia phần để bù.
 - Ưu tiên nguồn 20.000 đến dưới 100.000 người đăng ký khi chọn trong kho. Xác minh quyền sử dụng nội dung trước khi đăng.
 - Bỏ kênh tiêu đề lặp / chỉ có hashtag.
-- **Tránh chủ đề dễ bị TikTok gõ**: giải đua/thể thao lớn có bản quyền (MotoGP, F1, bóng đá giải lớn), clip streamer nổi tiếng, rượu, tin chính trị.
+- **Ngách dễ gãy** (giải thể thao lớn có bản quyền như MotoGP, F1, bóng đá giải lớn; cảnh phim hãng lớn; nhân vật thiếu nhi nổi tiếng; clip streamer nổi tiếng): không tự lấy, chỉ dùng khi người dùng tự bấm chọn. Thể thao, cắt phim, trẻ em nói chung vẫn làm (25/12). Tránh: rượu, tin chính trị.
 - **Không trùng** kênh nào đang dùng (sổ `data/kenh_youtube.json` + lịch trong app; có máy khác thì cả máy khác).
-- Số sub: không giới hạn.
+- Số sub không có trần, nhưng kênh ≥ 100k phải soát tích xanh trước.
 
 ### Kiểm tra kho
 - Dùng `py -X utf8 scripts/kho_kenh.py cho-duyet 20` để xem mẫu kênh. Luồng tìm nguồn dùng `data/tim_link_99/`. Đừng sửa danh sách từ khóa tìm tự động chỉ vì người dùng muốn nghiên cứu một ý tưởng.
@@ -35,7 +35,7 @@ Thứ tự cho 1 lô acc mới: đăng nhập xong (file 01) → tìm/chọn kê
 - Đánh dấu `bo` phải ghi đúng lý do riêng của kênh. Sai nhãn chủ đề thì sửa `kho_kenh_nhan_sua.json`, KHÔNG bỏ kênh (22/12: 59/246 kênh bỏ theo lô nhìn tiêu đề là kênh tốt).
 
 ### Kênh đã chết / hết video
-- `python -X utf8 scripts/kiem_rieng_tu.py` → kênh nguồn bị riêng tư (403) / bị xoá (404) → cần thay kênh.
+- `py -X utf8 scripts/kiem_rieng_tu.py` → kênh nguồn bị riêng tư (403) / bị xoá (404) → cần thay kênh.
 - `tinh_hinh_dang_bai.py` có mục "Hết video / còn < 9 video" → thay hoặc nạp thêm kênh trong ngày.
 
 ---
@@ -43,37 +43,37 @@ Thứ tự cho 1 lô acc mới: đăng nhập xong (file 01) → tìm/chọn kê
 ## 2.2 Lên lịch đăng
 
 ### Luật lịch
-- **2 bài/ngày/profile**, 2 slot cách nhau ~12 giờ, rải đều cả ngày (không dồn đêm).
-- Hai profile **chung server proxy cách nhau ≥ 20 phút**, **chung thành phố ≥ 5 phút**, **mỗi khung 3 phút tối đa 6 bài** toàn máy. Profile bật chia phần tính là chiếm 25 phút.
+- **Số bài/ngày**: nick mới ngâm 1 ngày sau khi gán kênh rồi 1 bài/ngày trong 7 ngày đầu; sạch thì máy tự lên 2 (`tang_bai.py`), nick đang nổ thử 3; bị bóp thì máy hạ về 1 (`dieu_tiet_bai.py`). 2 slot cách nhau ~12 giờ, rải đều cả ngày.
+- Hai profile **chung server proxy cách nhau ≥ 60 phút** (luật 16/12, `xep_gio.py`), **chung thành phố ≥ 5 phút**, **mỗi khung 3 phút tối đa 6 bài** toàn máy. Profile bật chia phần tính là chiếm 25 phút.
 - Không sửa lịch trong ±15 phút quanh giờ đăng của chính profile đó.
 
 ### Cấu hình chuẩn (qua API, `scripts/mcp.py`)
 ```python
 from mcp import may
 cfg = {'profile': pid, 'enabled': False, 'youtubeUrl': 'https://www.youtube.com/@Kenh/shorts', 'timeSlots': ['08:15', '20:40'],
-       'caption': '', 'hashtags': '', 'contentType': 'both', 'videoSource': 'youtube',
+       'caption': '', 'hashtags': '', 'contentType': 'short', 'videoSource': 'youtube',
        'useAiContent': True, 'aiTargetLang': 'en', 'postOrder': 'popular', 'minViews': 0, 'maxViews': 0,
-       'splitEnabled': False, 'splitMode': 'minutes', 'splitOverMinutes': 10, 'splitPartMinutes': 5,
-       'forceMinDuration': False, 'splitRandomOne': False}
+       'splitEnabled': True, 'splitMode': 'minutes', 'splitOverMinutes': 3, 'splitPartMinutes': 3, 'splitPartCount': 3,
+       'forceMinDuration': False, 'splitRandomOne': True}   # trần 3 phút: ≤3p đăng nguyên, dài hơn lấy 1 khúc 3p
 may.json_tool('schedule_save', cfg)                       # 1. lưu TẮT
-may.json_tool('schedule_import_channel', {'profile': pid, 'contentType': 'both'}, timeout=120)   # 2. nạp video (chạy nền trong app)
+may.json_tool('schedule_import_channel', {'profile': pid, 'contentType': 'short'}, timeout=120)   # 2. nạp video (chạy nền trong app)
 may.json_tool('schedule_get', {'profile': pid})           # 3. đọc lại: so từng trường + đếm video chờ
 # 4. bật: schedule_save với y nguyên cfg nhưng 'enabled': True → đọc lại lần nữa
 ```
-- `contentType` chỉ nhận `"video" | "short" | "both"` (KHÔNG phải `"shorts"`).
+- Lô nick mới: máy tự làm bằng `gan_kenh_moi.py`, đoạn trên chỉ để hiểu / sửa lẻ. `contentType` chỉ nhận `"video" | "short" | "both"` (KHÔNG phải `"shorts"`).
+- Nick có video tải sẵn trên máy: `videoSource` = `local` và `contentType` = `both` là ĐÚNG (tệp mp4 bị app xếp loại "video"), đừng sửa về `short`.
 - `useAiContent` cần token DeepSeek trong app; không có thì app báo `NO_TOKEN` → đặt `False` và tự điền caption/hashtag.
-- **Kênh chỉ dùng Shorts**: link `/shorts`. App khi nạp vẫn có thể đọc cả tab `/videos` → `scripts/nap68.py` có luồng diệt yt-dlp đọc `/videos` để chỉ lấy Shorts (bản mẫu: sửa danh sách đầu vào). Sau khi nạp, đếm `video_type` trong hàng chờ; lọt video dài thì `schedule_videos` action `clear` rồi nạp lại.
-- **Kênh chia phần** (ít Shorts, nhiều video dài): `'splitEnabled': True, 'splitMode': 'minutes', 'splitOverMinutes': 10, 'splitPartMinutes': 5`, nạp cả video dài.
+- **Kênh chỉ dùng Shorts**: link `/shorts`, nạp bằng `contentType: 'short'` (app chỉ đọc tab /shorts nhưng vẫn ghi nhãn `video_type='video'` → đừng đếm nhãn để kết luận "lọt video dài"). Nạp bằng `both` làm lịch bị lật sang `both` → phải lưu lại `short` khi bật. Lọt video dài thật thì `schedule_videos` action `clear` rồi nạp lại.
 - **Không chạy 2 lượt nạp cùng lúc.** Đang giờ đăng dày mà nạp xong thấy bài lỗi tải mới → dừng nạp (đọc kênh nhiều làm YouTube chặn proxy tải của app).
 - Thử tải 1–4 video đầu hàng chờ, hoặc đăng thật 1 bài bằng `schedule_trigger` (ĐĂNG THẬT — hỏi người dùng trước).
 - `schedule_enable` bật/tắt **cả máy hoặc cả folder**, không dùng cho từng profile. Bật cả folder phải loại acc đã bán + folder "tắt lịch", bật xong kiểm lại.
 
 ### Xếp giờ + kiểm luật
 - Xếp giờ: `scripts/xep_gio.py` (đọc docstring). Lô nhỏ: Claude tự chọn giờ trống rồi kiểm.
-- Kiểm (chỉ đọc): `python -X utf8 scripts/kiem_gian_cach_0311.py <id,id,...>` → không được có vi phạm mới. Cần `data/nord_thanh_pho_us.json` + `data/sheet_tt_us/nord_host_city.json` (bảng server Nord → thành phố; proxy không phải Nord thì thành phố để trống, chỉ kiểm chung server + khung 3 phút).
+- Kiểm (chỉ đọc): `py -X utf8 scripts/kiem_gian_cach_0311.py <id,id,...>` → không được có vi phạm mới. Cần `data/nord_thanh_pho_us.json` + `data/sheet_tt_us/nord_host_city.json` (bảng server Nord → thành phố; proxy không phải Nord thì thành phố để trống, chỉ kiểm chung server + khung 3 phút).
 
 ### Thay kênh cho profile đang chạy
-Bản mẫu `scripts/ap_dung_2411.py` (chép ra file mới, đổi đường dẫn bảng kế hoạch): mỗi nick sao lưu lịch → lưu TẮT kênh mới (giữ giờ cũ) → nạp → kiểm → thử tải → BẬT lại; né ±15 phút giờ đăng. Bảng kế hoạch: `{"<pid>": [ {handle, cid, ten, sub, quoc_gia, link, chia_phan, kho_that, ...} ]}` (phần tử đầu = kênh chính) + file `.tsv` cùng tên (cột: pid, @tiktok, handle, …, link ở cột 7).
+1 nick: `scripts/doi_kenh_1nick.py` (đọc docstring; THỬ trước, `--that` sau; nick bảo vệ bị chặn). Nick chết view thì `doi_kenh_tu_dong.py` tự làm hằng ngày. Cả lô theo bảng riêng: bản mẫu cũ `scripts/ap_dung_2411.py`. Các bước giống nhau: mỗi nick sao lưu lịch → lưu TẮT kênh mới (giữ giờ cũ) → nạp → kiểm → thử tải → BẬT lại; né ±15 phút giờ đăng. Bảng kế hoạch: `{"<pid>": [ {handle, cid, ten, sub, quoc_gia, link, chia_phan, kho_that, ...} ]}` (phần tử đầu = kênh chính) + file `.tsv` cùng tên (cột: pid, @tiktok, handle, …, link ở cột 7).
 
 ### Ghi sổ (bắt buộc)
 - Sao lưu rồi ghi `data/kenh_youtube.json` mục `phan_cong`: `{profile_id, tiktok, kenh, channel_id, ten_kenh, sub, ...}` — mỗi kênh chỉ thuộc 1 profile.
@@ -94,17 +94,17 @@ Bản mẫu `scripts/ap_dung_2411.py` (chép ra file mới, đổi đường d�
 ### Lệnh
 Bảng `.tsv` (dòng đầu tiêu đề, cột **Profile**, **Tên**, **@username**, **Bio**; cách nhau Tab hoặc `|`):
 ```powershell
-python -X utf8 scripts/kiem_at_trong.py data/doi_ho_so_<ddmm>.tsv --ghi      # @ còn trống không; trùng thì thử đuôi "duoi_at_thay_the" (cau_hinh.json, hỏi người dùng)
+py -X utf8 scripts/kiem_at_trong.py data/doi_ho_so_<ddmm>.tsv --ghi      # @ còn trống không; trùng thì thử đuôi "duoi_at_thay_the" (cau_hinh.json, hỏi người dùng)
 # Ít profile (1 luồng, nghỉ 60 giây/profile):
-python -X utf8 doi_ho_so.py data/doi_ho_so_<ddmm>.tsv --chi-kiem               # điền form rồi Cancel, không lưu
-python -X utf8 doi_ho_so.py data/doi_ho_so_<ddmm>.tsv --chi 93                 # đổi thật 1 profile
-python -X utf8 doi_ho_so.py data/doi_ho_so_<ddmm>.tsv                          # cả bảng
+py -X utf8 doi_ho_so.py data/doi_ho_so_<ddmm>.tsv --chi-kiem               # điền form rồi Cancel, không lưu
+py -X utf8 doi_ho_so.py data/doi_ho_so_<ddmm>.tsv --chi 93                 # đổi thật 1 profile
+py -X utf8 doi_ho_so.py data/doi_ho_so_<ddmm>.tsv                          # cả bảng
 # Nhiều profile (vài luồng, mỗi acc Nord 1 profile mở một lúc, tự né giờ đăng):
-python -X utf8 scripts/doi_hang_loat.py data/doi_ho_so_<ddmm>.tsv --luong 3 [--folder "<tên folder>"]
-python -X utf8 scripts/doi_hang_loat.py data/avatar_<ddmm>.txt --avatar --luong 4 --anh <thư mục ảnh <id>.jpg>
+py -X utf8 scripts/doi_hang_loat.py data/doi_ho_so_<ddmm>.tsv --luong 3 [--folder "<tên folder>"]
+py -X utf8 scripts/doi_hang_loat.py data/avatar_<ddmm>.txt --avatar --luong 4 --anh <thư mục ảnh <id>.jpg>
 # Sau lượt chạy:
-python -X utf8 scripts/check_info_lai.py     # cho app cập nhật @ mới (mỗi acc cách nhau >= 60 giây)
-python -X utf8 scripts/dem_ho_so.py          # đếm acc đã đổi @/tên/bio
+py -X utf8 scripts/check_info_lai.py     # cho app cập nhật @ mới (mỗi acc cách nhau >= 60 giây)
+py -X utf8 scripts/dem_ho_so.py          # đếm acc đã đổi @/tên/bio
 ```
 - Dừng êm `doi_hang_loat`: tạo tệp `data/DUNG_doi_hang_loat`; **xoá tệp này trước khi chạy lại**.
 - Kết quả: `<bảng>.ket_qua.jsonl`; chạy lại tự bỏ profile đã OK. Ô nào đã đúng thì không điền lại.

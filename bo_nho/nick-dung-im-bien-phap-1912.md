@@ -1,6 +1,6 @@
 ---
 name: nick-dung-im-bien-phap-1912
-description: "19/12 người dùng: phải có biện pháp cho TOÀN BỘ nick đứng im/lên chậm — đã gỡ kẹt luật tăng bài + đổi kênh; đổi kênh A/B, 21/12 dời ngày so về 24/12"
+description: "19/12 người dùng: phải có biện pháp cho TOÀN BỘ nick đứng im/lên chậm — đã gỡ kẹt luật tăng bài + đổi kênh; đổi kênh A/B, ngày so 28/12 (người dùng lùi hôm 23/12)"
 metadata:
   node_type: memory
   type: project
@@ -23,4 +23,6 @@ Người dùng thấy "quy trình hiện tại đang lỗi vô cùng" → muốn
 21/12 chiều người dùng thấy "27/12 lâu quá" → dời so A/B về **24/12** (`AB_DEN` trong doi_kenh_tu_dong.py) và thêm 57 nick M1 ≥30 video <10 FL (lẻ đổi kênh, chẵn giữ). Bỏ ra: 3 nick bảo vệ, 1 nick tắt lịch, 4 nick đã ở nhóm C. Nổ đột ngột (+≥50 fl/1 ngày khi <20 fl, ≥20 video) chỉ 4/1.892 nick-ngày (~0,2%).
 So nhóm M1 21/12 (≥20 video): nick <10 FL chỉ 3% có clip ≥10k và 0,4 fl/1000 view; nick 100–999 FL 65% có clip ≥10k, 2,0 fl/1000 view, đăng 16 bài/tuần vs 12; tuổi nick ngang nhau, không nick nào bị bóp (shadow 0%). → Khác biệt là clip nổ + tỉ lệ chuyển view→fl, không phải tuổi hay bị khoá.
 
-**How to apply:** 24/12 so +fl/ngày T vs C trong data/thi_nghiem_doi_kenh_1912.json (id lẻ đổi, id chẵn giữ) rồi quyết giữ/bỏ luật đổi kênh. Nick đứng im mà <7 ngày từ bài đầu là bình thường (tuổi nick là yếu tố mạnh nhất), đừng tính là lỗi. Liên quan [[ke-hoach-10k-luat-thuong-truc]], [[nick-ngon-cam-doi-kenh]], [[muc-tieu-toi-cao-tang-fl]].
+**(23/12)** người dùng lùi ngày so A/B sang **28/12** (`AB_DEN`), vì nhóm đổi mới 21/50 nick có số.
+
+**How to apply:** 28/12 so +fl/ngày T vs C trong data/thi_nghiem_doi_kenh_1912.json (id lẻ đổi, id chẵn giữ) rồi quyết giữ/bỏ luật đổi kênh. Nick đứng im mà <7 ngày từ bài đầu là bình thường (tuổi nick là yếu tố mạnh nhất), đừng tính là lỗi. Liên quan [[ke-hoach-10k-luat-thuong-truc]], [[nick-ngon-cam-doi-kenh]], [[muc-tieu-toi-cao-tang-fl]].

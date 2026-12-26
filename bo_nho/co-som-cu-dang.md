@@ -1,6 +1,6 @@
 ---
 name: co-som-cu-dang
-description: "14/12 người dùng chốt nick mới bị cờ sớm (0 view, không lên FYP) thì CỨ ĐĂNG + theo dõi, không tạm dừng — vì tạm dừng 3 ngày trước đó không cứu được nick nào"
+description: "Nick mới bị cờ sớm - 14/12 cứ đăng + theo dõi, 17/12 đổi ý với nick 0 view từ bài đầu (tắt lịch); không tự tắt tay, nick_chet.py lo"
 metadata:
   node_type: memory
   type: project

@@ -13,3 +13,5 @@ Việc chạy nền hoặc hẹn giờ (đăng nhập lô, tạo profile, giao o
 **Why:** 16/12 người dùng nói "chủ động báo kết quả nhé, không cần đợi tôi hỏi".
 
 **How to apply:** đặt lệnh nền chờ tới mốc rồi đọc log (tự đánh thức phiên), trả lời ngắn. Phiên/app phải còn mở — nói rõ điều đó.
+
+**Ngoại lệ (25/12): chat qua WEB** — trả lời xong là phiên kết thúc, KHÔNG được hứa "xong tôi báo". Chạy tách khỏi phiên, ghi dòng ĐANG CHẠY vào todo, chỉ chỗ xem trên web.

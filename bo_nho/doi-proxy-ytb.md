@@ -10,7 +10,7 @@ metadata:
 - 23/12 trách vì 39 proxy hỏng bị gỡ sau câu "xử lý hết đi": "cũng để hết đấy cho tôi chứ sao lại xoá, cùng lắm là dán ra đâu đó".
 - 25/12 cho chia dải 160.187: M1 giữ 7 cái, M2 nhận 6 cái.
 
-- 27/12: người dùng thêm vào M1 30 cổng proxy xoay 23.141.116.x (IP ra là IPv6 cùng dải 2602:f791), muốn máy tự xoay qua API khi bị chặn; chưa đưa API. Đo 00:10: 30/30 bị YouTube chặn, lô cũ cùng lúc 10/14 tải được.
+- 27/12: người dùng thêm vào M1 30 cổng proxy xoay 23.141.116.x (IP ra là IPv6 cùng dải 2602:f791), muốn máy tự xoay qua API khi bị chặn; nhà bán ProxyMart (IPv6 xoay), khoá API ở `data/bi_mat/proxymart.txt` M1, script `xoay_proxy_yt.py`. Xoay qua API được nhưng vẫn bị chặn: đo 2 lần đều 30/30 bị YouTube chặn, lô cũ 6/12 tới 10/14 tải được → đừng đề xuất mua thêm IPv6 của nhà này.
 
 **Why:** proxy là đồ họ bỏ tiền mua; số tụt mà không ai báo thì tưởng mất.
 **How to apply:** không gỡ khi chưa gật ĐÚNG việc đó; được gật thì chép cái gỡ ra tệp trên Desktop máy đó và báo số lượng + chỗ để. Không tự nâng trần 12. Đo 25/12: dải 160.187 tải được ~92%, 161.248 ~50–70%, 163.61 gần 0; đo lại bằng `do_proxy_yt_that.py` trước khi mua/gỡ vì YouTube đổi chặn theo ngày. Khi mọi proxy chết, app tự tải bằng IP máy → gỡ bớt có thể làm tệ hơn. Cách xử lý: skill `references/05_su_co.md`.

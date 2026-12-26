@@ -6215,6 +6215,36 @@
     "bang_chung": "Video hiển thị cảnh lính Mỹ lắp đạn và bắn súng máy trong thao trường quân sự, đúng ngách vũ khí.",
     "url": "https://www.youtube.com/watch?v=Szdxlh-UyiQ",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "military training and tactical operations",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Action-packed military exercise footage featuring soldiers in combat gear moving through a jungle environment.",
+    "goi_y_caption": "Intense tactical training with the U.S. Army! 🪖🇺🇸 #military #tactical #usarmy",
+    "ly_do": "The video shows high-energy military training footage from the official U.S. Army channel, which is great for faceless military-focused TikTok channels.",
+    "url": "https://www.youtube.com/watch?v=yNovjs0GV3E",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "military tactical training",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Fast-paced military action in a jungle training environment.",
+    "goi_y_caption": "Ready for action! 🪖🇺🇸 #military #tactical #usarmy",
+    "ly_do": "The video shows fast-paced US Army tactical training footage, perfect for a military-focused faceless TikTok account.",
+    "url": "https://www.youtube.com/watch?v=GAsUeFlQLIA",
+    "nguon": "gemini_api"
    }
   ],
   "luc": "2026-12-26T23:24:18",
@@ -69412,8 +69442,8 @@
   "cid": "UCvfqpaehdaqtkXPNhvJRyGA",
   "handle": "@DashCamOwnersAustralia",
   "ten": "Dash Cam Owners Australia",
-  "dat": true,
-  "diem": 8.0,
+  "dat": false,
+  "diem": 6.5,
   "chu_de_lon": "xe / may moc",
   "ngach_nho": "dashcam traffic violations",
   "faceless": true,
@@ -69422,8 +69452,8 @@
    "dangerous footage"
   ],
   "hook_3s": "Cyclists riding through a red light captured on dashcam.",
-  "goi_y_caption": "Red lights apply to everyone on the road! 🚴‍♂️ #dashcam #traffic #cyclists",
-  "ly_do": "Video ghi lại tình huống giao thông thực tế từ camera hành trình, phù hợp phát triển kênh.",
+  "goi_y_caption": "Red lights apply to cyclists too! 🚲🚦 #dashcam #traffic #cyclists",
+  "ly_do": "Video ghi lại cảnh lái xe lao xuống sông ngập nước nguy hiểm.",
   "gemini4": {
    "dat": true,
    "ly_do": "Clip dashcam thuc te xe lao xuong song ngap, tinh huong kich tinh de hut view.",
@@ -69510,7 +69540,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:32:57"
+  "luc": "2026-12-26T22:31:50"
  },
  "UC2vPsHEQ86SooeHEL0MPnWw": {
   "cid": "UC2vPsHEQ86SooeHEL0MPnWw",
@@ -69582,16 +69612,16 @@
   "cid": "UC5Hmh4CCBALqOfT0uaenFdA",
   "handle": "@CozyVillageWhispers-son",
   "ten": "Cozy Village Whispers",
-  "dat": false,
+  "dat": true,
   "diem": 8.0,
   "chu_de_lon": "do an",
-  "ngach_nho": "bắt cá và nấu ăn",
+  "ngach_nho": "bắt cá và chế biến món ăn đồng quê",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "cảnh dòng sông cạn lộ ra những con cá khổng lồ",
-  "goi_y_caption": "Bắt cá khủng ở sông cạn và nấu món ăn hấp dẫn cùng gia đình.",
-  "ly_do": "Ngách dễ gãy: Video sử dụng hình ảnh hoạt hình AI có thể bị giới hạn phân phối.",
+  "hook_3s": "cảnh dòng sông cạn lộ ra đàn cá lớn",
+  "goi_y_caption": "Bắt cá khổng lồ nấu ăn cùng gia đình siêu hấp dẫn!",
+  "ly_do": "Video nấu ăn đồng quê bằng đồ hoạ AI sinh động, thu hút người xem tốt.",
   "gemini4": {
    "dat": true,
    "ly_do": "Video hoạt hình AI ấm áp, âm thanh ASMR bắt mắt và không vi phạm quy tắc.",
@@ -69604,7 +69634,7 @@
     "can_nghe_loi": false
    }
   },
-  "de_gay": "Video sử dụng hình ảnh hoạt hình AI có thể bị giới hạn phân phối.",
+  "de_gay": "",
   "luat": 2512,
   "videos": [
    {
@@ -69676,7 +69706,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:33:37"
+  "luc": "2026-12-26T22:32:42"
  },
  "UC6xBhF4QYIPPF2_-ExZzd2w": {
   "cid": "UC6xBhF4QYIPPF2_-ExZzd2w",
@@ -69685,13 +69715,13 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "quan su",
-  "ngach_nho": "đấu súng quân sự",
+  "ngach_nho": "military combat footage",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "cảnh đấu súng căng thẳng trên đường phố",
-  "goi_y_caption": "Xe bọc thép của cartel tông thẳng vào lực lượng quân đội",
-  "ly_do": "Video ghi lại cảnh đấu súng thực tế giữa quân đội và cartel, phù hợp với chủ đề quân sự.",
+  "hook_3s": "",
+  "goi_y_caption": "Cartel rams a monster truck through army patrol.",
+  "ly_do": "Video quay cảnh quân sự thực tế, phù hợp làm nội dung faceless không vi phạm chính sách.",
   "gemini4": null,
   "de_gay": "",
   "luat": 2512,
@@ -69743,7 +69773,7 @@
     "nguon": "none"
    }
   ],
-  "luc": "2026-12-26T22:51:29"
+  "luc": "2026-12-26T22:33:55"
  },
  "UCUKAa1d4unH1NpydfJSPZog": {
   "cid": "UCUKAa1d4unH1NpydfJSPZog",
@@ -69756,12 +69786,12 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Ranking funniest light saber moments with grandma flashing",
-  "goi_y_caption": "Top funniest lightsaber moments that will make you laugh! 💀 #shorts",
-  "ly_do": "Video hài hước tổng hợp các khoảnh khắc lightsaber meme.",
+  "hook_3s": "Bật light saber hù dọa bà nội cực hài hước và lầy lội",
+  "goi_y_caption": "Top những khoảnh khắc light saber cười xỉu up xỉu down! #shorts #lightsaber #funny",
+  "ly_do": "Video hài hước tổng hợp các khoảnh khắc light saber giải trí tốt, không vi phạm chính sách.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Tổng hợp 5 khoảnh khắc trượt patin hài hước dạng bảng xếp hạng có meme và hiệu ứng âm thanh, không vi phạm tiêu chí và không có watermark.",
+   "ly_do": "Video tổng hợp 5 khoảnh khắc trượt patin hài hước kèm hiệu ứng âm thanh meme, không có watermark hay vi phạm.",
    "diem": 8,
    "tho": {
     "dat": true,
@@ -69843,7 +69873,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:52:32"
+  "luc": "2026-12-26T22:34:39"
  },
  "UCE9t6eRtO-r4ZTKmVPrnN-A": {
   "cid": "UCE9t6eRtO-r4ZTKmVPrnN-A",
@@ -69852,16 +69882,16 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "meo vat / DIY",
-  "ngach_nho": "nong nghiep truyen thong",
+  "ngach_nho": "nong nghiep doc dao",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Video mo dau bang cau hoi thac mac va hinh anh tha ca vao ruong lua rat sinh dong",
-  "goi_y_caption": "Nuoi ca trong ruong lua - Nghe nong nghiep co xua day thu vi #farming #fish #thiennhien #meovat",
-  "ly_do": "Video noi dung nong nghiep thu vi, hinh anh ro net, phu hop reup TikTok.",
+  "hook_3s": "Video mo dau bang hinh anh nguoi nong dan do ca vao ruong lua cung cau hoi thu vi.",
+  "goi_y_caption": "Nuoi ca trong ruong lua - Bi quyet nong nghiep co xua cua Trung Quoc #nongnghiep #khampha #shorts",
+  "ly_do": "Video noi dung ve nong nghiep doc dao, chat luong tot, phu hop de phat trien kenh TikTok.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video quay thuc te cach trong va thu hoach mia trang giong nhu cay than go, noi dung thu vi va de len xu huong.",
+   "ly_do": "Nội dung kiến thức nông nghiệp thú vị, hình ảnh thật dễ hiểu, có lồng tiếng tiếng Anh và không có watermark nặng.",
    "diem": 8,
    "tho": {
     "dat": true,
@@ -69943,7 +69973,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:53:40"
+  "luc": "2026-12-26T22:35:17"
  },
  "UCkw0vFV0RbboQUWg4iM744w": {
   "cid": "UCkw0vFV0RbboQUWg4iM744w",
@@ -70084,20 +70114,20 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "quan su",
-  "ngach_nho": "milsim arma 3 gameplay",
+  "ngach_nho": "Arma 3 gameplay",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Tên lửa bắn trúng máy bay chiến đấu trên bầu trời.",
-  "goi_y_caption": "Một khoảnh khắc mãn nhãn trong Arma 3 khi máy bay bị tên lửa hạ gục. #quan #su #game #arma3 #shorts",
-  "ly_do": "Video gameplay mô phỏng quân sự chất lượng cao, phù hợp để phát triển kênh faceless.",
+  "hook_3s": "Game chiến sự Arma 3 góc nhìn ống ngắm bắn hạ mục tiêu.",
+  "goi_y_caption": "Độ chính xác cực cao trong Arma 3. #arma3 #quanxu",
+  "ly_do": "Video gameplay quân sự từ Arma 3 phù hợp làm kênh faceless.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Clip game mô phỏng quân sự Arma 3 ngắn gọn, không lời, không vi phạm, có cảnh nổ nhưng nhịp chờ hơi chậm.",
-   "diem": 6,
+   "ly_do": "Video game Arma 3 góc nhìn ống ngắm nhiệt bắn tên lửa rõ nét, không có watermark hay lời thoại, không vi phạm quy tắc.",
+   "diem": 7,
    "tho": {
     "dat": true,
-    "kieu_noi_dung": "faceless_visual",
+    "kieu_noi_dung": "pov",
     "vi_pham": [],
     "co_watermark": false,
     "can_nghe_loi": false
@@ -70175,7 +70205,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:56:41"
+  "luc": "2026-12-26T22:36:00"
  },
  "UCp_o5yKduEDacPMAKpV8jwg": {
   "cid": "UCp_o5yKduEDacPMAKpV8jwg",
@@ -70307,15 +70337,15 @@
   "handle": "@DYKMediaa",
   "ten": "DYKM",
   "dat": true,
-  "diem": 8.0,
+  "diem": 8.5,
   "chu_de_lon": "quan su",
-  "ngach_nho": "phao binh",
+  "ngach_nho": "artillery and military equipment",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Qua trinh nap dan va khai hoa cua phao tu hanh Caesar.",
-  "goi_y_caption": "Suc manh phao tu hanh Caesar #military #technology #artillery",
-  "ly_do": "Video quan su hop le, khong co vi pham va phu hop reup TikTok.",
+  "hook_3s": "Quá trình nạp đạn và khai hỏa pháo tự hành Caesar diễn ra cực kỳ ấn tượng.",
+  "goi_y_caption": "Xem quy trình nạp đạn và khai hỏa pháo tự hành Caesar cực chuyên nghiệp! #military #technology #artillery",
+  "ly_do": "Video ngắn trình diễn vũ khí quân sự rõ nét, không vi phạm tiêu chuẩn nào.",
   "gemini4": {
    "dat": true,
    "ly_do": "Canh quay quan su that ve viec tha du xe thiet giap rat cuon hut, khong co watermark lon va khong vi pham quy tac.",
@@ -70400,26 +70430,26 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:58:31"
+  "luc": "2026-12-26T22:36:31"
  },
  "UCKSRz0GevsN30HDaz-ExKtw": {
   "cid": "UCKSRz0GevsN30HDaz-ExKtw",
   "handle": "@Kryptonian-8520",
   "ten": "Kryptonian",
   "dat": false,
-  "diem": 8.0,
-  "chu_de_lon": "the thao",
-  "ngach_nho": "kayaking",
+  "diem": 4.0,
+  "chu_de_lon": "me va be",
+  "ngach_nho": "kids and pets",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [
    "humiliating or dangerous footage of real children"
   ],
-  "hook_3s": "Things got serious when this kayaker flipped over",
-  "goi_y_caption": "Khoảnh khắc nghẹt thở khi chèo thuyền vượt thác #shorts #kayaking",
-  "ly_do": "Ngách dễ gãy: Video có sự xuất hiện của học sinh và trường học, có thể bị giới hạn nhẹ do bản quyền hình ảnh học đường.",
+  "hook_3s": "Học sinh đếm ngược để giáo viên đi trễ, và cái kết bất ngờ.",
+  "goi_y_caption": "Cú lừa đỉnh cao đến từ vị trí thầy giáo! 😂 #funny #shorts",
+  "ly_do": "Video quay trẻ em khóc và đang buồn, có thể gây tranh cãi về mặt quyền trẻ em.",
   "gemini4": null,
-  "de_gay": "Video có sự xuất hiện của học sinh và trường học, có thể bị giới hạn nhẹ do bản quyền hình ảnh học đường.",
+  "de_gay": "Video có trẻ em làm nhân vật chính.",
   "luat": 2512,
   "videos": [
    {
@@ -70493,7 +70523,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:58:43"
+  "luc": "2026-12-26T22:36:43"
  },
  "UCPziwO1v23xPp427UHM6jmQ": {
   "cid": "UCPziwO1v23xPp427UHM6jmQ",
@@ -70502,16 +70532,16 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "hai",
-  "ngach_nho": "vfx comedy",
+  "ngach_nho": "Sonic",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Nhân vật hoạt hình Sonic xuất hiện vui nhộn",
-  "goi_y_caption": "Sonic và những người bạn hài hước trong nhà!",
-  "ly_do": "Video hoạt hình hài hước giải trí tốt, không vi phạm chính sách.",
+  "hook_3s": "Nhân vật Sonic xuất hiện và chạy qua lại hài hước.",
+  "goi_y_caption": "Sonic chạy trốn siêu tốc độ! #sonic #haihuoc",
+  "ly_do": "Video hoạt hình ngắn hài hước về Sonic, không vi phạm chính sách.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video hai ngan dung VFX don gian khong vi pham, khong co watermark nen tang khac nhung chat luong edit kha cu va boi canh Viet Nam.",
+   "ly_do": "Video ghép hiệu ứng hài hước ngắn với búp bê Squid Game, không có vi phạm và không dính watermark.",
    "diem": 5,
    "tho": {
     "dat": true,
@@ -70593,7 +70623,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:59:28"
+  "luc": "2026-12-26T22:37:18"
  },
  "UCRNO-SGEQfl0iVmQ6f8Y85g": {
   "cid": "UCRNO-SGEQfl0iVmQ6f8Y85g",
@@ -70704,6 +70734,40 @@
     "de_gay": false,
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=nuyBlamHgLk",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "military weapons",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Soldier preparing and firing a mortar in a training area.",
+    "goi_y_caption": "Why Is This Soldier Sleeping Out Front? #military #mortar #army",
+    "ly_do": "Video quan su thuc te, khong co vi pham va phu hop reup TikTok.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=dyGCZcOZf0A",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "vũ khí hải quân",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "cận cảnh súng máy trên tàu chiến khai hỏa",
+    "goi_y_caption": "Sức mạnh của hệ thống vũ khí tự động trên tàu chiến hải quân Mỹ! ⚓🔥 #quanhu #military #usnavy",
+    "ly_do": "Video quay cận cảnh vũ khí hải quân hoạt động thực tế, phù hợp làm kênh quân sự.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=h4QUIc2-1YQ",
     "nguon": "gemini_api"
    }
   ],
@@ -70856,7 +70920,8 @@
     "dat": false,
     "kieu_noi_dung": "compilation",
     "vi_pham": [
-     "non-English spoken content"
+     "non-English spoken content",
+     "non-English spoken content required to understand"
     ],
     "co_watermark": false,
     "can_nghe_loi": true
@@ -70895,6 +70960,40 @@
     "de_gay": false,
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=GWKTOQbgboo",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "facts and statistics about human body",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video đặt câu hỏi về độ hiếm của cơ thể con người bằng các sự thật thú vị.",
+    "goi_y_caption": "Bạn có sở hữu đặc điểm nào hiếm này không? 🤯 #facts #shorts #viral",
+    "ly_do": "Video tổng hợp các sự thật thú vị về con người, phù hợp để phát triển kênh reup.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=PIHcmwO0Im4",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "su that thu vi",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "",
+    "goi_y_caption": "This man is actually faster than Usain Bolt in this unique sport! 😱 #facts #shorts",
+    "ly_do": "Video chia sẻ sự thật thú vị về vận động viên, không vi phạm chính sách.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=n_VjJIyP2Oo",
     "nguon": "gemini_api"
    }
   ],
@@ -70961,6 +71060,40 @@
     "de_gay": false,
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=MJ22I_FoQxI",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "military training",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Binh lính đang thực hiện bài tập bắn đạn cối.",
+    "goi_y_caption": "Huấn luyện cối đầu năm! #shorts #military",
+    "ly_do": "Video ghi lại cảnh huấn luyện quân sự thực tế, phù hợp làm nội dung faceless.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=eTsdLx53EUE",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "militar training",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video quan su hop le, khong vi pham chinh sach.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=y2sI8l24mq0",
     "nguon": "gemini_api"
    }
   ],

@@ -288,7 +288,8 @@ def _truc_tiep(tt):
     except Exception: ra["tri_duyet_mo"] = None
     try:
         import web_chat
-        ra["chat_chay"] = len(web_chat._chay)
+        import web_chat_gemini
+        ra["chat_chay"] = len(web_chat._chay) + len(web_chat_gemini._chay)   # 26/12: Gemini tim kenh mat vai phut → web cung phai doi no xong moi khoi dong lai
     except Exception: ra["chat_chay"] = 0
     ra["luc_live"] = time.strftime("%H:%M:%S")
     return ra

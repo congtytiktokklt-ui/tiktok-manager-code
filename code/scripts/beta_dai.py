@@ -16,6 +16,7 @@ import tai_truoc as tt
 from tai_truoc import doc, ghi, hoi
 KHO = os.path.join(DA, "data", "beta_dai"); TEP = os.path.join(KHO, "nick.json"); SO = os.path.join(KHO, "so.json"); KENH = os.path.join(KHO, "kenh.json")
 tt.KHO, tt.PX = KHO, os.path.join(KHO, "suc_khoe_proxy.json")
+DON = 179   # 26/12: clip tu no du dai duoc di mot minh toi 179 giay (app cat khuc tu 3 phut); ghep nhieu clip van toi da NHIEU
 NICK = (162, 490, 504, 594, 885); IT, NHIEU, NGAY_TRU, TRAN_PHUT, MAX_CLIP, MOI_LUOT = 72, 170, 2, 22, 9, 2   # MOI_LUOT bai/nick/luot de 5 nick deu co bai truoc
 CHI_CC = {"footagefarm", "allaccessconstruction", "mikedayconcrete", "mammothmountain", "solitudemountain", "fluidmasterinc", "flatroofdoctor", "azfloraeng", "growtheearth"}   # 25/12: kenh lay canh chi duoc lay video co giay phep Creative Commons
 PHU = {490: "mikedayconcrete", 504: "solitudemountain", 594: "flatroofdoctor", 885: "growtheearth"}   # 26/12: kenh chinh het bai moi lay kenh phu, khong tron 2 kenh trong 1 bai
@@ -58,14 +59,14 @@ def clip_con(p, url, so):
     bo = {r[0] for r in hoi("select video_id from channel_videos where profile_id=? and status not in ('pending','error')", (p,))} | {r[0] for r in hoi("select video_id from post_history where profile_id=? and result='success'", (p,))}
     bo |= set(so.get(str(p), {}).get("clip", {})) | set(doc(os.path.join(DA, "data", "tai_san", "so_video.json"), {}).get(str(p), {}))
     chi_cc = re.search(r"@([^/]+)", url)[1].lower() in CHI_CC
-    return sorted((v for v in kenh(url) if v["id"] not in bo and 5 <= v["giay"] <= NHIEU and (v.get("cc") or not chi_cc)), key=lambda v: -v["view"])
+    return sorted((v for v in kenh(url) if v["id"] not in bo and 5 <= v["giay"] <= DON and (v.get("cc") or not chi_cc)), key=lambda v: -v["view"])
 
 
 def chia(ds, dau=None):
     """Gom clip thanh bai du IT..NHIEU giay, giu thu tu view. Clip tu no da du dai thi di mot minh."""
     ra = []; dang = [dau] if dau else []; t = dau["giay"] if dau else 0; de = list(ds)
     while de:
-        i = next((i for i, v in enumerate(de) if t + v["giay"] <= NHIEU and (not dang or v["giay"] < IT)), None)
+        i = next((i for i, v in enumerate(de) if not dang or (t + v["giay"] <= NHIEU and v["giay"] < IT)), None)
         if i is None: dang, t = [], 0; continue
         v = de.pop(i); dang.append(v); t += v["giay"]
         if t >= IT: ra.append(dang); dang, t = [], 0

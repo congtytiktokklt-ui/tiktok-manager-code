@@ -1,89 +1,104 @@
 {
- "luc": "2026-12-26 18:35",
+ "luc": "2026-12-27 18:35",
  "that": true,
  "tu_khoa": [
   {
-   "chu_de": "meo vat - DIY",
-   "key": "bamboo creations toys balloon shorts"
-  },
-  {
    "chu_de": "quan su - chien tranh",
-   "key": "wwii army boots martens shorts"
-  },
-  {
-   "chu_de": "nha cua - xay dung",
-   "key": "first coat lime laths shorts"
-  },
-  {
-   "chu_de": "thien nhien - sinh ton",
-   "key": "autumn fishing hand shorts"
+   "key": "soldiers hear ease shorts"
   },
   {
    "chu_de": "meo vat - DIY",
-   "key": "home repair lifehacks shorts"
-  },
-  {
-   "chu_de": "quan su - chien tranh",
-   "key": "marines unleash m240b shorts"
+   "key": "bamboo toy happy shorts"
   },
   {
    "chu_de": "nha cua - xay dung",
-   "key": "construction pro tips shorts"
+   "key": "bespoke plaque commission full shorts"
   },
   {
    "chu_de": "thien nhien - sinh ton",
-   "key": "fishing carpfishing shorts"
+   "key": "catching fish home shorts"
   },
   {
    "chu_de": "quan su - chien tranh",
-   "key": "military army shorts"
+   "key": "military combat simulation shorts"
+  },
+  {
+   "chu_de": "meo vat - DIY",
+   "key": "heavy duty toggle shorts"
+  },
+  {
+   "chu_de": "nha cua - xay dung",
+   "key": "construction tips and tricks shorts"
   },
   {
    "chu_de": "thien nhien - sinh ton",
-   "key": "fishing rice paddy shorts"
+   "key": "fishing homefishing shorts"
   },
   {
    "chu_de": "quan su - chien tranh",
-   "key": "marine simulation firing shorts"
+   "key": "tactical gear test shorts"
+  },
+  {
+   "chu_de": "meo vat - DIY",
+   "key": "diytools toolhacks shorts"
+  },
+  {
+   "chu_de": "nha cua - xay dung",
+   "key": "satisfying drywall finishing shorts"
   },
   {
    "chu_de": "thien nhien - sinh ton",
-   "key": "fishing paddyfishing shorts"
+   "key": "primitive fishing skills shorts"
   },
   {
-   "chu_de": "quan su - chien tranh",
-   "key": "military javelin shorts"
+   "chu_de": "meo vat - DIY",
+   "key": "curved sink caulking shorts"
   },
   {
-   "chu_de": "thien nhien - sinh ton",
-   "key": "hand crank fishing shorts"
-  },
-  {
-   "chu_de": "quan su - chien tranh",
-   "key": "m240b live fire shorts"
+   "chu_de": "nha cua - xay dung",
+   "key": "smart building tools shorts"
   },
   {
    "chu_de": "thien nhien - sinh ton",
-   "key": "primitive river fishing shorts"
+   "key": "relaxing fishing shorts"
   },
   {
-   "chu_de": "quan su - chien tranh",
-   "key": "military weapon drill shorts"
+   "chu_de": "meo vat - DIY",
+   "key": "drywall corner hack shorts"
   },
   {
-   "chu_de": "thien nhien - sinh ton",
-   "key": "autumn river fishing shorts"
+   "chu_de": "meo vat - DIY",
+   "key": "toggle bolt trick shorts"
   },
   {
-   "chu_de": "quan su - chien tranh",
-   "key": "javelin missile simulator shorts"
-  },
-  {
-   "chu_de": "quan su - chien tranh",
-   "key": "military ration test shorts"
+   "chu_de": "meo vat - DIY",
+   "key": "ingenious tool gadgets shorts"
   }
  ],
  "da_cham": 60,
- "dat": 0,
- "kenh_dat": []
+ "dat": 2,
+ "kenh_dat": [
+  {
+   "cid": "UC5Q-gJQhcsC5DBjr3iLTbHQ",
+   "handle": "@CraftwithNaim",
+   "ten": "Craft with Naim",
+   "sub": null,
+   "trung_vi": 49000,
+   "chu_de_lon": "nghệ thuật/thủ công",
+   "ngach_nho": "ve tranh",
+   "key": "bamboo toy happy shorts",
+   "link": "https://www.youtube.com/@CraftwithNaim/shorts"
+  },
+  {
+   "cid": "UCs0I10G-oIitfWdbhQW_2dQ",
+   "handle": "@MulliganBrothersInterviews",
+   "ten": "Mulligan Brothers Interviews",
+   "sub": null,
+   "trung_vi": 8000,
+   "chu_de_lon": "quân sự",
+   "ngach_nho": "dac nhiem / seal / sas",
+   "key": "soldiers hear ease shorts",
+   "link": "https://www.youtube.com/@MulliganBrothersInterviews/shorts"
+  }
+ ]
 }

@@ -7446,6 +7446,25 @@
     "chu": "Chỉ 2 kênh dùng được, view thấp (6.800 và 9.800), Gemini chưa xem kỹ video nào. Nick mình quân đội chung đang tăng tốt (123/193 nick tăng) nhưng chỉ 0,59 follow/1.000 xem (22 nick); ngách huấn luyện/hậu cần chưa có số của mình.",
     "luc": "2026-12-27 15:42"
    }
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "Lướt YouTube tự do 27/12",
+   "trang_thai": "dang_chay",
+   "luc": "2026-12-27 22:56:02",
+   "ket_qua": "Bước 2/4 · Gemini lướt YouTube, vòng 3/5 · đã thấy 285 video, 189 kênh",
+   "chay_luc": "2026-12-27T22:56:04"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "Chủ đề lớn “xe nhỏ/cắm trại trong xe”: chia thành các ngách nhỏ mà nhiều kênh khác nhau đang có nhiều view với người xem Mỹ",
+   "trang_thai": "cho",
+   "luc": "2026-12-27 22:56:04",
+   "tu_chon": {
+    "kieu": "chu_de_lon",
+    "khoa": "xe nho / cam trai trong xe",
+    "vi_sao": "Cả các máy mới có 3 nick làm chủ đề này"
+   }
   }
  ]
 }

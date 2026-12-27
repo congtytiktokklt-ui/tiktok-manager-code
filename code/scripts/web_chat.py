@@ -479,6 +479,7 @@ CSS_CHAT = """
 main{padding:10px 10px 4px;display:flex;flex-direction:column}
 .cuoc{display:block;background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px;color:inherit;text-decoration:none;box-shadow:0 1px 2px #0000000d}
 .cuoc small{color:#64748b;display:block}.cuoc .xem{display:block;color:#475569;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:2px 0}
+.nhom{margin-bottom:8px}.nhom summary{padding:12px 14px;background:#e8eef3;border-radius:12px;font-weight:600;color:#334155;cursor:pointer}.nhom[open] summary{margin-bottom:8px}
 .tin{max-width:90%;width:fit-content;margin:5px 0;padding:10px 13px;border-radius:18px;white-space:pre-wrap;overflow-wrap:anywhere}
 .ban{margin-left:auto;background:#2563eb;color:#fff;border-bottom-right-radius:5px}.ai{background:#fff;border-bottom-left-radius:5px;box-shadow:0 1px 2px #0000000d}
 .tin.cho,.tin.tam{opacity:.6}.tin.cho .meta{color:#dbeafe}.tin.cho button{color:#fff;text-decoration:underline}
@@ -554,11 +555,18 @@ function ve(cho,viTri){const cuoi=k.scrollHeight-k.scrollTop-k.clientHeight<150;
   d.querySelectorAll('details[data-k]').forEach(x=>{if(x.dataset.k in mo)x.open=mo[x.dataset.k]})});
  while(noi.children.length>H.length)noi.lastChild.remove();
  dongHo();if(cuoi)k.scrollTop=k.scrollHeight}
+const theCuoc=c=>`<a class="cuoc" href="?c=${c.id}"><b>${c.tu_dong?'🤖 ':''}${e(c.tieu_de)}</b>${c.xem?`<span class="xem">${e(c.xem)}</span>`:''}<small>${new Date(c.sua*1000).toLocaleString('vi-VN')}${c.vi_tri?' · ⏳ chờ lượt số '+c.vi_tri:c.dang_chay?' · ⏳ đang chạy':c.loi?' · ⚠ lỗi':''}${c.so_tin>1?' · '+c.so_tin+' tin':''}</small></a>`;
+// 27/12: danh sach qua dai → chi hien 5 cuoc tu go moi nhat + cuoc dang chay/cho; con lai gom vao 2 muc bam moi mo (khong xoa)
+const moNhom={};
+function nhomDs(L){const song=c=>c.dang_chay||c.vi_tri,tay=L.filter(c=>!c.tu_dong),gan=new Set(tay.slice(0,5)),hien=L.filter(c=>song(c)||gan.has(c));
+ const nhom=(k,ten,M)=>{const l=M.filter(c=>c.loi).length;return M.length?`<details class="nhom" data-n="${k}"${moNhom[k]?' open':''}><summary>${ten} (${M.length})${l?' · ⚠ '+l+' lỗi':''}</summary>${M.map(theCuoc).join('')}</details>`:''};
+ return hien.map(theCuoc).join('')+nhom('cu','🕘 Chat cũ hơn',tay.filter(c=>!hien.includes(c)))+nhom('may','🤖 Máy tự làm',L.filter(c=>c.tu_dong&&!song(c)))}
+noi.addEventListener('toggle',ev=>{const n=ev.target.dataset&&ev.target.dataset.n;if(n)moNhom[n]=ev.target.open},true);
 function veDs(){if(cid)return;clearTimeout(hen);fetch(G+'/chat/api/ds',{cache:'no-store'}).then(r=>r.json()).then(L=>{if(cid||$('#nut').disabled)return;noi._chat=0;
  const so=L.filter(c=>c.dang_chay).length,cho=L.filter(c=>c.vi_tri).length;
  $('#taiChat').textContent=so+'/'+TOI_DA_CHAT+' cuộc đang chạy'+(cho?' · '+cho+' đang chờ':'');
  noi.innerHTML=(L.length?'':'<div class="nho" style="padding:8px 4px">Chưa có cuộc chat nào. Gõ bên dưới để bắt đầu.</div>')+
- L.map(c=>`<a class="cuoc" href="?c=${c.id}"><b>${c.tu_dong?'🤖 ':''}${e(c.tieu_de)}</b>${c.xem?`<span class="xem">${e(c.xem)}</span>`:''}<small>${new Date(c.sua*1000).toLocaleString('vi-VN')}${c.vi_tri?' · ⏳ chờ lượt số '+c.vi_tri:c.dang_chay?' · ⏳ đang chạy':c.loi?' · ⚠ lỗi':''}${c.so_tin>1?' · '+c.so_tin+' tin':''}</small></a>`).join('')}).catch(()=>{if(!cid)$('#taiChat').textContent='Chưa tải được danh sách. Đang thử lại…'}).finally(()=>{if(!cid)hen=setTimeout(veDs,10000)})}
+ nhomDs(L)}).catch(()=>{if(!cid)$('#taiChat').textContent='Chưa tải được danh sách. Đang thử lại…'}).finally(()=>{if(!cid)hen=setTimeout(veDs,10000)})}
 let lanTai=0;
 function tai(){if(!cid)return;const lan=++lanTai;clearTimeout(hen);const tu=Math.max(0,ds.length-1);
  fetch(G+'/chat/api/cuoc?id='+cid+'&tu='+tu,{cache:'no-store'}).then(r=>r.json()).then(c=>{if(lan!==lanTai)return;if(c.bay_gio)lech=Date.now()/1000-c.bay_gio;

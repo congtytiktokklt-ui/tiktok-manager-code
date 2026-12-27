@@ -18,6 +18,7 @@
 - 🔶 Độ dài tự nó không hại tới 3 phút. Kém thật là: trên 3 phút, có chữ "Part", video dài cắt khúc. (06/12)
 - ❌ Khán giả Pháp, Anh: 42 nick Pháp +0,20 follow/ngày, 7 nick Anh 0. (08/12)
 - 🔶 Đổi kênh nick chết view: 09–18/12 chưa thấy hơn không đổi (0,93 so với 0,85). A/B `doi_kenh_1912` so ngày 28/12.
+- ❌ Kênh nguồn lớn bị "Trùng" nhiều hơn: nay 0,5% (<50k sub, 7.758 video) / 0,6% / 0,9% (từ 200k, 1.114 video). Kênh từ 200k kém ở chỗ khác: 14,7% bài đạt 1.000 xem so với 25–27%. (27/12)
 - 🔶 "Popular" thực ra đang đăng video mới nhất trước (từ 10–11/12 app nạp Shorts với view = 0). (22/12)
 
 ## Nick mới, nick đứng, nick bị bóp

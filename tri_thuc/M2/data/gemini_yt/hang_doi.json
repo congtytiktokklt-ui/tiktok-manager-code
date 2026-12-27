@@ -7450,21 +7450,753 @@
   {
    "kieu": "chu_de",
    "noi_dung": "Lướt YouTube tự do 27/12",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "luc": "2026-12-27 22:56:02",
-   "ket_qua": "Bước 2/4 · Gemini lướt YouTube, vòng 3/5 · đã thấy 285 video, 189 kênh",
-   "chay_luc": "2026-12-27T22:56:04"
+   "ket_qua": "Gemini tự lướt 408 video, làm 40 lượt tìm/mở/xem · Tìm 241 kênh · 32 kênh đã xét trước đây (12 qua lọc) · Bỏ 34 kênh ít view/ít Shorts · 0 kênh khác kiểu · Xem video 15 · Đề xuất 1 · Chỉ tham khảo 12 · Lệch đề 2 · Chưa kiểm được 0",
+   "chay_luc": "2026-12-27T22:56:04",
+   "ten_gon": "Lướt YouTube tự do 27/12",
+   "hop_luat": true,
+   "nhan_xet": "",
+   "tu_khoa": [],
+   "de_bai": "Các kiểu Shorts đang lên mạnh gần đây với người xem Mỹ, không cần lộ mặt, xem hiểu bằng hình hoặc tiếng Anh. Chủ đề nào cũng được, miễn nhiều kênh khác nhau cùng đang có nhiều view.",
+   "thong_ke": {
+    "ung_vien": 241,
+    "da_biet": 32,
+    "co_san": 12,
+    "it_view": 34,
+    "loai_tieu_de": 0,
+    "da_xet": 15,
+    "dat": 1,
+    "tham_khao": 12,
+    "lech": 2,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 15
+   },
+   "bo_vi": [
+    {
+     "handle": "@3d_eyee",
+     "ly_do": "Video hoat hinh 3D so sanh cap bac canh sat An Do nhung loi thuyet minh bang tieng Hindi nen khong dap ung yeu cau xem hieu bang hinh hoac tieng Anh."
+    },
+    {
+     "handle": "@imagine_how",
+     "ly_do": "Đã xem khung hình hoạt hình 3D minh họa cách dùng đèn hazard trong sương mù và nghe thấy lời thuyết minh hoàn toàn bằng tiếng Hindi nhắm tới người xem Ấn Độ, không phù hợp yêu cầu "
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCwowu0Obc6YlC1Q_666bBAw",
+     "handle": "@kairoranks11",
+     "ten": "@kairoranks11",
+     "sub": 106000,
+     "trung_vi": 94000,
+     "diem": 8.0,
+     "ngach": "xep hang may bay giay",
+     "de_gay": "",
+     "bang_chung": [
+      "Video dạng compilation xếp hạng 9 pha phóng máy bay giấy ngoài đời thực, không lộ mặt, có thuyết minh tiếng Anh và xem hiểu bằng hình ảnh.",
+      "Video dạng ranking không lộ mặt tổng hợp các pha fail ở hồ bơi kèm thuyết minh tiếng Anh và hiệu ứng âm thanh hài hước, khớp với yêu cầu Shorts đang lên cho ngư"
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UCQZXOa6pTvcq6F0ok8JgJzQ",
+     "handle": "@outdoorshub",
+     "ten": "@outdoorshub",
+     "sub": 122000,
+     "trung_vi": 48500,
+     "diem": 8.0,
+     "ngach": "meo dung chan giu nhiet sinh ton",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh một người đàn ông trong rừng tuyết hướng dẫn cách buộc chăn giữ nhiệt khẩn cấp chỉ bằng hình ảnh, không cần lời nói.",
+      "Cảnh quay người dùng dây thừng buộc vào cây để đỡ khúc gỗ rồi cưa và chẻ củi, chỉ có tiếng động tự nhiên nên xem hiểu hoàn toàn bằng hình."
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@outdoorsurvivalhub"
+    },
+    {
+     "cid": "UCFsQFFRSqzuhcAfJILPIWFA",
+     "handle": "@rankingvid-t3i",
+     "ten": "@rankingvid-t3i",
+     "sub": 572000,
+     "trung_vi": 1800000,
+     "diem": 8.0,
+     "ngach": "ranking street moments",
+     "de_gay": "",
+     "bang_chung": [
+      "Video là dạng tổng hợp xếp hạng các tình huống hài hước ngoài đường phố với voiceover tiếng Anh, không lộ mặt, đúng kiểu Shorts đang thịnh hành với người xem Mỹ",
+      "Video la dang compilation xep hang 9 khoanh khac dau vat hai huoc khong lo mat, hieu bang hinh anh va giong doc tieng Anh, phu hop yeu cau."
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@rankingvdo?_t=ZN-8zqQwLbrwJC&_r=1"
+    },
+    {
+     "cid": "UC1WBjYTvUAm3PyZ5TqIAuyQ",
+     "handle": "@GJANSH",
+     "ten": "@GJANSH",
+     "sub": 124000,
+     "trung_vi": 5150,
+     "diem": 7.0,
+     "ngach": "thong tac vu mo / dung cu co khi",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay can canh tay dung dung cu thong vu mo bi tac tren o bi may moc, khong lo mat, xem hieu bang hinh va tieng Anh, dung voi yeu cau nghien cuu.",
+      "Video quay cận cảnh tay thao tác lắp đầu chuyển đổi cho kích rơ-moóc để chạy bằng máy khoan, không lộ mặt và có thuyết minh tiếng Anh."
+     ],
+     "ly_do": "đã có TikTok @gjansh10 (65,900 follow)"
+    },
+    {
+     "cid": "UC70jasSXke5M8Zs0WM0gIeA",
+     "handle": "@SandCalligrapher",
+     "ten": "@SandCalligrapher",
+     "sub": 142,
+     "trung_vi": 11000,
+     "diem": 8.0,
+     "ngach": "sand calligraphy ASMR",
+     "de_gay": "",
+     "bang_chung": [
+      "Cảnh quay bàn tay dùng dụng cụ gạt cát trắng trên nền tối để viết chữ Merry Christmas kèm âm thanh ASMR, không lộ mặt và xem hiểu ngay bằng hình ảnh.",
+      "Video quay can canh tay dung dung cu gat cat mau de viet chu Christmas va ve trai tim kem tieng ASMR, dung kieu Short khong lo mat xem hieu ngay bang hinh."
+     ],
+     "ly_do": "kênh Nam Á (Pakistan)"
+    },
+    {
+     "cid": "UCcT4Q_VWnWbAnWEDeYAIXtw",
+     "handle": "@FoodLand.official23",
+     "ten": "@FoodLand.official23",
+     "sub": 1000000,
+     "trung_vi": 39000,
+     "diem": 7.5,
+     "ngach": "am thuc duong pho / dua hiem",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay canh nguoi ban o cho go va mo qua dua hiem co com dua day mem, xem hieu hoan toan bang hinh anh va am thanh.",
+      "Video quay cận cảnh công nhân chợ Thái Lan gọt vỏ và nạo ruột bí đỏ bằng dụng cụ chuyên dụng, xem hiểu hoàn toàn bằng hình và không lộ mặt nói chuyện."
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@foodlandproduction"
+    },
+    {
+     "cid": "UCEAsQjzr3CUxi_TmWnEtZkA",
+     "handle": "@sillyinventor",
+     "ten": "@sillyinventor",
+     "sub": 250000,
+     "trung_vi": 99500,
+     "diem": 8.0,
+     "ngach": "chế tạo tai nghe không dây siêu nhỏ từ vỏ hạt dẻ cười",
+     "de_gay": "",
+     "bang_chung": [
+      "Cảnh quay cận tay hàn mạch điện tử và lắp ráp tai nghe không dây bên trong vỏ hạt dẻ cười kèm nhạc nền, không lộ mặt và xem hiểu hoàn toàn bằng hình.",
+      "Video quay cận cảnh đôi tay chế đèn pin móc khóa từ vỏ pin Duracell bằng mạch sạc, đèn LED và hàn thiếc, không lộ mặt và dễ hiểu bằng hình cùng chữ tiếng Anh ng"
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCJfNJmcv6LXCDsaa2kB_-7A",
+     "handle": "@MaviGadgets",
+     "ten": "@MaviGadgets",
+     "sub": 15900,
+     "trung_vi": 45000,
+     "diem": 6.5,
+     "ngach": "bep gas don / do gia dung tien ich",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh người mở hộp, lắp dây gas, bật lửa xanh và gắn kiềng chắn gió cho bếp gas đơn, hoàn toàn hiểu bằng hình ảnh và âm thanh tự nhiên.",
+      "Video quay cảnh giường bệnh đa năng tự động xoay và nâng hạ người nằm, không cần lời nói và hiểu ngay bằng hình ảnh."
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com%2F%40mavigadget"
+    },
+    {
+     "cid": "UCEuTHPqwI-dF0RX21pHPCXg",
+     "handle": "@moveak147",
+     "ten": "@moveak147",
+     "sub": 132000,
+     "trung_vi": 419500,
+     "diem": 8.0,
+     "ngach": "co che khoa cua thong minh",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cận bàn tay dùng chìa khóa kim loại mở ổ khóa cơ thông minh bên trong cửa, không lộ mặt, không cần nghe lời.",
+      "Thấy cảnh tàu vỏ lãi màu vàng phóng nhanh trên kênh rạch miền Tây kèm chữ tiếng Anh 'Venice at home' và nhạc nền sôi động, không cần lộ mặt vẫn dễ hiểu."
+     ],
+     "ly_do": "đã có TikTok @moveak147 (Moveak147, 4 follower, 15 video)"
+    },
+    {
+     "cid": "UCZxclQWik0mhrRUYFPJ3HEA",
+     "handle": "@logibunn",
+     "ten": "@logibunn",
+     "sub": 44300,
+     "trung_vi": 28000,
+     "diem": 9.0,
+     "ngach": "3D engineering explainer",
+     "de_gay": "",
+     "bang_chung": [
+      "Video dạng hoạt hình 3D không lộ mặt, thuyết minh và phụ đề tiếng Anh giải thích dễ hiểu nguyên lý hoạt động của máy bơm dầu (pumpjack), đúng dạng Shorts đang l",
+      "Video hoạt hình 3D không lộ mặt giải thích cách lắp ráp và nguyên lý khí động học của xe F1 cho người xem Mỹ, xem hiểu bằng hình và phụ đề/lời tiếng Anh."
+     ],
+     "ly_do": "ít video dùng được (35 Shorts + 0 video dài)"
+    },
+    {
+     "cid": "UCJk8viE5N8gl3JKn1FjTC5w",
+     "handle": "@AI-Construction-3M",
+     "ten": "@AI-Construction-3M",
+     "sub": 24400,
+     "trung_vi": 7400,
+     "diem": 8.0,
+     "ngach": "3D engineering construction",
+     "de_gay": "",
+     "bang_chung": [
+      "Video dùng đồ họa 3D không lộ mặt kèm thuyết minh và phụ đề tiếng Anh giải thích từng bước xây đập vây (cofferdam) dưới sông, rất đúng kiểu Shorts đang lên cho ",
+      "Video mô phỏng 3D không lộ mặt về cách đài cọc truyền tải trọng và chống chọc thủng, có phụ đề và thuyết minh tiếng Anh dễ hiểu."
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@aiconstruction3m1"
+    },
+    {
+     "cid": "UCmUoyBXUkwTC-P0znRmPkIA",
+     "handle": "@MartyRankz",
+     "ten": "@MartyRankz",
+     "sub": 2,
+     "trung_vi": 239500,
+     "diem": 8.0,
+     "ngach": "ranking do sac ben / dao keo",
+     "de_gay": "",
+     "bang_chung": [
+      "Video khong lo mat dang xep hang 5 clip dao/vat dung cat sac ben voi hieu ung am thanh va hinh anh meme, xem hieu hoan toan bang hinh anh.",
+      "Video là dạng Short xếp hạng 4 món quà Giáng sinh hài hước không lộ mặt, có lồng tiếng Anh và hiệu ứng âm thanh meme, đúng định dạng đang thu hút người xem Mỹ."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UC8gew-znaaBaCwq8rgSscgg",
+     "handle": "@teamdeam",
+     "ten": "@teamdeam",
+     "sub": 1080000,
+     "trung_vi": 555500,
+     "diem": 8.0,
+     "ngach": "roblox story",
+     "de_gay": "",
+     "bang_chung": [
+      "Video là hoạt hình Roblox kể chuyện tình bạn dễ thương bằng tiếng Anh có phụ đề từng từ trên màn hình, đúng kiểu Shorts không lộ mặt phổ biến với người xem Mỹ.",
+      "Video hoạt hình Roblox kể chuyện tình cảm học đường bằng giọng đọc và phụ đề tiếng Anh, không lộ mặt, đúng dạng Shorts đang thịnh hành với người xem Mỹ."
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@teamdeam11"
+    }
+   ],
+   "bai_hoc": {
+    "tom_tat": "Hiện có 4 kiểu Shorts không lộ mặt, dễ hiểu bằng hình hoặc tiếng Anh đang có nhiều kênh cùng đạt view lớn: xếp hạng kiểu \"Ranking...\", kể chuyện hoạt hình Roblox, hoạt hình 3D mô phỏng vật lý ngắn không lời và hoạt hình 3D giải thích kỹ thuật/giả định. Trong đó, nhóm kênh hoạt hình 3D mô phỏng vật lý và Roblox story sạch nhất (xem mẫu không thấy watermark), còn nhóm Ranking view rất cao nhưng nhiều kênh gốc dùng clip cắt ghép và có watermark. Lưu ý dữ liệu mới chỉ soi sâu một vài video mẫu của từng kênh nên chưa đủ kết luận chắc chắn kiểu nào cũng sẽ lên mạnh.",
+    "cong_thuc": [
+     {
+      "ten": "Xếp hạng khoảnh khắc (Ranking)",
+      "vi_sao": "Xếp 6 clip ngắn hài hước hoặc bất ngờ từ thấp lên cao (Level 1 đến Level 6), giữ bảng xếp hạng 1–6 bên trái màn hình khiến người xem tò mò chờ hạng 1. Nhiều kênh cùng đạt hàng chục triệu view như MrPurifiedWater (7 video từ 34M đến 82,8M, riêng \"Ranking Best Of Snowball Fights\" đạt 47,15M), Xavero Ranks (50,6M) và Anim",
+      "vi_du": [
+       {
+        "id": "jg7YcEzMg9k",
+        "ten": "Ranking Best Of Snowball Fights",
+        "view": 47148457
+       },
+       {
+        "id": "diL6FN0zy30",
+        "ten": "Ranking FUNNIEST PRANKS EVER 💀🗿",
+        "view": 50636365
+       },
+       {
+        "id": "ydncLPvMGJ4",
+        "ten": "Ranking Best Hamster Moments",
+        "view": 50410237
+       }
+      ]
+     },
+     {
+      "ten": "Hoạt hình 3D mô phỏng vật lý ngắn không lời",
+      "vi_sao": "Đặt ngay một câu hỏi hình ảnh ở giây đầu rồi biến đổi liên tục theo quy luật dễ hiểu mà không cần lời thoại, như \"When does a star become a saw?\" của CL_Animationz (72,99M view, 20 giây) từ ngôi sao 5 cánh lăn tách dần thành lưỡi cưa 100 răng cắt gỗ rồi lặp vòng. Kênh CL_Animationz (66,8K sub, median 125,6K) có 6 video",
+      "vi_du": [
+       {
+        "id": "Xq3042ZVzlY",
+        "ten": "When does a star become a saw? ⭐",
+        "view": 72988090
+       },
+       {
+        "id": "CdumlRZ4lE4",
+        "ten": "Never Grow Your Goldfish In A Lake",
+        "view": 24011233
+       },
+       {
+        "id": "jj32su5sFaQ",
+        "ten": "Can The Smartest Man Alive Survive The Titanic?",
+        "view": 20984032
+       }
+      ]
+     },
+     {
+      "ten": "Kể chuyện hoạt hình phong cách Roblox",
+      "vi_sao": "Dùng đồ họa Roblox quen thuộc với người trẻ Mỹ để kể chuyện giả tưởng kịch tính bằng tiếng Anh rõ ràng, có cú ngoặt ở cuối như \"The Pit Always Keeps One\" của PurpleHat (20,26M view, 137 giây, không watermark). Nhiều kênh cùng lên đều tay: PurpleHat (median 158,9K, 3 video 10,6M–20,3M), OddlyBlox (30,4K sub, 6 video 1,2",
+      "vi_du": [
+       {
+        "id": "i_owIamTSEc",
+        "ten": "The Pit Always Keeps One 🕳️  #roblox #robloxstory",
+        "view": 20255356
+       }
+      ]
+     },
+     {
+      "ten": "Hoạt hình 3D giải thích cơ khí, kỹ thuật, khoa học",
+      "vi_sao": "Mở đầu bằng cảnh so sánh hoặc tình huống trực quan (đào rãnh quanh nhà, đặt hai tấm thép và nhôm dưới mỏ cắt, hút cạn nước biển), sau đó liên tục đặt câu hỏi và giải quyết từng bước bằng hình 3D kèm giọng đọc và phụ đề tiếng Anh. Cách này giúp kênh nhỏ vẫn bứt phá: Easy Explainer (14.800 sub, 6 video 1,69M–6,55M), Mari",
+      "vi_du": [
+       {
+        "id": "LZtXQOU2-9s",
+        "ten": "How Could You Build a Shark Aquarium Around Your House? 🦈",
+        "view": 6555048
+       },
+       {
+        "id": "SLcgoAWJlAc",
+        "ten": "Why Not Just Drink The Ocean? #shorts #technology",
+        "view": 2385096
+       },
+       {
+        "id": "et0jBrOaRUs",
+        "ten": "Why Can a Cutting Torch Slice Through Steel but Struggle With Aluminum?#3danimat",
+        "view": 1036524
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Hoạt hình 3D mô phỏng vật lý lặp vòng ~20 giây không lời (như CL_Animationz) — không rào cản ngôn ngữ, xem hiểu ngay bằng hình, mẫu đã kiểm tra không có watermark.",
+     "Kể chuyện giả tưởng kiểu Roblox bằng tiếng Anh (như PurpleHat, OddlyBlox, Kinto) — có nhiều kênh quy mô nhỏ đến vừa cùng giữ view hàng triệu đều tay.",
+     "Hoạt hình 3D giải thích \"làm sao để...\" hoặc so sánh kỹ thuật (như Easy Explainer, Marise Jean) — ít phụ thuộc người nổi tiếng, kênh nhỏ 1,5K–15K sub vẫn có video vượt 1M–6,5M view.",
+     "Xếp hạng chủ đề ngách hẹp kiểu \"Ranking...\" (như xếp hạng máy bay giấy của @kairoranks11) — định dạng đã chứng minh hút người xem Mỹ trên nhiều kênh, nhưng cần tự dựng sạch để tránh watermark."
+    ],
+    "nen_tranh": [
+     "Kênh 3D giải thích nhưng sai ngôn ngữ hoặc dính watermark như 3D Eye (\"How Does a Helicopter Fly\" 16,27M view nhưng thực tế là tiếng Hindi kèm watermark) và Absurd Brian (view đều 1,6M–9,15M nhưng in tên kênh lên áo nhân vật, chỉ hợp tham khảo kịch bản).",
+     "Clip cắt ghép hoặc cơ khí dính thương hiệu riêng như MrPurifiedWater (cắt ghép kèm watermark) và MoVeak (\"Peak Engineering\" 33,41M view nhưng dính watermark @MoYeak147 và đã có TikTok @moveak147).",
+     "Lấy nguồn từ kênh đã có TikTok hoặc ít video/khác vùng như TeamDeam, MaviGadget, Food Land, Silly inventor, MartyRankz (Ấn Độ), hoặc Logibu (mới có 35 Shorts, 0 video dài); đồng thời tránh làm từ khóa kỹ năng chung chung vì đa số view thấp hoặc dễ bị lẫn video tổng hợp rác."
+    ],
+    "so": {
+     "video": 408,
+     "kenh": 241,
+     "xem": 11,
+     "viec": 40
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UCaJLFQYSSjWvc2heO2Clvkw",
+     "handle": "@slashcutexpert"
+    },
+    {
+     "cid": "UCeJVhXTGl1y8qSeEFSjf9cA",
+     "handle": "@mrpurifiedwater"
+    },
+    {
+     "cid": "UCx8jC0DXu9Lv6daUdy-tlMQ",
+     "handle": "Xavero Ranks"
+    },
+    {
+     "cid": "UC6ce4tH-LztN3VKl0lRvr5A",
+     "handle": "AnimalRankiing"
+    },
+    {
+     "cid": "UCA5pIGnj8bf_Kz-5GowNatQ",
+     "handle": "Aliev"
+    },
+    {
+     "cid": "UCdifZWvFfOCVhrLSJuT0RkA",
+     "handle": "@purplehatroblox"
+    },
+    {
+     "cid": "UC44DGM3mKQlY7MdeBh0MDSg",
+     "handle": "Ghally"
+    },
+    {
+     "cid": "UC73sF-7Ihcs1HpnXEEXZ2ew",
+     "handle": "Brooke Monk"
+    },
+    {
+     "cid": "UCSwEirymW6bskjgrn8WGrxg",
+     "handle": "Rank Rift"
+    },
+    {
+     "cid": "UChFs0d8syPIK6x8q4C6BrJw",
+     "handle": "Nutshell Animations"
+    }
+   ],
+   "xong_luc": "2026-12-27T23:11:12"
   },
   {
    "kieu": "chu_de",
    "noi_dung": "Chủ đề lớn “xe nhỏ/cắm trại trong xe”: chia thành các ngách nhỏ mà nhiều kênh khác nhau đang có nhiều view với người xem Mỹ",
-   "trang_thai": "cho",
+   "trang_thai": "xong",
    "luc": "2026-12-27 22:56:04",
    "tu_chon": {
     "kieu": "chu_de_lon",
     "khoa": "xe nho / cam trai trong xe",
     "vi_sao": "Cả các máy mới có 3 nick làm chủ đề này"
-   }
+   },
+   "ket_qua": "Gemini tự lướt 468 video, làm 39 lượt tìm/mở/xem · Tìm 458 kênh · 54 kênh đã xét trước đây (7 qua lọc) · Bỏ 43 kênh ít view/ít Shorts · 28 kênh khác kiểu · Xem video 15 · Đề xuất 3 · Chỉ tham khảo 10 · Lệch đề 2 · Chưa kiểm được 0",
+   "chay_luc": "2026-12-27T23:11:12",
+   "ten_gon": "Cắm trại trong xe và xe nhỏ",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu cách các kênh Mỹ chia ngách theo loại xe (sedan, SUV, minivan, kei truck/micro camper) và kiểu nội dung (no-build tiết kiệm, stealth camping ngủ kín đáo, tour không gian xe, cắm trại trời mưa thư giãn, mẹo chọn đồ). Rủi ro khi tái sử dụng trên TikTok gồm dễ bị đánh giá nội dung không nguyên bản nếu ít biên tập lại, nhạc nền có bản quyền, hoặc video dễ nhận diện mặt/biển số của chủ k",
+   "tu_khoa": [
+    "car camping setup shorts",
+    "stealth car camping overnight",
+    "minivan camper conversion tour",
+    "kei truck micro camper",
+    "suv car camping solo",
+    "camping in a sedan",
+    "cozy car camping rain",
+    "#carcamping must haves",
+    "living in my car tour",
+    "budget no build car camper"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 458,
+    "da_biet": 54,
+    "co_san": 7,
+    "it_view": 43,
+    "loai_tieu_de": 28,
+    "da_xet": 15,
+    "dat": 3,
+    "tham_khao": 10,
+    "lech": 2,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 15
+   },
+   "bo_vi": [
+    {
+     "handle": "@MotherNATEur",
+     "ly_do": "Video quay cận cảnh một phụ nữ nằm đắp chăn trong xe tự nói chuyện đố đoán điểm tín dụng, không phải nội dung chia sẻ về xe nhỏ hay cắm trại trong xe."
+    },
+    {
+     "handle": "@Scooterman.20",
+     "ly_do": "Video quay cảnh một người đàn ông đi xe đạp cắm trại lén (stealth camping) bằng lều và lưới ngụy trang dưới gầm cầu vượt, không có xe hơi hay xe nhỏ cắm trại trong xe."
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCSS_VkMsec3Y2CJNna-MJMA",
+     "handle": "@FruitParadise-e9n",
+     "ten": "@FruitParadise-e9n",
+     "sub": 25700,
+     "trung_vi": 14000,
+     "diem": 8.0,
+     "ngach": "cam trai oto bang leu bom hoi 3 tang",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay canh dung leu bom hoi 3 tang ben canh xe SUV giua troi mua mu, phu hop chu de cam trai trong xe.",
+      "Cảnh quay thực tế bên trong chiếc xe điện nhỏ được cải tạo có rèm cửa, tủ lạnh mini, máy chiếu, bàn gấp và giường nằm, đúng chủ đề xe nhỏ/cắm trại trong xe."
+     ]
+    },
+    {
+     "cid": "UC7TLVgF8FHYmX-QFbcvqCMA",
+     "handle": "@jassytruck7",
+     "ten": "@jassytruck7",
+     "sub": 2880,
+     "trung_vi": 8100,
+     "diem": 7.5,
+     "ngach": "giuong ghe gap gon trong cabin xe tai",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay canh mot phu nu thuc hien gap mo bo ghe sofa bien thanh giuong ngu va co hoc de do ben trong cabin xe tai, khop voi chu de xe nho/cam trai trong xe.",
+      "Trong video, mot nguoi phu nu o trong cabin xe tai mau xanh bieu dien co che gap ghe thanh giuong phang, mo hoc chua do ben duoi va co khay de coc, dung chu de "
+     ]
+    },
+    {
+     "cid": "UCjooVYczdF1tYO_KghNIH3g",
+     "handle": "@SunhomeeCampers",
+     "ten": "@SunhomeeCampers",
+     "sub": 3900,
+     "trung_vi": 41500,
+     "diem": 8.0,
+     "ngach": "truck camper pop-up setup and interior tour",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cận cảnh dùng xe nâng hạ thùng cắm trại pop-up lên thùng xe bán tải, sau đó dựng lều trong rừng và quay nội thất nhỏ gọn bên trong, đúng chủ đề xe nh",
+      "Video quay canh ha camper pop-top len xe ban tai, chay off-road va tham quan noi that (giuong, bep tu, tu lanh) ben trong, dung chu de xe nho/cam trai trong xe."
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UCRwZksocZB-6uBB3Kz6uHsQ",
+     "handle": "@LKseims",
+     "ten": "@LKseims",
+     "sub": null,
+     "trung_vi": 17000,
+     "diem": 6.5,
+     "ngach": "meo DIY bao mat cua so khi cam trai trong xe",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay mot phu nu chia se cach tu che tam luoi chan cua so xe hoi tu tam chan mang xoi gia 3 USD de ngu an toan khi cam trai trong xe, dung chu de xe nho/ca",
+      "Mot phu nu ngoi trong khoang sau xe cam trai chia se 3 cach tranh ngo doc khi CO khi ngu trong xe, dung chu de xe nho/cam trai trong xe."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCcwtF-gMB8krHdSQYWzt-5Q",
+     "handle": "@JapanTravel-o5x",
+     "ten": "@JapanTravel-o5x",
+     "sub": null,
+     "trung_vi": 5250,
+     "diem": 7.5,
+     "ngach": "cắm trại lều nóc xe dưới trời mưa (rooftop tent rain camping ASMR)",
+     "de_gay": "",
+     "bang_chung": [
+      "Cảnh người phụ nữ dựng bạt và lều nóc trên xe Land Rover Defender dưới trời mưa rồi vào trong nghỉ ngơi, đúng chủ đề cắm trại trong xe.",
+      "Video quay mot co gai sinh hoat, trai giuong va nghi ngoi ben trong mot chiec xe camper nho o Nhat Ban dung voi chu de xe nho/cam trai trong xe."
+     ],
+     "ly_do": "Video co canh quay can lon bia va uong bia (ruou bia) nen bi loai theo quy dinh."
+    },
+    {
+     "cid": "UCh6t2dIxpbKBbU8kV2sObkA",
+     "handle": "@hobo_ike",
+     "ten": "@hobo_ike",
+     "sub": 34800,
+     "trung_vi": 24500,
+     "diem": 8.0,
+     "ngach": "song trong truck camper / nau an trong xe",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh một người sống trong thùng camper gỗ tự chế trên xe bán tải tại Colorado vào buổi tối lạnh, đi siêu thị mua đồ và nấu burger ngay trong xe, khớp",
+      "Cảnh quay thực tế bên trong thùng xe bán tải cắm trại tự đóng vào buổi sáng tuyết rơi, chủ yếu là âm thanh ASMR pha cà phê và nấu bữa sáng (chỉ có 1 câu nói tiế"
+     ],
+     "ly_do": "đã có TikTok @hobo_ike (Hobo Ike, 41000 follower, 106 video)"
+    },
+    {
+     "cid": "UCpz4r6snWK6-jJNKVStgkuA",
+     "handle": "@haoyucampers",
+     "ten": "@haoyucampers",
+     "sub": 1250,
+     "trung_vi": 7300,
+     "diem": 7.5,
+     "ngach": "pickup camper box POV tour",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay góc nhìn POV thực tế giới thiệu chi tiết bên ngoài và nội thất thùng xe cắm trại bán tải (bếp, bồn rửa, bàn gập thành giường, tủ đồ), đúng chủ đề xe ",
+      "Video quay góc nhìn thứ nhất mở các ngăn ngoài, hộp toilet, tủ điện, bếp gas, bồn rửa, cửa sổ và máy hút mùi bên trong một thùng xe cắm trại gắn bán tải, khớp t"
+     ],
+     "ly_do": "đã có TikTok @hao.yu.camper.glen (33,800 follow)"
+    },
+    {
+     "cid": "UC07MCg4y-k-7IHluwSrP8nA",
+     "handle": "@Annoyingtruck",
+     "ten": "@Annoyingtruck",
+     "sub": 4620,
+     "trung_vi": 8850,
+     "diem": 7.5,
+     "ngach": "do ghe gap thanh giuong ngu trong cabin xe tai nho",
+     "de_gay": "",
+     "bang_chung": [
+      "Nguoi phu nu ngoi o ghe lai xe tai nho trinh dien bo ghe phu co the mo hoc chua do va gap phang thanh giuong ngu, dung chu de xe nho/cam trai trong xe.",
+      "Mot phu nu bieu dien bo dem mau cam gap thanh giuong ngu va hoc chua do ben trong cabin xe tai JMC, dung chu de xe nho/cam trai trong xe."
+     ],
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    },
+    {
+     "cid": "UC0ghAbBZXIHc0yBd1tFjBXw",
+     "handle": "@TaylorHereid",
+     "ten": "@TaylorHereid",
+     "sub": null,
+     "trung_vi": 22500,
+     "diem": 6.7,
+     "ngach": "song trong xe van gap bao",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay canh cap doi ngu trong xe van giua con bao dem o bai do xe, chong dot nuoc va sinh hoat buoi sang trong xe, dung chu de xe nho/cam trai trong xe.",
+      "Video quay cảnh thật một cặp đôi cắm trại trong xe van tại bãi đỗ rạp chiếu phim, gấp quần áo và nấu súp cà chua với bánh mì phô mai, đúng chủ đề xe nhỏ/cắm trạ",
+      "Video quay cặp đôi sống trong xe van vào mùa đông lạnh 23 độ F, nấu ăn và giới thiệu hệ thống sưởi, toilet trong xe, đúng chủ đề xe nhỏ/cắm trại trong xe."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCqdIw42jboS1lB6xhs0M4ZQ",
+     "handle": "@RVCampingCar",
+     "ten": "@RVCampingCar",
+     "sub": 1630000,
+     "trung_vi": 13000,
+     "diem": 8.0,
+     "ngach": "xe tải cắm trại (expedition RV)",
+     "de_gay": "",
+     "bang_chung": [
+      "Cảnh quay cô gái sử dụng tầng 2 nâng hạ, bếp, remote đóng nóc và lối chui sang cabin của xe tải cắm trại, đúng chủ đề xe nhỏ/cắm trại trong xe.",
+      "Video quay cảnh một người phụ nữ chạy vào xe tải cắm trại, khóa cửa, đóng các hộc tủ và cửa sổ rồi lái xe rời đi, đúng chủ đề xe nhỏ/cắm trại trong xe."
+     ],
+     "ly_do": "đã có TikTok @rvcampingcar (RVCampingCar, 201 follower, 9 video)"
+    },
+    {
+     "cid": "UCyd69MU3IacURtI9di7hpkA",
+     "handle": "@drfworld",
+     "ten": "@drfworld",
+     "sub": 100000,
+     "trung_vi": 5600,
+     "diem": 8.0,
+     "ngach": "xe tải dã ngoại 2 tầng nâng mái (expedition truck RV)",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh cô gái vào trong chiếc xe tải RV dã ngoại, kéo rèm, lên tầng 2 hạ mái bằng điều khiển và nằm ngủ, đúng chủ đề xe nhỏ/cắm trại trong xe.",
+      "Thay co gai chay vao xe tai RV mau xanh co noi that go, thu gon tang tren, bien ghe thanh giuong roi lai xe di, dung chu de xe cam trai."
+     ],
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    },
+    {
+     "cid": "UCVkcsMoVfHFMpxCmTk80cPg",
+     "handle": "@MoreNikkiDelventhal",
+     "ten": "@MoreNikkiDelventhal",
+     "sub": null,
+     "trung_vi": 27000,
+     "diem": 4.5,
+     "ngach": "song trong xe Prius / tam o tram dung xe tai",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh một phụ nữ sống trong xe Prius hướng dẫn cách vào tắm ở trạm dừng xe tải Love's, đúng chủ đề sống trong xe nhỏ.",
+      "Người phụ nữ ngồi trong chiếc Prius chất đầy đồ đạc kể chuyện 3,5 năm sống trong xe, đúng chủ đề sống trong xe nhỏ."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCOPc_B8Sb3gdwvNPxTEK8vw",
+     "handle": "@CampNCar",
+     "ten": "@CampNCar",
+     "sub": 74400,
+     "trung_vi": 41500,
+     "diem": 8.0,
+     "ngach": "DIY nội thất xe cắm trại / giường gấp",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay trực tiếp bộ ghế futon gỗ tự đóng trong xe van gấp thành giường phẳng, đúng chủ đề xe nhỏ/cắm trại trong xe.",
+      "Video tổng hợp nhiều mẫu ngăn kéo bếp gỗ và giường gấp lắp trong xe van/SUV cắm trại nhỏ, đúng chủ đề xe nhỏ/cắm trại trong xe."
+     ],
+     "ly_do": "đã có TikTok @campncar (campncar, 63300 follower, 257 video)"
+    }
+   ],
+   "bai_hoc": {
+    "tom_tat": "Ngách hút view mạnh nhất và xuất hiện ở nhiều kênh khác nhau là cắm trại trời mưa lớn với lều nóc xe, nhà kéo xếp hoặc lều bơm hơi (quay thật, không lời, chỉ có tiếng mưa ASMR), có kênh đạt 5,1 triệu đến 85,9 triệu view. Bên cạnh đó, các định dạng biến hình nhanh thùng xe bán tải/cabin xe tải, clip ngắn 13–16 giây giới thiệu nệm ngủ trong xe và mẹo mùa đông thực dụng cũng kéo view tốt với người xem Mỹ. Tuy nhiên, khá nhiều kênh nổi bật trong dữ liệu bị vướng rủi ro như nội dung không thuần ngách, có người nói trước máy quay, dính cảnh bia rượu, có dấu hiệu reup hoặc đã có sẵn kênh TikTok.",
+    "cong_thuc": [
+     {
+      "ten": "Cắm trại trời mưa lớn không lời (ASMR)",
+      "vi_sao": "Tạo cảm giác thư giãn nhờ đối lập giữa trời mưa xối xả bên ngoài và không gian khô ráo, ấm cúng bên trong xe/lều. Quá trình dựng lều, kéo bạt, dọn dẹp được cắt ghép nhanh, không cần nghe lời thoại vẫn dễ giữ chân người xem.",
+      "vi_du": [
+       {
+        "id": "jKIvqR4oFmY",
+        "ten": "Long heavy rain camping #shorts #camping #camp #rainsounds #campingintherain",
+        "view": 32190083
+       },
+       {
+        "id": "d5862-861no",
+        "ten": "Heavy Rain Camping in a LAND ROVER DEFENDER ☔ Cozy Rooftop Tent Night #camping #",
+        "view": 5118828
+       },
+       {
+        "id": "SwpHh9BfXRE",
+        "ten": "Heavy rain camping in a hug two room air tent with surprise guest 🌧️☔#campinglif",
+        "view": 85970488
+       }
+      ]
+     },
+     {
+      "ten": "Biến hình nhanh thùng xe bán tải và cabin xe tải",
+      "vi_sao": "Quá trình lắp lều cứng bằng khung cẩu, lều nóc tự bung bằng khung chữ X hoặc gập mở giường trong cabin xe tải diễn ra gọn gàng, lạ mắt trong vài giây đến hơn 1 phút, khiến người xem tò mò xem cơ chế hoàn chỉnh.",
+      "vi_du": [
+       {
+        "id": "hFAKBMTMrZ0",
+        "ten": "Keep the Pickup. Expand Its Possibilities.#WildLand #PickupMate",
+        "view": 1595459
+       },
+       {
+        "id": "OvQ1BxLAqcQ",
+        "ten": "P Show Square Pop Up Rooftop Tent",
+        "view": 589981
+       },
+       {
+        "id": "6yAChmuPzYM",
+        "ten": "Space-Saving Folding Bed & Center Console for Commercial Trucks #TruckCabin #Cab",
+        "view": 30816
+       }
+      ]
+     },
+     {
+      "ten": "Clip ngắn 14 giây giới thiệu nệm hơi ngủ trong xe",
+      "vi_sao": "Mở đầu bằng tình huống gây tò mò (cô gái ngủ trong xe giữa trời tuyết, cảnh sát nhìn qua kính rồi mỉm cười kèm chữ POV), sau đó cắt nhanh sang cảnh trải nệm, bơm hơi và nằm nghỉ ấm áp.",
+      "vi_du": [
+       {
+        "id": "-ytYLvqXEoE",
+        "ten": "The perfect gift for road trips🥹🏕️#usa #carcamping #carbed #roadtripgift #vanlif",
+        "view": 622367
+       }
+      ]
+     },
+     {
+      "ten": "Mẹo DIY giá rẻ và hướng dẫn giữ ấm mùa đông thực dụng",
+      "vi_sao": "Giải quyết đúng nỗi lo của người ngủ trong xe tại Mỹ bằng giải pháp cụ thể: dùng lưới máng xối 3 USD thay vì mua sẵn 50 USD, mô phỏng hoạt hình 3D 6 bước ngủ thùng xe mùa đông hoặc so sánh máy sưởi gas bị đọng ẩm với máy sưởi diesel.",
+      "vi_du": [
+       {
+        "id": "bfojtlkbKD8",
+        "ten": "Simple DIY makes it Safe to Sleep with Windows Down! #carcamping",
+        "view": 1402990
+       },
+       {
+        "id": "MOZAHMKrV1I",
+        "ten": "Why You Never Sleep in Your Truck Bed in Winter",
+        "view": 306920
+       },
+       {
+        "id": "2uDmcgE6w1Y",
+        "ten": "How we stay warm living in a van during winter? #vanlife #travel #vancamping",
+        "view": 260005
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Cắm trại trời mưa bằng lều bơm hơi nhiều phòng/lều nóc xe (không lời): Camp🏕️girl có bài đạt 85,9 triệu, 16,5 triệu và 4,04 triệu view; Fruit Paradise (đạt kiểm duyệt dùng được) cũng đạt 2,49 triệu view với lều bơm hơi 3 tầng.",
+     "Phụ kiện biến hình nhanh cho thùng xe bán tải và cabin xe tải: Joeloutdoor đạt 1,59 triệu view, HYPNO_O đạt 589.981 view; hai kênh jassytruck và SunhomeeCampers đều đã qua kiểm duyệt dùng được.",
+     "Clip ngắn giới thiệu nệm ngủ ô tô hướng quà tặng road trip tại Mỹ: Powder Bunk 🏔️ đạt 622.367 view (~6.461 view/giờ) và nhiều bài 120k–622k view, nhưng bằng chứng hiện mới tập trung rõ ở một kênh nên cần kiểm chứng thêm.",
+     "Nội dung trực quan (như hoạt hình 3D) về cách ngủ mùa đông an toàn trong thùng xe bán tải: Dig To Done đạt 306.920 view (gấp 175,5 lần mức thường lệ), song số kênh tương tự trong dữ liệu còn mỏng."
+    ],
+    "nen_tranh": [
+     "Kênh không thuần ngách cắm trại xe hoặc có dấu hiệu reup: RumiRumiR (25,8 triệu view) thực chất là tiểu phẩm hài tổng hợp, Michael Hickey (nhiều bài 3,6–8,2 triệu view) thiên về homestead; còn NORU SARU SURVIVAL (32,1 triệu view) có dấu hiệu reup.",
+     "Kênh nói nhiều trước máy quay hoặc dính cảnh rượu bia: Seimple Life, Taylor Hereid và MoreNikkiDelventhal bị loại do chủ yếu có người nói trước máy quay; Japan Travel bị loại do có cảnh quay cận lon bia và uống bia.",
+     "Kênh đã có sẵn TikTok hoặc tiêu đề spam hashtag: Hobo Ike (41.000 follower), haoyucampers (33.800 follower), CampNCar (63.300 follower) và RVCampingCar (201 follower) đều đã hoạt động trên TikTok; Annoyingtruck và drfworld bị loại vì tiêu đề lặp/chỉ có hashtag."
+    ],
+    "so": {
+     "video": 468,
+     "kenh": 291,
+     "xem": 10,
+     "viec": 39
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UCLU_1CPWRBBu5H6xZoSomlQ",
+     "handle": "@Dadsocial"
+    },
+    {
+     "cid": "UCAj7O3LCDbkIR54hAn6Zz7A",
+     "handle": "CheapRVliving"
+    },
+    {
+     "cid": "UC7ZcI9WM6DYFx9P6hWtEXfA",
+     "handle": "Landen Levine"
+    },
+    {
+     "cid": "UC2QSJXdahKm9NqhSATitvjw",
+     "handle": "Blue Chrome Inc"
+    },
+    {
+     "cid": "UCQnmZZUKvpY3IVSGf44MVVg",
+     "handle": "FISH13"
+    },
+    {
+     "cid": "UCXjfbWJxeEfjKwGMyz2U4xw",
+     "handle": "ТАППЕР"
+    },
+    {
+     "cid": "UC4VoaWbC9pYxGCawDknpSXQ",
+     "handle": "RYUCAMP"
+    }
+   ],
+   "xong_luc": "2026-12-27T23:26:51"
   }
  ]
 }

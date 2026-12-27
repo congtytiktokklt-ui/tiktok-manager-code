@@ -65,27 +65,54 @@ def mo_trinh_duyet(doc):
     time.sleep(5)
 
 
+MA_TAM = (None, 0, 100004)   # khong co uid ma ma nay = loi thoang qua (28/12: 100004 o nick van dang bai deu), khong phai nick chet
+CHO_THU_LAI = (10, 30)       # giay cho truoc lan thu lai 1, 2
+
+
+def _doc_duoc(v):
+    """Co so that, hoac ma loi chac chan (nick khong co / bi khoa)."""
+    return isinstance(v, dict) and bool(v.get("uid") or v.get("code") not in MA_TAM)
+
+
+def _qua_gio(exc):
+    return "timeout" in str(exc).lower() or "không trả lời sau" in str(exc)
+
+
+def _doc_1(doc, uid):
+    """Doc 1 nick. 28/12: qua gio / ma loi tam → thu lai 2 lan (truoc do 1 lan qua gio lam gay ca luot). Van qua gio → None."""
+    v = None
+    for cho in (*CHO_THU_LAI, None):
+        try:
+            kq = may.json_tool("browser_eval", {"profile": doc, "script": JS % uid, "awaitPromise": True}, timeout=60)
+            v = kq.get("value", kq) if isinstance(kq, dict) else kq
+            if _doc_duoc(v): return v
+        except Exception as exc:
+            if not _qua_gio(exc): raise
+        if cho: print("  thử lại", uid, "sau", cho, "giây"); time.sleep(cho)
+    return v
+
+
 def quet(tep_ds, ra, doc):
     ds = json.load(open(tep_ds, encoding="utf-8"))
     ban = _pid_da_ban()
     if any(x["pid"] in ban for x in ds):
         print("BỎ QUA nick đã bán:", sorted(x["pid"] for x in ds if x["pid"] in ban))
         ds = [x for x in ds if x["pid"] not in ban]
-    xong = {json.loads(l)["pid"] for l in open(ra, encoding="utf-8")} if os.path.exists(ra) else set()
+    # chi bo qua nick da doc duoc that; dong loi tam thi doc lai (dong sau thay dong truoc)
+    xong = {x["pid"] for x in map(json.loads, open(ra, encoding="utf-8")) if _doc_duoc(x)} if os.path.exists(ra) else set()
     loi_lien = mo_lai = 0
     with open(ra, "a", encoding="utf-8") as f:
         for x in ds:
             if x["pid"] in xong: continue
             try:
-                kq = may.json_tool("browser_eval", {"profile": doc, "script": JS % x["uid"], "awaitPromise": True}, timeout=60)
+                v = _doc_1(doc, x["uid"])
             except Exception as exc:   # Chrome bị đóng giữa chừng → mở lại (tối đa 3 lần) rồi đọc lại nick này
                 if "CHƯA mở" not in str(exc) or mo_lai >= 3: raise
                 mo_lai += 1; print("Chrome", doc, "bị đóng → mở lại lần", mo_lai)
                 mo_trinh_duyet(doc)
-                kq = may.json_tool("browser_eval", {"profile": doc, "script": JS % x["uid"], "awaitPromise": True}, timeout=60)
-            v = kq.get("value", kq) if isinstance(kq, dict) else kq
-            f.write(json.dumps({"pid": x["pid"], "uid_db": x["uid"], **(v if isinstance(v, dict) else {"loi": str(v)[:200]})}, ensure_ascii=False) + "\n"); f.flush()
-            ok = isinstance(v, dict) and (v.get("uid") or v.get("code") not in (None, 0))   # code ≠ 0: acc không có / bị khoá
+                v = _doc_1(doc, x["uid"])
+            if v is not None: f.write(json.dumps({"pid": x["pid"], "uid_db": x["uid"], **(v if isinstance(v, dict) else {"loi": str(v)[:200]})}, ensure_ascii=False) + "\n"); f.flush()
+            ok = _doc_duoc(v)   # v None = quá giờ cả 3 lần: không ghi, lượt sau đọc lại
             loi_lien = 0 if ok else loi_lien + 1
             print(x["pid"], x["uid"], "→", (repr((v.get("sig") or "")[:50]) if ok else v))
             if loi_lien >= 3:

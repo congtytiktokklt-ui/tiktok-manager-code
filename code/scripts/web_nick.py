@@ -204,7 +204,7 @@ def trang(admin: bool, qua_internet: bool, tim_nick: bool = True) -> bytes:
     than = ('<form class="timnick" onsubmit="timNick(event)"><input id="tim" placeholder="Số nick, @TikTok hoặc kênh" aria-label="Tìm nick" enterkeyhint="search" autocapitalize="off">'
             '<button class="nut">Tìm</button></form><div id="kq"></div>')
     if not tim_nick:   # 25/12: tab Nick = danh sach theo nhom, co san so nhu trang Hom nay
-        import web_nay as n
+        import web_loc_nick as lo, web_nay as n
         than = than.replace(' onsubmit="timNick(event)"', ' action="/nick"').replace('<input id="tim"', '<input name="tim"').replace('<div id="kq"></div>', '<div id="ds"></div><a class="the ra-soat" href="/nick?muc=ra-soat"><b>Rà soát nick follow thấp</b><small>Gợi ý nick nào nên đổi chủ đề</small></a>')
-        return web_app.khung("Nick", than, "nick", admin, qua_internet, js=n.nhung("nick") + n.JS_NICK + n.JS_CHAY, css_them=CSS + n.CSS)
+        return web_app.khung("Nick", than, "nick", admin, qua_internet, js=n.nhung("nick") + n.JS_NICK + lo.JS + n.JS_CHAY, css_them=CSS + n.CSS + lo.CSS)
     return web_app.khung("Nick", than, "nick", admin, qua_internet, js=JS, css_them=CSS)

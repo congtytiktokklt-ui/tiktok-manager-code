@@ -9,7 +9,7 @@ S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.pat
 LUOT = next((int(x[7:]) for x in sys.argv[1:] if x.startswith("--luot=")), 0)   # chay song song: moi luot 1 cong + 1 thu muc anh rieng
 CONG, RA = 8799 - LUOT, os.path.join(DA, "data", "thu_web" + (f"_{LUOT}" if LUOT else ""))
 BAM = "--bam" in sys.argv   # chi thu bam nut, khong di tung trang
-TRANG = ["/app", "/nick", "/nghien-cuu", "/nghien-cuu?muc=lv", "/nghien-cuu?muc=tn", "/nghien-cuu?muc=gm", "/nghien-cuu/chat", "/nick?muc=ra-soat", "/chi-tiet?muc=chu-de", "/can-quyet", "/them", "/chi-tiet", "/lenh", "/quyen",
+TRANG = ["/app", "/nick", "/nick?nhom=loc", "/nghien-cuu", "/nghien-cuu?muc=lv", "/nghien-cuu?muc=tn", "/nghien-cuu?muc=gm", "/nghien-cuu/chat", "/nick?muc=ra-soat", "/chi-tiet?muc=chu-de", "/can-quyet", "/them", "/chi-tiet", "/lenh", "/quyen",
          "/may/{m}/chat", "/may/{m}/muc/lich", "/may/{m}/muc/giaithich"]
 
 

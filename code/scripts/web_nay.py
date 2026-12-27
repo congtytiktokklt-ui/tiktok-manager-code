@@ -108,7 +108,7 @@ def _phu() -> dict:
 
 
 def _tinh() -> dict:
-    import nick_buff, view_ngay, web_do as w
+    import nick_buff, view_ngay, web_do as w, web_loc_nick
     from web_nick import _chu_de
     moi_nick, buff, fl, kv = _nick(), nick_buff.ds(), w.fl_theo_ngay(), w.kho_video(); nick = nick_buff.bo(moi_nick, buff)
     ngach = {}
@@ -135,7 +135,7 @@ def _tinh() -> dict:
     for p, ma, tang, xem, tao, chu in cuoi.get("top") or []:
         if p in nick and str(ma) in theo: no.append(bai(p, ma, xem, dt.date.fromtimestamp(tao or 0).isoformat(), theo[str(ma)].get("yt_title") or chu, tang))
     return {"ngay_fl": max(fl) if fl else None, "fl1": f1, "fl7": f7, **ds, "dem": dem, "dem_fl": dem_fl, "ngay_xem": max(vt) if vt else None, "xem_tang": cuoi.get("tang"), "gio": cuoi.get("gio"),
-            "no": no[:DS_VD], "tong": top(hop), "moi": top([x for x in hop if x["ngay"] >= tu3]), **_phu()}
+            "no": no[:DS_VD], "tong": top(hop), "moi": top([x for x in hop if x["ngay"] >= tu3]), "loc": web_loc_nick.bang(fl, nick, kv), **_phu()}
 
 
 def du_lieu() -> dict:
@@ -213,8 +213,10 @@ def _doc_dia() -> dict:
 
 
 def phan(ten: str = "") -> dict:
-    """So cho 1 trang: "nick" = du; "" (Hom nay) = chi 10 dong dau moi bang → trang nhe."""
+    """So cho 1 trang: "nick" = du; "" (Hom nay) = chi 10 dong dau moi bang → trang nhe; "loc" = bang moi nick, chi tai khi mo tab Loc nick."""
     d = gop()
+    if ten == "loc": return {**d, "may": {ma: {k: m[k] for k in ("ma", "luc", "loc") if k in m} for ma, m in d["may"].items()}}
+    d = {**d, "may": {ma: {k: v for k, v in m.items() if k != "loc"} for ma, m in d["may"].items()}}
     if ten == "nick": return d
     return {**d, "may": {ma: {k: v[:SO] if k in ("fl1", "fl7", "no", "tong") else v for k, v in m.items() if k not in ("nhieu", "sap", "dung", "can", "moi", "kl1", "kl7", "buff")} for ma, m in d["may"].items()}}
 
@@ -232,7 +234,7 @@ const f=n=>n==null?'…':Number(n).toLocaleString('vi-VN'),e=s=>String(s??'').re
 const gon=n=>n==null?'…':n>=1e6?(n/1e6).toLocaleString('vi-VN',{maximumFractionDigits:1})+' tr':n>=1e4?f(Math.round(n/1e3))+'k':f(n),cong=n=>n==null?'…':(n>0?'+':'')+(n>=1e6?gon(n):f(n)),ngv=s=>s?s.slice(8,10)+'/'+s.slice(5,7):'';
 const homNay=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'}).format(new Date()),gio=t=>new Date(t*1000).toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
 let D={...BAN_DAU.may},chon={fl:'fl1',vd:'no',bd:'1',bm:'',may:'',loai:'nick',nk:'fl1',ky:'1',vx:'no'},mo={};
-const HOP={fl:['fl1','fl7'],vd:['no','tong'],bd:['1','2','3'],loai:['nick','video'],nk:['fl1','fl7','kl1','kl7','sap','nhieu','dung','can','buff'],ky:['1','7'],vx:['no','moi','tong']};
+const HOP={fl:['fl1','fl7'],vd:['no','tong'],bd:['1','2','3'],loai:['nick','video','loc'],nk:['fl1','fl7','kl1','kl7','sap','nhieu','dung','can','buff'],ky:['1','7'],vx:['no','moi','tong']};
 const MA=DS_MAY.map(m=>m.ma),ds=()=>MA.map(m=>D[m]);
 try{const c=JSON.parse(localStorage.getItem('chonNay')||'{}');Object.keys(HOP).forEach(k=>{if(HOP[k].includes(c[k]))chon[k]=c[k]});['may','bm'].forEach(k=>{if(MA.includes(c[k]))chon[k]=c[k]})}catch(x){}
 // 2 may thay nhau tra trang, so lech nhau vai phut → giu ban moi nhat da thay, so khong nhay lui
@@ -305,18 +307,19 @@ function veNay(){const t=ds().map(d=>d?.luc).filter(Boolean);if(!t.length)return
 JS_NICK = JS_CH + r"""
 const NHOM={fl1:['Lên','Tăng follow nhiều nhất so với lần quét hôm trước'],fl7:['Lên','Tăng follow nhiều nhất trong 7 ngày'],kl1:['Không lên','Không thêm follow so với lần quét hôm trước. Đăng nhiều xếp trước'],kl7:['Không lên','7 ngày không thêm follow. Đăng nhiều xếp trước'],nhieu:['Nhiều follow','Tổng follow cao nhất'],sap:['Sắp 1.000','Đang có 300 đến 999 follow'],dung:['Đứng im','Đã đăng từ 15 bài, 7 ngày không thêm follow. Đăng nhiều xếp trước'],can:['Cần xử lý','Đang bật lịch nhưng hết video, hoặc 3 bài gần nhất đều lỗi'],buff:['Nick buff','Follow mua, để riêng. Không tính vào tổng follow, top tăng hay mốc 10.000']};
 const NHV={no:['Đang nổ','Tăng lượt xem nhiều nhất giữa hai lần đo gần nhất'],moi:['Mới đăng','Đăng trong 3 ngày qua, nhiều lượt xem nhất'],tong:['Xem nhiều nhất','Nhiều lượt xem nhất từ trước tới nay']};
-{const q=new URLSearchParams(location.search).get('nhom');if(NHOM[q]){chon.loai='nick';chon.nk=q}else if(NHV[q]){chon.loai='video';chon.vx=q}
+{const q=new URLSearchParams(location.search).get('nhom');if(NHOM[q]){chon.loai='nick';chon.nk=q}else if(NHV[q]){chon.loai='video';chon.vx=q}else if(q==='loc')chon.loai='loc'
  const k=/^(?:fl|kl)([17])$/.exec(chon.nk);if(k)chon.ky=k[1]}
 // 26/12 o tong: bao nhieu nick, len, khong len. Bam o nao xem danh sach o do; doi ky (1 / 7 ngay) thi giu nguyen o dang xem.
 function oTong(){const LM=MA.filter(m=>(!chon.may||m===chon.may)&&D[m]?.dem_fl?.[chon.ky]),x=(m,k)=>D[m].dem_fl[chon.ky][k],so=k=>LM.length?LM.reduce((a,m)=>a+x(m,k),0):null,thieu=MA.filter(m=>(!chon.may||m===chon.may)&&!LM.includes(m));
  const do_=so('len')+so('khong'),pt=v=>do_?Math.round(100*v/do_)+'%':'',o=(k,ten,v,nho,lop='')=>`<button data-n="nk" data-k="${k}" aria-pressed="${chon.nk===k}"><b class="${lop}">${f(v)}</b>${ten}<small>${nho||'&nbsp;'}</small></button>`;
  return `<section class="the">${nut('ky',[['1','1 ngày'],['7','7 ngày']])}<div class="chon so3">${o('nhieu','Tổng nick',so('tong'),so('chua')?f(so('chua'))+' chưa đo':'')}${o('fl'+chon.ky,'Lên follow',so('len'),pt(so('len')),'len')}${o('kl'+chon.ky,'Không lên',so('khong'),pt(so('khong')),'xuong')}</div>
  ${LM.length>1?`<div class="nho">${LM.map(m=>`${m}: ${f(x(m,'tong'))} nick, ${f(x(m,'len'))} lên, ${f(x(m,'khong'))} không lên`).join('<br>')}</div>`:''}${thieu.length?`<div class="nho">Chưa có số ${thieu.join(', ')}</div>`:''}</section>`}
-function veNay(){if(/^[fk]l\d$/.test(chon.nk))chon.nk=chon.nk.slice(0,2)+chon.ky;const vd=chon.loai==='video',k=vd?chon.vx:chon.nk,tang=k==='fl1'||k==='fl7'||k==='no',NH=vd?NHV:NHOM,so=x=>MA.filter(m=>!chon.may||m===chon.may).reduce((a,m)=>a+(D[m]?.dem?.[x]||0),0);demQuyet();
+const nutLoai=()=>nut('loai',[['nick','Nick'],['video','Video'],['loc','Lọc nick']]);
+function veNay(){if(chon.loai==='loc'){demQuyet();return veLoc()}if(/^[fk]l\d$/.test(chon.nk))chon.nk=chon.nk.slice(0,2)+chon.ky;const vd=chon.loai==='video',k=vd?chon.vx:chon.nk,tang=k==='fl1'||k==='fl7'||k==='no',NH=vd?NHV:NHOM,so=x=>MA.filter(m=>!chon.may||m===chon.may).reduce((a,m)=>a+(D[m]?.dem?.[x]||0),0);demQuyet();
  const l=gopTop(k,tang?'tang':vd?'xem':k==='dung'||k[0]==='k'?'bai':'fl',80,chon.may),n=mo.ds?l.length:Math.min(15,l.length),thieu=MA.filter(m=>!D[m]?.[k]);
  const tg=x=>k==='buff'?'follow buff':x.tang==null?'chưa đủ 7 ngày':(x.tang>0?'+':'')+f(x.tang)+(k==='kl1'?' /1 ngày':' /7 ngày');
  const hang=(x,i)=>vd?hVid(x,i,k==='no'):hNick(x,i,tang?`<b class="len">+${f(x.tang)}</b><small>${f(x.fl)} follow</small>`:`<b>${f(x.fl)}</b><small class="${x.tang>0?'len':''}">${tg(x)}</small>`,x.ghi);
- dat('#ds',nut('loai',[['nick','Nick'],['video','Video']])+(vd?'':oTong())+nut(vd?'vx':'nk',Object.entries(NH).filter(([a])=>vd||['sap','dung','can','buff'].includes(a)).map(([a,b])=>[a,b[0]+(!vd&&['sap','dung','can','buff'].includes(a)&&so(a)?` <s>${f(so(a))}</s>`:'')]),vd?'ba':'ba hai')+(MA.length>1?nut('may',[['','Cả '+MA.length+' máy'],...MA.map(m=>[m,'Chỉ '+m])],'loc-may'):'')+
+ dat('#ds',nutLoai()+(vd?'':oTong())+nut(vd?'vx':'nk',Object.entries(NH).filter(([a])=>vd||['sap','dung','can','buff'].includes(a)).map(([a,b])=>[a,b[0]+(!vd&&['sap','dung','can','buff'].includes(a)&&so(a)?` <s>${f(so(a))}</s>`:'')]),vd?'ba':'ba hai')+(MA.length>1?nut('may',[['','Cả '+MA.length+' máy'],...MA.map(m=>[m,'Chỉ '+m])],'loc-may'):'')+
  `<section class="the"><div class="nho">${NH[k][1]}${thieu.length?' · chưa có số '+thieu.join(', '):''}</div>${l.slice(0,n).map(hang).join('')||'<div class="nho rong">Không có gì ở nhóm này.</div>'}${l.length>15?`<button class="them" data-mo="ds">${mo.ds?'Thu gọn':'Xem thêm '+f(l.length-n)}</button>`:''}</section>`)}
 """
 CSS = """

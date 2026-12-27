@@ -52463,16 +52463,16 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "nghe thuat / thu cong",
-  "ngach_nho": "paper airplanes",
+  "ngach_nho": "xep hang may bay giay",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Video mở đầu bằng cảnh một người ném một loạt máy bay giấy từ trên cao xuống.",
-  "goi_y_caption": "Ranking những cách phóng máy bay giấy đỉnh nhất! Bạn ấn tượng với phát nào nhất?",
-  "ly_do": "Video tổng hợp các pha phóng máy bay giấy thú vị, phù hợp làm nội dung giải trí không vi phạm quy tắc.",
+  "hook_3s": "Một người đeo mặt nạ xanh phóng cả đàn máy bay giấy xanh từ ban công nhà cao tầng",
+  "goi_y_caption": "Which paper airplane was the best? #paperairplane #ranking #diy #viral",
+  "ly_do": "Video tổng hợp xếp hạng máy bay giấy sáng tạo, không lộ mặt, dễ hiểu bằng hình và hợp thị hiếu Mỹ.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Tong hop khoanh khac luot van hydrofoil hai huoc va an tuong, co long tieng tieng Anh, phu hop dang TikTok.",
+   "ly_do": "Video tổng hợp các pha trượt nước và ngã hồ bơi hài hước, dễ xem hiểu và hợp thị hiếu TikTok Mỹ.",
    "diem": 8,
    "tho": {
     "dat": true,
@@ -52482,39 +52482,94 @@
     "can_nghe_loi": false
    }
   },
+  "de_gay": "",
+  "luat": 2512,
   "videos": [
    {
     "dat": true,
     "diem_tiem_nang_fl": 8,
     "chu_de_lon": "nghe thuat / thu cong",
-    "ngach_nho": "paper airplanes",
-    "kieu_noi_dung": "faceless_visual",
+    "ngach_nho": "xep hang may bay giay",
+    "kieu_noi_dung": "compilation",
     "can_nghe_loi": false,
     "co_watermark": false,
     "vi_pham": [],
-    "hook_3s": "Video mở đầu bằng cảnh một người ném một loạt máy bay giấy từ trên cao xuống.",
-    "goi_y_caption": "Ranking những cách phóng máy bay giấy đỉnh nhất! Bạn ấn tượng với phát nào nhất?",
-    "ly_do": "Video tổng hợp các pha phóng máy bay giấy thú vị, phù hợp làm nội dung giải trí không vi phạm quy tắc.",
+    "hook_3s": "Một người đeo mặt nạ xanh phóng cả đàn máy bay giấy xanh từ ban công nhà cao tầng",
+    "goi_y_caption": "Which paper airplane was the best? #paperairplane #ranking #diy #viral",
+    "ly_do": "Video tổng hợp xếp hạng máy bay giấy sáng tạo, không lộ mặt, dễ hiểu bằng hình và hợp thị hiếu Mỹ.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Video dạng compilation xếp hạng 9 pha phóng máy bay giấy ngoài đời thực, không lộ mặt, có thuyết minh tiếng Anh và xem hiểu bằng hình ảnh.",
     "url": "https://www.youtube.com/watch?v=Zcsa9DQv7-s",
-    "nguon": "gemini_api"
+    "nguon": "agy_neon"
    },
    {
     "dat": true,
     "diem_tiem_nang_fl": 8,
-    "chu_de_lon": "the thao",
-    "ngach_nho": "hydrofoiling moments",
-    "kieu_noi_dung": "faceless_visual",
+    "chu_de_lon": "hai",
+    "ngach_nho": "ranking swimming pool fails",
+    "kieu_noi_dung": "compilation",
     "can_nghe_loi": false,
     "co_watermark": false,
     "vi_pham": [],
-    "hook_3s": "Ranking funniest water surfing moments with a beginner falling immediately.",
-    "goi_y_caption": "Ranking the funniest hydrofoiling moments ever! Which one is your favorite?",
-    "ly_do": "Video tổng hợp các tình huống lướt ván hài hước, chất lượng tốt và phù hợp đăng kênh faceless.",
-    "url": "https://www.youtube.com/watch?v=sXE3gP0GgP4",
-    "nguon": "gemini_api"
+    "hook_3s": "Ranking Best Swimming Pool Fails.",
+    "goi_y_caption": "Which pool fail was the worst? 😭 #poolfails #funny #failcompilation",
+    "ly_do": "Video tổng hợp các pha trượt nước và ngã hồ bơi hài hước, dễ xem hiểu và hợp thị hiếu TikTok Mỹ.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Video dạng ranking không lộ mặt tổng hợp các pha fail ở hồ bơi kèm thuyết minh tiếng Anh và hiệu ứng âm thanh hài hước, khớp với yêu cầu Shorts đang lên cho người xem Mỹ.",
+    "url": "https://www.youtube.com/watch?v=L-YlsmU0YWU",
+    "nguon": "agy_neon"
    }
   ],
-  "luc": "2026-12-23T22:56:51"
+  "luc": "2026-12-27T23:03:50",
+  "de_bai": "Lướt YouTube tự do 27/12",
+  "cho_chon": {
+   "cid": "UCwowu0Obc6YlC1Q_666bBAw",
+   "ten": "KairoRanks11",
+   "handle": "@kairoranks11",
+   "key": "gemini luot",
+   "sub": null,
+   "nguon": "gemini_yt",
+   "pb": 2,
+   "quoc_gia": "United States",
+   "so_video": 52,
+   "tong_view": 92261553,
+   "links": [],
+   "tiktok_html": [],
+   "view_tb": 1774260,
+   "so_shorts_mau": 52,
+   "shorts_1k": 52,
+   "trung_vi": 69000,
+   "so_dai_mau": 0,
+   "dai_1k": 0,
+   "chia_phan": false,
+   "mau": [
+    "Ranking Best Teamwork Moments.",
+    "Ranking Funniest Street Moments.",
+    "Ranking Funniest Snowball Fight Moments.",
+    "Ranking Craziest Skateboard Moments.",
+    "Ranking Impressive Ice Skating Moments.",
+    "Ranking Best Aura Debt Moments.",
+    "Ranking Best Don't Trust Your Eyes Moments.",
+    "Ranking Best Skimboarding Moments."
+   ],
+   "trung_vi_chung": 69000,
+   "ngon_ngu": "en",
+   "en": 1.0,
+   "hindi": 0.0,
+   "tiktok": [],
+   "dat": true,
+   "gemini": {
+    "diem": 8.0,
+    "ngach": "xep hang may bay giay",
+    "hook": "Một người đeo mặt nạ xanh phóng cả đàn máy bay giấy xanh từ ban công nhà cao tầng"
+   }
+  }
  },
  "UCcyTGmBMZ80TQ4FjZ9PIWuw": {
   "cid": "UCcyTGmBMZ80TQ4FjZ9PIWuw",
@@ -69456,8 +69511,8 @@
   "cid": "UCvfqpaehdaqtkXPNhvJRyGA",
   "handle": "@DashCamOwnersAustralia",
   "ten": "Dash Cam Owners Australia",
-  "dat": true,
-  "diem": 8.0,
+  "dat": false,
+  "diem": 6.5,
   "chu_de_lon": "xe / may moc",
   "ngach_nho": "dashcam traffic violations",
   "faceless": true,
@@ -69466,8 +69521,8 @@
    "dangerous footage"
   ],
   "hook_3s": "Cyclists riding through a red light captured on dashcam.",
-  "goi_y_caption": "Red lights apply to everyone on the road! 🚴‍♂️ #dashcam #traffic #cyclists",
-  "ly_do": "Video ghi lại tình huống giao thông thực tế từ camera hành trình, phù hợp phát triển kênh.",
+  "goi_y_caption": "Red lights apply to cyclists too! 🚲🚦 #dashcam #traffic #cyclists",
+  "ly_do": "Video ghi lại cảnh lái xe lao xuống sông ngập nước nguy hiểm.",
   "gemini4": {
    "dat": true,
    "ly_do": "Clip dashcam thuc te xe lao xuong song ngap, tinh huong kich tinh de hut view.",
@@ -69554,7 +69609,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:32:57"
+  "luc": "2026-12-26T22:31:50"
  },
  "UC2vPsHEQ86SooeHEL0MPnWw": {
   "cid": "UC2vPsHEQ86SooeHEL0MPnWw",
@@ -69626,16 +69681,16 @@
   "cid": "UC5Hmh4CCBALqOfT0uaenFdA",
   "handle": "@CozyVillageWhispers-son",
   "ten": "Cozy Village Whispers",
-  "dat": false,
+  "dat": true,
   "diem": 8.0,
   "chu_de_lon": "do an",
-  "ngach_nho": "bắt cá và nấu ăn",
+  "ngach_nho": "bắt cá và chế biến món ăn đồng quê",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "cảnh dòng sông cạn lộ ra những con cá khổng lồ",
-  "goi_y_caption": "Bắt cá khủng ở sông cạn và nấu món ăn hấp dẫn cùng gia đình.",
-  "ly_do": "Ngách dễ gãy: Video sử dụng hình ảnh hoạt hình AI có thể bị giới hạn phân phối.",
+  "hook_3s": "cảnh dòng sông cạn lộ ra đàn cá lớn",
+  "goi_y_caption": "Bắt cá khổng lồ nấu ăn cùng gia đình siêu hấp dẫn!",
+  "ly_do": "Video nấu ăn đồng quê bằng đồ hoạ AI sinh động, thu hút người xem tốt.",
   "gemini4": {
    "dat": true,
    "ly_do": "Video hoạt hình AI ấm áp, âm thanh ASMR bắt mắt và không vi phạm quy tắc.",
@@ -69648,7 +69703,7 @@
     "can_nghe_loi": false
    }
   },
-  "de_gay": "Video sử dụng hình ảnh hoạt hình AI có thể bị giới hạn phân phối.",
+  "de_gay": "",
   "luat": 2512,
   "videos": [
    {
@@ -69720,7 +69775,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:33:37"
+  "luc": "2026-12-26T22:32:42"
  },
  "UC6xBhF4QYIPPF2_-ExZzd2w": {
   "cid": "UC6xBhF4QYIPPF2_-ExZzd2w",
@@ -69729,13 +69784,13 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "quan su",
-  "ngach_nho": "đấu súng quân sự",
+  "ngach_nho": "military combat footage",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "cảnh đấu súng căng thẳng trên đường phố",
-  "goi_y_caption": "Xe bọc thép của cartel tông thẳng vào lực lượng quân đội",
-  "ly_do": "Video ghi lại cảnh đấu súng thực tế giữa quân đội và cartel, phù hợp với chủ đề quân sự.",
+  "hook_3s": "",
+  "goi_y_caption": "Cartel rams a monster truck through army patrol.",
+  "ly_do": "Video quay cảnh quân sự thực tế, phù hợp làm nội dung faceless không vi phạm chính sách.",
   "gemini4": null,
   "de_gay": "",
   "luat": 2512,
@@ -69787,7 +69842,7 @@
     "nguon": "none"
    }
   ],
-  "luc": "2026-12-26T22:51:29"
+  "luc": "2026-12-26T22:33:55"
  },
  "UCUKAa1d4unH1NpydfJSPZog": {
   "cid": "UCUKAa1d4unH1NpydfJSPZog",
@@ -69800,12 +69855,12 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Ranking funniest light saber moments with grandma flashing",
-  "goi_y_caption": "Top funniest lightsaber moments that will make you laugh! 💀 #shorts",
-  "ly_do": "Video hài hước tổng hợp các khoảnh khắc lightsaber meme.",
+  "hook_3s": "Bật light saber hù dọa bà nội cực hài hước và lầy lội",
+  "goi_y_caption": "Top những khoảnh khắc light saber cười xỉu up xỉu down! #shorts #lightsaber #funny",
+  "ly_do": "Video hài hước tổng hợp các khoảnh khắc light saber giải trí tốt, không vi phạm chính sách.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Tổng hợp 5 khoảnh khắc trượt patin hài hước dạng bảng xếp hạng có meme và hiệu ứng âm thanh, không vi phạm tiêu chí và không có watermark.",
+   "ly_do": "Video tổng hợp 5 khoảnh khắc trượt patin hài hước kèm hiệu ứng âm thanh meme, không có watermark hay vi phạm.",
    "diem": 8,
    "tho": {
     "dat": true,
@@ -69887,7 +69942,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:52:32"
+  "luc": "2026-12-26T22:34:39"
  },
  "UCE9t6eRtO-r4ZTKmVPrnN-A": {
   "cid": "UCE9t6eRtO-r4ZTKmVPrnN-A",
@@ -69896,16 +69951,16 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "meo vat / DIY",
-  "ngach_nho": "nong nghiep truyen thong",
+  "ngach_nho": "nong nghiep doc dao",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Video mo dau bang cau hoi thac mac va hinh anh tha ca vao ruong lua rat sinh dong",
-  "goi_y_caption": "Nuoi ca trong ruong lua - Nghe nong nghiep co xua day thu vi #farming #fish #thiennhien #meovat",
-  "ly_do": "Video noi dung nong nghiep thu vi, hinh anh ro net, phu hop reup TikTok.",
+  "hook_3s": "Video mo dau bang hinh anh nguoi nong dan do ca vao ruong lua cung cau hoi thu vi.",
+  "goi_y_caption": "Nuoi ca trong ruong lua - Bi quyet nong nghiep co xua cua Trung Quoc #nongnghiep #khampha #shorts",
+  "ly_do": "Video noi dung ve nong nghiep doc dao, chat luong tot, phu hop de phat trien kenh TikTok.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video quay thuc te cach trong va thu hoach mia trang giong nhu cay than go, noi dung thu vi va de len xu huong.",
+   "ly_do": "Nội dung kiến thức nông nghiệp thú vị, hình ảnh thật dễ hiểu, có lồng tiếng tiếng Anh và không có watermark nặng.",
    "diem": 8,
    "tho": {
     "dat": true,
@@ -69987,7 +70042,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:53:40"
+  "luc": "2026-12-26T22:35:17"
  },
  "UCkw0vFV0RbboQUWg4iM744w": {
   "cid": "UCkw0vFV0RbboQUWg4iM744w",
@@ -70128,20 +70183,20 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "quan su",
-  "ngach_nho": "milsim arma 3 gameplay",
+  "ngach_nho": "Arma 3 gameplay",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Tên lửa bắn trúng máy bay chiến đấu trên bầu trời.",
-  "goi_y_caption": "Một khoảnh khắc mãn nhãn trong Arma 3 khi máy bay bị tên lửa hạ gục. #quan #su #game #arma3 #shorts",
-  "ly_do": "Video gameplay mô phỏng quân sự chất lượng cao, phù hợp để phát triển kênh faceless.",
+  "hook_3s": "Game chiến sự Arma 3 góc nhìn ống ngắm bắn hạ mục tiêu.",
+  "goi_y_caption": "Độ chính xác cực cao trong Arma 3. #arma3 #quanxu",
+  "ly_do": "Video gameplay quân sự từ Arma 3 phù hợp làm kênh faceless.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Clip game mô phỏng quân sự Arma 3 ngắn gọn, không lời, không vi phạm, có cảnh nổ nhưng nhịp chờ hơi chậm.",
-   "diem": 6,
+   "ly_do": "Video game Arma 3 góc nhìn ống ngắm nhiệt bắn tên lửa rõ nét, không có watermark hay lời thoại, không vi phạm quy tắc.",
+   "diem": 7,
    "tho": {
     "dat": true,
-    "kieu_noi_dung": "faceless_visual",
+    "kieu_noi_dung": "pov",
     "vi_pham": [],
     "co_watermark": false,
     "can_nghe_loi": false
@@ -70219,7 +70274,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:56:41"
+  "luc": "2026-12-26T22:36:00"
  },
  "UCp_o5yKduEDacPMAKpV8jwg": {
   "cid": "UCp_o5yKduEDacPMAKpV8jwg",
@@ -70351,15 +70406,15 @@
   "handle": "@DYKMediaa",
   "ten": "DYKM",
   "dat": true,
-  "diem": 8.0,
+  "diem": 8.5,
   "chu_de_lon": "quan su",
-  "ngach_nho": "phao binh",
+  "ngach_nho": "artillery and military equipment",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Qua trinh nap dan va khai hoa cua phao tu hanh Caesar.",
-  "goi_y_caption": "Suc manh phao tu hanh Caesar #military #technology #artillery",
-  "ly_do": "Video quan su hop le, khong co vi pham va phu hop reup TikTok.",
+  "hook_3s": "Quá trình nạp đạn và khai hỏa pháo tự hành Caesar diễn ra cực kỳ ấn tượng.",
+  "goi_y_caption": "Xem quy trình nạp đạn và khai hỏa pháo tự hành Caesar cực chuyên nghiệp! #military #technology #artillery",
+  "ly_do": "Video ngắn trình diễn vũ khí quân sự rõ nét, không vi phạm tiêu chuẩn nào.",
   "gemini4": {
    "dat": true,
    "ly_do": "Canh quay quan su that ve viec tha du xe thiet giap rat cuon hut, khong co watermark lon va khong vi pham quy tac.",
@@ -70444,26 +70499,26 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:58:31"
+  "luc": "2026-12-26T22:36:31"
  },
  "UCKSRz0GevsN30HDaz-ExKtw": {
   "cid": "UCKSRz0GevsN30HDaz-ExKtw",
   "handle": "@Kryptonian-8520",
   "ten": "Kryptonian",
   "dat": false,
-  "diem": 8.0,
-  "chu_de_lon": "the thao",
-  "ngach_nho": "kayaking",
+  "diem": 4.0,
+  "chu_de_lon": "me va be",
+  "ngach_nho": "kids and pets",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [
    "humiliating or dangerous footage of real children"
   ],
-  "hook_3s": "Things got serious when this kayaker flipped over",
-  "goi_y_caption": "Khoảnh khắc nghẹt thở khi chèo thuyền vượt thác #shorts #kayaking",
-  "ly_do": "Ngách dễ gãy: Video có sự xuất hiện của học sinh và trường học, có thể bị giới hạn nhẹ do bản quyền hình ảnh học đường.",
+  "hook_3s": "Học sinh đếm ngược để giáo viên đi trễ, và cái kết bất ngờ.",
+  "goi_y_caption": "Cú lừa đỉnh cao đến từ vị trí thầy giáo! 😂 #funny #shorts",
+  "ly_do": "Video quay trẻ em khóc và đang buồn, có thể gây tranh cãi về mặt quyền trẻ em.",
   "gemini4": null,
-  "de_gay": "Video có sự xuất hiện của học sinh và trường học, có thể bị giới hạn nhẹ do bản quyền hình ảnh học đường.",
+  "de_gay": "Video có trẻ em làm nhân vật chính.",
   "luat": 2512,
   "videos": [
    {
@@ -70537,7 +70592,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:58:43"
+  "luc": "2026-12-26T22:36:43"
  },
  "UCPziwO1v23xPp427UHM6jmQ": {
   "cid": "UCPziwO1v23xPp427UHM6jmQ",
@@ -70546,16 +70601,16 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "hai",
-  "ngach_nho": "vfx comedy",
+  "ngach_nho": "Sonic",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Nhân vật hoạt hình Sonic xuất hiện vui nhộn",
-  "goi_y_caption": "Sonic và những người bạn hài hước trong nhà!",
-  "ly_do": "Video hoạt hình hài hước giải trí tốt, không vi phạm chính sách.",
+  "hook_3s": "Nhân vật Sonic xuất hiện và chạy qua lại hài hước.",
+  "goi_y_caption": "Sonic chạy trốn siêu tốc độ! #sonic #haihuoc",
+  "ly_do": "Video hoạt hình ngắn hài hước về Sonic, không vi phạm chính sách.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video hai ngan dung VFX don gian khong vi pham, khong co watermark nen tang khac nhung chat luong edit kha cu va boi canh Viet Nam.",
+   "ly_do": "Video ghép hiệu ứng hài hước ngắn với búp bê Squid Game, không có vi phạm và không dính watermark.",
    "diem": 5,
    "tho": {
     "dat": true,
@@ -70637,7 +70692,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:59:28"
+  "luc": "2026-12-26T22:37:18"
  },
  "UCRNO-SGEQfl0iVmQ6f8Y85g": {
   "cid": "UCRNO-SGEQfl0iVmQ6f8Y85g",
@@ -74184,16 +74239,16 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "xe / may moc",
-  "ngach_nho": "may nong nghiep",
+  "ngach_nho": "heavy machinery",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Chiec may keo tu dong mo canh de lam dat ruong.",
-  "goi_y_caption": "May nong nghiep thong minh lam dat cuc nhanh! 🌾🚜",
-  "ly_do": "Video ve may moc nong nghiep hoat dongs tot va phu hop reup.",
+  "hook_3s": "Chiếc máy cày tự động gập cánh để làm đất ruộng nước siêu nhanh và tiện lợi.",
+  "goi_y_caption": "Máy cày tự động gập cánh chuẩn bị đất ruộng cực nhanh! 🌾🚜 #maycay #nongnghiep #maymoc",
+  "ly_do": "Video hiển thị rõ quy trình máy nông nghiệp hoạt động rất hấp dẫn và hoàn toàn phù hợp để reupload.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video quay thật máy bọc cuộn cỏ nhanh và đẹp mắt, âm thanh tự nhiên, không dính bản quyền hay vi phạm.",
+   "ly_do": "Video quay cận cảnh máy cuốn màng cỏ khô nhanh và đã mắt, không có lời thoại hay vi phạm.",
    "diem": 8,
    "tho": {
     "dat": true,
@@ -74239,9 +74294,43 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=FJ6M5x_oSfM",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "heavy machinery",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Chiếc máy cày tự động gập cánh để làm đất ruộng nước siêu nhanh và tiện lợi.",
+    "goi_y_caption": "Máy cày tự động gập cánh chuẩn bị đất ruộng cực nhanh! 🌾🚜 #maycay #nongnghiep #maymoc",
+    "ly_do": "Video hiển thị rõ quy trình máy nông nghiệp hoạt động rất hấp dẫn và hoàn toàn phù hợp để reupload.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=kCH3etxh3Nw",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "may moc nong nghiep",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "May cuon va boc mang rom co hoc lam viec hieu qua tren dong ruong.",
+    "goi_y_caption": "May cuon rơm tu dong qua dinh, nhanh chong va gon gang! 🌱 #maymoc #nongnghiep",
+    "ly_do": "Video may moc nong nghiep hoat dong thuc te, phu hop lam noi dung thu hut tren TikTok.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=FJ6M5x_oSfM",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-27T22:33:30"
+  "luc": "2026-12-27T22:31:51"
  },
  "UCaU0GjZv2oEnsU7u19xVMkw": {
   "cid": "UCaU0GjZv2oEnsU7u19xVMkw",
@@ -74254,12 +74343,12 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Lạc đà mẹ tóm gọn chó sói đang định tấn công lạc đà con.",
-  "goi_y_caption": "Khi lạc đà mẹ nổi giận bảo vệ con! #nature #predator #animals",
-  "ly_do": "Xem lại: Video do AI tao ra gia canh that gau danh nhau voi cho chan cuu.",
+  "hook_3s": "Lạc đà mẹ tóm gọn sói định tấn công con mình",
+  "goi_y_caption": "Lạc đà mẹ ra tay bảo vệ con cực gắt! #nature #predator #animals",
+  "ly_do": "Xem lại: Video là cảnh gấu và chó chăn cừu do AI tạo nhưng giả làm cảnh thật.",
   "gemini4": {
    "dat": false,
-   "ly_do": "Video do AI tao ra gia canh that gau danh nhau voi cho chan cuu.",
+   "ly_do": "Video là cảnh gấu và chó chăn cừu do AI tạo nhưng giả làm cảnh thật.",
    "diem": 0,
    "tho": {
     "dat": false,
@@ -74307,9 +74396,43 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=ScgGGTpnqSs",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "động vật hoang dã",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Lạc đà mẹ tóm gọn sói định tấn công con mình",
+    "goi_y_caption": "Lạc đà mẹ ra tay bảo vệ con cực gắt! #nature #predator #animals",
+    "ly_do": "Video ghi lại cảnh động vật hoang dã tự nhiên, không vi phạm chính sách.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=Tck5nc-3uLw",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "wildlife conflict",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video kịch tính về cuộc đối đầu giữa gấu và chó chăn cừu, nội dung tự nhiên phù hợp đăng lại.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=ScgGGTpnqSs",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-27T22:34:23"
+  "luc": "2026-12-27T22:32:23"
  },
  "UCHUjb1eUE_igjQJIqXWP2GQ": {
   "cid": "UCHUjb1eUE_igjQJIqXWP2GQ",
@@ -74318,17 +74441,17 @@
   "dat": true,
   "diem": 7.5,
   "chu_de_lon": "quan su",
-  "ngach_nho": "mô phỏng quân sự hài hước",
+  "ngach_nho": "mô phỏng quân sự hài hước với côn trùng",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Người đàn ông bò sát mặt đất giả làm lính bắn tỉa ngắm bắn chú sâu",
-  "goi_y_caption": "Bắn tỉa kiểu này thì chịu rồi 😂 #shorts",
-  "ly_do": "Video giải trí hài hước với côn trùng, không vi phạm chính sách.",
+  "hook_3s": "Video mở đầu với cảnh con sâu lớn bò ra khỏi ống nhựa trên nền đất.",
+  "goi_y_caption": "Trò đùa chiến tranh hài hước với côn trùng cực giải trí! #shorts",
+  "ly_do": "Video giải trí hài hước với côn trùng hoàn toàn phù hợp để đăng lại.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video hài ngắn dễ hiểu không cần lời thoại, cảnh cuốn chiếu khổng lồ tua ngược gây tò mò, không vi phạm hay watermark.",
-   "diem": 6,
+   "ly_do": "Video hài ngắn không cần lời, hiệu ứng tua ngược thú vị và không có watermark hay vi phạm.",
+   "diem": 7,
    "tho": {
     "dat": true,
     "kieu_noi_dung": "other",
@@ -74373,9 +74496,43 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=iCl5LS7DaFk",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "mô phỏng quân sự hài hước với côn trùng",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video mở đầu với cảnh con sâu lớn bò ra khỏi ống nhựa trên nền đất.",
+    "goi_y_caption": "Trò đùa chiến tranh hài hước với côn trùng cực giải trí! #shorts",
+    "ly_do": "Video giải trí hài hước với côn trùng hoàn toàn phù hợp để đăng lại.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=xrjhPLFCBJs",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "chu_de_lon": "hai",
+    "ngach_nho": "funny skit",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người đàn ông nằm ngủ và giật mình khi thấy con cuốn chiếu bò ra.",
+    "goi_y_caption": "Giấc ngủ bị làm phiền bởi những vị khách không mời mà đến!",
+    "ly_do": "Video giải trí vui nhộn, không vi phạm chính sách.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=iCl5LS7DaFk",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-27T22:34:54"
+  "luc": "2026-12-27T22:32:57"
  },
  "UChmhPvL6yFpnBVKyabAcmoQ": {
   "cid": "UChmhPvL6yFpnBVKyabAcmoQ",
@@ -74550,19 +74707,30 @@
   "cid": "UCZvHnOGNfkIBYPmw0QJlIWA",
   "handle": "@TacticalActivity",
   "ten": "Tactical Activity",
-  "dat": false,
-  "diem": 5.0,
-  "chu_de_lon": "the thao",
-  "ngach_nho": "aviation and glider soaring",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "du lich",
+  "ngach_nho": "soaring and gliding",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [
    "dangerous footage"
   ],
-  "hook_3s": "Cam xuc phan khich cua hanh khach khi luon qua nhung dam may.",
-  "goi_y_caption": "Trai nghiem luot may tuyet voi tren glider #shorts #aviation #glider",
-  "ly_do": "Video chứa nội dung nguy hiểm, mạo hiểm tính mạng khi leo trèo trên cao không có thiết bị bảo hộ chuẩn mực trong ngữ cảnh video ngắn.",
-  "gemini4": null,
+  "hook_3s": "Chuyến bay lượn trên mây cực kỳ ấn tượng.",
+  "goi_y_caption": "Trải nghiệm lượn sóng mây cực đỉnh! #shorts",
+  "ly_do": "Video ghi lại cảnh lượn sóng mây đẹp mắt, phù hợp làm nội dung du lịch và trải nghiệm.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video POV thực tế quay cảnh làm việc trên cao kịch tính, hút view tốt và không vi phạm.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "pov",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
   "de_gay": "",
   "luat": 2512,
   "videos": [
@@ -74601,9 +74769,43 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=zXmIculPepU",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "du lich",
+    "ngach_nho": "soaring and gliding",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Chuyến bay lượn trên mây cực kỳ ấn tượng.",
+    "goi_y_caption": "Trải nghiệm lượn sóng mây cực đỉnh! #shorts",
+    "ly_do": "Video ghi lại cảnh lượn sóng mây đẹp mắt, phù hợp làm nội dung du lịch và trải nghiệm.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=o4kQG3pfpug",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "rope access climbing",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Góc nhìn POV thót tim khi làm việc trên cao.",
+    "goi_y_caption": "Cảm giác mạnh khi đu dây cao ốc. #ropeaccess #climbing #shorts",
+    "ly_do": "Video POV làm việc trên cao hấp dẫn, không vi phạm chính sách.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=zXmIculPepU",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-27T22:36:48"
+  "luc": "2026-12-27T22:39:10"
  },
  "UCPAx6e6rsKKIbBgo7PceTPw": {
   "cid": "UCPAx6e6rsKKIbBgo7PceTPw",
@@ -75054,16 +75256,16 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "quan su",
-  "ngach_nho": "máy bay chiến đấu",
+  "ngach_nho": "fighter jet ejection",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Khoảnh khắc máy bay tiêm kích trúng đạn và phi công phóng ghế thoát hiểm.",
-  "goi_y_caption": "Phi công quyết định nhảy dù trong gang tấc khi máy bay gặp sự cố! #quanSu #mayBay",
-  "ly_do": "Video mô phỏng quân sự hấp dẫn, hình ảnh rõ nét và không vi phạm chính sách.",
+  "hook_3s": "Khoảnh khắc phi công máy bay chiến đấu F-16 nhảy dù khẩn cấp khi máy bay bị bắn trúng.",
+  "goi_y_caption": "Khoảnh khắc sinh tử khi phi công kịp thời nhảy dù thoát khỏi chiếc F-16 bị trúng đạn. #quanvu #f16 #phi_cong",
+  "ly_do": "Video mô phỏng hoặc ghi lại cảnh máy bay chiến đấu phóng ghế thoát hiểm, phù hợp chủ đề quân sự.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Clip game mô phỏng máy bay F-16 không kích rõ nét, không watermark, không vi phạm chính sách.",
+   "ly_do": "Video gameplay máy bay chiến đấu F-16 ném bom mãn nhãn, không có watermark hay vi phạm.",
    "diem": 6,
    "tho": {
     "dat": true,
@@ -75109,9 +75311,43 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=8GGYi0Qe-RE",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "fighter jet ejection",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Khoảnh khắc phi công máy bay chiến đấu F-16 nhảy dù khẩn cấp khi máy bay bị bắn trúng.",
+    "goi_y_caption": "Khoảnh khắc sinh tử khi phi công kịp thời nhảy dù thoát khỏi chiếc F-16 bị trúng đạn. #quanvu #f16 #phi_cong",
+    "ly_do": "Video mô phỏng hoặc ghi lại cảnh máy bay chiến đấu phóng ghế thoát hiểm, phù hợp chủ đề quân sự.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=ILAQAe9EDNA",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "máy bay chiến đấu",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Máy bay chiến đấu phóng tên lửa tấn công thành phố.",
+    "goi_y_caption": "Cuộc không kích đầy ấn tượng của máy bay chiến đấu giữa các tòa nhà chọc trời! ✈️🔥 #quanSu #mayBay #f16",
+    "ly_do": "Video gameplay quân sự mãn nhãn, phù hợp đăng kênh faceless.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=8GGYi0Qe-RE",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-27T22:42:11"
+  "luc": "2026-12-27T22:34:16"
  },
  "UCbgc_rYJ-bHsgsFgAUXoggg": {
   "cid": "UCbgc_rYJ-bHsgsFgAUXoggg",
@@ -75661,8 +75897,8 @@
   "handle": "@JerryMovies-f5l",
   "ten": "Jerry Movies",
   "diem": null,
-  "chu_de_lon": "me va be",
-  "ngach_nho": "cdrama movie recap",
+  "chu_de_lon": "hai",
+  "ngach_nho": "tóm tắt phim Trung Quốc (cdrama recap)",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
@@ -75683,16 +75919,33 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=74W2yqAw9AY",
     "nguon": "agy_neon"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "chu_de_lon": "hai",
+    "ngach_nho": "tóm tắt phim Trung Quốc (cdrama recap)",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "No one expected the daughter of a former gang leader to be a math genius.",
+    "goi_y_caption": "Her dad was a gang leader, but she ranked #1 in the entire school 📚🔥 #cdrama #movierecap #storytime",
+    "ly_do": "Video tóm tắt phim Trung Quốc có lồng tiếng và phụ đề tiếng Anh rõ ràng, không có watermark hay nội dung vi phạm.",
+    "de_gay": true,
+    "ly_do_gay": "Dùng cảnh quay từ phim truyền hình Trung Quốc (cdrama) nên dễ bị quét bản quyền hoặc hạn chế hiển thị khi đăng lại.",
+    "url": "https://www.youtube.com/watch?v=74W2yqAw9AY",
+    "nguon": "agy_neon"
    }
   ],
-  "dat": true,
-  "ly_do": "Video tóm tắt phim Trung Quốc có lồng tiếng Anh rõ ràng, không vi phạm quy tắc và không có watermark.",
+  "dat": false,
+  "ly_do": "Ngách dễ gãy: Dùng cảnh quay từ phim truyền hình Trung Quốc (cdrama) nên dễ bị quét bản quyền hoặc hạn chế hiển thị khi đăng lại.",
   "luat": 2512,
-  "de_gay": "",
-  "luc": "2026-12-27T22:48:21",
+  "de_gay": "Dùng cảnh quay từ phim truyền hình Trung Quốc (cdrama) nên dễ bị quét bản quyền hoặc hạn chế hiển thị khi đăng lại.",
+  "luc": "2026-12-27T22:43:53",
   "gemini4": {
-   "dat": true,
-   "ly_do": "Video tóm tắt phim Trung Quốc có lồng tiếng Anh rõ ràng, không vi phạm quy tắc và không có watermark.",
+   "dat": false,
+   "ly_do": "Ngách dễ gãy: Dùng cảnh quay từ phim truyền hình Trung Quốc (cdrama) nên dễ bị quét bản quyền hoặc hạn chế hiển thị khi đăng lại.",
    "diem": 7,
    "tho": {
     "dat": true,
@@ -75709,7 +75962,7 @@
   "ten": "Mariam's Nursery",
   "diem": null,
   "chu_de_lon": "me va be",
-  "ngach_nho": "bup be baby alive dong vai di mua keo halloween",
+  "ngach_nho": "do choi bup be",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
@@ -75730,23 +75983,40 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=uWlACNy0zTI",
     "nguon": "agy_neon"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "chu_de_lon": "me va be",
+    "ngach_nho": "do choi bup be",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Cầm mấy em búp bê Baby Alive đi siêu thị mua kẹo Halloween",
+    "goi_y_caption": "When you let the dolls pick the Halloween candy! 🍭 #halloween #babydoll #candy #shorts",
+    "ly_do": "Video quay thật chơi búp bê mua kẹo Halloween, không có watermark hay vi phạm.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=uWlACNy0zTI",
+    "nguon": "agy_neon"
    }
   ],
   "dat": true,
-  "ly_do": "Video đóng vai búp bê đi mua kẹo Halloween dễ thương, hình ảnh thật và không vi phạm quy định nào.",
+  "ly_do": "Video quay thật chơi búp bê mua kẹo Halloween, không có watermark hay vi phạm.",
   "luat": 2512,
   "de_gay": "",
-  "luc": "2026-12-27T22:48:21",
+  "luc": "2026-12-27T22:43:53",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video đóng vai búp bê đi mua kẹo Halloween dễ thương, hình ảnh thật và không vi phạm quy định nào.",
+   "ly_do": "Video quay thật chơi búp bê mua kẹo Halloween, không có watermark hay vi phạm.",
    "diem": 6,
    "tho": {
     "dat": true,
-    "kieu_noi_dung": "faceless_visual",
+    "kieu_noi_dung": "pov",
     "vi_pham": [],
     "co_watermark": false,
-    "can_nghe_loi": true
+    "can_nghe_loi": false
    }
   }
  },
@@ -75803,7 +76073,7 @@
   "ten": "ShannyPOP",
   "diem": null,
   "chu_de_lon": "satisfying",
-  "ngach_nho": "squishy & lip balm ASMR unboxing",
+  "ngach_nho": "squishy unboxing ASMR",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
@@ -75824,17 +76094,34 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=-TkBteHcyH0",
     "nguon": "agy_neon"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "squishy unboxing ASMR",
+    "kieu_noi_dung": "asmr",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Unboxing a viral squishy butter lip balm keychain",
+    "goi_y_caption": "This butter squishy lip balm keychain is oddly satisfying #asmr #squishy #satisfying",
+    "ly_do": "Video ASMR mở hộp son dưỡng móc khóa bơ squishy, hình ảnh sạch, không watermark, không vi phạm.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=-TkBteHcyH0",
+    "nguon": "agy_neon"
    }
   ],
   "dat": true,
-  "ly_do": "Video ASMR mở hộp đồ chơi squishy và son dưỡng rõ nét, không watermark, không vi phạm.",
+  "ly_do": "Video ASMR mở hộp son dưỡng móc khóa bơ squishy, hình ảnh sạch, không watermark, không vi phạm.",
   "luat": 2512,
   "de_gay": "",
-  "luc": "2026-12-27T22:50:31",
+  "luc": "2026-12-27T22:43:53",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video ASMR mở hộp đồ chơi squishy và son dưỡng rõ nét, không watermark, không vi phạm.",
-   "diem": 8,
+   "ly_do": "Video ASMR mở hộp son dưỡng móc khóa bơ squishy, hình ảnh sạch, không watermark, không vi phạm.",
+   "diem": 7,
    "tho": {
     "dat": true,
     "kieu_noi_dung": "asmr",
@@ -75896,8 +76183,8 @@
   "handle": "@3DToyLab.official",
   "ten": "3dToyLab",
   "diem": null,
-  "chu_de_lon": "satisfying",
-  "ngach_nho": "in 3D do choi",
+  "chu_de_lon": "nghe thuat / thu cong",
+  "ngach_nho": "3D printing toys",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
@@ -75918,20 +76205,37 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=3B4b0-dYVlg",
     "nguon": "agy_neon"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 9,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "3D printing toys",
+    "kieu_noi_dung": "asmr",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Time-lapse in 3D ngọn lửa phát sáng và con rồng cực đẹp",
+    "goi_y_caption": "Top 7 cool 3D prints you need to see! Which one is your favorite? #3dprinting #3dprint #satisfying #asmr",
+    "ly_do": "Video tổng hợp 7 mẫu in 3D cực cuốn với âm thanh ASMR bắt tai, không watermark, không vi phạm.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=3B4b0-dYVlg",
+    "nguon": "agy_neon"
    }
   ],
   "dat": true,
-  "ly_do": "Video tổng hợp 7 món đồ in 3D đẹp mắt kèm âm thanh ASMR cuốn hút, không cần nghe lời, rất phù hợp để kéo follower.",
+  "ly_do": "Video tổng hợp 7 mẫu in 3D cực cuốn với âm thanh ASMR bắt tai, không watermark, không vi phạm.",
   "luat": 2512,
   "de_gay": "",
-  "luc": "2026-12-27T22:50:31",
+  "luc": "2026-12-27T22:43:53",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video tổng hợp 7 món đồ in 3D đẹp mắt kèm âm thanh ASMR cuốn hút, không cần nghe lời, rất phù hợp để kéo follower.",
-   "diem": 8,
+   "ly_do": "Video tổng hợp 7 mẫu in 3D cực cuốn với âm thanh ASMR bắt tai, không watermark, không vi phạm.",
+   "diem": 9,
    "tho": {
     "dat": true,
-    "kieu_noi_dung": "compilation",
+    "kieu_noi_dung": "asmr",
     "vi_pham": [],
     "co_watermark": false,
     "can_nghe_loi": false
@@ -75944,11 +76248,12 @@
   "ten": "Eli Mack",
   "diem": null,
   "chu_de_lon": "the thao",
-  "ngach_nho": "game bong bau duc / quang cao",
+  "ngach_nho": "quang cao game Madden NFL",
   "faceless": false,
   "co_watermark": false,
   "vi_pham": [
-   "talking-head expert/personal-brand vlog"
+   "talking-head expert/personal-brand vlog",
+   "talking_head"
   ],
   "videos": [
    {
@@ -75969,22 +76274,42 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=wYBWnMuUsS8",
     "nguon": "agy_neon"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 3,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "quang cao game Madden NFL",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking_head"
+    ],
+    "hook_3s": "Yo, if I score this touchdown, you owe me lunch.",
+    "goi_y_caption": "",
+    "ly_do": "Video dang talking-head cua creator quang cao tai tro cho Amazon Luna, khong phu hop kenh faceless.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=wYBWnMuUsS8",
+    "nguon": "agy_neon"
    }
   ],
   "dat": false,
   "ly_do": "Video chủ yếu có người nói trước máy quay.",
   "luat": 2512,
   "de_gay": "",
-  "luc": "2026-12-27T22:50:31",
+  "luc": "2026-12-27T22:43:53",
   "gemini4": {
    "dat": false,
    "ly_do": "Video chủ yếu có người nói trước máy quay.",
-   "diem": 2,
+   "diem": 3,
    "tho": {
     "dat": false,
     "kieu_noi_dung": "talking_head",
     "vi_pham": [
-     "talking-head expert/personal-brand vlog"
+     "talking-head expert/personal-brand vlog",
+     "talking_head"
     ],
     "co_watermark": false,
     "can_nghe_loi": true
@@ -75997,11 +76322,12 @@
   "ten": "TurboToyTime",
   "diem": null,
   "chu_de_lon": "khoa hoc / su that",
-  "ngach_nho": "do choi thi nghiem khoa hoc",
+  "ngach_nho": "science toy experiment ad",
   "faceless": false,
   "co_watermark": false,
   "vi_pham": [
-   "talking-head expert/personal-brand vlog"
+   "talking-head expert/personal-brand vlog",
+   "talking-head personal-brand vlog"
   ],
   "videos": [
    {
@@ -76022,13 +76348,32 @@
     "ly_do_gay": "Có trẻ em thật xuất hiện làm nhân vật chính xuyên suốt video.",
     "url": "https://www.youtube.com/watch?v=NSmhrFeUWNQ",
     "nguon": "agy_neon"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "science toy experiment ad",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking-head personal-brand vlog"
+    ],
+    "hook_3s": "Nguoi bo suyt soa chuan bi tang do choi thi nghiem CrunchLabs cho con trai.",
+    "goi_y_caption": "",
+    "ly_do": "Video la dang talking-head vlog thuong hieu ca nhan quang cao (#AD) khong phu hop de repost faceless.",
+    "de_gay": true,
+    "ly_do_gay": "Trẻ em thật xuất hiện nổi bật làm nhân vật chính trong video.",
+    "url": "https://www.youtube.com/watch?v=NSmhrFeUWNQ",
+    "nguon": "agy_neon"
    }
   ],
   "dat": false,
   "ly_do": "Video chủ yếu có người nói trước máy quay.",
   "luat": 2512,
-  "de_gay": "Có trẻ em thật xuất hiện làm nhân vật chính xuyên suốt video.",
-  "luc": "2026-12-27T22:50:31",
+  "de_gay": "Trẻ em thật xuất hiện nổi bật làm nhân vật chính trong video.",
+  "luc": "2026-12-27T22:43:53",
   "gemini4": {
    "dat": false,
    "ly_do": "Video chủ yếu có người nói trước máy quay.",
@@ -76037,7 +76382,8 @@
     "dat": false,
     "kieu_noi_dung": "talking_head",
     "vi_pham": [
-     "talking-head expert/personal-brand vlog"
+     "talking-head expert/personal-brand vlog",
+     "talking-head personal-brand vlog"
     ],
     "co_watermark": false,
     "can_nghe_loi": true
@@ -76049,8 +76395,8 @@
   "handle": "@Laceberrycraft",
   "ten": "Laceberry",
   "diem": null,
-  "chu_de_lon": "nghe thuat / thu cong",
-  "ngach_nho": "paper squishy diy",
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "papercraft squishy",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
@@ -76071,20 +76417,37 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=Iw2XTqf_Lbo",
     "nguon": "agy_neon"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "papercraft squishy",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Cận cảnh bóp thử mini sticky toast squishy tự làm từ giấy rồi tua nhanh các bước vẽ, tô màu và dán băng keo.",
+    "goi_y_caption": "DIY mini sticky toast squishy from paper!",
+    "ly_do": "Video DIY thủ công giấy dễ thương, không watermark, không vi phạm, phù hợp đăng lại.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=Iw2XTqf_Lbo",
+    "nguon": "agy_neon"
    }
   ],
   "dat": true,
-  "ly_do": "Video DIY thủ công giấy quay tay rõ nét, không watermark, dễ xem và hợp kéo follower.",
+  "ly_do": "Video DIY thủ công giấy dễ thương, không watermark, không vi phạm, phù hợp đăng lại.",
   "luat": 2512,
   "de_gay": "",
-  "luc": "2026-12-27T22:50:31",
+  "luc": "2026-12-27T22:43:53",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video DIY thủ công giấy quay tay rõ nét, không watermark, dễ xem và hợp kéo follower.",
-   "diem": 8,
+   "ly_do": "Video DIY thủ công giấy dễ thương, không watermark, không vi phạm, phù hợp đăng lại.",
+   "diem": 7,
    "tho": {
     "dat": true,
-    "kieu_noi_dung": "pov",
+    "kieu_noi_dung": "faceless_visual",
     "vi_pham": [],
     "co_watermark": false,
     "can_nghe_loi": false
@@ -76283,10 +76646,10 @@
   "cid": "UCQHXDKJlAoOmM8V85rKh8Wg",
   "handle": "@sunnjuli",
   "ten": "Sunn_Juli",
-  "diem": null,
+  "diem": 8.0,
   "chu_de_lon": "meo vat / DIY",
-  "ngach_nho": "thu son moi doc la",
-  "faceless": false,
+  "ngach_nho": "makeup reviews",
+  "faceless": true,
   "co_watermark": false,
   "vi_pham": [
    "talking_head"
@@ -76310,27 +76673,63 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=e7ozRVTOKXc",
     "nguon": "agy_neon"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "makeup reviews",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Cô gái thoa son môi có màu xanh ngọc độc lạ lên môi ở những giây đầu tiên.",
+    "goi_y_caption": "Trải nghiệm những thỏi son hình dáng kỳ lạ và độc đáo nhất! Bạn thích thỏi son nào nhất? #lipstick #makeup #review",
+    "ly_do": "Video review son môi độc lạ, hình ảnh rõ nét, không vi phạm chính sách.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=e7ozRVTOKXc",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "Life hacks and DIY tricks",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video mở đầu bằng hình ảnh một cô gái thả búp bê bay lên không trung đầy kỳ diệu.",
+    "goi_y_caption": "Những mẹo vặt và thử thách cực kỳ khó đỡ nhưng thú vị! Bạn có dám thử không? #lifehacks #diy #mẹo_vặt",
+    "ly_do": "Video tổng hợp các mẹo vặt và thử thách thú vị, hình ảnh rõ nét và phù hợp để phát triển kênh TikTok.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=idRfMjHEadI",
+    "nguon": "gemini_api"
    }
   ],
-  "dat": false,
-  "ly_do": "Video chủ yếu có người nói trước máy quay.",
+  "dat": true,
+  "ly_do": "Video review son môi độc lạ, hình ảnh rõ nét, không vi phạm chính sách.",
   "luat": 2512,
   "de_gay": "",
-  "luc": "2026-12-27T22:52:22",
+  "luc": "2026-12-27T22:35:38",
   "gemini4": {
-   "dat": false,
-   "ly_do": "Video chủ yếu có người nói trước máy quay.",
-   "diem": 3,
+   "dat": true,
+   "ly_do": "Video tổng hợp 3 thử nghiệm mẹo và đồ chơi viral trực quan, không cần nghe lời, không có watermark hay vi phạm.",
+   "diem": 7,
    "tho": {
-    "dat": false,
-    "kieu_noi_dung": "talking_head",
+    "dat": true,
+    "kieu_noi_dung": "compilation",
     "vi_pham": [
      "talking_head"
     ],
     "co_watermark": false,
     "can_nghe_loi": false
    }
-  }
+  },
+  "hook_3s": "Cô gái thoa son môi có màu xanh ngọc độc lạ lên môi ở những giây đầu tiên.",
+  "goi_y_caption": "Trải nghiệm những thỏi son hình dáng kỳ lạ và độc đáo nhất! Bạn thích thỏi son nào nhất? #lipstick #makeup #review"
  },
  "UCM24M5w2WT3g7EJCiGlzs4Q": {
   "cid": "UCM24M5w2WT3g7EJCiGlzs4Q",
@@ -76760,5 +77159,1352 @@
     "can_nghe_loi": false
    }
   }
+ },
+ "UC5K-D5e2XVvEXzoJTqgQ9Pw": {
+  "cid": "UC5K-D5e2XVvEXzoJTqgQ9Pw",
+  "handle": "@Spkgcomedian",
+  "ten": "Spkg comedian ",
+  "dat": false,
+  "diem": 4.0,
+  "chu_de_lon": "thu cung",
+  "ngach_nho": "meo hai huoc",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "humiliating or dangerous footage of real children"
+  ],
+  "hook_3s": "Hai chu meo dang yeu dang thoi bong bong",
+  "goi_y_caption": "Meo hai huoc qua di mat 🐈🤣 #shorts #funny #pets",
+  "ly_do": "Video có chứa cảnh quay trẻ em trong tình huống có thể coi là nguy hiểm hoặc kém thoải mái.",
+  "gemini4": null,
+  "de_gay": "",
+  "luat": 2512,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "meo hai huoc",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Hai chu meo dang yeu dang thoi bong bong",
+    "goi_y_caption": "Meo hai huoc qua di mat 🐈🤣 #shorts #funny #pets",
+    "ly_do": "Video thu cưng hài hước phù hợp làm nội dung giải trí faceless.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=ioH-MAaYdyI",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 0,
+    "chu_de_lon": "do an",
+    "ngach_nico": "funny food reaction",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "humiliating or dangerous footage of real children"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video có chứa cảnh quay trẻ em trong tình huống có thể coi là nguy hiểm hoặc kém thoải mái.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=fFDeSdhj9Mw",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-27T22:33:07"
+ },
+ "UC_iITJHEL6kL21p9c_HL21w": {
+  "cid": "UC_iITJHEL6kL21p9c_HL21w",
+  "handle": "@fpsairsoftclub",
+  "ten": "FPS Airsoft Club",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "quan su",
+  "ngach_nho": "airsoft gameplay",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Người đàn ông cầm cuộn vé số siêu dài tham gia rút thăm.",
+  "goi_y_caption": "Trò chơi airsoft tình huống phi công rơi máy bay cực hài hước.",
+  "ly_do": "Video airsoft hài hước, không vi phạm chính sách.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video đời thường hài hước, cảnh thật, không watermark và dễ hiểu.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "pov",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "de_gay": "",
+  "luat": 2512,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "airsoft gameplay",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "",
+    "goi_y_caption": "Trò chơi airsoft tình huống phi công rơi máy bay cực hài hước.",
+    "ly_do": "Video airsoft hài hước, không vi phạm chính sách.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=5JIhjirwX8c",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "funny lottery ticket prank",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người đàn ông cầm cuộn vé số siêu dài tham gia rút thăm.",
+    "goi_y_caption": "Mua hẳn cuộn vé số thế này thì kiểu gì chẳng trúng! 🤣 #raffle #funny #shorts",
+    "ly_do": "Video hài hước về việc mua vé số dài kỷ lục, hoàn toàn phù hợp để reup.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=_Mgd_gm4Xvc",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-27T22:33:42"
+ },
+ "UCXDiJYITVvQWGgdR5vKgXcg": {
+  "cid": "UCXDiJYITVvQWGgdR5vKgXcg",
+  "handle": "@Trozzi_fishing",
+  "ten": "Trozzi Fishing ",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "cau ca",
+  "ngach_nho": "câu cá biển",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "cần câu bị kéo cong xuống nước",
+  "goi_y_caption": "Cá gì mà kéo mạnh thế này các bác? #caucabien #cauca",
+  "ly_do": "Video quay cảnh câu cá biển thực tế, không vi phạm chính sách.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Cảnh thật câu và kéo cá wahoo lên thuyền, nhịp nhanh, không watermark hay vi phạm.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "pov",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "de_gay": "",
+  "luat": 2512,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "cau ca",
+    "ngach_nho": "câu cá biển",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "cần câu bị kéo cong xuống nước",
+    "goi_y_caption": "Cá gì mà kéo mạnh thế này các bác? #caucabien #cauca",
+    "ly_do": "Video quay cảnh câu cá biển thực tế, không vi phạm chính sách.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=OHd5mKTDfXk",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "cau ca",
+    "ngach_nho": "cau ca bien",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Kéo một con cá lớn lên thuyền",
+    "goi_y_caption": "Câu được con cá wahoo quá khủng lên thuyền!",
+    "ly_do": "Video câu cá thực tế hấp dẫn, hình ảnh rõ nét và phù hợp để làm nội dung giải trí.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=WhIK8x_mOHg",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-27T22:34:49"
+ },
+ "UCzCNB69MgYJ_ahhbQZ2udFQ": {
+  "cid": "UCzCNB69MgYJ_ahhbQZ2udFQ",
+  "handle": "@HERGARAGE",
+  "ten": "HER GARAGE",
+  "dat": false,
+  "diem": 6.5,
+  "chu_de_lon": "xe / may moc",
+  "ngach_nho": "car review",
+  "faceless": false,
+  "co_watermark": false,
+  "vi_pham": [
+   "talking-head expert/personal-brand vlog"
+  ],
+  "hook_3s": "Aaj na main literally top-of-the-world feel kar rahi hoon.",
+  "goi_y_caption": "Explore the amazing features of the new Hyundai Creta! #HyundaiCreta #CarReview",
+  "ly_do": "Video chủ yếu có người nói trước máy quay.",
+  "gemini4": null,
+  "de_gay": "",
+  "luat": 2512,
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 5,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "car review",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "Aaj na main literally top-of-the-world feel kar rahi hoon.",
+    "goi_y_caption": "Explore the amazing features of the new Hyundai Creta! #HyundaiCreta #CarReview",
+    "ly_do": "Video này là vlog người thật nói chuyện trước ống kính (talking-head personal-brand vlog), không phù hợp để đăng lại kênh faceless.",
+    "url": "https://www.youtube.com/watch?v=KlDtqYM54zQ",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "đánh giá xe ô tô",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video review ô tô phù hợp để đăng kênh reup.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=0tL6ivnx5ts",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-27T22:35:00"
+ },
+ "UCpkpKV_r3J1HuTL_ksLleUA": {
+  "cid": "UCpkpKV_r3J1HuTL_ksLleUA",
+  "handle": "@Colors-whisper",
+  "ten": "Radiant Beauty 🎨🎭",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "satisfying",
+  "ngach_nho": "clay mixing",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Trộn đất sét và màu sắc theo phong cách brainrot cực kỳ thỏa mãn.",
+  "goi_y_caption": "Trộn đất sét tạo hình cực satisfying! Bạn thích màu nào nhất? #oddlysatisfying #colourmixing #diy #brainrot",
+  "ly_do": "Video ngắn kết hợp trộn đất sét tạo hiệu ứng ASMR thỏa mãn người xem, phù hợp kênh đăng lại.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video tron dat set mau sac ket hop nhan vat meme Italian Brainrot, khong watermark va khong vi pham.",
+   "diem": 6,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "de_gay": "",
+  "luat": 2512,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "satisfying",
+    "ngach_nwo": "clay mixing satisfying",
+    "kieu_noi_dung": "asmr",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Trộn đất sét và màu sắc theo phong cách brainrot cực kỳ thỏa mãn.",
+    "goi_y_caption": "Trộn đất sét tạo hình cực satisfying! Bạn thích màu nào nhất? #oddlysatisfying #colourmixing #diy #brainrot",
+    "ly_do": "Video ngắn kết hợp trộn đất sét tạo hiệu ứng ASMR thỏa mãn người xem, phù hợp kênh đăng lại.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=Q5-hZXsbYmA",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "clay mixing",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Trộn đất nặn nhiều màu sắc tạo hiệu ứng thỏa mãn",
+    "goi_y_caption": "Trộn đất nặn siêu thỏa mãn! Bạn thích màu nào nhất? 🎨✨ #colourmixing #oddlysatisfying #diy",
+    "ly_do": "Video trộn đất nặn trực quan, không vi phạm và thu hút người xem.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=3kZnVYjirtk",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-27T22:36:11"
+ },
+ "UCVniR5V9swBA2wMbs90q22w": {
+  "cid": "UCVniR5V9swBA2wMbs90q22w",
+  "handle": "@Applianceknowledge",
+  "ten": "APPLIANCE KNOWLEDGE ",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "sua chua may giat",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Video cho thay qua trinh hoat dong ben trong may giat",
+  "goi_y_caption": "So sanh dong co may giat Bosch va Siemens #appliancerepair #washingmachine",
+  "ly_do": "Video huong dan sua chua va so sanh linh kien may giat phu hop lam noi dung chia se kien thức.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay máy giặt Samsung chạy kêu to để kiểm tra bạc đạn và càng máy, không vi phạm quy định.",
+   "diem": 5,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "de_gay": "",
+  "luat": 2512,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "sua chua may giat",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video cho thay qua trinh hoat dong ben trong may giat",
+    "goi_y_caption": "So sanh dong co may giat Bosch va Siemens #appliancerepair #washingmachine",
+    "ly_do": "Video huong dan sua chua va so sanh linh kien may giat phu hop lam noi dung chia se kien thức.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=Wa9yp4p9y58",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "sua chua dien tu / gia dung",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Kiểm tra máy giặt Samsung đang hoạt động.",
+    "goi_y_caption": "Cách kiểm tra tiếng ồn ổ bi và tay nhện máy giặt Samsung.",
+    "ly_do": "Video hướng dẫn sửa chữa máy giặt hữu ích, rõ ràng và không vi phạm chính sách.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=6bLkpvQns30",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-27T22:36:42"
+ },
+ "UCzDvnhJ4LOuL95A3N_jq1fQ": {
+  "cid": "UCzDvnhJ4LOuL95A3N_jq1fQ",
+  "handle": "@bendingmetaltool",
+  "ten": "Bending Metal",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "mẹo vặt kim khí",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Người thợ đang uốn một thanh kim loại bằng dụng cụ tự chế.",
+  "goi_y_caption": "Mẹo uốn kim loại cực hay mà ít ai biết #shorts",
+  "ly_do": "Video hướng dẫn mẹo vặt cơ khí thủ công, không vi phạm chính sách.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video ngắn quay thực tế dụng cụ tự chế uốn thanh sắt nhanh gọn, không có watermark hay nội dung vi phạm.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "de_gay": "",
+  "luat": 2512,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "mẹo vặt kim khí",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người thợ đang uốn một thanh kim loại bằng dụng cụ tự chế.",
+    "goi_y_caption": "Mẹo uốn kim loại cực hay mà ít ai biết #shorts",
+    "ly_do": "Video hướng dẫn mẹo vặt cơ khí thủ công, không vi phạm chính sách.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=RJmtx098VtU",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "metal bending and crafting",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Uốn thanh kim loại thành hình thoi nhanh chóng bằng dụng cụ chuyên dụng.",
+    "goi_y_caption": "Mẹo uốn kim loại cực đỉnh chỉ trong vài giây! #shorts #diy",
+    "ly_do": "Video hướng dẫn làm đồ thủ công kim loại hữu ích, không vi phạm chính sách.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=3rXpETn7jBo",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-27T22:37:24"
+ },
+ "UCiE5L8byeKuFCUYE2SlO6pA": {
+  "cid": "UCiE5L8byeKuFCUYE2SlO6pA",
+  "handle": "@KnotCosmic",
+  "ten": "Knot Cosmic",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "mẹo vặt cuộc sống",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Hướng dẫn mẹo buộc dây thừng thông minh bằng vòng kim loại.",
+  "goi_y_caption": "Mẹo vặt siêu đỉnh với dây thừng và vòng kim loại! #shorts #lifehacks #viral",
+  "ly_do": "Video hướng dẫn mẹo vặt DIY đơn giản, không vi phạm chính sách.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video ngắn gọn, quay thật hướng dẫn buộc dây đơn giản, không có watermark hay vi phạm.",
+   "diem": 6,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "de_gay": "",
+  "luat": 2512,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "mẹo vặt cuộc sống",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Hướng dẫn mẹo buộc dây thừng thông minh bằng vòng kim loại.",
+    "goi_y_caption": "Mẹo vặt siêu đỉnh với dây thừng và vòng kim loại! #shorts #lifehacks #viral",
+    "ly_do": "Video hướng dẫn mẹo vặt DIY đơn giản, không vi phạm chính sách.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=enPzAr8MMIk",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "knot tying",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Hướng dẫn thắt nút dây thừng độc đáo",
+    "goi_y_caption": "Mẹo thắt nút dây cực hay bạn nên biết! #lifehacks #diy",
+    "ly_do": "Video hướng dẫn mẹo thắt nút dây đơn giản và hữu ích, phù hợp để phát triển kênh.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=mgwglbjSGlw",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-27T22:37:57"
+ },
+ "UCDOsYvQ5dm838wIS4rpzZtw": {
+  "cid": "UCDOsYvQ5dm838wIS4rpzZtw",
+  "handle": "@DarnellParisian",
+  "ten": "MoxPostsDen",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "hai",
+  "ngach_nho": "funny tweets and memes",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "When I was 8, I made my dad this mug in art class.",
+  "goi_y_caption": "This has to be the most uncomfortable mug ever made 😭 #funny #memes #wholesome",
+  "ly_do": "Video meme vui nhộn, không vi phạm chính sách.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video chia sẻ sự thật thú vị về loài rùa dưới dạng ảnh chụp bài đăng trên nền pháo hoa, không vi phạm quy tắc.",
+   "diem": 6,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "de_gay": "",
+  "luat": 2512,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "funny tweets and memes",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "When I was 8, I made my dad this mug in art class.",
+    "goi_y_caption": "This has to be the most uncomfortable mug ever made 😭 #funny #memes #wholesome",
+    "ly_do": "Video meme vui nhộn, không vi phạm chính sách.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=O-OS7ciXXJY",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "dong vat / sinh hoc",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Cau chuyen ve chu rua song sot 10 nam duoi san nha.",
+    "goi_y_caption": "Chu rua song sot ky dieu duoi san nha trong suot 10 nam 🐢 #shorts #mindblowing #nature",
+    "ly_do": "Noi dung ve dong vat ky thuat so, khong co vi pham ban quyen hay watermark nang.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=uO5Ak7XObHk",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-27T22:38:35"
+ },
+ "UCnmkHtZ2BKVutgi2Ogk9RIQ": {
+  "cid": "UCnmkHtZ2BKVutgi2Ogk9RIQ",
+  "handle": "@RoofingInsights3.0",
+  "ten": "Roofing Insights",
+  "dat": false,
+  "diem": 8.0,
+  "chu_de_lon": "nha cua / xay dung",
+  "ngach_nho": "neighborhood dispute over easement",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Neighbor blocks the only road with barbed wire and tells them to get a helicopter.",
+  "goi_y_caption": "Neighbor blocked the only road with barbed wire! 😳 Would you have called the news? #propertydispute #neighbor #foryou",
+  "ly_do": "Xem lại: Ngách dễ gãy: Có sử dụng đoạn phim của đài truyền hình CBS Sunday Morning và NBC4 Washington kèm logo nhà đài.",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Nội dung thú vị về tượng Darth Vader và 112 máng xối đá trên mái nhà thờ, không vi phạm quy định.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "de_gay": "Có sử dụng đoạn phim của đài truyền hình CBS Sunday Morning và NBC4 Washington kèm logo nhà đài.",
+  "luat": 2512,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "neighborhood dispute over easement",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Neighbor blocks the only road with barbed wire and tells them to get a helicopter.",
+    "goi_y_caption": "Neighbor blocked the only road with barbed wire! 😳 Would you have called the news? #propertydispute #neighbor #foryou",
+    "ly_do": "Video kể câu chuyện tranh chấp đất đai thú vị, hình ảnh rõ ràng, không vi phạm chính sách.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=bdjWpOKbIo4",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "roofing and architectural features",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "112 stone gutters and one Darth Vader",
+    "goi_y_caption": "Have you ever seen Darth Vader on a church roof? 🏛️",
+    "ly_do": "Video thực tế chia sẻ kiến thức thú vị về kiến trúc và mái nhà, không vi phạm quy chuẩn.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=-ZXTAZ0vMKI",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-27T22:40:03"
+ },
+ "UCzZ619sc-N-WuRTq3Lk88Fw": {
+  "cid": "UCzZ619sc-N-WuRTq3Lk88Fw",
+  "handle": "@changdeepautorepair",
+  "ten": "Chang deep auto ",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "xe / may moc",
+  "ngach_nho": "thay bình ắc quy ô tô",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Hướng dẫn cách thay bình ắc quy xe ô tô tránh bị rung động cơ",
+  "goi_y_caption": "Mẹo nhỏ khi thay bình ắc quy ô tô để động cơ không bị rung lắc #autorepair #batteryreplacement",
+  "ly_do": "Video hướng dẫn sửa chữa ô tô hữu ích, không vi phạm chính sách.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Mẹo tháo lọc nhớt ô tô sạch sẽ, dễ hiểu bằng hình ảnh và không có vi phạm.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "de_gay": "",
+  "luat": 2512,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "thay bình ắc quy ô tô",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Hướng dẫn cách thay bình ắc quy xe ô tô tránh bị rung động cơ",
+    "goi_y_caption": "Mẹo nhỏ khi thay bình ắc quy ô tô để động cơ không bị rung lắc #autorepair #batteryreplacement",
+    "ly_do": "Video hướng dẫn sửa chữa ô tô hữu ích, không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=vr7L-Tp7cLU",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "mẹo sửa xe",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Thợ sửa xe chỉ cách tháo lọc dầu không dính bẩn lên tay",
+    "goi_y_caption": "Mẹo nhỏ cực hay khi thay dầu ô tô mà không sợ bẩn tay #MechanicHacks #OilChange",
+    "ly_do": "Video hướng dẫn mẹo sửa xe hữu ích, hình ảnh rõ nét và không vi phạm chính sách.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=y9LKBTS1hF4",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-27T22:40:35"
+ },
+ "UCw34N3AluxI2h0hpS8j1fhQ": {
+  "cid": "UCw34N3AluxI2h0hpS8j1fhQ",
+  "handle": "@oneInchnetwork375",
+  "ten": "One Inch Network",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "DIY, nghe thuat / thu cong",
+  "ngach_nho": "casting metal",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Người đàn ông ấn bánh răng vào cát để tạo khuôn đúc kim loại.",
+  "goi_y_caption": "Cùng xem quá trình đúc kim loại hình bánh răng cực kỳ thú vị và thỏa mãn nhé! #diy #casting #satisfying",
+  "ly_do": "Video quay cận cảnh quá trình DIY đúc kim loại thủ công trong cát rất cuốn hút và không vi phạm chính sách.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video đúc kim loại trên cát thỏa mãn, âm thanh ASMR rõ, không lời nói và không có watermark.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "asmr",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "de_gay": "",
+  "luat": 2512,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "DIY, nghe thuat / thu cong",
+    "ngach_nho": "casting metal",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người đàn ông ấn bánh răng vào cát để tạo khuôn đúc kim loại.",
+    "goi_y_caption": "Cùng xem quá trình đúc kim loại hình bánh răng cực kỳ thú vị và thỏa mãn nhé! #diy #casting #satisfying",
+    "ly_do": "Video quay cận cảnh quá trình DIY đúc kim loại thủ công trong cát rất cuốn hút và không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=DkBByF8tYLk",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "metal casting in sand",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Quá trình đúc kim loại hình chiếc khóa bằng cát vô cùng mãn nhãn.",
+    "goi_y_caption": "Xem quá trình đúc kim loại này thật cuốn hút! #satisfying #diy #casting",
+    "ly_do": "Video quá trình đúc kim loại mãn nhãn, không vi phạm tiêu chuẩn nào.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=GrdXU22F6h4",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-27T22:41:07"
+ },
+ "UCK0O4Hj8Zl0ZPKlumtW9OrA": {
+  "cid": "UCK0O4Hj8Zl0ZPKlumtW9OrA",
+  "handle": "@Juancamrr",
+  "ten": "JuanCamr",
+  "dat": false,
+  "diem": 8.0,
+  "chu_de_lon": "the thao",
+  "ngach_nho": "fitness tips",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Hướng dẫn tập máy thể hình sai tư thế và cách sửa",
+  "goi_y_caption": "Huấn luyện viên tận tâm chỉ cách dùng máy đúng chuẩn 🏋️‍♂️💪",
+  "ly_do": "Xem lại: Video nói tiếng Tây Ban Nha hướng dẫn sửa kỹ thuật tập gym, cần nghe lời để hiểu.",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video nói tiếng Tây Ban Nha hướng dẫn sửa kỹ thuật tập gym, cần nghe lời để hiểu.",
+   "diem": 3,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "other",
+    "vi_pham": [
+     "non-English spoken content required to understand"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  },
+  "de_gay": "",
+  "luat": 2512,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "fitness tips",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Hướng dẫn tập máy thể hình sai tư thế và cách sửa",
+    "goi_y_caption": "Huấn luyện viên tận tâm chỉ cách dùng máy đúng chuẩn 🏋️‍♂️💪",
+    "ly_do": "Video hướng dẫn tập luyện thể hình, không vi phạm quy chuẩn nào.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=snJBqKWCvmw",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "gym workout tutorial",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Cô gái đang tập squat bằng máy Smith thì gặp sự cố và được huấn luyện viên hướng dẫn cách sửa dáng chuẩn.",
+    "goi_y_caption": "Cách tập squat bulgaria chuẩn chỉnh để vào đúng cơ mông và không bị mất thăng bằng! 💪🔥",
+    "ly_do": "Video hướng dẫn tập gym thực tế, có phụ đề, chất lượng tốt và không vi phạm chính sách.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=YF1zewIGMRc",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-27T22:41:51"
+ },
+ "UCkPjGQlqzXbDD7R-KDZxkUg": {
+  "cid": "UCkPjGQlqzXbDD7R-KDZxkUg",
+  "handle": "@buggyhuggy",
+  "ten": "Buggy Huggy",
+  "diem": null,
+  "chu_de_lon": "nghe thuat / thu cong",
+  "ngach_nho": "hoat hinh 3D game Poppy Playtime",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "hoat hinh 3D game Poppy Playtime",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "de_gay": false,
+    "ly_do_gay": "",
+    "hook_3s": "Quái vật Doey trong Poppy Playtime 6 bất ngờ tan chảy và biến hình ngay đầu video.",
+    "goi_y_caption": "Doey comeback in Poppy Playtime Chapter 6 looks crazy! #poppyplaytime #doey #gaming",
+    "ly_do": "Video hoạt hình 3D theo cốt truyện game Poppy Playtime, hình ảnh bắt mắt, không vi phạm và chỉ có tên kênh mờ ở dưới.",
+    "url": "https://www.youtube.com/watch?v=dcNUcl9dSFs",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video hoạt hình 3D theo cốt truyện game Poppy Playtime, hình ảnh bắt mắt, không vi phạm và chỉ có tên kênh mờ ở dưới.",
+  "luat": 2512,
+  "de_gay": "",
+  "luc": "2026-12-27T22:43:53",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video hoạt hình 3D theo cốt truyện game Poppy Playtime, hình ảnh bắt mắt, không vi phạm và chỉ có tên kênh mờ ở dưới.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCpAwjHSWTSG5yEF1gVzqCkw": {
+  "cid": "UCpAwjHSWTSG5yEF1gVzqCkw",
+  "handle": "@YumYumFunKids",
+  "ten": "Yum Yum Fun",
+  "diem": null,
+  "chu_de_lon": "me va be",
+  "ngach_nho": "trò chơi học hình dạng trái cây cho bé",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 5,
+    "chu_de_lon": "me va be",
+    "ngach_nho": "trò chơi học hình dạng trái cây cho bé",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Bé thử nhét bông cải xanh và trái cây vào hộp không vừa hình dạng",
+    "goi_y_caption": "Finding the right container for each fruit shape 🍌 #kidslearning #shapes",
+    "ly_do": "Video giáo dục vui nhộn bằng tiếng Anh, không có watermark hay nội dung vi phạm.",
+    "de_gay": true,
+    "ly_do_gay": "Trẻ em thật là nhân vật chính.",
+    "url": "https://www.youtube.com/watch?v=fkzTX1JahsQ",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": false,
+  "ly_do": "Ngách dễ gãy: Trẻ em thật là nhân vật chính.",
+  "luat": 2512,
+  "de_gay": "Trẻ em thật là nhân vật chính.",
+  "luc": "2026-12-27T22:43:53",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Ngách dễ gãy: Trẻ em thật là nhân vật chính.",
+   "diem": 5,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "other",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCSS_VkMsec3Y2CJNna-MJMA": {
+  "cid": "UCSS_VkMsec3Y2CJNna-MJMA",
+  "handle": "@FruitParadise-e9n",
+  "ten": "Fruit Paradise",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "xe nho / cam trai trong xe",
+  "ngach_nho": "cam trai oto bang leu bom hoi 3 tang",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Co gai do o to giua nui mua mu va dung leu cong chua bom hoi 3 tang mau hong khong lo.",
+  "goi_y_caption": "Rainy car camping with a 3-story inflatable princess tent! #carcamping #camping #asmr #rainyday",
+  "ly_do": "Video that, khong watermark lon, am thanh ASMR troi mua va hinh anh cam trai bang o to rat thu hut.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay thật, nội dung cải tạo xe điện mini thành nhà di động rất hút mắt, không có watermark nền tảng khác và xem hình là hiểu được.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "pov",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "de_gay": "",
+  "luat": 2512,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "xe nho / cam trai trong xe",
+    "ngach_nho": "cam trai oto bang leu bom hoi 3 tang",
+    "kieu_noi_dung": "asmr",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Co gai do o to giua nui mua mu va dung leu cong chua bom hoi 3 tang mau hong khong lo.",
+    "goi_y_caption": "Rainy car camping with a 3-story inflatable princess tent! #carcamping #camping #asmr #rainyday",
+    "ly_do": "Video that, khong watermark lon, am thanh ASMR troi mua va hinh anh cam trai bang o to rat thu hut.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Video quay canh dung leu bom hoi 3 tang ben canh xe SUV giua troi mua mu, phu hop chu de cam trai trong xe.",
+    "url": "https://www.youtube.com/watch?v=erYJwhXt-Fk",
+    "nguon": "agy_neon"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "xe nho / cam trai trong xe",
+    "ngach_nho": "cải tạo xe điện nhỏ thành nhà di động",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Một cô gái mở cửa chiếc xe điện mini siêu nhỏ lúc nửa đêm và hé lộ không gian sống ấm cúng bên trong chỉ 1m2.",
+    "goi_y_caption": "Cozy 1m² night tour inside a tiny converted EV home #tinycamper #carliving #evhome #vanlife",
+    "ly_do": "Video quay thật, nội dung cải tạo xe điện mini thành nhà di động rất hút mắt, không có watermark nền tảng khác và xem hình là hiểu được.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Cảnh quay thực tế bên trong chiếc xe điện nhỏ được cải tạo có rèm cửa, tủ lạnh mini, máy chiếu, bàn gấp và giường nằm, đúng chủ đề xe nhỏ/cắm trại trong xe.",
+    "url": "https://www.youtube.com/watch?v=r5AGnNaBmjY",
+    "nguon": "agy_neon"
+   }
+  ],
+  "luc": "2026-12-27T23:19:31",
+  "de_bai": "Chủ đề lớn “xe nhỏ/cắm trại trong xe”: chia thành các ngách nhỏ mà nhiều kênh khác nhau đang có nhiều view với người xem Mỹ",
+  "cho_chon": {
+   "cid": "UCSS_VkMsec3Y2CJNna-MJMA",
+   "ten": "Fruit Paradise",
+   "handle": "@FruitParadise-e9n",
+   "key": "car camping setup shorts",
+   "sub": null,
+   "nguon": "gemini_yt",
+   "pb": 2,
+   "quoc_gia": "United States",
+   "so_video": 348,
+   "tong_view": 13317866,
+   "links": [],
+   "tiktok_html": [],
+   "view_tb": 38269,
+   "so_shorts_mau": 54,
+   "shorts_1k": 51,
+   "trung_vi": 16000,
+   "so_dai_mau": 0,
+   "dai_1k": 0,
+   "chia_phan": false,
+   "mau": [
+    "💖🎀💗🌸🏕️ Sunny RV Camping by the Lancang River: Setting Up a Clear Tent #rvlife #camping",
+    "🚐💕🎀💗 Heavy Rain | Organizing and Unpacking in an RV #rvlife #rainyday",
+    "🚐💕🎀💗 Heavy Rain | 8 m² RV Home Tour: A Single-Take Look Inside #rvlife #rainyday",
+    "💖🎀💗🌸🏕️ Snow on the Ground | Dumplings in a Towable RV #rvlife",
+    "🚐💕🎀💗 Snowy 24 Hours in a UFO Shelter in the Forest — RV Life #rvlife #camping #outdoors #v",
+    "🚐💕🎀💗 Clear Night Dingdang Mini Train RV #rvlife #camping #outdoors #vanlife",
+    "💕🌸🎀💗 Snowfall, Takeout Delivery Life in an RV #rvlife #camping #outdoors #vanlife",
+    "🚐💕🎀💗 A Snowy Day | Snowy RV Life: A Cozy Day at Home #rvlife #camping #outdoors #vanlife #"
+   ],
+   "trung_vi_chung": 16000,
+   "ngon_ngu": "en",
+   "en": 1.0,
+   "hindi": 0.0,
+   "tiktok": [],
+   "dat": true,
+   "gemini": {
+    "diem": 8.0,
+    "ngach": "cam trai oto bang leu bom hoi 3 tang",
+    "hook": "Co gai do o to giua nui mua mu va dung leu cong chua bom hoi 3 tang mau hong khong lo."
+   }
+  }
+ },
+ "UC7TLVgF8FHYmX-QFbcvqCMA": {
+  "cid": "UC7TLVgF8FHYmX-QFbcvqCMA",
+  "handle": "@jassytruck7",
+  "ten": "jassytruck",
+  "dat": true,
+  "diem": 7.5,
+  "chu_de_lon": "xe nho / cam trai trong xe",
+  "ngach_nho": "giuong ghe gap gon trong cabin xe tai",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Nguoi phu nu lat nem trong cabin xe tai de lo hoc chua do va co che bien ghe thanh giuong ngu.",
+  "goi_y_caption": "This genius folding sofa bed turns a cramped truck cab into a cozy sleeper #trucklife #truckcab #sofabed #camper",
+  "ly_do": "Video thuc te quay cach gap mo giuong sofa trong cabin xe tai rat gon va de hieu, khong co watermark hay vi pham.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay thuc te thiet ke ghe gap thanh giuong co hoc chua do trong cabin xe tai, khong watermark, khong can nghe loi.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "de_gay": "",
+  "luat": 2512,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "chu_de_lon": "xe nho / cam trai trong xe",
+    "ngach_nho": "giuong ghe gap gon trong cabin xe tai",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Nguoi phu nu lat nem trong cabin xe tai de lo hoc chua do va co che bien ghe thanh giuong ngu.",
+    "goi_y_caption": "This genius folding sofa bed turns a cramped truck cab into a cozy sleeper #trucklife #truckcab #sofabed #camper",
+    "ly_do": "Video thuc te quay cach gap mo giuong sofa trong cabin xe tai rat gon va de hieu, khong co watermark hay vi pham.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Video quay canh mot phu nu thuc hien gap mo bo ghe sofa bien thanh giuong ngu va co hoc de do ben trong cabin xe tai, khop voi chu de xe nho/cam trai trong xe.",
+    "url": "https://www.youtube.com/watch?v=IN9cDH4xwpU",
+    "nguon": "agy_neon"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "xe nho / cam trai trong xe",
+    "ngach_nho": "ghe gap thanh giuong trong cabin xe tai",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A truck seat that flips into a full flat bed in seconds",
+    "goi_y_caption": "Smartest truck cabin conversion ever — seat, bed, storage and cup holders in one!",
+    "ly_do": "Video quay thuc te thiet ke ghe gap thanh giuong co hoc chua do trong cabin xe tai, khong watermark, khong can nghe loi.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Trong video, mot nguoi phu nu o trong cabin xe tai mau xanh bieu dien co che gap ghe thanh giuong phang, mo hoc chua do ben duoi va co khay de coc, dung chu de do xe nho/cam trai trong xe.",
+    "url": "https://www.youtube.com/watch?v=kOifyLZ9pHQ",
+    "nguon": "agy_neon"
+   }
+  ],
+  "luc": "2026-12-27T23:20:11",
+  "de_bai": "Chủ đề lớn “xe nhỏ/cắm trại trong xe”: chia thành các ngách nhỏ mà nhiều kênh khác nhau đang có nhiều view với người xem Mỹ",
+  "cho_chon": {
+   "cid": "UC7TLVgF8FHYmX-QFbcvqCMA",
+   "ten": "jassytruck",
+   "handle": "@jassytruck7",
+   "key": "gemini luot",
+   "sub": null,
+   "nguon": "gemini_yt",
+   "pb": 2,
+   "quoc_gia": null,
+   "so_video": 734,
+   "tong_view": 7246305,
+   "links": [],
+   "tiktok_html": [],
+   "view_tb": 9872,
+   "so_shorts_mau": 60,
+   "shorts_1k": 33,
+   "trung_vi": 6100,
+   "so_dai_mau": 0,
+   "dai_1k": 0,
+   "chia_phan": false,
+   "mau": [
+    "27 December 2026",
+    "26 December 2026",
+    "​#TruckLife #TruckCabin #SleeperCab #TruckInterior #VanLife #RoadTripSetup #SmartStorage",
+    "#TruckLife #SleeperCab #TruckInterior #TruckModifications #SmartStorage #RoadTripGear",
+    "Truck Cabin Sleeper Bed with Hidden Storage & Flip-Up Table​ :#TruckCabin #SleeperConversi",
+    "Multi-Angle Folding Truck Cabin Bed & Lift Table Hack :#TruckCabin #SleeperConversion",
+    "Smart Folding Bed & Hidden Storage in a Truck Cabin​ #TruckCabin #CamperConversion #VanLif",
+    "Expandable Folding Van Bed Conversion (Single to Double in Seconds)​:#VanLife #CamperConve"
+   ],
+   "trung_vi_chung": 6100,
+   "ngon_ngu": "en",
+   "en": 1.0,
+   "hindi": 0.0,
+   "tiktok": [],
+   "dat": true,
+   "gemini": {
+    "diem": 7.5,
+    "ngach": "giuong ghe gap gon trong cabin xe tai",
+    "hook": "Nguoi phu nu lat nem trong cabin xe tai de lo hoc chua do va co che bien ghe thanh giuong ngu."
+   }
+  }
+ },
+ "UCjooVYczdF1tYO_KghNIH3g": {
+  "cid": "UCjooVYczdF1tYO_KghNIH3g",
+  "handle": "@SunhomeeCampers",
+  "ten": "Sunhomee Campers",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "xe nho / cam trai trong xe",
+  "ngach_nho": "truck camper pop-up setup and interior tour",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "A $10,000 pop-up camper being hoisted by a forklift and dropped onto a pickup truck bed.",
+  "goi_y_caption": "Would you take this $10,000 truck camper into the wild? #truckcamper #overland #camping",
+  "ly_do": "Video thực tế quay cảnh lắp thùng cắm trại pop-up lên xe bán tải và không gian bên trong, hình ảnh rõ nét, không dính watermark.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video thuc te ngan gon, hap dan ve nha di dong gan xe ban tai, khong watermark va khong can nghe loi.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "de_gay": "",
+  "luat": 2512,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "xe nho / cam trai trong xe",
+    "ngach_nho": "truck camper pop-up setup and interior tour",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A $10,000 pop-up camper being hoisted by a forklift and dropped onto a pickup truck bed.",
+    "goi_y_caption": "Would you take this $10,000 truck camper into the wild? #truckcamper #overland #camping",
+    "ly_do": "Video thực tế quay cảnh lắp thùng cắm trại pop-up lên xe bán tải và không gian bên trong, hình ảnh rõ nét, không dính watermark.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Video quay cận cảnh dùng xe nâng hạ thùng cắm trại pop-up lên thùng xe bán tải, sau đó dựng lều trong rừng và quay nội thất nhỏ gọn bên trong, đúng chủ đề xe nhỏ/cắm trại trong xe.",
+    "url": "https://www.youtube.com/watch?v=gVkBwq5iNmA",
+    "nguon": "agy_neon"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "xe nho / cam trai trong xe",
+    "ngach_nho": "slide-on pop-top truck camper",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Canh ha thung nha di dong pop-top len xe ban tai nhanh gon",
+    "goi_y_caption": "This slide-on pop-top truck camper turns any pickup into a tiny home in minutes #truckcamper #overland #camping",
+    "ly_do": "Video thuc te ngan gon, hap dan ve nha di dong gan xe ban tai, khong watermark va khong can nghe loi.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Video quay canh ha camper pop-top len xe ban tai, chay off-road va tham quan noi that (giuong, bep tu, tu lanh) ben trong, dung chu de xe nho/cam trai trong xe.",
+    "url": "https://www.youtube.com/watch?v=xUDpKrFljFE",
+    "nguon": "agy_neon"
+   }
+  ],
+  "luc": "2026-12-27T23:21:51",
+  "de_bai": "Chủ đề lớn “xe nhỏ/cắm trại trong xe”: chia thành các ngách nhỏ mà nhiều kênh khác nhau đang có nhiều view với người xem Mỹ",
+  "cho_chon": {
+   "cid": "UCjooVYczdF1tYO_KghNIH3g",
+   "ten": "Sunhomee Campers",
+   "handle": "@SunhomeeCampers",
+   "key": "gemini luot",
+   "sub": null,
+   "nguon": "gemini_yt",
+   "pb": 2,
+   "quoc_gia": null,
+   "so_video": 74,
+   "tong_view": 3567580,
+   "links": [
+    "sunhomeecampers.com"
+   ],
+   "tiktok_html": [],
+   "view_tb": 48210,
+   "so_shorts_mau": 60,
+   "shorts_1k": 47,
+   "trung_vi": 22000,
+   "so_dai_mau": 0,
+   "dai_1k": 0,
+   "chia_phan": false,
+   "mau": [
+    "This is our factory. We design and manufacture these truck campers in‑house. #truckcamper",
+    "Cliffside pop-top camper, self-standing support legs, easy detach.  #truckcamper #offroado",
+    "Venture deep into red rock desert. #truckcamper #pickupcamper",
+    "Leave the truck, keep your shelter. #truckcamper  #offroadoverland",
+    "Our truck camper comes with support legs,detach it easily and park it anywhere. #truckcamp",
+    "Wild forest, quiet campsite. #offroadoverland #overlanding",
+    "Build your off-grid adventure home on your pickup.  #truckcamper #offroadoverland",
+    "Mountain riverside, your adventure base.  #truckcamper #pickupcamper"
+   ],
+   "trung_vi_chung": 22000,
+   "ngon_ngu": "en",
+   "en": 1.0,
+   "hindi": 0.0,
+   "tiktok": [],
+   "dat": true,
+   "gemini": {
+    "diem": 8.0,
+    "ngach": "truck camper pop-up setup and interior tour",
+    "hook": "A $10,000 pop-up camper being hoisted by a forklift and dropped onto a pickup truck bed."
+   }
+  }
+ },
+ "UCH8FRayz6HQhEq4D50vTk-w": {
+  "cid": "UCH8FRayz6HQhEq4D50vTk-w",
+  "handle": "@neodeepseekers",
+  "ten": "Neo Deep Seekers",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "sinh ton / cau ca",
+  "ngach_nho": "khám phá bãi biển",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Người đàn ông tìm thấy nhiều vật dụng bị chôn vùi dưới cát bãi biển.",
+  "goi_y_caption": "Những phát hiện bất ngờ và đầy nguy hiểm khi dò tìm trên bãi biển! #bien #khampha #shorts",
+  "ly_do": "Video nội dung khám phá bãi biển hấp dẫn, phù hợp đăng kênh faceless.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video tong hop POV tim thay do vat nguy hiem tren bai bien, nhip nhanh, de giu chan nguoi xem, chi co ten kenh nho mo o duoi.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "compilation",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "de_gay": "",
+  "luat": 2512,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "khám phá bãi biển",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người đàn ông tìm thấy nhiều vật dụng bị chôn vùi dưới cát bãi biển.",
+    "goi_y_caption": "Những phát hiện bất ngờ và đầy nguy hiểm khi dò tìm trên bãi biển! #bien #khampha #shorts",
+    "ly_do": "Video nội dung khám phá bãi biển hấp dẫn, phù hợp đăng kênh faceless.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=DRu8Keo-gZo",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "finding objects on beach",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video mở đầu bằng cảnh quét kim loại trên bãi biển và phát hiện ra những vật lạ dưới cát.",
+    "goi_y_caption": "Bạn có dám đi dạo bãi biển nữa không sau khi xem cái này? 😱🏖️ #beachfinds #metaldetecting #cammau",
+    "ly_do": "Video khám phá vật thể lạ trên bãi biển bằng máy dò kim loại phù hợp với kênh nội dung sự thật thú vị.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=EB2n-dr29k0",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-27T23:29:56"
  }
 }

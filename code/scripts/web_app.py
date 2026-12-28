@@ -420,6 +420,7 @@ main{overflow-wrap:anywhere}main>.chon,main>#noi{max-width:1180px;margin-inline:
 from web_chu_de import JS_DAU  # noqa: E402  (25/12: ham chung + so tung chu de, trang rieng)
 from web_phat_hien import CSS_PH, JS_PH  # noqa: E402  (25/12: muc Ket luan, ham veKL)
 from web_key import CSS_KEY, JS_KEY  # noqa: E402  (25/12: muc Lam video, ham veKey)
+from web_kenh_cho import CSS as CSS_CHO, JS as JS_CHO  # noqa: E402  (28/12: the kenh cho chon, ham gmThe)
 from web_thi_nghiem import JS_TN  # noqa: E402  (22/12: muc Thu nghiem, ham veTN)
 JS_NC = r"""
 /* 25/12 toi: 4 muc kl (Ket luan) · lv (Lam video) · tn (Thu nghiem) · gm (Gemini). Link cu key/cd/ph tu chuyen. */
@@ -472,7 +473,7 @@ function veGM(ds){
  const khs=gmGop(ds);
  const kx=[...khs.values()].sort((a,b)=>(b.luc||'').localeCompare(a.luc||'')),viec=gmViec(ds),chay=viec.filter(gmChay),xong=viec.filter(x=>!gmChay(x));
  const cho=kx.filter(gmCho),tuDung=kx.filter(x=>x.dat&&!x.quyet&&!x.de_bai),quyet=kx.filter(x=>x.quyet),loai=kx.filter(x=>!x.dat&&!x.quyet);
- const ngach=x=>[vn(x.chu_de_lon),vn(x.ngach_nho)].filter(Boolean).join(' › ');
+ const ngach=gmNgach;
  const the1=x=>{const dat=x.kenh_dat||[],tk=x.tham_khao||[],kho=x.kho_co||[],lech=x.bo_vi||[],k=gmKhoa(x);
   const con=dat.filter(c=>!(khs.get(c.cid)||{}).quyet).length;
   const kl=dat.length?`<span class="nhan n-thang">${dat.length} kênh dùng được${con&&con<dat.length?', còn '+con+' chưa chọn':''}</span>`
@@ -481,7 +482,7 @@ function veGM(ds){
   return `<details class="gm-v" data-k="gmv-${e(k)}"><summary><span><b>${e(x.ten_gon||x.noi_dung)}</b><br>${x.tu_chon?'<small>Máy tự chọn · </small>':''}${kl} <small>· ${gmGio(x.xong_luc||x.luc)}</small></span></summary>
   ${x.tu_chon?`<div class="nho">Máy tự chọn. ${e(x.tu_chon.vi_sao)}.</div>`:''}${gmPB(x)}${gmDung(x)}
   ${(x.kenh_mau||[]).map(c=>gmKenh(c,null,'Kênh bạn gửi'+(c.vuong?.length?'. Không dùng thẳng được: '+c.vuong.join('; '):''))).join('')}
-  ${dat.map(c=>gmKenh(c,khs.get(c.cid),(c.bang_chung||[])[0])).join('')}
+  ${dat.map(c=>{const y=khs.get(c.cid);return y&&gmCho(y)&&y.so?gmThe(y):gmKenh(c,y,(c.bang_chung||[])[0])}).join('')}
   ${tk.length?`<h3>Để tham khảo, không đăng được</h3>${tk.map(c=>gmKenh(c,null,c.ly_do)).join('')}`:''}
   ${kho.length?`<h3>Đã có sẵn trong kho</h3><div class="nho">${kho.map(gmLink).join(' · ')}</div>`:''}
   ${!dat.length&&!tk.length?`<div class="nho">${e(x.ket_qua||'')}</div>`:''}
@@ -494,7 +495,7 @@ function veGM(ds){
  const nguon=g4.giao_tran?(g4.giao_con?`✅ Gemini sẵn sàng · còn ${f(Math.max(0,g4.giao_tran-g4.giao_da_dung))} lượt hôm nay`:'⏸ Hết lượt Gemini 4 hôm nay, việc giao sẽ dùng bản nhẹ hơn'):(st.loi?'⚠ Chưa đọc được trạng thái Gemini':'');
  return (chay.length?`<div class="the"><h2>⏳ Đang làm</h2>${chay.map(x=>`<div class="gm-k"><b>${e(x.noi_dung)}</b><div class="nho" role="status">${x.trang_thai==='cho'?(e(x.ket_qua||'')||'Đang chờ tới lượt'):e(x.ket_qua||'Đang chạy')}${x.trang_thai==='dang_chay'&&x.chay_luc?' · bắt đầu '+gmGio(x.chay_luc).replace('vừa xong','vừa rồi'):''}</div>
    ${x.trang_thai==='dang_chay'?`<div class="thanh"><i style="width:${gmPt(x.ket_qua)}%"></i></div>`:''}${ADMIN&&x.trang_thai==='cho'&&x.lan_thu?`<button class="nut phu" onclick="giaoGm(this,${e(JSON.stringify(x.noi_dung))})">🔄 Thử ngay</button>`:''}</div>`).join('')}</div>`:'')+
-  (cho.length?`<div class="the"><h2>👉 Chờ bạn chọn (${cho.length})</h2>${cho.map(x=>gmKenh(x,x,`“${x.de_bai}”${ngach(x)?' · '+ngach(x):''}${x.co_watermark?' · ⚠ dính logo':''}${x.ly_do?'. '+x.ly_do:''}`)).join('')}</div>`:'')+
+  (cho.length?`<div class="the"><h2>👉 Chờ bạn chọn (${cho.length})</h2>${cho.some(x=>x.so?.do?.dai)?'<div class="nho">Kênh có nhiều bài trên 1 phút xếp trước.</div>':''}${gmXepCho(cho).map(x=>x.so?gmThe(x):gmKenh(x,x,ngach(x)+(x.co_watermark?' · ⚠ dính logo':'')+(x.ly_do?'. '+x.ly_do:''))).join('')}</div>`:'')+
   gmMoRong(ds)+`<div class="the"><h2>Kết quả đã tìm</h2>${xong.slice(0,5).map(the1).join('')+(xong.length>5?`<details class="gm-v" data-k="gm-cu"><summary>Xem ${f(xong.length-5)} lần tìm trước</summary>${xong.slice(5).map(the1).join('')}</details>`:'')||'<div class="nho">Chưa có. Gõ một chủ đề ở trên để bắt đầu.</div>'}</div>`+
   `<details class="the" data-k="gmm"><summary>Việc máy tự làm và trạng thái</summary><div class="nho">${nguon}${qt.con!=null?`<br>YouTube: còn ${f(qt.con)}/${f(qt.tran)} lượt tìm hôm nay`:''}${g4.han_tuan!=null?`<br>Tài khoản Pro: còn ${Math.round(g4.han_tuan*100)}% hạn mức tuần`:''}<br>Đã xem video của ${f(st.da_xem||0)} kênh</div>
   ${muc('tu',`Máy tự tìm, Gemini cho qua (${tuDung.length})`,tuDung.map(x=>gmKenh(x,x,ngach(x)+(x.ly_do?'. '+x.ly_do:''))).join(''))}
@@ -536,7 +537,7 @@ function veLai(){if(DL[MUC])dat('#noi',VE[MUC](DL[MUC]));else ve()}
 function ve(){const k=MUC,api={kl:'phat-hien',lv:'key',tn:'thi-nghiem',gm:'gemini'}[k],fn=VE[k];
  if(k==='gm'){moGM();if(GMD)gmVe();
   layMay(api,ds=>{if(!ds.some(Boolean)){if(!GMD)dat('#gm_than','<div class="the">Chưa nhận được dữ liệu từ máy. <button class="nut" onclick="ve()">Thử lại</button></div>');return}
-   GMD=ds.map((d,i)=>d||(GMD&&GMD[i])||null);gmVe();gmHoi()});return}
+   GMD=ds.map((d,i)=>d||(GMD&&GMD[i])||null);gmVe();gmHoi();gmDoLai(ds)});return}
  clearTimeout(GMH);
  if(DL[k]){$('#noi').dataset.muc=k;dat('#noi',fn(DL[k]),1);return}
  const noi=$('#noi');
@@ -554,7 +555,7 @@ def kiem_gemini() -> dict:
 
 
 def du_lieu_gemini() -> dict:
-    import loc_noi_dung
+    import loc_noi_dung, web_kenh_cho
     try:
         import gemini_youtube as gy
         st = gy.trang_thai(kiem_gemini())
@@ -595,7 +596,9 @@ def du_lieu_gemini() -> dict:
             "quyet": quyet or None, "vuong": vuong,
             "nghi_tiktok": (v.get("cho_chon") or {}).get("nghi_tiktok") or "",
             "de_gay": (v.get("de_gay") or loc_noi_dung.de_gay(v.get("cho_chon") or {})) if v.get("de_bai") else "",
+            **({"so": web_kenh_cho.so_kenh(v)} if v.get("cho_chon") and v.get("dat") and not quyet else {}),
         })
+    web_kenh_cho.them_do(kenh_xem)
     bn = []
     try:
         with open(os.path.join(DA, "data", "nghien_cuu", "gemini_bung_no_moi_nhat.json"), encoding="utf-8") as f:
@@ -757,7 +760,7 @@ def ten_js() -> str:
 
 def trang_nghien_cuu(admin: bool, qua_internet: bool) -> bytes:
     than = thanh_muc(admin) + '<div id="noi"><div class="tai">Đang tải…</div></div>'
-    return khung("Nghiên cứu", than, "nc", admin, qua_internet, js=ten_js() + JS_DAU + JS_TN + JS_PH + JS_KEY + JS_NC, css_them=CSS_NC + CSS_PH + CSS_KEY)
+    return khung("Nghiên cứu", than, "nc", admin, qua_internet, js=ten_js() + JS_DAU + JS_TN + JS_PH + JS_KEY + JS_CHO + JS_NC, css_them=CSS_NC + CSS_PH + CSS_KEY + CSS_CHO)
 
 
 def thanh_muc(admin: bool, dang: str = "") -> str:

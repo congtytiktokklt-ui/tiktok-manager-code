@@ -29,6 +29,7 @@ def main() -> int:
     ds = [x.replace("{m}", ma) for x in (chon or (TRANG[:1] if BAM else TRANG))]
     shutil.rmtree(RA, ignore_errors=True); os.makedirs(RA)
     mo_web(); urllib.request.urlopen(f"http://127.0.0.1:{CONG}/app", timeout=60).read(); time.sleep(6)
+    if any("muc=gm" in x for x in ds): urllib.request.urlopen(f"http://127.0.0.1:{CONG}/app/api/gemini", timeout=60).read()   # 28/12: web that chay suot nen da co san so; web thu moi mo hoi han muc Gemini mat 4-12 giay → anh chi thay "Đang tải"
     try: return subprocess.run(["node", os.path.join(S, "thu_web.mjs"), f"http://localhost:{CONG}", RA, json.dumps(ds), "" if chon else "bam", str(9334 + LUOT)], timeout=600).returncode
     finally: shutil.rmtree(os.path.join(RA, "ho_so"), ignore_errors=True)
 

@@ -255,6 +255,20 @@ class ThuGemini(unittest.TestCase):
         self.assertEqual(set(kiem), {"c0", "c3"})
         self.assertEqual(sorted(dem), ["c0", "c1", "c2", "c3"])
 
+    def test_vidiq_gop_kenh_va_loi_thi_van_chay(self):
+        import vidiq
+        goi = []
+        self.chan(vidiq, "tim_kenh", lambda q, tren_1_phut=False: goi.append((q, tren_1_phut)) or [dict(cid="V", handle="@V", ten="V", sub=5)])
+        self.chan(g, "do_nhieu_kenh", lambda ds, v, n: [{**k, "video_mau": kenh(k["cid"])["video_mau"]} for k in ds])
+        self.chan(g, "_viec_giao", [True]); import luot_youtube
+        self.chan(luot_youtube, "luot", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("khong mang")))
+        r = self.tim(so=1)
+        self.assertEqual((r["kenh_dat"][0]["cid"], r["kenh_dat"][0]["tu_vidiq"]), ("V", True))
+        self.assertEqual((r["thong_ke"]["vidiq"], r["thong_ke"]["vidiq_dat"], goi), (1, 1, [("A", False)]))
+        self.assertTrue(g._kenh_vidiq({"tu_khoa": ["A"]}, "short trên 1 phút") and goi[-1][1])
+        self.chan(vidiq, "tim_kenh", lambda *a, **k: 1 / 0)
+        self.assertEqual(self.tim(so=1)["kenh_dat"][0]["cid"], "A")
+
     def test_tim_dem_kiem_nguon_ca_kenh_co_san_so_lieu(self):
         self.chan(g, "XOAY_CHU_DE", str(self.goc / "xoay.json"))
         self.chan(g, "yt_api_tim_kenh", lambda tu_khoa, **_: [dict(kenh("A"), trung_vi_chung=9000), dict(kenh("B"), trung_vi_chung=9000)])

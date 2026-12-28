@@ -9644,18 +9644,611 @@
   {
    "kieu": "chu_de",
    "noi_dung": "Movie Edits",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "nguoi_giao": "máy tính",
    "luc": "2026-12-28 10:27:32",
-   "ket_qua": "Bước 4/4 · Đợt 2: Gemini xem video, 15/15 kênh",
-   "chay_luc": "2026-12-28T10:27:34"
+   "ket_qua": "Gemini tự lướt 676 video, làm 59 lượt tìm/mở/xem · Tìm 879 kênh · 26 kênh đã xét trước đây (8 qua lọc) · Bỏ 30 kênh ít view/ít Shorts · 84 kênh khác kiểu · Xem video 30 · Đề xuất 4 · Chỉ tham khảo 24 · Lệch đề 2 · Chưa kiểm được 0",
+   "chay_luc": "2026-12-28T10:27:34",
+   "ten_gon": "Movie Edits (Cắt dựng cảnh phim)",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu cách chọn khoảnh khắc cao trào, nhịp cắt theo nhạc (beat sync/velocity), hiệu ứng chuyển cảnh, chỉnh màu và cách viết hook/phụ đề để giữ chân người xem trên Shorts. Rủi ro tái sử dụng trên TikTok gồm cảnh phim từ các hãng lớn hoặc phim đang chiếu dễ bị tắt tiếng/gỡ do khiếu nại bản quyền, nhạc nền phổ biến có thể bị giới hạn âm thanh, và các video reup thô ít biến tấu dễ bị đánh giá",
+   "tu_khoa": [
+    "movie edits shorts",
+    "cinema edit 4k",
+    "#movieedit",
+    "iconic movie scenes edit",
+    "action movie transition edit",
+    "villain edit movies",
+    "emotional film edit",
+    "best movie moments shorts",
+    "cinematography edit velocity",
+    "sad movie scenes edit"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 879,
+    "da_biet": 26,
+    "co_san": 8,
+    "it_view": 30,
+    "loai_tieu_de": 84,
+    "da_xet": 30,
+    "dat": 4,
+    "tham_khao": 24,
+    "lech": 2,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 27
+   },
+   "bo_vi": [
+    {
+     "handle": "@TUHS",
+     "ly_do": "Phần lớn video là đồ họa chữ và phỏng vấn đường phố bằng tiếng Ả Rập về người bạn đã mất, chỉ có khoảng 6 giây cuối ghép cảnh phim nên không đúng chủ đề Movie Edits."
+    },
+    {
+     "handle": "@STAREDITZ-786",
+     "ly_do": "Video là bản edit cảnh hành động từ game Spider-Man, không phải phim điện ảnh."
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCTftYUnAgVqGMtGNlQdbRMQ",
+     "handle": "@GlendenHeynenHdk",
+     "ten": "@GlendenHeynenHdk",
+     "sub": 157000,
+     "trung_vi": 922000,
+     "diem": 8.0,
+     "ngach": "Marvel movie edits",
+     "de_gay": "Dùng cảnh phim của hãng lớn (Marvel/Disney) không có bình luận nên dễ bị bản quyền.",
+     "bang_chung": [
+      "Video ghép hai cảnh thang máy nổi tiếng của Captain America trong phim Marvel theo phong cách movie edit kèm nhạc và phụ đề.",
+      "Video là bản edit các cảnh trong phim The Amazing Spider-Man có chèn phụ đề và nhạc nền, khớp đúng chủ đề Movie Edits."
+     ]
+    },
+    {
+     "cid": "UCk0aNNZAuj-WMzFMJp0Sj9Q",
+     "handle": "@Rrt-em",
+     "ten": "@Rrt-em",
+     "sub": 21000,
+     "trung_vi": 50500,
+     "diem": 8.0,
+     "ngach": "movie edit / comedy short film",
+     "de_gay": "Cảnh phim điện ảnh mới từ hãng lớn (Jackpot!), dễ bị đánh bản quyền khi đăng lại.",
+     "bang_chung": [
+      "Video cắt ghép các tình huống hài từ phim ngắn về cỗ máy dự đoán cái chết (rơi dù, lão già lái xe, cô gái nóng bỏng, con gấu giả trong văn phòng), có chữ tiêu đ",
+      "Cảnh phim Jackpot! được cắt dọc, chỉnh màu và chèn phụ đề sinh động, đúng định dạng movie edit."
+     ]
+    },
+    {
+     "cid": "UCJ_NoZB2rXyRqoL-ZGSHY-g",
+     "handle": "@CineNanoTales",
+     "ten": "@CineNanoTales",
+     "sub": 63400,
+     "trung_vi": 39500,
+     "diem": 8.0,
+     "ngach": "tóm tắt phim bí ẩn",
+     "de_gay": "",
+     "bang_chung": [
+      "Video cắt ghép cảnh phim truyền hình kèm giọng đọc tóm tắt tiếng Anh về cậu bé sống lại sau 30 năm, đúng chủ đề Movie Edits.",
+      "Video cắt ghép cảnh từ một bộ phim cổ trang Trung Quốc có phụ đề và giọng đọc tóm tắt tiếng Anh, khớp với chủ đề Movie Edits."
+     ]
+    },
+    {
+     "cid": "UC-uAyciaXWWYtIhmLDnG07A",
+     "handle": "@Syzo90syt",
+     "ten": "@Syzo90syt",
+     "sub": 4770000,
+     "trung_vi": 796500,
+     "diem": 8.0,
+     "ngach": "movie edit / meme so sánh nhân vật Marvel",
+     "de_gay": "Chứa các cảnh phim gốc của Marvel/Disney không có bình luận nên dễ bị bản quyền.",
+     "bang_chung": [
+      "Video cắt ghép các cảnh phim Marvel so sánh cách mọi người dùng khiên lần đầu và Bucky bắt khiên, đúng định dạng Movie Edits.",
+      "Video ghép các cảnh phim Marvel về Doctor Doom, nhóm siêu anh hùng và Hawkeye theo dạng movie edit kèm nhạc và chữ châm biếm."
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UCas86CIoqV79H-GO-iG0s0Q",
+     "handle": "@Maven-Edits",
+     "ten": "@Maven-Edits",
+     "sub": 4420000,
+     "trung_vi": 169500,
+     "diem": 7.5,
+     "ngach": "movie edits",
+     "de_gay": "Cắt cảnh từ phim hoạt hình của hãng lớn và nhân vật nổi tiếng nên dễ bị hạn chế bản quyền.",
+     "bang_chung": [
+      "Video là bản edit các cảnh phim hoạt hình Mario về Bowser và con trai kèm chữ kể chuyện và nhạc nền Snowman.",
+      "Video là bản edit cảnh đấu giá tranh trong phim The Longest Ride kèm chữ chạy và nhạc nền, đúng chủ đề Movie Edits."
+     ],
+     "ly_do": "đã có TikTok @maven_edits (Maven, 22 follower, 4 video)"
+    },
+    {
+     "cid": "UCGiQKVXQTpx1lK5b_tsJdqA",
+     "handle": "@Movie-Maven",
+     "ten": "@Movie-Maven",
+     "sub": 535000,
+     "trung_vi": 200500,
+     "diem": 7.5,
+     "ngach": "movie edits / Spider-Man",
+     "de_gay": "Cảnh phim Spider-Man từ hãng lớn không có bình luận, dễ bị đánh bản quyền hoặc hạn chế khi đăng lại.",
+     "bang_chung": [
+      "Video cắt ghép cảnh phim Spider-Man: Far From Home trên xe buýt kèm nhạc nền mạnh và chữ hiệu ứng, đúng hoàn toàn với chủ đề Movie Edits.",
+      "Video là bản edit các cảnh phim Johnny English Reborn kèm phụ đề tiếng Anh hiệu ứng và nhạc nền."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCkUjFEDCAfUnjMl3a3SwoMw",
+     "handle": "@DDEditz.Ae1",
+     "ten": "@DDEditz.Ae1",
+     "sub": 200000,
+     "trung_vi": 252500,
+     "diem": 8.0,
+     "ngach": "movie edits",
+     "de_gay": "Cắt ghép cảnh từ phim nổi tiếng của hãng lớn (Home Alone 2) nên dễ bị dính bản quyền hoặc hạn chế khi đăng lại.",
+     "bang_chung": [
+      "Video là bản edit cảnh phim Home Alone 2 có lồng nhạc nền, phụ đề và hiệu ứng chuyển cảnh, khớp đúng chủ đề Movie Edits.",
+      "Video cắt ghép cảnh phim trong phòng xử án của The Mentalist (Patrick Jane & Lisbon) kèm phụ đề tiếng Anh và nhạc nền slowed, đúng định dạng Movie Edits."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCa0qt2vS6EQPW9u9L0zYrMg",
+     "handle": "@rizer-edits",
+     "ten": "@rizer-edits",
+     "sub": 1860000,
+     "trung_vi": 264500,
+     "diem": 8.0,
+     "ngach": "movie edit phim cam dong lich su",
+     "de_gay": "Cảnh cắt từ phim điện ảnh lớn không có bình luận nên dễ dính bản quyền.",
+     "bang_chung": [
+      "Video gồm các cảnh cắt ghép cảm động từ phim The Boy in the Striped Pajamas kèm phụ đề lời thoại và nhạc nền, đúng chủ đề Movie Edits.",
+      "Video ghép các cảnh cao trào trong phim Seven kèm phụ đề động và nhạc nền, đúng định dạng Movie Edits."
+     ],
+     "ly_do": "đã có TikTok @rizer_edits (𝖇𝖔𝖓𝖔🐐, 217 follower, 11 video)"
+    },
+    {
+     "cid": "UCviJ2KzLw4W7zRNzPv6FLbA",
+     "handle": "@MenZuration",
+     "ten": "@MenZuration",
+     "sub": 1720000,
+     "trung_vi": 361000,
+     "diem": 8.0,
+     "ngach": "movie edit ảo thuật",
+     "de_gay": "Cảnh phim điện ảnh mới của hãng lớn dễ bị đánh bản quyền khi đăng lại.",
+     "bang_chung": [
+      "Video là bản edit cảnh đấu ảo thuật trong phim có phụ đề và nhạc nền khớp đúng chủ đề Movie Edits.",
+      "Video là bản edit cảnh đấu kiếm và cung trong phim hành động samurai ghép nhạc nền phonk, đúng chủ đề Movie Edits."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UC89qZmyBVSneDL5ymiDSH7Q",
+     "handle": "@wholelottanothingg",
+     "ten": "@wholelottanothingg",
+     "sub": 795000,
+     "trung_vi": 608500,
+     "diem": 8.0,
+     "ngach": "movie edit / home alone 2",
+     "de_gay": "Cảnh phim của hãng lớn kèm nhạc bản quyền dễ bị giới hạn hoặc đánh gậy khi đăng lại.",
+     "bang_chung": [
+      "Video là bản edit các cảnh nổi tiếng trong phim Home Alone 2 kèm phụ đề và nhạc Giáng sinh, đúng hoàn toàn định dạng Movie Edits.",
+      "Video là bản edit các cảnh phim Home Alone 2 kèm phụ đề, hiệu ứng chuyển cảnh và nhạc nền, khớp đúng chủ đề Movie Edits."
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@wholelottanothing.ae"
+    },
+    {
+     "cid": "UCeH8f4q5NHout8xUApw6-4Q",
+     "handle": "@eastkageedits",
+     "ten": "@eastkageedits",
+     "sub": 259000,
+     "trung_vi": 48000,
+     "diem": 8.0,
+     "ngach": "movie edit cam dong",
+     "de_gay": "Cắt ghép cảnh phim gốc không có bình luận nên dễ bị hạn chế hoặc đánh bản quyền.",
+     "bang_chung": [
+      "Video ghép các cảnh phim cảm động từ phim Palmer có Justin Timberlake, kèm phụ đề tiếng Anh và nhạc nền, đúng chủ đề Movie Edits.",
+      "Video ghép nhiều cảnh quay tình cảm có phụ đề tiếng Anh từ phim Me Before You (Emilia Clarke và Sam Claflin), đúng định dạng Movie Edits."
+     ],
+     "ly_do": "đã có TikTok @eastkageedits (THE UNSPOKEN MIND, 11000 follower, 43 video)"
+    },
+    {
+     "cid": "UCO92CuPCihUg8GUP86kKx5w",
+     "handle": "@jectroeditz",
+     "ten": "@jectroeditz",
+     "sub": 5250000,
+     "trung_vi": 173000,
+     "diem": 7.5,
+     "ngach": "movie edit",
+     "de_gay": "Cảnh phim từ tác phẩm điện ảnh lớn dễ bị quét bản quyền khi đăng lại.",
+     "bang_chung": [
+      "Video là bản edit cảnh phim The Odyssey nhóm lính gặp bé gái trong rừng rồi bị người khổng lồ tấn công, ghép nhạc House of Memories slowed và phụ đề, khớp chủ đ",
+      "Video là bản edit cảnh phim Avengers: Endgame kèm nhạc nền slowed và phụ đề theo nhịp, đúng chủ đề Movie Edits."
+     ],
+     "ly_do": "đã có TikTok @jectroeditz_24 (15,500 follow)"
+    },
+    {
+     "cid": "UColZlIzjNEydA99dyApg8Tw",
+     "handle": "@KCedit666",
+     "ten": "@KCedit666",
+     "sub": 31700,
+     "trung_vi": 26000,
+     "diem": 7.5,
+     "ngach": "The Rookie TV show edit/recap",
+     "de_gay": "Trích đoạn phim truyền hình Mỹ của hãng lớn (The Rookie) có thể bị hạn chế bản quyền khi đăng lại.",
+     "bang_chung": [
+      "Video là bản edit/tóm tắt cảnh trong phim truyền hình The Rookie (Lucy Chen và Brad Bradford) đúng định dạng Movie Edits.",
+      "Video là bản edit tóm tắt cảnh phim The Rookie có thuyết minh và phụ đề tiếng Anh, đúng chủ đề Movie Edits."
+     ],
+     "ly_do": "đã có TikTok @kcedit (:)- $-KC Edit :)-$, 103 follower, 143 video)"
+    },
+    {
+     "cid": "UC8c_VErh9gx_lTw_1Dpnrbw",
+     "handle": "@Zynor-Edit",
+     "ten": "@Zynor-Edit",
+     "sub": 116000,
+     "trung_vi": 216000,
+     "diem": 7.5,
+     "ngach": "movie edit vo thuat",
+     "de_gay": "Cảnh cắt từ phim điện ảnh không có bình luận dễ bị hạn chế hoặc đánh bản quyền khi đăng lại.",
+     "bang_chung": [
+      "Video cắt ghép cảnh phim võ thuật có nhạc nền sôi động, phụ đề và tiêu đề POV kiểu Movie Edits nên khớp hoàn toàn với yêu cầu.",
+      "Video dựng lại cảnh phim kinh dị Hàn Quốc trên tàu điện ngầm với người phụ nữ quấn băng mặt cầm ly axit kèm thuyết minh và phụ đề tiếng Anh, đúng chủ đề Movie E"
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@mxdhav.aep"
+    },
+    {
+     "cid": "UCjV1zOARtgmHDHdD8IOZJxA",
+     "handle": "@TheArtOfCinema1",
+     "ten": "@TheArtOfCinema1",
+     "sub": 9210,
+     "trung_vi": 49500,
+     "diem": 8.0,
+     "ngach": "movie edits / cinema directors list",
+     "de_gay": "Chứa các cảnh phim gốc từ nhiều hãng phim lớn không có lời bình luận nên có thể bị hạn chế bản quyền.",
+     "bang_chung": [
+      "Video là bản edit đếm ngược 20 đạo diễn vĩ đại nhất với các cảnh phim kinh điển và nhạc nền, khớp hoàn toàn với yêu cầu Movie Edits.",
+      "Video là bản dựng edit đếm ngược 12 phim đầu tay của các đạo diễn kinh điển kèm nhạc nền và chữ tên phim, năm, đạo diễn trên màn hình."
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@the.art.of.cinema"
+    },
+    {
+     "cid": "UCcMA0d9aGe0O_HTFj67s_wA",
+     "handle": "@Esther_edit",
+     "ten": "@Esther_edit",
+     "sub": 663000,
+     "trung_vi": 82500,
+     "diem": 7.5,
+     "ngach": "K-drama medical edit",
+     "de_gay": "Cảnh cắt từ phim truyền hình Hàn Quốc (Dr. Romantic 3 - SBS) không có bình luận dễ bị bản quyền.",
+     "bang_chung": [
+      "Video là bản edit ngắn cảnh cấp cứu trong phim Dr. Romantic 3 kèm nhạc nền kịch tính, đúng định dạng Movie Edits.",
+      "Video là một bản edit cảnh phim học đường trên xe buýt ghép nhạc nền và chữ POV hài hước, đúng chủ đề Movie Edits."
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@esther.edits72?_r=1&_t=ZT-962LRIq79KA"
+    },
+    {
+     "cid": "UCl5IryHV3BVHWSJ8BCJB8zA",
+     "handle": "@MovieMinute-r2u",
+     "ten": "@MovieMinute-r2u",
+     "sub": 308000,
+     "trung_vi": 58000,
+     "diem": 8.0,
+     "ngach": "movie recap anh hung chien tranh",
+     "de_gay": "Cảnh cắt từ phim điện ảnh lớn (Hacksaw Ridge), dễ bị hạn chế hoặc khiếu nại bản quyền khi đăng lại.",
+     "bang_chung": [
+      "Video ghép các cảnh phim Hacksaw Ridge kèm phụ đề và giọng kể về người lính Desmond Doss, đúng định dạng Movie Edits.",
+      "Video là bản edit/recap cảnh phim tàu ngầm chiến đấu với máy bay, có thuyết minh và phụ đề tiếng Anh, khớp hoàn toàn với yêu cầu Movie Edits."
+     ],
+     "ly_do": "đã có TikTok @movieminute_r2u (Movieminute_r2u, 0 follower, 3 video)"
+    },
+    {
+     "cid": "UCmarl6i6lU5OFcKUKzLy5uw",
+     "handle": "@imranedit90",
+     "ten": "@imranedit90",
+     "sub": 336000,
+     "trung_vi": 598000,
+     "diem": 7.0,
+     "ngach": "movie edit / hoat hinh Big Hero 6",
+     "de_gay": "Cảnh phim hoạt hình nổi tiếng của Disney (Big Hero 6) không có bình luận nên dễ dính bản quyền.",
+     "bang_chung": [
+      "Video là bản dựng movie edit cảnh Hiro trình diễn Microbots trong phim Big Hero 6 kèm hiệu ứng và nhạc nền remix.",
+      "Video quay cảnh nhân vật Lance Sterling trong phim hoạt hình Spies in Disguise được cắt ghép theo nhạc nền remix, đúng định dạng Movie Edits."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCK77npSblkNE5IH75UINmEA",
+     "handle": "@MRMUZAN-z2g",
+     "ten": "@MRMUZAN-z2g",
+     "sub": 254000,
+     "trung_vi": 166000,
+     "diem": 7.5,
+     "ngach": "movie edit Sonic",
+     "de_gay": "Nhân vật phim nổi tiếng của hãng lớn (Sonic) và nội dung edit phim mới dễ bị hạn chế bản quyền.",
+     "bang_chung": [
+      "Video là bản edit cảnh CGI các nhân vật Sonic/Silver/Metal Sonic với hiệu ứng và nhạc nền mạnh, khớp đúng chủ đề Movie Edits.",
+      "Video là bản edit các cảnh phim Sonic và Shadow có lồng nhạc nền và phụ đề tiếng Anh, đúng chủ đề Movie Edits."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCI_1_zWzlhVdVwGXrbzFrVg",
+     "handle": "@Yash_Editz21",
+     "ten": "@Yash_Editz21",
+     "sub": 100000,
+     "trung_vi": 59500,
+     "diem": 7.5,
+     "ngach": "movie edit sonic",
+     "de_gay": "Cảnh phim của hãng lớn không có bình luận nên dễ bị quét bản quyền khi đăng lại.",
+     "bang_chung": [
+      "Video ghép cảnh phim Sonic the Hedgehog với nhạc remix và chữ/emoji đúng kiểu movie edit.",
+      "Video là bản edit ngắn một cảnh trong phim Zootopia 2 ghép nhạc nền, khớp đúng yêu cầu Movie Edits."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCmKNKLsSRwjsAAhG33UzVhA",
+     "handle": "@MarcelloEditzz",
+     "ten": "@MarcelloEditzz",
+     "sub": 1000,
+     "trung_vi": 7300,
+     "diem": 7.5,
+     "ngach": "movie edits / phim cảm động",
+     "de_gay": "Cảnh phim điện ảnh Interstellar của hãng lớn ghép nhạc không có bình luận.",
+     "bang_chung": [
+      "Video ghép các cảnh phim Interstellar giữa hai cha con kèm nhạc nền và dòng chữ trên màn hình, đúng chủ đề Movie Edits.",
+      "Video ghép các cảnh phim General Zod đối thoại với Superman rồi chuyển sang cảnh chiến đấu theo nhạc nền điện tử, đúng định dạng Movie Edits."
+     ],
+     "ly_do": "đã có TikTok @marcelloeditz (MarcelloEditz, 99 follower, 38 video)"
+    },
+    {
+     "cid": "UCM0yY7s5Flw4eTQaL__lRjQ",
+     "handle": "@BAKI.EDITZ02",
+     "ten": "@BAKI.EDITZ02",
+     "sub": 153000,
+     "trung_vi": 46000,
+     "diem": 8.0,
+     "ngach": "movie edits Giang sinh",
+     "de_gay": "Dùng nhân vật phim nổi tiếng có bản quyền (Grinch và Kevin McCallister).",
+     "bang_chung": [
+      "Video là bản edit ghép cảnh Grinch bị gói quà, bị tuần lộc và người tuyết đánh rồi được Kevin McCallister tặng mũ bảo hiểm và ôm, khớp chủ đề Movie Edits.",
+      "Video cắt ghép cảnh Kevin đặt bẫy trong phim Home Alone 2 kèm nhạc edit và hiệu ứng, đúng chủ đề Movie Edits."
+     ],
+     "ly_do": "đã có TikTok @baki_editxz_ (64,300 follow)"
+    },
+    {
+     "cid": "UCMIVI1gyCnJodxXc58vH8dw",
+     "handle": "@gotae11",
+     "ten": "@gotae11",
+     "sub": 70000,
+     "trung_vi": 26000,
+     "diem": 8.0,
+     "ngach": "movie edit / superhero",
+     "de_gay": "Chứa cảnh phim gốc của hãng lớn Marvel không có bình luận, dễ bị đánh bản quyền khi đăng lại.",
+     "bang_chung": [
+      "Video mở đầu bằng đoạn dàn diễn viên đoán thoại rồi chuyển sang bản dựng các cảnh phim Hulk theo nhạc đúng yêu cầu Movie Edits.",
+      "Video là bản edit so sánh cát-xê các diễn viên Marvel kết hợp cảnh hậu trường hài hước và cảnh hành động Spider-Man của Andrew Garfield, khớp hoàn toàn với chủ "
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@got.ae_official"
+    },
+    {
+     "cid": "UCuIEy0euyVbxj5cMX1nTFiA",
+     "handle": "@Mano-Vitio",
+     "ten": "@Mano-Vitio",
+     "sub": 86400,
+     "trung_vi": 29500,
+     "diem": 7.0,
+     "ngach": "movie edit / Sonic the Hedgehog",
+     "de_gay": "Cảnh cắt từ phim chiếu rạp của hãng lớn (Sonic the Hedgehog) không có bình luận, dễ bị bản quyền.",
+     "bang_chung": [
+      "Video ghép cảnh phim Sonic the Hedgehog né loạt tên lửa kèm nhạc phonk và hiệu ứng skull ở cuối, đúng định dạng Movie Edits.",
+      "Video ghép các cảnh Sonic đối đầu robot khổng lồ của Tiến sĩ Robotnik kèm nhạc remix và hiệu ứng chuyển cảnh đúng kiểu Movie Edits."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCx1uHHbBmvffElqQ3O0wZ7A",
+     "handle": "@leonwolf-z1i",
+     "ten": "@leonwolf-z1i",
+     "sub": null,
+     "trung_vi": 10500,
+     "diem": 6.0,
+     "ngach": "movie edits",
+     "de_gay": "Cảnh phim điện ảnh gốc không có bình luận nên dễ bị đánh bản quyền khi đăng lại.",
+     "bang_chung": [
+      "Video là một đoạn cắt chỉnh sửa từ phim Ấn Độ (cảnh nhân vật bị bắn rồi ôm nhau) kèm chữ trên màn hình và nhạc nền, đúng với yêu cầu Movie Edits.",
+      "Video là bản edit cảm xúc từ một bộ phim Ấn Độ kèm chữ và nhạc nền, đúng chủ đề Movie Edits."
+     ],
+     "ly_do": "Video có lời thoại tiếng Hindi không phụ đề, cần nghe hiểu ngôn ngữ không phải tiếng Anh."
+    },
+    {
+     "cid": "UCnBolSjVTg6Z6GOsMJvXmPA",
+     "handle": "@BNEDIT-d5i",
+     "ten": "@BNEDIT-d5i",
+     "sub": 10000,
+     "trung_vi": 89500,
+     "diem": 6.5,
+     "ngach": "movie edit sonic meme",
+     "de_gay": "Cảnh cắt từ phim chiếu rạp của hãng lớn (Sonic the Hedgehog 3) không có bình luận, dễ dính bản quyền.",
+     "bang_chung": [
+      "Video là một đoạn edit cảnh Sonic và Tails trong phim Sonic the Hedgehog 3 ghép nhạc drop meme và emoji đầu lâu.",
+      "Video là bản edit cảnh đánh nhau của nhân vật Hawk trong phim Cobra Kai kèm nhạc nền remix và sticker đầu lâu."
+     ],
+     "ly_do": "đã có TikTok @bnedit (Benedita Pereira, 23 follower, 27 video)"
+    },
+    {
+     "cid": "UCc9QZfoVAYF-h9Ta4KHD4OQ",
+     "handle": "@HeisyAe",
+     "ten": "@HeisyAe",
+     "sub": 94500,
+     "trung_vi": 108500,
+     "diem": 8.0,
+     "ngach": "movie edit spider-man",
+     "de_gay": "Cảnh phim Spider-Man mới của hãng lớn kèm nhạc nền dễ bị đánh bản quyền.",
+     "bang_chung": [
+      "Video là bản edit các cảnh phim Spider-Man có phụ đề, hiệu ứng chuyển cảnh và nhạc nền kịch tính, đúng chủ đề Movie Edits.",
+      "Video là bản edit cảnh hành động và biến hình của Spider-Man kèm nhạc nền dồn dập, đúng chủ đề Movie Edits."
+     ],
+     "ly_do": "đã có TikTok @heisaye (9,860 follow)"
+    },
+    {
+     "cid": "UCxkagobrwiVxnx_lEI8o4rQ",
+     "handle": "@AnythingTVeditz",
+     "ten": "@AnythingTVeditz",
+     "sub": 402000,
+     "trung_vi": 1650000,
+     "diem": 7.5,
+     "ngach": "movie edit hai huoc",
+     "de_gay": "Cảnh phim gốc từ hãng lớn không có bình luận nên dễ dính bản quyền.",
+     "bang_chung": [
+      "Video là bản edit cảnh phim Home Alone 2 ghép nhạc nền giật nhịp đúng phong cách Movie Edits.",
+      "Video là đoạn cắt dựng (movie edit) cảnh trong phim Home Alone 2 kèm nhạc nền và hiệu ứng chuyển cảnh, khớp đúng yêu cầu Movie Edits."
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@anythingtveditz"
+    }
+   ],
+   "bai_hoc": {
+    "tom_tat": "Nhánh edit phim nhạc phonk/slowed tuy dẫn đầu lượt xem (đỉnh 127,7M ở Maven-Edits, 122,2M ở Rizer-Edits, 82,2M ở MenZuration) nhưng phần lớn cắt cảnh thô từ phim studio lớn nên rủi ro bản quyền cao, lại có nhiều kênh đã mở TikTok hoặc thuộc Ấn Độ/Nam Á. Hướng bền vững và sạch hơn là dạng bình luận, soi chi tiết ẩn, lỗi phim và cảnh ứng biến bằng tiếng Anh (nhiều kênh giữ median từ 89.858 đến 1.440.568 view, video đã xem sạch watermark). Bằng chứng ở nhóm hậu trường và ứng biến vẫn còn mỏng do mới xem trực tiếp 1 video của kliegnode., nên cần thử nhỏ trước khi mở rộng.",
+    "cong_thuc": [
+     {
+      "ten": "Soi chi tiết ẩn và lỗi phim có khoanh vùng",
+      "vi_sao": "Vào thẳng cảnh phim quen thuộc kèm giọng đọc tiếng Anh, dùng mũi tên hoặc vòng tròn phóng to để chỉ ra lỗi hài hước hoặc chi tiết lặp lại khiến người xem muốn dừng lại nhìn kỹ; cả 3 video đã xem của Story Pulse (6,78M view), Dark Reel Theories (19,1M view) và TMotion (2,08M view) đều giữ nhịp nhanh và TMotion sạch wate",
+      "vi_du": [
+       {
+        "id": "jG9052qY5WE",
+        "ten": "Movie scenes ruined by extras. #marvel #movie #foryou #usa #fyp",
+        "view": 6779665
+       },
+       {
+        "id": "RRasTEh1cUk",
+        "ten": "Hidden Detail in Luca You Probably Missed! #shorts #disney #luca",
+        "view": 19108939
+       },
+       {
+        "id": "f_JRCtjBPEU",
+        "ten": "Is the Doctor In? In John Wick the Answer IsALWAYS Yes",
+        "view": 2082693
+       }
+      ]
+     },
+     {
+      "ten": "Tổng hợp cảnh diễn viên ứng biến ngắn",
+      "vi_sao": "kliegnode. (6,67M view) mở đầu bằng tiêu đề rõ trên cùng rồi ghép nhanh 4 cảnh hài quen thuộc trong Venom, Thor, Raiders of the Lost Ark và Home Alone kèm phụ đề thoại và chú thích ngắn về phần không có trong kịch bản. Mới xem trực tiếp 1 video ở nhánh này nên chưa khẳng định được độ bền cho cả nhóm.",
+      "vi_du": [
+       {
+        "id": "zI9zMaJJ5Yk",
+        "ten": "Improvised Moments That Improved The Scene",
+        "view": 6665031
+       }
+      ]
+     },
+     {
+      "ten": "Bình luận và giải đáp câu hỏi tò mò về nhân vật",
+      "vi_sao": "Mở bằng câu hỏi gợi tò mò rồi ghép cảnh phim, ảnh tĩnh hoặc tranh comic kèm giọng đọc/phụ đề kể chuyện không lộ mặt, như Arnold Recap (9,1M view về nguồn gốc Dogpool), TaleTwist TV (1,44M view, dài 141s về War Machine) và The Movie Firm (834.772 view về thú cưng Harry Potter).",
+      "vi_du": [
+       {
+        "id": "FSYK7n6JhoQ",
+        "ten": "Dogpool's tragic origin is darker than you think 🤔💔",
+        "view": 9113627
+       },
+       {
+        "id": "8MAkpCKSOzU",
+        "ten": "The funniest Avenger isn't who you think 💀 #Marvel #Shorts",
+        "view": 1443221
+       },
+       {
+        "id": "KQ6iYn0GXno",
+        "ten": "Whatever happened to the Pets in Harry Potter?",
+        "view": 834772
+       }
+      ]
+     },
+     {
+      "ten": "Cắt cảnh phim kịch tính hoặc cảm động lồng nhạc phonk/slowed",
+      "vi_sao": "Maven-Edits (127,7M view), 𝗧𝗨𝗛𝗦 (19,1M view) và MenZuration (20,4M view) đều mở 3 giây đầu bằng khoảnh khắc sốc hoặc xung đột kèm chữ hook ngắn trên màn hình để kéo người xem ngay. Tuy nhiên dạng này dùng cảnh gốc studio và nhiều kênh đóng watermark riêng nên kém an toàn hơn.",
+      "vi_du": [
+       {
+        "id": "feSMdKImxa0",
+        "ten": "\"Please Don't Hurt My Child\" - Ne Zha Movie Edit | Song - Kamin (Slowed) | #movi",
+        "view": 127660123
+       },
+       {
+        "id": "Y8U7W9uA-wo",
+        "ten": "\"He Took It Personally💀\" - Brightburn Edit | ABYS5 (Super Slowed) #edit #shortsf",
+        "view": 19074298
+       },
+       {
+        "id": "yLcJOPiPgpU",
+        "ten": "\"Who wins?\" - Last Samurai Standing | FUNK MANDALA - Dj Samir #edit #samurai",
+        "view": 20369848
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Bình luận chi tiết lặp lại theo một loạt phim nổi tiếng: TMotion (mới 2.260 sub, US) có 5 video đạt 1,0M–2,55M view trong 1 tuần về John Wick, video đã xem không có watermark hay TikTok handle.",
+     "Lỗi phim và khoảnh khắc diễn viên quần chúng hài hước có khoanh vùng: Story Pulse (38,8k sub) đạt median 103.528 view (đỉnh 6,78M), video đã xem là tiếng Anh faceless sạch watermark.",
+     "Tổng hợp cảnh diễn viên ứng biến và hậu trường phim: kliegnode. (58,7k sub, US) đạt median 1.440.568 view (đỉnh 20,08M), Cinematic Rush có median 107.922 view (đáy 19.987) và ZaynFilms (US) có median 98.077 view (đỉnh 10,22M); cần thử nghiệm thận trọng vì mới kiểm chứng trực tiếp rất ít video.",
+     "Giải đáp câu hỏi tò mò về nhân vật và chi tiết phim nổi tiếng: Arnold Recap (147k sub, median 453.017 view/30 video), The Movie Firm (US, 35,9k sub, median 104.493 view, đáy 20.931) và Easter Eggs Vault (187k sub, median 89.858 view) đều giữ lượt xem đều."
+    ],
+    "nen_tranh": [
+     "Nhánh edit phim nhạc phonk/slowed cắt cảnh thô (như Maven-Edits, Rizer-Edits, MenZuration, DDEditz, 𝗧𝗨𝗛𝗦): view cao nhưng dễ vướng bản quyền studio, hay đóng watermark riêng; nhiều kênh trong đợt kiểm tra đã bị loại vì có sẵn TikTok (như Maven-Edits, Rizer-Edits, EastKage, Jectro EditZ, BAKI.EDITZ02, wholelottanothing) hoặc thuộc Ấn Độ/Nam Á (MenZuration, DDEditz, IMRAN EDIT 90, MR MUZAN).",
+     "Kênh gắn mác phân tích phim nhưng thực chất cắt cảnh thô hoặc view bấp bênh: Coastline Films có video 13M view ghi [VIDEO ESSAY] nhưng thực tế chỉ cắt cảnh phim The Shallows lồng nhạc phonk và median chỉ 17 view; Just Scoopz (đỉnh 13,12M) cũng chỉ cắt cảnh thô kèm watermark @JustScoopz nên rủi ro bản quyền cao.",
+     "Nguồn có lời thoại tiếng Hindi không phụ đề hoặc video lệch chủ đề: điển hình như leonwolf (cần nghe tiếng Hindi mới hiểu) và các video thiếu nhi, giáo dục hay giải trí tạp nham xuất hiện nhiều trong kết quả tìm kiếm nhưng không thuộc ngách Movie Edits."
+    ],
+    "so": {
+     "video": 676,
+     "kenh": 471,
+     "xem": 12,
+     "viec": 59
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UCrSvhrtUgpZT3EU0x1Zoy-w",
+     "handle": "@CGMeetup"
+    },
+    {
+     "cid": "UCzqHFULLurtbHiqgULnaRQg",
+     "handle": "MrUnknown"
+    },
+    {
+     "cid": "UCy2vByAZhHucf8wV1Lr8hKw",
+     "handle": "BoltMotivation"
+    },
+    {
+     "cid": "UCeJVhXTGl1y8qSeEFSjf9cA",
+     "handle": "MrPurifiedWater"
+    },
+    {
+     "cid": "UCg66zBWz7bQOXAw31MdtPCQ",
+     "handle": "GO WITH YOYO - Fitness Fun For Kids"
+    },
+    {
+     "cid": "UC6ce4tH-LztN3VKl0lRvr5A",
+     "handle": "AnimalRankiing"
+    },
+    {
+     "cid": "UCGvGMmyEWp9hxDqmfLJbpkQ",
+     "handle": "Cadel and Mia"
+    },
+    {
+     "cid": "UCobGE-G5kvdhj5Jst8fV4KQ",
+     "handle": "Raythesharpener"
+    }
+   ],
+   "xong_luc": "2026-12-28T10:54:48"
   },
   {
    "kieu": "chu_de",
    "noi_dung": "Cinematic / Atmospheric Sci-Fi",
-   "trang_thai": "cho",
+   "trang_thai": "dang_chay",
    "nguoi_giao": "máy tính",
-   "luc": "2026-12-28 10:27:38"
+   "luc": "2026-12-28 10:27:38",
+   "ket_qua": "Bước 3/4 · Lọc 90 kênh vừa tìm được",
+   "chay_luc": "2026-12-28T10:54:50"
   },
   {
    "kieu": "chu_de",

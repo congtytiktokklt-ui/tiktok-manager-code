@@ -45,6 +45,8 @@ class ThuGemini(unittest.TestCase):
         self.loc_that = g.loc_tieu_de
         self.chan(g, "loc_tieu_de", lambda de, ds, xep=False: ds)
         self.xem_that, self.tt_that = g.xem_video, g.soat_tiktok_ten
+        import vidiq
+        self.chan(vidiq, "khoa_api", lambda: "")      # 28/12: test tung goi vidIQ that, ton diem
         import kiem_tich_xanh
         self.chan(g, "soat_tiktok_ten", lambda k, that=False: ("", ""))     # khong goi mang
         self.chan(kiem_tich_xanh, "ket_qua", lambda: {})

@@ -248,6 +248,13 @@ def tai_lieu(ten: str, trang: int = 1) -> dict:
     return {"tep": os.path.basename(ds[ten]), "trang": f"{trang}/{tong}", "chu": b[(trang - 1) * n:trang * n].decode("utf-8", "ignore")}
 
 
+def vidiq_kenh(tu_khoa: str, tren_1_phut: bool = False) -> dict:
+    import vidiq
+    if not vidiq.khoa_api(): return {"loi": "may nay chua co khoa vidIQ, dung yt_tim thay"}
+    ds = vidiq.tim_kenh(tu_khoa, 25, bool(tren_1_phut))
+    return {"so": len(ds), "kenh": ds, "nho": "chua kiem TikTok, chua do: chon kenh hop roi yt_kenh + tiktok_kiem"} if ds else {"loi": "vidIQ khong ra kenh hoac het diem hom nay, dung yt_tim thay"}
+
+
 # ---------- MCP ----------
 def _vua(r: dict) -> str:
     """JSON vua BYTE_RA: qua dai thi bot duoi danh sach dai nhat va noi ro la da bot."""
@@ -267,6 +274,8 @@ CONG_CU = {   # ten: (ham, dang hien tren dien thoai, mo ta, tham so, bat buoc)
     "yt_tim": (yt_tim, "Tìm trên YouTube", "Tim video YouTube that (ban My). Tra view, x (view so voi trung vi cua chinh kenh do, giong outlier cua vidIQ), view_moi_gio (VPH cua vidIQ), do dai, ngay, kenh.",
                {"tu_khoa": _C("tu khoa tieng Anh"), "kieu": {"type": "string", "enum": ["shorts", "moi", "hashtag", "dai"], "description": "shorts = Shorts dung tu khoa; moi = nhieu view nhat 45 ngay qua (ton luot, dung it); hashtag; dai = video 4-20 phut"}}, ["tu_khoa"]),
     "yt_kenh": (yt_kenh, "Đo kênh YouTube", "Do kenh YouTube: sub, trung vi view 50 Shorts moi nhat, xu huong, nhip dang, so bai 60-180 giay, video dai, giay phep CC, video hay nhat, va du an da dung / da loai kenh do chua. LUON do truoc khi gioi thieu kenh.", {"kenh": _DS(_LK, KENH_1_LAN)}, ["kenh"]),
+    "vidiq_kenh": (vidiq_kenh, "Tìm kênh trên vidIQ", "Tim kenh Shorts tieng Anh dang song theo chu de bang vidIQ, da loc san nuoc, sub va view 30 ngay. CHI ~4 LAN/NGAY cho ca he thong: moi cau hoi goi toi da 1 lan, khi can danh sach kenh moi.",
+                   {"tu_khoa": _C("chu de bang tieng Anh, 2-6 tu"), "tren_1_phut": {"type": "boolean", "description": "true = chi kenh co Shorts trung binh tren 60 giay"}}, ["tu_khoa"]),
     "yt_goi_y": (yt_goi_y, "Lướt bảng tin Shorts", "Luot tiep tu 1 video nhu nguoi xem My: cach tot nhat de tim kenh la, kenh nho cung kieu.", {"video": _C("link video"), "kieu": {"type": "string", "enum": ["bang_tin", "lien_quan"]}}, ["video"]),
     "yt_xem": (yt_xem, "Xem video", "Xem that 1 video YouTube (hinh + tieng) va tra loi cau hoi ve no. Mat 20-90 giay.", {"video": _C("link video"), "hoi": _C("dieu can biet tu video")}, ["video"]),
     "yt_binh_luan": (yt_binh_luan, "Đọc bình luận", "20 binh luan noi bat cua 1 video YouTube.", {"video": _C("link video")}, ["video"]),

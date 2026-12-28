@@ -1290,6 +1290,19 @@ def _kenh_ban_dau(hieu: dict, so: int) -> tuple[list[dict], int]:
     return [k for hang in itertools.zip_longest(*nhom) for k in hang if k], loi_tim
 
 
+def _kenh_vidiq(hieu: dict, muc: str) -> list[dict]:
+    """28/12: them 1 lan tim kenh bang vidIQ (5 diem, ~4 lan/ngay). Chua co khoa / het diem / loi → [], viec van chay nhu cu."""
+    kw = next(iter(hieu.get("tu_khoa") or []), "")
+    if not kw: return []
+    try:
+        import vidiq
+        dai = bool(re.search(r"(trên|hơn|over)\s*(1|một|one|60)\s*(phút|p\b|min|s\b|giây)", muc, re.I))
+        return [{**{a: k.get(a) for a in ("cid", "handle", "ten", "sub")}, "key": kw, "tu_vidiq": True} for k in vidiq.tim_kenh(kw, tren_1_phut=dai)]
+    except Exception as loi:
+        print(f"  loi vidIQ: {type(loi).__name__}")
+        return []
+
+
 def loc_nguon_truoc(ds: list[dict], can: int, tranh: dict, bao=None) -> tuple[list[dict], list[dict], list[dict], dict]:
     """28/12: kiem nguon (da co TikTok, kenh Nam A, it video...) TRUOC khi Gemini xem; truoc do 159/339 kenh xem xong moi bi loai.
     Di theo thu tu toi khi du `can` kenh → (kenh de xem, kenh bi loai, kenh chua toi luot, {cid: ket qua kiem}). Loi mang → van cho xem, kiem lai sau."""
@@ -1364,7 +1377,7 @@ def nghien_cuu_chu_de(muc: str, hieu: dict, so: int = 15, that: bool = False) ->
         return k["cid"] in tranh or (k.get("handle") or "").lower() in tranh
     ung_vien, biet, co_san, cho_do = {}, [], [], []
     dat, tham_khao, lech, cho = [], [], [], []
-    loai_som, so_kiem = [], {}
+    loai_som, so_kiem, tu_vidiq = [], {}, []
     tk = {"it_view": 0, "loai_tieu_de": 0}
     loi_tim, so_ghi, da_xem_dot = 0, None, 0
 
@@ -1403,7 +1416,8 @@ def nghien_cuu_chu_de(muc: str, hieu: dict, so: int = 15, that: bool = False) ->
             cid = k["cid"]
             ten = k.get("handle") or k.get("ten") or cid
             muc_kenh = {"cid": cid, "handle": k.get("handle"), "ten": ten,
-                        "sub": k.get("sub") or (_sub_web(cid) if x.get("dat") else None), "trung_vi": k.get("trung_vi_chung")}
+                        "sub": k.get("sub") or (_sub_web(cid) if x.get("dat") else None), "trung_vi": k.get("trung_vi_chung"),
+                        **({"tu_vidiq": True} if k.get("tu_vidiq") else {})}
             if x.get("dat") is None:
                 cho.append(ten)
                 continue
@@ -1438,7 +1452,8 @@ def nghien_cuu_chu_de(muc: str, hieu: dict, so: int = 15, that: bool = False) ->
 
     if hieu.get("ke_hoach_tim") or hieu.get("tu_khoa"):
         ds, loi_tim = _kenh_ban_dau(hieu, so)
-        nhan(ds)
+        tu_vidiq = _kenh_vidiq(hieu, muc) if tu_luot else []
+        nhan([k for hang in itertools.zip_longest(tu_vidiq, ds) for k in hang if k])      # xen ke, trung kenh thi nhan() tu bo
     phan_hoi = ""
     for dot in range(1, (hieu.get("so_dot") or DOT_TOI_DA if tu_luot else 1) + 1):
         nhan_dot = f"Đợt {dot}: " if dot > 1 else ""
@@ -1485,13 +1500,14 @@ def nghien_cuu_chu_de(muc: str, hieu: dict, so: int = 15, that: bool = False) ->
     tong_uv = len(ung_vien)
     da_xet = len(dat) + len(tham_khao) + len(lech) + len(cho)
     tk = {"ung_vien": tong_uv, "da_biet": len(biet), "co_san": len(co_san), "it_view": tk["it_view"],
-          "loai_tieu_de": tk["loai_tieu_de"], "loai_som": len(loai_som), "da_xet": da_xet, "dat": len(dat), "tham_khao": len(tham_khao),
+          "loai_tieu_de": tk["loai_tieu_de"], "loai_som": len(loai_som), "vidiq": len(tu_vidiq), "vidiq_dat": sum(bool(k.get("tu_vidiq")) for k in dat), "da_xet": da_xet, "dat": len(dat), "tham_khao": len(tham_khao),
           "lech": len(lech), "gemini_loi": len(cho), "loi_tim": loi_tim, "phut": round((time.time() - t0) / 60)}
     ket_qua = (f"Tìm {tong_uv} kênh · {len(biet)} kênh đã xét trước đây ({len(co_san)} qua lọc) · Bỏ {tk['it_view']} kênh ít view/ít Shorts"
                f" · {tk['loai_tieu_de']} kênh khác kiểu · Loại trước khi xem {len(loai_som)} · Xem video {da_xet} · Đề xuất {len(dat)} · Chỉ tham khảo {len(tham_khao)}"
                f" · Lệch đề {len(lech)} · Chưa kiểm được {len(cho)}")
     if so_ghi:
         ket_qua = f"Gemini tự lướt {len(so_ghi.v)} video, làm {len(so_ghi.da_lam)} lượt tìm/mở/xem · " + ket_qua
+    if tu_vidiq: ket_qua += f" · vidIQ góp {len(tu_vidiq)} kênh, {tk['vidiq_dat']} kênh được đề xuất"
     if loi_tim:
         ket_qua += f" · Lỗi tìm {loi_tim} từ khóa"
     if not dat and not tham_khao:

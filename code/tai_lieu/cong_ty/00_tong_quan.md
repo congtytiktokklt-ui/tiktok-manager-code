@@ -39,7 +39,7 @@ Tên phòng cũ gặp trong code hay báo cáo cũ (Trưởng ca, Kỹ thuật, 
 | 16:30 | Đổi hồ sơ nick mới |
 | 18:30 | Tìm kênh |
 | 20:00 | Cập nhật trọng số chủ đề |
-| 22:30 | Gemini xem video + tự chọn 1 ngách đào thêm (`mo_rong.py`) |
+| 22:30 | Gemini xem video + tự lướt từ video đang nổ (`luot_no.py`) + tự chọn 1 ngách đào thêm (`mo_rong.py`) |
 
 **Lặp:** kho chung 30 phút (06–24h) · tự xử lý khi đèn đỏ 30 phút (`tu_xu_ly.py`: đỏ 2 lần liền → gọi AI, ≤3 lần/ngày/máy) · canh đăng bài 5 phút (cứu proxy YouTube trần 12 lần/ngày) · canh app, thư ký, đăng bù (08–22h) mỗi giờ · nhập nick mới 08:00 và 20:00 · canh nick kẹt 2 giờ (07–23h).
 **Chủ nhật:** 00:30 soi toàn bộ Studio · 04:30 dọn rác (chỉ chuyển vào lưu trữ) · 15:10 dọn cache trình duyệt (thêm thứ Tư 15:10).

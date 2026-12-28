@@ -257,6 +257,23 @@ class ThuGemini(unittest.TestCase):
         self.assertEqual(set(kiem), {"c0", "c3"})
         self.assertEqual(sorted(dem), ["c0", "c1", "c2", "c3"])
 
+    def test_luot_tu_video_dang_no(self):
+        import luot_no as n, luot_youtube as ly
+        v = lambda yt, k, **s: dict(yt_id=yt * 11, kenh=k, yt_title=yt, **s)
+        ma = {"1": v("a", "@X"), "2": v("b", "@x"), "3": v("c", "@Y", da_xoa=True), "4": v("d", "@Z", yt_giay=900), "5": v("e", "@W"), "6": v("f", "@V"), "7": v("h", "@cu")}
+        top = [[1, "1", 50], [1, "2", 90], [1, "3", 80], [1, "4", 70], [9, "5", 60], [1, "6", 10], [1, "7", 99]]
+        mam = n.chon_mam(top, ma, {1}, {"@cu"})
+        self.assertEqual([m["yt"][0] for m in mam], ["b", "f"])      # 1 video/kenh; bo buff, da xoa, video dai, kenh vua dung
+        self.assertEqual(n._da_dung([{"luc": "2026-12-20 1", "mam_no": mam[:1]}, {"luc": "2026-12-01 1", "mam_no": mam[1:]}], g.dt.date(2026, 12, 28)), {"b" * 11, "@x"})
+        self.assertTrue(n.la_viec("Lướt từ video đang nổ 28/12") and not n.la_viec("Lướt YouTube tự do") and not g.la_luot_tu_do("Lướt từ video đang nổ"))
+        self.chan(n, "mam_dem_nay", lambda: mam)
+        self.chan(ly, "luot_bang_tin", lambda i: [dict(cid=i[0] + str(j), handle="@" + i[0] + str(j), kenh="k", tieng="hi" if j == 2 else "en") for j in range(3)])
+        self.chan(ly, "luot", lambda *a, **k: self.fail("khong can Gemini lai")); self.chan(g, "_viec_giao", [True])
+        self.chan(g, "do_nhieu_kenh", lambda ds, v, n: [{**k, "video_mau": kenh(k["cid"])["video_mau"]} for k in ds])
+        h, loi = g.hieu_viec("Lướt từ video đang nổ 28/12"); r = g.nghien_cuu_chu_de("x", h, 3, True)
+        self.assertEqual([k["cid"] for k in r["kenh_dat"]], ["b0", "f0", "b1"]); self.assertEqual(r["mam_no"], mam); self.assertIn("Lướt từ 2 video", r["ket_qua"])
+        self.chan(n, "mam_dem_nay", lambda: []); self.assertIsNone(g.hieu_viec("lướt từ video nổ")[0])
+
     def test_vidiq_gop_kenh_va_loi_thi_van_chay(self):
         import vidiq
         goi = []

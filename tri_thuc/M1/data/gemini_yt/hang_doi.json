@@ -13567,6 +13567,25 @@
     "bo": "máy chưa có Codex"
    },
    "xong_luc": "2026-12-28T18:59:12"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "Lướt YouTube tự do 28/12",
+   "trang_thai": "dang_chay",
+   "luc": "2026-12-28 22:48:55",
+   "ket_qua": "Bước 4/4 · Gemini xem video, 14/15 kênh",
+   "chay_luc": "2026-12-28T22:49:00"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "Ngách nhỏ “Hài doanh trại và trung sĩ huấn luyện quay thật”: các kiểu video đang lên với người xem Mỹ",
+   "trang_thai": "cho",
+   "luc": "2026-12-28 22:49:00",
+   "tu_chon": {
+    "kieu": "ngach_moi",
+    "khoa": "hài doanh trại và trung sĩ huấn luyện quay thật",
+    "vi_sao": "Gemini gợi ý khi nghiên cứu “Quân đội Mỹ hiện đại”"
+   }
   }
  ]
 }

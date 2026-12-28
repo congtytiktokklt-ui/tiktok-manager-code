@@ -12,6 +12,7 @@ Mau ghi chu:  🤖 🟡 Chậm (view thấp) · 2 bài/ngày · @cakesbysharon (
 - Phan sau "‖" la GHI TAY (cua nguoi dung / phien truoc) → GIU NGUYEN. Ghi chu cu khong bat dau bang 🤖 = ghi tay het.
   Muon ghi tay them: viet sau dau ‖ trong app, lan cap nhat sau van giu.
 - Bo qua acc DA BAN (luat vang 3) va profile trong thung rac. Ghi chu khong doi thi khong ghi lai.
+- Nick folder "buff" (follow mua, 28/12): ghi chu rieng 🟣, cham rieng, KHONG vao the suc khoe / so chung.
 - Khong bat/tat lich, khong doi gi khac. Log: data/ghi_chu_tu_dong/<ddmm>.jsonl (ghi chu cu → moi, de khoi phuc).
 """
 import json, os, sys, glob, subprocess, datetime as dt
@@ -82,6 +83,22 @@ def tao_dong(t, hen, bay_gio):
     return " · ".join(phan)
 
 
+def the_buff():
+    """{pid: the} nick buff — cham rieng, khong luu tep. Loi → rong (nick do giu ghi chu cu)."""
+    try:
+        import suc_khoe_nick
+        return {int(t["pid"]): t for t in suc_khoe_nick.cham(chi_buff=True)}
+    except Exception as e:
+        print("  LỖI chấm nick buff:", repr(e)); return {}
+
+
+def tao_dong_buff(t, bay_gio):
+    """Khong in +fl/ngay (nhay theo dot mua) va khong in buoc doi kenh (script tu dong khong dung nick buff)."""
+    x = {**t, "den": "🟣", "nhan": "Nick buff", "ly_do": "", "fl_ngay": None, "ai_lo": "",
+         "buoc": "Để riêng, không tính vào số chung"}
+    return tao_dong(x, None, bay_gio)
+
+
 def tach_tay(note):
     note = (note or "").strip()
     if not note: return ""
@@ -101,10 +118,13 @@ def main():
     the, luc = the_moi_nhat()
     if not the: raise SystemExit("Không có thẻ sức khoẻ (data/suc_khoe_nick/<ddmm>.json) → chạy suc_khoe_nick.py trước")
     hen = hen_bat()
+    import nick_buff
+    buff = nick_buff.ds(); tb = the_buff() if buff else {}
     c = db_app.ket_noi()
     try: da_ban = {int(x) for x in doc_json(os.path.join(DA, "data", "da_ban.json"), [])}
     except Exception: da_ban = set()
-    fban = {i for i, n in c.execute("select id, name from folders") if "BÁN" in (n or "").upper()}
+    fo = dict(c.execute("select id, name from folders"))
+    fban = {i for i, n in fo.items() if "BÁN" in (n or "").upper()}
     bay_gio = dt.datetime.now().strftime("%d/%m %H:%M")
     doi, giu, bo = [], 0, collections_counter()
     for pid, fid, note, ta in c.execute("select id, folder_id, coalesce(note,''), coalesce(tiktok_account,'') from profiles "
@@ -112,8 +132,13 @@ def main():
         if chi and pid not in chi: continue
         if pid in da_ban or fid in fban: bo["đã bán"] += 1; continue
         t = the.get(pid)
-        if t: moi = tao_dong(t, hen.get(pid), bay_gio)
+        if pid in buff and ta:
+            if pid not in tb: bo["buff chưa chấm được"] += 1; continue
+            moi = tao_dong_buff(tb[pid], bay_gio)
+        elif t: moi = tao_dong(t, hen.get(pid), bay_gio)
         elif not ta: moi = f"{DAU} ⚫ Profile trống — chưa đăng nhập acc · → chờ acc mới để đăng nhập · {bay_gio}"   # 09/12
+        elif fo.get(fid) not in ("Acc đang nuôi", "Acc tắt lịch"):   # 28/12: cau cu hua "lan cham sau" ma khong bao gio cham
+            moi = f"{DAU} ❔ Không chấm: thư mục «{fo.get(fid) or 'không có'}» nằm ngoài nhóm đang nuôi · {bay_gio}"
         else: moi = f"{DAU} ❔ Có acc nhưng chưa có thẻ sức khoẻ (chưa chấm) · → lần chấm sau · {bay_gio}"
         tay = tach_tay(note)
         if tay: moi += CAT + tay

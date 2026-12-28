@@ -1255,6 +1255,10 @@ def hieu_kenh_mau(muc: str, ds_mau: list[dict]) -> dict | None:
 
 def hieu_viec(muc: str) -> tuple[dict | None, str]:
     """(hieu, loi). Co link/@ kenh → doc kenh that; khong mo duoc thi bao loi, KHONG doan theo ten."""
+    import luot_no
+    if luot_no.la_viec(muc):
+        h = luot_no.hieu(muc)
+        return h, "" if h else "Hôm nay chưa có video nào lên view đủ mạnh để bắt đầu lướt."
     if la_luot_tu_do(muc): return hieu_luot_tu_do(muc), ""
     link = tach_link_kenh(muc)
     if not link:
@@ -1454,10 +1458,14 @@ def nghien_cuu_chu_de(muc: str, hieu: dict, so: int = 15, that: bool = False) ->
         ds, loi_tim = _kenh_ban_dau(hieu, so)
         tu_vidiq = _kenh_vidiq(hieu, muc) if tu_luot else []
         nhan([k for hang in itertools.zip_longest(tu_vidiq, ds) for k in hang if k])      # xen ke, trung kenh thi nhan() tu bo
+    if hieu.get("mam_no"):      # 28/12: may tu vuot bang tin tu video dang no, khong can Gemini lai
+        import luot_no
+        _bao_buoc(f"Bước 2/4 · Lướt bảng tin từ {len(hieu['mam_no'])} video đang nổ")
+        nhan(luot_no.kenh(hieu["mam_no"]))
     phan_hoi = ""
     for dot in range(1, (hieu.get("so_dot") or DOT_TOI_DA if tu_luot else 1) + 1):
         nhan_dot = f"Đợt {dot}: " if dot > 1 else ""
-        if tu_luot:
+        if tu_luot and not hieu.get("mam_no"):
             try:
                 import luot_youtube
                 so_ghi = luot_youtube.luot(de_bai, vong=5 if dot == 1 else 3, phut=9 if dot == 1 else 5, so=so_ghi, phan_hoi=phan_hoi,
@@ -1505,6 +1513,7 @@ def nghien_cuu_chu_de(muc: str, hieu: dict, so: int = 15, that: bool = False) ->
     ket_qua = (f"Tìm {tong_uv} kênh · {len(biet)} kênh đã xét trước đây ({len(co_san)} qua lọc) · Bỏ {tk['it_view']} kênh ít view/ít Shorts"
                f" · {tk['loai_tieu_de']} kênh khác kiểu · Loại trước khi xem {len(loai_som)} · Xem video {da_xet} · Đề xuất {len(dat)} · Chỉ tham khảo {len(tham_khao)}"
                f" · Lệch đề {len(lech)} · Chưa kiểm được {len(cho)}")
+    if hieu.get("mam_no"): ket_qua = f"Lướt từ {len(hieu['mam_no'])} video đang nổ · " + ket_qua
     if so_ghi:
         ket_qua = f"Gemini tự lướt {len(so_ghi.v)} video, làm {len(so_ghi.da_lam)} lượt tìm/mở/xem · " + ket_qua
     if tu_vidiq: ket_qua += f" · vidIQ góp {len(tu_vidiq)} kênh, {tk['vidiq_dat']} kênh được đề xuất"
@@ -1869,7 +1878,10 @@ def _xu_ly_hang_doi(that: bool, da_thu: set | None = None) -> int:
                 hieu = {"ten_gon": muc, "hop_luat": False, "nhan_xet": "Gemini không phản hồi, đã tìm bằng chính câu bạn gõ.",
                         "tu_khoa": [muc]}
             if item.get("tu_chon"): hieu["so_dot"] = 1   # viec may tu giao chi 1 dot, de danh han muc cho nguoi dung
-            sua.update(nghien_cuu_chu_de(muc, hieu, that=that))
+            cu = _viec_giao[0]
+            if hieu.get("mam_no"): _viec_giao[0] = False      # viec may tu giao moi dem → Gemini mien phi, khong an han muc tuan goi Pro
+            try: sua.update(nghien_cuu_chu_de(muc, hieu, that=that))
+            finally: _viec_giao[0] = cu
         sua["trang_thai"] = "xong"
         sua["xong_luc"] = dt.datetime.now().isoformat(timespec="seconds")
         if that:
@@ -1904,6 +1916,10 @@ def dem(that: bool = False) -> dict:
     bn = phan_tich_bung_no(5, that)
     if that:
         giao_luot_tu_do()
+        try:   # 28/12: vuot bang tin tu video dang no tren nick minh
+            import luot_no
+            luot_no.giao(True)
+        except Exception as loi: print("luot no loi:", repr(loi)[:200])
         try:   # 26/12: may tu chon cho can dao (ngach dang thang / chu de lon it lam / ngach Gemini goi y)
             import mo_rong
             mo_rong.giao(True)

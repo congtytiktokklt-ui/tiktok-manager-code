@@ -1,6 +1,6 @@
 """NOI vidIQ CHO GEMINI (28/12/2026, nguoi dung: "ket noi them cho no vidIQ di").
-vidIQ goi mien phi: 150 diem/thang + 20 diem tang moi ngay (nhan luc 07:00 gio VN tro di), 1 lan tim kenh = 5 diem → ~4 lan/ngay.
-May tu nhan diem tang ngay. Het diem / chua co khoa → tra [] va viec tim van chay nhu cu, KHONG lam hong luot nghien cuu.
+vidIQ goi mien phi: 150 diem/thang, 1 lan tim kenh = 5 diem → toi da LAN_MOI_NGAY lan/ngay. 20 diem tang moi ngay chi nhan duoc khi
+dang nhap vidIQ (bam tay trong app); khoa API bi tu choi (thu that 28/12). Khong xoay nhieu tai khoan mien phi. Het diem / chua co khoa → tra [] va viec tim van chay nhu cu, KHONG lam hong luot nghien cuu.
 Chi gui di TU KHOA CHU DE, khong gui ten du an, nick, email. Khoa CHI DOC, nam trong data/bi_mat/api_keys.json (khong chep sang may khac).
 
     py -X utf8 scripts/vidiq.py luu-khoa            # lay khoa nguoi dung vua COPY (clipboard) → luu, xoa clipboard, thu ket noi
@@ -23,8 +23,9 @@ S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S)
 if S not in sys.path: sys.path.insert(0, S)
 URL = "https://mcp.vidiq.com/mcp"
 OUT = os.path.join(DA, "data", "vidiq")
-SO, LOG = os.path.join(OUT, "so.json"), os.path.join(OUT, "log.jsonl")
+LOG = os.path.join(OUT, "log.jsonl")
 GIA_TIM = 5
+LAN_MOI_NGAY = 2        # 150 diem/thang = 30 lan → chia deu, khong de het trong vai ngay dau
 NHO_NGAY = 7            # cung tu khoa trong 7 ngay → dung lai ket qua cu, khong tieu diem
 NUOC = ["US", "GB", "CA", "AU", "NZ", "IE"]
 SUB_TOI_DA = 100_000    # do 28/12: kenh lon hau het da co TikTok
@@ -81,17 +82,15 @@ def goi(cong_cu: str, ts: dict | None = None) -> dict:
     except ValueError: return {"chu": chu}
 
 
-def con_diem(nhan: bool = True) -> int:
-    """So diem con lai. Hom nay (gio UTC) chua nhan diem tang → nhan luon du con diem: bo qua ngay nao la mat ngay do."""
-    n = int(goi("vidiq_balance").get("totalCredits") or 0)
-    hn, so = dt.datetime.now(dt.timezone.utc).date().isoformat(), _doc(SO, {})
-    if nhan and so.get("ngay_nhan") != hn:
-        _ghi(SO, {**so, "ngay_nhan": hn})      # ghi truoc: loi hay khong thi hom nay cung chi xin 1 lan
-        try:
-            goi("vidiq_daily_credits_claim")
-            n = int(goi("vidiq_balance").get("totalCredits") or 0)
-        except RuntimeError as loi: print(f"  vidIQ chua nhan duoc diem tang: {loi}")      # diem cu van dung duoc
-    return n
+def con_diem() -> int:
+    return int(goi("vidiq_balance").get("totalCredits") or 0)
+
+
+def da_tim_hom_nay() -> int:
+    hn = dt.date.today().isoformat()
+    try:
+        with open(LOG, encoding="utf-8") as f: return sum(1 for d in f if d.startswith('{"luc": "' + hn) and '"loi"' not in d)
+    except OSError: return 0
 
 
 def _tom(k: dict) -> dict:
@@ -111,8 +110,9 @@ def tim_kenh(tu_khoa: str, so: int = 50, tren_1_phut: bool = False) -> list[dict
         if cu and cu["ngay"] >= (dt.date.today() - dt.timedelta(days=NHO_NGAY)).isoformat(): return cu["kenh"][:so]
         muc = {"luc": dt.datetime.now().isoformat(timespec="seconds"), "tu_khoa": q}
         try:
+            if da_tim_hom_nay() >= LAN_MOI_NGAY: raise RuntimeError(f"hom nay da tim du {LAN_MOI_NGAY} lan, de danh diem")
             n = con_diem()
-            if n < GIA_TIM: raise RuntimeError(f"het diem hom nay (con {n})")
+            if n < GIA_TIM: raise RuntimeError(f"het diem (con {n})")
             d = goi("vidiq_channel_search", {"query": q, "channelType": ["short"], "languages": ["en"], "country": NUOC, "shortVideoCount1yMin": 30,
                                              "shortViewCount30dMin": 50000, "videoCountMin": 50, "subscriberCountMax": SUB_TOI_DA, "limit": 50,
                                              **({"shortAvgDuration1yMin": 60} if tren_1_phut else {})})
@@ -137,7 +137,7 @@ def luu_khoa() -> int:
     ch.dam_bao_tep_mau(); d = _doc(ch.TEP_KHOA, None)
     if not isinstance(d, dict): print("Tệp khoá của máy đang hỏng, chưa lưu gì."); return 1
     os.environ["VIDIQ_API_KEY"] = k      # thu truoc, dung moi luu
-    try: n = con_diem(nhan=False)
+    try: n = con_diem()
     except RuntimeError as loi: print(f"Khoá chưa dùng được: {loi}. Chưa lưu gì."); return 1
     _ghi(ch.TEP_KHOA, {**d, "vidiq_api_key": k}); ps("Set-Clipboard -Value ' '")
     print(f"XONG. Gemini đã nối vidIQ, còn {n} điểm (mỗi lần tìm 5 điểm)."); return 0
@@ -148,7 +148,7 @@ if __name__ == "__main__":
     v = sys.argv[1] if len(sys.argv) > 1 else ""
     if v == "luu-khoa": sys.exit(luu_khoa())
     elif v == "kiem":
-        try: print("Còn", con_diem(nhan=False), "điểm vidIQ")
+        try: print("Còn", con_diem(), "điểm vidIQ")
         except RuntimeError as loi: print(loi); sys.exit(1)
     elif v == "tim" and len(sys.argv) > 2: print(json.dumps(tim_kenh(" ".join(sys.argv[2:]), 10), ensure_ascii=False, indent=1))
     else: print(__doc__)

@@ -14,7 +14,7 @@ class ThuVidiq(unittest.TestCase):
         t = tempfile.TemporaryDirectory(); self.addCleanup(t.cleanup); self.goc = Path(t.name)
         self.tep = self.goc / "api_keys.json"; self.tep.write_text(json.dumps({"gemini_api_key": "GIU", "vidiq_api_key": "k" * 30}))
         self.diem, self.goi_ = 0, []
-        for o, n, g in ((v, "OUT", str(self.goc)), (v, "SO", str(self.goc / "so.json")), (v, "LOG", str(self.goc / "log.jsonl")),
+        for o, n, g in ((v, "OUT", str(self.goc)), (v, "LOG", str(self.goc / "log.jsonl")),
                         (cau_hinh_ai, "TEP_KHOA", str(self.tep)), (v, "goi", self.goi)):
             p = patch.object(o, n, g); p.start(); self.addCleanup(p.stop)
         p = patch.dict("os.environ"); p.start(); self.addCleanup(p.stop); v.os.environ.pop("VIDIQ_API_KEY", None)
@@ -22,25 +22,21 @@ class ThuVidiq(unittest.TestCase):
     def goi(self, ten, ts=None):
         self.goi_.append(ten)
         if ten == "vidiq_balance": return {"totalCredits": self.diem}
-        if ten == "vidiq_daily_credits_claim": self.diem += 5; return {}
         self.diem -= 5; return {"channels": [K, {"handle": "thieu ma"}]}
 
     def tim(self, q="cat shorts", **k):
         with redirect_stdout(io.StringIO()): return v.tim_kenh(q, **k)
 
-    def test_nhan_diem_tang_1_lan_va_nho_ket_qua(self):
+    def test_nho_ket_qua_va_gioi_han_ngay(self):
+        self.diem = 100
         self.assertEqual([k["cid"] for k in self.tim()], ["UC1"]); n = len(self.goi_)
         self.assertEqual(len(self.tim("CAT")), 1); self.assertEqual(len(self.goi_), n)      # dung lai, khong ton diem
-        self.assertEqual(self.tim("dog"), [])                                                # het diem, da nhan hom nay
-        self.assertEqual((self.goi_.count("vidiq_daily_credits_claim"), self.goi_.count("vidiq_channel_search")), (1, 1))
+        self.assertEqual(len(self.tim("dog")), 1); self.assertEqual(self.tim("fish"), [])    # du 2 lan hom nay
+        self.assertEqual((self.diem, self.goi_.count("vidiq_channel_search")), (90, 2))
 
-    def test_con_diem_van_nhan_va_loi_nhan_khong_hong(self):
-        self.diem = 100; self.assertEqual(v.con_diem(), 105); self.assertEqual(v.con_diem(), 105)
-        (self.goc / "so.json").unlink()
-        def hong(ten, ts=None):
-            if ten == "vidiq_daily_credits_claim": raise RuntimeError("da nhan roi")
-            return self.goi(ten, ts)
-        with patch.object(v, "goi", hong), redirect_stdout(io.StringIO()): self.assertEqual(v.con_diem(), 105)
+    def test_het_diem(self):
+        self.diem = 4; self.assertEqual(self.tim(), []); self.assertNotIn("vidiq_channel_search", self.goi_)
+        self.diem = 5; self.assertEqual(len(self.tim()), 1)      # lan loi khong tinh vao gioi han ngay
 
     def test_chua_co_khoa(self):
         self.tep.write_text("{}"); self.assertEqual(self.tim(), []); self.assertEqual(self.goi_, [])

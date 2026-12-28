@@ -8201,18 +8201,637 @@
   {
    "kieu": "chu_de",
    "noi_dung": "sức khoẻ",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "nguoi_giao": "noi_bo",
    "luc": "2026-12-28 08:55:52",
-   "ket_qua": "Bước 2/4 · Gemini lướt YouTube, vòng 4/5 · đã thấy 421 video, 311 kênh",
-   "chay_luc": "2026-12-28T08:55:52"
+   "ket_qua": "Gemini tự lướt 710 video, làm 59 lượt tìm/mở/xem · Tìm 865 kênh · 54 kênh đã xét trước đây (12 qua lọc) · Bỏ 64 kênh ít view/ít Shorts · 48 kênh khác kiểu · Xem video 30 · Đề xuất 0 · Chỉ tham khảo 30 · Lệch đề 0 · Chưa kiểm được 0",
+   "chay_luc": "2026-12-28T08:55:52",
+   "ten_gon": "Sức khỏe",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu các ngách phụ dễ hình ảnh hóa như thói quen hằng ngày, dinh dưỡng, tiêu hóa, giấc ngủ và mẹo chăm sóc cơ thể; chú ý cách đặt tiêu đề kiểu cảnh báo hoặc liệt kê ngắn gọn. Khi tái sử dụng trên TikTok cần tránh nội dung bác sĩ/chuyên gia nói thẳng vào máy quay (talking-head) hoặc cắt từ podcast, hạn chế thông tin y tế chưa kiểm chứng, tuyên bố chữa bệnh quá đà và hình ảnh nhạy cảm có t",
+   "tu_khoa": [
+    "daily health tips",
+    "healthy habits that changed my life",
+    "nutrition facts shorts",
+    "gut health tips",
+    "how to sleep better fast",
+    "warning signs from your body",
+    "wellness routine aesthetic",
+    "#healthtips #healthylifestyle",
+    "things you should never do for your health",
+    "simple health hacks"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 865,
+    "da_biet": 54,
+    "co_san": 12,
+    "it_view": 64,
+    "loai_tieu_de": 48,
+    "da_xet": 30,
+    "dat": 0,
+    "tham_khao": 30,
+    "lech": 0,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 33
+   },
+   "bo_vi": [],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UCRltJXDtDHnYv5e40nA2K2g",
+     "handle": "@S-Pulse90",
+     "ten": "@S-Pulse90",
+     "sub": null,
+     "trung_vi": 44500,
+     "diem": 1.0,
+     "ngach": "lợi ích sức khoẻ từ trái cây khô",
+     "de_gay": "",
+     "bang_chung": [
+      "Video là một ảnh tĩnh về đĩa hạt khô gồm óc chó, hạnh nhân, nho khô và sung kèm chữ tiếng Urdu về lợi ích sức khoẻ.",
+      "Video hiển thị ảnh tĩnh gồm 6 mẹo sức khỏe hằng ngày như uống nước ấm, ăn táo, hành tím và mát xa chân bằng tiếng Urdu, đúng chủ đề sức khỏe."
+     ],
+     "ly_do": "Video chỉ là một ảnh tĩnh kèm chữ tiếng Urdu cần đọc mới hiểu nên không phù hợp đăng lại cho tài khoản TikTok Mỹ."
+    },
+    {
+     "cid": "UC7RqI07eMJidoLvDOTJfeOg",
+     "handle": "@skyyogashala",
+     "ten": "@skyyogashala",
+     "sub": 14300,
+     "trung_vi": 9000,
+     "diem": 6.5,
+     "ngach": "mudra tay / mẹo sức khoẻ",
+     "de_gay": "",
+     "bang_chung": [
+      "Video chia hai cột, bên trái minh hoạ tim (viết sai thành HERT), não, mắt, ruột phát sáng, bên phải quay bàn tay thực hiện 4 động tác mudra kèm chữ '5 mints', đ",
+      "Video chia 4 khung hình ghép hình minh họa bệnh lý phụ khoa, đau lưng, đau thần kinh tọa với một phụ nữ tập 4 động tác yoga tương ứng, đúng chủ đề sức khoẻ."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCFQUKKyRvOfxx626IZiJXiw",
+     "handle": "@behealthybody",
+     "ten": "@behealthybody",
+     "sub": 50000,
+     "trung_vi": 7050,
+     "diem": 8.0,
+     "ngach": "hoat hinh dinh duong",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hoạt hình 3D mô tả dạ dày ăn 5 thực phẩm (yến mạch, chuối, đu đủ, đậu phụ, sữa chua) để phục hồi, đúng chủ đề sức khoẻ.",
+      "Video hoạt hình 3D mô tả người đàn ông bị ve cắn, cơ chế phản ứng miễn dịch với alpha-gal, triệu chứng dị ứng và cách phòng tránh khi đi dạo, khớp hoàn toàn với"
+     ],
+     "ly_do": "đã có TikTok @behealthybody (amber, 52 follower, 31 video)"
+    },
+    {
+     "cid": "UC4qlhgTzulAqRD1cwz3G0LA",
+     "handle": "@syncnexis",
+     "ten": "@syncnexis",
+     "sub": 80100,
+     "trung_vi": 19000,
+     "diem": 8.0,
+     "ngach": "hoạt hình sức khoẻ",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hoạt hình 3D cho thấy điếu thuốc đối thoại với phổi, tế bào máu và tim về tác hại của khói thuốc, khớp hoàn toàn với chủ đề sức khoẻ.",
+      "Video hoạt hình 3D mô phỏng dạ dày và não bộ vất vả xử lý thức ăn lúc nửa đêm, khớp với chủ đề sức khoẻ."
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@syncnexis?_r=1&_t=ZN-97y40xItexH"
+    },
+    {
+     "cid": "UCRY4cW6lLpVefeiuSKtJ1MQ",
+     "handle": "@YogWithHimanshu",
+     "ten": "@YogWithHimanshu",
+     "sub": null,
+     "trung_vi": 56000,
+     "diem": 7.5,
+     "ngach": "yoga suc khoe / giam tao bon",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay một người đàn ông tập 3 tư thế yoga hỗ trợ tiêu hóa và giảm táo bón kèm hình minh họa đường ruột, hoàn toàn đúng chủ đề sức khỏe.",
+      "Video hướng dẫn 3 động tác yoga để giảm táo bón, phù hợp với chủ đề sức khỏe."
+     ],
+     "ly_do": "Xem lại: Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCa0DJe0btELYNI3N4xMBodg",
+     "handle": "@DrRodPT",
+     "ten": "@DrRodPT",
+     "sub": 1080000,
+     "trung_vi": 722500,
+     "diem": 7.5,
+     "ngach": "bai tap sua gu co / gian co",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hướng dẫn bài tập kéo giãn cổ và lưng dựa tường giúp cải thiện gù cổ, khớp hoàn toàn với chủ đề sức khoẻ.",
+      "Video quay cảnh một người ôm lưng đau và sau đó là bác sĩ mặc đồ xanh hướng dẫn động tác kéo giãn giảm đau lưng ở khung cửa kèm hình minh họa cột sống, đúng chủ"
+     ],
+     "ly_do": "đã có TikTok @drrodpt (DrRod, 1500000 follower, 315 video)"
+    },
+    {
+     "cid": "UCKcWSiffY8MpZ3NKav8LeRA",
+     "handle": "@motivationaldoc",
+     "ten": "@motivationaldoc",
+     "sub": null,
+     "trung_vi": 18500,
+     "diem": 3.5,
+     "ngach": "meo suc khoe / ve sinh tay",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay một bác sĩ đứng bên bồn rửa hướng dẫn cách rửa sạch móng tay để tránh vi khuẩn gây bệnh, đúng chủ đề sức khoẻ.",
+      "Video quay một bác sĩ hướng dẫn cách bê giỏ đồ đúng tư thế để tránh đau lưng dưới, khớp trực tiếp với chủ đề sức khoẻ."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UC5XGGK_Y6UxK6JSlNpPLHAw",
+     "handle": "@Fitness__quiin",
+     "ten": "@Fitness__quiin",
+     "sub": 219000,
+     "trung_vi": 27500,
+     "diem": 5.5,
+     "ngach": "tap luyen tai nha",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh một phụ nữ nằm sấp tập thể dục tại nhà với tạ đơn trên thảm, phù hợp với chủ đề sức khỏe.",
+      "Cảnh người phụ nữ tập động tác side plank xoay người trên thảm yoga trong nhà, đúng chủ đề sức khoẻ và rèn luyện thể lực."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCdzzNL5kpadYqlTW_bhi_hQ",
+     "handle": "@sivanandayogatherapycentre9539",
+     "ten": "@sivanandayogatherapycentre9539",
+     "sub": null,
+     "trung_vi": 143500,
+     "diem": 2.0,
+     "ngach": "yoga / joint mobility",
+     "de_gay": "",
+     "bang_chung": [
+      "Một phụ nữ hướng dẫn các bài tập khởi động khớp chân, đầu gối và hông trên thảm yoga, đúng chủ đề sức khoẻ.",
+      "Video quay một phụ nữ hướng dẫn tập yoga tư thế cây cầu giơ một chân trên thảm để giảm mỡ bụng và đùi, đúng chủ đề sức khoẻ."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UC_nfjMmJlJXrhl2xbP9wgRA",
+     "handle": "@igorvoitenko4real",
+     "ten": "@igorvoitenko4real",
+     "sub": 2890000,
+     "trung_vi": 569000,
+     "diem": 7.0,
+     "ngach": "morning routine / thói quen buổi sáng",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay một người đàn ông thực hiện thói quen buổi sáng lành mạnh như thức dậy sớm, uống nước, chống đẩy, tắm, đọc sách và nấu bữa sáng, khớp với chủ đề sức ",
+      "Video quay một người đàn ông hướng dẫn bài tập áp lưng và trượt tay trên tường để cải thiện tư thế, đúng chủ đề sức khoẻ."
+     ],
+     "ly_do": "ít video dùng được (31 Shorts + 0 video dài)"
+    },
+    {
+     "cid": "UCCWaNBZIYl9bk1IDUYT2XRw",
+     "handle": "@nikita_harivansh",
+     "ten": "@nikita_harivansh",
+     "sub": 332000,
+     "trung_vi": 10000,
+     "diem": 7.0,
+     "ngach": "yoga va suc khoe tieu hoa",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay một phụ nữ tập 3 động tác yoga (Malasana và Pawanmuktasana) kèm hình minh họa 3D đường ruột để giảm táo bón, khớp hoàn toàn với chủ đề sức khoẻ.",
+      "Video quay người phụ nữ tập động tác giãn cơ chỉnh lệch xương chậu kèm hình giải phẫu 3D, đúng chủ đề sức khoẻ."
+     ],
+     "ly_do": "đã có TikTok @nikita_harivansh (Nikita Harivansh🇳🇵, 1500000 follower, 778 video)"
+    },
+    {
+     "cid": "UC5HaJmRjnx9p8t5UGIZsRZQ",
+     "handle": "@RajaMaji-72",
+     "ten": "@RajaMaji-72",
+     "sub": null,
+     "trung_vi": 29500,
+     "diem": 3.0,
+     "ngach": "thực phẩm tốt cho sức khỏe",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghép cảnh các thực phẩm như dừa, hành tím, dưa hấu, hạt anh túc, củ dền kèm lời đọc về lợi ích sức khỏe và giữ dáng.",
+      "Video ghép các cảnh nấu ăn, trái cây kèm lời thuyết minh tiếng Hindi về 8 sự thật dinh dưỡng và sức khỏe."
+     ],
+     "ly_do": "Video thuyết minh hoàn toàn bằng tiếng Hindi để giải thích 10 mẹo ăn uống, không có chữ tiếng Anh nên người xem Mỹ khó hiểu nếu đăng lại."
+    },
+    {
+     "cid": "UC3Sfd9IqgVcRVLY2RhOrQcA",
+     "handle": "@leemamahajan",
+     "ten": "@leemamahajan",
+     "sub": null,
+     "trung_vi": 67500,
+     "diem": 2.5,
+     "ngach": "dinh dưỡng và sức khoẻ",
+     "de_gay": "",
+     "bang_chung": [
+      "Người phụ nữ cầm quả hồng giới thiệu lợi ích giảm cholesterol, chất xơ và kết hợp hạt chia/hạt lanh cho sức khoẻ.",
+      "Video quay một phụ nữ ở quầy rau giải thích lợi ích sức khỏe của mongre đối với tiểu đường, gan nhiễm mỡ và béo phì."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCSdPa3sstaWqqI2Amve993w",
+     "handle": "@docjunreyes",
+     "ten": "@docjunreyes",
+     "sub": null,
+     "trung_vi": 9800,
+     "diem": 4.0,
+     "ngach": "vat ly tri lieu / giam dau vai",
+     "de_gay": "",
+     "bang_chung": [
+      "Người đàn ông mặc áo scrubs xanh nằm trên bàn vật lý trị liệu hướng dẫn các bài tập chữa đau và đông cứng khớp vai kèm hình minh họa giải phẫu, khớp chủ đề sức ",
+      "Người đàn ông mặc đồ y tế ngồi nói trước ống kính và thị phạm 3 bài tập xoa bóp, kéo giãn bằng khăn để giảm chóng mặt."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCzVXW9F3FQNMNZ0j33y-EZA",
+     "handle": "@FitEmara-c8y",
+     "ten": "@FitEmara-c8y",
+     "sub": null,
+     "trung_vi": 29000,
+     "diem": 2.0,
+     "ngach": "thuc pham tot cho suc khoe",
+     "de_gay": "",
+     "bang_chung": [
+      "Người đàn ông đứng trước rèm cửa liệt kê các thực phẩm tốt cho tim, não, xương, miễn dịch và cơ bắp kèm hình ảnh minh họa, khớp chủ đề sức khỏe.",
+      "Một người đàn ông đứng trước rèm cửa giới thiệu các nhóm thực phẩm ít calo bằng tiếng Ả Rập, đúng chủ đề sức khỏe nhưng không đạt để đăng lại."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UC_lRQCUC4Tqh1SGiHi_Xddw",
+     "handle": "@mummaslittlebites",
+     "ten": "@mummaslittlebites",
+     "sub": 14000,
+     "trung_vi": 34500,
+     "diem": 7.0,
+     "ngach": "so sanh bua an tang giam can",
+     "de_gay": "",
+     "bang_chung": [
+      "Video chia đôi màn hình so sánh hai đĩa đồ ăn sáng cho mục tiêu tăng cân (4 bánh idli, gà, cà rốt, chuối) và giảm cân (2 bánh idli, gà, cà rốt, táo), đúng chủ đ",
+      "Video quay cận cảnh việc xếp hai đĩa bữa sáng cân bằng kèm lượng calo và protein cho người tăng cân (~830 calo, 55g protein) và giảm cân (~360 calo, 28g protein"
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UChM8M7VKLXEt9euR9ZvPfxA",
+     "handle": "@NutritionScene",
+     "ten": "@NutritionScene",
+     "sub": null,
+     "trung_vi": 13500,
+     "diem": 4.0,
+     "ngach": "thuc pham tot cho suc khoe",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị bảng infographic tĩnh liệt kê các loại thực phẩm tốt cho tim, mắt, gan, xương, não, phổi, thận và khớp, đúng chủ đề sức khỏe.",
+      "Ảnh tĩnh liệt kê các loại đồ uống tự nhiên tốt cho da, cơ, xương, tiêu hóa, đường huyết và tiết niệu, đúng chủ đề sức khoẻ."
+     ],
+     "ly_do": "Video chỉ là ảnh tĩnh AI bị lỗi chữ (\"Turtified Sesame & Smood Milk\"), không có chuyển động."
+    },
+    {
+     "cid": "UCoXkSUe6C7y5FzZySgzm3Xg",
+     "handle": "@creativelearning3d",
+     "ten": "@creativelearning3d",
+     "sub": 33300,
+     "trung_vi": 55000,
+     "diem": 7.5,
+     "ngach": "co the nguoi / suc khoe",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hoạt hình 3D minh hoạ vết cắt ở ngón tay làm lộ dây thần kinh và giải thích vì sao cồn trong nước rửa tay gây rát, đúng chủ đề sức khoẻ.",
+      "Video hoạt hình 3D giải thích cách bọt khí từ nước ngọt đi vào dạ dày, gây áp lực và thoát ra ngoài tạo thành tiếng ợ hơi, đúng chủ đề sức khoẻ."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCGvyqWSc0CDvzIkY_NQOJrQ",
+     "handle": "@Howzog",
+     "ten": "@Howzog",
+     "sub": 123000,
+     "trung_vi": 44500,
+     "diem": 8.0,
+     "ngach": "suc khoe va ve sinh",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hoạt hình 3D mô tả tác hại sức khỏe khi không dọn phòng như vi khuẩn, nấm mốc độc hại hại phổi và mệt mỏi kéo dài, khớp đúng chủ đề sức khỏe.",
+      "Video hoạt hình 3D hướng dẫn 4 bài tập lưng kèm minh họa vùng cơ tác động và giọng đọc tiếng Anh, khớp với chủ đề sức khoẻ."
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@howz.og"
+    },
+    {
+     "cid": "UCWFHv4Iyw6hXP6HIrb2gzgQ",
+     "handle": "@SciePro",
+     "ten": "@SciePro",
+     "sub": 2130000,
+     "trung_vi": 9150,
+     "diem": 8.0,
+     "ngach": "y hoc / suc khoe tim mach",
+     "de_gay": "",
+     "bang_chung": [
+      "Video là hoạt hình 3D giải thích cơ chế nhồi máu cơ tim do tắc mạch vành và các triệu chứng đi kèm, khớp hoàn toàn với chủ đề sức khoẻ.",
+      "Video hoạt hình 3D giải thích về polyp đại tràng, nguy cơ phát triển thành ung thư và cách nội soi cắt bỏ, đúng chủ đề sức khỏe."
+     ],
+     "ly_do": "đã có TikTok @sciepro (SciePro, 2600000 follower, 276 video)"
+    },
+    {
+     "cid": "UCkx0cvd6jMy_grXwNC73rbw",
+     "handle": "@HeedFlo",
+     "ten": "@HeedFlo",
+     "sub": 191000,
+     "trung_vi": 58000,
+     "diem": 8.0,
+     "ngach": "giai phau va gian co lung",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hoạt hình 3D minh hoạ động tác giãn cơ lưng ở khung cửa kèm giải phẫu cột sống và dây thần kinh, đúng chủ đề sức khoẻ.",
+      "Video dùng mô hình 3D hướng dẫn tư thế tập vai với máy cáp và hiển thị phần trăm kích hoạt cơ, đúng chủ đề sức khoẻ."
+     ],
+     "ly_do": "đã có TikTok @heedflo (HeedFlo, 517600 follower, 109 video)"
+    },
+    {
+     "cid": "UC4HlZ9D5agwKmjWuYmDL4KA",
+     "handle": "@Zolieskinclinic",
+     "ten": "@Zolieskinclinic",
+     "sub": null,
+     "trung_vi": 57500,
+     "diem": 3.0,
+     "ngach": "chăm sóc da",
+     "de_gay": "",
+     "bang_chung": [
+      "Một người mặc áo blouse trắng đứng chỉ vào các loại kem dưỡng ẩm cho từng loại da (khô, dầu, nhạy cảm, hỗn hợp), phù hợp chủ đề sức khoẻ và chăm sóc da.",
+      "Một nữ chuyên gia da liễu đứng chỉ vào các loại kem chống nắng cho từng loại da mùa đông, phù hợp chủ đề sức khoẻ."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCeJFgNahi--FKs0oJyeRDEw",
+     "handle": "@HybridCalisthenics",
+     "ten": "@HybridCalisthenics",
+     "sub": null,
+     "trung_vi": 36000,
+     "diem": 5.0,
+     "ngach": "calisthenics / home gym",
+     "de_gay": "",
+     "bang_chung": [
+      "Người dẫn nói trực tiếp và minh họa các dụng cụ tập gym tại nhà dưới 100 đô như xà đơn, vòng tập, tạ đơn và dây kháng lực, đúng chủ đề sức khoẻ.",
+      "Video quay một người đàn ông mặc áo Hybrid Calisthenics vừa nói trước ống kính vừa minh họa việc tập luyện và ngồi làm việc máy tính để chia sẻ cách duy trì tập"
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCvpDtH669K1a6s0Elmn6OIQ",
+     "handle": "@doctorsethi",
+     "ten": "@doctorsethi",
+     "sub": null,
+     "trung_vi": 15500,
+     "diem": 4.5,
+     "ngach": "kien thuc suc khoe",
+     "de_gay": "",
+     "bang_chung": [
+      "Bác sĩ giải đáp các tác dụng sức khỏe của quả lý gai Ấn Độ (Amla) như vitamin C, miễn dịch và đường huyết.",
+      "Bác sĩ nói trực tiếp trước ống kính chia sẻ 7 món ăn vặt tốt cho đường ruột và gan, kèm hình ảnh minh họa thực phẩm và nghiên cứu khoa học."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCbNE4_ddZomr2CpuJ0fZlBQ",
+     "handle": "@dr.hasannasir9200",
+     "ten": "@dr.hasannasir9200",
+     "sub": null,
+     "trung_vi": 22500,
+     "diem": 2.0,
+     "ngach": "mẹo ăn uống lành mạnh / sức khoẻ",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh bác sĩ ngồi cạnh nồi cơm, chia sẻ mẹo ăn cơm tốt cho sức khoẻ như ăn salad và đạm trước, kết hợp sữa chua và đi bộ sau ăn.",
+      "Video quay cảnh bác sĩ đeo ống nghe ngồi chia sẻ mẹo dùng thảo quả xanh và đinh hương trị axit dạ dày, khó tiêu, đúng chủ đề sức khoẻ."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCbkflZl_2XFRj9p2Ao56ycw",
+     "handle": "@ExplorefoodOfficial",
+     "ten": "@ExplorefoodOfficial",
+     "sub": null,
+     "trung_vi": 52500,
+     "diem": 4.5,
+     "ngach": "mẹo thực phẩm tốt cho sức khỏe",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cận cảnh ổi, lá ổi giã muối và hạt mè đen ngâm nước kèm thuyết minh tiếng Hindi về mẹo chăm sóc sức khỏe, đúng chủ đề sức khoẻ.",
+      "Video quay cảnh vắt nước gừng trộn mật ong và tiêu đen kèm lời giải thích công dụng trị ho, đúng chủ đề sức khoẻ."
+     ],
+     "ly_do": "Video nói hoàn toàn bằng tiếng Hindi để giải thích công dụng của 3 loại thực phẩm, không hiểu được nếu chỉ xem hình."
+    },
+    {
+     "cid": "UCdc3KAozmMyzONSuDdul1mw",
+     "handle": "@doctormyro",
+     "ten": "@doctormyro",
+     "sub": null,
+     "trung_vi": 185000,
+     "diem": 6.0,
+     "ngach": "pregnancy belly support relief",
+     "de_gay": "",
+     "bang_chung": [
+      "Thấy bác sĩ mặc áo blouse xanh cầm mic giải thích tác động của thai kỳ lên bàng quang, sàn chậu, dây thần kinh và phổi cùng cách nâng đỡ bụng bầu giảm đau, đúng",
+      "Bác sĩ mặc đồ xanh nói về cấu tạo lưỡi, vi khuẩn, dụng cụ cạo lưỡi và sức khỏe răng miệng kèm bài báo NIH, đúng chủ đề sức khoẻ."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCLGu62anfPbFDkdQj0p-hQw",
+     "handle": "@DoctorBoz",
+     "ten": "@DoctorBoz",
+     "sub": null,
+     "trung_vi": 84000,
+     "diem": 4.5,
+     "ngach": "nutrition and natural appetite suppression",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay bác sĩ mặc áo blouse chia sẻ 3 thực phẩm giúp giảm cảm giác thèm ăn tự nhiên (bơ, tảo, allulose), đúng chủ đề sức khoẻ.",
+      "Bác sĩ hướng dẫn cách giảm tăng đường huyết sau khi ăn nhiều tinh bột (đi bộ, giấm táo, ăn đạm và chất béo trước), khớp với chủ đề sức khoẻ."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCP4k407eomZThGHo_9sgMkg",
+     "handle": "@DrPal",
+     "ten": "@DrPal",
+     "sub": null,
+     "trung_vi": 766000,
+     "diem": 3.0,
+     "ngach": "sức khoẻ / dinh dưỡng",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay bác sĩ mặc đồ xanh ngồi giải thích về mối liên hệ giữa thực phẩm lên men nhiều muối và ung thư dạ dày, đúng chủ đề sức khoẻ.",
+      "Video quay bác sĩ Pal hướng dẫn làm đồ uống Ragi Ambali lên men và giải thích lợi ích cho đường ruột, chất xơ, giảm cân, khớp với chủ đề sức khoẻ."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCONax_0CMWVL6b7tHulEQhA",
+     "handle": "@celebritynutritionistryan",
+     "ten": "@celebritynutritionistryan",
+     "sub": null,
+     "trung_vi": 13500,
+     "diem": 3.0,
+     "ngach": "dinh dưỡng / đồ ăn vặt giàu protein",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay chuyên gia dinh dưỡng Ryan Fernando đánh giá thành phần, lượng protein (25g) và lưu ý về muối, đường trong snack Amul High Protein Cubes, đúng chủ đề",
+      "Video quay bác sĩ da liễu Dr. Arika Bansal trả lời câu hỏi về tần suất gội đầu và cách làm sạch da đầu, đúng chủ đề sức khoẻ."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    }
+   ],
+   "bai_hoc": {
+    "tom_tat": "Đợt quét chủ đề sức khoẻ chưa tìm được kênh nào đủ chuẩn để dùng lại ngay (0 kênh đạt; 34 kênh bị loại vì trung vị dưới 5.000 hoặc dưới 30 Shorts, 27 kênh lệch chủ đề, số còn lại vướng tiếng Hindi, gốc Ấn Độ, người nói trước máy quay hoặc đã có TikTok). Tuy vậy, dữ liệu cho thấy dạng hoạt hình 3D không lời về cơ thể/dinh dưỡng và ảnh tĩnh danh sách 6–11 giây đang hút rất nhiều view, nhưng nguồn kênh nhỏ sạch vẫn còn ít bằng chứng nên chưa thể khẳng định chắc chắn video nào sẽ lên xu hướng.",
+    "cong_thuc": [
+     {
+      "ten": "Hoạt hình 3D nhân cách hoá nội tạng ăn thực phẩm tốt và xấu",
+      "vi_sao": "Đặt các bộ phận cơ thể (mạch máu, đường ruột, trái tim) có mặt mũi, cảm xúc vui/buồn và cho ăn thực phẩm đối lập hoặc có công nhân tí hon dọn mảng bám kèm âm thanh sống động không cần lời, giúp người xem hiểu ngay và nán lại chờ biến đổi cuối video.",
+      "vi_du": [
+       {
+        "id": "bjXy-LEnoxU",
+        "ten": "5 Best Foods for Healthy Arteries | Heart Health #cholesterol#artery",
+        "view": 8564444
+       },
+       {
+        "id": "Ydq1g78tvkA",
+        "ten": "Gut Health Nutrition: Support Foods vs Junk Foods 🦠✨",
+        "view": 6558292
+       },
+       {
+        "id": "Lw-TFpOxOoA",
+        "ten": "Your Heart Is Begging You to Stop! ❤️ 5 Foods That Support Heart Health",
+        "view": 8379471
+       }
+      ]
+     },
+     {
+      "ten": "Hoạt hình 3D giải phẫu cận cảnh cơ chế cơ thể",
+      "vi_sao": "Mô phỏng cắt lớp bên trong cơ thể cho những chuyện quen thuộc (xỏ khuyên tai, ngón tay bị kẹp cửa dập móng, lấy máu, tiêu hoá) gây tò mò muốn xem tới cùng diễn biến; riêng kênh Simply Explained mới có 33 sub (trung vị 1.399 view) nên bằng chứng về độ ổn định còn mỏng.",
+      "vi_du": [
+       {
+        "id": "iJweiTpHM5c",
+        "ten": "What Really Happens Inside Your Ear After a Piercing? 😳 #Shorts",
+        "view": 29305
+       },
+       {
+        "id": "5fa5UUUdTqs",
+        "ten": "Why you have that Black Nail #3danimation #3dshorts",
+        "view": 111433
+       },
+       {
+        "id": "YiAZ4jLpsMw",
+        "ten": "What a Blood Draw Actually Does to Your Arm #shorts #biology #anatomy #howitwork",
+        "view": 37707
+       }
+      ]
+     },
+     {
+      "ten": "Ảnh tĩnh infographic danh sách tiếng Anh ngắn 6–11 giây",
+      "vi_sao": "Hiện sẵn toàn bộ tiêu đề và danh sách nhiều chữ ngay giây đầu trên nền nhạc nhẹ, buộc người xem dừng lại đọc hoặc xem lặp lại nhiều lần để đọc kịp.",
+      "vi_du": [
+       {
+        "id": "uxRYQxfjj30",
+        "ten": "8 Golden Nutrition Rules After 60 🥗 | Healthy Aging Tips #healthtips #health #sh",
+        "view": 1765860
+       },
+       {
+        "id": "35SYLEAZcR8",
+        "ten": "Which Habits to Avoid for 15 Common Diseases",
+        "view": 173230
+       }
+      ]
+     },
+     {
+      "ten": "So sánh động tác tập luyện hoặc yoga trực quan không lời",
+      "vi_sao": "Quay chính diện, so sánh hài hước giữa hai người tập nên không cần nghe lời vẫn dễ theo dõi; tuy nhiên mới xem trực tiếp 1 video nên bằng chứng còn mỏng.",
+      "vi_du": [
+       {
+        "id": "aNCAL743-yA",
+        "ten": "Try This Easy Technique ✅ #shorts #motivation #yoga #homeworkout #calisthenics #",
+        "view": 41850466
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Hoạt hình 3D thực phẩm tốt/xấu cho tim mạch và đường ruột không lời: dễ tiếp cận khán giả Mỹ, có nhiều video đạt vài triệu view (như 8,56 triệu và 6,55 triệu view).",
+     "Hoạt hình 3D giải phẫu cận cảnh trả lời chuyện gì xảy ra bên trong cơ thể (xỏ khuyên, bầm móng, lấy máu): sạch watermark, dễ gây tò mò dù cần theo dõi thêm vì kênh đang lên còn rất nhỏ.",
+     "Infographic danh sách ngắn 6–11 giây về dinh dưỡng hoặc phòng bệnh tiếng Anh: giữ người xem bằng cách đọc chữ, nhưng phải tự kiểm kỹ chính tả để không dính lỗi chữ."
+    ],
+    "nen_tranh": [
+     "Kênh infographic ảnh tĩnh bị lỗi chữ AI hoặc kênh Nam Á/tiếng Hindi: Nutrition Scene (14.200 sub, trung vị 17.903 view) nhìn rất đều nhưng bị loại vì ảnh tĩnh AI sai chữ tiếng Anh (\"Turtified Sesame & Smood Milk\"); MummasLittleBites (trung vị 31.706 view) gốc Ấn Độ; Prior ur Health (trung vị 108.698 view), RajaMaji-72 và ExplorefoodOfficial nói tiếng Hindi nên khó dùng cho TikTok Mỹ.",
+     "Kênh có video nổ đơn lẻ cực lớn nhưng nền yếu hoặc dính logo/watermark: Family Homeopathic Clinic có video 8,56 triệu view nhưng trung vị chỉ 141 view và dính chữ 'BeHealthy' ở cuối; Photon Medical (4.300 sub) có bài 2,6 triệu view nhưng trung vị chỉ 1.606 view; BismaWellness bị dính watermark.",
+     "Kênh lớn đã có TikTok hoặc chủ yếu người nói trước máy quay: BeHealthy (video 136 triệu view), SyncNexis Anatomy (video 47,76 triệu view), Dr. Rod, SciePro, HeedFlo và Howzog đều đã có tài khoản TikTok; các kênh như motivationaldoc, Yog With Himanshu hay Hybrid Calisthenics chủ yếu quay người nói nên khó tái sử dụng cho kênh không lộ mặt."
+    ],
+    "so": {
+     "video": 710,
+     "kenh": 505,
+     "xem": 14,
+     "viec": 59
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UCAQOf_uPOJ6rXO_k9RwfK3A",
+     "handle": "MiniMoochi"
+    },
+    {
+     "cid": "UCNJTPOFN-13sb5JGrY1mNQg",
+     "handle": "@HowtoDad"
+    },
+    {
+     "cid": "UCkJEpR7JmS36tajD34Gp4VA",
+     "handle": "@Psych2go"
+    },
+    {
+     "cid": "UCaPu3LJBU5w_ghFUMeko-nA",
+     "handle": "@SeanAndreww"
+    },
+    {
+     "cid": "UCGq-a57w-aPwyi3pW7XLiHw",
+     "handle": "The Diary Of A CEO"
+    },
+    {
+     "cid": "UCJN8qUaNK6M6WG-Kz5SjI9A",
+     "handle": "The Johnson Brothers"
+    },
+    {
+     "cid": "UC634L9eG-YsskyzWxnp9BJA",
+     "handle": "Conor Harris"
+    },
+    {
+     "cid": "UCeJVhXTGl1y8qSeEFSjf9cA",
+     "handle": "MrPurifiedWater"
+    },
+    {
+     "cid": "UCkYVerz4P_kAZNbDdg2SAeg",
+     "handle": "TerraGreen"
+    },
+    {
+     "cid": "UC68TLK0mAEzUyHx5x5k-S1Q",
+     "handle": "Jeff Nippard"
+    }
+   ],
+   "xong_luc": "2026-12-28T09:29:27"
   },
   {
    "kieu": "chu_de",
    "noi_dung": "thể dục",
-   "trang_thai": "cho",
+   "trang_thai": "dang_chay",
    "nguoi_giao": "noi_bo",
-   "luc": "2026-12-28 08:55:56"
+   "luc": "2026-12-28 08:55:56",
+   "ket_qua": "Bước 2/4 · Gemini lướt YouTube, vòng 1/5 · đã thấy 0 video, 0 kênh",
+   "chay_luc": "2026-12-28T09:29:29"
   }
  ]
 }

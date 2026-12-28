@@ -244,7 +244,8 @@ def chu_de_that(kv: dict):
     theo_nhan = collections.defaultdict(collections.Counter)
     for p, rs in kv.items():
         rs = sorted(rs, key=lambda x: x.get("ngay") or "")
-        k = rs[-1].get("kenh"); nhan[p] = rs[-1].get("chu_de"); kenh[p] = k
+        r_k = next((x for x in reversed(rs) if x.get("kenh")), rs[-1])   # 28/12: bai dung ngay doi kenh khong ro kenh
+        k = r_k.get("kenh"); nhan[p] = r_k.get("chu_de"); kenh[p] = k
         lon, nho, _ = _nhan_tieu_de(tuple(x.get("yt_title") for x in rs if x.get("kenh") == k)[-15:])
         if lon == "?": chua_ro.append(p); continue
         cd[p] = C.TEN_VN.get(lon, lon); ngach[p] = nho

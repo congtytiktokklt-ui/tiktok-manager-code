@@ -12123,11 +12123,701 @@
   {
    "kieu": "chu_de",
    "noi_dung": "lướt youtube",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "nguoi_giao": "iphone13pro",
    "luc": "2026-12-28 15:35:39",
-   "ket_qua": "Bước 4/4 · Gemini xem video, 12/15 kênh",
-   "chay_luc": "2026-12-28T15:35:39"
+   "ket_qua": "Gemini tự lướt 466 video, làm 26 lượt tìm/mở/xem · Tìm 289 kênh · 39 kênh đã xét trước đây (15 qua lọc) · Bỏ 21 kênh ít view/ít Shorts · 0 kênh khác kiểu · Loại trước khi xem 21 · Xem video 30 · Đề xuất 8 · Chỉ tham khảo 22 · Lệch đề 0 · Chưa kiểm được 0 · Chưa đọc được 0 · Chưa tới lượt 178",
+   "chay_luc": "2026-12-28T15:35:39",
+   "ten_gon": "lướt youtube",
+   "hop_luat": true,
+   "nhan_xet": "",
+   "tu_khoa": [],
+   "de_bai": "Các kiểu Shorts đang lên mạnh gần đây với người xem Mỹ, không cần lộ mặt, xem hiểu bằng hình hoặc tiếng Anh. Chủ đề nào cũng được, miễn nhiều kênh khác nhau cùng đang có nhiều view.",
+   "thong_ke": {
+    "it_view": 21,
+    "loai_tieu_de": 0,
+    "loi_do": 0,
+    "thieu_dai": 0,
+    "chua_do_dai": 0,
+    "ung_vien": 289,
+    "da_biet": 39,
+    "co_san": 15,
+    "chua_xet": 178,
+    "loai_som": 21,
+    "vidiq": 0,
+    "vidiq_dat": 0,
+    "da_xet": 30,
+    "dat": 8,
+    "tham_khao": 22,
+    "lech": 0,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 19
+   },
+   "bo_vi": [],
+   "loai_som": [
+    {
+     "cid": "UC_bPnE6C8ucaq7JHPKlaf-Q",
+     "handle": "@lkcj-toys",
+     "ly_do": "đã có TikTok @lkcjtoys (LKCJ-TOYS, 108 follower, 4 video)"
+    },
+    {
+     "cid": "UCbxk1EKkWsGZZap1vkFjJiw",
+     "handle": "@dailyytaless",
+     "ly_do": "đã có TikTok @dailyytaless (dailyytaless, 595 follower, 61 video)"
+    },
+    {
+     "cid": "UCh3aaH3cS5pg3k0O5Ypm5Sg",
+     "handle": "@conyhawk",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@escotim?lang=en"
+    },
+    {
+     "cid": "UClYdMyAUw-FfjvZPrux4uRg",
+     "handle": "@rankedretro",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@rankedretro"
+    },
+    {
+     "cid": "UCKW7RHlBHhogc_gABJYespw",
+     "handle": "@RankingRanger-u7b",
+     "ly_do": "đã có TikTok @rankingranger (rankingranger, 6 follower, 6 video)"
+    },
+    {
+     "cid": "UCb38aSzQ3sI9oJU3Gq-QGVw",
+     "handle": "@vs.flagusa",
+     "ly_do": "kênh Nam Á (Bangladesh)"
+    },
+    {
+     "cid": "UCDdwLmAOeUwPBhZePmNEC2g",
+     "handle": "@TOYZILLA0",
+     "ly_do": "đã có TikTok @toyzilla0 (TOYZILLA, 18 follower, 30 video)"
+    },
+    {
+     "cid": "UC1z3SXndPVsqG8XyWuwcrrA",
+     "handle": "@Vexiq_Clips",
+     "ly_do": "ít video (34)"
+    },
+    {
+     "cid": "UCFQ-1pgyj_8Qyq0YiBk2pqA",
+     "handle": "@SaurabRanksofficial",
+     "ly_do": "kênh Nam Á (Nepal)"
+    },
+    {
+     "cid": "UC5DJwoufnAktI1oQA8Pm1XQ",
+     "handle": "@LOListreal",
+     "ly_do": "ít video (40)"
+    },
+    {
+     "cid": "UCor_32vYRnOu-F5rPrz9H8g",
+     "handle": "@youngboynilo",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@youngboynilo?_r=1&_t=ZP-99fntxj4bb4"
+    },
+    {
+     "cid": "UC8eISrXwMagDwjcSP1At0Cw",
+     "handle": "@TA_ranking1",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCpydx9mtsQRMjYRhUEjkzEQ",
+     "handle": "@TopTierRanker23",
+     "ly_do": "đã có TikTok @toptierranker23 (TopTierRanker, 1238 follower, 45 video)"
+    },
+    {
+     "cid": "UC6Stcs9HqSWH1L8tCqQDgiQ",
+     "handle": "@TroxxOfficial",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@troxxhub"
+    },
+    {
+     "cid": "UCiy507o3Yh5-b-oLtOK8Gsw",
+     "handle": "@HimuRanks",
+     "ly_do": "kênh Nam Á (Bangladesh)"
+    },
+    {
+     "cid": "UCOl4x1vXVvAmoo2WgvV2LYw",
+     "handle": "@ArikaWorld",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCdip0g4ULPiKnwReOtFR6pg",
+     "handle": "@zplunk",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@zplunk_?_t=ZS-8znB9Ioxj2G&_r=1"
+    },
+    {
+     "cid": "UCRCkLtJPCmLSfP_4XTx_Kyw",
+     "handle": "@justinanimate",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@justinanimate?_r=1&_t=ZP-95W1J7fdHbj"
+    },
+    {
+     "cid": "UCz9enm0LrOyndc1Y5YA4q8Q",
+     "handle": "@mix_of_bricks",
+     "ly_do": "ít video (31)"
+    },
+    {
+     "cid": "UCtvACSo8FYC2MvkhXV1_WXQ",
+     "handle": "@its4ren",
+     "ly_do": "ít video (36)"
+    },
+    {
+     "cid": "UCcu5hfqHYecIsGlvFJfsFLw",
+     "handle": "@sunprobricks",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@sunprobricks"
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCAq2ppsxWKDNYGz7HhFusLA",
+     "handle": "@rank-dawg",
+     "ten": "@rank-dawg",
+     "sub": 664000,
+     "trung_vi": 763000,
+     "diem": 7.5,
+     "ngach": "shark encounters compilation",
+     "de_gay": "",
+     "bang_chung": [
+      "Video tổng hợp các khoảnh khắc tương tác với cá mập dưới nước phù hợp với chủ đề sinh tồn và động vật hoang dã.",
+      "Video hiển thị một danh sách xếp hạng các khoảnh khắc hài hước của loài rắn với hình ảnh trực quan."
+     ]
+    },
+    {
+     "cid": "UCfP97Tbe5Wo0p5v0_rbw5EA",
+     "handle": "@CapyzoRankz",
+     "ten": "@CapyzoRankz",
+     "sub": 1000,
+     "trung_vi": 158000,
+     "diem": 8.0,
+     "ngach": "cute animal moments",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị nội dung xếp hạng các khoảnh khắc vuốt ve động vật như rái cá, cáo, chó sói, hươu và báo.",
+      "Tôi đã xem video các chú chó Golden Retriever làm trò hài hước và bảng xếp hạng trên màn hình đúng chủ đề thú cưng."
+     ]
+    },
+    {
+     "cid": "UCD-7DOEhnDCg55nbjgrIrLQ",
+     "handle": "@GizaToys",
+     "ten": "@GizaToys",
+     "sub": 602000,
+     "trung_vi": 91500,
+     "diem": 6.0,
+     "ngach": "airsoft gun testing",
+     "de_gay": "",
+     "bang_chung": [
+      "Video cho thấy người chơi bắn đạn airsoft từ khẩu Luger vàng vào hộp bơ.",
+      "Video hiển thị cảnh quay góc nhìn hướng súng về phía chiếc mũ bảo hiểm quân sự."
+     ]
+    },
+    {
+     "cid": "UCa2sYTG2Wuzt6hPnKfOx6ww",
+     "handle": "@CookedCompilations",
+     "ten": "@CookedCompilations",
+     "sub": 155000,
+     "trung_vi": 119500,
+     "diem": 7.0,
+     "ngach": "physics and friction moments compilation",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị các pha cân bằng đồ vật bằng ma sát và vật lý theo dạng bảng xếp hạng cấp độ.",
+      "Video tổng hợp các khoảnh khắc hài hước nhại lại game Plants vs Zombies."
+     ]
+    },
+    {
+     "cid": "UChnX0cPmrcpknzvAfaABruA",
+     "handle": "@TopTrendScpe",
+     "ten": "@TopTrendScpe",
+     "sub": 89700,
+     "trung_vi": 191500,
+     "diem": 6.5,
+     "ngach": "VR game fails",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị một danh sách xếp hạng các khoảnh khắc người chơi VR gặp tai nạn và tình huống hài hước.",
+      "Video hiển thị danh sách xếp hạng các tình huống tai nạn và thất bại hài hước khi chơi game VR."
+     ]
+    },
+    {
+     "cid": "UCCZPPuY-OSRvwlhjkym3BuA",
+     "handle": "@BrickTownPortuguese",
+     "ten": "@BrickTownPortuguese",
+     "sub": 30600,
+     "trung_vi": 298500,
+     "diem": 7.0,
+     "ngach": "LEGO Minecraft animation",
+     "de_gay": "Sử dụng nhân vật Minecraft có bản quyền.",
+     "bang_chung": [
+      "Video hoạt hình stop-motion bằng LEGO với các nhân vật Minecraft quen thuộc.",
+      "Video stop-motion làm từ LEGO Minecraft với các nhân vật quen thuộc."
+     ]
+    },
+    {
+     "cid": "UCNvj2RvWNe3NjQEjJeHoxLw",
+     "handle": "@chrisbrick9604",
+     "ten": "@chrisbrick9604",
+     "sub": 587000,
+     "trung_vi": 305500,
+     "diem": 7.0,
+     "ngach": "LEGO compilation",
+     "de_gay": "nhân vật thiếu nhi có hãng giữ bản quyền",
+     "bang_chung": [
+      "Video hiển thị quá trình lắp ráp và mở trứng các nhân vật LEGO giống Roblox.",
+      "Video hiển thị bàn tay mở các quả trứng LEGO để nở thành các con thú khác nhau trong chuồng."
+     ]
+    },
+    {
+     "cid": "UCowqUTVg8Wwo8Z9z5wwD9_g",
+     "handle": "@BrickTownEspanol",
+     "ten": "@BrickTownEspanol",
+     "sub": 54000,
+     "trung_vi": 292500,
+     "diem": 7.5,
+     "ngach": "LEGO animation",
+     "de_gay": "Sử dụng nhân vật nổi tiếng Minecraft của Mojang.",
+     "bang_chung": [
+      "Video hoạt hình dựng bằng LEGO với các nhân vật Minecraft tham gia trò chơi trốn tìm.",
+      "Video hoạt hình stop-motion bằng LEGO với các nhân vật Minecraft chơi trốn tìm trong tủ lạnh."
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UCT3tR0g8-fjWrADCxTMagvw",
+     "handle": "@EpicXvids",
+     "ten": "@EpicXvids",
+     "sub": 71200,
+     "trung_vi": 220000,
+     "diem": 7.5,
+     "ngach": "cat rescue",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại cảnh một người phụ nữ bắt mèo hoang bằng bẫy nhưng tình cờ ôm được con mèo vào tay.",
+      "Video ghi lại cảnh tai nạn xe máy và cuộc cãi vã giữa tài xế ô tô và người đi xe máy dưới trời mưa."
+     ],
+     "ly_do": "đã có TikTok @epicvids99 (8,924 follow)"
+    },
+    {
+     "cid": "UCHxxntAmzCI1KoyStOCPMlQ",
+     "handle": "@RankJumplo",
+     "ten": "@RankJumplo",
+     "sub": 919000,
+     "trung_vi": 5000000,
+     "diem": 7.5,
+     "ngach": "funny compilation",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị các khoảnh khắc hài hước khi chơi trò chơi ghế âm nhạc với bảng xếp hạng từ 1 đến 8.",
+      "Video hiển thị các bộ lọc khuôn mặt biến dạng hài hước đúng chủ đề giải trí phổ biến."
+     ],
+     "ly_do": "đã có TikTok @rankjumplo42 (116,200 follow)"
+    },
+    {
+     "cid": "UCAD2qpgNax9r6WLQ0HkCvvA",
+     "handle": "@Flip4Fun_official",
+     "ten": "@Flip4Fun_official",
+     "sub": null,
+     "trung_vi": 196500,
+     "diem": 5.0,
+     "ngach": "kids lunchbox packing",
+     "de_gay": "Video có sự tham gia của trẻ em thực tế làm nhân vật chính.",
+     "bang_chung": [
+      "Video quay cảnh một cậu bé chuẩn bị hộp cơm trưa đi học và mẹ sửa lại.",
+      "Video ghi lại cảnh một cậu bé chơi đùa và tương tác với các hiệu ứng hoạt hình trong phòng khách."
+     ],
+     "ly_do": "Video chứa hình ảnh trẻ em thực tế tham gia diễn xuất."
+    },
+    {
+     "cid": "UCxDRHPJL1lXejCyLOpfvp7w",
+     "handle": "@ed-bot-tv",
+     "ten": "@ed-bot-tv",
+     "sub": null,
+     "trung_vi": 88000,
+     "diem": 5.5,
+     "ngach": "kids learning letters",
+     "de_gay": "Sử dụng hình ảnh động vật và phong cách đồ chơi có thể dễ bị quét bản quyền trẻ em.",
+     "bang_chung": [
+      "Tôi thấy video quay bàn tay tương tác với các chữ cái bằng đồ chơi và ghép nối với hình ảnh động vật thực tế tương ứng.",
+      "Video hiển thị đồ chơi mô hình các con vật dưới nước kết hợp với video thực tế và chữ tiếng Anh dạy tên động vật."
+     ],
+     "ly_do": "Xem lại: Video giáo dục trẻ em với đồ chơi không phù hợp cho tài khoản phát triển nhanh tại Mỹ."
+    },
+    {
+     "cid": "UCV21jNkPlAtyaJRlVO-xBog",
+     "handle": "@DarDarSuperHero",
+     "ten": "@DarDarSuperHero",
+     "sub": null,
+     "trung_vi": 2850000,
+     "diem": 5.5,
+     "ngach": "kids learning colors",
+     "de_gay": "Nội dung liên quan đến búp bê và đồ chơi cho trẻ em dễ bị giới hạn phân phối.",
+     "bang_chung": [
+      "Video hiển thị búp bê và các nhân vật trái cây hoạt hình hướng dẫn học màu sắc bằng tiếng Anh.",
+      "Video sử dụng đồ chơi búp bê và các nhân vật quái vật hoạt hình minh họa đồ ăn, hoàn toàn khớp với chủ đề đồ ăn và nội dung trẻ em."
+     ],
+     "ly_do": "Video sử dụng đồ chơi trẻ em kết hợp hoạt hình để dạy màu sắc cho thiếu nhi."
+    },
+    {
+     "cid": "UC53W5pauQUjaO_bkTq_x9uA",
+     "handle": "@MrFreshMist",
+     "ten": "@MrFreshMist",
+     "sub": null,
+     "trung_vi": 64500,
+     "diem": 6.5,
+     "ngach": "funny moments",
+     "de_gay": "Video có chứa hình ảnh của trẻ em.",
+     "bang_chung": [
+      "Video tổng hợp các khoảnh khắc hài hước khi hít khí heli từ bóng bay.",
+      "Video hiển thị nhiều chú chó khác nhau đang uống thuốc theo dạng xếp hạng vui nhộn."
+     ],
+     "ly_do": "Video có sự xuất hiện của trẻ em nhỏ tuổi làm nhân vật chính."
+    },
+    {
+     "cid": "UCmIe6M1A0rl5rQg9foVZWSA",
+     "handle": "@Memepreme",
+     "ten": "@Memepreme",
+     "sub": null,
+     "trung_vi": 42000,
+     "diem": 6.0,
+     "ngach": "piano meme",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị danh sách xếp hạng các khoảnh khắc piano vui nhộn và bất ngờ.",
+      "Video hiển thị các loài cây ăn thịt bắt côn trùng và tương tác với ngón tay người theo dạng xếp hạng."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UCi3ykO_PWxlpvmDfK1xaipg",
+     "handle": "@CONUTA",
+     "ten": "@CONUTA",
+     "sub": null,
+     "trung_vi": 121500,
+     "diem": 7.5,
+     "ngach": "funny compilation",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị bảng xếp hạng các khoảnh khắc hài hước khi hít khí heli từ bóng bay.",
+      "Video hiển thị nội dung xếp hạng các màn tái hiện meme nổi tiếng trên internet."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UCUN0FWM5mUIofHChL0tjXxQ",
+     "handle": "@Topzy.Official",
+     "ten": "@Topzy.Official",
+     "sub": null,
+     "trung_vi": 27000,
+     "diem": 5.5,
+     "ngach": "superhero parkour",
+     "de_gay": "Sử dụng hình ảnh nhại lại các nhân vật siêu anh hùng nổi tiếng.",
+     "bang_chung": [
+      "Video tổng hợp các pha hài hước nhại lại siêu anh hùng như Deadpool, Superman, Batman.",
+      "Video xếp hạng các khoảnh khắc mạo hiểm của người hóa trang thành siêu anh hùng nhảy cầu, ngã và bay."
+     ],
+     "ly_do": "Video chứa các pha mạo hiểm cosplay siêu anh hùng có thể gây nguy hiểm cho người xem."
+    },
+    {
+     "cid": "UCoPWPaELNviMdzfUKWl4k8g",
+     "handle": "@JAZKIDSTV",
+     "ten": "@JAZKIDSTV",
+     "sub": null,
+     "trung_vi": 350000,
+     "diem": 5.0,
+     "ngach": "kids safety and songs",
+     "de_gay": "Video có sự tham gia chính của trẻ em thật nên dễ bị giới hạn phân phối.",
+     "bang_chung": [
+      "Video ghi lại cảnh cha và con gái chơi đùa, nhảy nhót và diễn kịch ngã để dạy cách xử lý vết thương.",
+      "Video ghi lại cảnh một bé gái chơi trò bác sĩ khám răng cho bố với bài hát thiếu nhi."
+     ],
+     "ly_do": "Video chứa trẻ em thật tham gia diễn xuất ngã và va chạm có thể gây rủi ro an toàn."
+    },
+    {
+     "cid": "UCutx0X8dvqaAsi-ISfVS0-w",
+     "handle": "@jaredbricks101",
+     "ten": "@jaredbricks101",
+     "sub": 10000,
+     "trung_vi": 35500,
+     "diem": 6.0,
+     "ngach": "lego stop motion",
+     "de_gay": "Sử dụng nhân vật nổi tiếng Family Guy có bản quyền",
+     "bang_chung": [
+      "Video hoạt hình stop motion xếp hình Lego đoán nhân vật Marvel đúng chủ đề giải trí trực quan.",
+      "Nhìn thấy nhân vật Lego Stewie và Meg trong hoạt hình Family Guy."
+     ],
+     "ly_do": "đã có TikTok @jaredmccain (5,600,000 follow)"
+    },
+    {
+     "cid": "UCzOUbzBeJiVwt4oJw1uZwcg",
+     "handle": "@morebricksane",
+     "ten": "@morebricksane",
+     "sub": 327000,
+     "trung_vi": 202000,
+     "diem": 7.0,
+     "ngach": "LEGO Star Wars comedy",
+     "de_gay": "Sử dụng nhân vật thương hiệu nổi tiếng Star Wars của Disney nên có rủi ro bản quyền.",
+     "bang_chung": [
+      "Video hoạt hình stop-motion bằng đồ chơi LEGO Star Wars với Stormtrooper và Darth Vader.",
+      "Tôi đã xem video hoạt hình LEGO Star Wars với Obi-Wan và Anakin, nội dung hài hước dễ hiểu qua hình ảnh."
+     ],
+     "ly_do": "đã có TikTok @bricksane (548,400 follow)"
+    },
+    {
+     "cid": "UCHbfhbuq6Z-bPJz0NMBKtDg",
+     "handle": "@nastylinestudio",
+     "ten": "@nastylinestudio",
+     "sub": 43200,
+     "trung_vi": 34500,
+     "diem": 7.5,
+     "ngach": "stop motion toy transformation",
+     "de_gay": "",
+     "bang_chung": [
+      "Video stop motion các mô hình khủng long đồ chơi Transformers kết hợp thành robot lớn.",
+      "Video hiển thị mô hình Spider-Man và Nightwing chiến đấu theo phong cách stop-motion."
+     ],
+     "ly_do": "đã có TikTok @nastylinestudio.v2 (19,800 follow)"
+    },
+    {
+     "cid": "UC9suMg85CQg8QNemBint7Tw",
+     "handle": "@bionicle-love",
+     "ten": "@bionicle-love",
+     "sub": null,
+     "trung_vi": 8450,
+     "diem": 6.0,
+     "ngach": "LEGO stop motion",
+     "de_gay": "Sử dụng nhân vật nổi tiếng Sonic của Sega.",
+     "bang_chung": [
+      "Video hiển thị bốn nhân vật LEGO Sonic được lắp ráp đồng thời qua hoạt hình stop motion.",
+      "Video lắp ráp các nhân vật LEGO Mickey, Minnie và Donald khớp với chủ đề đồ chơi."
+     ],
+     "ly_do": "Video sử dụng nhân vật hoạt hình Disney nổi tiếng nên có rủi ro bản quyền cao."
+    },
+    {
+     "cid": "UCnG1zFtYohUK2FbOluLjUrA",
+     "handle": "@BrickTown-c3t",
+     "ten": "@BrickTown-c3t",
+     "sub": null,
+     "trung_vi": 303500,
+     "diem": 6.5,
+     "ngach": "LEGO Minecraft stop motion",
+     "de_gay": "Sử dụng nhân vật game Minecraft và Roblox nổi tiếng dễ bị hạn chế.",
+     "bang_chung": [
+      "Video hoạt hình stop-motion bằng LEGO với các nhân vật Minecraft và chủ đề giáng sinh.",
+      "Video stop-motion đồ chơi LEGO Minecraft trốn quái vật dưới bàn học."
+     ],
+     "ly_do": "Video dùng nhân vật đồ chơi nổi tiếng thuộc bản quyền bên thứ ba."
+    },
+    {
+     "cid": "UCKTNoTG9zRwlNDldRBVSfQw",
+     "handle": "@TopCreativeWorld686",
+     "ten": "@TopCreativeWorld686",
+     "sub": 47,
+     "trung_vi": 374500,
+     "diem": 6.0,
+     "ngach": "lego stop motion",
+     "de_gay": "Sử dụng nhân vật Minecraft nổi tiếng có thể gặp vấn đề về bản quyền.",
+     "bang_chung": [
+      "Video stop motion dùng nhân vật Lego Minecraft giấu dưới giường và chiến đấu.",
+      "Video mô hình Lego Minecraft tương tác chọn nhân vật Steve phù hợp với tủ đồ."
+     ],
+     "ly_do": "đã có TikTok @creative.world622 (10,400 follow)"
+    },
+    {
+     "cid": "UC_atWFWzWhadPR5JJ3N6CvA",
+     "handle": "@ZipBrix",
+     "ten": "@ZipBrix",
+     "sub": null,
+     "trung_vi": 255500,
+     "diem": 6.5,
+     "ngach": "Lego stop motion",
+     "de_gay": "Sử dụng nhân vật game Minecraft nổi tiếng thuộc sở hữu trí tuệ của bên khác.",
+     "bang_chung": [
+      "Video stop motion lắp ráp Lego với các nhân vật Minecraft như Steve, Alex và Enderman.",
+      "Video stop-motion đồ chơi LEGO Minecraft chiến đấu với quái vật."
+     ],
+     "ly_do": "Video sử dụng nhân vật Lego Minecraft nổi tiếng, có rủi ro bản quyền cao."
+    },
+    {
+     "cid": "UCUStmNTxwj3SxPb6SviGaJA",
+     "handle": "@NurSure",
+     "ten": "@NurSure",
+     "sub": null,
+     "trung_vi": 647000,
+     "diem": 6.5,
+     "ngach": "color mixing art",
+     "de_gay": "Video có sự xuất hiện của trẻ em làm nhân vật chính.",
+     "bang_chung": [
+      "Video thể hiện quá trình pha màu và đoán màu rau củ, đúng chủ đề đồ ăn và thủ công.",
+      "Video ngắn giáo dục về lãng phí thực phẩm với sự góp mặt của trẻ em."
+     ],
+     "ly_do": "Video chứa cảnh trẻ em có hành vi vẽ bậy và lãng phí thức ăn."
+    },
+    {
+     "cid": "UCgK9zKQn_orlTtJVcA1xVpA",
+     "handle": "@HasbiComedy",
+     "ten": "@HasbiComedy",
+     "sub": null,
+     "trung_vi": 242000,
+     "diem": 4.0,
+     "ngach": "comedy sketch",
+     "de_gay": "Video có sự tham gia của trẻ em làm nhân vật chính.",
+     "bang_chung": [
+      "Video ghi lại cảnh hài kịch ngắn của hai đứa trẻ và một người lớn.",
+      "Video ghi lại tiểu phẩm hài về một cậu bé lái xe máy mini bị ngã và được người lớn giúp đỡ."
+     ],
+     "ly_do": "Video có trẻ em tham gia vào tình huống gây cười có thể phản cảm."
+    },
+    {
+     "cid": "UCjE_MZratnvBiFJgmsKlKsQ",
+     "handle": "@TikiTykes",
+     "ten": "@TikiTykes",
+     "sub": null,
+     "trung_vi": 119000,
+     "diem": 5.0,
+     "ngach": "kids safety and pet care",
+     "de_gay": "Video có trẻ em làm diễn viên chính trong tiểu phẩm gia đình.",
+     "bang_chung": [
+      "Video quay một bé gái chơi đùa cùng cá cảnh và học cách cho cá ăn.",
+      "Video hiển thị một bé gái và mẹ tương tác về các quy tắc chơi đồ vật, khớp với chủ đề mẹ và bé."
+     ],
+     "ly_do": "Video có trẻ em làm diễn viên chính tham gia vào tiểu phẩm nuôi dạy."
+    },
+    {
+     "cid": "UCEA4R3hmbyxbb-oLi0v9UUw",
+     "handle": "@HandWCREW",
+     "ten": "@HandWCREW",
+     "sub": null,
+     "trung_vi": 2650000,
+     "diem": 5.5,
+     "ngach": "fruit cutting hacks",
+     "de_gay": "Video có trẻ em làm nhân vật chính dễ bị hạn chế.",
+     "bang_chung": [
+      "Video ghi lại cảnh một em bé tập nhảy moonwalk trong nhà.",
+      "Video ghi lại cảnh hai đứa trẻ cắt và làm đồ ăn từ dưa hấu, đúng chủ đề đồ ăn và mẹo vặt."
+     ],
+     "ly_do": "Video chứa hình ảnh trẻ em thực tế."
+    },
+    {
+     "cid": "UCE2u92VfKSCXYFs7djM4QiA",
+     "handle": "@nhàhátdươngmã",
+     "ten": "@nhàhátdươngmã",
+     "sub": null,
+     "trung_vi": 54500,
+     "diem": 5.0,
+     "ngach": "kids funny prank",
+     "de_gay": "Có sự tham gia của trẻ em thật làm nhân vật chính.",
+     "bang_chung": [
+      "Video quay lại khoảnh khắc hài hước của một em bé ở nhà.",
+      "Video ghi lại cảnh một đứa trẻ tương tác đùa giỡn với người lớn trong tình huống hài hước."
+     ],
+     "ly_do": "Video chứa hình ảnh trẻ em thực tế tham gia vào trò đùa có thể gây tổn thương hoặc bẽ mặt."
+    }
+   ],
+   "bai_hoc": {
+    "tom_tat": "Các video dạng xếp hạng (ranking) khoảnh khắc hài hước và hoạt hình đồ chơi không lộ mặt đang thu hút hàng chục đến hàng trăm triệu lượt xem từ khán giả Mỹ. Các nội dung này sử dụng hình ảnh trực quan kết hợp âm nhạc hoặc tiếng Anh tối giản, giúp người xem dễ dàng tiếp cận mà không cần rào cản ngôn ngữ.",
+    "cong_thuc": [
+     {
+      "ten": "Video xếp hạng (Ranking) khoảnh khắc hài hước",
+      "vi_sao": "Khán giả Mỹ cực kỳ thích thú với các video xếp hạng các tình huống hài hước, VR fails hoặc động vật với lượng tương tác mạnh mẽ. Dạng này không lộ mặt, dùng tiếng Anh tối giản và đạt view khủng từ hàng loạt kênh khác nhau.",
+      "vi_du": [
+       {
+        "id": "7EbGfu3CaPY",
+        "ten": "Ranking Best Of Underwater Moments",
+        "view": 83840564
+       },
+       {
+        "id": "hW16ytZqvOY",
+        "ten": "Ranking The Funniest VR Headset Moments 😂 #shorts #vr #vrfails #gaming",
+        "view": 31919028
+       },
+       {
+        "id": "diL6FN0zy30",
+        "ten": "Ranking FUNNIEST PRANKS EVER 💀🗿",
+        "view": 51034486
+       }
+      ]
+     },
+     {
+      "ten": "Hoạt hình đồ chơi và thủ thuật giáo dục",
+      "vi_sao": "Các video thử thách đồ chơi, học tập qua đồ chơi hoặc mô phỏng quân sự không lộ mặt đạt lượng view khổng lồ nhờ tính trực quan cao, thu hút mạnh nhóm khán giả trẻ.",
+      "vi_du": [
+       {
+        "id": "GaKMuwz7Xrc",
+        "ten": "Heart making challenge,Mom vs Dad🥰 Tom&Jerry #shorts",
+        "view": 1003291812
+       },
+       {
+        "id": "LW1-ZfkqEJc",
+        "ten": "BD556+ Smoke Silencer.What age do you think would need this? #toys #gelblasters ",
+        "view": 342929708
+       },
+       {
+        "id": "zaJ_IeuJwNs",
+        "ten": "🧸 Plush Toy Paper Trick Experiment! 📄 #shorts #kids",
+        "view": 179533677
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Ngách ranking khoảnh khắc động vật hoặc thảm họa tự nhiên (như kênh @rank-dawg với nội dung shark encounters compilation) vì có lượng người xem lớn và chưa bị bão hòa.",
+     "Ngách mô hình quân sự nhỏ và airsoft (như kênh @GizaToys kiểm tra súng airsoft) thu hút tốt khán giả Mỹ mà không cần lộ mặt.",
+     "Ngách vật lý và ma sát (như kênh @CookedCompilations với các khoảnh khắc về physics and friction) mang tính giải trí trực quan cao."
+    ],
+    "nen_tranh": [
+     "Tránh các kênh có sự tham gia diễn xuất của trẻ em thực tế (như Flip4Fun_official, JAZ KIDS TV, HasbiComedy) vì có rủi ro về an toàn nội dung và chính sách nền tảng.",
+     "Tránh các kênh đã phát triển mạnh tài khoản TikTok riêng hoặc có dấu ấn cá nhân rõ rệt (như @EpicXvids hay @RankJumplo) để tránh xung đột bản quyền hoặc khó phát triển.",
+     "Tránh các video sử dụng nhân vật hoạt hình hoặc đồ chơi nổi tiếng thuộc bản quyền bên thứ ba (như đồ chơi Lego dính bản quyền hoặc nhân vật Disney) để giảm thiểu rủi ro bản quyền."
+    ],
+    "so": {
+     "video": 466,
+     "kenh": 289,
+     "xem": 0,
+     "viec": 26
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UCJN8qUaNK6M6WG-Kz5SjI9A",
+     "handle": "The Johnson Brothers"
+    },
+    {
+     "cid": "UCeJVhXTGl1y8qSeEFSjf9cA",
+     "handle": "@mrpurifiedwater"
+    },
+    {
+     "cid": "UCx8jC0DXu9Lv6daUdy-tlMQ",
+     "handle": "@xaveroyt"
+    },
+    {
+     "cid": "UCoT_jzQRkYChOGGSt5m-PSg",
+     "handle": "Urban Shorts "
+    },
+    {
+     "cid": "UCUKAa1d4unH1NpydfJSPZog",
+     "handle": "Messzck.Top5"
+    },
+    {
+     "cid": "UCKNXmw5WO5JJ-rYV73PCi5A",
+     "handle": "Fail Ranked"
+    },
+    {
+     "cid": "UCu-D6S4PLuv4gMdfjiOsfDA",
+     "handle": "Jeff & Lauren Show"
+    },
+    {
+     "cid": "UCpR7UgOOg9wA869TzwTco9Q",
+     "handle": "Sierra and Rhia English"
+    },
+    {
+     "cid": "UCL3rV5PZK_5UYAwmwvyuSqw",
+     "handle": "Hoodie Guy"
+    },
+    {
+     "cid": "UCggglXd7JUKznOeUq9Xrc3A",
+     "handle": "Military Exposed Shorts"
+    }
+   ],
+   "gpt": {
+    "y": "Còn 178/289 kênh chưa xét, chỉ 8/30 kênh đã xét đạt. Có 3 cờ rủi ro. Cần kiểm thêm các kênh chưa xét, xác minh tỷ lệ khán giả Mỹ và số người đăng ký thực tế, không suy từ lượt xem.",
+    "tu": ""
+   },
+   "xong_luc": "2026-12-28T15:54:21"
   }
  ]
 }

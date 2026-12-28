@@ -137,6 +137,8 @@ def main(a):
     if not a or not a[0].isdigit(): sys.exit(__doc__)
     pid, that = int(a[0]), "--that" in a
     handle = a[a.index("--kenh") + 1] if "--kenh" in a else None
+    # 28/12: --kenh "" bi hieu la "khong chi dinh" → 7 nick nhom thu xay nha nhan kenh game, do an, hoat hinh
+    if handle is not None and not handle.strip().strip("@"): print(f"#{pid}: --kenh trống → không đổi."); return 1
     ly_do = a[a.index("--ly-do") + 1] if "--ly-do" in a else "ngách xấu (người dùng duyệt)"
     n = nick(pid)
     if not n: print(f"#{pid}: không thấy profile/lịch"); return 1

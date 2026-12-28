@@ -69588,8 +69588,8 @@
   "cid": "UCvfqpaehdaqtkXPNhvJRyGA",
   "handle": "@DashCamOwnersAustralia",
   "ten": "Dash Cam Owners Australia",
-  "dat": false,
-  "diem": 6.5,
+  "dat": true,
+  "diem": 8.0,
   "chu_de_lon": "xe / may moc",
   "ngach_nho": "dashcam traffic violations",
   "faceless": true,
@@ -69598,8 +69598,8 @@
    "dangerous footage"
   ],
   "hook_3s": "Cyclists riding through a red light captured on dashcam.",
-  "goi_y_caption": "Red lights apply to cyclists too! 🚲🚦 #dashcam #traffic #cyclists",
-  "ly_do": "Video ghi lại cảnh lái xe lao xuống sông ngập nước nguy hiểm.",
+  "goi_y_caption": "Red lights apply to everyone on the road! 🚴‍♂️ #dashcam #traffic #cyclists",
+  "ly_do": "Video ghi lại tình huống giao thông thực tế từ camera hành trình, phù hợp phát triển kênh.",
   "gemini4": {
    "dat": true,
    "ly_do": "Clip dashcam thuc te xe lao xuong song ngap, tinh huong kich tinh de hut view.",
@@ -69686,7 +69686,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:31:50"
+  "luc": "2026-12-26T22:32:57"
  },
  "UC2vPsHEQ86SooeHEL0MPnWw": {
   "cid": "UC2vPsHEQ86SooeHEL0MPnWw",
@@ -69758,16 +69758,16 @@
   "cid": "UC5Hmh4CCBALqOfT0uaenFdA",
   "handle": "@CozyVillageWhispers-son",
   "ten": "Cozy Village Whispers",
-  "dat": true,
+  "dat": false,
   "diem": 8.0,
   "chu_de_lon": "do an",
-  "ngach_nho": "bắt cá và chế biến món ăn đồng quê",
+  "ngach_nho": "bắt cá và nấu ăn",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "cảnh dòng sông cạn lộ ra đàn cá lớn",
-  "goi_y_caption": "Bắt cá khổng lồ nấu ăn cùng gia đình siêu hấp dẫn!",
-  "ly_do": "Video nấu ăn đồng quê bằng đồ hoạ AI sinh động, thu hút người xem tốt.",
+  "hook_3s": "cảnh dòng sông cạn lộ ra những con cá khổng lồ",
+  "goi_y_caption": "Bắt cá khủng ở sông cạn và nấu món ăn hấp dẫn cùng gia đình.",
+  "ly_do": "Ngách dễ gãy: Video sử dụng hình ảnh hoạt hình AI có thể bị giới hạn phân phối.",
   "gemini4": {
    "dat": true,
    "ly_do": "Video hoạt hình AI ấm áp, âm thanh ASMR bắt mắt và không vi phạm quy tắc.",
@@ -69780,7 +69780,7 @@
     "can_nghe_loi": false
    }
   },
-  "de_gay": "",
+  "de_gay": "Video sử dụng hình ảnh hoạt hình AI có thể bị giới hạn phân phối.",
   "luat": 2512,
   "videos": [
    {
@@ -69852,7 +69852,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:32:42"
+  "luc": "2026-12-26T22:33:37"
  },
  "UC6xBhF4QYIPPF2_-ExZzd2w": {
   "cid": "UC6xBhF4QYIPPF2_-ExZzd2w",
@@ -69861,13 +69861,13 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "quan su",
-  "ngach_nho": "military combat footage",
+  "ngach_nho": "đấu súng quân sự",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "",
-  "goi_y_caption": "Cartel rams a monster truck through army patrol.",
-  "ly_do": "Video quay cảnh quân sự thực tế, phù hợp làm nội dung faceless không vi phạm chính sách.",
+  "hook_3s": "cảnh đấu súng căng thẳng trên đường phố",
+  "goi_y_caption": "Xe bọc thép của cartel tông thẳng vào lực lượng quân đội",
+  "ly_do": "Video ghi lại cảnh đấu súng thực tế giữa quân đội và cartel, phù hợp với chủ đề quân sự.",
   "gemini4": null,
   "de_gay": "",
   "luat": 2512,
@@ -69919,7 +69919,7 @@
     "nguon": "none"
    }
   ],
-  "luc": "2026-12-26T22:33:55"
+  "luc": "2026-12-26T22:51:29"
  },
  "UCUKAa1d4unH1NpydfJSPZog": {
   "cid": "UCUKAa1d4unH1NpydfJSPZog",
@@ -69932,12 +69932,12 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Bật light saber hù dọa bà nội cực hài hước và lầy lội",
-  "goi_y_caption": "Top những khoảnh khắc light saber cười xỉu up xỉu down! #shorts #lightsaber #funny",
-  "ly_do": "Video hài hước tổng hợp các khoảnh khắc light saber giải trí tốt, không vi phạm chính sách.",
+  "hook_3s": "Ranking funniest light saber moments with grandma flashing",
+  "goi_y_caption": "Top funniest lightsaber moments that will make you laugh! 💀 #shorts",
+  "ly_do": "Video hài hước tổng hợp các khoảnh khắc lightsaber meme.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video tổng hợp 5 khoảnh khắc trượt patin hài hước kèm hiệu ứng âm thanh meme, không có watermark hay vi phạm.",
+   "ly_do": "Tổng hợp 5 khoảnh khắc trượt patin hài hước dạng bảng xếp hạng có meme và hiệu ứng âm thanh, không vi phạm tiêu chí và không có watermark.",
    "diem": 8,
    "tho": {
     "dat": true,
@@ -70019,7 +70019,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:34:39"
+  "luc": "2026-12-26T22:52:32"
  },
  "UCE9t6eRtO-r4ZTKmVPrnN-A": {
   "cid": "UCE9t6eRtO-r4ZTKmVPrnN-A",
@@ -70028,16 +70028,16 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "meo vat / DIY",
-  "ngach_nho": "nong nghiep doc dao",
+  "ngach_nho": "nong nghiep truyen thong",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Video mo dau bang hinh anh nguoi nong dan do ca vao ruong lua cung cau hoi thu vi.",
-  "goi_y_caption": "Nuoi ca trong ruong lua - Bi quyet nong nghiep co xua cua Trung Quoc #nongnghiep #khampha #shorts",
-  "ly_do": "Video noi dung ve nong nghiep doc dao, chat luong tot, phu hop de phat trien kenh TikTok.",
+  "hook_3s": "Video mo dau bang cau hoi thac mac va hinh anh tha ca vao ruong lua rat sinh dong",
+  "goi_y_caption": "Nuoi ca trong ruong lua - Nghe nong nghiep co xua day thu vi #farming #fish #thiennhien #meovat",
+  "ly_do": "Video noi dung nong nghiep thu vi, hinh anh ro net, phu hop reup TikTok.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Nội dung kiến thức nông nghiệp thú vị, hình ảnh thật dễ hiểu, có lồng tiếng tiếng Anh và không có watermark nặng.",
+   "ly_do": "Video quay thuc te cach trong va thu hoach mia trang giong nhu cay than go, noi dung thu vi va de len xu huong.",
    "diem": 8,
    "tho": {
     "dat": true,
@@ -70119,7 +70119,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:35:17"
+  "luc": "2026-12-26T22:53:40"
  },
  "UCkw0vFV0RbboQUWg4iM744w": {
   "cid": "UCkw0vFV0RbboQUWg4iM744w",
@@ -70260,20 +70260,20 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "quan su",
-  "ngach_nho": "Arma 3 gameplay",
+  "ngach_nho": "milsim arma 3 gameplay",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Game chiến sự Arma 3 góc nhìn ống ngắm bắn hạ mục tiêu.",
-  "goi_y_caption": "Độ chính xác cực cao trong Arma 3. #arma3 #quanxu",
-  "ly_do": "Video gameplay quân sự từ Arma 3 phù hợp làm kênh faceless.",
+  "hook_3s": "Tên lửa bắn trúng máy bay chiến đấu trên bầu trời.",
+  "goi_y_caption": "Một khoảnh khắc mãn nhãn trong Arma 3 khi máy bay bị tên lửa hạ gục. #quan #su #game #arma3 #shorts",
+  "ly_do": "Video gameplay mô phỏng quân sự chất lượng cao, phù hợp để phát triển kênh faceless.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video game Arma 3 góc nhìn ống ngắm nhiệt bắn tên lửa rõ nét, không có watermark hay lời thoại, không vi phạm quy tắc.",
-   "diem": 7,
+   "ly_do": "Clip game mô phỏng quân sự Arma 3 ngắn gọn, không lời, không vi phạm, có cảnh nổ nhưng nhịp chờ hơi chậm.",
+   "diem": 6,
    "tho": {
     "dat": true,
-    "kieu_noi_dung": "pov",
+    "kieu_noi_dung": "faceless_visual",
     "vi_pham": [],
     "co_watermark": false,
     "can_nghe_loi": false
@@ -70351,7 +70351,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:36:00"
+  "luc": "2026-12-26T22:56:41"
  },
  "UCp_o5yKduEDacPMAKpV8jwg": {
   "cid": "UCp_o5yKduEDacPMAKpV8jwg",
@@ -70483,15 +70483,15 @@
   "handle": "@DYKMediaa",
   "ten": "DYKM",
   "dat": true,
-  "diem": 8.5,
+  "diem": 8.0,
   "chu_de_lon": "quan su",
-  "ngach_nho": "artillery and military equipment",
+  "ngach_nho": "phao binh",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Quá trình nạp đạn và khai hỏa pháo tự hành Caesar diễn ra cực kỳ ấn tượng.",
-  "goi_y_caption": "Xem quy trình nạp đạn và khai hỏa pháo tự hành Caesar cực chuyên nghiệp! #military #technology #artillery",
-  "ly_do": "Video ngắn trình diễn vũ khí quân sự rõ nét, không vi phạm tiêu chuẩn nào.",
+  "hook_3s": "Qua trinh nap dan va khai hoa cua phao tu hanh Caesar.",
+  "goi_y_caption": "Suc manh phao tu hanh Caesar #military #technology #artillery",
+  "ly_do": "Video quan su hop le, khong co vi pham va phu hop reup TikTok.",
   "gemini4": {
    "dat": true,
    "ly_do": "Canh quay quan su that ve viec tha du xe thiet giap rat cuon hut, khong co watermark lon va khong vi pham quy tac.",
@@ -70576,26 +70576,26 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:36:31"
+  "luc": "2026-12-26T22:58:31"
  },
  "UCKSRz0GevsN30HDaz-ExKtw": {
   "cid": "UCKSRz0GevsN30HDaz-ExKtw",
   "handle": "@Kryptonian-8520",
   "ten": "Kryptonian",
   "dat": false,
-  "diem": 4.0,
-  "chu_de_lon": "me va be",
-  "ngach_nho": "kids and pets",
+  "diem": 8.0,
+  "chu_de_lon": "the thao",
+  "ngach_nho": "kayaking",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [
    "humiliating or dangerous footage of real children"
   ],
-  "hook_3s": "Học sinh đếm ngược để giáo viên đi trễ, và cái kết bất ngờ.",
-  "goi_y_caption": "Cú lừa đỉnh cao đến từ vị trí thầy giáo! 😂 #funny #shorts",
-  "ly_do": "Video quay trẻ em khóc và đang buồn, có thể gây tranh cãi về mặt quyền trẻ em.",
+  "hook_3s": "Things got serious when this kayaker flipped over",
+  "goi_y_caption": "Khoảnh khắc nghẹt thở khi chèo thuyền vượt thác #shorts #kayaking",
+  "ly_do": "Ngách dễ gãy: Video có sự xuất hiện của học sinh và trường học, có thể bị giới hạn nhẹ do bản quyền hình ảnh học đường.",
   "gemini4": null,
-  "de_gay": "Video có trẻ em làm nhân vật chính.",
+  "de_gay": "Video có sự xuất hiện của học sinh và trường học, có thể bị giới hạn nhẹ do bản quyền hình ảnh học đường.",
   "luat": 2512,
   "videos": [
    {
@@ -70669,7 +70669,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:36:43"
+  "luc": "2026-12-26T22:58:43"
  },
  "UCPziwO1v23xPp427UHM6jmQ": {
   "cid": "UCPziwO1v23xPp427UHM6jmQ",
@@ -70678,16 +70678,16 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "hai",
-  "ngach_nho": "Sonic",
+  "ngach_nho": "vfx comedy",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Nhân vật Sonic xuất hiện và chạy qua lại hài hước.",
-  "goi_y_caption": "Sonic chạy trốn siêu tốc độ! #sonic #haihuoc",
-  "ly_do": "Video hoạt hình ngắn hài hước về Sonic, không vi phạm chính sách.",
+  "hook_3s": "Nhân vật hoạt hình Sonic xuất hiện vui nhộn",
+  "goi_y_caption": "Sonic và những người bạn hài hước trong nhà!",
+  "ly_do": "Video hoạt hình hài hước giải trí tốt, không vi phạm chính sách.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video ghép hiệu ứng hài hước ngắn với búp bê Squid Game, không có vi phạm và không dính watermark.",
+   "ly_do": "Video hai ngan dung VFX don gian khong vi pham, khong co watermark nen tang khac nhung chat luong edit kha cu va boi canh Viet Nam.",
    "diem": 5,
    "tho": {
     "dat": true,
@@ -70769,7 +70769,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:37:18"
+  "luc": "2026-12-26T22:59:28"
  },
  "UCRNO-SGEQfl0iVmQ6f8Y85g": {
   "cid": "UCRNO-SGEQfl0iVmQ6f8Y85g",
@@ -76537,7 +76537,7 @@
   "ten": "Tootin' Trains",
   "diem": null,
   "chu_de_lon": "xe / may moc",
-  "ngach_nho": "tau hoa hoi nuoc",
+  "ngach_nho": "tau hoa hoi nuoc giang sinh",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
@@ -76578,13 +76578,13 @@
    }
   ],
   "dat": true,
-  "ly_do": "Video quay thật tàu hỏa hơi nước trang trí Giáng sinh kèm âm thanh còi tàu chân thực, không watermark và không vi phạm.",
+  "ly_do": "Canh quay that tau hoa hoi nuoc trang tri Giang sinh dep mat, am thanh song dong va khong co watermark.",
   "luat": 2512,
   "de_gay": "",
-  "luc": "2026-12-27T22:50:31",
+  "luc": "2026-12-27T22:45:28",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video quay thật tàu hỏa hơi nước trang trí Giáng sinh kèm âm thanh còi tàu chân thực, không watermark và không vi phạm.",
+   "ly_do": "Canh quay that tau hoa hoi nuoc trang tri Giang sinh dep mat, am thanh song dong va khong co watermark.",
    "diem": 7,
    "tho": {
     "dat": true,
@@ -76601,7 +76601,7 @@
   "ten": "Flip Encounters 💸",
   "diem": null,
   "chu_de_lon": "meo vat / DIY",
-  "ngach_nho": "flea market flipping",
+  "ngach_nho": "flea market flipping / lego",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
@@ -76642,13 +76642,13 @@
    }
   ],
   "dat": true,
-  "ly_do": "Video POV săn đồ chơi hiếm ở chợ trời hấp dẫn, có phụ đề rõ ràng và không vi phạm.",
+  "ly_do": "Video góc nhìn thứ nhất săn đồ cũ và bộ LEGO hiếm giá rẻ, dễ xem và có tính giải trí cao.",
   "luat": 2512,
   "de_gay": "",
-  "luc": "2026-12-27T22:50:31",
+  "luc": "2026-12-27T22:45:28",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video POV săn đồ chơi hiếm ở chợ trời hấp dẫn, có phụ đề rõ ràng và không vi phạm.",
+   "ly_do": "Video góc nhìn thứ nhất săn đồ cũ và bộ LEGO hiếm giá rẻ, dễ xem và có tính giải trí cao.",
    "diem": 8,
    "tho": {
     "dat": true,
@@ -76665,7 +76665,7 @@
   "ten": "Dura Shorts",
   "diem": null,
   "chu_de_lon": "hai",
-  "ngach_nho": "ranking speaker moments",
+  "ngach_nho": "bass speaker moments",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
@@ -76706,14 +76706,14 @@
    }
   ],
   "dat": true,
-  "ly_do": "Video tổng hợp các khoảnh khắc loa bass hài hước và đã mắt, không dính vi phạm hay watermark nặng.",
+  "ly_do": "Clip tổng hợp các khoảnh khắc loa bass hài hước và đã mắt, không cần nghe lời, chỉ có chữ tên kênh nhỏ.",
   "luat": 2512,
   "de_gay": "",
-  "luc": "2026-12-27T22:50:31",
+  "luc": "2026-12-27T22:45:28",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video tổng hợp các khoảnh khắc loa bass hài hước và đã mắt, không dính vi phạm hay watermark nặng.",
-   "diem": 8,
+   "ly_do": "Clip tổng hợp các khoảnh khắc loa bass hài hước và đã mắt, không cần nghe lời, chỉ có chữ tên kênh nhỏ.",
+   "diem": 7,
    "tho": {
     "dat": true,
     "kieu_noi_dung": "compilation",
@@ -77006,7 +77006,7 @@
   "ten": "MadRush Domination",
   "diem": null,
   "chu_de_lon": "khoa hoc / su that",
-  "ngach_nho": "tau thuy vuot song lon",
+  "ngach_nho": "tau bien gap bao song lon",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
@@ -77047,13 +77047,13 @@
    }
   ],
   "dat": true,
-  "ly_do": "Video quay canh song than ap vao tau hang rat gay can, hinh anh that va khong vi pham.",
+  "ly_do": "Video tổng hợp cảnh tàu biển vượt sóng lớn cực kỳ kịch tính, quay thật, không watermark và dễ giữ chân người xem.",
   "luat": 2512,
   "de_gay": "",
-  "luc": "2026-12-27T22:52:22",
+  "luc": "2026-12-27T22:47:08",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video quay canh song than ap vao tau hang rat gay can, hinh anh that va khong vi pham.",
+   "ly_do": "Video tổng hợp cảnh tàu biển vượt sóng lớn cực kỳ kịch tính, quay thật, không watermark và dễ giữ chân người xem.",
    "diem": 8,
    "tho": {
     "dat": true,
@@ -77217,7 +77217,7 @@
   "ten": "DudeWhatever",
   "diem": null,
   "chu_de_lon": "the thao",
-  "ngach_nho": "ke chuyen bong ro 3D",
+  "ngach_nho": "NBA animated story",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
@@ -77258,13 +77258,13 @@
    }
   ],
   "dat": true,
-  "ly_do": "Video hoạt hình 3D kể chuyện Shaq bị ngáng chân, không vi phạm lỗi cứng nhưng có đoạn câu tương tác kêu gọi bấm subscribe YouTube ở giữa.",
+  "ly_do": "Video hoạt hình 3D kể chuyện bóng rổ Shaq bằng tiếng Anh, không vi phạm nhưng có đoạn câu tương tác.",
   "luat": 2512,
   "de_gay": "",
-  "luc": "2026-12-27T22:53:13",
+  "luc": "2026-12-27T22:47:08",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video hoạt hình 3D kể chuyện Shaq bị ngáng chân, không vi phạm lỗi cứng nhưng có đoạn câu tương tác kêu gọi bấm subscribe YouTube ở giữa.",
+   "ly_do": "Video hoạt hình 3D kể chuyện bóng rổ Shaq bằng tiếng Anh, không vi phạm nhưng có đoạn câu tương tác.",
    "diem": 5,
    "tho": {
     "dat": true,
@@ -82239,6 +82239,383 @@
     "diem": 8.0,
     "ngach": "Marvel movie edits",
     "hook": "When you begin your second playthrough"
+   }
+  }
+ },
+ "UCk0aNNZAuj-WMzFMJp0Sj9Q": {
+  "cid": "UCk0aNNZAuj-WMzFMJp0Sj9Q",
+  "handle": "@Rrt-em",
+  "ten": "Rrt.",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "hai",
+  "ngach_nho": "movie edit / comedy short film",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Một cỗ máy rút thẻ có thể dự đoán trước cách bạn kết thúc cuộc đời.",
+  "goi_y_caption": "You can't escape the machine... 💀 #shorts #movieedit #comedy #plottwist",
+  "ly_do": "Clip phim hài ngắn dựng gọn, có phụ đề tiếng Anh, không có watermark hay nội dung vi phạm.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Đoạn cắt phim hài hành động có phụ đề đẹp, nội dung giải trí cuốn hút và không có watermark.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "de_gay": "Cảnh phim điện ảnh mới từ hãng lớn (Jackpot!), dễ bị đánh bản quyền khi đăng lại.",
+  "luat": 2512,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "movie edit / comedy short film",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Một cỗ máy rút thẻ có thể dự đoán trước cách bạn kết thúc cuộc đời.",
+    "goi_y_caption": "You can't escape the machine... 💀 #shorts #movieedit #comedy #plottwist",
+    "ly_do": "Clip phim hài ngắn dựng gọn, có phụ đề tiếng Anh, không có watermark hay nội dung vi phạm.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Video cắt ghép các tình huống hài từ phim ngắn về cỗ máy dự đoán cái chết (rơi dù, lão già lái xe, cô gái nóng bỏng, con gấu giả trong văn phòng), có chữ tiêu đề và phụ đề dựng kiểu Movie Edits.",
+    "url": "https://www.youtube.com/watch?v=ZT4vG6X-qKI",
+    "nguon": "agy_neon"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "movie edit hài hành động",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Helmet on, hold on tight, please.",
+    "goi_y_caption": "He really is a kind person 😂 #movie #comedy #jackpot #edit",
+    "ly_do": "Đoạn cắt phim hài hành động có phụ đề đẹp, nội dung giải trí cuốn hút và không có watermark.",
+    "de_gay": true,
+    "ly_do_gay": "Cảnh phim điện ảnh mới từ hãng lớn (Jackpot!), dễ bị đánh bản quyền khi đăng lại.",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Cảnh phim Jackpot! được cắt dọc, chỉnh màu và chèn phụ đề sinh động, đúng định dạng movie edit.",
+    "url": "https://www.youtube.com/watch?v=U_0ei5gDOvU",
+    "nguon": "agy_neon"
+   }
+  ],
+  "luc": "2026-12-28T10:48:10",
+  "de_bai": "Movie Edits",
+  "cho_chon": {
+   "cid": "UCk0aNNZAuj-WMzFMJp0Sj9Q",
+   "ten": "Rrt.",
+   "handle": "@Rrt-em",
+   "key": "gemini luot",
+   "sub": null,
+   "nguon": "gemini_yt",
+   "pb": 2,
+   "quoc_gia": "United States",
+   "so_video": 82,
+   "tong_view": 97382953,
+   "links": [
+    "hearsub.ai/?ref=hs_b78e8aa31472bca3"
+   ],
+   "tiktok_html": [],
+   "view_tb": 1187596,
+   "so_shorts_mau": 60,
+   "shorts_1k": 47,
+   "trung_vi": 45000,
+   "so_dai_mau": 0,
+   "dai_1k": 0,
+   "chia_phan": false,
+   "mau": [
+    "The angel saved the mouse.😭😭 | The Green Mile #Trending #shorts #movierecap #foryou",
+    "“Interstellar duel.”🔫😂 | Red Dwarf #shorts #movierecap #foryou #edit",
+    "Pull the pin?💣😂 | Hidden Strike (2023) #shorts #movierecap #foryou #edit",
+    "A mother's love. 🥹❤ | Ray (2004) #Trending #shorts #movierecap #foryou #edit",
+    "The art of running away. 🏃😂| Red Notice #shorts #movierecap #foryou #edit",
+    "Using alcohol as fuel.🍺🔥 | Fast X #shorts #movierecap #foryou #edit",
+    "Exorcism with technology.👻🔫 | Ghostbusters: Frozen Empire #shorts #movierecap #foryou #edi",
+    "Being too confident is not a good thing. ☠️|  Luther #shorts #movierecap #foryou #edit"
+   ],
+   "trung_vi_chung": 45000,
+   "ngon_ngu": "en",
+   "en": 1.0,
+   "hindi": 0.0,
+   "tiktok": [
+    {
+     "u": "rrtem",
+     "ten": "rrtem",
+     "follower": 1,
+     "video": 0,
+     "bio": "",
+     "xanh": false
+    },
+    {
+     "u": "rrt",
+     "ten": "rrt",
+     "follower": 93,
+     "video": 0,
+     "bio": "",
+     "xanh": false
+    }
+   ],
+   "dat": true,
+   "gemini": {
+    "diem": 8.0,
+    "ngach": "movie edit / comedy short film",
+    "hook": "Một cỗ máy rút thẻ có thể dự đoán trước cách bạn kết thúc cuộc đời."
+   }
+  }
+ },
+ "UCJ_NoZB2rXyRqoL-ZGSHY-g": {
+  "cid": "UCJ_NoZB2rXyRqoL-ZGSHY-g",
+  "handle": "@CineNanoTales",
+  "ten": "CineNanoTales",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "khoa hoc / su that",
+  "ngach_nho": "tóm tắt phim bí ẩn",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "A boy wakes up in China 30 years after drowning.",
+  "goi_y_caption": "He woke up in China 30 years later 😱 #movierecap #storytime",
+  "ly_do": "Video tóm tắt phim bí ẩn bằng tiếng Anh, có phụ đề rõ ràng và không vi phạm quy định.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Cảnh phim cổ trang có lồng tiếng tiếng Anh tóm tắt nội dung hấp dẫn, không có lỗi vi phạm.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "de_gay": "",
+  "luat": 2512,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "tóm tắt phim bí ẩn",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A boy wakes up in China 30 years after drowning.",
+    "goi_y_caption": "He woke up in China 30 years later 😱 #movierecap #storytime",
+    "ly_do": "Video tóm tắt phim bí ẩn bằng tiếng Anh, có phụ đề rõ ràng và không vi phạm quy định.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Video cắt ghép cảnh phim truyền hình kèm giọng đọc tóm tắt tiếng Anh về cậu bé sống lại sau 30 năm, đúng chủ đề Movie Edits.",
+    "url": "https://www.youtube.com/watch?v=e4ruSMhOHzo",
+    "nguon": "agy_neon"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "tóm tắt phim cổ trang Trung Quốc hài hước",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Cô gái móc túi 20 món đồ chỉ trong 10 giây giữa chợ đông.",
+    "goi_y_caption": "She stole an entire outfit and nobody noticed #cdrama #movie #recap #funny",
+    "ly_do": "Cảnh phim cổ trang có lồng tiếng tiếng Anh tóm tắt nội dung hấp dẫn, không có lỗi vi phạm.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Video cắt ghép cảnh từ một bộ phim cổ trang Trung Quốc có phụ đề và giọng đọc tóm tắt tiếng Anh, khớp với chủ đề Movie Edits.",
+    "url": "https://www.youtube.com/watch?v=Wd0TP1qnv34",
+    "nguon": "agy_neon"
+   }
+  ],
+  "luc": "2026-12-28T10:48:02",
+  "de_bai": "Movie Edits",
+  "cho_chon": {
+   "cid": "UCJ_NoZB2rXyRqoL-ZGSHY-g",
+   "ten": "CineNanoTales",
+   "handle": "@CineNanoTales",
+   "key": "gemini luot",
+   "sub": null,
+   "nguon": "gemini_yt",
+   "pb": 2,
+   "quoc_gia": "Ukraine",
+   "so_video": 371,
+   "tong_view": 69818173,
+   "links": [],
+   "tiktok_html": [],
+   "view_tb": 188189,
+   "so_shorts_mau": 60,
+   "shorts_1k": 52,
+   "trung_vi": 28000,
+   "so_dai_mau": 0,
+   "dai_1k": 0,
+   "chia_phan": false,
+   "mau": [
+    "The Dog Escaped From Prison, but Somehow Ended Up Back Inside! 🐶😱",
+    "Why Did This Prisoner Refuse to Escape From Jail? 😱",
+    "The Real Thief Had Been Right Beside Them All Along! 🥚😎",
+    "Visitors Had No Idea This Zoo Was Completely Fake! 😱",
+    "He Drank 20 Cartons of Milk in 20 Minutes to Turn New York’s Worst Class Around! 🥛🏫",
+    "He Received a Dead Cricketer’s Hand… And His Life Changed Forever! 😱🏏",
+    "A Giant Gorilla Fell in Love with a Human! 🦍❤️",
+    "He Disguised Himself as a Cop to Retrieve a Stolen Diamond! 💎👮"
+   ],
+   "trung_vi_chung": 28000,
+   "ngon_ngu": "en",
+   "en": 1.0,
+   "hindi": 0.0,
+   "tiktok": [],
+   "dat": true,
+   "gemini": {
+    "diem": 8.0,
+    "ngach": "tóm tắt phim bí ẩn",
+    "hook": "A boy wakes up in China 30 years after drowning."
+   }
+  }
+ },
+ "UC-uAyciaXWWYtIhmLDnG07A": {
+  "cid": "UC-uAyciaXWWYtIhmLDnG07A",
+  "handle": "@Syzo90syt",
+  "ten": "Syzo90s",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "hai",
+  "ngach_nho": "movie edit / meme so sánh nhân vật Marvel",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "how everyone used the shield for the first time",
+  "goi_y_caption": "Bucky really handled that shield like a pro from day one #marvel #bucky #wintersoldier #captainamerica #shorts",
+  "ly_do": "Video dựng phim hài hước về các nhân vật Marvel, không có watermark hay vi phạm chính sách.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video dựng cảnh phim Marvel hài hước với nhạc nền, không có watermark và không vi phạm nội dung cấm.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "compilation",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "de_gay": "Chứa các cảnh phim gốc của Marvel/Disney không có bình luận nên dễ bị bản quyền.",
+  "luat": 2512,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "movie edit / meme so sánh nhân vật Marvel",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "how everyone used the shield for the first time",
+    "goi_y_caption": "Bucky really handled that shield like a pro from day one #marvel #bucky #wintersoldier #captainamerica #shorts",
+    "ly_do": "Video dựng phim hài hước về các nhân vật Marvel, không có watermark hay vi phạm chính sách.",
+    "de_gay": true,
+    "ly_do_gay": "Chứa các cảnh phim gốc của Marvel/Disney không có bình luận nên dễ bị bản quyền.",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Video cắt ghép các cảnh phim Marvel so sánh cách mọi người dùng khiên lần đầu và Bucky bắt khiên, đúng định dạng Movie Edits.",
+    "url": "https://www.youtube.com/watch?v=KYAEeC2s7lg",
+    "nguon": "agy_neon"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "movie edits marvel",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "an omega level mutant couldnt beat doom",
+    "goi_y_caption": "Hawkeye really is the secret weapon against Doctor Doom #marvel #hawkeye #movieedit",
+    "ly_do": "Video dựng cảnh phim Marvel hài hước với nhạc nền, không có watermark và không vi phạm nội dung cấm.",
+    "de_gay": true,
+    "ly_do_gay": "Dùng trực tiếp cảnh phim bom tấn Marvel của studio lớn không có bình luận nên dễ bị bản quyền.",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Video ghép các cảnh phim Marvel về Doctor Doom, nhóm siêu anh hùng và Hawkeye theo dạng movie edit kèm nhạc và chữ châm biếm.",
+    "url": "https://www.youtube.com/watch?v=gu27-eNV_YU",
+    "nguon": "agy_neon"
+   }
+  ],
+  "luc": "2026-12-28T10:49:29",
+  "de_bai": "Movie Edits",
+  "cho_chon": {
+   "cid": "UC-uAyciaXWWYtIhmLDnG07A",
+   "ten": "Syzo90s",
+   "handle": "@Syzo90syt",
+   "key": "gemini luot",
+   "sub": null,
+   "nguon": "gemini_yt",
+   "pb": 2,
+   "quoc_gia": "United States",
+   "so_video": 271,
+   "tong_view": 865336339,
+   "links": [
+    "youtube.com/channel/UC-uAyciaXWWYtIhmLDnG07A",
+    "instagram.com/syzo90s",
+    "mobile.twitter.com/Syzo90s"
+   ],
+   "tiktok_html": [],
+   "view_tb": 3193123,
+   "so_shorts_mau": 60,
+   "shorts_1k": 60,
+   "trung_vi": 790000,
+   "so_dai_mau": 0,
+   "dai_1k": 0,
+   "chia_phan": false,
+   "mau": [
+    "steve recognised tony's habit #shorts",
+    "nobody makes an entrance like thor #shorts",
+    "we deserved better #shorts",
+    "ironman is finally back #shorts",
+    "Thor was terrified 💀 #shorts",
+    "Spiderman wasn’t even trying 💀 #shorts",
+    "the real strongest avenger #shorts",
+    "bro is scared of anti doom arrow 💀 #shorts"
+   ],
+   "trung_vi_chung": 790000,
+   "ngon_ngu": "en",
+   "en": 1.0,
+   "hindi": 0.0,
+   "tiktok": [
+    {
+     "u": "syzo90syt",
+     "ten": "syzo90syt",
+     "follower": 1,
+     "video": 0,
+     "bio": "",
+     "xanh": false
+    }
+   ],
+   "dat": true,
+   "gemini": {
+    "diem": 8.0,
+    "ngach": "movie edit / meme so sánh nhân vật Marvel",
+    "hook": "how everyone used the shield for the first time"
    }
   }
  }

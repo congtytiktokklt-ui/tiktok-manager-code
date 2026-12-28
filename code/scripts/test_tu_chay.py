@@ -74,6 +74,17 @@ class TuXuLy(unittest.TestCase):
         self.assertEqual(tx.da_biet(k, ["khác"] * 10, "{'not a bot': 128}"), ""); self.assertEqual(tx.da_biet("Đăng bài|Proxy YouTube"), tx.YT_CHAN)
         self.assertEqual(tx.da_biet(k, loi, "{'not a bot': 128} {'not a bot': 3}"), tx.YT_CHAN); self.assertEqual(tx.da_biet("Khác", loi, "{'not a bot': 128}"), "")
 
+    def test_canh_bao_do_co_so_lan_chan(self):
+        """28/12: dong do khong ghi so 'not a bot' → tu_xu_ly khong nhan ra YouTube chan, goi AI thua."""
+        import canh_app, db_app, dieu_hanh, hoi_sinh_proxy_yt as hs, sqlite3
+        c = sqlite3.connect(":memory:"); c.execute("create table post_history (result, error, posted_at)")
+        c.executemany("insert into post_history values ('failed', 'Không thể tải video', ?)", [(dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S"),)] * 30)
+        with mock.patch.object(hs, "dem_chet", return_value=(94, 69, True)), mock.patch.object(db_app, "ket_noi", return_value=c), \
+             mock.patch.object(dieu_hanh, "tin_hieu_tai", return_value={"not a bot": 75}), mock.patch.object(canh_app, "ghi") as ghi:
+            canh_app.kiem_proxy_yt()
+        dong = ghi.call_args[0][0]; self.assertTrue(dong.startswith("🔴"))
+        self.assertEqual(tx.da_biet("Đăng bài|3 giờ gần nhất", ["Không thể tải video"] * 12, dong), tx.YT_CHAN)
+
     def test_log_gan(self):
         vang = "26/12 03:25 🟡 Lỗi tải: {'not a bot': 42}\n"; do = ["26/12 05:27 🔴 Proxy YouTube\n"] * 8
         self.assertIn("42", tx.log_gan([vang] + do, dt.datetime(2026, 12, 26, 5, 40))); self.assertNotIn("42", tx.log_gan([vang] + do, dt.datetime(2026, 12, 26, 9, 0)))

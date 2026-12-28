@@ -111,10 +111,10 @@ def kiem_proxy_yt():
         loi_tai = c.execute("select count(*) from post_history where result!='success' and error like '%tải video%' "
                             "and posted_at >= strftime('%Y-%m-%dT%H:%M:%S', 'now', '-60 minutes')").fetchone()[0]
     dat = chet * 100 < tong * hs.NGUONG_PT
-    if not dat and loi_tai >= LOI_TAI_GIO:
-        ghi(f"🔴 Proxy YouTube: app ghi {chet}/{tong} 'chết', lỗi tải 60' = {loi_tai}", True)
+    if loi_tai >= LOI_TAI_GIO: from dieu_hanh import tin_hieu_tai
+    if not dat and loi_tai >= LOI_TAI_GIO:   # 28/12: ghi ca dau hieu, tu_xu_ly.da_biet can so 'not a bot' de khoi goi AI thua
+        ghi(f"🔴 Proxy YouTube: app ghi {chet}/{tong} 'chết', lỗi tải 60' = {loi_tai}. Dấu hiệu trong phần cuối nhật ký: {tin_hieu_tai()}", True)
     elif loi_tai >= LOI_TAI_GIO:
-        from dieu_hanh import tin_hieu_tai
         ghi(f"🟡 Lỗi tải 60 phút = {loi_tai}, proxy app ghi chết {chet}/{tong}. "
             f"Kiểm dịch vụ tải, dấu hiệu trong phần cuối nhật ký: {tin_hieu_tai()}", True)
     else: ghi(f"OK proxy YouTube: {tong - chet}/{tong} sống, lỗi tải 60' = {loi_tai}")

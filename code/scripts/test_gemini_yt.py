@@ -52,6 +52,8 @@ class ThuGemini(unittest.TestCase):
         self.chan(g, "soat_tiktok_ten", lambda k, that=False: ("", ""))     # khong goi mang
         self.chan(kiem_tich_xanh, "ket_qua", lambda: {})
         self.chan(g, "xem_video", lambda url, *a, **k: video(url=url))
+        import luot_youtube
+        self.chan(luot_youtube, "binh_luan", lambda vid: [])      # khong goi mang
 
     def chan(self, obj, ten, gia_tri):
         p = patch.object(obj, ten, gia_tri)
@@ -203,6 +205,25 @@ class ThuGemini(unittest.TestCase):
         self.chan(g, "xem_video", lambda url, *a, **k: video(url=url, de_gay=True, ly_do_gay="cảnh NBA"))
         self.assertFalse(g.xem_kenh("C")["dat"]); self.assertIn("NBA", g.xem_kenh("C")["ly_do"])
         self.assertTrue(gm.xet(video(de_gay=True))[0]); self.assertFalse(gm.xet(video(de_gay=False))[0])
+
+    def test_chan_phim_tv_va_nguoi_xem_khong_phai_my(self):
+        """28/12 nguoi dung duyet: chan chuong trinh TV / phim, doc binh luan xem co phai nguoi My."""
+        import luot_youtube
+        nhac = []
+        self.chan(g, "gemini_goi", lambda parts, **k: nhac.append(parts[-1]["text"]) or (None, "", ""))
+        self.xem_that("u", "soat_kenh")
+        self.assertNotIn('"diem_tiem_nang_fl": 8', nhac[0]); self.assertIn("cat_phim_tv", nhac[0])
+        self.chan(g, "yt_lay_video_mau", lambda c, so=2: [dict(id="u1", url="u1", title="a", view=2), dict(id="u2", url="u2", title="b", view=1)])
+        self.chan(g, "xem_video", lambda url, *a, **k: video(url=url, cat_phim_tv=True))
+        self.assertIn("truyền hình", g.xem_kenh("C")["ly_do"])
+        self.assertTrue(g.la_cat_phim_tv(video(cat_phim_tv=True), "bóng rổ")); self.assertFalse(g.la_cat_phim_tv(video(cat_phim_tv=True), "review phim"))
+        self.chan(g, "xem_video", lambda url, *a, **k: video(url=url, cat_phim_tv=False))
+        self.chan(luot_youtube, "binh_luan", lambda vid: ["(1 thich) nice"] * 10)
+        for tra, dat in (({"diem_my": 4, "ly_do": "x"}, False), ({"diem_my": 8, "ly_do": "x"}, True), (None, None)):
+            self.chan(g, "gemini_goi", lambda parts, **k: (tra, "hong", ""))
+            self.assertIs(g.xem_kenh("C")["dat"], dat)
+        self.chan(luot_youtube, "binh_luan", lambda vid: [])      # tat binh luan = chua kiem, khong loai
+        r = g.xem_kenh("C"); self.assertTrue(r["dat"]); self.assertIsNone(r["nguoi_my"]["diem"])
 
     def test_mo_lai_khong_bi_may_kia_keo_ve(self):
         import cum

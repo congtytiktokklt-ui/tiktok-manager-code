@@ -10244,18 +10244,172 @@
   {
    "kieu": "chu_de",
    "noi_dung": "Cinematic / Atmospheric Sci-Fi",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "nguoi_giao": "máy tính",
    "luc": "2026-12-28 10:27:38",
-   "ket_qua": "Bước 3/4 · Lọc 90 kênh vừa tìm được",
-   "chay_luc": "2026-12-28T10:54:50"
+   "ket_qua": "Gemini tự lướt 901 video, làm 79 lượt tìm/mở/xem · Tìm 1088 kênh · 20 kênh đã xét trước đây (5 qua lọc) · Bỏ 198 kênh ít view/ít Shorts · 71 kênh khác kiểu · Xem video 1 · Đề xuất 0 · Chỉ tham khảo 0 · Lệch đề 1 · Chưa kiểm được 0 · Chưa xác nhận được kênh đúng đề.",
+   "chay_luc": "2026-12-28T10:54:50",
+   "ten_gon": "Khoa học viễn tưởng điện ảnh & giàu không khí",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu cách dựng bối cảnh, nhịp cắt chậm, ánh sáng tương phản cao, thiết kế âm thanh nền và các nhánh như megastructure, trạm vũ trụ bỏ hoang, thế giới dystopian, retro-futurism hoặc sci-fi do AI tạo. Rủi ro tái sử dụng trên TikTok tập trung ở các nhánh nhạy cảm như cắt trích cảnh phim/series có bản quyền hoặc dùng nhạc phim gốc, dễ gặp hạn chế bản quyền và bị đánh giá nội dung trùng lặp n",
+   "tu_khoa": [
+    "cinematic sci fi shorts",
+    "atmospheric sci fi short film",
+    "liminal sci fi aesthetic",
+    "slow burn sci fi visuals #scifi",
+    "megastructure sci fi atmosphere",
+    "abandoned space station vibes",
+    "ai cinematic sci fi worldbuilding",
+    "dystopian sci fi mood edits",
+    "retro futuristic ambient visuals",
+    "cosmic sci fi cinematic edit"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 1088,
+    "da_biet": 20,
+    "co_san": 5,
+    "it_view": 198,
+    "loai_tieu_de": 71,
+    "da_xet": 1,
+    "dat": 0,
+    "tham_khao": 0,
+    "lech": 1,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 12
+   },
+   "bo_vi": [
+    {
+     "handle": "@InsanePatient2",
+     "ly_do": "Video quay một chàng trai chỉ tay vào con rồng CGI khè lửa vàng kèm chữ chế giễu Temu mang tính hài hước, không phải phong cách sci-fi điện ảnh hay giàu không khí."
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [],
+   "bai_hoc": {
+    "tom_tat": "Trong chủ đề Cinematic / Atmospheric Sci-Fi, hướng thuần khoa học viễn tưởng có rất ít kênh nhỏ đủ 30 Shorts và giữ view đều (chỉ có Liminal archive đạt 30/30 Shorts với median 12.300 view; bằng chứng cho ngách thuần Sci-Fi vẫn còn mỏng). Hai nhánh hút view mạnh và đều nhất hiện là kinh dị vũ trụ / không gian kỳ lạ (Mr. Friend median 669.852 view, ParaHaunt median 409.433 view) và không gian bỏ hoang kiểu poolrooms/liminal không lời thoại (Mjin Dream mới 458 sub vẫn đạt 94k–201k view; Plos LSE median 19.250 view). Các video ngắn 13–45 giây, ít thoại, mở đầu gây tò mò ngay 3 giây đầu đang hợp nhất để tham khảo cho TikTok Mỹ.",
+    "cong_thuc": [
+     {
+      "ten": "Hoạt hình 3D kinh dị vũ trụ / quái vật ít lời",
+      "vi_sao": "Nhấn thẳng vào nỗi sợ bản năng và bối cảnh siêu thực ngay từ đầu: lao xuyên cánh đồng hướng dương với chữ \"NO ESCAPE\" rồi quái vật khổng lồ xuất hiện, hoặc biến dị bất ngờ trong tàu vũ trụ cổ điển. Rất ít thoại nên người xem quốc tế dễ hiểu.",
+      "vi_du": [
+       {
+        "id": "tNT66zadTlE",
+        "ten": "it got my mother.",
+        "view": 4073074
+       },
+       {
+        "id": "MS32e9wkcjU",
+        "ten": "The Moon Woke Up [Urban Legend] #horror #urbanlegend #animation #themoonwokeup",
+        "view": 6548852
+       },
+       {
+        "id": "ZkIQTX71GnU",
+        "ten": "The Moon wakes up (cosmic horror/astrophobia animation)",
+        "view": 53561254
+       }
+      ]
+     },
+     {
+      "ten": "Clip sci-fi 3D/AI cực ngắn (13–17 giây), không lời thoại",
+      "vi_sao": "Dựa hoàn toàn vào hình ảnh điện ảnh và âm thanh nặng đô để giữ mắt: nhân vật bọc giáp rơi tự do từ mây đen kèm đường sáng cam nổi bật, hoặc robot bước vào xác tàu vũ trụ khổng lồ với tiếng chân cơ khí và bắn phá vỏ tàu.",
+      "vi_du": [
+       {
+        "id": "XsJ41tM1M9c",
+        "ten": "GOD AMONG GODS | Sci-Fi Short - NEW FILM OUT NOW #animation #scifi #shortfilm #c",
+        "view": 1611217
+       },
+       {
+        "id": "dJjpTCRtSPA",
+        "ten": "NEXTRVERSE STUDIO - The last awakening  (4)",
+        "view": 70052
+       }
+      ]
+     },
+     {
+      "ten": "Poolrooms / liminal quay chậm POV, không lời thoại",
+      "vi_sao": "Không khí ẩm mốc, vắng người của công viên nước/bể bơi bỏ hoang kết hợp tiếng nước vang vọng tạo cảm giác lạ lẫm dễ xem lặp. Có thể ghép thêm đoạn 4 ảnh tĩnh đánh số 1–4 kèm câu hỏi chọn cảnh để kéo bình luận.",
+      "vi_du": [
+       {
+        "id": "7KQXvy8C5iQ",
+        "ten": "Liminal  #backrooms #dreamcore #liminalspace #poolrooms #weirdcore #nostalgiacor",
+        "view": 201420
+       },
+       {
+        "id": "qzj9SJnSQDo",
+        "ten": "Special pool liminal spaces pt 23 #backrooms #liminalspace #poolrooms #dreamcore",
+        "view": 1038716
+       }
+      ]
+     },
+     {
+      "ten": "Phim ngắn hành động/câu chuyện sci-fi 44–54 giây có kịch tính tức thì",
+      "vi_sao": "Mở đầu bằng cảnh nguy hiểm hoặc xung đột rõ ràng ngay giây đầu: sinh vật sư tử đỡ cô gái trên vách đá sa mạc rồi trượt ngã khi sâu cát khổng lồ trồi lên, hoặc robot AI lần lượt thay thế thợ thủ công ở các cửa tiệm.",
+      "vi_du": [
+       {
+        "id": "pOJIDYzuM3s",
+        "ten": "We'll Go Together #shorts",
+        "view": 5645971
+       },
+       {
+        "id": "nTiGz0FxSm8",
+        "ten": "He Trained The Robot That REPLACED Him 🤖",
+        "view": 658479
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Kinh dị vũ trụ / analog horror hoạt hình 3D: Mr. Friend (median 669.852 view) và ParaHaunt (median 409.433 view) đều có hiệu suất cao và đều, tuy cả hai chưa đủ 30 Shorts (25/30 và 24/30).",
+     "Poolrooms / liminal space không lời thoại: Liminal archive đã đạt 30/30 Shorts (median 12.300 view), Plos LSE (4,73k sub, median 19,25k), Mjin Dream (458 sub có clip 201k, 175k, 94k), cùng nhóm Chase Liminal (median 48,3k), HELLCAST Animations (144,2k) và Flickerrvoid_3D (20,4k) dù chưa đủ 30 Shorts.",
+     "Phim ngắn sci-fi 3D/CGI 13–64 giây ít thoại: Vygor (12,2k sub, median 23,5k), Nestra Pictures (20,8k sub, median 39k), The Lost Theatre (2,69k sub, median 17,8k, 12/12 Shorts). Lưu ý số lượng video của các kênh này còn ít nên cần test nhỏ trước.",
+     "AI sci-fi không chữ không lời thoại (dạng robot/tàu vũ trụ): NEXTRVERSE STUDIO (414 sub) đã đủ 30/30 Shorts, có đỉnh 366k view ngày 25/12, nhưng median hiện mới 2.346 view nên chỉ nên coi là hướng thử nghiệm sớm."
+    ],
+    "nen_tranh": [
+     "Kênh chỉ nổ một clip rồi tắt: The Great Revolt có clip cyberpunk đạt 517.407 view nhưng median cả kênh chỉ 351 view; không nên chạy theo chỉ vì một video nổi bật.",
+     "Các từ khóa nghe hay nhưng view rất thấp năm 2026: megastructure và trạm vũ trụ bỏ hoang (hầu hết dưới 2,2k view), edit kiểu Blade Runner (đa số dưới 3,4k), cyberpunk mưa đêm ambient (dưới 1,6k), Unreal Engine 5 / futuristic atmosphere (dưới 3,7k), và Blender sci-fi (dưới 45k).",
+     "Hashtag quá rộng hoặc kênh phim dài: #scifi bị loãng bởi clip quân sự/phim cắt (như TheSciFiPOV), còn Epic AI Films tuy hàng chục triệu view nhưng toàn phim dài 0/30 Shorts, không khớp định dạng video ngắn."
+    ],
+    "so": {
+     "video": 901,
+     "kenh": 674,
+     "xem": 11,
+     "viec": 79
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UC4T-dq1S54ffX-Flh88aOpw",
+     "handle": "Ultimate Lego"
+    },
+    {
+     "cid": "UCeJVhXTGl1y8qSeEFSjf9cA",
+     "handle": "MrPurifiedWater"
+    },
+    {
+     "cid": "UC6VBobwMlMuAQPcc04ImdLQ",
+     "handle": "Xenost "
+    },
+    {
+     "cid": "UC5ucmL97nu2nH9rDHEHW_hQ",
+     "handle": "Play Toss"
+    },
+    {
+     "cid": "UCGvGMmyEWp9hxDqmfLJbpkQ",
+     "handle": "Cadel and Mia"
+    }
+   ],
+   "xong_luc": "2026-12-28T11:07:10"
   },
   {
    "kieu": "chu_de",
    "noi_dung": "cinematic movie edits  sci fi edits / dystopian edits  filmtok / nichetok / edittok  aesthetic movie edits  after effects movie edit tutorial",
-   "trang_thai": "cho",
+   "trang_thai": "dang_chay",
    "nguoi_giao": "máy tính",
-   "luc": "2026-12-28 10:29:11"
+   "luc": "2026-12-28 10:29:11",
+   "ket_qua": "Bước 2/4 · Gemini lướt YouTube, vòng 1/5 · đã thấy 0 video, 0 kênh",
+   "chay_luc": "2026-12-28T11:07:12"
   },
   {
    "kieu": "chu_de",

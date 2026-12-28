@@ -488,7 +488,7 @@ function veGM(ds){
   ${!dat.length&&!tk.length?`<div class="nho">${e(x.ket_qua||'')}</div>`:''}
   ${gmHoc(x.bai_hoc)}
   ${x.nhan_xet?`<h3>Gemini nhận xét</h3><div class="nho">${e(x.nhan_xet)}</div>`:''}
-  <details data-k="gmc-${e(k)}"><summary>Máy đã tìm thế nào</summary><div class="nho">${e(x.ket_qua||'')}${x.tu_khoa?'<br>Từ khóa: '+e(x.tu_khoa.join(' · ')):''}${lech.length?'<br>Lệch đề: '+lech.map(c=>e(c.handle)+' ('+e(c.ly_do)+')').join('; '):''}</div></details>
+  <details data-k="gmc-${e(k)}"><summary>Máy đã tìm thế nào</summary><div class="nho">${e(x.ket_qua||'')}${x.tu_khoa?'<br>Từ khóa: '+e(x.tu_khoa.join(' · ')):''}${lech.length?'<br>Lệch đề: '+lech.map(c=>e(c.handle)+' ('+e(c.ly_do)+')').join('; '):''}${(x.loai_som||[]).length?'<br>Loại trước khi xem: '+x.loai_som.map(c=>e(c.handle)+' ('+e(c.ly_do)+')').join('; '):''}</div></details>
   ${ADMIN?`<button class="nut phu" onclick="giaoGm(this,${e(JSON.stringify(x.noi_dung))})">🔄 Tìm lại</button>`:''}</details>`};
  const muc=(k,ten,h)=>h?`<details data-k="gmm-${k}"><summary>${ten}</summary>${h}</details>`:'';
  const bns=[].concat(...ds.map((d,i)=>d?(d.bung_no||[]).map(x=>({...x,may:DS_MAY[i].ma})):[]));

@@ -233,8 +233,36 @@ class ThuGemini(unittest.TestCase):
         self.assertEqual(self.tim()["thong_ke"]["lech"], 1)
         self.chan(g, "gemini4_con_luot", lambda: False)
         self.chan(m.t, "danh_gia", lambda *a: {"bo": "ít Shorts"})
-        self.assertEqual(self.tim()["tham_khao"][0]["ly_do"], "ít Shorts")
+        self.chan(g, "xem_video", lambda *a, **k: self.fail("kenh hong nguon thi khong duoc xem"))
+        r = self.tim()
+        self.assertEqual({k["ly_do"] for k in r["loai_som"]}, {"ít Shorts"})
+        self.assertEqual((r["thong_ke"]["da_xet"], r["tham_khao"], r["kenh_dat"]), (0, [], []))
         self.assertFalse(self.xem.exists())
+
+    def test_loc_nguon_truoc_bu_kenh_khac(self):
+        """28/12: kenh da co TikTok bi loai truoc, kenh ke tiep duoc xem thay; loi mang thi van cho xem."""
+        dem = []
+        def dg(k, _):
+            dem.append(k["cid"])
+            if k["cid"] == "c1": return dict(k, bo="đã có TikTok @c1")
+            if k["cid"] == "c2": raise RuntimeError("429")
+            return dict(k, dat=True)
+        self.chan(m.t, "danh_gia", dg)
+        con, bo, lai, kiem = g.loc_nguon_truoc([kenh(f"c{i}") for i in range(6)], 3, {})
+        self.assertEqual([k["cid"] for k in con], ["c0", "c2", "c3"])
+        self.assertEqual([k["cid"] for k in bo], ["c1"])
+        self.assertEqual([k["cid"] for k in lai], ["c4", "c5"])
+        self.assertEqual(set(kiem), {"c0", "c3"})
+        self.assertEqual(sorted(dem), ["c0", "c1", "c2", "c3"])
+
+    def test_tim_dem_kiem_nguon_ca_kenh_co_san_so_lieu(self):
+        self.chan(g, "XOAY_CHU_DE", str(self.goc / "xoay.json"))
+        self.chan(g, "yt_api_tim_kenh", lambda tu_khoa, **_: [dict(kenh("A"), trung_vi_chung=9000), dict(kenh("B"), trung_vi_chung=9000)])
+        self.chan(m.t, "danh_gia", lambda k, _: dict(k, bo="đã có TikTok @a") if k["cid"] == "A" else dict(k, dat=True))
+        xem = []
+        self.chan(g, "xem_kenh", lambda cid, **k: xem.append(cid) or {"dat": True, "diem": 8})
+        r = g.tim_chu_de("meo", tu_khoa=["meo"])
+        self.assertEqual((xem, [k["cid"] for k in r]), (["B"], ["B"]))
 
     def test_tu_khoa_va_hang_doi(self):
         self.chan(g, "gemini_goi", lambda *a, **k: ({"tu_khoa": ["VFX", "Marvel movie review", "Marvel movie review"],

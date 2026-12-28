@@ -22,6 +22,8 @@ class CamDang(unittest.TestCase):
             self.assertEqual([v["id"] for v in beta_dai.clip_con(1, "https://www.youtube.com/@x/shorts", {})], ["2"])
         with patch.object(tai_san, "hoi", lambda *a: []), patch.object(tai_san, "ten_da_co", lambda p: set()):
             self.assertEqual(tai_san.ung(1, [("1", XAU), ("2", TOT)], set(), {}), [("2", TOT)])
+        self.assertFalse(tai_san.ve_youtube_duoc([("2", TOT), ("1", XAU)], {}))
+        self.assertTrue(tai_san.ve_youtube_duoc([("2", TOT)], {}))
         with patch.object(clip_dai, "hoi", lambda *a: [("1", XAU), ("2", TOT)]): self.assertEqual(clip_dai.hang(1), [("2", TOT)])
         with patch.object(video_hot, "da_co", lambda p: set()):
             self.assertEqual([v[0] for v in video_hot.ung(1, [["1", XAU, 10**9, 30], ["2", TOT, 10**9, 30]])], ["2"])

@@ -32,6 +32,8 @@ def hang(p):
 
 def ve_youtube_duoc(hc, da):
     """Bai app se dang ke tiep khi ve YouTube co phai video minh chua tu tai khong."""
+    import loc_noi_dung
+    if any(loc_noi_dung.cam_dang(r[1]) for r in hc[:10]): return False   # 28/12: ve YouTube la app tu dang bai nhac Duc Quoc xa
     return bool(hc) and not (da.get(hc[0][0]) or {}).get("tep")
 
 

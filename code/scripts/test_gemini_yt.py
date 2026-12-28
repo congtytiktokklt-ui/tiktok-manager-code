@@ -1,5 +1,6 @@
 """Kiem thu offline, khong goi Gemini, YouTube hay app."""
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -256,6 +257,15 @@ class ThuGemini(unittest.TestCase):
         self.assertEqual([k["cid"] for k in lai], ["c4", "c5"])
         self.assertEqual(set(kiem), {"c0", "c3"})
         self.assertEqual(sorted(dem), ["c0", "c1", "c2", "c3"])
+
+    def test_dong_kho_nho_theo_tep(self):
+        import tempfile, web_app as w
+        t = os.path.join(tempfile.mkdtemp(), "a.jsonl"); ghi = lambda s, c="a": open(t, c, encoding="utf-8").write(s)
+        self.assertIsNone(w._dong_kho(t, "UC1")); ghi('{"cid":"UC2","dat":1}\n'); self.assertIsNone(w._dong_kho(t, "UC1"))
+        dem = []; cu = w._do_dong_kho; self.chan(w, "_do_dong_kho", lambda *a: dem.append(1) or cu(*a))
+        self.assertIsNone(w._dong_kho(t, "UC1")); self.assertEqual(dem, [])          # tep chua doi → khong do lai
+        ghi('{"cid":"UC1","dat":0}\n'); self.assertEqual(w._dong_kho(t, "UC1")["dat"], 0)      # tep doi → thay ngay
+        w._dong_kho(t, "UC1")["dat"] = 5; self.assertEqual(w._dong_kho(t, "UC1")["dat"], 0); self.assertEqual(len(dem), 1)
 
     def test_luot_tu_video_dang_no(self):
         import luot_no as n, luot_youtube as ly

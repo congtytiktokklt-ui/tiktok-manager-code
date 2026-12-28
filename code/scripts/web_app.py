@@ -623,7 +623,19 @@ def du_lieu_gemini() -> dict:
     return {"trang_thai": st, "kenh_xem": kenh_xem, "bung_no": bn[:8], "hang_doi": hd, "mo_rong": mo_rong.cho_web(hd)}
 
 
+_dong_nho = {}      # (tep, cid) → (dau tep, dong)
+
+
 def _dong_kho(tep, cid: str) -> dict | None:
+    """28/12: kenh moi chua co trong tep → phai do het 185 MB, 32 kenh cho chon = 4 giay moi lan mo trang. Tep chua doi thi dung lai."""
+    try: st = os.stat(tep)
+    except OSError: return None
+    dau, cu = (st.st_size, st.st_mtime_ns), _dong_nho.get((str(tep), cid))
+    if not cu or cu[0] != dau: cu = _dong_nho[(str(tep), cid)] = (dau, _do_dong_kho(tep, cid))
+    return dict(cu[1]) if cu[1] else None
+
+
+def _do_dong_kho(tep, cid: str) -> dict | None:
     """23/12: dong DAU TIEN cua kenh trong danh_gia.jsonl (130 MB). Doc json tung dong mat 3–8 giay, luc may ban >30 giay
     → web bao loi 502 du da luu. Tim thang chu trong tep (~0,1 giay), chi doc json dong trung."""
     import mmap

@@ -198,8 +198,12 @@ def khoa_hoi_suc():
     return giuong, trong, len(may), chua_noi
 
 
-def cham(L=None):
+def cham(L=None, chi_buff=False):
+    """chi_buff=True (28/12): CHI nick folder buff, cho o ghi chu (ghi_chu_tu_dong.py) — khong bao gio ghi vao <ddmm>.json/so chung."""
     L = L or luat()
+    if chi_buff:
+        import nick_buff
+        buff = nick_buff.ds()
     giuong = khoa_hoi_suc()[0]
     c = db_app.ket_noi()
     ban, beta = ss.acc_da_ban(c), ss.acc_beta(c)
@@ -241,9 +245,11 @@ def cham(L=None):
 
     the = []
     for p, (f, acc, tao) in sorted(prof.items()):
-        if p in ban or p in beta or not acc: continue
         ten_f = fo.get(f, "")
-        if ten_f not in ("Acc đang nuôi", "Acc tắt lịch") and p not in giuong: continue   # nick nam vien: cham du o folder nao
+        if chi_buff:
+            if p in ban or p not in buff or not acc: continue
+        elif p in ban or p in beta or not acc: continue
+        elif ten_f not in ("Acc đang nuôi", "Acc tắt lịch") and p not in giuong: continue   # nick nam vien: cham du o folder nao
         bat, so_slot = lich.get(p, (0, 0))
         g = gan.get(p, (None, "", ""))
         vids, luc_do = lx.get(p, ([], None))

@@ -82126,5 +82126,120 @@
     "hook": "Can you hold this Baki pose?"
    }
   }
+ },
+ "UCTftYUnAgVqGMtGNlQdbRMQ": {
+  "cid": "UCTftYUnAgVqGMtGNlQdbRMQ",
+  "handle": "@GlendenHeynenHdk",
+  "ten": "GlendenHeynen Hdk",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "hai",
+  "ngach_nho": "Marvel movie edits",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "When you begin your second playthrough",
+  "goi_y_caption": "Second playthrough energy hits different #marvel #captainamerica #movieedit",
+  "ly_do": "Video dựng cảnh phim Marvel hài hước, có phụ đề tiếng Anh và không vi phạm tiêu chuẩn.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video edit phim Spider-Man hấp dẫn, không có lỗi vi phạm hay watermark lớn.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "compilation",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "de_gay": "Dùng cảnh phim của hãng lớn (Marvel/Disney) không có bình luận nên dễ bị bản quyền.",
+  "luat": 2512,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "hai",
+    "ngach_nho": "Marvel movie edits",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "When you begin your second playthrough",
+    "goi_y_caption": "Second playthrough energy hits different #marvel #captainamerica #movieedit",
+    "ly_do": "Video dựng cảnh phim Marvel hài hước, có phụ đề tiếng Anh và không vi phạm tiêu chuẩn.",
+    "de_gay": true,
+    "ly_do_gay": "Dùng cảnh phim của hãng lớn (Marvel/Disney) không có bình luận nên dễ bị bản quyền.",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Video ghép hai cảnh thang máy nổi tiếng của Captain America trong phim Marvel theo phong cách movie edit kèm nhạc và phụ đề.",
+    "url": "https://www.youtube.com/watch?v=79e4AI-rD3o",
+    "nguon": "agy_neon"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "movie edits",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Cảnh Peter Parker và Flash Thompson đối mặt ở hành lang trường học mở đầu câu chuyện thay đổi nhân vật.",
+    "goi_y_caption": "Spider-Man really changed Flash #spiderman #marvel #movieedit #shorts",
+    "ly_do": "Video edit phim Spider-Man hấp dẫn, không có lỗi vi phạm hay watermark lớn.",
+    "de_gay": true,
+    "ly_do_gay": "Cảnh cắt từ phim bom tấn của hãng lớn (Marvel/Sony) không có bình luận nên dễ bị bản quyền.",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Video là bản edit các cảnh trong phim The Amazing Spider-Man có chèn phụ đề và nhạc nền, khớp đúng chủ đề Movie Edits.",
+    "url": "https://www.youtube.com/watch?v=DeXexRkZ7lk",
+    "nguon": "agy_neon"
+   }
+  ],
+  "luc": "2026-12-28T10:41:24",
+  "de_bai": "Movie Edits",
+  "cho_chon": {
+   "cid": "UCTftYUnAgVqGMtGNlQdbRMQ",
+   "ten": "GlendenHeynen Hdk",
+   "handle": "@GlendenHeynenHdk",
+   "key": "gemini luot",
+   "sub": null,
+   "nguon": "gemini_yt",
+   "pb": 2,
+   "quoc_gia": null,
+   "so_video": 137,
+   "tong_view": 219045560,
+   "links": [],
+   "tiktok_html": [],
+   "view_tb": 1598872,
+   "so_shorts_mau": 60,
+   "shorts_1k": 59,
+   "trung_vi": 317000,
+   "so_dai_mau": 0,
+   "dai_1k": 0,
+   "chia_phan": false,
+   "mau": [
+    "His name was Phil.#marvel #edit #shorts",
+    "Iron Man's suit is so cool！#marvel #edit #shorts",
+    "Spider-Man changed him.#marvel #edit #shorts",
+    "It's nanotech. You like it?#marvel #edit #shorts",
+    "You're all grown up.#marvel #edit #shorts",
+    "Thanks, kid.#marvel #edit #shorts",
+    "You trust me?#marvel #edit #shorts",
+    "So long, kid.#marvel #edit #shorts"
+   ],
+   "trung_vi_chung": 317000,
+   "ngon_ngu": "en",
+   "en": 1.0,
+   "hindi": 0.0,
+   "tiktok": [],
+   "dat": true,
+   "gemini": {
+    "diem": 8.0,
+    "ngach": "Marvel movie edits",
+    "hook": "When you begin your second playthrough"
+   }
+  }
  }
 }

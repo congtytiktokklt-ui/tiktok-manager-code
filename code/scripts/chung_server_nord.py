@@ -99,6 +99,17 @@ for _t in sorted(glob.glob(os.path.join(DA, "data", "luot_xem", "[0-9]*.jsonl"))
 _vs = sorted(VIEW.values()); NGUONG_TOP = _vs[-max(1, len(_vs) // 10)] if _vs else 10 ** 12
 ban = [v for v in ban if VIEW.get(v["id"], 0) < NGUONG_TOP]   # 10% nick nhieu view nhat KHONG bao gio bi ghep
 ban.sort(key=lambda v: (0 if not v["acc"] else 1 if not v["bat"] else 2, VIEW.get(v["id"], 0)))
+# 28/12: bo server thuoc cum /24 bi ROT GOI khi di tu may nay (M2 5 cum rot 19-36% → lỗi upload/timeout; do lai sau 7 ngay)
+import socket, time
+try: _mg = json.load(open(os.path.join(DA, "data", "server_mat_goi.json"), encoding="utf-8"))
+except (OSError, ValueError): _mg = {}
+if _mg and time.time() - _mg.get("luc", 0) < 7 * 86400:
+    from concurrent.futures import ThreadPoolExecutor
+    def _cum(h):
+        try: return socket.gethostbyname(h).rsplit(".", 1)[0]
+        except OSError: return None
+    with ThreadPoolExecutor(20) as _ex: _ip = list(_ex.map(_cum, [v["host"] for v in ban]))
+    ban = [v for v, k in zip(ban, _ip) if k and k not in _mg["cum"]]
 da_lay = set()
 now = dt.datetime.now(); phut = now.hour * 60 + now.minute
 kc = lambda a, b: min(abs(a - b), 1440 - abs(a - b))

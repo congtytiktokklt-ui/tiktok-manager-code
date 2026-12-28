@@ -10405,18 +10405,659 @@
   {
    "kieu": "chu_de",
    "noi_dung": "cinematic movie edits  sci fi edits / dystopian edits  filmtok / nichetok / edittok  aesthetic movie edits  after effects movie edit tutorial",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "nguoi_giao": "máy tính",
    "luc": "2026-12-28 10:29:11",
-   "ket_qua": "Bước 4/4 · Đợt 2: Gemini xem video, 11/15 kênh",
-   "chay_luc": "2026-12-28T11:07:12"
+   "ket_qua": "Gemini tự lướt 472 video, làm 48 lượt tìm/mở/xem · Tìm 655 kênh · 15 kênh đã xét trước đây (4 qua lọc) · Bỏ 87 kênh ít view/ít Shorts · 63 kênh khác kiểu · Xem video 27 · Đề xuất 1 · Chỉ tham khảo 21 · Lệch đề 5 · Chưa kiểm được 0",
+   "chay_luc": "2026-12-28T11:07:12",
+   "ten_gon": "Edit phim điện ảnh, sci-fi/dystopian và hướng dẫn After Effe",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu cách cắt nhịp theo nhạc, chuyển cảnh, chỉnh màu (color grading), thiết kế âm thanh (sound design), bố cục khung hình thẩm mỹ của các kênh filmtok/nichetok/edittok, cũng như cách quay và giải thích thao tác trong video hướng dẫn After Effects (velocity, twixtor, shake, cc). Rủi ro khi tái sử dụng trên TikTok nằm ở các ngách nhạy cảm gồm cảnh phim sci-fi/dystopian và phim điện ảnh mới",
+   "tu_khoa": [
+    "cinematic movie edits shorts",
+    "sci fi dystopian movie edit",
+    "dystopian cinema edit #scifiedit",
+    "#filmtok #edittok movie edits",
+    "nichetok aesthetic film edit",
+    "aesthetic movie scenes color grading edit",
+    "after effects movie edit tutorial",
+    "how to make cinematic movie edits after effects",
+    "best sci fi film edits sound design",
+    "twixtor velocity movie edit after effects"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 655,
+    "da_biet": 15,
+    "co_san": 4,
+    "it_view": 87,
+    "loai_tieu_de": 63,
+    "da_xet": 27,
+    "dat": 1,
+    "tham_khao": 21,
+    "lech": 5,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 26
+   },
+   "bo_vi": [
+    {
+     "handle": "@rdylt09",
+     "ly_do": "Video chỉ có một người nói trước camera chê CapCut kèm hai cảnh chèn ngắn, không phải edit phim điện ảnh hay hướng dẫn After Effects."
+    },
+    {
+     "handle": "@WildDragonCool",
+     "ly_do": "Video là bản edit các cảnh anime Jujutsu Kaisen theo nhạc nền điện tử, không phải cinematic movie edit, sci-fi/dystopian edit hay hướng dẫn After Effects."
+    },
+    {
+     "handle": "@WizzyTutorials",
+     "ly_do": "Video so sánh cảnh anime Jujutsu Kaisen gốc và bản edit ngắn, không phải edit phim điện ảnh, sci-fi hay hướng dẫn After Effects."
+    },
+    {
+     "handle": "@yymovie-t2u",
+     "ly_do": "Video là trích đoạn hài hước từ phim sitcom cũ Full House với phụ đề màu sắc, không phải edit phim điện ảnh, khoa học viễn tưởng, dystopian hay hướng dẫn After Effects."
+    },
+    {
+     "handle": "@victusedits718",
+     "ly_do": "Video là một đoạn phim chỉnh sửa bóng đá về Ronaldo và Messi, không khớp với chủ đề biên tập phim điện ảnh khoa học viễn tưởng hay edittok."
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCO92CuPCihUg8GUP86kKx5w",
+     "handle": "@jectroeditz",
+     "ten": "@jectroeditz",
+     "sub": 5250000,
+     "trung_vi": 173000,
+     "diem": 8.0,
+     "ngach": "cinematic movie edit / The Odyssey",
+     "de_gay": "Trích đoạn phim điện ảnh bom tấn mới chưa có bình luận dễ bị đánh bản quyền khi đăng lại.",
+     "bang_chung": [
+      "Video là bản edit điện ảnh từ phim The Odyssey với nhạc House of Memories (slowed), cảnh đội quân gặp cô bé trong rừng rồi bị các chiến binh khổng lồ tấn công, ",
+      "Video là bản edit điện ảnh cảnh phim Avengers (Tony Stark, Hulk, Loki, Thor) ghép nhạc MALEMO (slowed) và phụ đề động, khớp hoàn toàn với yêu cầu cinematic movi"
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UCpKiFxXJEy55Ug4Wx2KrQig",
+     "handle": "@ArxzvEdits",
+     "ten": "@ArxzvEdits",
+     "sub": 50000,
+     "trung_vi": 243000,
+     "diem": 8.0,
+     "ngach": "movie edit Leonardo DiCaprio",
+     "de_gay": "Chứa cảnh phim gốc từ các hãng phim lớn và đoạn lễ trao giải không có bình luận.",
+     "bang_chung": [
+      "Video là bản edit điện ảnh các cảnh phim nổi tiếng của Leonardo DiCaprio ghép nhạc nhanh và chữ, đúng định dạng movie edit / filmtok / edittok được yêu cầu.",
+      "Video giới thiệu thông số và cắt ghép cảnh phim 2026 theo phong cách edit giật nhịp, khớp yêu cầu movie edits."
+     ],
+     "ly_do": "đã có TikTok @arxzvedits (ArxzvEdits, 18 follower, 8 video)"
+    },
+    {
+     "cid": "UCas86CIoqV79H-GO-iG0s0Q",
+     "handle": "@Maven-Edits",
+     "ten": "@Maven-Edits",
+     "sub": 4420000,
+     "trung_vi": 169500,
+     "diem": 7.5,
+     "ngach": "movie edit",
+     "de_gay": "Trích cảnh phim hoạt hình của hãng lớn với nhân vật nổi tiếng dễ bị đánh bản quyền.",
+     "bang_chung": [
+      "Video là bản edit cảnh phim hoạt hình Mario có nhạc nền Snowman, chữ phụ đề và chuyển cảnh kiểu edittok.",
+      "Video là bản edit cảnh đấu giá tranh trong phim The Longest Ride với phụ đề phát sáng, chỉnh màu, chuyển cảnh nhanh và nhạc nền, đúng chủ đề movie edit."
+     ],
+     "ly_do": "đã có TikTok @maven_edits (Maven, 22 follower, 4 video)"
+    },
+    {
+     "cid": "UCSqheo8q9B8FAj97nzVPFYw",
+     "handle": "@randomapollokid",
+     "ten": "@randomapollokid",
+     "sub": 5940,
+     "trung_vi": 5950,
+     "diem": 7.0,
+     "ngach": "movie and TV character edits (Pride)",
+     "de_gay": "Dùng nhiều cảnh từ các bộ phim, series và hoạt hình của các hãng lớn như Netflix, Arcane, Disney nên dễ dính bản quyền khi đăng lại.",
+     "bang_chung": [
+      "Video bắt đầu bằng đoạn phát biểu của Josh Hutcherson rồi chuyển sang montage cắt ghép các nhân vật phim và series truyền hình kèm nhạc nền, khớp với định dạng ",
+      "Video là bản edit phim khoa học viễn tưởng phản địa đàng The Maze Runner với màu sắc điện ảnh và chữ lời bài hát, khớp hoàn toàn với yêu cầu cinematic/dystopian"
+     ],
+     "ly_do": "video thường dưới 5000 view (trung vị 4300)"
+    },
+    {
+     "cid": "UC6CDWEzcqm5a24VbDn9r7uQ",
+     "handle": "@spixel-03",
+     "ten": "@spixel-03",
+     "sub": 15400,
+     "trung_vi": 26000,
+     "diem": 7.5,
+     "ngach": "movie edit / Harry Potter",
+     "de_gay": "Cảnh phim của hãng lớn Harry Potter không có lời bình luận nên dễ bị bản quyền.",
+     "bang_chung": [
+      "Video là bản edit cảnh phim Harry Potter kèm nhạc nền và dòng chữ trên màn hình, đúng định dạng movie edit / filmtok.",
+      "Video là bản edit phim kiểu TikTok cắt cảnh chồn sương rồi chuyển nhanh sang nhân vật Draco Malfoy (Harry Potter) khớp nhịp nhạc, đúng với chủ đề movie edits / "
+     ],
+     "ly_do": "đã có TikTok @spixel03 (SPIXEL, 11 follower, 6 video)"
+    },
+    {
+     "cid": "UC6Nt2cvxCmnfR-KhO9Xoy-Q",
+     "handle": "@Shubhs_draft",
+     "ten": "@Shubhs_draft",
+     "sub": null,
+     "trung_vi": 9550,
+     "diem": 7.0,
+     "ngach": "cinematic movie edits",
+     "de_gay": "Cảnh cắt từ phim bom tấn của studio lớn không có bình luận.",
+     "bang_chung": [
+      "Video gồm các cảnh Spider-Man đu tơ và chiến đấu cắt ghép theo nhịp nhạc, đúng kiểu cinematic movie edit.",
+      "Video là một đoạn phim cắt ghép (edit) cinematic của Brad Pitt trong Fight Club và các cảnh trao giải."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UCbJ4KeNDRx9QMWc8PDYkwDw",
+     "handle": "@Krish.AE0",
+     "ten": "@Krish.AE0",
+     "sub": 1610,
+     "trung_vi": 8300,
+     "diem": 8.0,
+     "ngach": "movie edit",
+     "de_gay": "Video sử dụng cảnh quay từ phim điện ảnh bom tấn có bản quyền.",
+     "bang_chung": [
+      "Video hiển thị các áp phích và phân cảnh phim điện ảnh sắp ra mắt năm 2026 với hiệu ứng bắt mắt.",
+      "Video là một bản edit phim điện ảnh Spider-Man (Andrew, Tobey, Tom) có chữ hiệu ứng và chuyển cảnh theo nhạc, đúng chủ đề cinematic movie edits / edittok."
+     ],
+     "ly_do": "đã có TikTok @xkrishaaaa (35,700 follow)"
+    },
+    {
+     "cid": "UCtBULndzjepcpwDq7hKYV6Q",
+     "handle": "@zephfire_16",
+     "ten": "@zephfire_16",
+     "sub": null,
+     "trung_vi": 112000,
+     "diem": 2.5,
+     "ngach": "anime edit",
+     "de_gay": "Video chứa cảnh phim anime nguyên bản từ Dragon Ball Z có rủi ro bản quyền khi reup.",
+     "bang_chung": [
+      "Video dùng cảnh phim Dragon Ball Z với hiệu ứng edit và lồng tiếng châm biếm về nhân vật Trunks.",
+      "Video dùng các đoạn cắt phim Superman kết hợp nhạc chế meme."
+     ],
+     "ly_do": "Video sử dụng trọn vẹn cảnh phim anime không có sự cho phép, rủi ro bản quyền cao."
+    },
+    {
+     "cid": "UCZVPgunRbR5GwwKrPv4O3tw",
+     "handle": "@ezl3k",
+     "ten": "@ezl3k",
+     "sub": null,
+     "trung_vi": 217500,
+     "diem": 2.5,
+     "ngach": "anime and movie villain edits",
+     "de_gay": "Video sử dụng cảnh quay từ phim điện ảnh và anime nổi tiếng có rủi ro bản quyền.",
+     "bang_chung": [
+      "Tôi thấy các biên tập hình ảnh của các nhân vật phản diện anime và phim ảnh khớp với chủ đề edittok.",
+      "Video tổng hợp các đoạn phim hoạt hình và điện ảnh mang phong cách edit."
+     ],
+     "ly_do": "Video chứa nhiều watermark mạng xã hội và không phù hợp tiêu chuẩn kiểm duyệt."
+    },
+    {
+     "cid": "UCfmTlEkuCPGvOQqHaAxYMPA",
+     "handle": "@ExplodeEditz-yt",
+     "ten": "@ExplodeEditz-yt",
+     "sub": 300000,
+     "trung_vi": 797500,
+     "diem": 8.0,
+     "ngach": "kdrama edit",
+     "de_gay": "Sử dụng cảnh phim truyền hình có bản quyền dễ bị hạn chế.",
+     "bang_chung": [
+      "Tôi thấy các cảnh cắt từ phim truyền hình Hàn Quốc kết hợp âm nhạc tạo thành video edit.",
+      "Tôi đã thấy các nhân vật trong phim Kdrama tương tác và tung đòn đánh hài hước phù hợp với thể loại edit phim."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCXUbp6bezviQmuOoft_etmg",
+     "handle": "@ShortCuts_007-k",
+     "ten": "@ShortCuts_007-k",
+     "sub": null,
+     "trung_vi": 35000,
+     "diem": 6.5,
+     "ngach": "film edit",
+     "de_gay": "Cắt ghép từ phim truyền hình dài tập có bản quyền lớn.",
+     "bang_chung": [
+      "Video là bản edit cảnh phim cổ trang với nhân vật Navier và Heinrey.",
+      "Video hiển thị các cảnh ghép nhân vật Thor và Steve Rogers đối đầu Doctor Doom trong phim điện ảnh Marvel."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UCuWDgbdsQtBERmzQbuzMNCQ",
+     "handle": "@Scarface1.0",
+     "ten": "@Scarface1.0",
+     "sub": null,
+     "trung_vi": 15000,
+     "diem": 8.0,
+     "ngach": "kdrama edit",
+     "de_gay": "Sử dụng cảnh quay trực tiếp từ phim truyền hình nổi tiếng có thể gặp vấn đề bản quyền.",
+     "bang_chung": [
+      "Video hiển thị cảnh cắt ghép phim truyền hình với phong cách cinematic edit đúng chủ đề yêu cầu.",
+      "Tôi thấy các cảnh quay hành động trong phim truyền hình (kdrama) kết hợp nhạc nền và hiệu ứng dựng phim cinematic."
+     ],
+     "ly_do": "Xem lại: Video chứa cảnh súng đạn và bẫy nổ bạo lực thực tế từ phim ảnh."
+    },
+    {
+     "cid": "UC8c_VErh9gx_lTw_1Dpnrbw",
+     "handle": "@Zynor-Edit",
+     "ten": "@Zynor-Edit",
+     "sub": null,
+     "trung_vi": 216000,
+     "diem": 6.5,
+     "ngach": "martial arts edit",
+     "de_gay": "Cảnh phim kinh dị có yếu tố bạo lực và axit từ tác phẩm điện ảnh.",
+     "bang_chung": [
+      "Tôi thấy các phân cảnh cắt ghép từ phim võ thuật điện ảnh với hiệu ứng chuyển động chậm và âm nhạc dồn dập, khớp hoàn toàn với thể loại cinematic movie edits.",
+      "Video là một đoạn edit phim kinh dị về nhân vật bị băng bó mặt tấn công bằng axit."
+     ],
+     "ly_do": "Video có chứa các phân cảnh phim kinh dị bạo lực, không phù hợp với tiêu chuẩn an toàn."
+    },
+    {
+     "cid": "UC7jv7zHKU98ed8TLIKsBv8w",
+     "handle": "@Insidethemachines-f3s",
+     "ten": "@Insidethemachines-f3s",
+     "sub": null,
+     "trung_vi": 5400,
+     "diem": 4.0,
+     "ngach": "movie edit",
+     "de_gay": "Video sử dụng cảnh phim bản quyền từ hãng lớn mà không có bình luận gốc.",
+     "bang_chung": [
+      "Video là một đoạn edit phim điện ảnh với phụ đề tiếng Anh và có watermark mờ trên màn hình.",
+      "Tôi đã xem các phân cảnh phim điện ảnh trả thù và chỉnh sửa phong cách edit."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UCpb_A182tDIxCL5vSNi0iWg",
+     "handle": "@Scooby_Editzzz",
+     "ten": "@Scooby_Editzzz",
+     "sub": null,
+     "trung_vi": 40000,
+     "diem": 5.0,
+     "ngach": "film edits",
+     "de_gay": "Sử dụng cảnh phim bản quyền của Marvel mà không có biến đổi lớn.",
+     "bang_chung": [
+      "Video hiển thị bảng xếp hạng các đoạn edit nhân vật Spider-Man từ phim và trò chơi.",
+      "Video hiển thị bảng xếp hạng các đoạn edit nhân vật Loki từ vũ trụ phim Marvel."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UCggYu04ysGh64UG6EdK3lug",
+     "handle": "@souraveditz2810",
+     "ten": "@souraveditz2810",
+     "sub": null,
+     "trung_vi": 32000,
+     "diem": 6.5,
+     "ngach": "movie edit",
+     "de_gay": "Cảnh quay gốc từ phim điện ảnh lớn của hãng phim có nguy cơ bản quyền.",
+     "bang_chung": [
+      "Video hiển thị các cảnh phim Twilight chỉnh sửa động học của nhân vật chính.",
+      "Video hiển thị các cảnh chiến đấu trong phim Twilight của các nhân vật chính."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UC8ugSvAmNFFik_VRKolzbfw",
+     "handle": "@RMaxxEdits70",
+     "ten": "@RMaxxEdits70",
+     "sub": 53300,
+     "trung_vi": 34000,
+     "diem": 8.0,
+     "ngach": "game edit",
+     "de_gay": "Cảnh cắt từ phim điện ảnh lớn dễ bị quét bản quyền.",
+     "bang_chung": [
+      "Video hiển thị nội dung chỉnh sửa game GTA với âm nhạc và hiệu ứng điện ảnh.",
+      "Video là bản edit cảnh phim phiêu lưu mạo hiểm với hiệu ứng điện ảnh khớp với yêu cầu movie edits."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UC8A1gnBuMCKQstpsglZegpA",
+     "handle": "@ItzMatedits",
+     "ten": "@ItzMatedits",
+     "sub": 10000,
+     "trung_vi": 18000,
+     "diem": 8.0,
+     "ngach": "Marvel Iron Man movie edits",
+     "de_gay": "Sử dụng cảnh phim gốc từ hãng lớn Marvel có nguy cơ bản quyền.",
+     "bang_chung": [
+      "Video là bản edit điện ảnh nhân vật Iron Man trong phim của Marvel.",
+      "Video hiển thị các phân cảnh hành động của Spider-Man trong phim, khớp với chủ đề movie edit."
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@itzmatedits"
+    },
+    {
+     "cid": "UCczXZdi26eBSaA_u7BoAn-A",
+     "handle": "@vexzr_eu",
+     "ten": "@vexzr_eu",
+     "sub": 2360,
+     "trung_vi": 17000,
+     "diem": 8.0,
+     "ngach": "anime edit",
+     "de_gay": "Sử dụng hình ảnh bản quyền từ bộ truyện Lookism.",
+     "bang_chung": [
+      "Tôi thấy các khung hình cắt ghép nhân vật Lookism với chữ James Lee vs Jago Kim khớp với thể loại edittok.",
+      "Tôi thấy các khung hình cắt ghép nhân vật Lookism với hiệu ứng cinematic đúng chủ đề edittok."
+     ],
+     "ly_do": "Chưa xác minh đủ điều kiện nguồn."
+    },
+    {
+     "cid": "UCxIikeA-ZZqbNgsiuRPBlXQ",
+     "handle": "@TheEditz663",
+     "ten": "@TheEditz663",
+     "sub": 411000,
+     "trung_vi": 41000,
+     "diem": 8.5,
+     "ngach": "phim hai",
+     "de_gay": "Cắt trực tiếp từ phim nổi tiếng Home Alone có thể bị quét bản quyền.",
+     "bang_chung": [
+      "Video cắt cảnh phim hài The Three Stooges đúng chủ đề điện ảnh.",
+      "Tôi đã xem toàn bộ video và thấy các phân cảnh cắt ghép từ phim Home Alone khớp với chủ đề movie edit."
+     ],
+     "ly_do": "kênh Nam Á (Bangladesh)"
+    },
+    {
+     "cid": "UCVPu-29FoeV0kYLK8uFgAaA",
+     "handle": "@alls_series8577",
+     "ten": "@alls_series8577",
+     "sub": null,
+     "trung_vi": 5250,
+     "diem": 6.5,
+     "ngach": "marvel movie edit",
+     "de_gay": "Video sử dụng cảnh phim bản quyền từ Marvel.",
+     "bang_chung": [
+      "Video là bản edit điện ảnh (movie edit) các nhân vật Marvel Avengers, khớp với chủ đề cinematic movie edits.",
+      "Video là một bản edit phim điện ảnh với các phân cảnh hành động và cảm xúc của diễn viên Don Lee."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UCzUkYRCLaWNm6MgPq6NiRhQ",
+     "handle": "@Molob",
+     "ten": "@Molob",
+     "sub": 83400,
+     "trung_vi": 52000,
+     "diem": 8.0,
+     "ngach": "anime editing process",
+     "de_gay": "Sử dụng hình ảnh anime bản quyền từ các bộ phim nổi tiếng.",
+     "bang_chung": [
+      "Video hiển thị các cảnh gốc anime được so sánh với phiên bản đã hoàn thiện qua After Effects.",
+      "Video hiển thị quá trình chỉnh sửa các phân cảnh anime Attack on Titan của nhân vật Levi."
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@mol0b?lang=en"
+    }
+   ],
+   "bai_hoc": {
+    "tom_tat": "Tìm ra các ngách làm video cinematic edit sạch watermark và không lời thoại như hoạt hình câu chuyện đời thực hoặc đếm ngược thế giới giả tưởng, giúp dễ dàng tái sử dụng lên US TikTok. Các kênh như SilentFrames và Zackichan đạt lượng view cực khủng từ 9 triệu đến hàng chục triệu lượt xem mà không lo rủi ro bản quyền phim studio.",
+    "cong_thuc": [
+     {
+      "ten": "Hoạt hình câu chuyện đời thực cảm xúc",
+      "vi_sao": "Giữ chân người xem tuyệt vời nhờ lồng ghép âm thanh kịch tính cùng hình ảnh bóng đổ phản chiếu nội tâm, không cần lời thoại. Đã được chứng minh qua video của SilentFrames với 14,4 triệu view.",
+      "vi_du": [
+       {
+        "id": "kuUzUU8bfqc",
+        "ten": "He Swore He'd Never Be Like His Dad. Then He Saw His Shadow.",
+        "view": 14438124
+       }
+      ]
+     },
+     {
+      "ten": "Đếm ngược thế giới giả tưởng",
+      "vi_sao": "Thu hút người xem nhờ dùng tranh minh họa và nhịp nhạc dồn dập đếm ngược các chủ đề thú vị, hoàn toàn không dính bản quyền phim. Kênh Zackichan đạt gần 9,8 triệu view với cách làm này.",
+      "vi_du": [
+       {
+        "id": "Dl6WX8wE6UI",
+        "ten": "Top 16 WORST FICTIONAL WORLDS to live in || #capcut #invincible #marvel #dc #edi",
+        "view": 9790923
+       }
+      ]
+     },
+     {
+      "ten": "Tình huống kịch tính bất ngờ",
+      "vi_sao": "Tạo sự tò mò cao độ bằng các màn phản công ngoạn mục hoặc tình huống đời thực đầy cảm xúc ngay từ những giây đầu tiên. Video của Karma Class đạt tới 40,2 triệu view nhờ cách mở đầu này.",
+      "vi_du": [
+       {
+        "id": "jltkLILrH-4",
+        "ten": "They mocked the new girl at the dojo... big mistake #shorts #karate #karma",
+        "view": 40231173
+       }
+      ]
+     },
+     {
+      "ten": "Hướng dẫn After Effects không lộ mặt",
+      "vi_sao": "Quay màn hình thao tác kỹ thuật gọn gàng, không lộ mặt và không watermark, độ bền cao hơn cắt phim thô. Kênh rdylt09 đạt gần 2 triệu view nhờ cách làm này.",
+      "vi_du": [
+       {
+        "id": "stzQqfnbTNw",
+        "ten": "Face Tracking Tutorial After Effects",
+        "view": 1989078
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Ngách hoạt hình câu chuyện ngắn không lời thoại của SilentFrames vì rất an toàn bản quyền và giữ chân người xem tốt.",
+     "Ngách đếm ngược thế giới giả tưởng và hoạt họa của Zackichan vì hoàn toàn sạch watermark và không cần dịch thoại.",
+     "Ngách hướng dẫn kỹ thuật After Effects ngắn gọn không lộ mặt của rdylt09 vì có lượng view ổn định và bền vững."
+    ],
+    "nen_tranh": [
+     "Cắt cảnh phim studio thô từ các kênh lớn như Jectro EditZ vì dính watermark nặng và rủi ro bản quyền cao mặc dù view rất khủng.",
+     "Sử dụng các video có sẵn logo mạng xã hội hoặc dấu của nền tảng khác vì sẽ bị bóp tương tác khi đăng lên TikTok.",
+     "Các nội dung lạm dụng cảnh phim bạo lực hoặc có yếu tố nhạy cảm vì không phù hợp tiêu chuẩn kiểm duyệt an toàn."
+    ],
+    "so": {
+     "video": 472,
+     "kenh": 305,
+     "xem": 11,
+     "viec": 48
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UC1vY3FaEJYblWQ5Sa9K9-sQ",
+     "handle": "@CalebNatale"
+    },
+    {
+     "cid": "UCeJVhXTGl1y8qSeEFSjf9cA",
+     "handle": "MrPurifiedWater"
+    },
+    {
+     "cid": "UCMA3DbSKleVofUC_5KetUMg",
+     "handle": "GreenBroRants"
+    },
+    {
+     "cid": "UC6pWaEW9Gii0qbMsW7aKcKA",
+     "handle": "Why? I watch This "
+    }
+   ],
+   "xong_luc": "2026-12-28T11:33:24"
   },
   {
    "kieu": "chu_de",
    "noi_dung": "Everyday Economics / Pop Economics Faceless Explainer Videos Behavioral Finance / Personal Finance",
-   "trang_thai": "cho",
+   "trang_thai": "xong",
    "nguoi_giao": "noi_bo",
-   "luc": "2026-12-28 10:29:33"
+   "luc": "2026-12-28 10:29:33",
+   "ket_qua": "Gemini tự lướt 550 video, làm 41 lượt tìm/mở/xem · Tìm 791 kênh · 13 kênh đã xét trước đây (1 qua lọc) · Bỏ 256 kênh ít view/ít Shorts · 10 kênh khác kiểu · Xem video 4 · Đề xuất 1 · Chỉ tham khảo 2 · Lệch đề 1 · Chưa kiểm được 0",
+   "chay_luc": "2026-12-28T11:33:26",
+   "ten_gon": "Kinh tế học thường ngày, Tài chính hành vi & Tài chính cá nh",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu cách mở đầu bằng câu hỏi nghịch lý đời thường, cấu trúc giải thích ngắn gọn (vấn đề - cơ chế kinh tế/tâm lý - bài học), cùng cách dùng hoạt hình tối giản, đồ họa chuyển động hoặc stock footage kết hợp giọng đọc để minh họa khái niệm trừu tượng. Khi tái sử dụng lên TikTok, rủi ro gồm vấn đề tính nguyên bản nếu đăng lại ít chỉnh sửa, rủi ro bản quyền hình ảnh/âm nhạc/footage gốc, và s",
+   "tu_khoa": [
+    "everyday economics explained shorts",
+    "pop economics faceless youtube shorts",
+    "behavioral finance psychology of money shorts",
+    "why things cost so much economics shorts",
+    "personal finance faceless explainer animation",
+    "#personalfinance #behavioralfinance shorts",
+    "cognitive biases affecting your money",
+    "hidden economics of everyday life",
+    "faceless explainer video editing finance",
+    "smart money habits personal finance shorts"
+   ],
+   "nguon": "gemini_api",
+   "thong_ke": {
+    "ung_vien": 791,
+    "da_biet": 13,
+    "co_san": 1,
+    "it_view": 256,
+    "loai_tieu_de": 10,
+    "da_xet": 4,
+    "dat": 1,
+    "tham_khao": 2,
+    "lech": 1,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 4
+   },
+   "bo_vi": [
+    {
+     "handle": "@kishanchotaliya",
+     "ly_do": "Video là câu chuyện ngụ ngôn về con mèo và vị tu sĩ chứ không phải về tài chính hay kinh tế học hành vi."
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCKfRV5BUmDQfv1oOcoTRJPQ",
+     "handle": "@JebadiahOleson",
+     "ten": "@JebadiahOleson",
+     "sub": 1190,
+     "trung_vi": 6150,
+     "diem": 8.0,
+     "ngach": "Minecraft economy story",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hoạt hình Minecraft kể câu chuyện ngụ ngôn về kinh tế và đào vàng.",
+      "Video hoạt hình kể câu chuyện một tờ 100 đô la chuyển qua lại giữa các chủ nợ và giúp xóa hết nợ nần."
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UCssa3kvvvzM5cUeOG-FnQIw",
+     "handle": "@monkeyeconomic",
+     "ten": "@monkeyeconomic",
+     "sub": 224000,
+     "trung_vi": 913000,
+     "diem": 8.0,
+     "ngach": "finance animation explanation",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hoạt hình 2D về khỉ gửi lá cây vào ngân hàng giải thích về khái niệm tiền bạc và ngân hàng.",
+      "Video hoạt hình minh họa về việc khỉ chính phủ vay tiền và phát hành trái phiếu kho bạc."
+     ],
+     "ly_do": "đã có TikTok @monkeyeconomic (monkey economic, 0 follower, 6 video)"
+    },
+    {
+     "cid": "UCRGMAIJlkL76zuzm5Z2l5kQ",
+     "handle": "@moneytalksbyfinanciallyfree",
+     "ten": "@moneytalksbyfinanciallyfree",
+     "sub": 232000,
+     "trung_vi": 481500,
+     "diem": 8.0,
+     "ngach": "sustainable manufacturing",
+     "de_gay": "",
+     "bang_chung": [
+      "Video giải thích chi tiết về quy trình sản xuất chai giấy bền vững của một doanh nhân, phù hợp với chủ đề kinh tế sản xuất.",
+      "Video giải thích quy trình sản xuất da từ cà chua hỏng, phù hợp với chủ đề kinh tế sản xuất và đổi mới sáng tạo."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    }
+   ],
+   "bai_hoc": {
+    "tom_tat": "Các video hoạt hình kể chuyện (storytelling) về tâm lý học và tình huống công sở thực tế đang thu hút lượng người xem lớn nhất. Thay vì chỉ liệt kê mẹo tài chính khô khan, việc lồng ghép các tình huống đời thường hoặc phân tích thương hiệu giúp giữ chân khán giả tốt hơn.",
+    "cong_thuc": [
+     {
+      "ten": "Business Case Studies (Phân tích thương hiệu)",
+      "vi_sao": "",
+      "vi_du": [
+       {
+        "id": "j4bRhZdHSIU",
+        "ten": "How DOMS Destroyed Camlin’s Monopoly | Business Case Study",
+        "view": 6163207
+       },
+       {
+        "id": "rQ9ZZFgWIfA",
+        "ten": "She Turned an ₹8,000 Luggage Problem Into a Business!",
+        "view": 6129630
+       },
+       {
+        "id": "WxsIHnwNjGM",
+        "ten": "This Indian Pencil Turns Into a Plant!",
+        "view": 4296950
+       }
+      ]
+     },
+     {
+      "ten": "Corporate Life & Relatable Humor (Đời sống công sở)",
+      "vi_sao": "",
+      "vi_du": [
+       {
+        "id": "pwmX72meNmk",
+        "ten": "I Ran All Year for THIS Raise?! 😂",
+        "view": 375078
+       },
+       {
+        "id": "VVDAFgf36ME",
+        "ten": "Company Made Record Profits… Guess What I Got? 😂🏆 | Corporate Life Part 10#short",
+        "view": 375010
+       }
+      ]
+     },
+     {
+      "ten": "How Things Work (Giải mã sự thật)",
+      "vi_sao": "",
+      "vi_du": [
+       {
+        "id": "l6wc3_g3phc",
+        "ten": "Why Airplane Bathrooms Have Ashtrays 🤔",
+        "view": 14328268
+       },
+       {
+        "id": "0cKZiJCtCzA",
+        "ten": "How Spider-Man’s Tray Scene Was Filmed 🤔",
+        "view": 10998941
+       },
+       {
+        "id": "2t-j7N27Kuw",
+        "ten": "Why Highway Guardrails Have Curled Ends 🛣️🚗",
+        "view": 3075694
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Tâm lý học hành vi qua hoạt hình: Dễ tiếp cận và không cần lộ mặt, phù hợp để giải thích các khái niệm tài chính phức tạp.",
+     "Tóm tắt sách kinh điển: Dạng video này có tiềm năng lớn nếu tập trung vào storytelling thay vì chỉ liệt kê fact.",
+     "Tình huống giả định (Fable): Sử dụng câu chuyện ngụ ngôn để dạy bài học tài chính giúp nội dung trở nên gần gũi hơn."
+    ],
+    "nen_tranh": [
+     "Các kênh liệt kê mẹo tài chính đơn thuần: Dạng này đang bị bão hòa, các kênh nhỏ thường có lượt xem rất thấp.",
+     "Nội dung trùng lặp với các kênh đã có mặt trên TikTok: Cần kiểm tra kỹ để tránh cạnh tranh trực tiếp với các kênh đã có thương hiệu sẵn.",
+     "Kênh tập trung vào thị trường Nam Á: Dù view cao nhưng khó chuyển đổi sang tệp khán giả US/Global mà bạn đang hướng tới."
+    ],
+    "so": {
+     "video": 550,
+     "kenh": 409,
+     "xem": 0,
+     "viec": 41
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UCvz84_Q0BbvZThy75mbd-Dg",
+     "handle": "@zackdfilms"
+    }
+   ],
+   "xong_luc": "2026-12-28T11:39:02"
   }
  ]
 }

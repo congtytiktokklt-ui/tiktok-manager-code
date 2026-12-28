@@ -162,6 +162,7 @@ def lam(that, chi=None):
             if n: tt.dat(p, cfg, videoSource="local", folderPath=muc, contentType="both")
             elif cfg["videoSource"] == "local":
                 if doi or ve_youtube_duoc(hang(p), so.get(str(p), {})): tt.dat(p, cfg, videoSource="youtube", folderPath="", contentType=x["goc"]["contentType"]); print(f"#{p} het video san → tam ve YouTube")
+                elif ung(p, hang(p), set(x["giu"]), so.get(str(p), {}), x.get("trung_ten")): print(f"#{p} chua tai duoc video nao, luot sau tai tiep")   # 28/12: con video sach thi chua phai het
                 else: bao_dong(p, "hết video sẵn và hết phần dự phòng, nick đang không có gì để đăng")
             sau = nd.cau_hinh(p); lech = [k for k in nd.NHAN if sau.get(k) != cfg.get(k) and k not in ("videoSource", "folderPath", "contentType")]
             if lech: print(f"#{p} CANH BAO lich lech {lech}")

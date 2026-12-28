@@ -13130,11 +13130,443 @@
   {
    "kieu": "chu_de",
    "noi_dung": "Quân đội Mỹ hiện đại: huấn luyện tân binh, drill sergeant, lính đặc nhiệm tập luyện, đoàn tụ gia đình lính; không cảnh bắn giết, không Thế chiến 2",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "nguoi_giao": "chat-95f73f3f7bcb",
    "luc": "2026-12-28 18:16:59",
-   "ket_qua": "Bước 4/4 · Gemini xem video, 3/10 kênh",
-   "chay_luc": "2026-12-28T18:36:11"
+   "ket_qua": "Gemini tự lướt 962 video, làm 80 lượt tìm/mở/xem · Tìm 955 kênh · 128 kênh đã xét trước đây (28 qua lọc) · Bỏ 123 kênh ít view/ít Shorts · 95 kênh khác kiểu · Loại trước khi xem 21 · Xem video 14 · Đề xuất 5 · Chỉ tham khảo 4 · Lệch đề 5 · Chưa kiểm được 0 · Chưa đọc được 17 · Chưa tới lượt 557",
+   "chay_luc": "2026-12-28T18:36:11",
+   "ten_gon": "Quân đội Mỹ hiện đại",
+   "hop_luat": true,
+   "nhan_xet": "Nghiên cứu 4 mảng riêng: huấn luyện tân binh (vượt chướng ngại vật, kỷ luật doanh trại), tình huống với drill sergeant, bài tập thể lực/kỹ năng của lực lượng đặc nhiệm và khoảnh khắc đoàn tụ gia đình; lọc bỏ hoàn toàn cảnh bắn giết, chiến đấu và tư liệu Thế chiến 2. Khi tái sử dụng trên TikTok, cần lưu ý rủi ro bản quyền từ clip gốc của kênh quân sự/creator/gia đình, hạn chế hình ảnh vũ khí hoặc c",
+   "tu_khoa": [
+    "US Army basic training shorts",
+    "drill sergeant funny moments shorts",
+    "Navy SEAL BUDS training hell week",
+    "emotional military homecoming surprise",
+    "boot camp obstacle course challenge",
+    "Marine Corps drill instructor yelling",
+    "Green Berets tactical training exercise",
+    "soldier surprises kids coming home #militaryhomecoming",
+    "Army Rangers fitness test shorts",
+    "US military boot camp transformation"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "it_view": 123,
+    "loai_tieu_de": 95,
+    "loi_do": 17,
+    "thieu_dai": 0,
+    "chua_do_dai": 0,
+    "ung_vien": 955,
+    "da_biet": 128,
+    "co_san": 28,
+    "chua_xet": 557,
+    "loai_som": 21,
+    "vidiq": 0,
+    "vidiq_dat": 0,
+    "da_xet": 14,
+    "dat": 5,
+    "tham_khao": 4,
+    "lech": 5,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 23
+   },
+   "bo_vi": [
+    {
+     "handle": "@notadrill_yt",
+     "ly_do": "Video ghi lại cuộc gọi của một người lính mang phù hiệu Ukraine cầm quả bom chùm thì bị đứng hình kiểu meme, không phải quân đội Mỹ huấn luyện hay đoàn tụ gia đình."
+    },
+    {
+     "handle": "@LegacyoftheBrave13",
+     "ly_do": "Video quay cảnh lính Mỹ vô tình cướp cò vào ống xả đạn trong kho vũ khí, không phải cảnh huấn luyện tân binh, drill sergeant, đặc nhiệm tập luyện hay đoàn tụ gia đình."
+    },
+    {
+     "handle": "@ClearedHotPodcast",
+     "ly_do": "Người đàn ông ngồi trước micro kể chuyện bắn tên lửa Javelin tiêu diệt địch ở Afghanistan kèm ảnh minh họa, không phải cảnh huấn luyện tân binh, đặc nhiệm tập luyện hay đoàn tụ gia"
+    },
+    {
+     "handle": "@ValorDivision",
+     "ly_do": "Video là cảnh phỏng vấn cựu chiến binh Normandy Thế chiến 2 ghép với tư liệu đen trắng thời chiến, trái với yêu cầu quân đội Mỹ hiện đại và không Thế chiến 2."
+    },
+    {
+     "handle": "@Jodywithawhy",
+     "ly_do": "Một người đàn ông mặc áo thun chữ 'Chair Force' ngồi nói trước micro podcast về chương trình học đại học trực tuyến Study.com College Saver, không có cảnh huấn luyện hay sinh hoạt "
+    }
+   ],
+   "loai_som": [
+    {
+     "cid": "UCgRnQvOOzsFu4jjT3CGrmig",
+     "handle": "@BraveHeroBonds",
+     "ly_do": "ít video (37)"
+    },
+    {
+     "cid": "UCEniETQY1BlJ3s-Np3YDApw",
+     "handle": "@GrittySoldier",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@grittysoldier"
+    },
+    {
+     "cid": "UCPOldPCBqbNV7bzYaNQYdMw",
+     "handle": "@Mr.Army21",
+     "ly_do": "đã có TikTok @mr.army21 (Mr Army, 117 follower, 37 video)"
+    },
+    {
+     "cid": "UCguEyr7fCr3iNYPEG0FDOwA",
+     "handle": "@nickkvideos",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@nickkvideos1?is_from_webapp=1&sender_device=pc"
+    },
+    {
+     "cid": "UCl4mMLKbE0B0-m4k-SNLeLw",
+     "handle": "@KacchaTrollZone",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCjdWZTMt_7O6Jue7gFbxj7w",
+     "handle": "@americasnavy",
+     "ly_do": "đã có TikTok @americasnavy (America’s-Navy, 33 follower, 6 video)"
+    },
+    {
+     "cid": "UCxKA-QeTb6dJ9uY7P6ZjuHA",
+     "handle": "@MCoEFortBenning",
+     "ly_do": "đã có TikTok @mcoefortbenning (mcoefortbenning, 2 follower, 6 video)"
+    },
+    {
+     "cid": "UCMqj4OiMiKTkH1vWF8-TSuQ",
+     "handle": "@Militarykind",
+     "ly_do": "đã có TikTok @militarykind (Military Kind, 53 follower, 26 video)"
+    },
+    {
+     "cid": "UCJb1xG4sX6s5yA2UfhHbyyg",
+     "handle": "@lotfaofficial",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@lotfaofficial"
+    },
+    {
+     "cid": "UCifLMFS6CA6fx_sgzDEG9-Q",
+     "handle": "@LUXMILITARY",
+     "ly_do": "ít video (39)"
+    },
+    {
+     "cid": "UCEoQuhjqzFTheFdMgyvlipA",
+     "handle": "@SPAction143",
+     "ly_do": "đã có TikTok @spaction (Sunil Kashyap, 27 follower, 23 video)"
+    },
+    {
+     "cid": "UC7QCsgAg6yWMMHqZOM380Cw",
+     "handle": "@homelume",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@homelume0?_r=1&_t=ZT-9AN0M5xKapp"
+    },
+    {
+     "cid": "UCPepW85ZIS0Gls_ik2V7HMA",
+     "handle": "@echoesofhonor50",
+     "ly_do": "đã có TikTok @echoesofhonor (EchoesOfHonor, 9404 follower, 130 video)"
+    },
+    {
+     "cid": "UC2H4e2Pm16rhOTMLndG1oGA",
+     "handle": "@mil-Bri",
+     "ly_do": "đã có TikTok @mil_bri (Shining  stars, 17 follower, 20 video)"
+    },
+    {
+     "cid": "UCVOvBHFO5F3lodUtVDkjLpw",
+     "handle": "@CombatVault08",
+     "ly_do": "đã có TikTok @combatvault (Combat Vault, 141 follower, 19 video)"
+    },
+    {
+     "cid": "UCkEnnsY49k8N2ocetYVCC1w",
+     "handle": "@WWIIHeroesUnveiled-q4h",
+     "ly_do": "ít video dùng được (30 Shorts + 0 video dài)"
+    },
+    {
+     "cid": "UCfT_T6cwer3zS43_nAWOVGg",
+     "handle": "@avióndecombate-z4m",
+     "ly_do": "kênh Nam Á (Pakistan)"
+    },
+    {
+     "cid": "UCfcewqGufOEKsxj3SRG6rfQ",
+     "handle": "@MILITARY_INSIGHT1",
+     "ly_do": "ít video (33)"
+    },
+    {
+     "cid": "UC7MuQX8yH7L5hCgKts4peMQ",
+     "handle": "@InfiniteGrit",
+     "ly_do": "đã có TikTok @infinitegrit (Jon Hamilton, 46100 follower, 950 video)"
+    },
+    {
+     "cid": "UCs22b_mMtYQAYGHrtd9CeIg",
+     "handle": "@USForceX",
+     "ly_do": "ít video (31)"
+    },
+    {
+     "cid": "UCWlKzdgNmpONQiIUlYjJvzA",
+     "handle": "@RumeTV0",
+     "ly_do": "ít video (37)"
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UC9b1DMWI8jy9dGVn9kOayIA",
+     "handle": "@UrgentPOVs",
+     "ten": "@UrgentPOVs",
+     "sub": 140000,
+     "trung_vi": 1550000,
+     "diem": 7.5,
+     "ngach": "linh du quan doi My",
+     "de_gay": "",
+     "bang_chung": [
+      "Lính dù quân đội Mỹ hiện đại tự quay sau khi đáp đất và quay cảnh hàng chục lính nhảy dù tập trận tại Fort Bragg, không có cảnh bắn giết hay Thế chiến 2.",
+      "Video quay một tân binh quân đội Mỹ đội sai mũ bảo hiểm ACH được trung sĩ nhắc nhở chỉnh lại rồi hô to đầy hào hứng."
+     ]
+    },
+    {
+     "cid": "UCsZDXQnlD3cX1lO5b7DSyiA",
+     "handle": "@USMissionAtlas",
+     "ten": "@USMissionAtlas",
+     "sub": 4540,
+     "trung_vi": 92000,
+     "diem": 6.5,
+     "ngach": "huấn luyện tân binh",
+     "de_gay": "",
+     "bang_chung": [
+      "Các khung hình cho thấy tân binh và huấn luyện viên (drill sergeant/instructor) quân đội Mỹ hiện đại tập luyện diễu hành, chống đẩy và vượt chướng ngại vật, khô",
+      "Video quay cảnh huấn luyện tân binh và drill instructor quân đội Mỹ kèm thuyết minh kể chuyện, khớp với chủ đề yêu cầu."
+     ]
+    },
+    {
+     "cid": "UC_teD8MEZ2gg3Pc1zabzHHw",
+     "handle": "@Anti_StolenValor",
+     "ten": "@Anti_StolenValor",
+     "sub": 36800,
+     "trung_vi": 41500,
+     "diem": 7.5,
+     "ngach": "huấn luyện súng cối",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh lính mặc quân phục hiện đại huấn luyện bắn súng cối trong tuyết và bị trung sĩ chấn chỉnh lỗi an toàn, không có cảnh bắn giết hay Thế chiến 2.",
+      "Video quay cảnh lính Mỹ hiện đại huấn luyện bắn súng cối với đạn tập, một tân binh cầm ngược đạn và bị chỉ huy ngăn kịp thời, đúng chủ đề huấn luyện quân đội Mỹ"
+     ]
+    },
+    {
+     "cid": "UCpnbI-0SI6SdXmDIjYzuiaQ",
+     "handle": "@FrontlineMath",
+     "ten": "@FrontlineMath",
+     "sub": 66200,
+     "trung_vi": 109000,
+     "diem": 7.5,
+     "ngach": "linh du / ha canh loi hai huoc",
+     "de_gay": "",
+     "bang_chung": [
+      "Lính dù Mỹ hiện đại mặc quân phục rằn ri nhảy dù tưởng niệm D-Day và hạ cánh lỗi xuống nước, bụi cây, không có cảnh bắn giết hay tư liệu Thế chiến 2.",
+      "Video quay cảnh thật bên trong máy bay vận tải quân sự C-130 khi lính nhảy dù tập nhảy và giải cứu đồng đội bị kẹt dây ngoài cửa máy bay, đúng chủ đề huấn luyện"
+     ]
+    },
+    {
+     "cid": "UCpsqlbDrJJIwqNz9hNwxhrw",
+     "handle": "@MilitaryHazards",
+     "ten": "@MilitaryHazards",
+     "sub": 197000,
+     "trung_vi": 131000,
+     "diem": 7.0,
+     "ngach": "đặc nhiệm tập bắn súng trường",
+     "de_gay": "",
+     "bang_chung": [
+      "Cảnh lính đặc nhiệm SAS thực hiện các bài bắn súng trường tính giờ cùng Navy SEAL trong trường bắn trong nhà, đúng chủ đề lính đặc nhiệm tập luyện.",
+      "Video quay cảnh một lính đặc nhiệm Navy SEAL và một người khác thi bắn súng ngắn vào mục tiêu giấy ngoài thao trường theo bài kiểm tra Air Marshal Pistol Qual, "
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UC9CgXiZrmexZpTRhr0vIjzA",
+     "handle": "@WaitingArms",
+     "ten": "@WaitingArms",
+     "sub": null,
+     "trung_vi": 5300,
+     "diem": 5.5,
+     "ngach": "doan tu gia dinh linh",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh một người lính Mỹ mặc quân phục đi ra sân giữa ban nhạc để bất ngờ ôm người phụ nữ bật khóc trên khán đài, khớp trực tiếp với chủ đề đoàn tụ gia",
+      "Video thể hiện cảnh người lính Mỹ mặc quân phục bất ngờ về nhà đoàn tụ với cô gái đang đánh piano và ông bà, đúng chủ đề đoàn tụ gia đình lính."
+     ],
+     "ly_do": "Video là cảnh AI tạo giả như thật, hai đoạn cắt lệch hẳn bối cảnh căn phòng và bố trí đồ đạc không khớp nhau."
+    },
+    {
+     "cid": "UCRWo7ztltuXpAWxuu7TtTzA",
+     "handle": "@Stella_Georgia_001",
+     "ten": "@Stella_Georgia_001",
+     "sub": null,
+     "trung_vi": 41500,
+     "diem": 2.5,
+     "ngach": "đoàn tụ gia đình lính",
+     "de_gay": "",
+     "bang_chung": [
+      "Cảnh người lính Mỹ chống nạng đoàn tụ ôm con gái khóc giữa trời tuyết, đúng chủ đề đoàn tụ gia đình lính Mỹ hiện đại nhưng là video AI.",
+      "Cảnh người lính Mỹ mặc quân phục quỳ xuống ôm con nhỏ khóc ngoài đường khớp chủ đề đoàn tụ gia đình lính, nhưng là video tạo bằng AI."
+     ],
+     "ly_do": "Video có dấu hiệu AI tạo giả như thật (phù hiệu quân đội méo mó, chân người lính bất thường khi quỳ xuống và lời thoại vô nghĩa)."
+    },
+    {
+     "cid": "UC_kS4k76sHHZiY1w2-Sw2Eg",
+     "handle": "@trippyclaps",
+     "ten": "@trippyclaps",
+     "sub": 141000,
+     "trung_vi": 64000,
+     "diem": 7.0,
+     "ngach": "huan luyen sung coi",
+     "de_gay": "",
+     "bang_chung": [
+      "Cảnh lính quân đội Mỹ hiện đại huấn luyện bắn súng cối ngoài sa mạc và suýt gặp tai nạn khi đạn phát nổ.",
+      "Lính Mỹ hiện đại mặc quân phục thực hành hướng dẫn cách dùng speed loader nạp đạn vào băng đạn trên bàn gỗ, không có cảnh bắn giết hay Thế chiến 2."
+     ],
+     "ly_do": "đã có TikTok @urname255 (9,945 follow)"
+    },
+    {
+     "cid": "UCWHQJttGAB5m29v8WV8Xqbw",
+     "handle": "@US.MILITARY69",
+     "ten": "@US.MILITARY69",
+     "sub": 140000,
+     "trung_vi": 7100,
+     "diem": 6.0,
+     "ngach": "huan luyen phao coi 120mm quan doi My",
+     "de_gay": "",
+     "bang_chung": [
+      "Hai lính Mỹ mặc quân phục hiện đại đang nạp và bắn pháo cối 120mm trong buổi huấn luyện ban ngày, không có cảnh bắn giết hay bối cảnh Thế chiến 2.",
+      "Cảnh quay lính Mỹ hiện đại nạp và bắn thử tên lửa từ xe Humvee trên thao trường, đúng chủ đề huấn luyện quân đội Mỹ hiện đại và không có cảnh bắn giết hay Thế c"
+     ],
+     "ly_do": "đã có TikTok @military.u.s (196,600 follow)"
+    }
+   ],
+   "bai_hoc": {
+    "tom_tat": "Tình huống hài với trung sĩ huấn luyện và cảnh đoàn tụ gia đình lính đang hút view mạnh nhất (lên tới 21,9M đến 49,6M view), còn nhánh chó nghiệp vụ K9 bùng nổ trong 45 ngày gần đây nhưng rủi ro rất cao vì nhiều clip là AI. Các clip ngắn quay thật, không cần thuyết minh dài như đồ cấm tân binh, tập luyện đặc nhiệm và Silent Drill an toàn hơn nhưng bằng chứng về một số nhánh mới vẫn còn mỏng vì chưa kiểm chứng hết toàn bộ kênh.",
+    "cong_thuc": [
+     {
+      "ten": "Tình huống hài và trêu chọc với trung sĩ huấn luyện",
+      "vi_sao": "Mở đầu thẳng vào câu hỏi bất ngờ, tiếng quát lớn hoặc trò đùa trong 3 giây đầu kèm phụ đề chữ to, đẩy dần sự hài hước rồi vỡ òa khi trung sĩ thật xuất hiện hoặc bật cười. Các video mẫu như \"Fake Drill Sergeant Prank, Then the Real One Walked In\" (Afterburn Archives, 21,9M view, x354,9, ~25.835 view/giờ, 16 giây), \"Sold",
+      "vi_du": [
+       {
+        "id": "tPcSvS-qWSs",
+        "ten": "Fake Drill Sergeant Prank, Then the Real One Walked In 😂",
+        "view": 21916943
+       },
+       {
+        "id": "TkNuTEoN-8w",
+        "ten": "Soldier Asks Drill Sergeant If They Can Keep Pet 😂",
+        "view": 6065727
+       },
+       {
+        "id": "P7pWTGsDQtQ",
+        "ten": "Drill Instructors TROLL Recruit! 😂 (TT: @ amnertherage2)",
+        "view": 33302999
+       }
+      ]
+     },
+     {
+      "ten": "Clip ngắn quay thật về huấn luyện, đồ cấm và thể lực đặc nhiệm không cần lời dẫn",
+      "vi_sao": "Nội dung rõ ràng ngay bằng hình ảnh, không phụ thuộc giọng thuyết minh dài và sạch watermark. Tiêu biểu là \"Do NOT Pack This for Army Basic Training\" (Army Pride, 83.361 view, 15 giây) quay tủ đồ cấm ngay trước mặt tân binh; còn clip kéo xà đặc nhiệm ở SOCOM Athlete (kênh trung vị 72k view) và huấn luyện nữ USMC ở Buck",
+      "vi_du": [
+       {
+        "id": "b1Ld6JsYl_A",
+        "ten": "Do NOT Pack This for Army Basic Training #USArmy #BasicTraining",
+        "view": 83361
+       },
+       {
+        "id": "gKTfJCYZIMg",
+        "ten": "Army Green Beret & Air Force PJ evaluate candidates in max pull-ups #Shorts #Air",
+        "view": 1331202
+       },
+       {
+        "id": "OlyccDxVhzw",
+        "ten": "Why the yelling isn't landing",
+        "view": 841990
+       }
+      ]
+     },
+     {
+      "ten": "Khoảnh khắc thông minh ở lễ tốt nghiệp quân đội có dừng hình và chữ nổi",
+      "vi_sao": "Video \"This Cadet Outsmarted Everyone\" (Hublot Baggins, 44,9M view, 16 giây) giữ người xem nhờ nhịp cắt nhanh, mở đầu bằng chữ lớn và vòng tròn vàng khoanh vào chiếc mũ, rồi dừng hình làm nổi bật nam học viên xử lý khéo hơn đám đông.",
+      "vi_du": [
+       {
+        "id": "7tuLNof_daA",
+        "ten": "This Cadet Outsmarted Everyone 🎓👀 #shorts",
+        "view": 44919733
+       }
+      ]
+     },
+     {
+      "ten": "Đoàn tụ gia đình lính tạo cảm xúc chờ đợi",
+      "vi_sao": "Video \"Soldier Reunites With Her Brother\" (DryzClips, 46,8M view, ~149.479 view/giờ, 22 giây) mở đầu bằng cảnh hai chị em đứng đối diện kèm chữ ngắn trên hình, giữ nhịp bằng cảm xúc nén nước mắt chờ khoảnh khắc ôm nhau. Tuy vậy bản mẫu này là clip đăng lại có watermark @DRYZCLIPS và có trẻ em trên hình nên chỉ tham khả",
+      "vi_du": [
+       {
+        "id": "9t5nzqUNbYU",
+        "ten": "Soldier Reunites With Her Brother 🥲❤️",
+        "view": 46815612
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Hài doanh trại và trung sĩ huấn luyện quay thật: đã có bằng chứng tốt ở War Veterans (trung vị 164k view), Afterburn Archives (trung vị 46k view) và US Mission (4,5k sub, trung vị 64,7k view).",
+     "Huấn luyện tân binh kiểu clip ngắn 15–35 giây không thuyết minh: như chủ đề đồ cấm ở Army Pride (2,36k sub, trung vị 7.536 view) hoặc huấn luyện nữ USMC ở Buck Builds (trung vị 83k view).",
+     "Đặc nhiệm và lính cứu hộ Pararescue tập luyện thật: SOCOM Athlete (trung vị 72k view) có clip kéo xà thật không watermark, dù số lượng video kiểm chứng trong đợt này còn ít.",
+     "Silent Drill và nghi lễ quân đội (Honor Guard): ít dính AI và dễ tái sử dụng không cần thuyết minh (mảng Silent Drill có video 6,38M view, Guard america có video 33,2M view), nhưng dữ liệu kênh quay thật đều view hiện vẫn còn mỏng."
+    ],
+    "nen_tranh": [
+     "Chó nghiệp vụ K9 nhảy dù và cún cảm động: dù view rất cao như \"Military K9 Walks to the Edge of the Ramp Before Freefall\" trên THE UNIT: U.S. K9 WARFIGHTERS (8,56M view, x602,2, 26 giây) hay K9 Diaries (41,98M view, 11 giây), nhiều video đã lộ rõ là AI như clip trên THE UNIT: K9 SPECIAL OPS (663.284 view) và nhiều clip 26 giây chưa đủ bằng chứng để khẳng định quay thật.",
+     "Đoàn tụ gia đình theo kiểu dàn dựng AI hoặc đăng lại dính logo: Hard History (15,3M view) hóa ra là video AI; các kênh WaitingArms và Stella_Georgia_001 cũng bị loại vì dấu hiệu AI giả như thật; còn DryzClips (46,8M view) dính watermark @DRYZCLIPS và có trẻ em trên hình.",
+     "Kênh đã có sẵn TikTok, gắn nguồn TikTok hoặc ít video/lạc đề: như Echoes of Honor (đã có TikTok 9.404 follower), US.MILITARY69, Bootcamp Stories (luôn gắn #tiktok ở tiêu đề), UrgentPOVs có nhiều tiêu đề ghi nguồn TT, hoặc các kênh thiên về Thế chiến 2 và có dưới 40 video nên dễ trùng lặp và khó khai thác dài hạn."
+    ],
+    "so": {
+     "video": 962,
+     "kenh": 586,
+     "xem": 18,
+     "viec": 80
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UCwVg9btOceLQuNCdoQk9CXg",
+     "handle": "Ben Azelart"
+    },
+    {
+     "cid": "UCqQy4sFRqKXZciuJk9l5RvA",
+     "handle": "@MilitaryNotes"
+    },
+    {
+     "cid": "UCK50zBRkbSysFwFAbcWn2xg",
+     "handle": "@ForwardObservations"
+    },
+    {
+     "cid": "UCP9w-Mv4RQ5rGnUog7aWlkQ",
+     "handle": "SOCOM Athlete"
+    },
+    {
+     "cid": "UCIwth2uQQRZzPKSflSLgk0g",
+     "handle": "VET Tv"
+    },
+    {
+     "cid": "UCeU05pwtEAreeF81saVb9XQ",
+     "handle": "Larry Wheels"
+    },
+    {
+     "cid": "UCvNAq02Q01lwUTuhDvGZQ1w",
+     "handle": "Ben Dover"
+    },
+    {
+     "cid": "UC6xBhF4QYIPPF2_-ExZzd2w",
+     "handle": "@FUNKER530"
+    },
+    {
+     "cid": "UCIQYGsyTh6WOJ-k5kxj4NVA",
+     "handle": "Nikko Ortiz"
+    },
+    {
+     "cid": "UCN3rhkHmloHwqgat8LHk2yg",
+     "handle": "@AngryCops"
+    }
+   ],
+   "gpt": {
+    "bo": "máy chưa có Codex"
+   },
+   "xong_luc": "2026-12-28T18:59:12"
   }
  ]
 }

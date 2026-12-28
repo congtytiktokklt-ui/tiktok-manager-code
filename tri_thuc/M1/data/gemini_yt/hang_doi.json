@@ -13571,21 +13571,430 @@
   {
    "kieu": "chu_de",
    "noi_dung": "Lướt YouTube tự do 28/12",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "luc": "2026-12-28 22:48:55",
-   "ket_qua": "Bước 4/4 · Gemini xem video, 14/15 kênh",
-   "chay_luc": "2026-12-28T22:49:00"
+   "ket_qua": "Gemini tự lướt 379 video, làm 33 lượt tìm/mở/xem · Tìm 198 kênh · 35 kênh đã xét trước đây (8 qua lọc) · Bỏ 18 kênh ít view/ít Shorts · 0 kênh khác kiểu · Loại trước khi xem 25 · Xem video 15 · Đề xuất 3 · Chỉ tham khảo 6 · Lệch đề 2 · Chưa kiểm được 4 · Chưa đọc được 0 · Chưa tới lượt 105",
+   "chay_luc": "2026-12-28T22:49:00",
+   "ten_gon": "Lướt YouTube tự do 28/12",
+   "hop_luat": true,
+   "nhan_xet": "",
+   "tu_khoa": [],
+   "de_bai": "Các kiểu Shorts đang lên mạnh gần đây với người xem Mỹ, không cần lộ mặt, xem hiểu bằng hình hoặc tiếng Anh. Chủ đề nào cũng được, miễn nhiều kênh khác nhau cùng đang có nhiều view.",
+   "thong_ke": {
+    "it_view": 18,
+    "loai_tieu_de": 0,
+    "loi_do": 0,
+    "thieu_dai": 0,
+    "chua_do_dai": 0,
+    "ung_vien": 198,
+    "da_biet": 35,
+    "co_san": 8,
+    "chua_xet": 105,
+    "loai_som": 25,
+    "vidiq": 0,
+    "vidiq_dat": 0,
+    "da_xet": 15,
+    "dat": 3,
+    "tham_khao": 6,
+    "lech": 2,
+    "gemini_loi": 4,
+    "loi_tim": 0,
+    "phut": 17
+   },
+   "bo_vi": [
+    {
+     "handle": "@zyu_haru",
+     "ly_do": "Video là cảnh streamer đang chơi game và phản ứng với nhân vật mèo, không phải nội dung giải trí không lộ mặt phù hợp với thị trường Mỹ."
+    },
+    {
+     "handle": "@motivationvault_dhc",
+     "ly_do": "Video là một thử nghiệm xã hội dàn dựng, không phải nội dung Shorts không lộ mặt đang thịnh hành."
+    }
+   ],
+   "loai_som": [
+    {
+     "cid": "UCJWQl2kwkBwFMcdi8mnbntA",
+     "handle": "@quickdvice",
+     "ly_do": "đã có TikTok @quickdvice (Quickdvice, 6 follower, 14 video)"
+    },
+    {
+     "cid": "UC9nKmbVuA8Uib92wwIBNegQ",
+     "handle": "@meetknives",
+     "ly_do": "đã có TikTok @meetknives (Cutting-edge, 320400 follower, 539 video)"
+    },
+    {
+     "cid": "UCnzXTsUbWUtNDmd9EUoUdeQ",
+     "handle": "@PopcornmachineDIY",
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    },
+    {
+     "cid": "UCFbFkXFBl3zjEXlaMOnI0iA",
+     "handle": "@Electro_review1",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@electro_review1?_r=1&_t=ZS-99Gl9P9dEG5"
+    },
+    {
+     "cid": "UCQZXOa6pTvcq6F0ok8JgJzQ",
+     "handle": "@outdoorShub",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@outdoorsurvivalhub"
+    },
+    {
+     "cid": "UClYdMyAUw-FfjvZPrux4uRg",
+     "handle": "@rankedretro",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@rankedretro"
+    },
+    {
+     "cid": "UChiJ3Hcig1VCv8PLYUACzGw",
+     "handle": "@villageskills02",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UC6Yv9WFtfRP7XLzPfiRUpaA",
+     "handle": "@lolorbx66",
+     "ly_do": "đã có TikTok @lolorbx66 (LoloRBX, 8309 follower, 123 video)"
+    },
+    {
+     "cid": "UC128jKnQep121rcpyDC734g",
+     "handle": "@manofhacks",
+     "ly_do": "đã có TikTok @manofhacks (ready for funny, 2781 follower, 24 video)"
+    },
+    {
+     "cid": "UCH4cTPy6JJRaDdEwByVOSLw",
+     "handle": "@boytecorma-l2k5c",
+     "ly_do": "video thường dưới 5000 view (trung vị 873)"
+    },
+    {
+     "cid": "UC2CVk5F3Uyl6LKU9p8CNRnA",
+     "handle": "@handy_space",
+     "ly_do": "đã có TikTok @handy_space (handy_Space, 3 follower, 5 video)"
+    },
+    {
+     "cid": "UCboqyOZw7v8TTRRs5-pgmVg",
+     "handle": "@ddfilms14",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UChK6a3Ro3po3fUfAm3_MyUQ",
+     "handle": "@jojosim",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@jojothejetplane?lang=en"
+    },
+    {
+     "cid": "UChtQjwpUNeh7O7qOYRmcpUw",
+     "handle": "@lucasramirez-j5n",
+     "ly_do": "đã có TikTok @lucasramirez (Lucas Ramirez, tích xanh)"
+    },
+    {
+     "cid": "UCUIYsJ5R7_1uGB7V8-qoT7g",
+     "handle": "@emiliopiano.official",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com%2F%40emiliopiano"
+    },
+    {
+     "cid": "UCn9I2MXvSu5Kv3DN8RJorOQ",
+     "handle": "@GVIEWOfficial",
+     "ly_do": "video thường dưới 5000 view (trung vị 3800)"
+    },
+    {
+     "cid": "UC943Kwwuzcvyf7XVinXVkyg",
+     "handle": "@shintarovsk1y",
+     "ly_do": "đã có TikTok @shintarovsk1y (shintarovskiy, 7 follower, 6 video)"
+    },
+    {
+     "cid": "UCmUoyBXUkwTC-P0znRmPkIA",
+     "handle": "@MartyRankz",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCb38aSzQ3sI9oJU3Gq-QGVw",
+     "handle": "@vs.flagusa",
+     "ly_do": "kênh Nam Á (Bangladesh)"
+    },
+    {
+     "cid": "UCAIYXOBg9dgdj5OuzCmzNrQ",
+     "handle": "@hyunaranks",
+     "ly_do": "ít video (38)"
+    },
+    {
+     "cid": "UCDKkPsxm8NFfAvIV5gDewAA",
+     "handle": "@bigbeast-bb",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UClu5cHO0cQ6hKq4tJ1MuiOg",
+     "handle": "@TomRanksZ",
+     "ly_do": "video thường dưới 5000 view (trung vị 2800)"
+    },
+    {
+     "cid": "UCJahK-_8SmXUtzC2hYUjNJQ",
+     "handle": "@ClixupRanky",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCP9a7u5NAgeIZx5eyqwqjlQ",
+     "handle": "@RankTheFun-y8l",
+     "ly_do": "đã có TikTok @rankthefun (rankthefun, 24 follower, 23 video)"
+    },
+    {
+     "cid": "UCvc-kly7acF6sRUmo6V4okQ",
+     "handle": "@RankGoRanking",
+     "ly_do": "ít video (30)"
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UC1V8Coa1AVoa_M05hypyTzw",
+     "handle": "@katicorado-j7j",
+     "ten": "@katicorado-j7j",
+     "sub": 583000,
+     "trung_vi": 116500,
+     "diem": 8.0,
+     "ngach": "life hacks",
+     "de_gay": "",
+     "bang_chung": [
+      "Video trình bày các mẹo tái sử dụng tất cũ theo phong cách DIY, đúng với chủ đề mẹo vặt được yêu cầu.",
+      "Video trình bày các mẹo vặt may vá (DIY) bằng hình ảnh trực quan, đúng với chủ đề mẹo vặt được yêu cầu."
+     ]
+    },
+    {
+     "cid": "UCj6w7I8WpAzZCJ5_oSzdf_w",
+     "handle": "@Pookyrank",
+     "ten": "@Pookyrank",
+     "sub": 72800,
+     "trung_vi": 42000,
+     "diem": 7.0,
+     "ngach": "Tesla funny moments",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị các tình huống thực tế với xe Tesla như va chạm, tính năng tự lái và thử nghiệm độ an toàn, phù hợp với chủ đề xe và máy móc.",
+      "Video là một chuỗi các tình huống hài hước trên bạt nhún, đúng với yêu cầu về nội dung giải trí không cần lộ mặt."
+     ]
+    },
+    {
+     "cid": "UCa2sYTG2Wuzt6hPnKfOx6ww",
+     "handle": "@CookedCompilations",
+     "ten": "@CookedCompilations",
+     "sub": 156000,
+     "trung_vi": 111500,
+     "diem": 7.5,
+     "ngach": "physics tricks and illusions",
+     "de_gay": "",
+     "bang_chung": [
+      "Video tổng hợp các mẹo vật lý và ảo giác thị giác, đúng với chủ đề nội dung không cần lộ mặt và dễ hiểu qua hình ảnh.",
+      "Video tái hiện các nhân vật và tình huống trong game Plants vs Zombies bằng người thật, đúng với yêu cầu về nội dung giải trí không cần lộ mặt."
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UC4zkDc73RSb9VT2-ZJQbCEg",
+     "handle": "@Mr.Ranker0322",
+     "ten": "@Mr.Ranker0322",
+     "sub": 225000,
+     "trung_vi": 1044500,
+     "diem": 7.0,
+     "ngach": "underwater funny moments",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị các cảnh quay dưới nước được biên tập lại với các hiệu ứng hài hước, đúng với yêu cầu về nội dung giải trí không cần lộ mặt.",
+      "Video là một dạng tổng hợp các clip hài hước về sức mạnh, đúng với yêu cầu về nội dung giải trí không lộ mặt."
+     ],
+     "ly_do": "đã có TikTok @everythingranked (88,600 follow)"
+    },
+    {
+     "cid": "UCi3ykO_PWxlpvmDfK1xaipg",
+     "handle": "@CONUTA",
+     "ten": "@CONUTA",
+     "sub": null,
+     "trung_vi": 121500,
+     "diem": 6.0,
+     "ngach": "funny helium voice challenges",
+     "de_gay": "Sử dụng hình ảnh trẻ em làm nội dung chính để gây cười.",
+     "bang_chung": [
+      "Video tổng hợp các khoảnh khắc hài hước khi hít khí heli, đúng với chủ đề giải trí không cần lộ mặt.",
+      "Video là một tuyển tập các màn tái hiện meme hài hước, đúng với yêu cầu về nội dung giải trí không cần lộ mặt."
+     ],
+     "ly_do": "Video có sự xuất hiện của trẻ em trong các tình huống gây cười, vi phạm tiêu chuẩn về nội dung liên quan đến trẻ em."
+    },
+    {
+     "cid": "UCVDiDdzvxHwbLa3Un3fqyBQ",
+     "handle": "@AshlieTurner",
+     "ten": "@AshlieTurner",
+     "sub": 129000,
+     "trung_vi": 16000,
+     "diem": 7.5,
+     "ngach": "funny cat compilation",
+     "de_gay": "",
+     "bang_chung": [
+      "Video là một tuyển tập các khoảnh khắc hài hước của mèo, phù hợp với xu hướng nội dung giải trí không cần lộ mặt đang phổ biến trên TikTok Mỹ.",
+      "Video giải thích lý do tại sao việc vận chuyển hươu cao cổ lại khó khăn thông qua các đoạn clip minh họa và thuyết minh tiếng Tây Ban Nha."
+     ],
+     "ly_do": "Chưa xác minh đủ điều kiện nguồn."
+    },
+    {
+     "cid": "UC9OquMPQ3HEqGwsc1eaDeyQ",
+     "handle": "@XelexRanks",
+     "ten": "@XelexRanks",
+     "sub": 25200,
+     "trung_vi": 30500,
+     "diem": 7.5,
+     "ngach": "Pokemon toy collection",
+     "de_gay": "Sử dụng hình ảnh nhân vật Pokemon nổi tiếng của Nintendo có thể gặp vấn đề bản quyền khi đăng lại.",
+     "bang_chung": [
+      "Video hiển thị các món đồ chơi Pokemon được sắp xếp theo thứ tự xếp hạng, đúng với chủ đề nội dung giải trí không lộ mặt.",
+      "Video hiển thị các vật thể khác nhau bị máy ép thủy lực nghiền nát, đúng với chủ đề satisfying và không cần lộ mặt."
+     ],
+     "ly_do": "Chưa xác minh đủ điều kiện nguồn."
+    },
+    {
+     "cid": "UCvG3YaSJfnOdM5ELEcK5ozw",
+     "handle": "@rankingking12",
+     "ten": "@rankingking12",
+     "sub": null,
+     "trung_vi": 119500,
+     "diem": 4.5,
+     "ngach": "video chat pranks",
+     "de_gay": "Sử dụng hình ảnh nhân vật có bản quyền từ Marvel, Pokemon và Jujutsu Kaisen.",
+     "bang_chung": [
+      "Video là một tập hợp các khoảnh khắc hài hước từ các cuộc trò chuyện video ngẫu nhiên, phù hợp với xu hướng nội dung giải trí không cần lộ mặt.",
+      "Video là một bản tổng hợp các khoảnh khắc trong trò chơi Suspecies, phù hợp với yêu cầu về nội dung giải trí không cần lộ mặt."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UCpKYYz-qClivCXEzpo22mrg",
+     "handle": "@Rankrizz-k3x",
+     "ten": "@Rankrizz-k3x",
+     "sub": null,
+     "trung_vi": 30000,
+     "diem": 6.0,
+     "ngach": "meme compilation",
+     "de_gay": "",
+     "bang_chung": [
+      "Video là một bảng xếp hạng các meme âm thanh phổ biến, đúng với xu hướng nội dung giải trí ngắn đang được ưa chuộng tại Mỹ.",
+      "Video là tập hợp các màn chơi khăm 'Light Off & On' hài hước, đúng với yêu cầu về nội dung giải trí không lộ mặt."
+     ],
+     "ly_do": "Video này chứa các đoạn clip của streamer và người sáng tạo nội dung cá nhân, không phù hợp để làm kênh faceless."
+    }
+   ],
+   "bai_hoc": {
+    "tom_tat": "Các nội dung dạng 'Xếp hạng' (Ranking) và 'Mẹo vặt gia đình' (Life Hacks) đang thống trị Shorts tại Mỹ nhờ cấu trúc gây tò mò và không cần lời thoại. Để thành công, bạn cần tập trung vào các chủ đề cụ thể, có tính thỏa mãn cao và đảm bảo nguồn nội dung sạch, không dính bản quyền từ các nền tảng khác.",
+    "cong_thuc": [
+     {
+      "ten": "Ranking (Xếp hạng)",
+      "vi_sao": "Tận dụng tâm lý tò mò về kết quả và âm thanh thỏa mãn (ASMR). Người xem bị giữ chân bởi cấu trúc so sánh từ nhẹ đến nặng hoặc các khoảnh khắc hài hước.",
+      "vi_du": [
+       {
+        "id": "nwrRTa90F7Y",
+        "ten": "Ranking Best iPhone Duo Screen Cracking Moments",
+        "view": 9423961
+       },
+       {
+        "id": "W4bjqln_-q4",
+        "ten": "Ranking Funniest Helium Voice Moments",
+        "view": 86488640
+       },
+       {
+        "id": "7EbGfu3CaPY",
+        "ten": "Ranking Best Of Underwater Moments",
+        "view": 84250583
+       }
+      ]
+     },
+     {
+      "ten": "Genius Home Repair (Sửa chữa gia đình)",
+      "vi_sao": "Đi thẳng vào giải pháp cho các vấn đề thường gặp bằng hình ảnh cận cảnh, không lời thoại, giúp người xem hiểu ngay lập tức.",
+      "vi_du": [
+       {
+        "id": "8Woo5c-oHhk",
+        "ten": "9 Genius Home Repair Tricks Technicians Never Tell You!",
+        "view": 3911923
+       }
+      ]
+     },
+     {
+      "ten": "Visual Storytelling/Facts (Sự thật gây sốc)",
+      "vi_sao": "Kể chuyện bằng hình ảnh về các sự kiện lạ hoặc tình huống hy hữu, tạo sự tò mò cực lớn mà không cần lộ mặt.",
+      "vi_du": [
+       {
+        "id": "EHihLHPz3To",
+        "ten": "18 Hours of Waiting Just to Get the Entire Plane to Himself😳✈️",
+        "view": 35606239
+       },
+       {
+        "id": "bIqFBS2q8KY",
+        "ten": "Two Girls Accidentally Got a Private Flight🤯✈️",
+        "view": 31976844
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Tesla funny moments: Niche hẹp, dễ thu hút cộng đồng người dùng xe điện tại Mỹ.",
+     "Physics tricks and illusions: Nội dung trực quan, dễ hiểu không cần ngôn ngữ.",
+     "Life hacks gia dụng: Luôn có nhu cầu cao vì tính ứng dụng thực tế."
+    ],
+    "nen_tranh": [
+     "Các kênh có link TikTok hoặc logo nền tảng khác: Dễ bị đánh bản quyền và giảm tương tác.",
+     "Kênh có nội dung liên quan đến trẻ em: Rủi ro cao về vi phạm tiêu chuẩn cộng đồng.",
+     "Kênh Nam Á (India/Bangladesh): Thường bị loãng bởi ngôn ngữ địa phương và khó tiếp cận tệp khán giả Mỹ."
+    ],
+    "so": {
+     "video": 379,
+     "kenh": 198,
+     "xem": 2,
+     "viec": 33
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UCu-D6S4PLuv4gMdfjiOsfDA",
+     "handle": "Jeff & Lauren Show"
+    },
+    {
+     "cid": "UCHUbS_UKnPBjJndXpTff4Sg",
+     "handle": "Woodsbound Outdoors"
+    },
+    {
+     "cid": "UCeJVhXTGl1y8qSeEFSjf9cA",
+     "handle": "@mrpurifiedwater"
+    },
+    {
+     "cid": "UCx8jC0DXu9Lv6daUdy-tlMQ",
+     "handle": "Xavero Ranks"
+    },
+    {
+     "cid": "UC6ce4tH-LztN3VKl0lRvr5A",
+     "handle": "AnimalRankiing"
+    },
+    {
+     "cid": "UCMMZraVRZn7M12t42Az6pAA",
+     "handle": "Atlas Documentary"
+    },
+    {
+     "cid": "UC6QGWJuHd0Dv1tvC9ena3LQ",
+     "handle": "Gneef"
+    },
+    {
+     "cid": "UC1Y6NUPZnpG-H-H0WBlthdA",
+     "handle": "Beamish DIY"
+    }
+   ],
+   "gpt": {
+    "y": "105/198 kênh chưa xét (53%), 4/15 kênh đã xét gặp lỗi Gemini, chỉ 3/15 đạt. Xét lại 4 kênh lỗi, kiểm tra 105 kênh còn lại và xác minh tỷ lệ người xem tại Mỹ. Chưa có dữ liệu follow.",
+    "tu": ""
+   },
+   "xong_luc": "2026-12-28T23:06:32"
   },
   {
    "kieu": "chu_de",
    "noi_dung": "Ngách nhỏ “Hài doanh trại và trung sĩ huấn luyện quay thật”: các kiểu video đang lên với người xem Mỹ",
-   "trang_thai": "cho",
+   "trang_thai": "dang_chay",
    "luc": "2026-12-28 22:49:00",
    "tu_chon": {
     "kieu": "ngach_moi",
     "khoa": "hài doanh trại và trung sĩ huấn luyện quay thật",
     "vi_sao": "Gemini gợi ý khi nghiên cứu “Quân đội Mỹ hiện đại”"
-   }
+   },
+   "ket_qua": "Bước 3/4 · Lọc 90 kênh vừa tìm được",
+   "chay_luc": "2026-12-28T23:06:32"
   }
  ]
 }

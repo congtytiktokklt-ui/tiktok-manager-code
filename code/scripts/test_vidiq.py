@@ -34,6 +34,14 @@ class ThuVidiq(unittest.TestCase):
         self.assertEqual(self.tim("dog"), [])                                                # het diem, da nhan hom nay
         self.assertEqual((self.goi_.count("vidiq_daily_credits_claim"), self.goi_.count("vidiq_channel_search")), (1, 1))
 
+    def test_con_diem_van_nhan_va_loi_nhan_khong_hong(self):
+        self.diem = 100; self.assertEqual(v.con_diem(), 105); self.assertEqual(v.con_diem(), 105)
+        (self.goc / "so.json").unlink()
+        def hong(ten, ts=None):
+            if ten == "vidiq_daily_credits_claim": raise RuntimeError("da nhan roi")
+            return self.goi(ten, ts)
+        with patch.object(v, "goi", hong), redirect_stdout(io.StringIO()): self.assertEqual(v.con_diem(), 105)
+
     def test_chua_co_khoa(self):
         self.tep.write_text("{}"); self.assertEqual(self.tim(), []); self.assertEqual(self.goi_, [])
 

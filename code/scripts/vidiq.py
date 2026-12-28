@@ -82,13 +82,15 @@ def goi(cong_cu: str, ts: dict | None = None) -> dict:
 
 
 def con_diem(nhan: bool = True) -> int:
-    """So diem con lai. Thieu diem va hom nay (gio UTC) chua nhan diem tang → nhan (mien phi, chi cong them)."""
+    """So diem con lai. Hom nay (gio UTC) chua nhan diem tang → nhan luon du con diem: bo qua ngay nao la mat ngay do."""
     n = int(goi("vidiq_balance").get("totalCredits") or 0)
     hn, so = dt.datetime.now(dt.timezone.utc).date().isoformat(), _doc(SO, {})
-    if nhan and n < GIA_TIM and so.get("ngay_nhan") != hn:
+    if nhan and so.get("ngay_nhan") != hn:
         _ghi(SO, {**so, "ngay_nhan": hn})      # ghi truoc: loi hay khong thi hom nay cung chi xin 1 lan
-        goi("vidiq_daily_credits_claim")
-        n = int(goi("vidiq_balance").get("totalCredits") or 0)
+        try:
+            goi("vidiq_daily_credits_claim")
+            n = int(goi("vidiq_balance").get("totalCredits") or 0)
+        except RuntimeError as loi: print(f"  vidIQ chua nhan duoc diem tang: {loi}")      # diem cu van dung duoc
     return n
 
 

@@ -174,13 +174,14 @@ def main(that=None):
         try: so_ngay = max(MAX_NGAY, int(sys.argv[sys.argv.index("--toi-da") + 1]))
         except (ValueError, IndexError): pass
     bat_dau = time.time()
-    if that and os.path.exists(TAM_DUNG):   # 22/12: chot tam dung bang tep (xoa tep la chay lai)
-        print(f"{dt.datetime.now():%d/%m %H:%M} TẠM DỪNG:", open(TAM_DUNG, encoding="utf-8").read().strip()[:200]); return
     if that:   # 20/12: nick HET VIDEO lam truoc (khong dang duoc gi) — chung kho kenh duyet voi nick chet view
         try:
             import doi_kenh_het_video
             doi_kenh_het_video.main(True)
         except Exception as loi: print("doi_kenh_het_video lỗi:", repr(loi)[:200])
+    # 22/12: chot tam dung bang tep (xoa tep la chay lai). 28/12: chi dung phan nick CHET VIEW, nick het video van thay kenh o tren
+    if that and os.path.exists(TAM_DUNG):
+        print(f"{dt.datetime.now():%d/%m %H:%M} TẠM DỪNG đổi kênh nick chết view:", open(TAM_DUNG, encoding="utf-8").read().strip()[:200]); return
     ds, tep = danh_sach()
     # 23/12 (nguoi dung: "nick 0k nen toi uu, doi chu de; den 1 muc ma van xit thi toi se bo"):
     # DUNG A/B giu kenh doi chung - moi nick du dieu kien duoc doi; nick 0 fl doi CHU DE, xep truoc.

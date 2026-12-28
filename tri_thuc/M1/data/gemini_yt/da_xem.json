@@ -31955,26 +31955,15 @@
   "ten": "Construction Wourld",
   "dat": true,
   "diem": 8.0,
-  "chu_de_lon": "nha may / san xuat",
-  "ngach_nho": "industrial manufacturing",
+  "chu_de_lon": "satisfying",
+  "ngach_nho": "metal casting",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Industrial machine pressing metal components with mechanical precision.",
-  "goi_y_caption": "Precision mechanical press tool assembling heavy-duty industrial link components. #Shorts",
-  "ly_do": "Video quay thực tế công nhân dùng máy ép lắp ráp linh kiện kim loại, không có watermark hay nội dung vi phạm.",
-  "gemini4": {
-   "dat": true,
-   "ly_do": "Video quay thực tế công nhân dùng máy ép lắp ráp linh kiện kim loại, không có watermark hay nội dung vi phạm.",
-   "diem": 7,
-   "tho": {
-    "dat": true,
-    "kieu_noi_dung": "faceless_visual",
-    "vi_pham": [],
-    "co_watermark": false,
-    "can_nghe_loi": false
-   }
-  },
+  "hook_3s": "The process of creating a metal shape in sand is visually captivating and satisfying.",
+  "goi_y_caption": "Satisfying metal casting process! 🌋😍 #satisfying #metalcasting #diy #asmr",
+  "ly_do": "Video có tính chất thỏa mãn thị giác cao, không vi phạm các tiêu chuẩn cộng đồng và phù hợp để đăng lại.",
+  "gemini4": null,
   "videos": [
    {
     "dat": true,
@@ -32005,9 +31994,48 @@
     "ly_do": "Video ghi lại quá trình sản xuất trong nhà máy với góc nhìn trực quan.",
     "url": "https://www.youtube.com/watch?v=tyIT0E2DIGg",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "metal casting",
+    "kieu_noi_dung": "asmr",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The process of creating a metal shape in sand is visually captivating and satisfying.",
+    "goi_y_caption": "Satisfying metal casting process! 🌋😍 #satisfying #metalcasting #diy #asmr",
+    "ly_do": "Video có tính chất thỏa mãn thị giác cao, không vi phạm các tiêu chuẩn cộng đồng và phù hợp để đăng lại.",
+    "url": "https://www.youtube.com/watch?v=1gB-X4HpCZc",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "stone carving",
+    "kieu_noi_dung": "asmr",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The precision of the chisel work on the stone block is immediately satisfying and visually engaging.",
+    "goi_y_caption": "The precision of a master stonemason is unmatched. 🪨✨ #stonemason #craftsmanship #satisfying #asmr",
+    "ly_do": "Video có tính chất thỏa mãn thị giác (satisfying) cao, phù hợp với xu hướng trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=MF02jYJFilM",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-23T11:17:57"
+  "luc": "2026-12-28T18:06:18",
+  "nguoi_my": {
+   "diem": 3.0,
+   "ly_do": "Bình luận đa dạng ngôn ngữ từ nhiều quốc gia như Nga, Séc, Hàn Quốc và Brazil, không tập trung vào văn hóa Mỹ.",
+   "so_bl": 20
+  },
+  "de_gay": "",
+  "luat": 2812
  },
  "UCik4smzw3Bg_BidcJJQf2JA": {
   "cid": "UCik4smzw3Bg_BidcJJQf2JA",
@@ -33339,27 +33367,16 @@
   "handle": "@MMPaintingbyMahesh",
   "ten": "MM Painting by Mahesh",
   "dat": true,
-  "diem": 8.0,
+  "diem": 6.5,
   "chu_de_lon": "nha cua / xay dung",
-  "ngach_nho": "wall texture painting",
+  "ngach_nho": "home renovation",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Thợ sơn đang tạo hoa văn nghệ thuật cho cột nhà",
-  "goi_y_caption": "Cách tạo hiệu ứng sơn tường và cột nhà cực độc đáo! #homedecor #painting #diy",
-  "ly_do": "Video ngắn quay cận cảnh quá trình trang trí sơn cột nhà đẹp mắt, phù hợp làm nội dung DIY và trang trí nhà cửa.",
-  "gemini4": {
-   "dat": true,
-   "ly_do": "Video quay that qua trinh quet son anh dong len tuong hoa van rat bat mat, khong can nghe loi va khong co watermark.",
-   "diem": 8,
-   "tho": {
-    "dat": true,
-    "kieu_noi_dung": "faceless_visual",
-    "vi_pham": [],
-    "co_watermark": false,
-    "can_nghe_loi": false
-   }
-  },
+  "hook_3s": "The video immediately shows a close-up of a professional texture painting technique on a pillar.",
+  "goi_y_caption": "Transforming plain pillars into works of art! 🎨✨ #homedecor #painting #diy #texturepainting #interiordesign",
+  "ly_do": "Video quay cảnh thi công sơn giả đá chuyên nghiệp, nội dung trực quan và dễ thu hút người xem quan tâm đến trang trí nhà cửa.",
+  "gemini4": null,
   "videos": [
    {
     "dat": true,
@@ -33390,9 +33407,48 @@
     "ly_do": "Video hướng dẫn DIY trang trí tường bằng sơn ánh đồng đẹp mắt, không vi phạm chính sách.",
     "url": "https://www.youtube.com/watch?v=NdeMivn8nS4",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "home renovation",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video immediately shows a close-up of a professional texture painting technique on a pillar.",
+    "goi_y_caption": "Transforming plain pillars into works of art! 🎨✨ #homedecor #painting #diy #texturepainting #interiordesign",
+    "ly_do": "Video quay cảnh thi công sơn giả đá chuyên nghiệp, nội dung trực quan và dễ thu hút người xem quan tâm đến trang trí nhà cửa.",
+    "url": "https://www.youtube.com/watch?v=eoVsviYjB3k",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "woodworking tips",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video starts with a close-up of a wood door defect and immediately promises a solution.",
+    "goi_y_caption": "Pro tip for fixing wood door patches! 🪵✨ #woodworking #diy #homerepair #teakwood #woodpolish",
+    "ly_do": "Video cung cấp mẹo hữu ích, trực quan và dễ hiểu cho người xem quan tâm đến sửa chữa nhà cửa.",
+    "url": "https://www.youtube.com/watch?v=WxwiqSGXiHE",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-22T22:40:47"
+  "luc": "2026-12-28T18:01:16",
+  "nguoi_my": {
+   "diem": null,
+   "ly_do": "chỉ đọc được 2 bình luận",
+   "so_bl": 2
+  },
+  "de_gay": "",
+  "luat": 2812
  },
  "UC47x9oVsxJR_t9w4H1Do74A": {
   "cid": "UC47x9oVsxJR_t9w4H1Do74A",
@@ -41212,9 +41268,9 @@
   "cid": "UCVCQvYUZJAzD-bTndp1z1Xg",
   "handle": "@SR_machines",
   "ten": "SR Machines",
-  "diem": null,
+  "diem": 5.0,
   "chu_de_lon": "xe / may moc",
-  "ngach_nho": "xe lu lam duong",
+  "ngach_nho": "road construction machinery",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
@@ -41233,23 +41289,53 @@
     "ly_do": "Video thật quay hai xe lu làm đường, không có watermark và không cần nghe lời.",
     "url": "https://www.youtube.com/watch?v=kXBEh7yNcMU",
     "nguon": "agy_neon"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 5,
+    "cat_phim_tv": false,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "road construction machinery",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video shows two heavy road rollers working on a wet, muddy road, which is visually satisfying for machinery enthusiasts.",
+    "goi_y_caption": "Road construction in progress! 🚧 Heavy machinery at work. #construction #roadwork #heavyequipment #satisfying",
+    "ly_do": "Video quay cảnh máy lu đường hoạt động thực tế, nội dung đơn giản và dễ thu hút người xem thích máy móc.",
+    "url": "https://www.youtube.com/watch?v=kXBEh7yNcMU",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 5,
+    "cat_phim_tv": false,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "heavy machinery",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video shows a motor grader leveling a dirt road, which is visually satisfying for construction enthusiasts.",
+    "goi_y_caption": "Road construction in progress! 🚧 #construction #heavyequipment #roadwork #satisfying",
+    "ly_do": "Video quay cảnh máy ủi san lấp mặt bằng, nội dung đơn giản và phù hợp với thị hiếu người xem yêu thích máy móc.",
+    "url": "https://www.youtube.com/watch?v=UUiMjOdpwi4",
+    "nguon": "gemini_api"
    }
   ],
   "dat": true,
-  "ly_do": "Video thật quay hai xe lu làm đường, không có watermark và không cần nghe lời.",
-  "luc": "2026-12-23T08:42:41",
-  "gemini4": {
-   "dat": true,
-   "ly_do": "Video thật quay hai xe lu làm đường, không có watermark và không cần nghe lời.",
-   "diem": 6,
-   "tho": {
-    "dat": true,
-    "kieu_noi_dung": "faceless_visual",
-    "vi_pham": [],
-    "co_watermark": false,
-    "can_nghe_loi": false
-   }
-  }
+  "ly_do": "Video quay cảnh máy lu đường hoạt động thực tế, nội dung đơn giản và dễ thu hút người xem thích máy móc.",
+  "luc": "2026-12-28T18:05:47",
+  "gemini4": null,
+  "hook_3s": "The video shows two heavy road rollers working on a wet, muddy road, which is visually satisfying for machinery enthusiasts.",
+  "goi_y_caption": "Road construction in progress! 🚧 Heavy machinery at work. #construction #roadwork #heavyequipment #satisfying",
+  "nguoi_my": {
+   "diem": null,
+   "ly_do": "chỉ đọc được 1 bình luận",
+   "so_bl": 1
+  },
+  "de_gay": "",
+  "luat": 2812
  },
  "UC3YHRZtgQbmTcg7A0BmPGRA": {
   "cid": "UC3YHRZtgQbmTcg7A0BmPGRA",
@@ -60993,27 +61079,16 @@
   "handle": "@huscroftflooring8192",
   "ten": "Huscroft Flooring",
   "dat": true,
-  "diem": 8.0,
+  "diem": 6.0,
   "chu_de_lon": "nha cua / xay dung",
   "ngach_nho": "flooring installation",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "The video shows a satisfying process of installing a wooden floor from start to finish.",
-  "goi_y_caption": "Satisfying wood floor installation process! #flooring #diy #homeimprovement #construction",
-  "ly_do": "Video quay cảnh lắp đặt sàn gỗ chuyên nghiệp, phù hợp với nội dung DIY và xây dựng.",
-  "gemini4": {
-   "dat": true,
-   "ly_do": "Video tua nhanh thực tế cảnh đánh dầu sàn gỗ rất thỏa mãn, không có watermark hay vi phạm.",
-   "diem": 7,
-   "tho": {
-    "dat": true,
-    "kieu_noi_dung": "faceless_visual",
-    "vi_pham": [],
-    "co_watermark": false,
-    "can_nghe_loi": false
-   }
-  },
+  "hook_3s": "The video starts with a close-up of a professional tool cutting the edge of a wooden floorboard, immediately showing the precision of the work.",
+  "goi_y_caption": "Satisfying wood floor installation! 🪵✨ #flooring #diy #homeimprovement #satisfying",
+  "ly_do": "Video quay cảnh lắp đặt sàn gỗ chuyên nghiệp, hình ảnh rõ nét và phù hợp với xu hướng nội dung DIY trên TikTok.",
+  "gemini4": null,
   "de_gay": "",
   "videos": [
    {
@@ -61045,36 +61120,63 @@
     "ly_do": "Video quay cảnh làm mới sàn gỗ rất mãn nhãn và phù hợp với xu hướng nội dung DIY trên TikTok.",
     "url": "https://www.youtube.com/watch?v=B0Z921hNzYU",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "flooring installation",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video starts with a close-up of a professional tool cutting the edge of a wooden floorboard, immediately showing the precision of the work.",
+    "goi_y_caption": "Satisfying wood floor installation! 🪵✨ #flooring #diy #homeimprovement #satisfying",
+    "ly_do": "Video quay cảnh lắp đặt sàn gỗ chuyên nghiệp, hình ảnh rõ nét và phù hợp với xu hướng nội dung DIY trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=7d5h9CDReBo",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "wood floor maintenance",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The satisfying transformation of a dull wooden floor being oiled.",
+    "goi_y_caption": "The most satisfying part of floor restoration! ✨ #woodflooring #diy #satisfying #homeimprovement",
+    "ly_do": "Video quay cảnh thực tế quá trình bảo dưỡng sàn gỗ, nội dung sạch và mang tính chất hướng dẫn/thỏa mãn người xem.",
+    "url": "https://www.youtube.com/watch?v=B0Z921hNzYU",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-25T13:58:50"
+  "luc": "2026-12-28T18:07:47",
+  "nguoi_my": {
+   "diem": 8.0,
+   "ly_do": "Người xem sử dụng tiếng Anh tự nhiên, hỏi về chi phí theo đơn vị feet vuông và các kỹ thuật thi công phổ biến tại Mỹ.",
+   "so_bl": 12
+  },
+  "luat": 2812
  },
  "UCIykA5lC8QaeIAQO70Nk9cw": {
   "cid": "UCIykA5lC8QaeIAQO70Nk9cw",
   "handle": "@SolariTrick",
   "ten": "SolariTrick",
   "dat": true,
-  "diem": 8.0,
+  "diem": 6.0,
   "chu_de_lon": "nha cua / xay dung",
   "ngach_nho": "carpentry",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "The video starts with a clear, satisfying POV shot of a carpenter hammering a metal bracket into a wooden frame.",
-  "goi_y_caption": "Precision in every strike! 🔨 Witness the professional framing process. #Carpentry #Construction #Woodworking #Building",
-  "ly_do": "Video quay cảnh thực tế về xây dựng, hình ảnh rõ nét và không vi phạm các tiêu chuẩn cộng đồng.",
-  "gemini4": {
-   "dat": true,
-   "ly_do": "Video quay that, ngan gon, de hieu va mang tinh giai tri cao ve meo tho moc.",
-   "diem": 7,
-   "tho": {
-    "dat": true,
-    "kieu_noi_dung": "faceless_visual",
-    "vi_pham": [],
-    "co_watermark": false,
-    "can_nghe_loi": false
-   }
-  },
+  "hook_3s": "The video starts immediately with a close-up of a hammer hitting a nail, which is visually engaging.",
+  "goi_y_caption": "Precision in every strike! 🔨 Professional timber framing in action. #carpentry #construction #framing #builder #worklife",
+  "ly_do": "Video quay cảnh thực tế về xây dựng, hình ảnh rõ nét và phù hợp với xu hướng nội dung DIY/xây dựng trên TikTok.",
+  "gemini4": null,
   "de_gay": "",
   "videos": [
    {
@@ -61106,9 +61208,47 @@
     "ly_do": "Video ghi lại mẹo vặt xây dựng thú vị, phù hợp với đối tượng khán giả thích các nội dung về DIY và xây dựng.",
     "url": "https://www.youtube.com/watch?v=jrV8Kq_Zkhc",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "carpentry",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video starts immediately with a close-up of a hammer hitting a nail, which is visually engaging.",
+    "goi_y_caption": "Precision in every strike! 🔨 Professional timber framing in action. #carpentry #construction #framing #builder #worklife",
+    "ly_do": "Video quay cảnh thực tế về xây dựng, hình ảnh rõ nét và phù hợp với xu hướng nội dung DIY/xây dựng trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=onz3LgNznE8",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "carpentry hacks",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A simple yet creative, temporary clothes hanger made by attaching a hammer to a wooden timber frame.",
+    "goi_y_caption": "Who knew a hammer could be this useful? 🔨🧥 #Carpentry #DIY #ConstructionLife #LifeHacks",
+    "ly_do": "Video ngắn gọn, sáng tạo và phù hợp với sở thích của cộng đồng làm mộc và xây dựng.",
+    "url": "https://www.youtube.com/watch?v=jrV8Kq_Zkhc",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-25T13:59:16"
+  "luc": "2026-12-28T18:01:35",
+  "nguoi_my": {
+   "diem": null,
+   "ly_do": "chỉ đọc được 1 bình luận",
+   "so_bl": 1
+  },
+  "luat": 2812
  },
  "UClI1h0D7F5GnfYBm4NwfhBw": {
   "cid": "UClI1h0D7F5GnfYBm4NwfhBw",
@@ -84973,5 +85113,467 @@
     "hook": "Thử thách trốn tìm trong nhà vệ sinh bằng LEGO vô cùng hài hước."
    }
   }
+ },
+ "UCXps2-GHMz5rG1MSsr1ENGA": {
+  "cid": "UCXps2-GHMz5rG1MSsr1ENGA",
+  "handle": "@livinlostgarage",
+  "ten": "Living Lost: ",
+  "dat": false,
+  "diem": 7.0,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "công cụ cầm tay",
+  "faceless": false,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Not all hammers are created equal.",
+  "goi_y_caption": "Which hammer do you use the most? 🔨 #tools #diy #hacks #construction #tips",
+  "ly_do": "Video chủ yếu có người nói trước máy quay.",
+  "gemini4": null,
+  "nguoi_my": null,
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "công cụ cầm tay",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Not all hammers are created equal.",
+    "goi_y_caption": "Which hammer do you use the most? 🔨 #tools #diy #hacks #construction #tips",
+    "ly_do": "Video cung cấp thông tin hữu ích về các loại búa một cách trực quan và dễ hiểu.",
+    "url": "https://www.youtube.com/watch?v=zBlOKeIESTk",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "công cụ cầm tay",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người đàn ông đặt câu hỏi về công dụng của một chiếc máy cắt dao động và giải thích lý do tại sao nó lại hữu ích.",
+    "goi_y_caption": "Bạn đã bao giờ tự hỏi tại sao chiếc máy cắt này lại hữu ích đến vậy? #DIY #congcu #meovat #xaydung",
+    "ly_do": "Video hướng dẫn sử dụng công cụ DIY rất hữu ích và dễ tiếp cận cho người xem.",
+    "url": "https://www.youtube.com/watch?v=J9dZiMwA-fQ",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-28T17:54:03"
+ },
+ "UCueYX0cjapuZA8zlqv4ozWA": {
+  "cid": "UCueYX0cjapuZA8zlqv4ozWA",
+  "handle": "@starliu-derutu",
+  "ten": "Star Liu",
+  "dat": true,
+  "diem": 7.5,
+  "chu_de_lon": "nha cua / xay dung",
+  "ngach_nho": "construction machinery",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "The machine applies plaster to the wall in one smooth motion.",
+  "goi_y_caption": "This construction machine is a game changer for plastering! 🏗️ #construction #innovation #engineering #satisfying",
+  "ly_do": "Video quay cảnh máy móc xây dựng hoạt động hiệu quả, hình ảnh rõ nét và mang tính thỏa mãn cao.",
+  "gemini4": null,
+  "nguoi_my": {
+   "diem": null,
+   "ly_do": "chỉ đọc được 1 bình luận",
+   "so_bl": 1
+  },
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "construction machinery",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The machine applies plaster to the wall in one smooth motion.",
+    "goi_y_caption": "This construction machine is a game changer for plastering! 🏗️ #construction #innovation #engineering #satisfying",
+    "ly_do": "Video quay cảnh máy móc xây dựng hoạt động hiệu quả, hình ảnh rõ nét và mang tính thỏa mãn cao.",
+    "url": "https://www.youtube.com/watch?v=NXY3paQj0iU",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "construction tools",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video immediately shows a high-tech machine plastering a wall, which is visually satisfying and intriguing.",
+    "goi_y_caption": "This automatic plastering machine is a game changer for construction! 🏗️✨ #construction #innovation #plastering #diy #satisfying",
+    "ly_do": "Video quay cảnh máy móc xây dựng hoạt động rất chuyên nghiệp và bắt mắt, phù hợp với xu hướng nội dung thỏa mãn thị giác trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=8Y9uPZyV36Y",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-28T17:55:48"
+ },
+ "UCjREohw7RBNmJCbk9I4Q3IQ": {
+  "cid": "UCjREohw7RBNmJCbk9I4Q3IQ",
+  "handle": "@ben.builds.",
+  "ten": "Ben Builds ",
+  "dat": true,
+  "diem": 7.0,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "painting tips",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "The video immediately shows a practical painting hack, which is very engaging for DIY enthusiasts.",
+  "goi_y_caption": "Stop getting messy paint lines! 🖌️ This simple caulking trick is a game changer for your next DIY project. #paintinghacks #diy #homeimprovement #paintingtips",
+  "ly_do": "Video hướng dẫn mẹo vặt DIY hữu ích, trực quan và dễ hiểu, phù hợp với thị hiếu người xem trên TikTok.",
+  "gemini4": null,
+  "nguoi_my": {
+   "diem": 8.0,
+   "ly_do": "Ngôn ngữ tiếng Anh tự nhiên, sử dụng các thuật ngữ chuyên ngành xây dựng phổ biến tại Mỹ và cách diễn đạt mang phong cách bản địa.",
+   "so_bl": 23
+  },
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "painting tips",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video immediately shows a practical painting hack, which is very engaging for DIY enthusiasts.",
+    "goi_y_caption": "Stop getting messy paint lines! 🖌️ This simple caulking trick is a game changer for your next DIY project. #paintinghacks #diy #homeimprovement #paintingtips",
+    "ly_do": "Video hướng dẫn mẹo vặt DIY hữu ích, trực quan và dễ hiểu, phù hợp với thị hiếu người xem trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=pL_dxmaL_wk",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "construction hacks",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video starts immediately with the problem of a covered switch, which is relatable and intriguing for DIY enthusiasts.",
+    "goi_y_caption": "This is why you should always take photos before drywalling! 🛠️ #construction #diy #drywall #protips #homeimprovement",
+    "ly_do": "Video có nội dung thực tế, hữu ích cho người làm xây dựng và sửa chữa nhà cửa, dễ thu hút người xem.",
+    "url": "https://www.youtube.com/watch?v=NANs649eU1Q",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-28T17:56:38"
+ },
+ "UCuMAO3TGqFXAhppVizjsT7A": {
+  "cid": "UCuMAO3TGqFXAhppVizjsT7A",
+  "handle": "@AsiknyaDangdut",
+  "ten": "KENTAL MANIS",
+  "dat": true,
+  "diem": 6.5,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "tool hacks",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "The video immediately shows a unique way to use a hacksaw blade with a bolt.",
+  "goi_y_caption": "Did you know you could do this with a hacksaw blade? 🛠️ #diy #tools #hacks #lifehacks",
+  "ly_do": "Video hướng dẫn mẹo vặt DIY đơn giản, dễ hiểu và không vi phạm chính sách.",
+  "gemini4": null,
+  "nguoi_my": {
+   "diem": null,
+   "ly_do": "chỉ đọc được 2 bình luận",
+   "so_bl": 2
+  },
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "tool hacks",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video immediately shows a unique way to use a hacksaw blade with a bolt.",
+    "goi_y_caption": "Did you know you could do this with a hacksaw blade? 🛠️ #diy #tools #hacks #lifehacks",
+    "ly_do": "Video hướng dẫn mẹo vặt DIY đơn giản, dễ hiểu và không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=Cs2CfQXhsjY",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "knife repair",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video immediately shows a satisfying and clever way to fix a knife handle, which grabs attention.",
+    "goi_y_caption": "Did you know you could fix a knife handle like this? 🔪🛠️ #diy #lifehacks #repair #kniferepair #satisfying",
+    "ly_do": "Video hướng dẫn sửa chữa đồ vật đơn giản, trực quan và dễ hiểu, phù hợp với thị hiếu người xem trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=NKdI5JCc-4o",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-28T18:00:53"
+ },
+ "UCipkCGcNsC2cImwtmgRoOXA": {
+  "cid": "UCipkCGcNsC2cImwtmgRoOXA",
+  "handle": "@deniiunclogged",
+  "ten": "Denii Unclogged",
+  "dat": true,
+  "diem": 6.0,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "drain cleaning",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Cleaning a blocked storm drain to prevent flooding.",
+  "goi_y_caption": "Satisfying drain cleaning! 🌧️🚰 #uncloggingdrains #satisfying #flooding",
+  "ly_do": "Video có nội dung dọn dẹp cống thoát nước mang tính thỏa mãn, dễ thu hút người xem trên TikTok.",
+  "gemini4": null,
+  "nguoi_my": {
+   "diem": null,
+   "ly_do": "chỉ đọc được 7 bình luận",
+   "so_bl": 7
+  },
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "drain cleaning",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Cleaning a blocked storm drain to prevent flooding.",
+    "goi_y_caption": "Satisfying drain cleaning! 🌧️🚰 #uncloggingdrains #satisfying #flooding",
+    "ly_do": "Video có nội dung dọn dẹp cống thoát nước mang tính thỏa mãn, dễ thu hút người xem trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=Z336f9x-vzQ",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 5,
+    "cat_phim_tv": false,
+    "de_gay": false,
+    "ly_do_gay": "",
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "weed removal",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Cảnh nhổ cả mảng cỏ dại lớn ven đường dứt khoát và bắt mắt",
+    "goi_y_caption": "Hand-pulling overgrown weeds is so satisfying! 🌱 #satisfying #cleanup #weedremoval",
+    "ly_do": "Video dọn cỏ ven vỉa hè mang tính giải trí thỏa mãn thị giác dễ thu hút người xem.",
+    "url": "https://www.youtube.com/watch?v=bYbF-JvyNig",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-28T18:04:45"
+ },
+ "UCHpOlKK4PyOAEd-69CDVkCA": {
+  "cid": "UCHpOlKK4PyOAEd-69CDVkCA",
+  "handle": "@sopheacleaning",
+  "ten": " Phea Cleaning culverts ",
+  "dat": true,
+  "diem": 7.5,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "drain cleaning",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "The person clears a clogged drain in the rain, revealing the cause of the blockage.",
+  "goi_y_caption": "You won't believe what was clogging this drain! 😱 #draincleaning #satisfying #rainyday #unexpected",
+  "ly_do": "Video có nội dung dọn dẹp cống rãnh gây tò mò và mang tính thỏa mãn, phù hợp với thị hiếu người xem trên TikTok.",
+  "gemini4": null,
+  "nguoi_my": {
+   "diem": 1.0,
+   "ly_do": "Các bình luận chủ yếu bằng tiếng Tây Ban Nha, tiếng Thái và tiếng Việt, cho thấy khán giả đến từ nhiều quốc gia khác nhau ngoài Mỹ.",
+   "so_bl": 24
+  },
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "drain cleaning",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The person clears a clogged drain in the rain, revealing the cause of the blockage.",
+    "goi_y_caption": "You won't believe what was clogging this drain! 😱 #draincleaning #satisfying #rainyday #unexpected",
+    "ly_do": "Video có nội dung dọn dẹp cống rãnh gây tò mò và mang tính thỏa mãn, phù hợp với thị hiếu người xem trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=dxMsvuxA578",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "drain cleaning",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The person is cleaning a clogged drain in the middle of a rainstorm.",
+    "goi_y_caption": "Satisfying drain cleaning in the rain! 🌧️✨ #cleaning #satisfying #rain #draincleaning #lifehacks",
+    "ly_do": "Video có nội dung dọn dẹp cống thoát nước rất thỏa mãn và phù hợp với xu hướng trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=JqEFsfRalGQ",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-28T18:05:17"
+ },
+ "UCrB9KX8hcXkkA-RXgGWOI_A": {
+  "cid": "UCrB9KX8hcXkkA-RXgGWOI_A",
+  "handle": "@HARVESTWORLD-x3t",
+  "ten": "HARVEST WORLD ",
+  "dat": true,
+  "diem": 6.5,
+  "chu_de_lon": "nha cua / xay dung",
+  "ngach_nho": "concrete paving DIY",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Watch the satisfying process of creating a stone-like pattern on wet concrete.",
+  "goi_y_caption": "The most satisfying way to pave a walkway! 🧱✨ #DIY #Construction #Satisfying #HomeImprovement #ConcreteWork",
+  "ly_do": "Video quay cảnh thi công xây dựng thực tế, hình ảnh rõ nét, nội dung thỏa mãn người xem và không vi phạm chính sách.",
+  "gemini4": null,
+  "nguoi_my": {
+   "diem": null,
+   "ly_do": "chỉ đọc được 0 bình luận",
+   "so_bl": 0
+  },
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "concrete paving DIY",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Watch the satisfying process of creating a stone-like pattern on wet concrete.",
+    "goi_y_caption": "The most satisfying way to pave a walkway! 🧱✨ #DIY #Construction #Satisfying #HomeImprovement #ConcreteWork",
+    "ly_do": "Video quay cảnh thi công xây dựng thực tế, hình ảnh rõ nét, nội dung thỏa mãn người xem và không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=zsgSM_2mGas",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "garden machinery",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A compact, battery-powered tiller making quick work of garden soil.",
+    "goi_y_caption": "This battery-powered tiller is a game changer for garden maintenance! 🚜🌱 #gardening #tools #diy #farming #landscaping",
+    "ly_do": "Video thể hiện công cụ làm vườn hữu ích, phù hợp với thị hiếu người xem thích các loại máy móc nhỏ gọn.",
+    "url": "https://www.youtube.com/watch?v=EetG0n7rKGM",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-28T18:06:44"
+ },
+ "UC2Z-ZY2Isvfv1W-v6XxyU1g": {
+  "cid": "UC2Z-ZY2Isvfv1W-v6XxyU1g",
+  "handle": "@FanCullor-zm8mt",
+  "ten": "Fan Cullor",
+  "dat": true,
+  "diem": 7.0,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "unclogging drains",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Watch as a man clears a clogged drain during a flood.",
+  "goi_y_caption": "Satisfying drain unclogging! 🌧️💧 #draincleaning #satisfying #flood #diy #lifehacks",
+  "ly_do": "Video có nội dung dọn dẹp cống thoát nước gây thỏa mãn, dễ thu hút người xem trên TikTok.",
+  "gemini4": null,
+  "nguoi_my": {
+   "diem": 1.0,
+   "ly_do": "Các bình luận chủ yếu bằng tiếng Việt, Thái, Tây Ban Nha và các ngôn ngữ khác, không có dấu hiệu nào cho thấy khán giả đến từ Mỹ.",
+   "so_bl": 23
+  },
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "unclogging drains",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Watch as a man clears a clogged drain during a flood.",
+    "goi_y_caption": "Satisfying drain unclogging! 🌧️💧 #draincleaning #satisfying #flood #diy #lifehacks",
+    "ly_do": "Video có nội dung dọn dẹp cống thoát nước gây thỏa mãn, dễ thu hút người xem trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=l_56dZjUaBk",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "clearing clogged drains",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A man clears a clogged drain during a flood to help the water flow.",
+    "goi_y_caption": "Satisfying drain clearing! 🌧️💧 #draincleaning #flood #satisfying #helpful",
+    "ly_do": "Video có nội dung dọn dẹp cống thoát nước gây thỏa mãn, dễ thu hút người xem trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=xBwcdbYYxWE",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-28T18:07:18"
  }
 }

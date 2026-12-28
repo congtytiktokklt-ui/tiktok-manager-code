@@ -1,104 +1,115 @@
 {
- "luc": "2026-12-27 18:35",
+ "luc": "2026-12-28 18:37",
  "that": true,
  "tu_khoa": [
   {
-   "chu_de": "quan su - chien tranh",
-   "key": "soldiers hear ease shorts"
-  },
-  {
    "chu_de": "meo vat - DIY",
-   "key": "bamboo toy happy shorts"
-  },
-  {
-   "chu_de": "nha cua - xay dung",
-   "key": "bespoke plaque commission full shorts"
-  },
-  {
-   "chu_de": "thien nhien - sinh ton",
-   "key": "catching fish home shorts"
+   "key": "diy amazing water pump shorts"
   },
   {
    "chu_de": "quan su - chien tranh",
-   "key": "military combat simulation shorts"
-  },
-  {
-   "chu_de": "meo vat - DIY",
-   "key": "heavy duty toggle shorts"
+   "key": "military life world shorts"
   },
   {
    "chu_de": "nha cua - xay dung",
-   "key": "construction tips and tricks shorts"
+   "key": "incredible black tiny house shorts"
   },
   {
    "chu_de": "thien nhien - sinh ton",
-   "key": "fishing homefishing shorts"
+   "key": "making survival gloves shorts"
+  },
+  {
+   "chu_de": "meo vat - DIY",
+   "key": "drywall finishing tricks shorts"
   },
   {
    "chu_de": "quan su - chien tranh",
-   "key": "tactical gear test shorts"
-  },
-  {
-   "chu_de": "meo vat - DIY",
-   "key": "diytools toolhacks shorts"
+   "key": "military soldier shorts"
   },
   {
    "chu_de": "nha cua - xay dung",
-   "key": "satisfying drywall finishing shorts"
+   "key": "handyman repair hacks shorts"
   },
   {
    "chu_de": "thien nhien - sinh ton",
-   "key": "primitive fishing skills shorts"
+   "key": "survival bushcraft shorts"
   },
   {
    "chu_de": "meo vat - DIY",
-   "key": "curved sink caulking shorts"
+   "key": "clever hardware hacks shorts"
+  },
+  {
+   "chu_de": "quan su - chien tranh",
+   "key": "military training fails shorts"
   },
   {
    "chu_de": "nha cua - xay dung",
-   "key": "smart building tools shorts"
+   "key": "diy home renovation shorts"
   },
   {
    "chu_de": "thien nhien - sinh ton",
-   "key": "relaxing fishing shorts"
+   "key": "bushcraft survival skills shorts"
   },
   {
    "chu_de": "meo vat - DIY",
-   "key": "drywall corner hack shorts"
+   "key": "caulking pro tips shorts"
   },
   {
-   "chu_de": "meo vat - DIY",
-   "key": "toggle bolt trick shorts"
+   "chu_de": "quan su - chien tranh",
+   "key": "soldier life shorts"
   },
   {
-   "chu_de": "meo vat - DIY",
-   "key": "ingenious tool gadgets shorts"
+   "chu_de": "thien nhien - sinh ton",
+   "key": "primitive fishing techniques shorts"
+  },
+  {
+   "chu_de": "quan su - chien tranh",
+   "key": "military simulation clips shorts"
+  },
+  {
+   "chu_de": "thien nhien - sinh ton",
+   "key": "outdoor survival projects shorts"
+  },
+  {
+   "chu_de": "thien nhien - sinh ton",
+   "key": "wilderness survival gear shorts"
   }
  ],
  "da_cham": 60,
- "dat": 2,
+ "dat": 3,
  "kenh_dat": [
   {
-   "cid": "UC5Q-gJQhcsC5DBjr3iLTbHQ",
-   "handle": "@CraftwithNaim",
-   "ten": "Craft with Naim",
+   "cid": "UCqqL3Fi5gujp9DzyMhNK3JQ",
+   "handle": "@kimlengsok01",
+   "ten": "Sok Kimleng",
    "sub": null,
-   "trung_vi": 49000,
-   "chu_de_lon": "nghệ thuật/thủ công",
-   "ngach_nho": "ve tranh",
-   "key": "bamboo toy happy shorts",
-   "link": "https://www.youtube.com/@CraftwithNaim/shorts"
+   "trung_vi": 314000,
+   "chu_de_lon": "sinh tồn/câu cá",
+   "ngach_nho": "bushcraft / sinh ton",
+   "key": "bushcraft survival skills shorts",
+   "link": "https://www.youtube.com/@kimlengsok01/shorts"
   },
   {
-   "cid": "UCs0I10G-oIitfWdbhQW_2dQ",
-   "handle": "@MulliganBrothersInterviews",
-   "ten": "Mulligan Brothers Interviews",
+   "cid": "UC2B8TOklu2rSDULqAzwn5GQ",
+   "handle": "@karmakut",
+   "ten": "Karmakut",
    "sub": null,
-   "trung_vi": 8000,
-   "chu_de_lon": "quân sự",
-   "ngach_nho": "dac nhiem / seal / sas",
-   "key": "soldiers hear ease shorts",
-   "link": "https://www.youtube.com/@MulliganBrothersInterviews/shorts"
+   "trung_vi": 53000,
+   "chu_de_lon": "?",
+   "ngach_nho": "?",
+   "key": "military simulation clips shorts",
+   "link": "https://www.youtube.com/@karmakut/shorts"
+  },
+  {
+   "cid": "UCugrGbA3UfE0kLKcffAhnYg",
+   "handle": "@livetiktok224",
+   "ten": "Live TikTok ",
+   "sub": null,
+   "trung_vi": 7600,
+   "chu_de_lon": "mẹo vặt/DIY",
+   "ngach_nho": "meo song",
+   "key": "clever hardware hacks shorts",
+   "link": "https://www.youtube.com/@livetiktok224/shorts"
   }
  ]
 }

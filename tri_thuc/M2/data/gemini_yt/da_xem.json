@@ -86339,5 +86339,908 @@
     "hook": "Navy SEAL is Blown Away by a SAS Operator's Shooting"
    }
   }
+ },
+ "UCi3eXXOH-6ZMzSUYWzuyErg": {
+  "cid": "UCi3eXXOH-6ZMzSUYWzuyErg",
+  "handle": "@KINGOFTHESTREETS",
+  "ten": "KING OF THE STREETS",
+  "dat": false,
+  "diem": 2.5,
+  "chu_de_lon": "the thao",
+  "ngach_nho": "martial arts",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "humiliating or dangerous footage",
+   "real civilian gun violence/gore/sexual"
+  ],
+  "hook_3s": "A masked man and a shirtless fighter face off before a violent street fight begins.",
+  "goi_y_caption": "The intensity of the streets! 🥊 #streetfight #mma #ufc #kots #fightnight",
+  "ly_do": "Video chứa cảnh xô xát, gây gổ nguy hiểm không phù hợp với tiêu chuẩn cộng đồng.",
+  "gemini4": null,
+  "nguoi_my": null,
+  "de_gay": "Nội dung bạo lực, xô xát có nguy cơ bị TikTok hạn chế hoặc xóa.",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "cat_phim_tv": false,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "martial arts",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "humiliating or dangerous footage"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video chứa cảnh xô xát, gây gổ nguy hiểm không phù hợp với tiêu chuẩn cộng đồng.",
+    "de_gay": true,
+    "ly_do_gay": "Nội dung bạo lực, xô xát có nguy cơ bị TikTok hạn chế hoặc xóa.",
+    "url": "https://www.youtube.com/watch?v=Chad3PRWlKA",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 3,
+    "cat_phim_tv": true,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "MMA street fight",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "real civilian gun violence/gore/sexual"
+    ],
+    "hook_3s": "A masked man and a shirtless fighter face off before a violent street fight begins.",
+    "goi_y_caption": "The intensity of the streets! 🥊 #streetfight #mma #ufc #kots #fightnight",
+    "ly_do": "Video chứa cảnh bạo lực thực tế (đánh nhau gây thương tích) nên không phù hợp để đăng lại.",
+    "de_gay": true,
+    "ly_do_gay": "Đây là nội dung từ giải đấu King of the Streets (KOTS), có bản quyền và chứa nội dung bạo lực cao dễ bị TikTok quét vi phạm.",
+    "url": "https://www.youtube.com/watch?v=5w4-Nc0n7Gg",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-28T22:32:32"
+ },
+ "UCoYb5F1SbQFnVipta4cv3Bg": {
+  "cid": "UCoYb5F1SbQFnVipta4cv3Bg",
+  "handle": "@SpzKiwi",
+  "ten": "Spz Kiwi",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "thu cung",
+  "ngach_nho": "funny dog moments",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "The video starts with a funny clip of a dog reacting to having its butt scratched, immediately grabbing attention.",
+  "goi_y_caption": "Jack Russell Terriers are just built different! 😂🐶 #jackrussell #dogsoftiktok #funnydogs #doglife",
+  "ly_do": "Video tổng hợp các khoảnh khắc hài hước của chó Jack Russell, nội dung giải trí cao và phù hợp với xu hướng trên TikTok.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video tổng hợp các khoảnh khắc hài hước của chó Belgian Malinois, nhịp nhanh, không watermark, không vi phạm.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "compilation",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "nguoi_my": {
+   "diem": 8.0,
+   "ly_do": "Ngôn ngữ tiếng Anh tự nhiên, sử dụng nhiều từ lóng và văn hóa mạng phổ biến tại Mỹ.",
+   "so_bl": 40
+  },
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "funny dog moments",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video starts with a funny clip of a dog reacting to having its butt scratched, immediately grabbing attention.",
+    "goi_y_caption": "Jack Russell Terriers are just built different! 😂🐶 #jackrussell #dogsoftiktok #funnydogs #doglife",
+    "ly_do": "Video tổng hợp các khoảnh khắc hài hước của chó Jack Russell, nội dung giải trí cao và phù hợp với xu hướng trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=43LrJ4kE63o",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "dog funny moments",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Funny dog jumps and falls down with sound effects.",
+    "goi_y_caption": "These dogs are out of control! 😂🐶 #belgianmalinois #dogshorts",
+    "ly_do": "Video tổng hợp khoảnh khắc hài hước của chó Malinois rất thu hút người xem.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=lXSu74epe0E",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-28T22:33:44"
+ },
+ "UCpv7lz3XdEeJ88g5CwZgESw": {
+  "cid": "UCpv7lz3XdEeJ88g5CwZgESw",
+  "handle": "@TheSeafoodCraver",
+  "ten": "The Seafood Craver",
+  "dat": true,
+  "diem": 7.0,
+  "chu_de_lon": "do an",
+  "ngach_nho": "fish cutting",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "The expert fish cutter starts slicing the long fish with incredible speed and precision.",
+  "goi_y_caption": "The speed and precision of this fish cutter is absolutely satisfying to watch! 🐟🔪 #fishcutting #seafood #satisfying #skills #streetfood",
+  "ly_do": "Video có kỹ năng cắt cá điêu luyện, hình ảnh rõ nét và mang tính giải trí cao, phù hợp với xu hướng nội dung satisfying trên TikTok.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay cảnh chặt cá kim nhanh và gọn gàng, không có yếu tố vi phạm.",
+   "diem": 5,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "nguoi_my": {
+   "diem": null,
+   "ly_do": "chỉ đọc được 5 bình luận",
+   "so_bl": 5
+  },
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "do an",
+    "ngach_nho": "fish cutting",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The expert fish cutter starts slicing the long fish with incredible speed and precision.",
+    "goi_y_caption": "The speed and precision of this fish cutter is absolutely satisfying to watch! 🐟🔪 #fishcutting #seafood #satisfying #skills #streetfood",
+    "ly_do": "Video có kỹ năng cắt cá điêu luyện, hình ảnh rõ nét và mang tính giải trí cao, phù hợp với xu hướng nội dung satisfying trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=HSfAJDfEn88",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "do an",
+    "ngach_nho": "fish cutting",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video starts immediately with the impressive action of cutting the fish, which is very engaging.",
+    "goi_y_caption": "This guy's knife skills are on another level! 🔪🐟 #fishcutting #skills #seafood #satisfying",
+    "ly_do": "Video có nội dung kỹ năng cắt cá mãn nhãn, phù hợp với xu hướng nội dung satisfying trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=xbektfEdQtg",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-28T22:34:34"
+ },
+ "UCV2dxlqrxcblZFXOKabKusQ": {
+  "cid": "UCV2dxlqrxcblZFXOKabKusQ",
+  "handle": "@PewLab",
+  "ten": "PewLab",
+  "dat": true,
+  "diem": 7.0,
+  "chu_de_lon": "xe / may moc",
+  "ngach_nho": "airsoft modifications",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "The video starts with a close-up of a modified airsoft gun, immediately showing a unique metal projectile, which creates curiosity about the outcome.",
+  "goi_y_caption": "What happens when you put metal BBs in an airsoft gun? 😱 #airsoft #experiment #diy #guns",
+  "ly_do": "Nội dung thử nghiệm thú vị, hình ảnh rõ nét và có tính tò mò cao, phù hợp với thị hiếu người xem trên TikTok.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay thật góc nhìn POV thử nghiệm súng airsoft bắn bi kim loại, có nội dung rõ ràng và không vi phạm.",
+   "diem": 6,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "pov",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "nguoi_my": {
+   "diem": 8.0,
+   "ly_do": "Người xem sử dụng tiếng Anh tự nhiên, đề cập đến đơn vị tiền tệ USD và địa danh cụ thể tại Mỹ.",
+   "so_bl": 23
+  },
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": null,
+    "loi": "Ca 3 tang Gemini deu chua san sang: (1) chua dan gemini_api_key; (2) agy M2 chua dang nhap lai; (3) Chrome Gemini Pro chua dang nhap (chay: py -X utf8 scripts/gemini_web.py dang-nhap).",
+    "url": "https://www.youtube.com/watch?v=4qwFm6xDo7w",
+    "nguon": "none"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "airsoft modifications",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video starts with a close-up of a modified airsoft gun, immediately showing a unique metal projectile, which creates curiosity about the outcome.",
+    "goi_y_caption": "What happens when you put metal BBs in an airsoft gun? 😱 #airsoft #experiment #diy #guns",
+    "ly_do": "Nội dung thử nghiệm thú vị, hình ảnh rõ nét và có tính tò mò cao, phù hợp với thị hiếu người xem trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=uY10U2jGIss",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-28T22:37:28"
+ },
+ "UC0yxT2jA_MPuEImp4RK2eAg": {
+  "cid": "UC0yxT2jA_MPuEImp4RK2eAg",
+  "handle": "@WatchMilitaryTV",
+  "ten": "MilitaryTV",
+  "dat": false,
+  "diem": 6.5,
+  "chu_de_lon": "quan su",
+  "ngach_nho": "military history",
+  "faceless": false,
+  "co_watermark": false,
+  "vi_pham": [
+   "politics"
+  ],
+  "hook_3s": "John McPhee shows Joe Rogan his insane war trophies.",
+  "goi_y_caption": "The craziest war trophy ever? 🤯 #military #history #joerogan #specialforces #iraq",
+  "ly_do": "Video chủ yếu có người nói trước máy quay.",
+  "gemini4": null,
+  "nguoi_my": null,
+  "de_gay": "Nội dung từ podcast nổi tiếng (Joe Rogan Experience) thường bị hạn chế bản quyền khi đăng lại.",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 5,
+    "cat_phim_tv": true,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "military history",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "politics"
+    ],
+    "hook_3s": "John McPhee shows Joe Rogan his insane war trophies.",
+    "goi_y_caption": "The craziest war trophy ever? 🤯 #military #history #joerogan #specialforces #iraq",
+    "ly_do": "Video chứa nội dung về chính trị và các nhân vật chính trị gây tranh cãi (Saddam Hussein), vi phạm quy định về nội dung chính trị.",
+    "de_gay": true,
+    "ly_do_gay": "Nội dung từ podcast nổi tiếng (Joe Rogan Experience) thường bị hạn chế bản quyền khi đăng lại.",
+    "url": "https://www.youtube.com/watch?v=QqCs8EhdaoM",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": true,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "military motivation",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "I decided I wanted to become a SEAL because I wasn't really good at anything else in life.",
+    "goi_y_caption": "The incredible story of a man who overcame a heart condition to become a Navy SEAL. #navyseals #motivation #military #specialforces #resilience",
+    "ly_do": "Câu chuyện truyền cảm hứng về sự kiên trì vượt qua nghịch cảnh để đạt được mục tiêu, rất phù hợp với thị hiếu người xem trên TikTok.",
+    "de_gay": true,
+    "ly_do_gay": "Nội dung được cắt từ chương trình podcast nổi tiếng (Joe Rogan Experience), có thể bị hạn chế do bản quyền.",
+    "url": "https://www.youtube.com/watch?v=F771eIj5zCA",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-28T22:37:47"
+ },
+ "UCsBzsilXeBepNdyq3rNRKZg": {
+  "cid": "UCsBzsilXeBepNdyq3rNRKZg",
+  "handle": "@FWShorts15",
+  "ten": "FW Shorts",
+  "dat": false,
+  "diem": 5.5,
+  "chu_de_lon": "hai",
+  "ngach_nho": "K-pop fan interactions",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "When an ARMY asked Jungkook to choose the dress code for her to wear at the showcase",
+  "goi_y_caption": "Jungkook really made her day! ❄️💙 #bts #jungkook #army #frozen #elsa #kpop",
+  "ly_do": "Nội dung là video edit về thần tượng K-pop, không có giá trị giải trí cao cho khán giả đại chúng tại Mỹ và sử dụng âm thanh gây khó hiểu.",
+  "gemini4": null,
+  "nguoi_my": null,
+  "de_gay": "Sử dụng hình ảnh từ buổi biểu diễn của nghệ sĩ nổi tiếng, có thể bị hạn chế bản quyền.",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": true,
+    "chu_de_lon": "hai",
+    "ngach_nho": "K-pop fan interactions",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "When an ARMY asked Jungkook to choose the dress code for her to wear at the showcase",
+    "goi_y_caption": "Jungkook really made her day! ❄️💙 #bts #jungkook #army #frozen #elsa #kpop",
+    "ly_do": "Video có nội dung tương tác thú vị giữa thần tượng và người hâm mộ, dễ thu hút cộng đồng fan K-pop.",
+    "de_gay": true,
+    "ly_do_gay": "Sử dụng hình ảnh từ buổi biểu diễn của nghệ sĩ nổi tiếng, có thể bị hạn chế bản quyền.",
+    "url": "https://www.youtube.com/watch?v=x96qkofjceY",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 3,
+    "cat_phim_tv": true,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "K-pop fan edit",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video uses a repetitive, nonsensical audio track that lacks a clear hook for a general US audience.",
+    "goi_y_caption": "We all are Aisangkehaeg-ing! 🎤✨ #jungkook #bts #kpop #funny #shorts",
+    "ly_do": "Nội dung là video edit về thần tượng K-pop, không có giá trị giải trí cao cho khán giả đại chúng tại Mỹ và sử dụng âm thanh gây khó hiểu.",
+    "de_gay": true,
+    "ly_do_gay": "Sử dụng hình ảnh bản quyền từ các chương trình truyền hình hoặc buổi biểu diễn của nghệ sĩ K-pop mà không có sự biến đổi đáng kể.",
+    "url": "https://www.youtube.com/watch?v=WsTy1UTZBZE",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-28T22:38:03"
+ },
+ "UCjpQOhUzd4UlDabn1gmG5Nw": {
+  "cid": "UCjpQOhUzd4UlDabn1gmG5Nw",
+  "handle": "@WildlifeRescue07",
+  "ten": "Wildlife Rescue",
+  "dat": false,
+  "diem": 2.0,
+  "chu_de_lon": "thu cung",
+  "ngach_nho": "wildlife rescue",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "realistic-looking AI-generated footage shown as real"
+  ],
+  "hook_3s": "",
+  "goi_y_caption": "",
+  "ly_do": "Video này sử dụng hình ảnh AI giả mạo về động vật, không phải là cảnh quay thực tế.",
+  "gemini4": null,
+  "nguoi_my": null,
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "cat_phim_tv": false,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "wildlife rescue",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "realistic-looking AI-generated footage shown as real"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video này sử dụng hình ảnh AI giả mạo về động vật, không phải là cảnh quay thực tế.",
+    "url": "https://www.youtube.com/watch?v=qAV1DOnZBZA",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": null,
+    "loi": "Ca 3 tang Gemini deu chua san sang: (1) chua dan gemini_api_key; (2) agy M2 chua dang nhap lai; (3) Chrome Gemini Pro chua dang nhap (chay: py -X utf8 scripts/gemini_web.py dang-nhap).",
+    "url": "https://www.youtube.com/watch?v=t7HcagOmYAA",
+    "nguon": "none"
+   }
+  ],
+  "luc": "2026-12-28T22:40:23"
+ },
+ "UCSP1aJMbdEip_J7vPcFE_pA": {
+  "cid": "UCSP1aJMbdEip_J7vPcFE_pA",
+  "handle": "@fishingvideosbigfishinsea",
+  "ten": "fishing videos big fish in sea",
+  "dat": false,
+  "diem": 8.0,
+  "chu_de_lon": "sinh ton / cau ca",
+  "ngach_nho": "wildlife encounter",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "A giant walrus suddenly jumps onto the deck of a fishing boat, creating an intense and shocking moment.",
+  "goi_y_caption": "This fisherman had the shock of his life! 😱 Would you stay this calm? #fishing #walrus #oceanlife #wildlife #closecall",
+  "ly_do": "Xem lại: Video có dấu hiệu tạo bằng AI giả cảnh thật với nhiều góc quay và tình huống phi thực tế.",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video có dấu hiệu tạo bằng AI giả cảnh thật với nhiều góc quay và tình huống phi thực tế.",
+   "diem": 6,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [
+     "AI-generated footage shown as real"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "nguoi_my": null,
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "wildlife encounter",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A giant walrus suddenly jumps onto the deck of a fishing boat, creating an intense and shocking moment.",
+    "goi_y_caption": "This fisherman had the shock of his life! 😱 Would you stay this calm? #fishing #walrus #oceanlife #wildlife #closecall",
+    "ly_do": "Video có nội dung gây sốc, kịch tính và thu hút sự tò mò của người xem về thế giới động vật hoang dã.",
+    "url": "https://www.youtube.com/watch?v=S1lW2aJL47s",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "wildlife survival",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The intense moment a sea lion narrowly escapes a pack of sharks.",
+    "goi_y_caption": "That was way too close! 😱 Nature is absolutely wild. #wildlife #sealion #sharkattack #oceanlife #survival",
+    "ly_do": "Video có nội dung kịch tính, thu hút người xem ngay từ những giây đầu tiên và không vi phạm các tiêu chuẩn cộng đồng.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=sTuFICbSVzA",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-28T22:41:16"
+ },
+ "UCmYAR1qwKthTiM59Yww6ttA": {
+  "cid": "UCmYAR1qwKthTiM59Yww6ttA",
+  "handle": "@SnackLoop-x8s",
+  "ten": "Snack Loop",
+  "dat": false,
+  "diem": 8.0,
+  "chu_de_lon": "thu cung",
+  "ngach_nho": "wildlife encounters",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "A leopard chasing a monkey off a waterfall cliff.",
+  "goi_y_caption": "The most insane chase ever caught on camera! 🐆🐒 #wildlife #nature #leopard #monkey #waterfall",
+  "ly_do": "Xem lại: Video là cảnh do AI tạo ra giả làm cảnh thật, chuyển động và chi tiết con vật bị biến dạng phi thực tế.",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video là cảnh do AI tạo ra giả làm cảnh thật, chuyển động và chi tiết con vật bị biến dạng phi thực tế.",
+   "diem": 2,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [
+     "AI-generated footage shown as real"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "nguoi_my": null,
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "wildlife encounters",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A leopard chasing a monkey off a waterfall cliff.",
+    "goi_y_caption": "The most insane chase ever caught on camera! 🐆🐒 #wildlife #nature #leopard #monkey #waterfall",
+    "ly_do": "Video có nội dung kịch tính, thu hút sự chú ý cao của người xem về thế giới động vật hoang dã.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=BxBbbgqqvE8",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "wildlife",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A leopard chasing a monkey across a narrow bridge above a massive waterfall.",
+    "goi_y_caption": "The most intense chase you'll see today! 🐆🐒 #wildlife #nature #leopard #monkey #waterfall",
+    "ly_do": "Video có nội dung kịch tính, thu hút người xem ngay từ những giây đầu tiên.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=NEGgCeosQks",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-28T22:41:59"
+ },
+ "UCbmsLaEskgIU9mQUCCpXwlw": {
+  "cid": "UCbmsLaEskgIU9mQUCCpXwlw",
+  "handle": "@TacBite-w",
+  "ten": "TacBite",
+  "dat": false,
+  "diem": 3.5,
+  "chu_de_lon": "quan su",
+  "ngach_nho": "military humor",
+  "faceless": false,
+  "co_watermark": true,
+  "vi_pham": [
+   "talking-head expert/personal-brand vlog"
+  ],
+  "hook_3s": "I was in Iraq and these guys were walking through the chow hall...",
+  "goi_y_caption": "The most legendary military joke ever! 🇺🇸😂 #military #humor #veteran #joke",
+  "ly_do": "Video có logo hoặc dấu của nền tảng khác.",
+  "gemini4": null,
+  "nguoi_my": null,
+  "de_gay": "Video có chứa watermark của kênh khác và là nội dung chia sẻ cá nhân từ một podcast/vlog chuyên biệt.",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 4,
+    "cat_phim_tv": true,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "military humor",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": true,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "I was in Iraq and these guys were walking through the chow hall...",
+    "goi_y_caption": "The most legendary military joke ever! 🇺🇸😂 #military #humor #veteran #joke",
+    "ly_do": "Video là dạng vlog cá nhân của một người kể chuyện, không phù hợp với tiêu chí nội dung faceless.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=Bgvp6mEie38",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 3,
+    "cat_phim_tv": true,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "military veteran stories",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": true,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "My anxiety was so bad my depression was so bad my pain was so bad.",
+    "goi_y_caption": "The brutal truth about recovery. Whatever it takes. 💔 #mentalhealth #veteran #recovery #truth",
+    "ly_do": "Video là dạng vlog chia sẻ cá nhân (talking-head) của một người cụ thể, không phù hợp với tiêu chí nội dung faceless.",
+    "de_gay": true,
+    "ly_do_gay": "Video có chứa watermark của kênh khác và là nội dung chia sẻ cá nhân từ một podcast/vlog chuyên biệt.",
+    "url": "https://www.youtube.com/watch?v=WMH7D4XdxpE",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-28T22:42:19"
+ },
+ "UCvO70gzsGLqDnNlioqTj3Jg": {
+  "cid": "UCvO70gzsGLqDnNlioqTj3Jg",
+  "handle": "@AnimalCaughtonCamera",
+  "ten": "Animal Caught on Camera",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "sinh ton / cau ca",
+  "ngach_nho": "wildlife",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "The video starts with a dramatic, high-stakes confrontation between a lion and a crocodile.",
+  "goi_y_caption": "King of the Land vs King of the Water! Who wins? 🦁🐊 #lion #crocodile #wildlife #nature #shorts",
+  "ly_do": "Video quay cảnh động vật hoang dã kịch tính, thu hút người xem tốt và không vi phạm chính sách.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Cảnh quay động vật hoang dã kịch tính khi voi mẹ cứu voi con khỏi đàn cá sấu, không có lỗi vi phạm.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "nguoi_my": {
+   "diem": null,
+   "ly_do": "chỉ đọc được 0 bình luận",
+   "so_bl": 0
+  },
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "wildlife",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video starts with a dramatic, high-stakes confrontation between a lion and a crocodile.",
+    "goi_y_caption": "King of the Land vs King of the Water! Who wins? 🦁🐊 #lion #crocodile #wildlife #nature #shorts",
+    "ly_do": "Video quay cảnh động vật hoang dã kịch tính, thu hút người xem tốt và không vi phạm chính sách.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=cFkSVVRzVhY",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "wildlife",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The tension of the baby elephant being rescued from crocodiles is immediate and engaging.",
+    "goi_y_caption": "Mama elephant to the rescue! 🐘🐊 #wildlife #nature #elephant #rescue",
+    "ly_do": "Video có nội dung kịch tính về thế giới động vật, dễ thu hút người xem trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=-z2hJSW-VVo",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-28T22:43:14"
+ },
+ "UCWAT6_kRR-c8k7zAbNUiUwQ": {
+  "cid": "UCWAT6_kRR-c8k7zAbNUiUwQ",
+  "handle": "@CJ_Saluga_Shorts",
+  "ten": "CJ Saluga Shorts",
+  "dat": true,
+  "diem": 6.5,
+  "chu_de_lon": "sinh ton / cau ca",
+  "ngach_nho": "boating and water safety",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "She wanted to boat rage",
+  "goi_y_caption": "Who was in the right here? 🚤🤔 #boating #boatinglife #boatingfails #waterrules #captain",
+  "ly_do": "Nội dung POV về tình huống giao thông trên mặt nước khá thú vị và dễ thu hút người xem.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video ngắn hài hước so sánh thực tế sở hữu thuyền, không vi phạm quy định và không có watermark.",
+   "diem": 5,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "pov",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "nguoi_my": {
+   "diem": 9.0,
+   "ly_do": "Ngôn ngữ tự nhiên, văn hóa chơi thuyền phổ biến tại Mỹ và có nhắc đến địa danh South Florida.",
+   "so_bl": 21
+  },
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "boating and water safety",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "She wanted to boat rage",
+    "goi_y_caption": "Who was in the right here? 🚤🤔 #boating #boatinglife #boatingfails #waterrules #captain",
+    "ly_do": "Nội dung POV về tình huống giao thông trên mặt nước khá thú vị và dễ thu hút người xem.",
+    "url": "https://www.youtube.com/watch?v=MXiOV3DGUrg",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "boat maintenance humor",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The contrast between the expectation of boating and the reality of a broken engine is a relatable and funny hook.",
+    "goi_y_caption": "Expectation vs Reality: Boat owner edition 🚤🔧 #boatlife #boating #expectationvsreality #mechanic",
+    "ly_do": "Video ngắn gọn, hài hước, đánh đúng tâm lý người xem về sự thật đằng sau việc sở hữu thuyền.",
+    "url": "https://www.youtube.com/watch?v=kMdQZ6iWfrM",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-28T22:43:56"
+ },
+ "UCX1b3bpzMlMWamjKXo47lTw": {
+  "cid": "UCX1b3bpzMlMWamjKXo47lTw",
+  "handle": "@TadoeDaFisherman",
+  "ten": "TadoeDaFisherman",
+  "dat": false,
+  "diem": 4.5,
+  "chu_de_lon": "cau ca",
+  "ngach_nho": "fishing",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "politics"
+  ],
+  "hook_3s": "The video uses a controversial political statement as a hook.",
+  "goi_y_caption": "Fishing is the best therapy. 🎣 #fishing #bassfishing #outdoors",
+  "ly_do": "Video chứa nội dung mang tính chính trị gây tranh cãi, không phù hợp để đăng tải trên các kênh phát triển cộng đồng chung.",
+  "gemini4": null,
+  "nguoi_my": null,
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 3,
+    "cat_phim_tv": false,
+    "chu_de_lon": "cau ca",
+    "ngach_nho": "fishing",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "politics"
+    ],
+    "hook_3s": "The video uses a controversial political statement as a hook.",
+    "goi_y_caption": "Fishing is the best therapy. 🎣 #fishing #bassfishing #outdoors",
+    "ly_do": "Video chứa nội dung mang tính chính trị gây tranh cãi, không phù hợp để đăng tải trên các kênh phát triển cộng đồng chung.",
+    "url": "https://www.youtube.com/watch?v=lz0rzw980Hc",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "fishing",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The close-up of the fish hook and the text overlay create immediate curiosity.",
+    "goi_y_caption": "Does it actually hurt them? 🎣 #fishing #catchandrelease #bassfishing #outdoors",
+    "ly_do": "Video câu cá đơn giản, nội dung gần gũi và có tính tương tác cao với người xem.",
+    "url": "https://www.youtube.com/watch?v=jZLb08JGr64",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-28T22:44:14"
+ },
+ "UCQFcZLzDZ5xc9-ESUlH96KQ": {
+  "cid": "UCQFcZLzDZ5xc9-ESUlH96KQ",
+  "handle": "@LobsterMobster207",
+  "ten": "Tyler H. Wood",
+  "dat": true,
+  "diem": 6.0,
+  "chu_de_lon": "sinh ton / cau ca",
+  "ngach_nho": "fishing",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "The unusual appearance of the skate fish creates immediate curiosity.",
+  "goi_y_caption": "Check out this weird-looking skate fish we caught! 🐟😮 #fishing #oceanlife #weirdfish #catchandrelease",
+  "ly_do": "Video quay cận cảnh một loài cá lạ, thu hút sự tò mò của người xem.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Cảnh quay thực tế ngắn gọn về sao biển tím 8 cánh được thả lại xuống biển, không vi phạm hay watermark.",
+   "diem": 5,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "pov",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "nguoi_my": {
+   "diem": 2.0,
+   "ly_do": "Các bình luận chủ yếu là tiếng Bồ Đào Nha, tiếng Nga và tiếng Anh ngắn gọn, không có dấu hiệu đặc trưng của người Mỹ.",
+   "so_bl": 8
+  },
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "fishing",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The unusual appearance of the skate fish creates immediate curiosity.",
+    "goi_y_caption": "Check out this weird-looking skate fish we caught! 🐟😮 #fishing #oceanlife #weirdfish #catchandrelease",
+    "ly_do": "Video quay cận cảnh một loài cá lạ, thu hút sự tò mò của người xem.",
+    "url": "https://www.youtube.com/watch?v=cKTU9kBe4vY",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "marine life",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A person picks up a unique, vibrant purple starfish from a boat deck.",
+    "goi_y_caption": "Found this beautiful starfish while out on the water! 🌊✨ #starfish #oceanlife #marinebiology #nature",
+    "ly_do": "Video quay cảnh thực tế về sinh vật biển, nội dung đơn giản và thu hút người xem yêu thích thiên nhiên.",
+    "url": "https://www.youtube.com/watch?v=6TfuOKgTxig",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-28T22:45:02"
  }
 }

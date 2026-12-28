@@ -110,9 +110,11 @@ def loi_nhac(thu: str) -> str:
             f"Giới hạn cứng (máy kiểm, sai là bỏ cả bản): chỉ sửa trong scripts/, tối đa {TRAN_TEP} tệp và {TRAN_DONG} dòng, không xoá tệp, không đụng: {', '.join(web_chat.TEP_CAM)}. "
             "Không thêm thư viện ngoài. Không đổi luật vận hành (đổi kênh, bật/tắt lịch, số bài, ngưỡng, thí nghiệm). Không chạy lệnh có --that, không ghi vào data, không sửa thư mục dự án thật. "
             "Không thêm cách vượt kiểm tra \"không phải robot\". Giữ kiểu viết của mã xung quanh, comment tiếng Việt không dấu.\n"
+            "Đóng vai người dùng lần đầu. Đi từ trang đầu đến đúng kết quả, kiểm cả lúc không có số hoặc mạng chậm. "
+            "Ghi cách thử và kết quả quan sát vào trường thu_nghiem trong KET_QUA.json. Không bấm nút ghi thật. "
             "Phải có bài test cho phần mới (scripts/test_*.py). Tự chạy: test liên quan và `py -X utf8 scripts/thu_web.py --luot=8 <trang đã sửa>`, xem ảnh trong data/thu_web_8 bằng Read.\n"
             "Xong thì ghi KET_QUA.json ở gốc bản nháp, UTF-8, tiếng Việt có dấu, đơn giản, không tên tệp hay thuật ngữ code: "
-            '{"ten": "<≤60 chữ, đổi gì>", "vi_sao": "<≤200 chữ, dựa trên câu nào của người dùng hoặc số nào>", "truoc": "<1 câu>", "sau": "<1 câu>", "rui_ro": "<1 câu>", "trang": "</đường dẫn trang web đổi, hoặc rỗng>"}\n'
+            '{"ten": "<≤60 chữ, đổi gì>", "vi_sao": "<≤200 chữ, dựa trên câu nào của người dùng hoặc số nào>", "truoc": "<1 câu>", "sau": "<1 câu>", "rui_ro": "<1 câu>", "trang": "</đường dẫn trang web đổi, hoặc rỗng>", "thu_nghiem":"<thao tác và kết quả>"}\n'
             'Nếu không có điểm nào đáng làm: ghi {"khong": "<lý do>"} và không sửa gì. Không làm cho có.')
 
 
@@ -209,7 +211,7 @@ def kiem(ma: str, nhap: str | None = None) -> list[str]:
     hong = [t for t, (m, _) in kq.items() if m]
     if hong:
         cu = _test(DA, [t for t in hong if os.path.exists(os.path.join(S, t))])
-        loi += [f"{t} hỏng: {kq[t][1].strip()[-500:]}" for t in hong if cu.get(t, (0,))[0] == 0]
+        loi += [f"{t} hỏng: {kq[t][1].strip()[-500:]}" for t in hong if "scripts/" + t in doi or cu.get(t, (0,))[0] == 0]
     if loi: return loi
     # web: di moi trang (chia nhieu luot) + bam moi nut, chay song song; co XAU moi doi chieu voi ma that
     import thu_web
@@ -280,6 +282,15 @@ def cho_luot(toi_da: int = 4 * 3600, ngu=time.sleep) -> str:
     return ly
 
 
+def thieu_bang_chung(ma, thu, kq):
+    if not kq.get("ten"): return ["thiếu KET_QUA.json"]
+    doi, loi, _ = khac(os.path.join(KHO, ma, "goc"), thu)
+    if not any(k.startswith("scripts/test_") and k.endswith(".py") for k in doi):
+        loi.append("thiếu bài kiểm thử mới hoặc cập nhật cho thay đổi này")
+    if len(kq.get("thu_nghiem", "")) < 15: loi.append("thiếu cách thử và kết quả quan sát")
+    return loi
+
+
 def dem(that: bool) -> int:
     import cho_duyet, tu_xu_ly
     if that: cuu_do_dang()
@@ -295,17 +306,23 @@ def dem(that: bool) -> int:
         with open(os.path.join(thu, "GOI.md"), "w", encoding="utf-8") as f: f.write(goi())
         phien, loi = goi_ai(thu, loi_nhac(thu)); kq = ket_qua(thu); print("AI:", loi or kq, flush=True)
         if kq.get("khong"): luu(ma, tt="hong", ten="Không có điểm đáng làm", ly_do=kq["khong"]); return 0
-        ds = [loi] if loi else ([] if kq.get("ten") else ["thiếu KET_QUA.json"]) + kiem(ma)
-        if ds and phien and not loi:
-            print("sửa lại:", ds, flush=True)
-            phien, loi = goi_ai(thu, "Máy kiểm chưa đạt, sửa đúng các lỗi này rồi cập nhật KET_QUA.json nếu cần, không mở rộng phạm vi:\n- " + "\n- ".join(ds)[:4000], phien)
-            kq = ket_qua(thu); ds = [loi] if loi else ([] if kq.get("ten") else ["thiếu KET_QUA.json"]) + kiem(ma)
+        import dong_kiem
+        ds = [loi] if loi else thieu_bang_chung(ma, thu, kq)
+        gpt = dong_kiem.hoi("nhap", kq) if not loi and kq.get("ten") else {}
+        if not ds: ds = kiem(ma)
+        if (ds or gpt.get("y")) and phien and not loi:
+            nhac = ("Chỉ kiểm bản nháp hiện tại. Nếu góp ý có lý thì sửa trong phạm vi cũ. Ghi rõ kết quả kiểm hoặc lý do bác bỏ "
+                    "vào thu_nghiem trong KET_QUA.json. Giữ mọi giới hạn ban đầu.\n" + dong_kiem.ghi_chu(gpt))
+            if ds: nhac += "\nMáy kiểm chưa đạt, cần sửa:\n- " + "\n- ".join(ds)[:4000]
+            phien, loi = goi_ai(thu, nhac, phien)
+            kq = ket_qua(thu)
+            ds = [loi] if loi else thieu_bang_chung(ma, thu, kq) or kiem(ma)
         if ds: luu(ma, tt="hong", ten=kq.get("ten", ""), ly_do="; ".join(ds)[:600]); print("KHÔNG ĐẠT:", ds); return 0
         doi, _, dong = khac(os.path.join(KHO, ma, "goc"), thu)
         for k in doi:
             p = os.path.join(KHO, ma, "moi", k); os.makedirs(os.path.dirname(p), exist_ok=True); shutil.copy2(os.path.join(thu, k), p)
         co = chup(ma, kq.get("trang", ""))
-        luu(ma, tt="cho", tep=doi, dong=dong, anh=co, **{k: kq.get(k, "") for k in ("ten", "vi_sao", "truoc", "sau", "rui_ro", "trang")})
+        luu(ma, tt="cho", tep=doi, dong=dong, anh=co, gpt=gpt, **{k: kq.get(k, "") for k in ("ten", "vi_sao", "truoc", "sau", "rui_ro", "trang", "thu_nghiem")})
         cho_duyet.dat_viec("nang_cap_" + ma, viec="Bản nâng cấp mới: " + kq["ten"], de_xuat=kq.get("vi_sao", ""), nc=ma, loai="quyet")
         print("ĐẠT, đã đưa vào Cần quyết", doi); return 0
     except Exception as loi:
@@ -320,7 +337,10 @@ def _gop(toi: str, goc: str | None, moi: str) -> bytes | None:
         if os.path.exists(toi) and not filecmp.cmp(toi, moi, shallow=False): return None
         with open(moi, "rb") as f: return f.read()
     if not os.path.exists(toi): return None
-    r = subprocess.run(["git", "merge-file", "-p", toi, goc, moi], capture_output=True, creationflags=AN)
+    # Windows: bien Git gia tri rong co the mat khi thu vien tam thay doi moi truong.
+    r = subprocess.run(["git", "merge-file", "-p", toi, goc, moi], capture_output=True, creationflags=AN, env=os.environ.copy())
+    if r.returncode < 0 or r.returncode > 127:
+        raise RuntimeError("Git không chạy được bước gộp, mã " + str(r.returncode))
     return r.stdout if r.returncode == 0 else None
 
 
@@ -434,7 +454,7 @@ def bam(ma: str, dong_y: bool, ghi: str = "", lui: bool = False) -> dict:
 
 def cho_web() -> dict:
     """{ma: the cho xem} + cac ban da ap (de quay lai)."""
-    ds = doc()["ds"]; k = ("ma", "ten", "vi_sao", "truoc", "sau", "rui_ro", "anh", "tt", "ly_do")
+    ds = doc()["ds"]; k = ("ma", "ten", "vi_sao", "truoc", "sau", "rui_ro", "anh", "tt", "ly_do", "gpt", "thu_nghiem")
     ra = [{**{x: v.get(x) for x in k}, "luc": dt.datetime.fromtimestamp(v.get("ap_luc") or v["luc"]).strftime("%d/%m %H:%M"), "tt_chu": TT.get(v["tt"], "")} for v in ds[:15]]
     return {"cho": {v["ma"]: v for v in ra if v["tt"] == "cho"}, "qua": [v for v in ra if v["tt"] not in ("cho", "lam")][:8]}
 

@@ -104,16 +104,23 @@ def giao(that: bool = False) -> bool:
     return True
 
 
+def can_doc(x):
+    return bool(x.get("bai_hoc") or x.get("thong_ke")) and x.get("trang_thai") == "xong"
+
+
 def cho_phan_bien() -> list[dict]:
-    """Lan tim 7 ngay qua co bai hoc ma chua ai phan bien, viec may tu chon truoc."""
+    """Giu ca lan khong ra kenh va lan khong co bai hoc. Uu tien viec tu chon va viec da co y kien thu hai."""
     moc = (dt.date.today() - dt.timedelta(days=7)).isoformat()
-    return sorted((x for x in _ds() if x.get("bai_hoc") and not x.get("phan_bien") and (x.get("xong_luc") or "") >= moc), key=lambda x: (not x.get("tu_chon"), x.get("xong_luc")))
+    return sorted((x for x in _ds() if can_doc(x) and not x.get("phan_bien") and (x.get("xong_luc") or "") >= moc),
+                  key=lambda x: (not x.get("tu_chon"), not (x.get("gpt") or {}).get("y"), x.get("xong_luc")))
 
 
 def phan_bien(m: str, kq: str, chu: str) -> int:
     import gemini_youtube as g
     if kq not in KET or len(chu.strip()) < 15: print("Cần: phan-bien <ma> thu|bo|chua_ro \"<1-2 câu, có số>\""); return 2
-    x = next((x for x in _ds() if ma(x) == m and x.get("bai_hoc")), None)
+    ds = [x for x in _ds() if ma(x) == m and can_doc(x)]
+    if len(ds) > 1: print("Trùng mã lần tìm, chưa ghi."); return 2
+    x = next(iter(ds), None)
     if not x: print(f"Không có lần tìm '{m}'"); return 1
     with g.khoa_hang_doi():
         hd = g._doc_json(g.HANG_DOI, {"ds": []}) or {"ds": []}
@@ -156,7 +163,11 @@ def main() -> int:
     if not a or a[0] == "giao": giao(that and bool(a)); return 0
     if a[0] == "cho-phan-bien":
         for x in cho_phan_bien():
-            b = x["bai_hoc"]; print(f"[{ma(x)}] {x.get('ten_gon') or x['noi_dung']}" + (f" (máy tự chọn: {x['tu_chon']['vi_sao']})" if x.get("tu_chon") else ""))
+            b = x.get("bai_hoc") or {}; print(f"[{ma(x)}] {x.get('ten_gon') or x['noi_dung']}" + (f" (máy tự chọn: {x['tu_chon']['vi_sao']})" if x.get("tu_chon") else ""))
+            if x.get("thong_ke"): print("  Số thực đo:", x["thong_ke"])
+            if x.get("gpt"):
+                import dong_kiem
+                print(" ", dong_kiem.ghi_chu(x["gpt"]), "Nêu lý do đồng ý hoặc bác bỏ. Không suy ra ngách kém chỉ vì thiếu kênh.")
             print("  Gemini kết luận:", b.get("tom_tat")); print("  Ngách nên thử:", "; ".join(b.get("ngach_nen_thu") or []))
             print("  Kênh dùng được:", ", ".join(f"{k.get('handle')} ({k.get('trung_vi')} view)" for k in x.get("kenh_dat") or []) or "không có", "| lướt", (b.get("so") or {}).get("video"), "video, xem kỹ", (b.get("so") or {}).get("xem"))
         return 0

@@ -74,7 +74,7 @@ def trang_thai_dang_nhap() -> dict:
 
 # 25/12: phien may TU goi (tu_xu_ly.py, nang_cap.py), khong co nguoi canh → harness chan sua tep quyen / luat an toan va doc mat khau
 TEP_CAM = ("scripts/web_quyen.py", "scripts/web_bang.py", "scripts/web_lenh.py", "scripts/web_chat.py", "scripts/mcp.py", "scripts/khoa_viec.py", "scripts/kho_chung.py",
-           "scripts/cum.py", "scripts/vao_cum.py", "scripts/tu_xu_ly.py", "scripts/nang_cap.py", "scripts/canh_ngoai.py", "scripts/thong_bao.py", "scripts/cho_duyet.py",
+           "scripts/cum.py", "scripts/vao_cum.py", "scripts/tu_xu_ly.py", "scripts/nang_cap.py", "scripts/dong_kiem.py", "scripts/canh_ngoai.py", "scripts/thong_bao.py", "scripts/cho_duyet.py",
            "scripts/tac_vu_cum.json", "scripts/luu_tru.txt", "scripts/lap_nick_bao_ve.py", "tool_profile/**", "tac_vu_ai/**", "CLAUDE.md", "AGENTS.md", ".mcp.json", ".claude/**")
 DOC_CAM = ("data/bi_mat/**", "data/lo_*", ".mcp.json")
 

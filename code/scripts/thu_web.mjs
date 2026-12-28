@@ -29,14 +29,21 @@ if(process.argv[5]){
  await g('Page.navigate',{url:B+'/nick'});await cho(2500);
  for(const loai of ['nick','video']){await bam(`document.querySelector('[data-n=loai][data-k=${loai}]')`,300);
   for(const k of await js(`[...document.querySelectorAll('.chon.so3 button,.chon.ba button')].map(x=>x.dataset.k)`))for(const m of ['','M1','M2']){await bam(`document.querySelector('[data-n=may][data-k="${m}"]')`,120);await bam(`document.querySelector('.chon:is(.ba,.so3) [data-k=${k}]')`,200);
-   const v=await js(`({n:document.querySelectorAll('.hang').length,sai:[...document.querySelectorAll('.hang .g')].filter(x=>'${m}'&&!x.innerText.includes('${m} #')).length,on:document.querySelector('.chon:is(.ba,.so3) [data-k=${k}]').getAttribute('aria-pressed')})`);kiem(loai+' '+k+' '+(m||'ca 2'),v.on==='true'&&!v.sai&&(v.n>0||k==='can'),JSON.stringify(v))}}
+   const v=await js(`({rong:document.querySelector('#ds .rong')?.innerText==='Không có gì ở nhóm này.'&&Array.isArray(D['${m}']?.buff)&&!D['${m}'].buff.length,n:document.querySelectorAll('.hang').length,sai:[...document.querySelectorAll('.hang .g')].filter(x=>'${m}'&&!x.innerText.includes('${m} #')).length,on:document.querySelector('.chon:is(.ba,.so3) [data-k=${k}]').getAttribute('aria-pressed')})`);kiem(loai+' '+k+' '+(m||'ca 2'),v.on==='true'&&!v.sai&&(v.n>0||k==='can'||(k==='buff'&&v.rong)),JSON.stringify(v))}}
  await bam(`document.querySelector('[data-n=may][data-k=""]')`,120);await bam(`document.querySelector('[data-n=loai][data-k=nick]')`,300);await bam(`document.querySelector('.chon.so3 [data-k=fl1]')`,300);await bam(`document.querySelector('.them')`,300);kiem('xem them',await js(`document.querySelectorAll('.hang').length`)>15);
  await bam(`document.querySelectorAll('.hang')[17]`,3500);kiem('mo nick',(await js('location.search')).includes('id='));await js('history.back()');await cho(2000);kiem('quay lai danh sach',await js(`location.pathname==='/nick'&&document.querySelectorAll('.hang').length>0`));
  for(const [i,d] of [[0,'/app'],[1,'/nick'],[2,'/nghien-cuu'],[3,'/can-quyet']]){await bam(`document.querySelectorAll('nav.tab a')[${i}]`,2200);const v=await js(`location.pathname+' '+document.querySelector('nav.tab a.on')?.innerText.replace(/\\s+/g,' ')`);kiem('tab '+d,v.split(' ')[0].endsWith(d),v)}
  // Nghien cuu: 4 muc, mo tung dong phai co chu; link cu ve dung muc; bam qua lai Gemini - Chat
  await g('Page.navigate',{url:B+'/nghien-cuu'});await cho(4000);
  for(const m of ['lv','tn','gm','kl']){await bam(`document.querySelector('.chon [data-m=${m}]')`,3500);const v=await js(`(()=>{const D=[...document.querySelectorAll('#noi details.hg')];D.forEach(d=>d.open=true);return{on:document.querySelector('.chon .on')?.dataset.m,url:location.search,dong:D.length,rong:D.filter(d=>d.innerText.trim().length<30).length,chu:document.querySelector('#noi').innerText.length,xau:/undefined|NaN|\\[object/.test(document.querySelector('#noi').innerText),tran:[...document.querySelectorAll('#noi *')].filter(x=>x.getBoundingClientRect().right>391).length}})()`);
-  kiem('Nghien cuu '+m,v.on===m&&v.url==='?muc='+m&&!v.rong&&!v.xau&&!v.tran&&v.chu>200&&(m==='gm'||v.dong>2),JSON.stringify(v))}
+  kiem('Nghien cuu '+m,v.on===m&&v.url==='?muc='+m&&!v.rong&&!v.xau&&!v.tran&&v.chu>200&&(m==='gm'||v.dong>2),JSON.stringify(v))
+  if(m==='gm'&&await js("!!document.querySelector('[onclick^=gmDoiLoc]')")){
+   for(const i of [1,2,0]){
+    await bam(`document.querySelectorAll('[onclick^=gmDoiLoc]')[${i}]`,500);
+    const loc=await js(`(()=>{const b=document.querySelectorAll('[onclick^=gmDoiLoc]')[${i}],ds=[...b.closest('.the').querySelectorAll('.gm-k')];return {on:b.getAttribute('aria-pressed'),so:ds.length,can:Number(b.textContent.match(/\\d+/g).at(-1)),dung:ds.every(d=>${i}!==1||d.querySelector('.gm-so .len'))}})()`);
+    kiem('loc Gemini '+i,loc.on==='true'&&loc.so===loc.can&&loc.dung,JSON.stringify(loc))
+   }
+  }}
  for(const [c,m] of [['key','lv'],['cd','kl'],['ph','kl'],['tn','tn'],['gm','gm']]){await g('Page.navigate',{url:B+'/nghien-cuu?muc='+c});await cho(1500);kiem('link cu '+c,await js(`document.querySelector('.chon .on')?.dataset.m`)===m)}
  await cho(1500);await bam(`document.querySelector('.doi-gm a[href]')`,3000);kiem('sang chat Gemini',await js(`location.pathname==='/nghien-cuu/chat'&&!document.querySelector('#dau-gm').hidden`));await bam(`document.querySelector('.doi-gm a[href]')`,3500);kiem('ve tim kenh',await js(`location.search==='?muc=gm'&&!!document.querySelector('#gm_in')`));
  await g('Page.navigate',{url:B+'/app'});await cho(2500);const n=await js(`document.querySelectorAll('.tt').length`);

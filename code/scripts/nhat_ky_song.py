@@ -76,7 +76,9 @@ def xong(luc: float) -> list[dict]:
         if ok: them(max(v.get("luc") or "" for v in d)[11:16], f"Đổi tên, ảnh cho {len(ok)} nick mới")
     def sua():
         for v in _json("tu_xu_ly", "so.json").get("viec") or []:
-            if v.get("tt") == "da_sua" and dt.date.fromtimestamp(v["xong"]).isoformat() == hom: them(_gio(v["xong"]), "Tự sửa: " + v["ten"], v.get("ket", ""), chat=v.get("chat"))
+            if v.get("tt") == "da_sua" and dt.date.fromtimestamp(v["xong"]).isoformat() == hom:
+                lai = {"ok": "Đã kiểm lại, hết cảnh báo", "loi": "Kiểm lại vẫn lỗi", "nghi": "Vẫn cần theo dõi"}.get(v.get("do_lai"), "Chưa có số kiểm lại")
+                them(_gio(v["xong"]), "Tự sửa: " + v["ten"], lai + " " + v.get("moc_do", "")[11:16] + " · " + v.get("ket", ""), chat=v.get("chat"))
     def nang():
         for v in _json("nang_cap", "so.json").get("ds") or []:
             t = v.get("ap_luc") or 0

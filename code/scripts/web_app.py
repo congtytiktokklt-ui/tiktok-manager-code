@@ -439,7 +439,7 @@ function kyLay(api){const x=KYD[api],m=MUC;if(x)return x.ds;KYD[api]={ds:null};l
 let GMD=null,GMB={},GMH=0,GMX={};   // GMD = so moi nhat tung may, GMB = trang thai nut tung kenh, GMX = viec dang theo doi
 const gmChay=x=>x.trang_thai==='cho'||x.trang_thai==='dang_chay',gmKhoa=x=>x.noi_dung+'|'+(x.luc||x.ly_do||'');
 function gmViec(ds){const m=new Map();ds.forEach((d,i)=>d&&(d.hang_doi||[]).forEach(x=>{x={...x,may:DS_MAY[i].ma};const k=gmKhoa(x),c=m.get(k),
-  diem=y=>(y.trang_thai==='xong'?'2':y.trang_thai==='dang_chay'?'1':'0')+(y.xong_luc||'');if(!c||diem(x)>diem(c))m.set(k,x)}));
+  diem=y=>(y.trang_thai==='xong'?'2':y.trang_thai==='dang_chay'?'1':'0')+(y.xong_luc||'')+(y.phan_bien?'1':'0')+(y.gpt?.y?'1':'0');if(!c||diem(x)>diem(c))m.set(k,x)}));
  const theo=new Map();[...m.values()].sort((a,b)=>(b.luc||'').localeCompare(a.luc||'')).forEach(x=>{const k=x.noi_dung.trim().toLowerCase();
   if(gmChay(x)){theo.set('c|'+gmKhoa(x),x);return}
   if(!theo.has(k))theo.set(k,x)});   // cung 1 chu de: chi hien lan moi nhat
@@ -459,7 +459,22 @@ function gmHoc(b){if(!b)return'';const s=b.so||{},ds=(t,l)=>(l||[]).length?`<h3>
  ${ds('Ngách nên thử',b.ngach_nen_thu)}${ds('Nên tránh',b.nen_tranh)}<div class="nho">Dựa trên ${f(s.video||0)} video đã lướt, ${f(s.xem||0)} video xem kỹ.</div>`}
 // 26/12 vong tu mo rong: may chon cho dao → Gemini tim → Claude phan bien → dem nick dung kenh do co len khong
 const PB={thu:['Claude phản biện: đáng thử','n-thang'],bo:['Claude phản biện: không nên theo','n-thua'],chua_ro:['Claude phản biện: chưa đủ bằng chứng','n-ngang']};
-const gmPB=x=>{const p=x.phan_bien;return p&&PB[p.kq]?`<div class="gm-k"><span class="nhan ${PB[p.kq][1]}">${PB[p.kq][0]}</span><div class="nho">${e(p.chu)}</div></div>`:''};
+const gmClaude=x=>{const p=x.phan_bien;return p&&PB[p.kq]?`<div class="gm-k"><span class="nhan ${PB[p.kq][1]}">${PB[p.kq][0]}</span><div class="nho">${e(p.chu)}</div></div>`:x.thong_ke?'<div class="nho">Claude chưa phản biện lượt này.</div>':''};
+function gmPB(x){
+ const g=x.gpt,t=x.thong_ke;
+ const a=g?.y?`<div class="gm-k"><b>ChatGPT góp ý</b><div>${e(g.y)}</div>${g.tu?`<div class="nho">Gợi ý tìm thêm · ${e(g.tu)}</div>`:''}</div>`:g?.bo?`<div class="nho">Chưa có ý kiến ChatGPT · ${e(g.bo)}</div>`:'';
+ const ds=t?[['lệch đề',t.lech],['chưa xem được',t.gemini_loi],['thiếu mẫu trên 1 phút',t.thieu_dai],['chưa đo được độ dài',t.chua_do_dai],['chưa đọc được kênh',t.loi_do],['không qua kiểm nguồn',t.loai_som],['chưa tới lượt',t.chua_xet]]:[];
+ return (t?`<div class="nho">Đã xét video của ${f(t.da_xet)} kênh${ds.filter(a=>a[1]>0).map(a=>' · '+f(a[1])+' '+a[0]).join('')}</div>`:'')+a+gmClaude(x)
+}
+let GMLoc='tatca';
+function gmDoiLoc(k){GMLoc=k;gmVe()}
+function gmChoChon(cho,ngach){
+ if(!cho.length)return '';
+ const dai=cho.filter(x=>x.so?.do?.dai>0),chua=cho.filter(x=>!x.so?.do);
+ const ds=GMLoc==='dai'?dai:GMLoc==='chua'?chua:cho;
+ const nut=(k,t,n)=>`<button class="nut ${GMLoc===k?'':'phu'}" aria-pressed="${GMLoc===k}" onclick="gmDoiLoc('${k}')">${t} (${n})</button>`;
+ return `<div class="the"><h2>Chờ bạn chọn</h2><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">${nut('tatca','Tất cả',cho.length)}${nut('dai','Có bài trên 1 phút',dai.length)}${nut('chua','Chưa đo',chua.length)}</div>${gmXepCho(ds).map(x=>x.so?gmThe(x):gmKenh(x,x,ngach(x)+(x.co_watermark?' · ⚠ dính logo':'')+(x.ly_do?'. '+x.ly_do:''))).join('')||'<div class="nho">Chưa có kênh trong nhóm này. Chọn Tất cả để xem các kênh còn lại.</div>'}</div>`
+}
 function gmDung(x){let n=0,l=0;(GMD||[]).forEach(d=>{const u=d?.mo_rong?.dung||{};(x.kenh_dat||[]).forEach(k=>{const v=u[String(k.handle||'').toLowerCase()]||u[String(k.cid||'').toLowerCase()];if(v){n+=v[0];l+=v[1]}})});
  return n?`<div class="nho">${f(n)} nick đang dùng kênh từ lần tìm này, ${f(l)} nick lên follow trong 7 ngày.</div>`:''}
 function gmMoRong(ds){const k=ds.map(d=>d?.mo_rong?.ke).find(Boolean);if(!k)return '';
@@ -495,8 +510,8 @@ function veGM(ds){
  const nguon=g4.giao_tran?(g4.giao_con?`✅ Gemini sẵn sàng · còn ${f(Math.max(0,g4.giao_tran-g4.giao_da_dung))} lượt hôm nay`:'⏸ Hết lượt Gemini 4 hôm nay, việc giao sẽ dùng bản nhẹ hơn'):(st.loi?'⚠ Chưa đọc được trạng thái Gemini':'');
  return (chay.length?`<div class="the"><h2>⏳ Đang làm</h2>${chay.map(x=>`<div class="gm-k"><b>${e(x.noi_dung)}</b><div class="nho" role="status">${x.trang_thai==='cho'?(e(x.ket_qua||'')||'Đang chờ tới lượt'):e(x.ket_qua||'Đang chạy')}${x.trang_thai==='dang_chay'&&x.chay_luc?' · bắt đầu '+gmGio(x.chay_luc).replace('vừa xong','vừa rồi'):''}</div>
    ${x.trang_thai==='dang_chay'?`<div class="thanh"><i style="width:${gmPt(x.ket_qua)}%"></i></div>`:''}${ADMIN&&x.trang_thai==='cho'&&x.lan_thu?`<button class="nut phu" onclick="giaoGm(this,${e(JSON.stringify(x.noi_dung))})">🔄 Thử ngay</button>`:''}</div>`).join('')}</div>`:'')+
-  (cho.length?`<div class="the"><h2>👉 Chờ bạn chọn (${cho.length})</h2>${cho.some(x=>x.so?.do?.dai)?'<div class="nho">Kênh có nhiều bài trên 1 phút xếp trước.</div>':''}${gmXepCho(cho).map(x=>x.so?gmThe(x):gmKenh(x,x,ngach(x)+(x.co_watermark?' · ⚠ dính logo':'')+(x.ly_do?'. '+x.ly_do:''))).join('')}</div>`:'')+
-  gmMoRong(ds)+`<div class="the"><h2>Kết quả đã tìm</h2>${xong.slice(0,5).map(the1).join('')+(xong.length>5?`<details class="gm-v" data-k="gm-cu"><summary>Xem ${f(xong.length-5)} lần tìm trước</summary>${xong.slice(5).map(the1).join('')}</details>`:'')||'<div class="nho">Chưa có. Gõ một chủ đề ở trên để bắt đầu.</div>'}</div>`+
+  `<div class="the"><h2>Kết quả gần đây</h2>${xong.slice(0,3).map(the1).join('')+(xong.length>3?`<details class="gm-v" data-k="gm-cu"><summary>Xem ${f(xong.length-3)} lần tìm trước</summary>${xong.slice(3).map(the1).join('')}</details>`:'')||'<div class="nho">Chưa có. Gõ một chủ đề ở trên để bắt đầu.</div>'}</div>`+
+  gmChoChon(cho,ngach)+gmMoRong(ds)+
   `<details class="the" data-k="gmm"><summary>Việc máy tự làm và trạng thái</summary><div class="nho">${nguon}${qt.con!=null?`<br>YouTube: còn ${f(qt.con)}/${f(qt.tran)} lượt tìm hôm nay`:''}${g4.han_tuan!=null?`<br>Tài khoản Pro: còn ${Math.round(g4.han_tuan*100)}% hạn mức tuần`:''}<br>Đã xem video của ${f(st.da_xem||0)} kênh</div>
   ${muc('tu',`Máy tự tìm, Gemini cho qua (${tuDung.length})`,tuDung.map(x=>gmKenh(x,x,ngach(x)+(x.ly_do?'. '+x.ly_do:''))).join(''))}
   ${muc('q',`Kênh đã chọn hoặc bỏ (${quyet.length})`,quyet.map(x=>gmKenh(x,x,ngach(x))).join(''))}
@@ -615,9 +630,9 @@ def du_lieu_gemini() -> dict:
     tot = {}
     for i, x in enumerate(hd):
         k = (x.get("noi_dung"), x.get("luc") or x.get("ly_do"))
-        diem = (1 if x.get("ten_gon") else 0, x.get("xong_luc") or "", i)
+        diem = (1 if x.get("ten_gon") else 0, x.get("xong_luc") or "", bool(x.get("phan_bien")), i)
         if k not in tot or diem > tot[k][0]: tot[k] = (diem, x)
-    hd = [v[1] for v in sorted(tot.values(), key=lambda v: v[0][2])]
+    hd = [v[1] for v in sorted(tot.values(), key=lambda v: v[1].get("luc") or "")]
     import mo_rong
     hd = hd[-15:][::-1]
     return {"trang_thai": st, "kenh_xem": kenh_xem, "bung_no": bn[:8], "hang_doi": hd, "mo_rong": mo_rong.cho_web(hd)}
@@ -817,6 +832,8 @@ let NC={};const anhNC=(g,ma,t)=>`<a href="${g}/app/api/nang-cap-anh?ma=${ma}&ten
 function taiNC(){if(!ADMIN)return;Promise.all(DS_MAY.map(m=>fetch(m.goc+'/app/api/nang-cap',{cache:'no-store',redirect:'manual'}).then(r=>r.ok?r.json():null).then(d=>{if(d)NC[m.ma]=d}).catch(()=>{}))).then(()=>tai())}
 const theNC=x=>{const cho=ADMIN&&!NC[x.m.ma],n=NC[x.m.ma]?.cho?.[x.nc]||(cho?{ten:x.viec.replace('Bản nâng cấp mới: ',''),vi_sao:x.de_xuat}:{}),o=(t,k)=>`<div><b>${t}</b><p>${cho?'Đang mở…':e(n[k])}</p>${cho?'<i class="cho"></i>':n.anh?anhNC(x.m.goc,x.nc,k):''}</div>`;
  return `<div class="the"><div class="nho">🌙 Máy tự soạn đêm ${e(x.nc.slice(0,2)+'/'+x.nc.slice(2,4))}, chưa áp dụng</div><div style="margin:4px 0 6px"><b>${e(n.ten||x.viec)}</b></div><div class="nho">Vì sao: ${e(n.vi_sao||x.de_xuat)}</div>${n.ten?`<div class="nc2">${o('Trước','truoc')}${o('Sau','sau')}</div>${n.rui_ro?`<div class="nho">Cần để ý: ${e(n.rui_ro)}</div>`:''}`:''}
+ ${n.gpt?.y?`<p><b>ChatGPT góp ý</b><br>${e(n.gpt.y)}</p>`:n.gpt?.bo?`<p>Chưa có ý kiến ChatGPT · ${e(n.gpt.bo)}</p>`:''}
+ ${n.thu_nghiem?`<p><b>Claude đã thử</b><br>${e(n.thu_nghiem)}</p>`:''}
  ${ADMIN?`<div id="q-${e(x.m.ma)}-${e(x.k)}"><button class="nut" onclick="quyet('${x.m.goc}','${x.m.ma}','${x.k}','dong_y',1)">✅ Áp dụng</button> <button class="nut phu" onclick="quyet('${x.m.goc}','${x.m.ma}','${x.k}','khong',1)">✖ Bỏ</button> <a class="nut phu" href="${x.m.goc}/chat?nhap=${encodeURIComponent('Về bản nâng cấp đêm "'+(n.ten||x.viec)+'" (mã '+x.nc+'): ')}">💬 Bàn</a></div>`:''}</div>`};
 const quaNC=()=>{const l=DS_MAY.flatMap(m=>(NC[m.ma]?.qua||[]).map(v=>({...v,m})));return l.length?`<details class="the" data-k="ncqua"><summary>Bản nâng cấp trước (${l.length})</summary>${l.map(v=>`<div class="dong"><small>${e(v.luc)} · ${e(v.tt_chu)}</small><br><b>${e(v.ten||'Chưa đặt tên')}</b>${v.ly_do?`<div class="nho">${e(v.ly_do)}</div>`:''}${v.tt==='ap'?` <button class="nut phu" onclick="luiNC(this,'${v.m.goc}','${v.ma}')">↩️ Quay lại bản cũ</button>`:''}</div>`).join('')}</details>`:''};
 function luiNC(b,goc,ma){if(!confirm('Quay lại như trước khi áp bản này?'))return;b.disabled=true;b.textContent='Đang gửi…';

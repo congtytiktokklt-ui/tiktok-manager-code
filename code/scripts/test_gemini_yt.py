@@ -37,6 +37,7 @@ class ThuGemini(unittest.TestCase):
         self.chan(m.t, "DANH_GIA", self.kho)
         self.chan(web_app, "DA", str(self.goc))
         self.chan(g, "gemini4_con_luot", lambda: False)
+        self.chan(g, "_sub_web", lambda c: None)
         self.chan(m.t, "bo_tranh", lambda: {})
         self.chan(m.t, "danh_gia", lambda k, _: dict(k, dat=True))
         self.chan(g, "yt_api_tim_kenh", lambda tu_khoa, **_: [kenh(tu_khoa), kenh(tu_khoa+"2")])
@@ -79,6 +80,25 @@ class ThuGemini(unittest.TestCase):
         self.assertEqual(len(self.kho.read_text(encoding="utf8").splitlines()), 1)
         self.assertTrue(web_app.gemini_duyet("B", "bo")["ok"])
         self.assertFalse(web_app.gemini_duyet("B", "ok")["ok"])
+
+    def test_tren_phut_phai_co_mau_that(self):
+        h = {"tu_khoa": ["A"], "hop_luat": True}
+        self.chan(g, "mau_tren_phut", lambda k: None if k["cid"] == "A" else [])
+        r = g.nghien_cuu_chu_de("Shorts trên 1 phút", h, 2)
+        self.assertFalse(r["kenh_dat"])
+        self.assertEqual((r["thong_ke"]["thieu_dai"], r["thong_ke"]["chua_do_dai"]), (1, 1))
+
+    def test_hong_mot_de_khong_ket_ca_hang(self):
+        hd = Path(g.HANG_DOI)
+        hd.write_text(json.dumps({"ds": [{"noi_dung": k, "luc": k, "trang_thai": "cho"} for k in "AB"]}), encoding="utf8")
+        self.chan(g, "hieu_viec", lambda muc: ({"hop_luat": True}, ""))
+        def thu(muc, hieu, that):
+            if muc == "A": raise ValueError()
+            return {"ket_qua": "xong"}
+        self.chan(g, "nghien_cuu_chu_de", thu)
+        self.assertEqual(g.xu_ly_hang_doi(True), 1)
+        a, b = json.loads(hd.read_text(encoding="utf8"))["ds"]
+        self.assertEqual((a["trang_thai"], a["loi_tim_lai"], b["trang_thai"]), ("cho", 1, "xong"))
 
     def test_viec_giao_luc_dang_chay_duoc_lam_luon(self):
         hd = Path(g.HANG_DOI)

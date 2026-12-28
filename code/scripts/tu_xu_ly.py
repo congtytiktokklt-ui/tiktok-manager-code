@@ -133,10 +133,29 @@ def du_luot() -> str:
     return f"lượt Claude còn ít (5 giờ {p5:g}%, tuần {tuan:g}%)" if p5 >= LUOT_5H or tuan >= LUOT_TUAN else ""
 
 
+def kiem_lai(d, moc):
+    """Chi ket luan tu dung muc cua luot moi sau luc sua. Mat muc khong co nghia la het loi."""
+    try:
+        luc = dt.datetime.fromisoformat(moc).timestamp()
+        with open(TU_KIEM, encoding="utf8") as f: k = json.load(f)
+        if k.get("luc") != moc: return
+        ds = {x["nhom"] + "|" + x["ten"].split(" (")[0]: x["trang_thai"] for x in k["muc"]}
+    except (OSError, KeyError, TypeError, ValueError): return
+    for v in d["viec"]:
+        if v["tt"] != "da_sua" or not 0 < luc - v["xong"] < 86400: continue
+        tt = ds.get(v["khoa"])
+        if tt in ("ok", "loi", "nghi"):
+            v.update(do_lai=tt, moc_do=moc)
+
+
 def loi_giao(ma: str, v: dict, may: str) -> str:
+    import dong_kiem
     return (f"Máy tự xử lý: {v['ten']}\n\nĐây là việc MÁY TỰ GỌI trên {may}, không có người ngồi canh. Mục này đỏ {v['dem']} lần kiểm liền: {v['ct']}. Gợi ý: {v['nen'] or 'không có'}.\n"
+            + dong_kiem.ghi_chu(v.get("gpt") or {}) + "\n"
+            "Đối chiếu giả thuyết với log. Nếu lỗi lặp, tìm vì sao lần trước chưa hết. Sửa code phải có bài thử tái hiện lỗi. "
+            "Nếu chỉ qua test mà việc thật chưa chạy lại được thì báo chua_duoc hoặc can_ban, không báo da_sua.\n"
             "Làm: (1) tìm nguyên nhân THẬT từ nhật ký và số liệu; (2) sửa ngay nếu nằm trong quyền; (3) kiểm lại bằng số trước khi báo.\n"
-            "Được: đọc mọi thứ trừ mật khẩu, chạy lại script/task sẵn có, đăng bù, gỡ proxy, sửa lỗi trong scripts (chép bản cũ vào data/sao_luu/tu_xu_ly_<ngày>/ trước, chạy bài test liên quan sau).\n"
+            "Theo CLAUDE.md, gỡ proxy phải hỏi trước. Được đọc dữ liệu không nhạy cảm, chạy lại việc có sẵn trong quyền, đăng bù, sửa lỗi nhỏ trong scripts (chép bản cũ vào data/sao_luu/tu_xu_ly_<ngày>/ trước, chạy bài test liên quan sau).\n"
             "KHÔNG được: đổi kênh, bật/tắt lịch, chuyển thư mục, xoá, đăng nhập nick, mua hay tốn tiền, đụng acc đã bán, vượt kiểm tra \"không phải robot\" của YouTube/TikTok, sửa luật an toàn, "
             "tự gỡ các chốt chặn. Lệnh bị chặn thì dừng cách đó, không đi vòng. Giữ và thả chỗ bằng khoa_viec.py như mọi phiên.\n"
             f"BẮT BUỘC trước khi trả lời, chạy đúng 1 lệnh báo kết quả (tiếng Việt đơn giản, người dùng không biết code, không ghi tên tệp):\n"
@@ -184,12 +203,16 @@ def main() -> int:
         if x := nang_cap.cuu_do_dang(): print("trả lại bản cũ cho bản nâng cấp bị đứt giữa chừng:", x)
     except Exception as loi: print("cuu_do_dang lỗi:", repr(loi)[:200])
     if khoa and not ly:
+        import dong_kiem
         v = d["do"][khoa]; ma = f"x{dt.datetime.now():%d%m_%H%M}"
+        v["gpt"] = dong_kiem.hoi("loi", {**v, "truoc": [x["tt"] for x in d["viec"] if x["khoa"] == khoa]})
         try: cid, tb = giao(loi_giao(ma, v, may))
         except OSError as loi: cid, tb = None, f"web không trả lời ({type(loi).__name__})"
         if tb == "ok": d["viec"].append({"ma": ma, "khoa": khoa, "ten": v["ten"], "ct": v["ct"], "luc": luc, "chat": cid, "tt": "dang"})
         else: print("chưa giao được:", tb)
-    ghi(gop(d, doc())); return 0
+    d = gop(d, doc())
+    if moc: kiem_lai(d, moc)
+    ghi(d); return 0
 
 
 def gop(d: dict, moi: dict) -> dict:

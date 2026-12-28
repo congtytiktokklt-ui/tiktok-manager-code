@@ -51,7 +51,8 @@ def pho_bien(p, url):
 
 
 def ung(p, ds):
-    co = da_co(p); return [v for v in ds or [] if v[0] not in co and v[2] >= VIEW_MIN]
+    import loc_noi_dung
+    co = da_co(p); return [v for v in ds or [] if not loc_noi_dung.cam_dang(v[1]) and v[0] not in co and v[2] >= VIEW_MIN]
 
 
 def chon(that, so):

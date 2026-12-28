@@ -27,8 +27,9 @@ UNG_VIEN = [732, 240, 527, 334, 65, 58, 443, 647, 34, 64, 679, 72, 347, 205, 545
 
 
 def hang(p):
-    return hoi("select video_id,title from channel_videos where profile_id=? and source='youtube' and auto=0 and status='pending' "
-               "order by sort_seq,published_at,id limit 200", (p,))
+    import loc_noi_dung
+    return [r for r in hoi("select video_id,title from channel_videos where profile_id=? and source='youtube' and auto=0 and status='pending' "
+                           "order by sort_seq,published_at,id limit 200", (p,)) if not loc_noi_dung.cam_dang(r[1])]
 
 
 def do_dai(ids):

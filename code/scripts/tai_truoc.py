@@ -167,6 +167,7 @@ def dat(pid, cfg, **moi):
 
 
 def lam(that, chi=None):
+    import loc_noi_dung
     import nap_dung as nd
     from mcp import may
     tn = doc(TEP, None)
@@ -200,7 +201,7 @@ def lam(that, chi=None):
         if thieu <= 0: continue
         dang_dang = {r[0] for r in hoi("select video_id from post_history where profile_id=? and result='success'", (p,))}
         uv = hoi("select video_id,title,sort_seq from channel_videos where profile_id=? and source='youtube' and auto=0 and status='pending' and video_type='shorts' order by sort_seq,published_at,id", (p,))
-        uv = [r for r in uv[TU_VI_TRI:] if r[0] not in da and r[0] not in dang_dang][:thieu]
+        uv = [r for r in uv[TU_VI_TRI:] if r[0] not in da and r[0] not in dang_dang and not loc_noi_dung.cam_dang(r[1])][:thieu]
         viec += [(p, r[0], r[1]) for r in uv]
         print(f"#{p} con {len(ton(p))}, can tai them {thieu}, co {len(uv)}")
     viec = viec[:TRAN_LUOT]

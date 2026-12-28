@@ -52,8 +52,9 @@ def ung(p, hc, giu, da, trung=False):
     """Video duoc phep tu tai: theo thu tu hang cho, bo phan 'giu', bo cai da tai / da dang / trung ten.
     trung=True (co "trung_ten" cua nick, 25/12 #351): kenh dat cung 1 tieu de cho nhieu video KHAC nhau → van lay, ten tep them (2), (3)."""
     roi = {r[0] for r in hoi("select video_id from post_history where profile_id=? and result='success'", (p,))}
+    import loc_noi_dung
     ten = ten_da_co(p)
-    return [r for r in hc if r[0] not in giu and r[0] not in da and r[0] not in roi and (trung or tt.ten_tep(r[1]).casefold() not in ten)]
+    return [r for r in hc if not loc_noi_dung.cam_dang(r[1]) and r[0] not in giu and r[0] not in da and r[0] not in roi and (trung or tt.ten_tep(r[1]).casefold() not in ten)]
 
 
 def loc(so, da_co=()):

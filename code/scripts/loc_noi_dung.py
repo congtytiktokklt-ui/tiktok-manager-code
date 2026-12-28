@@ -6,6 +6,8 @@ Luat rut tu 90 kenh Claude doc tay 13-14/12; khong bat duoc het (vd kenh nuoc ng
 import re
 
 _R = lambda s: re.compile(s, re.I)
+QUOC_XA = (r"\bnazis?\b|hitler|third reich|gestapo|holocaust|auschwitz|swastika|eichmann|himmler|goebbels|g[oö]ring\b|goering|"
+           r"nuremberg|waffen|concentration camp|f[uü]hrer|mein kampf")
 LUAT = {
     "tre em": (
         _R(r"g[- ]?mod|garry ?s?mod|nextbot|skibidi|poppy|huggy|baldi|gacha|toca(?![a-z])|toca_|barbie|gabbysdollhouse|froggystuff|bubble ?guppies|paw ?patrol|peppa|kpop|k-pop"),
@@ -25,7 +27,7 @@ LUAT = {
         _R(r"bajaj|haryana|sakshi|harshit"),
         _R(r"\bwala\b|bajaj|dilruba|kannazhaki|\bmummy\b|\bchai\b|taj mahal|\bindian?\b|pakistan|bhai|#chineseculture|como |c[oó]mo "),
     ),
-    "phan cam": (_R(r"stripper"), _R(r"hitler|slavery|stripper")),
+    "phan cam": (_R(r"stripper"), _R(r"slavery|stripper|" + QUOC_XA)),
 }
 # tu "gun" vo hai va game ban sung / airsoft → khong tinh la sung that
 _VO_HAI = _R(r"glue gun|nail gun|heat gun|water gun|spray gun|grease gun|airsoft|gbbr|nerf|fortnite|valorant|warzone|call of duty|gunpla|gundam|modern ?warships")
@@ -46,6 +48,15 @@ DE_GAY = {
     "có trẻ em thật trong video, TikTok kiểm rất chặt": _R(
         r"\bbab(y|ies)\b|\btoddlers?\b|\bkids?\b|\bchild(ren)?\b|newborn"),
 }
+
+
+_CAM_DANG = _R(QUOC_XA)
+
+
+def cam_dang(tieu_de) -> bool:
+    """28/12 (nick #162 bi TikTok cam dang): tieu de nhac Duc Quoc xa / Hitler → KHONG tu tai, khong dang.
+    Do tren 22.838 bai da doc trong Studio: 14/25 bai loai nay bi go (56%), bai WW2 khac 5%, chung ca may 0,8%."""
+    return bool(_CAM_DANG.search(str(tieu_de or "")))
 
 
 def de_gay(k):

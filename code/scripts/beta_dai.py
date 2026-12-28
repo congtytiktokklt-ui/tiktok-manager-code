@@ -58,8 +58,9 @@ def clip_con(p, url, so):
     """Clip chua dang va chua ghep, nhieu view truoc. Bo ca clip tai_san.py da tai cho nick (da dang hoac dang cho)."""
     bo = {r[0] for r in hoi("select video_id from channel_videos where profile_id=? and status not in ('pending','error')", (p,))} | {r[0] for r in hoi("select video_id from post_history where profile_id=? and result='success'", (p,))}
     bo |= set(so.get(str(p), {}).get("clip", {})) | set(doc(os.path.join(DA, "data", "tai_san", "so_video.json"), {}).get(str(p), {}))
+    import loc_noi_dung
     chi_cc = re.search(r"@([^/]+)", url)[1].lower() in CHI_CC
-    return sorted((v for v in kenh(url) if v["id"] not in bo and 5 <= v["giay"] <= DON and (v.get("cc") or not chi_cc)), key=lambda v: -v["view"])
+    return sorted((v for v in kenh(url) if v["id"] not in bo and not loc_noi_dung.cam_dang(v["ten"]) and 5 <= v["giay"] <= DON and (v.get("cc") or not chi_cc)), key=lambda v: -v["view"])
 
 
 def chia(ds, dau=None):

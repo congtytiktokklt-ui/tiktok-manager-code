@@ -55575,11 +55575,11 @@
  },
  "UCJex3fbxM7qQwoV4tjS7gZg": {
   "cid": "UCJex3fbxM7qQwoV4tjS7gZg",
-  "handle": "@Earth_to_Gem",
+  "handle": "@earth_to_gem",
   "ten": "Earth to Gem",
-  "diem": null,
+  "diem": 8.0,
   "chu_de_lon": "nghe thuat / thu cong",
-  "ngach_nho": "cat mai da quy",
+  "ngach_nho": "gemstone faceting",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
@@ -55613,15 +55613,47 @@
     "ly_do": "Video quay that qua trinh mai vien da xanh thanh hinh trai tim lap lanh, khong watermark va khong can nghe loi.",
     "url": "https://www.youtube.com/watch?v=8PJTDnVz7Jg",
     "nguon": "agy_neon"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "gemstone faceting",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The transformation of a raw blue stone into a sparkling heart-shaped gem is visually captivating.",
+    "goi_y_caption": "Watch this raw stone turn into a beautiful heart-shaped gem! 💎✨ #gemstone #faceting #satisfying #jewelrymaking",
+    "ly_do": "Video có hình ảnh quá trình chế tác đá quý rất mãn nhãn và thu hút người xem.",
+    "url": "https://www.youtube.com/watch?v=8PJTDnVz7Jg",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "gemstone cutting",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video starts with a close-up of a beautiful, finished gemstone, immediately grabbing attention.",
+    "goi_y_caption": "Watch this raw tourmaline transform into a masterpiece! ✨💎 #gemstone #tourmaline #lapidary #satisfying #jewelrymaking",
+    "ly_do": "Video có hình ảnh đẹp, quá trình chế tác đá quý rất thu hút và thỏa mãn người xem.",
+    "url": "https://www.youtube.com/watch?v=1bl9HOQF9x8",
+    "nguon": "gemini_api"
    }
   ],
   "dat": true,
-  "ly_do": "Video quay that qua trinh cat mai da quy thanh hinh trai tim rat dep va cuon hut, khong co watermark hay vi pham.",
-  "luc": "2026-12-24T22:43:29",
+  "ly_do": "Video có hình ảnh quá trình chế tác đá quý rất mãn nhãn và thu hút người xem.",
+  "luc": "2026-12-28T23:06:15",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video quay that qua trinh cat mai da quy thanh hinh trai tim rat dep va cuon hut, khong co watermark hay vi pham.",
-   "diem": 8,
+   "ly_do": "Video quay thật quá trình cắt mài đá quý đẹp mắt, không watermark, không vi phạm và có hook trước/sau rõ ràng.",
+   "diem": 7,
    "tho": {
     "dat": true,
     "kieu_noi_dung": "faceless_visual",
@@ -55629,7 +55661,16 @@
     "co_watermark": false,
     "can_nghe_loi": false
    }
-  }
+  },
+  "hook_3s": "The transformation of a raw blue stone into a sparkling heart-shaped gem is visually captivating.",
+  "goi_y_caption": "Watch this raw stone turn into a beautiful heart-shaped gem! 💎✨ #gemstone #faceting #satisfying #jewelrymaking",
+  "nguoi_my": {
+   "diem": 5.0,
+   "ly_do": "Ngôn ngữ chủ yếu là tiếng Anh phổ thông nhưng có sự xuất hiện của tiếng Nga và các từ ngữ đặc trưng vùng Nam Á, cho thấy khán giả đến từ nhiều quốc gia khác nha",
+   "so_bl": 31
+  },
+  "de_gay": "",
+  "luat": 2812
  },
  "UCiOeDsIfVIZzA-X2Auz6SPg": {
   "cid": "UCiOeDsIfVIZzA-X2Auz6SPg",
@@ -86395,16 +86436,16 @@
   "dat": true,
   "diem": 7.0,
   "chu_de_lon": "do an",
-  "ngach_nho": "fish cutting",
+  "ngach_nho": "seafood preparation",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "The expert fish cutter starts slicing the long fish with incredible speed and precision.",
-  "goi_y_caption": "The speed and precision of this fish cutter is absolutely satisfying to watch! 🐟🔪 #fishcutting #seafood #satisfying #skills #streetfood",
-  "ly_do": "Video có kỹ năng cắt cá điêu luyện, hình ảnh rõ nét và mang tính giải trí cao, phù hợp với xu hướng nội dung satisfying trên TikTok.",
+  "hook_3s": "The expert knife skills and the speed of cutting the fish are very satisfying to watch.",
+  "goi_y_caption": "This guy's knife skills are on another level! 🔪🐟 #seafood #fishing #satisfying #skills #fishcutting",
+  "ly_do": "Video có kỹ năng cắt cá điêu luyện, hình ảnh sắc nét và mang tính thỏa mãn cao, rất phù hợp để làm nội dung viral.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video quay cảnh chặt cá kim nhanh và gọn gàng, không có yếu tố vi phạm.",
+   "ly_do": "Video thật quay cảnh chặt cá kim nhanh gọn, âm thanh tự nhiên, không cần nghe lời.",
    "diem": 5,
    "tho": {
     "dat": true,
@@ -86487,7 +86528,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-28T22:34:34"
+  "luc": "2026-12-28T22:34:21"
  },
  "UCTQ1T_oD3mvw0XuMBiCVdsQ": {
   "cid": "UCTQ1T_oD3mvw0XuMBiCVdsQ",
@@ -86563,22 +86604,22 @@
   "handle": "@PewLab",
   "ten": "PewLab",
   "dat": true,
-  "diem": 7.0,
+  "diem": 7.5,
   "chu_de_lon": "xe / may moc",
-  "ngach_nho": "airsoft modifications",
+  "ngach_nho": "airsoft comparison",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "The video starts with a close-up of a modified airsoft gun, immediately showing a unique metal projectile, which creates curiosity about the outcome.",
-  "goi_y_caption": "What happens when you put metal BBs in an airsoft gun? 😱 #airsoft #experiment #diy #guns",
-  "ly_do": "Nội dung thử nghiệm thú vị, hình ảnh rõ nét và có tính tò mò cao, phù hợp với thị hiếu người xem trên TikTok.",
+  "hook_3s": "The video immediately shows a direct comparison between a cheap and expensive airsoft rifle, creating instant curiosity.",
+  "goi_y_caption": "Cheap vs Expensive Airsoft M4! Which one sounds better? 🔫 #airsoft #m4 #comparison #satisfying",
+  "ly_do": "Video so sánh trực quan, âm thanh chất lượng cao và nội dung hấp dẫn người xem thích đồ chơi mô hình.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video quay thật góc nhìn POV thử nghiệm súng airsoft bắn bi kim loại, có nội dung rõ ràng và không vi phạm.",
+   "ly_do": "Video thực tế về súng airsoft bắn đạn bi kim loại vào chảo gang, có phụ đề tiếng Anh rõ ràng và không vi phạm.",
    "diem": 6,
    "tho": {
     "dat": true,
-    "kieu_noi_dung": "pov",
+    "kieu_noi_dung": "faceless_visual",
     "vi_pham": [],
     "co_watermark": false,
     "can_nghe_loi": false
@@ -86586,7 +86627,7 @@
   },
   "nguoi_my": {
    "diem": 8.0,
-   "ly_do": "Người xem sử dụng tiếng Anh tự nhiên, đề cập đến đơn vị tiền tệ USD và địa danh cụ thể tại Mỹ.",
+   "ly_do": "Người xem sử dụng tiếng Anh tự nhiên, đơn vị tiền tệ USD và nhắc đến địa danh cụ thể tại Mỹ.",
    "so_bl": 23
   },
   "de_gay": "",
@@ -86647,14 +86688,14 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-28T22:37:28"
+  "luc": "2026-12-28T22:36:20"
  },
  "UC0yxT2jA_MPuEImp4RK2eAg": {
   "cid": "UC0yxT2jA_MPuEImp4RK2eAg",
   "handle": "@WatchMilitaryTV",
   "ten": "MilitaryTV",
   "dat": false,
-  "diem": 6.5,
+  "diem": 6.0,
   "chu_de_lon": "quan su",
   "ngach_nho": "military history",
   "faceless": false,
@@ -86668,7 +86709,7 @@
   "ly_do": "Video chủ yếu có người nói trước máy quay.",
   "gemini4": null,
   "nguoi_my": null,
-  "de_gay": "Nội dung từ podcast nổi tiếng (Joe Rogan Experience) thường bị hạn chế bản quyền khi đăng lại.",
+  "de_gay": "Nội dung từ podcast nổi tiếng (Joe Rogan Experience) thường bị hạn chế bản quyền và vi phạm chính sách nội dung của TikTok.",
   "luat": 2812,
   "videos": [
    {
@@ -86748,7 +86789,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-28T22:37:47"
+  "luc": "2026-12-28T22:36:34"
  },
  "UCsBzsilXeBepNdyq3rNRKZg": {
   "cid": "UCsBzsilXeBepNdyq3rNRKZg",
@@ -86763,12 +86804,12 @@
   "vi_pham": [
    "music video clips"
   ],
-  "hook_3s": "When an ARMY asked Jungkook to choose the dress code for her to wear at the showcase",
+  "hook_3s": "When an ARMY asked Jungkook to choose the dress code for her to wear at the showcase.",
   "goi_y_caption": "Jungkook really made her day! ❄️💙 #bts #jungkook #army #frozen #elsa #kpop",
-  "ly_do": "Nội dung là video edit về thần tượng K-pop, không có giá trị giải trí cao cho khán giả đại chúng tại Mỹ và sử dụng âm thanh gây khó hiểu.",
+  "ly_do": "Video chứa các đoạn clip từ buổi biểu diễn âm nhạc của nghệ sĩ, thuộc danh mục nội dung âm nhạc không phù hợp để reup.",
   "gemini4": null,
   "nguoi_my": null,
-  "de_gay": "Sử dụng hình ảnh từ buổi biểu diễn của nghệ sĩ nổi tiếng, có thể bị hạn chế bản quyền.",
+  "de_gay": "Video chứa nội dung từ buổi biểu diễn của nghệ sĩ nổi tiếng, có thể bị hạn chế bản quyền khi đăng lại.",
   "luat": 2812,
   "videos": [
    {
@@ -86844,7 +86885,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-28T22:38:03"
+  "luc": "2026-12-28T22:36:44"
  },
  "UCSP1aJMbdEip_J7vPcFE_pA": {
   "cid": "UCSP1aJMbdEip_J7vPcFE_pA",
@@ -86853,17 +86894,17 @@
   "dat": false,
   "diem": 8.0,
   "chu_de_lon": "sinh ton / cau ca",
-  "ngach_nho": "wildlife encounter",
+  "ngach_nho": "fishing",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "A giant walrus suddenly jumps onto the deck of a fishing boat, creating an intense and shocking moment.",
-  "goi_y_caption": "This fisherman had the shock of his life! 😱 Would you stay this calm? #fishing #walrus #oceanlife #wildlife #closecall",
-  "ly_do": "Xem lại: Video có dấu hiệu tạo bằng AI giả cảnh thật với nhiều góc quay và tình huống phi thực tế.",
+  "hook_3s": "The walrus lunges at the fisherman on the boat.",
+  "goi_y_caption": "This is why you don't mess with walruses! 😱 #fishing #wildlife #ocean #scary",
+  "ly_do": "Xem lại: Video được tạo bằng AI trông như thật, cảnh hai con cá mập lao hẳn lên đá không tự nhiên.",
   "gemini4": {
    "dat": false,
-   "ly_do": "Video có dấu hiệu tạo bằng AI giả cảnh thật với nhiều góc quay và tình huống phi thực tế.",
-   "diem": 6,
+   "ly_do": "Video được tạo bằng AI trông như thật, cảnh hai con cá mập lao hẳn lên đá không tự nhiên.",
+   "diem": 5,
    "tho": {
     "dat": false,
     "kieu_noi_dung": "faceless_visual",
@@ -86947,7 +86988,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-28T22:41:16"
+  "luc": "2026-12-28T22:37:17"
  },
  "UCjpQOhUzd4UlDabn1gmG5Nw": {
   "cid": "UCjpQOhUzd4UlDabn1gmG5Nw",
@@ -87013,7 +87054,7 @@
     "nguon": "none"
    }
   ],
-  "luc": "2026-12-28T22:40:23"
+  "luc": "2026-12-28T22:37:27"
  },
  "UCbmsLaEskgIU9mQUCCpXwlw": {
   "cid": "UCbmsLaEskgIU9mQUCCpXwlw",
@@ -87028,12 +87069,12 @@
   "vi_pham": [
    "talking-head expert/personal-brand vlog"
   ],
-  "hook_3s": "I was in Iraq and these guys were walking through the chow hall...",
-  "goi_y_caption": "The most legendary military joke ever! 🇺🇸😂 #military #humor #veteran #joke",
+  "hook_3s": "I was in Iraq and these guys were walking through the chow hall.",
+  "goi_y_caption": "The most legendary military joke ever! 🇺🇸😂 #military #veteran #humor #funny",
   "ly_do": "Video có logo hoặc dấu của nền tảng khác.",
   "gemini4": null,
   "nguoi_my": null,
-  "de_gay": "Video có chứa watermark của kênh khác và là nội dung chia sẻ cá nhân từ một podcast/vlog chuyên biệt.",
+  "de_gay": "Nội dung là vlog cá nhân có bản quyền hình ảnh của người nói.",
   "luat": 2812,
   "videos": [
    {
@@ -87115,7 +87156,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-28T22:42:19"
+  "luc": "2026-12-28T22:37:36"
  },
  "UCtMyAEkccQs2WXOkiwK-AEg": {
   "cid": "UCtMyAEkccQs2WXOkiwK-AEg",
@@ -87191,19 +87232,19 @@
   "handle": "@CJ_Saluga_Shorts",
   "ten": "CJ Saluga Shorts",
   "dat": true,
-  "diem": 6.5,
+  "diem": 7.0,
   "chu_de_lon": "sinh ton / cau ca",
   "ngach_nho": "boating and water safety",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
   "hook_3s": "She wanted to boat rage",
-  "goi_y_caption": "Who was in the right here? 🚤🤔 #boating #boatinglife #boatingfails #waterrules #captain",
-  "ly_do": "Nội dung POV về tình huống giao thông trên mặt nước khá thú vị và dễ thu hút người xem.",
+  "goi_y_caption": "Who was in the right here? 🚤🤔 #boating #boatinglife #boatrage #waterrules",
+  "ly_do": "Video có nội dung tranh cãi về luật giao thông đường thủy, dễ thu hút người xem bình luận.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video ngắn hài hước so sánh thực tế sở hữu thuyền, không vi phạm quy định và không có watermark.",
-   "diem": 5,
+   "ly_do": "Clip hài hước về thực tế sở hữu thuyền, không có watermark hay vi phạm.",
+   "diem": 6,
    "tho": {
     "dat": true,
     "kieu_noi_dung": "pov",
@@ -87214,7 +87255,7 @@
   },
   "nguoi_my": {
    "diem": 9.0,
-   "ly_do": "Ngôn ngữ tự nhiên, văn hóa chơi thuyền phổ biến tại Mỹ và có nhắc đến địa danh South Florida.",
+   "ly_do": "Ngôn ngữ tự nhiên, cách dùng từ ngữ đặc trưng của người Mỹ và có nhắc đến địa danh cụ thể là South Florida.",
    "so_bl": 21
   },
   "de_gay": "",
@@ -87285,7 +87326,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-28T22:43:56"
+  "luc": "2026-12-28T22:38:54"
  },
  "UCX1b3bpzMlMWamjKXo47lTw": {
   "cid": "UCX1b3bpzMlMWamjKXo47lTw",
@@ -87300,7 +87341,7 @@
   "vi_pham": [
    "politics"
   ],
-  "hook_3s": "The video uses a controversial political statement as a hook.",
+  "hook_3s": "The video uses a controversial political statement as a hook to grab attention.",
   "goi_y_caption": "Fishing is the best therapy. 🎣 #fishing #bassfishing #outdoors",
   "ly_do": "Video chứa nội dung mang tính chính trị gây tranh cãi, không phù hợp để đăng tải trên các kênh phát triển cộng đồng chung.",
   "gemini4": null,
@@ -87377,7 +87418,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-28T22:44:14"
+  "luc": "2026-12-28T22:39:12"
  },
  "UCQFcZLzDZ5xc9-ESUlH96KQ": {
   "cid": "UCQFcZLzDZ5xc9-ESUlH96KQ",
@@ -87390,12 +87431,12 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "The unusual appearance of the skate fish creates immediate curiosity.",
-  "goi_y_caption": "Check out this weird-looking skate fish we caught! 🐟😮 #fishing #oceanlife #weirdfish #catchandrelease",
-  "ly_do": "Video quay cận cảnh một loài cá lạ, thu hút sự tò mò của người xem.",
+  "hook_3s": "The unusual appearance of the skate being held up immediately grabs attention.",
+  "goi_y_caption": "Check out this strange catch! 😮 Ever seen a skate up close like this? #fishing #oceanlife #skatefish #catchoftheday",
+  "ly_do": "Video quay cảnh bắt cá thực tế, gây tò mò cho người xem về sinh vật biển lạ mắt.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Cảnh quay thực tế ngắn gọn về sao biển tím 8 cánh được thả lại xuống biển, không vi phạm hay watermark.",
+   "ly_do": "Video quay cận cảnh sao biển tím 8 cánh rồi thả lại xuống biển, không vi phạm quy tắc.",
    "diem": 5,
    "tho": {
     "dat": true,
@@ -87407,7 +87448,7 @@
   },
   "nguoi_my": {
    "diem": 2.0,
-   "ly_do": "Các bình luận chủ yếu là tiếng Bồ Đào Nha, tiếng Nga và tiếng Anh ngắn gọn, không có dấu hiệu đặc trưng của người Mỹ.",
+   "ly_do": "Các bình luận chủ yếu là tiếng Bồ Đào Nha, tiếng Nga và các cụm từ tiếng Anh ngắn không xác định được khu vực.",
    "so_bl": 8
   },
   "de_gay": "",
@@ -87478,7 +87519,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-28T22:45:02"
+  "luc": "2026-12-28T22:40:50"
  },
  "UCcpwVWk9aEqhAtUzrKWJRrQ": {
   "cid": "UCcpwVWk9aEqhAtUzrKWJRrQ",
@@ -87562,18 +87603,19 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Honey badger tears into a wild hive and gets chased by a swarm.",
-  "goi_y_caption": "Honey badger vs. bees! 🍯🐝 Who do you think won? #honeybadger #wildlife #nature #animals #survival",
-  "ly_do": "Xem lại: Video có dấu hiệu AI tạo sinh (hình ảnh quá sạch, chuyển động và tỷ lệ cơ thể con vật bất thường) được dàn dựng như cảnh quay thật.",
+  "hook_3s": "Honey badger raids a beehive and gets chased by a swarm.",
+  "goi_y_caption": "Honey badger really doesn't care! 🍯🦡 #honeybadger #wildlife #nature #animals #survival",
+  "ly_do": "Xem lại: Video AI tạo giả cảnh động vật hoang dã trông quá mượt, tỷ lệ cơ thể không thật và chuyển động gượng ép.",
   "gemini4": {
    "dat": false,
-   "ly_do": "Video có dấu hiệu AI tạo sinh (hình ảnh quá sạch, chuyển động và tỷ lệ cơ thể con vật bất thường) được dàn dựng như cảnh quay thật.",
-   "diem": 5,
+   "ly_do": "Video AI tạo giả cảnh động vật hoang dã trông quá mượt, tỷ lệ cơ thể không thật và chuyển động gượng ép.",
+   "diem": 2,
    "tho": {
     "dat": false,
     "kieu_noi_dung": "faceless_visual",
     "vi_pham": [
-     "AI-generated footage shown as real"
+     "AI-generated footage shown as real",
+     "realistic-looking AI-generated footage shown as real"
     ],
     "co_watermark": false,
     "can_nghe_loi": false
@@ -87616,9 +87658,43 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=Vj-IyPqkCho",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "wildlife",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Honey badger raids a beehive and gets chased by a swarm.",
+    "goi_y_caption": "Honey badger really doesn't care! 🍯🦡 #honeybadger #wildlife #nature #animals #survival",
+    "ly_do": "Video có nội dung về động vật hoang dã hấp dẫn, hình ảnh rõ nét và nhịp độ nhanh phù hợp với thị hiếu người xem TikTok.",
+    "url": "https://www.youtube.com/watch?v=AsLY2tWipkg",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "wild animal encounters",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A leopard launches a surprise attack from the rocks.",
+    "goi_y_caption": "Honey badger vs Leopard! Who wins? 🦡🐆 #wildlife #nature #honeybadger #leopard #animalfight",
+    "ly_do": "Video có nội dung về động vật hoang dã rất thu hút người xem trên TikTok.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=Vj-IyPqkCho",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-28T22:42:04"
+  "luc": "2026-12-28T22:45:42"
  },
  "UC4JK8VDrPnpcYty8n9iUv2w": {
   "cid": "UC4JK8VDrPnpcYty8n9iUv2w",
@@ -87690,18 +87766,18 @@
   "co_watermark": false,
   "vi_pham": [],
   "hook_3s": "In this town, your last life floats over your head and everybody can read it.",
-  "goi_y_caption": "The truth behind the hat... 🎩💔 #roblox #storytime #sad #emotional #gaming",
-  "ly_do": "Video có cốt truyện cảm động, lôi cuốn và dễ thu hút người xem trên TikTok.",
+  "goi_y_caption": "The truth behind the hat... 🎩💔 #roblox #storytime #sad #emotional #robloxstory",
+  "ly_do": "Nội dung kể chuyện bằng hoạt hình Roblox có cốt truyện lôi cuốn, dễ thu hút người xem trên TikTok.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Hoạt hình kể chuyện hài hước và cảm động về tình bạn, có mở đầu cuốn hút và không có vi phạm hay watermark.",
-   "diem": 7,
+   "ly_do": "Hoạt hình 3D phong cách Roblox kể câu chuyện cảm động, hook tốt, có phụ đề tiếng Anh, không watermark hay vi phạm.",
+   "diem": 8,
    "tho": {
     "dat": true,
     "kieu_noi_dung": "faceless_visual",
     "vi_pham": [],
     "co_watermark": false,
-    "can_nghe_loi": true
+    "can_nghe_loi": false
    }
   },
   "nguoi_my": {
@@ -87747,9 +87823,43 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=0C2szDij3oc",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "hai",
+    "ngach_nho": "Roblox storytelling",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "In this town, your last life floats over your head and everybody can read it.",
+    "goi_y_caption": "The truth behind the hat... 🎩💔 #roblox #storytime #sad #emotional #robloxstory",
+    "ly_do": "Nội dung kể chuyện bằng hoạt hình Roblox có cốt truyện lôi cuốn, dễ thu hút người xem trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=vdUazm-rw5Q",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "hai",
+    "ngach_nho": "Roblox storytelling",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "In this town, Mr. High-Five and that arm stays up forever.",
+    "goi_y_caption": "Grandpa has been holding his hand up for 50 years! ✋👴 #roblox #storytime #animation #funny",
+    "ly_do": "Video hoạt hình Roblox có cốt truyện thú vị, dễ thu hút người xem trên TikTok.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=0C2szDij3oc",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-28T22:43:11"
+  "luc": "2026-12-28T22:49:01"
  },
  "UCG0Cy2BG_57csbr5pU-4MUA": {
   "cid": "UCG0Cy2BG_57csbr5pU-4MUA",
@@ -87836,11 +87946,11 @@
    "humiliating or dangerous footage of real children"
   ],
   "hook_3s": "The man is setting up a unique fishing device on the riverbank.",
-  "goi_y_caption": "This is how you catch a catfish like a pro! 🎣 #fishing #catfish #outdoors #skills",
-  "ly_do": "Video có trẻ em thực hiện hành động nguy hiểm khi ngã xuống nước, vi phạm tiêu chuẩn an toàn cho trẻ em.",
+  "goi_y_caption": "This is how you catch a catfish with a DIY setup! 🎣 #fishing #catfish #diyfishing #riverfishing",
+  "ly_do": "Video có hình ảnh trẻ em thực hiện hành động nguy hiểm khi ngã xuống nước, vi phạm chính sách về an toàn trẻ em.",
   "gemini4": null,
   "nguoi_my": null,
-  "de_gay": "",
+  "de_gay": "Trẻ em là nhân vật chính trong tình huống nguy hiểm.",
   "luat": 2812,
   "videos": [
    {
@@ -87876,9 +87986,45 @@
     "ly_do": "Video có nội dung câu cá thú vị, hình ảnh rõ nét và không vi phạm các tiêu chuẩn cộng đồng.",
     "url": "https://www.youtube.com/watch?v=agdYxnkrXsU",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 3,
+    "cat_phim_tv": false,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "fishing",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "humiliating or dangerous footage of real children"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video có hình ảnh trẻ em thực hiện hành động nguy hiểm khi ngã xuống nước, vi phạm chính sách về an toàn trẻ em.",
+    "de_gay": true,
+    "ly_do_gay": "Trẻ em là nhân vật chính trong tình huống nguy hiểm.",
+    "url": "https://www.youtube.com/watch?v=FKLCtDWScf8",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "cau ca",
+    "ngach_nho": "fishing",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The man is setting up a unique fishing device on the riverbank.",
+    "goi_y_caption": "This is how you catch a catfish with a DIY setup! 🎣 #fishing #catfish #diyfishing #riverfishing",
+    "ly_do": "Video có nội dung câu cá thú vị, hình ảnh rõ nét và không vi phạm các tiêu chuẩn cộng đồng.",
+    "url": "https://www.youtube.com/watch?v=agdYxnkrXsU",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-28T22:44:02"
+  "luc": "2026-12-28T22:49:18"
  },
  "UCXOae-yny4FAG8_xcKnl1Lg": {
   "cid": "UCXOae-yny4FAG8_xcKnl1Lg",
@@ -87892,11 +88038,11 @@
   "co_watermark": false,
   "vi_pham": [],
   "hook_3s": "The rod is bent almost to the breaking point as she struggles to reel in a massive fish.",
-  "goi_y_caption": "She's fighting a monster! 🎣 Who do you think would win this battle? #fishing #fishinglife #bigfish #catchandrelease #outdoors",
-  "ly_do": "Video có nội dung câu cá kịch tính, hình ảnh rõ nét và không vi phạm các tiêu chuẩn cộng đồng.",
+  "goi_y_caption": "She's fighting a monster! 🎣 Would you be able to hold on? #fishing #fishinglife #bigfish #catchandrelease #outdoors",
+  "ly_do": "Video có nội dung câu cá hấp dẫn, hình ảnh rõ nét và không vi phạm các tiêu chuẩn cộng đồng.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video câu cá thật, dễ hiểu không cần nghe tiếng Thái, nhưng quá ngắn và cắt sớm khi chưa bắt được cá.",
+   "ly_do": "Clip câu cá thật, dễ hiểu bằng hình ảnh nhưng quá ngắn và cắt ngay lúc cá quẫy.",
    "diem": 4,
    "tho": {
     "dat": true,
@@ -87947,9 +88093,43 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=dZYeNq40Xv0",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "cau ca",
+    "ngach_nho": "fishing",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The rod is bent almost to the breaking point as she struggles to reel in a massive fish.",
+    "goi_y_caption": "She's fighting a monster! 🎣 Would you be able to hold on? #fishing #fishinglife #bigfish #catchandrelease #outdoors",
+    "ly_do": "Video có nội dung câu cá hấp dẫn, hình ảnh rõ nét và không vi phạm các tiêu chuẩn cộng đồng.",
+    "url": "https://www.youtube.com/watch?v=E2UVDDbnTiQ",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "cau ca",
+    "ngach_nho": "giant fish catching",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The intense struggle with a giant fish right at the pier creates an immediate hook.",
+    "goi_y_caption": "That is one massive catch! 🎣😱 #fishing #giantfish #fishinglife #catchoftheday",
+    "ly_do": "Video có cảnh quay thực tế, kịch tính và thu hút người xem trong lĩnh vực câu cá.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=dZYeNq40Xv0",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-28T22:44:30"
+  "luc": "2026-12-28T22:50:17"
  },
  "UCi3eXXOH-6ZMzSUYWzuyErg": {
   "cid": "UCi3eXXOH-6ZMzSUYWzuyErg",
@@ -88444,5 +88624,1722 @@
     "hook": "The video starts with a Cybertruck hitting a sign, immediately grabbing attention."
    }
   }
+ },
+ "UCKVrEccL8-12UR2z6S9yCOQ": {
+  "cid": "UCKVrEccL8-12UR2z6S9yCOQ",
+  "handle": "@Driftingxcreator",
+  "ten": "Driftingxcreator",
+  "dat": false,
+  "diem": 7.0,
+  "chu_de_lon": "xe nho / cam trai trong xe",
+  "ngach_nho": "miniature construction",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "The video starts with a clear, satisfying action of pouring blue liquid into a hole, immediately grabbing attention.",
+  "goi_y_caption": "Building a tiny water pump for the farm! 🚜💧 #miniature #diy #satisfying #farmtoys",
+  "ly_do": "Ngách dễ gãy: Sử dụng nhân vật nổi tiếng (Hulk, Spider-Man) có thể gặp vấn đề về bản quyền hình ảnh.",
+  "gemini4": null,
+  "nguoi_my": null,
+  "de_gay": "Sử dụng nhân vật nổi tiếng (Hulk, Spider-Man) có thể gặp vấn đề về bản quyền hình ảnh.",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "xe nho / cam trai trong xe",
+    "ngach_nho": "miniature construction",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video starts with a clear, satisfying action of pouring blue liquid into a hole, immediately grabbing attention.",
+    "goi_y_caption": "Building a tiny water pump for the farm! 🚜💧 #miniature #diy #satisfying #farmtoys",
+    "ly_do": "Video sáng tạo, hình ảnh rõ nét và có tính giải trí cao, phù hợp với xu hướng nội dung mô hình thu nhỏ trên TikTok.",
+    "de_gay": true,
+    "ly_do_gay": "Sử dụng nhân vật nổi tiếng (Hulk, Spider-Man) có thể gặp vấn đề về bản quyền hình ảnh.",
+    "url": "https://www.youtube.com/watch?v=cOpIpSk4e7Y",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "DIY water pump",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video starts with a clear, satisfying shot of water being poured into a DIY pump system, immediately showing the project in action.",
+    "goi_y_caption": "DIY water pump using a small motor and transformer! 💧⚙️ #diy #scienceproject #waterpump #engineering #satisfying",
+    "ly_do": "Video DIY sáng tạo, hình ảnh rõ nét, không vi phạm các quy định về nội dung.",
+    "url": "https://www.youtube.com/watch?v=f_lMhu09U2c",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-28T22:49:39"
+ },
+ "UCXhpREtO1RJLixvTnyuDomA": {
+  "cid": "UCXhpREtO1RJLixvTnyuDomA",
+  "handle": "@Titan13Toy",
+  "ten": "Titan13Toy",
+  "diem": null,
+  "chu_de_lon": "nghe thuat / thu cong",
+  "ngach_nho": "mo hinh do choi / action figures",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 5,
+    "cat_phim_tv": false,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "mo hinh do choi / action figures",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "So sánh đồ chơi nhỏ/lỗi với mô hình ngầu để kéo tương tác.",
+    "goi_y_caption": "Which figure did you get? #actionfigures #toys #t13 #dummy13 #fyp",
+    "ly_do": "Video quay mô hình đồ chơi thật dạng so sánh kéo tương tác, không vi phạm tiêu chí loại.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=ih-YgDoxlHQ",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video quay mô hình đồ chơi thật dạng so sánh kéo tương tác, không vi phạm tiêu chí loại.",
+  "luat": 2512,
+  "de_gay": "",
+  "luc": "2026-12-28T22:52:07",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay mô hình đồ chơi thật dạng so sánh kéo tương tác, không vi phạm tiêu chí loại.",
+   "diem": 5,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCBHQQLFpwRuZzLtAqbvoH2A": {
+  "cid": "UCBHQQLFpwRuZzLtAqbvoH2A",
+  "handle": "@SwitchStop",
+  "ten": "Switch Stop",
+  "diem": null,
+  "chu_de_lon": "the thao",
+  "ngach_nho": "game bóng đá",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 3,
+    "cat_phim_tv": false,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "game bóng đá",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Let's rank my favorite modes from eFootball Kick-Off for Nintendo Switch 2!",
+    "goi_y_caption": "Ranking the best modes in eFootball Kick-Off on Switch 2! ⚽🎮",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "ly_do": "Video quảng cáo game bóng đá eFootball Kick-Off, không vi phạm nhưng nội dung mang tính tài trợ nên ít tiềm năng hút người xem.",
+    "url": "https://www.youtube.com/watch?v=mS0lTrvZ9Cg",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video quảng cáo game bóng đá eFootball Kick-Off, không vi phạm nhưng nội dung mang tính tài trợ nên ít tiềm năng hút người xem.",
+  "luat": 2512,
+  "de_gay": "",
+  "luc": "2026-12-28T22:52:07",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quảng cáo game bóng đá eFootball Kick-Off, không vi phạm nhưng nội dung mang tính tài trợ nên ít tiềm năng hút người xem.",
+   "diem": 3,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  }
+ },
+ "UC0UCYD_msunS3XxDiuJk9ig": {
+  "cid": "UC0UCYD_msunS3XxDiuJk9ig",
+  "handle": "@AllynSlime",
+  "ten": "AllynSlime",
+  "diem": null,
+  "chu_de_lon": "satisfying",
+  "ngach_nho": "iceberg slime ASMR",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "iceberg slime ASMR",
+    "kieu_noi_dung": "asmr",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Bàn tay ấn mạnh vào lớp slime trắng xốp tạo tiếng giòn rụm rồi trồi ra slime xanh lá.",
+    "goi_y_caption": "That iceberg slime crunch is too satisfying #slime #asmr #oddlysatisfying",
+    "ly_do": "Video ASMR trộn slime trắng xanh có âm thanh giòn và hình ảnh dễ chịu, không vi phạm tiêu chí.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=i7bFi32G4Zg",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video ASMR trộn slime trắng xanh có âm thanh giòn và hình ảnh dễ chịu, không vi phạm tiêu chí.",
+  "luat": 2512,
+  "de_gay": "",
+  "luc": "2026-12-28T22:52:07",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video ASMR trộn slime trắng xanh có âm thanh giòn và hình ảnh dễ chịu, không vi phạm tiêu chí.",
+   "diem": 6,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "asmr",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCGe5UyGr-aBP-TK6E0A6cPQ": {
+  "cid": "UCGe5UyGr-aBP-TK6E0A6cPQ",
+  "handle": "@Fayej_Short-10M",
+  "ten": "Arman_Toys",
+  "diem": null,
+  "chu_de_lon": "me va be",
+  "ngach_nho": "xe do choi cho be",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 4,
+    "cat_phim_tv": false,
+    "chu_de_lon": "me va be",
+    "ngach_nho": "xe do choi cho be",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Bé ngồi lái xe Range Rover mini nhưng mẹ bất ngờ lấy xe đi mất",
+    "goi_y_caption": "When mom steals your ride 😂 #toddlers #rccar #funny",
+    "ly_do": "Video ngắn về mẹ lấy xe đồ chơi Range Rover của bé, nội dung dễ hiểu nhưng có phụ đề tiếng Trung và hiệu ứng âm thanh ghép.",
+    "de_gay": true,
+    "ly_do_gay": "Có trẻ nhỏ thật xuất hiện làm nhân vật chính.",
+    "url": "https://www.youtube.com/watch?v=l7IjxVqr3HE",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": false,
+  "ly_do": "Ngách dễ gãy: Có trẻ nhỏ thật xuất hiện làm nhân vật chính.",
+  "luat": 2512,
+  "de_gay": "Có trẻ nhỏ thật xuất hiện làm nhân vật chính.",
+  "luc": "2026-12-28T22:52:07",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Ngách dễ gãy: Có trẻ nhỏ thật xuất hiện làm nhân vật chính.",
+   "diem": 4,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UC9hVEGaTpAYMVd-bRsOYKwA": {
+  "cid": "UC9hVEGaTpAYMVd-bRsOYKwA",
+  "handle": "@cartoonnetworkasia",
+  "ten": "Cartoon Network Asia",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "hoạt hình hài",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 5,
+    "cat_phim_tv": true,
+    "chu_de_lon": "hai",
+    "ngach_nho": "hoạt hình hài",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Nhân vật hoạt hình nhìn đùi gà rán đầy thèm thuồng rồi bất ngờ lao vào tập gym.",
+    "goi_y_caption": "When you finally decide to get in shape... but food exists 😂",
+    "ly_do": "Clip hoạt hình hài ngắn không cần nghe lời, không vi phạm chính sách.",
+    "de_gay": true,
+    "ly_do_gay": "Cắt trực tiếp từ phim hoạt hình của đài lớn có logo Cartoon Network, dễ bị gậy bản quyền.",
+    "url": "https://www.youtube.com/watch?v=W1vhijr4zTo",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": false,
+  "ly_do": "Cảnh cắt từ phim hoặc chương trình truyền hình.",
+  "luat": 2512,
+  "de_gay": "Cắt trực tiếp từ phim hoạt hình của đài lớn có logo Cartoon Network, dễ bị gậy bản quyền.",
+  "luc": "2026-12-28T22:52:07",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Cảnh cắt từ phim hoặc chương trình truyền hình.",
+   "diem": 5,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "other",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCMEIOqNl5OtOWVWztPdp_cQ": {
+  "cid": "UCMEIOqNl5OtOWVWztPdp_cQ",
+  "handle": "@cavegame11",
+  "ten": "Cave Game",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "Poppy Playtime animation",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 5,
+    "cat_phim_tv": false,
+    "chu_de_lon": "hai",
+    "ngach_nho": "Poppy Playtime animation",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Nhân vật đất nặn khổng lồ nằm xẹp dần trên sàn với nhạc piano buồn",
+    "goi_y_caption": "The saddest ending in Safe Haven 😭 #poppyplaytime #animation",
+    "ly_do": "Hoạt hình fan-made về game Poppy Playtime sạch, không vi phạm, chỉ có tên kênh mờ nhỏ.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=lHwI9_0o6pU",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Hoạt hình fan-made về game Poppy Playtime sạch, không vi phạm, chỉ có tên kênh mờ nhỏ.",
+  "luat": 2512,
+  "de_gay": "",
+  "luc": "2026-12-28T22:52:07",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Hoạt hình fan-made về game Poppy Playtime sạch, không vi phạm, chỉ có tên kênh mờ nhỏ.",
+   "diem": 5,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCLJvwQ-173AlbFt7zvPl-CQ": {
+  "cid": "UCLJvwQ-173AlbFt7zvPl-CQ",
+  "handle": "@CinePals",
+  "ten": "CinePals",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "movie reaction",
+  "faceless": false,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 5,
+    "cat_phim_tv": true,
+    "chu_de_lon": "hai",
+    "ngach_nho": "movie reaction",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Hai cô gái xem phim Armageddon, một người khóc nức nở ngay đầu video.",
+    "goi_y_caption": "When the movie hits way too hard 😭🤣 #armageddon #moviereaction #funny",
+    "ly_do": "Video phản ứng phim Armageddon hài hước, có bình luận tiếng Anh và không vi phạm nội dung.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=kKxi-OlBD5s",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": false,
+  "ly_do": "Video chủ yếu có người nói trước máy quay.",
+  "luat": 2512,
+  "de_gay": "",
+  "luc": "2026-12-28T22:52:07",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video chủ yếu có người nói trước máy quay.",
+   "diem": 5,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "talking_head",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  }
+ },
+ "UCaUeobrwnhpLJHqs92_JRGg": {
+  "cid": "UCaUeobrwnhpLJHqs92_JRGg",
+  "handle": "@thenurserynurse",
+  "ten": "The Nursery Nurse",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "skit nhà trẻ / phụ huynh",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 5,
+    "cat_phim_tv": false,
+    "chu_de_lon": "hai",
+    "ngach_nho": "skit nhà trẻ / phụ huynh",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "THAT'S FAVOURITISM! Giáo viên nhà trẻ gọi một bé là Pompom trước mặt phụ huynh khác.",
+    "goi_y_caption": "When one kid gets a nickname and the other mom notices 😂 #skit #relatable #nursery #funny",
+    "ly_do": "Clip hài đóng vai về tình huống ở nhà trẻ, không có watermark hay nội dung vi phạm.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=Ycko1NsEips",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Clip hài đóng vai về tình huống ở nhà trẻ, không có watermark hay nội dung vi phạm.",
+  "luat": 2512,
+  "de_gay": "",
+  "luc": "2026-12-28T22:52:07",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Clip hài đóng vai về tình huống ở nhà trẻ, không có watermark hay nội dung vi phạm.",
+   "diem": 5,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "other",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  }
+ },
+ "UCePxZlCv8PnI2Xju4LTewGw": {
+  "cid": "UCePxZlCv8PnI2Xju4LTewGw",
+  "handle": "@onething_animation",
+  "ten": "OneThing Animation",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "skibidi toilet meme animation",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 4,
+    "cat_phim_tv": false,
+    "chu_de_lon": "hai",
+    "ngach_nho": "skibidi toilet meme animation",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Nhân vật Speakerman tạo dáng hài hước trên nền trắng",
+    "goi_y_caption": "When Speakerboy and Speakerman link up #skibiditoilet #meme",
+    "ly_do": "Video hoạt hình 3D chế Skibidi Toilet ngắn, không có watermark hay nội dung vi phạm.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=a6uX7fCAxDg",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video hoạt hình 3D chế Skibidi Toilet ngắn, không có watermark hay nội dung vi phạm.",
+  "luat": 2512,
+  "de_gay": "",
+  "luc": "2026-12-28T22:52:07",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video hoạt hình 3D chế Skibidi Toilet ngắn, không có watermark hay nội dung vi phạm.",
+   "diem": 4,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCcI9wgP_3FST6irs1O7d0ag": {
+  "cid": "UCcI9wgP_3FST6irs1O7d0ag",
+  "handle": "@UniqueDaily",
+  "ten": "Unique Daily",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "packing school lunch parody with mini toys",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "hai",
+    "ngach_nho": "packing school lunch parody with mini toys",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Hộp cơm trưa giả làm từ đồ chơi mini với lời thoại châm biếm.",
+    "goi_y_caption": "Packing my son the healthiest school lunch ever 😂",
+    "ly_do": "Video hài hước quay cảnh chuẩn bị hộp cơm trưa bằng đồ chơi mini kèm giọng lồng tiếng châm biếm.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=JSLyJWXqexw",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video hài hước quay cảnh chuẩn bị hộp cơm trưa bằng đồ chơi mini kèm giọng lồng tiếng châm biếm.",
+  "luat": 2512,
+  "de_gay": "",
+  "luc": "2026-12-28T22:53:56",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video hài hước quay cảnh chuẩn bị hộp cơm trưa bằng đồ chơi mini kèm giọng lồng tiếng châm biếm.",
+   "diem": 6,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "pov",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  }
+ },
+ "UC-EofZZxyTEEiUZAej4gO2A": {
+  "cid": "UC-EofZZxyTEEiUZAej4gO2A",
+  "handle": "@HkRcToys",
+  "ten": "Hk Rc Toys",
+  "diem": null,
+  "chu_de_lon": "xe / may moc",
+  "ngach_nho": "xe mo hinh RC",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "xe mo hinh RC",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người đàn ông mở nắp capo chiếc xe RC Toyota KE30 đỏ lộ ra khoang máy siêu chi tiết",
+    "goi_y_caption": "That miniature Toyota KE30 detail is insane 🤯",
+    "ly_do": "Video quay thật mô hình xe RC Toyota KE30 cực kỳ chi tiết, không cần lời thoại, không watermark hay vi phạm.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=4L9SUrQvAqw",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video quay thật mô hình xe RC Toyota KE30 cực kỳ chi tiết, không cần lời thoại, không watermark hay vi phạm.",
+  "luat": 2512,
+  "de_gay": "",
+  "luc": "2026-12-28T22:53:56",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay thật mô hình xe RC Toyota KE30 cực kỳ chi tiết, không cần lời thoại, không watermark hay vi phạm.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCFShCf3OOZMgpexu4fLFJGA": {
+  "cid": "UCFShCf3OOZMgpexu4fLFJGA",
+  "handle": "@DrinnShorts",
+  "ten": "Drinn Shorts",
+  "diem": null,
+  "chu_de_lon": "khoa hoc / su that",
+  "ngach_nho": "poppy playtime lore",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 5,
+    "cat_phim_tv": false,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "poppy playtime lore",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Did you know Miss Gracie pushed Lily Love Braids too far?",
+    "goi_y_caption": "Miss Gracie pushed Lily Love Braids too far #poppyplaytime #gaming #lore",
+    "ly_do": "Video hoạt hình 3D kể chuyện game Poppy Playtime bằng tiếng Anh, không vi phạm tiêu chuẩn nhưng có đoạn kêu gọi like và subscribe.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=QmgP5TQQfCc",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video hoạt hình 3D kể chuyện game Poppy Playtime bằng tiếng Anh, không vi phạm tiêu chuẩn nhưng có đoạn kêu gọi like và subscribe.",
+  "luat": 2512,
+  "de_gay": "",
+  "luc": "2026-12-28T22:53:56",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video hoạt hình 3D kể chuyện game Poppy Playtime bằng tiếng Anh, không vi phạm tiêu chuẩn nhưng có đoạn kêu gọi like và subscribe.",
+   "diem": 5,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCCQmahrJvoEd66PDjVVcnpQ": {
+  "cid": "UCCQmahrJvoEd66PDjVVcnpQ",
+  "handle": "@HealthCartoons",
+  "ten": "Health Cartoons",
+  "diem": null,
+  "chu_de_lon": "me va be",
+  "ngach_nho": "hoạt hình so sánh em bé",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "me va be",
+    "ngach_nho": "hoạt hình so sánh em bé",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Hai bé sinh đôi cùng ngày nhưng tính cách hoàn toàn trái ngược khiến mẹ bất lực",
+    "goi_y_caption": "High-need vs low-need twins in a nutshell 😂 Which one was your baby? #parenting #twins #momlife #relatable",
+    "ly_do": "Hoạt hình gốc hài hước về chủ đề nuôi con, tiếng Anh dễ hiểu, không có vi phạm hay watermark lớn.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=rqcMJEvgZJI",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Hoạt hình gốc hài hước về chủ đề nuôi con, tiếng Anh dễ hiểu, không có vi phạm hay watermark lớn.",
+  "luat": 2512,
+  "de_gay": "",
+  "luc": "2026-12-28T22:53:56",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Hoạt hình gốc hài hước về chủ đề nuôi con, tiếng Anh dễ hiểu, không có vi phạm hay watermark lớn.",
+   "diem": 6,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  }
+ },
+ "UCUxF49uFxanV5tNV4G4enoQ": {
+  "cid": "UCUxF49uFxanV5tNV4G4enoQ",
+  "handle": "@totalmoviequiz-shorts",
+  "ten": "TOTAL MOVIE QUIZ Shorts",
+  "diem": null,
+  "chu_de_lon": "lich su",
+  "ngach_nho": "tiến hóa nhân vật Tails (Sonic)",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": true,
+    "de_gay": true,
+    "ly_do_gay": "Dùng cảnh phim và hoạt hình bản quyền của hãng lớn không có bình luận.",
+    "chu_de_lon": "lich su",
+    "ngach_nho": "tiến hóa nhân vật Tails (Sonic)",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Cảnh hoạt hình Sonic & Tails năm 1993 chuyển nhịp theo nhạc Bad Romance.",
+    "goi_y_caption": "Which version of Tails is your favorite? 1993 to 2027! #sonic #tails #evolution",
+    "ly_do": "Video tổng hợp quá trình tiến hóa của nhân vật Tails qua các thời kỳ phim và hoạt hình, dễ xem và không vi phạm nội dung.",
+    "url": "https://www.youtube.com/watch?v=EkFQ2UTmtNc",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": false,
+  "ly_do": "Cảnh cắt từ phim hoặc chương trình truyền hình.",
+  "luat": 2512,
+  "de_gay": "Dùng cảnh phim và hoạt hình bản quyền của hãng lớn không có bình luận.",
+  "luc": "2026-12-28T22:53:56",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Cảnh cắt từ phim hoặc chương trình truyền hình.",
+   "diem": 6,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "compilation",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCKzpkt-fhhvd6JWgpp7i2bA": {
+  "cid": "UCKzpkt-fhhvd6JWgpp7i2bA",
+  "handle": "@ToyFold",
+  "ten": "ToyFold",
+  "diem": null,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "gấp máy bay giấy",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 4,
+    "cat_phim_tv": false,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "gấp máy bay giấy",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "de_gay": false,
+    "ly_do_gay": "",
+    "hook_3s": "Ném máy bay giấy cắm vào thân cây tạo làn khói xanh",
+    "goi_y_caption": "The world's most powerful paper airplane! ✈️🔥",
+    "ly_do": "Video thực tế không vi phạm, có đoạn mở đầu gây tò mò nhưng phần hướng dẫn gấp giấy phía sau hơi ngắn và chưa hoàn chỉnh.",
+    "url": "https://www.youtube.com/watch?v=824ZuMlosXs",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video thực tế không vi phạm, có đoạn mở đầu gây tò mò nhưng phần hướng dẫn gấp giấy phía sau hơi ngắn và chưa hoàn chỉnh.",
+  "luat": 2512,
+  "de_gay": "",
+  "luc": "2026-12-28T22:53:56",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video thực tế không vi phạm, có đoạn mở đầu gây tò mò nhưng phần hướng dẫn gấp giấy phía sau hơi ngắn và chưa hoàn chỉnh.",
+   "diem": 4,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UC7hOthBP3obnqwpxXoCtAlw": {
+  "cid": "UC7hOthBP3obnqwpxXoCtAlw",
+  "handle": "@funnyanimals7-n9v",
+  "ten": "  Funny shorts ",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "hoạt hình 3D hài hước",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 3,
+    "cat_phim_tv": false,
+    "chu_de_lon": "hai",
+    "ngach_nho": "hoạt hình 3D hài hước",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Cô bé hoạt hình đút trứng đỏ cho bò ăn",
+    "goi_y_caption": "Wait for what came out 😂 #cartoon #funny #animals",
+    "ly_do": "Hoạt hình 3D ngắn hài hước không lời, không vi phạm quy định nhưng chất lượng đồ họa đơn giản nên khó giữ chân người xem.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=d713ooQrUZc",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Hoạt hình 3D ngắn hài hước không lời, không vi phạm quy định nhưng chất lượng đồ họa đơn giản nên khó giữ chân người xem.",
+  "luat": 2512,
+  "de_gay": "",
+  "luc": "2026-12-28T22:53:56",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Hoạt hình 3D ngắn hài hước không lời, không vi phạm quy định nhưng chất lượng đồ họa đơn giản nên khó giữ chân người xem.",
+   "diem": 3,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCr4PhHKWwgw3NQSfGI0LOUA": {
+  "cid": "UCr4PhHKWwgw3NQSfGI0LOUA",
+  "handle": "@Bummer28",
+  "ten": "Bummer",
+  "diem": null,
+  "chu_de_lon": "nghe thuat / thu cong",
+  "ngach_nho": "hoạt hình Roblox kể chuyện",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "hoạt hình Roblox kể chuyện",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "In this world, I thought removing my ankle weights had made me the strongest fighter alive.",
+    "goi_y_caption": "He thought he was strong until Grandpa handed him the Infinity weight 😳 #roblox #story #animation",
+    "ly_do": "Hoạt hình Roblox kể chuyện bằng tiếng Anh có phụ đề, không watermark, không vi phạm và an toàn để đăng lại.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=3yQg1ms3e-w",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Hoạt hình Roblox kể chuyện bằng tiếng Anh có phụ đề, không watermark, không vi phạm và an toàn để đăng lại.",
+  "luat": 2512,
+  "de_gay": "",
+  "luc": "2026-12-28T22:53:56",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Hoạt hình Roblox kể chuyện bằng tiếng Anh có phụ đề, không watermark, không vi phạm và an toàn để đăng lại.",
+   "diem": 6,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  }
+ },
+ "UCUf_pmu0u5DjXi7scKq4rJg": {
+  "cid": "UCUf_pmu0u5DjXi7scKq4rJg",
+  "handle": "@ragoonblox",
+  "ten": "Ragoon",
+  "diem": null,
+  "chu_de_lon": "khoa hoc / su that",
+  "ngach_nho": "Roblox story animation",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "Roblox story animation",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "In my town, we've been torturing an angel for 40 years.",
+    "goi_y_caption": "They hid the truth beneath the cathedral for 40 years... #roblox #story #animation",
+    "ly_do": "Hoạt hình kể chuyện Roblox bằng tiếng Anh, cốt truyện hấp dẫn, không dính watermark hay vi phạm.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=n-C5d4YWcJo",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Hoạt hình kể chuyện Roblox bằng tiếng Anh, cốt truyện hấp dẫn, không dính watermark hay vi phạm.",
+  "luat": 2512,
+  "de_gay": "",
+  "luc": "2026-12-28T22:53:56",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Hoạt hình kể chuyện Roblox bằng tiếng Anh, cốt truyện hấp dẫn, không dính watermark hay vi phạm.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  }
+ },
+ "UCXwkePBT_cCVRh3ctGfq3Fw": {
+  "cid": "UCXwkePBT_cCVRh3ctGfq3Fw",
+  "handle": "@JustStudsStudios",
+  "ten": "JustStuds",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "roblox animated story",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "de_gay": false,
+    "ly_do_gay": "",
+    "chu_de_lon": "hai",
+    "ngach_nho": "roblox animated story",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "In this world everyone can see their death, and mine is holding my backpack.",
+    "goi_y_caption": "He was never my death... wait for the plot twist 💀❤️",
+    "ly_do": "Hoạt hình kiểu Roblox kể chuyện bằng tiếng Anh có mở đầu cuốn hút, cốt truyện cảm động và cú twist bất ngờ, không dính watermark hay vi phạm.",
+    "url": "https://www.youtube.com/watch?v=Waz6iuE9onI",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Hoạt hình kiểu Roblox kể chuyện bằng tiếng Anh có mở đầu cuốn hút, cốt truyện cảm động và cú twist bất ngờ, không dính watermark hay vi phạm.",
+  "luat": 2512,
+  "de_gay": "",
+  "luc": "2026-12-28T22:55:38",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Hoạt hình kiểu Roblox kể chuyện bằng tiếng Anh có mở đầu cuốn hút, cốt truyện cảm động và cú twist bất ngờ, không dính watermark hay vi phạm.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  }
+ },
+ "UCK4aWEzSsv5sOD-OfHF01vg": {
+  "cid": "UCK4aWEzSsv5sOD-OfHF01vg",
+  "handle": "@girlswithfarts",
+  "ten": "girlswithfarts",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "trò đùa cặp đôi",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 4,
+    "cat_phim_tv": false,
+    "chu_de_lon": "hai",
+    "ngach_nho": "trò đùa cặp đôi",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Cô gái cúi xuống trước mặt bạn trai để gây chú ý",
+    "goi_y_caption": "When you really need his attention 😂",
+    "ly_do": "Clip trò đùa hài hước ngắn giữa cặp đôi, không vi phạm quy định.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=Y8Tdbq1det4",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Clip trò đùa hài hước ngắn giữa cặp đôi, không vi phạm quy định.",
+  "luat": 2512,
+  "de_gay": "",
+  "luc": "2026-12-28T22:55:38",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Clip trò đùa hài hước ngắn giữa cặp đôi, không vi phạm quy định.",
+   "diem": 4,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "pov",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UC44DGM3mKQlY7MdeBh0MDSg": {
+  "cid": "UC44DGM3mKQlY7MdeBh0MDSg",
+  "handle": "@Ghallyy",
+  "ten": "Ghally",
+  "diem": null,
+  "chu_de_lon": "satisfying",
+  "ngach_nho": "roblox story",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "roblox story",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "In this world, when you turn 10, they lock you outside for one night",
+    "goi_y_caption": "In this world, you get locked outside for one night when you turn 10 🌌 #roblox #robloxstory #storytime",
+    "ly_do": "Hoạt hình kể chuyện Roblox có cốt truyện cuốn hút, hình ảnh rõ nét, không vi phạm quy định.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=I7-77ibADFI",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Hoạt hình kể chuyện Roblox có cốt truyện cuốn hút, hình ảnh rõ nét, không vi phạm quy định.",
+  "luat": 2512,
+  "de_gay": "",
+  "luc": "2026-12-28T22:55:38",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Hoạt hình kể chuyện Roblox có cốt truyện cuốn hút, hình ảnh rõ nét, không vi phạm quy định.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  }
+ },
+ "UCkr1aZ2ROxYvKqP-qneaWQg": {
+  "cid": "UCkr1aZ2ROxYvKqP-qneaWQg",
+  "handle": "@TomatoG",
+  "ten": "Tomato",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "game kinh di hai",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "hai",
+    "ngach_nho": "game kinh di hai",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "I told you guys 2am is when it gets freaky",
+    "goi_y_caption": "When the anomaly is literally called HUGE MAN #gaming #funny #imonobservationduty",
+    "ly_do": "Clip chơi game kinh dị hài hước, không vi phạm và dễ gây cười cho người xem.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=edVx3qCjAUc",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Clip chơi game kinh dị hài hước, không vi phạm và dễ gây cười cho người xem.",
+  "luat": 2512,
+  "de_gay": "",
+  "luc": "2026-12-28T22:55:38",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Clip chơi game kinh dị hài hước, không vi phạm và dễ gây cười cho người xem.",
+   "diem": 6,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "pov",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  }
+ },
+ "UC-UShwSJaTeNq9pD-PxwGGQ": {
+  "cid": "UC-UShwSJaTeNq9pD-PxwGGQ",
+  "handle": "@KittyPuzzle",
+  "ten": "Kitty Puzzle",
+  "diem": null,
+  "chu_de_lon": "satisfying",
+  "ngach_nho": "cắt gỗ bằng máy cưa ASMR",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "cắt gỗ bằng máy cưa ASMR",
+    "kieu_noi_dung": "asmr",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Lưỡi cưa bắt đầu cắt miếng gỗ in hình hai chiếc nĩa dính liền.",
+    "goi_y_caption": "Wait for the final cut... so satisfying! #woodworking #asmr #satisfying",
+    "ly_do": "Video cắt gỗ ASMR thật, không lời thoại, không watermark và an toàn để đăng lại.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=_d65qSo_kDg",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video cắt gỗ ASMR thật, không lời thoại, không watermark và an toàn để đăng lại.",
+  "luat": 2512,
+  "de_gay": "",
+  "luc": "2026-12-28T22:55:38",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video cắt gỗ ASMR thật, không lời thoại, không watermark và an toàn để đăng lại.",
+   "diem": 6,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "asmr",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCj91QGEkLGEhRMgde4fHy5Q": {
+  "cid": "UCj91QGEkLGEhRMgde4fHy5Q",
+  "handle": "@SambuchaHighlights",
+  "ten": "Sambucha Highlights",
+  "diem": null,
+  "chu_de_lon": "khoa hoc / su that",
+  "ngach_nho": "so sanh nhan vat hoat hinh",
+  "faceless": false,
+  "co_watermark": false,
+  "vi_pham": [
+   "talking_head"
+  ],
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 4,
+    "cat_phim_tv": false,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "so sanh nhan vat hoat hinh",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking_head"
+    ],
+    "hook_3s": "Do you prefer the original character or their redesign?",
+    "goi_y_caption": "",
+    "ly_do": "Video là dạng talking-head cá nhân bình luận trước camera.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=Svfb27mSjso",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": false,
+  "ly_do": "Video chủ yếu có người nói trước máy quay.",
+  "luat": 2512,
+  "de_gay": "",
+  "luc": "2026-12-28T22:55:38",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video chủ yếu có người nói trước máy quay.",
+   "diem": 4,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "talking_head",
+    "vi_pham": [
+     "talking_head"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UC1BDC4hCtVkkBtl23tezmuA": {
+  "cid": "UC1BDC4hCtVkkBtl23tezmuA",
+  "handle": "@TrollyAnimates",
+  "ten": "Trolly",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "hoat hinh Roblox ke chuyen karma gia dinh",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "hai",
+    "ngach_nho": "hoat hinh Roblox ke chuyen karma gia dinh",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "My stepdad made me sleep in the garage so his son could have my room, not knowing whose house it was.",
+    "goi_y_caption": "He really thought it was his house 😭 #storytime #karma #roblox #animatedstory",
+    "ly_do": "Hoạt hình 3D phong cách Roblox gốc kể chuyện trả đũa/karma có hook mạnh và cái kết thỏa mãn, không vi phạm quy định.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=flVlHhux9iE",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Hoạt hình 3D phong cách Roblox gốc kể chuyện trả đũa/karma có hook mạnh và cái kết thỏa mãn, không vi phạm quy định.",
+  "luat": 2512,
+  "de_gay": "",
+  "luc": "2026-12-28T22:55:38",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Hoạt hình 3D phong cách Roblox gốc kể chuyện trả đũa/karma có hook mạnh và cái kết thỏa mãn, không vi phạm quy định.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  }
+ },
+ "UCUP5Noh25PEBT4Cnw2XUUlw": {
+  "cid": "UCUP5Noh25PEBT4Cnw2XUUlw",
+  "handle": "@Kapil.dangimp39",
+  "ten": "Kapil Dangi ",
+  "diem": null,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "uốn thẳng thanh sắt bằng máy kéo",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 5,
+    "cat_phim_tv": false,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "uốn thẳng thanh sắt bằng máy kéo",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Đặt thanh sắt cong lên lon thiếc trước bánh máy kéo",
+    "goi_y_caption": "Work smarter, not harder! Straightening bent metal with a tractor #diy #lifehack #tractor",
+    "ly_do": "Video thực tế, không watermark, dễ hiểu qua hình ảnh, mẹo dùng máy kéo cán thẳng thanh sắt.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=12IHkaSVS6k",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video thực tế, không watermark, dễ hiểu qua hình ảnh, mẹo dùng máy kéo cán thẳng thanh sắt.",
+  "luat": 2512,
+  "de_gay": "",
+  "luc": "2026-12-28T22:55:38",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video thực tế, không watermark, dễ hiểu qua hình ảnh, mẹo dùng máy kéo cán thẳng thanh sắt.",
+   "diem": 5,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCA5pIGnj8bf_Kz-5GowNatQ": {
+  "cid": "UCA5pIGnj8bf_Kz-5GowNatQ",
+  "handle": "@AlievRobloxx",
+  "ten": "Aliev",
+  "diem": null,
+  "chu_de_lon": "nghe thuat / thu cong",
+  "ngach_nho": "roblox story animation",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "roblox story animation",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": true,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "In this world, the color of your blood decides your whole life. Mine is black.",
+    "goi_y_caption": "What color would your blood be? #roblox #story #viral",
+    "ly_do": "Truyện hoạt hình Roblox có mở đầu cuốn hút, cốt truyện rõ ràng và cái kết ý nghĩa, không vi phạm chính sách.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=NQ2wNCqRM9o",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Truyện hoạt hình Roblox có mở đầu cuốn hút, cốt truyện rõ ràng và cái kết ý nghĩa, không vi phạm chính sách.",
+  "luat": 2512,
+  "de_gay": "",
+  "luc": "2026-12-28T22:55:38",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Truyện hoạt hình Roblox có mở đầu cuốn hút, cốt truyện rõ ràng và cái kết ý nghĩa, không vi phạm chính sách.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  }
+ },
+ "UCTCem0I45kctppudoTrRqFA": {
+  "cid": "UCTCem0I45kctppudoTrRqFA",
+  "handle": "@chadspot",
+  "ten": "Chad Spot",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "Roblox gaming fail",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 4,
+    "cat_phim_tv": false,
+    "chu_de_lon": "hai",
+    "ngach_nho": "Roblox gaming fail",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Player pulls units with text 'I GOT COOKED' then 'WAIT FOR IT..'",
+    "goi_y_caption": "Risking a 0.25% Savior trait just for this to happen...",
+    "ly_do": "Video quay màn hình game Roblox hài hước, không vi phạm quy tắc nhưng khá kén người xem ngoài cộng đồng game.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=CqgQrvCx1XI",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video quay màn hình game Roblox hài hước, không vi phạm quy tắc nhưng khá kén người xem ngoài cộng đồng game.",
+  "luat": 2512,
+  "de_gay": "",
+  "luc": "2026-12-28T22:55:59",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay màn hình game Roblox hài hước, không vi phạm quy tắc nhưng khá kén người xem ngoài cộng đồng game.",
+   "diem": 4,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCmweC5lvnztm3jhcCVMLhNw": {
+  "cid": "UCmweC5lvnztm3jhcCVMLhNw",
+  "handle": "@shareyour3dprints",
+  "ten": "Shareyour3Dprints",
+  "diem": null,
+  "chu_de_lon": "nghe thuat / thu cong",
+  "ngach_nho": "in 3d tuong kich thuoc that",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "in 3d tuong kich thuoc that",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A man stands next to a towering life-size Black Myth: Wukong statue.",
+    "goi_y_caption": "This life-size 3D-printed Wukong statue is unreal #3dprinting #wukong #sculpture",
+    "ly_do": "Video ngắn gọn, không watermark, khoe rõ quá trình in 3D và thành phẩm tượng Ngộ Không kích thước thật rất ấn tượng.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=6RgCQrwSiaE",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": true,
+  "ly_do": "Video ngắn gọn, không watermark, khoe rõ quá trình in 3D và thành phẩm tượng Ngộ Không kích thước thật rất ấn tượng.",
+  "luat": 2512,
+  "de_gay": "",
+  "luc": "2026-12-28T22:55:59",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video ngắn gọn, không watermark, khoe rõ quá trình in 3D và thành phẩm tượng Ngộ Không kích thước thật rất ấn tượng.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCEeaCqrmoT5YadJTjsB_19w": {
+  "cid": "UCEeaCqrmoT5YadJTjsB_19w",
+  "handle": "@itszeladriel",
+  "ten": "zeladriel",
+  "diem": null,
+  "chu_de_lon": "hai",
+  "ngach_nho": "AI comedy skit",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "realistic-looking AI-generated footage"
+  ],
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 3,
+    "cat_phim_tv": false,
+    "chu_de_lon": "hai",
+    "ngach_nho": "AI comedy skit",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "realistic-looking AI-generated footage"
+    ],
+    "hook_3s": "IShowSpeed and Ronaldo dipping ice cream cones in green sauce",
+    "goi_y_caption": "Never use your phone while eating! #ishowspeed #ronaldo #funny",
+    "ly_do": "Video tạo bằng AI giả người thật (IShowSpeed và Ronaldo) với đồ vật và biểu cảm thiếu tự nhiên.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=yyD_KmuFBZI",
+    "nguon": "agy_neon"
+   }
+  ],
+  "dat": false,
+  "ly_do": "Video tạo bằng AI giả người thật (IShowSpeed và Ronaldo) với đồ vật và biểu cảm thiếu tự nhiên.",
+  "luat": 2512,
+  "de_gay": "",
+  "luc": "2026-12-28T22:55:59",
+  "gemini4": {
+   "dat": false,
+   "ly_do": "Video tạo bằng AI giả người thật (IShowSpeed và Ronaldo) với đồ vật và biểu cảm thiếu tự nhiên.",
+   "diem": 3,
+   "tho": {
+    "dat": false,
+    "kieu_noi_dung": "other",
+    "vi_pham": [
+     "realistic-looking AI-generated footage"
+    ],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  }
+ },
+ "UCbFMdR3Ba_pe3L4QWYprb_g": {
+  "cid": "UCbFMdR3Ba_pe3L4QWYprb_g",
+  "handle": "@realzemospotz",
+  "ten": "Zemo Spotz",
+  "dat": true,
+  "diem": 6.5,
+  "chu_de_lon": "hai",
+  "ngach_nho": "funny fail",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Grandpa tries to enter the train but gets his stick stuck in the doors.",
+  "goi_y_caption": "Poor grandpa! 😭 Would you have helped him? #fail #funny #shorts",
+  "ly_do": "Video hài hước về tình huống đời thường, dễ thu hút người xem trên TikTok.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Clip hài tình huống vợ chồng dễ hiểu, không vi phạm và có cú chốt bất ngờ.",
+   "diem": 6,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "other",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "nguoi_my": {
+   "diem": 4.0,
+   "ly_do": "Các bình luận chủ yếu là tiếng Anh ngắn, biểu tượng cảm xúc và không có dấu hiệu đặc trưng của một khu vực cụ thể.",
+   "so_bl": 8
+  },
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "hai",
+    "ngach_nho": "funny fail",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Grandpa tries to enter the train but gets his stick stuck in the doors.",
+    "goi_y_caption": "Poor grandpa! 😭 Would you have helped him? #fail #funny #shorts",
+    "ly_do": "Video hài hước về tình huống đời thường, dễ thu hút người xem trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=st27Ncc1v9g",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "hai",
+    "ngach_nho": "prank",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The wife tries to get revenge on her husband but it backfires in a funny way.",
+    "goi_y_caption": "He always has a plan B! 😂💀 #prank #funny #couples #revenge #fail",
+    "ly_do": "Video có nội dung hài hước, tình huống bất ngờ và dễ thu hút người xem trên TikTok.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=m5JUGr4bYjs",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-28T23:02:36"
+ },
+ "UC3_GsBiAvCzRYIcS_qmAE2Q": {
+  "cid": "UC3_GsBiAvCzRYIcS_qmAE2Q",
+  "handle": "@rocksforthespirit",
+  "ten": "Rocks for the Spirit",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "nghe thuat / thu cong",
+  "ngach_nho": "crystal hunting",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "The video starts with a close-up of a person digging in the dirt and finding a large crystal, which is visually engaging.",
+  "goi_y_caption": "Unearthing a hidden treasure! 💎✨ Who knew what was buried in the dark? #crystalhunting #treasure #discovery #nature",
+  "ly_do": "Video có nội dung thú vị, hình ảnh rõ nét và quá trình tìm kiếm khoáng vật thu hút người xem.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay thật các mẫu tinh thể đẹp mắt với cảnh núi non tuyệt đẹp, không có watermark hay vi phạm.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "nguoi_my": {
+   "diem": null,
+   "ly_do": "chỉ đọc được 0 bình luận",
+   "so_bl": 0
+  },
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "crystal hunting",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video starts with a close-up of a person digging in the dirt and finding a large crystal, which is visually engaging.",
+    "goi_y_caption": "Unearthing a hidden treasure! 💎✨ Who knew what was buried in the dark? #crystalhunting #treasure #discovery #nature",
+    "ly_do": "Video có nội dung thú vị, hình ảnh rõ nét và quá trình tìm kiếm khoáng vật thu hút người xem.",
+    "url": "https://www.youtube.com/watch?v=OE-a1U9wrp8",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "crystal collecting",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video immediately shows a stunning, high-quality crystal against a beautiful mountain backdrop.",
+    "goi_y_caption": "Which one is your favorite? 💎🏔️ #crystals #geology #nature #satisfying #minerals",
+    "ly_do": "Video có hình ảnh đẹp, chất lượng cao và nội dung thỏa mãn thị giác, rất phù hợp để thu hút người xem trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=ufLsQgzPxl8",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-28T23:07:15"
+ },
+ "UCRomDcRcvd3-jjTGSkcviag": {
+  "cid": "UCRomDcRcvd3-jjTGSkcviag",
+  "handle": "@shrkco",
+  "ten": "Wilderness Jeff",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "meo vat / DIY",
+  "ngach_nho": "rock cutting",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "The inside of this rock I found is so amazing you might never even need to scroll on social media again.",
+  "goi_y_caption": "I can't believe what was hiding inside this rock! 💎✨ #geode #rockhounding #satisfying #nature #crystals",
+  "ly_do": "Video có nội dung gây tò mò, hình ảnh sắc nét và quá trình cắt đá rất thỏa mãn người xem.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay cận cảnh quá trình tìm và rửa một chiếc răng cá mập Megalodon trắng hiếm, nội dung thú vị và không có vi phạm.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "pov",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "nguoi_my": {
+   "diem": null,
+   "ly_do": "chỉ đọc được 0 bình luận",
+   "so_bl": 0
+  },
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "rock cutting",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The inside of this rock I found is so amazing you might never even need to scroll on social media again.",
+    "goi_y_caption": "I can't believe what was hiding inside this rock! 💎✨ #geode #rockhounding #satisfying #nature #crystals",
+    "ly_do": "Video có nội dung gây tò mò, hình ảnh sắc nét và quá trình cắt đá rất thỏa mãn người xem.",
+    "url": "https://www.youtube.com/watch?v=PBX7GMaldMQ",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "fossil hunting",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video starts with a close-up of a rare white Megalodon tooth being discovered in the sand, immediately grabbing the viewer's attention.",
+    "goi_y_caption": "Found a RARE white Megalodon tooth! 🦈✨ #megalodon #fossilhunting #sharktooth #florida #treasurehunting",
+    "ly_do": "Video có nội dung thú vị, gây tò mò về việc tìm kiếm hóa thạch hiếm, dễ thu hút người xem trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=Crfi3xlA0-8",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-28T23:08:07"
  }
 }

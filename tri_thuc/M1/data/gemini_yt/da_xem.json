@@ -69588,8 +69588,8 @@
   "cid": "UCvfqpaehdaqtkXPNhvJRyGA",
   "handle": "@DashCamOwnersAustralia",
   "ten": "Dash Cam Owners Australia",
-  "dat": false,
-  "diem": 6.5,
+  "dat": true,
+  "diem": 8.0,
   "chu_de_lon": "xe / may moc",
   "ngach_nho": "dashcam traffic violations",
   "faceless": true,
@@ -69598,8 +69598,8 @@
    "dangerous footage"
   ],
   "hook_3s": "Cyclists riding through a red light captured on dashcam.",
-  "goi_y_caption": "Red lights apply to cyclists too! 🚲🚦 #dashcam #traffic #cyclists",
-  "ly_do": "Video ghi lại cảnh lái xe lao xuống sông ngập nước nguy hiểm.",
+  "goi_y_caption": "Red lights apply to everyone on the road! 🚴‍♂️ #dashcam #traffic #cyclists",
+  "ly_do": "Video ghi lại tình huống giao thông thực tế từ camera hành trình, phù hợp phát triển kênh.",
   "gemini4": {
    "dat": true,
    "ly_do": "Clip dashcam thuc te xe lao xuong song ngap, tinh huong kich tinh de hut view.",
@@ -69686,7 +69686,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:31:50"
+  "luc": "2026-12-26T22:32:57"
  },
  "UC2vPsHEQ86SooeHEL0MPnWw": {
   "cid": "UC2vPsHEQ86SooeHEL0MPnWw",
@@ -69758,16 +69758,16 @@
   "cid": "UC5Hmh4CCBALqOfT0uaenFdA",
   "handle": "@CozyVillageWhispers-son",
   "ten": "Cozy Village Whispers",
-  "dat": true,
+  "dat": false,
   "diem": 8.0,
   "chu_de_lon": "do an",
-  "ngach_nho": "bắt cá và chế biến món ăn đồng quê",
+  "ngach_nho": "bắt cá và nấu ăn",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "cảnh dòng sông cạn lộ ra đàn cá lớn",
-  "goi_y_caption": "Bắt cá khổng lồ nấu ăn cùng gia đình siêu hấp dẫn!",
-  "ly_do": "Video nấu ăn đồng quê bằng đồ hoạ AI sinh động, thu hút người xem tốt.",
+  "hook_3s": "cảnh dòng sông cạn lộ ra những con cá khổng lồ",
+  "goi_y_caption": "Bắt cá khủng ở sông cạn và nấu món ăn hấp dẫn cùng gia đình.",
+  "ly_do": "Ngách dễ gãy: Video sử dụng hình ảnh hoạt hình AI có thể bị giới hạn phân phối.",
   "gemini4": {
    "dat": true,
    "ly_do": "Video hoạt hình AI ấm áp, âm thanh ASMR bắt mắt và không vi phạm quy tắc.",
@@ -69780,7 +69780,7 @@
     "can_nghe_loi": false
    }
   },
-  "de_gay": "",
+  "de_gay": "Video sử dụng hình ảnh hoạt hình AI có thể bị giới hạn phân phối.",
   "luat": 2512,
   "videos": [
    {
@@ -69852,7 +69852,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:32:42"
+  "luc": "2026-12-26T22:33:37"
  },
  "UC6xBhF4QYIPPF2_-ExZzd2w": {
   "cid": "UC6xBhF4QYIPPF2_-ExZzd2w",
@@ -69861,13 +69861,13 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "quan su",
-  "ngach_nho": "military combat footage",
+  "ngach_nho": "đấu súng quân sự",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "",
-  "goi_y_caption": "Cartel rams a monster truck through army patrol.",
-  "ly_do": "Video quay cảnh quân sự thực tế, phù hợp làm nội dung faceless không vi phạm chính sách.",
+  "hook_3s": "cảnh đấu súng căng thẳng trên đường phố",
+  "goi_y_caption": "Xe bọc thép của cartel tông thẳng vào lực lượng quân đội",
+  "ly_do": "Video ghi lại cảnh đấu súng thực tế giữa quân đội và cartel, phù hợp với chủ đề quân sự.",
   "gemini4": null,
   "de_gay": "",
   "luat": 2512,
@@ -69919,7 +69919,7 @@
     "nguon": "none"
    }
   ],
-  "luc": "2026-12-26T22:33:55"
+  "luc": "2026-12-26T22:51:29"
  },
  "UCUKAa1d4unH1NpydfJSPZog": {
   "cid": "UCUKAa1d4unH1NpydfJSPZog",
@@ -69932,12 +69932,12 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Bật light saber hù dọa bà nội cực hài hước và lầy lội",
-  "goi_y_caption": "Top những khoảnh khắc light saber cười xỉu up xỉu down! #shorts #lightsaber #funny",
-  "ly_do": "Video hài hước tổng hợp các khoảnh khắc light saber giải trí tốt, không vi phạm chính sách.",
+  "hook_3s": "Ranking funniest light saber moments with grandma flashing",
+  "goi_y_caption": "Top funniest lightsaber moments that will make you laugh! 💀 #shorts",
+  "ly_do": "Video hài hước tổng hợp các khoảnh khắc lightsaber meme.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video tổng hợp 5 khoảnh khắc trượt patin hài hước kèm hiệu ứng âm thanh meme, không có watermark hay vi phạm.",
+   "ly_do": "Tổng hợp 5 khoảnh khắc trượt patin hài hước dạng bảng xếp hạng có meme và hiệu ứng âm thanh, không vi phạm tiêu chí và không có watermark.",
    "diem": 8,
    "tho": {
     "dat": true,
@@ -70019,7 +70019,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:34:39"
+  "luc": "2026-12-26T22:52:32"
  },
  "UCE9t6eRtO-r4ZTKmVPrnN-A": {
   "cid": "UCE9t6eRtO-r4ZTKmVPrnN-A",
@@ -70028,16 +70028,16 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "meo vat / DIY",
-  "ngach_nho": "nong nghiep doc dao",
+  "ngach_nho": "nong nghiep truyen thong",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Video mo dau bang hinh anh nguoi nong dan do ca vao ruong lua cung cau hoi thu vi.",
-  "goi_y_caption": "Nuoi ca trong ruong lua - Bi quyet nong nghiep co xua cua Trung Quoc #nongnghiep #khampha #shorts",
-  "ly_do": "Video noi dung ve nong nghiep doc dao, chat luong tot, phu hop de phat trien kenh TikTok.",
+  "hook_3s": "Video mo dau bang cau hoi thac mac va hinh anh tha ca vao ruong lua rat sinh dong",
+  "goi_y_caption": "Nuoi ca trong ruong lua - Nghe nong nghiep co xua day thu vi #farming #fish #thiennhien #meovat",
+  "ly_do": "Video noi dung nong nghiep thu vi, hinh anh ro net, phu hop reup TikTok.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Nội dung kiến thức nông nghiệp thú vị, hình ảnh thật dễ hiểu, có lồng tiếng tiếng Anh và không có watermark nặng.",
+   "ly_do": "Video quay thuc te cach trong va thu hoach mia trang giong nhu cay than go, noi dung thu vi va de len xu huong.",
    "diem": 8,
    "tho": {
     "dat": true,
@@ -70119,7 +70119,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:35:17"
+  "luc": "2026-12-26T22:53:40"
  },
  "UCkw0vFV0RbboQUWg4iM744w": {
   "cid": "UCkw0vFV0RbboQUWg4iM744w",
@@ -70260,20 +70260,20 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "quan su",
-  "ngach_nho": "Arma 3 gameplay",
+  "ngach_nho": "milsim arma 3 gameplay",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Game chiến sự Arma 3 góc nhìn ống ngắm bắn hạ mục tiêu.",
-  "goi_y_caption": "Độ chính xác cực cao trong Arma 3. #arma3 #quanxu",
-  "ly_do": "Video gameplay quân sự từ Arma 3 phù hợp làm kênh faceless.",
+  "hook_3s": "Tên lửa bắn trúng máy bay chiến đấu trên bầu trời.",
+  "goi_y_caption": "Một khoảnh khắc mãn nhãn trong Arma 3 khi máy bay bị tên lửa hạ gục. #quan #su #game #arma3 #shorts",
+  "ly_do": "Video gameplay mô phỏng quân sự chất lượng cao, phù hợp để phát triển kênh faceless.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video game Arma 3 góc nhìn ống ngắm nhiệt bắn tên lửa rõ nét, không có watermark hay lời thoại, không vi phạm quy tắc.",
-   "diem": 7,
+   "ly_do": "Clip game mô phỏng quân sự Arma 3 ngắn gọn, không lời, không vi phạm, có cảnh nổ nhưng nhịp chờ hơi chậm.",
+   "diem": 6,
    "tho": {
     "dat": true,
-    "kieu_noi_dung": "pov",
+    "kieu_noi_dung": "faceless_visual",
     "vi_pham": [],
     "co_watermark": false,
     "can_nghe_loi": false
@@ -70351,7 +70351,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:36:00"
+  "luc": "2026-12-26T22:56:41"
  },
  "UCp_o5yKduEDacPMAKpV8jwg": {
   "cid": "UCp_o5yKduEDacPMAKpV8jwg",
@@ -70483,15 +70483,15 @@
   "handle": "@DYKMediaa",
   "ten": "DYKM",
   "dat": true,
-  "diem": 8.5,
+  "diem": 8.0,
   "chu_de_lon": "quan su",
-  "ngach_nho": "artillery and military equipment",
+  "ngach_nho": "phao binh",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Quá trình nạp đạn và khai hỏa pháo tự hành Caesar diễn ra cực kỳ ấn tượng.",
-  "goi_y_caption": "Xem quy trình nạp đạn và khai hỏa pháo tự hành Caesar cực chuyên nghiệp! #military #technology #artillery",
-  "ly_do": "Video ngắn trình diễn vũ khí quân sự rõ nét, không vi phạm tiêu chuẩn nào.",
+  "hook_3s": "Qua trinh nap dan va khai hoa cua phao tu hanh Caesar.",
+  "goi_y_caption": "Suc manh phao tu hanh Caesar #military #technology #artillery",
+  "ly_do": "Video quan su hop le, khong co vi pham va phu hop reup TikTok.",
   "gemini4": {
    "dat": true,
    "ly_do": "Canh quay quan su that ve viec tha du xe thiet giap rat cuon hut, khong co watermark lon va khong vi pham quy tac.",
@@ -70576,26 +70576,26 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:36:31"
+  "luc": "2026-12-26T22:58:31"
  },
  "UCKSRz0GevsN30HDaz-ExKtw": {
   "cid": "UCKSRz0GevsN30HDaz-ExKtw",
   "handle": "@Kryptonian-8520",
   "ten": "Kryptonian",
   "dat": false,
-  "diem": 4.0,
-  "chu_de_lon": "me va be",
-  "ngach_nho": "kids and pets",
+  "diem": 8.0,
+  "chu_de_lon": "the thao",
+  "ngach_nho": "kayaking",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [
    "humiliating or dangerous footage of real children"
   ],
-  "hook_3s": "Học sinh đếm ngược để giáo viên đi trễ, và cái kết bất ngờ.",
-  "goi_y_caption": "Cú lừa đỉnh cao đến từ vị trí thầy giáo! 😂 #funny #shorts",
-  "ly_do": "Video quay trẻ em khóc và đang buồn, có thể gây tranh cãi về mặt quyền trẻ em.",
+  "hook_3s": "Things got serious when this kayaker flipped over",
+  "goi_y_caption": "Khoảnh khắc nghẹt thở khi chèo thuyền vượt thác #shorts #kayaking",
+  "ly_do": "Ngách dễ gãy: Video có sự xuất hiện của học sinh và trường học, có thể bị giới hạn nhẹ do bản quyền hình ảnh học đường.",
   "gemini4": null,
-  "de_gay": "Video có trẻ em làm nhân vật chính.",
+  "de_gay": "Video có sự xuất hiện của học sinh và trường học, có thể bị giới hạn nhẹ do bản quyền hình ảnh học đường.",
   "luat": 2512,
   "videos": [
    {
@@ -70669,7 +70669,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:36:43"
+  "luc": "2026-12-26T22:58:43"
  },
  "UCPziwO1v23xPp427UHM6jmQ": {
   "cid": "UCPziwO1v23xPp427UHM6jmQ",
@@ -70678,16 +70678,16 @@
   "dat": true,
   "diem": 8.0,
   "chu_de_lon": "hai",
-  "ngach_nho": "Sonic",
+  "ngach_nho": "vfx comedy",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Nhân vật Sonic xuất hiện và chạy qua lại hài hước.",
-  "goi_y_caption": "Sonic chạy trốn siêu tốc độ! #sonic #haihuoc",
-  "ly_do": "Video hoạt hình ngắn hài hước về Sonic, không vi phạm chính sách.",
+  "hook_3s": "Nhân vật hoạt hình Sonic xuất hiện vui nhộn",
+  "goi_y_caption": "Sonic và những người bạn hài hước trong nhà!",
+  "ly_do": "Video hoạt hình hài hước giải trí tốt, không vi phạm chính sách.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video ghép hiệu ứng hài hước ngắn với búp bê Squid Game, không có vi phạm và không dính watermark.",
+   "ly_do": "Video hai ngan dung VFX don gian khong vi pham, khong co watermark nen tang khac nhung chat luong edit kha cu va boi canh Viet Nam.",
    "diem": 5,
    "tho": {
     "dat": true,
@@ -70769,7 +70769,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-26T22:37:18"
+  "luc": "2026-12-26T22:59:28"
  },
  "UCRNO-SGEQfl0iVmQ6f8Y85g": {
   "cid": "UCRNO-SGEQfl0iVmQ6f8Y85g",
@@ -76537,7 +76537,7 @@
   "ten": "Tootin' Trains",
   "diem": null,
   "chu_de_lon": "xe / may moc",
-  "ngach_nho": "tau hoa hoi nuoc",
+  "ngach_nho": "tau hoa hoi nuoc giang sinh",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
@@ -76578,13 +76578,13 @@
    }
   ],
   "dat": true,
-  "ly_do": "Video quay thật tàu hỏa hơi nước trang trí Giáng sinh kèm âm thanh còi tàu chân thực, không watermark và không vi phạm.",
+  "ly_do": "Canh quay that tau hoa hoi nuoc trang tri Giang sinh dep mat, am thanh song dong va khong co watermark.",
   "luat": 2512,
   "de_gay": "",
-  "luc": "2026-12-27T22:50:31",
+  "luc": "2026-12-27T22:45:28",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video quay thật tàu hỏa hơi nước trang trí Giáng sinh kèm âm thanh còi tàu chân thực, không watermark và không vi phạm.",
+   "ly_do": "Canh quay that tau hoa hoi nuoc trang tri Giang sinh dep mat, am thanh song dong va khong co watermark.",
    "diem": 7,
    "tho": {
     "dat": true,
@@ -76601,7 +76601,7 @@
   "ten": "Flip Encounters 💸",
   "diem": null,
   "chu_de_lon": "meo vat / DIY",
-  "ngach_nho": "flea market flipping",
+  "ngach_nho": "flea market flipping / lego",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
@@ -76642,13 +76642,13 @@
    }
   ],
   "dat": true,
-  "ly_do": "Video POV săn đồ chơi hiếm ở chợ trời hấp dẫn, có phụ đề rõ ràng và không vi phạm.",
+  "ly_do": "Video góc nhìn thứ nhất săn đồ cũ và bộ LEGO hiếm giá rẻ, dễ xem và có tính giải trí cao.",
   "luat": 2512,
   "de_gay": "",
-  "luc": "2026-12-27T22:50:31",
+  "luc": "2026-12-27T22:45:28",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video POV săn đồ chơi hiếm ở chợ trời hấp dẫn, có phụ đề rõ ràng và không vi phạm.",
+   "ly_do": "Video góc nhìn thứ nhất săn đồ cũ và bộ LEGO hiếm giá rẻ, dễ xem và có tính giải trí cao.",
    "diem": 8,
    "tho": {
     "dat": true,
@@ -76665,7 +76665,7 @@
   "ten": "Dura Shorts",
   "diem": null,
   "chu_de_lon": "hai",
-  "ngach_nho": "ranking speaker moments",
+  "ngach_nho": "bass speaker moments",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
@@ -76706,14 +76706,14 @@
    }
   ],
   "dat": true,
-  "ly_do": "Video tổng hợp các khoảnh khắc loa bass hài hước và đã mắt, không dính vi phạm hay watermark nặng.",
+  "ly_do": "Clip tổng hợp các khoảnh khắc loa bass hài hước và đã mắt, không cần nghe lời, chỉ có chữ tên kênh nhỏ.",
   "luat": 2512,
   "de_gay": "",
-  "luc": "2026-12-27T22:50:31",
+  "luc": "2026-12-27T22:45:28",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video tổng hợp các khoảnh khắc loa bass hài hước và đã mắt, không dính vi phạm hay watermark nặng.",
-   "diem": 8,
+   "ly_do": "Clip tổng hợp các khoảnh khắc loa bass hài hước và đã mắt, không cần nghe lời, chỉ có chữ tên kênh nhỏ.",
+   "diem": 7,
    "tho": {
     "dat": true,
     "kieu_noi_dung": "compilation",
@@ -77006,7 +77006,7 @@
   "ten": "MadRush Domination",
   "diem": null,
   "chu_de_lon": "khoa hoc / su that",
-  "ngach_nho": "tau thuy vuot song lon",
+  "ngach_nho": "tau bien gap bao song lon",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
@@ -77047,13 +77047,13 @@
    }
   ],
   "dat": true,
-  "ly_do": "Video quay canh song than ap vao tau hang rat gay can, hinh anh that va khong vi pham.",
+  "ly_do": "Video tổng hợp cảnh tàu biển vượt sóng lớn cực kỳ kịch tính, quay thật, không watermark và dễ giữ chân người xem.",
   "luat": 2512,
   "de_gay": "",
-  "luc": "2026-12-27T22:52:22",
+  "luc": "2026-12-27T22:47:08",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video quay canh song than ap vao tau hang rat gay can, hinh anh that va khong vi pham.",
+   "ly_do": "Video tổng hợp cảnh tàu biển vượt sóng lớn cực kỳ kịch tính, quay thật, không watermark và dễ giữ chân người xem.",
    "diem": 8,
    "tho": {
     "dat": true,
@@ -77217,7 +77217,7 @@
   "ten": "DudeWhatever",
   "diem": null,
   "chu_de_lon": "the thao",
-  "ngach_nho": "ke chuyen bong ro 3D",
+  "ngach_nho": "NBA animated story",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
@@ -77258,13 +77258,13 @@
    }
   ],
   "dat": true,
-  "ly_do": "Video hoạt hình 3D kể chuyện Shaq bị ngáng chân, không vi phạm lỗi cứng nhưng có đoạn câu tương tác kêu gọi bấm subscribe YouTube ở giữa.",
+  "ly_do": "Video hoạt hình 3D kể chuyện bóng rổ Shaq bằng tiếng Anh, không vi phạm nhưng có đoạn câu tương tác.",
   "luat": 2512,
   "de_gay": "",
-  "luc": "2026-12-27T22:53:13",
+  "luc": "2026-12-27T22:47:08",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video hoạt hình 3D kể chuyện Shaq bị ngáng chân, không vi phạm lỗi cứng nhưng có đoạn câu tương tác kêu gọi bấm subscribe YouTube ở giữa.",
+   "ly_do": "Video hoạt hình 3D kể chuyện bóng rổ Shaq bằng tiếng Anh, không vi phạm nhưng có đoạn câu tương tác.",
    "diem": 5,
    "tho": {
     "dat": true,
@@ -81240,5 +81240,503 @@
    }
   ],
   "luc": "2026-12-27T23:43:33"
+ },
+ "UCGBMB-JtSnovAZeuDS-1ShQ": {
+  "cid": "UCGBMB-JtSnovAZeuDS-1ShQ",
+  "handle": "@bodyweightking-i8z",
+  "ten": "BODYWEIGHT KING",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "the thao",
+  "ngach_nho": "calisthenics / street workout",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Chàng trai cởi trần nhảy lên xà đơn biểu diễn động tác xoay người khiến đám đông sửng sốt.",
+  "goi_y_caption": "When calisthenics looks effortless in public #calisthenics #streetworkout #aura",
+  "ly_do": "Clip tổng hợp biểu diễn calisthenics ấn tượng kèm phản ứng đám đông, dễ thu hút người xem và không vi phạm.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Clip tập calisthenics ấn tượng ngoài trời, dễ hiểu không cần lời thoại, không vi phạm và không có watermark.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "de_gay": "",
+  "luat": 2512,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "calisthenics / street workout",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Chàng trai cởi trần nhảy lên xà đơn biểu diễn động tác xoay người khiến đám đông sửng sốt.",
+    "goi_y_caption": "When calisthenics looks effortless in public #calisthenics #streetworkout #aura",
+    "ly_do": "Clip tổng hợp biểu diễn calisthenics ấn tượng kèm phản ứng đám đông, dễ thu hút người xem và không vi phạm.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Video tổng hợp các màn biểu diễn calisthenics như xà đơn, trồng chuối trên ghế và hít đất trước sự trầm trồ của người xung quanh, khớp chủ đề thể dục.",
+    "url": "https://www.youtube.com/watch?v=ymnG4Jmn1ZU",
+    "nguon": "agy_neon"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "calisthenics / street workout",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Bro Refused to Let Gravity Win",
+    "goi_y_caption": "How is this even humanly possible? #calisthenics #streetworkout #fitness",
+    "ly_do": "Clip tập calisthenics ấn tượng ngoài trời, dễ hiểu không cần lời thoại, không vi phạm và không có watermark.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Video quay cảnh một thanh niên biểu diễn động tác chống đẩy planche bằng ngón tay trên xà thấp trước đám đông, đúng chủ đề thể dục.",
+    "url": "https://www.youtube.com/watch?v=fx1QLUhqbO0",
+    "nguon": "agy_neon"
+   }
+  ],
+  "luc": "2026-12-28T09:38:52",
+  "de_bai": "thể dục",
+  "cho_chon": {
+   "cid": "UCGBMB-JtSnovAZeuDS-1ShQ",
+   "ten": "BODYWEIGHT KING",
+   "handle": "@bodyweightking-i8z",
+   "key": "gemini luot",
+   "sub": null,
+   "nguon": "gemini_yt",
+   "pb": 2,
+   "quoc_gia": "Finland",
+   "so_video": 104,
+   "tong_view": 5996390,
+   "links": [],
+   "tiktok_html": [],
+   "view_tb": 57657,
+   "so_shorts_mau": 60,
+   "shorts_1k": 42,
+   "trung_vi": 5900,
+   "so_dai_mau": 0,
+   "dai_1k": 0,
+   "chia_phan": false,
+   "mau": [
+    "calisthenics aura ♾ #calisthenics #streetworkout #motivation",
+    "Reaction of calisthenics in public 🤯 🔥",
+    "power of calisthenics 🔥 💪 #calisthenics #gym #motivation #edit",
+    "Bros mog everyone at the gym...",
+    "power of calisthenics🔥🔥🔥",
+    "when a calisthenics guy takes over the gym #calisthenics #shorts #edit",
+    "Calisthenics aura 🔥🥶 #calisthenics #motivation #streetworkout #edit",
+    "Reaction of calisthenics in school #calisthenics #motivation #edit #shorts"
+   ],
+   "trung_vi_chung": 5900,
+   "ngon_ngu": "en",
+   "en": 1.0,
+   "hindi": 0.0,
+   "tiktok": [
+    {
+     "u": "bodyweightking",
+     "ten": "Bodyweight King 맨몸왕",
+     "follower": 24,
+     "video": 0,
+     "bio": "",
+     "xanh": false
+    }
+   ],
+   "dat": true,
+   "gemini": {
+    "diem": 8.0,
+    "ngach": "calisthenics / street workout",
+    "hook": "Chàng trai cởi trần nhảy lên xà đơn biểu diễn động tác xoay người khiến đám đông sửng sốt."
+   }
+  }
+ },
+ "UCLiYA0g_4uh8SWnHO1coOjQ": {
+  "cid": "UCLiYA0g_4uh8SWnHO1coOjQ",
+  "handle": "@arpitsflexnflow",
+  "ten": "Arpit’s Flex N Flow",
+  "dat": true,
+  "diem": 7.5,
+  "chu_de_lon": "the thao",
+  "ngach_nho": "bài tập buổi sáng kiểu nhà sư / giãn cơ",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Look 10 years younger with this 5-min monk morning routine",
+  "goi_y_caption": "Try this 5-minute monk morning routine before your tea! #morningroutine #fitness #stretching #health",
+  "ly_do": "Video hướng dẫn tập thể dục buổi sáng rõ ràng, có chữ tiếng Anh trên màn hình nên không cần nghe lời thuyết minh tiếng Hindi vẫn hiểu được.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video hướng dẫn 5 động tác thể dục buổi sáng rõ ràng với chữ tiếng Anh trên màn hình, không có watermark hay vi phạm.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "other",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "de_gay": "",
+  "luat": 2512,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "bài tập buổi sáng kiểu nhà sư / giãn cơ",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Look 10 years younger with this 5-min monk morning routine",
+    "goi_y_caption": "Try this 5-minute monk morning routine before your tea! #morningroutine #fitness #stretching #health",
+    "ly_do": "Video hướng dẫn tập thể dục buổi sáng rõ ràng, có chữ tiếng Anh trên màn hình nên không cần nghe lời thuyết minh tiếng Hindi vẫn hiểu được.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Video quay một người đàn ông trên sân thượng thực hiện các động tác giãn cơ và tập thể dục buổi sáng theo hình minh họa nhà sư, khớp với chủ đề thể dục.",
+    "url": "https://www.youtube.com/watch?v=JCU0h7VsK_c",
+    "nguon": "agy_neon"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "tap the duc buoi sang",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "5 phút tập buổi sáng giúp cơ thể trẻ hơn 10 tuổi",
+    "goi_y_caption": "5-minute morning routine to fix stiffness and feel younger! #fitness #stretching #morningroutine",
+    "ly_do": "Video hướng dẫn 5 động tác thể dục buổi sáng rõ ràng với chữ tiếng Anh trên màn hình, không có watermark hay vi phạm.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Video quay một người đàn ông tập 5 động tác giãn cơ buổi sáng bên hồ kèm hình minh họa cơ bắp và chữ tiếng Anh hướng dẫn, đúng chủ đề thể dục.",
+    "url": "https://www.youtube.com/watch?v=DwqPqh0q-dg",
+    "nguon": "agy_neon"
+   }
+  ],
+  "luc": "2026-12-28T09:39:06",
+  "de_bai": "thể dục",
+  "cho_chon": {
+   "cid": "UCLiYA0g_4uh8SWnHO1coOjQ",
+   "ten": "Arpit’s Flex N Flow",
+   "handle": "@arpitsflexnflow",
+   "key": "gemini luot",
+   "sub": null,
+   "nguon": "gemini_yt",
+   "pb": 2,
+   "quoc_gia": null,
+   "so_video": 437,
+   "tong_view": 46031496,
+   "links": [
+    "instagram.com/arpitsflexnflow",
+    "facebook.com/arpitsflexnflow"
+   ],
+   "tiktok_html": [],
+   "view_tb": 105335,
+   "so_shorts_mau": 60,
+   "shorts_1k": 59,
+   "trung_vi": 29000,
+   "so_dai_mau": 0,
+   "dai_1k": 0,
+   "chia_phan": false,
+   "mau": [
+    "Do These 5 Moves Every Day for 21 Days 🔥 No Gym #shorts",
+    "Fix Rounded Shoulders & Neck Hump | 3 Easy Exercises for Better Posture 💪 #shorts",
+    "6 Daily Stretches for Back Pain & Tight Hamstrings 🔥 See Which Muscles Work #shorts",
+    "4 Yoga Poses for Face Glow, Jawline & Healthy Hair ✨ #shorts",
+    "Change Your Palms, Change the Muscle! 4 Push-Ups #shorts",
+    "Fix Neck Hump & Get a Sharper Jawline with 1 Bottle! #shorts",
+    "8 Yogasanas, 8 Different Benefits 🧘 Just 20 Seconds Each #shorts",
+    "2 Minutes A Day Changed My Body 😳 4 Moves At Home #shorts"
+   ],
+   "trung_vi_chung": 29000,
+   "ngon_ngu": "en",
+   "en": 1.0,
+   "hindi": 0.02,
+   "tiktok": [],
+   "dat": true,
+   "gemini": {
+    "diem": 7.5,
+    "ngach": "bài tập buổi sáng kiểu nhà sư / giãn cơ",
+    "hook": "Look 10 years younger with this 5-min monk morning routine"
+   }
+  }
+ },
+ "UCgTU6TUkn-UE081sZDXZElQ": {
+  "cid": "UCgTU6TUkn-UE081sZDXZElQ",
+  "handle": "@Grevityless",
+  "ten": "Grevityless",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "the thao",
+  "ngach_nho": "calisthenics",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Người đàn ông khoe cơ rồi thực hiện động tác ngả người chuyển sang chống đẩy trên không cực đỉnh",
+  "goi_y_caption": "Sức mạnh calisthenics không tưởng trước đám đông 🔥 #calisthenics #fitness #workout",
+  "ly_do": "Video trình diễn kỹ năng calisthenics mãn nhãn, nhạc nền phonk bắt tai, không vi phạm tiêu chí loại.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Clip calisthenics ấn tượng, ngắn gọn, không cần nghe lời vẫn hiểu ngay sức mạnh phi thường.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "de_gay": "",
+  "luat": 2512,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "calisthenics",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người đàn ông khoe cơ rồi thực hiện động tác ngả người chuyển sang chống đẩy trên không cực đỉnh",
+    "goi_y_caption": "Sức mạnh calisthenics không tưởng trước đám đông 🔥 #calisthenics #fitness #workout",
+    "ly_do": "Video trình diễn kỹ năng calisthenics mãn nhãn, nhạc nền phonk bắt tai, không vi phạm tiêu chí loại.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Người đàn ông tập calisthenics với các động tác chống đẩy, trồng cây chuối và bật người trước đám đông trong phòng gym, khớp chủ đề thể dục.",
+    "url": "https://www.youtube.com/watch?v=ctCf5D8TK9g",
+    "nguon": "agy_neon"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "calisthenics",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người đàn ông mặc đồng phục vác tạ nặng lên lưng chuẩn bị thực hiện động tác calisthenics cực khó.",
+    "goi_y_caption": "Wait for the planche hold 😳 #calisthenics #fitness #strength #workout",
+    "ly_do": "Clip calisthenics ấn tượng, ngắn gọn, không cần nghe lời vẫn hiểu ngay sức mạnh phi thường.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Video quay một người đàn ông vác thanh tạ trên lưng và giữ tư thế planche trên xà kép, khớp hoàn toàn với chủ đề thể dục.",
+    "url": "https://www.youtube.com/watch?v=4yjSDGNKfv0",
+    "nguon": "agy_neon"
+   }
+  ],
+  "luc": "2026-12-28T09:41:52",
+  "de_bai": "thể dục",
+  "cho_chon": {
+   "cid": "UCgTU6TUkn-UE081sZDXZElQ",
+   "ten": "Grevityless",
+   "handle": "@Grevityless",
+   "key": "gemini luot",
+   "sub": null,
+   "nguon": "gemini_yt",
+   "pb": 2,
+   "quoc_gia": "United States",
+   "so_video": 68,
+   "tong_view": 3572124,
+   "links": [],
+   "tiktok_html": [],
+   "view_tb": 52531,
+   "so_shorts_mau": 60,
+   "shorts_1k": 51,
+   "trung_vi": 23000,
+   "so_dai_mau": 0,
+   "dai_1k": 0,
+   "chia_phan": false,
+   "mau": [
+    "Power Of Calisthenics🔥🐦🔥",
+    "3 Calisthenics Athletes vs Gravity🗿🔥#calisthenics #motivation #streetworkout",
+    "Bro Pulled It Off Like Nothing🗿💯#calisthenics #motivation #streetworkout",
+    "Power Of Calisthenics🔥🐦🔥",
+    "Power Of Calisthenics🔥🐦🔥",
+    "Bro Really Unlocked Spider-Man Mode 🕷️🔥",
+    "Every Failure Brings You Closer to Success🗿📈#calisthenics #motivation #streetworkout",
+    "Gravity Doesn't Apply to Him🚫"
+   ],
+   "trung_vi_chung": 23000,
+   "ngon_ngu": "en",
+   "en": 1.0,
+   "hindi": 0.0,
+   "tiktok": [
+    {
+     "u": "grevityless",
+     "ten": "grevityless",
+     "follower": 0,
+     "video": 0,
+     "bio": "Welcome to Grevityless🔥\n\nA channel dedicate to calisthenics,body control, insane skills, and pure aura.",
+     "xanh": false
+    }
+   ],
+   "dat": true,
+   "gemini": {
+    "diem": 8.0,
+    "ngach": "calisthenics",
+    "hook": "Người đàn ông khoe cơ rồi thực hiện động tác ngả người chuyển sang chống đẩy trên không cực đỉnh"
+   }
+  }
+ },
+ "UC7Nj9nS3H6ephmIp_eSQ94Q": {
+  "cid": "UC7Nj9nS3H6ephmIp_eSQ94Q",
+  "handle": "@calisxeditz07",
+  "ten": "Calis beast ",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "the thao",
+  "ngach_nho": "calisthenics / fitness",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Chàng trai đẩy mức tạ 100kg nhẹ nhàng khiến cô gái đứng nhìn ngỡ ngàng",
+  "goi_y_caption": "Power of calisthenics 💪 #calisthenics #fitness #gym #streetworkout",
+  "ly_do": "Video tổng hợp các màn trình diễn thể lực calisthenics ấn tượng, không cần nghe lời và không vi phạm.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video tập calisthenics ấn tượng, hình ảnh rõ nét và không có lỗi vi phạm.",
+   "diem": 8,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "compilation",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "de_gay": "",
+  "luat": 2512,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "calisthenics / fitness",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Chàng trai đẩy mức tạ 100kg nhẹ nhàng khiến cô gái đứng nhìn ngỡ ngàng",
+    "goi_y_caption": "Power of calisthenics 💪 #calisthenics #fitness #gym #streetworkout",
+    "ly_do": "Video tổng hợp các màn trình diễn thể lực calisthenics ấn tượng, không cần nghe lời và không vi phạm.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Video quay cảnh các chàng trai tập kéo xô 100kg và trồng cây chuối trên bóng tập trong phòng gym, khớp đúng chủ đề thể dục.",
+    "url": "https://www.youtube.com/watch?v=H7O2aK6egZo",
+    "nguon": "agy_neon"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "chu_de_lon": "the thao",
+    "ngach_nho": "calisthenics",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Cảnh khoe cơ trong phòng gym chuyển sang động tác calisthenics trồng cây chuối ấn tượng.",
+    "goi_y_caption": "Pure calisthenics strength and aura #calisthenics #fitness #workout #strength #fyp",
+    "ly_do": "Video tập calisthenics ấn tượng, hình ảnh rõ nét và không có lỗi vi phạm.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Video chiếu cảnh tạo dáng khoe cơ trong phòng gym và một người đàn ông tập calisthenics chống đẩy trồng cây chuối trước gương, đúng chủ đề thể dục.",
+    "url": "https://www.youtube.com/watch?v=NzDpgV9fifg",
+    "nguon": "agy_neon"
+   }
+  ],
+  "luc": "2026-12-28T09:42:08",
+  "de_bai": "thể dục",
+  "cho_chon": {
+   "cid": "UC7Nj9nS3H6ephmIp_eSQ94Q",
+   "ten": "Calis beast ",
+   "handle": "@calisxeditz07",
+   "key": "gemini luot",
+   "sub": null,
+   "nguon": "gemini_yt",
+   "pb": 2,
+   "quoc_gia": null,
+   "so_video": 72,
+   "tong_view": 34273778,
+   "links": [],
+   "tiktok_html": [],
+   "view_tb": 476024,
+   "so_shorts_mau": 60,
+   "shorts_1k": 59,
+   "trung_vi": 124000,
+   "so_dai_mau": 0,
+   "dai_1k": 0,
+   "chia_phan": false,
+   "mau": [
+    "Power of calisthenic 🥶🔥 #calisthenics #fitness #bodyweightworkout #shorts",
+    "Power of calisthenic 🥶🔥 part-2 #calisthenics #fitness #bodyweightworkout #shorts",
+    "power of calisthenic 🥶🔥 part-1 #calisthenics #fitness #bodyweightworkout #shorts",
+    "Power of calisthenic 🥶 part-28 #calisthenics #fitness #streetworkout #shorts",
+    "Power of calisthenic 💀 part-27 #calisthenics #fitness #streetworkout #shorts",
+    "Power of calisthenics 🥶 #calisthenics #fitness #streetworkout #shorts",
+    "Power of calisthenics 🥶 part-26 #calisthenics #fitness #streetworkout  #shorts",
+    "Power of calisthenics 🥶 part-25 #calisthenics #fitness #streetworkout #shorts"
+   ],
+   "trung_vi_chung": 124000,
+   "ngon_ngu": "en",
+   "en": 1.0,
+   "hindi": 0.0,
+   "tiktok": [
+    {
+     "u": "calisxeditz07",
+     "ten": "Calis Beast",
+     "follower": 0,
+     "video": 1,
+     "bio": "👋 Hello Everyone \nWelcome to CALIS BEAST 💪\n\n🔔 Flow for more Calis Videos",
+     "xanh": false
+    },
+    {
+     "u": "calisbeast",
+     "ten": "Calisthenics BOY",
+     "follower": 2,
+     "video": 0,
+     "bio": "",
+     "xanh": false
+    }
+   ],
+   "dat": true,
+   "gemini": {
+    "diem": 8.0,
+    "ngach": "calisthenics / fitness",
+    "hook": "Chàng trai đẩy mức tạ 100kg nhẹ nhàng khiến cô gái đứng nhìn ngỡ ngàng"
+   }
+  }
  }
 }

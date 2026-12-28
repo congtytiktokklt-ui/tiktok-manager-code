@@ -103,6 +103,7 @@ def phut_hop_le(pid, lich, info, BMP):
 
 
 def chon(so_bai, diem, ok, dem):
+    if not ok: return []   # 28/12: het phut hop le → max() rong lam ca luot dung giua chung (M2 sang 28/12)
     tai = lambda x: sum(dem[(x + i) % 1440] for i in range(-7, 8))
     gia = {x: diem[x] - 0.002 * tai(x) for x in ok}
     if so_bai == 1:

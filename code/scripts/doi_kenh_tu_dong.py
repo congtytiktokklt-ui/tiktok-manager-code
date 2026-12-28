@@ -182,6 +182,15 @@ def main(that=None):
     # 22/12: chot tam dung bang tep (xoa tep la chay lai). 28/12: chi dung phan nick CHET VIEW, nick het video van thay kenh o tren
     if that and os.path.exists(TAM_DUNG):
         print(f"{dt.datetime.now():%d/%m %H:%M} TẠM DỪNG đổi kênh nick chết view:", open(TAM_DUNG, encoding="utf-8").read().strip()[:200])
+        try:   # 28/12: nhom thu "kenh nguoi My xem" van chay khi nguoi dung da duyet ke hoach (thu_nguoi_my.py), chung tran 25 nick/ngay
+            import thu_nguoi_my
+            f = os.path.join(OUT, f"{dt.datetime.now():%d%m}.json"); kq = jl(f, {}) or {}
+            def luu():
+                with open(f + ".tmp", "w", encoding="utf-8") as g: json.dump(kq, g, ensure_ascii=False, indent=1)
+                os.replace(f + ".tmp", f)
+            if thu_nguoi_my.chay(kq, luu, so_ngay, bat_dau):   # ca 2 nhom deu doi ten theo chu de moi nhu nick doi kenh truoc nay
+                subprocess.run([sys.executable, "-X", "utf8", os.path.join(S, "ten_theo_clip.py"), "--sau-doi-kenh", "--that"], cwd=DA)
+        except Exception as loi: print("thu_nguoi_my lỗi:", repr(loi)[:200])
         try: nick_0fl.cap_nhat(that=True)   # danh sach de xuat bo tren web van phai moi
         except Exception as loi: print("nick_0fl lỗi:", repr(loi)[:200])
         return

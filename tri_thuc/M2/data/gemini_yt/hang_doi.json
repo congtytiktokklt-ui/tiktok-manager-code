@@ -11400,11 +11400,284 @@
   {
    "kieu": "chu_de",
    "noi_dung": "Ngách nhỏ “Tâm lý học hành vi qua hoạt hình”: các kiểu video đang lên với người xem Mỹ",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "nguoi_giao": "noi_bo",
    "luc": "2026-12-28 12:22:41",
-   "ket_qua": "Bước 4/4 · Gemini xem video, 5/6 kênh",
-   "chay_luc": "2026-12-28T12:33:40"
+   "ket_qua": "Gemini tự lướt 420 video, làm 50 lượt tìm/mở/xem · Tìm 642 kênh · 33 kênh đã xét trước đây (9 qua lọc) · Bỏ 217 kênh ít view/ít Shorts · 37 kênh khác kiểu · Loại trước khi xem 8 · Xem video 8 · Đề xuất 3 · Chỉ tham khảo 1 · Lệch đề 4 · Chưa kiểm được 0",
+   "chay_luc": "2026-12-28T12:33:40",
+   "ten_gon": "Tâm lý học hành vi qua hoạt hình",
+   "hop_luat": true,
+   "nhan_xet": "Nội dung này có tiềm năng cao nhưng cần lưu ý rủi ro bản quyền từ các hãng phim lớn (Disney, Pixar, DreamWorks). Các phân đoạn nhỏ (clips) cần được biên tập lại với bình luận hoặc phân tích chuyên sâu để tránh vi phạm chính sách nội dung trùng lặp. Các ngách dễ bị đánh gậy bản quyền bao gồm: phân tích nhân vật phản diện, giải mã các chi tiết ẩn (easter eggs) và so sánh tâm lý nhân vật trong các bộ",
+   "tu_khoa": [
+    "psychology of cartoon characters explained",
+    "behavioral analysis of animated villains",
+    "hidden psychological tropes in Pixar movies",
+    "why this cartoon character acts like that",
+    "analyzing character archetypes in animation",
+    "psychology shorts animation breakdown",
+    "dark side of childhood cartoons",
+    "behavioral psychology in animated films",
+    "character study animation analysis",
+    "what your favorite cartoon says about you"
+   ],
+   "nguon": "gemini_api",
+   "thong_ke": {
+    "ung_vien": 642,
+    "da_biet": 33,
+    "co_san": 9,
+    "it_view": 217,
+    "loai_tieu_de": 37,
+    "loai_som": 8,
+    "vidiq": 0,
+    "vidiq_dat": 0,
+    "da_xet": 8,
+    "dat": 3,
+    "tham_khao": 1,
+    "lech": 4,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 10
+   },
+   "bo_vi": [
+    {
+     "handle": "@gelatinadestroyer",
+     "ly_do": "Video là hoạt hình hài hước về nghệ thuật, không liên quan đến tâm lý học hành vi."
+    },
+    {
+     "handle": "@thesofiiia",
+     "ly_do": "Video là một tiểu phẩm hài ngắn tại trường học chứ không phải tâm lý học hành vi qua hoạt hình."
+    },
+    {
+     "handle": "@chadanimeyt",
+     "ly_do": "Video là bình luận về một tập phim hoạt hình, không tập trung vào phân tích tâm lý học hành vi."
+    },
+    {
+     "handle": "@hoangacc",
+     "ly_do": "Video là nội dung chơi game Minecraft, không phải là video hoạt hình phân tích tâm lý học hành vi."
+    }
+   ],
+   "loai_som": [
+    {
+     "cid": "UCNRj26ilMQLicui_VGSxDng",
+     "handle": "@Crtonrants",
+     "ly_do": "đã có TikTok @cartoonrants (G&JRants, 59 follower, 10 video)"
+    },
+    {
+     "cid": "UCvSDacBNq6CP4GOCAkgvfpg",
+     "handle": "@TheJamesTheory",
+     "ly_do": "đã có TikTok @thejamestheory (TheJamesTheory, 3002 follower, 195 video)"
+    },
+    {
+     "cid": "UCnYVQpmrn-RgfKg-xIqKnYA",
+     "handle": "@LoopBrain7",
+     "ly_do": "đã có TikTok @loopbrain7 (Loop Brain 💜, 31200 follower, 307 video)"
+    },
+    {
+     "cid": "UC-HKoKH38FhgFCmpI3O93Xg",
+     "handle": "@ToonMythos",
+     "ly_do": "đã có TikTok @toonmythos (ToonMythos, 25100 follower, 259 video)"
+    },
+    {
+     "cid": "UCgq2Fk1ikVLv_uvwzK-T5ow",
+     "handle": "@decoded_others",
+     "ly_do": "đã có TikTok @decoded_others (Decoded Others, 10 follower, 10 video)"
+    },
+    {
+     "cid": "UC40XwqLiF_lS5EetCtZsgxw",
+     "handle": "@unlockthemindyt",
+     "ly_do": "đã có TikTok @unlockthemind (Motivation, 1944 follower, 6 video)"
+    },
+    {
+     "cid": "UCWfrz1HqDQh3h3f-f0-Q5xw",
+     "handle": "@Dark_Tales0",
+     "ly_do": "đã có TikTok @dark_tales0 (Darktales Animations, 5900000 follower, 1068 video)"
+    },
+    {
+     "cid": "UCm9L3RR62uO20-KaSARZq9A",
+     "handle": "@TheDarkPsyche07",
+     "ly_do": "kênh Nam Á (India)"
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCLymfXXwmK2KRLnzEX9z36g",
+     "handle": "@Humanly-wise",
+     "ten": "@Humanly-wise",
+     "sub": 8280,
+     "trung_vi": 10500,
+     "diem": 8.0,
+     "ngach": "tâm lý học hành vi qua hoạt hình",
+     "de_gay": "",
+     "bang_chung": [
+      "Video sử dụng hoạt hình stickman để giải thích tâm lý học hành vi của nam giới trong mối quan hệ, khớp hoàn toàn với chủ đề yêu cầu.",
+      "Video sử dụng hình ảnh hoạt hình stickman để minh họa các giai đoạn cuộc đời và triết lý về sự vô thường, khớp với ngách tâm lý học hành vi."
+     ]
+    },
+    {
+     "cid": "UC7bO2owvsDOJ_14vqL4ys1Q",
+     "handle": "@anitoria-43",
+     "ten": "@anitoria-43",
+     "sub": 35600,
+     "trung_vi": 25000,
+     "diem": 8.0,
+     "ngach": "animation storytelling",
+     "de_gay": "",
+     "bang_chung": [
+      "Video sử dụng hoạt hình stickman để kể một câu chuyện tâm lý hài hước, đúng với ngách tâm lý học hành vi qua hoạt hình.",
+      "Video sử dụng hoạt hình stickman để mô phỏng tình huống giao tiếp giữa nhân viên và sếp, phản ánh tâm lý hành vi trong môi trường công sở."
+     ]
+    },
+    {
+     "cid": "UC1MbDN05t_4RyNcXx1HdfTQ",
+     "handle": "@the-content-creation",
+     "ten": "@the-content-creation",
+     "sub": 9270,
+     "trung_vi": 53500,
+     "diem": 8.0,
+     "ngach": "tâm lý học",
+     "de_gay": "",
+     "bang_chung": [
+      "Video liệt kê danh sách các sự thật tâm lý học dưới dạng văn bản trên nền tối, phù hợp với ngách nội dung tâm lý học hành vi.",
+      "Video trình bày danh sách 7 mẹo tâm lý học hành vi qua hình ảnh minh họa, khớp với chủ đề nghiên cứu."
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UC0JPpTXRXo7ctlQsD6qvZuA",
+     "handle": "@venting1849",
+     "ten": "@venting1849",
+     "sub": null,
+     "trung_vi": 1300000,
+     "diem": 5.0,
+     "ngach": "relatable mental health memes",
+     "de_gay": "Sử dụng nhiều đoạn cắt từ các bộ phim nổi tiếng (Euphoria, v.v.) có thể bị đánh bản quyền.",
+     "bang_chung": [
+      "Video sử dụng các đoạn cắt từ phim để thể hiện cảm xúc tâm lý, phù hợp với ngách tâm lý học hành vi qua hình ảnh.",
+      "Video sử dụng các nhân vật hoạt hình (Memoji) để diễn tả tình huống tâm lý xã hội về sự phản bội của bạn bè, phù hợp với ngách tâm lý học hành vi qua hoạt hình."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    }
+   ],
+   "bai_hoc": {
+    "tom_tat": "Ngách 'Tâm lý học hành vi qua hoạt hình' đang phát triển mạnh tại Mỹ nhờ việc đơn giản hóa các khái niệm trừu tượng thành hình ảnh stickman hoặc ẩn dụ trực quan. Các kênh thành công nhất hiện nay tập trung vào việc giải mã nỗi đau cá nhân và các tình huống xã hội thay vì chỉ phân tích phim hoạt hình đơn thuần.",
+    "cong_thuc": [
+     {
+      "ten": "Listicle tâm lý (Danh sách sự thật)",
+      "vi_sao": "Đánh trúng tâm lý tò mò về các mối quan hệ xã hội, trình bày ngắn gọn, dễ đọc và không cần lộ mặt.",
+      "vi_du": [
+       {
+        "id": "Ot_JHBmzm44",
+        "ten": "Psychology Facts – Who Is Real, Who Is Fake? 🧠💯 #psychologyfacts #fakepeople #sh",
+        "view": 115067
+       }
+      ]
+     },
+     {
+      "ten": "Ẩn dụ hóa nỗi đau (Visual Metaphor)",
+      "vi_sao": "Biến các khái niệm tâm lý trừu tượng thành quái vật hoặc chướng ngại vật vật lý, giúp người xem dễ hình dung và tăng tỷ lệ giữ chân.",
+      "vi_du": [
+       {
+        "id": "1zJfi1acxeE",
+        "ten": "Every Bad Habit Starts Small",
+        "view": 100016
+       },
+       {
+        "id": "kI-OyMNxHHI",
+        "ten": "5 AM Doesn't Care How You Feel",
+        "view": 52731
+       }
+      ]
+     },
+     {
+      "ten": "Cấu trúc If... then... (Tình huống xã hội)",
+      "vi_sao": "Đánh trực diện vào nỗi đau hoặc tình huống khó xử trong cuộc sống hàng ngày, tạo sự đồng cảm tức thì.",
+      "vi_du": [
+       {
+        "id": "WEe-7tsJC88",
+        "ten": "If Your Crush Say “Hi” 🤫 #psychology #shorts",
+        "view": 2752496
+       },
+       {
+        "id": "eenMMwNNCKw",
+        "ten": "If Your Teacher Calls You After Class🤫 #psychology #shorts",
+        "view": 1516290
+       }
+      ]
+     },
+     {
+      "ten": "Hoạt hình Stickman giải mã tâm lý",
+      "vi_sao": "Sử dụng hình ảnh tối giản, dễ hiểu để giải thích các quy tắc ứng xử, giúp video tiếp cận khán giả toàn cầu mà không bị rào cản ngôn ngữ.",
+      "vi_du": [
+       {
+        "id": "MJ3qJatNnEY",
+        "ten": "4 Rules That Keep a Man From Leaving #stickmananimation #animation #stickman #re",
+        "view": 70293
+       },
+       {
+        "id": "D50WDjpRFwk",
+        "ten": "You Found Out. Now You're the Villain. #stickmananimation #animation #stickman #",
+        "view": 2282
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Tâm lý học hành vi qua hoạt hình stickman: Dễ sản xuất, không bản quyền và có tỷ lệ giữ chân cao.",
+     "Kể chuyện ngụ ngôn tâm lý: Dùng hình ảnh ẩn dụ để giải thích các khái niệm phức tạp, rất thu hút người xem Mỹ.",
+     "Phân tích thói quen và kỷ luật: Đang có đà tăng trưởng tốt nhờ đánh vào nhu cầu tự cải thiện bản thân."
+    ],
+    "nen_tranh": [
+     "Sử dụng clip gốc từ các studio lớn: Dễ gặp vấn đề bản quyền và khó kiểm soát nội dung.",
+     "Các kênh đã có dấu ấn mạnh trên TikTok: Cạnh tranh cao và khó tạo sự khác biệt nếu chỉ làm lại nội dung cũ.",
+     "Nội dung 'Dark side' về phim thiếu nhi: Dù view cao nhưng dễ bị quét bản quyền hình ảnh và không bền vững cho kênh lâu dài."
+    ],
+    "so": {
+     "video": 420,
+     "kenh": 284,
+     "xem": 9,
+     "viec": 50
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UCvz84_Q0BbvZThy75mbd-Dg",
+     "handle": "@zackdfilms"
+    },
+    {
+     "cid": "UCrlzgjrKUa3AlrfSZTBG2fg",
+     "handle": "Plan3"
+    },
+    {
+     "cid": "UCLsooMJoIpl_7ux2jvdPB-Q",
+     "handle": "@SuperSimpleSongs"
+    },
+    {
+     "cid": "UCb8vrqP8Z7Oz9ZTYvUtjUHQ",
+     "handle": "@DanielLaBelle"
+    },
+    {
+     "cid": "UCfn7H7QXNHnSRZHfynV0xmQ",
+     "handle": "Samthakidd"
+    },
+    {
+     "cid": "UCkJEpR7JmS36tajD34Gp4VA",
+     "handle": "@Psych2go"
+    },
+    {
+     "cid": "UC9hVEGaTpAYMVd-bRsOYKwA",
+     "handle": "@cartoonnetworkasia"
+    },
+    {
+     "cid": "UCGvGMmyEWp9hxDqmfLJbpkQ",
+     "handle": "Cadel and Mia"
+    },
+    {
+     "cid": "UCobGE-G5kvdhj5Jst8fV4KQ",
+     "handle": "Raythesharpener"
+    }
+   ],
+   "xong_luc": "2026-12-28T12:44:09"
   },
   {
    "kieu": "chu_de",

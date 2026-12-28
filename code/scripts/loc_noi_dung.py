@@ -50,7 +50,8 @@ DE_GAY = {
 }
 
 
-_CAM_DANG = _R(QUOC_XA)
+# 29/12: @pasttrack co bai ve su doan SS (don vi cua Duc Quoc xa) → cung bo; "SS <ten tau>" thi khong dinh
+_CAM_DANG = _R(QUOC_XA + r"|\b\d+(st|nd|rd|th) ss\b|\bss[- ](panzer|division|officer|general|soldier|troop|guard|commander|member|unit)")
 
 
 def cam_dang(tieu_de) -> bool:

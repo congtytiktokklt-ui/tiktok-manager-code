@@ -7,4 +7,5 @@ metadata:
 28/12/2026 người dùng chốt: 5 nick tên "m2" trong folder beta buff ở máy M1 (#127, #226, #296, #316, #457) đi theo nội dung mới tự làm (video tự kể trên 1 phút: 3D và chuyện thật), để thử xem có hiệu quả không. Lịch đăng clip kênh YouTube cũ đã tắt theo yêu cầu.
 
 **Why:** đều là nick thử nghiệm, nhắm tiền beta (cần nội dung gốc trên 1 phút).
-**How to apply:** không bật lại lịch cũ, không coi là nick chết khi thấy lịch tắt. Mỗi video vẫn gửi người dùng xem và được gật rồi mới đăng. Đánh giá bằng view, cờ, tiền so với bài cũ của chính nick. Bộ dựng: `data/tam/mau_3d_2812`. Liên quan: [[video-tren-1p-lam-beta]], [[nick-buff-de-rieng]].
+**How to apply:** không bật lại lịch cũ, không coi là nick chết khi thấy lịch tắt. Mỗi video vẫn gửi người dùng xem và được gật rồi mới đăng. Đánh giá bằng view, cờ, tiền so với bài cũ của chính nick. Bộ dựng mới nhất: `data/tam/mau_3d_2912` (đọc GHI_CHU.txt).
+28/12 người dùng dặn thêm: "tự cải thiện, video hôm nay phải tốt hơn hôm qua" → trước mỗi đợt tự đọc view/cờ và tự chê đợt trước, nêu rõ đã hơn ở đâu. Liên quan: [[video-tren-1p-lam-beta]], [[nick-buff-de-rieng]].

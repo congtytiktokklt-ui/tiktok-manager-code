@@ -34,8 +34,8 @@ class KiemThuChanReset(unittest.TestCase):
     def test_van_nap_moi_khi_khong_reset_duoc(self):
         import buoi_sang, doi_kenh_het_video, nap_dung, mcp
         self.c.execute("alter table channel_videos add column video_type default 'shorts'")
-        self.c.execute("create table profile_schedules(profile_id, enabled, content_type)")
-        self.c.executemany("insert into profile_schedules values(?,1,'short')", [(1,), (2,)])
+        self.c.execute("create table profile_schedules(profile_id, enabled, content_type, folder_path)")
+        self.c.executemany("insert into profile_schedules values(?,1,'short',null)", [(1,), (2,)])
         def ket_noi():
             ban = sqlite3.connect(":memory:")
             self.c.backup(ban)

@@ -48,6 +48,27 @@ def nhom_do_dai(s):
     return ">3p"
 
 
+def lich_su_kenh(d: dict, chu_de_kho=None) -> dict:
+    """28/12: {pid: [(het_ngay, muc)]} xep theo thoi gian; muc cuoi het_ngay '9999' = kenh dang gan.
+    Truoc do bai CU cua nick da doi kenh bi ghi ten kenh MOI (M2 2.170/12.780 bai, M1 7.740/34.690) → moi phep so kenh/ngach/sub sai."""
+    ra = collections.defaultdict(list); chu_de_kho = chu_de_kho or {}
+    for x in d.get("kenh_da_dung") or []:
+        if x.get("profile_id") is None or not x.get("ngay_doi"): continue
+        ra[x["profile_id"]].append((str(x["ngay_doi"])[:10], {"kenh": x.get("kenh"), "sub": x.get("sub"), "chu_de": x.get("chu_de") or chu_de_kho.get(x.get("channel_id"))}))
+    for p in ra: ra[p].sort(key=lambda m: m[0])
+    for e in d.get("phan_cong") or []:
+        if e.get("profile_id") is not None: ra[e["profile_id"]].append(("9999", e))
+    return ra
+
+
+def kenh_luc(moc: list, ngay: str) -> dict:
+    """Kenh cua nick vao ngay dang. Dung ngay doi thi khong biet bai thuoc kenh nao (so chi ghi ngay) → {} (chua ro), khong doan."""
+    for den, e in moc:
+        if ngay < den: return e
+        if ngay == den: return {}
+    return {}
+
+
 def main():
     c = db_app.ket_noi()
     # ---- thong tin nick
@@ -57,8 +78,15 @@ def main():
     chrome = dict(c.execute("select id, chrome_version from profiles"))
     folder = dict(c.execute("select id, folder_id from profiles"))
     lich = {r[0]: r[1:] for r in c.execute("select profile_id, post_order, content_type, split_enabled, use_ai_content, time_slots, enabled from profile_schedules")}
-    phan = {e["profile_id"]: e for e in (json.load(open(os.path.join(DA, "data", "kenh_youtube.json"), encoding="utf-8")).get("phan_cong") or [])
-            if e.get("profile_id") is not None}
+    with open(os.path.join(DA, "data", "kenh_youtube.json"), encoding="utf-8") as f: so_kenh = json.load(f)
+    chu_de_kho = {}
+    try:   # so kenh cu khong ghi chu de → xep lai bang dung ham cua kho kenh
+        import chuoi_89 as ck, kho_du_lieu
+        cu = {x.get("channel_id") for x in so_kenh.get("kenh_da_dung") or []}
+        for k in kho_du_lieu.doc_kenh_dat():
+            if k.get("cid") in cu: chu_de_kho[k["cid"]] = ck.dung_chu_de(k) or ck.m.chu_de_cua(k)
+    except Exception as loi: print("  không xếp được chủ đề kênh cũ:", repr(loi)[:120])
+    phan = lich_su_kenh(so_kenh, chu_de_kho)
     try:
         import phan_lo
         lo_cua = lambda p: ("TEST" if phan_lo.la_test(p) else "MANH") if p >= phan_lo.BAT_DAU_ID else "CU"
@@ -133,7 +161,7 @@ def main():
         for h in (24, 48, 72):
             sau = [pl for lu, pl in sorted(r["snap"]) if (lu - ct) / 3600 >= h]
             moc[f"view_{h}h"] = sau[0] if sau else None
-        e = phan.get(p, {}); lc = lich.get(p, (None,) * 6)
+        e = kenh_luc(phan.get(p, []), tao.date().isoformat()); lc = lich.get(p, (None,) * 6)
         sd = studio.get((p, str(a))) or {}; ng = sd.get("nguon") or {}
         hang.append({
             "pid": p, "aweme": a, "tao": tao.isoformat(timespec="minutes"), "ngay": tao.date().isoformat(),

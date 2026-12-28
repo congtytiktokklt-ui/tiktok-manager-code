@@ -3,6 +3,9 @@
 ✅ đã chứng minh trên máy (≥15 nick, đo lặp lại) · 🔶 tin nhiều nhưng chưa chắc · ❌ đã bác, đừng thử lại. Thêm dòng mới ở TRÊN CÙNG nhóm, kèm số + ngày. Bằng chứng chi tiết trước 26/12: `data/luu_tru/tai_lieu/cong_ty/`.
 
 ## Làm tăng
+- 🔶 **Soát lại kho kênh từ 08/11** (~1.850 lượt kênh đủ ≥6 bài, hai máy, so trong cùng máy + cùng tuần, 10 bài đầu; quan sát, không chia ngẫu nhiên). Tốt hơn: ngách xây nhà/công trường (33 lượt, 36% có clip ≥10k so 9,5%, chủ yếu M1), câu cá, quân đội; video ≤20 giây; view nguồn trung vị ≥30k. Kém hơn: kênh ≥100k sub, video >60 giây, kênh nghỉ >180 ngày, thú cưng, đồ ăn. Không khác: nước khai của kênh, nghỉ 30–180 ngày. (28/12)
+- 🔶 **Thứ tự chọn kênh cũ (sub rồi view) gần như đoán mò** (AUC bài ≥1k 0,51–0,54). Chấm gộp 7 yếu tố, học máy này đoán máy kia: 1/4 kênh đầu so 1/4 cuối có bài ≥1k là 64%/31% và 32%/19%. Chưa đưa vào máy, chờ người dùng gật. Mã ở M2: `data/thu_nguoi_my/soat/mo_hinh.py`. (28/12)
+- 🔶 5 bài đầu cao nhất <300 view → 21% có bài ≥1k trong 10 bài sau, ≤3% có 10k; ≥5.000 → 88–92% và 44–52%. (28/12)
 - ✅ **2 bài/ngày hơn 1 bài**: cùng nick, +0,9 tới +1,9 follow/ngày, dù view mỗi bài giảm ~15%. 3 bài so với 2: chưa rõ. (09/12)
 - ✅ **Follow đến từ clip nổ.** Nick +≥10/ngày gần như đều có clip ≥10.000 view (19/22). Top 10% nick chiếm 74% view → chọn trúng kênh quan trọng hơn mọi chỉnh nhỏ. Nick 100–999 follow: 65% có clip ≥10k; nick <10 follow: 3%. (04/12, 06/12, 21/12)
 - ✅ **Hơn kém do KÊNH/ngách nhỏ, không do chủ đề lớn.** Cùng chủ đề, kênh tốt/xấu chênh 5–10 lần; chủ đề chỉ giải thích ~7%. (30/11, 07/12)
@@ -19,7 +22,7 @@
 - ❌ Khán giả Pháp, Anh: 42 nick Pháp +0,20 follow/ngày, 7 nick Anh 0. (08/12)
 - 🔶 Đổi kênh nick chết view: chưa thấy lợi, người dùng cho TẠM DỪNG luật 28/12. A/B `doi_kenh_1912`, 5 ngày sau khi vào nhóm, nick có tăng follow: M1 đổi 29% (75 nick) / giữ 56% (90), M2 29% (65) / 43% (171). Nhiễu: nhóm đổi đăng ít bài hơn (4 so 6 bài), M2 có 63 nick nhóm giữ bị đổi từ 23/12. Trước đó 09–18/12: 0,93 so với 0,85.
 - 🔶 Đổi tên + bio theo clip nổ: không hơn (53 nick, 72% tăng; giữ 26 nick, 85%). Clip trên 15 giây: dừng, chỉ 8–9 nick mỗi bên. (28/12)
-- 🔶 Điểm "người Mỹ xem" chấm từ bình luận YouTube không đoán được view: kênh có clip ≥10k view 14/35 đạt ≥7, kênh chưa clip nào 1k 23/33 đạt (M2, 28/12). Nó cho biết ai xem, không cho biết có nổ không.
+- 🔶 Điểm "người Mỹ xem" chấm từ bình luận YouTube không đoán được view: 350 lượt kênh, điểm ≥7 so với <7: có bài ≥1k 54% / 52%, ≥10k 36% / 34% (so trong cùng máy, cùng tuần). Mẫu cố ý lấy nhiều kênh có clip lớn nên chỉ so hai bên với nhau. Chưa đo follow. Số "14/35, 23/33" ghi trưa 28/12 bỏ vì bài cũ bị ghi nhầm kênh. (28/12)
 - ❌ Kênh nguồn lớn bị "Trùng" nhiều hơn: nay 0,5% (<50k sub, 7.758 video) / 0,6% / 0,9% (từ 200k, 1.114 video). Kênh từ 200k kém ở chỗ khác: 14,7% bài đạt 1.000 xem so với 25–27%. (27/12)
 - 🔶 "Popular" thực ra đang đăng video mới nhất trước (từ 10–11/12 app nạp Shorts với view = 0). (22/12)
 

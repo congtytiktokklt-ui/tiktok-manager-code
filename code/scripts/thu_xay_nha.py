@@ -43,7 +43,7 @@ def chia(pid: int, chu_de_cu: str) -> tuple[str | None, list[str]]:
     con = {(k.get("handle") or "").lower() for k in kho}
     ds = [h for h in KENH if h.lower() in con]
     xem = kho_kenh.doc_json("gemini_yt/da_xem.json", {}) or {}   # het danh sach → kenh xay nha moi tim dem, Gemini may nay da xem va cho dat
-    ds += [k["handle"] for k in kho if k["handle"] not in KENH and k.get("chu_de") == CHU_DE and k.get("ngach_nho") == "xay nha / cong truong"
+    ds += [k["handle"] for k in kho if (k.get("handle") or "").strip("@ ") and k["handle"] not in KENH and k.get("chu_de") == CHU_DE and k.get("ngach_nho") == "xay nha / cong truong"
            and (xem.get(k["cid"]) or {}).get("dat") is True and not RE_GIA.search(" ".join(k.get("mau") or []))]
     ds = ds[:4]
     return ("T", ds) if ds else (None, [])

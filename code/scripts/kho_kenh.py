@@ -164,7 +164,7 @@ def kho(cho_soat=False, cho_xem=False):
     return sorted(ra, key=lambda k: (not (20_000 <= (k.get("sub") or 0) < 100_000), -(k.get("trung_vi_chung") or 0)))
 
 
-def da_duyet(ds=None):
+def da_duyet(ds=None, gac=True):
     """06/12 nguoi dung: KHONG can duyet tay. Moi kenh trong kho (da qua bo loc tu dong) deu gan duoc, tru kenh da danh dau 'bo'
     (data/kho_kenh_duyet.json van dung de loai tay khi can)."""
     bo = set(doc_duyet()["bo"])
@@ -181,7 +181,13 @@ def da_duyet(ds=None):
           and unquote(k.get("handle") or "").lower() not in bo_h]
     # 23/12: kenh Gemini 4 da XEM VIDEO va cho dat dung truoc (thu tu cu giu nguyen trong tung nhom)
     da = doc_json("gemini_yt/da_xem.json", {}) or {}
-    return sorted(ra, key=lambda k: not ((da.get(k["cid"]) or {}).get("gemini4") or {}).get("dat"))
+    ra = sorted(ra, key=lambda k: not ((da.get(k["cid"]) or {}).get("gemini4") or {}).get("dat"))
+    if gac:   # 28/12 nguoi dung duyet: kenh cham hang D thi gac lai (khong xoa), moi chu de lon luon con kenh
+        try:
+            import cham_kenh
+            ra = cham_kenh.gac(ra)
+        except Exception as loi: print("  [cham_kenh] bỏ qua:", repr(loi)[:120], file=sys.stderr)
+    return ra
 
 
 def dem(ds=None):

@@ -307,5 +307,8 @@ def lech_ngach(k, so):
 def thu_tu(k, so):
     """Do lech cua ngach tren TikTok truoc view YouTube. Khong bo nhom chua co mau."""
     lech = lech_ngach(k,so)
+    # 28/12 nguoi dung duyet: diem cham_kenh (hoc tu ~1.830 luot kenh) xep truoc, cong nhe lech follow cua ngach; chua cham thi coi nhu trung binh
+    c = k.get("cham")
+    if c: lech = c["diem"] + .1*max(-3,min(3,lech))
     return (bool(k.get("chia_phan")), -lech, (k.get("sub") or 0)>=50_000,
             -(k.get("trung_vi_chung") or k.get("trung_vi") or 0))

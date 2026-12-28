@@ -196,6 +196,13 @@ def doc_kho_video() -> dict[int, list[dict]]:
         con.close()
 
 
+def _cid_con_dung() -> set:
+    try:
+        import kho_kenh
+        return {k["cid"] for k in kho_kenh.da_duyet(gac=False)}
+    except Exception as loi: print("  [kho_du_lieu] chưa biết kênh nào còn dùng được:", repr(loi)[:120]); return set()
+
+
 def xuat_kenh_dat_gon(toi_da: int = 2500) -> int:
     """Xuat ban gon kenh dat (< 1,8 MB) ra kenh_dat_gon.jsonl de kho_chung dong bo M1 <-> M2.
     Uu tien kenh ngach vua (<500k sub, de khoi toan MrBeast chiem cho) va rai deu theo tu khoa/nhom."""
@@ -206,7 +213,11 @@ def xuat_kenh_dat_gon(toi_da: int = 2500) -> int:
     nhom = collections.defaultdict(list)
     for k in vua:
         nhom[(k.get("key") or "?")[:20]].append(k)
-    chon, keys = [], list(nhom)
+    # 28/12: kenh CON GAN DUOC di truoc. Truoc do chi rai theo tu khoa toi 2.500/9.382 kenh → M2 khong thay 375 kenh con dung duoc cua M1
+    con_dung = _cid_con_dung()
+    chon, keys = [k for k in ds if k.get("cid") in con_dung][:toi_da], list(nhom)
+    for ky in keys: nhom[ky] = [k for k in nhom[ky] if k.get("cid") not in con_dung]
+    lon = [k for k in lon if k.get("cid") not in con_dung]
     while len(chon) < toi_da and keys:
         con_keys = []
         for ky in keys:

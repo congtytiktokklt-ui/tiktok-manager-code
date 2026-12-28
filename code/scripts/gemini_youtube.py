@@ -2013,6 +2013,10 @@ def dem(that: bool = False) -> dict:
             import gemini_soat_kho_manh as gm
             gm.lam(30, True)      # 25/12: 40 → 30, nhuong han muc cho Gemini tu luot YouTube
         except Exception as loi: print("soat kho manh loi:", repr(loi)[:200])
+    try:   # 28/12: doc so + xep ngach nho cho kenh moi vao kho → cham_kenh xep thu tu chon
+        import cham_kenh
+        cham_kenh.cap_nhat(that)
+    except Exception as loi: print("cham kenh loi:", repr(loi)[:200])
     bn = phan_tich_bung_no(5, that)
     if that:
         giao_luot_tu_do()

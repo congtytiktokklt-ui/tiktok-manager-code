@@ -1,0 +1,804 @@
+{
+ "luc": "2026-12-28T17:52",
+ "luot": 1833,
+ "ten": [
+  "log sub",
+  "log view",
+  "<=20s",
+  ">60s",
+  "nghi>180",
+  "hoat_hinh",
+  "game",
+  "cat_lai",
+  "lon ma view cao"
+ ],
+ "w": {
+  "log sub": -0.1078,
+  "log view": 0.4722,
+  "<=20s": 0.1701,
+  ">60s": -0.1515,
+  "nghi>180": -0.1737,
+  "hoat_hinh": -0.2379,
+  "game": 0.0636,
+  "cat_lai": -0.0203,
+  "lon ma view cao": -0.162
+ },
+ "tb": [
+  4.2735,
+  4.6517,
+  0.3661,
+  0.1768,
+  0.3786,
+  0.0322,
+  0.0611,
+  0.1729,
+  0.143
+ ],
+ "lech": [
+  0.9552,
+  0.9609,
+  0.4817,
+  0.3815,
+  0.485,
+  0.1765,
+  0.2395,
+  0.3782,
+  0.5428
+ ],
+ "moc": [
+  -0.375,
+  -0.006,
+  0.379
+ ],
+ "ngach": {
+  "don dep / ve sinh": {
+   "lon": "satisfying",
+   "diem": -0.15,
+   "luot": 13,
+   "k1": 38,
+   "k10": 0
+  },
+  "dung cu / gadget": {
+   "lon": "mẹo vặt/DIY",
+   "diem": 0.242,
+   "luot": 23,
+   "k1": 43,
+   "k10": 13
+  },
+  "do choi / fidget": {
+   "lon": "ảo thuật / đồ chơi",
+   "diem": -0.075,
+   "luot": 10,
+   "k1": 20,
+   "k10": 10
+  },
+  "vu khi / xe tang": {
+   "lon": "quân sự",
+   "diem": 0.179,
+   "luot": 28,
+   "k1": 57,
+   "k10": 14
+  },
+  "origami / giay": {
+   "lon": "nghệ thuật/thủ công",
+   "diem": -0.125,
+   "luot": 26,
+   "k1": 31,
+   "k10": 12
+  },
+  "theu / dan / may": {
+   "lon": "nghệ thuật/thủ công",
+   "diem": -0.108,
+   "luot": 9,
+   "k1": 11,
+   "k10": 11
+  },
+  "hai quan doi / drill sergeant": {
+   "lon": "quân sự",
+   "diem": 0.582,
+   "luot": 16,
+   "k1": 75,
+   "k10": 44
+  },
+  "duyet binh / huan luyen": {
+   "lon": "quân sự",
+   "diem": -0.065,
+   "luot": 19,
+   "k1": 42,
+   "k10": 11
+  },
+  "cat dong luc / slime": {
+   "lon": "satisfying",
+   "diem": -0.112,
+   "luot": 19,
+   "k1": 37,
+   "k10": 0
+  },
+  "thu cung tau hai": {
+   "lon": "thú cưng",
+   "diem": -0.303,
+   "luot": 14,
+   "k1": 7,
+   "k10": 0
+  },
+  "cat podcast / stream": {
+   "lon": "đời sống",
+   "diem": 0.05,
+   "luot": 4,
+   "k1": 25,
+   "k10": 25
+  },
+  "phuc hoi / restoration": {
+   "lon": "satisfying",
+   "diem": -0.159,
+   "luot": 14,
+   "k1": 29,
+   "k10": 0
+  },
+  "go / dieu khac go": {
+   "lon": "nghệ thuật/thủ công",
+   "diem": 0.104,
+   "luot": 41,
+   "k1": 51,
+   "k10": 7
+  },
+  "meo": {
+   "lon": "thú cưng",
+   "diem": -0.104,
+   "luot": 17,
+   "k1": 35,
+   "k10": 0
+  },
+  "o to / do xe": {
+   "lon": "xe/máy móc",
+   "diem": 0.462,
+   "luot": 25,
+   "k1": 48,
+   "k10": 24
+  },
+  "cuu ho dong vat": {
+   "lon": "thú cưng",
+   "diem": -0.126,
+   "luot": 17,
+   "k1": 24,
+   "k10": 6
+  },
+  "fail": {
+   "lon": "hài",
+   "diem": -0.158,
+   "luot": 32,
+   "k1": 25,
+   "k10": 9
+  },
+  "sua chua / tu lam": {
+   "lon": "mẹo vặt/DIY",
+   "diem": 0.347,
+   "luot": 48,
+   "k1": 50,
+   "k10": 23
+  },
+  "meme / phan ung": {
+   "lon": "hài",
+   "diem": -0.042,
+   "luot": 31,
+   "k1": 35,
+   "k10": 6
+  },
+  "may cong trinh": {
+   "lon": "nhà cửa/xây dựng",
+   "diem": 0.069,
+   "luot": 13,
+   "k1": 46,
+   "k10": 8
+  },
+  "bushcraft / sinh ton": {
+   "lon": "sinh tồn/câu cá",
+   "diem": -0.008,
+   "luot": 45,
+   "k1": 51,
+   "k10": 9
+  },
+  "ve tranh": {
+   "lon": "nghệ thuật/thủ công",
+   "diem": -0.32,
+   "luot": 39,
+   "k1": 26,
+   "k10": 3
+  },
+  "in 3D": {
+   "lon": "nghệ thuật/thủ công",
+   "diem": -0.272,
+   "luot": 30,
+   "k1": 33,
+   "k10": 7
+  },
+  "dat set / gom": {
+   "lon": "nghệ thuật/thủ công",
+   "diem": 0.22,
+   "luot": 15,
+   "k1": 53,
+   "k10": 20
+  },
+  "may bay chien dau": {
+   "lon": "quân sự",
+   "diem": -0.001,
+   "luot": 31,
+   "k1": 55,
+   "k10": 6
+  },
+  "mo hinh / diorama": {
+   "lon": "ảo thuật / đồ chơi",
+   "diem": 0.125,
+   "luot": 27,
+   "k1": 44,
+   "k10": 11
+  },
+  "xep hang / so sanh": {
+   "lon": "đời sống",
+   "diem": 0.008,
+   "luot": 42,
+   "k1": 38,
+   "k10": 10
+  },
+  "banh / do ngot": {
+   "lon": "đồ ăn",
+   "diem": -0.306,
+   "luot": 15,
+   "k1": 27,
+   "k10": 0
+  },
+  "bbq / thit nuong": {
+   "lon": "đồ ăn",
+   "diem": -0.145,
+   "luot": 21,
+   "k1": 33,
+   "k10": 14
+  },
+  "cong thuc nhanh": {
+   "lon": "đồ ăn",
+   "diem": -0.204,
+   "luot": 28,
+   "k1": 29,
+   "k10": 11
+  },
+  "an thu cay / mukbang": {
+   "lon": "đồ ăn",
+   "diem": -0.153,
+   "luot": 5,
+   "k1": 20,
+   "k10": 0
+  },
+  "asmr nau an / pov": {
+   "lon": "đồ ăn",
+   "diem": 0.163,
+   "luot": 8,
+   "k1": 88,
+   "k10": 0
+  },
+  "mo hinh nha mini": {
+   "lon": "nhà cửa/xây dựng",
+   "diem": -0.074,
+   "luot": 5,
+   "k1": 20,
+   "k10": 20
+  },
+  "thi nghiem": {
+   "lon": "khoa học/sự thật",
+   "diem": -0.193,
+   "luot": 7,
+   "k1": 14,
+   "k10": 0
+  },
+  "vu tru / thien van": {
+   "lon": "khoa học/sự thật",
+   "diem": -0.185,
+   "luot": 4,
+   "k1": 25,
+   "k10": 0
+  },
+  "ao thuat": {
+   "lon": "ảo thuật / đồ chơi",
+   "diem": 0.036,
+   "luot": 16,
+   "k1": 56,
+   "k10": 0
+  },
+  "xe RC": {
+   "lon": "xe/máy móc",
+   "diem": -0.403,
+   "luot": 18,
+   "k1": 28,
+   "k10": 0
+  },
+  "cam trai": {
+   "lon": "sinh tồn/câu cá",
+   "diem": -0.097,
+   "luot": 6,
+   "k1": 33,
+   "k10": 0
+  },
+  "xe tai / may keo": {
+   "lon": "xe/máy móc",
+   "diem": 0.389,
+   "luot": 17,
+   "k1": 65,
+   "k10": 29
+  },
+  "noi that / trang tri": {
+   "lon": "nhà cửa/xây dựng",
+   "diem": -0.238,
+   "luot": 4,
+   "k1": 0,
+   "k10": 0
+  },
+  "may bay mo hinh RC": {
+   "lon": "hàng không",
+   "diem": -0.078,
+   "luot": 4,
+   "k1": 25,
+   "k10": 0
+  },
+  "do an duong pho": {
+   "lon": "đồ ăn",
+   "diem": -0.192,
+   "luot": 6,
+   "k1": 17,
+   "k10": 0
+  },
+  "giao thong / camera hanh trinh": {
+   "lon": "đời sống",
+   "diem": -0.014,
+   "luot": 5,
+   "k1": 40,
+   "k10": 0
+  },
+  "ong nuoc / thong cong": {
+   "lon": "nhà cửa/xây dựng",
+   "diem": 0.13,
+   "luot": 6,
+   "k1": 50,
+   "k10": 17
+  },
+  "cau ca": {
+   "lon": "sinh tồn/câu cá",
+   "diem": -0.103,
+   "luot": 15,
+   "k1": 33,
+   "k10": 7
+  },
+  "dong vat hoang da": {
+   "lon": "sinh tồn/câu cá",
+   "diem": -0.372,
+   "luot": 13,
+   "k1": 8,
+   "k10": 0
+  },
+  "cho": {
+   "lon": "thú cưng",
+   "diem": -0.218,
+   "luot": 25,
+   "k1": 28,
+   "k10": 8
+  },
+  "chim / vet": {
+   "lon": "thú cưng",
+   "diem": -0.019,
+   "luot": 8,
+   "k1": 25,
+   "k10": 12
+  },
+  "giat tham": {
+   "lon": "satisfying",
+   "diem": -0.043,
+   "luot": 10,
+   "k1": 40,
+   "k10": 10
+  },
+  "domino / marble run": {
+   "lon": "ảo thuật / đồ chơi",
+   "diem": -0.139,
+   "luot": 6,
+   "k1": 17,
+   "k10": 0
+  },
+  "gym / ta": {
+   "lon": "trẻ: gym",
+   "diem": -0.379,
+   "luot": 14,
+   "k1": 14,
+   "k10": 0
+  },
+  "am nhac / hat": {
+   "lon": "đời sống",
+   "diem": -0.035,
+   "luot": 6,
+   "k1": 33,
+   "k10": 0
+  },
+  "ren / kim loai": {
+   "lon": "nghệ thuật/thủ công",
+   "diem": 0.152,
+   "luot": 17,
+   "k1": 65,
+   "k10": 6
+  },
+  "calisthenics": {
+   "lon": "trẻ: gym",
+   "diem": -0.19,
+   "luot": 6,
+   "k1": 17,
+   "k10": 0
+  },
+  "ngua / bo / gia suc": {
+   "lon": "thú cưng",
+   "diem": -0.063,
+   "luot": 5,
+   "k1": 20,
+   "k10": 0
+  },
+  "anh xua / the gioi xua": {
+   "lon": "lịch sử",
+   "diem": -0.12,
+   "luot": 6,
+   "k1": 33,
+   "k10": 0
+  },
+  "hai quan / tau chien": {
+   "lon": "quân sự",
+   "diem": -0.046,
+   "luot": 6,
+   "k1": 33,
+   "k10": 0
+  },
+  "an thu / review": {
+   "lon": "đồ ăn",
+   "diem": -0.147,
+   "luot": 4,
+   "k1": 0,
+   "k10": 0
+  },
+  "doan tu / homecoming": {
+   "lon": "quân sự",
+   "diem": 0.199,
+   "luot": 7,
+   "k1": 86,
+   "k10": 14
+  },
+  "nau an ngoai troi": {
+   "lon": "đồ ăn",
+   "diem": -0.075,
+   "luot": 6,
+   "k1": 33,
+   "k10": 0
+  },
+  "cat phim / chuong trinh TV": {
+   "lon": "đời sống",
+   "diem": -0.144,
+   "luot": 11,
+   "k1": 27,
+   "k10": 0
+  },
+  "truc thang / drone": {
+   "lon": "hàng không",
+   "diem": 0.168,
+   "luot": 5,
+   "k1": 60,
+   "k10": 40
+  },
+  "nguoi noi tieng / tin tuc": {
+   "lon": "đời sống",
+   "diem": 0.052,
+   "luot": 4,
+   "k1": 50,
+   "k10": 0
+  },
+  "meo song": {
+   "lon": "mẹo vặt/DIY",
+   "diem": 0.077,
+   "luot": 12,
+   "k1": 33,
+   "k10": 17
+  },
+  "cat / thai / ep": {
+   "lon": "satisfying",
+   "diem": -0.163,
+   "luot": 4,
+   "k1": 0,
+   "k10": 0
+  },
+  "dac nhiem / seal / sas": {
+   "lon": "quân sự",
+   "diem": 0.444,
+   "luot": 11,
+   "k1": 73,
+   "k10": 45
+  },
+  "may moc / nha may": {
+   "lon": "xe/máy móc",
+   "diem": -0.04,
+   "luot": 6,
+   "k1": 50,
+   "k10": 0
+  },
+  "su that thu vi": {
+   "lon": "khoa học/sự thật",
+   "diem": 0.104,
+   "luot": 19,
+   "k1": 37,
+   "k10": 11
+  },
+  "nha nho / tiny house": {
+   "lon": "nội thất/nhà nhỏ ấm cúng",
+   "diem": -0.048,
+   "luot": 6,
+   "k1": 17,
+   "k10": 17
+  },
+  "xe may / dirt bike": {
+   "lon": "xe/máy móc",
+   "diem": 0.077,
+   "luot": 6,
+   "k1": 67,
+   "k10": 17
+  },
+  "cau ca song ho": {
+   "lon": "sinh tồn/câu cá",
+   "diem": 0.304,
+   "luot": 34,
+   "k1": 44,
+   "k10": 21
+  },
+  "trang trai": {
+   "lon": "thú cưng",
+   "diem": -0.111,
+   "luot": 13,
+   "k1": 38,
+   "k10": 0
+  },
+  "skit / hai kich": {
+   "lon": "hài",
+   "diem": 0.148,
+   "luot": 26,
+   "k1": 31,
+   "k10": 15
+  },
+  "hoat hinh tre em": {
+   "lon": "hoạt hình",
+   "diem": -0.045,
+   "luot": 6,
+   "k1": 0,
+   "k10": 0
+  },
+  "rua tham / pressure wash": {
+   "lon": "satisfying",
+   "diem": 0.182,
+   "luot": 5,
+   "k1": 60,
+   "k10": 40
+  },
+  "video AI tao": {
+   "lon": "hoạt hình",
+   "diem": -0.088,
+   "luot": 12,
+   "k1": 8,
+   "k10": 0
+  },
+  "cau ca lon / bien": {
+   "lon": "sinh tồn/câu cá",
+   "diem": 0.472,
+   "luot": 14,
+   "k1": 71,
+   "k10": 36
+  },
+  "dung leu / lam lan": {
+   "lon": "sinh tồn/câu cá",
+   "diem": -0.176,
+   "luot": 7,
+   "k1": 14,
+   "k10": 0
+  },
+  "cai tao / renovation": {
+   "lon": "nhà cửa/xây dựng",
+   "diem": -0.194,
+   "luot": 4,
+   "k1": 0,
+   "k10": 0
+  },
+  "trat tuong / son / thach cao": {
+   "lon": "nhà cửa/xây dựng",
+   "diem": 0.552,
+   "luot": 13,
+   "k1": 62,
+   "k10": 46
+  },
+  "trick shot": {
+   "lon": "thể thao",
+   "diem": -0.278,
+   "luot": 7,
+   "k1": 0,
+   "k10": 0
+  },
+  "may bay cho khach / ha cat canh": {
+   "lon": "hàng không",
+   "diem": -0.369,
+   "luot": 34,
+   "k1": 24,
+   "k10": 3
+  },
+  "buong lai / phi cong": {
+   "lon": "hàng không",
+   "diem": -0.095,
+   "luot": 6,
+   "k1": 17,
+   "k10": 17
+  },
+  "cong nhan / nghe nghiep": {
+   "lon": "đời sống",
+   "diem": 0.392,
+   "luot": 7,
+   "k1": 71,
+   "k10": 43
+  },
+  "khung go / mai nha": {
+   "lon": "nhà cửa/xây dựng",
+   "diem": -0.032,
+   "luot": 8,
+   "k1": 12,
+   "k10": 12
+  },
+  "hoat hinh 2D / meme": {
+   "lon": "hoạt hình",
+   "diem": -0.018,
+   "luot": 6,
+   "k1": 17,
+   "k10": 0
+  },
+  "what if / gia thuyet": {
+   "lon": "khoa học/sự thật",
+   "diem": -0.168,
+   "luot": 4,
+   "k1": 0,
+   "k10": 0
+  },
+  "hoat hinh 3D ke chuyen": {
+   "lon": "hoạt hình",
+   "diem": 0.216,
+   "luot": 4,
+   "k1": 50,
+   "k10": 25
+  },
+  "xay gach / tuong da": {
+   "lon": "nhà cửa/xây dựng",
+   "diem": 0.055,
+   "luot": 6,
+   "k1": 50,
+   "k10": 17
+  },
+  "be tong / lat san / da": {
+   "lon": "nhà cửa/xây dựng",
+   "diem": 0.233,
+   "luot": 4,
+   "k1": 75,
+   "k10": 25
+  },
+  "roblox": {
+   "lon": "game",
+   "diem": -0.496,
+   "luot": 20,
+   "k1": 0,
+   "k10": 0
+  },
+  "bong chay / bong bau duc": {
+   "lon": "thể thao",
+   "diem": -0.026,
+   "luot": 5,
+   "k1": 40,
+   "k10": 0
+  },
+  "meo cong truong / tho tong hop": {
+   "lon": "nhà cửa/xây dựng",
+   "diem": 0.168,
+   "luot": 9,
+   "k1": 56,
+   "k10": 11
+  },
+  "minecraft": {
+   "lon": "game",
+   "diem": -0.259,
+   "luot": 17,
+   "k1": 12,
+   "k10": 6
+  },
+  "trung co / hiep si / vua": {
+   "lon": "lịch sử",
+   "diem": -0.169,
+   "luot": 4,
+   "k1": 0,
+   "k10": 0
+  },
+  "cuoc song gia dinh": {
+   "lon": "đời sống",
+   "diem": -0.026,
+   "luot": 5,
+   "k1": 20,
+   "k10": 20
+  },
+  "tim kho bau / do kim loai": {
+   "lon": "sinh tồn/câu cá",
+   "diem": -0.019,
+   "luot": 16,
+   "k1": 31,
+   "k10": 6
+  },
+  "rubik / cau do": {
+   "lon": "ảo thuật / đồ chơi",
+   "diem": 0.128,
+   "luot": 4,
+   "k1": 75,
+   "k10": 0
+  },
+  "keo / do uong": {
+   "lon": "đồ ăn",
+   "diem": -0.17,
+   "luot": 5,
+   "k1": 0,
+   "k10": 0
+  },
+  "the bai / mo hop suu tam": {
+   "lon": "ảo thuật / đồ chơi",
+   "diem": -0.17,
+   "luot": 5,
+   "k1": 0,
+   "k10": 0
+  },
+  "the thao mao hiem": {
+   "lon": "thể thao",
+   "diem": 0.128,
+   "luot": 4,
+   "k1": 50,
+   "k10": 25
+  },
+  "game khac": {
+   "lon": "game",
+   "diem": 0.494,
+   "luot": 44,
+   "k1": 55,
+   "k10": 18
+  },
+  "mo phong xe / tai nan (beamng)": {
+   "lon": "game",
+   "diem": 0.291,
+   "luot": 15,
+   "k1": 60,
+   "k10": 20
+  },
+  "game ban sung": {
+   "lon": "game",
+   "diem": -0.258,
+   "luot": 11,
+   "k1": 9,
+   "k10": 0
+  },
+  "golf": {
+   "lon": "thể thao",
+   "diem": 0.235,
+   "luot": 7,
+   "k1": 57,
+   "k10": 14
+  },
+  "nhay": {
+   "lon": "trẻ: nhảy",
+   "diem": -0.132,
+   "luot": 7,
+   "k1": 14,
+   "k10": 0
+  },
+  "san vuon / bai co": {
+   "lon": "nhà cửa/xây dựng",
+   "diem": -0.086,
+   "luot": 4,
+   "k1": 0,
+   "k10": 0
+  }
+ }
+}

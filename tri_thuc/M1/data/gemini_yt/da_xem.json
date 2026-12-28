@@ -87516,5 +87516,134 @@
    }
   ],
   "luc": "2026-12-28T22:43:47"
+ },
+ "UCruudnrqQYT1DMB7rBOdB0Q": {
+  "cid": "UCruudnrqQYT1DMB7rBOdB0Q",
+  "handle": "@FishingLife-j6u4r",
+  "ten": "Fishing Life",
+  "dat": false,
+  "diem": 5.0,
+  "chu_de_lon": "sinh ton / cau ca",
+  "ngach_nho": "fishing",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [
+   "humiliating or dangerous footage of real children"
+  ],
+  "hook_3s": "The man is setting up a unique fishing device on the riverbank.",
+  "goi_y_caption": "This is how you catch a catfish like a pro! 🎣 #fishing #catfish #outdoors #skills",
+  "ly_do": "Video có trẻ em thực hiện hành động nguy hiểm khi ngã xuống nước, vi phạm tiêu chuẩn an toàn cho trẻ em.",
+  "gemini4": null,
+  "nguoi_my": null,
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 3,
+    "cat_phim_tv": false,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "fishing",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "humiliating or dangerous footage of real children"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video có trẻ em thực hiện hành động nguy hiểm khi ngã xuống nước, vi phạm tiêu chuẩn an toàn cho trẻ em.",
+    "url": "https://www.youtube.com/watch?v=FKLCtDWScf8",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "cau ca",
+    "ngach_nho": "fishing",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The man is setting up a unique fishing device on the riverbank.",
+    "goi_y_caption": "This is how you catch a catfish like a pro! 🎣 #fishing #catfish #outdoors #skills",
+    "ly_do": "Video có nội dung câu cá thú vị, hình ảnh rõ nét và không vi phạm các tiêu chuẩn cộng đồng.",
+    "url": "https://www.youtube.com/watch?v=agdYxnkrXsU",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-28T22:44:02"
+ },
+ "UCXOae-yny4FAG8_xcKnl1Lg": {
+  "cid": "UCXOae-yny4FAG8_xcKnl1Lg",
+  "handle": "@TheAmazingFishing",
+  "ten": "The Amazing Fishing 1M",
+  "dat": true,
+  "diem": 7.0,
+  "chu_de_lon": "cau ca",
+  "ngach_nho": "fishing",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "The rod is bent almost to the breaking point as she struggles to reel in a massive fish.",
+  "goi_y_caption": "She's fighting a monster! 🎣 Who do you think would win this battle? #fishing #fishinglife #bigfish #catchandrelease #outdoors",
+  "ly_do": "Video có nội dung câu cá kịch tính, hình ảnh rõ nét và không vi phạm các tiêu chuẩn cộng đồng.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video câu cá thật, dễ hiểu không cần nghe tiếng Thái, nhưng quá ngắn và cắt sớm khi chưa bắt được cá.",
+   "diem": 4,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "nguoi_my": {
+   "diem": null,
+   "ly_do": "chỉ đọc được 0 bình luận",
+   "so_bl": 0
+  },
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "cau ca",
+    "ngach_nho": "fishing",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The rod is bent almost to the breaking point as she struggles to reel in a massive fish.",
+    "goi_y_caption": "She's fighting a monster! 🎣 Who do you think would win this battle? #fishing #fishinglife #bigfish #catchandrelease #outdoors",
+    "ly_do": "Video có nội dung câu cá kịch tính, hình ảnh rõ nét và không vi phạm các tiêu chuẩn cộng đồng.",
+    "url": "https://www.youtube.com/watch?v=E2UVDDbnTiQ",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "cau ca",
+    "ngach_nho": "giant fish catching",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The intense struggle with a giant fish right at the pier creates an immediate hook.",
+    "goi_y_caption": "That's a massive catch! 🎣😱 #fishing #giantfish #fishinglife #catchoftheday",
+    "ly_do": "Video có nội dung câu cá hấp dẫn, kịch tính, phù hợp để làm nội dung giải trí nhanh trên TikTok.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=dZYeNq40Xv0",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-28T22:44:30"
  }
 }

@@ -8827,11 +8827,849 @@
   {
    "kieu": "chu_de",
    "noi_dung": "thể dục",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "nguoi_giao": "noi_bo",
    "luc": "2026-12-28 08:55:56",
-   "ket_qua": "Bước 4/4 · Đợt 3: Gemini xem video, 9/15 kênh",
-   "chay_luc": "2026-12-28T09:29:29"
+   "ket_qua": "Gemini tự lướt 915 video, làm 78 lượt tìm/mở/xem · Tìm 807 kênh · 99 kênh đã xét trước đây (29 qua lọc) · Bỏ 89 kênh ít view/ít Shorts · 65 kênh khác kiểu · Xem video 45 · Đề xuất 7 · Chỉ tham khảo 35 · Lệch đề 3 · Chưa kiểm được 0",
+   "chay_luc": "2026-12-28T09:29:29",
+   "ten_gon": "Thể dục / Tập luyện tại nhà",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu các dạng bài tập ngắn dễ làm theo, không cần dụng cụ, giãn cơ, cardio đốt mỡ và hướng dẫn tư thế đúng với góc quay trực quan, nhịp dựng nhanh. Rủi ro khi tái sử dụng trên TikTok: tránh dùng clip có người hướng dẫn nói chuyện trực diện hoặc mang dấu ấn cá nhân rõ rệt vì dễ vướng nội dung không nguyên bản; kiểm tra nhạc nền có bản quyền; cẩn thận với các bài tập cường độ cao hoặc lời ",
+   "tu_khoa": [
+    "morning workout routine at home",
+    "full body workout no equipment shorts",
+    "quick 5 minute ab workout",
+    "beginner fitness exercises at home",
+    "daily stretching routine for flexibility",
+    "calisthenics exercises for beginners",
+    "fat burning cardio workout shorts",
+    "exercise form tips proper technique",
+    "desk stretch workout break",
+    "dumbbell workout routine #fitness"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "ung_vien": 807,
+    "da_biet": 99,
+    "co_san": 29,
+    "it_view": 89,
+    "loai_tieu_de": 65,
+    "da_xet": 45,
+    "dat": 7,
+    "tham_khao": 35,
+    "lech": 3,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 35
+   },
+   "bo_vi": [
+    {
+     "handle": "@calibulk",
+     "ly_do": "Video quay cảnh hai người đấu vật và quật ngã nhau trên thảm trong phòng tập, đây là môn thể thao đối kháng chứ không phải bài tập thể dục."
+    },
+    {
+     "handle": "@ParasSainiFitness",
+     "ly_do": "Video là tiểu phẩm hài tạo ảo giác không trọng lực bằng cách xoay góc máy 90 độ, không phải nội dung thể dục hay tập luyện."
+    },
+    {
+     "handle": "@parasfitness02",
+     "ly_do": "Video là trò ảo giác xoay góc quay 90 độ trên lưới sắt thép để giả vờ đứng trên tường, không phải nội dung tập thể dục."
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCGBMB-JtSnovAZeuDS-1ShQ",
+     "handle": "@bodyweightking-i8z",
+     "ten": "@bodyweightking-i8z",
+     "sub": 11100,
+     "trung_vi": 5100,
+     "diem": 8.0,
+     "ngach": "calisthenics / street workout",
+     "de_gay": "",
+     "bang_chung": [
+      "Video tổng hợp các màn biểu diễn calisthenics như xà đơn, trồng chuối trên ghế và hít đất trước sự trầm trồ của người xung quanh, khớp chủ đề thể dục.",
+      "Video quay cảnh một thanh niên biểu diễn động tác chống đẩy planche bằng ngón tay trên xà thấp trước đám đông, đúng chủ đề thể dục."
+     ]
+    },
+    {
+     "cid": "UCLiYA0g_4uh8SWnHO1coOjQ",
+     "handle": "@arpitsflexnflow",
+     "ten": "@arpitsflexnflow",
+     "sub": 95300,
+     "trung_vi": 41000,
+     "diem": 7.5,
+     "ngach": "bài tập buổi sáng kiểu nhà sư / giãn cơ",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay một người đàn ông trên sân thượng thực hiện các động tác giãn cơ và tập thể dục buổi sáng theo hình minh họa nhà sư, khớp với chủ đề thể dục.",
+      "Video quay một người đàn ông tập 5 động tác giãn cơ buổi sáng bên hồ kèm hình minh họa cơ bắp và chữ tiếng Anh hướng dẫn, đúng chủ đề thể dục."
+     ]
+    },
+    {
+     "cid": "UCgTU6TUkn-UE081sZDXZElQ",
+     "handle": "@Grevityless",
+     "ten": "@Grevityless",
+     "sub": 3070,
+     "trung_vi": 20000,
+     "diem": 8.0,
+     "ngach": "calisthenics",
+     "de_gay": "",
+     "bang_chung": [
+      "Người đàn ông tập calisthenics với các động tác chống đẩy, trồng cây chuối và bật người trước đám đông trong phòng gym, khớp chủ đề thể dục.",
+      "Video quay một người đàn ông vác thanh tạ trên lưng và giữ tư thế planche trên xà kép, khớp hoàn toàn với chủ đề thể dục."
+     ]
+    },
+    {
+     "cid": "UC7Nj9nS3H6ephmIp_eSQ94Q",
+     "handle": "@calisxeditz07",
+     "ten": "@calisxeditz07",
+     "sub": 103000,
+     "trung_vi": 156500,
+     "diem": 8.0,
+     "ngach": "calisthenics / fitness",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh các chàng trai tập kéo xô 100kg và trồng cây chuối trên bóng tập trong phòng gym, khớp đúng chủ đề thể dục.",
+      "Video chiếu cảnh tạo dáng khoe cơ trong phòng gym và một người đàn ông tập calisthenics chống đẩy trồng cây chuối trước gương, đúng chủ đề thể dục."
+     ]
+    },
+    {
+     "cid": "UCsdivi9AqdvQPee66mWtccQ",
+     "handle": "@Arden_Muscle",
+     "ten": "@Arden_Muscle",
+     "sub": 215000,
+     "trung_vi": 62500,
+     "diem": 8.0,
+     "ngach": "fitness / 3D anatomy exercise",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hoạt hình 3D mô phỏng động tác thể dục nằm sấp trên ghế nâng chân để kích hoạt cơ mông, đùi sau và vùng lưng dưới, khớp với yêu cầu thể dục.",
+      "Video mô phỏng 3D các nhóm cơ khi tập plank và hướng dẫn sửa tư thế để giảm đau lưng dưới, hoàn toàn khớp với chủ đề thể dục."
+     ]
+    },
+    {
+     "cid": "UCT4n32c0r3SOA_6CYiXdvAw",
+     "handle": "@kostatsingos",
+     "ten": "@kostatsingos",
+     "sub": 20200,
+     "trung_vi": 6650,
+     "diem": 8.0,
+     "ngach": "jump rope tutorial",
+     "de_gay": "",
+     "bang_chung": [
+      "Một người đàn ông trong phòng tập hướng dẫn kỹ thuật bước nhảy dây kèm chữ chú thích từng động tác, khớp hoàn toàn với chủ đề thể dục.",
+      "Video quay cảnh một người đàn ông trong phòng tập hướng dẫn kỹ thuật nhảy dây kèm chữ hướng dẫn, hoàn toàn khớp với chủ đề thể dục."
+     ]
+    },
+    {
+     "cid": "UCgxuYw0W_jSUjC2b-e5Q9Yg",
+     "handle": "@tomaspro-7",
+     "ten": "@tomaspro-7",
+     "sub": 21800,
+     "trung_vi": 42000,
+     "diem": 7.5,
+     "ngach": "stretching / flexibility",
+     "de_gay": "",
+     "bang_chung": [
+      "Một người đàn ông tập động tác giữ thăng bằng và ép dẻo khó theo tư thế nhân vật truyện tranh trên nền studio tối.",
+      "Hai người lần lượt thực hiện động tác ép dẻo, gác chân và giữ thăng bằng một chân theo hình minh họa, phù hợp với chủ đề thể dục."
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UC_Ws9tK2RgEJqI-fqAQQKFQ",
+     "handle": "@Darin.pilatescorner",
+     "ten": "@Darin.pilatescorner",
+     "sub": 94900,
+     "trung_vi": 34000,
+     "diem": 7.0,
+     "ngach": "bai tap bung tai nha",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh biến đổi vóc dáng và các động tác tập bụng tại nhà như plank, gập bụng, khớp với chủ đề thể dục.",
+      "Video quay cảnh một phụ nữ hướng dẫn các bài tập làm thon gọn đùi và bắp chân tại nhà, khớp với chủ đề thể dục."
+     ],
+     "ly_do": "đã có TikTok @darin.pilatescorner (Darin Pilates Corner, 1989 follower, 52 video)"
+    },
+    {
+     "cid": "UCHUDJ6npQdRCgT4g-DdWN2w",
+     "handle": "@fiaspinemobility",
+     "ten": "@fiaspinemobility",
+     "sub": 88100,
+     "trung_vi": 8750,
+     "diem": 7.0,
+     "ngach": "tap the duc giam dau lung",
+     "de_gay": "",
+     "bang_chung": [
+      "Một người phụ nữ mặc đồ tập màu xanh đang hướng dẫn bài tập giãn cơ cột sống giảm đau lưng trên thảm, khớp với chủ đề thể dục.",
+      "Video quay một phụ nữ mặc đồ xanh tập giãn cơ và chỉnh tư thế lưng trên thảm hồng, đúng chủ đề thể dục."
+     ],
+     "ly_do": "Chưa xác minh đủ điều kiện nguồn."
+    },
+    {
+     "cid": "UCYAd8EXQgoV3YLDJ9K4xBkw",
+     "handle": "@calisthenics_auraaa",
+     "ten": "@calisthenics_auraaa",
+     "sub": 10000,
+     "trung_vi": 9400,
+     "diem": 7.5,
+     "ngach": "calisthenics / street workout",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh nam sinh thực hiện động tác calisthenics trồng cây chuối trên khung thành, đúng chủ đề thể dục.",
+      "Video quay một nam thanh niên tập calisthenics (kéo xà, trồng chuối trên xà) ngoài trời, khớp trực tiếp với chủ đề thể dục."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UC9riCiS29APimuQvI8B9w4w",
+     "handle": "@WorkoutClock",
+     "ten": "@WorkoutClock",
+     "sub": 40500,
+     "trung_vi": 44000,
+     "diem": 6.5,
+     "ngach": "abs workout at home",
+     "de_gay": "",
+     "bang_chung": [
+      "Video trình chiếu 5 bài tập cơ bụng 3x15 dạng hình động mô phỏng cơ bắp, khớp trực tiếp với chủ đề thể dục.",
+      "Video hiển thị bảng minh họa các bài tập gym cho nhóm cơ lưng, vai sau và tay trước, đúng chủ đề thể dục."
+     ],
+     "ly_do": "đã có TikTok @workoutclock (Workout, 389300 follower, 296 video)"
+    },
+    {
+     "cid": "UC1xJZN3p9vLSyewb7qQegYQ",
+     "handle": "@movewithkatharine",
+     "ten": "@movewithkatharine",
+     "sub": null,
+     "trung_vi": 14000,
+     "diem": 6.0,
+     "ngach": "hip mobility stretching",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay một huấn luyện viên trực tiếp nói chuyện và thực hiện các bài tập giãn cơ hông trên thảm, đúng chủ đề thể dục.",
+      "Video quay cảnh một phụ nữ thực hiện các động tác giãn cơ và vận động cơ thể tại nhà, đúng với chủ đề thể dục.",
+      "Video quay một phụ nữ trên thảm yoga trực tiếp hướng dẫn và thực hiện chuỗi động tác tăng độ linh hoạt khớp hông, khớp đúng với chủ đề thể dục."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCxPkAfuXarlfJ1oHU_610Ng",
+     "handle": "@fitness-fitness-y5t",
+     "ten": "@fitness-fitness-y5t",
+     "sub": 845000,
+     "trung_vi": 6200,
+     "diem": 7.5,
+     "ngach": "bai tap sua tu the",
+     "de_gay": "",
+     "bang_chung": [
+      "Người phụ nữ thực hiện 5 bài tập giãn cơ và sửa tư thế (Knee-to-chest, Puppy pose, Reclined Butterfly, Bridge, Camel pose) trên thảm tập kèm hình minh họa cột s",
+      "Video quay người tập động tác chùng chân sang hai bên với ghế gỗ và hướng dẫn tập 100 lần mỗi ngày, hoàn toàn đúng chủ đề thể dục."
+     ],
+     "ly_do": "video thường dưới 5000 view (trung vị 4800)"
+    },
+    {
+     "cid": "UCumkWHp4ADFsQnJXTwrg9CQ",
+     "handle": "@fitonomycoaching",
+     "ten": "@fitonomycoaching",
+     "sub": 49,
+     "trung_vi": 59000,
+     "diem": 8.0,
+     "ngach": "tap lung tren / gym",
+     "de_gay": "",
+     "bang_chung": [
+      "Video mô phỏng 3D ba bài tập lưng trên gồm Chest-Supported High Rows, Kelso Shrugs và Face Pull kèm thuyết minh tiếng Anh, khớp hoàn toàn với chủ đề thể dục.",
+      "Video hoạt hình 3D mô phỏng cách tập cơ cẳng tay với dây kéo cáp và dây đai, khớp hoàn toàn với chủ đề thể dục."
+     ],
+     "ly_do": "đã có TikTok @fitonomy.coaching (1,500,000 follow)"
+    },
+    {
+     "cid": "UCg0KorHRWXAC-3Rf7LJv-vA",
+     "handle": "@calisxedits02",
+     "ten": "@calisxedits02",
+     "sub": 136000,
+     "trung_vi": 135500,
+     "diem": 7.5,
+     "ngach": "calisthenics / khoe body",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay các pha tập luyện calisthenics, trồng chuối giữ thăng bằng trên xe máy và xà kép cùng cảnh khoe cơ bắp trong phòng gym, khớp với chủ đề thể dục.",
+      "Video quay cảnh người tập kéo xô trong phòng gym và biểu diễn động tác planche, trồng cây chuối ngoài trời, đúng với chủ đề thể dục."
+     ],
+     "ly_do": "tên/@ kênh tiếng Hindi"
+    },
+    {
+     "cid": "UCOkz4zrwTwmrZb4LTVmuJdw",
+     "handle": "@Calisthenicswatch",
+     "ten": "@Calisthenicswatch",
+     "sub": 100000,
+     "trung_vi": 36500,
+     "diem": 8.0,
+     "ngach": "calisthenics duong pho",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh các vận động viên biểu diễn xà kép, nhào lộn và giữ thăng bằng đường phố, hoàn toàn khớp với chủ đề thể dục.",
+      "Video quay các cảnh tập tạ và biểu diễn calisthenics trên xà kép trong phòng gym và ngoài trời, khớp với chủ đề thể dục."
+     ],
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    },
+    {
+     "cid": "UCViHNcRoPwecK4KR1sLvEhw",
+     "handle": "@Jiofitness",
+     "ten": "@Jiofitness",
+     "sub": 4290,
+     "trung_vi": 12500,
+     "diem": 8.0,
+     "ngach": "tap gym / leg press",
+     "de_gay": "",
+     "bang_chung": [
+      "Cảnh quay từ trên xuống cho thấy một người đàn ông tập 5 biến thể máy leg press kèm sơ đồ nhóm cơ chân minh họa, khớp hoàn toàn với chủ đề thể dục.",
+      "Video quay người tập máy leg press trong phòng gym kèm sơ đồ minh họa 5 nhóm cơ chân, hoàn toàn khớp với chủ đề thể dục."
+     ],
+     "ly_do": "video thường dưới 5000 view (trung vị 4700)"
+    },
+    {
+     "cid": "UCAIDVCgR_IzcuneXKcwDDjw",
+     "handle": "@privetalberto",
+     "ten": "@privetalberto",
+     "sub": 9410,
+     "trung_vi": 40000,
+     "diem": 7.0,
+     "ngach": "kéo giãn cơ thể bằng dây treo (Pravilo)",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh một người phụ nữ được huấn luyện viên hỗ trợ tập kéo giãn cơ thể trên giàn dây treo, đúng chủ đề thể dục.",
+      "Video quay cảnh một phụ nữ treo ngược người trên thiết bị Pravilo để kéo giãn cột sống, đúng với chủ đề thể dục."
+     ],
+     "ly_do": "đã có TikTok @privetalberto (World's Deepest Stretch, 165800 follower, 86 video)"
+    },
+    {
+     "cid": "UCYGhuL9hS87ewibBSLYr39Q",
+     "handle": "@voltanatomy",
+     "ten": "@voltanatomy",
+     "sub": 2410,
+     "trung_vi": 6600,
+     "diem": 8.0,
+     "ngach": "gym / tập thể hình",
+     "de_gay": "",
+     "bang_chung": [
+      "Video là mô phỏng 3D giải phẫu cơ ngực và cơ tay sau khi thực hiện bài đẩy ngực tay hẹp kèm số liệu nghiên cứu, đúng chủ đề thể dục.",
+      "Video minh họa 3D giải phẫu người tập plank và giải thích cơ chế thần kinh - cơ khiến bụng bị run khi tập thể dục, khớp trực tiếp với chủ đề thể dục."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCg_JXOaN0Hcqt8yiwbZ9xHA",
+     "handle": "@aestheticmotivation655",
+     "ten": "@aestheticmotivation655",
+     "sub": 466,
+     "trung_vi": 18000,
+     "diem": 7.0,
+     "ngach": "tap vai gym",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị bảng minh họa 9 bài tập vai kèm số hiệp 3x10 và 3x12, đúng chủ đề thể dục.",
+      "Video hiển thị hình minh họa giải phẫu 4 bài tập thể dục cho cơ đùi trước gồm Smith Squat, Leg Press, Bulgarian Split Squat và Leg Extension kèm số hiệp, khớp v"
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCi1WFMy1Ho9jLj682FYf8uw",
+     "handle": "@maestroworkout",
+     "ten": "@maestroworkout",
+     "sub": 17000,
+     "trung_vi": 36000,
+     "diem": 7.5,
+     "ngach": "jump rope cardio tutorial",
+     "de_gay": "",
+     "bang_chung": [
+      "Một người đàn ông mặc đồ thể thao tập combo nhảy dây cơ bản trong phòng gym có chữ hướng dẫn từng động tác, khớp đúng chủ đề thể dục.",
+      "Video quay một người đàn ông trong phòng gym hướng dẫn từng bước cách nhảy dây bắt chéo, đúng hoàn toàn với chủ đề thể dục."
+     ],
+     "ly_do": "đã có TikTok @maestroworkout (MaestroWorkout, 182600 follower, 119 video)"
+    },
+    {
+     "cid": "UCqSX1yJPNfhEyeOA49Ezguw",
+     "handle": "@LITVINOVFIT",
+     "ten": "@LITVINOVFIT",
+     "sub": 2330000,
+     "trung_vi": 1050000,
+     "diem": 7.5,
+     "ngach": "tap phuc hoi co tay va cang tay",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh một người đàn ông thực hiện 5 bài tập phục hồi cổ tay, bàn tay và khuỷu tay, khớp trực tiếp với chủ đề thể dục.",
+      "Người đàn ông trong phòng tập bóp nát lon nước, tập tạ với dụng cụ kẹp tay và bóp bóng tennis, đúng hoàn toàn với chủ đề thể dục."
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@litvinov.fit"
+    },
+    {
+     "cid": "UCb07EZ5qtSFtCn5lcBHJfWQ",
+     "handle": "@bigasian_fit",
+     "ten": "@bigasian_fit",
+     "sub": 97900,
+     "trung_vi": 11500,
+     "diem": 8.0,
+     "ngach": "bai tap gym vs tai nha",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay hai người hướng dẫn 4 bài tập thể dục so sánh giữa phòng gym và tại nhà, khớp hoàn toàn với chủ đề thể dục.",
+      "Cảnh hai người tập bụng trên thảm tại phòng khách với đồng hồ đếm giờ và hình minh họa cơ bụng, khớp hoàn toàn với yêu cầu thể dục."
+     ],
+     "ly_do": "đã có TikTok @bigasian_fit (Artem | Online Fitness Coach, 290600 follower, 333 video)"
+    },
+    {
+     "cid": "UC1nm4xrRgYdarG85AEo3egA",
+     "handle": "@FitCircuits",
+     "ten": "@FitCircuits",
+     "sub": 70500,
+     "trung_vi": 18500,
+     "diem": 8.0,
+     "ngach": "tap luyen kettlebell toan than",
+     "de_gay": "",
+     "bang_chung": [
+      "Màn hình chia 9 ô quay người đàn ông thực hiện 9 bài tập tạ ấm ngoài trời kèm số hiệp, khớp hoàn toàn với chủ đề thể dục.",
+      "Video quay trực tiếp người đàn ông thực hiện 5 bài tập chân với tạ đơn kèm chữ và hình minh họa nhóm cơ, khớp hoàn toàn với chủ đề thể dục."
+     ],
+     "ly_do": "đã có TikTok @fitcircuits (Jackson | Online Fitness Coach, 59400 follower, 799 video)"
+    },
+    {
+     "cid": "UCjiAPrmhGXJydTjiQgnaBxA",
+     "handle": "@Prasadfitness111",
+     "ten": "@Prasadfitness111",
+     "sub": 36100,
+     "trung_vi": 60000,
+     "diem": 7.0,
+     "ngach": "gian co / flexibility",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay hai người đàn ông hướng dẫn và làm theo mẹo tập giãn cơ gập người chạm mũi chân, đúng chủ đề thể dục.",
+      "Video quay một chàng trai tập theo động tác uốn dẻo, lộn người và nâng cầu vồng của một cô gái trên thảm tập."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCfaHhwMW9cFH8fRyyi7JzLQ",
+     "handle": "@AdolfoTex",
+     "ten": "@AdolfoTex",
+     "sub": null,
+     "trung_vi": 406000,
+     "diem": 5.3,
+     "ngach": "tap gym dot mo",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay hai người trong phòng gym hỏi đáp và thị phạm các bài tập đốt calo, tập bụng, đúng chủ đề thể dục.",
+      "Hai người đàn ông diễn tiểu phẩm trong phòng gym về việc tập luyện để thay đổi vóc dáng sau 3 tháng, đúng chủ đề thể dục.",
+      "Video quay hai người trong phòng gym hướng dẫn các bài tập chân với tạ đòn, khớp trực tiếp với chủ đề thể dục."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCeJFgNahi--FKs0oJyeRDEw",
+     "handle": "@HybridCalisthenics",
+     "ten": "@HybridCalisthenics",
+     "sub": null,
+     "trung_vi": 36000,
+     "diem": 5.5,
+     "ngach": "tap luyen tai nha / home gym",
+     "de_gay": "",
+     "bang_chung": [
+      "Người đàn ông hướng dẫn chọn dụng cụ tập gym tại nhà như xà đơn, vòng tập, tạ đơn và dây kháng lực dưới 100 đô la, đúng chủ đề thể dục.",
+      "Video quay người nói trực tiếp chia sẻ cách sắp xếp lịch tập thể dục cho người làm việc văn phòng kèm cảnh tập hít xà, chống đẩy và squat."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UC12FyaOeT6KcrdKa9Unvk7w",
+     "handle": "@samiraboudou",
+     "ten": "@samiraboudou",
+     "sub": 6820,
+     "trung_vi": 15000,
+     "diem": 7.0,
+     "ngach": "calisthenics",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh một chàng trai tập kéo xà đơn năm 2022 và chuyển sang thực hiện động tác muscle-up thành thạo ở hiện tại, đúng với chủ đề thể dục.",
+      "Video quay một chàng trai khoe cơ thể và gồng cơ trước và sau khi tập tăng cân, đúng chủ đề thể dục."
+     ],
+     "ly_do": "có link TikTok trên YouTube: vm.tiktok.com/ZTdgPjfYM"
+    },
+    {
+     "cid": "UCG4F5rkqp1II-yyJwrtvOmg",
+     "handle": "@yogafitnessusa",
+     "ten": "@yogafitnessusa",
+     "sub": null,
+     "trung_vi": 17000,
+     "diem": 3.5,
+     "ngach": "fitness breathing / stomach vacuum",
+     "de_gay": "",
+     "bang_chung": [
+      "Một người phụ nữ mặc đồ tập màu cam đứng trên thảm trong studio, chống tay lên gối và thực hiện bài tập thở hóp bụng đúng chủ đề thể dục.",
+      "Trong video có ba phụ nữ mặc đồ tập cúi người thực hiện động tác thể dục trong phòng tập có gương."
+     ],
+     "ly_do": "Video mang tính gợi dục với góc quay cận cơ thể và âm thanh nhạy cảm nên không phù hợp đăng lại."
+    },
+    {
+     "cid": "UC9BNGVGr_lvbn3d23ckuVOA",
+     "handle": "@Strengthside",
+     "ten": "@Strengthside",
+     "sub": 2330000,
+     "trung_vi": 126500,
+     "diem": 8.0,
+     "ngach": "gian co / sua tu the",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay một người đàn ông hướng dẫn động tác giãn cơ tư thế con cua để sửa dáng gù, đúng với chủ đề thể dục.",
+      "Video quay mot nguoi dan ong thuc hien va huong dan cac bai tap treo xa (dead hang va active hang) de cai thien vai, luc nam va tu the, khop hoan toan voi chu d"
+     ],
+     "ly_do": "đã có TikTok @strengthside (Strength Side, 56700 follower, 103 video)"
+    },
+    {
+     "cid": "UCnxDbbhYfIWlRhdlfUUMSSQ",
+     "handle": "@FitwithPrince-13",
+     "ten": "@FitwithPrince-13",
+     "sub": 32200,
+     "trung_vi": 19500,
+     "diem": 7.0,
+     "ngach": "tap cang tay / hand gripper",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hướng dẫn 4 bài tập bóp kìm tập cẳng tay tại nhà để tăng sức nắm, khớp với chủ đề thể dục.",
+      "Video quay cận cảnh bàn tay hướng dẫn 4 bài tập bóp kìm tay để tăng cơ cẳng tay, đúng chủ đề thể dục."
+     ],
+     "ly_do": "đã có TikTok @fitwithprince (Prince, 17 follower, 13 video)"
+    },
+    {
+     "cid": "UC8A_sScIu14gpM0CFmcYGBg",
+     "handle": "@exerciseuniverse",
+     "ten": "@exerciseuniverse",
+     "sub": 447000,
+     "trung_vi": 28500,
+     "diem": 7.0,
+     "ngach": "home workout / glute exercise",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay một phụ nữ hướng dẫn bài tập squat với ghế để cải thiện vùng hông và mông, đúng hoàn toàn với chủ đề thể dục.",
+      "Video quay cảnh một người phụ nữ thực hiện động tác tập bụng dưới trên thảm tập kèm hướng dẫn, đúng chủ đề thể dục."
+     ],
+     "ly_do": "đã có TikTok @exerciseuniverse (😜EverythingFitness😜, 837 follower, 39 video)"
+    },
+    {
+     "cid": "UC7gEY57xeKEsFElhQfKh8UA",
+     "handle": "@theiconicjoyce",
+     "ten": "@theiconicjoyce",
+     "sub": 22700,
+     "trung_vi": 17500,
+     "diem": 8.0,
+     "ngach": "tap bung / Russian twist",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay một người đàn ông tập bụng Russian twist trong phòng gym kèm hình minh họa cơ và so sánh 45% với 85%, khớp hoàn toàn với chủ đề thể dục.",
+      "Video quay một người tập EZ bar curl trong phòng gym để so sánh kỹ thuật đúng và sai kích hoạt cơ tay trước (40% và 85%), khớp trực tiếp với chủ đề thể dục."
+     ],
+     "ly_do": "đã có TikTok @theiconicjoyce__ (317,000 follow)"
+    },
+    {
+     "cid": "UCYp0M8g50DYavuynqLL-U4A",
+     "handle": "@taichimasterbai",
+     "ten": "@taichimasterbai",
+     "sub": 74400,
+     "trung_vi": 14000,
+     "diem": 7.0,
+     "ngach": "tai chi / morning stretch",
+     "de_gay": "",
+     "bang_chung": [
+      "Cụ ông mặc đồ trắng tập các động tác giãn cơ buổi sáng và thái cực quyền ngoài trời, khớp hoàn toàn với chủ đề thể dục.",
+      "Cụ ông mặc đồ truyền thống thực hiện các bước đi bộ Thái Cực Quyền chậm rãi trên sân gạch, khớp trực tiếp với chủ đề thể dục."
+     ],
+     "ly_do": "đã có TikTok @taichimasterbai (Tai Chi Master Bai, 486 follower, 66 video)"
+    },
+    {
+     "cid": "UC1GIMEik2y4bZr3NgUgOFNQ",
+     "handle": "@JoeyBergles",
+     "ten": "@JoeyBergles",
+     "sub": 78900,
+     "trung_vi": 33000,
+     "diem": 7.0,
+     "ngach": "plyometrics training",
+     "de_gay": "cảnh trận đấu của giải lớn, chủ bản quyền hay quét gỡ",
+     "bang_chung": [
+      "Cảnh nhóm vận động viên tập bài nhảy rào và bật xa trên sân cỏ đúng với chủ đề thể dục, rèn luyện thể lực.",
+      "Video quay cảnh các vận động viên thực hiện 6 bài tập mobility trong phòng gym đúng với chủ đề thể dục."
+     ],
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@joeybergles"
+    },
+    {
+     "cid": "UCigYJg4Jc22Vu1MD4pWUyeA",
+     "handle": "@letsgetfit_2",
+     "ten": "@letsgetfit_2",
+     "sub": 64599,
+     "trung_vi": 16000,
+     "diem": 7.0,
+     "ngach": "wall workout",
+     "de_gay": "",
+     "bang_chung": [
+      "Người phụ nữ nằm trên thảm tập các động tác dựa tường giảm mỡ bụng và lưng đúng chủ đề thể dục.",
+      "Video quay cảnh một phụ nữ tập 4 động tác cơ bụng với dây kháng lực trên thảm tại nhà, khớp hoàn toàn với chủ đề thể dục."
+     ],
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCJItL3dzLhLG1FGV1wZRS2w",
+     "handle": "@OliverSjostrom",
+     "ten": "@OliverSjostrom",
+     "sub": 1740000,
+     "trung_vi": 57000,
+     "diem": 8.0,
+     "ngach": "huong dan calisthenics muscle up",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay một người đàn ông tập xà đơn hướng dẫn 4 bước thực hiện động tác muscle up, đúng với chủ đề thể dục.",
+      "Video quay một người đàn ông hướng dẫn 7 bài tập thể dục toàn thân với tạ đơn tại nhà, hoàn toàn khớp với chủ đề thể dục."
+     ],
+     "ly_do": "đã có TikTok @oliversjostrom (Oliver Sjöström, 51 follower, 6 video)"
+    },
+    {
+     "cid": "UCCWaNBZIYl9bk1IDUYT2XRw",
+     "handle": "@nikita_harivansh",
+     "ten": "@nikita_harivansh",
+     "sub": 332000,
+     "trung_vi": 10000,
+     "diem": 7.0,
+     "ngach": "yoga và giãn cơ hỗ trợ tiêu hóa",
+     "de_gay": "",
+     "bang_chung": [
+      "Người trong video thực hiện trực tiếp 3 động tác giãn cơ yoga trên thảm tập, đúng chủ đề thể dục.",
+      "Một phụ nữ nằm trên thảm tập biểu diễn động tác giãn cơ sửa tư thế võng lưng kèm hình minh họa 3D, đúng chủ đề thể dục."
+     ],
+     "ly_do": "đã có TikTok @nikita_harivansh (Nikita Harivansh🇳🇵, 1500000 follower, 778 video)"
+    },
+    {
+     "cid": "UCa0DJe0btELYNI3N4xMBodg",
+     "handle": "@DrRodPT",
+     "ten": "@DrRodPT",
+     "sub": 1080000,
+     "trung_vi": 724000,
+     "diem": 7.5,
+     "ngach": "bài tập chỉnh tư thế cổ",
+     "de_gay": "",
+     "bang_chung": [
+      "Video chiếu mô phỏng giải phẫu cổ gù rồi một người mặc đồ xanh thực hiện bài tập kéo giãn lưng cổ dựa vào tường, đúng chủ đề thể dục.",
+      "Video quay người mặc đồ y tế hướng dẫn động tác ngồi kéo giãn cổ đơn giản để giảm đau, đúng chủ đề thể dục."
+     ],
+     "ly_do": "đã có TikTok @drrodpt (DrRod, 1500000 follower, 315 video)"
+    },
+    {
+     "cid": "UCnBDVUnNmy5QdyWMF3RK_Kg",
+     "handle": "@Summerfunfitness",
+     "ten": "@Summerfunfitness",
+     "sub": 226000,
+     "trung_vi": 30000,
+     "diem": 8.0,
+     "ngach": "calisthenics / handstand",
+     "de_gay": "",
+     "bang_chung": [
+      "Cô gái thực hiện động tác trồng cây chuối và giữ thăng bằng trên đảo bếp, đúng chủ đề thể dục.",
+      "Video quay lại quá trình tập luyện động tác chống đẩy trồng cây chuối 90 độ qua các năm, hoàn toàn khớp với chủ đề thể dục."
+     ],
+     "ly_do": "đã có TikTok @summerfunfitness (Summerfunfitness, 121600 follower, 505 video)"
+    },
+    {
+     "cid": "UCr61KjPzEN1ZfNiFptmxGsQ",
+     "handle": "@alwaysghadi",
+     "ten": "@alwaysghadi",
+     "sub": 63600,
+     "trung_vi": 22000,
+     "diem": 8.0,
+     "ngach": "nhay day / boxing footwork",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay một người đàn ông tập nhảy dây kết hợp các bước chân boxing có chú thích từng bước trên màn hình, đúng chủ đề thể dục.",
+      "Video quay một người đàn ông tập nhảy dây từ level 1 đến level 15 trên nền trơn, khớp đúng chủ đề thể dục."
+     ],
+     "ly_do": "đã có TikTok @alwaysghadi (Ghadi ~ 🃏 Jumpman, 491400 follower, 1305 video)"
+    },
+    {
+     "cid": "UC2lvPVVm0Mv53QK7vdnC-rw",
+     "handle": "@DrRowe",
+     "ten": "@DrRowe",
+     "sub": null,
+     "trung_vi": 46500,
+     "diem": 4.3,
+     "ngach": "bài tập giảm đau cổ",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay từ phía sau một người dùng hai ngón cái bấm và miết dọc cơ cổ kết hợp xoay nghiêng đầu để giảm đau cổ, đúng chủ đề thể dục và vận động phục hồi.",
+      "Một người đàn ông mặc áo có thêu tên ngồi trên ghế hướng dẫn và thực hiện bài tập giãn cơ giảm đau lưng dưới, khớp với chủ đề thể dục.",
+      "Bác sĩ mặc đồ y tế xanh đứng trước ống kính hướng dẫn bài tập kéo giãn và giảm đau vùng cổ vai."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    }
+   ],
+   "bai_hoc": {
+    "tom_tat": "Video thể dục không lời như biểu diễn calisthenics và hoạt hình 3D kéo view rất mạnh (lên tới 40.096.221 view ở Alexandrosthenics và 70.358.059 view ở BodyFuel Studio), nhưng phần lớn kênh lớn bị loại khi lọc nguồn vì thuộc Nam Á, đã có TikTok riêng, lộ mặt nói hoặc lệch chủ đề (có 63 kênh view thấp/thiếu 30 Shorts và 49 kênh lệch chủ đề). Kết quả thực tế còn lại một nhóm hẹp hơn gồm các kênh ít lời thoại và đều view hơn như Exercise Universe, Gymbro001, FitForge, PRAVILO cùng 7 kênh qua lọc tự động, nhưng bằng chứng từng ngách nhỏ còn mỏng nên cần thử nghiệm nhỏ trước khi làm mạnh.",
+    "cong_thuc": [
+     {
+      "ten": "Biểu diễn calisthenics gây bất ngờ, không lời",
+      "vi_sao": "Mở ngay bằng động tác khó như chống đẩy giữ người trên không hoặc trồng cây chuối một tay trên bóng bosu, kèm phản ứng ngạc nhiên của người xung quanh. NE-1 (3.424.965 view, 27 giây) nhấn hiệu ứng đen trắng và icon đầu lâu ở đoạn ấn tượng; Alexandrosthenics (40.096.221 view, 34 giây) dựng cảnh người gầy dạy anh cơ bắp",
+      "vi_du": [
+       {
+        "id": "RYlmT_oW400",
+        "ten": "Calisthenics Aura ♾️",
+        "view": 3424965
+       },
+       {
+        "id": "U4R057-dCyA",
+        "ten": "I taught him how to do THIS 🤯💀 #calisthenics #motivation #gym #gymmotivation #st",
+        "view": 40096221
+       }
+      ]
+     },
+     {
+      "ten": "So sánh đúng/sai và trước/sau trực quan",
+      "vi_sao": "Người xem hiểu ngay vấn đề mà không cần nghe giải thích. KC FITNESS (71.139 view, 6 giây) chia đôi màn hình trên/dưới kèm dấu X đỏ và tích xanh, dòng chữ 'Know the difference' ngay giây đầu; RACK Animations (211.777 view, 14 giây) dùng người que so sánh dừng ở 9 rep (100 kg) với cố lên 10 rep (250 kg) sau 365 ngày.",
+      "vi_du": [
+       {
+        "id": "JJ_yDXraQD0",
+        "ten": "Straight-Arm Cable Pulldown: Right vs Wrong Form #shorts",
+        "view": 71139
+       },
+       {
+        "id": "iarq9zz73RQ",
+        "ten": "Why you're stuck at the same weight. #gymtips #fitness #workout",
+        "view": 211777
+       }
+      ]
+     },
+     {
+      "ten": "Hoạt hình 3D giải phẫu và biến đổi cơ thể",
+      "vi_sao": "Hình ảnh cắt lớp hoặc mỡ tan lộ cơ tạo cảm giác dễ hiểu và tò mò. BodyFuel Studio (70.358.059 view, 18 giây) cho bộ xương tập squat, nhảy dây, gập bụng, hít đất làm mỡ vàng giảm dần; Eureka (576.610 view, 47 giây) đặt thử thách 3 bài x100 lần/ngày trong 30 ngày kèm so sánh ngày 1/7/30; Knowledge From The Base (1.074.32",
+      "vi_du": [
+       {
+        "id": "Kxw-GZqhUHg",
+        "ten": "Muscle Building & Fat Loss Workout",
+        "view": 70358059
+       },
+       {
+        "id": "2gifthqc1Eo",
+        "ten": "What happens to your posture if you do these 3 exercises every day for 30 days?",
+        "view": 576610
+       },
+       {
+        "id": "ioVKpXwwf84",
+        "ten": "How Muscles Grow? 💪 (3D Animation)",
+        "view": 1074327
+       }
+      ]
+     },
+     {
+      "ten": "Chia ô chạy song song hoặc xếp theo cấp độ",
+      "vi_sao": "Giữ mắt người xem vì nhiều thông tin rõ ràng trong thời lượng ngắn. HoopersParadiseHQ (20.945.816 view, 6 giây) xếp dọc 5 bài bodyweight chạy cùng lúc kèm hình cơ đỏ và số hiệp/giây (3x30 sec, 3x15 rep); Fia Spine Mobility (3.239.345 view, 14 giây) đi lần lượt từ LEVEL 1 đến LEVEL 5 theo nhịp nhạc không lời thoại.",
+      "vi_du": [
+       {
+        "id": "ApwMgBmRzmE",
+        "ten": "Follow @SoulConsecration  | Full Body Bodyweight Workout | No Equipment Home Rou",
+        "view": 20945816
+       },
+       {
+        "id": "6nlXXcog-Rk",
+        "ten": "5 steps for spine to create a balance and mobilisation#motivation #gym #yoga #sh",
+        "view": 3239345
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Dây kháng lực và máy tập gym không lời: Exercise Universe (Mỹ, trung vị 20.734 view, 29/30 Shorts, quay sau lưng không lộ mặt) và Gymbro001 (Canada, trung vị 14.874 view, 30/30 Shorts, đều 25k–32k view) có độ đều khá tốt nhưng mới là vài kênh mẫu nên bằng chứng còn mỏng.",
+     "Giãn cơ, đi bộ Tai Chi và bài tập linh hoạt: PRAVILO (trung vị 34.673 view, 30/30 Shorts, đỉnh 478.563 view), Tai Chi Master Bai (trung vị 9.577 view, không nói chuyện) cùng hai kênh đạt lọc @arpitsflexnflow và @tomaspro-7 dễ tái sử dụng dạng không lời thoại.",
+     "Sửa form đúng/sai cực ngắn 4–10 giây: FitForge chỉ 4.290 sub nhưng trung vị 16.040 view (30/30 Shorts, đỉnh 608.979 view), phù hợp dạng chia đôi đỏ/xanh trực quan dù số lượng kênh sạch đã kiểm chứng còn ít.",
+     "3D giải phẫu cơ và hướng dẫn nhảy dây: hai nguồn đã qua lọc là @Arden_Muscle (3D giải phẫu) và @kostatsingos (nhảy dây) ít trùng lặp hơn calisthenics aura, nhưng dữ liệu hiện có chưa ghi số view trung vị của hai kênh này."
+    ],
+    "nen_tranh": [
+     "Tin vào video đỉnh triệu view của kênh lệch chủ đề hoặc view trung vị thấp: BodyFuel Studio có bài 70.358.059 view nhưng trung vị chỉ 1.410 view; Fitness pro wings có bài 43.022.136 view nhưng trung vị 1.788 view (Ấn Độ); HoopersParadiseHQ có bài 20.945.816 view nhưng lệch sang NBA (trung vị 2.726 view).",
+     "Calisthenics Aura thuộc Nam Á, lặp hashtag hoặc dính watermark: các kênh view rất cao như Gulshan Kumar (49.380.941 view), Zenvyra Nexus (29.577.252 view) hay @calisthenics_auraaa, @Prasadfitness111, @voltanatomy bị loại do thuộc Nam Á; @Calisthenicswatch bị loại vì tiêu đề lặp/chỉ có hashtag; Low Mode Films (5.686.093 view) dính watermark @LowModeFilms.",
+     "Kênh đẹp nhưng đã có TikTok riêng hoặc lộ mặt nói: Darin Pilates Corner (20.310.272 view) đã có TikTok @darin.pilatescorner (1.989 follower, 52 video); Fitonomy Coach (1.650.427 view) đã có TikTok @fitonomy.coaching (1.500.000 follow) và dính tên thương hiệu; Adolfo, HybridCalisthenics, movewithkatharine chủ yếu nói chuyện trước máy quay."
+    ],
+    "so": {
+     "video": 915,
+     "kenh": 582,
+     "xem": 15,
+     "viec": 78
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UCerweoBkwQOb_zwx3NfUD1g",
+     "handle": "Andrew Kwong (DeltaBolic)"
+    },
+    {
+     "cid": "UCHUtSdrmS1RqLA_oBMmrfBQ",
+     "handle": "@HomeWorkoutGY"
+    },
+    {
+     "cid": "UCGsmFcAiVjYJRW6BFqAmAqw",
+     "handle": "LeoMoves"
+    },
+    {
+     "cid": "UCyPYQTT20IgzVw92LDvtClw",
+     "handle": "@SquatUniversity"
+    },
+    {
+     "cid": "UCTvMIUgKBNEf1FzT2U2qwSQ",
+     "handle": "Vitaly Pavlenko"
+    },
+    {
+     "cid": "UCpQ34afVgk8cRQBjSJ1xuJQ",
+     "handle": "@MadFit"
+    },
+    {
+     "cid": "UCWu6v5jfsW3wO948jOHMEiA",
+     "handle": "Movesmethod"
+    },
+    {
+     "cid": "UC68TLK0mAEzUyHx5x5k-S1Q",
+     "handle": "Jeff Nippard"
+    },
+    {
+     "cid": "UC6TSBn2RAx036n04GaN6McA",
+     "handle": "@EleniFit"
+    },
+    {
+     "cid": "UCfQgsKhHjSyRLOp9mnffqVg",
+     "handle": "Renaissance Periodization"
+    }
+   ],
+   "xong_luc": "2026-12-28T10:04:22"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "Movie Edits",
+   "trang_thai": "dang_chay",
+   "nguoi_giao": "máy tính",
+   "luc": "2026-12-28 10:27:32",
+   "ket_qua": "Bước 2/4 · Gemini lướt YouTube, vòng 3/5 · đã thấy 325 video, 263 kênh",
+   "chay_luc": "2026-12-28T10:27:34"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "Cinematic / Atmospheric Sci-Fi",
+   "trang_thai": "cho",
+   "nguoi_giao": "máy tính",
+   "luc": "2026-12-28 10:27:38"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "cinematic movie edits  sci fi edits / dystopian edits  filmtok / nichetok / edittok  aesthetic movie edits  after effects movie edit tutorial",
+   "trang_thai": "cho",
+   "nguoi_giao": "máy tính",
+   "luc": "2026-12-28 10:29:11"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "Everyday Economics / Pop Economics Faceless Explainer Videos Behavioral Finance / Personal Finance",
+   "trang_thai": "cho",
+   "nguoi_giao": "noi_bo",
+   "luc": "2026-12-28 10:29:33"
   }
  ]
 }

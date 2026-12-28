@@ -98,7 +98,9 @@ def sua_loi_nhe():
     c = db_app.ket_noi()
     ds = c.execute("""select s.profile_id, coalesce(sum(v.status='pending'),0), coalesce(sum(v.status='error'),0)
                       from profile_schedules s left join channel_videos v on v.profile_id=s.profile_id and v.auto=0
-                      where s.enabled=1 group by 1 having coalesce(sum(v.status='pending'),0) < 9""").fetchall()
+                      where s.enabled=1 and coalesce(s.folder_path,'') not like '%beta_dai%nick%'
+                      group by 1 having coalesce(sum(v.status='pending'),0) < 9""").fetchall()
+    # 28/12: bo nick beta (beta_dai.py tu ghep bai, chi giu ~6 bai cho) — nap lai kenh lam nguon nhay ve YouTube, dang khuc cat cua video dai
     # 01/12: nap qua nap_dung (dung cach nap short + tra lai cau hinh — import tran lam lat content_type / ra 0 short).
     # Nick 'both' ma hang cho TOAN SHORT = dang giai doan "uu tien short" (uu_tien_short.py) → chi nap them khi con <= 2.
     import nap_dung

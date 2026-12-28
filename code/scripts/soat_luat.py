@@ -205,11 +205,12 @@ def main():
         if t.get("ket_khung_gio", 0) > max(3, t.get("them", 0)):
             canh.append(f"Tăng bài {d[:2]}/{d[2:]}: {t['ket_khung_gio']} nick kẹt khung giờ, chỉ thêm được {t.get('them', 0)}")
     dk = [v for v in kq["doi_kenh_tu_dong"].values() if v]
-    if len(dk) >= 3 and sum(v["xong"] for v in dk[-3:]) < 3:
+    dung = os.path.exists(os.path.join(DA, "data", "doi_kenh_tu_dong", "TAM_DUNG.txt"))   # 28/12: nguoi dung cho tam dung → khong bao "luat khong chay"
+    if not dung and len(dk) >= 3 and sum(v["xong"] for v in dk[-3:]) < 3:
         canh.append(f"Đổi kênh tự động 3 ngày gần nhất chỉ đổi {sum(v['xong'] for v in dk[-3:])} nick")
-    if not dk: canh.append("Đổi kênh tự động: 7 ngày không có tệp kết quả nào (luật không chạy)")
+    if not dung and not dk: canh.append("Đổi kênh tự động: 7 ngày không có tệp kết quả nào (luật không chạy)")
     # 21/12: 20/12 thu 128 nick, doi 0 vi het kenh — khong canh bao vi chua du 3 ngay tep → bao ngay khi 1 ngay thu >= 5 ma doi 0
-    if dk and dk[-1]["thu"] >= 5 and dk[-1]["xong"] == 0:
+    if not dung and dk and dk[-1]["thu"] >= 5 and dk[-1]["xong"] == 0:
         try:
             import kho_kenh; n_kho = kho_kenh.dem(kho_kenh.kho())[0]
         except Exception: n_kho = "?"

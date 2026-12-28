@@ -29,7 +29,7 @@ Tên phòng cũ gặp trong code hay báo cáo cũ (Trưởng ca, Kỹ thuật, 
 | 04:30 | Buổi sáng: quét follow → đo view → chấm điểm |
 | 09:30 | Bảng điểm cụm |
 | 10:30 | Soi chỉ số Studio |
-| 10:40, 14:40 | Đổi kênh nick chết view |
+| 10:40, 14:40 | Thay kênh nick hết video (đổi kênh nick chết view: tạm dừng từ 28/12) |
 | 10:45, 13:10 | Điều tiết số bài |
 | 10:55, 13:20 | Soi 0 view |
 | 11:30 | Soát luật (luật nào chạy mà không ra việc) |

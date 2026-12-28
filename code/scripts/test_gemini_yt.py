@@ -219,6 +219,9 @@ class ThuGemini(unittest.TestCase):
         self.assertTrue(g.la_cat_phim_tv(video(cat_phim_tv=True), "bóng rổ")); self.assertFalse(g.la_cat_phim_tv(video(cat_phim_tv=True), "review phim"))
         self.chan(g, "xem_video", lambda url, *a, **k: video(url=url, cat_phim_tv=False))
         self.chan(luot_youtube, "binh_luan", lambda vid: ["(1 thich) nice"] * 10)
+        self.chan(g, "gemini_goi", lambda parts, **k: ({"diem_my": 4, "ly_do": "x"}, "", ""))
+        r = g.xem_kenh("C"); self.assertTrue(r["dat"]); self.assertEqual(r["nguoi_my"]["diem"], 4)      # mac dinh chi ghi, khong chan
+        self.chan(g, "CHAN_NGUOI_MY", True)
         for tra, dat in (({"diem_my": 4, "ly_do": "x"}, False), ({"diem_my": 8, "ly_do": "x"}, True), (None, None)):
             self.chan(g, "gemini_goi", lambda parts, **k: (tra, "hong", ""))
             self.assertIs(g.xem_kenh("C")["dat"], dat)

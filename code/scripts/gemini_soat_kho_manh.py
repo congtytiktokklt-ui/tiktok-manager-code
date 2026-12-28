@@ -30,6 +30,7 @@ def xem(k):
 def xet(x):
     """→ (loai?, ly do). Kho dem khong ai xem truoc → ngach de gay cung khong lay."""
     if g.gemini4_loai(x): return True, g._ly_do_bo(x)
+    if g.la_cat_phim_tv(x): return True, "Cảnh cắt từ phim hoặc chương trình truyền hình."
     if g._co(x.get("de_gay")): return True, "Ngách dễ gãy: " + g.canh_bao_gay([x])
     return False, str(x.get("ly_do") or "")[:200]
 

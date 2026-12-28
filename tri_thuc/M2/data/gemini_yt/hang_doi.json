@@ -11058,6 +11058,790 @@
     }
    ],
    "xong_luc": "2026-12-28T11:39:02"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "headstand",
+   "trang_thai": "xong",
+   "nguoi_giao": "máy tính",
+   "luc": "2026-12-28 12:22:06",
+   "ket_qua": "Gemini tự lướt 497 video, làm 56 lượt tìm/mở/xem · Tìm 595 kênh · 62 kênh đã xét trước đây (11 qua lọc) · Bỏ 168 kênh ít view/ít Shorts · 74 kênh khác kiểu · Loại trước khi xem 23 · Xem video 5 · Đề xuất 0 · Chỉ tham khảo 1 · Lệch đề 4 · Chưa kiểm được 0",
+   "chay_luc": "2026-12-28T12:22:06",
+   "ten_gon": "Kỹ thuật trồng cây chuối (Headstand)",
+   "hop_luat": true,
+   "nhan_xet": "Nội dung về kỹ thuật thể thao và yoga có tính an toàn cao. Tuy nhiên, cần lưu ý các phân khúc dễ gặp rủi ro bản quyền như: nhạc nền có bản quyền, các đoạn clip cắt từ chương trình truyền hình hoặc các khóa học yoga trả phí của huấn luyện viên nổi tiếng. Khi đăng lại lên TikTok, hãy đảm bảo nội dung có giá trị chuyển đổi hoặc hướng dẫn cá nhân để tránh bị đánh dấu là nội dung trùng lặp.",
+   "tu_khoa": [
+    "how to do a headstand for beginners",
+    "headstand progression tutorial",
+    "yoga headstand tips",
+    "mastering the tripod headstand",
+    "headstand challenge",
+    "calisthenics headstand training",
+    "headstand balance practice",
+    "common headstand mistakes",
+    "#headstandtutorial",
+    "yoga shorts fitness"
+   ],
+   "nguon": "gemini_api",
+   "thong_ke": {
+    "ung_vien": 595,
+    "da_biet": 62,
+    "co_san": 11,
+    "it_view": 168,
+    "loai_tieu_de": 74,
+    "loai_som": 23,
+    "vidiq": 0,
+    "vidiq_dat": 0,
+    "da_xet": 5,
+    "dat": 0,
+    "tham_khao": 1,
+    "lech": 4,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 11
+   },
+   "bo_vi": [
+    {
+     "handle": "@jihoyoga77",
+     "ly_do": "Video quay cảnh chải lông cho mèo, không có nội dung nào liên quan đến tư thế trồng cây chuối (headstand)."
+    },
+    {
+     "handle": "@KynleeTheGreat",
+     "ly_do": "Video quay cảnh một bé gái thực hiện động tác thể dục dụng cụ, không phải là cảnh trồng cây chuối (headstand)."
+    },
+    {
+     "handle": "@isabellaailany",
+     "ly_do": "Video quay cảnh một người đàn ông nhấc bổng hai người phụ nữ, không phải là cảnh trồng cây chuối (headstand)."
+    },
+    {
+     "handle": "@sthenosmovement",
+     "ly_do": "Video quay cảnh một người đàn ông tập leo núi trong nhà, không liên quan đến chủ đề trồng cây chuối (headstand)."
+    }
+   ],
+   "loai_som": [
+    {
+     "cid": "UCRHWu9giaFA9yZ-lko_9j_g",
+     "handle": "@Infinitephysicalacademy",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCjiAPrmhGXJydTjiQgnaBxA",
+     "handle": "@Prasadfitness111",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCsUvspWkg1WcQXdqdy3gR0A",
+     "handle": "@KateAmberYoga",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com%2F%40yoga.with.kate.amber"
+    },
+    {
+     "cid": "UCqLQ5ZvlCGRBNEAsu16gquQ",
+     "handle": "@CathyMadeoYoga",
+     "ly_do": "có link TikTok trên YouTube: vm.tiktok.com/KCKdWQ"
+    },
+    {
+     "cid": "UCWiDql_2UAVhUBcGoGNeBxA",
+     "handle": "@Praveen_moves108",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCR5oDhM18tC-xWhZo_EapOw",
+     "handle": "@Kivenro",
+     "ly_do": "đã có TikTok @kivenro (Rouland Kévin, tích xanh)"
+    },
+    {
+     "cid": "UCsAEBgkQ3etAgPgcMaT2tLQ",
+     "handle": "@VIJANHEALTHCLUB",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCOosMhz0ui-qw3FKi0YT36A",
+     "handle": "@fitadess",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCXLT5Bmj5FoBTdDUDqVuEQg",
+     "handle": "@pmikus203",
+     "ly_do": "đã có TikTok @pmikus203 (pmikus203, 289 follower, 114 video)"
+    },
+    {
+     "cid": "UCvmvDixf5JG7wVVH67bdn5Q",
+     "handle": "@junedfitness",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCLI02cAqOjhdoK2eo4ughiA",
+     "handle": "@supaclarkson",
+     "ly_do": "đã có TikTok @supaclarkson (Carl Niidas, 3653 follower, 171 video)"
+    },
+    {
+     "cid": "UC5fZBxaQmPLPJT_Yop-E_GQ",
+     "handle": "@calisthenics_brothers",
+     "ly_do": "đã có TikTok @calisthenics_brothers (Calisthenics Brothers, 121 follower, 25 video)"
+    },
+    {
+     "cid": "UCxH__rbDqH5uVm8mVBALnJA",
+     "handle": "@ssrushti",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCeLnonkWOUNNwurr-VEO95Q",
+     "handle": "@abbykatterina",
+     "ly_do": "đã có TikTok @abbykatterina (Abby Katya, 484 follower, 252 video)"
+    },
+    {
+     "cid": "UCuxoq6gbmY_vG98kVuj0__A",
+     "handle": "@movewithupasna",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UC2DQ7P3rzgmHbP6tIT5O2Zg",
+     "handle": "@BenjiCalisthenics",
+     "ly_do": "đã có TikTok @benjicalisthenics (benji, 83 follower, 35 video)"
+    },
+    {
+     "cid": "UCaQMlSD2JCgtXJyIC92llZw",
+     "handle": "@eananas",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@eananas?_t=8ZtevdiY9zC&_r=1"
+    },
+    {
+     "cid": "UCQuCD3gwSMr4gmbxmelnCSQ",
+     "handle": "@MalinMalle",
+     "ly_do": "có link TikTok trên YouTube: vm.tiktok.com/ZMdSHHhMx"
+    },
+    {
+     "cid": "UCz9tMYrzq1fmjhNK7U6VlVw",
+     "handle": "@Yogawithbeauty-l8h",
+     "ly_do": "kênh Nam Á (Pakistan)"
+    },
+    {
+     "cid": "UCTm-w9sloj_XSnL55eIBhOw",
+     "handle": "@noa_diorgina",
+     "ly_do": "đã có TikTok @noa_diorgina (noa_diorgina, tích xanh)"
+    },
+    {
+     "cid": "UC2waUML0rMycNkmoe-9Z18w",
+     "handle": "@TheCalisthenicsProject",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@thecalisthenicsproject?is_from_webapp=1&sender_device=pc"
+    },
+    {
+     "cid": "UC-yJ95LS6EomUNjT8xF-hdw",
+     "handle": "@lulusthenics",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@lulu_sthenics?_r=1&_t=ZG-9C8KcBtYgjJ"
+    },
+    {
+     "cid": "UCx0oK-IlhOcXgKrwN9z52WQ",
+     "handle": "@marie_risvik",
+     "ly_do": "đã có TikTok @marierisvik (Marie Risvik, 317 follower, 10 video)"
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UCitt92SSJdc1DJm4su33E5w",
+     "handle": "@Kameron_nelson",
+     "ten": "@Kameron_nelson",
+     "sub": 80000,
+     "trung_vi": 57500,
+     "diem": 8.0,
+     "ngach": "gymnastics",
+     "de_gay": "Có sự xuất hiện của trẻ em làm nhân vật chính trong video.",
+     "bang_chung": [
+      "Video quay cảnh một cậu bé thực hiện động tác trồng chuối bằng một tay trên các khối gỗ.",
+      "Video quay cảnh hai người đàn ông thực hiện các biến thể của động tác trồng cây chuối (handstand) dựa vào tường."
+     ],
+     "ly_do": "đã có TikTok @kameron_nelson01 (47,000 follow)"
+    }
+   ],
+   "bai_hoc": {
+    "tom_tat": "Nội dung về thử thách thể hình (calisthenics) và yoga kết hợp với yếu tố thất bại hài hước đang thu hút hàng chục triệu lượt xem nhờ nhịp độ nhanh và không cần lời thoại. Các video dạng xếp hạng (ranking) hoặc so sánh kỹ năng thực tế là công thức hiệu quả nhất để giữ chân người xem trên các nền tảng video ngắn.",
+    "cong_thuc": [
+     {
+      "ten": "Thử thách thất bại (Fail Challenge)",
+      "vi_sao": "Người xem bị thu hút bởi yếu tố bất ngờ và hài hước khi người tập gặp sự cố trong lúc thực hiện động tác khó, tạo cảm giác gần gũi và giải trí.",
+      "vi_du": [
+       {
+        "id": "ft7VmEyvcuc",
+        "ten": "Pull ups challenge gone wrong😳🔥",
+        "view": 38709931
+       },
+       {
+        "id": "DlfIgHshAsk",
+        "ten": "The worst fail you’ll see today  #calisthenics #fail #workoutfail #viral",
+        "view": 191322
+       },
+       {
+        "id": "Q036wwuA8gs",
+        "ten": "How did he not notice #dips #gymfails #calisthenics",
+        "view": 10084073
+       }
+      ]
+     },
+     {
+      "ten": "Xếp hạng hài hước (Ranking Fails)",
+      "vi_sao": "Định dạng tier-list hoặc xếp hạng các tình huống thất bại tạo ra sự tò mò và tranh luận, giúp video đạt lượt xem rất cao.",
+      "vi_du": [
+       {
+        "id": "mLWLffEVDic",
+        "ten": "Ranking Funniest Gym Fails",
+        "view": 51333262
+       },
+       {
+        "id": "HYMteuw8h34",
+        "ten": "Only Legends Survive These Gym Fails 💀",
+        "view": 25814747
+       },
+       {
+        "id": "wfrFzp96hJo",
+        "ten": "Ranking moment yoga ball fails 💀📉 #yogaballfail #shorts",
+        "view": 7988071
+       }
+      ]
+     },
+     {
+      "ten": "So sánh kỹ năng (Skill Comparison)",
+      "vi_sao": "Sự tương phản giữa người chuyên nghiệp và người nghiệp dư hoặc giữa các phong cách tập luyện khác nhau tạo ra sự đối lập thú vị.",
+      "vi_du": [
+       {
+        "id": "_8giyKPKvSo",
+        "ten": "97만 터진 벽챌린지 4탄! 🔥 손 안 짚고 벽에서 이걸 버틴다고?! (끝까지 보면 나오는 뜻밖의 결말 😂) #shorts",
+        "view": 19204343
+       },
+       {
+        "id": "yvxIHbdfwqk",
+        "ten": "But Little Did He Know… ❌😂 #calisthenics #strength #strong #planche #workout #pu",
+        "view": 19484657
+       },
+       {
+        "id": "tDiQMDvFrOM",
+        "ten": "Who is STRONGER?! 🇮🇳 VS. 🇺🇸 #calisthenics #strength #competition #planche #stron",
+        "view": 10488536
+       }
+      ]
+     },
+     {
+      "ten": "Chuyển động mượt mà (Yoga Transition)",
+      "vi_sao": "Các video tập trung vào kỹ thuật chuyển tư thế yoga theo nhịp nhạc tạo cảm giác mãn nhãn và thôi thúc người xem theo dõi đến cuối.",
+      "vi_du": [
+       {
+        "id": "P43-dDoGXPg",
+        "ten": "\"Can you conquer today’s pose? Challenge accepted!\" #yoga",
+        "view": 65807747
+       },
+       {
+        "id": "3lck4x924tk",
+        "ten": "Try this headstand transition 😯 #shorts #motivation #yoga",
+        "view": 130921
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Calisthenics fail phương Tây: Có lượng người xem ổn định và ít bị trùng lặp với các kênh TikTok cá nhân.",
+     "Yoga transition không lời thoại: Dễ dàng tiếp cận khán giả toàn cầu mà không cần rào cản ngôn ngữ.",
+     "Gym prank/fail: Nội dung có tính giải trí cao, dễ viral nếu nhịp độ video nhanh."
+    ],
+    "nen_tranh": [
+     "Các kênh Nam Á: Dữ liệu cho thấy các kênh này thường có phong cách riêng biệt, khó tái sử dụng hiệu quả cho thị trường phương Tây.",
+     "Kênh đã có liên kết TikTok: Rủi ro cao về bản quyền và khó xây dựng thương hiệu độc quyền.",
+     "Nội dung tutorial thuần túy: Lượt xem thấp hơn nhiều so với các video có yếu tố hài hước hoặc thử thách."
+    ],
+    "so": {
+     "video": 497,
+     "kenh": 298,
+     "xem": 6,
+     "viec": 56
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UCpIoF2UfscJv4cNSyLjuA6w",
+     "handle": "SaturnoMovement"
+    },
+    {
+     "cid": "UC5HdAapbvqWN65GIqpWWL3Q",
+     "handle": "Charlie Follows"
+    },
+    {
+     "cid": "UCTvMIUgKBNEf1FzT2U2qwSQ",
+     "handle": "@vitalypavlenko2896"
+    },
+    {
+     "cid": "UCcXoI9rEPDtgVaMaFruJrLA",
+     "handle": "@PaulTwyman"
+    },
+    {
+     "cid": "UCt7eSYUfe0JYq9L-eM-EDjw",
+     "handle": "@ian.barseagle"
+    },
+    {
+     "cid": "UCobGE-G5kvdhj5Jst8fV4KQ",
+     "handle": "Raythesharpener"
+    },
+    {
+     "cid": "UCbSVny0Chwe8vUF0RYPudoA",
+     "handle": "meMAXIMUS"
+    },
+    {
+     "cid": "UCU0dlKN6R16DL5KKWq62wNA",
+     "handle": "@iangunther"
+    },
+    {
+     "cid": "UCUKOZiRKuxh6peXL19oKjZw",
+     "handle": "@failarmytwo"
+    },
+    {
+     "cid": "UCO8fQqYM_EeHxiGYONWt-fg",
+     "handle": "Peachy"
+    }
+   ],
+   "xong_luc": "2026-12-28T12:33:38"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "Ngách nhỏ “Tâm lý học hành vi qua hoạt hình”: các kiểu video đang lên với người xem Mỹ",
+   "trang_thai": "dang_chay",
+   "nguoi_giao": "noi_bo",
+   "luc": "2026-12-28 12:22:41",
+   "ket_qua": "Bước 4/4 · Gemini xem video, 5/6 kênh",
+   "chay_luc": "2026-12-28T12:33:40"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "Lướt từ video đang nổ 28/12",
+   "trang_thai": "xong",
+   "luc": "2026-12-28 12:20:30",
+   "ten_gon": "Lướt từ video đang nổ 28/12",
+   "hop_luat": true,
+   "nhan_xet": "Bắt đầu từ video đang lên view: MAAG Ultrasonic Wire Harness Welding Machine， · The Guy Shows SURVIVAL Skills: I Made Gloves  · professional angle stop replacement #iloveplu · The weather is hot, take a break and go home ",
+   "tu_khoa": [],
+   "mam_no": [
+    {
+     "yt": "4a3abdr-HMY",
+     "kenh": "@maagultrasonicwelder",
+     "tang": 415075,
+     "ten": "MAAG Ultrasonic Wire Harness Welding Machine，8mm² One‑to‑One Copper Harness Weld"
+    },
+    {
+     "yt": "GX_eU0MwTwg",
+     "kenh": "@skilswithdream",
+     "tang": 412249,
+     "ten": "The Guy Shows SURVIVAL Skills: I Made Gloves in the Forest for my hands#survival"
+    },
+    {
+     "yt": "vFq2JaMGWyA",
+     "kenh": "@miamiplumbingcontractor",
+     "tang": 229518,
+     "ten": "professional angle stop replacement #iloveplumbing #plumbing #oatey #milwuakee #"
+    },
+    {
+     "yt": "Gc4gb7KfeXw",
+     "kenh": "@mengmengoutdoors",
+     "tang": 218269,
+     "ten": "The weather is hot, take a break and go home to catch fish"
+    },
+    {
+     "yt": "qNfSv2uv3aU",
+     "kenh": "@oopsmoments-x7u",
+     "tang": 200023,
+     "ten": "Big brother is always there to protect her 🥺❤️ #shorts"
+    },
+    {
+     "yt": "bHJOyOSeNjA",
+     "kenh": "@rt_cap72",
+     "tang": 163400,
+     "ten": "The Guy Shows SURVIVAL Skills I Made Gloves in the Forest 🧤 #survival#outdoor"
+    },
+    {
+     "yt": "w3bFIE7ITlY",
+     "kenh": "@trisswood",
+     "tang": 161278,
+     "ten": "brilliant and creative way to make a 90 degree angle"
+    },
+    {
+     "yt": "R_pd8FbyHEQ",
+     "kenh": "@vivilystudio",
+     "tang": 153045,
+     "ten": "Don’t Cut It! Genius Way to Shorten Straps! ✂️❌ #sewing #sewinghacks #sewingtips"
+    },
+    {
+     "yt": "cAbgBiuf3hA",
+     "kenh": "@battleburst.x",
+     "tang": 141575,
+     "ten": "When Soldiers Hear At Ease ! #shorts #military #soldier #army #usa"
+    }
+   ],
+   "de_bai": "Các kiểu Shorts mà YouTube đưa cho người xem Mỹ ngay sau những video đang nổ trên nick của mình. Chủ đề nào cũng được, xem hiểu bằng hình hoặc tiếng Anh.",
+   "thong_ke": {
+    "ung_vien": 64,
+    "da_biet": 10,
+    "co_san": 6,
+    "it_view": 14,
+    "loai_tieu_de": 0,
+    "loai_som": 20,
+    "vidiq": 0,
+    "vidiq_dat": 0,
+    "da_xet": 15,
+    "dat": 8,
+    "tham_khao": 7,
+    "lech": 0,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 13
+   },
+   "bo_vi": [],
+   "loai_som": [
+    {
+     "cid": "UCJWQl2kwkBwFMcdi8mnbntA",
+     "handle": "@Quickdvice",
+     "ly_do": "đã có TikTok @quickdvice (Quickdvice, 5 follower, 14 video)"
+    },
+    {
+     "cid": "UCXOjaik-yf4AuI9thWFNbIA",
+     "handle": "@Focusguyy",
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    },
+    {
+     "cid": "UCiDdDfxWjYUym8kZxc806MA",
+     "handle": "@TrulalaCANDYChef",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@trulala.candy.chef"
+    },
+    {
+     "cid": "UC5PJpBUXJAvqXtTa-yWWX5w",
+     "handle": "@paijo87-x",
+     "ly_do": "đã có TikTok @paijo87x (@paijo87-x, 4 follower, 6 video)"
+    },
+    {
+     "cid": "UCP4DH3uz8-pyIj51pM-XbwQ",
+     "handle": "@shopping_flavor",
+     "ly_do": "đã có TikTok @shopping_flavor (쇼핑의맛, 76200 follower, 1726 video)"
+    },
+    {
+     "cid": "UCuRTA5mkftzgTw5I322osLg",
+     "handle": "@HackWise-H",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCqEDNhSwYlP2KCaln6aQNzQ",
+     "handle": "@Zaiencrystal",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@zaiencrystal"
+    },
+    {
+     "cid": "UCgs2s8BPQ0BiHpSl1QXMy0w",
+     "handle": "@MrVex_YT",
+     "ly_do": "đã có TikTok @mrvex_yt (MrVex, 11700 follower, 168 video)"
+    },
+    {
+     "cid": "UCYolL6A17WjPxMsdPrU9Bkg",
+     "handle": "@ClaraThreads",
+     "ly_do": "đã có TikTok @clarathreads (@ClaraThreads, 7210 follower, 70 video)"
+    },
+    {
+     "cid": "UCqY7eP0MXwL-uYRED-ICuOw",
+     "handle": "@KnotHackMaster-0.2",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UC9io19jcUURqdcqsDXWKjQQ",
+     "handle": "@curioustodd",
+     "ly_do": "ít video (36)"
+    },
+    {
+     "cid": "UCQ35oXLUBhreQRcN2UEKonQ",
+     "handle": "@nexo9k",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCTi_EGQdW3xBpPAbAuuA-wQ",
+     "handle": "@HTKJ-art",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@htkj1337"
+    },
+    {
+     "cid": "UCd_EkHbEutirFl_XSrg95kA",
+     "handle": "@GDsHighlights",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@gdfactoryclips"
+    },
+    {
+     "cid": "UC9kvifn1C38ToEQFMwEx0Mg",
+     "handle": "@chrissailstv",
+     "ly_do": "đã có TikTok @chrissailstv (Chris sails, 1200000 follower, 20 video)"
+    },
+    {
+     "cid": "UC2X4OSw70PQRbacQ3Innw3Q",
+     "handle": "@ItsberniTv",
+     "ly_do": "đã có TikTok @itsbernitv (Berni, 828 follower, 51 video)"
+    },
+    {
+     "cid": "UC9mC9Wt9JRp8XgE8m8nnagg",
+     "handle": "@thefamtime1",
+     "ly_do": "đã có TikTok @thefamtime (TheFamTime, 41 follower, 3 video)"
+    },
+    {
+     "cid": "UCsNGtpqGsyw0U6qEG-WHadA",
+     "handle": "@DJI",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@dji_official"
+    },
+    {
+     "cid": "UCqW95xAEy9nb7dy3M5JL3vg",
+     "handle": "@architecturetimmy",
+     "ly_do": "ít video (30)"
+    },
+    {
+     "cid": "UCnhHg9gFusoc5_ml_nhWK7g",
+     "handle": "@global.constructions",
+     "ly_do": "đã có TikTok @global.constructions (global.constructions, 0 follower, 4 video)"
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCFKyelmq_ET4z5--vrP3isQ",
+     "handle": "@LanglaisAslinger",
+     "ten": "@LanglaisAslinger",
+     "sub": 212000,
+     "trung_vi": 34000,
+     "diem": 8.0,
+     "ngach": "life hacks",
+     "de_gay": "",
+     "bang_chung": [
+      "Video trình bày các mẹo vặt sử dụng kem đánh răng để làm sạch và sửa chữa đồ đạc, đúng với chủ đề mẹo vặt/DIY.",
+      "Video trình bày 12 cách gấp quần áo khác nhau bằng hình ảnh trực quan, đúng với yêu cầu về nội dung mẹo vặt."
+     ]
+    },
+    {
+     "cid": "UCHxxntAmzCI1KoyStOCPMlQ",
+     "handle": "@RankJumplo",
+     "ten": "@RankJumplo",
+     "sub": 919000,
+     "trung_vi": 4950000,
+     "diem": 8.0,
+     "ngach": "Funny compilation",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị bảng xếp hạng các tình huống hài hước trong trò chơi giành ghế.",
+      "Video hiển thị các thử thách sử dụng bộ lọc khuôn mặt hài hước, đúng với nội dung giải trí mà người dùng quan tâm."
+     ]
+    },
+    {
+     "cid": "UCTaMpxozFXOKoXJcZkxBJNA",
+     "handle": "@spongemovie-r3j",
+     "ten": "@spongemovie-r3j",
+     "sub": 201000,
+     "trung_vi": 29000,
+     "diem": 8.0,
+     "ngach": "thú cưng làm nghệ thuật",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh những chú mèo con đang vẽ tranh và làm đồ thủ công, nội dung tập trung hoàn toàn vào thú cưng.",
+      "Video quay cảnh mèo được mặc trang phục Ai Cập và tham gia vào một kịch bản hài hước, phù hợp với chủ đề thú cưng."
+     ]
+    },
+    {
+     "cid": "UCf88Odm5yWSgD1Xbw-j7GMQ",
+     "handle": "@MohamedisHassanin",
+     "ten": "@MohamedisHassanin",
+     "sub": 12200,
+     "trung_vi": 9450,
+     "diem": 8.0,
+     "ngach": "embroidery",
+     "de_gay": "",
+     "bang_chung": [
+      "Video thể hiện quá trình thêu thủ công bằng máy, phù hợp với chủ đề nghệ thuật/thủ công.",
+      "Video thể hiện quá trình thêu thủ công bằng máy, phù hợp với chủ đề nghệ thuật và thủ công."
+     ]
+    },
+    {
+     "cid": "UCWeYh5AI4WY8wnbfUz_PAmA",
+     "handle": "@jukibatrac",
+     "ten": "@jukibatrac",
+     "sub": 169000,
+     "trung_vi": 35500,
+     "diem": 8.0,
+     "ngach": "woodworking tips",
+     "de_gay": "",
+     "bang_chung": [
+      "Video thể hiện kỹ thuật mài gỗ bằng máy chà nhám đĩa, phù hợp với chủ đề mẹo vặt DIY.",
+      "Video hiển thị kỹ thuật cắt ghép gỗ để tạo góc hoàn hảo, phù hợp với chủ đề mẹo vặt DIY."
+     ]
+    },
+    {
+     "cid": "UCNXTtA7piAWmXest-y4auuA",
+     "handle": "@Goldman-USA",
+     "ten": "@Goldman-USA",
+     "sub": 78100,
+     "trung_vi": 60500,
+     "diem": 8.0,
+     "ngach": "tái chế linh kiện điện tử",
+     "de_gay": "",
+     "bang_chung": [
+      "Video thể hiện quá trình tách các chân vàng từ thanh RAM bằng mỏ hàn, phù hợp với chủ đề mẹo vặt và DIY.",
+      "Video quay cận cảnh các loại cầu chì, rơ-le và linh kiện ô tô cũ, giải thích về việc thu hồi kim loại quý từ chúng."
+     ]
+    },
+    {
+     "cid": "UCaPnuyqakGr9dOlEVkEfWGA",
+     "handle": "@daniel_IA03",
+     "ten": "@daniel_IA03",
+     "sub": 2340000,
+     "trung_vi": 150500,
+     "diem": 8.0,
+     "ngach": "life hacks",
+     "de_gay": "",
+     "bang_chung": [
+      "Video trình bày các mẹo vặt thủ công và kỹ thuật cổ xưa để giải quyết vấn đề, đúng với chủ đề mẹo vặt/DIY.",
+      "Video hiển thị các mẹo sửa chữa và bảo dưỡng xe đạp bằng vật dụng gia đình, đúng với chủ đề mẹo vặt DIY."
+     ]
+    },
+    {
+     "cid": "UCqQ4BJk4xq7_-KpVQNYhNQA",
+     "handle": "@gorpthedino",
+     "ten": "@gorpthedino",
+     "sub": 263000,
+     "trung_vi": 3200000,
+     "diem": 8.0,
+     "ngach": "funny dog compilation",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị các cảnh quay hài hước của nhiều chú chó khác nhau, khớp với chủ đề thú cưng và định dạng video ngắn.",
+      "Video hiển thị các khoảnh khắc hài hước của đại bàng được xếp hạng, đúng với chủ đề video giải trí về động vật."
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UCddVZwTYz8dZrrwcf8JgMmA",
+     "handle": "@MildlyElsewhere",
+     "ten": "@MildlyElsewhere",
+     "sub": null,
+     "trung_vi": 204500,
+     "diem": 8.0,
+     "ngach": "3D animation comedy",
+     "de_gay": "",
+     "bang_chung": [
+      "Tôi đã xem video hoạt hình 3D về một người thợ sửa thang máy bị kẹt và gặp nhiều tình huống hài hước, phù hợp với chủ đề giải trí hài hước.",
+      "Video là một đoạn hoạt hình 3D kể về sự kiện chuột di cư, phù hợp với chủ đề khoa học/sự thật được yêu cầu."
+     ],
+     "ly_do": "Video sử dụng hình ảnh mô phỏng 3D trông giống thật nhưng được trình bày như một sự kiện thực tế, vi phạm quy định về nội dung AI giả lập."
+    },
+    {
+     "cid": "UCEczWco28OE6TnENPQKYrbg",
+     "handle": "@sir_gronk",
+     "ten": "@sir_gronk",
+     "sub": null,
+     "trung_vi": 117500,
+     "diem": 4.0,
+     "ngach": "comedy parenting",
+     "de_gay": "Video có sự xuất hiện của trẻ em trong tình huống nguy hiểm, dễ bị TikTok quét và hạn chế.",
+     "bang_chung": [
+      "Video quay cảnh người lớn đưa cà phê và lựu đạn cho em bé, đúng chủ đề mẹ và bé nhưng có nội dung nguy hiểm.",
+      "Video quay cảnh người chồng trêu vợ bằng cách đưa hạt điều thay vì tai nghe, phù hợp với chủ đề hài hước."
+     ],
+     "ly_do": "Video có nội dung nguy hiểm khi đưa vật giống lựu đạn cho trẻ em cầm, vi phạm chính sách an toàn trẻ em."
+    },
+    {
+     "cid": "UCBSI6o6t7gmxVtlo0K32eNg",
+     "handle": "@fishandthemiss",
+     "ten": "@fishandthemiss",
+     "sub": null,
+     "trung_vi": 19500,
+     "diem": 6.5,
+     "ngach": "fishing with kids",
+     "de_gay": "Video có sự xuất hiện của trẻ em làm nhân vật chính.",
+     "bang_chung": [
+      "Video quay cảnh hai cha con đang câu cá bằng lưới, phù hợp với chủ đề câu cá.",
+      "Video quay cảnh hai đứa trẻ đang ngồi trên cầu cảng và gọi tên các loại cá vừa bắt được, phù hợp với chủ đề câu cá."
+     ],
+     "ly_do": "Video có sự xuất hiện của trẻ em làm nhân vật chính, không phù hợp để đăng lại trên các kênh faceless."
+    },
+    {
+     "cid": "UCl_LO48OHG9K8A3Js8Hj40g",
+     "handle": "@ViralVoicesTV",
+     "ten": "@ViralVoicesTV",
+     "sub": null,
+     "trung_vi": 1850000,
+     "diem": 4.0,
+     "ngach": "talent show performance",
+     "de_gay": "Video chứa nội dung bản quyền từ chương trình truyền hình thực tế lớn (America's Got Talent) có logo nhà đài.",
+     "bang_chung": [
+      "Video hiển thị một thí sinh đang hát trên sân khấu chương trình America's Got Talent với sự theo dõi của các giám khảo.",
+      "Video ghi lại cảnh một thí sinh biểu diễn ca hát trên sân khấu chương trình Britain's Got Talent, phù hợp với chủ đề giải trí."
+     ],
+     "ly_do": "Video này chứa các đoạn clip từ chương trình truyền hình thực tế có sự tham gia của người nổi tiếng, vi phạm quy định về nội dung người nổi tiếng."
+    },
+    {
+     "cid": "UCYi8oidYRCzf4r9pLAEkSBw",
+     "handle": "@MaxiRanks",
+     "ten": "@MaxiRanks",
+     "sub": null,
+     "trung_vi": 1450000,
+     "diem": 4.0,
+     "ngach": "taser training reactions",
+     "de_gay": "Nội dung có tính chất gây đau đớn và nguy hiểm, dễ bị nền tảng đánh dấu vi phạm tiêu chuẩn cộng đồng.",
+     "bang_chung": [
+      "Video tổng hợp các phản ứng của phụ nữ khi tham gia bài kiểm tra taser, đúng với tiêu đề và chủ đề hài hước.",
+      "Video hiển thị các trò chơi gia đình vui nhộn đúng với chủ đề giải trí mà người dùng quan tâm."
+     ],
+     "ly_do": "Video ghi lại cảnh người khác bị sốc điện, gây nguy hiểm và có tính chất làm nhục người tham gia."
+    },
+    {
+     "cid": "UCwUXv4al0_2aQ_sdv_sAOfg",
+     "handle": "@BlueDJUniverse",
+     "ten": "@BlueDJUniverse",
+     "sub": 84500,
+     "trung_vi": 31000,
+     "diem": 8.0,
+     "ngach": "DJ transitions",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị các DJ đang biểu diễn với các đoạn chuyển nhạc hài hước và bất ngờ, khớp với chủ đề giải trí.",
+      "Video hiển thị các DJ đang thực hiện kỹ thuật mix nhạc, phù hợp với nội dung giải trí bằng hình ảnh mà người dùng yêu cầu."
+     ],
+     "ly_do": "đã có TikTok @timesongfy (249,900 follow)"
+    },
+    {
+     "cid": "UCnYOkiPcnuwNLYj9jeta55Q",
+     "handle": "@gavinfleay",
+     "ten": "@gavinfleay",
+     "sub": null,
+     "trung_vi": 198500,
+     "diem": 3.0,
+     "ngach": "off-road camping",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại cảnh cắm trại và lái xe địa hình ngắm hoàng hôn, đúng chủ đề du lịch và khám phá.",
+      "Video thể hiện quá trình lái xe địa hình và cắm trại, phù hợp với chủ đề xe và du lịch."
+     ],
+     "ly_do": "Video xuất hiện cảnh mua và uống rượu vang không phù hợp."
+    }
+   ],
+   "ket_qua": "Lướt từ 9 video đang nổ · Tìm 64 kênh · 10 kênh đã xét trước đây (6 qua lọc) · Bỏ 14 kênh ít view/ít Shorts · 0 kênh khác kiểu · Loại trước khi xem 20 · Xem video 15 · Đề xuất 8 · Chỉ tham khảo 7 · Lệch đề 0 · Chưa kiểm được 0",
+   "kho_co": [
+    {
+     "cid": "UCggglXd7JUKznOeUq9Xrc3A",
+     "handle": "Military Exposed Shorts"
+    },
+    {
+     "cid": "UC5OVPGQqCUm0CCyVzELGITQ",
+     "handle": "Jasmin and James"
+    },
+    {
+     "cid": "UCOAQ0-wotHfIH1_r2YUuvaA",
+     "handle": "The Roadside Tech"
+    },
+    {
+     "cid": "UCGvGMmyEWp9hxDqmfLJbpkQ",
+     "handle": "Cadel and Mia"
+    },
+    {
+     "cid": "UCeJVhXTGl1y8qSeEFSjf9cA",
+     "handle": "MrPurifiedWater"
+    },
+    {
+     "cid": "UC9NW50adEt05VTenGlNANig",
+     "handle": "mmplumber"
+    }
+   ],
+   "chay_luc": "2026-12-28T12:20:30",
+   "xong_luc": "2026-12-28T12:34:02"
   }
  ]
 }

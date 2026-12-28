@@ -798,6 +798,9 @@ def la_cat_phim_tv(x: dict, de_bai: str = "") -> bool:
 
 
 MUC_NGUOI_MY = 7      # 26/12 nguoi dung: kenh nguon phai la noi dung nguoi My xem; lay kenh tu 7/10
+# 28/12 do tren M2: kenh tung co clip >=10k view chi 14/35 dat >= 7 diem, kenh chua clip nao 1k thi 23/33 → chan cung se bo kenh tot.
+# Diem nay noi AI XEM la ai, khong doan duoc view. Chi ghi lai; doi thanh True khi nguoi dung chon uu tien nguoi My hon follow.
+CHAN_NGUOI_MY = False
 IT_BINH_LUAN = 8      # it hon thi khong du de doan → chua kiem, khong phai 0 diem
 
 
@@ -915,9 +918,10 @@ def xem_kenh(handle_hoac_cid: str, so_video: int = 2, that: bool = False, thong_
     nguoi_my = None
     if dat:      # 28/12: xem video xong moi doc binh luan → chi ton luot cho kenh sap duoc lay
         nguoi_my = cham_nguoi_my([*vids, *(mau or [])])
-        if nguoi_my.get("loi"): return {"id": handle_hoac_cid, "dat": None, "loi": "Chưa chấm được người xem: " + nguoi_my["loi"], "videos": kq_vids}
-        if nguoi_my["diem"] is not None and nguoi_my["diem"] < MUC_NGUOI_MY:
-            dat, ly_do = False, f"Người xem không phải Mỹ ({nguoi_my['diem']:g}/10): {nguoi_my['ly_do']}"
+        if CHAN_NGUOI_MY and nguoi_my.get("loi"):
+            return {"id": handle_hoac_cid, "dat": None, "loi": "Chưa chấm được người xem: " + nguoi_my["loi"], "videos": kq_vids}
+        if CHAN_NGUOI_MY and nguoi_my["diem"] is not None and nguoi_my["diem"] < MUC_NGUOI_MY:
+            dat, ly_do = False, f"Chưa đủ dấu hiệu người Mỹ xem ({nguoi_my['diem']:g}/10): {nguoi_my['ly_do']}"
     cds = collections.Counter(x.get("chu_de_lon") for x in hop_le if x.get("chu_de_lon"))
     cd_lon = cds.most_common(1)[0][0] if cds else ""
     ngach = next((x.get("ngach_nho") for x in hop_le if x.get("ngach_nho")), "")

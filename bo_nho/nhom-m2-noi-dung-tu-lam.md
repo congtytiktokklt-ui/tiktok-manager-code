@@ -1,0 +1,10 @@
+---
+name: nhom-m2-noi-dung-tu-lam
+description: 28/12/2026 5 nick tên m2 trong folder beta buff (#127 #226 #296 #316 #457) chỉ đăng nội dung tự làm, lịch clip YouTube cũ đã tắt; đừng bật lại
+metadata:
+  type: project
+---
+28/12/2026 người dùng chốt: 5 nick tên "m2" trong folder beta buff ở máy M1 (#127, #226, #296, #316, #457) đi theo nội dung mới tự làm (video tự kể trên 1 phút: 3D và chuyện thật), để thử xem có hiệu quả không. Lịch đăng clip kênh YouTube cũ đã tắt theo yêu cầu.
+
+**Why:** đều là nick thử nghiệm, nhắm tiền beta (cần nội dung gốc trên 1 phút).
+**How to apply:** không bật lại lịch cũ, không coi là nick chết khi thấy lịch tắt. Mỗi video vẫn gửi người dùng xem và được gật rồi mới đăng. Đánh giá bằng view, cờ, tiền so với bài cũ của chính nick. Bộ dựng: `data/tam/mau_3d_2812`. Liên quan: [[video-tren-1p-lam-beta]], [[nick-buff-de-rieng]].

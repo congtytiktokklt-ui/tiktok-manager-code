@@ -10,3 +10,4 @@ metadata:
 **How to apply:** không bật lại lịch cũ, không coi là nick chết khi thấy lịch tắt. Mỗi video vẫn gửi người dùng xem và được gật rồi mới đăng. Đánh giá bằng view, cờ, tiền so với bài cũ của chính nick. Bộ dựng mới nhất: `data/tam/mau_3d_2912` (đọc GHI_CHU.txt).
 28/12 người dùng dặn thêm: "tự cải thiện, video hôm nay phải tốt hơn hôm qua" → trước mỗi đợt tự đọc view/cờ và tự chê đợt trước, nêu rõ đã hơn ở đâu. Liên quan: [[video-tren-1p-lam-beta]], [[nick-buff-de-rieng]].
 28/12 tối người dùng chốt chạy song song 2 dạng: #296 và #457 làm **phim thật**, #127 #226 #316 làm **3D**. Phim thật không cần cảnh có giấy phép dùng lại, quan trọng là nội dung hay, lôi cuốn, đủ "wow" (video nổ quả cầu bị chê chưa đủ wow). Bộ dựng phim thật: `data/tam/mau_phim_that_2912`.
+28/12 khuya người dùng cho đăng **2 video/ngày** theo giờ người Mỹ: 07:20 và 09:10 giờ VN (tối bờ Đông). Hàng chờ `data/m2_lich/hang_cho.json`, chỉ thêm video đã được gật.

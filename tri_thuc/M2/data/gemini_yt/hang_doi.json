@@ -13986,15 +13986,218 @@
   {
    "kieu": "chu_de",
    "noi_dung": "Ngách nhỏ “Hài doanh trại và trung sĩ huấn luyện quay thật”: các kiểu video đang lên với người xem Mỹ",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "luc": "2026-12-28 22:49:00",
    "tu_chon": {
     "kieu": "ngach_moi",
     "khoa": "hài doanh trại và trung sĩ huấn luyện quay thật",
     "vi_sao": "Gemini gợi ý khi nghiên cứu “Quân đội Mỹ hiện đại”"
    },
-   "ket_qua": "Bước 3/4 · Lọc 90 kênh vừa tìm được",
-   "chay_luc": "2026-12-28T23:06:32"
+   "ket_qua": "Gemini tự lướt 298 video, làm 23 lượt tìm/mở/xem · Tìm 531 kênh · 117 kênh đã xét trước đây (10 qua lọc) · Bỏ 29 kênh ít view/ít Shorts · 36 kênh khác kiểu · Loại trước khi xem 11 · Xem video 11 · Đề xuất 0 · Chỉ tham khảo 0 · Lệch đề 0 · Chưa kiểm được 11 · Chưa đọc được 3 · Chưa tới lượt 324 · Chưa xác nhận được kênh đúng đề.",
+   "chay_luc": "2026-12-28T23:06:32",
+   "ten_gon": "Hài hước quân đội và huấn luyện viên tại Mỹ",
+   "hop_luat": true,
+   "nhan_xet": "Nội dung này thường sử dụng các đoạn clip từ phim điện ảnh hoặc video thực tế từ quân đội. Rủi ro khi đăng lại trên TikTok bao gồm vi phạm bản quyền (nếu lấy từ phim) hoặc vi phạm chính sách về 'nội dung bạo lực/quân sự' của nền tảng. Các ngách nhỏ dễ bị quét bản quyền là các đoạn phim Hollywood (như Full Metal Jacket) và các clip huấn luyện thực tế có chứa ngôn từ nhạy cảm.",
+   "tu_khoa": [
+    "drill sergeant yelling funny moments",
+    "military boot camp bloopers",
+    "funny army training clips",
+    "drill instructor roast compilation",
+    "US military life shorts",
+    "boot camp humor viral",
+    "POV drill sergeant screaming",
+    "army basic training funny",
+    "#drillsergeant",
+    "military humor shorts"
+   ],
+   "nguon": "gemini_api",
+   "thong_ke": {
+    "it_view": 29,
+    "loai_tieu_de": 36,
+    "loi_do": 3,
+    "thieu_dai": 0,
+    "chua_do_dai": 0,
+    "ung_vien": 531,
+    "da_biet": 117,
+    "co_san": 10,
+    "chua_xet": 324,
+    "loai_som": 11,
+    "vidiq": 0,
+    "vidiq_dat": 0,
+    "da_xet": 11,
+    "dat": 0,
+    "tham_khao": 0,
+    "lech": 0,
+    "gemini_loi": 11,
+    "loi_tim": 0,
+    "phut": 36
+   },
+   "bo_vi": [],
+   "loai_som": [
+    {
+     "cid": "UCVMNJxaQUxjx6qwzrHonr-g",
+     "handle": "@Archizo1",
+     "ly_do": "đã có TikTok @archizo1 (Archizo, 135 follower, 27 video)"
+    },
+    {
+     "cid": "UCr5fbcxQfnWfFqKAujNOr2A",
+     "handle": "@buckbuilds1",
+     "ly_do": "đã có TikTok @buckbuilds (Buck Builds, 1554 follower, 13 video)"
+    },
+    {
+     "cid": "UChkQ7Yvnt0VmT2WrVj4MKiA",
+     "handle": "@theindianarmyloverofficial",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCl4mMLKbE0B0-m4k-SNLeLw",
+     "handle": "@KacchaTrollZone",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCrcdcDa_QT6GNgUqzxLH-rQ",
+     "handle": "@TacvoraShorts",
+     "ly_do": "ít video (37)"
+    },
+    {
+     "cid": "UCDAcGXkb_yS9wz2Lno0tD6Q",
+     "handle": "@fauji_factory-6",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCI54DAbwIhuvOSRJWNge3fQ",
+     "handle": "@MilitantEntity",
+     "ly_do": "đã có TikTok @militantentity (militant.entity, 5 follower, 7 video)"
+    },
+    {
+     "cid": "UCxwgA_syJD9bhPzJ1d2EtPA",
+     "handle": "@khdarmy",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCcAstpFVevTpwQeXqKRoMsA",
+     "handle": "@AmitsainiRohtkiya-g7j",
+     "ly_do": "đã có TikTok @sumitsaini (Officialsumitsaini, 15800 follower, 19 video)"
+    },
+    {
+     "cid": "UCfN52lGYYreXiLYTKLnFitQ",
+     "handle": "@fauji_sahab_official25",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCQNzqMakAUD6CgxD2_FlA1A",
+     "handle": "@sumitsarkar8295",
+     "ly_do": "đã có TikTok @tglover (bd gaming94, 938 follower, 229 video)"
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [],
+   "bai_hoc": {
+    "tom_tat": "Các clip ngắn quay thật từ 7 đến 34 giây về trung sĩ huấn luyện và tình huống hài trong doanh trại Mỹ đang thu hút lượng xem rất cao, dùng công thức cảnh quay thật kết hợp chữ trên màn hình và âm thanh gốc mà không cần lồng tiếng. Một số kênh lên khá đều ở mảng này gồm War Veterans (trung vị 208.251 lượt xem, thấp nhất 39.831) và Afterburn Archives (9K người đăng ký, trung vị 46.125 lượt xem, đỉnh 21,9 triệu). Tuy nhiên, bằng chứng thực tế vẫn còn mỏng ở phần lớn danh sách vì mới chỉ xem trực tiếp hai video, phần còn lại mới đánh giá qua tiêu đề, số lượt xem và bình luận.",
+    "cong_thuc": [
+     {
+      "ten": "Diễn tập quân sự cường điệu như phim hài",
+      "vi_sao": "Mở đầu ngay bằng hành động gắt gao như thật (lính cầm súng giả tiến sát cửa xe cũ nát đòi giấy tờ) rồi chuyển sang diễn xuất cường điệu gây cười; chỉ dài 11 giây và không cần nghe lời vẫn hiểu nên giữ chân người xem tốt.",
+      "vi_du": [
+       {
+        "id": "lI__rq6ddJ4",
+        "ten": "When U.S. Soldiers Turn a Scrap Car Into the Wildest Traffic Stop",
+        "view": 8868135
+       }
+      ]
+     },
+     {
+      "ten": "Tình huống huấn luyện gặp sự cố và trung sĩ hò hét",
+      "vi_sao": "Đặt người lính vào tình huống khó khăn ngay từ đầu (đứng trên đỉnh tháp chuẩn bị đu dây rồi bị mắc kẹt), kết hợp tiếng hò hét chế giễu của trung sĩ ở trên cao tạo cảm giác vừa kịch tính vừa buồn cười suốt 42 giây.",
+      "vi_du": [
+       {
+        "id": "kNjI5AVnIus",
+        "ten": "The Funniest Military Training Exercise",
+        "view": 34107957
+       }
+      ]
+     },
+     {
+      "ten": "Trung sĩ thật bất ngờ xuất hiện hoặc bật cười",
+      "vi_sao": "Đánh vào sự đối lập giữa vẻ nghiêm khắc quen thuộc với khoảnh khắc trung sĩ thật bước vào giữa trò đùa (bình luận người xem rất thích lúc hô AT EASE) hoặc bị làm cho mất vẻ nghiêm túc; lưu ý mới thấy qua tiêu đề và bình luận chứ chưa xem trực tiếp.",
+      "vi_du": [
+       {
+        "id": "tPcSvS-qWSs",
+        "ten": "Fake Drill Sergeant Prank, Then the Real One Walked In 😂",
+        "view": 21921481
+       },
+       {
+        "id": "urm6dMJWVKI",
+        "ten": "They Made Their Drill Sergeant Break Character",
+        "view": 49632010
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Tình huống huấn luyện hoặc diễn tập oái oăm quay thật (11-42 giây): dễ hiểu bằng hình ảnh, không phụ thuộc lời thoại, đã kiểm chứng trực tiếp qua video của Declassified History và Combatful.",
+     "Phản ứng của trung sĩ huấn luyện khi bị trêu hoặc bất ngờ xuất hiện (8-20 giây): nhiều video đạt 6,56 triệu đến 49,63 triệu lượt xem nhưng mới qua quan sát tiêu đề và bình luận nên cần xem kỹ thêm trước khi làm nhiều.",
+     "Đời sống doanh trại và khoảnh khắc tân binh ngô nghê (8-21 giây): các chủ đề như xin nuôi thú cưng, thử bia lần đầu hay hoảng hốt trước chỉ huy đang giúp kênh War Veterans giữ mức xem đều.",
+     "Khoảnh khắc giúp đỡ cựu chiến binh ngoài đời (26-27 giây): kênh Combatful có các clip dọn tuyết hay hỗ trợ cựu chiến binh đạt 3,62 triệu đến 10,55 triệu lượt xem, tuy nhiên chưa xem trực tiếp nên cần kiểm chứng thêm."
+    ],
+    "nen_tranh": [
+     "Từ khóa doanh trại kéo theo nhiều kênh Nam Á (Ấn Độ) như The Indian Army Lover Official, Kaccha Troll Zone, Fauji Factory, Khd Army hay Fauji Sahab Official vì lệch tệp người xem Mỹ và đã bị đánh dấu không dùng được.",
+     "Các kênh đã có sẵn tài khoản TikTok trùng tên như Buck Builds (TikTok có 1.554 người theo dõi, 13 video), Militant Entity (TikTok có 5 người theo dõi, 7 video), Archizo, Amitsaini Rohtkiya, Sumit Sarkar hoặc kênh quá ít nội dung như Tacvora Shorts (37 video).",
+     "Chạy theo kênh có vài video triệu lượt xem nhưng trung vị rất thấp như Declassified History (trung vị chỉ 2.619 lượt xem dù có clip 8,86 triệu), đồng thời tránh lấy nhầm các video dài hoặc chủ đề ngoài quân đội lọt vào danh sách tìm kiếm."
+    ],
+    "so": {
+     "video": 298,
+     "kenh": 188,
+     "xem": 2,
+     "viec": 23
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UCvNAq02Q01lwUTuhDvGZQ1w",
+     "handle": "Ben Dover"
+    },
+    {
+     "cid": "UCN3rhkHmloHwqgat8LHk2yg",
+     "handle": "@AngryCops"
+    },
+    {
+     "cid": "UCIwth2uQQRZzPKSflSLgk0g",
+     "handle": "VET Tv"
+    },
+    {
+     "cid": "UC5hk6O61heulo6Ld-ZNP6WA",
+     "handle": "@Ridiculousness"
+    },
+    {
+     "cid": "UCIQYGsyTh6WOJ-k5kxj4NVA",
+     "handle": "Nikko Ortiz"
+    },
+    {
+     "cid": "UCzKE-cS0ySjuVftddC4aKQg",
+     "handle": "Aeon"
+    },
+    {
+     "cid": "UCKPUvrX-WFcVcqlQe-tRLsg",
+     "handle": "@mediamagikgroup"
+    },
+    {
+     "cid": "UCggglXd7JUKznOeUq9Xrc3A",
+     "handle": "Military Exposed Shorts"
+    },
+    {
+     "cid": "UCobGE-G5kvdhj5Jst8fV4KQ",
+     "handle": "Raythesharpener"
+    },
+    {
+     "cid": "UCLflgWlHWKfYIFFCjOdGDJw",
+     "handle": "USA military force"
+    }
+   ],
+   "gpt": {
+    "bo": "đủ lượt hôm nay"
+   },
+   "xong_luc": "2026-12-28T23:43:07"
   }
  ]
 }

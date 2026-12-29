@@ -8,7 +8,7 @@
       "title": "【Mỗi ngày 12:00】Vận hành — máy chạy khoẻ",
       "description": "Mỗi ngày 12:00: kiểm máy chạy đủ, xử lý lỗi đăng/bù, nick hỏng/đứng im, ổ đĩa. Ghi data/van_hanh/<ddmm>.md. Chỉ nhắn khi ĐỎ.",
       "prompt_file": "tac_vu_ai/phong-ky-thuat.md",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "tep_ket_qua": "data/van_hanh/{ddmm}.md",
       "han": "14:00"
     },
@@ -20,12 +20,12 @@
       "title": "【Mỗi ngày 15:30】Tăng trưởng — đẩy follower",
       "description": "Mỗi ngày 15:30 (1 máy, cho cả cụm): đánh giá thí nghiệm, nick đứng, ngách, câu hỏi chờ, phản biện Gemini. CHỈ ĐỀ XUẤT. Ghi data/tang_truong/<ddmm>.md.",
       "prompt_file": "tac_vu_ai/phong-nghien-cuu.md",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "tep_ket_qua": "data/tang_truong/{ddmm}.md",
       "han": "18:00"
     }
   ],
-  "ghi_chu_model": "MOI task hen gio dung Opus (16/12: Sonnet ket cho bam cho phep). Khong dung Fable. Model luu trong app tung may, khong trong SKILL.md → may moi phai tu dat (update_scheduled_task).",
+  "ghi_chu_model": "29/12 nguoi dung: moi lich + tu dong dung ban 5.6 (Opus 5.6, Sonnet 5.6; Haiku chua co 5.6 giu 5.5). MOI task hen gio dung Opus (16/12: Sonnet ket cho bam cho phep). Khong dung Fable. Model luu trong app tung may, khong trong SKILL.md → may moi phai tu dat (update_scheduled_task).",
   "ghi_chu_canh": "scripts/canh_ai.py: qua 'han' ma chua co 'tep_ket_qua' hom nay → bao len web. Task 'mot' chi kiem o may dang phu trach.",
   "ghi_chu_da_bo": "26/12: go 9 muc da tam dung tu 11-17/12 (bao cao sang/toi/tuan/thang, suc khoe nick, bac si dien thoai, doi ho so, toi uu tieu de, nghien cuu chu de): nguoi dung bo bao cao chu, viec con lai da gop vao 2 task tren hoac thanh script. May nao con task Claude ten do thi TAT. Loi dan cu: data/luu_tru/tac_vu_ai/."
 }

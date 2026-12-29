@@ -23,4 +23,6 @@ assert [k.muc_kenh(*x) for x in ((2, 1), (3, 2), (5, 0), (20, 2), (24, 19), (5, 
 assert k.ten_kenh("https://www.youtube.com/@A-b.c/shorts") == "@A-b.c" and k.ten_kenh(None) == "" and k.ten_kenh("https://www.youtube.com/channel/UC1") == ""
 so = {"1": {"a": {"kenh": "@X", "trung": True, "giay": 70}, "b": {"kenh": "@x", "trung": False, "giay": 20}, "c": {"trung": True, "giay": 9}, "d": {"kenh": "@X", "view": 3}}, "2": {"e": {"kenh": "@Y", "trung": True, "giay": 5}}}
 assert k.bang_kenh(so, [1]) == [{"pid": 1, "kenh": "@X", "bai": 2, "trung": 1, "dai": 1, "dai_trung": 1, "muc": "chua"}]
+z = [{"pid": 1, "kenh": "@X", "muc": "cao", "trung": 3, "bai": 5}, {"pid": 1, "kenh": "@Z", "muc": "cao", "trung": 3, "bai": 5}]; r = [{"pid": 1, "y": []}]
+k.danh_dau_kenh(z, r, {1: "https://www.youtube.com/@x/shorts"}); assert z[0].get("dang") and "dang" not in z[1] and len(r[0]["y"]) == 1
 print("test_canh_beta: DAT")

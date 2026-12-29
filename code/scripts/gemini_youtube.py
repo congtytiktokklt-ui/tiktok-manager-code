@@ -761,8 +761,8 @@ def xem_video(video_url: str, muc_dich: str = "soat_kenh", tieu_de: str = "", ng
             "Add JSON fields da_xem_duoc (boolean, true only if you saw the frames), dung_chu_de (boolean), "
             "bang_chung (one short Vietnamese sentence with diacritics describing what you saw and how it matches or differs). "
             "dung_chu_de=true when the main subject and the general kind of content match a requested interest. Named people must be central. "
-            "Secondary wishes (narration or not, exact length, face briefly visible, camera angle, before/after shots, channel size) must NOT make it false: "
-            "list the ones this video misses in khac_de (short simple Vietnamese with diacritics, empty string if none). "
+            "Secondary wishes (narration or not, exact length, face briefly visible, camera angle, before/after shots) must NOT make it false: "
+            "list the ones this video misses in khac_de (short simple Vietnamese with diacritics, only what you can see or hear, never channel size or audience; empty string if none). "
             "Ignore channel names, keywords, popularity and reuse risks when deciding relevance. "
             "A relevant clip with a hard-reject reason has dung_chu_de=true AND dat=false. For reuse also reject celebrity gossip and streamer clips. "
         )

@@ -177,7 +177,10 @@ def tra_lai(that, giu=frozenset()):
         if cfg["videoSource"] == "local":
             print("tra", p)
             if not that: continue
-            tt.dat(p, cfg, videoSource="youtube", folderPath="", contentType=x["goc"]["contentType"])
+            try: tt.dat(p, cfg, videoSource="youtube", folderPath="", contentType=x["goc"]["contentType"])
+            except RuntimeError as e:
+                if "NICK NGON" not in str(e): raise
+                x["giu"] = True; print("giu (nick ngon)", p); continue   # khong tu vuot khoa bao ve
             sau = nd.cau_hinh(p)
             if sau["videoSource"] != "youtube" or any(sau[k] != cfg[k] for k in ("enabled", "timeSlots", "youtubeUrl", "postOrder")): loi.append(p); print("LECH", p); continue
         x["tra_ve"] = True; ds.pop(str(p), None)

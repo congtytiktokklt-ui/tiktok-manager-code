@@ -15,13 +15,36 @@ class T(unittest.TestCase):
         self.assertEqual(bq.xet(TOT + HET), (True, "8ECD034A3AA2"))
         self.assertEqual(bq.xet("Login expired\n"), (False, ""))       # loi nick, khong phai ban quyen
 
-    def test_api_song_thi_khong_het_han(self):
-        with mock.patch.object(bq, "cong_song", return_value=True): self.assertEqual(bq.het_han(), (False, ""))
+    def test_cong_mo_theo_loi_app(self):
+        # 29/12: app 3.6.1 mat ban quyen giua chung, cong VAN mo. Nhat ky co 'expired' ca luc chay tot → chi tin loi app
+        for tra, mong in (("het", (True, "8ECD034A3AA2")), ("ok", (False, "")), ("khong_ro", (False, ""))):
+            with mock.patch.object(bq, "cong_song", return_value=True), mock.patch.object(bq, "hoi_app", return_value=tra), \
+                 mock.patch.object(bq, "doc_nhat_ky", return_value=HET): self.assertEqual(bq.het_han(), mong)
+
+    def test_cong_dong_doc_nhat_ky(self):
+        with mock.patch.object(bq, "cong_song", return_value=False), mock.patch.object(bq, "doc_nhat_ky", return_value=HET):
+            self.assertEqual(bq.het_han(), (True, "8ECD034A3AA2"))
+
+    def test_hoi_app(self):
+        import mcp
+        loi = {"result": {"isError": True, "content": [{"type": "text", "text": "LICENSE_REQUIRED — TiktokManager chưa kích hoạt license"}]}}
+        for tra, mong in ((loi, "het"), ({"error": {"message": "LICENSE_REQUIRED — x"}}, "het"), ({"result": {"content": [{"text": "{}"}]}}, "ok"),
+                          ({"result": {"isError": True, "content": []}}, "khong_ro"), ({"error": {"message": "x"}}, "khong_ro")):
+            with mock.patch.object(mcp, "rpc", return_value=tra): self.assertEqual(bq.hoi_app(), mong)
+        with mock.patch.object(mcp, "rpc", side_effect=OSError): self.assertEqual(bq.hoi_app(), "khong_ro")
+
+    def test_bam_xong_van_bi_tu_choi(self):
+        # cong mo nhung app van tu choi → KHONG duoc coi la da gia han
+        for tra, mong in (("het", False), ("ok", True)):
+            with mock.patch.object(bq.subprocess, "run", return_value=mock.Mock(stdout="DA_BAM")), mock.patch.object(bq.time, "sleep"), \
+                 mock.patch.object(bq, "cong_song", return_value=True), mock.patch.object(bq, "hoi_app", return_value=tra):
+                self.assertEqual(bq.bam_lai(), mong)
 
     def chay(self, d, het, duoc, song):
         tb = mock.Mock()
         with mock.patch.object(bq, "het_han", return_value=(het, "8ECD034A3AA2" if het else "")), \
-             mock.patch.object(bq, "bam_lai", return_value=duoc) as bam, mock.patch.object(bq, "cong_song", return_value=song):
+             mock.patch.object(bq, "bam_lai", return_value=duoc) as bam, mock.patch.object(bq, "cong_song", return_value=song), \
+             mock.patch.object(bq, "hoi_app", return_value="ok"):
             return bq.canh(d, "M1", tb, 1000), tb, bam
 
     def test_chua_gia_han(self):

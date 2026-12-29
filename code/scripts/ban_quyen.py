@@ -3,6 +3,8 @@ khong mo API, lich dung im 2 gio, ma tin dien thoai lai bao "app bi treo". 0 luo
 
 canh_dang.py goi canh() 5 phut/lan: API khong mo + nhat ky lan chay nay ghi license expired → bam "Kiểm tra lại" trong app
 (KHONG tat app, KHONG bam "Dùng thử") → nhan han moi thi lich tu chay tiep; chua duoc thi bao dien thoai dung ly do.
+29/12: app 3.6.1 mat ban quyen GIUA CHUNG thi cong API VAN MO, moi lenh tra "LICENSE_REQUIRED" → M2 dung 18:43–22:07 ma bao nham "treo".
+Nay hoi thang app (app_info) thay vi chi xem cong co mo.
 
     py -X utf8 scripts/ban_quyen.py           # THU: chi xem
     py -X utf8 scripts/ban_quyen.py --that    # dang het han thi bam "Kiểm tra lại"
@@ -50,13 +52,31 @@ def cong_song():
     except (OSError, ValueError, KeyError, TypeError): return False
 
 
-def het_han():
-    """→ (dang dung vi het ban quyen, ma thiet bi)."""
-    if cong_song(): return False, ""
+def hoi_app():
+    """29/12 → 'ok' (app chay lenh binh thuong) | 'het' (tu choi vi ban quyen) | 'khong_ro' (khong tra loi / loi khac)."""
+    try:
+        from mcp import rpc
+        r = rpc("tools/call", {"name": "app_info", "arguments": {}}, 30)
+    except Exception: return "khong_ro"
+    chu = json.dumps(r, ensure_ascii=False)
+    if "LICENSE_REQUIRED" in chu: return "het"
+    if "result" in r and not (r.get("result") or {}).get("isError"): return "ok"
+    return "khong_ro"
+
+
+def doc_nhat_ky():
     try:
         with open(NHAT_KY, "rb") as f:
-            f.seek(max(0, os.path.getsize(NHAT_KY) - 200_000)); return xet(f.read().decode("utf-8", "replace"))
-    except OSError: return False, ""
+            f.seek(max(0, os.path.getsize(NHAT_KY) - 200_000)); return f.read().decode("utf-8", "replace")
+    except OSError: return ""
+
+
+def het_han():
+    """→ (dang dung vi het ban quyen, ma thiet bi). Cong mo → tin loi app tra loi; cong dong → doc nhat ky lan chay nay.
+    Cong mo ma KHONG duoc suy tu nhat ky: app 3.6.1 van ghi 'expired — rejecting' ca luc dang bai binh thuong."""
+    if cong_song():
+        return (True, xet(doc_nhat_ky())[1]) if hoi_app() == "het" else (False, "")
+    return xet(doc_nhat_ky())
 
 
 def bam_lai():
@@ -69,7 +89,7 @@ def bam_lai():
     if "DA_BAM" not in r.stdout: print("bản quyền: không thấy nút Kiểm tra lại —", r.stdout.strip()[-60:] or r.stderr.strip()[:120]); return False
     for _ in range(8):
         time.sleep(5)
-        if cong_song(): return True
+        if cong_song() and hoi_app() == "ok": return True
     return False
 
 
@@ -83,7 +103,7 @@ def canh(d, may, tb, luc):
         d["cho_ban_quyen"] = True
         tb.bao(ma, *loi_bao.het_ban_quyen(may, tb_ma), nghi_gio=6, nhan="may_" + may)
         return True
-    if het or (d.get("cho_ban_quyen") and cong_song()):   # vua nhan han moi (may bam hoac nguoi dung tu bam)
+    if het or (d.get("cho_ban_quyen") and cong_song() and hoi_app() == "ok"):   # vua nhan han moi (may bam hoac nguoi dung tu bam)
         print("🟢 app đã nhận hạn bản quyền mới")
         d.pop("cho_ban_quyen", None); d["im_den"] = luc + 30 * 60   # cho app dang lai truoc khi xet 'ngung dang'
         tb.quen(ma); tb.tin(*loi_bao.ban_quyen_lai(may), nhan="may_" + may)
@@ -93,5 +113,5 @@ def canh(d, may, tb, luc):
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     het, ma = het_han()
-    print("API app:", "mở" if cong_song() else "KHÔNG mở", "· hết bản quyền:", "CÓ, mã " + ma if het else "không")
+    print("API app:", "mở" if cong_song() else "KHÔNG mở", "· trả lời:", hoi_app(), "· hết bản quyền:", "CÓ, mã " + ma if het else "không")
     if het and "--that" in sys.argv: print("Đã nhận hạn mới" if bam_lai() else "Chưa được gia hạn")

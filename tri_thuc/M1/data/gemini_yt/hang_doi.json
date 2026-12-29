@@ -131,7 +131,12 @@
      "ngach": "funny cat skit"
     }
    ],
-   "xong_luc": "2026-12-21T10:30:55"
+   "xong_luc": "2026-12-21T10:30:55",
+   "phan_bien": {
+    "kq": "bo",
+    "chu": "Cả 10 kênh được đề xuất đều lệch chủ đề IShowSpeed, chủ yếu là chó mèo. Bỏ kết quả lượt này.",
+    "luc": "2026-12-29 12:17"
+   }
   },
   {
    "kieu": "chu_de",
@@ -8196,7 +8201,12 @@
      "handle": "RYUCAMP"
     }
    ],
-   "xong_luc": "2026-12-27T23:26:51"
+   "xong_luc": "2026-12-27T23:26:51",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "3 kênh có trung vị 8.100–41.500 lượt xem. Clip triệu lượt xem thuộc kênh không dùng được, chưa đủ bằng chứng để mở rộng.",
+    "luc": "2026-12-29 12:17"
+   }
   },
   {
    "kieu": "chu_de",
@@ -11399,6 +11409,11 @@
    "gpt": {
     "y": "Chỉ xét 5/595 kênh, 4 lệch chủ đề, 0 đạt. Mẫu quá nhỏ để kết luận thiếu nguồn. Kiểm tra lại 74 kênh bị loại theo tiêu đề, xác minh nội dung Shorts, khán giả Mỹ và số người đăng ký riêng.",
     "tu": ""
+   },
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "Chỉ xét video của 5 trong 595 kênh. 4 kênh lệch đề, 1 chỉ để tham khảo. Đồng ý với ChatGPT, chưa thể kết luận ngách này thiếu nguồn.",
+    "luc": "2026-12-29 12:17"
    }
   },
   {

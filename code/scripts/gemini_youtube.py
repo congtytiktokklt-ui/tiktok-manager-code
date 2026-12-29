@@ -1434,6 +1434,23 @@ def soat_tiktok_ten(k: dict, that: bool = False) -> tuple[str, str]:
     return "", ""
 
 
+def xen_nguon(cho, so):
+    """Uu tien kenh Gemini chon dich danh. Xen nguon de khong mot nguon nao chiem ca dot do."""
+    uu_tien = {so.k[m]["cid"]: i for i, m in enumerate(so.hay) if m in so.k}
+    dau, luot, tim, vidiq = [], [], [], []
+    for k in cho:
+        if k["cid"] in uu_tien: dau.append(k)
+        elif k.get("tu_vidiq"): vidiq.append(k)
+        elif k["cid"] in so.cid: luot.append(k)
+        else: tim.append(k)
+    dau.sort(key=lambda k: uu_tien[k["cid"]])
+    def nhieu_bai(k):
+        phim = so.k[so.cid[k["cid"]]]["video"]
+        return -min(3, sum((so.v[m].get("view") or 0) >= 5000 for m in phim))
+    luot.sort(key=nhieu_bai)
+    return dau + [k for hang in itertools.zip_longest(luot, tim, vidiq) for k in hang if k]
+
+
 def nghien_cuu_chu_de(muc: str, hieu: dict, so: int = 15, that: bool = False) -> dict:
     """Chi luu kenh de xuat cho web. Khong ghi danh_gia cua kho khi dang nghien cuu.
     25/12: viec nguoi dung giao → Gemini TU LUOT YouTube (luot_youtube.py), toi da DOT_TOI_DA dot, roi viet bai hoc."""
@@ -1457,7 +1474,7 @@ def nghien_cuu_chu_de(muc: str, hieu: dict, so: int = 15, that: bool = False) ->
     can_dai = can_short_dai(muc)
     loi_tim, so_ghi, da_xem_dot = 0, None, 0
 
-    def nhan(ds, len_truoc=False):
+    def nhan(ds):
         """Nhan kenh moi vao hang cho do, bo kenh da biet."""
         moi = []
         for k in ds:
@@ -1468,9 +1485,6 @@ def nghien_cuu_chu_de(muc: str, hieu: dict, so: int = 15, that: bool = False) ->
                 if da_cham.get(k["cid"]) and k["cid"] not in da_bo and not da_dung(k): co_san.append(k)
             else: moi.append(k)
         cho_do.extend(moi)
-        if len_truoc:      # ds da xep theo y Gemini → kenh tim bang tu khoa ma Gemini cung chon thi len dau luon
-            hang = {k["cid"]: i for i, k in enumerate(ds)}
-            cho_do.sort(key=lambda k: hang.get(k["cid"], 10 ** 6))
 
     def xet(chon, nhan_dot):
         """Xem video + kiem nguon cho tung kenh, xep vao dat / tham_khao / lech / cho."""
@@ -1542,10 +1556,12 @@ def nghien_cuu_chu_de(muc: str, hieu: dict, so: int = 15, that: bool = False) ->
                 import luot_youtube
                 so_ghi = luot_youtube.luot(de_bai, vong=5 if dot == 1 else 3, phut=9 if dot == 1 else 5, so=so_ghi, phan_hoi=phan_hoi,
                                            tu_khoa=hieu.get("tu_khoa"), mam=hieu.get("mam") if dot == 1 else None, bao=_bao_buoc)
-                nhan(so_ghi.ung_vien(), len_truoc=True)      # kenh Gemini tu chon xet truoc kenh tim theo tu khoa
+                nhan(so_ghi.ung_vien())
+                cho_do[:] = xen_nguon(cho_do, so_ghi)
             except Exception as loi:
                 print(f"  loi luot YouTube: {type(loi).__name__}: {str(loi)[:120]}")
         lay, cho_do[:] = cho_do[:90], cho_do[90:]
+        tk["vidiq_do"] = tk.get("vidiq_do", 0) + sum(bool(k.get("tu_vidiq")) for k in lay)
         if not lay:
             if tu_luot and not hieu.get("mam_no") and hieu["hop_luat"] and time.time() - t0 < PHUT_NGHIEN_CUU * 60:
                 phan_hoi = "No new channels. Try different search terms for the same subject and format."
@@ -1605,7 +1621,7 @@ def nghien_cuu_chu_de(muc: str, hieu: dict, so: int = 15, that: bool = False) ->
     if can_dai: ket_qua += f" · Thiếu 2 Shorts trên 1 phút trong mẫu {tk['thieu_dai']} kênh · Chưa đo được độ dài {tk['chua_do_dai']} kênh"
     if so_ghi:
         ket_qua = f"Gemini tự lướt {len(so_ghi.v)} video, làm {len(so_ghi.da_lam)} lượt tìm/mở/xem · " + ket_qua
-    if tu_vidiq: ket_qua += f" · vidIQ góp {len(tu_vidiq)} kênh, {tk['vidiq_dat']} kênh được đề xuất"
+    if tu_vidiq: ket_qua += f" · vidIQ góp {len(tu_vidiq)} kênh, đã đưa {tk.get('vidiq_do', 0)} vào lọc, {tk['vidiq_dat']} kênh được đề xuất"
     if loi_tim:
         ket_qua += f" · Lỗi tìm {loi_tim} từ khóa"
     if not dat and not tham_khao:

@@ -1,0 +1,14 @@
+---
+name: video-tin-tuc-plotted
+description: "29/12/2026 người dùng muốn thử nick beta làm tin tức nóng (Mỹ–Cuba); video phải trên 65 giây, cuốn, giật tít, hình đẹp; muốn 2 dạng (dựng 3D/bản đồ và ảnh/video thật)"
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: a93334d9-616b-44a8-8832-9cce06592edd
+  modified: 2026-12-29T05:17:16.741Z
+---
+
+29/12/2026 người dùng đề xuất lấy 2 nick beta làm tin tức. Yêu cầu đã nói: video **trên 65 giây**, thu hút, giữ chân, giật tít, hình đẹp, có thương hiệu, nguồn chuẩn và mới; muốn **2 dạng**: dạng dựng bản đồ/3D (đã làm, tên kênh PLOTTED) và dạng ảnh thật/video thật. "Đưa tin chung chung là được", hoặc nghiêng về 1 bên.
+
+**Why:** tin nóng dễ có view, nhắm tiền beta (cần bài gốc trên 1 phút).
+**How to apply:** tôi đã nhận phần đưa tin chung + tít gây tò mò; không bịa tin chiến sự, không làm video tuyên truyền một phía. Bộ dựng: `data/tam/mau_tin_2912/ban_2` (GHI_CHU.txt ở thư mục cha). Nick nào đăng do người dùng chọn. Dạng ảnh/video thật vướng [[khong-video-mien-phi]] nên phải hỏi nguồn trước. Liên quan [[video-tren-1p-lam-beta]], [[nick-beta-cham-soc-rieng]], [[nhom-m2-noi-dung-tu-lam]].

@@ -31,7 +31,11 @@ def _ds() -> list[dict]:
     return (g._doc_json(g.HANG_DOI, {}) or {}).get("ds") or []
 
 
-def ma(x: dict) -> str: return "gm" + re.sub(r"\D", "", str(x.get("luc") or ""))[2:]
+def ma(x: dict) -> str:
+    # Hai may co the giao hai de khac nhau cung giay.
+    import zlib
+    gio = re.sub(r"\D", "", str(x.get("luc") or ""))[2:]
+    return f"gm{gio}-{zlib.crc32((x.get('noi_dung') or '').encode()):08x}"
 
 
 def _ten(s: str) -> str: return re.sub(r"^(ngách|dạng|kiểu)\s+", "", re.sub(r"\s+", " ", re.split(r"[:(–,]| - | vì | với | do | để | nhờ ", s or "")[0]).strip(" .\"“”"), flags=re.I)
@@ -118,7 +122,7 @@ def cho_phan_bien() -> list[dict]:
 def phan_bien(m: str, kq: str, chu: str) -> int:
     import gemini_youtube as g
     if kq not in KET or len(chu.strip()) < 15: print("Cần: phan-bien <ma> thu|bo|chua_ro \"<1-2 câu, có số>\""); return 2
-    ds = [x for x in _ds() if ma(x) == m and can_doc(x)]
+    ds = [x for x in _ds() if m in (ma(x), ma(x).split("-")[0]) and can_doc(x)]
     if len(ds) > 1: print("Trùng mã lần tìm, chưa ghi."); return 2
     x = next(iter(ds), None)
     if not x: print(f"Không có lần tìm '{m}'"); return 1

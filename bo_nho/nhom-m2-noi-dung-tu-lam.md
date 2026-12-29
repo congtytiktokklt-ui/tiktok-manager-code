@@ -13,3 +13,4 @@ metadata:
 28/12 khuya người dùng cho đăng **2 video/ngày** theo giờ người Mỹ: 07:20 và 09:10 giờ VN (tối bờ Đông). Hàng chờ `data/m2_lich/hang_cho.json`, chỉ thêm video đã được gật.
 28/12 khuya sau đó người dùng nói "đi dần từng bước": đích 2 video/ngày MỖI nick, nhưng tạm thời 1 video/nick/ngày và **vẫn phải xem từng video trước khi đăng**; được đề xuất thêm công cụ. 29/12 đã dựng thử bằng Blender (kiểu gần như thật, `data/tam/mau_blender_2912`), người dùng chưa chọn kiểu nào.
 29/12: Gemini chấm video tự làm 3–5/10 nhưng video thật của Primal Space cũng chỉ 4/10 với cùng câu hỏi → chỉ dùng Gemini để bắt lỗi cụ thể, không lấy điểm của nó quyết hay/dở. Giọng đọc Gemini TTS có thể đọc luôn lời dặn: phải chép lại tiếng để kiểm.
+29/12/2026 người dùng duyệt thêm **#885** vào nhóm nội dung tự làm: ngưng @mindbloxy vì 4/9 bài dài bị loại không nguyên gốc, lịch cũ đã tắt, đừng bật lại; vẫn xem từng video trước khi đăng.

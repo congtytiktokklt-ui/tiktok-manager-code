@@ -15712,18 +15712,714 @@
   {
    "kieu": "chu_de",
    "noi_dung": "Video trên 1 phút thợ thật dạy sửa nhà, sửa xe, sửa điện nước từng bước, có lời nói tiếng Anh, thấy rõ trước và sau, không lộ mặt là chính, kênh nhỏ, người xem Mỹ",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "nguoi_giao": "chat-56d329380db8",
    "luc": "2026-12-29 19:57:10",
-   "ket_qua": "Bước 3/4 · Đợt 2: Lọc 120 kênh vừa tìm được",
-   "chay_luc": "2026-12-29T19:57:52"
+   "ket_qua": "Gemini tự lướt 953 video, làm 57 lượt tìm/mở/xem · Tìm 1103 kênh · 24 kênh đã xét trước đây · 0 kênh đúng đề có sẵn trong kho · 596 kênh loại ngay vì số liệu chung · 53 kênh ít lượt xem · 24 kênh ít Shorts · 69 kênh khác kiểu · Loại trước khi xem 70 · Xem video 18 · Đề xuất 9 · Chỉ tham khảo 8 · Lệch đề 1 · Chưa kiểm được 0 · Chưa đọc được 5 · Chưa tới lượt 634 · Thiếu 2 Shorts trên 1 phút trong mẫu 12 kênh · Chưa đo được độ dài 0 kênh",
+   "chay_luc": "2026-12-29T19:57:52",
+   "ten_gon": "Thợ thật dạy sửa nhà, xe, điện nước (không lộ mặt)",
+   "hop_luat": true,
+   "nhan_xet": "Nghiên cứu cách mở đầu nêu rõ lỗi hỏng, quay POV tập trung vào tay và dụng cụ, giải thích từng bước bằng tiếng Anh ngắn gọn và chuyển cảnh trước/sau dễ thấy ở các kênh nhỏ. Khi tái sử dụng trên TikTok cần lưu ý rủi ro bản quyền nội dung gốc, khả năng bị hạn chế do bị xem là nội dung không nguyên bản, và rủi ro an toàn nếu video hướng dẫn sửa điện, nước hoặc ô tô bị cắt thiếu bước cảnh báo.",
+   "tu_khoa": [
+    "step by step home repair before and after",
+    "POV plumbing repair fix leak tutorial",
+    "electrician tips how to fix outlet wiring",
+    "DIY car repair mechanic POV step by step",
+    "before and after drywall repair #handyman",
+    "real plumber explains pipe fix #plumbing",
+    "quick auto repair fix explained #mechanic",
+    "electrical panel breaker troubleshooting guide",
+    "fix it yourself home maintenance #diyrepair",
+    "hands only car maintenance oil brake repair"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "loai_so_bo": 596,
+    "it_view": 53,
+    "it_bai": 24,
+    "loai_tieu_de": 69,
+    "loi_do": 5,
+    "ly_do_do": {
+     "rong": 5
+    },
+    "thieu_dai": 12,
+    "chua_do_dai": 0,
+    "vidiq_do": 0,
+    "ung_vien": 1103,
+    "da_biet": 24,
+    "co_san": 0,
+    "chua_xet": 634,
+    "loai_som": 70,
+    "vidiq": 0,
+    "vidiq_dat": 0,
+    "da_xet": 18,
+    "dat": 9,
+    "tham_khao": 8,
+    "lech": 1,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 26
+   },
+   "bo_vi": [
+    {
+     "handle": "@nextgenelectricianx",
+     "ly_do": "Video là đồ họa minh họa giải thích lý do ổ cắm Mỹ có hai khe khác nhau, không phải thợ thật dạy sửa chữa từng bước."
+    }
+   ],
+   "loai_som": [
+    {
+     "cid": "UCpZ1AQDdJ5moZwFlCSzFvRQ",
+     "handle": "@remoteelectrician",
+     "ly_do": "ít Shorts (11/60, cần >= 30)"
+    },
+    {
+     "cid": "UCaYFGfAvixacw9D8UtU7POA",
+     "handle": "@plumberjohn",
+     "ly_do": "đã có TikTok @plumberjohn (John Ward, 135700 follower, 197 video)"
+    },
+    {
+     "cid": "UCWXJDd5dFys1G_RyhqA4sHQ",
+     "handle": "@carmaintenancehacks",
+     "ly_do": "ít Shorts (9/60, cần >= 30)"
+    },
+    {
+     "cid": "UCvVOuqKoFUHBd6EN_EtQUGQ",
+     "handle": "@thedrywallguyofthediy245",
+     "ly_do": "đã có TikTok @thedrywallguyofthediy (The Drywall Guy of the DIY, 269 follower, 19 video)"
+    },
+    {
+     "cid": "UCVTLrZu2XhXQYgA_5fs7FMQ",
+     "handle": "@craftsmenonduty",
+     "ly_do": "ít Shorts (4/60, cần >= 30)"
+    },
+    {
+     "cid": "UCY6eV9mBQbasVyo1g13V7mA",
+     "handle": "@drfixhomellc",
+     "ly_do": "ít Shorts (18/60, cần >= 30)"
+    },
+    {
+     "cid": "UCu-Qczz_5htzG2RBhXOVo7Q",
+     "handle": "@upkeephomerepair",
+     "ly_do": "video thường dưới 3000 view (trung vị 1200)"
+    },
+    {
+     "cid": "UCWk2AfE1y6igrBIH_anIeTg",
+     "handle": "@vulcanmotorworks",
+     "ly_do": "đã có TikTok @vulcanmotorworks (vulcanmotorworks, 85800 follower, 254 video)"
+    },
+    {
+     "cid": "UCR-rVORYWbrfUVS5op4735A",
+     "handle": "@amandawilsondiy",
+     "ly_do": "video thường dưới 3000 view (trung vị 2100)"
+    },
+    {
+     "cid": "UC9WY2OFrB5vIrR1OLZyA-MA",
+     "handle": "@theconservativeplumber",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@theconservativeplumber?_t=8VbcN4Hmw1q&_r=1"
+    },
+    {
+     "cid": "UCqs0qeXyfP1yLGML90wXkLg",
+     "handle": "@homerepairhub",
+     "ly_do": "đã có TikTok @homerepairhub (HomeRepairHub, 5 follower, 18 video)"
+    },
+    {
+     "cid": "UC9-6xsKd5ie3rsJnEMWpF6Q",
+     "handle": "@thebackwoodsmechanic5029",
+     "ly_do": "video thường dưới 3000 view (trung vị 1000)"
+    },
+    {
+     "cid": "UCnLdQ2TJKq9X3G3Hu9_bhlA",
+     "handle": "@secretplumber",
+     "ly_do": "đã có TikTok @secretplumber (SecretPlumber, 5837 follower, 40 video)"
+    },
+    {
+     "cid": "UCNZYmk3bCDRCRM5tLD2_P1w",
+     "handle": "@plumbingservicesusa-247",
+     "ly_do": "video thường dưới 3000 view (trung vị 2900)"
+    },
+    {
+     "cid": "UCiVsCNoKoqzFcc4EnzfS2Aw",
+     "handle": "@replumb",
+     "ly_do": "đã có TikTok @replumb (replumb, 488100 follower, 1380 video)"
+    },
+    {
+     "cid": "UCYKihxT0sw7dmKPETawRMUQ",
+     "handle": "@Diennuocdocla01",
+     "ly_do": "đã có TikTok @diennuocdocla01 (Điện nước độc lạ, 3773 follower, 480 video)"
+    },
+    {
+     "cid": "UCIM4BYayoCbXt1R2LMiUNyw",
+     "handle": "@cheddarsplumbingco",
+     "ly_do": "đã có TikTok @cheddarsplumbingco (CheddarsPlumbingCo, 119500 follower, 335 video)"
+    },
+    {
+     "cid": "UCxgCQtnOJru2nuhmKwc7XGg",
+     "handle": "@theamazingplumber",
+     "ly_do": "đã có TikTok @theamazingplumber (The Amazing Plumber, 291 follower, 19 video)"
+    },
+    {
+     "cid": "UCqs0qeXyfP1yLGML90wXkLg",
+     "handle": "@HomeRepairHub",
+     "ly_do": "đã có TikTok @homerepairhub (HomeRepairHub, 5 follower, 18 video)"
+    },
+    {
+     "cid": "UCgs2s8BPQ0BiHpSl1QXMy0w",
+     "handle": "@mrvex_yt",
+     "ly_do": "đã có TikTok @mrvex_yt (MrVex, 11700 follower, 168 video)"
+    },
+    {
+     "cid": "UCXT0tFph4mtl0g24akR984A",
+     "handle": "@paulpeck",
+     "ly_do": "đã có TikTok @paulpeckdrywalltube (Paul Peck, 38200 follower, 267 video)"
+    },
+    {
+     "cid": "UCyFmmBgEIeZKthkgA9UwvJQ",
+     "handle": "@thefamilyhandyman",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com%2F%40familyhandyman"
+    },
+    {
+     "cid": "UCcLUM5xfFT4YirVEpMR32Qw",
+     "handle": "@budgetmechanic1",
+     "ly_do": "đã có TikTok @budgetmechanic1 (Budget Mechanic, 295300 follower, 1116 video)"
+    },
+    {
+     "cid": "UC5QOX48Iko2APrxPNDQ3QkA",
+     "handle": "@rxmechanics",
+     "ly_do": "đã có TikTok @rxmechanic (Rx Mechanic, 69800 follower, 2433 video)"
+    },
+    {
+     "cid": "UCPgg9cUPr9g5dB_hb4k5cOQ",
+     "handle": "@Mechanicallyincleyend",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@mechanicallyincleyend"
+    },
+    {
+     "cid": "UC5NI3v_MkIX4xYTw751uDhA",
+     "handle": "@theplumbersplunger",
+     "ly_do": "đã có TikTok @theplumbersplunger (The Plumbers Plunger, 294500 follower, 1278 video)"
+    },
+    {
+     "cid": "UC6Ko62-E2iMcdJ48tBvLjUQ",
+     "handle": "@ApartmentMaintenancePro",
+     "ly_do": "đã có TikTok @apartmentmaintenancepro (Apartment Maintenance Pro, 64200 follower, 215 video)"
+    },
+    {
+     "cid": "UCaYFGfAvixacw9D8UtU7POA",
+     "handle": "@Plumberjohn",
+     "ly_do": "đã có TikTok @plumberjohn (John Ward, 135700 follower, 197 video)"
+    },
+    {
+     "cid": "UCwOu4Xu6_2DAT4QAmLs4vmg",
+     "handle": "@MrVAuto",
+     "ly_do": "đã có TikTok @mrvauto (Mr. V, 6 follower, 37 video)"
+    },
+    {
+     "cid": "UCqriI1-O0SAEla2KFiIJUZw",
+     "handle": "@DIYHandmadeMan",
+     "ly_do": "đã có TikTok @diyhandmademan (jordikoalitic, 8 follower, 10 video)"
+    },
+    {
+     "cid": "UCFbDbjNbk2AEmmeL2kgxB6Q",
+     "handle": "@Ardenmimarlik",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@ardenmimarlik?lang=tr-TR"
+    },
+    {
+     "cid": "UCvwqhV_m9XnShByFTZpY4RA",
+     "handle": "@housewirestv",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@housewirestv"
+    },
+    {
+     "cid": "UCSoNEd-XuQhzNIGNO8p3Nqg",
+     "handle": "@nockranch",
+     "ly_do": "đã có TikTok @nockranch (nockranch, 1128 follower, 68 video)"
+    },
+    {
+     "cid": "UCjn-LpQ4zcX91NEfo47EESA",
+     "handle": "@denttechlv",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@denttechlv?_r=1&_t=ZP-97JH3Dj2N9q"
+    },
+    {
+     "cid": "UCwJGl4TsFMdOSDad0GmPXPQ",
+     "handle": "@sheetmetalsamurai",
+     "ly_do": "đã có TikTok @sheetmetalsamurai (sheetmetalsamurai, 156300 follower, 472 video)"
+    },
+    {
+     "cid": "UCPNqLjD2By2yknBICAogyWw",
+     "handle": "@plumbhero",
+     "ly_do": "đã có TikTok @plumbhero (PLUMB HERO, 98900 follower, 425 video)"
+    },
+    {
+     "cid": "UCeI534k4UfX3Tn7evEEmZqQ",
+     "handle": "@truevalueplumbing",
+     "ly_do": "video thường dưới 3000 view (trung vị 1600)"
+    },
+    {
+     "cid": "UCGd1v7s1ZyW1zcN1TdtfPyQ",
+     "handle": "@altmechanic",
+     "ly_do": "đã có TikTok @altmechanic (Altmechanic, 343 follower, 31 video)"
+    },
+    {
+     "cid": "UCBl5zv5PtM_wYfaUTrz-BZw",
+     "handle": "@kylervcreator",
+     "ly_do": "đã có TikTok @kylervcreator (kylervcreator, 60500 follower, 52 video)"
+    },
+    {
+     "cid": "UCNLQ5C0kzpYkPUtQLoc4RHQ",
+     "handle": "@nooramii",
+     "ly_do": "đã có TikTok @nooramii (nooramii, 29200 follower, 64 video)"
+    },
+    {
+     "cid": "UC8HRYzikipMfLzGGOAVy_Sg",
+     "handle": "@theappliancedudes",
+     "ly_do": "đã có TikTok @theappliancedudes (theappliancedudes, 85700 follower, 101 video)"
+    },
+    {
+     "cid": "UCl3zsNkeazzK7TaHlSzw4rQ",
+     "handle": "@ashandemberwoodshop",
+     "ly_do": "video thường dưới 3000 view (trung vị 2000)"
+    },
+    {
+     "cid": "UC-AiReFs2tbuwrjpPnazaEQ",
+     "handle": "@sfxplumber",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@sfxplumber?_t=8qhX0rtjo1p&_r=1"
+    },
+    {
+     "cid": "UCAyfy2aZi22BFVZrTS9TbMQ",
+     "handle": "@homegurudosdonts6576",
+     "ly_do": "ít video >=5000 view (3/60 Shorts + 0/0 dài)"
+    },
+    {
+     "cid": "UCrkjLAbLTOdwOB-jmOQFtWA",
+     "handle": "@prosdiy",
+     "ly_do": "ít Shorts (1/60, cần >= 30)"
+    },
+    {
+     "cid": "UC-AiReFs2tbuwrjpPnazaEQ",
+     "handle": "@SFXPlumber",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@sfxplumber?_t=8qhX0rtjo1p&_r=1"
+    },
+    {
+     "cid": "UCpOuHQWSdUYzIVOkNU-GCOg",
+     "handle": "@diyhvacadvice2millionaire",
+     "ly_do": "video thường dưới 3000 view (trung vị 2200)"
+    },
+    {
+     "cid": "UCtB5aMf3jzc7YJ2yU6bX0nA",
+     "handle": "@PROMechanic96",
+     "ly_do": "đã có TikTok @promechanic96 (Pro mechanic 96, 4179 follower, 214 video)"
+    },
+    {
+     "cid": "UC6o0ciAocWleGXCT07Bbqig",
+     "handle": "@ZaynAutomotive",
+     "ly_do": "đã có TikTok @zaynautomotive (ZAYN, 57 follower, 17 video)"
+    },
+    {
+     "cid": "UCspSm3YY0QrQf-aIWdDcPvw",
+     "handle": "@LLDrifts",
+     "ly_do": "đã có TikTok @lldrifts (Lauryn💫, 1600000 follower, 435 video)"
+    },
+    {
+     "cid": "UCcdVkYKe51r1bON48vEcHOg",
+     "handle": "@diazconstruccion5053",
+     "ly_do": "đã có TikTok @diazconstruccion (Diaz, 1100000 follower, 180 video)"
+    },
+    {
+     "cid": "UCz_fIMaVP6Ov2aETmshBlTw",
+     "handle": "@Hacktools01",
+     "ly_do": "đã có TikTok @hacktools01 (Hack tools, 1163 follower, 7 video)"
+    },
+    {
+     "cid": "UCbZdXox6mKHdcT2QdVT-goQ",
+     "handle": "@vancouvercarpenter",
+     "ly_do": "đã có TikTok @vancouvercarpenter (Luke, 24 follower, 26 video)"
+    },
+    {
+     "cid": "UCjon2SsQJIP1VLrdk00YcUQ",
+     "handle": "@TheDrainDomain",
+     "ly_do": "đã có TikTok @thedraindomain (thedraindomain, 22800 follower, 499 video)"
+    },
+    {
+     "cid": "UCp6oJKMP-OywXuIqC1TXGKQ",
+     "handle": "@learncartips",
+     "ly_do": "đã có TikTok @chequanxiaoqiao (Chequanxiaoqiao, 3700000 follower, 993 video)"
+    },
+    {
+     "cid": "UCPNqLjD2By2yknBICAogyWw",
+     "handle": "@plumbhero",
+     "ly_do": "đã có TikTok @plumbhero (PLUMB HERO, 98900 follower, 425 video)"
+    },
+    {
+     "cid": "UCyS3OGoBHtMvHG_vnAn702w",
+     "handle": "@thedrywalltech",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@thedrywalltech"
+    },
+    {
+     "cid": "UCWP1Op_c3B2B9FWOrANILaw",
+     "handle": "@simple_creative",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@simpie_creative"
+    },
+    {
+     "cid": "UCxFtID_ZTGZv4sLx61C5AVw",
+     "handle": "@SmartFixTricks",
+     "ly_do": "đã có TikTok @smartfixtricks (SmartFix, 0 follower, 17 video)"
+    },
+    {
+     "cid": "UCLLsG7Mzv0ohFgZNi3vuTIA",
+     "handle": "@DIYSITY",
+     "ly_do": "đã có TikTok @diysity (DIY SITY, 140 follower, 36 video)"
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCz4nN6f6fQWVkLERJaiHJWA",
+     "handle": "@alexthehandyman3494",
+     "ten": "@alexthehandyman3494",
+     "sub": 16300,
+     "trung_vi": 10500,
+     "khac_de": "không rõ quy mô kênh",
+     "diem": 6.5,
+     "ngach": "sửa bồn cầu / thông tắc ống nước",
+     "de_gay": "",
+     "bang_chung": [
+      "Người quay đeo găng tay cam dùng máy hút nước và tua vít thông lỗ xả phụ bị kẹt viên tẩy màu xanh, có thuyết minh tiếng Anh và quay rõ cảnh xả nước yếu trước kh",
+      "Thợ thật quay tay không lộ mặt, so sánh dụng cụ tháo vòng đồng ống nước từng bước có lời nói tiếng Anh, thời lượng hơn 2 phút, thấy rõ trước và sau khi thay van"
+     ]
+    },
+    {
+     "cid": "UCYaVzC37SJYdO8VuOyQcVyw",
+     "handle": "@kcwaterheaters",
+     "ten": "@kcwaterheaters",
+     "sub": 10500,
+     "trung_vi": 15000,
+     "khac_de": "chỉ dài 1 phút, không hướng dẫn từng bước chi tiết, cảnh trước khi lắp chỉ lướt qua rất nhanh",
+     "diem": 5.0,
+     "ngach": "lap dat may nuoc nong",
+     "de_gay": "",
+     "bang_chung": [
+      "Thợ quay trực tiếp hệ thống bình nước nóng không bình Rinnai vừa lắp đặt cùng đường ống nước và khí ga trong tầng hầm, thuyết minh tiếng Anh không lộ mặt.",
+      "Video quay thợ ống nước thật nói về tuổi thọ bình nóng lạnh và thay van khóa tổng, van giảm áp mới bằng đồng, có lời thuyết minh tiếng Anh và cảnh trước sau."
+     ]
+    },
+    {
+     "cid": "UCyR6nTAHlaWWNDA_Aj-bszg",
+     "handle": "@passy7787",
+     "ten": "@passy7787",
+     "sub": 119000,
+     "trung_vi": 14000,
+     "khac_de": "không có lời nói tiếng Anh hướng dẫn từng bước, có lộ mặt thợ",
+     "diem": 5.5,
+     "ngach": "sửa ống xả ô tô",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh thợ thật cắt và hàn sửa ống xả chiếc SUV Volkswagen ngoài trời, có âm thanh thao tác thực tế nhưng không có lời nói tiếng Anh hướng dẫn.",
+      "Thợ sửa xe thật đang tháo trục và thay má phanh cho xe ba gác chở hàng bên đường, đúng chủ đề sửa xe."
+     ]
+    },
+    {
+     "cid": "UCIUXDoJFbA-tA3UnzIAa_og",
+     "handle": "@JustForYouDiy",
+     "ten": "@JustForYouDiy",
+     "sub": 12500,
+     "trung_vi": 3250,
+     "khac_de": "",
+     "diem": 6.2,
+     "ngach": "vệ sinh và thông lỗ xả bồn cầu",
+     "de_gay": "",
+     "bang_chung": [
+      "Video dài gần 2 phút quay tay người thật không lộ mặt, dùng gương soi lỗ xả bồn cầu bẩn trước và sạch sau khi đổ giấm trắng vào ống tràn và chà rửa, có thuyết m",
+      "Video dài 2 phút 21 giây quay cảnh tay người thật thay đèn trần cũ bằng đèn LED âm trần qua 10 bước, có lời nói tiếng Anh, chữ hướng dẫn và thấy rõ trước sau."
+     ],
+     "vuong_nhe": [
+      "view vừa (3300 mỗi bài)"
+     ]
+    },
+    {
+     "cid": "UChRVPwgN4s1xJ4TrangcQ-A",
+     "handle": "@uncloggingunleashed",
+     "ten": "@uncloggingunleashed",
+     "sub": 57800,
+     "trung_vi": 11000,
+     "khac_de": "lời nói tiếng Anh rất ít và bị lẫn tiếng nước, không thuyết minh hướng dẫn từng bước rõ ràng",
+     "diem": 6.5,
+     "ngach": "thong cong thoat nuoc",
+     "de_gay": "",
+     "bang_chung": [
+      "Thấy thợ thật dùng que thông, găng tay và vòi xịt nước áp lực cao để thông một hố ga thoát nước bị nghẹt ngoài trời cho đến khi nước chảy sạch, đúng chủ đề sửa ",
+      "Video dài hơn 1 phút quay cảnh thợ thật thông hố ga nghẹt mỡ không lộ mặt, có nói tiếng Anh và thấy rõ trước và sau."
+     ]
+    },
+    {
+     "cid": "UCuZBfLHO0f_b9xPysOnLwAw",
+     "handle": "@ben10dentrepair",
+     "ten": "@ben10dentrepair",
+     "sub": 62700,
+     "trung_vi": 50500,
+     "khac_de": "Không có lời nói tiếng Anh (chỉ có tiếng dụng cụ), chưa thấy rõ kết quả hoàn chỉnh sau khi sửa, có lộ góc nghiêng mặt thợ.",
+     "diem": 6.5,
+     "ngach": "sửa vỏ xe ô tô / kéo nắn khung xe",
+     "de_gay": "",
+     "bang_chung": [
+      "Thấy rõ người thợ dùng búa, cưa hơi và dây xích kéo nắn phần đuôi xe ô tô bị móp trong gara suốt hơn 1 phút.",
+      "Video dài gần 3 phút quay thợ thật cắt bỏ, hàn và thay tấm hông sau xe ô tô từng bước rồi lắp lại đèn và cản sau."
+     ]
+    },
+    {
+     "cid": "UCTtLubHV0XqJUNEtxEX8o7w",
+     "handle": "@simonelectricfl",
+     "ten": "@simonelectricfl",
+     "sub": 156000,
+     "trung_vi": 382000,
+     "khac_de": "Có lộ mặt thợ ở nhiều đoạn quay.",
+     "diem": 6.5,
+     "ngach": "sửa điện tòa nhà",
+     "de_gay": "",
+     "bang_chung": [
+      "Thợ điện thật quay cảnh sửa chữa và thay mới cầu dao tổng cho chung cư từng bước, có lời thuyết minh tiếng Anh và thấy rõ trước sau khi sửa.",
+      "Video dài khoảng 70 giây quay thợ điện thật sửa chữa dây dẫn bị cháy, thay aptomat 100A, kéo dây mới và sửa máy lạnh trên mái cho Dunkin' Donuts kèm lời giải th"
+     ]
+    },
+    {
+     "cid": "UCPZGnKLRQ4A3v7RCkwOW_Zw",
+     "handle": "@tvskingworkshop2333",
+     "ten": "@tvskingworkshop2333",
+     "sub": 12700,
+     "trung_vi": 20500,
+     "khac_de": "Không có lời nói tiếng Anh, không có cảnh trước và sau rõ ràng, thời lượng chỉ khoảng 1 phút.",
+     "diem": 4.0,
+     "ngach": "chỉnh chế hòa khí",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cận cảnh tay thợ thật dùng tua vít chỉnh bộ chế hòa khí xe không lộ mặt, khớp chủ đề sửa xe.",
+      "Thấy rõ tay thợ thật đang dùng cần siết và tua vít sửa trục/gầm xe 3 bánh, không lộ mặt."
+     ]
+    },
+    {
+     "cid": "UCqte6jtrUzRHSb037JBad8Q",
+     "handle": "@Kimbion",
+     "ten": "@Kimbion",
+     "sub": 6010,
+     "trung_vi": 4300,
+     "khac_de": "Chủ yếu kiểm tra và chẩn đoán lỗi, không dạy sửa từng bước và không có cảnh trước sau.",
+     "diem": 5.5,
+     "ngach": "kiem tra va sua chua xe cu",
+     "de_gay": "",
+     "bang_chung": [
+      "Video gần 3 phút quay góc nhìn thứ nhất người thợ kiểm tra động cơ xe vừa mua trên Facebook Marketplace, nói tiếng Anh và chỉ ra lỗi động cơ do thiếu bảo dưỡng.",
+      "Video gần 3 phút quay góc nhìn POV thợ sửa xe thật kiểm tra và thay máy phát điện ô tô, nói tiếng Anh với khách."
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UCBjey0x1nn5GGupaTjYuD4Q",
+     "handle": "@southsidemobilebrakeservice.",
+     "ten": "@southsidemobilebrakeservice.",
+     "sub": null,
+     "trung_vi": 4450,
+     "khac_de": "Lộ mặt nói chuyện phần lớn thời lượng, không hướng dẫn sửa từng bước và chưa có cảnh hoàn thiện trước/sau.",
+     "diem": 4.5,
+     "ngach": "sửa phanh ô tô",
+     "de_gay": "",
+     "bang_chung": [
+      "Thợ sửa xe thật kiểm tra và so sánh má phanh ô tô sai kích cỡ bằng tiếng Anh, video dài trên 1 phút nhưng lộ mặt nói chuyện nhiều.",
+      "Thợ sửa xe thật nói tiếng Anh chẩn đoán từng bước lỗi sang số kêu ken két trên xe Land Cruiser và phát hiện ống cao su bị nứt rò rỉ dầu dưới gầm xe."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCrPND-XIOQgPxU55utSWPFw",
+     "handle": "@tevideos",
+     "ten": "@tevideos",
+     "sub": 392000,
+     "trung_vi": 58500,
+     "khac_de": "Ít lời hướng dẫn kỹ thuật chi tiết từng bước, không thấy rõ cảnh trước và sau rõ rệt, không rõ quy mô kênh nhỏ hay lớn.",
+     "diem": 6.5,
+     "ngach": "thay dầu xe ô tô POV",
+     "de_gay": "",
+     "bang_chung": [
+      "Video dài gần 3 phút quay góc nhìn POV thợ thật thay dầu và lọc dầu ô tô không lộ mặt, có âm thanh tiếng Anh và hiệu ứng hài hước.",
+      "Video POV quay cảnh thợ thật đeo găng cam thay nhớt xe Nissan Pathfinder từng bước với lời bình tiếng Anh hài hước."
+     ],
+     "ly_do": "đã có TikTok @te_videos (3,200,000 follow)"
+    },
+    {
+     "cid": "UC9NW50adEt05VTenGlNANig",
+     "handle": "@mmplumber",
+     "ten": "@mmplumber",
+     "sub": 1480,
+     "trung_vi": 106000,
+     "khac_de": "không có lời nói tiếng Anh, chỉ có âm thanh làm việc",
+     "diem": 6.5,
+     "ngach": "sua ong nuoc / han ong dong",
+     "de_gay": "",
+     "bang_chung": [
+      "Thợ thật không lộ mặt quay cận cảnh từng bước đánh dấu, cắt ống đồng, làm sạch và hàn van vào đường ống.",
+      "Thợ thật không lộ mặt cắt bỏ van cũ bị kẹt trên ống đồng, lắp van bi mới và thay vòi rửa bát từng bước, thấy rõ trước và sau khi sửa."
+     ],
+     "ly_do": "đã có TikTok @mm_plumber (612,500 follow)"
+    },
+    {
+     "cid": "UCm5-v6Z2w0wWG8Xfr6CZr1w",
+     "handle": "@roycerenovations",
+     "ten": "@roycerenovations",
+     "sub": null,
+     "trung_vi": 17500,
+     "khac_de": "Lộ mặt khá nhiều ở các đoạn đầu và giữa video",
+     "diem": 5.0,
+     "ngach": "bịt khe hở bê tông gara trước mùa đông",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay người đàn ông hướng dẫn từng bước bịt khe hở bê tông giữa gara và lối xe chạy bằng keo tự san phẳng, có lời nói tiếng Anh và cảnh trước/sau rõ ràng n",
+      "Thấy người đàn ông thật nói tiếng Anh, dùng dao và máy cắt tường để tháo một chiếc loa âm tường trong nhà."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCdOuZ0bxeSxA8ZAHttc0U-w",
+     "handle": "@BackyardMaine",
+     "ten": "@BackyardMaine",
+     "sub": null,
+     "trung_vi": 205000,
+     "khac_de": "lộ mặt là chính, không dạy sửa từng bước, không có cảnh trước và sau",
+     "diem": 3.5,
+     "ngach": "mã màu dây điện Romex",
+     "de_gay": "",
+     "bang_chung": [
+      "Video dài 94 giây, người thợ thật lộ mặt nói tiếng Anh giải thích mã màu dây điện Romex và cho xem các mẫu dây trắng, vàng, cam, đen.",
+      "Thợ điện thật ngồi nói tiếng Anh giải thích quy định đấu nối dây trung tính và dây tiếp địa trong tủ điện nhà ở, dài hơn 1 phút."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCzIB2sIcU1KpGgRZKKw_erQ",
+     "handle": "@professorplumb",
+     "ten": "@professorplumb",
+     "sub": null,
+     "trung_vi": 7550,
+     "khac_de": "lộ mặt khá nhiều khi mở đầu và lúc sửa, thợ nói giọng Anh chứ không phải Mỹ, phần kiểm tra sau cùng chỉ nghe âm thanh chứ chưa thấy khung hình sau 2 phút.",
+     "diem": 3.5,
+     "ngach": "sua ong nuoc / voi sen",
+     "de_gay": "",
+     "bang_chung": [
+      "Thấy thợ thật (mặc áo đồng phục) tự quay từng bước khóa van nước, tháo củ sen bị rỉ, xử lý ren/gioăng cao su và giải thích bằng tiếng Anh.",
+      "Thấy một người đàn ông cầm cuộn băng tan PTFE và vòi nước ngoài trời, vừa nói tiếng Anh vừa hướng dẫn cách quấn băng tan vào ren vòi."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCn39JOB-BxxYL_JU8YOE5tw",
+     "handle": "@cuisitop",
+     "ten": "@cuisitop",
+     "sub": 85800,
+     "trung_vi": 42500,
+     "khac_de": "không có lời nói tiếng Anh hướng dẫn",
+     "diem": 6.5,
+     "ngach": "lap dat tu bep",
+     "de_gay": "",
+     "bang_chung": [
+      "Thợ thật mặc áo vàng lắp đặt từng bước tủ bếp, mặt bàn và bồn rửa trong phòng trống, góc quay chủ yếu từ phía sau và âm thanh hoàn toàn là tiếng thi công thực t",
+      "Video quay thợ lắp tấm ốp tường bếp vân gỗ từng bước từ tường trắng đến bếp hoàn chỉnh, thấy rõ trước và sau."
+     ],
+     "ly_do": "đã có TikTok @cuisitop_7050 (314,100 follow)"
+    },
+    {
+     "cid": "UCvE_xPuQGbWpp9RJ32LwqeA",
+     "handle": "@electricianjoe",
+     "ten": "@electricianjoe",
+     "sub": null,
+     "trung_vi": 5350,
+     "khac_de": "có lộ mặt ngắn trong khung nhỏ ở góc màn hình",
+     "diem": 4.7,
+     "ngach": "nâng cấp tủ điện công tơ",
+     "de_gay": "",
+     "bang_chung": [
+      "Video dài hơn 2 phút quay thợ điện thật tháo lắp và đi dây lại tủ 11 công tơ điện 800A từng bước, có thuyết minh tiếng Anh và cảnh trước sau rất rõ ràng.",
+      "Thợ thật quay trong công trình đang hướng dẫn bằng tiếng Anh cách chọn và thay bóng đèn 3 nấc cho đèn bàn, dài hơn 1 phút và cho thấy rõ sự khác biệt khi bật cô",
+      "Thợ điện thật mặc áo Geisler Electric ngồi nói tiếng Anh trước camera, cầm phụ kiện LB và chỉ vào sách quy chuẩn NEC để giải thích về việc nối dây điện."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    }
+   ],
+   "bai_hoc": {
+    "tom_tat": "Định dạng giữ người xem Mỹ tốt nhất cho video trên 1 phút là góc quay cận tay không lộ mặt (POV), mở đầu ngay bằng chỗ hỏng hoặc thao tác tháo lắp kèm lời nói tiếng Anh tự nhiên và thấy rõ trước–sau. Hiện mới lọc được một nhóm nhỏ kênh đạt chuẩn như Alex The Handyman (16,3k sub), KC Water Heaters (10,5k sub), Ben10 Dent Repair (62,7k sub), cùng vài kênh như Simon Electric FL, Passy, JustForYouDiy, Kimbion và TVS King Workshop. Bằng chứng về nguồn kênh nhỏ đủ dài trên 1 phút vẫn còn mỏng vì phần lớn kênh sửa chữa view cao đã có TikTok hoặc bị loại do lộ mặt nói chuyện trước máy quay và thời lượng dưới 60 giây.",
+    "cong_thuc": [
+     {
+      "ten": "Cận tay POV thay linh kiện hỏng",
+      "vi_sao": "Mở đầu ngay bằng hai tay đeo găng xử lý chỗ kẹt hoặc lỗi kêu to nên giữ người xem tò mò đến lúc sửa xong. Mr. V (3,19 triệu view, 177 giây) quay cận tay thay đĩa và má phanh từ lúc khoan ốc kẹt đến khi siết lực xong; Noorami (85,4 nghìn view, 180 giây) mở đầu bằng tiếng rít máy sấy, câu nói tiếng Anh ngắn kèm phụ đề rồ",
+      "vi_du": [
+       {
+        "id": "hjXf9owFA7o",
+        "ten": "Mechanic POV Changing Brakes #broken #car #cars #asmr #automobile #diy #mechanic",
+        "view": 3191111
+       },
+       {
+        "id": "hHRZIRKIZl8",
+        "ten": "🚨 Noisy dryer repair ASMR",
+        "view": 85362
+       }
+      ]
+     },
+     {
+      "ten": "Sửa điện nước từng bước, chỉ rõ lỗi sai",
+      "vi_sao": "Đánh trúng lỗi hay gặp và mở đầu bằng bước kiểm tra hoặc câu hỏi đặt vấn đề kèm phụ đề giữa màn hình. MrVex (2,32 triệu view, 58 giây) đặt câu hỏi vì sao nhiều người Mỹ không thay van bồn cầu theo cách này rồi quay gọn từ tháo van cũ gỉ sét đến lắp van mới; DIY SITY (893 nghìn view, 89 giây) chạm bút thử điện ngay đầu,",
+      "vi_du": [
+       {
+        "id": "7I0Sta9t_FY",
+        "ten": "How Pros Replace a Toilet Shutoff Valve 🚽🔧",
+        "view": 2316049
+       },
+       {
+        "id": "yH64dITn1zc",
+        "ten": "How to Wire the PERFECT OUTLET! #diysity",
+        "view": 893319
+       }
+      ]
+     },
+     {
+      "ten": "Sửa rò rỉ bình nước nóng, hàn ống đồng",
+      "vi_sao": "Vào thẳng cảnh nước rỉ hoặc lớp bọc hỏng giúp người xem muốn xem hết cách khắc phục trọn vẹn từng bước. Plumb Hero (1,23 triệu view, 61 giây) quay cận tay cắt bỏ ống mềm và van xả áp gãy trên bình nóng lạnh kèm thuyết minh tiếng Anh hài hước, tự nhiên; professor plumb (61,5 nghìn view, 60 giây) chiếu đèn vào khớp nối ố",
+      "vi_du": [
+       {
+        "id": "gS6xDjV-VDo",
+        "ten": "Fixing A Leaking Water Heater",
+        "view": 1228814
+       },
+       {
+        "id": "_K7jf1oBYDs",
+        "ten": "Leaking soldered copper pipe joint repair #plumber #plumbing",
+        "view": 61507
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Sửa bồn cầu, thông tắc và lắp bình nước nóng: Đã có kênh đạt chuẩn rõ ràng như Alex The Handyman (16,3k sub, TB 6,4k view), KC Water Heaters (10,5k sub, TB 12k view) và JustForYouDiy; dễ quay cận tay và thấy rõ trước–sau.",
+     "Sửa vỏ xe, ống xả và kiểm tra xe cũ: Đã lọc được Ben10 Dent Repair (62,7k sub, TB 41k view), Passy (sửa ống xả ô tô) và Kimbion (kiểm tra, sửa xe cũ), nhưng cần rà từng video xem có đủ trên 1 phút và không lộ mặt.",
+     "Sửa điện tòa nhà và chỉnh chế hòa khí: Mới có đại diện đơn lẻ đạt chuẩn là Simon Electric FL và TVS King Workshop, bằng chứng còn mỏng nên chỉ nên thử nhỏ trước.",
+     "Sửa điều hòa và máy sấy quần áo: Lượt tìm kiếm cuối mới lộ ra một số kênh nhỏ mảng điều hòa và vài video sửa máy sấy nhiều lượt xem, nhưng dữ liệu kênh đạt chuẩn còn thiếu nên cần kiểm lọc thêm."
+    ],
+    "nen_tranh": [
+     "Kênh view cao nhưng đã có TikTok hoặc lộ mặt nói chuyện: SouthSideMobileBrakeServ (21,6k sub, dù có video 1,73 triệu view dài 76 giây) và professor plumb bị loại vì chủ yếu lộ mặt nói trước máy quay; còn Vulcan Motor Works, Plumb Hero, DIY SITY, Kyler Liston và Noorami đều đã có TikTok.",
+     "Kênh dùng đồ họa hoặc thiếu video trên 1 phút: NextGen Electrician bị loại vì dùng đồ họa minh họa chứ không phải thợ thật; còn USA Weld (chủ yếu 8–23 giây) và Unclogging Unleashed (chủ yếu 27–53 giây) tuy qua lọc kênh nhưng thiếu video dài trên 60 giây.",
+     "Kênh có vài video nổi nhưng view thường thấp hoặc giọng AI lỗi: Brian Ridge (trung vị 1.800 view, video lẻ 564 nghìn view) và The Backwoods Mechanic (trung vị 1.000 view, video lẻ 51 nghìn view) không ổn định; The Conservative Plumber (22,4 nghìn view) dùng giọng AI đọc sai và kết thúc không có cảnh sửa xong."
+    ],
+    "so": {
+     "video": 953,
+     "kenh": 986,
+     "xem": 12,
+     "viec": 57
+    }
+   },
+   "kho_co": [],
+   "xong_luc": "2026-12-29T20:23:46"
   },
   {
    "kieu": "chu_de",
    "noi_dung": "tài chính cá nhân kiểu Mỹ",
-   "trang_thai": "cho",
+   "trang_thai": "dang_chay",
    "nguoi_giao": "chat-56d329380db8",
-   "luc": "2026-12-29 19:57:11"
+   "luc": "2026-12-29 19:57:11",
+   "ket_qua": "Bước 3/4 · Đợt 3: Lọc 120 kênh vừa tìm được",
+   "chay_luc": "2026-12-29T20:23:48"
   }
  ]
 }

@@ -556,9 +556,9 @@ function ve(cho,viTri){const cuoi=k.scrollHeight-k.scrollTop-k.clientHeight<150;
  while(noi.children.length>H.length)noi.lastChild.remove();
  dongHo();if(cuoi)k.scrollTop=k.scrollHeight}
 const theCuoc=c=>`<a class="cuoc" href="?c=${c.id}"><b>${c.tu_dong?'🤖 ':''}${e(c.tieu_de)}</b>${c.xem?`<span class="xem">${e(c.xem)}</span>`:''}<small>${new Date(c.sua*1000).toLocaleString('vi-VN')}${c.vi_tri?' · ⏳ chờ lượt số '+c.vi_tri:c.dang_chay?' · ⏳ đang chạy':c.loi?' · ⚠ lỗi':''}${c.so_tin>1?' · '+c.so_tin+' tin':''}</small></a>`;
-// 27/12: danh sach qua dai → chi hien 5 cuoc tu go moi nhat + cuoc dang chay/cho; con lai gom vao 2 muc bam moi mo (khong xoa)
+// 27/12: danh sach qua dai → chi hien cuoc tu go moi nhat (5; 29/12 nguoi dung tim khong thay chat cu → 15) + cuoc dang chay/cho; con lai gom vao 2 muc bam moi mo (khong xoa)
 const moNhom={};
-function nhomDs(L){const song=c=>c.dang_chay||c.vi_tri,tay=L.filter(c=>!c.tu_dong),gan=new Set(tay.slice(0,5)),hien=L.filter(c=>song(c)||gan.has(c));
+function nhomDs(L){const song=c=>c.dang_chay||c.vi_tri,tay=L.filter(c=>!c.tu_dong),gan=new Set(tay.slice(0,15)),hien=L.filter(c=>song(c)||gan.has(c));
  const nhom=(k,ten,M)=>{const l=M.filter(c=>c.loi).length;return M.length?`<details class="nhom" data-n="${k}"${moNhom[k]?' open':''}><summary>${ten} (${M.length})${l?' · ⚠ '+l+' lỗi':''}</summary>${M.map(theCuoc).join('')}</details>`:''};
  return hien.map(theCuoc).join('')+nhom('cu','🕘 Chat cũ hơn',tay.filter(c=>!hien.includes(c)))+nhom('may','🤖 Máy tự làm',L.filter(c=>c.tu_dong&&!song(c)))}
 noi.addEventListener('toggle',ev=>{const n=ev.target.dataset&&ev.target.dataset.n;if(n)moNhom[n]=ev.target.open},true);

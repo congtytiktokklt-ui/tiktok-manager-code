@@ -104,6 +104,9 @@ def _phu() -> dict:
     except Exception: pass
     try: ra["tn"] = [[x["ma"], x["ten_gon"], x["ngay_so"]] for x in w.thi_nghiem()["ds"] if not x.get("da_chot")]
     except Exception: pass
+    try:
+        import thi_dua; ra["td"] = thi_dua.tom()   # 29/12: ti so hai may, kem luon giu san so cho trang /thi-dua
+    except (Exception, SystemExit): pass
     return ra
 
 
@@ -288,8 +291,10 @@ function s2(){
   const [mau,chu]=cu?['do','Mất kết nối, số lúc '+gio(d.luc)]:d.cho?['do',d.cho==='ky'?'Lỗi ký web, máy tự đợi rồi đăng lại':'Nhiều nick không tải được video, máy tự thử lại']:d.gan&&!d.gan_ok?['do','Một giờ qua chưa lên bài nào']:te>=.3?['vang','Một giờ qua lỗi nhiều ('+Math.round(te*100)+'%)']:['xanh',''];
   return dongTT(mau,'Đăng bài '+m,`${f(d.ok)} lên · <span class="${d.loi?'xuong':''}">${f(d.loi)} lỗi</span>`,chu||(d.loi_top?`Hay gặp nhất: ${e(d.loi_top[0].toLowerCase())}`:''),'/chi-tiet')}).join('');
  const can=MA.reduce((a,m)=>a+(D[m]?.dem?.can||0),0),dung=MA.reduce((a,m)=>a+(D[m]?.dem?.dung||0),0),vao=ds().filter(d=>d?.vao),a=vao.reduce((s,d)=>s+d.vao[0],0),b=vao.reduce((s,d)=>s+d.vao[1],0);
+ const td=ds().filter(d=>d?.td).sort((a,b)=>b.luc-a.luc)[0]?.td,tdM=td?Object.keys(td.diem).sort():[];
  const tn=new Map(ds().flatMap(d=>d?.tn||[]).map(x=>[x[0],x])),gan=[...tn.values()].filter(x=>x[2]).sort((x,y)=>x[2].localeCompare(y[2]))[0];
  return `<section class="the"><h2>Tình hình</h2>${dang}
+ ${td?dongTT(td.da_cham?'xanh':'vang','Thi đua hai máy',td.da_cham?tdM.map(m=>m+' '+f(td.diem[m])).join(' – '):'chưa đủ số',td.pha==='thu'?'Chạy thử, trận thật từ '+ngv(td.bat_dau):td.pha==='dau'?'Chốt ngày '+ngv(td.chot):'Đã chốt','/thi-dua'):''}
  ${ds().some(d=>d?.dem)?dongTT(can?'vang':'xanh','Nick cần xử lý',f(can)+' nick',can?'Hết video hoặc lỗi 3 bài liền':'','/nick?nhom=can')+dongTT(dung?'vang':'xanh','Nick đứng im',f(dung)+' nick','Đăng từ 15 bài, 7 ngày không thêm follow','/nick?nhom=dung'):''}
  ${vao.length?dongTT(a<b?'vang':'xanh','Nick mới đăng nhập',f(a)+'/'+f(b),'Các lô trong 14 ngày'+(a<b?', còn '+f(b-a)+' nick chưa vào':''),'/chi-tiet'):''}
  ${tn.size?dongTT('xanh','Thí nghiệm',f(tn.size)+' đang chạy',gan?'Gần nhất chốt ngày '+ngv(gan[2]):'','/nghien-cuu?muc=tn'):''}</section>`}

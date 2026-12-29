@@ -7,7 +7,7 @@ import urllib.request
 
 DOC = frozenset(('/api/may','/api/cum','/api/kenh','/api/tom-tat',
                  '/app/api/live','/app/api/nay','/app/api/do','/app/api/lo','/app/api/chu-de',
-                 '/app/api/thi-nghiem'))
+                 '/app/api/thi-nghiem', '/app/api/thi-dua?rieng=1'))
 
 
 def lay(dia_chi, duong, cho, tieu_de=None):

@@ -1139,6 +1139,13 @@ class XuLy(BaseHTTPRequestHandler):
             if u.path == "/app/api/nang-cap": return self._gui(200, json.dumps(nang_cap.cho_web(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
             q = parse_qs(u.query); b = nang_cap.anh(q.get("ma", [""])[0], q.get("ten", [""])[0])
             return self._gui(200, b, "image/jpeg") if b else self._gui(404, b"404", "text/plain")
+        if u.path in ("/thi-dua", "/app/api/thi-dua"):   # 29/12: ti so hai may; ?rieng=1 = so tho may nay (may kia goi)
+            if u.path == "/app/api/thi-dua":
+                import thi_dua
+                return self._gui(200, json.dumps(thi_dua.rieng_nho() if parse_qs(u.query).get("rieng") else thi_dua.cho_web(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
+            import web_thi_dua
+            net = self._qua_net()
+            return self._gui(200, web_thi_dua.trang((not net) or getattr(self, "_vai", None) == "chu", net))
         if u.path in ("/app", "/chi-tiet", "/app/api/nay", "/app/api/hom-nay", "/can-quyet", "/them", "/app/api/live", "/app/api/do", "/nghien-cuu",
                       "/app/api/thi-nghiem", "/app/api/chu-de", "/app/api/phat-hien", "/app/api/key", "/app/api/kiem-soat", "/app/api/lo", "/app/api/gemini", "/app/api/han-muc", "/app/api/thong-bao"):   # 12/12: app dien thoai
             import web_app as wa
@@ -1343,6 +1350,7 @@ def main() -> None:
             try: web_nay.lam_moi()
             except (Exception, SystemExit): pass
             time.sleep(60)
+    threading.Thread(target=task_windows, daemon=True).start()   # 29/12: nap san → mo trang Lich lan dau khong phai cho PowerShell 3–5 giay
     threading.Thread(target=_giu_nong, daemon=True).start()
     threading.Thread(target=_so_moi, daemon=True).start()
     sv.serve_forever()

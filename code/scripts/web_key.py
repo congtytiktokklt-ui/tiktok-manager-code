@@ -24,7 +24,7 @@ function kyBeta(){const d=(kyLay('kiem-soat')||[]).map(x=>x?.soi).filter(x=>x?.n
  return `<div class="the"><h2>Chăm sóc nick beta</h2>${cu?'<div><span class="nhan n-thua">Số cũ, máy chưa soi lại</span></div>':''}
  <div><b>$${tien.toFixed(2)}</b> tháng này${co.length<N.length?` (mới đọc được ${f(co.length)}/${f(N.length)} nick)`:''} · ${f(loai)} bài bị loại vì không nguyên gốc · ${f(dai)}/${f(bai)} bài trong 7 ngày dài trên 1 phút</div>
  ${D.length?`<h3>Cần xử lý (${D.length})</h3>${D.map(dong).join('')}`:''}${V.length?hang('kb-v',`Cần để ý (${V.length})`,'','',V.map(dong).join('')):''}${X.length?hang('kb-x',`Ổn (${X.length})`,'','',X.map(dong).join('')):''}
- ${K.length?hang('kb-k',`Kênh nguồn: ${f(K.filter(x=>x.muc==='cao').length)} kênh hay trùng`,'Trùng là TikTok thấy video này đã có người đăng trước','',K.map(kD).join('')+'<div class="nho">Kênh mới gán: đợi 5 bài đầu rồi xem ở đây. Từ 2 bài trùng thì nên đổi.</div>'):''}
+ ${K.length?hang('kb-k',`Kênh nguồn: ${f(K.filter(x=>x.muc==='cao').length)} kênh hay trùng`,'Trùng là TikTok thấy video này đã có người đăng trước','',K.map(kD).join('')+'<div class="nho">Kênh mới gán: đợi 5 bài đầu rồi xem ở đây. Từ 2 bài trùng là dấu hiệu xấu, bài dài dễ không được tính tiền.</div>'):''}
  <div class="nho">Soi lúc ${e(gio)} ngày ${e(ng.slice(8)+'/'+ng.slice(5,7))}. Máy chỉ xem, không tự đổi gì.</div></div>`}
 /* the "nen lam video gi": cach lam lay tu C.cach */
 function kyCach(x,c){const v=x.mau[0];

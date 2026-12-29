@@ -45,6 +45,7 @@
 - 🔶 Quân sự bị gõ 141 gấp ~3 lần, dồn vào Thế chiến 2 / Đức Quốc xã và cảnh bắn thật → chọn lính hiện đại, máy móc. (05/12)
 - 🔶 Đăng lại nguyên Short YouTube khó được Creator Rewards (TikTok chấm "nguyên bản") → tiền chính là bán acc / giỏ hàng, trừ khi có nội dung tự làm. (08/12)
 - 🔶 Nick beta, bài trên 1 phút tới 29/12: đăng lại / ghép clip người khác bị loại "không nguyên gốc" 11/41 bài (riêng #885 kênh @mindbloxy 4/9); tự làm 0/7 (mẫu nhỏ, bài mới 1–2 ngày, chưa bài tự làm nào có tiền). Soi hằng ngày: `canh_beta.py`. (29/12)
+- 🔶 Bài trùng (TikTok thấy video đã có người đăng) do KÊNH NGUỒN: 735 bài / 25 nick beta, kênh tệ 13/13, 19/24, 18/27, kênh sạch 0/30, 0/29. 5 bài đầu không trùng → sau đó trùng 11/257; từ 2 bài trùng → 65/161. Bài dài trùng bị loại tiền 12/15, không trùng 1/21 (mẫu nhỏ). Trước khi đăng thì chưa có cách biết. Soi: `canh_beta.py`, web mục Chăm sóc nick beta. (29/12)
 - 🔶 Nick beta chuyển HẲN sang bài ghép trên 1 phút thì view tụt: #490 4.528→287, #504 6.110→233, #594 2.899→279 (trung vị, trước/sau 26/12), trong khi 18 nick beta vẫn đăng bài ngắn chỉ còn 0,86 lần. Ngược lại #110 đăng bài dài liền mạch một clip: 3.859 (28 bài). → bài dài xen với bài ngắn, đừng thay hết. (29/12)
 - 🔶 TikTok không đưa lên For You video dùng lại mà không thêm gì mới; đổi caption nhiều khả năng không đủ. (07/12)
 - ✅ Video lấy từ tệp có sẵn hầu như không lỗi đăng (1/710), tải từ YouTube lỗi 608/1.473. (25/12)

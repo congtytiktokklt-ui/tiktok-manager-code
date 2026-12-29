@@ -24,6 +24,7 @@
 - 🔶 Độ dài tự nó không hại tới 3 phút. Kém thật là: trên 3 phút, có chữ "Part", video dài cắt khúc. (06/12)
 - ❌ Khán giả Pháp, Anh: 42 nick Pháp +0,20 follow/ngày, 7 nick Anh 0. (08/12)
 - 🔶 Đổi kênh nick chết view: chưa thấy lợi, người dùng cho TẠM DỪNG luật 28/12. A/B `doi_kenh_1912`, 5 ngày sau khi vào nhóm, nick có tăng follow: M1 đổi 29% (75 nick) / giữ 56% (90), M2 29% (65) / 43% (171). Nhiễu: nhóm đổi đăng ít bài hơn (4 so 6 bài), M2 có 63 nick nhóm giữ bị đổi từ 23/12. Trước đó 09–18/12: 0,93 so với 0,85.
+- 🔶 Đăng video hot nhất của chính kênh: không hơn hàng chờ cũ. Bài ≥1.000 xem: M1 21,6% / 15,1%, M2 19,7% / 24,6% (37 nick mỗi bên, 23–29/12). (29/12)
 - 🔶 Đổi tên + bio theo clip nổ: không hơn (53 nick, 72% tăng; giữ 26 nick, 85%). Clip trên 15 giây: dừng, chỉ 8–9 nick mỗi bên. (28/12)
 - 🔶 Điểm "người Mỹ xem" chấm từ bình luận YouTube không đoán được view: 350 lượt kênh, điểm ≥7 so với <7: có bài ≥1k 54% / 52%, ≥10k 36% / 34% (so trong cùng máy, cùng tuần). Mẫu cố ý lấy nhiều kênh có clip lớn nên chỉ so hai bên với nhau. Chưa đo follow. Số "14/35, 23/33" ghi trưa 28/12 bỏ vì bài cũ bị ghi nhầm kênh. (28/12)
 - ❌ Kênh nguồn lớn bị "Trùng" nhiều hơn: nay 0,5% (<50k sub, 7.758 video) / 0,6% / 0,9% (từ 200k, 1.114 video). Kênh từ 200k kém ở chỗ khác: 14,7% bài đạt 1.000 xem so với 25–27%. (27/12)

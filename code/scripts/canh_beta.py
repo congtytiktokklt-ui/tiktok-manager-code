@@ -3,12 +3,14 @@
 Cac may canh chung (0 view, nick chet, soi Studio...) deu BO QUA folder beta → truoc 29/12 khong ai bao khi bai bi go / bi loai tinh tien (#162 bi chan dang moi biet).
 CHI DOC: khong doi lich, kenh, hang cho, khong xoa gi. 0 luot AI.
 Xem: tien, bai bi loai "khong nguyen goc", bai bien mat / Only me, bai khong len de xuat, view tut, loi dang, TikTok chan dang,
+     bai TikTok coi la TRUNG video cu hon (groupId khac awemeId) + rui ro tung KENH NGUON (29/12),
      hang cho: tieu de cam, video nick khac da dang, tep trung hinh nhau (de KHONG dang trung, khong phai de sua cho khac di).
 
     py -X utf8 scripts/canh_beta.py quet [--chi 162,490] [--khong-the]   # soi, ghi so, viec gap thi len Can quyet
     py -X utf8 scripts/canh_beta.py                                      # in lan soi gan nhat
 """
-import datetime as dt, json, os, re, statistics as stt, subprocess, sys, time
+import datetime as dt, json, os, re, sqlite3, statistics as stt, subprocess, sys, time
+from urllib.parse import unquote
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S)
 if S not in sys.path: sys.path.insert(0, S)
 KHO = os.path.join(DA, "data", "canh_beta"); MOI, SO, HINH = (os.path.join(KHO, x) for x in ("moi_nhat.json", "bai.json", "hinh.json"))
@@ -76,6 +78,42 @@ def loi_dang(ls: list) -> list:
     return y
 
 
+# ---- bai trung + rui ro kenh nguon (29/12). groupId khac awemeId = TikTok xep bai vao nhom cua video da co truoc tren TikTok.
+# Do 29/12 tren 735 bai: 5 bai dau khong trung → ve sau trung 11/257; tu 2 bai trung → 65/161. Bai dai trung bi loai tinh tien 12/15, khong trung 1/21.
+def la_trung(b) -> bool: return str(b.get("groupId") or b["awemeId"]) != str(b["awemeId"])
+
+
+def muc_kenh(bai: int, trung: int) -> str:
+    if bai < 5: return "cao" if trung >= 2 else "chua"
+    return "cao" if trung >= .3 * bai else "vua" if trung >= .1 * bai else "thap"
+
+
+def ten_kenh(u) -> str:
+    m = re.search(r"@[^/?\s]+", unquote(str(u or ""))); return m.group(0) if m else ""
+
+
+def kenh_cua(p) -> dict:
+    """{aweme: @kenh nguon} tu kho du lieu. Bai moi dang chua vao kho thi chua co, lan soi sau dien tiep."""
+    f = os.path.join(DA, "data", "kho_du_lieu.db")
+    if not os.path.exists(f): return {}
+    k = sqlite3.connect(f"file:{f}?mode=ro", uri=True, timeout=15)
+    try: return {str(a): ten_kenh(x) for a, x in k.execute("select aweme,kenh from video_dang where pid=?", (p,)) if ten_kenh(x)}
+    except sqlite3.Error as e: print("  kho du lieu:", str(e)[:80]); return {}
+    finally: k.close()
+
+
+def bang_kenh(so: dict, ds) -> list:
+    """Moi (nick, kenh nguon): so bai, bai trung, bai dai, bai dai trung. Kenh rui ro cao len truoc."""
+    g = {}
+    for p in ds:
+        for v in so.get(str(p), {}).values():
+            if not v.get("kenh") or "trung" not in v: continue
+            x = g.setdefault((p, v["kenh"].lower()), {"pid": p, "kenh": v["kenh"], "bai": 0, "trung": 0, "dai": 0, "dai_trung": 0})
+            d = v.get("giay", 0) >= 60; x["bai"] += 1; x["trung"] += v["trung"]; x["dai"] += d; x["dai_trung"] += d and v["trung"]
+    for x in g.values(): x["muc"] = muc_kenh(x["bai"], x["trung"])
+    return sorted(g.values(), key=lambda x: (("cao", "vua", "chua", "thap").index(x["muc"]), -x["trung"] / x["bai"], -x["bai"]))
+
+
 # ---- dau hinh: 8 khung/tep, moi khung 64 bit. Chi de thay 2 tep la CUNG mot video.
 def dau_hinh(tep, giay):
     import numpy as np, tai_truoc as tt
@@ -137,7 +175,10 @@ def soi_nick(p, c, so, nay, hc):
         for i in m: cu[i]["mat"] = dt.date.today().isoformat()
         x["mat_moi"] = len(m)
         for b in bai:
-            if not b.get("isPrivate") and not b.get("isDelete"): cu[b["awemeId"]] = {"luc": b["createTime"], "view": b["play"], "ten": b["desc"][:60]}
+            if not b.get("isPrivate") and not b.get("isDelete"): cu[b["awemeId"]] = {"luc": b["createTime"], "view": b["play"], "ten": b["desc"][:60], "trung": la_trung(b), "giay": round(b["duration"] / 1000)}
+        for i, k in kenh_cua(p).items():
+            if i in cu: cu[i]["kenh"] = k
+        x["trung"] = sum(la_trung(b) for b in bai); x["doc"] = len(bai)
         moi_mat = [v for v in cu.values() if v.get("mat") and (dt.date.today() - dt.date.fromisoformat(v["mat"])).days <= 3]
         if moi_mat: y.append(("mat", f"{len(moi_mat)} bài không còn công khai: {moi_mat[0]['ten'][:50]}"))
         bop = [b for b in bai if b.get("shadow") == "yes" and nay - b["createTime"] <= 10 * NGAY]
@@ -180,7 +221,13 @@ def quet(chi=None, the=True):
     so = doc(SO, {}); cu = {x["pid"]: x for x in doc(MOI, {}).get("nick", [])}; hc = hang_cho(c, ds); ra = []
     for p in ds:
         x = soi_nick(p, c, so, time.time(), hc[p]); ra.append(x)
-    ghi(SO, so); lai = []
+    ghi(SO, so); lai = []; kenh = bang_kenh(so, sorted(nick_buff.ds()))
+    for x in ra:   # chi nhac kenh DANG dung
+        r = c.execute("select youtube_url from profile_schedules where profile_id=? and enabled=1 and video_source='youtube'", (x["pid"],)).fetchone(); k = ten_kenh(r and r[0]).lower()
+        for z in kenh:
+            if z["pid"] == x["pid"] and z["kenh"].lower() == k:
+                z["dang"] = True
+                if z["muc"] == "cao": x["y"].append(("kenh", f"Kênh nguồn {z['kenh']} hay trùng: {z['trung']} trong {z['bai']} bài"))
     for x in ra:   # doc cham: doc don 25 nick lien thi Nord bao 407 (29/12)
         if not doc_tien(x): lai.append(x)
         time.sleep(6)
@@ -190,7 +237,7 @@ def quet(chi=None, the=True):
         cham(x); p = x["pid"]
         print(f"#{p} {x['muc']:4} view {x.get('view')}/{x.get('truoc')} dai {x.get('dai7')}/{x.get('bai7')} loai {x.get('loai')}/{x.get('tinh')} tien {x.get('tien')} | {'; '.join(t for _, t in x['y'])} {x['thieu'] or ''}", flush=True)
     if chi: ra = sorted([v for p, v in cu.items() if p not in chi] + ra, key=lambda x: x["pid"])
-    luc = f"{dt.datetime.now():%Y-%m-%d %H:%M}"; d = {"luc": luc, "nick": ra}; ghi(MOI, d)
+    luc = f"{dt.datetime.now():%Y-%m-%d %H:%M}"; d = {"luc": luc, "nick": ra, "kenh": kenh}; ghi(MOI, d)
     with open(os.path.join(KHO, "lich_su.jsonl"), "a", encoding="utf-8") as f: f.write(json.dumps(d, ensure_ascii=False) + "\n")
     # chi bao Can quyet khi viec gap MOI xuat hien, khong lap lai moi ngay
     for x in ra:

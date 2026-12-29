@@ -18,10 +18,13 @@ function kyBeta(){const d=(kyLay('kiem-soat')||[]).map(x=>x?.soi).filter(x=>x?.n
   [ng,gio]=d.luc.split(' '),nhom=m=>N.filter(x=>x.muc===m),cu=Date.now()-new Date(ng+'T'+gio+':00+07:00')>36*36e5,
   dong=x=>`<div class="dong"><b>${nk(d.may,x.pid)}</b>${x.tien?` <span class="nhan n-thang">$${x.tien.toFixed(2)}</span>`:''}${x.bat?'':' <span class="nhan n-ngang">Lịch tắt</span>'}
   ${x.y.map(y=>`<div>${e(y[1])}</div>`).join('')}<div class="nho">${x.y.some(y=>y[0]==='tut')?'':x.view!=null?`Bài thường ${kyG(x.view)} xem${x.truoc!=null?`, đợt trước ${kyG(x.truoc)}`:''}. `:'Chưa đủ bài để tính view. '}${x.bai7!=null?`7 ngày: ${f(x.dai7)} bài dài trên ${f(x.bai7)} bài.`:''}${x.thieu.length?` Chưa đọc được: ${e(x.thieu.join(', '))}.`:''}</div></div>`,
-  D=nhom('do'),V=nhom('vang'),X=nhom('xanh');
+  D=nhom('do'),V=nhom('vang'),X=nhom('xanh'),K=d.kenh||[],
+  kM={cao:['Hay trùng, nên tránh','n-thua'],vua:['Thỉnh thoảng trùng','n-som'],chua:['Chưa đủ 5 bài','n-ngang'],thap:['Ít trùng','n-thang']},
+  kD=x=>`<div class="dong"><b>${e(x.kenh)}</b> <span class="nhan ${kM[x.muc][1]}">${kM[x.muc][0]}</span><div class="nho">${nk(d.may,x.pid)}${x.dang?'':' (kênh cũ)'} · trùng ${f(x.trung)}/${f(x.bai)} bài${x.dai?`, bài dài ${f(x.dai_trung)}/${f(x.dai)}`:''}</div></div>`;
  return `<div class="the"><h2>Chăm sóc nick beta</h2>${cu?'<div><span class="nhan n-thua">Số cũ, máy chưa soi lại</span></div>':''}
  <div><b>$${tien.toFixed(2)}</b> tháng này${co.length<N.length?` (mới đọc được ${f(co.length)}/${f(N.length)} nick)`:''} · ${f(loai)} bài bị loại vì không nguyên gốc · ${f(dai)}/${f(bai)} bài trong 7 ngày dài trên 1 phút</div>
  ${D.length?`<h3>Cần xử lý (${D.length})</h3>${D.map(dong).join('')}`:''}${V.length?hang('kb-v',`Cần để ý (${V.length})`,'','',V.map(dong).join('')):''}${X.length?hang('kb-x',`Ổn (${X.length})`,'','',X.map(dong).join('')):''}
+ ${K.length?hang('kb-k',`Kênh nguồn: ${f(K.filter(x=>x.muc==='cao').length)} kênh hay trùng`,'Trùng là TikTok thấy video này đã có người đăng trước','',K.map(kD).join('')+'<div class="nho">Kênh mới gán: đợi 5 bài đầu rồi xem ở đây. Từ 2 bài trùng thì nên đổi.</div>'):''}
  <div class="nho">Soi lúc ${e(gio)} ngày ${e(ng.slice(8)+'/'+ng.slice(5,7))}. Máy chỉ xem, không tự đổi gì.</div></div>`}
 /* the "nen lam video gi": cach lam lay tu C.cach */
 function kyCach(x,c){const v=x.mau[0];

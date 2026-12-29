@@ -21,7 +21,9 @@ NICK = (40, 108, 110, 133, 162, 250, 279, 333, 490, 504, 594, 885); IT, NHIEU, N
 CHI_CC = {"footagefarm", "allaccessconstruction", "mikedayconcrete", "mammothmountain", "solitudemountain", "fluidmasterinc", "flatroofdoctor", "azfloraeng", "growtheearth"}   # 25/12: kenh lay canh chi duoc lay video co giay phep Creative Commons
 # 29/12 nguoi dung: them #108 (m3) → @pasttrack, #162 → @visualmission, de so 2 kenh; hai kenh nay gan nhu moi video deu tren 1 phut
 # 29/12 nguoi dung: them 5 nick 250 279 333 133 40. ten.json = tieu de dat lai (kenh @WELDIY 46 video chung 5 tieu de). BO_TEN: kenh 3D cua #133 co bai chien tranh, tranh phat nhu #162
-BO_TEN = {133: r"\bsoldiers?\b|\bwars?\b|\bbattles?\b|\barm(y|ies)\b|\bmilitary\b|\bweapons?\b|\bnuclear\b"}
+DUC = r"\bgerman|\bnazis?\b|\bhitler|\bblitzkrieg|\brommel|\bwehrmacht|\bwaffen|\breich\b|\bSS\b|\bgestapo|\bholocaust"   # #162 bi cam dang vi bai Duc Quoc xa
+BO_TEN = {108: DUC, 438: DUC, 133: r"\bsoldiers?\b|\bwars?\b|\bbattles?\b|\barm(y|ies)\b|\bmilitary\b|\bweapons?\b|\bnuclear\b"}
+IT_VIEW = {40, 108, 126, 133, 279, 333, 438, 504, 594}; NGUONG_VIEW = 100_000   # 29/12 nguoi dung gat: bai goc >=100k view YouTube trung 50%, duoi 100k chi 19% (4.013 bai) → lay Shorts dai duoi 100k truoc, het moi quay ve thu tu cu
 MOT = {110}   # 29/12 nguoi dung: #110 → @atouchofgracediy, chi lay video von da tren 1 phut, khong ghep clip ngan (bai ghep lam view tut)
 PHU = {490: "mikedayconcrete", 504: "solitudemountain", 594: "flatroofdoctor", 885: "growtheearth"}   # 26/12: kenh chinh het bai moi lay kenh phu, khong tron 2 kenh trong 1 bai
 
@@ -30,18 +32,22 @@ def kenh(url):
     """Moi video cua kenh [{id,giay,view,ten}], nho 24 gio (kenh 500 video ~22 don vi YouTube API)."""
     import gemini_youtube as g
     nho = doc(KENH, {}); h = re.search(r"@([^/]+)", url)[1]; x = nho.get(h)
-    if x and time.time() - x["luc"] < 86400: return x["v"]
+    if x and time.time() - x["luc"] < 86400 and "s" in x["v"][0]: return x["v"]
     d = (g._yt_get("channels", {"part": "contentDetails", "forHandle": h}) or {}).get("items")
     if not d: return x["v"] if x else []
-    pl = d[0]["contentDetails"]["relatedPlaylists"]["uploads"]; ids = []; tk = None
-    while len(ids) < 1000:
-        r = g._yt_get("playlistItems", {"part": "contentDetails", "playlistId": pl, "maxResults": 50, **({"pageToken": tk} if tk else {})}) or {}
-        ids += [y["contentDetails"]["videoId"] for y in r.get("items", [])]; tk = r.get("nextPageToken")
-        if not tk: break
+    pl = d[0]["contentDetails"]["relatedPlaylists"]["uploads"]
+    def ds(pl):
+        ids = []; tk = None
+        while len(ids) < 1000:
+            r = g._yt_get("playlistItems", {"part": "contentDetails", "playlistId": pl, "maxResults": 50, **({"pageToken": tk} if tk else {})}) or {}
+            ids += [y["contentDetails"]["videoId"] for y in r.get("items", [])]; tk = r.get("nextPageToken")
+            if not tk: break
+        return ids
+    ids = ds(pl); sh = set(ds("UUSH" + pl[2:]))   # s = la Shorts that (video ngang ngan se bi vien den)
     v = []
     for i in range(0, len(ids), 50):
         r = g._yt_get("videos", {"part": "contentDetails,statistics,snippet,status", "id": ",".join(ids[i:i + 50])}) or {}
-        v += [{"id": y["id"], "giay": g._iso_giay(y["contentDetails"].get("duration", "")), "view": int(y["statistics"].get("viewCount", 0)), "ten": y["snippet"]["title"], "cc": y.get("status", {}).get("license") == "creativeCommon"} for y in r.get("items", [])]
+        v += [{"id": y["id"], "giay": g._iso_giay(y["contentDetails"].get("duration", "")), "view": int(y["statistics"].get("viewCount", 0)), "ten": y["snippet"]["title"], "cc": y.get("status", {}).get("license") == "creativeCommon", "s": y["id"] in sh} for y in r.get("items", [])]
     if not v: return x["v"] if x else []
     nho[h] = {"luc": time.time(), "v": v}; ghi(KENH, nho); return v
 
@@ -58,13 +64,16 @@ def con_lai(p, url, so):
     return cl
 
 
+def it_trung(v): return v["view"] < NGUONG_VIEW and v["giay"] >= IT and v.get("s", False)
+
+
 def clip_con(p, url, so):
-    """Clip chua dang va chua ghep, nhieu view truoc. Bo ca clip tai_san.py da tai cho nick (da dang hoac dang cho)."""
+    """Clip chua dang va chua ghep, nhieu view truoc (nick IT_VIEW: Shorts dai duoi 100k view truoc). Bo ca clip tai_san.py da tai cho nick (da dang hoac dang cho)."""
     bo = {r[0] for r in hoi("select video_id from channel_videos where profile_id=? and status not in ('pending','error')", (p,))} | {r[0] for r in hoi("select video_id from post_history where profile_id=? and result='success'", (p,))}
     bo |= set(so.get(str(p), {}).get("clip", {})) | set(doc(os.path.join(DA, "data", "tai_san", "so_video.json"), {}).get(str(p), {}))
     import loc_noi_dung; ten = doc(os.path.join(KHO, "ten.json"), {})
     chi_cc = re.search(r"@([^/]+)", url)[1].lower() in CHI_CC
-    return sorted(({**v, "ten": ten.get(v["id"], v["ten"])} for v in kenh(url) if v["id"] not in bo and not (p in BO_TEN and re.search(BO_TEN[p], v["ten"], re.I)) and not loc_noi_dung.cam_dang(v["ten"]) and (IT if p in MOT else 5) <= v["giay"] <= DON and (v.get("cc") or not chi_cc)), key=lambda v: -v["view"])
+    return sorted(({**v, "ten": ten.get(v["id"], v["ten"])} for v in kenh(url) if v["id"] not in bo and not (p in BO_TEN and re.search(BO_TEN[p], v["ten"], re.I)) and not loc_noi_dung.cam_dang(v["ten"]) and (IT if p in MOT else 5) <= v["giay"] <= DON and (v.get("cc") or not chi_cc)), key=lambda v: (p in IT_VIEW and not it_trung(v), -v["view"]))
 
 
 def chia(ds, dau=None):

@@ -14820,18 +14820,291 @@
   {
    "kieu": "chu_de",
    "noi_dung": "Video trên 1 phút giải thích cách máy móc, công trình, công nghệ hoạt động: cảnh quay thật hoặc hình 3D rõ ràng, có lời đọc tiếng Anh, không người ngồi nói trước máy, không ảnh AI giả như thật, người xem Mỹ",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "nguoi_giao": "chat-beta",
    "luc": "2026-12-29 18:07:33",
-   "ket_qua": "Bước 2/4 · Gemini lướt YouTube, vòng 2/5 · đã thấy 291 video, 242 kênh",
-   "chay_luc": "2026-12-29T18:07:34"
+   "ket_qua": "Gemini tự lướt 866 video, làm 79 lượt tìm/mở/xem · Tìm 1046 kênh · 78 kênh đã xét trước đây (16 qua lọc) · 79 kênh ít lượt xem · 81 kênh ít Shorts · 62 kênh khác kiểu · Loại trước khi xem 19 · Xem video 1 · Đề xuất 0 · Chỉ tham khảo 1 · Lệch đề 0 · Chưa kiểm được 0 · Chưa đọc được 23 · Chưa tới lượt 698 · Thiếu 2 Shorts trên 1 phút trong mẫu 5 kênh · Chưa đo được độ dài 0 kênh",
+   "chay_luc": "2026-12-29T18:07:34",
+   "ten_gon": "Giải thích máy móc, công trình & công nghệ (3D/cảnh thật, >1",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu cách các kênh Mỹ dựng video trên 1 phút không lộ mặt: mở đầu bằng một câu hỏi tò mò về cơ chế hoạt động, dùng cảnh quay thực tế hoặc mô hình 3D cắt lớp rõ ràng để minh họa từng bộ phận theo trình tự, đi kèm lời đọc tiếng Anh gãy gọn. Về rủi ro khi tái sử dụng trên TikTok, các video kỹ thuật/3D chất lượng cao thường thuộc quyền sở hữu của kênh gốc, hãng sản xuất hoặc đơn vị truyền th",
+   "tu_khoa": [
+    "how it works 3d animation",
+    "how machines work explained",
+    "engineering explained 3d cutaway",
+    "how massive structures are built",
+    "inside machines cross section",
+    "how everyday technology works",
+    "mechanical engineering #howitworks",
+    "how engines work 3d animation",
+    "civil engineering construction explained",
+    "real factory machines how it works"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "it_view": 79,
+    "it_bai": 81,
+    "loai_tieu_de": 62,
+    "loi_do": 23,
+    "ly_do_do": {
+     "khac": 23
+    },
+    "thieu_dai": 5,
+    "chua_do_dai": 0,
+    "vidiq_do": 0,
+    "ung_vien": 1046,
+    "da_biet": 78,
+    "co_san": 16,
+    "chua_xet": 698,
+    "loai_som": 19,
+    "vidiq": 0,
+    "vidiq_dat": 0,
+    "da_xet": 1,
+    "dat": 0,
+    "tham_khao": 1,
+    "lech": 0,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 18
+   },
+   "bo_vi": [],
+   "loai_som": [
+    {
+     "cid": "UCBowdhxdRpX5CG_Dt_PMxsw",
+     "handle": "@EngineeringUncoveredStudio",
+     "ly_do": "đã có TikTok @engineeringuncovered (Engineering Uncovered, 2052 follower, 282 video)"
+    },
+    {
+     "cid": "UCJk8viE5N8gl3JKn1FjTC5w",
+     "handle": "@ai-construction-3m",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@aiconstruction3m1"
+    },
+    {
+     "cid": "UCFMT6vw2TaNUCNhHRt5ExWg",
+     "handle": "@Explorix-g5u",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@explorix1379"
+    },
+    {
+     "cid": "UCJbsdbL6AKm8oRIt3DXkj7A",
+     "handle": "@MechanicalGyan17",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCGS69dRPjl0rFZvjhBVtyGg",
+     "handle": "@soyoubuilt3d",
+     "ly_do": "ít video (30)"
+    },
+    {
+     "cid": "UC1bwcvQeARxhd0pMRb6V49g",
+     "handle": "@Engineer-ON",
+     "ly_do": "ít video (36)"
+    },
+    {
+     "cid": "UCyGYiDIp7NIrwTfZ20Ex7AA",
+     "handle": "@Know.Frames",
+     "ly_do": "ít video (34)"
+    },
+    {
+     "cid": "UCLzM9vpD0yskH5g18b7rvsw",
+     "handle": "@UndertheOldHood1",
+     "ly_do": "đã có TikTok @undertheoldhood1 (Under the Old Hood, 2275 follower, 50 video)"
+    },
+    {
+     "cid": "UCOgxeGpQ7yyObFQseegpNTA",
+     "handle": "@imagine_how",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCk05pZ8CBMirhenQbrGlZDA",
+     "handle": "@influxpicture",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@dailydose_curiosity?_r=1&_t=ZS-9BUA7n0WEXh"
+    },
+    {
+     "cid": "UCY-eNPgeP3Bhl0NLGZAG_NQ",
+     "handle": "@Civilstudyline",
+     "ly_do": "đã có TikTok @civilstudyline (Civil Studyline, 111300 follower, 99 video)"
+    },
+    {
+     "cid": "UCb90rGmMwRNlHPspd2z8lvg",
+     "handle": "@zero_effort_lab",
+     "ly_do": "đã có TikTok @zero_effort_lab (Zero Effort Lab, 3 follower, 6 video)"
+    },
+    {
+     "cid": "UCyr06aC8BDlJ6dObel52XJw",
+     "handle": "@MachineEye",
+     "ly_do": "ít video dùng được (32 Shorts + 0 video dài)"
+    },
+    {
+     "cid": "UCkwz2qwohHORPFnTZAmPxZA",
+     "handle": "@aimechanicvibes",
+     "ly_do": "đã có TikTok @aimechanicvibes (Ai Engine, 729900 follower, 356 video)"
+    },
+    {
+     "cid": "UC1Edrhwh8txXdC3CSMlj7Ww",
+     "handle": "@Alloy3D",
+     "ly_do": "tiêu đề tiếng Hindi / nội dung Ấn Độ (89%)"
+    },
+    {
+     "cid": "UClmuACSKuECZNfcIdcUNskw",
+     "handle": "@HowItWorksMechanic",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@howitworksmechanic"
+    },
+    {
+     "cid": "UCcUvWgSKjs1BLWMbIgN5SfA",
+     "handle": "@ArmadaHub",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@armadahub"
+    },
+    {
+     "cid": "UCgoAT6BU_qKPrY57htCYDAw",
+     "handle": "@imarapaints",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCQ5bVJ0LBwxAagDOAuggQwA",
+     "handle": "@MachinedMotion",
+     "ly_do": "video thường dưới 5000 view (trung vị 4300)"
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UCd7HBA278g3HVbwURlJmU1g",
+     "handle": "@ThatBritishGuy008",
+     "ten": "@ThatBritishGuy008",
+     "sub": 88400,
+     "trung_vi": 39000,
+     "diem": 8.0,
+     "ngach": "giai thich may bay / hang khong",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hoạt hình 3D dài hơn 2 phút có lời đọc tiếng Anh giải thích thiết kế và cách hoạt động của khoang ngủ bí mật cho phi công trên trần máy bay, không có ngườ",
+      "Video dài hơn 2 phút dùng hình ảnh 3D rõ ràng và lời đọc tiếng Anh để giải thích cách xây dựng, kết cấu khung sắt và lớp đồng của Tượng Nữ thần Tự do, không có "
+     ],
+     "ly_do": "đã có TikTok @thatbritishguy10 (129,000 follow)"
+    }
+   ],
+   "bai_hoc": {
+    "tom_tat": "Trong lượt quét này chưa chốt được kênh nào dùng ngay được (0 kênh qua vòng lọc) vì đa số kênh 3D tiếng Anh Mỹ hoặc đã có sẵn TikTok, hoặc còn quá ít video (dưới 30–36 bài), hoặc lại là kênh tiếng Hindi/Ấn Độ. Bù lại, dữ liệu cho thấy kiểu video 3D giải thích từng bước dài 62–106 giây, giọng đọc tiếng Anh, không mặt người vẫn hút view rất mạnh trên YouTube như Aviontra (40,4 triệu view), Section View (4,84 triệu view) và Fig (1,59 triệu view). Bằng chứng về kênh mới đủ sạch để làm ngay còn mỏng nên cần tiếp tục tìm sâu theo từng ngách hẹp.",
+    "cong_thuc": [
+     {
+      "ten": "Thử cách sai trước, sửa bằng giải pháp kỹ thuật sau",
+      "vi_sao": "Mỗi 5–10 giây lại nêu một cách làm thất bại dễ hiểu (tuột đinh, rơi ốc, nứt mối hàn, cản gió) rồi sửa ngay bằng cơ chế đúng nên người xem dễ bị cuốn theo tới cuối. Cách mở đầu trực diện bằng lỗi kỹ thuật cũng tạo tò mò ngay 3 giây đầu (Aviontra 40,4 triệu view, x1008.9, 62s; So You Built 7,48 triệu view, x652, 65s).",
+      "vi_du": [
+       {
+        "id": "LuIEW21RW0Q",
+        "ten": "How a Nail Becomes an Airplane Rivet #shorts",
+        "view": 40402189
+       },
+       {
+        "id": "rkmVPydWp4Y",
+        "ten": "So You Built a Mechanical Watch ⌚",
+        "view": 7477979
+       },
+       {
+        "id": "aE5olb986-4",
+        "ten": "So You Built an Automatic Watch ⌚",
+        "view": 98569
+       }
+      ]
+     },
+     {
+      "ten": "Cắt lớp 3D bên trong công trình và nhà máy điện",
+      "vi_sao": "Cho người xem nhìn thẳng vào phần khuất không thấy được ngoài đời như buồng phản ứng, vòng nước kín trong nhà máy điện hạt nhân hay móng trụ cầu dưới sông. Chữ chú thích và phụ đề tiếng Anh rõ, không watermark, không người ngồi nói (Fig 1,59 triệu view, 96s; AI-Construction 8,72 triệu view, 151s).",
+      "vi_du": [
+       {
+        "id": "-0QdnYY8Svw",
+        "ten": "How Does a Nuclear Power Plant Work?",
+        "view": 1594369
+       },
+       {
+        "id": "sYjw9-H5G6M",
+        "ten": "How Cofferdams Work | Underwater Bridge Foundation Construction in 3D",
+        "view": 8719533
+       }
+      ]
+     },
+     {
+      "ten": "Quy trình công nghệ từ nguyên liệu thô đến thành phẩm 3D",
+      "vi_sao": "Dẫn dắt từng bước từ kéo tinh thể silicon nóng chảy, cắt wafer, bắn laser khắc mạch đến xếp lớp đồng tạo CPU với chuyển cảnh nhanh và phụ đề ngắn giữa khung hình. Người xem Mỹ dễ hiểu dù chủ đề kỹ thuật khó (Section View 4,84 triệu view, x2254.1, 68s).",
+      "vi_du": [
+       {
+        "id": "C56GNYCksLg",
+        "ten": "How processors are made #howitworks #gaming #cpu",
+        "view": 4841723
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Cơ khí hàng không và chi tiết nhỏ trên máy bay (như đinh tán thân tàu bay) — có ví dụ Aviontra đạt 40,4 triệu view (62s, trung vị kênh 30,3k view), người xem thích tranh luận chi tiết kỹ thuật.",
+     "Quy trình sản xuất chip, vi xử lý và công nghệ cao bằng 3D — Section View chỉ 4,26k sub (trung vị 3,9k view) nhưng bài sản xuất CPU đạt 4,84 triệu view (x2254.1, 68s); bằng chứng mới ít nên cần quét thêm.",
+     "Cắt lớp 3D năng lượng và hạ tầng lớn (nhà máy điện hạt nhân, đê quai móng cầu dưới nước) — Fig đạt 1,59 triệu view (96s, trung vị 15,8k view).",
+     "Quân sự, vũ khí và siêu máy móc cắt lớp 3D — Armory 3D có loạt bài 64–71s đạt 112k–572k view (riêng bài xem trực tiếp đạt 515k view, 65s, tiếng Anh chuẩn), nhưng cần tìm thêm nguồn đủ dày."
+    ],
+    "nen_tranh": [
+     "Kênh 3D view cao nhưng nói tiếng Hindi hoặc thuộc Ấn Độ — 3D Eye (18,3 triệu view, còn có watermark), Imagine How (12,7 triệu view), Mind Trail (4,3 triệu view) và Bhajna Curious (2,56 triệu view) không hợp giọng tiếng Anh Mỹ; Proto Craft còn dính chữ Trung Quốc trên mô hình.",
+     "Kênh đẹp nhưng đã có TikTok sẵn hoặc quá ít video — Influx Picture, AI-Construction (hình 3D hơi giống AI tạo) và That British Guy (23,9 triệu view, đã có TikTok 129.000 follow) đều đã có tài khoản/link TikTok; còn So You Built (30 video) và Crashineering (8/8 Shorts, 1,47 triệu view) quá ít bài để khai thác lâu dài.",
+     "Cảnh quay nhà máy thật nhưng sai ngôn ngữ, không lời đọc hoặc lệch hàng tiêu dùng — Gad36 (3,8 triệu view) dùng phụ đề tiếng Tây Ban Nha, Skill Pro Max (2,79 triệu view) chỉ có tiếng máy ASMR không lời đọc, còn How Made (43,9 triệu view) lệch sang xà phòng thảo dược và tương ớt."
+    ],
+    "so": {
+     "video": 866,
+     "kenh": 633,
+     "xem": 19,
+     "viec": 79
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UCvz84_Q0BbvZThy75mbd-Dg",
+     "handle": "Zack D. Films"
+    },
+    {
+     "cid": "UCsBjURrPoezykLs9EqgamOA",
+     "handle": "@Fireship"
+    },
+    {
+     "cid": "UCXVCgDuD_QCkI7gTKU7-tpg",
+     "handle": "@natgeokids"
+    },
+    {
+     "cid": "UCzL8ZlO52oTItYLTi3fTwwA",
+     "handle": "@RMHAnimations"
+    },
+    {
+     "cid": "UCMMZraVRZn7M12t42Az6pAA",
+     "handle": "Atlas Documentary"
+    },
+    {
+     "cid": "UC5t9VzMA9fEJZ08J6hbUVig",
+     "handle": "Tiggify"
+    },
+    {
+     "cid": "UCfliXgJLUrtQRdTqqoRmmgQ",
+     "handle": "Adrsh Roblox"
+    },
+    {
+     "cid": "UC5eV6UwwgiOUp8rCwd6s92A",
+     "handle": "Crafts & Repairs"
+    },
+    {
+     "cid": "UChFs0d8syPIK6x8q4C6BrJw",
+     "handle": "Nutshell Animations"
+    },
+    {
+     "cid": "UC9OEGeFON0MN4d3-wZ23ADw",
+     "handle": "Yudi Cekodt Short"
+    }
+   ],
+   "xong_luc": "2026-12-29T18:25:46"
   },
   {
    "kieu": "chu_de",
    "noi_dung": "Video trên 1 phút về tiền và kinh doanh kể bằng hình: một món đồ hay toà nhà tốn bao nhiêu tiền, công ty Mỹ kiếm tiền thế nào, vì sao phá sản; có lời đọc tiếng Anh, không người ngồi nói trước máy, người xem Mỹ",
-   "trang_thai": "cho",
+   "trang_thai": "dang_chay",
    "nguoi_giao": "chat-beta",
-   "luc": "2026-12-29 18:07:33"
+   "luc": "2026-12-29 18:07:33",
+   "ket_qua": "Bước 3/4 · Lọc 90 kênh vừa tìm được",
+   "chay_luc": "2026-12-29T18:25:47"
   },
   {
    "kieu": "chu_de",

@@ -507,6 +507,7 @@ function veGM(ds){
   ${(x.kenh_mau||[]).map(c=>gmKenh(c,null,'Kênh bạn gửi'+(c.vuong?.length?'. Không dùng thẳng được: '+c.vuong.join('; '):''))).join('')}
   ${dat.map(c=>{const y=khs.get(c.cid);return y&&gmCho(y)&&y.so?gmThe(y):gmKenh(c,y,(c.bang_chung||[])[0])}).join('')}
   ${tk.length?`<h3>Để tham khảo, không đăng được</h3>${tk.map(c=>gmKenh(c,null,c.ly_do)).join('')}`:''}
+  ${(x.ngoai_de||[]).length?`<h3>Khác đề nhưng qua bộ lọc nguồn</h3>${x.ngoai_de.map(c=>gmKenh(c,null,c.ly_do)).join('')}`:''}
   ${kho.length?`<h3>Đúng đề, đã có sẵn trong kho, chưa nick nào dùng</h3><div class="nho">${kho.map(gmLink).join(' · ')}</div>`:''}
   ${!dat.length&&!tk.length?`<div class="nho">${e(x.ket_qua||'')}</div>`:''}
   ${gmHoc(x.bai_hoc)}

@@ -763,6 +763,7 @@ def xem_video(video_url: str, muc_dich: str = "soat_kenh", tieu_de: str = "", ng
             "dung_chu_de=true when the main subject and the general kind of content match a requested interest. Named people must be central. "
             "Secondary wishes (narration or not, exact length, face briefly visible, camera angle, before/after shots) must NOT make it false: "
             "list the ones this video misses in khac_de (short simple Vietnamese with diacritics, only what you can see or hear, never channel size or audience; empty string if none). "
+            "If the video is about another country's money, prices, laws or daily life while the request is about the US, dung_chu_de=false. "
             "Ignore channel names, keywords, popularity and reuse risks when deciding relevance. "
             "A relevant clip with a hard-reject reason has dung_chu_de=true AND dat=false. For reuse also reject celebrity gossip and streamer clips. "
         )
@@ -1513,7 +1514,7 @@ def nghien_cuu_chu_de(muc: str, hieu: dict, so: int = 15, that: bool = False) ->
     def da_dung(k):
         return k["cid"] in tranh or (k.get("handle") or "").lower() in tranh
     ung_vien, biet, co_san, cho_do = {}, [], [], []
-    dat, tham_khao, lech, cho = [], [], [], []
+    dat, tham_khao, lech, cho, ngoai_de = [], [], [], [], []
     loai_som, so_kiem, tu_vidiq = [], {}, []
     tk = {"loai_so_bo": 0, "it_view": 0, "it_bai": 0, "loai_tieu_de": 0, "loi_do": 0, "ly_do_do": {}, "thieu_dai": 0, "chua_do_dai": 0}
     can_dai = can_short_dai(muc)
@@ -1572,6 +1573,7 @@ def nghien_cuu_chu_de(muc: str, hieu: dict, so: int = 15, that: bool = False) ->
                 continue
             if x.get("lech"):
                 lech.append({"handle": ten, "ly_do": x["ly_do"]})
+                if cid in so_kiem: ngoai_de.append({**muc_kenh, "ly_do": x["ly_do"]})      # 29/12: @econtrify 35.000 view/bai, chi khac de → cho nguoi dung thay
                 continue
             muc_kenh.update(khac_de=x.get("khac_de") or "", diem=x["diem"], ngach=x["ngach_nho"], de_gay=x.get("de_gay") or "", bang_chung=[v["bang_chung"][:160] for v in x["videos"]])
             if not x["dat"]:
@@ -1702,7 +1704,7 @@ def nghien_cuu_chu_de(muc: str, hieu: dict, so: int = 15, that: bool = False) ->
     if not dat and not tham_khao:
         ket_qua += " · Chưa xác nhận được kênh đúng đề."
     bo_khoa = ("ke_hoach_tim", "bo_cid", "mam", "tu_do", "so_dot")
-    return {**{a: b for a, b in hieu.items() if a not in bo_khoa}, "thong_ke": tk, "bo_vi": lech, "loai_som": loai_som[-60:], "kenh_dat": dat, "tham_khao": tham_khao, "ket_qua": ket_qua,
+    return {**{a: b for a, b in hieu.items() if a not in bo_khoa}, "thong_ke": tk, "bo_vi": lech, "loai_som": loai_som[-60:], "kenh_dat": dat, "tham_khao": tham_khao, "ngoai_de": ngoai_de, "ket_qua": ket_qua,
             **({"bai_hoc": bai_hoc} if bai_hoc else {}),
             "kho_co": [{"cid": k["cid"], "handle": k.get("handle") or k.get("ten")} for k in kho_co][:10]}
 

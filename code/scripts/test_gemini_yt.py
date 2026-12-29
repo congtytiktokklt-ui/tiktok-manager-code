@@ -173,7 +173,7 @@ class ThuGemini(unittest.TestCase):
     def test_diem_cao_van_lech(self):
         self.chan(g, "xem_video", lambda url, *a, **k: video(
             dung_chu_de=url.endswith("2"), diem_tiem_nang_fl=10, bang_chung="Review đồ chơi"))
-        self.assertEqual(self.tim()["thong_ke"]["lech"], 1)
+        r = self.tim(); self.assertEqual((r["thong_ke"]["lech"], [k["cid"] for k in r["ngoai_de"]], r["kenh_dat"]), (1, ["A"], []))
         self.assertFalse(self.xem.exists())
 
     def test_chi_tham_khao(self):

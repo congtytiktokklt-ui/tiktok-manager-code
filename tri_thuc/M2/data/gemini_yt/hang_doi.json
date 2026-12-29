@@ -16415,11 +16415,658 @@
   {
    "kieu": "chu_de",
    "noi_dung": "tài chính cá nhân kiểu Mỹ",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "nguoi_giao": "chat-56d329380db8",
    "luc": "2026-12-29 19:57:11",
-   "ket_qua": "Bước 3/4 · Đợt 3: Lọc 120 kênh vừa tìm được",
-   "chay_luc": "2026-12-29T20:23:48"
+   "ket_qua": "Gemini tự lướt 1178 video, làm 75 lượt tìm/mở/xem · Tìm 808 kênh · 6 kênh đã xét trước đây · 0 kênh đúng đề có sẵn trong kho · 1136 kênh loại ngay vì số liệu chung · 164 kênh ít lượt xem · 44 kênh ít Shorts · 80 kênh khác kiểu · Loại trước khi xem 89 · Xem video 20 · Đề xuất 1 · Chỉ tham khảo 10 · Lệch đề 9 · Chưa kiểm được 0 · Chưa đọc được 24 · Chưa tới lượt 62",
+   "chay_luc": "2026-12-29T20:23:48",
+   "ten_gon": "Tài chính cá nhân kiểu Mỹ",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu các định dạng trực quan như bóc tách bảng lương, quy tắc 50/30/20, cash stuffing, mẹo điểm tín dụng và so sánh tài khoản đặc trưng ở Mỹ (401k, Roth IRA, HYSA). Rủi ro khi tái sử dụng trên TikTok là nhiều video gốc dùng định dạng talking-head hoặc cắt từ podcast nên dễ bị hạn chế do thiếu tính nguyên bản và bản quyền; ngoài ra nội dung liên quan đến lời khuyên tài chính cần cẩn trọng",
+   "tu_khoa": [
+    "personal finance tips americans wish they knew",
+    "paycheck budget breakdown shorts",
+    "roth ira vs 401k explained",
+    "how to build credit score fast",
+    "money habits that keep you broke",
+    "#personalfinance #budgeting",
+    "cash stuffing envelopes budget",
+    "high yield savings account vs investing",
+    "50 30 20 budget rule",
+    "how to get out of credit card debt"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "loai_so_bo": 1136,
+    "it_view": 164,
+    "it_bai": 44,
+    "loai_tieu_de": 80,
+    "loi_do": 24,
+    "ly_do_do": {
+     "rong": 24
+    },
+    "thieu_dai": 0,
+    "chua_do_dai": 0,
+    "vidiq_do": 0,
+    "ung_vien": 808,
+    "da_biet": 6,
+    "co_san": 0,
+    "chua_xet": 62,
+    "loai_som": 89,
+    "vidiq": 0,
+    "vidiq_dat": 0,
+    "da_xet": 20,
+    "dat": 1,
+    "tham_khao": 10,
+    "lech": 9,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 24
+   },
+   "bo_vi": [
+    {
+     "handle": "@rovo-stories",
+     "ly_do": "Video là hoạt hình 2D về nhân viên chăm chỉ bị đối xử bất công rồi mở công ty riêng trả đũa sếp cũ, không liên quan đến tài chính cá nhân kiểu Mỹ."
+    },
+    {
+     "handle": "@econtrify",
+     "ly_do": "Video là hoạt hình người que so sánh người cầu toàn và người hành động khi vẽ tranh hoàng hôn, không liên quan đến tài chính cá nhân."
+    },
+    {
+     "handle": "@budgetingwithe",
+     "ly_do": "Video quay đôi tay xếp tiền giấy Euro vào sổ Personal Challenge 2.0 mục tiêu 400€ và tô màu hộp quà kèm lời dẫn tiếng Ý, không phải tài chính cá nhân kiểu Mỹ."
+    },
+    {
+     "handle": "@ItsMckenzieMack",
+     "ly_do": "Video quay một phụ nữ ngồi nói về kết quả tập gym và chạy bộ sau 10 tuần, không liên quan đến tài chính cá nhân kiểu Mỹ."
+    },
+    {
+     "handle": "@nsd_times",
+     "ly_do": "Video nói về quản lý chi tiêu cá nhân và lạm phát lối sống nhưng bằng tiếng Tamil và bối cảnh Ấn Độ (tiền rupee, ẩm thực, cảnh phim Ấn Độ), không phải tài chính cá nhân kiểu Mỹ."
+    },
+    {
+     "handle": "@rayfongus",
+     "ly_do": "Người đàn ông ngồi trong nhà hàng nói về phép lịch sự khi thanh toán hóa đơn (old money etiquette), không phải tài chính cá nhân kiểu Mỹ."
+    },
+    {
+     "handle": "@jokeslifstome",
+     "ly_do": "Video chỉ hiện đoạn chữ đùa về việc Kroger sa thải 900 nhân viên và bắt họ đào tạo người thay thế, không phải nội dung tài chính cá nhân kiểu Mỹ."
+    },
+    {
+     "handle": "@personalfinancewithleila",
+     "ly_do": "Người phụ nữ ngồi trên ghế sofa Lovesac review độ bền và quảng cáo giảm giá, chỉ nhắc thoáng qua chuyện tiết kiệm tiền chứ không phải chủ đề tài chính cá nhân kiểu Mỹ."
+    },
+    {
+     "handle": "@budgetwithhimani",
+     "ly_do": "Nội dung tài chính Ấn Độ (tiền Rupee), không phải kiểu Mỹ."
+    }
+   ],
+   "loai_som": [
+    {
+     "cid": "UC9vUu4vlIlMC0dHQCTvQPbg",
+     "handle": "@MoneyGuyShow",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@moneyguyshow"
+    },
+    {
+     "cid": "UC_7HfgK3NI-Z0tf-Ib1d9kw",
+     "handle": "@CalltoLeap",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com%2F%40calltoleap"
+    },
+    {
+     "cid": "UC9wgcuu3e5qj8ashw6eRxQw",
+     "handle": "@socialcapofficial",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@socialcap"
+    },
+    {
+     "cid": "UCFBpVaKCC0ajGps1vf0AgBg",
+     "handle": "@humphrey",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com%2F%40humphreytalks"
+    },
+    {
+     "cid": "UCzpwkXk_GlfmWntZ9v4l3Tg",
+     "handle": "@TheRamseyShowEpisodes",
+     "ly_do": "đã có TikTok @theramseyshowepisodes (@TheRamseyShowEpisodes, 57 follower, 225 video)"
+    },
+    {
+     "cid": "UC8LHgvwkmlJ0wZnUFqp63Dw",
+     "handle": "@Baddiesandbudgets",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com%2F%40baddiesandbudgets"
+    },
+    {
+     "cid": "UCqP6K5GNGvQXSI10xNIAkxA",
+     "handle": "@thebudgetmom",
+     "ly_do": "đã có TikTok @thebudgetmom (thebudgetmom, 132100 follower, 230 video)"
+    },
+    {
+     "cid": "UCr4XXQznhlgfzo4mwOgkF8w",
+     "handle": "@NolanGouveia",
+     "ly_do": "đã có TikTok @nolangouveia (Nolan Gouveia, 20500 follower, 374 video)"
+    },
+    {
+     "cid": "UC5CDoveqvEuQsW3x-DnYtww",
+     "handle": "@martinlewis",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@martinlewismse"
+    },
+    {
+     "cid": "UC2pV8cPGGp96ySjR77knDeA",
+     "handle": "@monetsmoney",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@monets_money"
+    },
+    {
+     "cid": "UCs60_Z83HU76uygzHRQl0kA",
+     "handle": "@BrianFeroldiYT",
+     "ly_do": "đã có TikTok @brianferoldi (Brian Feroldi | Investing, 243100 follower, 658 video)"
+    },
+    {
+     "cid": "UCrcvJfM0Edsz3X0Hqfet_MQ",
+     "handle": "@wealthcartoons",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@wealthcartoons?_r=1&_t=ZS-98EYE80yAHk"
+    },
+    {
+     "cid": "UCz9aTyyVpNSnZNO9NfSgdIA",
+     "handle": "@broketobanter97",
+     "ly_do": "video thường dưới 3000 view (trung vị 807)"
+    },
+    {
+     "cid": "UCIUp-gpUqBTZFH7zwLSE5gQ",
+     "handle": "@thecreditnerd",
+     "ly_do": "ít video >=5000 view (3/33 Shorts + 0/0 dài)"
+    },
+    {
+     "cid": "UCexpaJvxikSdDs0uTG2kWGw",
+     "handle": "@nomorepoorcreditscore9650",
+     "ly_do": "ít Shorts (0/60, cần >= 30)"
+    },
+    {
+     "cid": "UCmOAHdksnaRDn_vpQj7UfVA",
+     "handle": "@creditkingdom4259",
+     "ly_do": "ít Shorts (0/60, cần >= 30)"
+    },
+    {
+     "cid": "UCLbP4yeX81zhjHFt4C4LxzQ",
+     "handle": "@thecreditelect",
+     "ly_do": "ít video >=5000 view (0/60 Shorts + 0/0 dài)"
+    },
+    {
+     "cid": "UCeeijxdUv4Or8pgtXeoik9Q",
+     "handle": "@howtogetan800creditscore",
+     "ly_do": "ít Shorts (2/60, cần >= 30)"
+    },
+    {
+     "cid": "UCNj1mz_ZzBs-8x28Jd_bCEA",
+     "handle": "@financial_explainer",
+     "ly_do": "ít Shorts (1/60, cần >= 30)"
+    },
+    {
+     "cid": "UCXzNNA2ngRpRiWvyA7eGd6w",
+     "handle": "@nickinvestsus",
+     "ly_do": "ít Shorts (0/60, cần >= 30)"
+    },
+    {
+     "cid": "UCExpDthBte2tiNv-YI-XI4A",
+     "handle": "@whiteboardfinance_z",
+     "ly_do": "ít Shorts (0/60, cần >= 30)"
+    },
+    {
+     "cid": "UCvPWBVQS3m1KtXJaLKijn4Q",
+     "handle": "@businessschool101",
+     "ly_do": "ít Shorts (20/60, cần >= 30)"
+    },
+    {
+     "cid": "UCzQ1VSWSohvmdM07zyZZUfg",
+     "handle": "@fluentinfinance",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@fluentinfinance"
+    },
+    {
+     "cid": "UCE6B-XlH7wFhxcIX9tvEFpA",
+     "handle": "@chartorbit-m1z",
+     "ly_do": "ít video >=5000 view (1/60 Shorts + 0/0 dài)"
+    },
+    {
+     "cid": "UChDiw6gJ2pRZO1QX-BDCXCw",
+     "handle": "@tidypenny",
+     "ly_do": "ít video >=5000 view (4/60 Shorts + 0/0 dài)"
+    },
+    {
+     "cid": "UC5bfjo20fYYolG_pMjjIY1A",
+     "handle": "@wealthguidesam",
+     "ly_do": "ít video >=5000 view (1/60 Shorts + 0/0 dài)"
+    },
+    {
+     "cid": "UCh42xRGN3yZiIIYY5D8iCng",
+     "handle": "@muchafywealth",
+     "ly_do": "ít Shorts (20/60, cần >= 30)"
+    },
+    {
+     "cid": "UCL_v4tC26PvOFytV1_eEVSg",
+     "handle": "@whiteboardfinance",
+     "ly_do": "ít Shorts (19/60, cần >= 30)"
+    },
+    {
+     "cid": "UCwPpPXh1xpkbkZcME7sK-1g",
+     "handle": "@fireby38",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com%2F%40fireby38"
+    },
+    {
+     "cid": "UC7ZddA__ewP3AtDefjl_tWg",
+     "handle": "@ramitsethi",
+     "ly_do": "đã có TikTok @iwillteachyoutoberich (IWillTeachYouToBeRich, 22 follower, 11 video)"
+    },
+    {
+     "cid": "UCNIFV-Bgh2YtrWQxmrgFS4w",
+     "handle": "@GeorgeKamel",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@george.kamel"
+    },
+    {
+     "cid": "UCQjK-Q6L-0hMFWJv0PuvsHg",
+     "handle": "@BudgetingJustBecause",
+     "ly_do": "đã có TikTok @budgetingjustbecause (KRIS, 12200 follower, 737 video)"
+    },
+    {
+     "cid": "UC9C17-OMxa-7oRSaCtztObw",
+     "handle": "@rob_berger",
+     "ly_do": "đã có TikTok @rob_berger (Rob Berger, 31800 follower, 276 video)"
+    },
+    {
+     "cid": "UCgbXT2QuTj4SYxaWCs3vuAw",
+     "handle": "@YourRichBFF",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@yourrichbff"
+    },
+    {
+     "cid": "UC98e1G-VLAAt8x4rpfQ-Wpw",
+     "handle": "@itserinconfortini",
+     "ly_do": "đã có TikTok @itserinconfortini (Erin Confortini, 449600 follower, 2659 video)"
+    },
+    {
+     "cid": "UC2UG_hAVCOuesxx50E2zb_A",
+     "handle": "@itsjanerivera",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@janerivera_"
+    },
+    {
+     "cid": "UCa4BNrOmEqXlkTvf0TSdfvg",
+     "handle": "@samswallet",
+     "ly_do": "đã có TikTok @samswallet (Sam’s Wallet, 77900 follower, 36 video)"
+    },
+    {
+     "cid": "UC4-pZThcLSLsjXHccQ3dv6A",
+     "handle": "@honeydripnet",
+     "ly_do": "đã có TikTok @honeydripnet (Honey Drip, 23 follower, 14 video)"
+    },
+    {
+     "cid": "UCDmJ0q0ggEZcOh5-3XUVYqQ",
+     "handle": "@andyexplainsmoney",
+     "ly_do": "ít Shorts (0/60, cần >= 30)"
+    },
+    {
+     "cid": "UC0bMgsVHwjDohaMnHsYXDpg",
+     "handle": "@deconanceofficial",
+     "ly_do": "ít Shorts (23/60, cần >= 30)"
+    },
+    {
+     "cid": "UCKlLS5ewGJCq999_X92ChPg",
+     "handle": "@excelexplainsfinance",
+     "ly_do": "ít Shorts (7/60, cần >= 30)"
+    },
+    {
+     "cid": "UCtvOHWxN_axCtEAt4UgNsFw",
+     "handle": "@dinerotheory",
+     "ly_do": "ít Shorts (0/60, cần >= 30)"
+    },
+    {
+     "cid": "UChvZXIhPD5058OQVvsyaceg",
+     "handle": "@learningaboutmoney",
+     "ly_do": "ít video >=5000 view (2/60 Shorts + 0/0 dài)"
+    },
+    {
+     "cid": "UCycxy08qO15iaAygG0A4zAg",
+     "handle": "@stockmotionhq",
+     "ly_do": "video thường dưới 3000 view (trung vị 1600)"
+    },
+    {
+     "cid": "UCot1cmIeAn4DhnxcSN1qDVg",
+     "handle": "@1997adamwalsh",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com%2F%40adamwlshireland"
+    },
+    {
+     "cid": "UCJbOZAqwsdna6kjBZ0UcJmw",
+     "handle": "@legacyinvestingshow",
+     "ly_do": "video thường dưới 3000 view (trung vị 2300)"
+    },
+    {
+     "cid": "UCSvdGqBMo6qY5T-KCOUUNIA",
+     "handle": "@mariasbudgeting",
+     "ly_do": "ít Shorts (0/60, cần >= 30)"
+    },
+    {
+     "cid": "UCTdlDD6JgJeplt4axozFmSQ",
+     "handle": "@mindmathmoney",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com%2F%40mindmathmoney"
+    },
+    {
+     "cid": "UCR3d3IIJA86Qm4LmyZNc4KQ",
+     "handle": "@businessasset",
+     "ly_do": "video thường dưới 3000 view (trung vị 2400)"
+    },
+    {
+     "cid": "UC45PLCIrzjY-cYk_C566YXA",
+     "handle": "@raf.wealth",
+     "ly_do": "đã có TikTok @raf.wealth (Rafael Mendes, 1 follower, 84 video)"
+    },
+    {
+     "cid": "UCZ3IANIWHqEKFXWH5MHn9JQ",
+     "handle": "@finhabits",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@finhabits"
+    },
+    {
+     "cid": "UCy-CMZsP6UjXyZ63FL3T5Cg",
+     "handle": "@3minutesedu",
+     "ly_do": "video thường dưới 3000 view (trung vị 1200)"
+    },
+    {
+     "cid": "UCOvQFOfojFueM0W1bBeMd2A",
+     "handle": "@cashflow_unlock",
+     "ly_do": "video thường dưới 3000 view (trung vị 2400)"
+    },
+    {
+     "cid": "UCBpEi3uYw0uY5ZPOowyI6eA",
+     "handle": "@coin_jar",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@coinjar_"
+    },
+    {
+     "cid": "UCgUHdOVr_oX1iKE3iUbYmxA",
+     "handle": "@blacknblue10_4",
+     "ly_do": "ít Shorts (27/60, cần >= 30)"
+    },
+    {
+     "cid": "UCrP5NUxrPU7wAf2F2wZ8jDg",
+     "handle": "@thefinanancialeducation",
+     "ly_do": "đã có TikTok @itsfinancialeducation (Financial Education, 323900 follower, 796 video)"
+    },
+    {
+     "cid": "UCzpl_gT1bVB1iNZl9yQbWuA",
+     "handle": "@sharran",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com%2F%40sharransrivatsaa"
+    },
+    {
+     "cid": "UCH5_L3ytGbBziX0CLuYdQ1Q",
+     "handle": "@CNBCMakeIt",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@cnbcmakeit"
+    },
+    {
+     "cid": "UCIbslwukNCyVp-XMz_2-gmw",
+     "handle": "@itsrosehan",
+     "ly_do": "đã có TikTok @itsrosehan (Rose Han, 1598 follower, 42 video)"
+    },
+    {
+     "cid": "UCQpPo9BNwezg54N9hMFQp6Q",
+     "handle": "@nischa",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@nischa.me"
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCrNY23RI8jZhQkDyesq2lWA",
+     "handle": "@happy2planwithdesiree",
+     "ten": "@happy2planwithdesiree",
+     "sub": 68600,
+     "trung_vi": 4700,
+     "khac_de": "",
+     "diem": 6.0,
+     "ngach": "cash stuffing / 100 envelope savings challenge",
+     "de_gay": "",
+     "bang_chung": [
+      "Người quay chỉ lộ tay nhét tiền USD vào sổ tiết kiệm 100 phong bì kèm chữ tiếng Anh về việc hoàn thành thử thách tiết kiệm 5.050 đô la, rất đúng chủ đề tài chín",
+      "Video quay cảnh chủ kênh mở ví phong bì và đếm số tiền USD còn thừa cuối tuần để tiết kiệm, đúng chủ đề tài chính cá nhân kiểu Mỹ."
+     ],
+     "vuong_nhe": [
+      "view vừa (4400 mỗi bài)"
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UCpXipTyhIY9kprpvVd-lu0A",
+     "handle": "@ErinTalksMoney",
+     "ten": "@ErinTalksMoney",
+     "sub": null,
+     "trung_vi": 8500,
+     "khac_de": "",
+     "diem": 4.0,
+     "ngach": "US personal finance / retirement",
+     "de_gay": "",
+     "bang_chung": [
+      "Video có phụ nữ nói chuyện trước ống kính kèm biểu đồ số liệu về tiền hưu trí, bảo hiểm xã hội (Social Security) và lương hưu tại Mỹ, đúng chủ đề tài chính cá n",
+      "Người dẫn nói về tỷ lệ tiết kiệm, lợi suất đầu tư thực tế và hạn mức đóng góp 401(k) năm 2026 cho gia đình Mỹ, đúng chủ đề tài chính cá nhân kiểu Mỹ."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCwXZQWUMNgKtPS_YaMKI5dw",
+     "handle": "@notes.by.nathan",
+     "ten": "@notes.by.nathan",
+     "sub": null,
+     "trung_vi": 4300,
+     "khac_de": "",
+     "diem": 5.0,
+     "ngach": "side hustle income breakdown",
+     "de_gay": "",
+     "bang_chung": [
+      "Một người đàn ông ngồi nói trước máy quay và liệt kê 8 nghề tay trái kiểu Mỹ (DoorDash, TikTok Shop, Etsy, views, sách thiếu nhi, affiliate, brand work, Turo) c",
+      "Người nói trình bày thứ tự 6 bước mục tiêu tài chính cá nhân tại Mỹ (HYSA, 401k, trả nợ lãi cao, quỹ khẩn cấp, Roth IRA, HSA) và khoe số dư các tài khoản."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UC2zVhoKml5z9cGsiptWxCgA",
+     "handle": "@caspercapital",
+     "ten": "@caspercapital",
+     "sub": null,
+     "trung_vi": 57500,
+     "khac_de": "Video có mặt người nói trực tiếp và mang tính quảng bá ứng dụng cụ thể.",
+     "diem": 4.0,
+     "ngach": "mẹo tiết kiệm tiền, bảo hành Nike",
+     "de_gay": "",
+     "bang_chung": [
+      "Nam thanh niên diễn tiểu phẩm trước nền cửa hàng Nike chia sẻ mẹo tận dụng chính sách bảo hành 2 năm để tiết kiệm tiền kiểu Mỹ.",
+      "Nam sáng tạo nội dung đóng vai giải thích cách nhận tiền bồi thường từ vụ kiện tập thể của Apple tại Mỹ qua ứng dụng Payout, khớp với chủ đề tài chính cá nhân k"
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCzNhsCnkVPYeaPtIZRozLAg",
+     "handle": "@millionaireinvestor01",
+     "ten": "@millionaireinvestor01",
+     "sub": null,
+     "trung_vi": 4000,
+     "khac_de": "Là phỏng vấn chuyên gia (talking head) thiên về triết lý đầu tư chứng khoán thay vì mẹo tài chính cá nhân đời thường.",
+     "diem": 3.5,
+     "ngach": "dau tu chung khoan",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cận mặt Warren Buffett giải thích chiến lược chọn cổ phiếu dài hạn, khớp chủ đề tài chính và đầu tư kiểu Mỹ.",
+      "Video quay cảnh Charlie Munger trả lời phỏng vấn về triết lý đầu tư giá trị tại Mỹ, khớp với chủ đề tài chính cá nhân kiểu Mỹ."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCNGiXK9ZsxIzY-3g_TPilBQ",
+     "handle": "@HonestFinance",
+     "ten": "@HonestFinance",
+     "sub": null,
+     "trung_vi": 17000,
+     "khac_de": "",
+     "diem": 3.5,
+     "ngach": "tai chinh ca nhan / co tuc",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay người nói trực diện kết hợp màn hình máy tính hướng dẫn tính số tiền cần đầu tư cổ phiếu Coca-Cola để nhận 100 USD cổ tức mỗi tháng, đúng chủ đề tài ",
+      "Một người đàn ông đứng trước nền trắng giải thích ngày chốt quyền nhận cổ tức (ex-date) trong chứng khoán, đúng chủ đề tài chính cá nhân kiểu Mỹ."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UC5olwOBQsdROnsOM_1c6ofA",
+     "handle": "@SuzeOrman",
+     "ten": "@SuzeOrman",
+     "sub": null,
+     "trung_vi": 13000,
+     "khac_de": "",
+     "diem": 4.0,
+     "ngach": "tài chính cá nhân Mỹ",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay chuyên gia tài chính Mỹ Suze Orman giải thích cách chuyển nhượng nhà cho con bằng quỹ tín thác để tránh thuế tại Mỹ, hoàn toàn đúng chủ đề tài chính ",
+      "Hai chuyên gia Suze Orman và Keith Fitz-Gerald trò chuyện trực tiếp về biến động thị trường chứng khoán và tâm lý nhà đầu tư Mỹ."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCHNUGk5hNJpBrLwcqmho7mQ",
+     "handle": "@financiialflow",
+     "ten": "@financiialflow",
+     "sub": null,
+     "trung_vi": 9150,
+     "khac_de": "",
+     "diem": 4.5,
+     "ngach": "tài chính cá nhân",
+     "de_gay": "Trích từ chương trình nổi tiếng có bản quyền và logo thương hiệu (The Ramsey Show).",
+     "bang_chung": [
+      "Video quay cảnh Dave Ramsey trong The Ramsey Show nghe gọi điện và tư vấn về nợ xe, nợ sinh viên và thu nhập, đúng hoàn toàn chủ đề tài chính cá nhân kiểu Mỹ.",
+      "Người dẫn chương trình The Ramsey Show ngồi trong phòng thu nói bằng tiếng Anh về quy tắc không mua xe vượt quá nửa thu nhập năm và mức mất giá của xe mới, khớp"
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCnw6Wd63bQ2yYxzyceCXEOQ",
+     "handle": "@savingwithcece",
+     "ten": "@savingwithcece",
+     "sub": 500,
+     "trung_vi": 3850,
+     "khac_de": "",
+     "diem": 5.8,
+     "ngach": "cash stuffing budgeting",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh người quay chia 350 USD tiền mặt vào các phong bì ngân sách như Groceries, Household, Gas, Eating Out, đúng kiểu tài chính cá nhân Mỹ.",
+      "Video quay cảnh đôi tay kiểm tra ví tiền mặt theo từng phong bì chi tiêu (Groceries, Gas, Household...) bằng đô la Mỹ và đổi sang ví mới mùa thu."
+     ],
+     "ly_do": "đã có TikTok @cece (174,100 follow)"
+    },
+    {
+     "cid": "UCRcNI4bLa8Njwuo3OTmxZjA",
+     "handle": "@Clark",
+     "ten": "@Clark",
+     "sub": null,
+     "trung_vi": 3400,
+     "khac_de": "",
+     "diem": 4.0,
+     "ngach": "bảo vệ SSN / tài chính cá nhân",
+     "de_gay": "",
+     "bang_chung": [
+      "Một người đàn ông nói chuyện trước micro khuyên không điền số an sinh xã hội (SSN) ở bệnh viện để tránh lộ dữ liệu và bị đòi nợ, đúng chủ đề tài chính cá nhân k",
+      "Người đàn ông mặc áo polo đen nói trực tiếp trước máy quay về bẫy trả góp 'Pay in 4' khiến nhiều người không trả được nợ và ảnh hưởng điểm tín dụng, đúng chủ đề"
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCoYDuEolAYsjQzzqe2dh1sg",
+     "handle": "@beaviswealth",
+     "ten": "@beaviswealth",
+     "sub": null,
+     "trung_vi": 8700,
+     "khac_de": "Video hướng đến nhà đầu tư Canada với các mã ETF .TO thay vì chỉ tập trung vào thị trường Mỹ.",
+     "diem": 4.0,
+     "ngach": "dau tu ETF / tai chinh ca nhan",
+     "de_gay": "",
+     "bang_chung": [
+      "Một người đàn ông cầm micro nói trực tiếp trước ống kính về cách phân bổ danh mục ETF và liệt kê các mã quỹ đầu tư.",
+      "Hai người đàn ông ngồi phỏng vấn ngoài trời về quyết định tài chính tệ nhất và việc đầu tư quỹ chỉ số, cổ phiếu, trái phiếu."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    }
+   ],
+   "bai_hoc": {
+    "tom_tat": "Nguồn kênh tài chính cá nhân Mỹ không lộ mặt, đủ 30 Shorts và chưa có TikTok còn rất mỏng: sau khi lọc kiểm duyệt chỉ còn 2 kênh đạt chuẩn là @happy2planwithdesiree và @budgetwithhimani (đều làm cash stuffing). Phần lớn kênh tài chính lớn hoặc bị loại vì có người nói trước máy quay, đã có TikTok, hoặc thiếu Shorts. Dữ liệu hiện có cho thấy hai hướng dễ xem và giữ chân nhất là hoạt hình 2D so sánh tiền bạc không lời thoại và video bàn tay xếp tiền mặt ASMR, nhưng bằng chứng cho kênh faceless đúng ngách vẫn còn ít nên cần kiểm chứng thêm.",
+    "cong_thuc": [
+     {
+      "ten": "Hoạt hình 2D so sánh tư duy tiền bạc không lời thoại",
+      "vi_sao": "Chia màn hình hoặc đặt hai bên ngang nhau ngay giây đầu với nhãn tiếng Anh ngắn gọn và câu hỏi rõ ràng để người xem chờ kết quả ai thắng. Ví dụ trong video Same Salary, 4 Money Mindsets: Who Hits $100K? (387.570 view, 21 giây) so sánh 4 kiểu người bỏ tiền vào lọ, còn One job, one pipe… what if it gets cut? (55.384 view",
+      "vi_du": [
+       {
+        "id": "68yup_4Y24U",
+        "ten": "Same Salary, 4 Money Mindsets: Who Hits $100K? #shorts",
+        "view": 387570
+       },
+       {
+        "id": "PLrv0f_wmU0",
+        "ten": "One job, one pipe… what if it gets cut? 🔧💸 #mindset #motivation #finance #animat",
+        "view": 55384
+       },
+       {
+        "id": "LfpTDD5IQ90",
+        "ten": "Looking Rich Keeps You Poor #motivation  #money #mindset  #animation",
+        "view": 40862
+       }
+      ]
+     },
+     {
+      "ten": "Quay góc trên bàn tay xếp tiền mặt USD (cash stuffing ASMR)",
+      "vi_sao": "Không lộ mặt và không cần lời thoại, tập trung vào âm thanh đếm tiền, gõ móng tay và bấm máy tính tạo cảm giác dễ chịu. Video Cash stuffing my Moterm A8 (265.477 view, 60 giây) chỉ quay hai bàn tay chia tiền USD vào ngăn nhựa.",
+      "vi_du": [
+       {
+        "id": "nqos2zYRdEY",
+        "ten": "Cash stuffing my Moterm A8 💕 #cashenvelopes #cashstuffing #shorts #asmr",
+        "view": 265477
+       }
+      ]
+     },
+     {
+      "ten": "Tô biểu đồ giấy và vẽ tay giải thích lãi kép",
+      "vi_sao": "Dùng số liệu trực quan và thao tác tay theo từng mốc để người xem dễ theo dõi con số tăng dần. Video The Power of Compounding của Brian Feroldi (3.609.820 view, 39 giây) dùng bút dạ quang tô trực tiếp lên tờ biểu đồ $1 triệu, còn How Compound Interest Works? của Business School 101 (43.911 view, 107 giây) vẽ tay từng b",
+      "vi_du": [
+       {
+        "id": "XDV8VuCYwLQ",
+        "ten": "The Power of Compounding",
+        "view": 3609820
+       },
+       {
+        "id": "RrshHkwTPSg",
+        "ten": "How Compound Interest Works? #investment #personalfinance #finance #businesseduc",
+        "view": 43911
+       }
+      ]
+     },
+     {
+      "ten": "Bảng số liệu lãi kép siêu ngắn trên nền tiền USD",
+      "vi_sao": "Đưa thẳng bảng kết quả gây tò mò ngay khung hình đầu nên dễ xem hết và lặp lại. Video Compound Interest của Andrew explains money (233.134 view, 6 giây) hiện bảng nhân đôi từ $0,01 ngày 1 lên $5.368.709,12 ngày 30 kèm nhạc nền sôi động.",
+      "vi_du": [
+       {
+        "id": "2tQ4BSg6rzw",
+        "ten": "Compound Interest",
+        "view": 233134
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Cash stuffing và thử thách phong bì tiền USD (@happy2planwithdesiree, @budgetwithhimani): là 2 kênh duy nhất vượt kiểm duyệt trong đợt lọc này và định dạng không lộ mặt dễ làm lại.",
+     "Hoạt hình 2D so sánh các kiểu quản lý tiền, thu nhập và lãi kép: lượt xem nổi bật dù bằng chứng về kênh thuần tài chính đạt chuẩn còn mỏng.",
+     "Toán tiền bạc Mỹ dạng biểu đồ trực quan (lãi kép, lương sau thuế theo bang): nhiều video lẻ đạt hàng chục nghìn đến vài triệu view nhưng cần xây kênh đủ số lượng Shorts đều tay."
+    ],
+    "nen_tranh": [
+     "Kênh hoạt hình lệch sang công sở/kỷ luật hoặc dùng ngoại tệ khác: Rovo Animation (trung vị 11.000–18.212 view) và Econtrify (trung vị 32.000–35.075 view, đỉnh 16.442.269 view) bị loại vì lệch chủ đề tài chính, còn Budgeting With E - Cash (trung vị 5.700 view) bị loại vì dùng tiền Euro.",
+     "Kênh tài chính nói trước máy quay hoặc đã có TikTok: nhiều kênh lớn như ErinTalksMoney, HonestFinance, SuzeOrman, Brian Feroldi, Mind Math Money, Mavis Budgets, Humphrey Yang bị loại do trùng TikTok hoặc không phải định dạng faceless.",
+     "Kênh giải thích Excel/bảng biểu thiếu Shorts hoặc trung vị thấp: nhiều kênh đúng ngách nhưng không đạt 30/60 Shorts (The Financial Explainer 1/60, Nick Invests 0/60, Business School 101 20/60, Andy Explains Money 0/60) hoặc video thường dưới 3.000 view như tidypenny (1.312 view ở video lương $2.400) và First Step Films (trung vị 1.600 view, chèn nút đăng ký sớm)."
+    ],
+    "so": {
+     "video": 1178,
+     "kenh": 1077,
+     "xem": 12,
+     "viec": 75
+    }
+   },
+   "kho_co": [],
+   "xong_luc": "2026-12-29T20:47:44"
   }
  ]
 }

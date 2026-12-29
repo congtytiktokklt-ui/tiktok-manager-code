@@ -17,7 +17,7 @@ from tai_truoc import doc, ghi, hoi
 KHO = os.path.join(DA, "data", "beta_dai"); TEP = os.path.join(KHO, "nick.json"); SO = os.path.join(KHO, "so.json"); KENH = os.path.join(KHO, "kenh.json")
 tt.KHO, tt.PX = KHO, os.path.join(KHO, "suc_khoe_proxy.json")
 DON = 179   # 26/12: clip tu no du dai duoc di mot minh toi 179 giay (app cat khuc tu 3 phut); ghep nhieu clip van toi da NHIEU
-NICK = (108, 162, 490, 504, 594, 885); IT, NHIEU, NGAY_TRU, TRAN_PHUT, MAX_CLIP, MOI_LUOT = 72, 170, 2, 22, 9, 2   # MOI_LUOT bai/nick/luot de 5 nick deu co bai truoc
+NICK = (40, 108, 133, 162, 333, 490, 504, 594, 885); IT, NHIEU, NGAY_TRU, TRAN_PHUT, MAX_CLIP, MOI_LUOT = 72, 170, 2, 22, 9, 2   # MOI_LUOT bai/nick/luot de 5 nick deu co bai truoc
 CHI_CC = {"footagefarm", "allaccessconstruction", "mikedayconcrete", "mammothmountain", "solitudemountain", "fluidmasterinc", "flatroofdoctor", "azfloraeng", "growtheearth"}   # 25/12: kenh lay canh chi duoc lay video co giay phep Creative Commons
 # 29/12 nguoi dung: them #108 (m3) → @pasttrack, #162 → @visualmission, de so 2 kenh; hai kenh nay gan nhu moi video deu tren 1 phut
 # 29/12 nguoi dung: them 5 nick 250 279 333 133 40. ten.json = tieu de dat lai (kenh @WELDIY 46 video chung 5 tieu de). BO_TEN: kenh 3D cua #133 co bai chien tranh, tranh phat nhu #162

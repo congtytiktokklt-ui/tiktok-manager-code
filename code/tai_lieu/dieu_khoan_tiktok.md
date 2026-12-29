@@ -51,6 +51,8 @@
 - [PH] Cần ≥ **10.000 follower** và ≥ **100.000 view trong 30 ngày**, video **dài ≥ 1 phút**, nội dung nguyên bản, tài khoản cá nhân đứng tên tốt, ở nước được hỗ trợ (có Mỹ). View tính tiền là view từ For You xem ≥ 5 giây. Duet, Stitch, ảnh không tính.
 - [CT] Vi phạm lặp lại có thể **mất kiếm tiền vĩnh viễn**. Video không lên For You cũng có thể bị loại khỏi kiếm tiền.
 - **Với máy này:** app có nút "Ép video > 1 phút" (lặp lại nội dung). Cách này lách được độ dài, nhưng video lặp dễ bị coi là chất lượng thấp, không nguyên bản.
+- [CT, đọc qua trích đoạn tìm kiếm 29/12, chưa mở được nguyên trang] Creator Academy (tiktok-originality-policy): không nguyên gốc = chép trọn, dùng lại phần lớn mà không sửa sáng tạo, **ghép từ nhiều nguồn mà thêm ít giá trị**, có logo người khác → không được tính tiền.
+- [CT của TikTok Shop, cùng hướng] Không được dựa vào bộ lọc, lớp phủ, đổi tiếng để biến video dùng lại thành "nguyên gốc"; **chèn khung hình chớp nhanh để đổi "dấu vân tay" video có thể bị phạt**. Được coi là thêm giá trị: lời đọc, chữ, góc nhìn riêng. → KHÔNG làm công cụ sửa dấu vân tay; muốn có tiền thì tự viết lời, tự dựng.
 
 ### 2.6 Bản cập nhật 24/09/2026 có gì mới [PH, từ blog]
 - Chương **Tài khoản & Tính năng** viết lại: khoá có thể **lan sang tài khoản liên quan**; thêm khoá học luật thay phạt.

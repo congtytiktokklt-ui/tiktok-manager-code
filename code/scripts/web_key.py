@@ -12,10 +12,17 @@ CSS_KEY = """
 """
 
 JS_KEY = r"""
-/* 5 nick beta co dang bai dai chua: chi hien khi can de y */
-function kyBeta(){const A=kyLay('kiem-soat'),d=(A||[]).filter(x=>x?.beta?.length).sort((a,b)=>b.beta.length-a.beta.length)[0];if(!d)return '';
- const bt=d.beta,bai=bt.reduce((a,b)=>a+b.bai,0),dai=bt.reduce((a,b)=>a+b.dai,0);
- return bai>=5&&dai<bai/2?`<div class="the"><h2>Nick beta cần để ý</h2><div>${f(bt.length)} nick (${bt.map(b=>nk(b.may,b.pid)).join(', ')}) 7 ngày qua đăng ${f(bai)} bài, ${dai?`chỉ ${f(dai)} bài`:'chưa có bài nào'} dài trên 1 phút.</div></div>`:''}
+/* 29/12: bang cham soc rieng nick beta, so do canh_beta.py soi moi sang */
+function kyBeta(){const d=(kyLay('kiem-soat')||[]).map(x=>x?.soi).filter(x=>x?.nick?.length).sort((a,b)=>b.luc.localeCompare(a.luc))[0];if(!d)return '';
+ const N=d.nick,co=N.filter(x=>x.tien!=null),tien=co.reduce((a,x)=>a+x.tien,0),loai=N.reduce((a,x)=>a+(x.loai||0),0),dai=N.reduce((a,x)=>a+(x.dai7||0),0),bai=N.reduce((a,x)=>a+(x.bai7||0),0),
+  [ng,gio]=d.luc.split(' '),nhom=m=>N.filter(x=>x.muc===m),cu=Date.now()-new Date(ng+'T'+gio+':00+07:00')>36*36e5,
+  dong=x=>`<div class="dong"><b>${nk(d.may,x.pid)}</b>${x.tien?` <span class="nhan n-thang">$${x.tien.toFixed(2)}</span>`:''}${x.bat?'':' <span class="nhan n-ngang">Lịch tắt</span>'}
+  ${x.y.map(y=>`<div>${e(y[1])}</div>`).join('')}<div class="nho">${x.y.some(y=>y[0]==='tut')?'':x.view!=null?`Bài thường ${kyG(x.view)} xem${x.truoc!=null?`, đợt trước ${kyG(x.truoc)}`:''}. `:'Chưa đủ bài để tính view. '}${x.bai7!=null?`7 ngày: ${f(x.dai7)} bài dài trên ${f(x.bai7)} bài.`:''}${x.thieu.length?` Chưa đọc được: ${e(x.thieu.join(', '))}.`:''}</div></div>`,
+  D=nhom('do'),V=nhom('vang'),X=nhom('xanh');
+ return `<div class="the"><h2>Chăm sóc nick beta</h2>${cu?'<div><span class="nhan n-thua">Số cũ, máy chưa soi lại</span></div>':''}
+ <div><b>$${tien.toFixed(2)}</b> tháng này${co.length<N.length?` (mới đọc được ${f(co.length)}/${f(N.length)} nick)`:''} · ${f(loai)} bài bị loại vì không nguyên gốc · ${f(dai)}/${f(bai)} bài trong 7 ngày dài trên 1 phút</div>
+ ${D.length?`<h3>Cần xử lý (${D.length})</h3>${D.map(dong).join('')}`:''}${V.length?hang('kb-v',`Cần để ý (${V.length})`,'','',V.map(dong).join('')):''}${X.length?hang('kb-x',`Ổn (${X.length})`,'','',X.map(dong).join('')):''}
+ <div class="nho">Soi lúc ${e(gio)} ngày ${e(ng.slice(8)+'/'+ng.slice(5,7))}. Máy chỉ xem, không tự đổi gì.</div></div>`}
 /* the "nen lam video gi": cach lam lay tu C.cach */
 function kyCach(x,c){const v=x.mau[0];
  return hang('kc-'+x.ma,e(x.ten),e(c.mot_cau),'',`<div class="ky-c">${x.du?`<div class="nho">${f(x.khoe)} trong ${f(x.du)} kênh làm loại này có bài dài thường trên 10 nghìn xem.</div>`:''}

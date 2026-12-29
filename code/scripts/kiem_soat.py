@@ -69,7 +69,12 @@ def rieng() -> dict:
     ds = c.execute("select p.id from profiles p join folders f on f.id=p.folder_id where lower(f.name) like '%beta%' and p.deleted_at is null order by p.id").fetchall(); c.close()
     beta = [{"pid": p, "ngach": (fl.get(p) or [0] * 5)[3] or "", "kenh": (fl.get(p) or [0] * 5)[4] or "", "fl": fl[p][1] if p in fl else None, "truoc": fl[p][2] if p in fl else None,
              "bai": dem[p][0] if p in dem else 0, "dai": dem[p][1] if p in dem else 0, "view": (v.get(p) or [None])[0]} for p, in ds]
-    return {"ma": ma, "ky": ky, "view": {str(p): x for p, x in v.items()}, "beta": beta}
+    soi = {}   # 29/12: canh_beta.py soi rieng nick beta moi sang
+    if beta:
+        try:
+            with open(os.path.join(DA, "data", "canh_beta", "moi_nhat.json"), encoding="utf-8") as f: soi = json.load(f)
+        except (OSError, ValueError): pass
+    return {"ma": ma, "ky": ky, "view": {str(p): x for p, x in v.items()}, "beta": beta, "soi": soi}
 
 
 def _huong(rs: list, tat: list) -> tuple[int, int, float]:
@@ -119,7 +124,8 @@ def gop(cac: list[dict]) -> dict:
     hang = {"tut": 0, "manh": 1, "deu": 2, "yeu": 3, "it_so": 4}
     l, x, _ = _huong(nay, nay)
     return {"may": {m["ma"]: m["ky"][0][0] for m in cac}, "nick": len(nay), "kha": round(100 * kha_chung), "dung": round(100 * dung_chung), "len": l, "xuong": x,
-            "ngach": sorted(ds, key=lambda d: (hang[d["loai"]], -d["kha"] / d["nick"], -d["nick"])), "beta": [{**b, "may": m["ma"]} for m in cac for b in m["beta"]]}
+            "ngach": sorted(ds, key=lambda d: (hang[d["loai"]], -d["kha"] / d["nick"], -d["nick"])), "beta": [{**b, "may": m["ma"]} for m in cac for b in m["beta"]],
+            "soi": next(({**m["soi"], "may": m["ma"]} for m in cac if m.get("soi")), None)}
 
 
 def cho_web() -> dict:

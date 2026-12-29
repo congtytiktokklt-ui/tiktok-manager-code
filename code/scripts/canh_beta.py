@@ -38,7 +38,10 @@ def goi(ten, ts):
 def doc_bai(p, n=30):
     """29/12: co luot tra moi bai 0 xem 0 tim (so hong, #59) → doc lai; van 0 thi coi la CHUA DOC DUOC, khong ket luan nick chet."""
     for lan in range(3):
-        b = goi("check_post", {"profile": p, "count": n})["result"]["awemeList"]
+        try: b = goi("check_post", {"profile": p, "count": n})["result"]["awemeList"]
+        except RuntimeError:   # may chu kiem tra cua app hay ban it phut
+            if lan == 2: raise
+            time.sleep(45); continue
         if b and (len(b) < 5 or any(x["play"] or x["like"] for x in b)): return b
         time.sleep(4)
     return None
@@ -55,6 +58,9 @@ def view_tut(bai: list, nay: float):
     """(view thuong 1-4 ngay, 4-10 ngay) — bo bai duoi 1 ngay vi chua du gio."""
     a = [b["play"] for b in bai if NGAY < nay - b["createTime"] <= 4 * NGAY]; c = [b["play"] for b in bai if 4 * NGAY < nay - b["createTime"] <= 10 * NGAY]
     return (int(stt.median(a)) if len(a) >= 3 else None), (int(stt.median(c)) if len(c) >= 3 else None)
+
+
+def so_vn(n): return f"{n:,}".replace(",", ".")
 
 
 def chuan(t): return re.sub(r"[^a-z0-9]+", " ", re.sub(r"#\w+", "", str(t or "").lower())).strip()
@@ -129,6 +135,7 @@ def soi_nick(p, c, so, nay, hc):
         if m:   # doc lai 1 lan nua moi ket luan
             time.sleep(5); b2 = doc_bai(p); m = [i for i in m if b2 and i in mat_bai(cu, b2, nay)]
         for i in m: cu[i]["mat"] = dt.date.today().isoformat()
+        x["mat_moi"] = len(m)
         for b in bai:
             if not b.get("isPrivate") and not b.get("isDelete"): cu[b["awemeId"]] = {"luc": b["createTime"], "view": b["play"], "ten": b["desc"][:60]}
         moi_mat = [v for v in cu.values() if v.get("mat") and (dt.date.today() - dt.date.fromisoformat(v["mat"])).days <= 3]
@@ -136,23 +143,34 @@ def soi_nick(p, c, so, nay, hc):
         bop = [b for b in bai if b.get("shadow") == "yes" and nay - b["createTime"] <= 10 * NGAY]
         if bop: y.append(("bop", f"{len(bop)} bài 10 ngày qua không lên đề xuất"))
         a, b = view_tut(bai, nay); x.update(view=a, truoc=b, bai7=sum(nay - v["createTime"] <= 7 * NGAY for v in bai), dai7=sum(nay - v["createTime"] <= 7 * NGAY and v["duration"] >= 60000 for v in bai))
-        if a is not None and b and b >= 500 and a < .4 * b: y.append(("tut", f"Bài thường còn {a:,} xem, đợt trước {b:,}".replace(",", ".")))
+        if a is not None and b and b >= 500 and a < .4 * b: y.append(("tut", f"Bài thường còn {so_vn(a)} xem, đợt trước {so_vn(b)}"))
         so[str(p)] = {i: v for i, v in cu.items() if nay - v["luc"] < 45 * NGAY}
     else: x["thieu"].append("view")
-    try:
-        it = goi("video_revenue", {"profile": p, "monthsAgo": 0})["items"]; loai = [i for i in it if any(re.search(r"original", r, re.I) for r in i.get("reasons") or [])]
-        x.update(tinh=len(it), loai=len(loai), xem_tien=sum(i["quvv"] for i in it))
-        if loai: y.append(("goc", f"{len(loai)} trong {len(it)} bài dài bị loại tính tiền vì không nguyên gốc"))
-    except Exception as e: x["thieu"].append("bài tính tiền"); print(f"  #{p} doanh thu: {str(e)[:120]}")
-    try:
-        r = goi("check_account", {"profiles": [p], "checks": ["money"]})["results"][0]["money"]
-        if not r.get("ok"): raise RuntimeError("khong doc duoc")
-        x["tien"] = float(re.sub(r"[^\d.]", "", r["dash"]) or 0)
-    except Exception as e: x["thieu"].append("tiền"); print(f"  #{p} tien: {str(e)[:120]}")
     if not x["bat"]: x["ghi"] = "Lịch đang tắt"
-    x["y"] = y; k = {a for a, _ in y}
-    x["muc"] = "do" if k & {"chan", "mat", "cam"} or x.get("loai", 0) >= 3 else "vang" if y or x["thieu"] else "xanh"
-    return x
+    x["y"] = y; return x
+
+
+def doc_tien(x) -> bool:
+    """Tien + bai bi loai. Hai lenh nay di qua proxy Nord cua nick → theo luat 407 chung (tool_profile/dieu_phoi). True = doc duoc."""
+    from tool_profile import dieu_phoi as dp
+    p = x["pid"]; dp.cho_het_nghi("canh beta doc tien", profile=p)
+    try:
+        it = goi("video_revenue", {"profile": p, "monthsAgo": 0})["items"]; time.sleep(3)
+        r = goi("check_account", {"profiles": [p], "checks": ["money"]})["results"][0]["money"]
+        if not r.get("ok"): raise RuntimeError(f"tien: {str(r)[:120]}")
+    except Exception as e:
+        print(f"  #{p} doc tien hong: {str(e)[:120]}", flush=True)
+        if dp.la_loi_407(str(e)) or "proxy authorization" in str(e).lower(): dp.bao_407(profile=p)
+        return False
+    loai = [i for i in it if any(re.search(r"original", y, re.I) for y in i.get("reasons") or [])]
+    x.update(tinh=len(it), loai=len(loai), xem_tien=sum(i["quvv"] for i in it), tien=float(re.sub(r"[^\d.]", "", r["dash"]) or 0))
+    if loai: x["y"].append(("goc", f"{len(loai)} trong {len(it)} bài dài bị loại tính tiền vì không nguyên gốc"))
+    return True
+
+
+def cham(x):
+    k = {a for a, _ in x["y"]}
+    x["muc"] = "do" if k & {"chan", "mat", "cam"} or x.get("loai", 0) >= 3 else "vang" if x["y"] or "view" in x["thieu"] else "xanh"
 
 
 def quet(chi=None, the=True):
@@ -162,15 +180,22 @@ def quet(chi=None, the=True):
     so = doc(SO, {}); cu = {x["pid"]: x for x in doc(MOI, {}).get("nick", [])}; hc = hang_cho(c, ds); ra = []
     for p in ds:
         x = soi_nick(p, c, so, time.time(), hc[p]); ra.append(x)
+    ghi(SO, so); lai = []
+    for x in ra:   # doc cham: doc don 25 nick lien thi Nord bao 407 (29/12)
+        if not doc_tien(x): lai.append(x)
+        time.sleep(6)
+    for x in lai:
+        if not doc_tien(x): x["thieu"].append("tiền")
+    for x in ra:
+        cham(x); p = x["pid"]
         print(f"#{p} {x['muc']:4} view {x.get('view')}/{x.get('truoc')} dai {x.get('dai7')}/{x.get('bai7')} loai {x.get('loai')}/{x.get('tinh')} tien {x.get('tien')} | {'; '.join(t for _, t in x['y'])} {x['thieu'] or ''}", flush=True)
-    ghi(SO, so)
     if chi: ra = sorted([v for p, v in cu.items() if p not in chi] + ra, key=lambda x: x["pid"])
     luc = f"{dt.datetime.now():%Y-%m-%d %H:%M}"; d = {"luc": luc, "nick": ra}; ghi(MOI, d)
     with open(os.path.join(KHO, "lich_su.jsonl"), "a", encoding="utf-8") as f: f.write(json.dumps(d, ensure_ascii=False) + "\n")
     # chi bao Can quyet khi viec gap MOI xuat hien, khong lap lai moi ngay
     for x in ra:
-        gap = [t for a, t in x["y"] if a in GAP]; truoc = {t for a, t in cu.get(x["pid"], {}).get("y", []) if a in GAP}
-        if the and cu and x["pid"] in ds and x["bat"] and any(t not in truoc for t in gap):
+        gap = [t for a, t in x["y"] if a in GAP]; moi_chan = "chan" in {a for a, _ in x["y"]} - {a for a, _ in cu.get(x["pid"], {}).get("y", [])}
+        if the and cu and x["pid"] in ds and x["bat"] and (moi_chan or x.get("mat_moi")):
             subprocess.run([sys.executable, "-X", "utf8", os.path.join(S, "cho_duyet.py"), "them", f"beta_canh_{x['pid']}", f"Nick beta #{x['pid']}: {'; '.join(gap)}", "Đề xuất: tạm tắt lịch nick này, đọc lý do trong Studio rồi mới đăng tiếp"], cwd=DA, timeout=1300, creationflags=0x08000000)
     print(luc, {m: sum(x["muc"] == m for x in ra) for m in ("do", "vang", "xanh")}, "tien", round(sum(x.get("tien") or 0 for x in ra), 2))
 

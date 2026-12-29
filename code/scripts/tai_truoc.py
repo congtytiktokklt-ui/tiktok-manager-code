@@ -146,6 +146,11 @@ def ton(pid):
     return [r for r in hoi("select id,local_path from channel_videos where profile_id=? and source='local' and auto=0 and status in ('pending','posting')", (pid,)) if os.path.exists(r[1])]
 
 
+def nick_bai_dai():
+    """29/12: nick da chuyen sang beta_dai.py (thu muc data/beta_dai/nick) → tai_truoc / tai_san khong dung toi, neu khong se nap lai video kenh cu."""
+    return {r[0] for r in hoi("select profile_id from profile_schedules where coalesce(folder_path,'') like '%beta_dai%nick%'")}
+
+
 def chua_nap(pid):
     """Tep mp4 trong thu muc nick ma app chua biet."""
     muc = os.path.join(KHO, "nick", str(pid))
@@ -191,7 +196,7 @@ def lam(that, chi=None):
             return
         else: chi = (chi or set(tn["mo_dau"])) & set(tn["mo_dau"])
     elif "mo_dau_xong" not in tn: print("tep thu nghiem thieu chot mo_dau, dung"); return
-    so = doc(SO, {}); viec = []; T = [x for x in tn["nick"] if x["nhom"] == "T" and (not chi or x["pid"] in chi)]
+    so = doc(SO, {}); viec = []; T = [x for x in tn["nick"] if x["nhom"] == "T" and (not chi or x["pid"] in chi) and x["pid"] not in nick_bai_dai()]
     lich = {r[0]: r for r in hoi("select profile_id,enabled,time_slots,video_source,content_type from profile_schedules")}
     T.sort(key=lambda x: phut_toi_gio_dang(json.loads(lich[x["pid"]][2] or "[]")))
     for x in T:
@@ -308,7 +313,7 @@ def tra_lai(that):
     import nap_dung as nd
     tn = doc(TEP, None)
     for x in tn["nick"]:
-        if x["nhom"] != "T": continue
+        if x["nhom"] != "T" or x["pid"] in nick_bai_dai(): continue
         cfg = nd.cau_hinh(x["pid"])
         if cfg["videoSource"] != "local" : continue
         print("tra", x["pid"], x["goc"]["contentType"])

@@ -122,7 +122,7 @@ def lam(that, chi=None):
     tn = doc(TEP, None); t0 = time.time()
     if not tn or tn["may"] != may_nay() or tn["trang_thai"] != "dang_chay": print("khong co danh sach dang chay o may nay"); return
     so = doc(SO, {}); lich = {r[0]: r for r in hoi("select profile_id,enabled,time_slots,youtube_url,video_source from profile_schedules")}
-    T = [x for x in tn["nick"] if (not chi or x["pid"] in chi) and lich.get(x["pid"]) and lich[x["pid"]][1] and json.loads(lich[x["pid"]][2] or "[]")]
+    dai = tt.nick_bai_dai(); T = [x for x in tn["nick"] if (not chi or x["pid"] in chi) and x["pid"] not in dai and lich.get(x["pid"]) and lich[x["pid"]][1] and json.loads(lich[x["pid"]][2] or "[]")]
     T.sort(key=lambda x: tt.phut_toi_gio_dang(json.loads(lich[x["pid"]][2]))); viec = []
     for x in T:
         p = x["pid"]
@@ -197,7 +197,7 @@ def tra_lai(that):
     tn = doc(TEP, None); so = doc(SO, {})
     for x in (tn or {}).get("nick", []):
         p = x["pid"]; cfg = nd.cau_hinh(p)
-        if cfg["videoSource"] != "local": continue
+        if cfg["videoSource"] != "local" or p in tt.nick_bai_dai(): continue
         ok = ve_youtube_duoc(hang(p), so.get(str(p), {})); print("tra" if ok else "KHONG tra (se trung bai)", p)
         if that and ok: tt.dat(p, cfg, videoSource="youtube", folderPath="", contentType=x["goc"]["contentType"])
     if that and tn: tn["trang_thai"] = "da_dung"; ghi(TEP, tn)

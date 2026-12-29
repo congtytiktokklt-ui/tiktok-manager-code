@@ -505,6 +505,17 @@ def ghi_ve_may(doi, sot: list | None = None) -> str:
 CODE_WEB = ("scripts/web_bang.py", "scripts/cum.py", "scripts/web_tong_quan.py", "scripts/web_video.py", "scripts/xuat_web_tinh.py")
 
 
+def tep_web_dung() -> set[str]:
+    """29/12: moi tep scripts/*.py ma web_*.py goi thang (thi_dua, phat_hien, so_thi_nghiem…). Truoc: chi nap lai khi doi web_*.py → sua cach tinh so ma web van tra so cu."""
+    ten = set(); web = [f for f in os.listdir(S) if f.startswith("web_") and f.endswith(".py")]
+    for f in web:
+        try: chu = open(os.path.join(S, f), encoding="utf-8").read()
+        except OSError: continue
+        for m in re.finditer(r"^\s*(?:from (\w+) import|import ([\w, ]+))|; import (\w+)", chu, re.M):
+            ten |= {x.split(" as ")[0].strip() for x in (m[1] or m[2] or m[3]).split(",")}
+    return set(CODE_WEB) | {"scripts/" + f for f in web} | {f"scripts/{t}.py" for t in ten if os.path.exists(os.path.join(S, t + ".py"))}
+
+
 def _gop_vao_chung(ma: str, rieng: str) -> int:
     """Checkout `chung` moi nhat roi gop nhanh rieng vao. 0 = ok, 2 = xung dot (da ghi tep xung dot)."""
     git("checkout", "--quiet", "-B", CHUNG, f"origin/{CHUNG}")
@@ -638,8 +649,8 @@ def chay(that=False) -> int:
         git("checkout", "--quiet", rieng); git("merge", "--quiet", "--ff-only", CHUNG)
         git("push", "--quiet", "origin", rieng)
     # 12/12: moi scripts/web_*.py (web_app, web_quyen, web_chat…) cung can khoi dong lai, khong chi CODE_WEB
-    if any((r := os.path.relpath(d, DA).replace("\\", "/")) in CODE_WEB or r.startswith("scripts/web_")
-           for d, _ in doi if d.startswith(DA)):
+    dung = tep_web_dung()
+    if any(os.path.relpath(d, DA).replace("\\", "/") in dung for d, _ in doi if d.startswith(DA)):
         print("  " + cum.khoi_dong_lai_web())
     try:   # 14/12: chu de Antigravity de xuat (o bat ky may nao) → may chu viec nghien_cuu_chu_de them vao thu_chu_de (tim_kenh)
         import antigravity

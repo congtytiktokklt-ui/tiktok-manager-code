@@ -95,5 +95,25 @@ class Thu(unittest.TestCase):
             self.assertEqual(len(n.thieu_bang_chung("ma", "", {"ten": "a"})), 2)
         self.assertTrue(n.cam("scripts/dong_kiem.py"))
 
+    def test_nguon_khong_lan_nhau(self):
+        import luot_youtube
+        so = luot_youtube.So()
+        so.them([dict(id=str(i), cid=str(i), view=20000) for i in range(120)])
+        so.them([dict(id="them", cid="91", view=9000)])
+        so.hay = [so.cid["115"]]
+        ds = so.ung_vien() + [dict(cid="tu_khoa"), dict(cid="v", tu_vidiq=True)]
+        ra = g.xen_nguon(ds, so)
+        self.assertEqual([k["cid"] for k in ra[:4]], ["115", "91", "tu_khoa", "v"])
+        self.assertEqual(len({k["cid"] for k in ra}), len(ds))
+
+    def test_hai_de_cung_luc(self):
+        a = {"luc": "2026-12-28 18:16:59", "noi_dung": "A", "trang_thai": "xong", "thong_ke": {"dat": 0}}
+        b = dict(a, noi_dung="B")
+        with patch.object(g, "HANG_DOI", str(self.p / "hang.json")):
+            g._ghi_json(g.HANG_DOI, {"ds": [a, b]})
+            self.assertEqual(m.phan_bien("gm261228181659", "bo", "Chưa đủ số liệu để đánh giá"), 2)
+            self.assertEqual(m.phan_bien(m.ma(b), "chua_ro", "Chưa đủ số liệu để đánh giá"), 0)
+            self.assertNotIn("phan_bien", m._ds()[0])
+
 
 if __name__ == "__main__": unittest.main()

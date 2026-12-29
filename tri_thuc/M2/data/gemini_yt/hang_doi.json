@@ -14816,6 +14816,29 @@
     "tu": ""
    },
    "xong_luc": "2026-12-29T11:18:33"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "Video trên 1 phút giải thích cách máy móc, công trình, công nghệ hoạt động: cảnh quay thật hoặc hình 3D rõ ràng, có lời đọc tiếng Anh, không người ngồi nói trước máy, không ảnh AI giả như thật, người xem Mỹ",
+   "trang_thai": "dang_chay",
+   "nguoi_giao": "chat-beta",
+   "luc": "2026-12-29 18:07:33",
+   "ket_qua": "Bước 2/4 · Gemini lướt YouTube, vòng 2/5 · đã thấy 291 video, 242 kênh",
+   "chay_luc": "2026-12-29T18:07:34"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "Video trên 1 phút về tiền và kinh doanh kể bằng hình: một món đồ hay toà nhà tốn bao nhiêu tiền, công ty Mỹ kiếm tiền thế nào, vì sao phá sản; có lời đọc tiếng Anh, không người ngồi nói trước máy, người xem Mỹ",
+   "trang_thai": "cho",
+   "nguoi_giao": "chat-beta",
+   "luc": "2026-12-29 18:07:33"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "Video trên 1 phút thợ thật dạy sửa nhà, sửa xe, sửa điện nước từng bước, có lời nói tiếng Anh, thấy rõ trước và sau, không lộ mặt là chính, kênh nhỏ, người xem Mỹ",
+   "trang_thai": "cho",
+   "nguoi_giao": "chat-beta",
+   "luc": "2026-12-29 18:07:33"
   }
  ]
 }

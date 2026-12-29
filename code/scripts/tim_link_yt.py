@@ -68,6 +68,7 @@ SHORTS_TOI_THIEU = 30   # 06/12 nguoi dung: chi lam Short (video thuong duoi 15p
 PHIEN_BAN = 2      # 23/10: luật b tính cả video dài + tiêu đề lặp + TikTok cùng @ tích xanh
 NUOC_NOI_TIENG_ANH = ('United States', 'United Kingdom', 'Canada', 'Australia', 'New Zealand', 'Ireland')
 NUOC_LOAI = ('India', 'Pakistan', 'Bangladesh', 'Nepal', 'Sri Lanka')
+TEN_NUOC_LOAI = dict(zip(('IN', 'PK', 'BD', 'NP', 'LK'), NUOC_LOAI))   # mã nước của YouTube API
 TU_HINDI = set('''ka ki ke kya hai hain nahi nhi ye yeh aaj wala wali bhai bhaiya didi yaar masti desi bhabhi ghar kar karo
 mera meri tera teri apna apni hum tum aur bhi mein ko gaya gayi kaise kyun kuch sab bahut accha acha pyaar dost mummy
 bharat hindi marathi tamil telugu bhojpuri punjabi bengali gujarati bollywood swami bhagwan mahadev jai shri ji diwali
@@ -278,7 +279,12 @@ def tiktok(u):
     d = json.loads(m.group(1))['__DEFAULT_SCOPE__'].get('webapp.user-detail', {})
     st = d.get('statusCode')
     if st in (10221, 209002): return False, None   # 209002: có tên nhưng không xem được (khoá/ẩn), không phải đối thủ
-    if st not in (0, 10222): raise RuntimeError(f'TikTok statusCode {st}')
+    if st not in (0, 10222):
+        # 29/12: mã lạ (10202 @explains101) → hỏi thêm oembed: 400 = không có video công khai nào, không phải đối thủ
+        luot_tt()
+        o = ss_tt().get(f'https://www.tiktok.com/oembed?url=https://www.tiktok.com/@{u}', timeout=30)
+        if o.status_code == 400 and '"code":400' in o.text: return False, None
+        raise RuntimeError(f'TikTok statusCode {st}')
     ui = d.get('userInfo', {})
     us, tk = ui.get('user', {}), ui.get('stats', {})
     return True, dict(u=us.get('uniqueId') or u, ten=us.get('nickname'), follower=tk.get('followerCount'),
@@ -433,8 +439,19 @@ def bien_the(handle, ten):
     return kq[:4]
 
 
-def danh_gia(c, tranh):
+NOI = dict(video=30, trung_vi=3000, nhieu_view=5)   # 29/12 người dùng "luật đừng căng quá": mức nới cho việc họ tự giao Gemini
+
+
+def tiktok_nho(tt):
+    """Tài khoản TikTok cùng tên gần như bỏ trống (dưới 10 bài, dưới 1.000 follower, không tích xanh)."""
+    return not tt.get('xanh') and tt.get('video') is not None and tt['video'] < 10 and (tt.get('follower') or 0) < 1000
+
+
+def danh_gia(c, tranh, noi=False):
+    """noi=True: thiếu nhẹ thì vẫn cho đạt, ghi vào kq['vuong_nhe'] để người dùng tự chọn. Kho đêm vẫn dùng mức cũ."""
     kq = dict(c, pb=PHIEN_BAN)
+    nhe = []
+    min_video, min_nhieu, min_tv = (NOI['video'], NOI['nhieu_view'], min(NOI['trung_vi'], TRUNG_VI_TOI_THIEU)) if noi else (MIN_VIDEO, MIN_1K, TRUNG_VI_TOI_THIEU)
     k_h = (c.get('handle') or '').lower()
     if c['cid'] in tranh or (k_h and k_h in tranh):
         kq['bo'] = f"trùng: {tranh.get(c['cid']) or tranh.get(k_h)}"; return kq
@@ -445,7 +462,7 @@ def danh_gia(c, tranh):
     if a['quoc_gia'] in NUOC_LOAI: kq['bo'] = f"kênh Nam Á ({a['quoc_gia']})"; return kq
     nv, tv = a['so_video'] or 0, a['tong_view'] or 0
     kq['view_tb'] = tv // nv if nv else 0
-    if nv < MIN_VIDEO: kq['bo'] = f'ít video ({nv})'; return kq
+    if nv < min_video: kq['bo'] = f'ít video ({nv})'; return kq
     tt_link = [l for l in a['links'] if 'tiktok' in l.lower()] + a['tiktok_html']
     if tt_link or 'tiktok.com' in a['mo_ta'].lower():
         kq['bo'] = f'có link TikTok trên YouTube: {(tt_link or ["trong mô tả"])[0]}'; return kq
@@ -461,14 +478,16 @@ def danh_gia(c, tranh):
     kq['chia_phan'] = bool(dai)
     tieu_de = [t for _, t in sh + dai]
     kq['mau'] = [t[:90] for t in tieu_de[:8]]
-    if len(sh) + len(dai) < MIN_VIDEO: kq['bo'] = f'ít video dùng được ({len(sh)} Shorts + {len(dai)} video dài)'; return kq
-    if kq['shorts_1k'] + kq['dai_1k'] < MIN_1K:
+    if len(sh) + len(dai) < min_video: kq['bo'] = f'ít video dùng được ({len(sh)} Shorts + {len(dai)} video dài)'; return kq
+    if len(sh) < MIN_VIDEO: nhe.append(f'ít bài ({len(sh)} Shorts)')
+    if kq['shorts_1k'] + kq['dai_1k'] < min_nhieu:
         kq['bo'] = f"ít video >={VIEW_TOI_THIEU} view ({kq['shorts_1k']}/{len(sh)} Shorts + {kq['dai_1k']}/{len(dai)} dài)"; return kq
     if TRUNG_VI_TOI_THIEU:
         tat_ca = sorted((v or 0 for v, _ in sh + dai), reverse=True)
         kq['trung_vi_chung'] = tat_ca[len(tat_ca) // 2]
-        if kq['trung_vi_chung'] < TRUNG_VI_TOI_THIEU:
-            kq['bo'] = f"video thường dưới {TRUNG_VI_TOI_THIEU} view (trung vị {kq['trung_vi_chung']})"; return kq
+        if kq['trung_vi_chung'] < min_tv:
+            kq['bo'] = f"video thường dưới {min_tv} view (trung vị {kq['trung_vi_chung']})"; return kq
+        if kq['trung_vi_chung'] < TRUNG_VI_TOI_THIEU: nhe.append(f"view vừa ({kq['trung_vi_chung']} mỗi bài)")
     nn, en = ngon_ngu(tieu_de, a['mo_ta'])
     kq['ngon_ngu'], kq['en'] = nn, round(en, 2)
     if en < 0.9:   # 24/10 người dùng: không cần tiếng Anh nếu xem là hiểu (không lời) → AI chấm sau (cham_khong_loi.py)
@@ -484,7 +503,9 @@ def danh_gia(c, tranh):
         if not co: continue
         kq['tiktok'].append(tt)
         trung = tiktok_trung(tt, c.get('handle'), c.get('ten'))
+        if trung and noi and tiktok_nho(tt): nhe.append(f'có TikTok cùng tên gần như bỏ trống: {trung}'); continue
         if trung: kq['bo'] = f'đã có TikTok {trung}'; return kq
+    if nhe: kq['vuong_nhe'] = nhe
     if kq.get('khong_loi') != 'cho_ai': kq['dat'] = True
     return kq
 

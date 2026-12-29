@@ -40,6 +40,10 @@ class TestXoa(unittest.TestCase):
         r = "data/luu_tru/2026-12/a.log"; self.tao(r, 30); self.nen([r]); p = os.path.join(self.dem, "du_an_2026-12-29.zip")
         t = time.time() - 5 * 86400; os.utime(p, (t, t)); x.chay(True); self.assertTrue(os.path.exists(os.path.join(self.g, r)))
 
+    def test_tep_chi_doc_van_xoa_duoc(self):
+        r = "data/luu_tru/2026-12/bak/.git/objects/00/ab"; p = self.tao(r, 30); self.nen([r]); os.chmod(p, 0o444)
+        x.chay(True); self.assertFalse(os.path.exists(p))
+
     def test_giu_7_ban_dem(self):
         for i in range(10, 20): self.nen([], f"du_an_2026-12-{i}.zip")
         la = os.path.join(self.dem, "ffmpeg_goc_702.exe"); open(la, "w").close()

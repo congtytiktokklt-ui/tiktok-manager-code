@@ -3,7 +3,7 @@
     py -X utf8 -u scripts/sao_luu_tuan.py
 
 Nen data/, tasks/, scripts/, tai_lieu/, cac file .py/.md o goc → %USERPROFILE%\\SaoLuu_TiktokManager\\du_an_<yyyy-mm-dd>.zip
-Giu 14 ban moi nhat (~2 tuan, ~150 MB/ban). KHONG gui len mang (trong data co mat khau acc).
+Giu 7 ban moi nhat (29/12 nguoi dung cho bot, truoc la 14). KHONG gui len mang (trong data co mat khau acc).
 May chi co 1 o C: → ban nay chong XOA NHAM / HONG FILE; hong o thi lay ban may kia keo ve luc 04:00 (chep_sao_luu.py).
 Khong dung toi app / profiles.db (app tu sao luu rieng; luat vang 5: khong bam backup trong app khi lich chay).
 """
@@ -11,7 +11,7 @@ import datetime as dt, glob, os, sys, zipfile
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S)
 DICH = os.path.join(os.path.expandvars("%USERPROFILE%"), "SaoLuu_TiktokManager"); os.makedirs(DICH, exist_ok=True)
-GIU = 14
+GIU = 7
 THU_MUC = ("data", "tasks", "scripts", "tai_lieu")
 BO = ("__pycache__",)
 BO_DUOI = (".mp4", ".webm", ".mkv", ".part", ".ytdl")   # 22/12: video tam AI xem, tai lai duoc

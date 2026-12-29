@@ -17,6 +17,7 @@ import fnmatch
 import glob
 import os
 import re
+import stat
 import subprocess
 import sys
 import time
@@ -26,7 +27,7 @@ import zlib
 DA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(DA, "data")
 DEM = os.path.join(os.path.expanduser("~"), "SaoLuu_TiktokManager")
-TU_DONG = False   # nguoi dung gat thi doi True → don_rac.py tu xoa moi Chu nhat
+TU_DONG = True   # 29/12 nguoi dung: "Đồng ý, xoá đi" → don_rac.py tu xoa moi Chu nhat; False = tat
 NGAY_LUU_TRU, NGAY_CODE, GIU_DEM = 14, 7, 7
 GIU = ("lo_*", "*_lo", "dn_ok*", "da_ban*", "*mail*", "*.db", "*.db-*", "*.ttmbak", "*.mp4", "*.webm", "*.mkv")
 
@@ -83,6 +84,13 @@ def code_cu() -> list[str]:
     return ra
 
 
+def xoa_tep(p: str) -> None:
+    try: os.remove(p)
+    except PermissionError:   # git danh dau tep trong .git la chi doc
+        if os.stat(p).st_mode & stat.S_IWRITE: raise
+        os.chmod(p, stat.S_IWRITE); os.remove(p)
+
+
 def don_thu_muc_rong(goc: str) -> None:
     for r, _, _ in os.walk(goc, topdown=False):
         if r != goc and not la_loi_tat(r) and not os.listdir(r): os.rmdir(r)
@@ -104,15 +112,18 @@ def chay(that: bool) -> list[str]:
                                    "Bản sao lưu đêm (giữ %d bản mới nhất)" % GIU_DEM: ban_dem()[:-GIU_DEM]}
     dong, nhat = [], []
     for ten, ds in nhom.items():
-        byte = n = 0
+        byte = n = hong = 0
         for p in ds:
             b = os.path.getsize(p)
             if that:
-                try: os.remove(p)
-                except OSError as e: print(f"  chưa xoá được {p}: {type(e).__name__}"); continue
+                try: xoa_tep(p)
+                except OSError as e:
+                    hong += 1
+                    if hong <= 3: print(f"  chưa xoá được {p}: {type(e).__name__}")
+                    continue
                 nhat.append(p)
             byte += b; n += 1
-        dong.append(f"- {ten}: {'đã xoá' if that else 'sẽ xoá'} **{n}** tệp, {byte / 1e6:.0f} MB")
+        dong.append(f"- {ten}: {'đã xoá' if that else 'sẽ xoá'} **{n}** tệp, {byte / 1e6:.0f} MB" + (f", {hong} tệp chưa xoá được" if hong else ""))
     if bo: dong.append(f"- Giữ {bo} tệp cũ vì không có bản y hệt trong bản sao lưu đêm")
     if that:
         for g in glob.glob(os.path.join(DATA, "luu_tru", "20[0-9][0-9]-[0-9][0-9]")) + [os.path.join(DATA, "sao_luu_code")]:

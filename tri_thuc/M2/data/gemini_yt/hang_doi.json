@@ -14613,11 +14613,179 @@
   {
    "kieu": "chu_de",
    "noi_dung": "bán đồ nội thất nhỏ",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "nguoi_giao": "noi_bo",
    "luc": "2026-12-29 10:21:19",
-   "ket_qua": "Bước 2/4 · Gemini lướt YouTube, vòng 2/3 · đã thấy 457 video, 305 kênh",
-   "chay_luc": "2026-12-29T11:07:22"
+   "ket_qua": "Gemini tự lướt 780 video, làm 79 lượt tìm/mở/xem · Tìm 558 kênh · 49 kênh đã xét trước đây (2 qua lọc) · Bỏ 204 kênh ít view/ít Shorts · 9 kênh khác kiểu · Loại trước khi xem 5 · Xem video 0 · Đề xuất 0 · Chỉ tham khảo 0 · Lệch đề 0 · Chưa kiểm được 0 · Chưa đọc được 52 · Chưa tới lượt 239 · Chưa xác nhận được kênh đúng đề.",
+   "chay_luc": "2026-12-29T11:07:22",
+   "ten_gon": "Bán đồ nội thất nhỏ",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu các định dạng video unbox, lắp ráp nhanh, so sánh trước và sau khi bố trí trong phòng nhỏ, cùng nội dung tối ưu diện tích/lưu trữ thông minh. Rủi ro khi tái sử dụng trên TikTok là dễ bị nhận diện nội dung không nguyên bản nếu lấy lại video của creator hoặc nhà bán hàng khác, dính watermark/logo thương hiệu hoặc nhạc có bản quyền; ngoài ra các cảnh quay chỉ nói trước ống kính (talkin",
+   "tu_khoa": [
+    "small furniture finds",
+    "apartment friendly furniture #shorts",
+    "small space furniture ideas",
+    "amazon small furniture must haves",
+    "affordable home furniture unboxing",
+    "aesthetic mini side table decor",
+    "thrift flip small furniture makeover",
+    "folding furniture for small rooms",
+    "budget bedroom furniture setup",
+    "hidden storage furniture gadgets"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "it_view": 204,
+    "loai_tieu_de": 9,
+    "loi_do": 52,
+    "thieu_dai": 0,
+    "chua_do_dai": 0,
+    "ung_vien": 558,
+    "da_biet": 49,
+    "co_san": 2,
+    "chua_xet": 239,
+    "loai_som": 5,
+    "vidiq": 0,
+    "vidiq_dat": 0,
+    "da_xet": 0,
+    "dat": 0,
+    "tham_khao": 0,
+    "lech": 0,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 11
+   },
+   "bo_vi": [],
+   "loai_som": [
+    {
+     "cid": "UCiiXTX1KmB9-kSlaUckeXDA",
+     "handle": "@ResourceFurnitureNewYork",
+     "ly_do": "đã có TikTok @resourcefurniture (Resource Furniture, 21100 follower, 279 video)"
+    },
+    {
+     "cid": "UC7NraZAcrZYEFHfk9eI9T6A",
+     "handle": "@furnishingbro",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCFDlwi6d9uvibxrYNwM_azA",
+     "handle": "@homcom_us",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@homcom_official"
+    },
+    {
+     "cid": "UC3TpyhwXdKXh_TcBC27QQaw",
+     "handle": "@ikeauk",
+     "ly_do": "đã có TikTok @ikeauk (IKEAUK, tích xanh)"
+    },
+    {
+     "cid": "UCWss3fkSp-T-pkXdEL1AriA",
+     "handle": "@MyBobs",
+     "ly_do": "đã có TikTok @bobsdiscountfurniture (Bob’s Discount Furniture, tích xanh)"
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [],
+   "bai_hoc": {
+    "tom_tat": "Với ngách bán đồ nội thất nhỏ, video dễ lấy view và dễ làm lại nhất là cảnh biến hình hoặc mở ngăn kéo bí mật mà không lộ mặt, không cần lời thoại. Các kênh độc lập/DIY có lượng view đều nhất gồm Abby Askew (trung vị 75.500 view), Modern Builds (61.500 view), Q Line (23.000 view), THE FLIPPED PIECE (21.000 view), Living to DIY (19.000 view) và Shanty2Chic (8.700 view). Ngược lại, dạng review đồ Amazon nhỏ lẻ như khay đầu giường hay xe đẩy lưu trữ có view rất thấp.",
+    "cong_thuc": [
+     {
+      "ten": "Quay tay mở ngăn kéo bí mật, không lời thoại",
+      "vi_sao": "Giữ chân người xem nhờ tò mò muốn biết bên trong tủ có gì. Video chỉ quay tay thao tác mở ngăn bằng thẻ từ hoặc cơ chế trượt ẩn, không lộ mặt, không chữ hay watermark nên rất dễ tắt tiếng hoặc lồng tiếng lại.",
+      "vi_du": [
+       {
+        "id": "tMj9nAxGY8U",
+        "ten": "QLine Secret Agent Nightstand with hidden drawers",
+        "view": 232782
+       },
+       {
+        "id": "dZs2rig9EC8",
+        "ten": "Night Stand with Secret Locking Hidden Drawer",
+        "view": 126096
+       }
+      ]
+     },
+     {
+      "ten": "Quay liền mạch cảnh gấp gọn/biến hình nội thất",
+      "vi_sao": "Cảnh biến đổi từ tủ nhỏ thành bàn ăn 4 ghế hoặc sofa thành giường diễn ra trực quan, người xem chờ xem cơ chế hoạt động xong trông ra sao. Nhiều video quay gọn không cần lời thoại và sạch chữ; riêng các mẫu như bộ bàn ăn COMFOLD có đoạn intro logo cần cắt bỏ.",
+      "vi_du": [
+       {
+        "id": "iJspFqjfkFs",
+        "ten": "TEAK FOLDING SOFA BED #teakfurniture #foldingbed #sofabed #customisedfurniture #",
+        "view": 5300000
+       },
+       {
+        "id": "lPdexI6P05I",
+        "ten": "FOLDING DINING TABLE",
+        "view": 1300000
+       },
+       {
+        "id": "4Lk_p4L3I7s",
+        "ten": "COMFOLD Vinge - Folding Table 4 Seater Dining Set Space Saving Furniture Seating",
+        "view": 248879
+       }
+      ]
+     },
+     {
+      "ten": "Video 3D ngắn giới thiệu bàn trà nâng mặt giấu đồ",
+      "vi_sao": "Mở đầu ngay trong 3 giây đầu bằng cảnh mặt bàn tự nâng lên lộ ngăn chứa sách, sau đó là cảnh các bộ phận tự lắp ráp rất mượt và bắt mắt, không có người xuất hiện. Tuy nhiên bằng chứng còn mỏng vì đây là video ăn may đơn lẻ của kênh có trung vị rất thấp (12 view).",
+      "vi_du": [
+       {
+        "id": "qeElWCq3kG0",
+        "ten": "Adorshome | Lift Top Coffee & Work Table",
+        "view": 377478
+       }
+      ]
+     },
+     {
+      "ten": "Cải tạo đồ IKEA thành bàn làm việc hoặc cửa bí mật",
+      "vi_sao": "Bắt đầu bằng cảnh tĩnh một chiếc tủ gọn gàng rồi bất ngờ mở ra thành bàn làm việc hai màn hình hoặc lối đi sang phòng khác, không cần nghe lời vẫn hiểu ngay công năng. Dù vậy bằng chứng độ đều của kênh Jules Home Life còn mỏng (trung vị 3.800 view, suýt đạt chuẩn).",
+      "vi_du": [
+       {
+        "id": "N9cKfnwK0ds",
+        "ten": "IKEA BESTÅ sit stand murphy desk hack for small space",
+        "view": 76073
+       },
+       {
+        "id": "GdLlZnhvRc8",
+        "ten": "DIY Murphy Door with IKEA BILLY bookcase #ikeahack #diy #murphydoor",
+        "view": 197000
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Tủ đầu giường, tủ sách có ngăn hoặc cửa bí mật: Q Line giữ trung vị 23.000 view với các video 232.782 đến 638.650 view, Hattrick Jim đạt 126.096 view, định dạng không lời dễ cắt ghép.",
+     "Sofa giường và bàn ăn/bàn trà gấp gọn: Nhu cầu không gian nhỏ hút view lớn, nổi bật là TEAK FOLDING SOFA BED của WHITE OAK (5,3 triệu view, trung vị kênh 7.750 view) và nhóm lift top coffee table (72.294 đến 377.478 view).",
+     "DIY, cải tạo đồ gỗ nhỏ và kệ nổi: Có nhiều kênh Mỹ khỏe và đều view như Modern Builds (trung vị 61.500), THE FLIPPED PIECE (21.000), Living to DIY (19.000) và Shanty2Chic (8.700).",
+     "IKEA hack và giường/bàn gấp tường cho phòng nhỏ: Nhóm giường gấp (murphy bed) dài 22–38 giây có nhiều video 99.000 đến 771.114 view và hack tủ IKEA đạt 76.073–197.000 view, nhưng cần kiểm tra thêm độ đều view vì dữ liệu kênh còn mỏng."
+    ],
+    "nen_tranh": [
+     "Hãng nội thất lớn, kênh đã có TikTok hoặc kênh Nam Á: Resource Furniture (21.100 follower TikTok), HOMCOM, IKEA UK và Bob's Discount Furniture đều đã có TikTok nên rủi ro trùng nguồn; Furnishing BRO gốc Ấn Độ; video của Aosom còn chèn quảng cáo ứng dụng từ giây 14.",
+     "Review đồ Amazon giá rẻ như khay đầu giường, bàn trang điểm, ghế ottoman và xe đẩy lưu trữ: View quá yếu, tủ đầu giường kiểu Amazon chỉ đạt 200 đến 5.300 view, bàn trang điểm/ghế ottoman dưới 2.500 view và xe đẩy lưu trữ cao nhất 6.700 view.",
+     "Kênh chỉ có vài video ăn may nhưng view trung vị rất thấp: Expand Furniture có hit 26 triệu nhưng trung vị 2.550; Raakshit có hit 63,8 triệu nhưng trung vị 3.550; COMFOLD và Design Decor Ideas trung vị dưới 1.000; Adoreshome trung vị 12; Blisswood Limited chỉ 88 sub và trung vị 876."
+    ],
+    "so": {
+     "video": 780,
+     "kenh": 505,
+     "xem": 12,
+     "viec": 79
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UC_zQ777U6YTyatP3P1wi3xw",
+     "handle": "@nevertoosmall"
+    },
+    {
+     "cid": "UCf46HDrcomfGKWkKAkJ6-0g",
+     "handle": "@Simple_Vision"
+    }
+   ],
+   "gpt": {
+    "y": "239/558 kênh chưa xét, 52 lỗi đo, 204 ít view. Chưa xét kênh nào nên 0 đạt chưa phản ánh chất lượng. Đo lại kênh lỗi, kiểm Shorts bán nội thất nhỏ, giá USD, giao hàng Mỹ và số đăng ký thực tế.",
+    "tu": ""
+   },
+   "xong_luc": "2026-12-29T11:18:33"
   }
  ]
 }

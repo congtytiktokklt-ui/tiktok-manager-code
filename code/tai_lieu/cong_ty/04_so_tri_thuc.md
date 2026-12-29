@@ -30,6 +30,9 @@
 - 🔶 "Popular" thực ra đang đăng video mới nhất trước (từ 10–11/12 app nạp Shorts với view = 0). (22/12)
 
 ## Nick mới, nick đứng, nick bị bóp
+- 🔶 **0 view đi theo NICK/lô acc nhiều hơn theo kênh.** 2.455 lượt nick–kênh hai máy: 74 lượt chết (≥50% bài đầu <5 view), dồn theo lô (M1 27/11: 10/49, M2 03/12: 15/41). 26 kênh có nick chết mà ≥2 nick dùng: 24 kênh chạy bình thường ở nick khác. 5 bài đầu chết: ở lại kênh cũ 10/10 vẫn chết, đổi kênh 3/3 có view lại (quá ít). App không có cờ "trùng", chỉ có "không lên FYP". (29/12)
+- 🔶 **Nick mình trùng nhau: mất cơ hội nổ, không thấy gây 0 view.** 67 nick khoẻ, cùng nick: bài mà nick khác của mình đã đăng có 2,8% đạt ≥1k view, bài riêng 7,7%; <5 view 2,7% so 1,9%. Nguyên nhân: kho chỉ tránh kênh máy kia ĐANG dùng. Đã vá: `data/cham_kenh/da_dang.json` (cả cụm). (29/12)
+- ⚪ Video đã có người khác đăng trên TikTok có gây 0 view không: CHƯA ĐO ĐƯỢC, trang tìm video bật ô kéo hình chống robot sau vài lượt (dừng, không vượt). (29/12)
 - 🔶 Chờ ≥1 ngày sau gán kênh rồi 1 bài/ngày trong 7 ngày: bài đầu gần như không bị bóp (0–4% khi chờ ≥2 ngày; người dùng rút xuống 1 ngày 11/12).
 - ✅ Nick 7–10 ngày tuổi đứng im là thường. Nick đứng chỉ thoát khi có clip ≥1.000 view (41% so với 1,5%); đăng ≥12 video/tuần thì 40% có clip như vậy. (19/12)
 - 🔶 Cờ bóp trong 48 giờ đầu thường tự hết. Bị bóp hoặc 141: 1 bài/ngày trong 5–7 ngày, 18/19 nick hồi. (08/12, 11/12)

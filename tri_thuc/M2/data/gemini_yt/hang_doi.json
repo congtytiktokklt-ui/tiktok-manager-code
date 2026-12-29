@@ -14414,18 +14414,210 @@
   {
    "kieu": "chu_de",
    "noi_dung": "lời khuyên",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "nguoi_giao": "12prm",
    "luc": "2026-12-29 10:20:51",
-   "ket_qua": "Bước 4/4 · Đợt 2: Gemini xem video, 0/1 kênh",
-   "chay_luc": "2026-12-29T10:44:35"
+   "ket_qua": "Gemini tự lướt 761 video, làm 58 lượt tìm/mở/xem · Tìm 756 kênh · 41 kênh đã xét trước đây (8 qua lọc) · Bỏ 136 kênh ít view/ít Shorts · 75 kênh khác kiểu · Loại trước khi xem 11 · Xem video 1 · Đề xuất 0 · Chỉ tham khảo 0 · Lệch đề 1 · Chưa kiểm được 0 · Chưa đọc được 47 · Chưa tới lượt 445 · vidIQ góp 50 kênh, 0 kênh được đề xuất · Chưa xác nhận được kênh đúng đề.",
+   "chay_luc": "2026-12-29T10:44:35",
+   "ten_gon": "Lời khuyên cuộc sống",
+   "hop_luat": true,
+   "nhan_xet": "Chủ đề lời khuyên rất rộng (cuộc sống, tình cảm, sự nghiệp, tâm lý, thói quen), nên nghiên cứu các định dạng faceless như hoạt hình, minh họa, B-roll kèm chữ trên màn hình và cách đặt tiêu đề đánh vào tâm lý người xem Mỹ. Rủi ro khi tái sử dụng trên TikTok: nhiều Shorts lời khuyên thực chất là clip podcast/talking-head hoặc trích dẫn từ diễn giả, dễ bị hạn chế hoặc đánh giá trùng lặp/không phải nộ",
+   "tu_khoa": [
+    "life advice shorts",
+    "#lifeadvice #wisdom",
+    "best advice you will ever hear",
+    "harsh truths about life",
+    "daily advice for young adults",
+    "relationship advice shorts",
+    "career and mindset tips",
+    "things I wish I knew sooner",
+    "practical life tips animated",
+    "psychology advice shorts"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "it_view": 136,
+    "loai_tieu_de": 75,
+    "loi_do": 47,
+    "thieu_dai": 0,
+    "chua_do_dai": 0,
+    "ung_vien": 756,
+    "da_biet": 41,
+    "co_san": 8,
+    "chua_xet": 445,
+    "loai_som": 11,
+    "vidiq": 50,
+    "vidiq_dat": 0,
+    "da_xet": 1,
+    "dat": 0,
+    "tham_khao": 0,
+    "lech": 1,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 22
+   },
+   "bo_vi": [
+    {
+     "handle": "@VtoAMotivation",
+     "ly_do": "Video là hoạt hình hài kỳ lạ về người đàn ông đuổi cô gái gầy khỏi xe limo, không phải nội dung lời khuyên."
+    }
+   ],
+   "loai_som": [
+    {
+     "cid": "UCkUaT0T03TJvafYkfATM2Ag",
+     "handle": "@DailyStoic",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com%2F%40daily_stoic"
+    },
+    {
+     "cid": "UCaehsa75y02rDJW1oPom-Xw",
+     "handle": "@JimmyonRelationships",
+     "ly_do": "đã có TikTok @jimmyonrelationships (Jimmy Knowles, 2200000 follower, 906 video)"
+    },
+    {
+     "cid": "UCqvaXJ1K3HheTPNjH-KpwXQ",
+     "handle": "@principlesbyraydalio",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com%2F%40principlesbyraydalio"
+    },
+    {
+     "cid": "UCcE0I9hPJ06kiSaq_Fyu6xQ",
+     "handle": "@Ascendure",
+     "ly_do": "đã có TikTok @ascendure (Ascendure™, 191800 follower, 311 video)"
+    },
+    {
+     "cid": "UC5eAFEk3psF0mIDtKVsdl4Q",
+     "handle": "@thegrimnetwork",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@thegrim.network"
+    },
+    {
+     "cid": "UCKoeXneqNktkY1ijItuKFBQ",
+     "handle": "@EffortlessSwimming",
+     "ly_do": "đã có TikTok @effortlessswimming (Effortless Swimming, 116800 follower, 814 video)"
+    },
+    {
+     "cid": "UCGT_BYcMHygJYqYWZjGx68A",
+     "handle": "@connectwithgrowth",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@connectwithgrowth"
+    },
+    {
+     "cid": "UC4PNRquA4lpoG0vBrUsPyFw",
+     "handle": "@TrueFramesVisuals",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCPTG2g9HCa6aJTGjtHM3MAQ",
+     "handle": "@WAHMagicTales",
+     "ly_do": "ít video (30)"
+    },
+    {
+     "cid": "UCnDjcrg2au8guYYOnc6XZxA",
+     "handle": "@Janyl-o8r",
+     "ly_do": "ít video (33)"
+    },
+    {
+     "cid": "UCbyZDwTJjwFP28Sznqz5qYQ",
+     "handle": "@Tom.Bidgood",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@tombidgood"
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [],
+   "bai_hoc": {
+    "tom_tat": "Trong ngách lời khuyên không lộ mặt, đa số kênh lớn đã có TikTok sẵn và 92 kênh nhỏ bị loại do median dưới 5K hoặc thiếu 30 Shorts (thêm 55 kênh lệch chủ đề), nên hiện chưa chốt được kênh nào đạt đủ chuẩn an toàn để bê nguyên về. Hai hướng sáng nhất và đã xem video trực tiếp là hoạt hình 2D ẩn dụ không lời thoại (AnimatedAnna, 416K sub, median 182K view, 30/30 Shorts) và slide meme Wojak kèm chữ ngắn nhạc lo-fi (Soyology, 3.36K sub, median 18.5K view, 29/30 Shorts). Bằng chứng hiện vẫn còn mỏng vì mới xem được trực tiếp 2 video và cả 3 kênh nổi bật nhất (AnimatedAnna, Soyology, illneas) đều chưa kiểm tra trùng TikTok.",
+    "cong_thuc": [
+     {
+      "ten": "Hoạt hình 2D ẩn dụ bài học sống không lời thoại (30 giây)",
+      "vi_sao": "Trong video \"Some People Don’t Want To Be Saved Part 2\" của AnimatedAnna (23M view, 30s), mở đầu ngay bằng cảnh nhân vật xanh lá rồi xanh dương nhảy hụt xuống vực trong tiếng nhạc kịch tính, còn bên cạnh có sẵn ván gỗ nhưng không ai dùng. Video giữ chân nhờ người xem chờ xem khi nào có ai nhận ra tấm ván, trước khi nhâ",
+      "vi_du": [
+       {
+        "id": "4-V-oJnG6LM",
+        "ten": "Some People Don’t Want To Be Saved Part 2 (Original Animation Meme) #shorts #fun",
+        "view": 23000000
+       },
+       {
+        "id": "8DwhNiHZ4Jg",
+        "ten": "The Power of Stepping Away (Original Animation Meme) #animation #story #short #s",
+        "view": 92486608
+       }
+      ]
+     },
+     {
+      "ten": "Slide meme Wojak kèm chữ ngắn và nhạc lo-fi",
+      "vi_sao": "Trong video \"25 Life Lessons You Learn the Hard Way\" của Soyology (307K view, 122s), 3 giây đầu hiện tiêu đề trắng trên nền đen \"Nobody Is Coming to Save You\" cạnh mặt meme Wojak khóc gào và dòng chữ \"Not your crush. Not a rich uncle. It's you. It was always you.\" Bố cục nền trắng, chữ in đậm từ khóa dễ đọc, không có g",
+      "vi_du": [
+       {
+        "id": "B3mtjTTOaDQ",
+        "ten": "25 Life Lessons You Learn the Hard Way",
+        "view": 307000
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Hoạt hình 2D ẩn dụ bài học cuộc sống không lời thoại: theo hướng của AnimatedAnna (UAE, 416K sub, median 182K view, 30/30 Shorts), nhiều video đạt 1M–23M view, nhưng cần kiểm tra trùng TikTok trước khi làm.",
+     "Slide meme Wojak về bài học xương máu và sự cô đơn: theo hướng của Soyology (Mỹ, 3.36K sub, median 18.5K view, 29/30 Shorts), không cần giọng đọc; dữ liệu mới xác nhận trên 1 video xem trực tiếp.",
+     "Lời khuyên tuổi 20 và tự sự ngắn: illneas (Hy Lạp, 32.7K sub, median 22K view, 41/55 Shorts) có các bài đều 170K–351K view, nhưng chưa xem video trực tiếp và chưa rà soát TikTok nên bằng chứng còn mỏng.",
+     "Lời khuyên và câu nói từ người già không lộ mặt: Intellect Of The Ages có video đạt 60K–1.9M view, nhưng cần kiểm tra thêm vì chưa có đủ số liệu xem trực tiếp và chưa rà soát trùng TikTok."
+    ],
+    "nen_tranh": [
+     "Kênh lớn đã có TikTok sẵn: Ascendure (60/60 Shorts, median 14.5K, TikTok 191800 follower), Daily Stoic, Jimmy on Relationships (TikTok 2200000 follower), THE GRIM, Principles by Ray Dalio, Connect with Growth, Effortless Swimming và Tom Bidgood đều có nguy cơ trùng nguồn cao.",
+     "Kênh ảo view do 1 bài nổi bật hoặc nền yếu: AJ's Life có 1 bài 13.6M view nhưng phần còn lại chỉ 5.9K–27K; các kênh stoic AI nhỏ chỉ 23–666 view; Valorian (median 286, lệch trái cây); cheem.2 (median 2.45K); Project Better Self (11/34 Shorts); WAH Magic Tales (chỉ 30 video) và Janyl-o8r (33 video).",
+     "Tìm kiếm từ khóa quá rộng dễ lẫn rác: \"how to ruin your life\" toàn ra MV ca nhạc, còn nhóm hoạt hình meme và \"life lessons animation\" lẫn nhiều kênh Ấn Độ/Nam Á (Toon Taxi, lostsaml, TrueFramesVisuals) hoặc lệch sang game/hài công sở (PumToons, Dark_Tales)."
+    ],
+    "so": {
+     "video": 761,
+     "kenh": 553,
+     "xem": 2,
+     "viec": 58
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UCPmfPl-BsCd3wmE8i45LAoA",
+     "handle": "@SimonSinek"
+    },
+    {
+     "cid": "UC74bcC7aGRNz4KoRpJsJNEw",
+     "handle": "@Nicktoons"
+    },
+    {
+     "cid": "UCkJEpR7JmS36tajD34Gp4VA",
+     "handle": "@Psych2go"
+    },
+    {
+     "cid": "UCjx4dQ_vkAJ66irqxvhjfIA",
+     "handle": "@lifedoodlesshort"
+    },
+    {
+     "cid": "UCL_f53ZEJxp8TtlOkHwMV9Q",
+     "handle": "@JordanBPeterson"
+    },
+    {
+     "cid": "UCL2hOcfXAxD44bGz0JIf-dA",
+     "handle": "@WatchDataVerified"
+    },
+    {
+     "cid": "UCahRghBkidF24RvCXLL4ezA",
+     "handle": "@KotteAnimation"
+    },
+    {
+     "cid": "UCsooa4yRKGN_zEE8iknghZA",
+     "handle": "@TEDEd"
+    }
+   ],
+   "gpt": {
+    "y": "445/756 kênh chưa xét, chỉ 1 kênh đã xét và lệch chủ đề. Chưa đủ căn cứ kết luận từ khóa kém. Kiểm mẫu ngẫu nhiên 30 kênh chưa xét, đối chiếu nội dung Shorts, tỷ lệ người xem Mỹ và số đăng ký thực tế.",
+    "tu": ""
+   },
+   "xong_luc": "2026-12-29T11:07:21"
   },
   {
    "kieu": "chu_de",
    "noi_dung": "bán đồ nội thất nhỏ",
-   "trang_thai": "cho",
+   "trang_thai": "dang_chay",
    "nguoi_giao": "noi_bo",
-   "luc": "2026-12-29 10:21:19"
+   "luc": "2026-12-29 10:21:19",
+   "ket_qua": "Bước 2/4 · Gemini lướt YouTube, vòng 2/3 · đã thấy 457 video, 305 kênh",
+   "chay_luc": "2026-12-29T11:07:22"
   }
  ]
 }

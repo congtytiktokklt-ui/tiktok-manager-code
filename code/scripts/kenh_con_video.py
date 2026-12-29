@@ -56,6 +56,21 @@ def ngay_ra(cid):
             re.findall(r"<entry>.*?<yt:videoId>(.*?)</yt:videoId>.*?<published>(.*?)</published>", x, re.S)]
 
 
+def ngay_du_phong(ids):
+    """29/12: trang RSS cua YouTube tra 503 ca buoi → nick het video bi 'giu kenh' mai (#255 #409). Doc ngay 3 Shorts dau tab (moi nhat) bang yt-dlp.
+    Chi dung khi CA 3 doc duoc va deu cu hon 30 ngay (kenh nghi that). Con lai → None = chua ro, giu kenh nhu cu."""
+    from ap_dung_2110 import YT
+    ra = []
+    for i in ids[:3]:
+        try:
+            r = subprocess.run([YT, "--print", "%(upload_date)s", "--no-warnings", "-q", "--skip-download", f"https://www.youtube.com/watch?v={i}"],
+                               capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=120, creationflags=0x08000000)
+            ra.append((i, dt.datetime.strptime(r.stdout.strip(), "%Y%m%d").replace(tzinfo=dt.timezone.utc)))
+        except Exception: return None
+    gan = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=30)
+    return ra if ra and all(n < gan for _, n in ra) else None
+
+
 def nhip(ds, ids, bay=None):
     """So video/ngay kenh ra trong 30 ngay qua, chi tinh dung loai nick dang (co trong ids)."""
     bay = bay or dt.datetime.now(dt.timezone.utc)
@@ -91,7 +106,9 @@ def xem(pid):
     if not goc: return {"het": False, "ly_do": f"không nhận ra link kênh cũ {r[0]!r}"} if r[0] else {"het": True, "ly_do": "nick chưa có kênh"}
     ids, cid = doc_kenh(goc, {"short": ("shorts",), "video": ("videos",)}.get(r[1], ("shorts", "videos")))
     if ids is None: return {"het": False, "ly_do": "không đọc được kênh cũ trên YouTube, lượt sau xem lại"}
-    return ket_luan(cho, len(json.loads(r[2] or "[]")), ids, biet, ngay_ra(cid) if cid else None)
+    ds_ngay = ngay_ra(cid) if cid else None
+    if ds_ngay is None and r[1] == "short" and cho + len([i for i in ids if i not in biet]) < DU: ds_ngay = ngay_du_phong(ids)
+    return ket_luan(cho, len(json.loads(r[2] or "[]")), ids, biet, ds_ngay)
 
 
 if __name__ == "__main__":

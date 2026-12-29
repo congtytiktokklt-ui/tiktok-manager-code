@@ -5,6 +5,7 @@
    24/12: 7 ngay 13 lan ngung dang thi 11 lan tu het trong 30 phut → khong bao. Bo han tin "loi tai keo dai / da giam".
 6. Ca 2 may cung mat dien: canh_ngoai.py (Cloudflare) bao thay; o day chi giu danh sach dien thoai cua no cho moi.
 4. Tong ket sang 7h15 (1 tin gop ca cum, may phu trach gui). 5. Nick tu 500 follow gap chuyen (canh_nick_ngon).
+7. 29/12: may co 'tu_khoi_dong_app' (may.json) → tu khoi dong lai APP khi treo / 60 phut khong bai (khoi_dong_lai.py).
 3. Viec moi o "Can quyet" cua may nay → thong bao day (24/12, nguoi dung duyet). 23h–7h giu lai, 7h bao gop.
 
     py -X utf8 scripts/canh_dang.py           # THU: chi in se lam gi

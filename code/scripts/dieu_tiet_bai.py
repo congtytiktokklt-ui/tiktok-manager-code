@@ -156,7 +156,7 @@ if __name__ == "__main__":
     # 08/12 (nguoi dung duyet ke hoach 10k): sau dieu tiet -> luat tang bai (qua 7 ngay sach len 2, ngoi sao T len 3).
     # 19/12: BO doi_kenh_tu_dong khoi day (08:10 luot xem chua do xong → gan nhu 0 nick/ngay; task 20' cat giua chung)
     #        → task rieng "doi kenh nick cham 10h40 14h40" (scripts/tac_vu_cum.json). Loi o day khong lam hong dieu tiet.
-    for _ten in ("tang_bai",):
+    for _ten in ("cho_song", "tang_bai"):   # 29/12: cho_song truoc de tang_bai thay nick vua bat len
         try:
             __import__(_ten).main("--that" in sys.argv)
         except Exception as _loi:

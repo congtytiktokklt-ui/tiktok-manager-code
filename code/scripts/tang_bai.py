@@ -105,12 +105,13 @@ def main(that=None):
     if that:
         json.dump({"cap_nhat": f"{dt.datetime.now():%Y-%m-%dT%H:%M}", "muc": {str(k): v for k, v in sorted(muc.items())}},
                   open(os.path.join(DA, "data", "ngoi_sao_muc.json"), "w", encoding="utf-8"), indent=0)
+    import cho_song; cho = cho_song.dang_cho()   # 29/12: nick im lau giu 1 bai/ngay toi khi co bai >= 1.000 view
     viec = []
     for p in ung:
         n = len(lich[p])
         if p in muc:
             if n < muc[p] and sach(p): viec.append((p, muc[p], f"ngôi sao {muc[p]} bài"))
-        elif n == 1 and sach(p): viec.append((p, 2, "qua 7 ngày sạch"))
+        elif n == 1 and p not in cho and sach(p): viec.append((p, 2, "qua 7 ngày sạch"))
     print(f"Nguồn {tep}. Ngôi sao: {len(g['nick'])} (T {sum(1 for x in g['nick'] if x['nhom'] == 'T')}). Sẽ thêm khung: {len(viec)} nick")
     host, cu = them_gio.du_lieu(); hs = xep_gio.he_so_gio()[0]
     for p, tong, ly in viec:

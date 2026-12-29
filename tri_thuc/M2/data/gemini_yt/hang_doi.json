@@ -12832,7 +12832,12 @@
     "y": "Còn 178/289 kênh chưa xét, chỉ 8/30 kênh đã xét đạt. Có 3 cờ rủi ro. Cần kiểm thêm các kênh chưa xét, xác minh tỷ lệ khán giả Mỹ và số người đăng ký thực tế, không suy từ lượt xem.",
     "tu": ""
    },
-   "xong_luc": "2026-12-28T15:54:21"
+   "xong_luc": "2026-12-28T15:54:21",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "8/30 kênh đạt nhưng trộn nhiều ngách: 3 kênh là gạch đồ chơi, tên gần giống nhau, 2 kênh có tên tiếng Bồ và Tây Ban Nha; xem kỹ 0 video. Nhóm xếp hạng của mình ở M1 mới 2/4 nick tăng, xem trung vị 91. Có 3 kênh khác nhau cùng một ngách và người xem Mỹ thì mới đổi ý.",
+    "luc": "2026-12-29 15:46"
+   }
   },
   {
    "kieu": "chu_de",
@@ -13996,7 +14001,12 @@
     "y": "105/198 kênh chưa xét (53%), 4/15 kênh đã xét gặp lỗi Gemini, chỉ 3/15 đạt. Xét lại 4 kênh lỗi, kiểm tra 105 kênh còn lại và xác minh tỷ lệ người xem tại Mỹ. Chưa có dữ liệu follow.",
     "tu": ""
    },
-   "xong_luc": "2026-12-28T23:06:32"
+   "xong_luc": "2026-12-28T23:06:32",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "Chỉ 3/15 kênh đạt, 4/15 lỗi chấm, và @CookedCompilations đã tính ở lần lướt trước. Mẹo sống của mình có 21/36 nick tăng nhưng chỉ 0,18 follow/1.000 xem (5 nick), thấp nhất bảng. Chưa có số cho ngách Tesla và ảo giác vật lý.",
+    "luc": "2026-12-29 15:46"
+   }
   },
   {
    "kieu": "chu_de",
@@ -14212,7 +14222,12 @@
    "gpt": {
     "bo": "đủ lượt hôm nay"
    },
-   "xong_luc": "2026-12-28T23:43:07"
+   "xong_luc": "2026-12-28T23:43:07",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "0/11 kênh đạt nhưng cả 11 lần chấm đều do Gemini lỗi, nên là chưa đo được chứ không phải ngách kém; mới xem kỹ 2 video. Nick quân đội của mình có 56/80 nick tăng, nhưng chưa tách riêng được mảng hài. Cần chấm lại 11 kênh, có từ 3 kênh đạt thì mới thử.",
+    "luc": "2026-12-29 15:46"
+   }
   },
   {
    "kieu": "chu_de",

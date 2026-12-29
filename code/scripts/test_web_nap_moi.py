@@ -50,5 +50,11 @@ class NapMoi(unittest.TestCase):
         self.assertEqual(self.lay("/loi")[0], 404)
         os.utime(self.tep, (time.time() - 100,) * 2); s, b = self.lay("/them"); self.assertEqual(s, 200); self.assertIn("Thêm".encode(), b)
 
+    def test_doi_tep_tinh_so_cung_nap_lai_web(self):
+        import kho_chung
+        t = kho_chung.tep_web_dung()
+        for x in ("thi_dua", "phat_hien", "so_thi_nghiem", "web_nay", "cum"): self.assertIn(f"scripts/{x}.py", t)
+        self.assertNotIn("scripts/don_rac.py", t)
+
 
 if __name__ == "__main__": unittest.main()

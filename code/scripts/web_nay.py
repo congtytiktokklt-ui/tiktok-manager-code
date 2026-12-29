@@ -160,23 +160,32 @@ def rut_gon(live: dict) -> dict:
     dn = live.get("dang_nay") or {}
     return {"ngay_quet": k.get("ngay_quet"), "fl": b.get("rong"), "len": b.get("tang"), "k1": k["tren"] + k["dung"] if k else None,
             "k10": dich.get("dat") if dich.get("doc") else None, "dich": dich.get("dich"), "con": dich.get("con"),
+            "nhip": {a: dich.get(a) for a in ("doc", "bat", "ngay", "du", "kip", "thu", "han")},
+            "thieu_bai": (dh.get("bu") or {}).get("thieu"),
             "ok": dn.get("ok"), "loi": dn.get("loi"), "gan_ok": n.get("ok"), "gan": n.get("tong"), "cho": sc.get("cho"), "loi_top": (dh.get("top") or [None])[0],
             "quyet": sum(isinstance(v, dict) and v.get("loai") == "quyet" for v in (live.get("cho_duyet") or {}).values())}
 
 
 def may_nay() -> dict:
     import cum, nhat_ky_song, web_app
-    return {"ma": cum.may_nay()["ma_may"], "luc": time.time(), **rut_gon(web_app.live()), **du_lieu(), "nk": nhat_ky_song.du_lieu()}
+    try:
+        import gpt_chu_dong
+        hq = gpt_chu_dong.hieu_qua()
+    except Exception: hq = {}
+    return {"ma": cum.may_nay()["ma_may"], "luc": time.time(), **rut_gon(web_app.live()), **du_lieu(), "nk": nhat_ky_song.du_lieu(), "hq": hq}
 
 
 def _hoi(m: dict) -> dict | None:
     try:
         from duong_noi import lay
         d = json.loads(lay(m["dia_chi"], "/app/api/nay", 15)[0])
-        if "ma" not in d:   # may kia chua nhan ban moi → lay so tu /live
-            v = json.loads(lay(m["dia_chi"], "/app/api/live", 15)[0])
-            if (v.get("may") or {}).get("ma_may") != m["ma"]: return None
-            d = {"ma": m["ma"], **rut_gon(v), **d}
+        if "ma" not in d or "nhip" not in d:   # may kia chua nhan ban moi → lay so tu /live
+            try:
+                v = json.loads(lay(m["dia_chi"], "/app/api/live", 15)[0])
+                if (v.get("may") or {}).get("ma_may") != m["ma"]: return None
+                d = {"ma": m["ma"], **rut_gon(v), **d}
+            except Exception:
+                if "ma" not in d: return None
         return {**d, "luc": time.time()} if d["ma"] == m["ma"] else None
     except Exception: return None
 
@@ -271,6 +280,35 @@ JS_CHAY = "\nveNay();tai();document.addEventListener('visibilitychange',tai);\n"
 
 JS = JS_CH + r"""
 const soVoi=vt=>{const c=cot(vt),a=c[c.length-1],b=c[c.length-2];if(!a||!b||!a.v||!b.v||a.thieu.length||b.thieu.length||a.d!==homNay())return '';const p=Math.round(100*(a.v/b.v-1));return Math.abs(p)<1?'<em>bằng hôm qua</em>':`<em>${p>0?'▲':'▼'} ${f(Math.abs(p))}% so với hôm qua</em>`};
+function hieuQua(){
+ const co=ds().filter(x=>x?.nhip?.doc>0&&Date.now()/1000-x.luc<1500),ng=co.map(x=>x.nhip.ngay).sort().pop();
+ const may=co.filter(x=>x.nhip.ngay===ng),sum=k=>may.reduce((a,x)=>a+x.nhip[k],0),du=sum('du');
+ const phamvi=may.length===MA.length?'':(' · chỉ '+may.map(x=>e(x.ma)).join(', '));
+ const tim=may.find(x=>x.ma==='M1'&&x.hq?.tim)||may.find(x=>x.hq?.tim),t=tim?.hq.tim;
+ const roi=may.filter(x=>x.nhip.thu?.so>2||x.nhip.thu?.trung>0);
+ if(!may.length)return '';
+ return `<section class="the"><h2>Tiến độ tới 10.000 follow</h2>
+ <b>${du?f(sum('kip'))+' / '+f(du)+' nick đủ nhịp':'Chưa đủ số để tính nhịp'}</b> đến ${ngv(may[0].nhip.han)}${phamvi}
+ <div class="nho">Ngày ${ngv(ng)} · Đọc được ${f(sum('doc'))}/${f(sum('bat'))} nick đang chạy, bỏ nhóm buff. Dùng mức tăng chậm hơn giữa 3 ngày gần nhất và 4 ngày trước đó. Đà tăng có thể đổi.</div>
+ ${roi.map(x=>`<p class="canh">${e(x.ma)} có ${f(x.nhip.thu.so)} thử nghiệm, ${f(x.nhip.thu.trung)} nick trùng nhóm. Cần tách nhóm trước khi kết luận.</p>`).join('')}
+ <button class="them" data-mo="hieuqua" aria-expanded="${!!mo.hieuqua}">${mo.hieuqua?'Thu gọn':'Xem hiệu quả từng việc và cách điều hành'}</button>
+ ${mo.hieuqua?`<div style="line-height:1.55">
+ <h3>Vận hành · 12:00</h3>
+ ${may.map(x=>{const b=x.thieu_bai;return `<p><b>${e(x.ma)}</b> · ${b?f(b.bai)+' bài còn thiếu trên '+f(b.nick)+' nick có lỗi hôm nay. '+f(b.chua_bu)+' nick chưa thử bù.':'Chưa đo được số bài còn thiếu.'}</p>`}).join('')}
+ <p>Ưu tiên nguyên nhân làm thiếu nhiều bài nhất. Đối chiếu lại sau lần đăng kế tiếp. Một bài thử lại ba lần vẫn chỉ có thể thiếu một bài. <a href="/chi-tiet">Xem máy</a></p>
+ <h3>Tìm kênh · 7 ngày kể cả hôm nay</h3>
+ ${t?`<p>Sổ tìm trên ${e(tim.ma)} có <b>${f(t.ra)}/${f(t.luot)} lượt ra đề xuất</b>, ${f(t.kenh)} kênh khác nhau. Claude đã phản biện ${f(t.phan_bien)} lượt. ${t.da_dem?f(t.chua_do)+' lần chưa đo được kênh trong '+f(t.da_dem)+' lượt có ghi lỗi đo.':'Chưa có thống kê lỗi đo.'}</p>
+ <p>${t.gpt?'Đề ChatGPT có '+f(t.gpt_ra)+'/'+f(t.gpt)+' lượt ra kênh.':'Chưa có lượt hoàn tất từ đề ChatGPT.'} Chỉ tính lượt đã xong có thống kê.</p>`:rong}
+ <p>22:30 ChatGPT chọn ngách và từ khóa khi sẵn sàng. Gemini kiểm video. 15:30 Claude tìm lý do bác bỏ dựa trên nhiều kênh khác nhau. Sau khi bạn chọn, xem số nick tăng follow trong 7 ngày. Chỉ so tác động khi có nhóm cùng tuổi, chủ đề và thời điểm. <a href="/nghien-cuu?muc=gm">Xem kênh</a></p>
+ <h3>Sửa lỗi và nâng cấp · 7 ngày</h3>
+ ${may.map(x=>{const s=x.hq?.sua,n=x.hq?.nang;return `<p><b>${e(x.ma)}</b> · ${s?f(s.goi)+' việc đã giao, '+f(s.bao)+' báo đã sửa, '+f(s.het)+' hết cảnh báo khi đo lại.':'Chưa có sổ sửa lỗi.'} ${n?'Bản soạn trong kỳ có '+f(n.ap)+' đã áp dụng, '+f(n.cho)+' chờ duyệt, '+f(n.hong)+' không qua kiểm và '+f(n.lui)+' đã quay lại bản cũ.':'Chưa có sổ nâng cấp.'}</p>`}).join('')}
+ <p>ChatGPT viết mã và bài thử khi đủ căn cứ. Claude kiểm tình huống ngược lại. Bản nâng cấp lúc 01:10 phải qua kiểm và chờ bạn duyệt. Khi đánh giá, thử cùng một việc trên điện thoại trước và sau, đếm lần bấm, thời gian và lỗi. <a href="/can-quyet">Cần quyết</a></p>
+ <h3>Ba bài học từ cách Elon Musk làm việc</h3>
+ <p><b>Ai cần bước này?</b> Ở <a href="https://www.elonmuskarchive.org/video/starbase-tour-with-everyday-astronaut-part-1-202" target="_blank" rel="noopener noreferrer">Starbase</a>, Musk yêu cầu truy từng yêu cầu về một người cụ thể. Với mỗi việc ở đây, người phụ trách cần chỉ ra quyết định nào sẽ đổi khi có kết quả. Bỏ bước thừa, làm gọn, rút ngắn thời gian kiểm, cuối cùng mới tự động hóa.</p>
+ <p><b>Gỡ chỗ kẹt.</b> Khi sản xuất <a href="https://www.cbsnews.com/losangeles/news/how-and-why-elon-musk-replaced-robots-with-people/" target="_blank" rel="noopener noreferrer">Model 3</a>, Tesla tháo hệ thống băng chuyền quá phức tạp. Nếu tìm ra hàng trăm kênh mà ít kênh tới bước xem video, hãy xem chúng rơi ở bước nào trước khi tăng lượt tìm.</p>
+ <p><b>Định nghĩa rõ thành công.</b> Sau nhiều lần thất bại, <a href="https://nssdc.gsfc.nasa.gov/spacewarn/spx659.html" target="_blank" rel="noopener noreferrer">Falcon 1</a> vào quỹ đạo ngày 28/9/2008. Tải thử vẫn không tách khỏi tầng hai. Tương tự, ở đây cần tách ba kết quả riêng — tác vụ chạy xong, bài đăng lên và nick tăng follow.</p>
+ <p>Đánh giá nhân viên theo kết quả họ có thể tác động và cách họ phát hiện sai. Ghi một người chịu trách nhiệm, số ban đầu, ngày đo lại và điều kiện dừng. Chưa đủ mẫu hoặc trùng nhóm thì chưa nhân rộng.</p>
+ </div>`:''}</section>`}
 function s1(){const o=(k,ten,t,ss='')=>{const x=tong(k);return `<div><b>${t(x.v)}</b><span>${ten}${x.rieng}</span>${ss}</div>`},d=ds().find(x=>x?.dich),ng=ds().map(x=>x?.ngay_quet).filter(Boolean).sort()[0],l=tong('len').v;
  return `<section class="the tong"><div class="kpi2">${o('fl','follow tăng trong ngày',cong,soVoi(1))}${o('xem_tang','lượt xem trong 24 giờ',cong,soVoi(2))}${o('k1','nick đạt 1.000 follow',f)}${o('k10','nick đạt 10.000 follow',v=>f(v)+(d?'/'+f(d.dich):''))}</div>
  <div class="ghi">${!ng?'Đang chờ số quét sáng nay':(ng===homNay()?'Quét sáng nay':'Quét ngày '+ngv(ng))+(l==null?'':' · '+f(l)+' nick tăng')}${d?.con>=0?' · còn '+f(d.con)+' ngày tới đích':''}</div></section>`}
@@ -306,7 +344,7 @@ function s4(){const no=chon.vd==='no',l=gopTop(chon.vd,no?'tang':'xem');
  return `<section class="the"><h2>Video nhiều lượt xem nhất</h2>${nut('vd',[['no','Đang lên'],['tong','Từ trước tới nay']])}<div>
  ${l.slice(0,5).map((x,i)=>hVid(x,i,no)).join('')||rong}</div><a class="them" href="/nick?nhom=${chon.vd}">Xem tất cả video</a></section>`}
 function veNay(){const t=ds().map(d=>d?.luc).filter(Boolean);if(!t.length)return;
- dat('#s1',s1());dat('#s6',s6());dat('#s2',s2());dat('#s5',s5());dat('#s3',s3());dat('#s4',s4());document.getElementById('luc').textContent=gio(Math.max(...t))}
+ dat('#s1',s1()+hieuQua());dat('#s6',s6());dat('#s2',s2());dat('#s5',s5());dat('#s3',s3());dat('#s4',s4());document.getElementById('luc').textContent=gio(Math.max(...t))}
 """
 
 JS_NICK = JS_CH + r"""

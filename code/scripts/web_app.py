@@ -414,6 +414,7 @@ main{overflow-wrap:anywhere}main>.chon,main>#noi{max-width:1180px;margin-inline:
 .gm form input{display:block;width:100%;box-sizing:border-box;min-height:48px;padding:10px 12px;border:1px solid #94a3b8;border-radius:10px;font-size:16px;margin:8px 0}
 .gm form .nut{width:100%;min-height:48px;font-size:16px}#gm_tb:not(:empty){margin-top:10px;font-size:14px;color:#0f172a}
 .gm .nut{min-height:44px;cursor:pointer}.gm .nut:disabled{opacity:.55}.gm-k{padding:12px 0;border-top:1px solid #f1f5f9;line-height:1.5}.gm h2+.gm-k,.gm h2+.gm-v{border-top:0}
+.gm-k b>a{display:inline-block;min-height:44px;padding:9px 0;overflow-wrap:anywhere;max-width:100%}
 .gm-ul{margin:4px 0;padding-left:20px;line-height:1.5}.gm-nut{display:flex;gap:8px}.gm-nut .nut{flex:1}.gm-v{border-top:1px solid #f1f5f9}.gm summary{min-height:48px;line-height:1.6}
 """
 
@@ -464,6 +465,11 @@ function gmPB(x){
  const g=x.gpt,t=x.thong_ke;
  const a=g?.y?`<div class="gm-k"><b>ChatGPT góp ý</b><div>${e(g.y)}</div>${g.tu?`<div class="nho">Gợi ý tìm thêm · ${e(g.tu)}</div>`:''}</div>`:g?.bo?`<div class="nho">Chưa có ý kiến ChatGPT · ${e(g.bo)}</div>`:'';
  const ds=t?[['lệch đề',t.lech],['chưa xem được',t.gemini_loi],['thiếu mẫu trên 1 phút',t.thieu_dai],['chưa đo được độ dài',t.chua_do_dai],['chưa đọc được kênh',t.loi_do],['không qua kiểm nguồn',t.loai_som],['chưa tới lượt',t.chua_xet]]:[];
+ if(t?.ly_do_do){
+  ds.push(['ít bài',t.it_bai],['ít lượt xem',t.it_view],['khác kiểu tiêu đề',t.loai_tieu_de]);
+  const l=t.ly_do_do;
+  ds.splice(4,1,['bị giới hạn',l.chan],['quá giờ sau khi thử lại',l.qua_gio],['không có mẫu Shorts',l.rong],['thiếu số xem',l.thieu_view],['sai định dạng',l.dinh_dang],['lỗi đọc khác',l.khac]);
+ }
  return (t?`<div class="nho">Đã xét video của ${f(t.da_xet)} kênh${ds.filter(a=>a[1]>0).map(a=>' · '+f(a[1])+' '+a[0]).join('')}</div>`:'')+a+gmClaude(x)
 }
 let GMLoc='tatca';
@@ -495,7 +501,8 @@ function veGM(ds){
    :x.kieu==='kenh'&&!x.thong_ke?`<span class="nhan n-ngang">đã xem kênh</span>`
    :`<span class="nhan n-ngang">Chưa có kênh dùng được</span>${tk.length?` <small>${tk.length} kênh để tham khảo</small>`:''}`;
   return `<details class="gm-v" data-k="gmv-${e(k)}"><summary><span><b>${e(x.ten_gon||x.noi_dung)}</b><br>${x.tu_chon?'<small>Máy tự chọn · </small>':''}${kl} <small>· ${gmGio(x.xong_luc||x.luc)}</small></span></summary>
-  ${x.tu_chon?`<div class="nho">Máy tự chọn. ${e(x.tu_chon.vi_sao)}.</div>`:''}${gmPB(x)}${gmDung(x)}
+  ${x.tu_chon?`<div class="nho">Máy tự chọn. ${e(x.tu_chon.vi_sao)}.</div>`:''}
+  ${x.de_gpt?`<div class="gm-k"><b>ChatGPT đề xuất</b><div>${e(x.de_gpt.vi)}</div><div class="nho">${e((x.de_gpt.tu||[]).join(' · '))}</div></div>`:''}${gmPB(x)}${gmDung(x)}
   ${(x.kenh_mau||[]).map(c=>gmKenh(c,null,'Kênh bạn gửi'+(c.vuong?.length?'. Không dùng thẳng được: '+c.vuong.join('; '):''))).join('')}
   ${dat.map(c=>{const y=khs.get(c.cid);return y&&gmCho(y)&&y.so?gmThe(y):gmKenh(c,y,(c.bang_chung||[])[0])}).join('')}
   ${tk.length?`<h3>Để tham khảo, không đăng được</h3>${tk.map(c=>gmKenh(c,null,c.ly_do)).join('')}`:''}
@@ -832,7 +839,7 @@ let NC={};const anhNC=(g,ma,t)=>`<a href="${g}/app/api/nang-cap-anh?ma=${ma}&ten
 function taiNC(){if(!ADMIN)return;Promise.all(DS_MAY.map(m=>fetch(m.goc+'/app/api/nang-cap',{cache:'no-store',redirect:'manual'}).then(r=>r.ok?r.json():null).then(d=>{if(d)NC[m.ma]=d}).catch(()=>{}))).then(()=>tai())}
 const theNC=x=>{const cho=ADMIN&&!NC[x.m.ma],n=NC[x.m.ma]?.cho?.[x.nc]||(cho?{ten:x.viec.replace('Bản nâng cấp mới: ',''),vi_sao:x.de_xuat}:{}),o=(t,k)=>`<div><b>${t}</b><p>${cho?'Đang mở…':e(n[k])}</p>${cho?'<i class="cho"></i>':n.anh?anhNC(x.m.goc,x.nc,k):''}</div>`;
  return `<div class="the"><div class="nho">🌙 Máy tự soạn đêm ${e(x.nc.slice(0,2)+'/'+x.nc.slice(2,4))}, chưa áp dụng</div><div style="margin:4px 0 6px"><b>${e(n.ten||x.viec)}</b></div><div class="nho">Vì sao: ${e(n.vi_sao||x.de_xuat)}</div>${n.ten?`<div class="nc2">${o('Trước','truoc')}${o('Sau','sau')}</div>${n.rui_ro?`<div class="nho">Cần để ý: ${e(n.rui_ro)}</div>`:''}`:''}
- ${n.gpt?.y?`<p><b>ChatGPT góp ý</b><br>${e(n.gpt.y)}</p>`:n.gpt?.bo?`<p>Chưa có ý kiến ChatGPT · ${e(n.gpt.bo)}</p>`:''}
+ ${n.tac_gia==='ChatGPT'?`<p><b>ChatGPT soạn · Claude phản biện</b><br>${e(n.phan_bien||'Chưa có kết luận')}</p>`:n.gpt?.y?`<p><b>ChatGPT góp ý</b><br>${e(n.gpt.y)}</p>`:n.gpt?.bo?`<p>Chưa có ý kiến ChatGPT · ${e(n.gpt.bo)}</p>`:''}
  ${n.thu_nghiem?`<p><b>Claude đã thử</b><br>${e(n.thu_nghiem)}</p>`:''}
  ${ADMIN?`<div id="q-${e(x.m.ma)}-${e(x.k)}"><button class="nut" onclick="quyet('${x.m.goc}','${x.m.ma}','${x.k}','dong_y',1)">✅ Áp dụng</button> <button class="nut phu" onclick="quyet('${x.m.goc}','${x.m.ma}','${x.k}','khong',1)">✖ Bỏ</button> <a class="nut phu" href="${x.m.goc}/chat?nhap=${encodeURIComponent('Về bản nâng cấp đêm "'+(n.ten||x.viec)+'" (mã '+x.nc+'): ')}">💬 Bàn</a></div>`:''}</div>`};
 const quaNC=()=>{const l=DS_MAY.flatMap(m=>(NC[m.ma]?.qua||[]).map(v=>({...v,m})));return l.length?`<details class="the" data-k="ncqua"><summary>Bản nâng cấp trước (${l.length})</summary>${l.map(v=>`<div class="dong"><small>${e(v.luc)} · ${e(v.tt_chu)}</small><br><b>${e(v.ten||'Chưa đặt tên')}</b>${v.ly_do?`<div class="nho">${e(v.ly_do)}</div>`:''}${v.tt==='ap'?` <button class="nut phu" onclick="luiNC(this,'${v.m.goc}','${v.ma}')">↩️ Quay lại bản cũ</button>`:''}</div>`).join('')}</details>`:''};
@@ -881,7 +888,7 @@ tai();taiNC();setInterval(taiKhiMo,30000);document.addEventListener('visibilityc
 
 
 def trang_can_quyet(admin: bool, qua_internet: bool) -> bytes:
-    return khung("Cần quyết", '<div id="noi"><div class="tai">Đang tải…</div></div>', "quyet", admin, qua_internet, js=JS_QUYET, css_them=".the{overflow-wrap:anywhere}.lc{margin-top:8px}.lc-n{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;text-align:left;font:inherit;font-size:15px;font-weight:600;line-height:1.35;padding:12px 14px;min-height:48px;background:#e8f0fe;color:#1e3a8a}.lc-n b{font-size:20px}.lc-o{display:flex;gap:10px;align-items:flex-start;padding:10px 0;min-height:44px;font-size:15px;line-height:1.35;border-bottom:1px solid #f1f5f9}.lc-o input{flex:none;width:22px;height:22px;margin:0;accent-color:#2563eb}.nut:disabled{opacity:.5}.nc2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.nc2 p{margin:2px 0 6px;font-size:14px;line-height:1.4;min-height:40px}.nc2 .cho{display:block;height:340px}.nc2 img{width:100%;height:340px;object-fit:cover;object-position:top;border:1px solid #dbe3ea;border-radius:10px;display:block}")
+    return khung("Cần quyết", '<div id="noi"><div class="tai">Đang tải…</div></div>', "quyet", admin, qua_internet, js=JS_QUYET, css_them=".the summary{min-height:44px;padding:10px 0}.the{overflow-wrap:anywhere}.lc{margin-top:8px}.lc-n{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;text-align:left;font:inherit;font-size:15px;font-weight:600;line-height:1.35;padding:12px 14px;min-height:48px;background:#e8f0fe;color:#1e3a8a}.lc-n b{font-size:20px}.lc-o{display:flex;gap:10px;align-items:flex-start;padding:10px 0;min-height:44px;font-size:15px;line-height:1.35;border-bottom:1px solid #f1f5f9}.lc-o input{flex:none;width:22px;height:22px;margin:0;accent-color:#2563eb}.nut:disabled{opacity:.5}.nc2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.nc2 p{margin:2px 0 6px;font-size:14px;line-height:1.4;min-height:40px}.nc2 .cho{display:block;height:340px}.nc2 img{width:100%;height:340px;object-fit:cover;object-position:top;border:1px solid #dbe3ea;border-radius:10px;display:block}")
 
 
 # ---------- trang Them ----------

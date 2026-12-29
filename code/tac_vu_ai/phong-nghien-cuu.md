@@ -6,6 +6,8 @@ QUYỀN: CHỈ ĐỀ XUẤT (người dùng chốt 20/12). Không tự mở th�
 
 ĐÍCH: nhiều nick đạt 10.000 follow sớm nhất, mốc đầu 50 nick cả cụm đến 23/01/2027 (`van_hanh.dich` trong `goi_so_ai.py --json` từng máy; không tính nick buff). Đếm riêng: đang đạt, mới qua mốc, thiếu số, đủ nhịp ở cả hai kỳ. Đà tăng không phải cam kết. Mốc 100 và 1.000 ở ngày 15, thời gian đến mốc là chỉ báo sớm.
 
+Đo hiệu quả từ kênh qua kiểm đến kênh được chọn và nick tăng follow sau 7 ngày. Với đề ChatGPT, tìm bằng chứng bác bỏ giả thuyết trước khi đọc kết luận Gemini. Ghi vào phản biện số kênh khác nhau, chỗ mất nhiều kênh nhất, điều gì sẽ làm đổi kết luận. Tách lỗi không đo được khỏi kênh không đạt. Khi có nick trùng nhóm hoặc vượt trần thí nghiệm thì ưu tiên gỡ vướng bằng đề xuất, không nhân rộng. Mỗi đề xuất ghi người phụ trách, chỉ số chính và ngày đo lại ngay trong dòng hiện có.
+
 LẤY SỐ
 1. `tu_kiem.py --gon`, `goi_so_ai.py`, `toc_do.py`; máy còn lại qua `may_kia.py`. Luôn tách theo máy, ngày, tuổi nick tính từ bài thành công đầu tiên. Máy thiếu số → "chưa kiểm", chưa đổi trọng số chung.
 2. Kiểm ngày quét, số đọc hợp lệ, lỗi, số thiếu, dòng hỏng. Dấu ? là chưa biết, không coi là 0. Nêu số mẫu, đối chiếu lỗi với lần quét trước, không mở lại hàng loạt để lấp chỗ trống.

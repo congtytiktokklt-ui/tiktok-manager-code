@@ -95,17 +95,43 @@ def hong_gan_day(tn):
     return r.get("failed", 0), sum(r.values())
 
 
+def trong_dot(tn, ds):
+    # Duyet theo nick + kenh. Khong lay nick khac bu vao neu mot nick het dieu kien.
+    duyet = tn.get("dot_duyet")
+    if duyet is None: return ds
+    return sorted([x for x in ds if str(x["pid"]) in duyet and duyet[str(x["pid"])] == x["url"]],
+                  key=lambda x: (-x["hong7"], -x["tang3"]))
+
+
+def lap_dot(tn, so, that, loi):
+    if not tn or tn["may"] != may_nay() or tn["trang_thai"] != "dang_chay": sys.exit("Sai may hoac chua chay")
+    if so <= 0 or (that and not loi.strip()): sys.exit("Thieu so nick / loi duyet")
+    ds = loc(so + 1, {x["pid"] for x in tn["nick"]})
+    if len(ds) != so: sys.exit("So nick hop le da thay doi, kiem lai")
+    tn["dot_duyet"] = {str(x["pid"]): x["url"] for x in ds}
+    tn["mo_them"] = sum("dot" in x for x in tn["nick"]) + len(ds)
+    tn.pop("mo_xong", None)
+    tn["nguoi_dung_2"] = loi
+    print("Dot da loc", len(ds), "nick, muc mo them luy ke", tn["mo_them"])
+    if that: ghi(TEP, tn)
+
+
 def mo_rong(that, tn, con_thieu):
     """24/12 (nguoi dung 'dung'): them dan DOT nick/luot toi tn['mo_them'], chi khi kho cu da gan du, o dia con cho va bai tu tep it hong."""
     can = tn.get("mo_them", 0) - sum("dot" in x for x in tn["nick"])
-    if can <= 0 or tn.get("mo_xong"): return
+    if can <= 0: return
+    # Het ung vien chi la tam thoi. Moi 6 gio kiem tra lai trong han muc da duyet.
+    if tn.get("mo_xong") and dt.datetime.now() - dt.datetime.fromisoformat(tn["mo_xong"]) < dt.timedelta(hours=6): return
     trong = shutil.disk_usage(DA).free // 2**30; h, t = hong_gan_day(tn)
     ly = f"con thieu {con_thieu} video" if con_thieu > MO_KHI_THIEU else f"o dia con {trong} GB" if trong < DIA_IT else f"bai tu tep hong {h}/{t}" if t >= 30 and h > .08 * t else ""
     if ly: print(f"chua mo them nick: {ly}"); return
     import nap_dung as nd
-    nick = loc(min(DOT, can), {x["pid"] for x in tn["nick"]})
+    so = min(DOT, can)
+    ds = loc(sys.maxsize if "dot_duyet" in tn else so, {x["pid"] for x in tn["nick"]})
+    nick = trong_dot(tn, ds)[:so]
     if not that: print("THU mo them", [x["pid"] for x in nick]); return
     if not nick: tn["mo_xong"] = f"{dt.datetime.now():%Y-%m-%d %H:%M}"; ghi(TEP, tn); print("het nick hop le de mo them"); return
+    tn.pop("mo_xong", None)
     for x in nick: x["goc"] = nd.cau_hinh(x["pid"]); x["dot"] = f"{dt.datetime.now():%Y-%m-%d %H:%M}"
     tn["nick"] += nick; ghi(TEP, tn); print(f"MO THEM {len(nick)} nick, tong {len(tn['nick'])}")
 
@@ -138,6 +164,7 @@ def lam(that, chi=None):
     os.makedirs(os.path.join(KHO, "dang_tai"), exist_ok=True); chan = 0
     for p, vid, td in viec:
         if time.time() - t0 > TRAN_PHUT * 60: print("  het gio, de luot sau"); break
+        if shutil.disk_usage(DA).free < DIA_IT * 2**30: print("  dung tai, dia con it"); break
         dich = dich_tep(p, td)
         try: duong, loi, lan, nk = tt.tai(vid, dich, tt.proxy_dung()[:2])
         except Exception as e: duong, loi, lan, nk = None, f"loi {type(e).__name__}", 0, []
@@ -207,10 +234,13 @@ if __name__ == "__main__":
     a = sys.argv[1:]; that = "--that" in a
     if "chon" in a: chon(that, int(a[a.index("--so") + 1]) if "--so" in a else 100, *([a[a.index("--loi") + 1]] if "--loi" in a else []))
     elif "bao" in a: bao()
+    elif "lap-dot" in a:
+        if os.path.exists(os.path.join(KHO, "dang_chay.txt")) and that: sys.exit("Dang tai, doi luot nay xong")
+        lap_dot(doc(TEP, None), int(a[a.index("--so") + 1]), that, a[a.index("--loi") + 1] if "--loi" in a else "")
     elif "mo-them" in a:   # dat dich mo rong; task tu them dan. Lam that phai co --loi (25/12: truoc ghi cung loi duyet cua M1)
         if that and "--loi" not in a: sys.exit('thieu --loi "<nguoi dung noi gi>"')
         n = int(a[a.index("--so") + 1]); tn = doc(TEP, None); ds = loc(n, {x["pid"] for x in tn["nick"]}); print(f"hop le luc nay {len(ds)}")
-        if that: tn["mo_them"] = n; tn.pop("mo_xong", None); tn["nguoi_dung_2"] = a[a.index("--loi") + 1]; ghi(TEP, tn); print("da dat dich", n)
+        if that: tn.pop("dot_duyet", None); tn["mo_them"] = n; tn.pop("mo_xong", None); tn["nguoi_dung_2"] = a[a.index("--loi") + 1]; ghi(TEP, tn); print("da dat dich", n)
     elif "tra-lai" in a: tra_lai(that)
     else:
         print(f"== {dt.datetime.now():%d/%m %H:%M}"); khoa = os.path.join(KHO, "dang_chay.txt")

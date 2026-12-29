@@ -51,6 +51,8 @@ def kenh(url):
     if not v: return x["v"] if x else []
     nho[h] = {"luc": time.time(), "v": v}; ghi(KENH, nho); return v
 
+DU_PHONG = {126: "soyoubuilt3d", 438: "WarAnatomy3D"}   # 29/12 nguoi dung gat: kenh chinh het Shorts dai duoi 100k view thi lay cua kenh nay, roi moi toi bai nhieu view cua kenh chinh
+
 
 def nguon(p, url): return [url] + ([f"https://www.youtube.com/@{PHU[p]}/shorts"] if p in PHU and re.search(r"@([^/]+)", url)[1].lower() in CHI_CC else [])
 
@@ -58,6 +60,9 @@ def nguon(p, url): return [url] + ([f"https://www.youtube.com/@{PHU[p]}/shorts"]
 def con_lai(p, url, so):
     """Kenh chinh con ghep duoc thi lay kenh chinh, khong thi kenh phu."""
     cl = []
+    if p in DU_PHONG:
+        cl = clip_con(p, url, so); it = [v for v in cl if it_trung(v)]
+        return it + [v for v in clip_con(p, f"https://www.youtube.com/@{DU_PHONG[p]}/shorts", so) if it_trung(v)] + [v for v in cl if not it_trung(v)]   # bai it trung tu no du dai → khong bao gio ghep lan 2 kenh
     for u in nguon(p, url):
         cl = clip_con(p, u, so)
         if chia(cl): break
@@ -154,7 +159,7 @@ def lam(that, chi=None):
                 s["bai"].append({"tep": os.path.basename(dich), "giay": g, "clip": [v["id"] for v in b], "luc": f"{dt.datetime.now():%Y-%m-%d %H:%M}"}); lam_nay -= 1; print(f"  ghep {len(b)} clip {g} giay: {b[0]['ten'][:60]}")
                 if cu: s["thay"].append(cu.pop(0)); co.append(1)
             hong += not g; ghi(SO, so)
-        bai = [b for u in nguon(p, url) for b in chia(clip_con(p, u, so))]
+        bai = chia(con_lai(p, url, so)) if p in DU_PHONG else [b for u in nguon(p, url) for b in chia(clip_con(p, u, so))]
         if not tt.chua_nap(p) and not co: print("   chua co bai nao de nap"); continue
         if ss.sat_gio_dang(gio, 10): print("   sat gio dang, de luot sau"); continue
         phien = f"beta-dai-{os.getpid()}"

@@ -86479,16 +86479,16 @@
   "dat": true,
   "diem": 7.0,
   "chu_de_lon": "do an",
-  "ngach_nho": "fish cutting",
+  "ngach_nho": "seafood preparation",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "The expert fish cutter starts slicing the long fish with incredible speed and precision.",
-  "goi_y_caption": "The speed and precision of this fish cutter is absolutely satisfying to watch! 🐟🔪 #fishcutting #seafood #satisfying #skills #streetfood",
-  "ly_do": "Video có kỹ năng cắt cá điêu luyện, hình ảnh rõ nét và mang tính giải trí cao, phù hợp với xu hướng nội dung satisfying trên TikTok.",
+  "hook_3s": "The expert knife skills and the speed of cutting the fish are very satisfying to watch.",
+  "goi_y_caption": "This guy's knife skills are on another level! 🔪🐟 #seafood #fishing #satisfying #skills #fishcutting",
+  "ly_do": "Video có kỹ năng cắt cá điêu luyện, hình ảnh sắc nét và mang tính thỏa mãn cao, rất phù hợp để làm nội dung viral.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video quay cảnh chặt cá kim nhanh và gọn gàng, không có yếu tố vi phạm.",
+   "ly_do": "Video thật quay cảnh chặt cá kim nhanh gọn, âm thanh tự nhiên, không cần nghe lời.",
    "diem": 5,
    "tho": {
     "dat": true,
@@ -86571,7 +86571,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-28T22:34:34"
+  "luc": "2026-12-28T22:34:21"
  },
  "UCTQ1T_oD3mvw0XuMBiCVdsQ": {
   "cid": "UCTQ1T_oD3mvw0XuMBiCVdsQ",
@@ -86647,22 +86647,22 @@
   "handle": "@PewLab",
   "ten": "PewLab",
   "dat": true,
-  "diem": 7.0,
+  "diem": 7.5,
   "chu_de_lon": "xe / may moc",
-  "ngach_nho": "airsoft modifications",
+  "ngach_nho": "airsoft comparison",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "The video starts with a close-up of a modified airsoft gun, immediately showing a unique metal projectile, which creates curiosity about the outcome.",
-  "goi_y_caption": "What happens when you put metal BBs in an airsoft gun? 😱 #airsoft #experiment #diy #guns",
-  "ly_do": "Nội dung thử nghiệm thú vị, hình ảnh rõ nét và có tính tò mò cao, phù hợp với thị hiếu người xem trên TikTok.",
+  "hook_3s": "The video immediately shows a direct comparison between a cheap and expensive airsoft rifle, creating instant curiosity.",
+  "goi_y_caption": "Cheap vs Expensive Airsoft M4! Which one sounds better? 🔫 #airsoft #m4 #comparison #satisfying",
+  "ly_do": "Video so sánh trực quan, âm thanh chất lượng cao và nội dung hấp dẫn người xem thích đồ chơi mô hình.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video quay thật góc nhìn POV thử nghiệm súng airsoft bắn bi kim loại, có nội dung rõ ràng và không vi phạm.",
+   "ly_do": "Video thực tế về súng airsoft bắn đạn bi kim loại vào chảo gang, có phụ đề tiếng Anh rõ ràng và không vi phạm.",
    "diem": 6,
    "tho": {
     "dat": true,
-    "kieu_noi_dung": "pov",
+    "kieu_noi_dung": "faceless_visual",
     "vi_pham": [],
     "co_watermark": false,
     "can_nghe_loi": false
@@ -86670,7 +86670,7 @@
   },
   "nguoi_my": {
    "diem": 8.0,
-   "ly_do": "Người xem sử dụng tiếng Anh tự nhiên, đề cập đến đơn vị tiền tệ USD và địa danh cụ thể tại Mỹ.",
+   "ly_do": "Người xem sử dụng tiếng Anh tự nhiên, đơn vị tiền tệ USD và nhắc đến địa danh cụ thể tại Mỹ.",
    "so_bl": 23
   },
   "de_gay": "",
@@ -86731,14 +86731,14 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-28T22:37:28"
+  "luc": "2026-12-28T22:36:20"
  },
  "UC0yxT2jA_MPuEImp4RK2eAg": {
   "cid": "UC0yxT2jA_MPuEImp4RK2eAg",
   "handle": "@WatchMilitaryTV",
   "ten": "MilitaryTV",
   "dat": false,
-  "diem": 6.5,
+  "diem": 6.0,
   "chu_de_lon": "quan su",
   "ngach_nho": "military history",
   "faceless": false,
@@ -86752,7 +86752,7 @@
   "ly_do": "Video chủ yếu có người nói trước máy quay.",
   "gemini4": null,
   "nguoi_my": null,
-  "de_gay": "Nội dung từ podcast nổi tiếng (Joe Rogan Experience) thường bị hạn chế bản quyền khi đăng lại.",
+  "de_gay": "Nội dung từ podcast nổi tiếng (Joe Rogan Experience) thường bị hạn chế bản quyền và vi phạm chính sách nội dung của TikTok.",
   "luat": 2812,
   "videos": [
    {
@@ -86832,7 +86832,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-28T22:37:47"
+  "luc": "2026-12-28T22:36:34"
  },
  "UCsBzsilXeBepNdyq3rNRKZg": {
   "cid": "UCsBzsilXeBepNdyq3rNRKZg",
@@ -86847,12 +86847,12 @@
   "vi_pham": [
    "music video clips"
   ],
-  "hook_3s": "When an ARMY asked Jungkook to choose the dress code for her to wear at the showcase",
+  "hook_3s": "When an ARMY asked Jungkook to choose the dress code for her to wear at the showcase.",
   "goi_y_caption": "Jungkook really made her day! ❄️💙 #bts #jungkook #army #frozen #elsa #kpop",
-  "ly_do": "Nội dung là video edit về thần tượng K-pop, không có giá trị giải trí cao cho khán giả đại chúng tại Mỹ và sử dụng âm thanh gây khó hiểu.",
+  "ly_do": "Video chứa các đoạn clip từ buổi biểu diễn âm nhạc của nghệ sĩ, thuộc danh mục nội dung âm nhạc không phù hợp để reup.",
   "gemini4": null,
   "nguoi_my": null,
-  "de_gay": "Sử dụng hình ảnh từ buổi biểu diễn của nghệ sĩ nổi tiếng, có thể bị hạn chế bản quyền.",
+  "de_gay": "Video chứa nội dung từ buổi biểu diễn của nghệ sĩ nổi tiếng, có thể bị hạn chế bản quyền khi đăng lại.",
   "luat": 2812,
   "videos": [
    {
@@ -86928,7 +86928,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-28T22:38:03"
+  "luc": "2026-12-28T22:36:44"
  },
  "UCSP1aJMbdEip_J7vPcFE_pA": {
   "cid": "UCSP1aJMbdEip_J7vPcFE_pA",
@@ -86937,17 +86937,17 @@
   "dat": false,
   "diem": 8.0,
   "chu_de_lon": "sinh ton / cau ca",
-  "ngach_nho": "wildlife encounter",
+  "ngach_nho": "fishing",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "A giant walrus suddenly jumps onto the deck of a fishing boat, creating an intense and shocking moment.",
-  "goi_y_caption": "This fisherman had the shock of his life! 😱 Would you stay this calm? #fishing #walrus #oceanlife #wildlife #closecall",
-  "ly_do": "Xem lại: Video có dấu hiệu tạo bằng AI giả cảnh thật với nhiều góc quay và tình huống phi thực tế.",
+  "hook_3s": "The walrus lunges at the fisherman on the boat.",
+  "goi_y_caption": "This is why you don't mess with walruses! 😱 #fishing #wildlife #ocean #scary",
+  "ly_do": "Xem lại: Video được tạo bằng AI trông như thật, cảnh hai con cá mập lao hẳn lên đá không tự nhiên.",
   "gemini4": {
    "dat": false,
-   "ly_do": "Video có dấu hiệu tạo bằng AI giả cảnh thật với nhiều góc quay và tình huống phi thực tế.",
-   "diem": 6,
+   "ly_do": "Video được tạo bằng AI trông như thật, cảnh hai con cá mập lao hẳn lên đá không tự nhiên.",
+   "diem": 5,
    "tho": {
     "dat": false,
     "kieu_noi_dung": "faceless_visual",
@@ -87031,7 +87031,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-28T22:41:16"
+  "luc": "2026-12-28T22:37:17"
  },
  "UCjpQOhUzd4UlDabn1gmG5Nw": {
   "cid": "UCjpQOhUzd4UlDabn1gmG5Nw",
@@ -87097,7 +87097,7 @@
     "nguon": "none"
    }
   ],
-  "luc": "2026-12-28T22:40:23"
+  "luc": "2026-12-28T22:37:27"
  },
  "UCbmsLaEskgIU9mQUCCpXwlw": {
   "cid": "UCbmsLaEskgIU9mQUCCpXwlw",
@@ -87112,12 +87112,12 @@
   "vi_pham": [
    "talking-head expert/personal-brand vlog"
   ],
-  "hook_3s": "I was in Iraq and these guys were walking through the chow hall...",
-  "goi_y_caption": "The most legendary military joke ever! 🇺🇸😂 #military #humor #veteran #joke",
+  "hook_3s": "I was in Iraq and these guys were walking through the chow hall.",
+  "goi_y_caption": "The most legendary military joke ever! 🇺🇸😂 #military #veteran #humor #funny",
   "ly_do": "Video có logo hoặc dấu của nền tảng khác.",
   "gemini4": null,
   "nguoi_my": null,
-  "de_gay": "Video có chứa watermark của kênh khác và là nội dung chia sẻ cá nhân từ một podcast/vlog chuyên biệt.",
+  "de_gay": "Nội dung là vlog cá nhân có bản quyền hình ảnh của người nói.",
   "luat": 2812,
   "videos": [
    {
@@ -87199,7 +87199,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-28T22:42:19"
+  "luc": "2026-12-28T22:37:36"
  },
  "UCtMyAEkccQs2WXOkiwK-AEg": {
   "cid": "UCtMyAEkccQs2WXOkiwK-AEg",
@@ -87275,19 +87275,19 @@
   "handle": "@CJ_Saluga_Shorts",
   "ten": "CJ Saluga Shorts",
   "dat": true,
-  "diem": 6.5,
+  "diem": 7.0,
   "chu_de_lon": "sinh ton / cau ca",
   "ngach_nho": "boating and water safety",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
   "hook_3s": "She wanted to boat rage",
-  "goi_y_caption": "Who was in the right here? 🚤🤔 #boating #boatinglife #boatingfails #waterrules #captain",
-  "ly_do": "Nội dung POV về tình huống giao thông trên mặt nước khá thú vị và dễ thu hút người xem.",
+  "goi_y_caption": "Who was in the right here? 🚤🤔 #boating #boatinglife #boatrage #waterrules",
+  "ly_do": "Video có nội dung tranh cãi về luật giao thông đường thủy, dễ thu hút người xem bình luận.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video ngắn hài hước so sánh thực tế sở hữu thuyền, không vi phạm quy định và không có watermark.",
-   "diem": 5,
+   "ly_do": "Clip hài hước về thực tế sở hữu thuyền, không có watermark hay vi phạm.",
+   "diem": 6,
    "tho": {
     "dat": true,
     "kieu_noi_dung": "pov",
@@ -87298,7 +87298,7 @@
   },
   "nguoi_my": {
    "diem": 9.0,
-   "ly_do": "Ngôn ngữ tự nhiên, văn hóa chơi thuyền phổ biến tại Mỹ và có nhắc đến địa danh South Florida.",
+   "ly_do": "Ngôn ngữ tự nhiên, cách dùng từ ngữ đặc trưng của người Mỹ và có nhắc đến địa danh cụ thể là South Florida.",
    "so_bl": 21
   },
   "de_gay": "",
@@ -87369,7 +87369,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-28T22:43:56"
+  "luc": "2026-12-28T22:38:54"
  },
  "UCX1b3bpzMlMWamjKXo47lTw": {
   "cid": "UCX1b3bpzMlMWamjKXo47lTw",
@@ -87384,7 +87384,7 @@
   "vi_pham": [
    "politics"
   ],
-  "hook_3s": "The video uses a controversial political statement as a hook.",
+  "hook_3s": "The video uses a controversial political statement as a hook to grab attention.",
   "goi_y_caption": "Fishing is the best therapy. 🎣 #fishing #bassfishing #outdoors",
   "ly_do": "Video chứa nội dung mang tính chính trị gây tranh cãi, không phù hợp để đăng tải trên các kênh phát triển cộng đồng chung.",
   "gemini4": null,
@@ -87461,7 +87461,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-28T22:44:14"
+  "luc": "2026-12-28T22:39:12"
  },
  "UCQFcZLzDZ5xc9-ESUlH96KQ": {
   "cid": "UCQFcZLzDZ5xc9-ESUlH96KQ",
@@ -87474,12 +87474,12 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "The unusual appearance of the skate fish creates immediate curiosity.",
-  "goi_y_caption": "Check out this weird-looking skate fish we caught! 🐟😮 #fishing #oceanlife #weirdfish #catchandrelease",
-  "ly_do": "Video quay cận cảnh một loài cá lạ, thu hút sự tò mò của người xem.",
+  "hook_3s": "The unusual appearance of the skate being held up immediately grabs attention.",
+  "goi_y_caption": "Check out this strange catch! 😮 Ever seen a skate up close like this? #fishing #oceanlife #skatefish #catchoftheday",
+  "ly_do": "Video quay cảnh bắt cá thực tế, gây tò mò cho người xem về sinh vật biển lạ mắt.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Cảnh quay thực tế ngắn gọn về sao biển tím 8 cánh được thả lại xuống biển, không vi phạm hay watermark.",
+   "ly_do": "Video quay cận cảnh sao biển tím 8 cánh rồi thả lại xuống biển, không vi phạm quy tắc.",
    "diem": 5,
    "tho": {
     "dat": true,
@@ -87491,7 +87491,7 @@
   },
   "nguoi_my": {
    "diem": 2.0,
-   "ly_do": "Các bình luận chủ yếu là tiếng Bồ Đào Nha, tiếng Nga và tiếng Anh ngắn gọn, không có dấu hiệu đặc trưng của người Mỹ.",
+   "ly_do": "Các bình luận chủ yếu là tiếng Bồ Đào Nha, tiếng Nga và các cụm từ tiếng Anh ngắn không xác định được khu vực.",
    "so_bl": 8
   },
   "de_gay": "",
@@ -87562,7 +87562,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-28T22:45:02"
+  "luc": "2026-12-28T22:40:50"
  },
  "UCcpwVWk9aEqhAtUzrKWJRrQ": {
   "cid": "UCcpwVWk9aEqhAtUzrKWJRrQ",
@@ -87989,11 +87989,11 @@
    "humiliating or dangerous footage of real children"
   ],
   "hook_3s": "The man is setting up a unique fishing device on the riverbank.",
-  "goi_y_caption": "This is how you catch a catfish like a pro! 🎣 #fishing #catfish #outdoors #skills",
-  "ly_do": "Video có trẻ em thực hiện hành động nguy hiểm khi ngã xuống nước, vi phạm tiêu chuẩn an toàn cho trẻ em.",
+  "goi_y_caption": "This is how you catch a catfish with a DIY setup! 🎣 #fishing #catfish #diyfishing #riverfishing",
+  "ly_do": "Video có hình ảnh trẻ em thực hiện hành động nguy hiểm khi ngã xuống nước, vi phạm chính sách về an toàn trẻ em.",
   "gemini4": null,
   "nguoi_my": null,
-  "de_gay": "",
+  "de_gay": "Trẻ em là nhân vật chính trong tình huống nguy hiểm.",
   "luat": 2812,
   "videos": [
    {
@@ -88067,7 +88067,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-28T22:44:02"
+  "luc": "2026-12-28T22:49:18"
  },
  "UCXOae-yny4FAG8_xcKnl1Lg": {
   "cid": "UCXOae-yny4FAG8_xcKnl1Lg",
@@ -88081,11 +88081,11 @@
   "co_watermark": false,
   "vi_pham": [],
   "hook_3s": "The rod is bent almost to the breaking point as she struggles to reel in a massive fish.",
-  "goi_y_caption": "She's fighting a monster! 🎣 Who do you think would win this battle? #fishing #fishinglife #bigfish #catchandrelease #outdoors",
-  "ly_do": "Video có nội dung câu cá kịch tính, hình ảnh rõ nét và không vi phạm các tiêu chuẩn cộng đồng.",
+  "goi_y_caption": "She's fighting a monster! 🎣 Would you be able to hold on? #fishing #fishinglife #bigfish #catchandrelease #outdoors",
+  "ly_do": "Video có nội dung câu cá hấp dẫn, hình ảnh rõ nét và không vi phạm các tiêu chuẩn cộng đồng.",
   "gemini4": {
    "dat": true,
-   "ly_do": "Video câu cá thật, dễ hiểu không cần nghe tiếng Thái, nhưng quá ngắn và cắt sớm khi chưa bắt được cá.",
+   "ly_do": "Clip câu cá thật, dễ hiểu bằng hình ảnh nhưng quá ngắn và cắt ngay lúc cá quẫy.",
    "diem": 4,
    "tho": {
     "dat": true,
@@ -88172,7 +88172,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-28T22:44:30"
+  "luc": "2026-12-28T22:50:17"
  },
  "UCi3eXXOH-6ZMzSUYWzuyErg": {
   "cid": "UCi3eXXOH-6ZMzSUYWzuyErg",

@@ -35,8 +35,18 @@ class Thu(unittest.TestCase):
             self.assertNotIn("mat_khau", k["input"].decode())
             Path(cmd[-2]).write_text(json.dumps({"y": "Chỉ có một kênh, cần mẫu khác", "tu": "xe"}), encoding="utf8")
         with patch.object(d.subprocess, "run", goi):
-            for _ in range(3): self.assertIn("y", d.hoi("tim", x))
+            self.assertIn("y", d.hoi("tim", x))
+            self.assertIsNone(d.dat_cho("de_tai"))
             self.assertIn("bo", d.hoi("tim", x))
+
+    def test_khong_goi_gpt_cho_su_co_van_hanh(self):
+        import gpt_chu_dong as cd
+        with patch.object(cd, "san_sang") as kiem:
+            self.assertEqual(cd.soan("loi", {"ten": "Đăng bài: 3 giờ gần nhất"}), {})
+            self.assertEqual(cd.soan("loi", {"ten": "Quét: Follower"}), {})
+            kiem.assert_not_called()
+        self.assertTrue(d.dat_cho("loi"))
+        self.assertIsNone(d.dat_cho("loi"))
 
     def test_loi_van_giao_claude(self):
         v = {"ten": "Quét: Follower", "dem": 2, "ct": "thiếu", "nen": ""}

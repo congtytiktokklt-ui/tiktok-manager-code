@@ -2031,10 +2031,7 @@ def _xu_ly_hang_doi(that: bool, da_thu: set | None = None) -> int:
                         "ket_qua": f"Lỗi khi tìm kênh lần {lan}/3. " + ("Sẽ thử lại." if lan < 3 else "Đã dừng, chưa có kết luận.")})
                 continue
             finally: _viec_giao[0] = cu
-            if that and not item.get("de_gpt") and sua.get("thong_ke") and os.path.abspath(HANG_DOI) == os.path.join(DA, "data", "gemini_yt", "hang_doi.json"):
-                import dong_kiem
-                _bao_buoc("Bước 4/4 · Đang đối chiếu kết quả với ChatGPT")
-                sua["gpt"] = dong_kiem.hoi("tim", sua)
+            # Claude doc ket qua cung so thuc trong ca tang truong. Khong cho them mot luot GPT.
         sua["trang_thai"] = "xong"
         sua["xong_luc"] = dt.datetime.now().isoformat(timespec="seconds")
         if that:

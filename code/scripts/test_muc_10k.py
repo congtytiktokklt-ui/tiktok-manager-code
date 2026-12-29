@@ -12,6 +12,40 @@ import su_co_dang
 
 
 class Thu(unittest.TestCase):
+    def test_doi_nhip_khong_tinh_thieu_va_dat_la_tut(self):
+        ngay = m.HAN-dt.timedelta(days=10)
+        fl = {(ngay-dt.timedelta(days=i)).isoformat():dict(enumerate(v)) for i,v in (
+            (0,[9900,9900,9900,10000]),(3,[9870,9870,9899,9800]),(7,[9830,9830,9899,9700]),
+            (1,[9890,9890,9890,9990,9890]),(4,[9860,9880,9860,9800,9860]),(8,[9820,9880,9820,9700,9820]))}
+        _, b = m.do(fl,ngay,set(range(5)))
+        self.assertEqual(m.doi_nhip(fl,ngay,set(range(5)),b),dict(mau=4,giu=1,vao=1,tut=1,dat=1))
+
+    def test_xep_chung_dung_phan_con_thieu(self):
+        ngay = m.HAN-dt.timedelta(days=10)
+        fl = {(ngay-dt.timedelta(days=i)).isoformat():d for i,d in (
+            (0,{1:9900,2:9800,3:9700,4:9999}), (3,{1:9870,2:9741,3:9600}),
+            (7,{1:9830,2:9661,3:9600}))}
+        _, bang = m.do(fl,ngay,set(fl[ngay.isoformat()]))
+        self.assertIsNone(bang[4]["hut12"])
+        self.assertEqual(bang[2]["hut12"],40)
+        def may(ids,dat):
+            return dict(luc=3000, k10=dat,nhip=dict(ngay=ngay.isoformat(),han=m.HAN.isoformat(),doc=20),
+                        uu_tien=[dict(bang[i],loi=i==2,thieu=False) for i in ids])
+        ds={"M1":may([1,3],22),"M2":may([1,2,3],25)}
+        r=m.chia_viec(ds,set(ds),ngay,3000)
+        self.assertEqual((r["can"],r["kip"],r["thieu"],r["vuong"]),(3,2,1,1))
+        self.assertEqual([(x["may"],x["pid"],x["them"]) for x in r["ds"]],
+                         [("M1",1,0),("M2",1,0),("M2",2,1)])
+        self.assertEqual(r["can_moi_ngay"],40)
+        self.assertIn("hut12",ds["M1"]["uu_tien"][0])
+        self.assertIn("cho",m.chia_viec(ds,{"M1","M2","M3"},ngay,3000))
+        self.assertIn("cho",m.chia_viec(ds,set(ds),ngay,4900))
+        self.assertIn("cho",m.chia_viec(ds,set(ds),m.HAN,3000))
+        ds["M1"]["k10"]=25
+        self.assertEqual(m.chia_viec(ds,set(ds),ngay,3000)["ds"],[])
+        ds["M2"]["nhip"]["ngay"]="2026-12-01"
+        self.assertIn("cho",m.chia_viec(ds,set(ds),ngay,3000))
+
     def test_dung_moc_va_thieu_so(self):
         ngay = m.HAN-dt.timedelta(days=10)
         ds = {(ngay-dt.timedelta(days=i)).isoformat():d for i,d in (

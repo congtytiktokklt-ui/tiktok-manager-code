@@ -24,7 +24,10 @@ def do(ds, ngay, chon):
         tang = fl-ba[p] if p in ba else None
         # Yeu cau ca hai khoang deu tang, khong keo dai mot lan tang dot bien.
         nhip = min(tang/3, (ba[p]-bay[p])/4) if p in ba and p in bay else None
-        ra[p] = dict(pid=p, fl=fl, can=can, tang=tang,
+        # So follow con thieu neu giu nhip cham hon. Dung don vi 1/12 de khong lam tron tung ngay.
+        thieu = (max(0, (MOC-fl)*12 - min(4*tang, 3*(ba[p]-bay[p]))*con)
+                 if nhip is not None and con > 0 else None)
+        ra[p] = dict(pid=p, fl=fl, can=can, tang=tang, hut12=thieu,
                      nhip=math.floor(nhip) if nhip is not None else None,
                      kip=nhip is not None and can is not None and nhip*con >= MOC-fl)
     chung = nay.keys() & qua.keys()
@@ -115,14 +118,37 @@ def phan_tich(bang, tuoi, kv, ngay):
                 kem=sorted(kem,key=lambda x:-x["xem"]))
 
 
+def doi_nhip(fl, ngay, lich, bang):
+    # Cung tap nick dang chay va co du hai ky o ca hai ngay. Vuot moc tinh rieng.
+    _, qua = do(fl, ngay-dt.timedelta(days=1), lich)
+    nay = fl.get(ngay.isoformat(), {})
+    ra = dict(mau=0, giu=0, vao=0, tut=0, dat=0)
+    for p, cu in qua.items():
+        if cu["nhip"] is None: continue
+        if p not in bang:
+            v = nay.get(p)
+            if type(v) is int and MOC <= v < 1000000:
+                ra["dat"] += 1
+                ra["mau"] += 1
+            continue
+        x = bang[p]
+        if x["nhip"] is None: continue
+        ra["mau"] += 1
+        if cu["kip"]: ra["giu" if x["kip"] else "tut"] += 1
+        elif x["kip"]: ra["vao"] += 1
+    return ra
+
+
 def tong_hop(lich, fl, ngay, kho, cuoi, luot, kv):
     kq, bang = do(fl, ngay, lich)
+    kq["doi_nhip"] = doi_nhip(fl, ngay, lich, bang)
     kq["bat"] = len(lich)
     for p, x in bang.items():
         x["loi"] = bool(cuoi.get(p))
         x["thieu"] = kho.get(p,0) < 3*lich[p]
     ds = sorted(bang.values(), key=lambda x: (-x["kip"], -diem(x), -x["fl"], x["pid"]))
     kq["dau"] = ds[:8]
+    kq["uu_tien"] = sorted((x for x in ds if x["hut12"] is not None), key=thu_tu_dich)[:DICH]
     kq["vuong"] = [x for x in ds if (x["loi"] or x["thieu"]) and diem(x)>0][:8]
     # Chi so voi nick cung tuoi va cung may. Khong gan ket qua truoc luc doi nguon.
     import toc_do
@@ -141,6 +167,60 @@ def tong_hop(lich, fl, ngay, kho, cuoi, luot, kv):
     so = toc_do.so_ngach(tap,cd,{},kenh,tuoi,fl,ngay.isoformat())
     kq["goi_y"] = [x for x in toc_do.xep({"may":so}) if (x["diem"] or 0)>0][:3]
     return kq
+
+
+def thu_tu_dich(x):
+    return x["hut12"], -x["fl"], x.get("may", ""), x["pid"]
+
+
+def chia_viec(may, can_may, hom, luc):
+    """Danh sach theo doi, khong chi phoi dang bu, lich, nguon hay nhom thu nghiem."""
+    con = (HAN-hom).days
+    if con <= 0: return {"cho": "Đã tới hạn, kiểm số thực đạt."}
+    if not can_may: return {"cho": "Chưa xác định các máy."}
+    ds, dat = [], 0
+    for ma in sorted(can_may):
+        m = may.get(ma) or {}
+        d = m.get("nhip") or {}
+        if (d.get("ngay") != hom.isoformat() or not d.get("doc") or d.get("han") != HAN.isoformat()
+                or not -90 <= luc-m.get("luc", 0) <= 1500 or not isinstance(m.get("k10"), int)
+                or not isinstance(m.get("uu_tien"), list)):
+            return {"cho": f"Chờ số hôm nay của {ma} để xếp chung."}
+        dat += m["k10"]
+        ds.extend(dict(x, may=ma) for x in m["uu_tien"])
+    can = max(0, DICH-dat)
+    nhom = sorted(ds, key=thu_tu_dich)[:can]
+    for x in nhom:
+        x["them"] = math.ceil(x.pop("hut12")/(12*con))
+        x["viec"] = ("Kiểm lượt đăng lỗi" if x["loi"] else "Kiểm kho dưới 3 ngày" if x["thieu"] else
+                     "Giữ nhịp" if x["kip"] else "Phân tích nội dung")
+    kip = sum(x["kip"] for x in nhom)
+    doi = [may[ma]["nhip"].get("doi_nhip") for ma in can_may]
+    chung = ({a:sum(d[a] for d in doi) for a in ("mau","giu","tut","vao","dat")}
+             if all(d and d.get("mau") for d in doi) else None)
+    return dict(ngay=hom.isoformat(), dat=dat, can=can, kip=kip, thieu=can-kip, ds=nhom, doi=chung,
+                vuong=sum(x["loi"] or x["thieu"] for x in nhom),
+                can_moi_ngay=math.ceil(sum(MOC-x["fl"] for x in nhom)/con))
+
+
+def xem_nhom():
+    """Doc cung bang voi trang Hom nay. Chi in phan can hanh dong."""
+    import time, urllib.request
+    for _ in range(5):
+        with urllib.request.urlopen("http://127.0.0.1:8686/app/api/hom-nay?phan=", timeout=15) as r:
+            d = json.load(r)
+        if not d.get("dang"): break
+        time.sleep(2)
+    k = d.get("nhom_10k") or {}
+    if k.get("ngay") != dt.date.today().isoformat():
+        print(k.get("cho") or "Chưa kiểm được nhóm 10k hôm nay.")
+        return
+    print("Đích", k["dat"], "/", DICH, "đủ nhịp", k["kip"], "cần thêm", k["thieu"],
+          "đã xếp", len(k["ds"]), "/", k["can"], "vướng", k["vuong"])
+    print("Cùng mẫu với hôm qua", k.get("doi") or "chưa đủ số")
+    for x in k["ds"]:
+        print(x["may"], "#"+str(x["pid"]), x["fl"], "follow, cần/ngày", x["can"],
+              "tăng thêm/ngày", x["them"], "·", x["viec"])
 
 
 def tinh_bu(tt):
@@ -184,3 +264,7 @@ def giao_nhau(bat):
     dem = Counter(p for g in nhom for p in g)
     return dict(so=len(nhom), trung=sum(n>1 for n in dem.values()),
                 ngoai=len(set(dem)-set(bat)), thieu=len(thieu))
+
+
+if __name__ == "__main__":
+    xem_nhom()

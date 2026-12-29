@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 
 THU = Path(__file__).resolve().parents[1] / "data" / "dong_kiem"
-TRAN = {"tim": 3, "loi": 3, "nhap": 1, "de_tai": 1}
+TRAN = {"tim": 1, "loi": 1, "nhap": 1, "de_tai": 1}
 DE = {
     "tim": "Phản biện kết quả tìm YouTube Shorts cho khán giả Mỹ. Nêu điểm nghẽn có số, đừng suy follow từ view. "
            "Gợi ý một cụm tìm tiếng Anh cụ thể khác các từ đã thử, giữ đúng chủ đề và định dạng. Thiếu đề để trống.",
@@ -50,6 +50,8 @@ def codex():
 
 def dat_cho(loai):
     # Tao doc quyen, nhieu tien trinh van dung chung tran. Lan loi cung tinh.
+    # De tai la luot nghien cuu duy nhat. Khong hoi lai sau moi ket qua Gemini.
+    if loai == "tim": loai = "de_tai"
     THU.mkdir(parents=True, exist_ok=True)
     for i in range(TRAN[loai]):
         p = THU / f"{dt.date.today()}_{loai}_{i}.txt"

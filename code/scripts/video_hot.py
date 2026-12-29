@@ -8,7 +8,7 @@ Chi lay video KHONG co trong hang cho / chua dang → tra ve YouTube luc nao cun
 
     py -X utf8 scripts/video_hot.py chon [--so 40] [--that]   # chia cap T/C (1 lan moi may)
     py -X utf8 scripts/video_hot.py [--nick 1,2] [--that]     # task 30 phut/lan
-    py -X utf8 scripts/video_hot.py bao | tra-lai --that
+    py -X utf8 scripts/video_hot.py bao | tra-lai [--giu 619] --that
 """
 import concurrent.futures as cf, datetime as dt, json, os, random, re, statistics as st, sys, time
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
@@ -97,12 +97,12 @@ def lam(that, chi=None):
     import nap_dung as nd, soi_studio as ss, khoa_viec
     from mcp import may
     tn = doc(TEP, None)
-    if not tn or tn["may"] != may_nay() or tn["trang_thai"] != "dang_chay": print("khong co nhom thu dang chay o may nay"); return
+    if not tn or tn["may"] != may_nay() or tn["trang_thai"] != "dang_chay" and not any(x.get("giu") for x in tn["nick"]): print("khong co nhom thu dang chay o may nay"); return
     so = doc(SO, {}); ds = doc(DS, {}); viec = []; T = []
     lich = {r[0]: r for r in hoi("select profile_id,enabled,time_slots,youtube_url from profile_schedules")}
     for x in tn["nick"]:
         p = x["pid"]
-        if x["nhom"] != "T" or chi and p not in chi: continue
+        if x["nhom"] != "T" or x.get("tra_ve") or chi and p not in chi: continue
         if not lich[p][1] or lich[p][3] != x["url"]: print(f"#{p} lich tat hoac da doi kenh, bo qua"); continue
         T.append(x)
     T.sort(key=lambda x: tt.phut_toi_gio_dang(json.loads(lich[x["pid"]][2])))
@@ -163,23 +163,34 @@ def bao():
         print("video hot " if n == "T" else "giữ nguyên", f"{len(ids)} nick, {ok} bài, +{tang} follow |", f"{len(v)} bài đủ 48h: {sum(x >= 1000 for x in v) / len(v):.1%} ≥1k, {sum(x >= 10000 for x in v) / len(v):.1%} ≥10k" if v else "chưa bài nào đủ 48h")
 
 
-def tra_lai(that):
+def tra_lai(that, giu=frozenset()):
+    """Tra nick T ve YouTube (cung kenh). Nick trong giu van dang video hot; thi nghiem dong lai (29/12)."""
     import nap_dung as nd
     tn = doc(TEP, None)
-    for x in (tn or {}).get("nick", []):
+    if not tn: return
+    ds = doc(DS, {}); loi = []
+    for x in tn["nick"]:
         if x["nhom"] != "T": continue
-        cfg = nd.cau_hinh(x["pid"])
-        if cfg["videoSource"] != "local": continue
-        print("tra", x["pid"])
-        if that: tt.dat(x["pid"], cfg, videoSource="youtube", folderPath="", contentType=x["goc"]["contentType"])
-    if that and tn: tn["trang_thai"] = "da_dung"; ghi(TEP, tn)
+        p = x["pid"]
+        if p in giu: x["giu"] = True; print("giu", p); continue
+        cfg = nd.cau_hinh(p)
+        if cfg["videoSource"] == "local":
+            print("tra", p)
+            if not that: continue
+            tt.dat(p, cfg, videoSource="youtube", folderPath="", contentType=x["goc"]["contentType"])
+            sau = nd.cau_hinh(p)
+            if sau["videoSource"] != "youtube" or any(sau[k] != cfg[k] for k in ("enabled", "timeSlots", "youtubeUrl", "postOrder")): loi.append(p); print("LECH", p); continue
+        x["tra_ve"] = True; ds.pop(str(p), None)
+    if not that: print("THU, chua ghi"); return
+    if not loi: tn["trang_thai"] = "da_chot_bo"
+    ghi(DS, ds); ghi(TEP, tn); print("xong, loi:", loi)
 
 
 if __name__ == "__main__":
     a = sys.argv[1:]; that = "--that" in a
     if "chon" in a: chon(that, int(a[a.index("--so") + 1]) if "--so" in a else 40)
     elif "bao" in a: bao()
-    elif "tra-lai" in a: tra_lai(that)
+    elif "tra-lai" in a: tra_lai(that, {int(i) for i in a[a.index("--giu") + 1].split(",")} if "--giu" in a else frozenset())
     else:
         print(f"== {dt.datetime.now():%d/%m %H:%M}"); khoa = os.path.join(KHO, "dang_chay.txt")
         if that and os.path.exists(khoa) and time.time() - os.path.getmtime(khoa) < 2700: print("luot truoc chua xong, bo qua"); sys.exit()

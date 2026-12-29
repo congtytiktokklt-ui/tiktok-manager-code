@@ -69,6 +69,10 @@ class Ve(unittest.TestCase):
         ma = "const ADMIN=false,DS_MAY=[{ma:'M1'},{ma:'M2'}],localStorage={getItem(){return '{\"vd\":\"xau\"}'},setItem(){}},o={},document={addEventListener(){},getElementById:i=>o[i]??={},visibilityState:'visible'};let R={};const dat=(a,h)=>{R[a]=h};" \
              + "const BAN_DAU=" + json.dumps({"may": {"M1": may("M1", 10), "M2": may("M2", 20, 8)}}) + ";" + n.JS + """
 const assert=require('node:assert/strict');veNay();
+BAN_DAU.nhom_10k={ngay:homNay(),can:1,thieu:1,vuong:0,can_moi_ngay:21,ds:[{may:'M2',pid:4,fl:9790,can:21,them:3,viec:'<kiểm>'}]};
+assert.ok(!nhomDich().includes('id=4'));
+mo.dich=true;assert.ok(nhomDich().includes('may=M2&id=4')&&nhomDich().includes('Thêm 3/ngày')&&!nhomDich().includes('<kiểm>'));
+mo.dich=false;delete BAN_DAU.nhom_10k;
 D.M1.nk={ket:[{chu:'Đăng',ct:'9 lỗi',nho:'YT',tu:'1'}],dang:[{chu:'Bù',nho:''}],xong:[{gio:'10:00',chu:'<b>x</b>',nho:''}]};D.M2.nk={ket:[{chu:'Đăng',ct:'7 lỗi',nho:'YT',tu:'1'}],dang:[],xong:[{gio:'11:00',chu:'B',nho:''}]};D.M1.luc=D.M2.luc=Date.now()/1000;veNay();
 assert.ok(R['#s6'].includes('M1 9 lỗi · M2 7 lỗi')&&R['#s6'].indexOf('11:00')<R['#s6'].indexOf('10:00')&&!R['#s6'].includes('<b><b>'));
 assert.ok(R['#s1'].includes('+200')&&R['#s1'].includes('+2 tr')&&R['#s1'].includes('2/50')&&!R['#s1'].includes('chỉ M1'));

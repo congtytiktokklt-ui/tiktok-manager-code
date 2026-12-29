@@ -65,7 +65,7 @@ TRI_THUC = [
     "data/antigravity/chu_de_moi.json",   # 14/12: chu de Antigravity (M2) de xuat → may chu nghien_cuu_chu_de nhan (antigravity.nhan_chu_de_moi)
     "data/gemini_yt/da_xem.json", "data/gemini_yt/hang_doi.json",
     "data/nghien_cuu/san_kenh_no_moi_nhat.json",
-    "data/cham_kenh/mo_hinh.json", "data/cham_kenh/kenh.json", "data/cham_kenh/ma_ngach.json",   # 28/12: diem kenh nguon, may nao cham thi may kia dung
+    "data/cham_kenh/mo_hinh.json", "data/cham_kenh/kenh.json", "data/cham_kenh/ma_ngach.json", "data/cham_kenh/da_dang.json",   # 28/12: diem kenh nguon, may nao cham thi may kia dung
     "data/kho_kenh_nhan_sua.json",   # 18/12: nhan chu de sua tay cua kho kenh — dung chung (truoc moi may 1 ban)
 ]
 GOP = ["data/kho_kenh_duyet.json"]

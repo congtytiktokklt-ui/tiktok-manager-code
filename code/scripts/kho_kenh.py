@@ -176,6 +176,7 @@ def da_duyet(ds=None, gac=True):
         bo_h = {unquote(str(x.get("kenh") or "")).lower().rstrip("/").split("/")[-1] for x in kd if x.get("kenh")}
     except (OSError, ValueError):
         bo_h = set()
+    bo_h |= set(doc_json("cham_kenh/da_dang.json", {}) or {})   # 29/12: kenh nick minh (ca cum) da tung dang → gan lai la trung video
     nguon = kho() if ds is None else ds
     ra = [k for k in nguon if k["cid"] not in bo and (k.get("handle") or "").strip()   # 28/12: kenh khong co @ thi khong gan duoc
           and unquote(k.get("handle") or "").lower() not in bo_h]

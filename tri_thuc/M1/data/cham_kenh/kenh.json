@@ -10104,7 +10104,7 @@
   "doc": "2026-12-29"
  },
  "UCRifh-sAxqxU5d2M3S7PujQ": {
-  "view": 633575.5,
+  "view": 633667.5,
   "giay": 15.5,
   "moi": "2026-12-29",
   "lon": "sinh tồn/câu cá",
@@ -10113,7 +10113,7 @@
   "doc": "2026-12-29"
  },
  "UCxKpUcKjSsrIroM78pQv-8Q": {
-  "view": 442736.0,
+  "view": 442736.5,
   "giay": 16.0,
   "moi": "2025-09-19",
   "lon": "hoạt hình",
@@ -10122,7 +10122,7 @@
   "doc": "2026-12-29"
  },
  "UC01TfFfECjyywPHQx9qZGbw": {
-  "view": 56882.0,
+  "view": 56880.0,
   "giay": 54.0,
   "moi": "2026-12-08",
   "lon": "nghệ thuật/thủ công",
@@ -10131,7 +10131,7 @@
   "doc": "2026-12-29"
  },
  "UC2r4zRpuvk2H6W40DBzWLZA": {
-  "view": 36437.0,
+  "view": 36438.0,
   "giay": 15.0,
   "moi": "2026-12-29",
   "lon": "sinh tồn/câu cá",
@@ -10140,7 +10140,7 @@
   "doc": "2026-12-29"
  },
  "UC71dU38TtLo42qwRpZBgOOg": {
-  "view": 43409.0,
+  "view": 43405.5,
   "giay": 11.5,
   "moi": "2026-12-29",
   "lon": "sinh tồn/câu cá",
@@ -10152,9 +10152,9 @@
   "view": 33426.5,
   "giay": 16.5,
   "moi": "2026-12-16",
-  "lon": "khoa học/sự thật",
-  "nho": "su that thu vi",
-  "dang": "cat_lai",
+  "lon": "hài",
+  "nho": "skit / hai kich",
+  "dang": "that",
   "doc": "2026-12-29"
  },
  "UCd3ilziI07NaKv4YzJXf5aA": {
@@ -10163,15 +10163,15 @@
   "moi": "2026-12-29",
   "lon": "xe/máy móc",
   "nho": "may moc / nha may",
-  "dang": "cat_lai",
+  "dang": "that",
   "doc": "2026-12-29"
  },
  "UCKye5AHwWJlYHQNftHItHdA": {
   "view": 66569.5,
   "giay": 27.5,
   "moi": "2026-09-13",
-  "lon": "?",
-  "nho": "?",
+  "lon": "du lịch",
+  "nho": "canh dep / dia danh",
   "dang": "that",
   "moi_ten": "Sand Dune Sliding",
   "doc": "2026-12-29"
@@ -10182,7 +10182,7 @@
   "moi": "2026-12-28",
   "lon": "khoa học/sự thật",
   "nho": "su that thu vi",
-  "dang": "cat_lai",
+  "dang": "that",
   "doc": "2026-12-29"
  },
  "UCBeM3w3XsGZFU6U2cR8jU7Q": {
@@ -10190,12 +10190,12 @@
   "giay": 177.0,
   "moi": "2026-12-26",
   "lon": "hài",
-  "nho": "fail",
-  "dang": "cat_lai",
+  "nho": "skit / hai kich",
+  "dang": "that",
   "doc": "2026-12-29"
  },
  "UCURoNRVfL_c6aIWc7PmADcQ": {
-  "view": 27967.5,
+  "view": 27994.0,
   "giay": 10.0,
   "moi": "2026-12-28",
   "lon": "hoạt hình",
@@ -10209,15 +10209,15 @@
   "moi": "2026-11-26",
   "lon": "đời sống",
   "nho": "xep hang / so sanh",
-  "dang": "cat_lai",
+  "dang": "that",
   "doc": "2026-12-29"
  },
  "UCC7WmF0ivw-Luz8AASiBndA": {
   "view": 18184.0,
   "giay": 10.5,
   "moi": "2026-09-05",
-  "lon": "mẹo vặt/DIY",
-  "nho": "sua chua / tu lam",
+  "lon": "satisfying",
+  "nho": "don dep / ve sinh",
   "dang": "that",
   "doc": "2026-12-29"
  },
@@ -10231,7 +10231,7 @@
   "doc": "2026-12-29"
  },
  "UC8fC38zQ-UbbPevY8CSF3-g": {
-  "view": 41992.5,
+  "view": 41995.5,
   "giay": 38.0,
   "moi": "2026-12-29",
   "lon": "hài",
@@ -10243,8 +10243,8 @@
   "view": 26167.5,
   "giay": 25.0,
   "moi": "2026-12-25",
-  "lon": "?",
-  "nho": "?",
+  "lon": "hài",
+  "nho": "skit / hai kich",
   "dang": "that",
   "moi_ten": "Interactive Cardio Workouts",
   "doc": "2026-12-29"
@@ -10253,8 +10253,8 @@
   "view": 116305.5,
   "giay": 33.5,
   "moi": "2024-12-29",
-  "lon": "ảo thuật / đồ chơi",
-  "nho": "mo hinh / diorama",
+  "lon": "nhà cửa/xây dựng",
+  "nho": "mo hinh nha mini",
   "dang": "that",
   "doc": "2026-12-29"
  },
@@ -10264,11 +10264,11 @@
   "moi": "2026-12-29",
   "lon": "khoa học/sự thật",
   "nho": "su that thu vi",
-  "dang": "cat_lai",
+  "dang": "that",
   "doc": "2026-12-29"
  },
  "UCYgv31uS_hoPCB-Cf6KkmUQ": {
-  "view": 22809.0,
+  "view": 22814.0,
   "giay": 12.0,
   "moi": "2026-12-29",
   "lon": "sinh tồn/câu cá",
@@ -10280,17 +10280,17 @@
   "view": 34973.0,
   "giay": 13.5,
   "moi": "2026-12-04",
-  "lon": "game",
-  "nho": "roblox",
-  "dang": "game",
+  "lon": "trẻ: nhảy",
+  "nho": "nhay",
+  "dang": "that",
   "doc": "2026-12-29"
  },
  "UCyIHHdkQfhG7cJPMnNitkcg": {
   "view": 14604.0,
   "giay": 48.5,
   "moi": "2026-12-29",
-  "lon": "game",
-  "nho": "roblox",
+  "lon": "trẻ: prank/troll",
+  "nho": "troll",
   "dang": "game",
   "doc": "2026-12-29"
  },
@@ -10298,17 +10298,17 @@
   "view": 3003.5,
   "giay": 58.0,
   "moi": "2026-12-20",
-  "lon": "?",
-  "nho": "?",
-  "dang": "khong_ro",
+  "lon": "hài",
+  "nho": "skit / hai kich",
+  "dang": "that",
   "doc": "2026-12-29"
  },
  "UC6MOU5XeQpy2gB_PkYz4JCQ": {
-  "view": 5865.0,
+  "view": 5928.5,
   "giay": 31.5,
   "moi": "2026-12-29",
-  "lon": "trẻ: phỏng vấn phố",
-  "nho": "phong van duong pho",
+  "lon": "trẻ: gym",
+  "nho": "gym / ta",
   "dang": "that",
   "doc": "2026-12-29"
  },
@@ -10316,9 +10316,9 @@
   "view": 1986.5,
   "giay": 66.0,
   "moi": "2026-12-29",
-  "lon": "thú cưng",
-  "nho": "chim / vet",
-  "dang": "khong_ro",
+  "lon": "khoa học/sự thật",
+  "nho": "su that thu vi",
+  "dang": "that",
   "doc": "2026-12-29"
  },
  "UC2E6TFPtBB32UIQLpC9Jl0g": {
@@ -10327,7 +10327,7 @@
   "moi": "2026-12-27",
   "lon": "đời sống",
   "nho": "xep hang / so sanh",
-  "dang": "cat_lai",
+  "dang": "that",
   "doc": "2026-12-29"
  },
  "UCPufa2GJOfm55LYyNqjF3Qg": {
@@ -10344,16 +10344,16 @@
   "giay": 7.0,
   "moi": "2026-12-29",
   "lon": "xe/máy móc",
-  "nho": "may moc / nha may",
+  "nho": "o to / do xe",
   "dang": "that",
   "doc": "2026-12-29"
  },
  "UC-WA7zpOlZxHih82qzsx5Qg": {
-  "view": 29532.5,
+  "view": 29532.0,
   "giay": 42.5,
   "moi": "2026-12-15",
   "lon": "đời sống",
-  "nho": "nguoi noi tieng / tin tuc",
+  "nho": "cat podcast / stream",
   "dang": "cat_lai",
   "doc": "2026-12-29"
  },
@@ -10361,8 +10361,8 @@
   "view": 27384.5,
   "giay": 90.0,
   "moi": "2026-12-28",
-  "lon": "?",
-  "nho": "?",
+  "lon": "nhà cửa/xây dựng",
+  "nho": "op lat gach / san go",
   "dang": "that",
   "moi_ten": "Carpet Installation",
   "doc": "2026-12-29"
@@ -10371,9 +10371,9 @@
   "view": 8260.5,
   "giay": 4.0,
   "moi": "2026-04-28",
-  "lon": "?",
-  "nho": "?",
-  "dang": "cat_lai",
+  "lon": "đồ ăn",
+  "nho": "do an duong pho",
+  "dang": "that",
   "moi_ten": "Satisfying Process Clips",
   "doc": "2026-12-29"
  },
@@ -10381,9 +10381,9 @@
   "view": 142.0,
   "giay": 20.5,
   "moi": "2026-12-29",
-  "lon": "thú cưng",
-  "nho": "ngua / bo / gia suc",
-  "dang": "that",
+  "lon": "hoạt hình",
+  "nho": "hoat hinh 3D ke chuyen",
+  "dang": "hoat_hinh",
   "doc": "2026-12-29"
  },
  "UCAoRPjQOyTcuZAPCgvLKyxA": {
@@ -10396,7 +10396,7 @@
   "doc": "2026-12-29"
  },
  "UCpwJ8qJTyMVBP8XqGdQOQUw": {
-  "view": 5028.5,
+  "view": 5040.0,
   "giay": 103.5,
   "moi": "2026-12-28",
   "lon": "sinh tồn/câu cá",
@@ -10418,8 +10418,8 @@
   "giay": 13.5,
   "moi": "2026-12-29",
   "lon": "hài",
-  "nho": "meme / phan ung",
-  "dang": "cat_lai",
+  "nho": "skit / hai kich",
+  "dang": "that",
   "doc": "2026-12-29"
  },
  "UCvE_xPuQGbWpp9RJ32LwqeA": {
@@ -10455,7 +10455,7 @@
   "moi": "2026-12-29",
   "lon": "sinh tồn/câu cá",
   "nho": "dong vat hoang da",
-  "dang": "khong_ro",
+  "dang": "hoat_hinh",
   "doc": "2026-12-29"
  },
  "UCtfwBUlW1QnXbjlivr4Z8IA": {
@@ -10480,18 +10480,18 @@
   "view": 21218.0,
   "giay": 13.0,
   "moi": "2026-06-11",
-  "lon": "?",
-  "nho": "?",
+  "lon": "du lịch",
+  "nho": "canh dep / dia danh",
   "dang": "that",
   "moi_ten": "Container Ship Spotting",
   "doc": "2026-12-29"
  },
  "UClmeyEYcKYZqoRwYTM-h0ww": {
-  "view": 2827.5,
+  "view": 2848.0,
   "giay": 5.0,
   "moi": "2026-12-29",
-  "lon": "?",
-  "nho": "?",
+  "lon": "nghệ thuật/thủ công",
+  "nho": "ren / kim loai",
   "dang": "that",
   "moi_ten": "Rebar Cutting and Bending",
   "doc": "2026-12-29"
@@ -10509,8 +10509,8 @@
   "view": 5440.0,
   "giay": 26.0,
   "moi": "2026-06-13",
-  "lon": "?",
-  "nho": "?",
+  "lon": "xe/máy móc",
+  "nho": "may moc / nha may",
   "dang": "that",
   "moi_ten": "BGA Chip Reballing",
   "doc": "2026-12-29"
@@ -10546,18 +10546,18 @@
   "view": 153404.0,
   "giay": 17.5,
   "moi": "2026-12-27",
-  "lon": "đời sống",
-  "nho": "xep hang / so sanh",
-  "dang": "cat_lai",
+  "lon": "game",
+  "nho": "game khac",
+  "dang": "game",
   "doc": "2026-12-29"
  },
  "UCynLtJ9E2c34bui4ON0ovGw": {
   "view": 350246.0,
   "giay": 33.5,
   "moi": "2026-10-08",
-  "lon": "đời sống",
-  "nho": "cat phim / chuong trinh TV",
-  "dang": "cat_lai",
+  "lon": "hoạt hình",
+  "nho": "hoat hinh tre em",
+  "dang": "that",
   "doc": "2026-12-29"
  },
  "UCaPnuyqakGr9dOlEVkEfWGA": {
@@ -10579,11 +10579,11 @@
   "doc": "2026-12-29"
  },
  "UC-CXE0WrEjd7tF-JaFmfH_w": {
-  "view": 65657.0,
+  "view": 65689.5,
   "giay": 10.0,
   "moi": "2026-12-29",
   "lon": "hoạt hình",
-  "nho": "hoat hinh tre em",
+  "nho": "hoat hinh 2D / meme",
   "dang": "hoat_hinh",
   "doc": "2026-12-29"
  },
@@ -10607,7 +10607,7 @@
   "doc": "2026-12-29"
  },
  "UCo_s1zF2LLK9VQmdJKA7WfQ": {
-  "view": 37458.5,
+  "view": 37459.5,
   "giay": 16.5,
   "moi": "2026-12-28",
   "lon": "sinh tồn/câu cá",
@@ -10625,7 +10625,7 @@
   "doc": "2026-12-29"
  },
  "UCEUUfeyPBMQb5bF2z7fQ0tA": {
-  "view": 80543.0,
+  "view": 80555.5,
   "giay": 31.0,
   "moi": "2026-12-29",
   "lon": "hài",
@@ -10673,8 +10673,8 @@
   "view": 22138.0,
   "giay": 7.5,
   "moi": "2026-12-29",
-  "lon": "?",
-  "nho": "?",
+  "lon": "mẹo vặt/DIY",
+  "nho": "sua chua / tu lam",
   "dang": "that",
   "moi_ten": "Rope Knot Tutorials",
   "doc": "2026-12-29"
@@ -10685,16 +10685,16 @@
   "moi": "2025-11-04",
   "lon": "thú cưng",
   "nho": "thu cung tau hai",
-  "dang": "cat_lai",
+  "dang": "that",
   "doc": "2026-12-29"
  },
  "UCuM-UYHcLeLuoly6xqh1duA": {
   "view": 63908.5,
   "giay": 34.5,
   "moi": "2026-12-29",
-  "lon": "khoa học/sự thật",
-  "nho": "su that thu vi",
-  "dang": "cat_lai",
+  "lon": "sinh tồn/câu cá",
+  "nho": "dong vat hoang da",
+  "dang": "that",
   "doc": "2026-12-29"
  },
  "UCEgTg1BPINfq6fOR1fHxmDA": {
@@ -10711,7 +10711,7 @@
   "giay": 59.0,
   "moi": "2026-12-16",
   "lon": "nhà cửa/xây dựng",
-  "nho": "meo cong truong / tho tong hop",
+  "nho": "cai tao / renovation",
   "dang": "that",
   "doc": "2026-12-29"
  },
@@ -10730,15 +10730,15 @@
   "moi": "2025-11-09",
   "lon": "thú cưng",
   "nho": "thu cung tau hai",
-  "dang": "cat_lai",
+  "dang": "that",
   "doc": "2026-12-29"
  },
  "UCRMKwy8x7FJSoimJOGL_gTw": {
   "view": 10578.5,
   "giay": 7.0,
   "moi": "2026-12-29",
-  "lon": "?",
-  "nho": "?",
+  "lon": "mẹo vặt/DIY",
+  "nho": "sua chua / tu lam",
   "dang": "that",
   "moi_ten": "Rope Knot Tutorials",
   "doc": "2026-12-29"
@@ -10747,27 +10747,27 @@
   "view": 24586.0,
   "giay": 10.0,
   "moi": "2026-06-12",
-  "lon": "?",
-  "nho": "?",
+  "lon": "ảo thuật / đồ chơi",
+  "nho": "do choi / fidget",
   "dang": "that",
   "moi_ten": "Kawaii Shopping Finds",
   "doc": "2026-12-29"
  },
  "UClZwn4SPBZCcsBpZRbD8L2A": {
-  "view": 38422.5,
+  "view": 38424.5,
   "giay": 16.0,
   "moi": "2026-11-25",
-  "lon": "nghệ thuật/thủ công",
-  "nho": "origami / giay",
+  "lon": "mẹo vặt/DIY",
+  "nho": "sua chua / tu lam",
   "dang": "that",
   "doc": "2026-12-29"
  },
  "UCTHg4ncC05iznl4E0QXTt2Q": {
-  "view": 10043.0,
+  "view": 10033.5,
   "giay": 28.0,
   "moi": "2026-12-29",
   "lon": "nhà cửa/xây dựng",
-  "nho": "be tong / lat san / da",
+  "nho": "op lat gach / san go",
   "dang": "that",
   "doc": "2026-12-29"
  },
@@ -10785,17 +10785,17 @@
   "giay": 19.0,
   "moi": "2026-12-29",
   "lon": "hài",
-  "nho": "meme / phan ung",
-  "dang": "cat_lai",
+  "nho": "fail",
+  "dang": "that",
   "doc": "2026-12-29"
  },
  "UCp1tsmksyf6TgKFMdt8-05Q": {
   "view": 19095.0,
   "giay": 57.0,
   "moi": "2023-08-26",
-  "lon": "?",
-  "nho": "?",
-  "dang": "khong_ro",
+  "lon": "đời sống",
+  "nho": "nguoi noi tieng / tin tuc",
+  "dang": "cat_lai",
   "moi_ten": "True Crime Stories",
   "doc": "2026-12-29"
  },
@@ -10832,15 +10832,15 @@
   "moi": "2026-12-23",
   "lon": "thú cưng",
   "nho": "thu cung tau hai",
-  "dang": "khong_ro",
+  "dang": "that",
   "doc": "2026-12-29"
  },
  "UCc_9ywDi4cQnGBfq53hVjpg": {
   "view": 5880.5,
   "giay": 26.0,
   "moi": "2026-12-16",
-  "lon": "?",
-  "nho": "?",
+  "lon": "thể thao",
+  "nho": "golf",
   "dang": "that",
   "moi_ten": "Disc Golf",
   "doc": "2026-12-29"
@@ -10849,18 +10849,18 @@
   "view": 232.5,
   "giay": 5.0,
   "moi": "2026-12-19",
-  "lon": "?",
-  "nho": "?",
-  "dang": "khong_ro",
+  "lon": "đời sống",
+  "nho": "ton giao",
+  "dang": "that",
   "doc": "2026-12-29"
  },
  "UC36m5q70Qp3weIZCdHtp5qw": {
   "view": 12489.0,
   "giay": 179.0,
   "moi": "2026-03-25",
-  "lon": "đời sống",
-  "nho": "cong nhan / nghe nghiep",
-  "dang": "cat_lai",
+  "lon": "mẹo vặt/DIY",
+  "nho": "dung cu / gadget",
+  "dang": "that",
   "doc": "2026-12-29"
  },
  "UCBBLTR4f4MUIOOHgVsZM5Nw": {
@@ -10876,8 +10876,8 @@
   "view": 12437.5,
   "giay": 27.5,
   "moi": "2026-12-28",
-  "lon": "nghệ thuật/thủ công",
-  "nho": "go / dieu khac go",
+  "lon": "mẹo vặt/DIY",
+  "nho": "sua chua / tu lam",
   "dang": "that",
   "doc": "2026-12-29"
  },
@@ -10887,11 +10887,11 @@
   "moi": "2026-12-26",
   "lon": "đời sống",
   "nho": "xep hang / so sanh",
-  "dang": "cat_lai",
+  "dang": "that",
   "doc": "2026-12-29"
  },
  "UCQhVdxquZ9CCpxm3qRF3h8Q": {
-  "view": 8404.5,
+  "view": 8404.0,
   "giay": 16.5,
   "moi": "2026-12-29",
   "lon": "sinh tồn/câu cá",
@@ -10918,7 +10918,7 @@
   "doc": "2026-12-29"
  },
  "UCYZHxScjkdyayeaoTVZeswQ": {
-  "view": 6667.5,
+  "view": 6670.0,
   "giay": 15.0,
   "moi": "2026-08-11",
   "lon": "sinh tồn/câu cá",
@@ -10946,20 +10946,20 @@
   "doc": "2026-12-29"
  },
  "UCPHkZNHrP0mFqijgfYgudrA": {
-  "view": 12055.0,
+  "view": 12058.5,
   "giay": 36.0,
   "moi": "2026-12-23",
-  "lon": "ảo thuật / đồ chơi",
-  "nho": "do choi / fidget",
-  "dang": "khong_ro",
+  "lon": "hoạt hình",
+  "nho": "hoat hinh 3D ke chuyen",
+  "dang": "hoat_hinh",
   "doc": "2026-12-29"
  },
  "UC8IW1JWBLxr3AVjaUAUhDIg": {
   "view": 20571.5,
   "giay": 13.5,
   "moi": "2026-12-29",
-  "lon": "hài",
-  "nho": "skit / hai kich",
+  "lon": "đời sống",
+  "nho": "cong nhan / nghe nghiep",
   "dang": "that",
   "doc": "2026-12-29"
  },

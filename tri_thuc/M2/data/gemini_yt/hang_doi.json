@@ -17067,6 +17067,43 @@
    },
    "kho_co": [],
    "xong_luc": "2026-12-29T20:47:44"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "Lướt YouTube tự do 29/12",
+   "trang_thai": "dang_chay",
+   "luc": "2026-12-29 22:53:37",
+   "ket_qua": "Bước 4/4 · Gemini xem video, 9/15 kênh",
+   "chay_luc": "2026-12-29T22:53:43"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "Lướt từ video đang nổ 29/12",
+   "trang_thai": "cho",
+   "luc": "2026-12-29 22:53:39"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "Nút thắt dây cắm trại thực dụng, quay cận tay thao tác và thử chịu lực",
+   "trang_thai": "cho",
+   "luc": "2026-12-29 22:53:43",
+   "de_gpt": {
+    "ten": "Nút thắt dây cắm trại thực dụng, quay cận tay thao tác và thử chịu lực",
+    "tu": [
+     "camping rope knots shorts",
+     "trucker hitch tarp setup",
+     "paracord quick release knots",
+     "rope knot strength test"
+    ],
+    "vi": "Người xem kỹ năng đi rừng có thể thích nút dây hữu dụng với kết quả trực quan. Bác bỏ nếu đa số kênh chỉ dạy lý thuyết hoặc ít lượt xem.",
+    "goc": "sinh tồn/câu cá › bushcraft / sinh ton",
+    "tac_gia": "ChatGPT"
+   },
+   "tu_chon": {
+    "kieu": "dao_sau",
+    "khoa": "sinh tồn/câu cá › bushcraft / sinh ton",
+    "vi_sao": "12/53 nick của bạn ở ngách này đang tăng từ 10 follow mỗi ngày"
+   }
   }
  ]
 }

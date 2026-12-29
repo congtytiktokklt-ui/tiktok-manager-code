@@ -178,6 +178,10 @@ def main() -> None:
          f"- Thư mục nhật ký cũ hơn {a.ngay} ngày: chuyển **{len(cu_nk)}**",
          f"- Bản sao lưu cũ hơn {a.ngay} ngày: chuyển **{len(cu_sl)}**",
          f"- Tệp tạm đủ điều kiện dọn gồm {tam['pyc']} tệp Python và {tam['db']} tệp DB cũ", ""]
+    try:   # 29/12: xoa han ban sao luu qua cu (chi khi nguoi dung da gat: xoa_sao_luu_cu.TU_DONG)
+        import xoa_sao_luu_cu
+        if xoa_sao_luu_cu.TU_DONG: w += ["## Xoá hẳn bản sao lưu cũ"] + xoa_sao_luu_cu.chay(a.that) + [""]
+    except Exception as loi: w += [f"- LỖI phần xoá bản sao lưu cũ: {loi!r}", ""]
     if chuyen: w += ["## File chuyển"] + [f"- {f}" for f in chuyen] + [""]
     if cu_nk: w += ["## Nhật ký chuyển"] + [f"- {d}" for d in cu_nk]
     os.makedirs(RA, exist_ok=True)

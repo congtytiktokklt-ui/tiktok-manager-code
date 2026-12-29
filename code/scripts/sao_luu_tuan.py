@@ -15,7 +15,7 @@ GIU = 14
 THU_MUC = ("data", "tasks", "scripts", "tai_lieu")
 BO = ("__pycache__",)
 BO_DUOI = (".mp4", ".webm", ".mkv", ".part", ".ytdl")   # 22/12: video tam AI xem, tai lai duoc
-BO_DUONG = (os.path.join(DA, "data", "kho_chung", "git"),)   # 22/12: ban sao GitHub, tai lai duoc (55 MB/ban)
+BO_DUONG = (os.path.join(DA, "data", "kho_chung", "git"), os.path.join(DA, "data", "sao_luu_code"))   # 29/12: sao_luu_code = ban sao cua code (lich su da co o kho chung), nen lai moi dem ton 111 MB/ban.   # 22/12: ban sao GitHub, tai lai duoc (55 MB/ban)
 
 tep = os.path.join(DICH, f"du_an_{dt.date.today():%Y-%m-%d}.zip")
 n = 0

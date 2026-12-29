@@ -1,0 +1,21 @@
+"""Thu canh_beta khong dung app. py -X utf8 scripts/test_canh_beta.py"""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import canh_beta as k
+D = k.NGAY; N = 100 * D
+def b(i, tuoi, play=100, **z): return {"awemeId": str(i), "createTime": N - tuoi * D, "play": play, "like": 1, "isTop": False, "isPrivate": False, "isDelete": False, **z}
+cu = {"1": {"luc": N - 2 * D}, "2": {"luc": N - 3 * D}, "9": {"luc": N - 40 * D}, "5": {"luc": N - 2 * D, "mat": "2026-12-28"}}
+bai = [b(1, 2), b(3, 1), b(4, 20)]
+assert k.mat_bai(cu, bai, N) == ["2"]                                    # 9 cu hon phan doc duoc, 5 da bao roi
+assert k.mat_bai(cu, [b(1, 2, isPrivate=True), b(2, 3), b(4, 20)], N) == ["1"]
+assert k.mat_bai(cu, [b(1, 2), b(2, 3), b(8, 60, isTop=True), b(4, 20)], N) == []   # bai ghim cu khong lam lech moc
+assert k.view_tut([b(i, 2, 100) for i in range(3)] + [b(9, 5, 1000)] * 3 + [b(8, .5, 9)], N) == (100, 1000)
+assert k.view_tut([b(1, 2)], N) == (None, None)
+T = "Tải"; loi = "❌ Không thể tải video — x"
+assert k.loi_dang([("1", "failed", loi, "A #x"), ("2", "success", "", "A")]) == []
+assert [a for a, _ in k.loi_dang([("1", "failed", loi, "A"), ("2", "failed", loi, "B")])] == ["loi"]
+assert [a for a, _ in k.loi_dang([("1", "failed", "x [code 21]", "A")])] == ["chan"]
+assert k.loi_dang([("1", "failed", "x [code 21]", "A"), ("2", "success", "", "B")]) == []
+h = ["00ff00ff00ff00ff"] * 8
+assert k.giong(h, h) and not k.giong(h, ["ff00ff00ff00ff00"] * 8) and not k.giong([None] * 6 + h[:2], h)
+print("test_canh_beta: DAT")

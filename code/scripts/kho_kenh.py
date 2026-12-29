@@ -147,7 +147,8 @@ def kho(cho_soat=False, cho_xem=False):
         if cho_xem and not (can_xem and moi is None): continue
         if not cho_xem and can_xem and not moi: continue
         # 07/12: loc NGON NGU theo tieu de mau (lot kenh Hindi/Urdu chu Latin, kenh noi dung Tho Nhi Ky...) — chu_de_lon.tieng_anh
-        if mau and not chu_de_lon.tieng_anh(mau)[0]: continue
+        # 29/12: kenh nguoi dung tu bam Dung (Gemini da xem: khong can hieu loi) → khong loai vi tieu de tieng khac, app viet lai tieu de
+        if mau and not chon and not chu_de_lon.tieng_anh(mau)[0]: continue
         cd = c.dung_chu_de(k) or c.m.chu_de_cua(k)
         # 16/12: chuan hoa nhan theo tieu de video that (tranh lech nhan tim tu khoa), uu tien nhan da sua tay
         cd_lon, ngach_nho = chu_de_lon.NHAN_CU_SANG_LON.get(cd, cd), "?"

@@ -499,6 +499,7 @@ function veGM(ds){
   const con=dat.filter(c=>!(khs.get(c.cid)||{}).quyet).length;
   const kl=dat.length?`<span class="nhan n-thang">${dat.length} kênh dùng được${con&&con<dat.length?', còn '+con+' chưa chọn':''}</span>`
    :x.kieu==='kenh'&&!x.thong_ke?`<span class="nhan n-ngang">đã xem kênh</span>`
+   :kho.length?`<span class="nhan n-thang">${kho.length} kênh có sẵn trong kho</span> <small>chưa có kênh mới</small>`
    :`<span class="nhan n-ngang">Chưa có kênh dùng được</span>${tk.length?` <small>${tk.length} kênh để tham khảo</small>`:''}`;
   return `<details class="gm-v" data-k="gmv-${e(k)}"><summary><span><b>${e(x.ten_gon||x.noi_dung)}</b><br>${x.tu_chon?'<small>Máy tự chọn · </small>':''}${kl} <small>· ${gmGio(x.xong_luc||x.luc)}</small></span></summary>
   ${x.tu_chon?`<div class="nho">Máy tự chọn. ${e(x.tu_chon.vi_sao)}.</div>`:''}
@@ -506,7 +507,7 @@ function veGM(ds){
   ${(x.kenh_mau||[]).map(c=>gmKenh(c,null,'Kênh bạn gửi'+(c.vuong?.length?'. Không dùng thẳng được: '+c.vuong.join('; '):''))).join('')}
   ${dat.map(c=>{const y=khs.get(c.cid);return y&&gmCho(y)&&y.so?gmThe(y):gmKenh(c,y,(c.bang_chung||[])[0])}).join('')}
   ${tk.length?`<h3>Để tham khảo, không đăng được</h3>${tk.map(c=>gmKenh(c,null,c.ly_do)).join('')}`:''}
-  ${kho.length?`<h3>Đã có sẵn trong kho</h3><div class="nho">${kho.map(gmLink).join(' · ')}</div>`:''}
+  ${kho.length?`<h3>Đúng đề, đã có sẵn trong kho, chưa nick nào dùng</h3><div class="nho">${kho.map(gmLink).join(' · ')}</div>`:''}
   ${!dat.length&&!tk.length?`<div class="nho">${e(x.ket_qua||'')}</div>`:''}
   ${gmHoc(x.bai_hoc)}
   ${x.nhan_xet?`<h3>Gemini nhận xét</h3><div class="nho">${e(x.nhan_xet)}</div>`:''}
@@ -617,6 +618,7 @@ def du_lieu_gemini() -> dict:
             "gemini4": bool(v.get("gemini4")), "de_bai": v.get("de_bai"),
             "quyet": quyet or None, "vuong": vuong,
             "nghi_tiktok": (v.get("cho_chon") or {}).get("nghi_tiktok") or "",
+            "luu_y": "; ".join([*((v.get("cho_chon") or {}).get("vuong_nhe") or []), *(["khác yêu cầu: " + v["khac_de"]] if v.get("khac_de") else [])]),
             "de_gay": (v.get("de_gay") or loc_noi_dung.de_gay(v.get("cho_chon") or {})) if v.get("de_bai") else "",
             **({"so": web_kenh_cho.so_kenh(v)} if v.get("cho_chon") and v.get("dat") and not quyet else {}),
         })

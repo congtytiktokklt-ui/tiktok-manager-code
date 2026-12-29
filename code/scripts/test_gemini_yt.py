@@ -39,7 +39,12 @@ class ThuGemini(unittest.TestCase):
         self.chan(g, "gemini4_con_luot", lambda: False)
         self.chan(g, "_sub_web", lambda c: None)
         self.chan(m.t, "bo_tranh", lambda: {})
-        self.chan(m.t, "danh_gia", lambda k, _: dict(k, dat=True))
+        self._danh_gia_that = m.t.danh_gia
+        self.chan(m.t, "danh_gia", lambda k, _, noi=False: dict(k, dat=True))
+        import luot_youtube
+        self.so_lieu_that = luot_youtube.so_lieu_kenh
+        self.chan(luot_youtube, "so_lieu_kenh", lambda cids: {})
+        self.chan(kho_kenh, "da_duyet", lambda *a: [])
         self.chan(g, "yt_api_tim_kenh", lambda tu_khoa, **_: [kenh(tu_khoa), kenh(tu_khoa+"2")])
         self.chan(g, "tim_kenh_theo_video", lambda kw: [kenh(kw), kenh(kw+"2")])
         self.chan(g, "do_nhieu_kenh", lambda ds, v, n: ds)
@@ -279,7 +284,7 @@ class ThuGemini(unittest.TestCase):
         self.chan(g, "xem_video", lambda *a, **k: video(dung_chu_de=not k.get("viec_rieng")))
         self.assertEqual(self.tim()["thong_ke"]["lech"], 1)
         self.chan(g, "gemini4_con_luot", lambda: False)
-        self.chan(m.t, "danh_gia", lambda *a: {"bo": "ít Shorts"})
+        self.chan(m.t, "danh_gia", lambda *a, **k: {"bo": "ít Shorts"})
         self.chan(g, "xem_video", lambda *a, **k: self.fail("kenh hong nguon thi khong duoc xem"))
         r = self.tim()
         self.assertEqual({k["ly_do"] for k in r["loai_som"]}, {"ít Shorts"})
@@ -289,7 +294,7 @@ class ThuGemini(unittest.TestCase):
     def test_loc_nguon_truoc_bu_kenh_khac(self):
         """28/12: kenh da co TikTok bi loai truoc, kenh ke tiep duoc xem thay; loi mang thi van cho xem."""
         dem = []
-        def dg(k, _):
+        def dg(k, _, noi=False):
             dem.append(k["cid"])
             if k["cid"] == "c1": return dict(k, bo="đã có TikTok @c1")
             if k["cid"] == "c2": raise RuntimeError("429")
@@ -300,7 +305,7 @@ class ThuGemini(unittest.TestCase):
         self.assertEqual([k["cid"] for k in bo], ["c1"])
         self.assertEqual([k["cid"] for k in lai], ["c4", "c5"])
         self.assertEqual(set(kiem), {"c0", "c3"})
-        self.assertEqual(sorted(dem), ["c0", "c1", "c2", "c3"])
+        self.assertEqual(sorted(dem), ["c0", "c1", "c2", "c2", "c3"])      # loi mang thu lai 1 lan
 
     def test_dong_kho_nho_theo_tep(self):
         import tempfile, web_app as w
@@ -444,8 +449,10 @@ class ThuGemini(unittest.TestCase):
     def test_bo_kenh_da_xet(self):
         self.chan(kho_kenh, "doc_duyet", lambda: {"ok": [], "bo": {"B": "xau"}})
         self.kho.write_text(json.dumps({"cid": "A", "dat": True}) + "\n" + json.dumps({"cid": "A2", "dat": False}) + "\n", encoding="utf8")
+        self.chan(kho_kenh, "da_duyet", lambda *a: [dict(kenh("A"), diem_de=9)])
         r = self.tim(so=5)
         self.assertEqual([k["cid"] for k in r["kenh_dat"]], ["B2"])
+        self.assertEqual([k["cid"] for k in r["kho_co"]], ["A"])
         self.assertEqual((r["thong_ke"]["da_biet"], r["thong_ke"]["co_san"]), (3, 1))
 
     def test_kenh_mau_khong_co_api(self):
@@ -530,6 +537,60 @@ class ThuGemini(unittest.TestCase):
         self.assertEqual((r["thong_ke"]["dat"], r["bai_hoc"]["tom_tat"]), (6, "ok"))
         phan.clear(); self.tim(False)
         self.assertEqual(len(phan), 1)
+
+    def test_noi_luat_2912(self):
+        """29/12 nguoi dung: luat dung cang qua. Thieu nhe thi van dua ra kem luu y; kho dem giu muc cu; chinh chu that van loai."""
+        t = m.t; that = self._danh_gia_that
+        ve = dict(quoc_gia="United States", so_video=36, tong_view=10**6, links=[], tiktok_html=[], mo_ta="Fixing old things at home with simple tools every day")
+        tt = {}
+        self.chan(t, "doc_about", lambda c: dict(ve)); self.chan(t, "tiktok", lambda u: (bool(tt), dict(tt, u=u) if tt else None))
+        shorts = [6000] * 12 + [3500] * 24
+        self.chan(t, "doc_tab", lambda c, tab: [(x, f"How to repair the old wooden chair number {i} in your kitchen") for i, x in enumerate(shorts)])
+        self.chan(t, "ngon_ngu", lambda *a: ("en", 1.0)); self.chan(t, "tieu_de_nghi", lambda mau: False)
+        k = dict(cid="UCx", handle="@oldchairfix", ten="Old Chair Fix")
+        self.assertIn("ít video", that(k, {})["bo"])
+        r = that(k, {}, noi=True); self.assertTrue(r["dat"]); self.assertEqual(len(r["vuong_nhe"]), 2)
+        tt.update(ten="Old Chair Fix", follower=3, video=6, bio="", xanh=False)
+        r = that(k, {}, noi=True); self.assertTrue(r["dat"]); self.assertIn("bỏ trống", r["vuong_nhe"][-1])
+        for sua in (dict(video=81), dict(follower=2000), dict(xanh=True), dict(video=None)):
+            cu = dict(tt); tt.update(sua); self.assertIn("đã có TikTok", that(k, {}, noi=True)["bo"]); tt.update(cu)
+        shorts[:] = [2000] * 40; self.assertIn("view", that(k, {}, noi=True)["bo"])
+
+    def test_khong_loi_da_xem_thi_dung_duoc(self):
+        """@laylaranks: khong ro tieng → truoc bi treo mai du Gemini vua xem va cho dat."""
+        self.chan(m.t, "danh_gia", lambda k, _, noi=False: dict(k, khong_loi="cho_ai"))
+        r = self.tim(); self.assertEqual(len(r["kenh_dat"]), 1)
+        self.assertTrue(json.loads(self.xem.read_text(encoding="utf8"))["A"]["cho_chon"]["khong_loi"].startswith("AI"))
+        self.chan(m.t, "danh_gia", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("tiktok")))
+        self.assertIn("chưa kiểm được TikTok", self.tim()["tham_khao"][0]["ly_do"])
+
+    def test_cong_cu_kiem_luc_luot(self):
+        """Gemini tu chay bo loc that: kenh hong khong vao hang do, kenh qua len dau, khong kiem lai."""
+        import luot_youtube as l
+        self.chan(l.diem_x, "ghi_viec", lambda *a: None)
+        v = lambda i, c, view: dict(id=i, cid=c, kenh=c, title="t" + i, view=view, giay=20, ngay="2026-12-01")
+        self.chan(l, "tim", lambda q: [v("a", "A", 5), v("b", "B", 9), v("c", "C", 100), v("d", "D", 50)])
+        self.chan(l, "so_lieu_kenh", lambda cids: {"D": dict(handle="@d", ten="D", sub=1, video=3, view_tb=9, nuoc="", bo="ít video (3)")})
+        self.chan(l, "tim_kenh", lambda q: [dict(cid="E", kenh="E", handle="@e", sub=5, video=90, view_tb=8000, nuoc="US")])
+        nhac, kiem = [], []
+        tl = [{"viec": [{"c": "tim", "q": "x"}, {"c": "tim_kenh", "q": "y"}]}, {"viec": [{"c": "kiem", "k": ["k1", "k2", "k4", "k5", "k99"]}, {"c": "kiem", "k": ["k3"]}]}, {"viec": []}]
+        self.chan(g, "gemini_goi", lambda parts, **k: nhac.append(parts[0]["text"]) or (tl.pop(0), "", ""))
+        so = l.So(); so.biet = lambda c, h: ""
+        so.kiem = lambda k: kiem.append(k["cid"]) or {"A": {"bo": "đã có TikTok @a"}, "B": {"dat": True, "trung_vi_chung": 7000, "vuong_nhe": ["ít bài (33 Shorts)"]}, "E": None}[k["cid"]]
+        s = l.luot("de", vong=5, so=so)
+        self.assertEqual(sorted(kiem), ["A", "B", "E"])                      # D da biet la hong, k99 la ma la, moi vong 1 lenh kiem
+        self.assertIn("UNUSABLE: ít video (3)", nhac[1])
+        self.assertIn("PASSED CHECK", nhac[2]); self.assertIn("đã có TikTok", nhac[2]); self.assertIn("could not check", nhac[2]); self.assertIn("ít bài", nhac[2])
+        self.assertEqual([k["cid"] for k in s.ung_vien()], ["B", "C", "E"])
+        self.assertEqual(set(s.so_kiem), {"A", "B"})
+
+    def test_so_lieu_kenh_hang_loat(self):
+        import luot_youtube as l
+        it = lambda c, n, view, nuoc="US", mo="": {"id": c, "snippet": {"title": c, "country": nuoc, "description": mo}, "statistics": {"videoCount": str(n), "viewCount": str(view), "subscriberCount": "5"}}
+        ds = [it("A", 100, 10**6), it("B", 100, 10**6, "IN"), it("C", 9, 10**6), it("D", 100, 5000), it("E", 100, 10**6, mo="me: tiktok.com/@e")]
+        self.chan(g, "_yt_get", lambda *a, **k: {"items": ds})
+        r = self.so_lieu_that(list("ABCDE")); self.assertEqual([c for c, x in r.items() if not x["bo"]], ["A"])
+        self.chan(g, "_yt_get", lambda *a, **k: None); self.assertEqual(self.so_lieu_that(["A"]), {})       # het luot API = chua biet, khong loai
 
     def test_video_thu_ba_phan_xu(self):
         k3 = dict(cid="A", handle="@a", ten="A", video_mau=[dict(url=f"A{i}", view=i) for i in (1, 2, 3)])

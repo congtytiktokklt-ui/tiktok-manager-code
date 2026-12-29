@@ -9,6 +9,7 @@ Thứ tự cho 1 lô acc mới: đăng nhập xong (file 01) → tìm/chọn kê
 ### Luật chọn kênh để dùng
 - Người Mỹ xem hiểu: **tiếng Anh hoặc không lời**. Loại kênh Nam Á, kể cả tiêu đề tiếng Anh mà khán giả Ấn.
 - **Chỉ Shorts.** Tối thiểu 30 Shorts trong kho; tìm mới cần ≥41 video dùng được, ≥10 video đạt 5.000 view, trung vị ≥5.000 (ngưỡng đang chạy nằm trong `tim_99_link.py`, `tim_link_yt.py`). Không lấy video dài chia phần để bù.
+- **Việc người dùng giao Gemini dùng mức nới** (29/12, `tim_link_yt.NOI`): ≥30 video, trung vị ≥3.000, TikTok cùng tên gần như bỏ trống vẫn đưa ra, kèm dòng "⚠ Lưu ý" để họ tự chọn. Kho đêm giữ mức cũ.
 - **Ưu tiên 20.000 – dưới 100.000 người đăng ký.** Kênh ≥100k phải qua `kiem_tich_xanh.py` trước.
 - **Chưa có TikTok riêng:** trang About không có link TikTok; @ cùng tên trên TikTok không phải tài khoản đang hoạt động của họ.
 - **Không trùng** kênh đang dùng ở bất kỳ máy nào (lịch trong app + `data/kenh_youtube.json`).
@@ -19,7 +20,8 @@ Thứ tự cho 1 lô acc mới: đăng nhập xong (file 01) → tìm/chọn kê
 ### Người dùng giao Gemini nghiên cứu
 - Giữ ĐÚNG đề (người, sự kiện, kiểu nội dung). Có rủi ro thì cảnh báo riêng, không tự chuyển đề. Dán link/@ → mở kênh thật rồi mới tìm kênh cùng kiểu; không mở được thì báo lỗi.
 - Chạy: `py -X utf8 scripts/gemini_youtube.py tim-chu-de --chu-de "<ý gốc>" --so 2`, hoặc trên web: Nghiên cứu → Gemini (tìm kênh + chat).
-- Gemini tự lướt YouTube tối đa 3 đợt / 25 phút (`luot_youtube.py`). Kết quả kém → sửa `CACH_LAM` (cách nghĩ), đừng thêm luật cấm.
+- Gemini tự lướt YouTube tối đa 3 đợt / 25 phút (`luot_youtube.py`), tự chạy bộ lọc thật ngay lúc lướt (lệnh `kiem`), tìm thẳng kênh (`tim_kenh`), lần sang kênh cạnh (`hang_xom`).
+- Ra 0 kênh → đọc `thong_ke` + `loai_som` của việc trong `hang_doi.json` xem rơi ở đâu trước khi kết luận "hết kênh"; mục `kho_co` là kênh đúng đề có sẵn trong kho. Kết quả kém → sửa `CACH_LAM` (cách nghĩ), đừng thêm luật cấm.
 - Đúng đề cần 2 video có bằng chứng; trái nhau thì xem video thứ 3. Lệch đề thì loại. Thiếu dữ liệu thì báo chưa kiểm.
 - Việc giao dùng tài khoản Pro (`agy`), hai máy CHUNG hạn mức: 1 việc ≈ 5% hạn mức tuần. Xem hạn mức thật bằng `agy usage --json`. API miễn phí 20 lượt/ngày chỉ dự phòng.
 - Kênh tìm được chờ người dùng bấm Dùng trên web, sau đó vẫn qua bộ lọc kho. Nghiên cứu KHÔNG cho phép tự gán kênh, đổi lịch, đổi hồ sơ.

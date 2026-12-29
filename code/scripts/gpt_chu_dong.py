@@ -161,7 +161,7 @@ def soan(loai, v=None):
             ds = mo_rong._ds()
             du_lieu = {"tim_7_ngay": thong_ke(ds), "gan_day": [dk.goi_y("tim", x) for x in
                        sorted(ds, key=lambda x: x.get("luc") or "", reverse=True) if x.get("thong_ke")][:4]}
-            nhac = ("Đích là 50 nick đạt 10.000 follow. Tìm một lỗi làm mất kênh có ích hoặc làm người dùng chọn sai trên điện thoại. "
+            nhac = ("Đích là nhiều nick đạt 10.000 follow mỗi tuần và rút ngắn thời gian từ bài đầu, kể cả lứa mới. Tìm một lỗi làm mất kênh có ích hoặc làm người dùng chọn sai trên điện thoại. "
                     "Không suy follow từ lượt xem. Ưu tiên sửa lỗi lặp, không nới tiêu chí để có nhiều đề xuất hơn. "
                     "Phải dẫn một số liệu trong dữ liệu cho thấy vấn đề có thật và nêu phép đo sau sửa. Bỏ nếu chỉ có ví dụ giả định hay làm đẹp. ")
             khoa, tep = "nhap", ("web_kenh_cho", "gemini_youtube", "web_nay")

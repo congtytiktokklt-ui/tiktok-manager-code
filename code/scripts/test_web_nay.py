@@ -8,7 +8,7 @@ import web_nay as n
 def _live(doc=10, te=0):
     return {"cho_duyet": {"a": {"loai": "quyet"}, "b": {"loai": "theo_doi"}}, "dang_nay": {"ok": 5, "loi": 1}, "quet": {"fl": {"co_tep": True, "can": 10, "doc": doc}},
             "moc_1k": {"ngay_quet": "2026-12-25", "tren": 2, "dung": 0, "bien_dong": {"rong": 100, "tang": 3}},
-            "dieu_hanh": {"dich": {"doc": 9, "dat": 1, "dich": 50, "con": 29}, "su_co": {"ngan": {"tong": 4, "ok": 0}, "gan": {"tong": 20, "ok": 20 - te}}}}
+            "dieu_hanh": {"dich": {"doc": 9, "dat": 1, "bat": 10, "ngay": "2026-12-25"}, "su_co": {"ngan": {"tong": 4, "ok": 0}, "gan": {"tong": 20, "ok": 20 - te}}}}
 
 
 class SoLieu(unittest.TestCase):
@@ -69,13 +69,13 @@ class Ve(unittest.TestCase):
         ma = "const ADMIN=false,DS_MAY=[{ma:'M1'},{ma:'M2'}],localStorage={getItem(){return '{\"vd\":\"xau\"}'},setItem(){}},o={},document={addEventListener(){},getElementById:i=>o[i]??={},visibilityState:'visible'};let R={};const dat=(a,h)=>{R[a]=h};" \
              + "const BAN_DAU=" + json.dumps({"may": {"M1": may("M1", 10), "M2": may("M2", 20, 8)}}) + ";" + n.JS + """
 const assert=require('node:assert/strict');veNay();
-BAN_DAU.nhom_10k={ngay:homNay(),can:1,thieu:1,vuong:0,can_moi_ngay:21,ds:[{may:'M2',pid:4,fl:9790,can:21,them:3,viec:'<kiểm>'}]};
-assert.ok(!nhomDich().includes('id=4'));
-mo.dich=true;assert.ok(nhomDich().includes('may=M2&id=4')&&nhomDich().includes('Thêm 3/ngày')&&!nhomDich().includes('<kiểm>'));
-mo.dich=false;delete BAN_DAU.nhom_10k;
+BAN_DAU.goi_dau={ngay:homNay(),thieu:[],qua:[{so:1,ngay:7}],viec:{loi:'<kiểm>'},lop:['Dưới 100'],ds:[['M2',4,0,20,7,3,0,'loi']]};
+assert.ok(!goiDau().includes('id=4'));
+mo.goi=true;assert.ok(goiDau().includes('may=M2&id=4')&&!goiDau().includes('<kiểm>'));
+viecGoi='kho';assert.ok(!goiDau().includes('id=4'));viecGoi='';mo.goi=false;delete BAN_DAU.goi_dau;
 D.M1.nk={ket:[{chu:'Đăng',ct:'9 lỗi',nho:'YT',tu:'1'}],dang:[{chu:'Bù',nho:''}],xong:[{gio:'10:00',chu:'<b>x</b>',nho:''}]};D.M2.nk={ket:[{chu:'Đăng',ct:'7 lỗi',nho:'YT',tu:'1'}],dang:[],xong:[{gio:'11:00',chu:'B',nho:''}]};D.M1.luc=D.M2.luc=Date.now()/1000;veNay();
 assert.ok(R['#s6'].includes('M1 9 lỗi · M2 7 lỗi')&&R['#s6'].indexOf('11:00')<R['#s6'].indexOf('10:00')&&!R['#s6'].includes('<b><b>'));
-assert.ok(R['#s1'].includes('+200')&&R['#s1'].includes('+2 tr')&&R['#s1'].includes('2/50')&&!R['#s1'].includes('chỉ M1'));
+assert.ok(R['#s1'].includes('+200')&&R['#s1'].includes('+2 tr')&&!R['#s1'].includes('/50')&&!R['#s1'].includes('chỉ M1'));
 assert.ok(R['#s6'].includes('2 việc cần bạn quyết')&&R['#s2'].includes('lỗi nhiều (40%)')&&o['so-quyet'].textContent===2);
 assert.ok(R['#s3'].indexOf('+20')<R['#s3'].indexOf('+10<')&&!R['#s3'].includes('a<b'));
 assert.ok(!R['#s4'].includes('<img>')&&!R['#s4'].includes('#tag')&&R['#s4'].includes('1,3 tr'));

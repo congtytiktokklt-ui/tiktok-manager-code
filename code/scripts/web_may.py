@@ -20,8 +20,8 @@ function veMay(ds,xong){if(!ds.some(Boolean)&&!xong.every(Boolean))return;soQuye
   ${dg('Việc tự động',hong.length?f(hong.length)+' việc trục trặc':'Đều ổn',hong.map(e).join(', '),hong.length?'xuong':'len')}
   ${(h.top||[]).length?`<h3>Lỗi đăng 24 giờ qua</h3>${h.top.map(x=>dg(e(x[0]),f(x[1])+' lần')).join('')}`:''}
   <a class="nut phu" href="${DS_MAY[i].goc}/muc/lich">Lịch tự động ${ma}</a></section>`}).join(''));
- const co=ds.map(d=>d?.dieu_hanh?.dich).filter(Boolean),g=co[0];if(g){const M=(j)=>co.reduce((a,x)=>a+(x.moc?.[j]||0),0);
-  doi('#dich',`<section class="the"><h2>Đích ${f(g.dich)} nick 10.000 follow</h2>${dg('Đã đạt',f(co.reduce((a,x)=>a+(x.dat||0),0))+'/'+f(g.dich),'Hạn '+ngv(g.han)+', còn '+f(g.con)+' ngày'+(co.length<DS_MAY.length?' · chưa đủ số các máy':''))}${dg('5.000 đến 9.999',f(M(2))+' nick')}${dg('1.000 đến 4.999',f(M(1))+' nick')}${dg('100 đến 999',f(M(0))+' nick')}</section>`)}
+ const co=ds.map(d=>d?.dieu_hanh?.dich).filter(x=>x?.doc>0),g=co[0];if(g){const M=(j)=>co.reduce((a,x)=>a+(x.moc?.[j]||0),0);
+  doi('#dich',`<section class="the"><h2>Các mốc follow</h2>${dg('Đã đạt 10.000',f(co.reduce((a,x)=>a+x.dat,0))+' nick',co.length<DS_MAY.length?'Chưa đủ số các máy':'')}${dg('5.000 đến 9.999',f(M(2))+' nick')}${dg('1.000 đến 4.999',f(M(1))+' nick')}${dg('100 đến 999',f(M(0))+' nick')}</section>`)}
  if(xong.every(Boolean))document.getElementById('duoi').hidden=false;
  if(window.capNhatTien)capNhatTien(ds)}
 function veLo(ds,xong){if(!xong.every(Boolean))return;const R=ds.flatMap((d,i)=>(d?.ds||[]).map(x=>({...x,m:DS_MAY[i].ma,can:x.nick-(x.trong||0)}))).filter(x=>x.can>0).sort((a,b)=>b.lo.localeCompare(a.lo)||a.m.localeCompare(b.m)),con=R.filter(x=>x.dang_nhap<x.can);

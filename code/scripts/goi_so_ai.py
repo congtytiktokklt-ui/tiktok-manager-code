@@ -37,6 +37,8 @@ def goi() -> dict:
     try:
         import dieu_hanh
         van_hanh = dieu_hanh.doc()
+        # Danh sach chi tiet tung nick da co qua muc_10k.py, giu goi so gon.
+        (van_hanh.get("dich") or {}).pop("goi_dau", None)
     except (Exception, SystemExit):
         van_hanh = None
     with closing(db_app.ket_noi()) as c:
@@ -172,7 +174,7 @@ if __name__ == "__main__":
     if v:
         d = v.get("dich") or {}
         if d.get("doc"):
-            print("10k nick bật lịch", {k:d[k] for k in ("ngay","dat","doc","bat","moi","mau","du","kip","han","thu")})
+            print("10k nick bật lịch", {k:d[k] for k in ("ngay","dat","doc","bat","moi","mau","du","thu")})
             print("Vướng khi tăng", [x["pid"] for x in d["vuong"]], "bù", v.get("bu"),
                   "chủ đề hai kỳ", [(x["cd"],x["tang"],x["mau"],x["nhanh"]) for x in d["goi_y"]])
         else:

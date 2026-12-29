@@ -12,58 +12,52 @@ import su_co_dang
 
 
 class Thu(unittest.TestCase):
-    def test_doi_nhip_khong_tinh_thieu_va_dat_la_tut(self):
-        ngay = m.HAN-dt.timedelta(days=10)
-        fl = {(ngay-dt.timedelta(days=i)).isoformat():dict(enumerate(v)) for i,v in (
-            (0,[9900,9900,9900,10000]),(3,[9870,9870,9899,9800]),(7,[9830,9830,9899,9700]),
-            (1,[9890,9890,9890,9990,9890]),(4,[9860,9880,9860,9800,9860]),(8,[9820,9880,9820,9700,9820]))}
-        _, b = m.do(fl,ngay,set(range(5)))
-        self.assertEqual(m.doi_nhip(fl,ngay,set(range(5)),b),dict(mau=4,giu=1,vao=1,tut=1,dat=1))
+    def test_goi_dau(self):
+        ngay=dt.date(2027,3,1)
+        fl={(ngay-dt.timedelta(days=i)).isoformat():v for i,v in [
+            (10,{1:9000,2:0,4:200}), (8,{1:10000,2:400,4:100}),
+            (3,{1:9900,2:999,4:20}), (0,{1:10100,2:10000,3:2000,4:0})]}
+        lich={p:2 for p in range(1,104)}
+        g=m.goi_dau(lich,fl,ngay,{p:20 for p in lich},{p:10 for p in lich},{3:"lỗi"},{},set())
+        self.assertEqual(len(g["ds"]),103)
+        self.assertEqual(g["qua"],[[],[20],[20],[20]])
+        self.assertEqual(g["ds"][2][-1],"loi")
+        self.assertEqual(g["ds"][4][-1],"do")
+        a={"nhip":{"ngay":str(ngay),"bat":103},"luc":3000,"goi_dau":g}
+        r=m.chia_viec({"M1":a,"M2":a},{"M1","M2"},ngay,3001)
+        self.assertEqual(len(r["ds"]),206)
+        self.assertEqual(r["qua"][-1],dict(so=2,ngay=20))
+        self.assertEqual(m.chia_viec({"M1":a},{"M1","M2"},ngay,3001)["thieu"],["M2"])
+        self.assertIn("cho",m.chia_viec({"M1":a},{"M1"},ngay,4600))
 
-    def test_xep_chung_dung_phan_con_thieu(self):
-        ngay = m.HAN-dt.timedelta(days=10)
-        fl = {(ngay-dt.timedelta(days=i)).isoformat():d for i,d in (
-            (0,{1:9900,2:9800,3:9700,4:9999}), (3,{1:9870,2:9741,3:9600}),
-            (7,{1:9830,2:9661,3:9600}))}
-        _, bang = m.do(fl,ngay,set(fl[ngay.isoformat()]))
-        self.assertIsNone(bang[4]["hut12"])
-        self.assertEqual(bang[2]["hut12"],40)
-        def may(ids,dat):
-            return dict(luc=3000, k10=dat,nhip=dict(ngay=ngay.isoformat(),han=m.HAN.isoformat(),doc=20),
-                        uu_tien=[dict(bang[i],loi=i==2,thieu=False) for i in ids])
-        ds={"M1":may([1,3],22),"M2":may([1,2,3],25)}
-        r=m.chia_viec(ds,set(ds),ngay,3000)
-        self.assertEqual((r["can"],r["kip"],r["thieu"],r["vuong"]),(3,2,1,1))
-        self.assertEqual([(x["may"],x["pid"],x["them"]) for x in r["ds"]],
-                         [("M1",1,0),("M2",1,0),("M2",2,1)])
-        self.assertEqual(r["can_moi_ngay"],40)
-        self.assertIn("hut12",ds["M1"]["uu_tien"][0])
-        self.assertIn("cho",m.chia_viec(ds,{"M1","M2","M3"},ngay,3000))
-        self.assertIn("cho",m.chia_viec(ds,set(ds),ngay,4900))
-        self.assertIn("cho",m.chia_viec(ds,set(ds),m.HAN,3000))
-        ds["M1"]["k10"]=25
-        self.assertEqual(m.chia_viec(ds,set(ds),ngay,3000)["ds"],[])
-        ds["M2"]["nhip"]["ngay"]="2026-12-01"
-        self.assertIn("cho",m.chia_viec(ds,set(ds),ngay,3000))
+    def test_dung_viec(self):
+        ngay=dt.date(2027,3,1)
+        lich=dict.fromkeys(range(6),2)
+        fl={str(ngay):dict.fromkeys(lich,30),str(ngay-dt.timedelta(days=3)):dict.fromkeys(lich,30)}
+        mau=[dict(bai_thu=i,view_48h=10) for i in range(1,4)]
+        kho=dict.fromkeys(lich,20)
+        kho[0]=1
+        d=m.goi_dau(lich,fl,ngay,{i:9 for i in range(5)},kho,{1:"tải"},{2:mau,3:mau[:-1]},{4})
+        self.assertEqual([x[-1] for x in d["ds"]],["kho","loi","mo","so","doi","moi"])
 
     def test_dung_moc_va_thieu_so(self):
-        ngay = m.HAN-dt.timedelta(days=10)
+        ngay = dt.date(2027,3,1)
         ds = {(ngay-dt.timedelta(days=i)).isoformat():d for i,d in (
               (0,{1:10000,2:9900,3:9800,4:9000,5:-1,6:10000}),
               (1,{1:9999,2:9900}), (3,{2:9870,3:7800}), (7,{2:9830,3:7800}))}
         k,b = m.do(ds,ngay,{1,2,3,4,5})
-        self.assertEqual([k[x] for x in ("doc","dat","moi","mau","du","kip")],[4,1,1,2,2,1])
-        self.assertEqual(b[2]["can"],10)
-        self.assertFalse(b[3]["kip"])
+        self.assertEqual([k[x] for x in ("doc","dat","moi","mau","du")],[4,1,1,2,2])
+        self.assertEqual(b[2]["nhip"],10)
+        self.assertEqual(b[3]["nhip"],0)
         self.assertIsNone(b[4]["nhip"])
-        self.assertIsNone(m.do({m.HAN.isoformat():{1:9000}},m.HAN,{1})[1][1]["can"])
+        self.assertNotIn("han",k)
 
     def test_hang(self):
         ds = [dict(pid=i,loi_id=i,lan=1,proxy=False) for i in range(8)]
         ds[6]["lan"]=2
         ds[7]["proxy"]=True
-        x=dict(kip=True,fl=9900,tang=90,nhip=12)
-        y=dict(kip=False,fl=1200,tang=200,nhip=1)
+        x=dict(fl=9900,tang=90,nhip=12)
+        y=dict(fl=1200,tang=200,nhip=1)
         ra=[v["pid"] for v in m.thu_tu(ds,{6:x,5:y,7:x})]
         self.assertEqual(ra[:3],[6,5,0])
         self.assertEqual(ra[-1],7)
@@ -121,17 +115,17 @@ class Thu(unittest.TestCase):
         self.assertEqual(l.uu_tien({"a":0},{"manh":[x]})["a"],0)
 
     def test_ba_bai_va_studio(self):
-        ngay=m.HAN-dt.timedelta(days=10)
+        ngay=dt.date(2027,3,1)
         bang={p:dict(pid=p,fl=9900,tang=t) for p,t in enumerate([30,29,None,0])}
         bai=[dict(bai_thu=i,ngay=(ngay-dt.timedelta(days=4)).isoformat(),
                   view_48h=1000 if i in (1,5) else 90,st_view=2000,st_follow_moi=0)
              for i in range(1,7)]
         kv={0:bai,1:bai[1:],2:bai[:3],3:bai+[bai[0]]}
         r=m.phan_tich(bang,{0:8,1:9,2:13,3:9},kv,ngay)
-        self.assertEqual([r["mau"],r["kip"],r["studio"]],[3,1,3])
+        self.assertEqual([r["mau"],r["studio"]],[3,3])
         self.assertEqual([x["mau"] for x in r["nhom"]],[1,1])
         self.assertEqual(r["sau"][1],dict(mau=1,dat=1))
-        self.assertEqual([v["pid"] for v in r["nhanh"]],[0,1])
+        self.assertNotIn("kip",r)
         self.assertEqual(len(r["kem"]),3)
 
     def test_tang_bai_dung_so_chung(self):

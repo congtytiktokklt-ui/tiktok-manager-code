@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Bộ script Python (Windows) vận hành hàng trăm profile TikTok trong app **Tiktok Manager**, cụm máy ngang hàng (M1, M2…). Đích đang chạy: ≥50 nick đạt 10.000 follow trước ~23/01/2027 (không tính nick buff).
+Bộ script Python (Windows) vận hành hàng trăm profile TikTok trong app **Tiktok Manager**, cụm máy ngang hàng (M1, M2…). Đích đang chạy: nuôi gối đầu mọi lứa, tăng số nick lần đầu đạt 10.000 follow mỗi tuần và rút ngắn thời gian từ bài đầu tới mốc đó. Không giới hạn số nick hay ngày chốt. Loại nick buff.
 Mỗi điều chỉ ghi ở MỘT chỗ, xem bản đồ cuối tệp. Thấy hai chỗ nói khác nhau: tin code/DB, rồi tệp này, rồi sửa chỗ sai.
 
 ## Cách làm việc

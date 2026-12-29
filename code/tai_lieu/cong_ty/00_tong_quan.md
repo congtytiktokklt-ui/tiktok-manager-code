@@ -6,7 +6,7 @@ Xưởng nuôi nick TikTok khán giả Mỹ, đăng Shorts lấy từ kênh YouT
 - **Creator Rewards** (10.000 follow, 100.000 view/30 ngày, video **trên 1 phút**, nội dung **nguyên bản**) → tự kiếm tiền.
 
 Số quan trọng là số nick ĐẠT CHUẨN và tốc độ tiến lên, không phải số nick đang nuôi.
-**Đích đang chạy (người dùng chốt 23/12):** ít nhất 50 nick đạt 10.000 follow trước ~23/01/2027, không tính nick buff.
+**Đích đang chạy (người dùng chốt 29/12)** là nuôi gối đầu mọi lứa. Đo số nick mới đạt 10.000 follow trong 7 ngày và trung vị số ngày từ bài đầu đến mốc. Kiểm thêm các mốc 100, 1.000 và 5.000, tách theo tuổi. Chỉ tính nick đang hoạt động, bỏ nhóm buff và đã bán.
 
 ## 2. Ai làm gì
 | Ai | Việc | Giờ |

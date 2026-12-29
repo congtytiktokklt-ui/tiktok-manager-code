@@ -159,9 +159,9 @@ def rut_gon(live: dict) -> dict:
     n = n if (n.get("tong") or 0) >= 10 else sc.get("gan") or n   # mau 30 phut qua nho → xem 60 phut
     dn = live.get("dang_nay") or {}
     return {"ngay_quet": k.get("ngay_quet"), "fl": b.get("rong"), "len": b.get("tang"), "k1": k["tren"] + k["dung"] if k else None,
-            "k10": dich.get("dat") if dich.get("doc") else None, "dich": dich.get("dich"), "con": dich.get("con"),
-            "nhip": {a: dich.get(a) for a in ("doc", "bat", "ngay", "du", "kip", "thu", "han", "doi_nhip")},
-            "uu_tien": dich.get("uu_tien"),
+            "k10": dich.get("dat") if dich.get("doc") else None,
+            "nhip": {a: dich.get(a) for a in ("doc", "bat", "ngay", "thu")},
+            "goi_dau": dich.get("goi_dau"),
             "thieu_bai": (dh.get("bu") or {}).get("thieu"),
             "ok": dn.get("ok"), "loi": dn.get("loi"), "gan_ok": n.get("ok"), "gan": n.get("tong"), "cho": sc.get("cho"), "loi_top": (dh.get("top") or [None])[0],
             "quyet": sum(isinstance(v, dict) and v.get("loai") == "quyet" for v in (live.get("cho_duyet") or {}).values())}
@@ -231,8 +231,10 @@ def phan(ten: str = "") -> dict:
     if ten == "loc": return {**d, "may": {ma: {k: m[k] for k in ("ma", "luc", "loc") if k in m} for ma, m in d["may"].items()}}
     if ten != "nick":
         import cum, muc_10k
-        d = {**d, "nhom_10k": muc_10k.chia_viec(d["may"], {m["ma"] for m in cum.ds_may(ca_may_nay=True)}, dt.date.today(), time.time())}
-    d = {**d, "may": {ma: {k: v for k, v in m.items() if k not in ("loc", "uu_tien")} for ma, m in d["may"].items()}}
+        k = muc_10k.chia_viec(d["may"], {m["ma"] for m in cum.ds_may(ca_may_nay=True)}, dt.date.today(), time.time())
+        if ten == "goi": return {"goi_dau":k, "dang":d["dang"]}
+        d = {**d, "goi_dau":k}
+    d = {**d, "may": {ma: {k: v for k, v in m.items() if k not in ("loc", "uu_tien", "goi_dau")} for ma, m in d["may"].items()}}
     if ten == "nick": return d
     return {**d, "may": {ma: {k: v[:SO] if k in ("fl1", "fl7", "no", "tong") else v for k, v in m.items() if k not in ("nhieu", "sap", "dung", "can", "moi", "kl1", "kl7", "buff")} for ma, m in d["may"].items()}}
 
@@ -277,7 +279,7 @@ function demQuyet(){const q=ds().reduce((a,d)=>a+(d?.quyet||0),0),b=document.get
 let ban=0,hen=0,dem=0;
 function tai(){clearTimeout(hen);if(ban||document.visibilityState==='hidden')return;ban=1;let nhanh=false;
  fetch('/app/api/hom-nay?phan='+PHAN,{cache:'no-store',redirect:'manual'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(r=>{
-  BAN_DAU.nhom_10k=r.nhom_10k;
+  BAN_DAU.goi_dau=r.goi_dau;
   Object.entries(r.may||{}).forEach(([m,d])=>{if(!D[m]||d.luc>D[m].luc)D[m]=d});nhanh=r.dang&&++dem<6;if(!r.dang)dem=0;nhoSo();veNay()}).catch(()=>{})
  .finally(()=>{ban=0;hen=setTimeout(tai,nhanh?3000:60000)})}
 """
@@ -285,29 +287,40 @@ JS_CHAY = "\nveNay();tai();document.addEventListener('visibilitychange',tai);\n"
 
 JS = JS_CH + r"""
 const soVoi=vt=>{const c=cot(vt),a=c[c.length-1],b=c[c.length-2];if(!a||!b||!a.v||!b.v||a.thieu.length||b.thieu.length||a.d!==homNay())return '';const p=Math.round(100*(a.v/b.v-1));return Math.abs(p)<1?'<em>bằng hôm qua</em>':`<em>${p>0?'▲':'▼'} ${f(Math.abs(p))}% so với hôm qua</em>`};
-function nhomDich(){
- const k=BAN_DAU.nhom_10k;
- if(!k)return '';
- if(k.cho||k.ngay!==homNay())return `<div class="nho">${e(k.cho||'Đợi số hôm nay')}</div>`;
- if(!k.can)return '<p>Đã đạt mục tiêu trên các nick đọc được.</p>';
- return `<div style="margin:12px 0 6px"><b>Cần thêm ${f(k.thieu)} nick đủ nhịp</b> · ${f(k.vuong)} nick cần kiểm đăng bài hoặc kho video</div>
- <div class="nho">${k.doi?`So với hôm qua trên ${f(k.doi.mau)} nick · ${f(k.doi.giu)} giữ nhịp · ${f(k.doi.vao)} mới đủ nhịp · ${f(k.doi.tut)} tụt nhịp · ${f(k.doi.dat)} về đích`:'Chưa đủ dữ liệu so với hôm qua.'}</div>
- <button class="them" data-mo="dich" aria-expanded="${!!mo.dich}">${mo.dich?'Thu gọn danh sách':'Xem '+f(k.ds.length)+' nick ưu tiên và việc cần làm'}</button>
- ${mo.dich?`<div class="nho">Đã xếp ${f(k.ds.length)}/${f(k.can)} nick theo mức tăng thêm cần thiết, ít nhất trước. Cả nhóm cần trung bình ${f(k.can_moi_ngay)} follow mới mỗi ngày. Mỗi nick phải tự đạt 10.000.</div>
- <p>Vận hành kiểm lỗi và kho video trước. Tăng trưởng xem vì sao người xem chưa theo dõi. Số “thêm” là phần cần tăng so với nhịp chậm hơn của hai kỳ, làm tròn lên.</p>
- ${k.ds.map((x,i)=>`<a class="hang" href="/nick?may=${encodeURIComponent(x.may)}&id=${x.pid}"><i>${i+1}</i><span class="g"><b>${e(x.may)} #${x.pid} · ${f(x.fl)} follow</b><small>${e(x.viec)}</small></span><span class="p"><b>${f(x.can)}/ngày</b><small>${x.kip?'Đủ nhịp':'Thêm '+f(x.them)+'/ngày'}</small></span></a>`).join('')}`:''}`}
+let lopGoi='',viecGoi='',soGoi=10;
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-goi]');if(!b)return;
+ if(b.dataset.goi==='them')soGoi+=20;
+ else{soGoi=10;if(b.dataset.goi==='lop')lopGoi=b.dataset.v;else viecGoi=b.dataset.v}
+ veNay()
+});
+function goiDau(){
+ const k=BAN_DAU.goi_dau;
+ if(!k||k.cho||k.ngay!==homNay())return `<div class="nho">${e(k?.cho||'Chờ số quét hôm nay')}</div>`;
+ const l=k.ds.filter(x=>lopGoi===''||String(x[2])===lopGoi),ds=l.filter(x=>!viecGoi||x[7]===viecGoi);
+ const btn=(a,b,chu,on)=>`<button class="nut phu" style="min-height:44px;${on?'background:#0b6b5c;color:white':''}" aria-pressed="${on}" data-goi="${a}" data-v="${e(b)}">${e(chu)}</button>`;
+ const nut=(a,o,chon,dem)=>`<div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">${btn(a,'','Tất cả',!chon)}${Object.entries(o).map(([i,t])=>btn(a,i,t+' · '+f(dem(i)),i===chon)).join('')}</div>`;
+ return `<h3>Qua mốc trong 7 ngày</h3>
+ ${k.thieu.length?`<p class="canh">Chưa tính ${e(k.thieu.join(', '))}</p>`:''}
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${k.qua.map((x,i)=>`<div><b>${['100','1.000','5.000','10.000'][i]} · ${f(x.so)} nick</b><div class="nho">${x.ngay==null?'Chưa có thời gian':f(x.ngay)+' ngày từ bài đầu'}</div></div>`).join('')}</div>
+ <p class="nho">Tính lần đầu quan sát được từ dưới mốc lên, trên nick đang chạy. Thời gian là trung vị. Một nick có thể qua nhiều mốc.</p>
+ <button class="them" data-mo="goi" aria-expanded="${!!mo.goi}">${mo.goi?'Thu gọn':'Việc cần làm cho '+f(k.ds.length)+' nick'}</button>
+ ${mo.goi?`<h3>Chọn mức follow hiện tại</h3>${nut('lop',k.lop,lopGoi,i=>k.ds.filter(x=>String(x[2])===i).length)}
+ <h3>Việc chính trong nhóm</h3>${nut('viec',k.viec,viecGoi,i=>l.filter(x=>x[7]===i).length)}
+ <div class="nho">${f(ds.length)} nick · Biến động follow trong 3 ngày. Thiếu số hiển thị dấu …</div>
+ ${ds.slice(0,soGoi).map(([ma,p,j,v,tuoi,t,q,a])=>`<a class="hang" href="/nick?may=${encodeURIComponent(ma)}&id=${p}"><span class="g"><b>${e(ma)} #${p} · ${f(v)} follow</b><small>${e(k.viec[a])}</small></span><span class="p">${cong(t)}<small>${tuoi==null?'Chưa rõ tuổi':f(tuoi)+' ngày'}</small></span></a>`).join('')}
+ ${ds.length>soGoi?btn('them','','Xem thêm',false):''}`:''}`}
 function hieuQua(){
  const co=ds().filter(x=>x?.nhip?.doc>0&&Date.now()/1000-x.luc<1500),ng=co.map(x=>x.nhip.ngay).sort().pop();
- const may=co.filter(x=>x.nhip.ngay===ng),sum=k=>may.reduce((a,x)=>a+x.nhip[k],0),du=sum('du');
+ const may=co.filter(x=>x.nhip.ngay===ng),sum=k=>may.reduce((a,x)=>a+x.nhip[k],0);
  const phamvi=may.length===MA.length?'':(' · chỉ '+may.map(x=>e(x.ma)).join(', '));
  const tim=may.find(x=>x.ma==='M1'&&x.hq?.tim)||may.find(x=>x.hq?.tim),t=tim?.hq.tim;
  const roi=may.filter(x=>x.nhip.thu?.so>2||x.nhip.thu?.trung>0);
  if(!may.length)return '';
  return `<section class="the"><h2>Tiến độ tới 10.000 follow</h2>
- <b>${du?f(sum('kip'))+' / '+f(du)+' nick đủ nhịp':'Chưa đủ số để tính nhịp'}</b> đến ${ngv(may[0].nhip.han)}${phamvi}
- <div class="nho">Ngày ${ngv(ng)} · Đọc được ${f(sum('doc'))}/${f(sum('bat'))} nick đang chạy, bỏ nhóm buff. Dùng mức tăng chậm hơn giữa 3 ngày gần nhất và 4 ngày trước đó. Đà tăng có thể đổi.</div>
+ <div class="nho">Ngày ${ngv(ng)} · Đọc được ${f(sum('doc'))}/${f(sum('bat'))} nick đang chạy${phamvi}, bỏ nhóm buff.</div>
+ ${goiDau()}
  ${roi.map(x=>`<p class="canh">${e(x.ma)} có ${f(x.nhip.thu.so)} thử nghiệm, ${f(x.nhip.thu.trung)} nick trùng nhóm. Cần tách nhóm trước khi kết luận.</p>`).join('')}
- ${nhomDich()}
  <button class="them" data-mo="hieuqua" aria-expanded="${!!mo.hieuqua}">${mo.hieuqua?'Thu gọn':'Xem hiệu quả từng việc và cách điều hành'}</button>
  ${mo.hieuqua?`<div style="line-height:1.55">
  <h3>Vận hành · 12:00</h3>
@@ -326,9 +339,9 @@ function hieuQua(){
  <p><b>Định nghĩa rõ thành công.</b> Sau nhiều lần thất bại, <a href="https://nssdc.gsfc.nasa.gov/spacewarn/spx659.html" target="_blank" rel="noopener noreferrer">Falcon 1</a> vào quỹ đạo ngày 28/9/2008. Tải thử vẫn không tách khỏi tầng hai. Tương tự, ở đây cần tách ba kết quả riêng — tác vụ chạy xong, bài đăng lên và nick tăng follow.</p>
  <p>Đánh giá nhân viên theo kết quả họ có thể tác động và cách họ phát hiện sai. Ghi một người chịu trách nhiệm, số ban đầu, ngày đo lại và điều kiện dừng. Chưa đủ mẫu hoặc trùng nhóm thì chưa nhân rộng.</p>
  </div>`:''}</section>`}
-function s1(){const o=(k,ten,t,ss='')=>{const x=tong(k);return `<div><b>${t(x.v)}</b><span>${ten}${x.rieng}</span>${ss}</div>`},d=ds().find(x=>x?.dich),ng=ds().map(x=>x?.ngay_quet).filter(Boolean).sort()[0],l=tong('len').v;
- return `<section class="the tong"><div class="kpi2">${o('fl','follow tăng trong ngày',cong,soVoi(1))}${o('xem_tang','lượt xem trong 24 giờ',cong,soVoi(2))}${o('k1','nick đạt 1.000 follow',f)}${o('k10','nick đạt 10.000 follow',v=>f(v)+(d?'/'+f(d.dich):''))}</div>
- <div class="ghi">${!ng?'Đang chờ số quét sáng nay':(ng===homNay()?'Quét sáng nay':'Quét ngày '+ngv(ng))+(l==null?'':' · '+f(l)+' nick tăng')}${d?.con>=0?' · còn '+f(d.con)+' ngày tới đích':''}</div></section>`}
+function s1(){const o=(k,ten,t,ss='')=>{const x=tong(k);return `<div><b>${t(x.v)}</b><span>${ten}${x.rieng}</span>${ss}</div>`},ng=ds().map(x=>x?.ngay_quet).filter(Boolean).sort()[0],l=tong('len').v;
+ return `<section class="the tong"><div class="kpi2">${o('fl','follow tăng trong ngày',cong,soVoi(1))}${o('xem_tang','lượt xem trong 24 giờ',cong,soVoi(2))}${o('k1','nick đạt 1.000 follow',f)}${o('k10','nick đạt 10.000 follow',f)}</div>
+ <div class="ghi">${!ng?'Đang chờ số quét sáng nay':(ng===homNay()?'Quét sáng nay':'Quét ngày '+ngv(ng))+(l==null?'':' · '+f(l)+' nick tăng')}</div></section>`}
 const dongTT=(mau,ten,chu,nho,href)=>`<a class="tt" href="${href}"><i class="den ${mau}"></i><span class="g"><b>${ten}</b>${nho?`<small>${nho}</small>`:''}</span><span class="p">${chu}</span><u>›</u></a>`;
 // 25/12 nhat ky song: dang ket gi, dang lam gi, hom nay da tu lam gi. Cung 1 viec o nhieu may → 1 dong.
 function s6(){const q=demQuyet(),vang=q?`<a class="viec1" href="/can-quyet"><b>${f(q)} việc cần bạn quyết</b><span>Mở ›</span></a>`:'';

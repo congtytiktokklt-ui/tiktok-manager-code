@@ -193,7 +193,6 @@ def tinh(c, fl, kv, nay, can_soi=None):
         import nick_buff
         chon = nick_buff.bo(lich, nick_buff.tu_db(c))
         dich = muc_10k.tong_hop(chon,fl,ngay,kho,cuoi,luot,kv)
-        dich["con"] = (muc_10k.HAN - nay.date()).days
         dich["thu"] = muc_10k.giao_nhau(lich)
     except (Exception, SystemExit) as loi_do:
         dich = {"loi":type(loi_do).__name__}

@@ -1,6 +1,6 @@
 ---
 name: doi-proxy-ytb
-description: "Proxy YouTube: không gỡ khi chưa được gật, cứu trần 12 lần/ngày, đổi lô mới làm ban đêm và người dùng tự dán; dải 160.187 tốt, 163.61 kém"
+description: "Proxy YouTube: 29/12 bỏ hẳn máy tự cứu proxy; không gỡ khi chưa được gật, đổi lô mới làm ban đêm và người dùng tự dán; dải 160.187 tốt, 163.61 kém"
 metadata:
   type: feedback
 ---
@@ -14,5 +14,7 @@ metadata:
 
 - 27/12: người dùng duyệt cách tự cứu của họ: chép hết danh sách → bấm nút bỏ proxy chết → dán lại → Kiểm tra (họ làm tay 23:56 26/12 ra 94/94 sống). Máy tự làm, trần 12 lần/ngày vẫn giữ; phải còn đủ số proxy sau khi dán.
 
+- **29/12: người dùng bảo XOÁ HẲN phần máy tự cứu proxy** ("có cứu được tí nào đâu mà toàn lỗi và chiếm chuột"); các dòng 22, 23, 27/12 về tự cứu hết hiệu lực. Không dựng lại, không đề xuất lại. Cũng ghét cửa sổ đen bật lên khi đang dùng máy: việc nền phải chạy ẩn (`scripts/chay_an.py`).
+
 **Why:** proxy là đồ họ bỏ tiền mua; số tụt mà không ai báo thì tưởng mất.
-**How to apply:** không gỡ khi chưa gật ĐÚNG việc đó; được gật thì chép cái gỡ ra tệp trên Desktop máy đó và báo số lượng + chỗ để. Không tự nâng trần 12. Đo 25/12: dải 160.187 tải được ~92%, 161.248 ~50–70%, 163.61 gần 0; đo lại bằng `do_proxy_yt_that.py` trước khi mua/gỡ vì YouTube đổi chặn theo ngày. Khi mọi proxy chết, app tự tải bằng IP máy → gỡ bớt có thể làm tệ hơn. Cách xử lý: skill `references/05_su_co.md`.
+**How to apply:** không gỡ khi chưa gật ĐÚNG việc đó; được gật thì chép cái gỡ ra tệp trên Desktop máy đó và báo số lượng + chỗ để. Đo 25/12: dải 160.187 tải được ~92%, 161.248 ~50–70%, 163.61 gần 0; đo lại bằng `do_proxy_yt_that.py` trước khi mua/gỡ vì YouTube đổi chặn theo ngày. Khi mọi proxy chết, app tự tải bằng IP máy → gỡ bớt có thể làm tệ hơn. Cách xử lý: skill `references/05_su_co.md`.

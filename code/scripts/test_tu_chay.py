@@ -76,7 +76,7 @@ class TuXuLy(unittest.TestCase):
 
     def test_canh_bao_do_co_so_lan_chan(self):
         """28/12: dong do khong ghi so 'not a bot' → tu_xu_ly khong nhan ra YouTube chan, goi AI thua."""
-        import canh_app, db_app, dieu_hanh, hoi_sinh_proxy_yt as hs, sqlite3
+        import canh_app, db_app, dieu_hanh, proxy_yt as hs, sqlite3
         c = sqlite3.connect(":memory:"); c.execute("create table post_history (result, error, posted_at)")
         c.executemany("insert into post_history values ('failed', 'Không thể tải video', ?)", [(dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S"),)] * 30)
         with mock.patch.object(hs, "dem_chet", return_value=(94, 69, True)), mock.patch.object(db_app, "ket_noi", return_value=c), \

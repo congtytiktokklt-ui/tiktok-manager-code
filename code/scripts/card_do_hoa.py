@@ -70,7 +70,8 @@ def ghi_dong(tep):
 
 def mo_app():
     moc = time.time()
-    subprocess.Popen([L.EXE], cwd=os.path.dirname(L.EXE), creationflags=0x00000008)
+    try: subprocess.Popen([L.EXE], cwd=os.path.dirname(L.EXE), creationflags=0x00000008 | 0x01000000)   # tach khoi job cua chay_an.py
+    except OSError: subprocess.Popen([L.EXE], cwd=os.path.dirname(L.EXE), creationflags=0x00000008)
     while time.time() - moc < 180:
         time.sleep(3)
         try:

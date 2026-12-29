@@ -6,7 +6,7 @@ Khong sua danh sach proxy trong app. Khong in ma khoa, tai khoan, mat khau."""
 import concurrent.futures as cf, datetime as dt, getpass, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
 if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
-import hoi_sinh_proxy_yt as hs
+import proxy_yt as hs
 from do_proxy_yt_that import thu
 KHOA = os.path.join(DA, "data", "bi_mat", "proxymart.txt")
 SO = os.path.join(DA, "data", "canh_app", "xoay_proxy.jsonl")

@@ -114,7 +114,8 @@ def main():
         sys.exit(2)
     time.sleep(5)
     moc = time.time()
-    subprocess.Popen([EXE], cwd=os.path.dirname(EXE), creationflags=0x00000008)   # DETACHED_PROCESS
+    try: subprocess.Popen([EXE], cwd=os.path.dirname(EXE), creationflags=0x00000008 | 0x01000000)   # tach khoi job cua chay_an.py
+    except OSError: subprocess.Popen([EXE], cwd=os.path.dirname(EXE), creationflags=0x00000008)
     ghi("Đã mở lại app, chờ API")
     song = False
     for _ in range(36):

@@ -139,9 +139,9 @@
    "gio": "00:05",
    "moi_phut": 5,
    "gioi_han_phut": 10,
-   "ghi_chu": "23/12 nguoi dung duyet: canh 5 phut/lan nhung chi BAM go proxy khi co chuoi loi tai hoac da qua 2 gio, tran 12 lan/ngay (canh_dang.py)",
-   "hien": "Canh đăng bài, cứu proxy YouTube",
-   "mo_ta": "Thấy chuỗi lỗi tải thì gỡ proxy bị ghi hỏng oan, ngừng đăng thì báo điện thoại"
+   "ghi_chu": "29/12 nguoi dung bao xoa han phan cuu proxy YouTube; ten task giu nguyen, nay chi canh ngung dang va bao dien thoai (canh_dang.py)",
+   "hien": "Canh đăng bài",
+   "mo_ta": "Ngừng đăng, mất điện, việc cần quyết thì báo điện thoại"
   },
   {
    "ten": "canh app moi gio",

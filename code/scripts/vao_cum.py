@@ -34,6 +34,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 import cum
 
 TIEN_TO = "TiktokManager - "
+CHAY_AN = os.path.join(S, "chay_an.py")   # 29/12: cmd.exe goi thang thi bat cua so den
 
 
 def tim_py() -> tuple[str, str]:
@@ -70,7 +71,7 @@ def lenh_tao_task(t: dict, so: int, py: str, pyw: str) -> str:
         if t.get("may") in ("mot", "chinh"):   # viec chung: chi may phu trach chay (may do tat → may sau lam thay)
             chay = f'"{py}" -X utf8 -u scripts\\cum.py phu-trach {t.get("viec") or t["ten"].replace(" ", "_")} >> {t["log"]} 2>&1 && ' + chay
         arg = f'/c "{chay}"'
-        hd = f"New-ScheduledTaskAction -Execute 'cmd.exe' -Argument '{arg}' -WorkingDirectory '{DA}'"
+        hd = f"New-ScheduledTaskAction -Execute '{pyw}' -Argument '-X utf8 \"{CHAY_AN}\" {arg}' -WorkingDirectory '{DA}'"
         lech = t.get("lech_may", t.get("lech_phu", 0)) * max(so - 1, 0)
         if t["kieu"] == "lap" and t.get("moi_phut"): lech %= t["moi_phut"]
         gio = t["gio"] if isinstance(t["gio"], list) else [t["gio"]]

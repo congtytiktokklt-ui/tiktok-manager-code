@@ -57,9 +57,9 @@ class QuyenWeb(unittest.TestCase):
         with patch.object(web_quyen, "tra", return_value=None), patch.object(wb.XuLy, "log_message"):
             self.assertEqual(self.lay("/", {"Cf-Connecting-Ip": "1.2.3.4"}), 200)
 
-    def test_lenh_nhanh_con_4_nut(self):
+    def test_lenh_nhanh_con_3_nut(self):
         import web_lenh
-        self.assertEqual(set(web_lenh.LENH), {"dang_bu", "nick_moi", "cong_ty", "hoi_sinh_proxy_yt"})
+        self.assertEqual(set(web_lenh.LENH), {"dang_bu", "nick_moi", "cong_ty"})
         for v in web_lenh.LENH.values():
             for x in v[4]:
                 if x.startswith("scripts/"): self.assertTrue(os.path.exists(os.path.join(wb.DA, x)), x)
@@ -93,72 +93,20 @@ class ThongBao(unittest.TestCase):
             self.assertEqual(tb._hop_le({**x, "endpoint": d}), dung, d)
 
 
-class CuuProxy(unittest.TestCase):
-    def test_khi_nao_bam(self):
-        b = canh_dang.nen_bam
-        self.assertEqual(b(60, True, 0, 25), "chuỗi lỗi tải")
-        self.assertEqual(b(60, False, 0, 30), "")
-        self.assertEqual(b(60, False, 0, 121), "đến giờ 2 tiếng")
-        for a in ((5, True, 0, 999), (60, True, 12, 999), (60, True, 0, 10)): self.assertEqual(b(*a), "")
-        self.assertEqual(b(60, False, 0, 121, tai_tot=True), "")
-        self.assertEqual(b(60, True, 0, 25, tai_tot=True), "chuỗi lỗi tải")
+class BoCuuProxy(unittest.TestCase):
+    def test_khong_con_tu_bam_proxy(self):
+        """29/12: nguoi dung bao xoa han. canh_dang / canh_app / web khong duoc goi lai."""
+        for t in ("canh_dang", "canh_app", "web_lenh"):
+            with open(os.path.join(wb.DA, "scripts", t + ".py"), encoding="utf-8") as f: self.assertNotIn("import hoi_sinh_proxy_yt", f.read(), t)
 
-    def test_bam_hut_tra_luot(self):
-        d = {"so": 12, "luc_bam": 5}
-        self.assertTrue(canh_dang.tra_luot(d, True)); self.assertEqual((d["so"], d["tra"], d["luc_bam"]), (11, 1, 5))
-        self.assertFalse(canh_dang.tra_luot(d, False)); self.assertEqual(d["so"], 11)
-        for _ in range(9): canh_dang.tra_luot(d, True)
-        self.assertEqual((d["so"], d["tra"]), (6, canh_dang.TRAN_TRA))
-
-    def test_hut_khi_khong_thay_cua_so(self):
-        import hoi_sinh_proxy_yt as hs, canh_app
-        from unittest.mock import patch
-        for tl, hut in ((["LOI"] * 3, True), (["LOI", ""], False), ([""], False)):
-            with patch.object(hs, "doc_cau_hinh", lambda: ("\n".join(f"u:p@1.1.1.{i}:80" for i in range(30)), {f"1.1.1.{i}:80" for i in range(20)}, True)), \
-                 patch.object(hs, "bam_kiem_tra", side_effect=tl), patch.object(hs, "xoa_dan", lambda: ""), patch.object(hs, "tra_do_dang", lambda: True), patch.object(hs, "thu_song", lambda x: True), patch.object(hs, "sao_luu"), \
-                 patch.object(hs, "ghi_log"), patch.object(hs, "_giu_khoa", lambda: True), patch.object(hs, "tam_dung", lambda: False), \
-                 patch.object(hs, "TEP_BAM", os.devnull), patch.object(hs, "KHOA", "khong_co_tep_nay"), patch.object(hs, "NGHI_GIAY", 0), \
-                 patch.object(canh_app, "lam_moi_dang_chay", lambda: False):
-                hs.chay(True)
-            self.assertEqual(hs.HUT, hut)
-
-    def test_dan_xong_phai_kiem_tra_lai(self):
-        import hoi_sinh_proxy_yt as hs, tempfile
-        ps = hs.PS_XOA_DAN; self.assertLess(ps.index("SetValue($v)"), ps.rindex("(Kiem)"))      # dan xong moi Kiem tra lan 2
-        with tempfile.TemporaryDirectory() as t:
-            for chu, hong in (("DA DAN 5", False), ("DA DAN 5\nKIEM TRA LAI KHONG XONG", True)):
-                with patch.object(hs, "SAO_LUU_NGOAI", t), patch.object(hs, "TEP_DO_DANG", os.path.join(t, "d.txt")), \
-                     patch.object(hs, "doc_cau_hinh", lambda: ("u:p@1.1.1.1:80", set(), True)), \
-                     patch.object(hs.subprocess, "run", lambda *a, **k: type("R", (), {"stdout": chu})()):
-                    self.assertEqual(bool(hs.xoa_dan()), hong)
-
-    def test_xoa_dan_khong_mat_proxy(self):
-        import bo_dai_proxy_yt as bd, hoi_sinh_proxy_yt as hs, tempfile
-        ds = [f"u:p@1.1.1.{i}:80" for i in range(5)]
-        with tempfile.TemporaryDirectory() as t:
-            tep = os.path.join(t, "d.txt")
-            for dut, dat_duoc in ((False, True), (True, True), (True, False)):
-                app = {"ds": list(ds)}
-                def ps(*a, **k):
-                    app["ds"] = ds[:2] if dut else list(ds)      # dut: xoa xong chua dan lai
-                    return type("R", (), {"stdout": "LOI: dut" if dut else "DA DAN"})()
-                def dat(x): app["ds"] = list(x) if dat_duoc else app["ds"]; return dat_duoc, ""
-                with patch.object(hs, "SAO_LUU_NGOAI", t), patch.object(hs, "TEP_DO_DANG", tep), patch.object(hs.subprocess, "run", ps), patch.object(bd, "dat", dat), \
-                     patch.object(hs.time, "sleep"), patch.object(hs, "ghi_log"), patch.object(hs, "doc_cau_hinh", lambda: ("\n".join(app["ds"]), set(), True)):
-                    loi = hs.xoa_dan()
-                    self.assertEqual(bool(loi), dut)
-                    self.assertEqual((sorted(app["ds"]) == ds, os.path.exists(tep)), (dat_duoc, not dat_duoc))
-                    if not dat_duoc:                             # luot sau tra lai duoc, giu ca dong nguoi dung moi them
-                        app["ds"].append("moi"); dat_duoc = True
-                        self.assertTrue(hs.tra_do_dang()); self.assertEqual(set(app["ds"]), {*ds, "moi"}); self.assertFalse(os.path.exists(tep))
-
-    def test_dang_tai_tot(self):
-        import datetime as dt, sqlite3
-        nay = dt.datetime(2026, 12, 26, tzinfo=dt.timezone.utc); luc = "2026-12-25T23:50:00"
-        for ok, hong, dung in ((10, 1, True), (10, 5, False), (3, 0, False)):
-            c = sqlite3.connect(":memory:"); c.execute("create table post_history(result, error, source, posted_at)")
-            c.executemany("insert into post_history values(?,?,'scheduler',?)", [("success", None, luc)] * ok + [("failed", "Không thể tải video", luc)] * hong)
-            self.assertEqual(canh_dang.dang_tai_tot(c, nay), dung)
+    def test_chay_an_giu_nguyen_lenh(self):
+        import chay_an, vao_cum as v
+        t = dict(ten="x", lenh="scripts\\a.py --that", log="data\\a.txt", kieu="ngay", gio="01:00", may="mot", viec="tim_kenh")
+        lenh = v.lenh_tao_task(t, 1, r"C:\P y\py.exe", r"C:\P\pythonw.exe")
+        self.assertNotIn("'cmd.exe'", lenh)
+        doi_so = lenh.split("-Argument '", 1)[1].split("' -WorkingDirectory", 1)[0]
+        d = chay_an.duoi(r'"C:\P\pythonw.exe" ' + doi_so)
+        self.assertTrue(d.startswith('/c ""C:\\P y\\py.exe"') and d.endswith('2>&1"') and " && " in d, d)
 
 
 if __name__ == "__main__": unittest.main()

@@ -9,7 +9,7 @@ Kiem:
      Toi da 4 lan/ngay. App CO tien trinh nhung API khong tra loi → chi GHI CANH BAO, KHONG giet (tranh hong DB).
   2. Lich bat ma >= 90 phut khong co luot dang nao (OK hay loi) trong so dang → GHI CANH BAO (khong tu lam gi).
   4. (08/12) canh_ai.py: nhan vien AI qua han chua co bao cao / lenh cu cua phien Claude chay ngam > 24h → len web.
-  3. Proxy YouTube: bi app ghi 'chet' nhieu → task 'cuu proxy ytb' lo; o day nhieu loi tai → GHI CANH BAO (kiem_proxy_yt).
+  3. Proxy YouTube: bi app ghi 'chet' nhieu → 29/12 khong tu cuu nua; o day nhieu loi tai → GHI CANH BAO (kiem_proxy_yt).
 Khong chay khi lam_moi_app dang tat/mo app (06:10–06:58) hoac dang chay.
 Ket qua: data/canh_app/log.txt; canh bao: data/canh_app/canh_bao_<ddmm>.md (bao cao 8:00 doc).
 """
@@ -27,7 +27,7 @@ LOG, CB = os.path.join(OUT, "log.txt"), os.path.join(OUT, f"canh_bao_{DDMM}.md")
 DEM = os.path.join(OUT, f"dem_{DDMM}.json")
 TOI_DA_MO = 4
 PHUT_IM = 90
-LOI_TAI_GIO = 5   # canh bao khi >= 5 loi tai video/60 phut (nguong proxy chet: hoi_sinh_proxy_yt.NGUONG_PT)
+LOI_TAI_GIO = 5   # canh bao khi >= 5 loi tai video/60 phut (nguong proxy chet: proxy_yt.NGUONG_PT)
 
 
 def ghi(msg, canh_bao=False):
@@ -101,9 +101,8 @@ def so_slot_da_toi(p):
 
 
 def kiem_proxy_yt():
-    """22/12 viet lai: task rieng 'cuu proxy ytb' (hoi_sinh_proxy_yt.py) bam 'Kiem tra'. 26/12: o day KHONG bam nua
-    (moi gio bam them, khong tinh vao tran 12 lan/ngay nguoi dung chot → 25/12 M2 bam 33 lan), chi CANH BAO dung ly do: con proxy chet / proxy du nhung YouTube chan / loi khac."""
-    import hoi_sinh_proxy_yt as hs
+    """CHI CANH BAO dung ly do: con proxy chet / proxy du nhung YouTube chan / loi khac. 29/12: nguoi dung bo han viec tu bam cuu proxy."""
+    import proxy_yt as hs
     tong, chet, bat = hs.dem_chet()
     if not bat or not tong: return
     from contextlib import closing
@@ -130,7 +129,8 @@ def main():
         if dem["mo_app"] >= TOI_DA_MO:
             ghi(f"🔴 App TẮT nhưng đã tự mở {TOI_DA_MO} lần hôm nay — KHÔNG mở nữa, cần xem tay", True)
             bao_dt("app_tat", False); return
-        subprocess.Popen([EXE], cwd=os.path.dirname(EXE), creationflags=0x00000008)
+        try: subprocess.Popen([EXE], cwd=os.path.dirname(EXE), creationflags=0x00000008 | 0x01000000)   # tach khoi job cua chay_an.py
+        except OSError: subprocess.Popen([EXE], cwd=os.path.dirname(EXE), creationflags=0x00000008)
         dem["mo_app"] += 1; json.dump(dem, open(DEM, "w", encoding="utf-8"))
         time.sleep(90)
         ghi(f"🟡 App đang TẮT → đã tự mở lại (lần {dem['mo_app']} hôm nay); API {'sống' if api_song() else 'CHƯA trả lời'}", True)

@@ -60,9 +60,6 @@ def xong(luc: float) -> list[dict]:
         d = [v for v in _json("dang_bu", dm + ".json").values() if isinstance(v, dict) and v.get("bu_luc")]
         ok = sum(v.get("ket_qua") == "success" for v in d)
         if d: them(max(v["bu_luc"] for v in d), f"Đăng bù được {ok}/{len(d)} bài lỗi")
-    def proxy():
-        d = _json("canh_app", "canh_dang.json")
-        if d.get("ngay") == hom and d.get("so") and d.get("luc_bam"): them(_gio(d["luc_bam"]), f"Gỡ proxy YouTube bị chặn {d['so']} lần")
     def kenh():
         d = [v for v in _json("doi_kenh_tu_dong", dm + ".json").values() if isinstance(v, dict) and v.get("xong")]
         if d: them(max(v.get("luc") or "" for v in d), f"Đổi kênh cho {len(d)} nick không có lượt xem")
@@ -83,7 +80,7 @@ def xong(luc: float) -> list[dict]:
         for v in _json("nang_cap", "so.json").get("ds") or []:
             t = v.get("ap_luc") or 0
             if v.get("tt") in ("ap", "lui") and t and dt.date.fromtimestamp(t).isoformat() == hom: them(_gio(t), ("Đã áp nâng cấp: " if v["tt"] == "ap" else "Đã quay lại bản cũ: ") + v.get("ten", ""))
-    for h in (bu, proxy, kenh, ho_so, sua, nang): thu(h)
+    for h in (bu, kenh, ho_so, sua, nang): thu(h)
     return sorted(ra, key=lambda x: x["gio"], reverse=True)
 
 
@@ -93,7 +90,7 @@ def ket(luc: float) -> list[dict]:
     if luc - (os.path.getmtime(os.path.join(DA, "data", "tu_xu_ly", "so.json")) if d else 0) > 2 * 3600: return ra   # so cu → khong noi gi thay vi noi sai
     for k, v in (d.get("do") or {}).items():
         cu = next((x for x in reversed(d.get("viec") or []) if x["khoa"] == k), None)
-        if v.get("biet"): nho = f"{v['biet']}. Máy vẫn tự gỡ proxy và đăng bù, muốn hết hẳn cần nguồn video bằng tệp."
+        if v.get("biet"): nho = f"{v['biet']}. Máy vẫn đăng bù, muốn hết hẳn cần nguồn video bằng tệp."
         elif cu and cu["tt"] == "dang": continue
         elif cu and cu["tt"] == "can_ban": nho = "Đang chờ bạn quyết"
         elif cu and cu["tt"] == "chua_duoc": nho = "AI đã thử mà chưa được: " + cu.get("ket", "")

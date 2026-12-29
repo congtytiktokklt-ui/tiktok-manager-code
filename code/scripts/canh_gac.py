@@ -73,7 +73,9 @@ def main():
     if not app_song():
         ghi("App Tiktok Manager KHÔNG chạy / API không trả lời", canh_bao=True)
         if that and dem["mo_app"] < 4 and not ps("(Get-Process TiktokManager2 -ErrorAction SilentlyContinue).Id"):
-            subprocess.Popen([EXE], cwd=os.path.dirname(EXE), creationflags=0x00000008); dem["mo_app"] += 1
+            try: subprocess.Popen([EXE], cwd=os.path.dirname(EXE), creationflags=0x00000008 | 0x01000000)   # tach khoi job cua chay_an.py
+            except OSError: subprocess.Popen([EXE], cwd=os.path.dirname(EXE), creationflags=0x00000008)
+            dem["mo_app"] += 1
             time.sleep(60)
             ghi("→ đã TỰ MỞ LẠI app: " + ("OK" if app_song() else "API vẫn chưa trả lời — cần xem tay"), canh_bao=True)
         elif that: ghi("→ tiến trình app còn nhưng API treo (hoặc đã tự mở 4 lần hôm nay) — KHÔNG giết, cần xem tay", canh_bao=True)

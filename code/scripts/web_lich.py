@@ -76,11 +76,6 @@ def so_that(ten: str, bay_gio: dt.datetime) -> str:
     if ten == "dang bu bai loi":
         d = _doc(f"data/dang_bu/{bay_gio:%d%m}.json", {})
         return f"Hôm nay bù được {sum(1 for x in d.values() if x.get('ket_qua') == 'success')}/{len(d)} bài" if d else ""
-    if ten == "cuu proxy ytb":
-        try:
-            with open(os.path.join(DA, "data/canh_app/log.txt"), encoding="utf-8", errors="replace") as f: dong = [x for x in f if "Hồi sinh proxy YouTube: chết" in x]
-            so = re.findall(r"\d+", dong[-1].split("chết", 1)[1].split("·")[0]); return f"Lần gỡ {dong[-1][6:11]}: hỏng {so[0]} còn {so[-2]}, tổng {so[-1]} proxy"
-        except (OSError, IndexError): return ""
     return ""
 
 

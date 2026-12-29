@@ -26,8 +26,6 @@ LENH = {
     "nick_moi": ("Chạy ngay", "🆕 Nhận nick mới ngay", "Đăng nhập, gắn kênh, ngâm (bình thường 8:00 và 20:00)", "nen",
                  ["powershell", "-NoProfile", "-Command", "Start-ScheduledTask -TaskName 'TiktokManager - nick moi moi gio'"]),
     "cong_ty": ("Chạy ngay", "🔄 Cập nhật số ngay", "Tính lại số trên web (bình thường mỗi giờ)", "nen", PY + ["scripts/cong_ty.py"]),
-    "hoi_sinh_proxy_yt": ("Chạy ngay", "🔌 Hồi sinh proxy YouTube", "Bấm Kiểm tra trong app để gỡ proxy bị ghi chết oan", "nen",
-                          PY + ["scripts/hoi_sinh_proxy_yt.py", "--that", "--ep"]),
 }
 LOG = os.path.join(DA, "data", "web_lenh", "nhat_ky.jsonl")
 

@@ -1,9 +1,6 @@
-"""CANH DANG BAI — task 'cuu proxy ytb', 5 phut/lan (23/12, nguoi dung duyet "sua het"). 0 luot AI.
+"""CANH DANG BAI — task ten cu 'cuu proxy ytb', 5 phut/lan. 0 luot AI. CHI canh va bao dien thoai, khong bam gi vao trang proxy.
 
-1. Chuoi loi tai (su_co_dang: >= 5 nick lien tiep loi tai, chua co bai nao thanh cong) hoac loi tai chiem da so 15 phut qua
-   → bam 'Kiem tra' go proxy YouTube bi app ghi chet oan NGAY, khong cho toi gio.
-   Binh thuong: 2 gio/lan nhu cu. Tran 12 lan/ngay (nguoi dung chot 22/12), hai lan cach nhau >= 20 phut.
-   26/12: 30 phut qua dang bai tai duoc tot thi KHONG bam theo gio (bam luc do lam song lai proxy YouTube dang chan → loi tai tang lai).
+1. 29/12: nguoi dung bao XOA HAN phan tu cuu proxy YouTube (khong hieu qua, hay loi, chiem chuot). Dung lam lai.
 2. Ngung dang QUA 30 PHUT / dang lai duoc / may kia khong tra loi → thong bao day len dien thoai (thong_bao.py).
    24/12: 7 ngay 13 lan ngung dang thi 11 lan tu het trong 30 phut → khong bao. Bo han tin "loi tai keo dai / da giam".
 6. Ca 2 may cung mat dien: canh_ngoai.py (Cloudflare) bao thay; o day chi giu danh sach dien thoai cua no cho moi.
@@ -19,51 +16,13 @@ S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.pat
 import loi_bao
 if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 NHO = os.path.join(DA, "data", "canh_app", "canh_dang.json")
-TRAN_NGAY, CACH_PHUT, DEU_PHUT = 12, 20, 120
 NGUNG_PHUT = 30
-TRAN_TRA = 6     # 27/12: toi da 6 luot bam hut/ngay duoc tra lai
-
-
-def nen_bam(chet_pt, chuoi, so_bam, phut_tu_lan_truoc, nguong=10, tai_tot=False):
-    """→ ly do bam ('' = khong bam)."""
-    if chet_pt < nguong or so_bam >= TRAN_NGAY or phut_tu_lan_truoc < CACH_PHUT: return ""
-    if chuoi: return "chuỗi lỗi tải"
-    return "đến giờ 2 tiếng" if phut_tu_lan_truoc >= DEU_PHUT and not tai_tot else ""
-
-
-def tra_luot(d, hut):
-    """27/12: 26/12 bam hut 4 luot (app khong hien cua so) van tru vao tran 12 → 22:50 het luot, loi don toi nua dem. Hut thi tra lai luot,
-    van cach nhau >= 20 phut (luc_bam giu nguyen)."""
-    if hut and d.get("tra", 0) < TRAN_TRA and d["so"] > 0: d["so"] -= 1; d["tra"] = d.get("tra", 0) + 1; return True
-    return False
-
-
-def dang_loi_tai(c, nay=None):
-    """15 phut qua: >= 6 loi tai va loi tai >= 60% luot."""
-    import su_co_dang as sc
-    nay = nay or dt.datetime.now(dt.timezone.utc)
-    ds = [sc.ma_loi(k, e) for k, e in c.execute("select result, error from post_history where source='scheduler' and result in ('success','failed') and posted_at>=?",
-                                              ((nay - dt.timedelta(minutes=15)).strftime("%Y-%m-%dT%H:%M:%S"),))]
-    n = ds.count("tai")
-    return n >= 6 and n >= .6 * len(ds)
-
-
-def dang_tai_tot(c, nay=None):
-    """26/12: 30 phut qua >= 8 luot va loi tai <= 20%. Nhat ky M2 24-26/12: trich link qua proxy duoc 27%, qua IP may (app tu dung khi
-    het proxy) duoc 87% → dang tai tot thi de yen, khong ep app quay lai proxy hong."""
-    import su_co_dang as sc
-    nay = nay or dt.datetime.now(dt.timezone.utc)
-    ds = [sc.ma_loi(k, e) for k, e in c.execute("select result, error from post_history where source='scheduler' and result in ('success','failed') and posted_at>=?",
-                                              ((nay - dt.timedelta(minutes=30)).strftime("%Y-%m-%dT%H:%M:%S"),))]
-    return len(ds) >= 8 and ds.count("tai") <= .2 * len(ds)
 
 
 def doc_nho():
     try:
         with open(NHO, encoding="utf-8") as f: d = json.load(f)
     except (OSError, ValueError): d = {}
-    hom = dt.date.today().isoformat()
-    if d.get("ngay") != hom: d.update(ngay=hom, so=0, tra=0)
     return d
 
 
@@ -118,14 +77,14 @@ def do_ngung(c, nay=None):
                 cuoi=ok.strftime("%H:%M" if ok.date() == nay.date() else "%H:%M ngày %d/%m"), loi=max(set(loi), key=loi.count) if loi else "")
 
 
-def canh_ngung(d, n, vua_len, may, tb, luc, tu_go=False):
+def canh_ngung(d, n, vua_len, may, tb, luc):
     """24/12: xet KET QUA (>= 30 phut khong bai nao len trong khi >= 8 gio dang da toi hoac >= 8 luot loi), khong xet kieu loi:
     luat cu chi nhan ra loi tai / loi ky → M2 16/12 va 20/12 loi 27–36 luot suot 4–5 gio ma im; app het han, lich dung cung im."""
     if not n: return
     ma = "ngung_dang_" + may
     if n["phut"] >= NGUNG_PHUT and max(n["hong"], n["slot"]) >= 8:
         if luc < d.get("im_den", 0): return   # may vua bat lai: cho app dang lai 30 phut
-        if tb.bao(ma, *loi_bao.ngung_dang(may, n["phut"] * 60, n["cuoi"], n["loi"] if n["hong"] >= 3 else "", tu_go), nghi_gio=6, nhan="may_" + may):
+        if tb.bao(ma, *loi_bao.ngung_dang(may, n["phut"] * 60, n["cuoi"], n["loi"] if n["hong"] >= 3 else ""), nghi_gio=6, nhan="may_" + may):
             d.setdefault("ngung_tu", luc - n["phut"] * 60)
     elif n["phut"] < NGUNG_PHUT and vua_len >= 3 and tb.quen(ma):
         tu = d.pop("ngung_tu", 0)
@@ -217,14 +176,10 @@ def canh_can_quyet(d, may, tb, nay=None):
 
 def main():
     that = "--that" in sys.argv
-    import cum, db_app, hoi_sinh_proxy_yt as hs, su_co_dang as sc, thong_bao as tb
+    import cum, db_app, su_co_dang as sc, thong_bao as tb
     may = cum.may_nay()["ma_may"]; d = doc_nho()
-    with closing(db_app.ket_noi()) as c: suc, day, tot = sc.doc(c), dang_loi_tai(c), dang_tai_tot(c)
-    tong, chet, bat = hs.dem_chet()
-    cuoi = max(d.get("luc_bam", 0), os.path.getmtime(hs.TEP_BAM) if os.path.exists(hs.TEP_BAM) else 0)
-    ly_do = nen_bam(100 * chet / tong if bat and tong else 0, suc["cho"] == "tai" or day, d["so"], (time.time() - cuoi) / 60, tai_tot=tot)
-    if hs.tam_dung(): ly_do = ""   # 26/12 nguoi dung duyet: ngung tu bam den het ngay ghi trong tep
-    print(f"{dt.datetime.now():%d/%m %H:%M} proxy chết {chet}/{tong} · sự cố '{suc['cho'] or '-'}' · lỗi tải dày {day} · tải tốt {tot} · đã bấm {d['so']}/{TRAN_NGAY} · {'BẤM: ' + ly_do if ly_do else 'không bấm'}")
+    with closing(db_app.ket_noi()) as c: suc = sc.doc(c)
+    print(f"{dt.datetime.now():%d/%m %H:%M} sự cố '{suc['cho'] or '-'}'")
     if not that:
         with closing(db_app.ket_noi()) as c: print("ngừng đăng:", do_ngung(c))
         return 0
@@ -235,12 +190,8 @@ def main():
             import ban_quyen; het_bq = ban_quyen.canh(d, may, tb, time.time()); ghi_nho(d)
         except Exception as loi: print("canh ban quyen loi", type(loi).__name__, loi)
         with closing(db_app.ket_noi()) as c: n = do_ngung(c)
-        if not het_bq: canh_ngung(d, n, suc["ngan"]["ok"], may, tb, time.time(), bool(ly_do))
+        if not het_bq: canh_ngung(d, n, suc["ngan"]["ok"], may, tb, time.time())
     except Exception as loi: print("canh ngung dang loi", type(loi).__name__, loi)
-    if ly_do:
-        d["so"] += 1; d["luc_bam"] = time.time(); ghi_nho(d)
-        hs.chay(True)
-        if tra_luot(d, hs.HUT): ghi_nho(d); print(f"bấm hụt, trả lại lượt: {d['so']}/{TRAN_NGAY}")
     try: canh_may_kia(d)
     except Exception as loi: print("canh may kia loi", type(loi).__name__)
     try: canh_can_quyet(d, may, tb)
@@ -256,7 +207,7 @@ def main():
     try:   # bo canh ngoai Cloudflare (bao khi ca 2 may cung mat dien): danh sach dien thoai doi thi day len
         import canh_ngoai; canh_ngoai.cap_nhat(); canh_ngoai.tu_kiem()
     except Exception as loi: print("bo canh ngoai loi", type(loi).__name__)
-    return int(hs.HONG)
+    return 0
 
 
 if __name__ == "__main__": sys.exit(main())

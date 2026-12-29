@@ -183,9 +183,9 @@ def main():
     if not that:
         with closing(db_app.ket_noi()) as c: print("ngừng đăng:", do_ngung(c))
         return 0
+    het_bq, n = False, None
     try:
         canh_mat_dien(d, may, tb, time.time()); ghi_nho(d)
-        het_bq = False
         try:
             import ban_quyen; het_bq = ban_quyen.canh(d, may, tb, time.time()); ghi_nho(d)
         except Exception as loi: print("canh ban quyen loi", type(loi).__name__, loi)
@@ -207,6 +207,9 @@ def main():
     try:   # bo canh ngoai Cloudflare (bao khi ca 2 may cung mat dien): danh sach dien thoai doi thi day len
         import canh_ngoai; canh_ngoai.cap_nhat(); canh_ngoai.tu_kiem()
     except Exception as loi: print("bo canh ngoai loi", type(loi).__name__)
+    try:   # 29/12: may co co 'tu_khoi_dong_app' tu khoi dong lai app khi treo / 60 phut khong bai
+        import khoi_dong_lai; ghi_nho(d); khoi_dong_lai.canh(d, time.time(), het_bq, n, ghi_nho)
+    except Exception as loi: print("khoi dong lai loi", type(loi).__name__, loi)
     return 0
 
 

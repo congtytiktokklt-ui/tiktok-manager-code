@@ -15100,18 +15100,226 @@
   {
    "kieu": "chu_de",
    "noi_dung": "Video trên 1 phút về tiền và kinh doanh kể bằng hình: một món đồ hay toà nhà tốn bao nhiêu tiền, công ty Mỹ kiếm tiền thế nào, vì sao phá sản; có lời đọc tiếng Anh, không người ngồi nói trước máy, người xem Mỹ",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "nguoi_giao": "chat-beta",
    "luc": "2026-12-29 18:07:33",
-   "ket_qua": "Bước 3/4 · Lọc 90 kênh vừa tìm được",
-   "chay_luc": "2026-12-29T18:25:47"
+   "ket_qua": "Gemini tự lướt 1221 video, làm 79 lượt tìm/mở/xem · Tìm 1413 kênh · 53 kênh đã xét trước đây (13 qua lọc) · 76 kênh ít lượt xem · 81 kênh ít Shorts · 91 kênh khác kiểu · Loại trước khi xem 5 · Xem video 0 · Đề xuất 0 · Chỉ tham khảo 0 · Lệch đề 0 · Chưa kiểm được 0 · Chưa đọc được 17 · Chưa tới lượt 1090 · Thiếu 2 Shorts trên 1 phút trong mẫu 0 kênh · Chưa đo được độ dài 0 kênh · Chưa xác nhận được kênh đúng đề.",
+   "chay_luc": "2026-12-29T18:25:47",
+   "ten_gon": "Tiền, chi phí và kinh doanh Mỹ",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu cách kể chuyện bằng hình ảnh động hoặc đồ họa không lộ mặt trong video trên 1 phút, tập trung vào 3 nhánh: bóc tách chi phí món đồ/tòa nhà, mô hình kiếm tiền của công ty Mỹ và nguyên nhân phá sản, cùng cách dẫn dắt lời đọc tiếng Anh cho người xem Mỹ. Rủi ro khi tái sử dụng trên TikTok gồm trùng lặp nội dung (dễ bị hạn chế phân phối nếu đăng lại nguyên bản), bản quyền hình ảnh tư liệ",
+   "tu_khoa": [
+    "how much it costs to build",
+    "cost breakdown explained animation",
+    "how companies actually make money",
+    "business model explained visually",
+    "why big companies go bankrupt",
+    "rise and fall of US companies",
+    "money and business #explainer #shorts",
+    "economics documentary faceless narration",
+    "why this company failed",
+    "how much does this really cost"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "it_view": 76,
+    "it_bai": 81,
+    "loai_tieu_de": 91,
+    "loi_do": 17,
+    "ly_do_do": {
+     "khac": 17
+    },
+    "thieu_dai": 0,
+    "chua_do_dai": 0,
+    "vidiq_do": 0,
+    "ung_vien": 1413,
+    "da_biet": 53,
+    "co_san": 13,
+    "chua_xet": 1090,
+    "loai_som": 5,
+    "vidiq": 0,
+    "vidiq_dat": 0,
+    "da_xet": 0,
+    "dat": 0,
+    "tham_khao": 0,
+    "lech": 0,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 10
+   },
+   "bo_vi": [],
+   "loai_som": [
+    {
+     "cid": "UCveMk-nhkgojmeUMWndZ8-w",
+     "handle": "@aismindiia",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCXqj1Kn-WhP9hxMVknjbPBA",
+     "handle": "@HarshOnAir",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UC9wzaJLHzE53hQqlK0TCdfA",
+     "handle": "@ShubhNaruka",
+     "ly_do": "tiêu đề tiếng Hindi / nội dung Ấn Độ (22%)"
+    },
+    {
+     "cid": "UCxT4vukxCesO69tJjU4LI2Q",
+     "handle": "@HarshSolankiOfficial",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UC40k_zqPr1ecjge8DJ6PxlA",
+     "handle": "@CaseLucasRobinson",
+     "ly_do": "đã có TikTok @caselucasrobinson (Case Lucas Robinson, 174300 follower, 114 video)"
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [],
+   "bai_hoc": {
+    "tom_tat": "Chưa có kênh nào đạt đủ độ ổn định theo tiêu chí kiểm tra (đã loại 50 kênh vì trung vị dưới 5.000 lượt xem hoặc ít hơn 30 Shorts, 65 kênh lệch chủ đề và 3 kênh Nam Á/Hindi ở lượt gần nhất). Tuy vậy, các video kể bằng mô hình 3D thu nhỏ và hoạt hình 2D không lộ mặt, dài 60–118 giây về chi phí thật và cách doanh nghiệp Mỹ kiếm tiền vẫn kéo được lượt xem khá tốt ở một số kênh rất mới. Bằng chứng hiện còn mỏng vì đa số kênh đúng chuẩn mới có từ 6 đến 3.270 sub, nên cần thử nhỏ để kiểm chứng thay vì kỳ vọng chắc chắn bùng nổ.",
+    "cong_thuc": [
+     {
+      "ten": "Mô hình 3D thu nhỏ (sa bàn) bóc tách lỗ – lãi và chi phí thật",
+      "vi_sao": "Mở đầu bằng con số tiền gây tò mò ngay trên mô hình 3D (hố lỗ -$47 mỗi ghế với vé $20, lỗ -$4,500 khi bán xe $52,000, hoặc câu hỏi dây chuyền sản xuất tốn bao nhiêu cho BMW M5 F90 giá ~110.000 USD và chi phí ~85.000 USD), rồi cắt cảnh nhanh theo từng khoản thu – chi. Đã thấy hiệu quả ở Until It Prints (56.344 lượt xem,",
+      "vi_du": [
+       {
+        "id": "HJmIIlhgqS0",
+        "ten": "How a $20 Flight Makes Billions #businessmodel #airline #money #explained",
+        "view": 56344
+       },
+       {
+        "id": "LUzRO_7AYFE",
+        "ten": "How Much Did It Cost BMW to Make an M5 F90? 💰",
+        "view": 21958
+       },
+       {
+        "id": "Br0V0V-cOa8",
+        "ten": "Why Samsung Makes Money When You Buy an iPhone",
+        "view": 4172
+       }
+      ]
+     },
+     {
+      "ten": "Hoạt hình 2D / người que giải thích mẹo kiếm tiền hằng ngày",
+      "vi_sao": "Bắt đầu bằng một nghịch lý quen thuộc với người Mỹ (ăn buffet $15 nhiều đĩa quán vẫn lời, 180 ghế nhưng bán 190 vé, người chơi thắng casino $10.000 nhưng nhà cái vẫn lời nhờ lợi thế 2,7%), dùng hình 2D đơn giản và giọng đọc tiếng Anh Mỹ rõ ràng để dẫn đến nguồn lời thật. Đã thấy ở Business Math (47.917 lượt xem, 88s),",
+      "vi_du": [
+       {
+        "id": "OgwxuYBFMb8",
+        "ten": "How Do All-You-Can-Eat Buffets Make Money? 🍽️",
+        "view": 47917
+       },
+       {
+        "id": "S600DVVnJTU",
+        "ten": "Airlines Sell Seats They Don't Have ✈️ #moneyexplained #business",
+        "view": 5384
+       },
+       {
+        "id": "BjcY7ZyNAEw",
+        "ten": "How Casinos Make Money Even When Players Win?",
+        "view": 4925
+       }
+      ]
+     },
+     {
+      "ten": "Hoạt hình 3D xây dựng kiểu thử – sai hài hước",
+      "vi_sao": "Nhân vật 3D tự xây sân vận động từng bước; cứ thêm chi tiết mới lại gặp sự cố hài hước như ngập bùn, sập ghế, lún đất hay nứt vỡ rồi sửa lại đúng kỹ thuật. Nhịp dựng rất nhanh nên giữ người xem suốt 115 giây ở Dave OverBuilds (10.336 lượt xem), nhưng bằng chứng còn rất mỏng vì kênh mới chỉ có 16 sub.",
+      "vi_du": [
+       {
+        "id": "mO_hrLHEbqg",
+        "ten": "How to Build a Stadium (and Ruin It 5 Times)",
+        "view": 10336
+       }
+      ]
+     },
+     {
+      "ten": "Minh họa tâm lý giá hoặc bản đồ kiến thức có thanh tiến độ",
+      "vi_sao": "Dùng bối cảnh quen thuộc như Minecraft để so sánh giá 9.99 và 10 kèm nghiên cứu năm 2003 ở Learning With Minecraft (10.835 lượt xem, 78s), hoặc dùng đồ họa chuyển động nền xanh tối chia 5 nhóm với thanh đếm 0/22 đến 22/22 ở Gilt Lantern (13.525 lượt xem, 92s). Dễ theo dõi từ đầu đến cuối dù cả hai kênh vẫn còn nhỏ (163",
+      "vi_du": [
+       {
+        "id": "YiA-qwrWhfU",
+        "ten": "why prices end in 99 explained using minecraft #shorts",
+        "view": 10835
+       },
+       {
+        "id": "ZDq1ffSBkuw",
+        "ten": "22 Ways to Make Money, Explained in 5 Categories #Shorts",
+        "view": 13525
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Chi phí ẩn và nguồn lời thật của dịch vụ quen thuộc ở Mỹ (vé máy bay giá rẻ, đại lý xe hơi, thẻ tín dụng, buffet, casino): Dễ tạo câu mở đầu nghịch lý, đã có video dài trên 1 phút đạt 47.917 đến 56.344 lượt xem dù kênh còn nhỏ.",
+     "Bóc tách chi phí sản xuất một món đồ đắt tiền bằng 3D (ô tô như BMW M5 F90, linh kiện iPhone): Hợp đúng yêu cầu trực quan, Built Different 3D đang có trung vị 7.969 lượt xem.",
+     "Mối liên kết kiếm tiền bất ngờ giữa các hãng lớn (như Samsung kiếm tiền khi bạn mua iPhone, Delta kiếm 8,2 tỷ USD từ thẻ American Express): Dễ giữ khán giả Mỹ vì nhắc tới thương hiệu quen thuộc.",
+     "Xây dựng công trình bằng 3D theo lối thử – sai (sân vận động, công trình lớn): Có tiềm năng tạo khác biệt so với tin tức, nhưng mới ghi nhận ở vài kênh rất nhỏ như Dave OverBuilds (16 sub) và Builtinside (113 sub, trung vị 1.499 lượt xem) nên chỉ nên test thử."
+    ],
+    "nen_tranh": [
+     "Nhánh tìm kiếm về công ty phá sản theo kiểu tin tức và từ khóa xây dựng rộng: Dễ bị lẫn đài tin tức (Discovery, ABC, Forbes) hoặc video quá ngắn, lệch sang thời trang và nội dung Nam Á.",
+     "Đặt kỳ vọng quá cao vào một video vọt view của kênh mới: Business Math (147 sub, 15 Shorts, trung vị 1.291 lượt xem), Learning With Minecraft (163 sub, trung vị 2.785 lượt xem) hay Capital Unpacked (6 sub) đều chưa đủ số lượng video để chắc chắn duy trì phong độ.",
+     "Video quá ngắn dưới 60 giây hoặc lấy từ kênh lệch tệp Mỹ: Các video mô phỏng kiểu Zack D. Films thường chỉ dài 25–38 giây; nhiều kênh Ấn Độ/Hindi (@aismindiia, @HarshOnAir, @ShubhNaruka, @HarshSolankiOfficial) bị loại vì lệch khán giả Mỹ, còn @CaseLucasRobinson đã có sẵn TikTok (174.300 follower, 114 video)."
+    ],
+    "so": {
+     "video": 1221,
+     "kenh": 1015,
+     "xem": 11,
+     "viec": 79
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UCrSvhrtUgpZT3EU0x1Zoy-w",
+     "handle": "@CGMeetup"
+    },
+    {
+     "cid": "UCsBjURrPoezykLs9EqgamOA",
+     "handle": "@Fireship"
+    },
+    {
+     "cid": "UCvJJ_dzjViJCoLf5uKUTwoA",
+     "handle": "@CNBC"
+    },
+    {
+     "cid": "UCUsN5ZwHx2kILm84-jPDeXw",
+     "handle": "@ComedyCentral"
+    },
+    {
+     "cid": "UCy2vByAZhHucf8wV1Lr8hKw",
+     "handle": "BoltMotivation"
+    },
+    {
+     "cid": "UCsT0YIqwnpJCM-mx7-gSA4Q",
+     "handle": "TEDx Talks"
+    },
+    {
+     "cid": "UCX6OQ3DkcsbYNE6H8uQQuVA",
+     "handle": "MrBeast"
+    },
+    {
+     "cid": "UC-S5SUTuhAFDovS8cpiIB_A",
+     "handle": "Loft Studios"
+    },
+    {
+     "cid": "UCosyIO-PWrOE4ifmHS0ThpA",
+     "handle": "The 3D Guy"
+    },
+    {
+     "cid": "UC4-79UOlP48-QNGgCko5p2g",
+     "handle": "MrBeast 2"
+    }
+   ],
+   "xong_luc": "2026-12-29T18:36:11"
   },
   {
    "kieu": "chu_de",
    "noi_dung": "Video trên 1 phút thợ thật dạy sửa nhà, sửa xe, sửa điện nước từng bước, có lời nói tiếng Anh, thấy rõ trước và sau, không lộ mặt là chính, kênh nhỏ, người xem Mỹ",
-   "trang_thai": "cho",
+   "trang_thai": "dang_chay",
    "nguoi_giao": "chat-beta",
-   "luc": "2026-12-29 18:07:33"
+   "luc": "2026-12-29 18:07:33",
+   "ket_qua": "Bước 3/4 · Đợt 3: Kiểm nguồn 11 kênh, 7 kênh qua để Gemini xem",
+   "chay_luc": "2026-12-29T18:36:13"
   }
  ]
 }

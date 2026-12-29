@@ -14202,18 +14202,223 @@
   {
    "kieu": "chu_de",
    "noi_dung": "tài chính",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "nguoi_giao": "noi_bo",
    "luc": "2026-12-29 10:20:44",
-   "ket_qua": "Bước 3/4 · Đợt 2: Lọc 90 kênh vừa tìm được",
-   "chay_luc": "2026-12-29T10:20:45"
+   "ket_qua": "Gemini tự lướt 907 video, làm 69 lượt tìm/mở/xem · Tìm 837 kênh · 30 kênh đã xét trước đây (6 qua lọc) · Bỏ 162 kênh ít view/ít Shorts · 42 kênh khác kiểu · Loại trước khi xem 9 · Xem video 0 · Đề xuất 0 · Chỉ tham khảo 0 · Lệch đề 0 · Chưa kiểm được 0 · Chưa đọc được 57 · Chưa tới lượt 537 · vidIQ góp 50 kênh, 0 kênh được đề xuất · Chưa xác nhận được kênh đúng đề.",
+   "chay_luc": "2026-12-29T10:20:45",
+   "ten_gon": "Tài chính cá nhân",
+   "hop_luat": true,
+   "nhan_xet": "Nên tìm hiểu các định dạng trực quan như đồ họa động, minh họa so sánh chi tiêu, giải thích khái niệm đầu tư, mẹo tiết kiệm và quản lý điểm tín dụng. Rủi ro khi tái sử dụng trên TikTok gồm: nội dung tài chính thường có tỷ lệ lớn là người nói trước ống kính (talking-head), dễ trùng lặp hoặc vướng bản quyền nếu cắt ghép nguyên đoạn; ngoài ra cần tránh các clip đưa lời khuyên đầu tư cam kết lợi nhuận",
+   "tu_khoa": [
+    "personal finance tips #shorts",
+    "how to save money fast shorts",
+    "budgeting hacks for beginners",
+    "money habits that keep you poor",
+    "investing for beginners explained",
+    "credit score tips and tricks",
+    "#personalfinance #moneytips",
+    "side hustles to make extra money",
+    "compound interest explained simply"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "it_view": 162,
+    "loai_tieu_de": 42,
+    "loi_do": 57,
+    "thieu_dai": 0,
+    "chua_do_dai": 0,
+    "ung_vien": 837,
+    "da_biet": 30,
+    "co_san": 6,
+    "chua_xet": 537,
+    "loai_som": 9,
+    "vidiq": 50,
+    "vidiq_dat": 0,
+    "da_xet": 0,
+    "dat": 0,
+    "tham_khao": 0,
+    "lech": 0,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 24
+   },
+   "bo_vi": [],
+   "loai_som": [
+    {
+     "cid": "UCLdLVA4iiC6x22Rb0_-R0nQ",
+     "handle": "@Explains101",
+     "ly_do": "ít video dùng được (32 Shorts + 0 video dài)"
+    },
+    {
+     "cid": "UCw_Ou1dfOjPVGNppYGcO9rg",
+     "handle": "@kotakneo",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCIYhr3JsLYfKkCM7-W5B6DA",
+     "handle": "@imf",
+     "ly_do": "ít video dùng được (31 Shorts + 0 video dài)"
+    },
+    {
+     "cid": "UCiBGqUxeTe4AYQyRseSZaKw",
+     "handle": "@MonkeyExplains1999",
+     "ly_do": "ít video dùng được (37 Shorts + 0 video dài)"
+    },
+    {
+     "cid": "UC70QdB61jENhGdzyo85QE-g",
+     "handle": "@chris.haroun",
+     "ly_do": "đã có TikTok @chrisharoun (Chris Haroun, 53300 follower, 1385 video)"
+    },
+    {
+     "cid": "UCH5_L3ytGbBziX0CLuYdQ1Q",
+     "handle": "@CNBCMakeIt",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@cnbcmakeit"
+    },
+    {
+     "cid": "UCZ4AMrDcNrfy3X6nsU8-rPg",
+     "handle": "@EconomicsExplained",
+     "ly_do": "đã có TikTok @economicsexplained (Economics Explained, 15700 follower, 136 video)"
+    },
+    {
+     "cid": "UCdQJLBGQmUkIrIyhUFp9xHg",
+     "handle": "@SakshiTVBusiness1",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCdlNK1xcy-Sn8liq7feNxWw",
+     "handle": "@GrantCardone",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@grantcardone"
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [],
+   "bai_hoc": {
+    "tom_tat": "Chưa tìm được kênh nguồn TikTok Mỹ dùng lại trực tiếp (0 kênh đạt chuẩn vì 93 kênh rớt do trung vị dưới 5.000 view hoặc dưới 30 Shorts, 39 kênh lệch nội dung, nhiều kênh lớn đã có TikTok hoặc thuộc Nam Á). Dù vậy, các dạng video tài chính không lộ mặt như đồ họa 3D so sánh tiền, đồ họa chuyển động tối giản và hoạt hình giải thích kinh tế có sức hút rất rõ. Nhiều video mới chỉ xem tiêu đề hoặc dính logo/phụ đề cứng nên bằng chứng còn hạn chế, cần tự dựng lại hoặc tìm nguồn sạch hơn.",
+    "cong_thuc": [
+     {
+      "ten": "Đồ họa 3D so sánh quy mô tiền mặt và tài sản",
+      "vi_sao": "Khi xem thật video Spending $40 Million in 30 sec của Big Data Factor (5.700.000 view, 30 giây), 3 giây đầu lướt qua đầu siêu xe rồi lia tới pallet tiền mặt 100 triệu USD trong phòng 3D tối giản, so sánh với giá 5 siêu xe tổng cộng 40 triệu USD để người xem thấy rõ độ lớn của số tiền. Nhược điểm là video dính logo trên",
+      "vi_du": [
+       {
+        "id": "kna-GJs0I6M",
+        "ten": "Spending $40 Million in 30 sec #finance #comparison #money #shorts",
+        "view": 5700000
+       },
+       {
+        "id": "GIIQ9KReQtI",
+        "ten": "💲TOP Richest Youtube Stars 2023 ►3D",
+        "view": 22631759
+       },
+       {
+        "id": "R6nSQBD-3aA",
+        "ten": "TOP Richest Person Comparison (wealthiest people on the planet comparison)💲💲💲",
+        "view": 19518995
+       }
+      ]
+     },
+     {
+      "ten": "Đồ họa chuyển động tối giản không lời",
+      "vi_sao": "Khi xem thật Minimalist Motion Graphics - The Power of Compound Interest của Parto Motion (47.200 view, 31 giây), video dùng nền trắng đen trắng tương phản, mở đầu bằng một chấm tròn đen rồi hiện chữ tiếng Anh, giải thích lãi kép qua biểu đồ tăng trưởng, tờ lịch 30 năm và đồng hồ kèm nhạc nền không lời. Dễ áp dụng cho",
+      "vi_du": [
+       {
+        "id": "u68Q9hyMz4U",
+        "ten": "Minimalist Motion Graphics - The Power of Compound Interest",
+        "view": 47200
+       }
+      ]
+     },
+     {
+      "ten": "Hoạt hình ngắn giải thích kinh tế 30 giây",
+      "vi_sao": "Primate Economics (582.000 subs, trung vị 306.500 view) có video Inflation đạt 15.000.000 view (30 giây), còn Supper Hero Animals có loạt clip 30 giây chủ đề Money vs Knowledge đạt từ 9,1 triệu đến 15 triệu view. Tuy nhiên bằng chứng về cách mở đầu và khả năng tái sử dụng còn mỏng vì chưa xem thật các video này.",
+      "vi_du": [
+       {
+        "id": "ne0MlVZQasE",
+        "ten": "Inflation #animation #finance",
+        "view": 15000000
+       },
+       {
+        "id": "iCkVMTUnG9g",
+        "ten": "Money vs Knowledge, You will choose? #shorts",
+        "view": 15000000
+       },
+       {
+        "id": "PkQW-kAN8jo",
+        "ten": "Knowledge vs Money What do you choose #shorts",
+        "view": 10000000
+       }
+      ]
+     },
+     {
+      "ten": "Video ghép cảnh tài sản chia theo phần",
+      "vi_sao": "Khi xem thật 7 Assets You Should Buy Before You Turn 30 (PART 1) của The Broke BluePrint (9.300 view, 172 giây), video mở đầu bằng hình 2D két sắt màu xanh đầy tiền vàng rồi chuyển cảnh liên tục qua hình ảnh quen thuộc như tiết kiệm, biểu đồ chứng khoán, chìa khóa nhà, Bitcoin. Điểm yếu là khung ngang 16:9, thời lượng",
+      "vi_du": [
+       {
+        "id": "BTu1zTjjom8",
+        "ten": "7 Assets You Should Buy Before You Turn 30  ( PART 1 )",
+        "view": 9300
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "So sánh quy mô tiền mặt và tài sản bằng đồ họa 3D: Big Data Factor (105.000 subs, trung vị 62.000 view) có các Short 30 giây đạt 1 đến 5,7 triệu view, còn Real Data đạt trung vị 8,75 triệu view (nên tự làm hoặc tìm nguồn không dính logo).",
+     "Hoạt hình ngắn giải thích khái niệm kinh tế như lạm phát: Primate Economics đạt trung vị 306.500 view với clip lạm phát 15 triệu view, cần xem thật để kiểm tra trước khi chọn làm nguồn.",
+     "Đồ họa chuyển động tối giản về lãi kép và thói quen tiền bạc: dễ làm cho khán giả Mỹ vì không cần lời nói, nhưng bằng chứng còn mỏng khi Parto Motion mới đạt trung vị 676 view.",
+     "Cấp độ giàu có và tài sản nên mua theo tuổi: WatchData (266.000 subs, trung vị 57.000 view) có video Every Level Of Wealth gần 987.000 view, còn The Broke BluePrint (996 subs) vẫn đạt trung vị 5.300 view."
+    ],
+    "nen_tranh": [
+     "Từ khóa rộng như rich vs poor, money animation hoặc có chữ shorts: dễ dính video hoạt hình trẻ em, nhạc thiếu nhi, game hoặc kênh rác dưới 30 view. Ngay cả BLURO (1,73 triệu subs, clip dạy tiền 9,7 triệu view) xem thật lại là người thật đóng có trẻ em nói tiếng Hindi.",
+     "Kênh tài chính lớn đã có TikTok hoặc kênh Nam Á: CNBC Make It, Grant Cardone, Economics Explained và Chris Haroun đều đã có tài khoản TikTok riêng; còn kotakneo, SakshiTVBusiness1 và Indigo Data Comparison (trung vị 524 view) thuộc Ấn Độ.",
+     "Video dính logo, phụ đề cứng hoặc sai khung hình cho TikTok Mỹ: Big Data Factor dính logo trên tường/sàn và phụ đề cứng, Parto Motion có watermark tên kênh, còn The Broke BluePrint dùng khung ngang 16:9 và có cảnh tiền Euro."
+    ],
+    "so": {
+     "video": 907,
+     "kenh": 660,
+     "xem": 4,
+     "viec": 69
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UCvJJ_dzjViJCoLf5uKUTwoA",
+     "handle": "@CNBC"
+    },
+    {
+     "cid": "UCrSvhrtUgpZT3EU0x1Zoy-w",
+     "handle": "@CGMeetup"
+    },
+    {
+     "cid": "UCsooa4yRKGN_zEE8iknghZA",
+     "handle": "@TEDEd"
+    },
+    {
+     "cid": "UCVgO39Bk5sMo66-6o6Spn6Q",
+     "handle": "@abcnewsaustralia"
+    },
+    {
+     "cid": "UCyI9ZKZqlfaWhGLKTVTz9cA",
+     "handle": "@MrSinn"
+    },
+    {
+     "cid": "UCL2hOcfXAxD44bGz0JIf-dA",
+     "handle": "@WatchDataVerified"
+    }
+   ],
+   "gpt": {
+    "y": "537/837 kênh (64,2%) chưa xét, 57 lỗi đo, 0 kênh đã xét nên chưa thể kết luận bộ từ khóa kém. Kiểm tra lại lỗi đo, lấy mẫu kênh chưa xét để xác minh đúng Shorts, khán giả Mỹ và số người đăng ký thực tế.",
+    "tu": ""
+   },
+   "xong_luc": "2026-12-29T10:44:33"
   },
   {
    "kieu": "chu_de",
    "noi_dung": "lời khuyên",
-   "trang_thai": "cho",
+   "trang_thai": "dang_chay",
    "nguoi_giao": "12prm",
-   "luc": "2026-12-29 10:20:51"
+   "luc": "2026-12-29 10:20:51",
+   "ket_qua": "Bước 2/4 · Gemini lướt YouTube, vòng 2/5 · đã thấy 203 video, 174 kênh",
+   "chay_luc": "2026-12-29T10:44:35"
   },
   {
    "kieu": "chu_de",

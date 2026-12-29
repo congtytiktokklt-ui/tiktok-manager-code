@@ -15100,18 +15100,614 @@
   {
    "kieu": "chu_de",
    "noi_dung": "Video trên 1 phút về tiền và kinh doanh kể bằng hình: một món đồ hay toà nhà tốn bao nhiêu tiền, công ty Mỹ kiếm tiền thế nào, vì sao phá sản; có lời đọc tiếng Anh, không người ngồi nói trước máy, người xem Mỹ",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "nguoi_giao": "chat-beta",
    "luc": "2026-12-29 18:07:33",
-   "ket_qua": "Bước 3/4 · Lọc 90 kênh vừa tìm được",
-   "chay_luc": "2026-12-29T18:25:47"
+   "ket_qua": "Gemini tự lướt 1221 video, làm 79 lượt tìm/mở/xem · Tìm 1413 kênh · 53 kênh đã xét trước đây (13 qua lọc) · 76 kênh ít lượt xem · 81 kênh ít Shorts · 91 kênh khác kiểu · Loại trước khi xem 5 · Xem video 0 · Đề xuất 0 · Chỉ tham khảo 0 · Lệch đề 0 · Chưa kiểm được 0 · Chưa đọc được 17 · Chưa tới lượt 1090 · Thiếu 2 Shorts trên 1 phút trong mẫu 0 kênh · Chưa đo được độ dài 0 kênh · Chưa xác nhận được kênh đúng đề.",
+   "chay_luc": "2026-12-29T18:25:47",
+   "ten_gon": "Tiền, chi phí và kinh doanh Mỹ",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu cách kể chuyện bằng hình ảnh động hoặc đồ họa không lộ mặt trong video trên 1 phút, tập trung vào 3 nhánh: bóc tách chi phí món đồ/tòa nhà, mô hình kiếm tiền của công ty Mỹ và nguyên nhân phá sản, cùng cách dẫn dắt lời đọc tiếng Anh cho người xem Mỹ. Rủi ro khi tái sử dụng trên TikTok gồm trùng lặp nội dung (dễ bị hạn chế phân phối nếu đăng lại nguyên bản), bản quyền hình ảnh tư liệ",
+   "tu_khoa": [
+    "how much it costs to build",
+    "cost breakdown explained animation",
+    "how companies actually make money",
+    "business model explained visually",
+    "why big companies go bankrupt",
+    "rise and fall of US companies",
+    "money and business #explainer #shorts",
+    "economics documentary faceless narration",
+    "why this company failed",
+    "how much does this really cost"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "it_view": 76,
+    "it_bai": 81,
+    "loai_tieu_de": 91,
+    "loi_do": 17,
+    "ly_do_do": {
+     "khac": 17
+    },
+    "thieu_dai": 0,
+    "chua_do_dai": 0,
+    "vidiq_do": 0,
+    "ung_vien": 1413,
+    "da_biet": 53,
+    "co_san": 13,
+    "chua_xet": 1090,
+    "loai_som": 5,
+    "vidiq": 0,
+    "vidiq_dat": 0,
+    "da_xet": 0,
+    "dat": 0,
+    "tham_khao": 0,
+    "lech": 0,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 10
+   },
+   "bo_vi": [],
+   "loai_som": [
+    {
+     "cid": "UCveMk-nhkgojmeUMWndZ8-w",
+     "handle": "@aismindiia",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCXqj1Kn-WhP9hxMVknjbPBA",
+     "handle": "@HarshOnAir",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UC9wzaJLHzE53hQqlK0TCdfA",
+     "handle": "@ShubhNaruka",
+     "ly_do": "tiêu đề tiếng Hindi / nội dung Ấn Độ (22%)"
+    },
+    {
+     "cid": "UCxT4vukxCesO69tJjU4LI2Q",
+     "handle": "@HarshSolankiOfficial",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UC40k_zqPr1ecjge8DJ6PxlA",
+     "handle": "@CaseLucasRobinson",
+     "ly_do": "đã có TikTok @caselucasrobinson (Case Lucas Robinson, 174300 follower, 114 video)"
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [],
+   "bai_hoc": {
+    "tom_tat": "Chưa có kênh nào đạt đủ độ ổn định theo tiêu chí kiểm tra (đã loại 50 kênh vì trung vị dưới 5.000 lượt xem hoặc ít hơn 30 Shorts, 65 kênh lệch chủ đề và 3 kênh Nam Á/Hindi ở lượt gần nhất). Tuy vậy, các video kể bằng mô hình 3D thu nhỏ và hoạt hình 2D không lộ mặt, dài 60–118 giây về chi phí thật và cách doanh nghiệp Mỹ kiếm tiền vẫn kéo được lượt xem khá tốt ở một số kênh rất mới. Bằng chứng hiện còn mỏng vì đa số kênh đúng chuẩn mới có từ 6 đến 3.270 sub, nên cần thử nhỏ để kiểm chứng thay vì kỳ vọng chắc chắn bùng nổ.",
+    "cong_thuc": [
+     {
+      "ten": "Mô hình 3D thu nhỏ (sa bàn) bóc tách lỗ – lãi và chi phí thật",
+      "vi_sao": "Mở đầu bằng con số tiền gây tò mò ngay trên mô hình 3D (hố lỗ -$47 mỗi ghế với vé $20, lỗ -$4,500 khi bán xe $52,000, hoặc câu hỏi dây chuyền sản xuất tốn bao nhiêu cho BMW M5 F90 giá ~110.000 USD và chi phí ~85.000 USD), rồi cắt cảnh nhanh theo từng khoản thu – chi. Đã thấy hiệu quả ở Until It Prints (56.344 lượt xem,",
+      "vi_du": [
+       {
+        "id": "HJmIIlhgqS0",
+        "ten": "How a $20 Flight Makes Billions #businessmodel #airline #money #explained",
+        "view": 56344
+       },
+       {
+        "id": "LUzRO_7AYFE",
+        "ten": "How Much Did It Cost BMW to Make an M5 F90? 💰",
+        "view": 21958
+       },
+       {
+        "id": "Br0V0V-cOa8",
+        "ten": "Why Samsung Makes Money When You Buy an iPhone",
+        "view": 4172
+       }
+      ]
+     },
+     {
+      "ten": "Hoạt hình 2D / người que giải thích mẹo kiếm tiền hằng ngày",
+      "vi_sao": "Bắt đầu bằng một nghịch lý quen thuộc với người Mỹ (ăn buffet $15 nhiều đĩa quán vẫn lời, 180 ghế nhưng bán 190 vé, người chơi thắng casino $10.000 nhưng nhà cái vẫn lời nhờ lợi thế 2,7%), dùng hình 2D đơn giản và giọng đọc tiếng Anh Mỹ rõ ràng để dẫn đến nguồn lời thật. Đã thấy ở Business Math (47.917 lượt xem, 88s),",
+      "vi_du": [
+       {
+        "id": "OgwxuYBFMb8",
+        "ten": "How Do All-You-Can-Eat Buffets Make Money? 🍽️",
+        "view": 47917
+       },
+       {
+        "id": "S600DVVnJTU",
+        "ten": "Airlines Sell Seats They Don't Have ✈️ #moneyexplained #business",
+        "view": 5384
+       },
+       {
+        "id": "BjcY7ZyNAEw",
+        "ten": "How Casinos Make Money Even When Players Win?",
+        "view": 4925
+       }
+      ]
+     },
+     {
+      "ten": "Hoạt hình 3D xây dựng kiểu thử – sai hài hước",
+      "vi_sao": "Nhân vật 3D tự xây sân vận động từng bước; cứ thêm chi tiết mới lại gặp sự cố hài hước như ngập bùn, sập ghế, lún đất hay nứt vỡ rồi sửa lại đúng kỹ thuật. Nhịp dựng rất nhanh nên giữ người xem suốt 115 giây ở Dave OverBuilds (10.336 lượt xem), nhưng bằng chứng còn rất mỏng vì kênh mới chỉ có 16 sub.",
+      "vi_du": [
+       {
+        "id": "mO_hrLHEbqg",
+        "ten": "How to Build a Stadium (and Ruin It 5 Times)",
+        "view": 10336
+       }
+      ]
+     },
+     {
+      "ten": "Minh họa tâm lý giá hoặc bản đồ kiến thức có thanh tiến độ",
+      "vi_sao": "Dùng bối cảnh quen thuộc như Minecraft để so sánh giá 9.99 và 10 kèm nghiên cứu năm 2003 ở Learning With Minecraft (10.835 lượt xem, 78s), hoặc dùng đồ họa chuyển động nền xanh tối chia 5 nhóm với thanh đếm 0/22 đến 22/22 ở Gilt Lantern (13.525 lượt xem, 92s). Dễ theo dõi từ đầu đến cuối dù cả hai kênh vẫn còn nhỏ (163",
+      "vi_du": [
+       {
+        "id": "YiA-qwrWhfU",
+        "ten": "why prices end in 99 explained using minecraft #shorts",
+        "view": 10835
+       },
+       {
+        "id": "ZDq1ffSBkuw",
+        "ten": "22 Ways to Make Money, Explained in 5 Categories #Shorts",
+        "view": 13525
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Chi phí ẩn và nguồn lời thật của dịch vụ quen thuộc ở Mỹ (vé máy bay giá rẻ, đại lý xe hơi, thẻ tín dụng, buffet, casino): Dễ tạo câu mở đầu nghịch lý, đã có video dài trên 1 phút đạt 47.917 đến 56.344 lượt xem dù kênh còn nhỏ.",
+     "Bóc tách chi phí sản xuất một món đồ đắt tiền bằng 3D (ô tô như BMW M5 F90, linh kiện iPhone): Hợp đúng yêu cầu trực quan, Built Different 3D đang có trung vị 7.969 lượt xem.",
+     "Mối liên kết kiếm tiền bất ngờ giữa các hãng lớn (như Samsung kiếm tiền khi bạn mua iPhone, Delta kiếm 8,2 tỷ USD từ thẻ American Express): Dễ giữ khán giả Mỹ vì nhắc tới thương hiệu quen thuộc.",
+     "Xây dựng công trình bằng 3D theo lối thử – sai (sân vận động, công trình lớn): Có tiềm năng tạo khác biệt so với tin tức, nhưng mới ghi nhận ở vài kênh rất nhỏ như Dave OverBuilds (16 sub) và Builtinside (113 sub, trung vị 1.499 lượt xem) nên chỉ nên test thử."
+    ],
+    "nen_tranh": [
+     "Nhánh tìm kiếm về công ty phá sản theo kiểu tin tức và từ khóa xây dựng rộng: Dễ bị lẫn đài tin tức (Discovery, ABC, Forbes) hoặc video quá ngắn, lệch sang thời trang và nội dung Nam Á.",
+     "Đặt kỳ vọng quá cao vào một video vọt view của kênh mới: Business Math (147 sub, 15 Shorts, trung vị 1.291 lượt xem), Learning With Minecraft (163 sub, trung vị 2.785 lượt xem) hay Capital Unpacked (6 sub) đều chưa đủ số lượng video để chắc chắn duy trì phong độ.",
+     "Video quá ngắn dưới 60 giây hoặc lấy từ kênh lệch tệp Mỹ: Các video mô phỏng kiểu Zack D. Films thường chỉ dài 25–38 giây; nhiều kênh Ấn Độ/Hindi (@aismindiia, @HarshOnAir, @ShubhNaruka, @HarshSolankiOfficial) bị loại vì lệch khán giả Mỹ, còn @CaseLucasRobinson đã có sẵn TikTok (174.300 follower, 114 video)."
+    ],
+    "so": {
+     "video": 1221,
+     "kenh": 1015,
+     "xem": 11,
+     "viec": 79
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UCrSvhrtUgpZT3EU0x1Zoy-w",
+     "handle": "@CGMeetup"
+    },
+    {
+     "cid": "UCsBjURrPoezykLs9EqgamOA",
+     "handle": "@Fireship"
+    },
+    {
+     "cid": "UCvJJ_dzjViJCoLf5uKUTwoA",
+     "handle": "@CNBC"
+    },
+    {
+     "cid": "UCUsN5ZwHx2kILm84-jPDeXw",
+     "handle": "@ComedyCentral"
+    },
+    {
+     "cid": "UCy2vByAZhHucf8wV1Lr8hKw",
+     "handle": "BoltMotivation"
+    },
+    {
+     "cid": "UCsT0YIqwnpJCM-mx7-gSA4Q",
+     "handle": "TEDx Talks"
+    },
+    {
+     "cid": "UCX6OQ3DkcsbYNE6H8uQQuVA",
+     "handle": "MrBeast"
+    },
+    {
+     "cid": "UC-S5SUTuhAFDovS8cpiIB_A",
+     "handle": "Loft Studios"
+    },
+    {
+     "cid": "UCosyIO-PWrOE4ifmHS0ThpA",
+     "handle": "The 3D Guy"
+    },
+    {
+     "cid": "UC4-79UOlP48-QNGgCko5p2g",
+     "handle": "MrBeast 2"
+    }
+   ],
+   "xong_luc": "2026-12-29T18:36:11"
   },
   {
    "kieu": "chu_de",
    "noi_dung": "Video trên 1 phút thợ thật dạy sửa nhà, sửa xe, sửa điện nước từng bước, có lời nói tiếng Anh, thấy rõ trước và sau, không lộ mặt là chính, kênh nhỏ, người xem Mỹ",
-   "trang_thai": "cho",
+   "trang_thai": "xong",
    "nguoi_giao": "chat-beta",
-   "luc": "2026-12-29 18:07:33"
+   "luc": "2026-12-29 18:07:33",
+   "ket_qua": "Gemini tự lướt 931 video, làm 79 lượt tìm/mở/xem · Tìm 927 kênh · 143 kênh đã xét trước đây (16 qua lọc) · 105 kênh ít lượt xem · 46 kênh ít Shorts · 59 kênh khác kiểu · Loại trước khi xem 27 · Xem video 12 · Đề xuất 0 · Chỉ tham khảo 3 · Lệch đề 9 · Chưa kiểm được 0 · Chưa đọc được 17 · Chưa tới lượt 514 · Thiếu 2 Shorts trên 1 phút trong mẫu 4 kênh · Chưa đo được độ dài 0 kênh",
+   "chay_luc": "2026-12-29T18:36:13",
+   "ten_gon": "Thợ thật sửa nhà, xe, điện nước từng bước",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu tách riêng từng mảng sửa nhà, sửa xe, sửa điện và sửa nước; tập trung vào video dài trên 1 phút dạng POV/quay cận tay (ít lộ mặt), có mở đầu nêu lỗi rõ ràng, cảnh trước và sau đối chiếu trực quan, các bước thao tác ngắn gọn kèm lời giải thích tiếng Anh dễ hiểu theo thói quen người xem Mỹ. Rủi ro khi tái sử dụng trên TikTok: các video hướng dẫn sửa điện, đường ống hoặc hệ thống an to",
+   "tu_khoa": [
+    "step by step home repair before and after #shorts",
+    "POV handyman drywall repair explained",
+    "DIY car repair tutorial voiceover under hood",
+    "auto mechanic fixes car problem step by step",
+    "electrician outlet wiring repair POV #electrician",
+    "how to fix electrical switch before and after",
+    "plumber fixes leaking pipe step by step tutorial",
+    "DIY plumbing repair under sink explained",
+    "small channel mechanic quick fix #autorepair",
+    "tradesman repair before and after #handyman"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "it_view": 105,
+    "it_bai": 46,
+    "loai_tieu_de": 59,
+    "loi_do": 17,
+    "ly_do_do": {
+     "khac": 17
+    },
+    "thieu_dai": 4,
+    "chua_do_dai": 0,
+    "vidiq_do": 0,
+    "ung_vien": 927,
+    "da_biet": 143,
+    "co_san": 16,
+    "chua_xet": 514,
+    "loai_som": 27,
+    "vidiq": 0,
+    "vidiq_dat": 0,
+    "da_xet": 12,
+    "dat": 0,
+    "tham_khao": 3,
+    "lech": 9,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 23
+   },
+   "bo_vi": [
+    {
+     "handle": "@roycerenovations",
+     "ly_do": "Video quay một người đàn ông tự đào tảng đá trong bãi cỏ sân nhà để giải trí, không phải thợ hướng dẫn sửa nhà, sửa xe hay điện nước từng bước và có lộ mặt."
+    },
+    {
+     "handle": "@MrNik01",
+     "ly_do": "Video quay cận cảnh tổng hợp mẹo vặt DIY nhanh không lộ mặt và chỉ có âm thanh thao tác ASMR, hoàn toàn không có lời nói tiếng Anh hướng dẫn từng bước như yêu cầu."
+    },
+    {
+     "handle": "@JakethePlumber",
+     "ly_do": "Video dài khoảng 1 phút 26 giây quay thợ thật không lộ mặt thay van vòi sen từng bước rõ trước và sau, nhưng hoàn toàn không có lời nói tiếng Anh mà chỉ có tiếng công cụ."
+    },
+    {
+     "handle": "@Avtoprofi2026",
+     "ly_do": "Video quay cận cảnh không lộ mặt hướng dẫn tháo và xịt rửa van EGR thấy rõ trước sau nhưng lời nói và chữ trên màn hình đều bằng tiếng Nga, không phải tiếng Anh."
+    },
+    {
+     "handle": "@Ashubikeservicecentre",
+     "ly_do": "Video dài trên 1 phút quay thợ thật tháo rửa và lắp lại động cơ xe tay ga không lộ mặt nhưng chỉ có âm thanh máy móc ASMR, không có lời nói tiếng Anh hướng dẫn từng bước như yêu cầ"
+    },
+    {
+     "handle": "@Al_Ameen_Electrical_Services",
+     "ly_do": "Video quay cảnh thợ đấu dây tủ điện từng bước, không lộ mặt, nhưng chỉ có nhạc nền và tiếng dụng cụ chứ không có lời nói tiếng Anh như yêu cầu."
+    },
+    {
+     "handle": "@HomeandHorsepower",
+     "ly_do": "Thợ thật cắt và lát sàn vinyl quanh bồn cầu từng bước, nhưng chỉ dài khoảng 1 phút, không có lời nói tiếng Anh (chỉ có tiếng dao cắt) và không rõ cảnh trước sau."
+    },
+    {
+     "handle": "@CABUndergroundElectric",
+     "ly_do": "Video dài hơn 1 phút quay thợ điện thật lắp đặt tủ điện ngoài trời từng bước không lộ mặt và thấy rõ kết quả, nhưng không có lời nói tiếng Anh mà chỉ có tiếng dụng cụ và câu mở đầu"
+    },
+    {
+     "handle": "@tools_r_us",
+     "ly_do": "Video quay cảnh thợ lộ mặt nói chuyện trước ống kính để giới thiệu 3 món dụng cụ cơ khí, không phải hướng dẫn sửa chữa từng bước hay có cảnh trước và sau."
+    }
+   ],
+   "loai_som": [
+    {
+     "cid": "UC5NI3v_MkIX4xYTw751uDhA",
+     "handle": "@theplumbersplunger",
+     "ly_do": "đã có TikTok @theplumbersplunger (The Plumbers Plunger, 294500 follower, 1278 video)"
+    },
+    {
+     "cid": "UCfMJSrYSQPmrBNzk1J2ViwA",
+     "handle": "@redfloorgarage",
+     "ly_do": "ít video dùng được (31 Shorts + 0 video dài)"
+    },
+    {
+     "cid": "UCiVsCNoKoqzFcc4EnzfS2Aw",
+     "handle": "@replumb",
+     "ly_do": "đã có TikTok @replumb (replumb, 488000 follower, 1380 video)"
+    },
+    {
+     "cid": "UCIM4BYayoCbXt1R2LMiUNyw",
+     "handle": "@cheddarsplumbingco",
+     "ly_do": "đã có TikTok @cheddarsplumbingco (CheddarsPlumbingCo, 119500 follower, 335 video)"
+    },
+    {
+     "cid": "UCl7eu2R5zxp9zaRY698HaVA",
+     "handle": "@drewn273",
+     "ly_do": "ít video dùng được (38 Shorts + 0 video dài)"
+    },
+    {
+     "cid": "UC3qVnRtMExe03nShmOTk_Bw",
+     "handle": "@artempankovich",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@super.mechanik"
+    },
+    {
+     "cid": "UCyFmmBgEIeZKthkgA9UwvJQ",
+     "handle": "@thefamilyhandyman",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com%2F%40familyhandyman"
+    },
+    {
+     "cid": "UCiLCdi-PK8AwHCz9f9-mDBw",
+     "handle": "@landerselectric",
+     "ly_do": "đã có TikTok @landerselectric (Landers Electric_Official, 49500 follower, 126 video)"
+    },
+    {
+     "cid": "UCtaS7wRNmbZXSefbBKqb9TQ",
+     "handle": "@Daplumber1",
+     "ly_do": "kênh Nam Á (India)"
+    },
+    {
+     "cid": "UCz_fIMaVP6Ov2aETmshBlTw",
+     "handle": "@Hacktools01",
+     "ly_do": "đã có TikTok @hacktools01 (Hack tools, 1163 follower, 7 video)"
+    },
+    {
+     "cid": "UCIAx0liEPnoH8e49d4vTGZg",
+     "handle": "@malikahmar8185",
+     "ly_do": "đã có TikTok @malikahmar8185 (Malik Ahmar, 1 follower, 3 video)"
+    },
+    {
+     "cid": "UCFbDbjNbk2AEmmeL2kgxB6Q",
+     "handle": "@Ardenmimarlik",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@ardenmimarlik?lang=tr-TR"
+    },
+    {
+     "cid": "UCqnWfudyfe6WGiu-AuSdj6g",
+     "handle": "@Damayekoprayitno",
+     "ly_do": "đã có TikTok @damayekoprayitno (Damayekoprayitno, 108500 follower, 551 video)"
+    },
+    {
+     "cid": "UCuEl6sC5pAT-qs0P64YE50g",
+     "handle": "@POVElectrician",
+     "ly_do": "ít video (38)"
+    },
+    {
+     "cid": "UCrd6Pa0oCi8VsMPMwvInTKw",
+     "handle": "@sonomamobilemechanic",
+     "ly_do": "đã có TikTok @sonomamobilemechanic (Sonomamobilemechanic, 3765 follower, 100 video)"
+    },
+    {
+     "cid": "UCfKou6nLH_8DtnhmIf44QxA",
+     "handle": "@AdnanAutoLab",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@adnanautolab"
+    },
+    {
+     "cid": "UCnuY2UGhWw7Nch4iTRuBZeg",
+     "handle": "@Particle_Project",
+     "ly_do": "đã có TikTok @particle_project (Particle Project, 6 follower, 60 video)"
+    },
+    {
+     "cid": "UCVS7CEOm3m3HhHlAI3j8r2w",
+     "handle": "@MecanicaReveladaOficial",
+     "ly_do": "kênh Nam Á (Pakistan)"
+    },
+    {
+     "cid": "UC8GWECJrhd5YHeFajAUBtJQ",
+     "handle": "@sattarkhan02",
+     "ly_do": "đã có TikTok @sattarkhan02 (Sattar Khan, 113 follower, 47 video)"
+    },
+    {
+     "cid": "UC6kvdXznq0IusTRfabF5gJg",
+     "handle": "@mechanicsteve",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@mechanic_steve92"
+    },
+    {
+     "cid": "UCM77FnNL1K77KBbfuvhQwMw",
+     "handle": "@denttime",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@denttime"
+    },
+    {
+     "cid": "UCULwViMhQOhGcqPHB1MYfAQ",
+     "handle": "@easyautofix",
+     "ly_do": "ít video dùng được (32 Shorts + 0 video dài)"
+    },
+    {
+     "cid": "UCqfWgAU30QzCwpuZI52GYOA",
+     "handle": "@ExpertWorkers",
+     "ly_do": "đã có TikTok @expertworkers (Irfan khan, 927 follower, 34 video)"
+    },
+    {
+     "cid": "UCCMSLG2vvjynYQ_5l7F5mug",
+     "handle": "@BSCarInformation_8513",
+     "ly_do": "kênh Nam Á (Pakistan)"
+    },
+    {
+     "cid": "UCPNqLjD2By2yknBICAogyWw",
+     "handle": "@PlumbHero",
+     "ly_do": "đã có TikTok @plumbhero (PLUMB HERO, 98900 follower, 425 video)"
+    },
+    {
+     "cid": "UCaYFGfAvixacw9D8UtU7POA",
+     "handle": "@Plumberjohn",
+     "ly_do": "đã có TikTok @plumberjohn (John Ward, 135700 follower, 197 video)"
+    },
+    {
+     "cid": "UC7HjKlO0vyKRaYVqMAH3hHw",
+     "handle": "@WiresRUs",
+     "ly_do": "đã có TikTok @wiresrus (Wires R Us, 5845 follower, 132 video)"
+    }
+   ],
+   "kenh_dat": [],
+   "tham_khao": [
+    {
+     "cid": "UCTugbPCc2dhFLG5Q6liWFAg",
+     "handle": "@handsomeorhandy",
+     "ten": "@handsomeorhandy",
+     "sub": 210000,
+     "trung_vi": 18500,
+     "diem": 6.0,
+     "ngach": "sửa ổ cắm điện tại nhà",
+     "de_gay": "",
+     "bang_chung": [
+      "Thợ thật quay tay và dụng cụ trong hơn 1 phút rưỡi hướng dẫn từng bước thay ổ cắm điện cũ bằng tiếng Anh, thấy rõ trước và sau khi lắp mặt nạ.",
+      "Video dài gần 1 phút 30 giây, quay chủ yếu không lộ mặt với lời thuyết minh tiếng Anh, hướng dẫn từng bước đấu nối tủ điện lắp bộ sạc EVDance và cho thấy rõ trư"
+     ],
+     "ly_do": "đã có TikTok @handsome.or.handy (81,000 follow)"
+    },
+    {
+     "cid": "UCrG04gXBXrtGXfoMY78qvow",
+     "handle": "@OateyCompany",
+     "ten": "@OateyCompany",
+     "sub": 42900,
+     "trung_vi": 21000,
+     "diem": 7.0,
+     "ngach": "sua ong nuoc / thong cong",
+     "de_gay": "",
+     "bang_chung": [
+      "Video dài gần 2 phút quay thợ thật tháo bồn cầu, dùng máy thông cống và lắp lại từng bước, có lời nói tiếng Anh, ít lộ mặt và thấy rõ trước sau khi bồn tắm sạch",
+      "Video dài khoảng 1 phút 21 giây quay thợ thật đục nền bê tông sửa ống thoát nước PVC và lắp bồn rửa mới từng bước, có thuyết minh tiếng Anh, thấy rõ trước và sa"
+     ],
+     "ly_do": "đã có TikTok @oatey_co (68,200 follow)"
+    },
+    {
+     "cid": "UCEKTY9F7Ke7vbn84xi34p8w",
+     "handle": "@DaveDocDIY",
+     "ten": "@DaveDocDIY",
+     "sub": 129000,
+     "trung_vi": 7700,
+     "diem": 6.0,
+     "ngach": "sửa lưới cửa sổ",
+     "de_gay": "",
+     "bang_chung": [
+      "Video dài 71 giây quay người thợ thật hướng dẫn thay lưới cửa sổ rách bằng bộ kit Home Depot từng bước, có lời tiếng Anh, thấy rõ trước và sau, phần lớn không l",
+      "Video dài gần 2 phút, quay tay tháo vòi bếp cũ và lắp vòi Allen & Roth mới từng bước có lời thoại tiếng Anh, thấy rõ trước sau và chỉ lộ mặt 2 giây cuối."
+     ],
+     "ly_do": "đã có TikTok @dave_doc_diy (237,800 follow)"
+    }
+   ],
+   "bai_hoc": {
+    "tom_tat": "Nguồn kênh thợ thật Mỹ đúng tiêu chí (trên 1 phút, nói tiếng Anh, không lộ mặt, rõ trước-sau, kênh nhỏ và chưa có TikTok) rất hiếm: qua kiểm tra có 60 kênh bị loại vì trung vị dưới 5,000 view hoặc dưới 30 Shorts, 42 kênh lệch chủ đề, và nhiều kênh tốt đã có TikTok. Hiện bằng chứng còn mỏng khi mới xác nhận nổi bật Justin Leach (6,330 sub, trung vị 13,226 view, chưa thấy watermark/TikTok) và The Plumbers Plunger (trung vị 10,736 view, 30/30 Shorts dài 61-63 giây); các hướng sửa ống nước gia đình và điện/HVAC/bình nước nóng đang sạch nhất.",
+    "cong_thuc": [
+     {
+      "ten": "Quay POV sửa lỗi thực tế có cảnh mở đầu gây tò mò",
+      "vi_sao": "The Plumbers Plunger (1,103,325 view, 63 giây) giữ người xem bằng cảnh tay đeo găng đen bốc nắm nước bồn cầu đông thành gel trắng ở đầu, sau đó cắt cảnh nhanh từng bước tháo lắp, thay bích và vòng sáp mới đến khi xong, không lộ mặt và nói giọng Mỹ.",
+      "vi_du": [
+       {
+        "id": "VhM5XajXyB4",
+        "ten": "Repairing a Rocking Toilet",
+        "view": 1103325
+       }
+      ]
+     },
+     {
+      "ten": "Xử lý lỗi nhà ở kèm giải thích giọng Mỹ gần gũi",
+      "vi_sao": "Mở đầu đi thẳng vào lỗi khó chịu trong nhà như vòi nước ngoài trời lắp thụt, rò nước ở đỉnh (Drewn, 4,579,174 view, 103 giây) hoặc ổ cắm vướng sau giường (Brian Ridge, 564,336 view, 180 giây), quay rõ tay thao tác từ lúc tháo đến khi thử nước, cắm điện hoàn chỉnh.",
+      "vi_du": [
+       {
+        "id": "fNLKdkaZsEE",
+        "ten": "Fixing a hose bib that leaks on top#newbuildquality #plumbing #spigotleak #howto",
+        "view": 4579174
+       },
+       {
+        "id": "mCAgqJfzRHc",
+        "ten": "How to Replace an Electrical Outlet | Professional Electrical Work",
+        "view": 564336
+       }
+      ]
+     },
+     {
+      "ten": "Thay linh kiện từ đầu đến cuối kiểu ASMR kèm chữ",
+      "vi_sao": "Callytheplumber thay van vòi sen (565,950 view, 180 giây) và thelubetechguy thay túi hơi xe tải Freightliner (817,998 view, 64 giây) quay cận cảnh rất rõ trước-sau, chỉ quay tay nên dễ xem và hút bình luận thợ thật, dù thiếu lời nói tiếng Anh.",
+      "vi_du": [
+       {
+        "id": "ZTWH9MY2H-U",
+        "ten": "How to change out a shower valve from start to finish #plumbing #shorts #reels #",
+        "view": 565950
+       },
+       {
+        "id": "72Vb17CX-8U",
+        "ten": "How to replace an air bag on a freightliner (step by step) #asmr #diesel #fyp",
+        "view": 817998
+       }
+      ]
+     },
+     {
+      "ten": "Mở đầu bằng cảnh báo tốn tiền hoặc lỗi nguy hiểm",
+      "vi_sao": "Fast and Reliable Mobile Mec mở đầu bằng meme báo giá thay phanh 650 đô (42,512 view, 133 giây), còn Kato Electric mở đầu bằng cảnh ổ cắm tường bị nóng và dây cháy sém (282,168 view, 94 giây). Cách này tạo lý do xem hết nhưng cả hai video mẫu đều lộ mặt nhiều.",
+      "vi_du": [
+       {
+        "id": "c43niM7x6aQ",
+        "ten": "NEVER Make These Mistakes When Changing Your Brakes!",
+        "view": 42512
+       },
+       {
+        "id": "Y8NQKUPHvVs",
+        "ten": "The Wall Was Hot! Look What Was Behind This Outlet in New Fairfield, Connecticut",
+        "view": 282168
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Sửa bồn cầu, van sen và rò rỉ nước trong nhà (61-180 giây): Có nhiều tín hiệu tốt nhất từ các kênh Mỹ ít bị lẫn rác, như The Plumbers Plunger (trung vị 10,736 view) và Callytheplumber (6,000 sub, trung vị 7,457 view).",
+     "Sửa điện, ổ cắm, bình nước nóng và HVAC gia đình: Justin Leach (6,330 sub, trung vị 13,226 view) có 6 video top dài 79-154 giây đạt 97,000-188,000 view, còn Brian Ridge đạt 564,336 view với bài thay ổ cắm âm tường dù trung vị kênh thấp (2,972 view).",
+     "Thay phanh ô tô gia đình và cảnh báo lỗi thường gặp: Có tín hiệu bước đầu từ Fast and Reliable Mobile Mec (25,500 sub, trung vị 43,162 view) và bài thay phanh Chevy Tahoe (106,075 view, 162 giây), nhưng bằng chứng còn mỏng vì dễ gặp kênh lộ mặt hoặc lệch chủ đề."
+    ],
+    "nen_tranh": [
+     "Kênh Mỹ đẹp nhưng đã có TikTok hoặc ít video: Nhiều kênh lớn, rõ chất lượng đều đã có TikTok như Handsome Or Handy (81,000 follow), Oatey Company (68,200 follow), DaveDocDIY (237,800 follow), Plumb Hero (98,900 follow), Plumberjohn (135,700 follow), Landers Electric (49,500 follow), Wires R Us (5,845 follow) và Drewn bị vướng đã có TikTok hoặc ít video (31-38 Shorts).",
+     "Tìm theo hashtag chung và sửa xe phổ thông: Hashtag #handyman, #electrician, #hvacrepair chủ yếu ra clip hài hoặc mẹo ngắn 4-18 giây; còn tìm sửa xe, ắc quy hay lốp lại bị kênh Nam Á chiếm sóng (như Hayat Battery repairing 27,376,331 view hay Saqib Tyre 13,280,916 view).",
+     "Kênh lẫn chủ đề, giọng Anh hoặc dùng ASMR/TTS ngắn: OM Electrical quay POV rõ nhưng là thợ Anh (giá bảng Anh £); Mobile Mechanic có trung vị 28,533 view nhưng top Shorts chỉ dài 23-53 giây và dùng giọng đọc máy ngắn; ABChinese có video thay phanh hay nhưng kênh gốc lẫn du lịch Trung Quốc (trung vị 2,613 view)."
+    ],
+    "so": {
+     "video": 931,
+     "kenh": 650,
+     "xem": 15,
+     "viec": 79
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UC9NW50adEt05VTenGlNANig",
+     "handle": "mmplumber"
+    },
+    {
+     "cid": "UC1Y6NUPZnpG-H-H0WBlthdA",
+     "handle": "Beamish DIY"
+    },
+    {
+     "cid": "UC0r4KUoM1xriwaN5eRjFfhg",
+     "handle": "@MMDIYshorts"
+    },
+    {
+     "cid": "UCw1V3VC3xAzL66X4VwqaKlg",
+     "handle": "@EverydayHomeRepairs"
+    },
+    {
+     "cid": "UCqKBj1cg2agtDD-hiqy6lAg",
+     "handle": "@JonnyDIY"
+    },
+    {
+     "cid": "UCPP-EQUUDq_M_AuLrEH8LTQ",
+     "handle": "That Fix It Guy"
+    },
+    {
+     "cid": "UCrPND-XIOQgPxU55utSWPFw",
+     "handle": "TE VIDEOS"
+    },
+    {
+     "cid": "UCevClwo-KkxMI6q5JPp5lwQ",
+     "handle": "Inayat auto technician "
+    },
+    {
+     "cid": "UCTftYUnAgVqGMtGNlQdbRMQ",
+     "handle": "GlendenHeynen Hdk"
+    },
+    {
+     "cid": "UCqVE6Z1YI3CyAya6hrd3ORg",
+     "handle": "Starving Electrician"
+    }
+   ],
+   "xong_luc": "2026-12-29T18:59:50"
   }
  ]
 }

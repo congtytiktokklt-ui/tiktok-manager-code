@@ -17,11 +17,12 @@ from tai_truoc import doc, ghi, hoi
 KHO = os.path.join(DA, "data", "beta_dai"); TEP = os.path.join(KHO, "nick.json"); SO = os.path.join(KHO, "so.json"); KENH = os.path.join(KHO, "kenh.json")
 tt.KHO, tt.PX = KHO, os.path.join(KHO, "suc_khoe_proxy.json")
 DON = 179   # 26/12: clip tu no du dai duoc di mot minh toi 179 giay (app cat khuc tu 3 phut); ghep nhieu clip van toi da NHIEU
-NICK = (40, 108, 133, 162, 250, 279, 333, 490, 504, 594, 885); IT, NHIEU, NGAY_TRU, TRAN_PHUT, MAX_CLIP, MOI_LUOT = 72, 170, 2, 22, 9, 2   # MOI_LUOT bai/nick/luot de 5 nick deu co bai truoc
+NICK = (40, 108, 110, 133, 162, 250, 279, 333, 490, 504, 594, 885); IT, NHIEU, NGAY_TRU, TRAN_PHUT, MAX_CLIP, MOI_LUOT = 72, 170, 2, 22, 9, 2   # MOI_LUOT bai/nick/luot de 5 nick deu co bai truoc
 CHI_CC = {"footagefarm", "allaccessconstruction", "mikedayconcrete", "mammothmountain", "solitudemountain", "fluidmasterinc", "flatroofdoctor", "azfloraeng", "growtheearth"}   # 25/12: kenh lay canh chi duoc lay video co giay phep Creative Commons
 # 29/12 nguoi dung: them #108 (m3) → @pasttrack, #162 → @visualmission, de so 2 kenh; hai kenh nay gan nhu moi video deu tren 1 phut
 # 29/12 nguoi dung: them 5 nick 250 279 333 133 40. ten.json = tieu de dat lai (kenh @WELDIY 46 video chung 5 tieu de). BO_TEN: kenh 3D cua #133 co bai chien tranh, tranh phat nhu #162
 BO_TEN = {133: r"\bsoldiers?\b|\bwars?\b|\bbattles?\b|\barm(y|ies)\b|\bmilitary\b|\bweapons?\b|\bnuclear\b"}
+MOT = {110}   # 29/12 nguoi dung: #110 → @atouchofgracediy, chi lay video von da tren 1 phut, khong ghep clip ngan (bai ghep lam view tut)
 PHU = {490: "mikedayconcrete", 504: "solitudemountain", 594: "flatroofdoctor", 885: "growtheearth"}   # 26/12: kenh chinh het bai moi lay kenh phu, khong tron 2 kenh trong 1 bai
 
 
@@ -63,7 +64,7 @@ def clip_con(p, url, so):
     bo |= set(so.get(str(p), {}).get("clip", {})) | set(doc(os.path.join(DA, "data", "tai_san", "so_video.json"), {}).get(str(p), {}))
     import loc_noi_dung; ten = doc(os.path.join(KHO, "ten.json"), {})
     chi_cc = re.search(r"@([^/]+)", url)[1].lower() in CHI_CC
-    return sorted(({**v, "ten": ten.get(v["id"], v["ten"])} for v in kenh(url) if v["id"] not in bo and not (p in BO_TEN and re.search(BO_TEN[p], v["ten"], re.I)) and not loc_noi_dung.cam_dang(v["ten"]) and 5 <= v["giay"] <= DON and (v.get("cc") or not chi_cc)), key=lambda v: -v["view"])
+    return sorted(({**v, "ten": ten.get(v["id"], v["ten"])} for v in kenh(url) if v["id"] not in bo and not (p in BO_TEN and re.search(BO_TEN[p], v["ten"], re.I)) and not loc_noi_dung.cam_dang(v["ten"]) and (IT if p in MOT else 5) <= v["giay"] <= DON and (v.get("cc") or not chi_cc)), key=lambda v: -v["view"])
 
 
 def chia(ds, dau=None):

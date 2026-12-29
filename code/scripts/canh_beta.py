@@ -114,6 +114,15 @@ def bang_kenh(so: dict, ds) -> list:
     return sorted(g.values(), key=lambda x: (("cao", "vua", "chua", "thap").index(x["muc"]), -x["trung"] / x["bai"], -x["bai"]))
 
 
+def danh_dau_kenh(kenh: list, ra: list, url: dict) -> None:
+    """Chi nhac kenh DANG dung. Nick dang tep lam san (nguon local: beta_dai, tai_san) van ghi kenh nguon trong youtube_url."""
+    nick = {x["pid"]: x for x in ra}
+    for z in kenh:
+        if z["kenh"].lower() != ten_kenh(url.get(z["pid"])).lower(): continue
+        z["dang"] = True
+        if z["muc"] == "cao" and z["pid"] in nick: nick[z["pid"]]["y"].append(("kenh", f"Kênh nguồn {z['kenh']} hay trùng: {z['trung']} trong {z['bai']} bài"))
+
+
 # ---- dau hinh: 8 khung/tep, moi khung 64 bit. Chi de thay 2 tep la CUNG mot video.
 def dau_hinh(tep, giay):
     import numpy as np, tai_truoc as tt
@@ -222,12 +231,7 @@ def quet(chi=None, the=True):
     for p in ds:
         x = soi_nick(p, c, so, time.time(), hc[p]); ra.append(x)
     ghi(SO, so); lai = []; kenh = bang_kenh(so, sorted(nick_buff.ds()))
-    for x in ra:   # chi nhac kenh DANG dung
-        r = c.execute("select youtube_url from profile_schedules where profile_id=? and enabled=1 and video_source='youtube'", (x["pid"],)).fetchone(); k = ten_kenh(r and r[0]).lower()
-        for z in kenh:
-            if z["pid"] == x["pid"] and z["kenh"].lower() == k:
-                z["dang"] = True
-                if z["muc"] == "cao": x["y"].append(("kenh", f"Kênh nguồn {z['kenh']} hay trùng: {z['trung']} trong {z['bai']} bài"))
+    danh_dau_kenh(kenh, ra, dict(c.execute("select profile_id,youtube_url from profile_schedules where enabled=1")))
     for x in ra:   # doc cham: doc don 25 nick lien thi Nord bao 407 (29/12)
         if not doc_tien(x): lai.append(x)
         time.sleep(6)

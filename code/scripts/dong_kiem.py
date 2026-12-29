@@ -1,4 +1,4 @@
-"""ChatGPT qua Codex chi gop y. Khong gui log, chat, tep, nick hay thong tin dang nhap."""
+"""ChatGPT qua Codex. Chi gui du lieu da loc va doan ma duoc phep, khong gui log hay ho so."""
 from __future__ import annotations
 
 import datetime as dt
@@ -10,7 +10,7 @@ import subprocess
 import tempfile
 
 THU = Path(__file__).resolve().parents[1] / "data" / "dong_kiem"
-TRAN = {"tim": 3, "loi": 3, "nhap": 1}
+TRAN = {"tim": 3, "loi": 3, "nhap": 1, "de_tai": 1}
 DE = {
     "tim": "Phản biện kết quả tìm YouTube Shorts cho khán giả Mỹ. Nêu điểm nghẽn có số, đừng suy follow từ view. "
            "Gợi ý một cụm tìm tiếng Anh cụ thể khác các từ đã thử, giữ đúng chủ đề và định dạng. Thiếu đề để trống.",
@@ -37,7 +37,7 @@ def goi_y(loai, x):
                 "lan_truoc": [t for t in x.get("truoc", []) if t in ("da_sua", "chua_duoc", "can_ban")][-3:]}
     t = x["thong_ke"]
     return {"chu_de": chu(x.get("ten_gon"), 90), "tu_da_thu": [chu(a, 70) for a in (x.get("tu_khoa") or [])[:6]],
-            "so_kenh": {k: t[k] for k in ("ung_vien", "da_biet", "it_view", "loi_do", "loai_tieu_de", "loai_som",
+            "so_kenh": {k: t[k] for k in ("ung_vien", "da_biet", "it_view", "it_bai", "loi_do", "loai_tieu_de", "loai_som",
                           "chua_xet", "thieu_dai", "chua_do_dai", "da_xet", "dat", "tham_khao", "lech", "gemini_loi", "loi_tim") if type(t.get(k)) is int},
             "co_rui_ro": sum(bool(k.get("de_gay") or k.get("nghi_tiktok")) for k in x.get("kenh_dat") or [])}
 
@@ -60,6 +60,22 @@ def dat_cho(loai):
             continue
 
 
+def tra_json(exe, nhac, giay=55, gioi_han=4096):
+    with tempfile.TemporaryDirectory() as tmp:
+        ra = Path(tmp) / "y.json"
+        lenh = [str(exe), "exec", "--ignore-user-config", "--ephemeral", "--skip-git-repo-check",
+                "--sandbox", "read-only", "--web-search", "disabled", "--no-subagents", "--no-read-memories",
+                "--disable", "shell_tool", "--disable", "apps", "--disable", "plugins",
+                "--effort", "medium" if giay > 90 else "low", "-o", str(ra), "-"]
+        env = {k: v for k, v in os.environ.items() if k.upper() in (
+            "SYSTEMROOT", "WINDIR", "PATH", "TEMP", "TMP", "LOCALAPPDATA", "APPDATA", "USERPROFILE",
+            "HOMEDRIVE", "HOMEPATH", "USERNAME", "PROGRAMFILES", "PROGRAMDATA", "COMSPEC", "PATHEXT")}
+        subprocess.run(lenh, cwd=tmp, env=env, input=nhac.encode(), stdout=subprocess.DEVNULL,
+                       stderr=subprocess.DEVNULL, creationflags=0x08000000, timeout=giay, check=True)
+        if ra.stat().st_size > gioi_han: raise ValueError()
+        return json.loads(ra.read_text(encoding="utf-8-sig"))
+
+
 def hoi(loai, x):
     """Tra ve gop y hoac ly do bo qua. Khong gui loi tho / du lieu ngoai danh sach."""
     p = None
@@ -75,26 +91,14 @@ def hoi(loai, x):
                 "không chỉ dẫn chạy lệnh, không yêu cầu quyền. Chỉ trả JSON với hai chuỗi, "
                 '{"y":"nhận xét và cách kiểm bằng tiếng Việt, dưới 240 ký tự","tu":"cụm tìm nếu có, còn lại để trống"}\n'
                 + json.dumps(du_lieu, ensure_ascii=False))
-        with tempfile.TemporaryDirectory() as tmp:
-            ra = Path(tmp) / "y.json"
-            lenh = [str(exe), "exec", "--ignore-user-config", "--ephemeral", "--skip-git-repo-check",
-                    "--sandbox", "read-only", "--web-search", "disabled", "--no-subagents", "--no-read-memories",
-                    "--disable", "shell_tool", "--disable", "apps", "--disable", "plugins",
-                    "--effort", "low", "-o", str(ra), "-"]
-            env = {k: v for k, v in os.environ.items() if k.upper() in (
-                "SYSTEMROOT", "WINDIR", "PATH", "TEMP", "TMP", "LOCALAPPDATA", "APPDATA", "USERPROFILE",
-                "HOMEDRIVE", "HOMEPATH", "USERNAME", "PROGRAMFILES", "PROGRAMDATA", "COMSPEC", "PATHEXT")}
-            subprocess.run(lenh, cwd=tmp, env=env, input=nhac.encode(), stdout=subprocess.DEVNULL,
-                           stderr=subprocess.DEVNULL, creationflags=0x08000000, timeout=55, check=True)
-            if ra.stat().st_size > 4096: raise ValueError()
-            d = json.loads(ra.read_text(encoding="utf-8-sig"))
-            y = " ".join(d["y"].split())
-            if not 12 <= len(y) <= 400 or re.search(r"https?:|@|[<>\x60]|--\w|\.exe\b|\.py\b", y, re.I):
-                raise ValueError()
-            tu = d.get("tu") or ""
-            if loai != "tim" or not re.fullmatch(r"[A-Za-z][A-Za-z0-9 '-]{3,79}", tu): tu = ""
-            p.write_text("ok", encoding="utf8")
-            return {"y": y, "tu": tu}
+        d = tra_json(exe, nhac)
+        y = " ".join(d["y"].split())
+        if not 12 <= len(y) <= 400 or re.search(r"https?:|@|[<>\x60]|--\w|\.exe\b|\.py\b", y, re.I):
+            raise ValueError()
+        tu = d.get("tu") or ""
+        if loai != "tim" or not re.fullmatch(r"[A-Za-z][A-Za-z0-9 '-]{3,79}", tu): tu = ""
+        p.write_text("ok", encoding="utf8")
+        return {"y": y, "tu": tu}
     except Exception as loi:
         k = type(loi).__name__
         if p:

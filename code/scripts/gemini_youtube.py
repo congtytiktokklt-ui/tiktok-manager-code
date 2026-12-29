@@ -1139,21 +1139,40 @@ def tim_kenh_theo_video(kw: str) -> list[dict]:
     return list(ra.values())
 
 
+def loi_doc_kenh(loi):
+    chu = str(loi).lower()
+    if "not a bot" in chu or "429" in chu or "forbidden" in chu: return "chan"
+    if isinstance(loi, TimeoutError) or "timed out" in chu or "timeout" in chu: return "qua_gio"
+    if isinstance(loi, (TypeError, KeyError, ValueError)): return "dinh_dang"
+    return "khac"
+
+
 def _do_kenh(k: dict) -> dict | None:
     """Doc 40 Shorts moi nhat (id, tieu de, view) cua 1 kenh; khong doc duoc → None."""
     if k.get("video_mau"): return k
     import yt_dlp
     import tim_link_yt as t
     t.cho_yt()
-    try:
-        with yt_dlp.YoutubeDL({"extract_flat": True, "playlistend": 40, "quiet": True, "no_warnings": True, "ignoreconfig": True, "logger": t._Im()}) as y:
-            d = y.extract_info(f"https://www.youtube.com/channel/{k['cid']}/shorts", download=False)
-    except Exception as loi:
-        if "not a bot" in str(loi) or "429" in str(loi): t.bi_chan(str(loi)[:80])
+    for lan in range(2):
+        try:
+            with yt_dlp.YoutubeDL({"extract_flat": True, "playlistend": 40, "quiet": True, "no_warnings": True, "ignoreconfig": True, "logger": t._Im()}) as y:
+                d = y.extract_info(f"https://www.youtube.com/channel/{k['cid']}/shorts", download=False)
+            break
+        except Exception as loi:
+            ly = loi_doc_kenh(loi)
+            if ly == "chan": t.bi_chan(str(loi)[:80])
+            if ly == "qua_gio" and not lan:
+                t.cho_yt()
+                continue
+            k["_loi_do"] = ly
+            return None
+    mau = [e for e in (d or {}).get("entries") or [] if e and e.get("id")]
+    vids = [{"id": e["id"], "url": f"https://www.youtube.com/watch?v={e['id']}", "title": e.get("title") or "", "view": int(e["view_count"]), "giay": 0}
+            for e in mau if e.get("view_count") is not None]
+    if not vids:
+        k["_loi_do"] = "thieu_view" if mau else "rong"
         return None
-    vids = [{"id": e["id"], "url": f"https://www.youtube.com/watch?v={e['id']}", "title": e.get("title") or "", "view": int(e.get("view_count") or 0), "giay": 0}
-            for e in d.get("entries") or [] if e.get("id")]
-    if not vids: return None
+    if len(vids) < len(mau): k["_thieu_view"] = True
     return {**k, "handle": k.get("handle") or d.get("uploader_id") or "", "sub": d.get("channel_follower_count") or k.get("sub"),
             "video_mau": vids, "so_shorts_mau": len(vids), "trung_vi_chung": int(stt.median(v["view"] for v in vids)),
             "mau": [v["title"] for v in vids[:20]]}
@@ -1164,11 +1183,19 @@ VIEW_TOI_THIEU_NC = 5000    # bang nguong bo loc kho; kenh giong kenh mau (de th
 
 def do_nhieu_kenh(ds: list[dict], view_min: int, short_min: int) -> list[dict]:
     def do(k):
+        for a in ("_loi_do", "_thieu_view", "_it_bai"): k.pop(a, None)
         try: r = _do_kenh(k)
         except Exception as loi:
             print("Chua do duoc kenh:", type(loi).__name__)
+            k["_loi_do"] = loi_doc_kenh(loi)
             r = None
-        if not r: k["_loi_do"] = True
+        if not r or r.get("trung_vi_chung") is None:
+            k.setdefault("_loi_do", "thieu_view" if r else "khac")
+            return None
+        if len(r["video_mau"]) < short_min:
+            if k.get("_thieu_view"): k["_loi_do"] = "thieu_view"
+            else: k["_it_bai"] = True
+            return None
         return r
     with concurrent.futures.ThreadPoolExecutor(3) as nhom:
         ds = [k for k in nhom.map(do, ds) if k]
@@ -1470,7 +1497,7 @@ def nghien_cuu_chu_de(muc: str, hieu: dict, so: int = 15, that: bool = False) ->
     ung_vien, biet, co_san, cho_do = {}, [], [], []
     dat, tham_khao, lech, cho = [], [], [], []
     loai_som, so_kiem, tu_vidiq = [], {}, []
-    tk = {"it_view": 0, "loai_tieu_de": 0, "loi_do": 0, "thieu_dai": 0, "chua_do_dai": 0}
+    tk = {"it_view": 0, "it_bai": 0, "loai_tieu_de": 0, "loi_do": 0, "ly_do_do": {}, "thieu_dai": 0, "chua_do_dai": 0}
     can_dai = can_short_dai(muc)
     loi_tim, so_ghi, da_xem_dot = 0, None, 0
 
@@ -1571,7 +1598,11 @@ def nghien_cuu_chu_de(muc: str, hieu: dict, so: int = 15, that: bool = False) ->
         ds_do = do_nhieu_kenh(lay, 3000 if mau_rieng else VIEW_TOI_THIEU_NC, 2 if mau_rieng else 30)
         loi_do = sum(bool(k.get("_loi_do")) for k in lay)
         tk["loi_do"] += loi_do
-        tk["it_view"] += len(lay) - len(ds_do) - loi_do
+        for k in lay:
+            if ly := k.get("_loi_do"): tk["ly_do_do"][ly] = tk["ly_do_do"].get(ly, 0) + 1
+        it_bai = sum(bool(k.get("_it_bai")) for k in lay)
+        tk["it_bai"] += it_bai
+        tk["it_view"] += len(lay) - len(ds_do) - loi_do - it_bai
         # 22/12: loc theo tieu de truoc → khong ton luot xem video cat rau, game khi de bai la lich su
         ds_uv = ds_do if hieu.get("tu_do") else loc_tieu_de(de_bai, ds_do, xep=mau_rieng)
         tk["loai_tieu_de"] += len(ds_do) - len(ds_uv)
@@ -1613,7 +1644,7 @@ def nghien_cuu_chu_de(muc: str, hieu: dict, so: int = 15, that: bool = False) ->
     tk = {**tk, "ung_vien": tong_uv, "da_biet": len(biet), "co_san": len(co_san), "chua_xet": len(cho_do),
           "loai_tieu_de": tk["loai_tieu_de"], "loai_som": len(loai_som), "vidiq": len(tu_vidiq), "vidiq_dat": sum(bool(k.get("tu_vidiq")) for k in dat), "da_xet": da_xet, "dat": len(dat), "tham_khao": len(tham_khao),
           "lech": len(lech), "gemini_loi": len(cho), "loi_tim": loi_tim, "phut": round((time.time() - t0) / 60)}
-    ket_qua = (f"Tìm {tong_uv} kênh · {len(biet)} kênh đã xét trước đây ({len(co_san)} qua lọc) · Bỏ {tk['it_view']} kênh ít view/ít Shorts"
+    ket_qua = (f"Tìm {tong_uv} kênh · {len(biet)} kênh đã xét trước đây ({len(co_san)} qua lọc) · {tk['it_view']} kênh ít lượt xem · {tk['it_bai']} kênh ít Shorts"
                f" · {tk['loai_tieu_de']} kênh khác kiểu · Loại trước khi xem {len(loai_som)} · Xem video {da_xet} · Đề xuất {len(dat)} · Chỉ tham khảo {len(tham_khao)}"
                f" · Lệch đề {len(lech)} · Chưa kiểm được {len(cho)}")
     if hieu.get("mam_no"): ket_qua = f"Lướt từ {len(hieu['mam_no'])} video đang nổ · " + ket_qua
@@ -1983,6 +2014,12 @@ def _xu_ly_hang_doi(that: bool, da_thu: set | None = None) -> int:
                 hieu = {"ten_gon": muc, "hop_luat": False, "nhan_xet": "Gemini không phản hồi, đã tìm bằng chính câu bạn gõ.",
                         "tu_khoa": [muc]}
             if item.get("tu_chon"): hieu["so_dot"] = 1   # viec may tu giao chi 1 dot, de danh han muc cho nguoi dung
+            if item.get("de_gpt") and item.get("tu_chon"):
+                from gpt_chu_dong import tu_khoa
+                tu = tu_khoa(item["de_gpt"].get("tu"))
+                if tu:
+                    cu_kw = hieu.get("tu_khoa") or []
+                    hieu["tu_khoa"] = list(dict.fromkeys(tu + cu_kw))[:max(len(cu_kw), len(tu))]
             cu = _viec_giao[0]
             if hieu.get("mam_no"): _viec_giao[0] = False      # viec may tu giao moi dem → Gemini mien phi, khong an han muc tuan goi Pro
             try: sua.update(nghien_cuu_chu_de(muc, hieu, that=that))
@@ -1994,7 +2031,7 @@ def _xu_ly_hang_doi(that: bool, da_thu: set | None = None) -> int:
                         "ket_qua": f"Lỗi khi tìm kênh lần {lan}/3. " + ("Sẽ thử lại." if lan < 3 else "Đã dừng, chưa có kết luận.")})
                 continue
             finally: _viec_giao[0] = cu
-            if that and sua.get("thong_ke") and os.path.abspath(HANG_DOI) == os.path.join(DA, "data", "gemini_yt", "hang_doi.json"):
+            if that and not item.get("de_gpt") and sua.get("thong_ke") and os.path.abspath(HANG_DOI) == os.path.join(DA, "data", "gemini_yt", "hang_doi.json"):
                 import dong_kiem
                 _bao_buoc("Bước 4/4 · Đang đối chiếu kết quả với ChatGPT")
                 sua["gpt"] = dong_kiem.hoi("tim", sua)

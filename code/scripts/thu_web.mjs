@@ -15,7 +15,7 @@ await g('Page.navigate',{url:B+DS[0]});await cho(2500);await js(`navigator.servi
 await g('Emulation.setCPUThrottlingRate',{rate:4});await g('Network.emulateNetworkConditions',{offline:false,latency:150,downloadThroughput:500000,uploadThroughput:200000});
 let hong=0;for(const u of DS){loi.length=0;await cao(760);await g('Page.navigate',{url:B+u});await cho(5000);
  const v=await js(`(()=>{const m=document.querySelector('main')||document.body,r=x=>x.getBoundingClientRect(),n=[...m.querySelectorAll('a,button,summary')].filter(x=>r(x).height>0&&r(x).height<30&&!x.closest('p,small,.nho,td')),
-  t=[...m.querySelectorAll('*')].filter(x=>r(x).right>391&&!x.closest('.cuon,table,svg,pre'));return{man:+(m.scrollHeight/m.clientHeight).toFixed(1),chu:m.innerText.length,nutNho:n.length,vd:n.slice(0,3).map(x=>x.innerText.slice(0,20)),tran:t.length,nhay:+__n.toFixed(2),dangTai:/Đang tải/.test(m.innerText)}})()`);
+  t=[...m.querySelectorAll('*')].filter(x=>r(x).right>391&&!x.closest('.cuon,table,svg,pre'));return{man:+(m.scrollHeight/m.clientHeight).toFixed(1),chu:m.innerText.length,nutNho:n.length,vd:n.slice(0,3).map(x=>x.innerText.slice(0,20)),tran:t.length,nhay:+__n.toFixed(2),dangTai:/Đang tải(?! sẵn video)/.test(m.innerText)}})()`);
  const xau=loi.length||v.tran||v.nhay>.1||v.dangTai||v.chu<60;if(xau)hong++;
  console.log((xau?'XAU ':'ok  ')+u,JSON.stringify(v),[...new Set(loi)].join(' | '));
  await cao(Math.min(3200,Math.max(760,Math.round(v.man*650)+110)));await cho(500);
@@ -25,6 +25,12 @@ await cao(760);await g('Emulation.setTouchEmulationEnabled',{enabled:true});loi.
 const bam=async(x,t=1500)=>{const r=await js(`(()=>{const a=${x};if(!a)return null;a.scrollIntoView({block:'center'});const b=a.getBoundingClientRect();return[b.x+b.width/2,b.y+b.height/2]})()`);if(!r)return false;
  await g('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:r[0],y:r[1]}]});await g('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await cho(t);return true};
 const kiem=(ten,ok,them='')=>{if(!ok)hong++;console.log((ok?'ok  ':'XAU ')+'bam '+ten,them)};
+if(DS.at(-1)==='/app'&&await js("!!document.querySelector('[data-mo=hieuqua]')")){
+ const nut="document.querySelector('[data-mo=hieuqua]')";
+ await bam(nut,450);
+ kiem('xem hieu qua',await js(`${nut}.getAttribute('aria-expanded')==='true'&&document.querySelector('#s1').innerText.includes('Falcon 1')&&document.querySelector('#s1').scrollWidth<=390`));
+ await bam(nut,450);
+ kiem('thu gon hieu qua',await js(`${nut}.getAttribute('aria-expanded')==='false'`))}
 if(process.argv[5]){
  await g('Page.navigate',{url:B+'/nick'});await cho(2500);
  for(const loai of ['nick','video']){await bam(`document.querySelector('[data-n=loai][data-k=${loai}]')`,300);

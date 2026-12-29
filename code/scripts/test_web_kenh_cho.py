@@ -48,6 +48,19 @@ class DoDai(unittest.TestCase):
         self.assertEqual(k.so_kenh(v), {"xem": 6100, "video": 734, "mau": ["IN9cDH4xwpU"], "mo_ta": "Gấp ghế thành giường"})
         self.assertEqual(k.so_kenh({"ly_do": "khong dau"}), {"xem": None, "video": None, "mau": [], "mo_ta": ""})
 
+    def test_so_xem(self):
+        for dg, mong_doi in [
+            ({"trung_vi_chung": 0, "trung_vi": 10000}, 0),
+            ({"trung_vi_chung": 500, "trung_vi": 10000}, 500),
+            ({"trung_vi_chung": None, "trung_vi": 10000}, 10000),
+            ({"trung_vi_chung": None, "trung_vi": 0}, 0),
+            ({"trung_vi_chung": "", "trung_vi": 10000}, 10000),
+            ({"trung_vi": 10000}, 10000),
+            ({}, None),
+        ]:
+            with self.subTest(dg=dg):
+                self.assertEqual(k.so_kenh({"cho_chon": dg})["xem"], mong_doi)
+
     def test_ban_nhap_khong_ghi_data(self):
         import cum
         with patch.object(cum, "la_ban_nhap", lambda: True), patch.object(g, "_ghi_json", side_effect=AssertionError), patch("builtins.open", side_effect=AssertionError):

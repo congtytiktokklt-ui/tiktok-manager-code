@@ -52,7 +52,10 @@ def so_kenh(v: dict) -> dict:
     dg, vs = v.get("cho_chon") or {}, v.get("videos") or []
     ma = [m.group(1) for x in vs if (m := re.search(r"(?:v=|shorts/|youtu\.be/)([\w-]{11})", str(x.get("url") or "")))]
     cau = [v.get("ly_do_vi"), v.get("ly_do"), *(x.get(k) for x in vs for k in ("ly_do", "bang_chung"))]
-    return {"xem": dg.get("trung_vi_chung") or dg.get("trung_vi"), "video": dg.get("so_video"), "mau": list(dict.fromkeys(ma))[:2],
+    xem = dg.get("trung_vi_chung")
+    if xem in (None, ""):
+        xem = dg.get("trung_vi")
+    return {"xem": xem, "video": dg.get("so_video"), "mau": list(dict.fromkeys(ma))[:2],
             "mo_ta": next((str(c)[:220] for c in cau if _co_dau(c)), "")}
 
 

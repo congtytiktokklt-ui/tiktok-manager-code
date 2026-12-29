@@ -1127,6 +1127,8 @@ class XuLy(BaseHTTPRequestHandler):
                 return self._gui(200, b, kieu)
             u = urlparse(con)
         if u.path in DUONG_WEB_CU or u.path in DUONG_GOP: return self._chuyen(DUONG_GOP.get(u.path, "/app"))
+        moi = _hoi_ban_moi(u, self._qua_net(), getattr(self, "_vai", None))
+        if moi: return self._gui(200, *moi)
         if u.path in ("/nghien-cuu/chat", "/app/api/gemini-chat-ds", "/app/api/gemini-chat-cuoc"):   # 25/12: chat tu do voi Gemini
             net = self._qua_net()
             if net and getattr(self, "_vai", None) != "chu": return self._gui(403, b"403", "text/plain")
@@ -1299,6 +1301,44 @@ class XuLy(BaseHTTPRequestHandler):
             pass
 
 
+# ---------- 29/12: web dang giu chat thi khong khoi dong lai duoc (chat dut) → truoc day sua web qua chat ma nguoi dung khong thay gi, co khi 3 gio.
+# Nay cum.khoi_dong_lai_web mo them 1 web PHU chay code moi (chi may nay, cong 8687); web chinh giu chat, con trang xem thi lay tu web phu.
+# Het chat → khoi dong lai that, web phu bi tat cung luc. Web phu hong / tat → web chinh tu tra bang ban cu, khong mat trang.
+CONG_PHU, TEP_BAN_MOI = 8687, os.path.join(DA, "data", "web_ban_moi.txt")
+GIU_O_CHINH = ("/chat", "/nghien-cuu/chat", "/app/api/gemini", "/app/api/live", "/app/api/lenh", "/app/api/thong-bao", "/lenh", "/man-hinh", "/quyen", "/api/")   # can trang thai dang nam trong web chinh
+_la_web_chinh = False   # chi main() bat; web thu (thu_web.py) va web phu khong chuyen tiep
+
+
+def _hoi_ban_moi(u, net: bool, vai) -> tuple[bytes, str] | None:
+    if not _la_web_chinh or u.path.startswith(GIU_O_CHINH): return None
+    try:
+        if time.time() - os.path.getmtime(TEP_BAN_MOI) > 40: return None   # web phu ghi 10 giay/lan khi con song
+        from duong_noi import lay
+        return lay(f"127.0.0.1:{CONG_PHU}", u.path + ("?" + u.query if u.query else ""), 25, {"X-Qua-Cum": "1", "X-Vai": str(vai or "")} if net else None)
+    except Exception: return None
+
+
+def _chay_phu(sv) -> None:
+    """Web phu: tinh san so roi moi bao "san sang"; tu tat sau 13 gio phong khi khong ai tat."""
+    def lam_nong():
+        import thi_dua, web_do, web_nay
+        for ham in (web_nay.lam_moi, thi_dua.cho_web, web_do.thi_nghiem, web_do.chu_de, task_windows):
+            try: ham()
+            except (Exception, SystemExit): pass
+        het = time.time() + 13 * 3600; lan = 0
+        while time.time() < het:
+            try:
+                with open(TEP_BAN_MOI, "w", encoding="utf-8") as f: f.write(str(os.getpid()))
+            except OSError: pass
+            time.sleep(10); lan += 1
+            if lan % 6 == 0:
+                try: web_nay.lam_moi()
+                except (Exception, SystemExit): pass
+        sv.shutdown()
+    threading.Thread(target=lam_nong, daemon=True).start()
+    sv.serve_forever()
+
+
 class _MayChuWeb(ThreadingHTTPServer):
     daemon_threads = True
     allow_reuse_address = True
@@ -1308,12 +1348,18 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--lan", action="store_true", help="cho dien thoai / may khac cung wifi xem")
     ap.add_argument("--cong", type=int, default=8686)
+    ap.add_argument("--phu", action="store_true", help="web phu chay code moi trong luc web chinh con giu chat")
     a = ap.parse_args()
+    if a.phu: return _chay_phu(_MayChuWeb(("127.0.0.1", CONG_PHU), XuLy))
     try: sv = _MayChuWeb(("0.0.0.0" if a.lan else "127.0.0.1", a.cong), XuLy)
     except OSError:
         if sys.stdout: print(f"Cổng {a.cong} đang có web khác chạy (có thể web bảng đã chạy rồi).")
         return
     if sys.stdout: print(f"Bảng điều khiển: http://localhost:{a.cong}", flush=True)
+    global _la_web_chinh
+    _la_web_chinh = True
+    try: os.remove(TEP_BAN_MOI)   # vua khoi dong = da la ban moi
+    except OSError: pass
     def _giu_nong():   # 16/12: chi dong bo quyen web; bo dung lai trang web cu moi 2 phut (dung theo yeu cau khi mo /)
         lan = 0
         try:

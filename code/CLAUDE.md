@@ -29,8 +29,8 @@ Mỗi điều chỉ ghi ở MỘT chỗ, xem bản đồ cuối tệp. Thấy ha
 - Việc chung cả cụm: `cum.py phu-trach <việc>` cho biết máy nào làm. Mỗi acc Nord, mỗi tệp nick chỉ ở 1 máy.
 
 ## Ghi lại
-- `tasks/todo.md`: ≤3 dòng/việc. Việc chạy nền: dòng "ĐANG CHẠY: <lệnh> → kiểm ở <log>".
-- Bị người dùng sửa hoặc gặp sự cố mới: 1 dòng vào `tasks/lessons.md` (máy nào cũng ghi tệp này). Luật dùng lại nhiều lần thì đưa vào skill `references/07_bai_hoc.md`, hoặc tốt hơn là vào code.
+- `tasks/todo.md`: 1 dòng/việc, ≤300 ký tự, không kể lể. Chạy nền: "ĐANG CHẠY: <lệnh> → kiểm ở <log>". Hẹn xem lại: "KIỂM dd/mm: <ở đâu>" (sổ tự dọn, giữ dòng còn hẹn).
+- Bị người dùng sửa hoặc gặp sự cố mới: 1 dòng ≤250 ký tự vào `tasks/lessons.md` (máy nào cũng ghi tệp này). Luật dùng lại nhiều lần thì đưa vào skill `references/07_bai_hoc.md`, hoặc tốt hơn là vào code.
 - Bỏ tệp: ghi đường vào `scripts/luu_tru.txt` (cả cụm tự chuyển vào `data/luu_tru/`), không xoá tay. Code: comment/tên biến tiếng Việt không dấu.
 
 ## Bản đồ tệp

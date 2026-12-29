@@ -87,10 +87,11 @@
    "bat_dau_thu": "2026-12-06"
   },
   "dung hay sai - ung xu": {
-   "trang_thai": "tim_kenh",
+   "trang_thai": "dang_thu",
    "bat_dau": "2026-12-05",
    "so_nick_muc": 6,
-   "ly_do": "nguoi dung 05/12 tranh cai vo hai: ung xu, tip, cho nguoi xem cai nhau; chi kenh quay that, KHONG tre em, KHONG nguoi trung"
+   "ly_do": "nguoi dung 05/12 tranh cai vo hai: ung xu, tip, cho nguoi xem cai nhau; chi kenh quay that, KHONG tre em, KHONG nguoi trung",
+   "bat_dau_thu": "2026-12-29"
   },
   "thi nghiem - cai nao thang": {
    "trang_thai": "dang_thu",
@@ -100,10 +101,11 @@
    "bat_dau_thu": "2026-12-07"
   },
   "dao duc - ban chon gi": {
-   "trang_thai": "tim_kenh",
+   "trang_thai": "dang_thu",
    "bat_dau": "2026-12-05",
    "so_nick_muc": 6,
-   "ly_do": "nguoi dung 05/12 tranh cai vo hai: cau hoi dao duc hoat hinh, khong nguoi that"
+   "ly_do": "nguoi dung 05/12 tranh cai vo hai: cau hoi dao duc hoat hinh, khong nguoi that",
+   "bat_dau_thu": "2026-12-29"
   },
   "su that gay soc - lam tuong": {
    "trang_thai": "dang_thu",
@@ -147,7 +149,7 @@
    "ly_do": "14/12 nguoi dung yeu cau: chu de me va be (khan gia me tre My); chi kenh nguoi lon nuoi con, KHONG hoat hinh tre em; 14/12 YouTube: kenh lon deu da co TikTok / Nam A / hoat hinh tre em → 0 kenh dat, de dem tim tiep"
   },
   "tua nhanh - bien doi": {
-   "trang_thai": "tim_kenh",
+   "trang_thai": "dang_thu",
    "bat_dau": "2026-12-14",
    "so_nick_muc": 6,
    "nguon": "antigravity",
@@ -158,7 +160,8 @@
     "@GreenTimelapse",
     "@eLapse",
     "@rapidtimelapseshorts"
-   ]
+   ],
+   "bat_dau_thu": "2026-12-29"
   },
   "kinh hien vi - sieu nho": {
    "trang_thai": "dang_thu",
@@ -175,7 +178,7 @@
    "bat_dau_thu": "2026-12-16"
   },
   "do go - nhua epoxy": {
-   "trang_thai": "tim_kenh",
+   "trang_thai": "dang_thu",
    "bat_dau": "2026-12-22",
    "so_nick_muc": 6,
    "nguon": "antigravity",
@@ -185,7 +188,8 @@
     "@mikeholton",
     "@DansWoodturningShorts",
     "@nickzammeti"
-   ]
+   ],
+   "bat_dau_thu": "2026-12-29"
   },
   "gom su - thoi thuy tinh": {
    "trang_thai": "tim_kenh",
@@ -215,7 +219,7 @@
    ]
   },
   "domino - day chuyen": {
-   "trang_thai": "tim_kenh",
+   "trang_thai": "dang_thu",
    "bat_dau": "2026-12-23",
    "so_nick_muc": 6,
    "nguon": "antigravity",
@@ -226,7 +230,8 @@
     "@JellesMarbleRuns",
     "@DoodleChaos",
     "@SpriceMachines"
-   ]
+   ],
+   "bat_dau_thu": "2026-12-29"
   }
  },
  "lich_su": [
@@ -544,6 +549,41 @@
    "tu": "-",
    "toi": "tim_kenh",
    "so_lieu": "Antigravity de xuat"
+  },
+  {
+   "ngay": "2026-12-29",
+   "chu_de": "dung hay sai - ung xu",
+   "tu": "tim_kenh",
+   "toi": "dang_thu",
+   "so_lieu": "da gan 6 nick (cong_ty.py tu chuyen)"
+  },
+  {
+   "ngay": "2026-12-29",
+   "chu_de": "dao duc - ban chon gi",
+   "tu": "tim_kenh",
+   "toi": "dang_thu",
+   "so_lieu": "da gan 2 nick (cong_ty.py tu chuyen)"
+  },
+  {
+   "ngay": "2026-12-29",
+   "chu_de": "tua nhanh - bien doi",
+   "tu": "tim_kenh",
+   "toi": "dang_thu",
+   "so_lieu": "da gan 1 nick (cong_ty.py tu chuyen)"
+  },
+  {
+   "ngay": "2026-12-29",
+   "chu_de": "do go - nhua epoxy",
+   "tu": "tim_kenh",
+   "toi": "dang_thu",
+   "so_lieu": "da gan 1 nick (cong_ty.py tu chuyen)"
+  },
+  {
+   "ngay": "2026-12-29",
+   "chu_de": "domino - day chuyen",
+   "tu": "tim_kenh",
+   "toi": "dang_thu",
+   "so_lieu": "da gan 1 nick (cong_ty.py tu chuyen)"
   }
  ]
 }

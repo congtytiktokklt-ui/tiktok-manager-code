@@ -385,20 +385,32 @@ def chat_dang_chay() -> int:
         return -1
 
 
+def mo_web_phu() -> None:
+    """Tat web phu cu (neu co) roi mo web phu bang code moi nhat. Xem web_bang._hoi_ban_moi."""
+    ps = ("Get-CimInstance Win32_Process -Filter \"Name like 'python%'\" | ? { $_.CommandLine -like '*web_bang.py*--phu*' } | % { Stop-Process -Id $_.ProcessId -Force }")
+    try: subprocess.run(["powershell", "-NoProfile", "-NonInteractive", "-Command", ps], capture_output=True, timeout=40, creationflags=0x08000000)
+    except (OSError, subprocess.SubprocessError): pass
+    pyw = os.path.join(os.path.dirname(sys.executable), "pythonw.exe"); lenh = [pyw if os.path.exists(pyw) else sys.executable, "-X", "utf8", os.path.join(S, "web_bang.py"), "--phu"]
+    for co in (0x08000000 | 0x01000000, 0x08000000):   # tach khoi job cua task; khong duoc thi mo thuong
+        try: subprocess.Popen(lenh, cwd=DA, creationflags=co, close_fds=True, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); return
+        except OSError: continue
+
+
 def khoi_dong_lai_web(cho_ranh: bool = True) -> str:
     """Tat web 8686 dang chay (pythonw web_bang.py) roi bat lai task Windows — de web dung code moi sau khi kho_chung ghi.
     20/12: dang co chat web chay → KHONG tat ngang (chat dut giua chung); hen tien trinh nen doi het chat roi moi khoi dong lai."""
     if la_ban_nhap(): return "bản nháp không được khởi động lại web thật"
     if cho_ranh and chat_dang_chay():
+        mo_web_phu()   # 29/12: trang xem dung ban moi ngay, chi phan chat phai doi
         try:
-            if time.time() - os.path.getmtime(TEP_CHO_RANH) < 3 * 3600: return "web đang có chat chạy → đã hẹn khởi động lại khi hết chat"
+            if time.time() - os.path.getmtime(TEP_CHO_RANH) < 180: return "web đang có chat chạy → trang xem đã dùng bản mới, phần chat nạp khi hết chat"   # tien trinh doi cham tep nay 20 giay/lan
         except OSError: pass
         with open(TEP_CHO_RANH, "w", encoding="utf-8") as f: f.write(time.strftime("%d/%m %H:%M"))
         py = sys.executable.replace("pythonw.exe", "python.exe")
         lenh = [py, "-X", "utf8", os.path.join(S, "cum.py"), "web-khi-ranh"]
         try: subprocess.Popen(lenh, cwd=DA, creationflags=0x08000000 | 0x01000000, close_fds=True)   # khong cua so + tach khoi job cua task
         except OSError: subprocess.Popen(lenh, cwd=DA, creationflags=0x08000000, close_fds=True)
-        return "web đang có chat chạy → sẽ khởi động lại khi hết chat"
+        return "web đang có chat chạy → trang xem dùng bản mới sau khoảng 20 giây, phần chat nạp khi hết chat"
     ps = ("Get-CimInstance Win32_Process -Filter \"Name like 'python%'\" | ? { $_.CommandLine -like '*web_bang.py*' -and $_.CommandLine -notlike '*idlelib*' } | "
           "% { Stop-Process -Id $_.ProcessId -Force }; Start-Sleep 2; Start-ScheduledTask -TaskName 'TiktokManager - web bang dieu khien'; 'ok'")
     try:
@@ -517,15 +529,17 @@ def main(a):
     if a and a[0] == "kenh":
         k = kenh_may_khac(); print(f"Kênh các máy khác đang dùng: {len(k)}"); return 0
     if a and a[0] == "khoi-dong-lai-web": print(khoi_dong_lai_web()); return 0   # 20/12: co chat dang chay → tu doi
-    if a and a[0] == "web-khi-ranh":   # 20/12: tien trinh nen — doi het chat web (2 lan kiem lien, max 3 tieng) roi khoi dong lai
-        het, ranh = time.time() + 3 * 3600, 0
+    if a and a[0] == "web-khi-ranh":   # 20/12: tien trinh nen — doi het chat web (2 lan kiem lien, max 12 tieng) roi khoi dong lai
+        het, ranh = time.time() + 12 * 3600, 0
         while time.time() < het and ranh < 2:
+            try: os.utime(TEP_CHO_RANH)   # con song: lan sau khong hen trung; chet thi 3 phut sau duoc hen lai
+            except OSError: pass
             ranh = 0 if chat_dang_chay() else ranh + 1
             if ranh < 2: time.sleep(20)
         if ranh >= 2:
             print(khoi_dong_lai_web(cho_ranh=False))
         else:
-            print("Web vẫn bận hoặc chưa kiểm tra được sau 3 giờ, giữ nguyên các cuộc chat.")
+            print("Web vẫn bận hoặc chưa kiểm tra được sau 12 giờ, giữ nguyên các cuộc chat.")
         try: os.remove(TEP_CHO_RANH)
         except OSError: pass
         return 0

@@ -69,6 +69,23 @@ def kenh_luc(moc: list, ngay: str) -> dict:
     return {}
 
 
+def ghi_kenh_da_dang(hang: list[dict]) -> int:
+    """29/12: so chung ca cum {"@kenh": "M1"} = kenh nick minh DA TUNG dang bai → kho_kenh.da_duyet khong gan lai.
+    Truoc do kho chi tranh kenh may kia DANG dung: M2 lay lai kenh M1 bo ra → 640 bai trung video, bai >=1k view chi 2,8% so 7,7% (cung nick)."""
+    from urllib.parse import unquote
+    import cum
+    f = os.path.join(DA, "data", "cham_kenh", "da_dang.json"); cu = {}
+    if os.path.exists(f):
+        with open(f, encoding="utf-8") as fi: cu = json.load(fi)
+    moi = {unquote(h["kenh"]).lower().rstrip("/"): cum.may_nay()["ma_may"] for h in hang if str(h.get("kenh") or "").startswith("@")}
+    ra = {**moi, **cu}
+    if ra != cu:
+        os.makedirs(os.path.dirname(f), exist_ok=True)
+        with open(f + ".tmp", "w", encoding="utf-8") as fo: json.dump(ra, fo, ensure_ascii=False, sort_keys=True)
+        os.replace(f + ".tmp", f)
+    return len(ra) - len(cu)
+
+
 def main():
     c = db_app.ket_noi()
     # ---- thong tin nick
@@ -195,6 +212,8 @@ def main():
         except PermissionError:
             if lan == 59: raise
             time.sleep(0.5)
+    try: ghi_kenh_da_dang(hang)
+    except (OSError, ValueError) as loi: print("  so kenh da dang loi:", loi)
     n = len(hang)
     phu = {k: sum(1 for h in hang if h.get(k) not in (None, "", "?")) for k in ("yt_id", "nguon_dang", "yt_view", "giay", "chu_de", "view_24h", "view_48h", "st_xem_het")}
     print(f"KHO VIDEO: {n} video / {len({h['pid'] for h in hang})} nick, từ {len(teps)} lần đo → {f_out}")

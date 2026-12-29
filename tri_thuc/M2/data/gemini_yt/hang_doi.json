@@ -17071,21 +17071,851 @@
   {
    "kieu": "chu_de",
    "noi_dung": "Lướt YouTube tự do 29/12",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "luc": "2026-12-29 22:53:37",
-   "ket_qua": "Bước 4/4 · Gemini xem video, 9/15 kênh",
-   "chay_luc": "2026-12-29T22:53:43"
+   "ket_qua": "Gemini tự lướt 323 video, làm 22 lượt tìm/mở/xem · Tìm 133 kênh · 0 kênh đã xét trước đây · 5 kênh đúng đề có sẵn trong kho · 111 kênh loại ngay vì số liệu chung · 16 kênh ít lượt xem · 13 kênh ít Shorts · 0 kênh khác kiểu · Loại trước khi xem 10 · Xem video 15 · Đề xuất 3 · Chỉ tham khảo 10 · Lệch đề 1 · Chưa kiểm được 1 · Chưa đọc được 13 · Chưa tới lượt 70",
+   "chay_luc": "2026-12-29T22:53:43",
+   "ten_gon": "Lướt YouTube tự do 29/12",
+   "hop_luat": true,
+   "nhan_xet": "",
+   "tu_khoa": [],
+   "de_bai": "Các kiểu Shorts đang lên mạnh gần đây với người xem Mỹ, không cần lộ mặt, xem hiểu bằng hình hoặc tiếng Anh. Chủ đề nào cũng được, miễn nhiều kênh khác nhau cùng đang có nhiều view.",
+   "thong_ke": {
+    "loai_so_bo": 111,
+    "it_view": 16,
+    "it_bai": 13,
+    "loai_tieu_de": 0,
+    "loi_do": 13,
+    "ly_do_do": {
+     "rong": 13
+    },
+    "thieu_dai": 0,
+    "chua_do_dai": 0,
+    "vidiq_do": 0,
+    "ung_vien": 133,
+    "da_biet": 0,
+    "co_san": 5,
+    "chua_xet": 70,
+    "loai_som": 10,
+    "vidiq": 0,
+    "vidiq_dat": 0,
+    "da_xet": 15,
+    "dat": 3,
+    "tham_khao": 10,
+    "lech": 1,
+    "gemini_loi": 1,
+    "loi_tim": 0,
+    "phut": 10
+   },
+   "bo_vi": [
+    {
+     "handle": "@sbskpop",
+     "ly_do": "Tôi thấy các thành viên nhóm nhạc nam Kpop (ATEEZ) hát karaoke và biểu diễn trên sân khấu chương trình truyền hình có phụ đề tiếng Hàn."
+    }
+   ],
+   "loai_som": [
+    {
+     "cid": "UC9nKmbVuA8Uib92wwIBNegQ",
+     "handle": "@meetknives",
+     "ly_do": "đã có TikTok @meetknives (Cutting-edge, 320400 follower, 539 video)"
+    },
+    {
+     "cid": "UCvm9tm1uwAd2QhG34yChZiA",
+     "handle": "@geartesteddaily",
+     "ly_do": "ít video >=5000 view (4/60 Shorts + 0/0 dài)"
+    },
+    {
+     "cid": "UCXPU7sDLUtyst_iCJBrcAiQ",
+     "handle": "@shortscape_7",
+     "ly_do": "đã có TikTok @shortscape (salwa, 639 follower, 235 video)"
+    },
+    {
+     "cid": "UCIdCD53HxA1S005ZreGVwPw",
+     "handle": "@seb.draws.things",
+     "ly_do": "đã có TikTok @seb.draws.things (seb.draws.things, 1800000 follower, 1944 video)"
+    },
+    {
+     "cid": "UCCbz-4AIbgTCWO2VjEH6PZw",
+     "handle": "@triad_ranking_moments",
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    },
+    {
+     "cid": "UC5ezaYrzZpyItPSRG27MLpg",
+     "handle": "@popskids",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@popskids"
+    },
+    {
+     "cid": "UCKHGKR_8mQcCuSOoagfpdBA",
+     "handle": "@bihuynhroblox",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com%2F%40bihuynh199x"
+    },
+    {
+     "cid": "UCqwIQsvYnYpvE_KtyvSlGGA",
+     "handle": "@macranks1",
+     "ly_do": "đã có TikTok @mac (Mac Hunt, tích xanh)"
+    },
+    {
+     "cid": "UCAq1Char8nfNNteibrACG4w",
+     "handle": "@buckeyestudios",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@_buckeye_"
+    },
+    {
+     "cid": "UCKWKLgUmcwE86HtPExtvHCA",
+     "handle": "@yjmoonie",
+     "ly_do": "đã có TikTok @yjmoonie (Jon Moon, 2100000 follower, 638 video)"
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCI9TQ-xNMrDqGNiFnOnpfAg",
+     "handle": "@baitzlore",
+     "ten": "@baitzlore",
+     "sub": 20000,
+     "trung_vi": 483000,
+     "khac_de": "",
+     "diem": 7.0,
+     "ngach": "cat personality quiz",
+     "de_gay": "",
+     "bang_chung": [
+      "Video là một dạng quiz về mèo theo tháng sinh, phù hợp với xu hướng nội dung giải trí không lộ mặt đang phổ biến.",
+      "Video sử dụng hình ảnh meme về các cung hoàng đạo và chỗ ngồi trên máy bay, đúng với yêu cầu về nội dung giải trí dễ hiểu."
+     ]
+    },
+    {
+     "cid": "UCqHARBPf4OcB8xZqlOaXRmA",
+     "handle": "@misternimble",
+     "ten": "@misternimble",
+     "sub": 424000,
+     "trung_vi": 54000,
+     "khac_de": "",
+     "diem": 7.5,
+     "ngach": "geography facts",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hoạt hình về các quốc kỳ khó vẽ nhất với lồng tiếng Anh.",
+      "Video hoạt hình không lộ mặt bàn luận về cờ các nước có nhiều màu xanh dương."
+     ]
+    },
+    {
+     "cid": "UCBziEXlAj8OFu3veCFZDjOw",
+     "handle": "@gooeysweet",
+     "ten": "@gooeysweet",
+     "sub": 1000,
+     "trung_vi": 60000,
+     "khac_de": "",
+     "diem": 8.0,
+     "ngach": "food DIY",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hướng dẫn làm thạch Coca-Cola bằng hình ảnh trực quan.",
+      "Video hiển thị quá trình chế biến món mì tôm thành đế burger và nướng thịt."
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UC1XGzIxIiDToBFs5_ATKVrA",
+     "handle": "@ownranked",
+     "ten": "@ownranked",
+     "sub": null,
+     "trung_vi": 146500,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "quiz fails",
+     "de_gay": "",
+     "bang_chung": [
+      "Video là một chuỗi các câu hỏi đố vui về quốc kỳ với các câu trả lời sai hài hước, đúng với yêu cầu nội dung giải trí không cần lộ mặt.",
+      "Video hiển thị chuỗi các clip biểu diễn nhạc cụ ngắn theo dạng xếp hạng."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UCKPhN8JpfJpbxrHMu1My58g",
+     "handle": "@nocontextrank",
+     "ten": "@nocontextrank",
+     "sub": null,
+     "trung_vi": 191000,
+     "khac_de": "",
+     "diem": 5.5,
+     "ngach": "skit hài hước",
+     "de_gay": "Sử dụng cảnh quay từ phim truyền hình nổi tiếng và clip của streamer nổi tiếng, dễ bị đánh bản quyền.",
+     "bang_chung": [
+      "Video là một tiểu phẩm hài ngắn về cuộc gọi điện thoại, phù hợp với xu hướng nội dung giải trí trên TikTok.",
+      "Video là một đoạn cắt từ phim truyền hình Law & Order kết hợp với phản ứng của streamer, phù hợp với yêu cầu về nội dung giải trí không lộ mặt."
+     ],
+     "ly_do": "Video chứa clip từ streamer (IShowSpeed) và phim truyền hình, vi phạm quy định về nội dung streamer."
+    },
+    {
+     "cid": "UCdyRYLgHktLHPGKVaRrevbg",
+     "handle": "@bassiefan_121",
+     "ten": "@bassiefan_121",
+     "sub": 75600,
+     "trung_vi": 72500,
+     "khac_de": "",
+     "diem": 5.5,
+     "ngach": "bed setup",
+     "de_gay": "",
+     "bang_chung": [
+      "Video thể hiện quá trình chuẩn bị giường ngủ và không gian nghỉ ngơi, phù hợp với yêu cầu về nội dung không lộ mặt.",
+      "Video hiển thị màn hình quay gacha trong game Cookie Run: Kingdom với phản ứng hài hước của người chơi."
+     ],
+     "ly_do": "đã có TikTok @bassie8889 (11,600 follow)"
+    },
+    {
+     "cid": "UCOJoVxLq7zHBaC09QI2QomA",
+     "handle": "@sunsolotl",
+     "ten": "@sunsolotl",
+     "sub": 952000,
+     "trung_vi": 10000000,
+     "khac_de": "",
+     "diem": 7.5,
+     "ngach": "physics experiments",
+     "de_gay": "",
+     "bang_chung": [
+      "Video trình diễn các thí nghiệm vật lý thực tế, phù hợp với yêu cầu về nội dung khoa học không cần lộ mặt.",
+      "Video hiển thị nhiều người chơi các loại nhạc cụ kỳ lạ theo dạng xếp hạng."
+     ],
+     "ly_do": "đã có TikTok @sunsolotl (14,300 follow)"
+    },
+    {
+     "cid": "UCRLH0ebTuhHYbGyAiCSfMsQ",
+     "handle": "@llegendaryjay",
+     "ten": "@llegendaryjay",
+     "sub": 2940000,
+     "trung_vi": 1800000,
+     "khac_de": "",
+     "diem": 7.0,
+     "ngach": "UNO game skit",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại tiểu phẩm nhóm bạn chơi bài UNO với các hiệu ứng kỹ xảo hài hước.",
+      "Video skit hài hước mô phỏng tình huống trong game bắn súng."
+     ],
+     "ly_do": "đã có TikTok @legendaryjay_ (3,800,000 follow)"
+    },
+    {
+     "cid": "UCRIaooDa12MCi_5yIOEX0Tg",
+     "handle": "@rankingfunnyvideos-2119",
+     "ten": "@rankingfunnyvideos-2119",
+     "sub": null,
+     "trung_vi": 22000,
+     "khac_de": "",
+     "diem": 5.0,
+     "ngach": "reaction compilation",
+     "de_gay": "Chứa hình ảnh diễn viên nổi tiếng Tom Holland từ phỏng vấn hoặc phim.",
+     "bang_chung": [
+      "Video tổng hợp các clip hài hước có kèm phản ứng của Tom Holland.",
+      "Video tổng hợp các khoảnh khắc Tom Holland reaction các video ngắn hài hước."
+     ],
+     "ly_do": "Video chứa nội dung từ phim hoặc chương trình truyền hình có bản quyền cao."
+    },
+    {
+     "cid": "UCXgIkjrdv2C9Ry0TJ_cCqzA",
+     "handle": "@tordireact",
+     "ten": "@tordireact",
+     "sub": null,
+     "trung_vi": 26000,
+     "khac_de": "Có hình ảnh streamer và diễn viên lộ mặt.",
+     "diem": 4.5,
+     "ngach": "comedy sketch reaction",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị một streamer đang reaction một tiểu phẩm hài ngắn của TikToker.",
+      "Tôi đã xem video gồm các cảnh một streamer ở góc trên và một nam thanh niên diễn tiểu phẩm hài ở dưới, kết thúc bằng một cú twist bất ngờ."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UCj1bhQf65dXmXXGAukAziag",
+     "handle": "@skibiddi_meme",
+     "ten": "@skibiddi_meme",
+     "sub": null,
+     "trung_vi": 75000,
+     "khac_de": "",
+     "diem": 5.0,
+     "ngach": "amusement park reaction",
+     "de_gay": "Video có trẻ em làm nhân vật chính trong cảnh quay cảm giác mạnh.",
+     "bang_chung": [
+      "Video ngắn ghi lại phản ứng hài hước của trẻ em trên đu quay cảm giác mạnh phù hợp với nội dung giải trí hài hước.",
+      "Video hiển thị streamer IShowSpeed cùng nhóm bạn bắt chước tư thế meme Spider-Man."
+     ],
+     "ly_do": "Video chứa hình ảnh trẻ em vị thành niên trong tình huống sợ hãi quá mức trên trò chơi cảm giác mạnh."
+    },
+    {
+     "cid": "UCoAuQ3RdlwaJFMMl5w-gz6g",
+     "handle": "@you.are.insane",
+     "ten": "@you.are.insane",
+     "sub": null,
+     "trung_vi": 463000,
+     "khac_de": "",
+     "diem": 4.0,
+     "ngach": "car reaction",
+     "de_gay": "Sử dụng hình ảnh của streamer nổi tiếng Kai Cenat có rủi ro bản quyền và chính sách.",
+     "bang_chung": [
+      "Video ghi lại cảnh Kai Cenat phản ứng với xe độ Nissan GT-R chạy tốc độ cao ban đêm ở Tokyo.",
+      "Video là một đoạn skit hài hước về nhân vật Mateo, phù hợp với xu hướng nội dung giải trí không lộ mặt trên TikTok."
+     ],
+     "ly_do": "Video chứa clip của streamer nổi tiếng Kai Cenat không phù hợp để reup kênh faceless."
+    },
+    {
+     "cid": "UC_UobaPd4ssEifBvMVhINUA",
+     "handle": "@thaonguyenphuong4633",
+     "ten": "@thaonguyenphuong4633",
+     "sub": null,
+     "trung_vi": 349500,
+     "khac_de": "",
+     "diem": 7.0,
+     "ngach": "movie edits",
+     "de_gay": "Cảnh phim chính thống từ Hollywood có khả năng bị quét bản quyền.",
+     "bang_chung": [
+      "Nhân vật chính Goku trong phim Dragonball Evolution đánh bại đối thủ bằng năng lượng.",
+      "Video tập hợp các cảnh phim siêu anh hùng Marvel và DC, phù hợp với yêu cầu về nội dung giải trí không lộ mặt."
+     ],
+     "ly_do": "Cảnh cắt từ phim hoặc chương trình truyền hình."
+    }
+   ],
+   "ngoai_de": [
+    {
+     "cid": "UCS_hnpJLQTvBkqALgapi_4g",
+     "handle": "@sbskpop",
+     "ten": "@sbskpop",
+     "sub": null,
+     "trung_vi": 17500,
+     "ly_do": "Tôi thấy các thành viên nhóm nhạc nam Kpop (ATEEZ) hát karaoke và biểu diễn trên sân khấu chương trình truyền hình có phụ đề tiếng Hàn."
+    }
+   ],
+   "bai_hoc": {
+    "tom_tat": "Các video dạng 'Ranking' tổng hợp tình huống hài hước và xếp hạng đang thu hút lượng view cực khủng từ người xem Mỹ. Các kênh làm theo dạng này hoàn toàn không cần lộ mặt và có tiềm năng phát triển rất ổn định.",
+    "cong_thuc": [
+     {
+      "ten": "Ranking Funniest Moments",
+      "vi_sao": "Cấu trúc xếp hạng từ các tình huống số 1 tạo sự tò mò lớn và giữ chân người xem bằng các nội dung ngắn hài hước.",
+      "vi_du": [
+       {
+        "id": "ZGiVwuVFNZA",
+        "ten": "Ranking Funniest Brain Not Braining Moments",
+        "view": 84772236
+       },
+       {
+        "id": "7jH-ayTNxvU",
+        "ten": "Ranking Best of Physics Moments",
+        "view": 173384130
+       },
+       {
+        "id": "mBJWAcubr5o",
+        "ten": "Ranking Funniest Twisted Moments",
+        "view": 103012125
+       }
+      ]
+     },
+     {
+      "ten": "Ranking Unusual Inventions & Physics",
+      "vi_sao": "Tổng hợp các phát minh kỳ lạ hoặc hiện tượng vật lý thú vị kích thích sự tò mò và dễ hiểu bằng hình ảnh.",
+      "vi_du": [
+       {
+        "id": "GGZIORRT_VU",
+        "ten": "Ranking Best of Rock Paper Scissors POV",
+        "view": 96735236
+       },
+       {
+        "id": "4BBU_TFucQQ",
+        "ten": "Ranking Funniest Slipping Fails Moments",
+        "view": 65007974
+       },
+       {
+        "id": "GCf2Bg1kfr4",
+        "ten": "Ranking Best of Unusual Inventions",
+        "view": 61472792
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Ranking tình huống hài hước (Funny Moments) vì có lượng view ổn định trên 500k và dễ làm dạng không lộ mặt.",
+     "Ranking phát minh độc lạ hoặc kiến thức vật lý (Unusual Inventions & Physics) thu hút người xem nhờ hình ảnh trực quan."
+    ],
+    "nen_tranh": [
+     "Tránh các kênh chứa clip từ streamer nổi tiếng hoặc phim truyền hình có bản quyền cao vì rủi ro vi phạm chính sách.",
+     "Tránh các kênh có liên kết trực tiếp với tài khoản TikTok cá nhân đã có sẵn để tránh trùng lặp bản quyền hoặc khó phát triển."
+    ],
+    "so": {
+     "video": 323,
+     "kenh": 248,
+     "xem": 2,
+     "viec": 22
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UCx8jC0DXu9Lv6daUdy-tlMQ",
+     "handle": "@xaveroYT"
+    },
+    {
+     "cid": "UCFpn6lE0nZjXjL5tF8Q2HqA",
+     "handle": "@RankMonkeyYT"
+    },
+    {
+     "cid": "UCMMZraVRZn7M12t42Az6pAA",
+     "handle": "@AtlassDoc"
+    },
+    {
+     "cid": "UCfliXgJLUrtQRdTqqoRmmgQ",
+     "handle": "@adrshroblox"
+    },
+    {
+     "cid": "UC5t9VzMA9fEJZ08J6hbUVig",
+     "handle": "@TiggifyRBLX"
+    }
+   ],
+   "xong_luc": "2026-12-29T23:03:43"
   },
   {
    "kieu": "chu_de",
    "noi_dung": "Lướt từ video đang nổ 29/12",
-   "trang_thai": "cho",
-   "luc": "2026-12-29 22:53:39"
+   "trang_thai": "xong",
+   "luc": "2026-12-29 22:53:39",
+   "ket_qua": "Lướt từ 9 video đang nổ · Tìm 87 kênh · 24 kênh đã xét trước đây · 1 kênh đúng đề có sẵn trong kho · 11 kênh loại ngay vì số liệu chung · 3 kênh ít lượt xem · 1 kênh ít Shorts · 0 kênh khác kiểu · Loại trước khi xem 18 · Xem video 15 · Đề xuất 3 · Chỉ tham khảo 12 · Lệch đề 0 · Chưa kiểm được 0 · Chưa đọc được 0 · Chưa tới lượt 15",
+   "chay_luc": "2026-12-29T23:03:43",
+   "ten_gon": "Lướt từ video đang nổ 29/12",
+   "hop_luat": true,
+   "nhan_xet": "Bắt đầu từ video đang lên view: How to handle sewing zippers onto small detai · Ranking The Loudest Cars🔊 #shorts · Heavy-Duty Toggle Bolt Fixing Trick #woodwork · Genius Drill Hack for Perfect Curves  #woodwo",
+   "tu_khoa": [],
+   "mam_no": [
+    {
+     "yt": "AALwZ70mVA0",
+     "kenh": "@abdi_sewing",
+     "tang": 526242,
+     "ten": "How to handle sewing zippers onto small details"
+    },
+    {
+     "yt": "TUZSqQ6nBWk",
+     "kenh": "@cars_life-uyt",
+     "tang": 138000,
+     "ten": "Ranking The Loudest Cars🔊 #shorts"
+    },
+    {
+     "yt": "HgQrQsWdRmg",
+     "kenh": "@lifehacktips786",
+     "tang": 121900,
+     "ten": "Heavy-Duty Toggle Bolt Fixing Trick #woodworking #diytools #newtools #workshopto"
+    },
+    {
+     "yt": "3fTwwah2oXc",
+     "kenh": "@toolerhacks1511",
+     "tang": 101900,
+     "ten": "Genius Drill Hack for Perfect Curves  #woodworking #lifehacks #shorts"
+    },
+    {
+     "yt": "WlX6z2Yezmc",
+     "kenh": "@fishinghunter-p9z",
+     "tang": 97600,
+     "ten": "Net catch big catfish #shorts #fishing #riverfishing #fishingtips #fishingequipm"
+    },
+    {
+     "yt": "24S2FiItgII",
+     "kenh": "@ahackhub",
+     "tang": 91000,
+     "ten": "I can’t believe this came from Dollar Tree😳 #Shorts #DollarTreeDIY #DollarTreeHa"
+    },
+    {
+     "yt": "thWmDi58hQA",
+     "kenh": "@jilk-z9x",
+     "tang": 85700,
+     "ten": "✅The Guy Shows SURVIVAL Skills I Made a washing machine in the forest with my ow"
+    },
+    {
+     "yt": "usL1w5ZyxXo",
+     "kenh": "@specialops6",
+     "tang": 76000,
+     "ten": "Army Rangers Who Robbed a Bank The 2006 Fort Lewis Heist #armyranger #truecrime"
+    },
+    {
+     "yt": "9KZ2crq-eT0",
+     "kenh": "@diydioramatractor",
+     "tang": 67024,
+     "ten": "diy tractor concrete bases making || #shorts"
+    }
+   ],
+   "de_bai": "Các kiểu Shorts mà YouTube đưa cho người xem Mỹ ngay sau những video đang nổ trên nick của mình. Chủ đề nào cũng được, xem hiểu bằng hình hoặc tiếng Anh.",
+   "thong_ke": {
+    "loai_so_bo": 11,
+    "it_view": 3,
+    "it_bai": 1,
+    "loai_tieu_de": 0,
+    "loi_do": 0,
+    "ly_do_do": {},
+    "thieu_dai": 0,
+    "chua_do_dai": 0,
+    "vidiq_do": 0,
+    "ung_vien": 87,
+    "da_biet": 24,
+    "co_san": 1,
+    "chua_xet": 15,
+    "loai_som": 18,
+    "vidiq": 0,
+    "vidiq_dat": 0,
+    "da_xet": 15,
+    "dat": 3,
+    "tham_khao": 12,
+    "lech": 0,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 10
+   },
+   "bo_vi": [],
+   "loai_som": [
+    {
+     "cid": "UC9nKmbVuA8Uib92wwIBNegQ",
+     "handle": "@MeetKnives",
+     "ly_do": "đã có TikTok @meetknives (Cutting-edge, 320400 follower, 539 video)"
+    },
+    {
+     "cid": "UCa0W6y3zXCgeFMqD9s8Bt_g",
+     "handle": "@artroomoff",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@the.art.room"
+    },
+    {
+     "cid": "UCifKuEAkZTQWreaRYDaG8NQ",
+     "handle": "@elizabethandbriceida",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@elizabethandbriceida?_t=ZT-8wpSf5cG3Ao&_r=1"
+    },
+    {
+     "cid": "UCEHMHshfFiUZUuixgDLTJWQ",
+     "handle": "@StyleMomi",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@stylemomi"
+    },
+    {
+     "cid": "UCdrW_2x4vszkAlR6-qj9j0w",
+     "handle": "@uespiiiiii",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@uespiiiii.1115?lang=en"
+    },
+    {
+     "cid": "UCj5KXmMihaX95mqm_6Q0D_Q",
+     "handle": "@emmaellashow",
+     "ly_do": "đã có TikTok @emmaellashow (emmaellashow, 3270 follower, 53 video)"
+    },
+    {
+     "cid": "UC9MqlzNSrAqRidfDk8wtj8g",
+     "handle": "@tipsandtricks-789",
+     "ly_do": "đã có TikTok @tuanct (Tuấn CT, 2454 follower, 189 video)"
+    },
+    {
+     "cid": "UCWpS0qhfBq17RQRZn09MZEg",
+     "handle": "@Chaka-Waka",
+     "ly_do": "đã có TikTok @chaka_waka (Chaka_Waka, 1712 follower, 28 video)"
+    },
+    {
+     "cid": "UCIo6zt5u_LJMfKPsJcUVqRw",
+     "handle": "@StitchCraftStudio-c5s",
+     "ly_do": "đã có TikTok @stitchcraftstudio (Stitch Craft Studio, 2454 follower, 58 video)"
+    },
+    {
+     "cid": "UCTi_EGQdW3xBpPAbAuuA-wQ",
+     "handle": "@HTKJ-art",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@htkj1337"
+    },
+    {
+     "cid": "UCmz3M_uVkFQSPyXCACW74QQ",
+     "handle": "@LeoAndTeoKnowWhy",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@leo.teo.know.why"
+    },
+    {
+     "cid": "UC_f1_4YJIEQaEIx6wGOeHtQ",
+     "handle": "@paulinhaemmi",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@paulinhaemmi"
+    },
+    {
+     "cid": "UCe_Qxxkpf-BSnjbGAAjUGtw",
+     "handle": "@Patrick-b3d3u",
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    },
+    {
+     "cid": "UC4vUV5YH5ICWOPmooBdXBAQ",
+     "handle": "@Deconstruct3D-66",
+     "ly_do": "đã có TikTok @deconstruct3d (Deconstructed, 1645 follower, 203 video)"
+    },
+    {
+     "cid": "UCYolL6A17WjPxMsdPrU9Bkg",
+     "handle": "@ClaraThreads",
+     "ly_do": "đã có TikTok @clarathreads (@ClaraThreads, 7215 follower, 70 video)"
+    },
+    {
+     "cid": "UCVLuRIYwDR_gRv4YrKWIifQ",
+     "handle": "@LeonidaStunts",
+     "ly_do": "đã có TikTok @leonidastunts (LeonidaStunts, 6929 follower, 121 video)"
+    },
+    {
+     "cid": "UCftgvkppLhItPXtCFgDarNw",
+     "handle": "@Unit7EditZ",
+     "ly_do": "đã có TikTok @unit7editz (Unit7 EditZ, 33900 follower, 219 video)"
+    },
+    {
+     "cid": "UCd_EkHbEutirFl_XSrg95kA",
+     "handle": "@GDsHighlights",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@gdfactoryclips"
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCUhRQ6J5yv-w_Gm2uLJBcNg",
+     "handle": "@OrynWorld",
+     "ten": "@OrynWorld",
+     "sub": 155000,
+     "trung_vi": 47000,
+     "khac_de": "",
+     "diem": 8.0,
+     "ngach": "makeup hacks",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị cách thoa chất lỏng collodion lên da để tạo vết sẹo giả.",
+      "Video giải thích hiện tượng vòng tròn tử thần của loài kiến bằng hình ảnh trực quan rõ ràng."
+     ]
+    },
+    {
+     "cid": "UCZNYNHnRfraETctqP4AS06A",
+     "handle": "@sportsmomentranked",
+     "ten": "@sportsmomentranked",
+     "sub": 219000,
+     "trung_vi": 1800000,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "funny basketball moments",
+     "de_gay": "Sử dụng hình ảnh từ các trận đấu bóng rổ chuyên nghiệp có logo nhà đài và bản quyền phát sóng.",
+     "bang_chung": [
+      "Video tập hợp các tình huống bóng rổ hài hước, đúng với chủ đề thể thao và giải trí.",
+      "Video hiển thị các pha bóng rổ hài hước và bất ngờ được xếp hạng theo thứ tự."
+     ],
+     "vuong_nhe": [
+      "ít bài (35 Shorts)"
+     ]
+    },
+    {
+     "cid": "UCK_GDgO5wtC3-fPMka2EGPg",
+     "handle": "@SmritiPotro",
+     "ten": "@SmritiPotro",
+     "sub": 46900,
+     "trung_vi": 115000,
+     "khac_de": "",
+     "diem": 7.0,
+     "ngach": "baking process",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị cận cảnh quá trình làm và cắt bánh Castella Nhật Bản.",
+      "Video hiển thị rõ quy trình làm lưới quây thức ăn và đàn gà ăn rau quả bên trong."
+     ],
+     "vuong_nhe": [
+      "có TikTok cùng tên gần như bỏ trống: @smritipotro (smritipotro, 0 follower, 6 video)"
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UCwMoqTkLMdQX5QTBOlFMw1A",
+     "handle": "@MKJEANS",
+     "ten": "@MKJEANS",
+     "sub": 1000000,
+     "trung_vi": 78500,
+     "khac_de": "",
+     "diem": 6.0,
+     "ngach": "may vá",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cận cảnh thao tác dùng máy may và khuôn tròn trên áo lót.",
+      "Video quay cận cảnh đôi tay đang gấp mép và may vải bằng máy khâu."
+     ],
+     "ly_do": "đã có TikTok @mkjeans0 (219,400 follow)"
+    },
+    {
+     "cid": "UCj75Q5fRN6gD-QIVmX0ok5Q",
+     "handle": "@Costilla-s7t",
+     "ten": "@Costilla-s7t",
+     "sub": 110000,
+     "trung_vi": 30000,
+     "khac_de": "",
+     "diem": 8.0,
+     "ngach": "sewing machine life hacks",
+     "de_gay": "",
+     "bang_chung": [
+      "Tôi thấy các góc quay cận cảnh hướng dẫn mẹo khâu vá bằng máy may.",
+      "Video hướng dẫn nhiều cách biến hóa quần áo và phụ kiện thời trang bằng hình ảnh rõ ràng."
+     ],
+     "ly_do": "đã có TikTok @karcostilla (215,400 follow)"
+    },
+    {
+     "cid": "UCDv1zbTVHzA_aYlCLmLm9Vw",
+     "handle": "@xBornBluex",
+     "ten": "@xBornBluex",
+     "sub": 75300,
+     "trung_vi": 4200,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "surfing",
+     "de_gay": "",
+     "bang_chung": [
+      "Tôi đã xem cảnh một người đàn ông ngồi ghế đeo tai nghe và nước chảy ra từ mũi.",
+      "Video quay cảnh một người đang lướt sóng trên một con sóng nhân tạo, phù hợp với chủ đề thể thao."
+     ],
+     "ly_do": "đã có TikTok @bornblue35 (16,300 follow)"
+    },
+    {
+     "cid": "UCQFEJGj8_A8lmDMSo-rcvnw",
+     "handle": "@BealeWeasley-8S",
+     "ten": "@BealeWeasley-8S",
+     "sub": null,
+     "trung_vi": 867500,
+     "khac_de": "",
+     "diem": 7.0,
+     "ngach": "movie scenes",
+     "de_gay": "Cảnh quay từ phim điện ảnh có bản quyền dễ bị giới hạn phân phối.",
+     "bang_chung": [
+      "Xem rõ các phân cảnh cắt từ phim The Gentlemen với nhân vật đối đầu nhau trong quán ăn.",
+      "Video trích đoạn phim We Can Be Heroes với nhân vật nhí Guppy."
+     ],
+     "ly_do": "Video chứa cảnh quay phim điện ảnh có diễn viên là trẻ em thực tế."
+    },
+    {
+     "cid": "UCVdF9idifnzMTQj5cx7Ug_w",
+     "handle": "@mccluredasilva",
+     "ten": "@mccluredasilva",
+     "sub": null,
+     "trung_vi": 52000,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "Marvel edit",
+     "de_gay": "Cảnh quay gốc từ phim Marvel của Disney có rủi ro bản quyền nhỏ.",
+     "bang_chung": [
+      "Tôi nhìn thấy cảnh Tony Stark trong bộ giáp hỏng gặp cậu bé Harley Keener trong nhà để xe.",
+      "Video là một đoạn edit phim Spider-Man với phụ đề tiếng Anh và nhạc nền."
+     ],
+     "ly_do": "Video sử dụng đoạn phim điện ảnh nổi tiếng (Spider-Man), không phù hợp để đăng kênh tài khoản cá nhân mới."
+    },
+    {
+     "cid": "UCiSfvUAgQe3vgiuxqOiRd9w",
+     "handle": "@thelifeprofessorchannel",
+     "ten": "@thelifeprofessorchannel",
+     "sub": null,
+     "trung_vi": 22500,
+     "khac_de": "",
+     "diem": 5.0,
+     "ngach": "internet culture history",
+     "de_gay": "",
+     "bang_chung": [
+      "Video nói về lịch sử các meme nổi tiếng trên internet bằng tiếng Anh kèm hình ảnh minh họa.",
+      "Video có một người đàn ông nói chuyện trước camera kết hợp hình ảnh chiếc đồng hồ báo thức cũ."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCk9bd-3jOHsS77leTjoKHoQ",
+     "handle": "@EyeSpyVIT",
+     "ten": "@EyeSpyVIT",
+     "sub": 90600,
+     "trung_vi": 96500,
+     "khac_de": "",
+     "diem": 7.5,
+     "ngach": "animal rescue",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại cảnh ngư dân cứu chú hải cẩu trèo lên thuyền trốn cá voi sát thủ.",
+      "Video hiển thị cảnh một người đàn ông cãi nhau với ngư dân dưới sông vì ném đá vào chó."
+     ],
+     "ly_do": "đã có TikTok @eye_spyofficial (29,900 follow)"
+    },
+    {
+     "cid": "UCORDHyHh3vz-swgnwqmqijw",
+     "handle": "@itisliviaworld",
+     "ten": "@itisliviaworld",
+     "sub": null,
+     "trung_vi": 30500,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "makeover",
+     "de_gay": "Video có sự xuất hiện của trẻ em làm nhân vật chính.",
+     "bang_chung": [
+      "Nhìn thấy cô gái trẻ trang điểm và phối đồ cho nữ nhân viên lễ tân khách sạn trong phòng.",
+      "Video ghi lại cảnh một du khách mua bức tranh vẽ tay từ một em nhỏ tại quán cà phê."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UC3LYVfVjI41zjf_cSjpdtRQ",
+     "handle": "@DoodleGalaxyTV",
+     "ten": "@DoodleGalaxyTV",
+     "sub": null,
+     "trung_vi": 148000,
+     "khac_de": "",
+     "diem": 5.5,
+     "ngach": "sketch hài hước học đường",
+     "de_gay": "Video có trẻ em làm nhân vật chính trong tiểu phẩm hài giả định.",
+     "bang_chung": [
+      "Video diễn kịch ngắn về học sinh mang kem đắt tiền đến trường.",
+      "Nhân vật chính nhìn thấy số tiền lơ lửng trên đầu bố và giáo viên."
+     ],
+     "ly_do": "Video có sự tham gia diễn xuất của trẻ em trong các tình huống hài quá lố và có nguy cơ vi phạm chính sách bảo vệ trẻ em."
+    },
+    {
+     "cid": "UCTOFz7NDtsMHjeOzBbJfd8w",
+     "handle": "@세계린린",
+     "ten": "@세계린린",
+     "sub": 55000,
+     "trung_vi": 124500,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "Street food making",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại quá trình làm một chiếc bánh cá bungeoppang khổng lồ.",
+      "Người đàn ông làm và bán xiên chả cá tại chợ Sinpo."
+     ],
+     "ly_do": "đã có TikTok @incheon_rinrin (10,900 follow)"
+    },
+    {
+     "cid": "UC10QThQSVbvlL-qFgDJiT8A",
+     "handle": "@ClearedHotPodcast",
+     "ten": "@ClearedHotPodcast",
+     "sub": null,
+     "trung_vi": 309000,
+     "khac_de": "",
+     "diem": 5.7,
+     "ngach": "military interview and stories",
+     "de_gay": "",
+     "bang_chung": [
+      "Video co canh nguoi dan ong noi chuyen trong phong phoi hop voi doan phim tu lieu quan su.",
+      "Video phỏng vấn cựu quân nhân kể về công việc lính gác lăng mộ.",
+      "Video có một người đàn ông trọc đầu nói chuyện trước micro về trải nghiệm làm drill sergeant."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCgNU1xNRe9Ejtcg8R98FjQA",
+     "handle": "@LilLoop_Shorts",
+     "ten": "@LilLoop_Shorts",
+     "sub": null,
+     "trung_vi": 51500,
+     "khac_de": "",
+     "diem": 5.0,
+     "ngach": "kids activities",
+     "de_gay": "Video có trẻ em làm nhân vật chính, dễ bị giới hạn phân phối khi đăng lại.",
+     "bang_chung": [
+      "Video quay bé gái chơi đùa và rửa hoa quả với đồ chơi nhà bếp.",
+      "Video thể hiện câu chuyện ngắn về tình bạn và sự sẻ chia giữa các bé gái."
+     ],
+     "ly_do": "Video có sự tham gia của trẻ em làm nhân vật chính trong tiểu phẩm."
+    }
+   ],
+   "ngoai_de": [],
+   "kho_co": [
+    {
+     "cid": "UCaPnuyqakGr9dOlEVkEfWGA",
+     "handle": "@daniel_IA03"
+    }
+   ],
+   "xong_luc": "2026-12-29T23:13:17"
   },
   {
    "kieu": "chu_de",
    "noi_dung": "Nút thắt dây cắm trại thực dụng, quay cận tay thao tác và thử chịu lực",
-   "trang_thai": "cho",
+   "trang_thai": "xong",
    "luc": "2026-12-29 22:53:43",
    "de_gpt": {
     "ten": "Nút thắt dây cắm trại thực dụng, quay cận tay thao tác và thử chịu lực",
@@ -17103,7 +17933,388 @@
     "kieu": "dao_sau",
     "khoa": "sinh tồn/câu cá › bushcraft / sinh ton",
     "vi_sao": "12/53 nick của bạn ở ngách này đang tăng từ 10 follow mỗi ngày"
-   }
+   },
+   "ket_qua": "Gemini tự lướt 471 video, làm 25 lượt tìm/mở/xem · Tìm 599 kênh · 51 kênh đã xét trước đây · 2 kênh đúng đề có sẵn trong kho · 209 kênh loại ngay vì số liệu chung · 15 kênh ít lượt xem · 18 kênh ít Shorts · 41 kênh khác kiểu · Loại trước khi xem 9 · Xem video 15 · Đề xuất 8 · Chỉ tham khảo 2 · Lệch đề 5 · Chưa kiểm được 0 · Chưa đọc được 12 · Chưa tới lượt 343",
+   "chay_luc": "2026-12-29T23:13:17",
+   "ten_gon": "Nút thắt dây cắm trại",
+   "hop_luat": true,
+   "nhan_xet": "Nội dung mang tính giáo dục và kỹ năng thực tế cao, ít rủi ro bản quyền. Cần chú ý an toàn khi thử chịu lực để tránh tai nạn.",
+   "tu_khoa": [
+    "camping rope knots shorts",
+    "trucker hitch tarp setup",
+    "paracord quick release knots",
+    "rope knot strength test",
+    "practical camping knots",
+    "POV rope tying tutorial",
+    "#campinghacks",
+    "bushcraft knot test"
+   ],
+   "nguon": "gemini_api",
+   "thong_ke": {
+    "loai_so_bo": 209,
+    "it_view": 15,
+    "it_bai": 18,
+    "loai_tieu_de": 41,
+    "loi_do": 12,
+    "ly_do_do": {
+     "rong": 12
+    },
+    "thieu_dai": 0,
+    "chua_do_dai": 0,
+    "vidiq_do": 0,
+    "ung_vien": 599,
+    "da_biet": 51,
+    "co_san": 2,
+    "chua_xet": 343,
+    "loai_som": 9,
+    "vidiq": 0,
+    "vidiq_dat": 0,
+    "da_xet": 15,
+    "dat": 8,
+    "tham_khao": 2,
+    "lech": 5,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 14
+   },
+   "bo_vi": [
+    {
+     "handle": "@coalcracker",
+     "ly_do": "Video quay người đàn ông hướng dẫn làm bộ kim chỉ khâu vá cuộn bằng da lộn, không phải hướng dẫn nút thắt dây cắm trại hay thử chịu lực."
+    },
+    {
+     "handle": "@RopeWork101",
+     "ly_do": "Video quay cảnh hút xăng xe máy bằng chai nhựa tự chế, hoàn toàn không phải nút thắt dây cắm trại."
+    },
+    {
+     "handle": "@knotsinlife",
+     "ly_do": "Video quay cận cảnh dùng kìm mũi nhọn nối chỉ khâu trên vải đỏ, không phải nút thắt dây cắm trại và không có thử chịu lực."
+    },
+    {
+     "handle": "@lewisofsunningdale",
+     "ly_do": "Video quay một người bán thịt giới thiệu, lọc tảng thịt bò và chế biến món pizza thịt kiểu Argentina, không liên quan đến nút thắt dây cắm trại."
+    },
+    {
+     "handle": "@GeniusKnotSkills",
+     "ly_do": "Video quay cận tay dùng một vòng dây cam luồn vào cờ lê để vặn con ốc trên miếng gỗ, không phải nút thắt dây cắm trại hay thử chịu lực."
+    }
+   ],
+   "loai_som": [
+    {
+     "cid": "UCa8uVJroadKWxLUGIem0RBQ",
+     "handle": "@victieworks",
+     "ly_do": "đã có TikTok @victieworks (Vic Tie Works, 41 follower, 26 video)"
+    },
+    {
+     "cid": "UC0V7t2jF3s3k3J5VnHE8xdg",
+     "handle": "@simplyknotted",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@simplyknotted_official"
+    },
+    {
+     "cid": "UCnObOlJnfzavDGfTE8ROoOA",
+     "handle": "@nasirknots5566",
+     "ly_do": "video thường dưới 3000 view (trung vị 1800)"
+    },
+    {
+     "cid": "UCgg5avjBYLxwkj1CBg2BZHw",
+     "handle": "@ropecafe",
+     "ly_do": "đã có TikTok @ropecafe (RopeCafe, 72 follower, 22 video)"
+    },
+    {
+     "cid": "UCmT69Nr6zmp4DMW3IZee6zw",
+     "handle": "@thebearessentials",
+     "ly_do": "đã có TikTok @thebearessentials (The Bear Essentials, 763700 follower, 107 video)"
+    },
+    {
+     "cid": "UCBH1e2FVK5mWp1vvN8fWTmw",
+     "handle": "@ucogear",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@theucogear"
+    },
+    {
+     "cid": "UCN0W1Hb-99pRkpmSDsd-G-g",
+     "handle": "@upcrafts13",
+     "ly_do": "đã có TikTok @upcrafts (Life Hacks and Experiments, 7989 follower, 19 video)"
+    },
+    {
+     "cid": "UC0V7t2jF3s3k3J5VnHE8xdg",
+     "handle": "@SimplyKnotted",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@simplyknotted_official"
+    },
+    {
+     "cid": "UCYPPIuNHC91jALxznLr3j8w",
+     "handle": "@kembaraalas",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@kembaraalas"
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCw4vU09LL0LW8ghxnmyRRBQ",
+     "handle": "@knotforgex",
+     "ten": "@knotforgex",
+     "sub": 1990,
+     "trung_vi": 27000,
+     "khac_de": "Chưa có cảnh thử chịu lực mạnh, video rất ngắn khoảng 5 giây.",
+     "diem": 5.5,
+     "ngach": "nut that day / knot tying",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cận hai tay lồng hai vòng dây xanh và trắng vào cọc gỗ rồi siết chặt để buộc.",
+      "Thấy rõ hai tay thắt nút dây thừng xanh quanh một con ốc trên thân gỗ, khớp với chủ đề nút thắt dây quay cận tay."
+     ]
+    },
+    {
+     "cid": "UCA9wD5t_MkSNmkN-MJlshNA",
+     "handle": "@YanKnot21",
+     "ten": "@YanKnot21",
+     "sub": 11200,
+     "trung_vi": 6200,
+     "khac_de": "Thực hiện trên xe máy thay vì đồ cắm trại, chỉ kéo thử nhẹ không thử chịu lực mạnh.",
+     "diem": 5.5,
+     "ngach": "nut that day thuc dung",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cận tay thao tác buộc nút thắt dây màu vàng vào khung xe máy rồi kéo thử độ chắc.",
+      "Video quay cận hai tay thắt nút dây đỏ quanh cành cây ngoài trời và kéo siết hai đầu dây."
+     ],
+     "vuong_nhe": [
+      "view vừa (3900 mỗi bài)"
+     ]
+    },
+    {
+     "cid": "UCT4fiy-XHl9OKAGPwRvJ6cA",
+     "handle": "@DIYKnot25",
+     "ten": "@DIYKnot25",
+     "sub": 42400,
+     "trung_vi": 33500,
+     "khac_de": "Không có đoạn thử chịu lực sau khi thắt nút.",
+     "diem": 5.0,
+     "ngach": "nut that day",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cận hai bàn tay thắt nút dây màu xanh quanh thân tre giống đúng kiểu nút thắt dây thực dụng.",
+      "Video quay cận hai bàn tay thắt nút dây xanh quanh cột tre theo kiểu nút siết thực dụng."
+     ]
+    },
+    {
+     "cid": "UCqW1WKjKKm4bnWhmpUqgFHA",
+     "handle": "@ROPE-FAMILY",
+     "ten": "@ROPE-FAMILY",
+     "sub": 1740,
+     "trung_vi": 31000,
+     "khac_de": "Video rất ngắn, chưa có cảnh thử chịu lực nặng rõ ràng.",
+     "diem": 5.0,
+     "ngach": "nút thắt dây",
+     "de_gay": "",
+     "bang_chung": [
+      "Quay cận hai tay dùng dây vàng và đỏ thực hiện nút nối quanh cọc gỗ rồi kéo căng.",
+      "Thấy rõ hai tay thắt nút dây cam vào cọc tre ngoài trời ở góc quay cận."
+     ]
+    },
+    {
+     "cid": "UCuySwOn4yqRIMFiSl9pWQ3A",
+     "handle": "@knotforlife",
+     "ten": "@knotforlife",
+     "sub": 1360,
+     "trung_vi": 14000,
+     "khac_de": "dùng dây nilon làm vườn thay vì dây cắm trại, chưa có cảnh thử chịu lực",
+     "diem": 5.5,
+     "ngach": "nút thắt dây cố định cọc tre",
+     "de_gay": "",
+     "bang_chung": [
+      "Quay cận đôi tay buộc nút dây nilon xanh cố định hai thanh tre bắt chéo trước chậu cây, đúng kiểu hướng dẫn nút thắt thực dụng nhưng chưa có đoạn thử chịu lực.",
+      "Thấy rõ hai tay quay cận cảnh đang thắt một nút dây màu đen trắng quanh chiếc đinh đóng trên mặt gỗ."
+     ],
+     "vuong_nhe": [
+      "có TikTok cùng tên gần như bỏ trống: @knotforlife (knotforlife, 149 follower, 4 video)"
+     ]
+    },
+    {
+     "cid": "UC6qYf6RzI5Oy2sfTVr7mzew",
+     "handle": "@knotheaven",
+     "ten": "@knotheaven",
+     "sub": 4190,
+     "trung_vi": 22500,
+     "khac_de": "Chưa có cảnh thử chịu lực sau khi thắt",
+     "diem": 5.5,
+     "ngach": "nut that day",
+     "de_gay": "",
+     "bang_chung": [
+      "Cận cảnh tay thắt nút dây dù quanh con bu-lông kẹp trên ê-tô xanh đúng chủ đề nút thắt thực dụng.",
+      "Video quay cận đôi tay thao tác thắt khóa dây thừng vào cọc tre trên bãi cỏ rồi kéo siết lại."
+     ]
+    },
+    {
+     "cid": "UCUUDv8OCzPSGWfaZVXZEr6g",
+     "handle": "@eos_outdoors",
+     "ten": "@eos_outdoors",
+     "sub": 2750,
+     "trung_vi": 6000,
+     "khac_de": "Không có cảnh thử chịu lực",
+     "diem": 5.0,
+     "ngach": "nút thắt dây cắm trại",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cận hai tay hướng dẫn thắt nút Highwayman's Hitch trên cột kim loại, đúng chủ đề nút thắt dây cắm trại nhưng thiếu cảnh thử chịu lực.",
+      "Video quay cận cảnh hai tay thắt nút Soft Prusik bằng dây xanh đỏ quanh dây nâu, khớp chủ đề nút thắt thực dụng nhưng chỉ kéo siết nhẹ chứ chưa thử chịu lực rõ."
+     ]
+    },
+    {
+     "cid": "UCtYZeYhbh0kEDCCFrpLjx6Q",
+     "handle": "@DuKnot",
+     "ten": "@DuKnot",
+     "sub": 1950,
+     "trung_vi": 14500,
+     "khac_de": "Không có đoạn thử chịu lực rõ ràng sau khi siết dây.",
+     "diem": 6.0,
+     "ngach": "nut that day buoc cui",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cận hai tay thắt nút dây màu xanh để buộc chặt bó củi trên mặt đất.",
+      "Video quay cận tay thao tác thắt nối hai sợi dây xanh và đỏ bên gốc cây ngoài trời, đúng chủ đề nút thắt dây cắm trại."
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UC8EmmjXlbxWKSMsTeTreojg",
+     "handle": "@RopeKnots72",
+     "ten": "@RopeKnots72",
+     "sub": 2820,
+     "trung_vi": 27500,
+     "khac_de": "Chỉ kéo nhẹ để trượt thử nút dây, chưa thử chịu lực nặng.",
+     "diem": 6.0,
+     "ngach": "nút thắt dây",
+     "de_gay": "",
+     "bang_chung": [
+      "Đôi tay thao tác cận cảnh thắt nút dây trượt màu xanh và kéo siết nút ở cuối video.",
+      "Video quay cận hai tay thắt nút dây xanh ngoài trời và kéo căng vòng dây ở cuối, đúng chủ đề nút thắt cắm trại."
+     ],
+     "ly_do": "đã có TikTok @rope.knots (72,800 follow)"
+    },
+    {
+     "cid": "UCOtTKyd1M47W47jFdecfEww",
+     "handle": "@No1Ropemaster",
+     "ten": "@No1Ropemaster",
+     "sub": 5620,
+     "trung_vi": 5250,
+     "khac_de": "Không có cảnh thử chịu lực của nút thắt.",
+     "diem": 5.5,
+     "ngach": "nut that day",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cận cảnh đôi tay thắt nút dây thừng vào vòng kim loại trên thân cây ngoài trời.",
+      "Video quay cận cảnh tay dùng dây đỏ và cờ lê thực hiện mẹo móc/thắt dây vào đinh trên thân cây."
+     ],
+     "ly_do": "đã có TikTok @bethe.ropemaster (12,000 follow)"
+    }
+   ],
+   "ngoai_de": [
+    {
+     "cid": "UCXSVZTsqJn5JjN0h5q5_B_Q",
+     "handle": "@coalcracker",
+     "ten": "@coalcracker",
+     "sub": null,
+     "trung_vi": 5900,
+     "ly_do": "Video quay người đàn ông hướng dẫn làm bộ kim chỉ khâu vá cuộn bằng da lộn, không phải hướng dẫn nút thắt dây cắm trại hay thử chịu lực."
+    },
+    {
+     "cid": "UCTXzIqvVECRuGd-GH0JCboQ",
+     "handle": "@RopeWork101",
+     "ten": "@RopeWork101",
+     "sub": null,
+     "trung_vi": 27000,
+     "ly_do": "Video quay cảnh hút xăng xe máy bằng chai nhựa tự chế, hoàn toàn không phải nút thắt dây cắm trại."
+    },
+    {
+     "cid": "UCw7spyu7FvqEXnZgooifl2g",
+     "handle": "@knotsinlife",
+     "ten": "@knotsinlife",
+     "sub": null,
+     "trung_vi": 8350,
+     "ly_do": "Video quay cận cảnh dùng kìm mũi nhọn nối chỉ khâu trên vải đỏ, không phải nút thắt dây cắm trại và không có thử chịu lực."
+    },
+    {
+     "cid": "UCKcTjHwCmaGYrutySF6KH3Q",
+     "handle": "@lewisofsunningdale",
+     "ten": "@lewisofsunningdale",
+     "sub": null,
+     "trung_vi": 1100000,
+     "ly_do": "Video quay một người bán thịt giới thiệu, lọc tảng thịt bò và chế biến món pizza thịt kiểu Argentina, không liên quan đến nút thắt dây cắm trại."
+    },
+    {
+     "cid": "UCw4rpY1i0QhWRa3OETaukkw",
+     "handle": "@GeniusKnotSkills",
+     "ten": "@GeniusKnotSkills",
+     "sub": null,
+     "trung_vi": 4050,
+     "ly_do": "Video quay cận tay dùng một vòng dây cam luồn vào cờ lê để vặn con ốc trên miếng gỗ, không phải nút thắt dây cắm trại hay thử chịu lực."
+    }
+   ],
+   "bai_hoc": {
+    "tom_tat": "Ngách nút thắt dây cắm trại rất hợp làm nội dung không lộ mặt: nhiều kênh đạt chuẩn, chưa có TikTok như Yan Knot, DIY Knot, ROPE FAMILY (chỉ 1.740 người đăng ký nhưng trung vị 31.375 lượt xem), Knot Heaven, Knot for Life và Rope Work. Công thức nổi bật là Shorts 5–15 giây, không lời thoại, quay cận hai tay thao tác trên dây tương phản màu rõ và kết thúc bằng cú kéo thử lực kèm âm thanh ASMR hoặc hiệu ứng. Tuy nhiên bằng chứng hiện còn mỏng vì mới xem kỹ 2 video thực tế và một số kênh lớn mới phát hiện (Rope Knot Master, Hand Knot Tips, Knotting Knots, KNOT TYING, Kayla knots, knotsToday) chưa kịp kiểm định.",
+    "cong_thuc": [
+     {
+      "ten": "Shorts 10–15 giây, không lời thoại, kéo thử lực cuối bài",
+      "vi_sao": "Vào thẳng cảnh hai bàn tay thắt nút từ giây đầu tiên, không intro; thao tác gọn, dễ nhìn theo và kết bằng cú kéo/búng thử độ căng kèm âm thanh hiệu ứng (pop, whoosh, tiếng kéo dây, tiếng ding) và dấu xác nhận, giúp giữ người xem hết clip ngắn. Riêng Yan Knot đạt 1.830.381 lượt xem (~1.705 lượt xem/giờ) cho video buộc d",
+      "vi_du": [
+       {
+        "id": "74v3SArEwxk",
+        "ten": "Must-Know! The Safest Tent Rope Knots for Camping 👍🏻 #knot #outdoor #camping #sh",
+        "view": 1830381
+       },
+       {
+        "id": "PeAnFoTUipQ",
+        "ten": "Simple Locking Hitch on Wood Poles! Red & White Rope Trick 🔴⚪🪵",
+        "view": 87122
+       }
+      ]
+     },
+     {
+      "ten": "Nút buộc chịu lực ngắn gọn 10–25 giây (Trucker's Hitch, Constrictor Hitch)",
+      "vi_sao": "Nhấn mạnh vào độ chắc chắn khi chịu căng và dễ tháo, đúng nhu cầu thực dụng ngoài trời. Dữ liệu lượt xem cao cho thấy Perry Trees đạt 108.244.037 lượt xem với video dài 10 giây và Rope Work (đã đạt kiểm định) đạt 7.905.091 lượt xem với video dài 25 giây, nhưng hai video này chưa được xem kỹ bên trong nên cần kiểm chứng",
+      "vi_du": [
+       {
+        "id": "mM266AMaEMg",
+        "ten": "Constrictor hitch under tension #Not #Rope #Outdoors #Skills #Camping ￼",
+        "view": 108244037
+       },
+       {
+        "id": "zr9XOyMLWYI",
+        "ten": "BEST Trucker's Hitch - Simple Tension System - Easy to Tie and Untie!!!",
+        "view": 7905091
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Buộc dây lều và cọc cắm trại ngoài trời (như Yan Knot và Knot for Life chuyên buộc cố định cọc tre, có bối cảnh nền đất thực tế dễ hiểu ngay từ giây đầu).",
+     "Buộc thanh gỗ và buộc củi dã ngoại (gồm dạng khóa thanh gỗ ngang dùng dây tương phản màu đỏ trắng và hướng dẫn buộc củi từ kênh đạt chuẩn DuKnot).",
+     "Shorts siêu ngắn 5–12 giây quay cận tay không lời thoại (mô hình của ROPE FAMILY đạt 30/30 bài là Shorts với trung vị 31.375 lượt xem dù kênh nhỏ).",
+     "Nút thắt thực dụng dễ buộc dễ tháo, nhấn mạnh hệ thống tạo lực căng như Trucker's Hitch (đã chứng minh hút người xem trên Rope Work với 7.905.091 lượt xem)."
+    ],
+    "nen_tranh": [
+     "Các kênh nút thắt lớn nhưng đã có TikTok (ví dụ The Bear Essentials 763.700 người theo dõi dù video tới 14.824.888 lượt xem; Simply Knotted, Vic Tie Works, RopeKnots72 72.800 người theo dõi, No1Ropemaster 12.000 người theo dõi, upcrafts13, ropecafe, ucogear, kembaraalas) vì rủi ro trùng nguồn và bản quyền.",
+     "Kênh lượt xem thấp hoặc không đủ chuẩn (như nasirknots5566 trung vị chỉ 1.800 lượt xem, dưới ngưỡng 3.000) và nhóm kênh thuộc khu vực bị loại (KNOTS FACTORY, KNOTS 313, Life Skills) dù có video đạt vài triệu lượt xem.",
+     "Bắt chước vội các video triệu lượt xem lệch ngách (xây nhà đá, làm cung tre, trượt tuyết, xếp hạng meme, làm bánh) hoặc các kênh nút thắt chưa kiểm định xong (Rope Knot Master, Hand Knot Tips, Knotting Knots, KNOT TYING, Kayla knots, knotsToday) trước khi xác nhận không có TikTok."
+    ],
+    "so": {
+     "video": 471,
+     "kenh": 374,
+     "xem": 2,
+     "viec": 25
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UCzbO4FKFhMqwb81fujSPY7A",
+     "handle": "@RopePoint"
+    },
+    {
+     "cid": "UCRMKwy8x7FJSoimJOGL_gTw",
+     "handle": "@RopeUsers"
+    }
+   ],
+   "xong_luc": "2026-12-29T23:27:06"
   }
  ]
 }

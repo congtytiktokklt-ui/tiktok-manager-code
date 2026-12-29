@@ -3686,43 +3686,43 @@
  ],
  "UCZFjYOyCdMxbt59vZNuqBpw": [
   "giu",
-  null,
-  "Gemini AI (0.9): TikTok account belongs to DeAndre Brown, completely different person from Derren Brown."
+  "@imdrebrown",
+  "Gemini AI (0.9): Different names (Derren Brown vs DeAndre Brown)."
  ],
  "UCC2ZNfG9LJcNz71N2OtKaGQ": [
   "bo",
   "@ashalkk",
-  "Gemini AI (0.9): Matching YouTube handle and bio link"
+  "Gemini AI (0.9): Bio links to Youtube/Twitch AshAlk which matches Kash World / Ash."
  ],
  "UC4YOBmzRey4X3lLCjhw3UaQ": [
   "bo",
   "@blackscoutsurviva",
-  "Gemini AI (0.9): Matching name and YouTube reference in bio"
+  "Gemini AI (0.9): Username and content match BlackScoutSurvival."
  ],
  "UCp1tsmksyf6TgKFMdt8-05Q": [
   "giu",
-  null,
-  "Gemini AI (0.9): TikTok accounts belong to different creators"
+  "@simonjosephjavier",
+  "Gemini AI (0.9): Different creators/channels."
  ],
  "UCeenjjUm1ZM8NwXel5sd3pQ": [
   "bo",
   "@laurenthemortician",
-  "Gemini AI (0.9): Exact name and handle match"
+  "Gemini AI (1.0): Exact match for Lauren the Mortician."
  ],
  "UC1Y6NUPZnpG-H-H0WBlthdA": [
   "bo",
   "@beamishus",
-  "Gemini AI (0.9): Matching brand name Beamish"
+  "Gemini AI (0.9): Matches Beamish DIY brand."
  ],
  "UCnrl_NbcPvJxXVWWLdTrqDQ": [
   "bo",
   "@caroline_easom",
-  "Gemini AI (0.9): Matching name and profession"
+  "Gemini AI (0.95): Exact match for Caroline Easom."
  ],
  "UCynLtJ9E2c34bui4ON0ovGw": [
   "giu",
-  null,
-  "Gemini AI (0.9): TikTok accounts belong to MrBeast and Stumble Guys, unrelated"
+  "@mrbeast",
+  "Gemini AI (0.9): MrBeast is unrelated to Mr Tumble."
  ],
  "UC_6AWK9Aaow1DeRK_ae3XWg": [
   "bo",
@@ -3732,7 +3732,7 @@
  "UCf4Wh9mMVbYsu5JoAOeKZfg": [
   "bo",
   "@mrhewes",
-  "Gemini AI (0.9): Bio points directly to YouTube channel MrHewes"
+  "Gemini AI (0.95): Bio explicitly mentions YouTube Channel MrHewes."
  ],
  "UCw3YzdQBHCSZiMkpClvNGig": [
   "giu",
@@ -3741,18 +3741,18 @@
  ],
  "UCaym_d6VTGkOvfFXA-st2YA": [
   "giu",
-  null,
-  "Gemini AI (0.9): TikTok is the official Roblox account, not the YouTuber"
+  "@roblox",
+  "Gemini AI (0.9): Roblox official is not SloppyJoe channel."
  ],
  "UCij5Ob2s3By69sjXd_URnew": [
   "bo",
   "@joeysaf",
-  "Gemini AI (0.9): Exact handle match"
+  "Gemini AI (0.95): Exact match for Joeysaf."
  ],
  "UCP9w-Mv4RQ5rGnUog7aWlkQ": [
   "bo",
   "@socomathlete",
-  "Gemini AI (0.9): Exact brand name match"
+  "Gemini AI (0.95): Exact match for SOCOM Athlete."
  ],
  "UCWkDJ0y7Ez8-XvpbB867kng": [
   "giu",
@@ -3768,5 +3768,50 @@
   "bo",
   "@themarioadrion",
   "Gemini AI (0.9): Matching name and description of German comedian in America"
+ ],
+ "UCOJoVxLq7zHBaC09QI2QomA": [
+  "bo",
+  "@sunsolotl",
+  "Gemini AI (0.95): TikTok handle matches YouTube name, and the bio mentions making edits of internet moments which alig"
+ ],
+ "UCRLH0ebTuhHYbGyAiCSfMsQ": [
+  "bo",
+  "@legendaryjay_",
+  "Gemini AI (0.95): Both channels feature the same name 'Legendary Jay', have a large verified audience, and share ident"
+ ],
+ "UCBziEXlAj8OFu3veCFZDjOw": [
+  "giu",
+  null,
+  "Gemini AI (0.95): The YouTube channel focuses on food/cooking experiments and reaction content, while the identified T"
+ ],
+ "UCwMoqTkLMdQX5QTBOlFMw1A": [
+  "bo",
+  "@mkjeans0",
+  "Gemini AI (0.95): TikTok bio explicitly mentions YouTube: MKJEANS and shares the same sewing content."
+ ],
+ "UCk9bd-3jOHsS77leTjoKHoQ": [
+  "bo",
+  "@eye_spyofficial",
+  "Gemini AI (0.85): The TikTok account name and handle match the YouTube channel name 'EyeSpy', and the content themes ("
+ ],
+ "UCTOFz7NDtsMHjeOzBbJfd8w": [
+  "bo",
+  "@incheon_rinrin",
+  "Gemini AI (0.9): Tên và nội dung TikTok trùng khớp với chủ đề giới thiệu quán ăn, địa phương của kênh YouTube 세계린린."
+ ],
+ "UCA9wD5t_MkSNmkN-MJlshNA": [
+  "giu",
+  null,
+  "Gemini AI (0.95): YT is outdoor rope knots (Yan Knot); TikTok is handmade yarn crafts (yarnn_knots)"
+ ],
+ "UCqW1WKjKKm4bnWhmpUqgFHA": [
+  "giu",
+  null,
+  "Gemini AI (0.99): YT is a small knot-tying DIY channel; TikTok is a verified 5.2M-follower family/parenting creator."
+ ],
+ "UCUUDv8OCzPSGWfaZVXZEr6g": [
+  "giu",
+  null,
+  "Gemini AI (0.98): YT is a small knot-tying outdoors channel while TikTok @eos is the verified major brand eos Products"
  ]
 }

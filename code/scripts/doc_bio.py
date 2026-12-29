@@ -7,7 +7,7 @@ Dùng (hoặc chạy cả lượt bằng scripts/quet_hang_ngay.py):
       python -X utf8 scripts/doc_bio.py <tệp json [{pid, uid}]> <tệp kết quả jsonl>
       python -X utf8 scripts/doc_bio.py --dong                                 # đóng Chrome profile đọc + in danh sách còn mở
       (tạo tệp vào: scripts/lap_ds_quet_follower.py hoặc python -X utf8 scripts/dem_ho_so.py --ghi-ds-bio <tệp>)"""
-import sys, os, json, time, sqlite3, unicodedata
+import sys, os, json, time, glob, re, sqlite3, unicodedata
 sys.stdout.reconfigure(encoding="utf-8")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from mcp import may
@@ -67,6 +67,8 @@ def mo_trinh_duyet(doc):
 
 MA_TAM = (None, 0, 100004)   # khong co uid ma ma nay = loi thoang qua (28/12: 100004 o nick van dang bai deu), khong phai nick chet
 CHO_THU_LAI = (10, 30)       # giay cho truoc lan thu lai 1, 2
+NGHI_0_TU = 5                # 29/12: lan truoc co >= ngan nay fl ma nay doc ra 0 = nghi TikTok tra sai → doc lai cuoi luot
+CHO_VONG_0 = (5, 60)         # giay cho truoc vong doc lai 1, 2
 
 
 def _doc_duoc(v):
@@ -90,6 +92,51 @@ def _doc_1(doc, uid):
             if not _qua_gio(exc): raise
         if cho: print("  thử lại", uid, "sau", cho, "giây"); time.sleep(cho)
     return v
+
+
+def _dong(tep):
+    """{pid: dong cuoi doc duoc that}. Dong hong thi bo qua."""
+    kq = {}
+    with open(tep, encoding="utf-8") as f:
+        for l in f:
+            try: x = json.loads(l)
+            except ValueError: continue
+            if isinstance(x, dict) and "pid" in x and _doc_duoc(x): kq[x["pid"]] = x
+    return kq
+
+
+def _fl_truoc(ra):
+    """{pid: fl > 0 gan nhat} tu 3 lan quet truoc trong cung thu muc (lan truoc cung co the doc nham 0 nen bo so 0)."""
+    cac = [f for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(ra)), "quet_*.jsonl"))
+           if re.search(r"quet_\d{4}\.jsonl$", f) and os.path.abspath(f) != os.path.abspath(ra)]
+    kq = {}
+    for f in sorted(cac, key=os.path.getmtime)[-3:]:
+        kq.update({p: x["fl"] for p, x in _dong(f).items() if x.get("fl")})
+    return kq
+
+
+def doc_lai_so_0(ds, ra, doc):
+    """29/12: TikTok doi khi tra fl = 0 cho nick dang co follow (cac o khac van dung) → doc lai cuoi luot, ghi dong moi (dong sau thay dong truoc).
+    Doc lai van 0 thi giu 0. Loi o day KHONG lam hong luot quet."""
+    truoc, uid = _fl_truoc(ra), {x["pid"]: x["uid"] for x in ds}
+    nghi = [p for p, x in _dong(ra).items() if p in uid and x.get("fl") == 0 and truoc.get(p, 0) >= NGHI_0_TU]
+    if not nghi: return
+    print(f"ĐỌC LẠI {len(nghi)} nick tự nhiên về 0 follow:", nghi)
+    try:
+        for cho in CHO_VONG_0:
+            time.sleep(cho); con = []
+            for p in nghi:
+                v = _doc_1(doc, uid[p])
+                if isinstance(v, dict) and v.get("uid") and v.get("fl"):
+                    with open(ra, "a", encoding="utf-8") as f: f.write(json.dumps({"pid": p, "uid_db": uid[p], **v, "doc_lai_0": True}, ensure_ascii=False) + "\n")
+                    print(" ", p, uid[p], "0 →", v["fl"], f"(lần trước {truoc[p]})")
+                else: con.append(p)
+                time.sleep(2)
+            nghi = con
+            if not nghi: return
+        print("  vẫn 0 sau 2 lần đọc lại:", nghi)
+    except Exception as exc:
+        print("  chưa đọc lại hết (giữ số cũ):", str(exc)[:200])
 
 
 def quet(tep_ds, ra, doc):
@@ -116,8 +163,9 @@ def quet(tep_ds, ra, doc):
             loi_lien = 0 if ok else loi_lien + 1
             print(x["pid"], x["uid"], "→", (repr((v.get("sig") or "")[:50]) if ok else v))
             if loi_lien >= 3:
-                print("DỪNG: 3 lỗi liền (TikTok chặn?)"); break
+                print("DỪNG: 3 lỗi liền (TikTok chặn?)"); return
             time.sleep(2)
+    doc_lai_so_0(ds, ra, doc)
 
 
 if __name__ == "__main__":

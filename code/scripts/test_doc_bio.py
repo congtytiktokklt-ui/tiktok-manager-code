@@ -6,7 +6,7 @@ import doc_bio as db
 
 
 class T(unittest.TestCase):
-    def chay(self, tra_loi, da_co=(), so_nick=4):
+    def chay(self, tra_loi, da_co=(), so_nick=4, truoc=()):
         """tra_loi: {uid: [ket qua / Exception lan luot]}, het thi doc duoc."""
         goi = []
         def gia(ten, ts, timeout=0):
@@ -19,6 +19,7 @@ class T(unittest.TestCase):
             vao, ra = os.path.join(d, "a.json"), os.path.join(d, "b.jsonl")
             with open(vao, "w", encoding="utf-8") as f: json.dump([{"pid": i, "uid": f"n{i}"} for i in range(1, so_nick + 1)], f)
             with open(ra, "w", encoding="utf-8") as f: f.writelines(json.dumps(x) + "\n" for x in da_co)
+            with open(os.path.join(d, "quet_0101.jsonl"), "w", encoding="utf-8") as f: f.writelines(json.dumps(x) + "\n" for x in truoc)
             with mock.patch.object(db.may, "json_tool", gia), mock.patch.object(db.time, "sleep"), \
                  mock.patch.object(db, "_pid_da_ban", return_value=set()):
                 db.quet(vao, ra, 2)
@@ -43,6 +44,18 @@ class T(unittest.TestCase):
 
     def test_loi_khac_van_bao(self):
         with self.assertRaises(RuntimeError): self.chay({"n1": [RuntimeError("Không nối được Tiktok Manager")]})
+
+    def test_tu_nhien_ve_0_thi_doc_lai(self):
+        r0 = lambda u: {"uid": u, "code": 0, "fl": 0}
+        truoc = [{"pid": 1, "uid": "n1", "code": 0, "fl": 67}, {"pid": 2, "uid": "n2", "code": 0, "fl": 2}, {"pid": 3, "uid": "n3", "code": 0, "fl": 40}]
+        kq, goi = self.chay({"n1": [r0("n1"), {"uid": "n1", "code": 0, "fl": 71}], "n2": [r0("n2")], "n3": [r0("n3")] * 3}, truoc=truoc)
+        cuoi = {x["pid"]: x["fl"] for x in kq}
+        self.assertEqual(cuoi, {1: 71, 2: 0, 3: 0, 4: 5})
+        self.assertEqual([goi.count(u) for u in ("n1", "n2", "n3")], [2, 1, 3])
+
+    def test_doc_lai_loi_khong_hong_luot(self):
+        kq, _ = self.chay({"n1": [{"uid": "n1", "code": 0, "fl": 0}, RuntimeError("Không nối được")]}, truoc=[{"pid": 1, "uid": "n1", "code": 0, "fl": 67}])
+        self.assertEqual([x["fl"] for x in kq], [0, 5, 5, 5])
 
 
 if __name__ == "__main__":

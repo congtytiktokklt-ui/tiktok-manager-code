@@ -87,6 +87,18 @@ GMB.c={tb:'Máy bận'};assert.ok(gmThe(c).includes('Máy bận'));
 """
         r = subprocess.run(["node", "-"], input=ma, encoding="utf-8", capture_output=True, timeout=20); self.assertEqual(r.returncode, 0, r.stderr[:1500])
 
+    def test_hoi_gon(self):
+        """30/12: viec dang chay chi thay dung viec do; viec xong / viec moi thi phai lay ca trang."""
+        js = web_app.JS_NC; ham = "const gmChay=" + js.split("const gmChay=", 1)[1].split("\n", 1)[0] + "\nfunction gmGon" + js.split("function gmGon", 1)[1].split("function gmHoi", 1)[0]
+        ma = "const assert=require('node:assert/strict');" + ham + """
+const v=(t,tt,kq)=>({noi_dung:t,luc:'1',trang_thai:tt,ket_qua:kq}),m={hang_doi:[v('a','dang_chay','1'),v('b','xong','x')]};
+assert.ok(gmGon(m,[v('a','dang_chay','2')]));assert.equal(m.hang_doi[0].ket_qua,'2');assert.equal(m.hang_doi[1].ket_qua,'x');
+assert.ok(!gmGon(m,[]));assert.ok(!gmGon(m,[v('a','dang_chay','2'),v('c','cho','')]));assert.ok(!gmGon(m,[v('c','cho','')]));assert.ok(!gmGon({},[v('a','cho','')]));
+"""
+        r = subprocess.run(["node", "-"], input=ma, encoding="utf-8", capture_output=True, timeout=20); self.assertEqual(r.returncode, 0, r.stderr[:1500])
+        with patch.object(web_app, "_hang_doi_web", lambda: [{"trang_thai": "xong"}, {"trang_thai": "cho"}, {"trang_thai": "dang_chay"}]):
+            self.assertEqual([x["trang_thai"] for x in web_app.gemini_dang_chay()["chay"]], ["cho", "dang_chay"])
+
     def test_cu_phap_ca_trang(self):
         js = web_app.trang_nghien_cuu(True, False).decode().rsplit("<script>", 1)[1].split("</script>")[0]
         r = subprocess.run(["node", "--check", "-"], input=js, encoding="utf-8", capture_output=True); self.assertEqual(r.returncode, 0, r.stderr[:400])

@@ -93061,19 +93061,19 @@
   "handle": "@TrapSkill_1",
   "ten": "Trap Skills",
   "dat": true,
-  "diem": 7.0,
+  "diem": 6.5,
   "chu_de_lon": "meo vat / DIY",
-  "ngach_nho": "animal trap DIY",
+  "ngach_nho": "outdoor diy",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "The video immediately shows a clever, homemade cardboard trap mechanism being set up, which creates instant curiosity.",
-  "goi_y_caption": "This DIY trap is genius! 🐦📦 Would you try this? #diy #crafts #birds #survival #clever",
-  "ly_do": "Nội dung sáng tạo, dễ hiểu, không cần lời thoại và có tính tò mò cao, rất phù hợp để làm nội dung faceless.",
+  "hook_3s": "cardboard box trap setup",
+  "goi_y_caption": "Ingenious cardboard craft idea for outdoor DIY! #diy #outdoor",
+  "ly_do": "Video thủ công sáng tạo ngoài trời phù hợp để reup kiếm tương tác.",
   "gemini4": null,
   "nguoi_my": {
-   "diem": 4.0,
-   "ly_do": "Các bình luận chủ yếu là biểu tượng cảm xúc hoặc từ ngữ tiếng Anh rất ngắn, không đủ dữ kiện để xác định khu vực địa lý cụ thể.",
+   "diem": 3.0,
+   "ly_do": "Phần lớn bình luận là biểu tượng cảm xúc, từ ngắn gọn hoặc tiếng nước ngoài không rõ vùng miền.",
    "so_bl": 9
   },
   "khac_de": "",
@@ -93149,7 +93149,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-29T22:46:41"
+  "luc": "2026-12-29T22:45:22"
  },
  "UCOVeuCpqPwaPYIHADfnLZGg": {
   "cid": "UCOVeuCpqPwaPYIHADfnLZGg",
@@ -93158,13 +93158,13 @@
   "dat": true,
   "diem": 6.0,
   "chu_de_lon": "sinh ton / cau ca",
-  "ngach_nho": "fishing",
+  "ngach_nho": "cau ca thu cong",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "A man uses a unique, clever method to catch fish in a swampy area.",
-  "goi_y_caption": "This is a genius way to catch fish! 🎣 #fishing #clever #survival #outdoors",
-  "ly_do": "Video quay cảnh đánh bắt cá độc đáo, thu hút người xem tò mò.",
+  "hook_3s": "Nguoi dan ong dung dao va chai nhua de bat ca trong dam beo tay.",
+  "goi_y_caption": "Cach bat ca doc dao ngoai tu nhien #fishing #shorts",
+  "ly_do": "Video cau ca thu cong chan thuc, thu hut nguoi xem to mo.",
   "gemini4": null,
   "nguoi_my": {
    "diem": null,
@@ -93244,22 +93244,22 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-29T22:46:53"
+  "luc": "2026-12-29T22:45:37"
  },
  "UCsI1vDzt3Bw_l8y8UGKF0NQ": {
   "cid": "UCsI1vDzt3Bw_l8y8UGKF0NQ",
   "handle": "@faizshort-1",
   "ten": "faiz short ",
   "dat": true,
-  "diem": 7.0,
+  "diem": 6.5,
   "chu_de_lon": "meo vat / DIY",
   "ngach_nho": "life hacks",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "The video starts with a relatable problem of dropping soap in a river, immediately followed by a creative DIY solution.",
-  "goi_y_caption": "Never lose your soap in the river again! 🧼✨ #lifehacks #diy #camping #survivalhacks #clever",
-  "ly_do": "Video có nội dung mẹo vặt sáng tạo, dễ hiểu, không cần lời thoại và có tính giải trí cao.",
+  "hook_3s": "Thanh niên lúng túng khi làm rơi cục xà phòng xuống nước ở bờ sông.",
+  "goi_y_caption": "DIY liquid soap pouches for outdoor survival! Clever hack. #diy #survival #lifehacks",
+  "ly_do": "Video DIY mẹo vặt sinh tồn ngoài tự nhiên dễ thu hút người xem.",
   "gemini4": null,
   "nguoi_my": {
    "diem": null,
@@ -93337,7 +93337,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-29T22:47:11"
+  "luc": "2026-12-29T22:47:50"
  },
  "UCyY5JEBZBcxVv59mvocngMw": {
   "cid": "UCyY5JEBZBcxVv59mvocngMw",
@@ -93352,9 +93352,9 @@
   "vi_pham": [
    "non-English spoken content required to understand"
   ],
-  "hook_3s": "Video bắt đầu bằng cảnh đổ chuối xuống cầu thang, gây tò mò nhưng không đủ hấp dẫn.",
-  "goi_y_caption": "Bạn có bao giờ nghĩ chuối có thể làm món này không? 🍌🤔 #cooking #foodhacks #banana",
-  "ly_do": "Nội dung video là một tiểu phẩm hài dàn dựng về nấu ăn, không phù hợp với phong cách kênh faceless US vì quá dài dòng và không có tính viral cao.",
+  "hook_3s": "Video bắt đầu bằng cảnh đổ bỏ chuối, không đủ hấp dẫn để giữ chân người xem.",
+  "goi_y_caption": "Cách biến chuối hỏng thành món ăn lạ mắt! Bạn có dám thử không? #cooking #food #banana",
+  "ly_do": "Nội dung video là dàn dựng, không thực tế và không có giá trị giáo dục hay giải trí cao cho người xem TikTok.",
   "gemini4": null,
   "nguoi_my": null,
   "khac_de": "",
@@ -93430,7 +93430,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-29T22:48:31"
+  "luc": "2026-12-29T22:48:17"
  },
  "UCaFMj_hvZo1J_-DSIdhqb_g": {
   "cid": "UCaFMj_hvZo1J_-DSIdhqb_g",
@@ -93443,13 +93443,13 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "The video starts with a woman and her dog in a tree, immediately creating curiosity about their situation.",
-  "goi_y_caption": "Survival skills in the jungle with my best friend! 🌲🐕 #bushcraft #survival #germanshepherd #jungleadventure",
+  "hook_3s": "A woman and her German Shepherd hunting in the jungle.",
+  "goi_y_caption": "Survival skills with my best friend! 🌲🐕 #bushcraft #survival #germanshepherd #jungleadventure",
   "ly_do": "Cảnh cắt từ phim hoặc chương trình truyền hình.",
   "gemini4": null,
   "nguoi_my": null,
   "khac_de": "",
-  "de_gay": "Đây là cảnh quay từ phim hoặc video quảng cáo chuyên nghiệp, có khả năng bị hạn chế do bản quyền nếu không có bình luận hoặc chỉnh sửa đáng kể.",
+  "de_gay": "Đây là cảnh quay từ phim hoặc chương trình truyền hình chuyên nghiệp, có thể bị hạn chế bản quyền nếu không có bình luận hoặc chỉnh sửa đáng kể.",
   "luat": 2812,
   "videos": [
    {
@@ -93521,7 +93521,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-29T22:48:44"
+  "luc": "2026-12-29T22:48:25"
  },
  "UCQhVdxquZ9CCpxm3qRF3h8Q": {
   "cid": "UCQhVdxquZ9CCpxm3qRF3h8Q",
@@ -93534,9 +93534,9 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "The video starts with a hand picking up a candy from the grass, creating immediate curiosity.",
-  "goi_y_caption": "Found a sweet surprise in the grass! 🍬✨ #candy #surprise #satisfying #snacktime",
-  "ly_do": "Video ngắn gọn, tập trung vào hành động mở kẹo, phù hợp với xu hướng nội dung giải trí nhẹ nhàng trên TikTok.",
+  "hook_3s": "The video starts with a close-up of a hand picking up a candy from the grass, creating immediate curiosity.",
+  "goi_y_caption": "Found a hidden treasure in the grass! 🍬✨ #candy #pulse #asmr #satisfying #snack",
+  "ly_do": "Video ngắn gọn, tập trung vào trải nghiệm mở kẹo, phù hợp với xu hướng nội dung ASMR trên TikTok.",
   "gemini4": null,
   "nguoi_my": {
    "diem": null,
@@ -93612,7 +93612,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-29T22:49:03"
+  "luc": "2026-12-29T22:48:39"
  },
  "UCYZHxScjkdyayeaoTVZeswQ": {
   "cid": "UCYZHxScjkdyayeaoTVZeswQ",
@@ -93621,17 +93621,17 @@
   "dat": true,
   "diem": 7.0,
   "chu_de_lon": "quan su",
-  "ngach_nho": "EDC gear review",
+  "ngach_nho": "everyday carry gear",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "The video immediately shows the tool in action, which is visually engaging for EDC enthusiasts.",
-  "goi_y_caption": "The ultimate multi-tool for any situation. 🛠️🔥 #Leatherman #EDC #SurvivalGear #Tactical #CampingEssentials",
-  "ly_do": "Video giới thiệu sản phẩm thực tế, hình ảnh rõ nét, phù hợp với thị hiếu người xem yêu thích đồ công nghệ và sinh tồn.",
+  "hook_3s": "The video immediately shows the tool in action, creating curiosity about its functionality.",
+  "goi_y_caption": "The ultimate multi-tool for any situation. 🛠️🔥 #Leatherman #EverydayCarry #SurvivalGear #Tactical #CampingEssentials",
+  "ly_do": "Video giới thiệu sản phẩm thực tế, hữu ích và thu hút người xem quan tâm đến đồ dùng sinh tồn.",
   "gemini4": null,
   "nguoi_my": {
    "diem": 7.0,
-   "ly_do": "Người xem sử dụng tiếng Anh tự nhiên, thảo luận về giá cả bằng USD và các thuật ngữ EDC phổ biến tại Mỹ.",
+   "ly_do": "Người dùng sử dụng tiếng Anh tự nhiên, nhắc đến đơn vị tiền tệ USD và các thuật ngữ phổ biến ở Mỹ như EDC.",
    "so_bl": 23
   },
   "khac_de": "",
@@ -93703,7 +93703,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-29T22:49:24"
+  "luc": "2026-12-29T22:48:55"
  },
  "UCVtdnoZ0bqpqXVB8WOJYpsQ": {
   "cid": "UCVtdnoZ0bqpqXVB8WOJYpsQ",
@@ -96229,5 +96229,827 @@
     "hook": "Quay cận tay bắt đầu thắt nút dây xanh lên bó củi ngay giây đầu tiên"
    }
   }
+ },
+ "UCFTQBOC71Tisa6e5Te7cyJA": {
+  "cid": "UCFTQBOC71Tisa6e5Te7cyJA",
+  "handle": "@silentexperiment2",
+  "ten": "Silent Experiment",
+  "dat": true,
+  "diem": 6.0,
+  "chu_de_lon": "satisfying",
+  "ngach_nho": "satisfying test",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Thử nghiệm đặt các ốc vít lên khăn giấy thấm nước trên mặt chậu nước.",
+  "goi_y_caption": "Thử thách độ bền của khăn giấy khi chịu tải trọng vật nặng trên mặt nước! 😳 #satisfying #shorts",
+  "ly_do": "Video thử nghiệm satisfying ngắn gọn, hình ảnh rõ ràng và không có vi phạm chính sách.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Clip thử nghiệm giấy ăn ướt trên nước đơn giản, dễ hiểu, không có vi phạm hay watermark.",
+   "diem": 5,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "nguoi_my": {
+   "diem": null,
+   "ly_do": "chỉ đọc được 1 bình luận",
+   "so_bl": 1
+  },
+  "khac_de": "",
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "satisfying test",
+    "kieu_noi_dung": "asmr",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Thử nghiệm đặt các ốc vít lên khăn giấy thấm nước trên mặt chậu nước.",
+    "goi_y_caption": "Thử thách độ bền của khăn giấy khi chịu tải trọng vật nặng trên mặt nước! 😳 #satisfying #shorts",
+    "ly_do": "Video thử nghiệm satisfying ngắn gọn, hình ảnh rõ ràng và không có vi phạm chính sách.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=uhfdXiUHY88",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "science experiment satisfying",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Thử nghiệm đặt dao lên giấy ăn trên mặt nước",
+    "goi_y_caption": "Thử thách độ bền của giấy ăn trên mặt nước cùng con dao sắc! #satisfying #experiment #shorts",
+    "ly_do": "Video thử nghiệm vật lý đơn giản và trực quan, rất phù hợp để reupload trên TikTok.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=ld9loPY01pQ",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-29T23:30:15"
+ },
+ "UCZtBP8NWNbeFROpXaACZqMA": {
+  "cid": "UCZtBP8NWNbeFROpXaACZqMA",
+  "handle": "@depthnova",
+  "ten": "DepthNova",
+  "dat": false,
+  "diem": 5.5,
+  "chu_de_lon": "hai",
+  "ngach_nho": "funny corporate rivalry meme",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Meme so sánh tủ lạnh của Coca-Cola và khuôn đá của Pepsi với phản ứng hài hước.",
+  "goi_y_caption": "Khi đối thủ chơi lớn và cái kết cười xỉu 😂 #funny #coca #pepsi",
+  "ly_do": "Cảnh cắt từ phim hoặc chương trình truyền hình.",
+  "gemini4": null,
+  "nguoi_my": null,
+  "khac_de": "",
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": true,
+    "chu_de_lon": "hai",
+    "ngach_nho": "funny corporate rivalry meme",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Meme so sánh tủ lạnh của Coca-Cola và khuôn đá của Pepsi với phản ứng hài hước.",
+    "goi_y_caption": "Khi đối thủ chơi lớn và cái kết cười xỉu 😂 #funny #coca #pepsi",
+    "ly_do": "Video meme hài hước giải trí tốt, không vi phạm tiêu chuẩn.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=SIzg6zPOXjg",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 5,
+    "cat_phim_tv": false,
+    "chu_de_lon": "hai",
+    "ngach_nho": "funny animal toy ASMR",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Chiếc xe đồ chơi lăn trên thanh xylophone tạo ra âm thanh thú vị.",
+    "goi_y_caption": "Âm thanh vui nhộn từ chiếc xylophone đồ chơi! 🎵",
+    "ly_do": "Video giải trí nhẹ nhàng với đồ chơi và hiệu ứng âm thanh vui tươi, phù hợp làm nội dung ngắn.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=5Uug81GattA",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-29T23:30:46"
+ },
+ "UC9eg0JegB03LZ7bNBOh3Qyg": {
+  "cid": "UC9eg0JegB03LZ7bNBOh3Qyg",
+  "handle": "@satisfying_layers00",
+  "ten": "Stack Until It Sinks ASMR",
+  "dat": true,
+  "diem": 6.0,
+  "chu_de_lon": "satisfying",
+  "ngach_nho": "toy experiment challenge",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Thả cá mập nhựa xuống nước thử thách số lượng khăn giấy.",
+  "goi_y_caption": "Shark vs tissues challenge! 🦈",
+  "ly_do": "Video thử thách đồ chơi thí nghiệm phù hợp đăng kênh TikTok faceless.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video đơn giản quay cảnh chích nổ bóng bay thả vịt vàng xuống nước, ánh sáng hơi tối và nội dung bình thường.",
+   "diem": 4,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "nguoi_my": {
+   "diem": null,
+   "ly_do": "chỉ đọc được 2 bình luận",
+   "so_bl": 2
+  },
+  "khac_de": "",
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "toy experiment challenge",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Thả cá mập nhựa xuống nước thử thách số lượng khăn giấy.",
+    "goi_y_caption": "Shark vs tissues challenge! 🦈",
+    "ly_do": "Video thử thách đồ chơi thí nghiệm phù hợp đăng kênh TikTok faceless.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=E_djzAz0-xk",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nwo": "satisfying experiments",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Bong bóng chứa vịt vàng thả vào nước gây tò mò.",
+    "goi_y_caption": "What’s hiding inside? 🐥🎈 #satisfying #experiment",
+    "ly_do": "Video thí nghiệm đơn giản, thỏa mãn thị giác, không vi phạm chính sách.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=tolfwTiQxrE",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-29T23:31:18"
+ },
+ "UCsBRIJWy5xWJ3E5TDJUrzIg": {
+  "cid": "UCsBRIJWy5xWJ3E5TDJUrzIg",
+  "handle": "@worldsfax",
+  "ten": "WorldsFax",
+  "dat": true,
+  "diem": 7.0,
+  "chu_de_lon": "du lich",
+  "ngach_nho": "phat hien thu vi tai nhat ban",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Three things from Japan that make the rest of the world look behind",
+  "goi_y_caption": "Nhat Ban qua that luon di dau voi nhung phat minh tien loi va doc dao nay!",
+  "ly_do": "Video chia se ve nhung phat minh doc dao tai Nhat Ban voi nhịp do nhanh, de thu hut khan gia.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Tổng hợp 4 món ăn Nhật Bản dễ thương, hình ảnh thật và thu hút, không vi phạm chính sách.",
+   "diem": 6,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "compilation",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "nguoi_my": {
+   "diem": null,
+   "ly_do": "chỉ đọc được 4 bình luận",
+   "so_bl": 4
+  },
+  "khac_de": "",
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "du lich",
+    "ngach_nho": "phat hien thu vi tai nhat ban",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Three things from Japan that make the rest of the world look behind",
+    "goi_y_caption": "Nhat Ban qua that luon di dau voi nhung phat minh tien loi va doc dao nay!",
+    "ly_do": "Video chia se ve nhung phat minh doc dao tai Nhat Ban voi nhịp do nhanh, de thu hut khan gia.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=YVXboNM9vnI",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "do an",
+    "ngach_nho": "Japanese food",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Foods in Japan that surprise foreigners",
+    "goi_y_caption": "Which Japanese food would you try first? #japan #foodtiktok #shorts",
+    "ly_do": "Video tổng hợp món ăn độc đáo ở Nhật Bản có nội dung hấp dẫn và không vi phạm chính sách.",
+    "url": "https://www.youtube.com/watch?v=Itj0DqFy6xI",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-29T23:34:24"
+ },
+ "UCf0NAapm-ZagiOQ4PXP64LQ": {
+  "cid": "UCf0NAapm-ZagiOQ4PXP64LQ",
+  "handle": "@mindception_motivation",
+  "ten": "Mindception - Empowering Your Mind",
+  "dat": false,
+  "diem": 6.5,
+  "chu_de_lon": "hai",
+  "ngach_nho": "business comedy",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "He turned a failing business into a sales opportunity.",
+  "goi_y_caption": "Kids nowadays are too smart for business! 😂 #shorts #sales #hustle",
+  "ly_do": "Cảnh cắt từ phim hoặc chương trình truyền hình.",
+  "gemini4": null,
+  "nguoi_my": null,
+  "khac_de": "",
+  "de_gay": "Cắt từ phim truyền hình có trẻ em làm nhân vật chính, dễ bị quét bản quyền hoặc giới hạn.",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": true,
+    "chu_de_lon": "hai",
+    "ngach_nho": "business comedy",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "He turned a failing business into a sales opportunity.",
+    "goi_y_caption": "Kids nowadays are too smart for business! 😂 #shorts #sales #hustle",
+    "ly_do": "Video hài hước từ phim truyền hình, nội dung thu hút.",
+    "de_gay": true,
+    "ly_do_gay": "Cắt từ phim truyền hình có trẻ em làm nhân vật chính, dễ bị quét bản quyền hoặc giới hạn.",
+    "url": "https://www.youtube.com/watch?v=cBa83fQqkPw",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": true,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "business negotiation",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Scene shows a character asking 'What's the damage?' in a dramatic business setting.",
+    "goi_y_caption": "Mastering the art of closing a business deal. #business #negotiation",
+    "ly_do": "Video phim trích đoạn đàm phán kinh doanh phù hợp làm lại kênh.",
+    "de_gay": true,
+    "ly_do_gay": "Trích đoạn phim điện ảnh nổi tiếng có thể dính bản quyền nhỏ.",
+    "url": "https://www.youtube.com/watch?v=tfvoVrwZu90",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-29T23:34:47"
+ },
+ "UCHPYrOTqvYnKXJ_YkCB0SnA": {
+  "cid": "UCHPYrOTqvYnKXJ_YkCB0SnA",
+  "handle": "@dailyreminderr2",
+  "ten": "Daily Reminderr2",
+  "dat": true,
+  "diem": 6.0,
+  "chu_de_lon": "me va be",
+  "ngach_nho": "parenting advice",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "To my children, always stay together",
+  "goi_y_caption": "Always stay together ❤️ #family #love #children",
+  "ly_do": "Video chia sẻ thông điệp ý nghĩa dành cho con cái với hình ảnh và âm nhạc cảm động, phù hợp đăng tải TikTok.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video chỉ là ảnh tĩnh liệt kê 8 sự thật tâm lý kèm nhạc nền nhẹ, không vi phạm nhưng rất đơn giản và dễ bị lướt qua.",
+   "diem": 3,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "nguoi_my": {
+   "diem": 7.0,
+   "ly_do": "Ngôn ngữ tiếng Anh trôi chảy, tự nhiên theo phong cách Mỹ nhưng chưa có dấu hiệu địa lý đặc thù rõ ràng.",
+   "so_bl": 21
+  },
+  "khac_de": "",
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "me va be",
+    "ngach_nho": "parenting advice",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "To my children, always stay together",
+    "goi_y_caption": "Always stay together ❤️ #family #love #children",
+    "ly_do": "Video chia sẻ thông điệp ý nghĩa dành cho con cái với hình ảnh và âm nhạc cảm động, phù hợp đăng tải TikTok.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=mC5KxVVADpQ",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "psychology facts",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "8 Psychology Facts That Reveal the Hidden Secrets of Your Mind!",
+    "goi_y_caption": "Which psychology fact surprised you the most?",
+    "ly_do": "Video sự thật tâm lü có nội dung hấp dẫn, phù hợp reupload.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=XbwizTo1qqk",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-29T23:35:27"
+ },
+ "UCIcHw4vXCZzI7Qh9hW5cdyg": {
+  "cid": "UCIcHw4vXCZzI7Qh9hW5cdyg",
+  "handle": "@verboraeagle",
+  "ten": "Verbora Eagle",
+  "dat": false,
+  "diem": 5.0,
+  "chu_de_lon": "hai",
+  "ngach_nho": "airplane drama",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Tình huống tranh chỗ ngồi trên máy bay gây cấn và hấp dẫn ngay từ giây đầu tiên.",
+  "goi_y_caption": "Khi ai đó đòi đổi chỗ ngồi trên máy bay... 😬 #travel #airplane #shorts",
+  "ly_do": "Video sử dụng công nghệ AI tạo sinh với các đặc điểm khuôn mặt và chuyển động không tự nhiên.",
+  "gemini4": null,
+  "nguoi_my": null,
+  "khac_de": "",
+  "de_gay": "Cắt từ phim hoặc tiểu phẩm có thể dính bản quyền nền tảng.",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": true,
+    "chu_de_lon": "hai",
+    "ngach_nho": "airplane drama",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Tình huống tranh chỗ ngồi trên máy bay gây cấn và hấp dẫn ngay từ giây đầu tiên.",
+    "goi_y_caption": "Khi ai đó đòi đổi chỗ ngồi trên máy bay... 😬 #travel #airplane #shorts",
+    "ly_do": "Video nội dung tình huống máy bay thú vị, phụ đề rõ ràng và rất phù hợp để reup kiếm tương tác.",
+    "de_gay": true,
+    "ly_do_gay": "Cắt từ phim hoặc tiểu phẩm có thể dính bản quyền nền tảng.",
+    "url": "https://www.youtube.com/watch?v=SHD6hvMY-WE",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "cat_phim_tv": false,
+    "chu_de_lon": "me va be",
+    "ngach_nho": "storytime",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "ma'am do you know what's inside this package",
+    "goi_y_caption": "",
+    "ly_do": "Video sử dụng công nghệ AI tạo sinh với các đặc điểm khuôn mặt và chuyển động không tự nhiên.",
+    "de_gay": true,
+    "ly_do_gay": "Video được tạo hoàn toàn bằng AI (AI-generated).",
+    "url": "https://www.youtube.com/watch?v=6gioau06Pds",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-29T23:35:46"
+ },
+ "UC-uqPR0xxzdD1r3WiqYRB9g": {
+  "cid": "UC-uqPR0xxzdD1r3WiqYRB9g",
+  "handle": "@megashipfiles",
+  "ten": "Megaship Files",
+  "dat": true,
+  "diem": 6.0,
+  "chu_de_lon": "xe / may moc, xe nho",
+  "ngach_nho": "remote control boat model",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Người đàn ông điều khiển tàu kéo mô hình trên mặt nước.",
+  "goi_y_caption": "Mô hình tàu kéo điều khiển từ xa cực kỳ chi tiết và chân thực.",
+  "ly_do": "Video mô hình tàu điều khiển từ xa thu hút người xem thích đồ chơi kỹ thuật.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Clip thực tế ghi lại cảnh điều khiển tàu cứu hộ RC đẩy thuyền buồm mô hình ra xa tàu du lịch lớn, sạch và không vi phạm.",
+   "diem": 6,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "nguoi_my": {
+   "diem": null,
+   "ly_do": "chỉ đọc được 2 bình luận",
+   "so_bl": 2
+  },
+  "khac_de": "",
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "xe / may moc, xe nho",
+    "ngach_nho": "remote control boat model",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người đàn ông điều khiển tàu kéo mô hình trên mặt nước.",
+    "goi_y_caption": "Mô hình tàu kéo điều khiển từ xa cực kỳ chi tiết và chân thực.",
+    "ly_do": "Video mô hình tàu điều khiển từ xa thu hút người xem thích đồ chơi kỹ thuật.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=qh1d7pcdNa8",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "remote control boats",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Watch this man use a remote-controlled tugboat to rescue a stranded sailboat.",
+    "goi_y_caption": "Precision at its finest! 🚤 Remote control tugboat to the rescue. #rcboat #tugboat #modelship #satisfying",
+    "ly_do": "Video quay cảnh mô hình tàu điều khiển từ xa rất thú vị và thỏa mãn người xem.",
+    "url": "https://www.youtube.com/watch?v=hH5Bk_o0kko",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-29T23:38:41"
+ },
+ "UC_VKmWCZB_VpZYyLNMzkhog": {
+  "cid": "UC_VKmWCZB_VpZYyLNMzkhog",
+  "handle": "@balticshipspotter",
+  "ten": "Baltic ship spotter ",
+  "dat": false,
+  "diem": 7.0,
+  "chu_de_lon": "lich su",
+  "ngach_nho": "marine history",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "So sánh hình ảnh các con tàu huyền thoại trước và sau khi chìm",
+  "goi_y_caption": "Số phận bi tráng của những con tàu huyền thoại trong lịch sử! #Titanic #Britannic #Lusitania #History",
+  "ly_do": "Cảnh cắt từ phim hoặc chương trình truyền hình.",
+  "gemini4": null,
+  "nguoi_my": null,
+  "khac_de": "",
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": true,
+    "chu_de_lon": "lich su",
+    "ngach_nho": "marine history",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "So sánh hình ảnh các con tàu huyền thoại trước và sau khi chìm",
+    "goi_y_caption": "Số phận bi tráng của những con tàu huyền thoại trong lịch sử! #Titanic #Britannic #Lusitania #History",
+    "ly_do": "Video tổng hợp hình ảnh lịch sử các con tàu nổi tiếng hấp dẫn người xem.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=jg8MphYZS5g",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "lich su",
+    "ngach_nho": "ship history",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Famous ships and their interior",
+    "goi_y_caption": "Which one is your favorite? 🚢 #titanic #history #ships #maritime #facts",
+    "ly_do": "Nội dung về lịch sử tàu biển rất thu hút người xem, hình ảnh trực quan và dễ hiểu.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=SXN76K4xRi0",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-29T23:39:19"
+ },
+ "UCW3nj4Srjjm1ynTt5XIQvvw": {
+  "cid": "UCW3nj4Srjjm1ynTt5XIQvvw",
+  "handle": "@oceangreenbay",
+  "ten": "usv_robot",
+  "dat": true,
+  "diem": 7.0,
+  "chu_de_lon": "xe / may moc",
+  "ngach_nho": "maritime operations",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "The intense perspective of a tugboat crew pulling a massive cargo ship through rough seas.",
+  "goi_y_caption": "The power of maritime engineering! 🚢💪 Tugboat crew in action during a rough sea tow. #maritime #tugboat #shipping #ocean #engineering",
+  "ly_do": "Video quay cảnh thực tế về hoạt động kéo tàu trên biển, nội dung chuyên môn thú vị và không vi phạm chính sách.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Cảnh hạ thủy tàu thật ngoài đời với cú té nước lớn, không watermark và rất dễ hút người xem.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "nguoi_my": {
+   "diem": 5.0,
+   "ly_do": "Khán giả dùng tiếng Anh trôi chảy và tự nhiên nhưng không có dấu hiệu đặc trưng rõ ràng của vùng miền nào.",
+   "so_bl": 23
+  },
+  "khac_de": "",
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "maritime operations",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The intense perspective of a tugboat crew pulling a massive cargo ship through rough seas.",
+    "goi_y_caption": "The power of maritime engineering! 🚢💪 Tugboat crew in action during a rough sea tow. #maritime #tugboat #shipping #ocean #engineering",
+    "ly_do": "Video quay cảnh thực tế về hoạt động kéo tàu trên biển, nội dung chuyên môn thú vị và không vi phạm chính sách.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=OwIZhilU-QI",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "hai",
+    "ngach_nho": "ship launch",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Khoảnh khắc con tàu khổng lồ trượt xuống nước tạo sóng cực lớn.",
+    "goi_y_caption": "Breathtaking ship launch! 🚢🌊",
+    "ly_do": "Video quay cảnh hạ thủy tàu biển thực tế, mãn nhãn và không vi phạm chính sách.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=rQ3rTfPAUWo",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-29T23:40:11"
+ },
+ "UCDsrba2Bqe0oqa1sJpEPYWg": {
+  "cid": "UCDsrba2Bqe0oqa1sJpEPYWg",
+  "handle": "@tacticalstormhq",
+  "ten": "TACTICAL STORM",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "hai",
+  "ngach_nho": "extreme weather at sea",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Góc quay POV sống động khi con tàu lớn chao đảo giữa bão biển.",
+  "goi_y_caption": "Cảnh tượng kinh hoàng khi tàu lớn đối mặt với bão dữ giữa đại dương! #ocean #maritime #extreme",
+  "ly_do": "Video POV góc nhìn thứ nhất cực kỳ kịch tính và thu hút người xem.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Cảnh thật tàu chiến vượt sóng dữ rất ấn tượng, không có watermark hay vi phạm.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "faceless_visual",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "nguoi_my": {
+   "diem": 4.0,
+   "ly_do": "Bình luận có tiếng Anh ngắn và nhiều ngôn ngữ khác nhau cho thấy khán giả đến từ nhiều nơi.",
+   "so_bl": 14
+  },
+  "khac_de": "",
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "hai",
+    "ngach_nho": "extreme weather at sea",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Góc quay POV sống động khi con tàu lớn chao đảo giữa bão biển.",
+    "goi_y_caption": "Cảnh tượng kinh hoàng khi tàu lớn đối mặt với bão dữ giữa đại dương! #ocean #maritime #extreme",
+    "ly_do": "Video POV góc nhìn thứ nhất cực kỳ kịch tính và thu hút người xem.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=WrOmaLomaJ8",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "marine warfare / ocean waves",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Tàu chiến đâm xuyên qua những con sóng khổng lồ vô cùng ấn tượng.",
+    "goi_y_caption": "Surviving the wildest seas! 🌊🚢 #extreme #ocean #wow",
+    "ly_do": "Video góc nhìn thứ nhất độc đáo về tàu chiến vượt sóng lớn, thu hút người xem từ những giây đầu.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=rfINlue6oGw",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-29T23:41:00"
+ },
+ "UCHV8GNluAjd1N1oOAmH2s0g": {
+  "cid": "UCHV8GNluAjd1N1oOAmH2s0g",
+  "handle": "@fifoguide",
+  "ten": "fifo guide",
+  "dat": true,
+  "diem": 7.0,
+  "chu_de_lon": "xe / may moc",
+  "ngach_nho": "mining dump trucks",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "I finally got a job driving dump trucks in the mining industry",
+  "goi_y_caption": "Would you work FIFO in the mines for this kind of money? 💰 #mining #dumptruck #fifo",
+  "ly_do": "Video chia sẻ về công việc lái xe tải mỏ ở Úc có hình ảnh trực quan hấp dẫn và dễ thu hút người xem.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video thực tế về nhà vệ sinh và cuộc sống trên giàn khoan dầu, hook mạnh, không vi phạm, có voiceover tiếng Anh và phụ đề rõ ràng.",
+   "diem": 7,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "compilation",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": true
+   }
+  },
+  "nguoi_my": {
+   "diem": 7.0,
+   "ly_do": "Khán giả dùng tiếng Anh trôi chảy tự nhiên, có nhắc đến đơn vị USD và đề cập đến văn hóa Mỹ như garage sale.",
+   "so_bl": 19
+  },
+  "khac_de": "",
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "mining dump trucks",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "I finally got a job driving dump trucks in the mining industry",
+    "goi_y_caption": "Would you work FIFO in the mines for this kind of money? 💰 #mining #dumptruck #fifo",
+    "ly_do": "Video chia sẻ về công việc lái xe tải mỏ ở Úc có hình ảnh trực quan hấp dẫn và dễ thu hút người xem.",
+    "url": "https://www.youtube.com/watch?v=U_ep-lOLPWY",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "du lich",
+    "ngach_nho": "cuoc song tren gian khoan",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Cau hoi gay to mo ve nha ve sinh ngoai bien",
+    "goi_y_caption": "Ban co dam di ve sinh tren gian khoan dau khi ngoai khoi nay khong?",
+    "ly_do": "Video chia se ve trai nghiem doc la tren gian khoan dau khi rat thu hut nguoi xem.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=2WqC-Nhc04Q",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-29T23:42:02"
  }
 }

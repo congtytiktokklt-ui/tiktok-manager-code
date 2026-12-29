@@ -1158,7 +1158,7 @@ class XuLy(BaseHTTPRequestHandler):
                 import thong_bao as tb
                 return self._gui(200, json.dumps({"khoa": tb.khoa_cong()}).encode(), "application/json; charset=utf-8")
             if u.path == "/app/api/gemini" and not ad: return self._gui(403, b"403", "text/plain")   # 22/12: co thong tin cau hinh may
-            if u.path == "/app/api/gemini": return self._gui(200, json.dumps(wa.du_lieu_gemini(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
+            if u.path == "/app/api/gemini": return self._gui(200, json.dumps(wa.gemini_dang_chay() if parse_qs(u.query).get("gon") else wa.du_lieu_gemini(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
             if u.path == "/app/api/kiem-soat":   # 25/12: ngach dang lam + nick beta; ?rieng=1 = so tho may nay (may kia goi)
                 import kiem_soat, web_do
                 r = web_do._nho_tam("kiem_soat_rieng", 1800, kiem_soat.rieng) if parse_qs(u.query).get("rieng") else kiem_soat.cho_web()

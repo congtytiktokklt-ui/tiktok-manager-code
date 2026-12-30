@@ -13,8 +13,9 @@ CSS_KEY = """
 
 JS_KEY = r"""
 /* 29/12: bang cham soc rieng nick beta, so do canh_beta.py soi moi sang */
-function kyBeta(){const d=(kyLay('kiem-soat')||[]).map(x=>x?.soi).filter(x=>x?.nick?.length).sort((a,b)=>b.luc.localeCompare(a.luc))[0];if(!d)return '';
- const N=d.nick,co=N.filter(x=>x.tien!=null),tien=co.reduce((a,x)=>a+x.tien,0),loai=N.reduce((a,x)=>a+(x.loai||0),0),dai=N.reduce((a,x)=>a+(x.dai7||0),0),bai=N.reduce((a,x)=>a+(x.bai7||0),0),
+function kyBeta(){const KS0=kyLay('kiem-soat'),d=(KS0||[]).map(x=>x?.soi).filter(x=>x?.nick?.length).sort((a,b)=>b.luc.localeCompare(a.luc))[0];
+ if(!d)return KS0&&KS0.some(Boolean)?'':`<div class="the"><h2>Chăm sóc nick beta</h2><div class="nho">${KS0?'Chưa lấy được số nick beta. Kiểm tra mạng rồi mở lại trang.':'Đang lấy số nick beta…'}</div></div>`;
+ const N=d.nick,co=N.filter(x=>x.tien!=null),tien=co.reduce((a,x)=>a+x.tien,0),loai=N.reduce((a,x)=>a+(x.loai||0),0),
   [ng,gio]=d.luc.split(' '),nhom=m=>N.filter(x=>x.muc===m),cu=Date.now()-new Date(ng+'T'+gio+':00+07:00')>36*36e5,
   dong=x=>`<div class="dong"><b>${nk(d.may,x.pid)}</b>${x.tien?` <span class="nhan n-thang">$${x.tien.toFixed(2)}</span>`:''}${x.bat?'':' <span class="nhan n-ngang">Lịch tắt</span>'}
   ${x.y.map(y=>`<div>${e(y[1])}</div>`).join('')}<div class="nho">${x.y.some(y=>y[0]==='tut')?'':x.view!=null?`Bài thường ${kyG(x.view)} xem${x.truoc!=null?`, đợt trước ${kyG(x.truoc)}`:''}. `:'Chưa đủ bài để tính view. '}${x.bai7!=null?`7 ngày: ${f(x.dai7)} bài dài trên ${f(x.bai7)} bài.`:''}${x.thieu.length?` Chưa đọc được: ${e(x.thieu.join(', '))}.`:''}</div></div>`,
@@ -22,10 +23,18 @@ function kyBeta(){const d=(kyLay('kiem-soat')||[]).map(x=>x?.soi).filter(x=>x?.n
   kM={cao:['Hay trùng, nên tránh','n-thua'],vua:['Thỉnh thoảng trùng','n-som'],chua:['Chưa đủ 5 bài','n-ngang'],thap:['Ít trùng','n-thang']},
   kD=x=>`<div class="dong"><b>${e(x.kenh)}</b> <span class="nhan ${kM[x.muc][1]}">${kM[x.muc][0]}</span><div class="nho">${nk(d.may,x.pid)}${x.dang?'':' (kênh cũ)'} · trùng ${f(x.trung)}/${f(x.bai)} bài${x.dai?`, bài dài ${f(x.dai_trung)}/${f(x.dai)}`:''}</div></div>`;
  return `<div class="the"><h2>Chăm sóc nick beta</h2>${cu?'<div><span class="nhan n-thua">Số cũ, máy chưa soi lại</span></div>':''}
- <div><b>$${tien.toFixed(2)}</b> tháng này${co.length<N.length?` (mới đọc được ${f(co.length)}/${f(N.length)} nick)`:''} · ${f(loai)} bài bị loại vì không nguyên gốc · ${f(dai)}/${f(bai)} bài trong 7 ngày dài trên 1 phút</div>
+ <div><b>$${tien.toFixed(2)}</b> tháng này${co.length<N.length?` (mới đọc được ${f(co.length)}/${f(N.length)} nick)`:''} · ${f(loai)} bài bị loại vì không nguyên gốc</div>
+ ${kyDai(d)}
  ${D.length?`<h3>Cần xử lý (${D.length})</h3>${D.map(dong).join('')}`:''}${V.length?hang('kb-v',`Cần để ý (${V.length})`,'','',V.map(dong).join('')):''}${X.length?hang('kb-x',`Ổn (${X.length})`,'','',X.map(dong).join('')):''}
  ${K.length?hang('kb-k',`Kênh nguồn: ${f(K.filter(x=>x.muc==='cao').length)} kênh hay trùng`,'Trùng là TikTok thấy video này đã có người đăng trước','',K.map(kD).join('')+'<div class="nho">Kênh mới gán: đợi 5 bài đầu rồi xem ở đây. Từ 2 bài trùng là dấu hiệu xấu, bài dài dễ không được tính tiền.</div>'):''}
  <div class="nho">Soi lúc ${e(gio)} ngày ${e(ng.slice(8)+'/'+ng.slice(5,7))}. Máy chỉ xem, không tự đổi gì.</div></div>`}
+/* 30/12: nick nao con dang bai duoi 1 phut, theo viec DANG lam (khong theo 7 ngay qua, vi nick vua doi kenh bai cu van ngan) */
+function kyDai(d){const L=d.dai||[];if(!L.length)return '';
+ const n=k=>L.filter(x=>x.kieu===k),A=n('ngan'),B=n('dai'),T=n('tat'),C=n('chua'),
+  dong=x=>`<div class="dong"><b>${nk(d.may,x.pid)}</b> ${e(x.kenh||'chưa gắn kênh')}<div class="nho">${x.giay.length?`${f(x.giay.length)} bài gần nhất dài ${x.giay.map(g=>f(g)).join(', ')} giây.`:'Chưa đọc được bài đã đăng.'}${x.kieu==='tat'?'':x.cho?` Còn ${f(x.cho)} bài chờ${x.cho_giay?`, ngắn nhất ${f(x.cho_giay)} giây`:''}.`:' Hết bài chờ.'}</div></div>`;
+ return `<h3>Độ dài bài đang đăng</h3>${A.length?hang('kb-n',`${f(A.length)} nick còn đăng bài dưới 1 phút`,'Bài dưới 1 phút không được tính tiền','',A.map(dong).join('')):'<div class="dong">Không còn nick nào đăng bài dưới 1 phút.</div>'}${
+  B.length?hang('kb-d',`${f(B.length)} nick đăng bài trên 1 phút`,'Nick vừa chuyển có thể còn vài bài cũ ngắn','',B.map(dong).join('')):''}${
+  T.length?hang('kb-t',`${f(T.length)} nick tắt lịch tự động`,'','',T.map(dong).join('')):''}${C.length?hang('kb-c',`${f(C.length)} nick chưa đọc được bài`,'','',C.map(dong).join('')):''}`}
 /* the "nen lam video gi": cach lam lay tu C.cach */
 function kyCach(x,c){const v=x.mau[0];
  return hang('kc-'+x.ma,e(x.ten),e(c.mot_cau),'',`<div class="ky-c">${x.du?`<div class="nho">${f(x.khoe)} trong ${f(x.du)} kênh làm loại này có bài dài thường trên 10 nghìn xem.</div>`:''}

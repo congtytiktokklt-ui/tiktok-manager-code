@@ -74,6 +74,9 @@ def rieng() -> dict:
         try:
             with open(os.path.join(DA, "data", "canh_beta", "moi_nhat.json"), encoding="utf-8") as f: soi = json.load(f)
         except (OSError, ValueError): pass
+        if soi:
+            try: import canh_beta; soi["dai"] = canh_beta.dai_nay()   # 30/12: nick nao con dang bai duoi 1 phut
+            except Exception: pass   # app khoa DB: van hien phan con lai
     return {"ma": ma, "ky": ky, "view": {str(p): x for p, x in v.items()}, "beta": beta, "soi": soi}
 
 

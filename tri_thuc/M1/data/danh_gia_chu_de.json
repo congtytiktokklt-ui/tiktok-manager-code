@@ -1,12 +1,12 @@
 {
- "cap_nhat": "2026-12-29",
+ "cap_nhat": "2026-12-30",
  "ghi_chu": "10/12 20:00: fl 3 ngay (0712->1012, nick dang bai <=07/12, 429 nick, TB 2,99 TV 0,33) + view48 video 05-08/12 (2238 video, TV 562) + nick moi (TV 206). Toi da +-50%/toi.",
  "trong_so": {
   "quan su - chien tranh": 2.5,
-  "nau an - cong thuc": 0.74,
+  "nau an - cong thuc": 0.67,
   "meo vat - DIY": 1.82,
   "satisfying - phuc hoi": 0.53,
-  "thu cung - dong vat": 0.97,
+  "thu cung - dong vat": 0.87,
   "thien nhien - sinh ton": 2.5,
   "khoa hoc - su that": 0.3,
   "ve - nghe thuat": 1.4,
@@ -30,10 +30,10 @@
  ],
  "ly_do": {
   "quan su - chien tranh": "2026-12-16: +fl 4.79/ngay (TV 2.12, 123 nick) -> 2.08->2.5",
-  "nau an - cong thuc": "2026-12-29 · 40/75 tăng, 3 tăng nhanh, cùng chiều qua hai kỳ so với nick cùng tuổi. Điểm -3.56 · 0.82 → 0.74",
+  "nau an - cong thuc": "2026-12-30 · 47/80 tăng, 4 tăng nhanh, cùng chiều qua hai kỳ so với nick cùng tuổi. Điểm -4.36 · 0.74 → 0.67",
   "meo vat - DIY": "2026-12-23 · 84/155 tăng, 12 tăng nhanh, cùng chiều qua hai kỳ so với nick cùng tuổi. Điểm -3.04 · 2.02 → 1.82",
   "satisfying - phuc hoi": "2026-12-27 · 33/64 tăng, 1 tăng nhanh, cùng chiều qua hai kỳ so với nick cùng tuổi. Điểm -5.15 · 0.59 → 0.53",
-  "thu cung - dong vat": "2026-12-29 · 60/135 tăng, 5 tăng nhanh, cùng chiều qua hai kỳ so với nick cùng tuổi. Điểm -5.33 · 1.08 → 0.97",
+  "thu cung - dong vat": "2026-12-30 · 66/134 tăng, 7 tăng nhanh, cùng chiều qua hai kỳ so với nick cùng tuổi. Điểm -3.13 · 0.97 → 0.87",
   "thien nhien - sinh ton": "2026-12-16: +fl 2.98/ngay (TV 2.12, 108 nick) -> 2.44->2.5",
   "khoa hoc - su that": "10/12: +fl 1,40 (0,47x), view48 295 (0,52x), 5 nick -> giu 0.3 (san).",
   "ve - nghe thuat": "2026-12-28 · 112/179 tăng, 21 tăng nhanh, cùng chiều qua hai kỳ so với nick cùng tuổi. Điểm +4.03 · 1.35 → 1.4",
@@ -53,5 +53,5 @@
   "lich su - chuyen xua": "2026-12-29 · 15/26 tăng, 1 tăng nhanh, cùng chiều qua hai kỳ so với nick cùng tuổi. Điểm +2.21 · 0.47 → 0.52",
   "tre nhay": "2026-12-16: +fl 0.04/ngay (TV 2.12, 8 nick) -> 0.72->0.52"
  },
- "ngay_tu_cham": "2026-12-29"
+ "ngay_tu_cham": "2026-12-30"
 }

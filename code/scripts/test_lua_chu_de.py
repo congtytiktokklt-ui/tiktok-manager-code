@@ -121,3 +121,6 @@ assert(html.includes('M1') && html.includes('M2') && html.includes('Thử xe'));
 assert(raSoatHTML([ds[0],null]).includes('Chưa đủ dữ liệu'));
 """,encoding="utf8",capture_output=True,timeout=10)
         self.assertEqual(r.returncode,0,r.stderr)
+
+
+if __name__ == "__main__": unittest.main()

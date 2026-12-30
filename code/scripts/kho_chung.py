@@ -555,6 +555,23 @@ def giu_nhanh(nhanh):
         git("update-ref", "refs/luu-tru/" + nhanh + "/" + cu, cu)
 
 
+def giu_code_hong(ds: dict) -> list[str]:
+    """30/12: chay bai thu lien quan truoc khi gui .py vua sua sang may kia. Hong → giu lai moi .py vua sua o may nay, phan con lai van dong bo."""
+    if os.environ.get("TTM_TU_DONG") == "nhap": return []   # dang o trong mot bai thu → khong goi bai thu long nhau
+    doi = [r for r, f in ds.items() if r.startswith("code/scripts/") and r.count("/") == 2 and r.endswith(".py") and isinstance(f, str) and not giong(doc(os.path.join(GIT_DIR, r)), doc(f))]
+    bao = os.path.join(THU_MUC, "code_giu_lai.txt")
+    if doi:
+        import chay_test
+        hong = {os.path.basename(r): l for r in doi if (l := _hong(r, doc(ds[r])))} or chay_test.chay(chay_test.lien_quan(doi))
+        if hong:
+            print(f"  [!] Bai thu HONG → chua gui {len(doi)} tep code: " + ", ".join(hong))
+            with open(bao, "w", encoding="utf-8") as f: f.write(time.strftime("%d/%m %H:%M") + "\nGiữ lại: " + ", ".join(map(os.path.basename, doi)) + "\n\n" + "\n\n".join(f"{t}\n{l}" for t, l in hong.items()))
+            return doi
+        print(f"  Thu {len(doi)} tep code vua sua: dat")
+    if os.path.exists(bao): os.remove(bao)
+    return []
+
+
 def chay(that=False) -> int:
     if cum.la_ban_nhap(): print("Bản nháp nâng cấp không được đồng bộ sang máy khác."); return 3   # 25/12
     ma = ma_may(); rieng = f"may-{ma}"
@@ -589,7 +606,7 @@ def chay(that=False) -> int:
     except Exception as loi: print(f"  [!] gon so loi: {loi}")
     lt = luu_tru_cuc_bo(that)
     if lt: print(f"  Luu tru (data/luu_tru/): {len(lt)} tep{'' if that else ' (THU: chua chuyen)'}")
-    may_nay_co = tep_may_nay(); n = ghi_vao_cay(may_nay_co)
+    may_nay_co = tep_may_nay(); giu_code = [may_nay_co.pop(r) for r in giu_code_hong(may_nay_co)]; n = ghi_vao_cay(may_nay_co)
     chup = _ban_chup(may_nay_co)
     for rel in ds_luu_tru():   # go khoi nhanh → gop vao chung = xoa o chung → may kia cung luu tru
         if os.path.isfile(os.path.join(GIT_DIR, _nhanh_cua(rel))):
@@ -630,7 +647,8 @@ def chay(that=False) -> int:
         if ai: print(f"  Nhan vien AI se cap nhat loi dan: {ai}")
         print("  (THU) chua day GitHub, chua ghi gi. Them --that de lam that.")
         return 0
-    doi, giu, lech = sua_giua_chung(doi, chup)   # doc lai NGAY truoc khi ghi
+    kg = {_khoa_duong(f) for f in giu_code}; doi = [(d, m) for d, m in doi if _khoa_duong(d) not in kg]   # tep dang giu: khong de ban chung ghi de
+    doi, giu, lech = sua_giua_chung(doi, chup); lech += giu_code   # doc lai NGAY truoc khi ghi; con tep giu → nhanh rieng dung cho cu
     sot = []; ban_cu = ghi_ve_may(doi, sot) if doi else ""
     lech += sot; doi = [(d, m) for d, m in doi if d not in sot]   # sot = ca 2 may cung sua → luot sau git gop
     if giu or lech: print("  Giu ban vua sua tren may nay (luot sau gui): " + ", ".join(os.path.basename(x) for x in giu + lech))
@@ -658,8 +676,8 @@ def chay(that=False) -> int:
         n_ag = antigravity.nhan_chu_de_moi(True)
         if n_ag: print(f"  Nhan {n_ag} chu de moi tu Antigravity → thu_chu_de.json (tim_kenh)")
     except Exception as loi: print(f"  [!] nhan chu de Antigravity loi: {loi}")
-    print("  XONG.")
-    return 0
+    print("  XONG." if not giu_code else "  XONG, tru code dang giu (data/kho_chung/code_giu_lai.txt).")
+    return 4 if giu_code else 0   # khac 0 → den do, may tu goi AI sua
 
 
 if __name__ == "__main__":

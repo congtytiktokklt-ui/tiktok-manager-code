@@ -38,3 +38,6 @@ class ThuKho(unittest.TestCase):
             t.mo_rong(True, self.tn, 0)
             cfg.assert_called_once_with(4)
             self.assertEqual(len(self.tn["nick"]), 3)
+
+
+if __name__ == "__main__": unittest.main()

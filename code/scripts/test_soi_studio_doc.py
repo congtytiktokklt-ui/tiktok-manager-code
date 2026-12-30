@@ -38,3 +38,6 @@ class DocTrang(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             self.doc(loi="Proxy die timeout 407")
         self.assertEqual(self.hoi, 0)
+
+
+if __name__ == "__main__": unittest.main()

@@ -127,7 +127,27 @@ def cap_nhat(that=False, toi_da=100) -> int:
     return len(moi)
 
 
+def ghi_du_doan() -> int:
+    """30/12: nho diem kenh cua luot gan trong 2 ngay qua (cong_ty.py goi moi ngay) → sau 10 ngay so duoc doan dung hay sai. Tep rieng tung may."""
+    tep = os.path.join(OUT, "du_doan.jsonl"); co = set(); m, kn = _doc("mo_hinh.json", {}), _doc("kenh.json", {})
+    try:
+        with open(tep, encoding="utf-8") as f: co = {(x["pid"], x["cid"], x["ngay"]) for x in map(json.loads, f)}
+    except FileNotFoundError: pass
+    import kho_kenh
+    kho = {k["cid"]: k for k in kho_kenh.da_duyet(gac=False)}; tu = f"{dt.date.today() - dt.timedelta(days=2)}"; moi = []
+    with open(os.path.join(DA, "data", "kenh_youtube.json"), encoding="utf-8") as f: pc = json.load(f).get("phan_cong", [])
+    for e in pc:
+        k = (e.get("profile_id"), e.get("channel_id"), (e.get("ngay_gan") or "")[:10])
+        if None in k or k[2] < tu or k in co: continue
+        r = cham(kho.get(k[1]) or {"sub": e.get("sub")}, m, kn.get(k[1])); co.add(k)
+        moi.append({"pid": k[0], "cid": k[1], "ngay": k[2], **(r or {"diem": None, "hang": None, "nho": None}), "mo_hinh": m.get("ngay") or m.get("luc")})
+    if moi:
+        with open(tep, "a", encoding="utf-8") as f: f.writelines(json.dumps(x, ensure_ascii=False) + "\n" for x in moi)
+    return len(moi)
+
+
 def main(a):
+    if "ghi-du-doan" in a: return print(f"Nhớ điểm {ghi_du_doan()} lượt gán kênh")
     if "cap-nhat" in a: return cap_nhat("--that" in a)
     import kho_kenh
     ds = kho_kenh.da_duyet(gac=False); b = bang(ds); sau = gac(ds)

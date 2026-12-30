@@ -186,7 +186,10 @@ def _py(thu: str, *a, giay=240) -> tuple[int, str]:
 
 
 def _test(thu: str, ds: list[str]) -> dict:
-    with ThreadPoolExecutor(SONG) as x: return dict(zip(ds, x.map(lambda t: _py(thu, "scripts/" + t), ds)))
+    import chay_test
+    def mot(t):   # 30/12: tep thu khong chay ca nao = hong
+        m, ra = _py(thu, "scripts/" + t); return (5, "không chạy bài nào") if not m and chay_test.rong(os.path.join(thu, "scripts", t), ra) else (m, ra)
+    with ThreadPoolExecutor(SONG) as x: return dict(zip(ds, x.map(mot, ds)))
 
 
 def _xau(ra: str) -> set[str]: return {re.sub(r"\{.*", "", l).strip() for l in ra.splitlines() if l.startswith("XAU")}

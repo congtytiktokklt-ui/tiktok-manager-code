@@ -24,7 +24,7 @@ class HaiMay(unittest.TestCase):
                 self.assertEqual(mk.doc_nhanh(m)["loi"],"EOFError")
 
     def test_chan_truoc_lenh(self):
-        with patch.object(mk,"_dia_chi",return_value="test"),patch.object(mk.subprocess,"run") as goi:
+        with patch("tool_profile.bao_ve_kenh.kieu_tu_dong",return_value=False),patch.object(mk,"_dia_chi",return_value="test"),patch.object(mk.subprocess,"run") as goi:
             mk.chay("M2","Get-Date")
             goi.assert_called_once()
             ds = goi.call_args.args[0]
@@ -32,3 +32,6 @@ class HaiMay(unittest.TestCase):
             lenh = base64.b64decode(ds[-1].split()[-1]).decode("utf-16-le")
             self.assertLess(lenh.index("exit 72"),lenh.index("Get-Date"))
             self.assertIn("-ne 'M2'",lenh)
+
+
+if __name__ == "__main__": unittest.main()

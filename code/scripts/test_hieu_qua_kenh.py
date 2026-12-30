@@ -79,3 +79,6 @@ class HieuQua(unittest.TestCase):
         for ds, ket_qua in [([],False), ([dict(x,loi_id=124)],False), ([x],True)]:
             with patch.object(dang_bu, "ung_vien", return_value=(ds, {})):
                 self.assertEqual(dang_bu.con_thieu(Mock(), {}, x, 0), ket_qua)
+
+
+if __name__ == "__main__": unittest.main()

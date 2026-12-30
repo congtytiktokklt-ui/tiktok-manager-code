@@ -61,3 +61,6 @@ class ThuMoBai(unittest.TestCase):
             self.assertIsNone(m.theo_doi(c,{7:1},{})[0]["fl"])
             so["url"]="khac"
             self.assertEqual(m.theo_doi(c,{7:1},kv),[])
+
+
+if __name__ == "__main__": unittest.main()

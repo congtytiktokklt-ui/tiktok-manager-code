@@ -54,6 +54,12 @@ def _doc() -> dict:
 def _ghi(d: dict) -> None: so_an_toan.ghi(TEP, d)
 
 
+def _bot_cho(d: dict, tran: int = TOI_DA_CHO) -> None:
+    """Giu toi da `tran` yeu cau dang cho, bo cai cu nhat. 30/12: ca luc gop tu may kia (truoc chi cat o may nhan → may kia giu mai)."""
+    cho = sorted((k for k, v in d.items() if v.get("trang_thai") == "cho"), key=lambda k: d[k].get("xin_luc", 0))
+    for k in cho[:max(0, len(cho) - tran)]: d.pop(k)
+
+
 def hop_nhat(ds: dict) -> bool:
     """Gop ban ghi tu may khac: ban nao 'sua' moi hon thang. Tra True neu co doi."""
     doi = False
@@ -62,6 +68,7 @@ def hop_nhat(ds: dict) -> bool:
         for h, x in ds.items():
             if not isinstance(x, dict): continue
             if h not in d or x.get("sua", 0) > d[h].get("sua", 0): d[h] = x; doi = True
+        if doi: _bot_cho(d)
         if doi: _ghi(d)
     return doi
 
@@ -174,9 +181,9 @@ def xin(ten: str, ip: str, ua: str) -> str:
          "xin_luc": time.time(), "sua": time.time(), "lan_cuoi": 0, "ma": h[:6]}
     with _khoa:
         d = _doc()
-        cho = sorted((k for k, v in d.items() if v.get("trang_thai") == "cho"), key=lambda k: d[k].get("xin_luc", 0))
-        for k in cho[:max(0, len(cho) - TOI_DA_CHO + 1)]: d.pop(k)
-        d[h] = x; _ghi(d)
+        cu = sorted((k for k, v in d.items() if ip and v.get("trang_thai") == "cho" and v.get("ip") == ip), key=lambda k: d[k].get("xin_luc", 0))
+        for k in cu[:max(0, len(cu) - 2)]: d.pop(k)   # 1 dia chi mang chi giu 3 yeu cau → khong day duoc yeu cau cua nguoi khac ra
+        _bot_cho(d, TOI_DA_CHO - 1); d[h] = x; _ghi(d)
     _day_sang_may_khac({h: x})
     if not co_admin() and cung_mang(ip): _cap_nhat(h, trang_thai="duyet", vai="chu", tu_dong="admin dau tien, cung mang may")
     return token
@@ -235,6 +242,7 @@ def trang_cho(x: dict) -> bytes:
     if x.get("trang_thai") == "tu_choi":
         return _trang("<h1>⛔ Thiết bị này không được vào</h1><p>Admin đã từ chối hoặc thu hồi quyền.</p>", "Không được vào")
     return _trang(f'<h1>⏳ Đã gửi yêu cầu</h1><p>Thiết bị <b>{e(x.get("ten", ""))}</b> đang chờ admin đồng ý.</p>'
+                  f'<p>Mã của thiết bị này:</p><p><span class="ma">{e(x.get("ma", ""))}</span></p><p>Đọc mã này cho admin để so trước khi bấm đồng ý.</p>'
                   '<p><small>Admin bấm đồng ý là trang tự vào (kiểm 2 giây/lần).</small></p>'
                   "<script>setInterval(()=>fetch('/quyen-trang-thai',{cache:'no-store'}).then(r=>r.json()).then(j=>{"
                   "if(j.tt==='duyet')location.href='/';else if(j.tt==='tu_choi'||j.tt==='xoa')location.reload()}).catch(()=>{}),2000)</script>", "Chờ đồng ý")
@@ -246,8 +254,9 @@ def _gio(t: float) -> str:
 
 def trang_quyen() -> bytes:
     d = _doc()
-    def nut(ma, viec, chu, lop=""):
-        return (f'<form method="post" action="/quyen"><input type="hidden" name="ma" value="{e(ma)}"><input type="hidden" name="viec" value="{viec}">'
+    def nut(ma, viec, chu, lop="", hoi=""):
+        chan = f' onsubmit="return confirm(\'{e(hoi)}\')"' if hoi else ""
+        return (f'<form method="post" action="/quyen"{chan}><input type="hidden" name="ma" value="{e(ma)}"><input type="hidden" name="viec" value="{viec}">'
                 f'<button class="{lop}" style="padding:6px 10px;font-size:13px;margin:2px">{chu}</button></form>')
     hang = {"cho": [], "duyet": [], "tu_choi": []}
     for h, x in sorted(d.items(), key=lambda kv: -kv[1].get("xin_luc", 0)):
@@ -256,9 +265,12 @@ def trang_quyen() -> bytes:
         ma = x.get("ma", h[:6])
         mo_ta = (f'<b>{e(x.get("ten", ""))}</b><br><small>xin {_gio(x.get("xin_luc", 0))}'
                  f' · {e(x.get("ip", ""))}' + (f' · vào gần nhất {_gio(x.get("lan_cuoi", 0))}' if tt == "duyet" else "") + "</small>")
-        if tt == "cho": nutx = nut(ma, "duyet", "✅ Đồng ý") + nut(ma, "chu", "👑 Đồng ý + cho làm admin", "phu") + nut(ma, "tu_choi", "Từ chối", "do")
+        hoi = f"Admin ra lệnh được cho máy. Chỉ đồng ý khi mã {ma} đúng là mã trên thiết bị đó."
+        if tt == "cho":
+            mo_ta += f'<br>Mã <b style="font:700 18px monospace;letter-spacing:2px">{e(ma)}</b> <small>phải giống mã trên thiết bị đang xin</small>'
+            nutx = nut(ma, "duyet", "✅ Đồng ý") + nut(ma, "chu", "👑 Đồng ý + cho làm admin", "phu", hoi) + nut(ma, "tu_choi", "Từ chối", "do")
         elif tt == "duyet":
-            nutx = ("👑 admin " if x.get("vai") == "chu" else "👁 xem " + nut(ma, "chu", "Cho làm admin", "phu")) + nut(ma, "thu_hoi", "Thu hồi", "do")
+            nutx = ("👑 admin " if x.get("vai") == "chu" else "👁 xem " + nut(ma, "chu", "Cho làm admin", "phu", hoi)) + nut(ma, "thu_hoi", "Thu hồi", "do")
         else: nutx = nut(ma, "duyet", "Cho vào lại", "phu") + nut(ma, "xoa", "Xoá", "phu")
         hang[tt].append(f"<tr><td>{mo_ta}</td><td style='text-align:right'>{nutx}</td></tr>")
     khoi = ""

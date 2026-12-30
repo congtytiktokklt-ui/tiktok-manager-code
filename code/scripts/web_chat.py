@@ -636,7 +636,7 @@ $('#f').onsubmit=async ev=>{ev.preventDefault();const t=o.value.trim();if(!t&&!K
  if(KEM.length){const n=$('#nut');n.disabled=true;n.textContent='Đang tải ảnh';await Promise.all(KEM.map(x=>x.cho));n.disabled=false;n.textContent='Gửi';
   const l=KEM.find(x=>x.loi);if(l){alert(l.loi.replace(/\.$/,'')+'. Bỏ ảnh đó hoặc chọn lại rồi gửi.');return}}
  const mk=!cid&&$('#mo').value!=='gemini'&&mayKhac();if(mk){let q='';if(KEM.length)try{q='&anh='+(await Promise.all(KEM.map(x=>x.blob?taiAnh(mk.goc,x.blob):fetch(x.url).then(r=>r.blob()).then(b=>taiAnh(mk.goc,b))))).join(',')}catch(l){alert('Chưa chuyển được ảnh sang '+mk.ma+'. Thử lại.');return}
-  LS.removeItem(khoaNhap());location.href=mk.goc+'/chat?gui=1&nhap='+encodeURIComponent(t)+q;return}
+  LS.removeItem(khoaNhap());try{sessionStorage.setItem('guiNgay',JSON.stringify({t,luc:Date.now()}))}catch(l){}location.href=mk.goc+'/chat?nhap='+encodeURIComponent(t)+q;return}
  const kem=KEM,anh=kem.map(x=>x.ten).join(',');
  $('#nut').disabled=true;
  if(!cid){noi.innerHTML='';noi._chat=1}const tam=document.createElement('div');tam.innerHTML=`<div class="tin ban tam">${anhHTML(kem.map(x=>x.url))}<span>${e(t)}</span></div>`;noi.appendChild(tam);k.scrollTop=k.scrollHeight;
@@ -647,7 +647,9 @@ $('#f').onsubmit=async ev=>{ev.preventDefault();const t=o.value.trim();if(!t&&!K
  .catch(()=>{tam.remove();$('#nut').disabled=false;alert('Không gửi được — kiểm mạng')})};
 mo();soQuyet();hanMuc();
 KEM=(new URLSearchParams(location.search).get('anh')||'').split(',').filter(x=>/^[0-9a-f]{12}\.jpg$/.test(x)).map(x=>({ten:x,url:G+'/chat/anh/'+x,cho:Promise.resolve()}));veKem();
-if(new URLSearchParams(location.search).get('gui')==='1'&&(o.value.trim()||KEM.length)){history.replaceState(null,'',location.pathname);setTimeout(()=>$('#f').requestSubmit(),400)}
+// 30/12: chi tu gui khi chinh trang nay vua chuyen may (dau trong sessionStorage). Link tu ngoai chi dien san chu, khong bao gio tu gui.
+{let x=null;try{x=JSON.parse(sessionStorage.getItem('guiNgay')||'null');sessionStorage.removeItem('guiNgay')}catch(l){}
+ if(x&&Date.now()-x.luc<60000&&x.t===o.value.trim()&&(x.t||KEM.length)){history.replaceState(null,'',location.pathname);setTimeout(()=>$('#f').requestSubmit(),400)}}
 """
 
 

@@ -82,3 +82,6 @@ class TestSuCo(unittest.TestCase):
             self.assertEqual((hoc["mau"],hoc["mau_cu"]),(12,36))
             self.assertEqual(sc.han_muc(dict(self.do([]),hoc=hoc)),3)
             self.assertEqual(sc.han_muc(dict(self.do([(1,i,'ky') for i in range(4)]),hoc=hoc)),0)
+
+
+if __name__ == "__main__": unittest.main()

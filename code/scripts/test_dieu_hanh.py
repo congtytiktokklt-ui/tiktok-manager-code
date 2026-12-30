@@ -75,3 +75,6 @@ class KiemNoi(unittest.TestCase):
         with self.assertRaises(HTTPError):
             duong_noi.lay("may","/app/api/live",3)
         mo.assert_called_once()
+
+
+if __name__ == "__main__": unittest.main()

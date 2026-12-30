@@ -377,6 +377,9 @@ def main():
     try:   # 25/12: tong view tang them moi ngay cho bieu do web
         import view_ngay; view_ngay.cap_nhat()
     except Exception as loi: print("view_ngay:", type(loi).__name__)
+    try:   # 30/12: nho diem kenh luc gan → sau nay cham lai duoc
+        import cham_kenh; cham_kenh.ghi_du_doan()
+    except Exception as loi: print("cham_kenh.ghi_du_doan:", type(loi).__name__, loi)
     co = {x["ngay"] for x in lich_su}
     truoc_do = {}
     for ng, f in qs[:-1]:   # bu ngay cu chua co (chi so follower, phan dang bai de 0)

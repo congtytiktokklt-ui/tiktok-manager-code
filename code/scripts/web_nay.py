@@ -127,7 +127,7 @@ def _tinh() -> dict:
     bat, so_bai, can = set(), {}, {}
     try:
         bat, so_bai, can = _dang_bai(); ds, dem = xep_nick(fl, nick, bat, so_bai, can)
-    except Exception: ds, dem = {}, {}
+    except Exception as loi: ds, dem = {}, {}; print('web_nay dem nick:', type(loi).__name__, loi)   # thieu khoa can/dung → web ghi "chưa kiểm", khong ve 0
     dem_fl, kl = dem_len(fl, nick, so_bai); ds.update(kl)
     try:
         import canh_beta; beta = canh_beta.tom() or {}   # 30/12: tinh hinh nick beta ngay trang Hom nay
@@ -180,7 +180,13 @@ def may_nay() -> dict:
         import gpt_chu_dong
         hq = gpt_chu_dong.hieu_qua()
     except Exception: hq = {}
-    return {"ma": cum.may_nay()["ma_may"], "luc": time.time(), **rut_gon(web_app.live()), **du_lieu(), "nk": nhat_ky_song.du_lieu(), "hq": hq}
+    return {"ma": cum.may_nay()["ma_may"], "luc": time.time(), **(r := rut_gon(web_app.live())), **bai_hom_nay(du_lieu(), r["ok"]), "nk": nhat_ky_song.du_lieu(), "hq": hq}
+
+
+def bai_hom_nay(d: dict, ok) -> dict:
+    """30/12: cot hom nay cua bieu do = so bai tu 0 gio, nhu dong Dang bai (chi_so ghi 24 gio gan nhat → 1.704 canh 1.261)."""
+    nay = f"{dt.date.today()}"
+    return {**d, "ngay14": [[*x[:3], ok] if x[0] == nay else x for x in d["ngay14"]]} if d.get("ngay14") else d
 
 
 def _hoi(m: dict) -> dict | None:
@@ -370,12 +376,12 @@ function s2(){
   const cu=Date.now()/1000-d.luc>1500,te=d.gan?(d.gan-d.gan_ok)/d.gan:0;
   const [mau,chu]=cu?['do','Mất kết nối, số lúc '+gio(d.luc)]:d.cho?['do',d.cho==='ky'?'Lỗi ký web, máy tự đợi rồi đăng lại':'Nhiều nick không tải được video, máy tự thử lại']:d.gan&&!d.gan_ok?['do','Một giờ qua chưa lên bài nào']:te>=.3?['vang','Một giờ qua lỗi nhiều ('+Math.round(te*100)+'%)']:['xanh',''];
   return dongTT(mau,'Đăng bài '+m,`${f(d.ok)} lên · <span class="${d.loi?'xuong':''}">${f(d.loi)} lỗi</span>`,chu||(d.loi_top?`Hay gặp nhất: ${e(d.loi_top[0].toLowerCase())}`:''),'/chi-tiet')}).join('');
- const can=MA.reduce((a,m)=>a+(D[m]?.dem?.can||0),0),dung=MA.reduce((a,m)=>a+(D[m]?.dem?.dung||0),0),vao=ds().filter(d=>d?.vao),a=vao.reduce((s,d)=>s+d.vao[0],0),b=vao.reduce((s,d)=>s+d.vao[1],0);
+ const coDem=MA.filter(m=>D[m]?.dem?.can!=null),du=coDem.length===MA.length,chi=du?'':' (chỉ '+coDem.join(', ')+')',can=coDem.reduce((a,m)=>a+D[m].dem.can,0),dung=coDem.reduce((a,m)=>a+(D[m].dem.dung||0),0),vao=ds().filter(d=>d?.vao),a=vao.reduce((s,d)=>s+d.vao[0],0),b=vao.reduce((s,d)=>s+d.vao[1],0);
  const td=ds().filter(d=>d?.td).sort((a,b)=>b.luc-a.luc)[0]?.td,tdM=td?Object.keys(td.diem).sort():[];
  const tn=new Map(ds().flatMap(d=>d?.tn||[]).map(x=>[x[0],x])),gan=[...tn.values()].filter(x=>x[2]).sort((x,y)=>x[2].localeCompare(y[2]))[0];
  return `<section class="the"><h2>Tình hình</h2>${dang}
  ${td?dongTT(td.da_cham?'xanh':'vang','Thi đua hai máy',td.da_cham?tdM.map(m=>m+' '+f(td.diem[m])).join(' – '):'chưa đủ số',td.pha==='thu'?'Chạy thử, trận thật từ '+ngv(td.bat_dau):td.pha==='dau'?'Chốt ngày '+ngv(td.chot):'Đã chốt','/thi-dua'):''}
- ${ds().some(d=>d?.dem)?dongTT(can?'vang':'xanh','Nick cần xử lý',f(can)+' nick',can?'Hết video hoặc lỗi 3 bài liền':'','/nick?nhom=can')+dongBeta()+dongTT(dung?'vang':'xanh','Nick đứng im',f(dung)+' nick','Đăng từ 15 bài, 7 ngày không thêm follow','/nick?nhom=dung'):''}
+ ${coDem.length?dongTT(can||!du?'vang':'xanh','Nick cần xử lý',f(can)+' nick'+chi,can?'Hết video hoặc lỗi 3 bài liền':'','/nick?nhom=can')+dongBeta()+dongTT(dung||!du?'vang':'xanh','Nick đứng im',f(dung)+' nick'+chi,'Đăng từ 15 bài, 7 ngày không thêm follow','/nick?nhom=dung'):dongTT('vang','Nick cần xử lý','chưa kiểm','Chưa đọc được số nick','/nick?nhom=can')+dongBeta()}
  ${vao.length?dongTT(a<b?'vang':'xanh','Nick mới đăng nhập',f(a)+'/'+f(b),'Các lô trong 14 ngày'+(a<b?', còn '+f(b-a)+' nick chưa vào':''),'/chi-tiet'):''}
  ${tn.size?dongTT('xanh','Thí nghiệm',f(tn.size)+' đang chạy',gan?'Gần nhất chốt ngày '+ngv(gan[2]):'','/nghien-cuu?muc=tn'):''}</section>`}
 function s5(){const T={1:'follow',2:'lượt xem',3:'bài lên'};return `<section class="the"><h2>14 ngày gần đây</h2>${nut('bd',[['1','Follow'],['2','Lượt xem'],['3','Bài đăng']])}${MA.length>1?nut('bm',[['','Cả '+MA.length+' máy'],...MA.map(m=>[m,'Chỉ '+m])],'loc-may'):''}${bieuDo(+chon.bd,T[chon.bd],chon.bm)}</section>`}

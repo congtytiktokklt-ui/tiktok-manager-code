@@ -320,12 +320,15 @@ def bang(w=None, c=None) -> dict:
                 chinh = so_chinh(t, w, kv, fl, bai_dang(t, c) if t["chinh"] == "hong" or t["chinh"] == "fl_bai" else {}, cb); con = thieu_chinh(chinh)
                 kl = "thieu_so" if con or T & C else w.ket_luan("fl", None, chinh["t"], du_ngay)
                 if t["chinh"] == "fl_bai": kl = soat_ket_luan(kl, t_truoc, None, cheo)
+        chot = t["chot"]   # 30/12: nhom nho khong thay khac ≠ cach do vo dung → noi ro de con thu lai
+        if chot in ("Không dùng", "Không khác rõ, giữ như cũ") and (min(len(T), len(C)) < 15 or ((cb or {}).get("can") or (100 if min(len(T), len(C)) < 40 else 0)) >= 40) and all(abs((cb or {}).get(k, {}).get("t") or 0) < 1.96 for k in ("view", "fl")):
+            chot += " (ít nick, chưa chắc)"
         it_nick = min(len(T), len(C)) < 15   # chia it nick tu dau thi doi bao lau cung khong du
         trung = {} if t["da_chot"] else {o["ma"]: n for o in chay if o["ma"] != t["ma"]
                                          and (n := len((T | C) & (set(o["T"]) | set(o["C"]))))}
         ngay_dau = dt.date.fromisoformat(t["bat_dau"])
         tong = (dt.date.fromisoformat(t["ngay_so"]) - ngay_dau).days if t["ngay_so"] else None
-        ra.append({k: t[k] for k in ("ma", "ten", "ten_gon", "loai", "bat_dau", "ngay_so", "trang_thai", "nguon", "buoc_ap", "cach_so", "da_chot", "chot")}
+        ra.append({k: t[k] for k in ("ma", "ten", "ten_gon", "loai", "bat_dau", "ngay_so", "trang_thai", "nguon", "buoc_ap", "cach_so", "da_chot")} | {"chot": chot}
                   | {"T": {k: v for k, v in a.items() if k[0] != "_"} | {"fl_truoc": tb_a},
                      "C": {k: v for k, v in b.items() if k[0] != "_"} | {"fl_truoc": tb_c},
                      "chenh_view_pt": round(100 * (math.exp(dv) - 1)) if dv is not None else None,

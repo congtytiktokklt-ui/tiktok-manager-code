@@ -54,3 +54,6 @@ class DonThu(unittest.TestCase):
                 self.assertEqual(don.db_cu(self.goc),[])
             with patch.object(don,'dang_dung',return_value=False):
                 self.assertEqual(don.db_cu(self.goc),[db])
+
+
+if __name__ == "__main__": unittest.main()

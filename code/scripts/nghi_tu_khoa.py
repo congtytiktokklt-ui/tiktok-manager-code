@@ -101,7 +101,8 @@ def tu_khoa(that=False, so_chu_de=60) -> dict[str, list[str]]:
             tk = g._doc_json(TEP_TK, None)
             if not isinstance(tk, dict): print("Khong doc duoc tu_khoa_tim_kenh.json → khong ghi."); return {}
             for cd, ds in moi.items(): tk[cd] = (tk.get(cd) or []) + ds
-            g._ghi_json(TEP_TK, tk)
+            import ghi_ben
+            ghi_ben.ghi_json(TEP_TK, tk)
         finally:
             khoa_viec.tha(PHIEN)
     return moi

@@ -59,9 +59,8 @@ def doc_json(f, mac):
 
 
 def ghi_json(f, d):
-    tam = f + ".tmp"
-    json.dump(d, open(tam, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    os.replace(tam, f)
+    import ghi_ben
+    ghi_ben.ghi_json(f, d)
 
 
 # ---------- goi Antigravity ----------
@@ -282,7 +281,8 @@ def nhan_chu_de_moi(that=True):
                                                "vi_du_kenh": x.get("vi_du_kenh") or []}
             thu.setdefault("lich_su", []).append({"ngay": str(bay_gio().date()), "chu_de": t, "tu": "-", "toi": "tim_kenh", "so_lieu": "Antigravity de xuat"})
             tk[t] = list(dict.fromkeys((tk.get(t) or []) + (x.get("tu_khoa") or [])))
-        ghi_json(f_thu, thu); ghi_json(f_tk, tk)
+        # tu khoa TRUOC: hong giua chung thi chu de chua bi danh dau da nhan → lan sau tu lam lai (30/12: 2 chu de khong co tu khoa)
+        ghi_json(f_tk, tk); ghi_json(f_thu, thu)
     finally:
         khoa_viec.tha(PHIEN)
     return len(moi)

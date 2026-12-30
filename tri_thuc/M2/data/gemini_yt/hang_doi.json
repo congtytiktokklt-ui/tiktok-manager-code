@@ -18319,11 +18319,548 @@
   {
    "kieu": "chu_de",
    "noi_dung": "Chủ đề lớn “thủy sinh”: chia thành các ngách nhỏ mà nhiều kênh khác nhau đang có nhiều view với người xem Mỹ",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "nguoi_giao": "noi_bo",
    "luc": "2026-12-30 08:38:04",
-   "ket_qua": "Bước 4/4 · Gemini xem video, 9/15 kênh",
-   "chay_luc": "2026-12-30T08:38:04"
+   "ket_qua": "Gemini tự lướt 930 video, làm 39 lượt tìm/mở/xem · Tìm 829 kênh · 26 kênh đã xét trước đây · 0 kênh đúng đề có sẵn trong kho · 691 kênh loại ngay vì số liệu chung · 44 kênh ít lượt xem · 13 kênh ít Shorts · 22 kênh khác kiểu · Loại trước khi xem 32 · Xem video 15 · Đề xuất 9 · Chỉ tham khảo 6 · Lệch đề 0 · Chưa kiểm được 0 · Chưa đọc được 3 · Chưa tới lượt 401 · vidIQ góp 50 kênh, đã đưa 21 vào lọc, 2 kênh được đề xuất",
+   "chay_luc": "2026-12-30T08:38:04",
+   "ten_gon": "Thủy sinh & các ngách nhỏ thu hút người xem Mỹ",
+   "hop_luat": true,
+   "nhan_xet": "Nên chia và nghiên cứu các ngách giàu hình ảnh, ít phụ thuộc lời thoại như biến hình bố cục bể thủy sinh, bể trồng cây timelapse, bể nano không lọc/hệ sinh thái khép kín (jarrarium), paludarium có thác nước, bể tép cảnh, cải tạo bể cá betta, tiểu cảnh ao mini và cảnh cho cá ăn; tập trung soi cách mở đầu bằng khoảnh khắc bắt mắt, nhịp dựng tua nhanh gọn và âm thanh tự nhiên (nước chảy, cắt tỉa cây)",
+   "tu_khoa": [
+    "aquascaping transformation shorts",
+    "planted aquarium setup timelapse",
+    "nano tank no filter ecosystem",
+    "paludarium build waterfall shorts",
+    "shrimp tank breeding colony",
+    "betta fish tank makeover",
+    "#aquascape #plantedtank",
+    "diy miniature pond patio build",
+    "self sustaining jarrarium ecosphere",
+    "feeding aquarium fish closeup"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "loai_so_bo": 691,
+    "it_view": 44,
+    "it_bai": 13,
+    "loai_tieu_de": 22,
+    "loi_do": 3,
+    "ly_do_do": {
+     "rong": 3
+    },
+    "thieu_dai": 0,
+    "chua_do_dai": 0,
+    "vidiq_do": 21,
+    "ung_vien": 829,
+    "da_biet": 26,
+    "co_san": 0,
+    "chua_xet": 401,
+    "loai_som": 32,
+    "vidiq": 50,
+    "vidiq_dat": 2,
+    "da_xet": 15,
+    "dat": 9,
+    "tham_khao": 6,
+    "lech": 0,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 31
+   },
+   "bo_vi": [],
+   "loai_som": [
+    {
+     "cid": "UCC4G9FiX9JOktVsAAElxhEQ",
+     "handle": "@nanoscape",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@nanoscape"
+    },
+    {
+     "cid": "UCqj1I0M99MajUf9VrdaAIfA",
+     "handle": "@kingscapegenius",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@kingscapegenius"
+    },
+    {
+     "cid": "UCX2CXeQZspCqulaoZSvGeYQ",
+     "handle": "@peaceofnaturee",
+     "ly_do": "ít Shorts (12/60, cần >= 30)"
+    },
+    {
+     "cid": "UCYCXOFBUGoBK_ur81YVnxWA",
+     "handle": "@glassboxdiaries",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@glass.box.diaries"
+    },
+    {
+     "cid": "UCAys_V7QLzAw0nW4vEgONoA",
+     "handle": "@jarplanet",
+     "ly_do": "ít Shorts (27/60, cần >= 30)"
+    },
+    {
+     "cid": "UCz_mNqh7U6ftWYTDG1-BjWA",
+     "handle": "@yangxiaobao1083",
+     "ly_do": "ít video >=5000 view (0/60 Shorts + 0/0 dài)"
+    },
+    {
+     "cid": "UCT_ChDtwHAcYnxmxjof6HIQ",
+     "handle": "@bettaworldforbettas",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@bettaworldforbettas?lang=en&is_copy_url=1&is_from_webapp=v1"
+    },
+    {
+     "cid": "UCb8i69wX39WCf28jP-DcKTg",
+     "handle": "@apartmentjungle",
+     "ly_do": "đã có TikTok @apartmentjungle (ApartmentJungle, 26200 follower, 135 video)"
+    },
+    {
+     "cid": "UCdgsGd6IXTE4fvUc9EInOXQ",
+     "handle": "@mr.duyaqua",
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    },
+    {
+     "cid": "UCxlp8uAgRbpOAfLc1XwmkBA",
+     "handle": "@horizonaquatics",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@horizonaquatics"
+    },
+    {
+     "cid": "UClu-5gAU_nKbVXjlxkfLWUQ",
+     "handle": "@shrimptanklive",
+     "ly_do": "video thường dưới 3000 view (trung vị 2300)"
+    },
+    {
+     "cid": "UCBFzFEiaz9B-5Aoypi5Fy0w",
+     "handle": "@easyplantedtank",
+     "ly_do": "ít Shorts (22/60, cần >= 30)"
+    },
+    {
+     "cid": "UCQ6tydrwR-lRyod_D5VLhOA",
+     "handle": "@amaterrariums",
+     "ly_do": "đã có TikTok @amaterrariums (AmaTerrariums, 19600 follower, 108 video)"
+    },
+    {
+     "cid": "UCzROF0HhNNX-M8HIHymfwRg",
+     "handle": "@ome.",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@ome.home"
+    },
+    {
+     "cid": "UC24K6xVwjGU4IZl8aLEVkSw",
+     "handle": "@bgbuilding-e1y",
+     "ly_do": "video thường dưới 3000 view (trung vị 777)"
+    },
+    {
+     "cid": "UCDq7kOPL9LdKYjbmS2_lLFA",
+     "handle": "@simplyaquascaping",
+     "ly_do": "đã có TikTok @simplyaquascaping (Kevin Sell, 2518 follower, 37 video)"
+    },
+    {
+     "cid": "UCjT-kEVg_FPWE3Yczydtu8A",
+     "handle": "@themacroworld_",
+     "ly_do": "đã có TikTok @themacroworld_ (The Macro World, 2029 follower, 76 video)"
+    },
+    {
+     "cid": "UCUiTJjx1x-pv8m_u0VeISEQ",
+     "handle": "@m_scapes",
+     "ly_do": "video thường dưới 3000 view (trung vị 1400)"
+    },
+    {
+     "cid": "UC3KzFYlzJyOtY1q6EkkHNSw",
+     "handle": "@pnwcustom",
+     "ly_do": "đã có TikTok @pnwcustom (PNW Custom, 54900 follower, 256 video)"
+    },
+    {
+     "cid": "UCpnvhXPpWe8tRAuQIOKzEjA",
+     "handle": "@plantasy68",
+     "ly_do": "ít video >=5000 view (0/45 Shorts + 0/0 dài)"
+    },
+    {
+     "cid": "UCnnqH8z36BJFhwZUrIAer3g",
+     "handle": "@onceuponabungalow_diy",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@onceuponabungalow"
+    },
+    {
+     "cid": "UCC4G9FiX9JOktVsAAElxhEQ",
+     "handle": "@Nanoscape",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@nanoscape"
+    },
+    {
+     "cid": "UCYCXOFBUGoBK_ur81YVnxWA",
+     "handle": "@glassboxdiaries",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@glass.box.diaries"
+    },
+    {
+     "cid": "UCQeoF24oPIpr9GSpRDWx4Ug",
+     "handle": "@shrimplycanadian",
+     "ly_do": "đã có TikTok @shrimplycanadian (Shrimply Canadian, 7452 follower, 767 video)"
+    },
+    {
+     "cid": "UCDq7kOPL9LdKYjbmS2_lLFA",
+     "handle": "@SimplyAquascaping",
+     "ly_do": "đã có TikTok @simplyaquascaping (Kevin Sell, 2518 follower, 37 video)"
+    },
+    {
+     "cid": "UCtnhAeyjAKyXx2ogdVTKzhA",
+     "handle": "@diyaquatics",
+     "ly_do": "đã có TikTok @diyaquatics (DIY AQUATICS 𓆝 𓆟, 18900 follower, 464 video)"
+    },
+    {
+     "cid": "UC3uQXzXSPspf2LoGdtYGiHw",
+     "handle": "@MDFishTanks",
+     "ly_do": "đã có TikTok @mdfishtanks (MD Fish Tanks, 25000 follower, 57 video)"
+    },
+    {
+     "cid": "UCZt0DA238-CmgriSgjeTjUA",
+     "handle": "@MJAquascaping",
+     "ly_do": "đã có TikTok @mjaquascaping (MJ Aquascaping, 1274 follower, 55 video)"
+    },
+    {
+     "cid": "UCSiarAbssavx9ARIbEat6GQ",
+     "handle": "@KalemsFishtanks",
+     "ly_do": "đã có TikTok @kalemsfishtanks (Kalem's Fish Tanks, 49300 follower, 808 video)"
+    },
+    {
+     "cid": "UC1xredHso_O0RzeYMacGgyg",
+     "handle": "@GreenAquaShop",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@greenaquashop"
+    },
+    {
+     "cid": "UCKL_kxhaWqXiDR5Gib7kyvQ",
+     "handle": "@onlyfinstudio",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@onlyfinstudio?_r=1&_t=ZS-92q1LMYr4R2"
+    },
+    {
+     "cid": "UCdgsGd6IXTE4fvUc9EInOXQ",
+     "handle": "@Mr.Duyaqua",
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCDybFghbEWXNhaTh4TgXHPw",
+     "handle": "@alexisthisreal5488",
+     "ten": "@alexisthisreal5488",
+     "sub": 12700,
+     "trung_vi": 12500,
+     "khac_de": "",
+     "diem": 5.0,
+     "ngach": "tu lam loc ho ca ngoai troi",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay quá trình chế bộ lọc từ thùng rác nhựa lắp vào hồ cá koi ngoài trời, khớp với chủ đề thủy sinh.",
+      "Video quay cận cảnh bể cá vàng ngoài trời kết hợp thùng gỗ và hệ thống lọc nước bằng chai nhựa tự chế, đúng chủ đề thủy sinh."
+     ]
+    },
+    {
+     "cid": "UC4lVhkQ6xbdXlhbhz1a2lvw",
+     "handle": "@Aquafinity",
+     "ten": "@Aquafinity",
+     "sub": 22600,
+     "trung_vi": 4550,
+     "khac_de": "",
+     "diem": 5.5,
+     "ngach": "nuôi cá bảy màu",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cận cảnh cá bảy màu cái trong bể thủy sinh và chỉ ra dấu hiệu sắp đẻ như đốm thai, bụng to và hành vi bơi.",
+      "Video hiển thị các bể cá thủy sinh và danh sách các loài cá như cá vàng, cá mập bala, cá lau kiếng và cá chuột cảnh."
+     ],
+     "vuong_nhe": [
+      "view vừa (3700 mỗi bài)"
+     ]
+    },
+    {
+     "cid": "UCKOrWnsU9HnF_QTiRqNdXUQ",
+     "handle": "@Aquatic_Tails",
+     "ten": "@Aquatic_Tails",
+     "sub": 5490,
+     "trung_vi": 12500,
+     "khac_de": "",
+     "diem": 4.5,
+     "ngach": "setup và làm mới bể cá nhỏ",
+     "de_gay": "",
+     "bang_chung": [
+      "Người quay thêm sỏi đen, ống gốm trú ẩn và châm nước vào bể kính nhỏ nuôi cá trê mỏ neo, đúng chủ đề thủy sinh.",
+      "Thấy rõ một người dùng ống hút dọn nền cát đen rồi châm thêm nước cho hồ cá thủy sinh có nhiều cá Medaka đang bơi."
+     ]
+    },
+    {
+     "cid": "UCtrjYC-95v35aSqj9NxB45g",
+     "handle": "@PetiteProjectsStudio",
+     "ten": "@PetiteProjectsStudio",
+     "sub": 578,
+     "trung_vi": 5200,
+     "khac_de": "",
+     "diem": 6.0,
+     "ngach": "bể thủy sinh mini đôi (nano aquarium)",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay hai bể thủy sinh mini đặt cạnh nhau, một bể trồng sen nuôi cá betta đỏ và một bể cắm hoa hồng nuôi cá lóc cảnh.",
+      "Video quay cảnh dựng bể thủy sinh mini bằng bình thủy tinh và thả cá betta màu cờ Thái Lan, đúng chủ đề thủy sinh."
+     ],
+     "vuong_nhe": [
+      "ít bài (31 Shorts)"
+     ]
+    },
+    {
+     "cid": "UC0KcC9oxl8EElOIOVdVzwAw",
+     "handle": "@aquariacorner",
+     "ten": "@aquariacorner",
+     "sub": 61800,
+     "trung_vi": 16000,
+     "khac_de": "",
+     "diem": 5.5,
+     "ngach": "ca canh nuoc ngot / top 4 centerpiece fish",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cận cảnh 4 loài cá cảnh nước ngọt (Electric Blue Ram, Dwarf Gourami, Cherry Barb, Boesemani Rainbowfish) có chữ ghi tên, đúng chủ đề thủy sinh.",
+      "Video quay cận cảnh nhiều bể thủy sinh và cá cầu vồng Boesemani với màu xanh cam nổi bật, đúng chủ đề thủy sinh."
+     ]
+    },
+    {
+     "cid": "UCoLXYMfk6UkL16CLr3w9x-A",
+     "handle": "@FlowyScapes",
+     "ten": "@FlowyScapes",
+     "sub": 48800,
+     "trung_vi": 47500,
+     "khac_de": "",
+     "diem": 7.0,
+     "ngach": "cây thủy sinh nhả bọt khí (pearling)",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cận cảnh cây thủy sinh Riccia phủ bọt khí trong bể cá và dùng bàn chải gạt bọt bay lên, đúng chủ đề thủy sinh.",
+      "Video quay cận cảnh dùng bàn chải chà bọt oxy trên cây thủy sinh trong bể cá, đúng chủ đề thủy sinh."
+     ],
+     "vuong_nhe": [
+      "ít bài (32 Shorts)"
+     ]
+    },
+    {
+     "cid": "UCAQ92uygQtiOiqB-Ks8Kqdw",
+     "handle": "@aquariumculture",
+     "ten": "@aquariumculture",
+     "sub": 6510,
+     "trung_vi": 7550,
+     "tu_vidiq": true,
+     "khac_de": "",
+     "diem": 5.5,
+     "ngach": "trong reu java",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay tay buộc rêu Java vào mảnh gáo dừa rồi thả vào bể thủy sinh và cho xem kết quả phát triển sau 3 tuần, đúng chủ đề thủy sinh.",
+      "Video quay cảnh tự làm vòng cổng nổi bằng bèo tấm cho bể thủy sinh trong cốc nhựa nhỏ, đúng chủ đề thủy sinh."
+     ]
+    },
+    {
+     "cid": "UCLgPlYlHA8HtIcKp33x0hdw",
+     "handle": "@jurijsjutjajevs",
+     "ten": "@jurijsjutjajevs",
+     "sub": 135000,
+     "trung_vi": 5100,
+     "khac_de": "Có lộ mặt người làm ngắn khi đang xếp lũa và có chữ kêu gọi xem video đầy đủ ở cuối.",
+     "diem": 6.0,
+     "ngach": "bể thủy sinh nano với lũa",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh dựng và chăm sóc bể thủy sinh nano với lũa, đá, cây thủy sinh và cá nhỏ, khớp với chủ đề thủy sinh.",
+      "Video quay cảnh người đàn ông hút nước bẩn và châm nước mới bằng cuộn vòi tự rút cho bể thủy sinh, đúng chủ đề thủy sinh."
+     ]
+    },
+    {
+     "cid": "UCsPLL-xhXxJIsy0jhssNKVw",
+     "handle": "@aquariumdiscus",
+     "ten": "@aquariumdiscus",
+     "sub": 39800,
+     "trung_vi": 13000,
+     "tu_vidiq": true,
+     "khac_de": "",
+     "diem": 7.0,
+     "ngach": "aquascaping bể cá cây bonsai đỏ",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay bể cá thủy sinh với cây bonsai tán đỏ rực, thảm cỏ xanh và cá nhỏ bơi lội, đúng chủ đề thủy sinh.",
+      "Video quay quá trình rửa cây, trồng cây thủy sinh, châm nước và cắt tỉa cho một bể thủy sinh bố cục rừng cây lớn có mèo ngồi xem."
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UCu6_QDF0xARKINFLFfVjM0g",
+     "handle": "@tomreefer",
+     "ten": "@tomreefer",
+     "sub": 18400,
+     "trung_vi": 16000,
+     "khac_de": "Không có cảnh trước khi thay nước để so sánh.",
+     "diem": 4.5,
+     "ngach": "be ca san ho mini (nano reef tank)",
+     "de_gay": "",
+     "bang_chung": [
+      "Cảnh quay POV bể cá nước mặn 10 gallon có san hô, cá hề và người quay chỉ tay vào phần viền kính, hộp tràn và đèn, đúng chủ đề thủy sinh.",
+      "Video quay cận cảnh bể cá biển san hô nano với cá hề và hải quỳ sau khi thay nước, đúng chủ đề thủy sinh."
+     ],
+     "ly_do": "đã có TikTok @tom (9,500,000 follow)"
+    },
+    {
+     "cid": "UCgFstu6mLgxGWz-8rXYZpzQ",
+     "handle": "@fishfuse02",
+     "ten": "@fishfuse02",
+     "sub": null,
+     "trung_vi": 156500,
+     "khac_de": "Thuyết minh bằng tiếng Hindi, nội dung chúc mừng Quốc khánh Ấn Độ.",
+     "diem": 4.5,
+     "ngach": "DIY hồ thủy sinh",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh tự chế ròng rọc chạy mô-tơ trong hồ thủy sinh có cá và cây để kéo lá cờ Ấn Độ lên.",
+      "Video hướng dẫn làm hồ cá thủy sinh mini ngoài trời từ chậu nhựa, đá nham thạch, đất, cát đen, cây thủy sinh và cá."
+     ],
+     "ly_do": "Video nói tiếng Hindi và làm theo chủ đề Quốc khánh Ấn Độ nên không phù hợp đăng lên kênh Mỹ."
+    },
+    {
+     "cid": "UCT-vew-jVc_ZtP-2bq3XCnw",
+     "handle": "@thefishroom-h5u",
+     "ten": "@thefishroom-h5u",
+     "sub": 78800,
+     "trung_vi": 14000,
+     "tu_vidiq": true,
+     "khac_de": "Có phụ đề tiếng Trung nhắc đến giá tiền và nhạc nền tiếng Ấn Độ.",
+     "diem": 4.5,
+     "ngach": "desktop aquarium setup",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh lắp đặt bể cá thủy sinh để bàn có vòi xả nước, thêm đèn kẹp, cây thủy sinh và thả cá cảnh nhỏ.",
+      "Video quay cảnh thả khối than hoạt tính màu đen vào bể cá vàng nước vàng đục, sau đó nước trong vắt và hướng dẫn rửa lại để tái sử dụng, đúng chủ đề thủy sinh."
+     ],
+     "ly_do": "Video có phụ đề tiếng Trung dày đặc xuyên suốt giống clip bán hàng và nhạc nền tiếng Ấn Độ, không phù hợp đăng lại cho kênh Mỹ."
+    },
+    {
+     "cid": "UCZcqqwdo_6sePk9Zx2Y3uHg",
+     "handle": "@shrimply_the_best_shrimp",
+     "ten": "@shrimply_the_best_shrimp",
+     "sub": null,
+     "trung_vi": 85500,
+     "khac_de": "",
+     "diem": 6.0,
+     "ngach": "quan diem va kien thuc ve ca canh",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay hai người trước bể cá và nhiều cảnh cá GloFish neon, bàn về việc nuôi cá biến đổi gen và khuyến khích chơi thủy sinh tự nhiên, đúng chủ đề thủy sinh.",
+      "Video quay các bể cá và hướng dẫn cách bọc túi cá betta bằng giấy báo, thêm rêu java cho tép, cho vào túi tối màu và thùng xốp giữ nhiệt, đúng chủ đề thủy sinh.",
+      "Video quay hai người đàn ông mặc áo thương hiệu nhận xét các bể cá của người theo dõi kèm tiểu phẩm hài, đúng chủ đề thủy sinh."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    },
+    {
+     "cid": "UCX2ZlFJdwV0rMM9Agl4Wjjw",
+     "handle": "@mr.tank713",
+     "ten": "@mr.tank713",
+     "sub": 22100,
+     "trung_vi": 25000,
+     "khac_de": "",
+     "diem": 6.0,
+     "ngach": "hệ sinh thái thủy sinh mini",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh tự tay làm một bể thủy sinh mini bằng ly thủy tinh gồm trải nền, trồng cây thủy sinh, đổ nước và thả tôm ghost shrimp, đúng chủ đề thủy sinh.",
+      "Video quay bể cá thủy sinh và con tôm cảnh màu cam mọc lại chân sau khi lột xác, đúng chủ đề thủy sinh."
+     ],
+     "ly_do": "đã có TikTok @bestieboy2906 (10,800 follow)"
+    },
+    {
+     "cid": "UC59-gTAehyOTSg-zSyQ9wBA",
+     "handle": "@tmkaquarist",
+     "ten": "@tmkaquarist",
+     "sub": 18500,
+     "trung_vi": 8100,
+     "tu_vidiq": true,
+     "khac_de": "",
+     "diem": 5.5,
+     "ngach": "bể cá dĩa hoang dã aquascape",
+     "de_gay": "",
+     "bang_chung": [
+      "Thấy rõ cảnh người chơi vớt cá dĩa hoang dã thả vào bể thủy sinh lớn rồi quay đàn cá bơi lội, đúng chủ đề thủy sinh.",
+      "Video quay cận cảnh cá Red Head Tapajos trong bể thủy sinh có lũa, cây xanh và nền cát, khớp trực tiếp với chủ đề thủy sinh."
+     ],
+     "ly_do": "đã có TikTok @tmk_aquarist (33,000 follow)"
+    }
+   ],
+   "ngoai_de": [],
+   "bai_hoc": {
+    "tom_tat": "Trong chủ đề thủy sinh cho người xem Mỹ, lượt xem cao tập trung vào các ngách tự dựng hệ sinh thái và hồ mini ở nhiều kênh khác nhau thay vì mẹo chăm sóc hay dọn bể. Mạnh nhất là hệ sinh thái lọ thủy tinh/terrarium rêu, bể nano không lọc, hồ cá mini ngoài trời (patio/balcony pond) và bể nước mặn nano. Tuy nhiên, phần lớn kênh lớn trong ngách đều đã có sẵn TikTok nên cần ưu tiên lọc kênh vừa và nhỏ.",
+    "cong_thuc": [
+     {
+      "ten": "Dựng nhanh bể hoặc lọ thủy tinh từ đồ trống",
+      "vi_sao": "Chỉ quay đôi tay làm cận cảnh (đổ nền, trét đất, cắm cây, rót nước) mà không cần lộ mặt. Nhịp cắt nhanh và sự biến đổi rõ từ bể/lọ trống sang xanh rậm rạp khiến người xem ở lại chờ kết quả cuối, như ở clip bể không lọc của Nanoscape (11,724,437 view), clip bể cá betta mini của AquaticTails (1,977,695 view, 12 giây) và",
+      "vi_du": [
+       {
+        "id": "Iogf-dNl37Y",
+        "ten": "Building a 2 gallon filterless aquarium",
+        "view": 11724437
+       },
+       {
+        "id": "YzY3gflSHmw",
+        "ten": "Nano aquarium setup for the new baby betta fish to grow in! 🐠 #bettafish #fish #",
+        "view": 1977695
+       },
+       {
+        "id": "XFGKAgupQrg",
+        "ten": "Bored? Make your own rainforest in a jar!",
+        "view": 6752104
+       }
+      ]
+     },
+     {
+      "ten": "Hồ cá mini ban công tua nhanh không lời",
+      "vi_sao": "Video rất ngắn (8–19 giây), faceless, ghi lại từng bước xếp gạch, chậu cây, đổ cát sỏi vào thùng nhựa hoặc chậu đá rồi thả cá. Có thể mở đầu bằng thành phẩm như ApartmentJungle (5,726,946 view) hoặc vào thẳng cảnh đổ sỏi như Sebab (605,821 view), cắt cảnh gọn và cho xem kết quả sớm.",
+      "vi_du": [
+       {
+        "id": "LP5FVN11VUk",
+        "ten": "Small Balcony Pond Ideas - How to Build a Small Pond with Rice Fish and Aquatic ",
+        "view": 5726946
+       },
+       {
+        "id": "A_1QxU-3hE4",
+        "ten": "Setting up a patio pond #fish #aquarium #ponds #shorts",
+        "view": 605821
+       }
+      ]
+     },
+     {
+      "ten": "Cận cảnh bể nước mặn nano để bàn, giải đáp nhanh",
+      "vi_sao": "Lia máy qua bể cá biển 10 gallon phát sáng trên bàn làm việc rồi zoom vào hộp tràn phía sau để giải thích ngắn gọn cách tuần hoàn nước khác bể nước ngọt. Định dạng này mới xem kỹ 1 video mẫu của TOM Reefer (399,938 view, 30 giây) nên bằng chứng còn mỏng.",
+      "vi_du": [
+       {
+        "id": "vc_ALPtHKig",
+        "ten": "Nano Reef Tank (10 GALLON FILTRATION  #reeftank #nanoreeftank #marineaquarium",
+        "view": 399938
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Hệ sinh thái lọ thủy tinh / terrarium rêu kín: nhiều kênh đạt triệu view như Gardening HOW TOs (31.8M), Peace Of Nature (10.5M), Leafy Street (9.5M) và ome (6.7M, 5.9M).",
+     "Hồ cá mini sân thượng/ban công (patio pond): có cả kênh lớn lẫn kênh rất nhỏ kéo view tốt như ApartmentJungle (5.7M), Abandoned to Adored (1.12M), Sebab (605k, mới 528 sub) và Garden and Pond Life (đã qua lọc, 12.7k sub, trung vị 13.5k view).",
+     "Bể nano không lọc / bể cá betta mini: view cao ở Nanoscape (11.7M) và có kênh nhỏ đã qua lọc như AquaticTails (5,490 sub, usual 10k view).",
+     "Bể nước mặn nano/pico hoặc bể cá nóc hạt đậu (pea puffer): nano reef có DALUA (1.36M, 379k), Lazarus (226k); pea puffer mới ghi nhận tín hiệu ở Outdoor Joe (3.4M), Colson Smith (1.15M), BigBoyz_Tankz (299k) nhưng chưa xem kỹ video mẫu."
+    ],
+    "nen_tranh": [
+     "Cắt tỉa cây thủy sinh, dọn bể bẩn, Walstad 1 năm, cho tép ăn và soi nước ao dưới kính hiển vi: view thấp rõ rệt so với nhóm dựng bể (cắt tỉa thường 10k–115k như SimplyAquascaping 115,776 view; dọn bể bẩn đa số dưới 3k; Walstad 1 năm 350–33k; soi kính hiển vi đa số dưới 20k trừ Walt 1.24M; cho tép ăn thường dưới 355k).",
+     "Kênh lớn đã có TikTok sẵn: trong 10 kênh kiểm tra lượt 2 có 6 kênh trượt vì trùng TikTok hoặc ít Shorts (như Nanoscape, ome, ApartmentJungle, SimplyAquascaping, KingScapeGenius); riêng TOM Reefer dù từng ghi qua lọc nhưng bảng lọc kênh sau đó báo đã có TikTok @tom (9,500,000 follow).",
+     "Kênh nói tiếng nước ngoài không hợp Mỹ hoặc quay người nói trước máy: ví dụ fishfuse02 (tiếng Hindi, chủ đề Ấn Độ), thefishroom-h5u (phụ đề tiếng Trung dày đặc, nhạc Ấn Độ) và shrimply_the_best_shrimp (chủ yếu người nói trước máy quay)."
+    ],
+    "so": {
+     "video": 930,
+     "kenh": 744,
+     "xem": 7,
+     "viec": 39
+    }
+   },
+   "kho_co": [],
+   "xong_luc": "2026-12-30T09:09:05"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "kỹ năng đi rừng",
+   "trang_thai": "dang_chay",
+   "nguoi_giao": "noi_bo",
+   "luc": "2026-12-30 09:09:33",
+   "ket_qua": "Bước 2/4 · Gemini lướt YouTube, vòng 3/5 · đã thấy 215 video, 159 kênh",
+   "chay_luc": "2026-12-30T09:09:34"
   }
  ]
 }

@@ -16,7 +16,7 @@ class T(unittest.TestCase):
     def test_thu_tu_nhan(self):
         import chuoi_89 as c, kiem_tich_xanh as kx, loc_noi_dung as n
         m = lambda cid, t: {"cid": cid, "handle": "@" + cid, "sub": 9000, "so_shorts_mau": 60, "mau": [t] * 5}  # noqa: E731
-        ds = [m("go", "the best of the day"), m("mo", "the best of the day"), m("that", "the best of the day"), m("sua", "the best of the day")]
+        ds = [m("go", "the best of the day"), m("mo", "the best of the day"), m("that", "the best of the day"), m("sua", "the best of the day"), m("chua", "the best of the day")]
         d = {"cham_kenh/kenh.json": {"go": {"lon": "nghệ thuật/thủ công", "nho": "go / dieu khac go", "dang": "that"}, "mo": {"lon": "?", "nho": "?", "dang": "khong_ro"},
                                      "that": {"lon": "?", "nho": "?", "dang": "that"}},
              "kho_kenh_nhan_sua.json": {"sua": {"go": {"chu_de": "nau an - cong thuc"}, "sua": {"chu_de": "hai - fail"}}}}
@@ -24,7 +24,7 @@ class T(unittest.TestCase):
              patch.object(k, "kenh_trong_app", return_value=set()), patch.object(k, "doc_danh_gia_cd", return_value={"cam": [], "trong_so": {}}), \
              patch.object(n, "ly_do", return_value=None), patch.object(k, "doc_json", side_effect=lambda t, mac=None: d.get(t, mac)):
             ra = {x["cid"]: x["chu_de"] for x in k.kho()}
-        self.assertEqual(ra, {"go": "ve - nghe thuat", "mo": "doi song", "that": "thu cung - dong vat", "sua": "hai - fail"})
+        self.assertEqual(ra, {"go": "ve - nghe thuat", "mo": "doi song", "that": "doi song", "chua": "thu cung - dong vat", "sua": "hai - fail"})
 
 
 if __name__ == "__main__": unittest.main()

@@ -261,6 +261,32 @@
     "@UniverseSandboxSH",
     "@CosmosInProportion"
    ]
+  },
+  "bao to - thien tai": {
+   "trang_thai": "tim_kenh",
+   "bat_dau": "2026-12-30",
+   "so_nick_muc": 6,
+   "nguon": "antigravity",
+   "ly_do": "2026-12-30 Antigravity (diem 9): Clip bao to va san bao tren YouTube dat tu 1 trieu den hon 20 trieu luot xem nho hinh anh kich tinh, khong can nguoi dan chuyen.",
+   "vi_du_kenh": [
+    "@ReedTimmerWx",
+    "@FreddyMcKinney",
+    "@PecosHank",
+    "@highriskchris"
+   ]
+  },
+  "chat cay - lam nghiep": {
+   "trang_thai": "tim_kenh",
+   "bat_dau": "2026-12-30",
+   "so_nick_muc": 6,
+   "nguon": "antigravity",
+   "ly_do": "2026-12-30 Antigravity (diem 9): Cac video Shorts chat cay co thu va che cui bang may ep thuy luc thuong xuyen dat hang tram nghin den hang trieu luot xem nho tinh giai tri man nhan.",
+   "vi_du_kenh": [
+    "@GuiltyofTreeson",
+    "@Top_Branch",
+    "@AugustHunicke",
+    "@BelkoWood"
+   ]
   }
  },
  "lich_su": [
@@ -631,6 +657,20 @@
   {
    "ngay": "2026-12-30",
    "chu_de": "vu tru - thien van",
+   "tu": "-",
+   "toi": "tim_kenh",
+   "so_lieu": "Antigravity de xuat"
+  },
+  {
+   "ngay": "2026-12-30",
+   "chu_de": "bao to - thien tai",
+   "tu": "-",
+   "toi": "tim_kenh",
+   "so_lieu": "Antigravity de xuat"
+  },
+  {
+   "ngay": "2026-12-30",
+   "chu_de": "chat cay - lam nghiep",
    "tu": "-",
    "toi": "tim_kenh",
    "so_lieu": "Antigravity de xuat"

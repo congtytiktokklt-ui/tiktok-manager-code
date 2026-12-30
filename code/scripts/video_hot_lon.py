@@ -8,7 +8,7 @@ Tu het: qua ngay HET hoac bai nhom T bi Trung > 5% (tu 60 bai) → tai_san tu ve
     py -X utf8 scripts/video_hot_lon.py bao               # so ket qua
     py -X utf8 scripts/video_hot_lon.py dung --that       # dung tay
 """
-import concurrent.futures as cf, datetime as dt, json, os, random, statistics as st, subprocess, sys
+import concurrent.futures as cf, datetime as dt, json, os, random, statistics as st, subprocess, sys, time
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
 if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 from tai_truoc import doc, ghi, hoi, ten_tep
@@ -58,12 +58,12 @@ def uu_tien(p, giu, ds, thuong) -> list:
 
 
 def tu_mo():
-    """tai_san goi moi luot: M1 chua chia nhom va YouTube API con du luot → chia (toi da 1 lan thu moi ngay)."""
+    """tai_san goi moi luot: M1 chua chia nhom va YouTube API con du luot → chia (cach nhau it nhat 4 gio)."""
     hom = f"{dt.date.today()}"; moc = os.path.join(DA, "data", "tai_san", "video_hot_lon_thu.json")
-    if os.path.exists(TEP) or hom > HAN_MO or doc(os.path.join(DA, "data", "may.json"), {}).get("ma_may") != "M1" or doc(moc, {}).get("ngay") == hom: return
+    if os.path.exists(TEP) or hom > HAN_MO or doc(os.path.join(DA, "data", "may.json"), {}).get("ma_may") != "M1" or time.time() - doc(moc, {}).get("luc", 0) < 4 * 3600: return   # hong thi 4 gio sau thu lai
     import gemini_youtube as gy
     if gy.yt_quota_con()["con"] < CAN_QUOTA: return
-    ghi(moc, {"ngay": hom}); chon(True)
+    ghi(moc, {"luc": time.time()}); chon(True)
 
 
 def ung_vien():

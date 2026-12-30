@@ -9,7 +9,7 @@ Kiem:
      Toi da 4 lan/ngay. App CO tien trinh nhung API khong tra loi → chi GHI CANH BAO, KHONG giet (tranh hong DB).
   2. Lich bat ma >= 90 phut khong co luot dang nao (OK hay loi) trong so dang → GHI CANH BAO (khong tu lam gi).
   4. (08/12) canh_ai.py: nhan vien AI qua han chua co bao cao / lenh cu cua phien Claude chay ngam > 24h → len web.
-  3. Proxy YouTube: bi app ghi 'chet' nhieu → 29/12 khong tu cuu nua; o day nhieu loi tai → GHI CANH BAO (kiem_proxy_yt).
+  3. Proxy YouTube: canh_dang.py tu cuu (30/12, cuu_proxy_yt.py); o day nhieu loi tai → GHI CANH BAO (kiem_proxy_yt).
 Khong chay khi lam_moi_app dang tat/mo app (06:10–06:58) hoac dang chay.
 Ket qua: data/canh_app/log.txt; canh bao: data/canh_app/canh_bao_<ddmm>.md (bao cao 8:00 doc).
 """
@@ -101,7 +101,7 @@ def so_slot_da_toi(p):
 
 
 def kiem_proxy_yt():
-    """CHI CANH BAO dung ly do: con proxy chet / proxy du nhung YouTube chan / loi khac. 29/12: nguoi dung bo han viec tu bam cuu proxy."""
+    """CHI CANH BAO dung ly do: con proxy chet / proxy du nhung YouTube chan / loi khac. Viec cuu: cuu_proxy_yt.py (canh_dang.py goi)."""
     import proxy_yt as hs
     tong, chet, bat = hs.dem_chet()
     if not bat or not tong: return

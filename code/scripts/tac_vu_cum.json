@@ -139,7 +139,7 @@
    "gio": "00:05",
    "moi_phut": 5,
    "gioi_han_phut": 10,
-   "ghi_chu": "29/12 nguoi dung bao xoa han phan cuu proxy YouTube; ten task giu nguyen, nay chi canh ngung dang va bao dien thoai (canh_dang.py)",
+   "ghi_chu": "canh ngung dang va bao dien thoai (canh_dang.py); 30/12 nguoi dung bao tu giac cuu proxy YouTube → may co tu_cuu_proxy_yt trong may.json goi cuu_proxy_yt.py",
    "hien": "Canh đăng bài",
    "mo_ta": "Ngừng đăng, mất điện, việc cần quyết thì báo điện thoại"
   },

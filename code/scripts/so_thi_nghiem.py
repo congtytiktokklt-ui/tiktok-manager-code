@@ -36,7 +36,8 @@ TEN_GON = {"xay_nha_2512": "Nick chết lượt xem chuyển sang ngách xây nh
            "tai_truoc_2312": "Tải video sẵn trước giờ đăng", "video_hot_2312": "Đăng video hot nhất của chính kênh", "clip_dai_2312": "Nick mạnh chỉ đăng clip trên 15 giây"}
 # 25/12: cham bang CHI SO DA HEN TU DAU (cach_so trong tep), khong ep het ve follow/ngay — truoc do thu "tai san" bai hong 4% so 26%
 # ma web van bao "chua ket luan duoc". Thi nghiem moi: ghi "chinh" trong tep, 1 trong cac khoa CHINH; khong ghi = follow/ngay.
-CHINH = {"fl": ("Follow mỗi nick mỗi ngày", "", 1), "hong": ("Bài đăng bị hỏng", "%", -1), "pt_1k": ("Bài đạt từ 1.000 xem", "%", 1), "fl_bai": ("Follow trên mỗi bài đăng được", "", 1)}
+CHINH = {"fl": ("Follow mỗi nick mỗi ngày", "", 1), "hong": ("Bài đăng bị hỏng", "%", -1), "pt_1k": ("Bài đạt từ 1.000 xem", "%", 1), "fl_bai": ("Follow trên mỗi bài đăng được", "", 1),
+         "view": ("Lượt xem sau 48 giờ mỗi nick", "", 1)}   # 30/12: "view" cham bang cong_bang (tru muc san co)
 CHINH_CU = {"tai_truoc_2312": "hong", "video_hot_2312": "pt_1k", "clip_dai_2312": "fl_bai"}
 HIEN_CHOT = 21   # ngay: da chot lau hon thi thoi hien
 
@@ -211,10 +212,53 @@ def bai_dang(t, c) -> dict[int, tuple[int, int]]:
     return ra
 
 
-def so_chinh(t, w, kv, fl, dang) -> dict | None:
+def _hoi_quy(X, Y):
+    """Binh phuong nho nhat thuan Python (M2 khong co numpy). → (he so cot 1, sai so chuan HC3)."""
+    k = len(X[0]); A = [[sum(r[i] * r[j] for r in X) for j in range(k)] + [float(i == j) for j in range(k)] for i in range(k)]
+    for i in range(k):
+        m = max(range(i, k), key=lambda j: abs(A[j][i])); A[i], A[m] = A[m], A[i]
+        if abs(A[i][i]) < 1e-9: return None
+        A[i] = [v / A[i][i] for v in A[i]]
+        for j in range(k):
+            if j != i and A[j][i]: A[j] = [a - A[j][i] * b for a, b in zip(A[j], A[i])]
+    H = [r[k:] for r in A]; xy = [sum(r[i] * y for r, y in zip(X, Y)) for i in range(k)]; b = [sum(H[i][j] * xy[j] for j in range(k)) for i in range(k)]; v = 0
+    for r, y in zip(X, Y):
+        hr = [sum(H[i][j] * r[j] for j in range(k)) for i in range(k)]; e = y - sum(p * q for p, q in zip(r, b)); v += (hr[1] * e / max(.05, 1 - sum(p * q for p, q in zip(r, hr)))) ** 2
+    return b[1], math.sqrt(v)
+
+
+def cong_bang(t, w, kv, fl) -> dict | None:
+    """30/12: hieu qua SAU KHI TRU muc san co cua tung nick (view + da follow 7 ngay truoc khi vao). Vi sao: cap_ai2012 bao 13,4 so 2,1 follow
+    nhung 3 nick no chiem 59%; tru xong con khoang +45% view, lap lai o ai0912. can = muc hon nho nhat ma co nhom nay nhan ra duoc (80%).
+    → {"view"|"fl": {pt, thap, cao, t, nT, nC}, "can": %} ; None = chua du so."""
+    lg = lambda x: math.copysign(math.log1p(abs(x)), x)
+    den = min(t["ngay_so"] or "9999", max(fl, default="0")); R = []
+    for g in "TC":
+        for p in t[g]:
+            vao = t["vao"].get(p, t["bat_dau"]); tr = (dt.date.fromisoformat(vao) - dt.timedelta(days=7)).isoformat()
+            v0, v1 = ([math.log1p(v) for r in kv.get(p, []) if a < (r.get("ngay") or "") <= b and (v := w._view48(r)) is not None] for a, b in ((tr, vao), (vao, den)))
+            if len(v0) < 2 or len(v1) < 2: continue
+            f = [fl.get(n, {}).get(p) for n in (tr, vao, den)]; n = (dt.date.fromisoformat(den) - dt.date.fromisoformat(vao)).days
+            R.append((g == "T", sum(v0) / len(v0), sum(v1) / len(v1), None if None in f or n < 1 else (lg((f[1] - f[0]) / 7), lg((f[2] - f[1]) / n), math.log1p(f[1]))))
+    ra = {}
+    for k, D in (("view", [([1.0, float(r[0]), r[1]], r[2]) for r in R]), ("fl", [([1.0, float(r[0]), r[1], r[3][0], r[3][2]], r[3][1]) for r in R if r[3]])):
+        nT = int(sum(x[1] for x, _ in D)); nC = len(D) - nT
+        if min(nT, nC) < 8 or not (q := _hoi_quy([x for x, _ in D], [y for _, y in D])) or q[1] <= 0: continue
+        pt = lambda z: round(100 * (math.exp(min(z, 7)) - 1))
+        ra[k] = {"pt": pt(q[0]), "thap": pt(q[0] - 1.96 * q[1]), "cao": pt(q[0] + 1.96 * q[1]), "t": round(q[0] / q[1], 2), "nT": nT, "nC": nC}
+        if k == "view": ra["can"] = pt(2.8 * q[1])
+    return ra or None
+
+
+def so_chinh(t, w, kv, fl, dang, cb=None) -> dict | None:
     """So theo chi so da hen (khac follow/ngay) → {T, C: so hien, nT, nC: so nick tinh duoc, mT, mC: so bai, t (duong = nhom thu tot hon)}."""
     k = t["chinh"]; o = {}
     den = t["ngay_so"] or "9999"; fl_cat = {n: v for n, v in fl.items() if n <= den}
+    if k == "view":
+        for g in "TC":
+            V = [vs for p in t[g] if (vs := [math.log1p(v) for r in kv.get(p, []) if t["vao"].get(p, t["bat_dau"]) < (r.get("ngay") or "") <= den and (v := w._view48(r)) is not None])]
+            o[g] = round(math.expm1(sum(sum(v) / len(v) for v in V) / len(V))) if V else None; o["n" + g] = ((cb or {}).get("view") or {}).get("n" + g, 0); o["m" + g] = sum(map(len, V))
+        return {**o, "t": ((cb or {}).get("view") or {}).get("t")}
     for g in "TC":
         gt, tu, mau = [], 0, 0
         for p in t[g]:
@@ -259,7 +303,8 @@ def bang(w=None, c=None) -> dict:
         a, b = _nhom(w, t, "T", kv, fl), _nhom(w, t, "C", kv, fl)
         dv, tv = w._welch(a["_log"], b["_log"]); _, tf = w._welch(a["_fl"], b["_fl"])
         du_ngay = bool(t["ngay_so"]) and hn >= t["ngay_so"]
-        kl = w.ket_luan("fl", tv, tf, du_ngay)
+        cb = cong_bang(t, w, kv, fl); cv, cf = ((cb or {}).get(k, {}).get("t") for k in ("view", "fl"))
+        kl = w.ket_luan("fl", tv if cv is None else cv, tf if cf is None else cf, du_ngay)   # 30/12: uu tien so da tru muc san co
         T, C = set(t["T"]), set(t["C"])
         if not w.du_mau(a, b, "fl") or any(x["n_fl"] < .8 * x["nick"] for x in (a, b)) or T & C or len(T) != len(t["T"]) or len(C) != len(t["C"]):
             kl = "thieu_so"
@@ -272,7 +317,7 @@ def bang(w=None, c=None) -> dict:
         if c is not None and not t["da_chot"]:
             lich = con_bat_lich(t, c)
             if t["chinh"] != "fl":
-                chinh = so_chinh(t, w, kv, fl, bai_dang(t, c)); con = thieu_chinh(chinh)
+                chinh = so_chinh(t, w, kv, fl, bai_dang(t, c) if t["chinh"] == "hong" or t["chinh"] == "fl_bai" else {}, cb); con = thieu_chinh(chinh)
                 kl = "thieu_so" if con or T & C else w.ket_luan("fl", None, chinh["t"], du_ngay)
                 if t["chinh"] == "fl_bai": kl = soat_ket_luan(kl, t_truoc, None, cheo)
         it_nick = min(len(T), len(C)) < 15   # chia it nick tu dau thi doi bao lau cung khong du
@@ -288,7 +333,7 @@ def bang(w=None, c=None) -> dict:
                      "t_truoc": round(t_truoc, 2) if t_truoc is not None else None,
                      "lech_san": t_truoc is not None and abs(t_truoc) >= 1.96, "trung": trung, "lech_cheo": cheo,
                      "con_thieu": con, "it_nick": it_nick, "lich": lich, "chinh": chinh, "ten_chinh": CHINH[t["chinh"]][0], "don_vi": CHINH[t["chinh"]][1],
-                     "chi_so_chinh": t["chinh"], "ket_luan": kl, "den_han": du_ngay and not t["da_chot"],
+                     "chi_so_chinh": t["chinh"], "cong_bang": cb, "ket_luan": kl, "den_han": du_ngay and not t["da_chot"],
                      "ngay_qua": (hom - ngay_dau).days, "tong_ngay": tong})
     # dang chay truoc (gan den ngay so nhat len dau), da chot sau (moi nhat len dau)
     ra.sort(key=lambda x: x["ngay_so"] or "", reverse=True)

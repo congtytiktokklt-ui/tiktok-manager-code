@@ -125,7 +125,7 @@ def goi() -> dict:
     tn_gon = [{"chinh": x["chi_so_chinh"], "ma": x["ma"], "kl": x["ket_luan"], "so": x["ngay_so"], "view": [x["T"]["view_tv"], x["C"]["view_tv"], x["t_view"]],
                "fl": [x["T"]["fl_ngay"], x["C"]["fl_ngay"], x["t_fl"]],
                "nhom": [[x[k]["tang"],x[k]["nhanh"],x[k]["n_fl"]] for k in ("T","C")],
-               "truoc": [x["T"].get("fl_truoc"), x["C"].get("fl_truoc"), x.get("t_truoc")], "thieu": x.get("con_thieu") or [], "it_nick": x.get("it_nick"), "lich": x.get("lich"), "chi_so_hen": x.get("chinh"), "trung": x.get("trung") or {}} for x in tn]
+               "truoc": [x["T"].get("fl_truoc"), x["C"].get("fl_truoc"), x.get("t_truoc")], "thieu": x.get("con_thieu") or [], "it_nick": x.get("it_nick"), "lich": x.get("lich"), "chi_so_hen": x.get("chinh"), "cong_bang": x.get("cong_bang"), "trung": x.get("trung") or {}} for x in tn]
     for x in tn:
         if x["ngay_so"] and x["ngay_so"] <= dt.date.today().isoformat():
             canh.append(("VANG", f"Đến hạn {x['ma']} · {x['ket_luan']} · kiểm mẫu, không nhân rộng khi thiếu số hoặc chưa rõ"))

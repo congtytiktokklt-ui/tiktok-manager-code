@@ -94,8 +94,16 @@ class ThongBao(unittest.TestCase):
 
 
 class BoCuuProxy(unittest.TestCase):
-    def test_khong_con_tu_bam_proxy(self):
-        """29/12: nguoi dung bao xoa han. canh_dang / canh_app / web khong duoc goi lai."""
+    def test_tu_cuu_proxy(self):
+        """30/12: nguoi dung bao tu giac cuu lai, nhung khong chiem may, tran 12 lan/ngay, chi may co co trong may.json."""
+        import cuu_proxy_yt as c
+        self.assertTrue(c.nen_cuu(40, False, 0, 90)); self.assertFalse(c.nen_cuu(39, False, 0, 999)); self.assertFalse(c.nen_cuu(90, False, 0, 89))
+        self.assertTrue(c.nen_cuu(10, True, 11, 30)); self.assertFalse(c.nen_cuu(9, True, 0, 999)); self.assertFalse(c.nen_cuu(99, True, 12, 999))
+        self.assertTrue(c.vuong(False, 30, 0)); self.assertFalse(c.vuong(False, 30, 60)); self.assertTrue(c.vuong(False, 2, 60)); self.assertTrue(c.vuong(True, 30, 60)); self.assertFalse(c.vuong(True, 120, 0))
+        with patch.object(c, "_may", return_value={}), patch.object(c.p, "dem_chet") as dem: c.canh({}, 0); dem.assert_not_called()
+
+    def test_khong_goi_ban_cu(self):
+        """Ban cu hoi_sinh_proxy_yt (29/12 bo) khong duoc goi lai."""
         for t in ("canh_dang", "canh_app", "web_lenh"):
             with open(os.path.join(wb.DA, "scripts", t + ".py"), encoding="utf-8") as f: self.assertNotIn("import hoi_sinh_proxy_yt", f.read(), t)
 

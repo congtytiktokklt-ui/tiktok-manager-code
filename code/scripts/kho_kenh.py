@@ -122,6 +122,7 @@ def kho(cho_soat=False, cho_xem=False):
     # kenh chua biet nuoc (None) van qua) — M1/M2 lam nuoc khac nhau, kho kenh danh gia van gop chung
     mj = doc_json("may.json", {}) or {}
     qg_chi = {x.lower() for x in mj.get("quoc_gia_chi") or []}; qg_loai = {x.lower() for x in mj.get("quoc_gia_loai") or []}
+    nhan_ai = doc_json("cham_kenh/kenh.json", {}) or {}   # 30/12: ngach nho AI doc tieu de xep, dung truoc nhan tu khoa
     nhan_sua = (doc_json("kho_kenh_nhan_sua.json", {}) or {}).get("sua") or {}
     ra = []
     for k in con:
@@ -151,13 +152,15 @@ def kho(cho_soat=False, cho_xem=False):
         if mau and not chon and not chu_de_lon.tieng_anh(mau)[0]: continue
         cd = c.dung_chu_de(k) or c.m.chu_de_cua(k)
         # 16/12: chuan hoa nhan theo tieu de video that (tranh lech nhan tim tu khoa), uu tien nhan da sua tay
-        cd_lon, ngach_nho = chu_de_lon.NHAN_CU_SANG_LON.get(cd, cd), "?"
-        if k["cid"] in nhan_sua:
-            cd = nhan_sua[k["cid"]].get("chu_de") or cd
-            cd_lon = chu_de_lon.NHAN_CU_SANG_LON.get(cd, cd)
+        ngach_nho = "?"
+        ai = nhan_ai.get(k["cid"]) or {}; cd_ai = chu_de_lon.nhan_tu_ngach(ai.get("lon"), ai.get("nho"))
+        if cd_ai: cd, ngach_nho = cd_ai, ai["nho"]   # 30/12: dung tren ca nhan sua tay 08/12 (33 kenh lech nhau, phan lon nhan AI dung hon)
+        elif k["cid"] in nhan_sua: cd = nhan_sua[k["cid"]].get("chu_de") or cd
         elif mau:
-            cd_moi, cd_lon, ngach_nho = chu_de_lon.chuan_hoa_nhan(mau, cd)
-            if cd_moi: cd = cd_moi
+            cd_moi, _, ngach_nho = chu_de_lon.chuan_hoa_nhan(mau, cd)
+            if ngach_nho != "?": cd = cd_moi or cd
+            elif ai.get("dang") in ("khong_ro", "cat_lai"): cd = "doi song"   # AI doc roi khong ro: dung giu ten tu khoa luc tim (@ChinaInsider "hoat hinh")
+        cd_lon = chu_de_lon.NHAN_CU_SANG_LON.get(cd, cd)
         if cd in cam and not chon: continue
         if loc_giau_mat.la_nau_an(cd) and loc_giau_mat.cham(k)[0] == "lo_mat": continue   # 06/12: nau an chi lay kenh giau mat
         ra.append({**k, "chu_de": cd, "chu_de_lon": cd_lon, "ngach_nho": ngach_nho})

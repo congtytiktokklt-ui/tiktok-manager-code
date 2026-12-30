@@ -249,7 +249,7 @@ TEN_NHAN = {   # nhan gan kenh cu
     "noi that - nha nho am cung": "nội thất - nhà nhỏ ấm cúng", "xe nho - cam trai": "xe nhỏ - cắm trại", "nau an short - asmr": "nấu ăn - ASMR", "hang khong - may bay": "hàng không - máy bay",
     "xep hang - ai hon ai": "xếp hạng - ai hơn ai", "hoat hinh 3D ke chuyen": "hoạt hình 3D kể chuyện", "dung hay sai - ung xu": "đúng hay sai - ứng xử", "dao duc - ban chon gi": "đạo đức - bạn chọn gì",
     "me va be - nuoi con": "mẹ và bé - nuôi con", "tua nhanh - bien doi": "tua nhanh - biến đổi", "do go - nhua epoxy": "đồ gỗ - nhựa epoxy", "gom su - thoi thuy tinh": "gốm sứ - thổi thủy tinh",
-    "tre nhay": "trẻ: nhảy", "tre gaming": "trẻ: gaming", "tre prank - troll": "trẻ: prank/troll", "tre thu thach": "trẻ: thử thách", "tre gym - calisthenics": "trẻ: gym", "game vui": "game vui"}
+    "tre nhay": "trẻ: nhảy", "tre gaming": "trẻ: gaming", "tre prank - troll": "trẻ: prank/troll", "tre thu thach": "trẻ: thử thách", "tre gym - calisthenics": "trẻ: gym", "game vui": "game vui", "doi song": "đời sống"}
 
 
 def ten_hien(ten) -> str:
@@ -285,6 +285,29 @@ LON_SANG_NHAN = {
     "tre: prank / troll": "tre prank - troll", "tre: thu thach": "tre thu thach", "tre: gaming": "tre gaming",
     "tre: gym / calisthenics": "tre gym - calisthenics", "tre: nhay": "tre nhay",
 }
+# 30/12 nguoi dung "sua nhan kho": ngach nho do AI doc tieu de xep (cham_kenh) → nhan kho. Chi dung ten nhan DA CO de khop trong so.
+# Soi tay 48 kenh lech: nhan AI dung hon 28, nhan tu khoa dung hon 1, ngang 19.
+VN_SANG_NHAN = {TEN_VN[a]: b for a, b in LON_SANG_NHAN.items() if a in TEN_VN}
+NGACH_SANG_NHAN = {
+    "sinh tồn/câu cá": {"dong vat hoang da": "dong vat hoang da - san moi", "tim kho bau / do kim loai": "do kim loai - san kho bau",
+                        "lan bien / tim do duoi nuoc": "do kim loai - san kho bau", "": "thien nhien - sinh ton"},
+    "khoa học/sự thật": {"kinh hien vi": "kinh hien vi - sieu nho", "": "khoa hoc - su that"},
+    "trẻ: phỏng vấn phố": {"": "tre phong van duong pho"},
+    "hoạt hình": {"mo phong vat ly 3D (bong, domino, gach roi)": "domino - day chuyen", "hoat hinh 2D / meme": "hoat hinh giai thich", "": "hoat hinh 3D ke chuyen"},
+    "game": {"": "tre gaming"}, "hàng không": {"": "hang khong - may bay"},
+    "ảo thuật / đồ chơi": {"domino / marble run": "domino - day chuyen", "do choi / fidget": "satisfying - phuc hoi", "": "ao thuat - mo hinh"},
+    "đời sống": {"xep hang / so sanh": "xep hang - ai hon ai", "pov goc nhin": "pov - goc nhin thu nhat", "cong nhan / nghe nghiep": "cong viec nguy hiem - nghe la",
+                 "dong luc / bai hoc": "dao duc - ban chon gi", "tau hoa": "xe - may moc", "giao thong / camera hanh trinh": "xe - may moc", "": "doi song"},
+}
+
+
+def nhan_tu_ngach(lon, nho):
+    """(chu de lon, ngach nho) cua cham_kenh → nhan kho, None = AI chua xep duoc."""
+    if not lon or lon == "?" or not nho or nho == "?": return None
+    b = NGACH_SANG_NHAN.get(lon)
+    return (b.get(nho) or b[""]) if b else VN_SANG_NHAN.get(lon)
+
+
 _RX = {lon: [(nho, re.compile(rx, re.I)) for nho, rx in ng.items()] for lon, ng in CHU_DE_LON.items()}
 
 

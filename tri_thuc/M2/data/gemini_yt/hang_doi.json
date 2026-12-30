@@ -18856,20 +18856,904 @@
   {
    "kieu": "chu_de",
    "noi_dung": "kỹ năng đi rừng",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "nguoi_giao": "noi_bo",
    "luc": "2026-12-30 09:09:33",
-   "ket_qua": "Bước 2/4 · Gemini lướt YouTube, vòng 4/5 · đã thấy 523 video, 509 kênh",
+   "ket_qua": "Gemini tự lướt 1019 video, làm 58 lượt tìm/mở/xem · Tìm 945 kênh · 79 kênh đã xét trước đây · 1 kênh đúng đề có sẵn trong kho · 512 kênh loại ngay vì số liệu chung · 45 kênh ít lượt xem · 25 kênh ít Shorts · 57 kênh khác kiểu · Loại trước khi xem 69 · Xem video 30 · Đề xuất 10 · Chỉ tham khảo 8 · Lệch đề 12 · Chưa kiểm được 0 · Chưa đọc được 18 · Chưa tới lượt 494",
    "chay_luc": "2026-12-30T15:10:01",
    "lan_dut": 1,
-   "cap_nhat": "2026-12-30T15:13:09"
+   "cap_nhat": "2026-12-30T15:38:00",
+   "ten_gon": "Kỹ năng đi rừng",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu các ngách thao tác trực quan dễ giữ chân người xem như bushcraft, dựng lều tạm, nhóm lửa không cần diêm, lọc nước, thắt dây sinh tồn và mẹo cắm trại ngắn gọn. Khi tái sử dụng trên TikTok, ưu tiên cảnh quay POV/cận tay ít lộ mặt, tránh clip hướng dẫn quá dài dạng talking-head. Rủi ro cần lưu ý gồm cảnh báo an toàn hoặc hạn chế hiển thị với thao tác dao rìu, lửa, hoặc thông tin ăn uốn",
+   "tu_khoa": [
+    "bushcraft skills shorts",
+    "wilderness survival tips",
+    "how to build a shelter in the woods",
+    "fire starting without matches",
+    "camping hacks you need to know",
+    "survival knots every camper should know",
+    "primitive survival skills shorts",
+    "forest survival essentials",
+    "backcountry camping tips",
+    "how to purify water in the wild"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "loai_so_bo": 512,
+    "it_view": 45,
+    "it_bai": 25,
+    "loai_tieu_de": 57,
+    "loi_do": 18,
+    "ly_do_do": {
+     "rong": 18
+    },
+    "thieu_dai": 0,
+    "chua_do_dai": 0,
+    "vidiq_do": 0,
+    "ung_vien": 945,
+    "da_biet": 79,
+    "co_san": 1,
+    "chua_xet": 494,
+    "loai_som": 69,
+    "vidiq": 0,
+    "vidiq_dat": 0,
+    "da_xet": 30,
+    "dat": 10,
+    "tham_khao": 8,
+    "lech": 12,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 28
+   },
+   "bo_vi": [
+    {
+     "handle": "@Outdoorcreators",
+     "ly_do": "Video quay cảnh một người đàn ông trong rừng cắt hai bàn tay bằng xốp để hái quả sầu riêng màu tím, thiên về mẹo vặt DIY hài hước chứ không phải kỹ năng đi rừng thực tế."
+    },
+    {
+     "handle": "@campoutdoorsM168",
+     "ly_do": "Video quay cảnh người thả các viên màu tím từ vỉ nhựa xuống hố bùn rồi bắt lên hai con cua, không phải kỹ năng đi rừng."
+    },
+    {
+     "handle": "@SomPosSurvivalSkills",
+     "ly_do": "Video quay một người phụ nữ và hai trẻ em nhặt, thổi thử rồi chôn đồ chơi bong bóng xà phòng trong cát, hoàn toàn không có kỹ năng đi rừng."
+    },
+    {
+     "handle": "@asrmmr-k4n",
+     "ly_do": "Video quay cảnh các hũ kẹo Xylitol có quái vật xanh kỹ xảo rồi một người đàn ông đội mũ cao bồi làm mặt hài, hoàn toàn không liên quan đến kỹ năng đi rừng."
+    },
+    {
+     "handle": "@Suly_551",
+     "ly_do": "Video quay cảnh một người đàn ông nhảy qua rắn giả và hai hộp kẹo Xylitol để lấy quả chuối rồi bóc ăn, làm mặt hài, hoàn toàn không liên quan đến kỹ năng đi rừng."
+    },
+    {
+     "handle": "@zonkun-66",
+     "ly_do": "Video quay cảnh kỹ xảo ba bắp ngô chạy trốn cá mập chui vào hộp kẹo và một người phụ nữ diễn biểu cảm hài hước, hoàn toàn không liên quan đến kỹ năng đi rừng."
+    },
+    {
+     "handle": "@echo_mike",
+     "ly_do": "Video chiếu cảnh binh lính Thụy Điển bắn thử và giới thiệu súng trường quân sự AK24 tại trường bắn, không liên quan đến kỹ năng đi rừng."
+    },
+    {
+     "handle": "@Outdoorsidea",
+     "ly_do": "Video quay cảnh sinh vật CGI/AI chui vào miệng rồi vắt chanh làm bình xịt đuổi ra, không phải kỹ năng đi rừng thực tế."
+    },
+    {
+     "handle": "@AvySurvivalSkills",
+     "ly_do": "Thấy người đàn ông ngồi ăn bánh rồi đào lỗ chôn túi bánh và tưới nước lên cát, không có kỹ năng đi rừng nào."
+    },
+    {
+     "handle": "@mojolifedoor",
+     "ly_do": "Video quay cảnh người đàn ông dẫm vào bẫy keo rồi dùng dầu đổ lên để gỡ chân, không phải kỹ năng đi rừng."
+    },
+    {
+     "handle": "@BallEngReview",
+     "ly_do": "Video là tiểu phẩm hai mẹ con chôn viên kẹo bẩn dưới đất rồi cắt cảnh thành cây kẹo giả mọc đầy trái trong rừng, không có kỹ năng đi rừng thực tế."
+    },
+    {
+     "handle": "@SKILLSSHOT-q7h",
+     "ly_do": "Người trong video dùng băng keo vàng quấn dép lê để làm ủng đi bùn nước thay vì kỹ năng đi rừng."
+    }
+   ],
+   "loai_som": [
+    {
+     "cid": "UC7qSod_euU2efht8DskPE8Q",
+     "handle": "@ramizinthewild",
+     "ly_do": "ít Shorts (0/60, cần >= 30)"
+    },
+    {
+     "cid": "UCiVwt5yzXeyl4LYXLIHD-1A",
+     "handle": "@bushcraftideas-e9q",
+     "ly_do": "ít Shorts (1/60, cần >= 30)"
+    },
+    {
+     "cid": "UC0JKR1znNJ4nkvxvZaC6TuA",
+     "handle": "@osbushcraft",
+     "ly_do": "ít Shorts (0/60, cần >= 30)"
+    },
+    {
+     "cid": "UCrdlfupohdFifnMmWoid64Q",
+     "handle": "@skbushcraft",
+     "ly_do": "ít Shorts (0/60, cần >= 30)"
+    },
+    {
+     "cid": "UC02cFjJ1njQzqGJ625dPMAQ",
+     "handle": "@lostinmountainscarpathians",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@lost.in.mountains"
+    },
+    {
+     "cid": "UC8-Rrh888RF26JdKjWxroxw",
+     "handle": "@bushcraftliving",
+     "ly_do": "ít Shorts (0/60, cần >= 30)"
+    },
+    {
+     "cid": "UCmewadHMQtzeskpTL0XBkig",
+     "handle": "@ageofbushcraft",
+     "ly_do": "ít Shorts (1/60, cần >= 30)"
+    },
+    {
+     "cid": "UCUzZVzGTkxdIDSyiyVp-Gyw",
+     "handle": "@bushcraft__karina",
+     "ly_do": "ít Shorts (1/60, cần >= 30)"
+    },
+    {
+     "cid": "UCXBuLG-8qKL6sHxQl-OSa4A",
+     "handle": "@denmashengki",
+     "ly_do": "ít Shorts (7/60, cần >= 30)"
+    },
+    {
+     "cid": "UCs0T96Tx2oPuGjRXs7h8OAA",
+     "handle": "@uni_camp",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@uni_camp_?is_from_webapp=1&sender_device=pc"
+    },
+    {
+     "cid": "UC-P71U8jcqIaZmv07xoBeQA",
+     "handle": "@harikrisrain",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@hari_kristiyanto"
+    },
+    {
+     "cid": "UCgBhF3MLT7riCp2c_1m8vNw",
+     "handle": "@serkandogada",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@serkandogada"
+    },
+    {
+     "cid": "UClVCAHMV9tdGsaHEAV6-50Q",
+     "handle": "@ice..prince",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com%2F%40ice.e.prince"
+    },
+    {
+     "cid": "UC4A47p9pPCwtQ3hnQA81mFw",
+     "handle": "@mojkainthenature",
+     "ly_do": "ít Shorts (25/60, cần >= 30)"
+    },
+    {
+     "cid": "UC9BQuI1rtnMOSjbsuuAWIjQ",
+     "handle": "@ericbushcraft",
+     "ly_do": "ít Shorts (13/60, cần >= 30)"
+    },
+    {
+     "cid": "UCO6wKQWvpXLiHre9A0SrMzw",
+     "handle": "@Planet3Outdoors",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@planet3outdoors"
+    },
+    {
+     "cid": "UCxx5Oz3kQJ82rTENqvTcDpA",
+     "handle": "@LastBushSurvival",
+     "ly_do": "đã có TikTok @lastbushsurvival (@LastBushSurvival, 6482 follower, 88 video)"
+    },
+    {
+     "cid": "UCQZXOa6pTvcq6F0ok8JgJzQ",
+     "handle": "@outdoorShub",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@outdoorsurvivalhub"
+    },
+    {
+     "cid": "UCcG8hM-J_wUD_hBXqugvmQQ",
+     "handle": "@minsi_outdoors",
+     "ly_do": "đã có TikTok @minsi_outdoors (Minsi Outdoors, 246800 follower, 248 video)"
+    },
+    {
+     "cid": "UCu3JY5Ao9gmhB7dNFsO5l1g",
+     "handle": "@MrGersh",
+     "ly_do": "đã có TikTok @mrgersh (MrGersh, 67 follower, 95 video)"
+    },
+    {
+     "cid": "UCgVc1cwhkAOXAnuOcPRyWQg",
+     "handle": "@EmergencyOutdoorSurvival",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@emergencyoutdoorsurvival?_r=1&_t=ZS-9Bh9i19CRjo"
+    },
+    {
+     "cid": "UCmT69Nr6zmp4DMW3IZee6zw",
+     "handle": "@TheBearEssentials",
+     "ly_do": "đã có TikTok @thebearessentials (The Bear Essentials, 763700 follower, 107 video)"
+    },
+    {
+     "cid": "UCOJeBs095_5i-BqHBOs8KtQ",
+     "handle": "@TuBon-81",
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    },
+    {
+     "cid": "UCbUY2LHXMmPkKvlIcUo438g",
+     "handle": "@huyOutdoors-j6g",
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    },
+    {
+     "cid": "UCPF_8QghnCApeUEeJRIPKSA",
+     "handle": "@HowTo-Outdoors",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@howto_outdoors"
+    },
+    {
+     "cid": "UCKNnScyRIrx6BEkrPIqe6vw",
+     "handle": "@kitty.outdoors",
+     "ly_do": "đã có TikTok @kitty.outdoors (🙋‍♀️Kitty Outdoors🏕️, 4740 follower, 45 video)"
+    },
+    {
+     "cid": "UC7LMNZNQbQPfPAzY9SiNEzw",
+     "handle": "@BaBonBap",
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    },
+    {
+     "cid": "UCN8m69YQdTPjjAVujNbSBgQ",
+     "handle": "@dvc-v8n",
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    },
+    {
+     "cid": "UCQ5P7ZNWeBdEXFw3YBTfLZA",
+     "handle": "@Fahimskills-c8b",
+     "ly_do": "đã có TikTok @fahimskills (Deep Blue Discoveries, 6 follower, 11 video)"
+    },
+    {
+     "cid": "UC74eVix_lMqOqF9-gof5xPg",
+     "handle": "@narcissus_outdoors",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@narcissus_outdoorss"
+    },
+    {
+     "cid": "UCHc_p-Lfw6pOovZimAIfvww",
+     "handle": "@hike-alot",
+     "ly_do": "ít video >=5000 view (1/60 Shorts + 0/0 dài)"
+    },
+    {
+     "cid": "UCEY1-b-oIpNG86oSPfsAhfg",
+     "handle": "@sidehustlesurvivalist",
+     "ly_do": "video thường dưới 3000 view (trung vị 1500)"
+    },
+    {
+     "cid": "UC5gDDQuQThSv_egYz6vJBpw",
+     "handle": "@survivalscoutcanada",
+     "ly_do": "đã có TikTok @survivalscout (SurvivalScout, 26 follower, 10 video)"
+    },
+    {
+     "cid": "UCLCTykc2u4w7EzFV5Yp7FWA",
+     "handle": "@naturereliance",
+     "ly_do": "đã có TikTok @naturereliance (Nature Reliance, 218700 follower, 319 video)"
+    },
+    {
+     "cid": "UCRlqOYRnY4wvkHDGTjmbrnw",
+     "handle": "@alton_goods",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@alton_goods"
+    },
+    {
+     "cid": "UCTCInj4ZYgeki6RX2kLeb4w",
+     "handle": "@appalachianandyoutdoors",
+     "ly_do": "ít video >=5000 view (1/60 Shorts + 0/0 dài)"
+    },
+    {
+     "cid": "UCQSFj9W4uM_FdoKXLlyilAA",
+     "handle": "@axtundastl",
+     "ly_do": "đã có TikTok @axtundastl (Axt & Astl 🇦🇹, 4014 follower, 19 video)"
+    },
+    {
+     "cid": "UCaJY5b-ylc_mdcUD5Xto6kw",
+     "handle": "@outdoorcraftandtech",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@outdoorcraftandtech"
+    },
+    {
+     "cid": "UC0PDWWdR6UUWmVVWT3Ch5jA",
+     "handle": "@followthecompassnorth",
+     "ly_do": "đã có TikTok @followthecompassnorth (Follow The Compass North, 1400000 follower, 367 video)"
+    },
+    {
+     "cid": "UCDmth7jwDofeo-QrLzZuTMg",
+     "handle": "@kentooutdoors",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@kento.outdoors?_t=8pUJYQ3MlbM&_r=1"
+    },
+    {
+     "cid": "UCUsaC2K6FCjOmNOg7re22rQ",
+     "handle": "@survicamp-1",
+     "ly_do": "đã có TikTok @survicamp (survicamp, 121 follower, 28 video)"
+    },
+    {
+     "cid": "UCFdLabtJa-CF7-94PIExegA",
+     "handle": "@bushcraft_channel",
+     "ly_do": "đã có TikTok @bushcraft_channel (🌲Bushcraft_Channel🌲, 1320 follower, 64 video)"
+    },
+    {
+     "cid": "UC5BuLQ940NzznJuPKttvMTA",
+     "handle": "@outdoorlegend-b3s",
+     "ly_do": "video thường dưới 3000 view (trung vị 2100)"
+    },
+    {
+     "cid": "UC5gDDQuQThSv_egYz6vJBpw",
+     "handle": "@SurvivalScoutCanada",
+     "ly_do": "đã có TikTok @survivalscout (SurvivalScout, 26 follower, 10 video)"
+    },
+    {
+     "cid": "UCIAW3I1oD_c0xJh3aGsbsaw",
+     "handle": "@rpcap-c9c",
+     "ly_do": "đã có TikTok @rpcapc9c (RP CAP, 4574 follower, 244 video)"
+    },
+    {
+     "cid": "UCXUBjWyDgAoqfDzZxMPvsPw",
+     "handle": "@dailysurvivaltips_11",
+     "ly_do": "video thường dưới 3000 view (trung vị 2600)"
+    },
+    {
+     "cid": "UCN62WSrQTZzAWAhPiJwCe3A",
+     "handle": "@toalwild",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@toalwild"
+    },
+    {
+     "cid": "UCvuWYSP_PJup_U8G0KxSVOw",
+     "handle": "@onehandt",
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    },
+    {
+     "cid": "UC7i3iCzUS-J2MnY5eZxwk4w",
+     "handle": "@DoctorSurvivalPro",
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    },
+    {
+     "cid": "UCLCTykc2u4w7EzFV5Yp7FWA",
+     "handle": "@NatureReliance",
+     "ly_do": "đã có TikTok @naturereliance (Nature Reliance, 218700 follower, 319 video)"
+    },
+    {
+     "cid": "UCtfOMiiUmssz36WPX6QydVA",
+     "handle": "@kirill_multitool",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@kirill_multitool"
+    },
+    {
+     "cid": "UChqnb5C3W1KEt753x8sXarw",
+     "handle": "@abigofficially",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@survival.in.forest?_t=ZT-8wogjrqcM0c&_r=1"
+    },
+    {
+     "cid": "UCjLhiKjK1H--kbMBQBbFtgw",
+     "handle": "@Sing-Survival-Skills",
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    },
+    {
+     "cid": "UCRYIrNmcM-MxvpBfCvMqS0g",
+     "handle": "@AlphaSurvivor360",
+     "ly_do": "đã có TikTok @alphasurvivor360 (Alpha Survivor, 11 follower, 11 video)"
+    },
+    {
+     "cid": "UCdCAJyDN-LER71Ds8pzF7ow",
+     "handle": "@Alisha_Survival",
+     "ly_do": "đã có TikTok @alisha_survival (Alisha Survival, 15 follower, 10 video)"
+    },
+    {
+     "cid": "UCB_QD8udkDQ73IpNGkldLmw",
+     "handle": "@Outdoorwiseliving",
+     "ly_do": "đã có TikTok @outdoorwiseliving (OutdoorWiseLiving, 90700 follower, 619 video)"
+    },
+    {
+     "cid": "UC_atusP2Vd33jLHcADVKs8g",
+     "handle": "@howitisbuiltyt",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@howitisbuilt"
+    },
+    {
+     "cid": "UC68xQe4fiYln7j4sktE1ZpA",
+     "handle": "@sonofabear",
+     "ly_do": "đã có TikTok @sonofabear (HAMZA..🫀🇺🇸👑, 123 follower, 13 video)"
+    },
+    {
+     "cid": "UC7IrzlbcylADmO_TGrWhLJw",
+     "handle": "@asbjornolsenbergbushcraft",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@asbjorn.olsen.berg"
+    },
+    {
+     "cid": "UCXlaq6jAV2IpMLEoCDtKkPg",
+     "handle": "@tacticalbelle",
+     "ly_do": "đã có TikTok @tacticalbelle (Tactical Belle, 152500 follower, 1074 video)"
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCjS9mTmQmRHBIK0FmMTSWdQ",
+     "handle": "@muajvaj-nk8gp",
+     "ten": "@muajvaj-nk8gp",
+     "sub": 105000,
+     "trung_vi": 85500,
+     "khac_de": "",
+     "diem": 6.0,
+     "ngach": "xay choi tren cay / bushcraft",
+     "de_gay": "",
+     "bang_chung": [
+      "Cảnh người đàn ông dùng dao và búa chặt cây, đóng thang gỗ và leo lên cây dựng chòi trú ẩn trong rừng.",
+      "Video quay cảnh một người đàn ông dùng cưa và rìu dựng khung, ghép sàn, vách và mái tre cho ngôi nhà trên cây giữa rừng xanh."
+     ]
+    },
+    {
+     "cid": "UCw0c1U1T0KAsRroZz9yk08Q",
+     "handle": "@goingsolooutdoors",
+     "ten": "@goingsolooutdoors",
+     "sub": 101000,
+     "trung_vi": 32500,
+     "khac_de": "Chỉ quay cảnh bên trong/ngoài lều có sẵn, không hướng dẫn chi tiết kỹ năng dựng lều hay sinh tồn.",
+     "diem": 6.5,
+     "ngach": "cắm trại trong bão",
+     "de_gay": "",
+     "bang_chung": [
+      "Cảnh quay thực tế bên ngoài và bên trong chiếc lều vàng giữa đêm mưa bão lớn, minh họa trải nghiệm cắm trại chống chịu thời tiết khắc nghiệt.",
+      "Người đàn ông vào rừng dựng bếp Bushbox XL, đánh lửa bằng thanh đá lửa và nấu bữa sáng gồm thịt xông khói, trứng, bánh mì và cà phê."
+     ],
+     "vuong_nhe": [
+      "ít bài (38 Shorts)"
+     ]
+    },
+    {
+     "cid": "UCLLnysp8ISR57VCa9HoGarw",
+     "handle": "@Masha_Sergey_Outdoors",
+     "ten": "@Masha_Sergey_Outdoors",
+     "sub": 1000000,
+     "trung_vi": 10000,
+     "khac_de": "",
+     "diem": 6.0,
+     "ngach": "meo sinh ton ngoai troi",
+     "de_gay": "",
+     "bang_chung": [
+      "Cảnh quay thực tế trong rừng núi đá, người đàn ông dùng áo thun gấp thành mặt nạ che mặt rồi kéo khóa áo khoác và trùm mũ.",
+      "Video quay cảnh người phụ nữ dùng bật lửa hơ nĩa để đục lỗ bình nước suối làm vòi rửa tay ngoài rừng, đúng chủ đề kỹ năng đi rừng."
+     ],
+     "vuong_nhe": [
+      "ít bài (37 Shorts)",
+      "có TikTok cùng tên gần như bỏ trống: @wildbushcraft (wild bushcraft, 327 follower, 5 video)"
+     ]
+    },
+    {
+     "cid": "UCJ0h_5c7ZlJRn_cGjr-UZZQ",
+     "handle": "@outdoors-university",
+     "ten": "@outdoors-university",
+     "sub": 48600,
+     "trung_vi": 3850,
+     "khac_de": "Có người dẫn nói trực tiếp bằng tiếng Hy Lạp ở đầu và cuối video (kèm phụ đề tiếng Anh).",
+     "diem": 5.5,
+     "ngach": "mẹo sinh tồn mùa đông",
+     "de_gay": "",
+     "bang_chung": [
+      "Người đàn ông chôn bình nước dưới tuyết gần gốc cây trong rừng để cách nhiệt, tránh nước bị đóng băng.",
+      "Người đàn ông đứng cạnh gốc cây gỗ hướng dẫn cách buộc dây dù cam thành quai xách chắc chắn cho hũ thủy tinh lớn, phù hợp với kỹ năng thắt dây ứng dụng."
+     ],
+     "vuong_nhe": [
+      "view vừa (3500 mỗi bài)"
+     ]
+    },
+    {
+     "cid": "UChoXNcKyZo8z4d18cRWynaA",
+     "handle": "@Batel_Tech1",
+     "ten": "@Batel_Tech1",
+     "sub": 1410,
+     "trung_vi": 14000,
+     "khac_de": "",
+     "diem": 6.0,
+     "ngach": "xây lều trú ẩn trong rừng tuyết",
+     "de_gay": "",
+     "bang_chung": [
+      "Người đàn ông đào đất và xếp các khúc gỗ quanh gốc cây đổ trong rừng tuyết để làm nơi trú ẩn, đúng chủ đề kỹ năng đi rừng.",
+      "Video quay người đàn ông quay lại sửa chữa hầm trú ẩn dưới lòng đất trong rừng, nhóm lửa và trát lại tường, đúng chủ đề kỹ năng đi rừng."
+     ]
+    },
+    {
+     "cid": "UCMPgy1yH0Ugc8NULtSmQFMA",
+     "handle": "@taromovies",
+     "ten": "@taromovies",
+     "sub": 269000,
+     "trung_vi": 4550,
+     "khac_de": "",
+     "diem": 6.0,
+     "ngach": "cắm trại mùa đông và nấu trà lá thông",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay một người đi bộ trong rừng tuyết, vào lán gỗ nghỉ chân, lắp bếp cồn mini và hái lá thông nấu trà nóng, đúng chủ đề kỹ năng đi rừng.",
+      "Người đàn ông ngồi dưới lán bạt trong rừng có tuyết, dùng bộ cung khoan gỗ cỡ siêu nhỏ để ma sát tạo than hồng và thổi bùng lửa trại."
+     ],
+     "vuong_nhe": [
+      "view vừa (4900 mỗi bài)"
+     ]
+    },
+    {
+     "cid": "UCmx12no_FObcdOpkV9wgeAQ",
+     "handle": "@BSH-j7z",
+     "ten": "@BSH-j7z",
+     "sub": 17900,
+     "trung_vi": 274000,
+     "khac_de": "Quay ở đường ray và bờ ao thay vì trong rừng rậm, có cảnh trẻ nhỏ thoáng qua đầu video.",
+     "diem": 3.5,
+     "ngach": "mẹo mang xà phòng dã ngoại",
+     "de_gay": "Có trẻ nhỏ xuất hiện nhiều trong video.",
+     "bang_chung": [
+      "Video quay cảnh bào xà phòng cho vào hộp kẹo bạc hà rồi đổ ra tay rửa bên bờ ao, phù hợp với mẹo vệ sinh dã ngoại/đi rừng.",
+      "Video quay cảnh người đàn ông cắt chai nhựa làm phễu lọc nước bẩn bằng đầu lọc thuốc lá và than sỏi."
+     ]
+    },
+    {
+     "cid": "UCaWB8QCXkrX8Pc3s4zuQ3fg",
+     "handle": "@Silver_Star_Ra",
+     "ten": "@Silver_Star_Ra",
+     "sub": 110000,
+     "trung_vi": 10000,
+     "khac_de": "",
+     "diem": 6.0,
+     "ngach": "cắm trại mùa đông bằng võng",
+     "de_gay": "",
+     "bang_chung": [
+      "Người đàn ông thực hiện các bước buộc dây, mắc móc và giăng võng cách nhiệt giữa rừng tuyết, rất đúng chủ đề kỹ năng đi rừng.",
+      "Video quay cảnh một người đàn ông chuẩn bị đai an toàn, neo dây vào thân cây và đu dây xuống vách đá giữa rừng núi, đúng chủ đề kỹ năng đi rừng."
+     ]
+    },
+    {
+     "cid": "UCZfckb-Pc7qpmZIiWexhDvg",
+     "handle": "@hy-ideas-tech",
+     "ten": "@hy-ideas-tech",
+     "sub": 55300,
+     "trung_vi": 102000,
+     "khac_de": "",
+     "diem": 5.5,
+     "ngach": "xây chỗ trú ẩn mùa đông / bushcraft",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh một người đàn ông xếp đá xây nơi trú ẩn dưới vách đá và nhóm lửa giữa núi tuyết, đúng với chủ đề kỹ năng đi rừng sinh tồn.",
+      "Video quay một người đàn ông tìm hang đá giữa núi, đào rộng bên trong, xếp đá chắn gió và nhóm lửa sưởi ấm, đúng chủ đề kỹ năng đi rừng."
+     ]
+    },
+    {
+     "cid": "UCz02_weusUFnJLNo41qUpMg",
+     "handle": "@Survival_simple_knot",
+     "ten": "@Survival_simple_knot",
+     "sub": 17800,
+     "trung_vi": 33500,
+     "khac_de": "Quay trên hàng rào sắt trong công viên chứ không phải bối cảnh trong rừng.",
+     "diem": 5.5,
+     "ngach": "knot tying",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cận cảnh hai tay buộc dây thừng màu xanh vào thanh gỗ cạnh thân cây và tháo nhanh chỉ bằng một lần kéo, phù hợp với kỹ năng đi rừng.",
+      "Video quay cận cảnh đôi tay dùng dây màu cam hướng dẫn thắt và tháo một nút dây trên thanh sắt ở công viên, phù hợp với kỹ năng thắt nút trong đi rừng và sinh t"
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UCRmmrXlIYb90jmS14lvDxTA",
+     "handle": "@survivalmood1",
+     "ten": "@survivalmood1",
+     "sub": 442000,
+     "trung_vi": 61500,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "bushcraft xay tru an tren goc cay trong rung",
+     "de_gay": "",
+     "bang_chung": [
+      "Người đàn ông dùng rìu đẽo gốc cây, chặt cành và đan khung mái vòm làm nơi trú ẩn trong rừng, đúng chủ đề kỹ năng đi rừng.",
+      "Trong video một người đàn ông đào đất, xếp đá và dựng khung gỗ làm nhà trú ẩn giữa rừng, đúng với chủ đề kỹ năng đi rừng/sinh tồn."
+     ],
+     "ly_do": "đã có TikTok @therapytothepoint (915,000 follow)"
+    },
+    {
+     "cid": "UCCDVhat5xtSPB_rP5AXYVjA",
+     "handle": "@ayacamping",
+     "ten": "@ayacamping",
+     "sub": 494000,
+     "trung_vi": 227000,
+     "khac_de": "thiên về cắm trại tiện nghi với đồ mang sẵn hơn là kỹ năng sinh tồn thuần túy.",
+     "diem": 7.0,
+     "ngach": "snow hot tent camping ASMR",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cô gái cắm trại trong lều sưởi giữa rừng tuyết -18°C, tự lắp bếp củi, nhóm lửa, nấu ăn và lấy tuyết tạo hơi nóng.",
+      "Video quay cảnh một người phụ nữ xúc tuyết, dựng lều sưởi và nhóm bếp củi trong rừng giữa bão tuyết."
+     ],
+     "ly_do": "đã có TikTok @aya_camping (11,400 follow)"
+    },
+    {
+     "cid": "UCV7YXUqVLmJTXaqk23MMZ_A",
+     "handle": "@pich_jesda",
+     "ten": "@pich_jesda",
+     "sub": 37300,
+     "trung_vi": 6600,
+     "khac_de": "",
+     "diem": 7.0,
+     "ngach": "sinh tồn làm hang đá mùa đông",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh người đàn ông đi rừng mùa đông, chặt củi và đốt lửa lớn trong hốc đá để tách lớp đá làm chỗ trú ẩn, khớp chủ đề kỹ năng đi rừng.",
+      "Người đàn ông dựng và gia cố lều bằng đá, gỗ rồi nấu ăn giữ ấm trong bão tuyết đúng chủ đề kỹ năng đi rừng/sinh tồn."
+     ],
+     "ly_do": "đã có TikTok @results (17,800 follow)"
+    },
+    {
+     "cid": "UCy4w46Tt8N06Xtgq9KWCTgw",
+     "handle": "@ulongadventurer",
+     "ten": "@ulongadventurer",
+     "sub": 40500,
+     "trung_vi": 5950,
+     "khac_de": "",
+     "diem": 5.5,
+     "ngach": "cam trai tuyet / lam noi tru an",
+     "de_gay": "",
+     "bang_chung": [
+      "Người đàn ông làm lều tuyết, xếp khối băng làm giường, nhóm lửa nấu súp và chiên thịt trong rừng tuyết.",
+      "Video quay cảnh người đi rừng lội tuyết, chặt cành cây và dựng lều bạt dã chiến giữa rừng mùa đông, đúng chủ đề kỹ năng đi rừng."
+     ],
+     "ly_do": "đã có TikTok @ulongariel (112,300 follow)"
+    },
+    {
+     "cid": "UCKpMmsBHuXqA0vsR2ne_9gg",
+     "handle": "@bokoch",
+     "ten": "@bokoch",
+     "sub": 1630000,
+     "trung_vi": 822000,
+     "khac_de": "",
+     "diem": 6.0,
+     "ngach": "mẹo sinh tồn cắm trại",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh thực hành 3 mẹo khi đi rừng như làm vòi sen bằng túi nước, mở nắp chai bằng dây giày và móc balo lên cành cây.",
+      "Video quay canh tan dung bat lua hong de nhom lua trong rung va dung vo dua hau lam bep nuong than ngoai troi, khop voi chu de ky nang di rung."
+     ],
+     "ly_do": "đã có TikTok @bokoch.craft (462,800 follow)"
+    },
+    {
+     "cid": "UCFO4Fywr5eUN792k1OhmPxA",
+     "handle": "@myforesthobby",
+     "ten": "@myforesthobby",
+     "sub": 42500,
+     "trung_vi": 158000,
+     "khac_de": "",
+     "diem": 5.5,
+     "ngach": "meo sinh ton trong rung",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh một cô gái buộc chai nhựa vào cành cây có lá trong rừng để hứng nước uống, đúng chủ đề kỹ năng đi rừng.",
+      "Video quay cảnh một người phụ nữ trong rừng làm bông mồi lửa chống nước từ xà phòng, Vaseline và bông tẩy trang rồi thử dội nước và nhóm lửa."
+     ],
+     "ly_do": "đã có TikTok @my_forest_hobby (13,500 follow)"
+    },
+    {
+     "cid": "UCXSVZTsqJn5JjN0h5q5_B_Q",
+     "handle": "@coalcracker",
+     "ten": "@coalcracker",
+     "sub": 582000,
+     "trung_vi": 5950,
+     "khac_de": "Quay ở góc xa như buổi học nhóm, có logo kênh ở cuối video và có lời giảng tiếng Anh.",
+     "diem": 5.5,
+     "ngach": "bushcraft tripod knot",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay người hướng dẫn trong rừng dạy cách buộc 3 khúc cây bằng dây paracord để tạo thành giá đỡ 3 chân khi cắm trại, đúng chủ đề kỹ năng đi rừng.",
+      "Người đàn ông trong rừng dùng đá lửa và bùi nhùi nhóm lên ngọn lửa, đúng kỹ năng đi rừng sinh tồn."
+     ],
+     "ly_do": "đã có TikTok @user1859213176135 (15,500 follow)"
+    },
+    {
+     "cid": "UCfFPz14lt_U9nDWDTZykhJA",
+     "handle": "@CamIsExploring",
+     "ten": "@CamIsExploring",
+     "sub": null,
+     "trung_vi": 13500,
+     "khac_de": "Video thiên về giới thiệu một món đồ sinh tồn hơn là hướng dẫn kỹ năng đi rừng thực tế.",
+     "diem": 4.5,
+     "ngach": "review leu cam trai",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay một người đàn ông giới thiệu và so sánh 5 loại lều cắm trại ngoài núi, phù hợp với chủ đề kỹ năng đi rừng.",
+      "Người đàn ông giới thiệu và chui thử vào túi trú ẩn khẩn cấp Bothy 2 màu đỏ giúp chắn gió, mưa và giữ nhiệt khi đi núi."
+     ],
+     "ly_do": "Video chủ yếu có người nói trước máy quay."
+    }
+   ],
+   "ngoai_de": [
+    {
+     "cid": "UC9aORNCBkrt7tdHGjCwmOTA",
+     "handle": "@Outdoorcreators",
+     "ten": "@Outdoorcreators",
+     "sub": null,
+     "trung_vi": 148000,
+     "ly_do": "Video quay cảnh một người đàn ông trong rừng cắt hai bàn tay bằng xốp để hái quả sầu riêng màu tím, thiên về mẹo vặt DIY hài hước chứ không phải kỹ năng đi rừng thực tế."
+    },
+    {
+     "cid": "UCZqPqB9vtq-uXPmZ1E2xRXA",
+     "handle": "@campoutdoorsM168",
+     "ten": "@campoutdoorsM168",
+     "sub": null,
+     "trung_vi": 33000,
+     "ly_do": "Video quay cảnh người thả các viên màu tím từ vỉ nhựa xuống hố bùn rồi bắt lên hai con cua, không phải kỹ năng đi rừng."
+    },
+    {
+     "cid": "UCPx5US-WuCwEcbmcgkJdz4A",
+     "handle": "@SomPosSurvivalSkills",
+     "ten": "@SomPosSurvivalSkills",
+     "sub": null,
+     "trung_vi": 7250,
+     "ly_do": "Video quay một người phụ nữ và hai trẻ em nhặt, thổi thử rồi chôn đồ chơi bong bóng xà phòng trong cát, hoàn toàn không có kỹ năng đi rừng."
+    },
+    {
+     "cid": "UCYrJosSQlebnWFfPKvAzTSw",
+     "handle": "@asrmmr-k4n",
+     "ten": "@asrmmr-k4n",
+     "sub": null,
+     "trung_vi": 31000,
+     "ly_do": "Video quay cảnh các hũ kẹo Xylitol có quái vật xanh kỹ xảo rồi một người đàn ông đội mũ cao bồi làm mặt hài, hoàn toàn không liên quan đến kỹ năng đi rừng."
+    },
+    {
+     "cid": "UCKOiMq5noaJjoO2vIFhadcQ",
+     "handle": "@Suly_551",
+     "ten": "@Suly_551",
+     "sub": null,
+     "trung_vi": 103500,
+     "ly_do": "Video quay cảnh một người đàn ông nhảy qua rắn giả và hai hộp kẹo Xylitol để lấy quả chuối rồi bóc ăn, làm mặt hài, hoàn toàn không liên quan đến kỹ năng đi rừng."
+    },
+    {
+     "cid": "UCBBm0LFCC4yRr0Tk8f4HDKA",
+     "handle": "@zonkun-66",
+     "ten": "@zonkun-66",
+     "sub": null,
+     "trung_vi": 30500,
+     "ly_do": "Video quay cảnh kỹ xảo ba bắp ngô chạy trốn cá mập chui vào hộp kẹo và một người phụ nữ diễn biểu cảm hài hước, hoàn toàn không liên quan đến kỹ năng đi rừng."
+    },
+    {
+     "cid": "UCfLcwjfJeXtbLlk_mMhpa0g",
+     "handle": "@echo_mike",
+     "ten": "@echo_mike",
+     "sub": null,
+     "trung_vi": 21500,
+     "ly_do": "Video chiếu cảnh binh lính Thụy Điển bắn thử và giới thiệu súng trường quân sự AK24 tại trường bắn, không liên quan đến kỹ năng đi rừng."
+    },
+    {
+     "cid": "UCWWR8mEP1DR71nIXxac0Epg",
+     "handle": "@Outdoorsidea",
+     "ten": "@Outdoorsidea",
+     "sub": null,
+     "trung_vi": 43000,
+     "ly_do": "Video quay cảnh sinh vật CGI/AI chui vào miệng rồi vắt chanh làm bình xịt đuổi ra, không phải kỹ năng đi rừng thực tế."
+    },
+    {
+     "cid": "UCmHYrKY3nw-4XFqhTBygO5w",
+     "handle": "@AvySurvivalSkills",
+     "ten": "@AvySurvivalSkills",
+     "sub": null,
+     "trung_vi": 22000,
+     "ly_do": "Thấy người đàn ông ngồi ăn bánh rồi đào lỗ chôn túi bánh và tưới nước lên cát, không có kỹ năng đi rừng nào."
+    },
+    {
+     "cid": "UCjNXvUtJj8jSW7GRyyNTsbg",
+     "handle": "@mojolifedoor",
+     "ten": "@mojolifedoor",
+     "sub": null,
+     "trung_vi": 1050000,
+     "ly_do": "Video quay cảnh người đàn ông dẫm vào bẫy keo rồi dùng dầu đổ lên để gỡ chân, không phải kỹ năng đi rừng."
+    },
+    {
+     "cid": "UCn3V4G0g7djfPT_u7Sp47xg",
+     "handle": "@BallEngReview",
+     "ten": "@BallEngReview",
+     "sub": null,
+     "trung_vi": 261500,
+     "ly_do": "Video là tiểu phẩm hai mẹ con chôn viên kẹo bẩn dưới đất rồi cắt cảnh thành cây kẹo giả mọc đầy trái trong rừng, không có kỹ năng đi rừng thực tế."
+    },
+    {
+     "cid": "UCoMTjaN0GCJ4jfvso_uadgA",
+     "handle": "@SKILLSSHOT-q7h",
+     "ten": "@SKILLSSHOT-q7h",
+     "sub": null,
+     "trung_vi": 50500,
+     "ly_do": "Người trong video dùng băng keo vàng quấn dép lê để làm ủng đi bùn nước thay vì kỹ năng đi rừng."
+    }
+   ],
+   "bai_hoc": {
+    "tom_tat": "Ngách kỹ năng đi rừng có lượt xem rất lớn ở mảng dựng lều trú ẩn và mẹo nhóm lửa/cắm trại (1M–124M view), nhưng phần lớn kênh nổi bật đã có TikTok hoặc là kênh farm tiêu đề lặp. Vẫn lọc được một số kênh khỏe, sạch để tham khảo như Outdoors Creators (trung vị 161,5K view), Survival mode (trung vị 61,7K view), VSM (trung vị 40K view), Going Solo (32K view) và Echo Mike (trung vị 18.000 view), cùng vài kênh đạt kiểm tra như @muajvaj-nk8gp, @taromovies, @Batel_Tech1, @Silver_Star_Ra. Các ngách hẹp như dựng bạt tarp, nhóm lửa fatwood, khắc gỗ và la bàn ít kênh farm hơn nhưng bằng chứng xem trực tiếp hiện còn mỏng.",
+    "cong_thuc": [
+     {
+      "ten": "Dựng chòi/trú ẩn từng bước kèm âm thanh tự nhiên",
+      "vi_sao": "Mở đầu khoe ngay thành phẩm căn chòi giữa rừng rồi cắt nhanh từng bước thi công để giữ người xem theo dõi đến lúc xong. Video \"The man built a cozy winter shelter with his dog.\" của VSM (947.844 view, 167s) có con chó đen nhỏ chạy cạnh và âm thanh ASMR tự nhiên; còn \"Survival in a Wolf-Infested Forest\" của Survival mod",
+      "vi_du": [
+       {
+        "id": "z6UvmPW0w54",
+        "ten": "The man built a cozy winter shelter with his dog.#bushcraft #survival #camping",
+        "view": 947844
+       },
+       {
+        "id": "04gkmT6bvtE",
+        "ten": "Survival in a Wolf-Infested Forest 🐺 #bushcraft #survival # #offgrid #camping #o",
+        "view": 3356790
+       }
+      ]
+     },
+     {
+      "ten": "Mẹo nhóm lửa bằng vật dụng bất ngờ hoặc đạo cụ lạ",
+      "vi_sao": "Đưa ngay món đồ gây tò mò trong vài giây đầu khiến người xem chờ xem có cháy thật không. Video \"Be safe in the forest\" của Ana Bushcraft (123.877.961 view, 24s) dùng bao cao su đựng nước hứng nắng nhóm lửa; \"No Lighter? No Matches? Survival Fire Hack\" của Planet 3 Outdoors (3.834.517 view, 18s) dùng đường và thuốc tím",
+      "vi_du": [
+       {
+        "id": "HXO0mW0WNdg",
+        "ten": "Be safe in the forest #bushcraft #camping #survival #outdoors",
+        "view": 123877961
+       },
+       {
+        "id": "KM1Hzwq0iPM",
+        "ten": "No Lighter? No Matches? 🔥 Survival Fire Hack #camping #lifehacks #bushcraft #out",
+        "view": 3834517
+       },
+       {
+        "id": "ycDbFOuth_k",
+        "ten": "Survival Bushcraft Hacks: Make Stormproof Matches🔥🌴#trending",
+        "view": 34526967
+       }
+      ]
+     },
+     {
+      "ten": "Dựng bạt tarp có sơ đồ minh họa không lời",
+      "vi_sao": "Người xem không cần nghe tiếng vẫn hiểu ngay từng bước nhờ hình sơ đồ nhỏ ở góc trên bên trái và vòng tròn đỏ đánh dấu chỗ đóng cọc. Trong video \"Turn A Simple Tarp Into A Survival Shelter\" của Serkan Doğada (6.156.788 view, 53s), người đàn ông thao tác nhanh đến lúc chui vào lều giơ ngón tay cái.",
+      "vi_du": [
+       {
+        "id": "gtOXO0_gykU",
+        "ten": "Turn A Simple Tarp Into A Survival Shelter 🏕️",
+        "view": 6156788
+       }
+      ]
+     },
+     {
+      "ten": "Hướng dẫn kỹ năng ngắn gọn, quay dọc đi thẳng vào việc",
+      "vi_sao": "Bắt đầu ngay vào dụng cụ và cách làm nên dễ theo dõi dưới 1–2 phút. Video \"FIRECRAFT | Magnesium, Fatwood & Ferro Rod\" của Survival Scout (983.036 view, 100s) cầm thanh magie phân biệt ngay rồi cắt cận cảnh cạo phoi gỗ và đánh lửa; \"How Do I Use A Compass - Finding Direction Between 2 Points On A Map\" của Hike ALOT (22",
+      "vi_du": [
+       {
+        "id": "33-bWbSZiRs",
+        "ten": "FIRECRAFT | Magnesium, Fatwood & Ferro Rod",
+        "view": 983036
+       },
+       {
+        "id": "S8YR0HG3IZo",
+        "ten": "How Do I Use A Compass - Finding Direction Between 2 Points On A Map",
+        "view": 223146
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Dựng bạt tarp không lời có sơ đồ: các kết quả đạt 55K–402K view (riêng video của Serkan Doğada đạt 6,1M view), dễ hiểu với khán giả nước ngoài và ít bị trùng kiểu farm.",
+     "Cắm trại mùa đông và trong mưa bão: nhiều kênh chuyên Shorts thật dài 15–71s đạt 129K–36M view (ví dụ @goingsolooutdoors, @Batel_Tech1, @taromovies, @Silver_Star_Ra), vẫn cần kiểm tra trùng TikTok kỹ trước khi dùng.",
+     "Nhóm lửa bằng fatwood/ferro rod và khắc gỗ (whittling): ít kênh farm hơn cắm trại bão, khắc gỗ đạt 93K–21M view còn định hướng/fatwood đạt 32K–983K view, dù số video xem trực tiếp còn ít.",
+     "Mẹo sinh tồn ngắn mang tính tình huống bất ngờ: Outdoors Creators đạt trung vị 161,5K view, riêng video \"Simple Wilderness Hacks for survival.\" đạt 68.506.995 view (62s) với tình huống làm găng tay xốp ôm quả sầu riêng gai."
+    ],
+    "nen_tranh": [
+     "Kênh farm tiêu đề lặp kiểu \"SMART idea and USEFUL in forest\" hoặc chỉ gắn hashtag (như @onehandt, @DoctorSurvivalPro): dù có video 14M–49M view hoặc 150M view (DO Animals), dạng này mang tính clickbait lặp lại và nhiều rủi ro.",
+     "Kênh đã có TikTok hoặc video dính watermark người khác: hàng loạt kênh lớn bị loại vì trùng TikTok (Ana Bushcraft, Planet 3 Outdoors, Serkan Doğada, HowItsBuilt, Survival Scout, Nature Reliance, AYACAMPING, JESDA PICH, @bushcraft_channel...), chưa kể video của Survival mode bị dính watermark @OlikaBushcraft.",
+     "Ngách nút thắt, tìm thức ăn rừng và kênh dựng lều thiên về video dài: nút thắt chỉ đạt 4K–38K view, tìm thức ăn rừng nhiều kênh dưới 2K view, còn 8/10 kênh dựng lều ở lượt lọc bị loại do quá ít Shorts (chỉ 0–1/60 video)."
+    ],
+    "so": {
+     "video": 1019,
+     "kenh": 962,
+     "xem": 10,
+     "viec": 58
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UCYgv31uS_hoPCB-Cf6KkmUQ",
+     "handle": "@sarimulshorts"
+    }
+   ],
+   "xong_luc": "2026-12-30T15:38:00"
   },
   {
    "kieu": "chu_de",
    "noi_dung": "Xây nhà mini bằng gạch và xi măng thu nhỏ (miniature brick house), quay thật cận tay, kiểu kênh Mr small house; kênh chưa có TikTok, còn trên 60 Shorts",
-   "trang_thai": "cho",
+   "trang_thai": "dang_chay",
    "nguoi_giao": "noi_bo",
-   "luc": "2026-12-30 15:01:37"
+   "luc": "2026-12-30 15:01:37",
+   "ket_qua": "Bước 4/4 · Gemini xem video, 0/7 kênh",
+   "chay_luc": "2026-12-30T15:38:02",
+   "cap_nhat": "2026-12-30T15:44:29"
   }
  ]
 }

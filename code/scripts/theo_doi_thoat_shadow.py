@@ -6,7 +6,7 @@ Chay moi sang trong buoi_sang.py (0 luot AI, CHI DOC TikTok qua check_post, khon
   3. nick nao "Đo lại hết cờ" → day len web "Cần quyết" (ma thoat_shadow) de nguoi dung duyet thu lai 1 bai/ngay.
     py -X utf8 -u scripts/theo_doi_thoat_shadow.py
 """
-import sys, os, json, subprocess, datetime as dt
+import sys, os, re, json, subprocess, datetime as dt
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S)
 DDMM = dt.datetime.now().strftime("%d%m")
@@ -25,6 +25,17 @@ thoat = sorted(x["pid"] for x in the if x.get("tinh_trang") in ("ngam", "chet") 
 try: tt = json.load(open(os.path.join(DA, "data", "dieu_tiet", "trang_thai.json"), encoding="utf-8"))
 except (OSError, ValueError): tt = {}
 thoat = [p for p in thoat if not str(tt.get(str(p), {}).get("ly_do", "")).startswith("thử lại sau shadowban")]
+# 30/12: nick da duoc duyet thu lai trong dot ngam nay thi khong hoi lai (du da duoc tra ve 2 bai)
+da_duyet = {}
+try:
+    for d in open(os.path.join(DA, "data", "cho_duyet_xong.jsonl"), encoding="utf-8"):
+        v = json.loads(d)
+        if v.get("ma") == "thoat_shadow":
+            for p in re.findall(r"\d+", str(v.get("viec", "")).partition("[")[2]):
+                da_duyet[int(p)] = dt.date.fromisoformat(v["luc"][:10])
+except OSError: pass
+so_ngay = {x["pid"]: x.get("so_ngay") or 0 for x in the}
+thoat = [p for p in thoat if not (p in da_duyet and (dt.date.today() - da_duyet[p]).days <= so_ngay[p])]
 ngam = [x["pid"] for x in the if x.get("tinh_trang") in ("ngam", "chet")]
 print(f"Nick đang ngâm/shadowban: {len(ngam)}; đo lại thấy hết cờ: {thoat}")
 if thoat:

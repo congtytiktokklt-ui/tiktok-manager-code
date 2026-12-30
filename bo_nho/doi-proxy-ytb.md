@@ -14,7 +14,7 @@ metadata:
 
 - 27/12: người dùng duyệt cách tự cứu của họ: chép hết danh sách → bấm nút bỏ proxy chết → dán lại → Kiểm tra (họ làm tay 23:56 26/12 ra 94/94 sống). Máy tự làm, trần 12 lần/ngày vẫn giữ; phải còn đủ số proxy sau khi dán.
 
-- **30/12: người dùng bảo "lần sau tự giác nhé, đừng để phải nhắc, proxy die thì làm sao tool chạy mượt"** → thay lệnh bỏ hẳn 29/12. Đã dựng lại `cuu_proxy_yt.py`, bật ở M1 (M2 tải bằng mạng máy vẫn ít lỗi nên chưa bật). Proxy chết nhiều mà máy chưa tự cứu thì tự xử lý luôn, không đợi hỏi.
+- **30/12: người dùng bảo "lần sau tự giác nhé, đừng để phải nhắc, proxy die thì làm sao tool chạy mượt"** → thay lệnh bỏ hẳn 29/12. Đã dựng lại `cuu_proxy_yt.py`, bật cả M1 và M2 (người dùng bảo bật luôn M2). "Có gì thì thông báo, hoặc không thì tự làm, việc tool chạy ổn định là quan trọng, ưu tiên" → tự làm trước, hỏng mới báo điện thoại. Proxy chết nhiều mà máy chưa tự cứu thì tự xử lý luôn, không đợi hỏi.
 - 29/12 từng bảo bỏ hẳn vì "có cứu được tí nào đâu mà toàn lỗi và chiếm chuột" → tự cứu phải chạy ngầm, không chiếm máy, trần 12 lần/ngày. Cũng ghét cửa sổ đen bật lên khi đang dùng máy: việc nền phải chạy ẩn (`scripts/chay_an.py`).
 
 **Why:** proxy là đồ họ bỏ tiền mua; số tụt mà không ai báo thì tưởng mất.

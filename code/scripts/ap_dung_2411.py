@@ -97,7 +97,16 @@ def ke_hoach(ds, tt):
 def thu_tai(url):
     p = subprocess.run([YT, '--simulate', '--no-warnings', '-q', url],
                        capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=180)
-    return p.returncode == 0, (p.stderr.strip().splitlines() or [''])[-1][:150]
+    loi = (p.stderr.strip().splitlines() or [''])[-1][:150]
+    if p.returncode == 0 or 'not a bot' not in loi: return p.returncode == 0, loi
+    # 30/12: YouTube chan MANG NHA (app tai qua proxy van duoc) → 45 nick moi M1 nam im oan. Bi chan thi thu lai qua proxy nhu app.
+    import tai_truoc
+    for px in tai_truoc.proxy_dung()[:4]:
+        try: r = subprocess.run([sys.executable, '-m', 'yt_dlp', '--ignore-config', '--js-runtimes', 'node', '--simulate', '-q', '--no-warnings',
+                                 '--socket-timeout', '20', '--proxy', px, url], capture_output=True, text=True, encoding='utf-8', errors='replace', timeout=90)
+        except subprocess.TimeoutExpired: continue
+        if r.returncode == 0: return True, ''
+    return False, loi   # giu loi goc, khong tra loi cua proxy (co the kem mat khau)
 
 
 def hang_doi(c, pid):

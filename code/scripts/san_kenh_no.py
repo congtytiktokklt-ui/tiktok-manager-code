@@ -44,11 +44,8 @@ def _doc_json(p: str, mac):
 
 
 def _ghi_json(p: str, d) -> None:
-    os.makedirs(os.path.dirname(p), exist_ok=True)
-    tam = p + ".tmp"
-    with open(tam, "w", encoding="utf-8") as f:
-        json.dump(d, f, ensure_ascii=False, indent=1)
-    os.replace(tam, p)
+    import ghi_ben
+    ghi_ben.ghi_json(p, d)
 
 
 def _sach_tu(s: str) -> list[str]:

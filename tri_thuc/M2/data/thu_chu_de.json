@@ -233,6 +233,34 @@
     "@SpriceMachines"
    ],
    "bat_dau_thu": "2026-12-29"
+  },
+  "may ep - nghien nat": {
+   "trang_thai": "tim_kenh",
+   "bat_dau": "2026-12-30",
+   "so_nick_muc": 6,
+   "nguon": "antigravity",
+   "ly_do": "2026-12-30 Antigravity (diem 10): Cac kenh may ep va may nghien dat luot xem cuc khung tren YouTube Shorts (nhu @HydraulicPressChannel dat 40 trieu den hon 200 trieu view moi Short va hon 6.6 ty tong luot xem), hoan toan truc quan va khong can loi thoai.",
+   "vi_du_kenh": [
+    "@HydraulicPressChannel",
+    "@Beyondthepress",
+    "@HydraulicShredder",
+    "@CrushLab",
+    "@CrazyHydraulicPress"
+   ]
+  },
+  "vu tru - thien van": {
+   "trang_thai": "tim_kenh",
+   "bat_dau": "2026-12-30",
+   "so_nick_muc": 6,
+   "nguon": "antigravity",
+   "ly_do": "2026-12-30 Antigravity (diem 9): Video mo phong vu tru 3D va so sanh kich thuoc hanh tinh, ho den luon thu hut luong lon nguoi xem My thich noi dung ky vi, de xem ma khong can guong mat.",
+   "vi_du_kenh": [
+    "@SCALED",
+    "@DataPlayz",
+    "@space_chip",
+    "@UniverseSandboxSH",
+    "@CosmosInProportion"
+   ]
   }
  },
  "lich_su": [
@@ -592,6 +620,20 @@
    "tu": "tim_kenh",
    "toi": "dang_thu",
    "so_lieu": "da gan 1 nick (cong_ty.py tu chuyen)"
+  },
+  {
+   "ngay": "2026-12-30",
+   "chu_de": "may ep - nghien nat",
+   "tu": "-",
+   "toi": "tim_kenh",
+   "so_lieu": "Antigravity de xuat"
+  },
+  {
+   "ngay": "2026-12-30",
+   "chu_de": "vu tru - thien van",
+   "tu": "-",
+   "toi": "tim_kenh",
+   "so_lieu": "Antigravity de xuat"
   }
  ]
 }

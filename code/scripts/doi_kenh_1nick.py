@@ -79,10 +79,22 @@ def nick(pid: int):
     return {"tiktok": ten, "url_cu": r[1], "chu_de_cu": phan.get("chu_de")}
 
 
+def chi_dinh(handle):
+    """30/12: kenh nguoi dung da GAT rieng cho 1 nick (data/kenh_chi_dinh.json), khong can nam trong kho. Van loai khi nick khac dang / da tung dung."""
+    try: ds = json.load(open(os.path.join(DA, "data", "kenh_chi_dinh.json"), encoding="utf-8"))
+    except (OSError, ValueError): return []
+    h = handle.lower(); x = next((x for x in ds.values() if x["handle"].lower() == h), None)
+    if not x: return []
+    dang = [str(u or "").lower() for (u,) in db_app.ket_noi().execute("select s.youtube_url from profile_schedules s join profiles p on p.id=s.profile_id where p.deleted_at is null")]
+    if any(h in re.split(r"[/?]", u) for u in dang) or h in {str(k).lower() for k in (kho_kenh.doc_json("cham_kenh/da_dang.json", {}) or {})}:
+        print(f"  {handle}: nick khác đang / đã từng dùng → bỏ"); return []
+    return [x]
+
+
 def ung_vien(chu_de_cu, handle=None, khac_chu_de=False, tranh_chu_de=None):
     ds = [x for x in kho_kenh.da_duyet() if not x.get("chia_phan") and (x.get("en") or 0) >= 0.9 and not x.get("hindi")
           and (x.get("so_shorts_mau") or 0) >= 30]
-    if handle: return [x for x in ds if (x.get("handle") or "").lower() == handle.lower()]
+    if handle: return [x for x in ds if (x.get("handle") or "").lower() == handle.lower()] or chi_dinh(handle)
     import lua_chu_de
     so = lua_chu_de.so_moi()
     ts = lua_chu_de.uu_tien(kho_kenh.doc_danh_gia_cd()["trong_so"],so)

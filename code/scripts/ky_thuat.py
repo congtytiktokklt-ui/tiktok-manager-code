@@ -86,6 +86,7 @@ def noi_dung(f, ban, gan=None):
     va tinh ca video kenh cu → bao nham 5 nick vua doi kenh 03/12)."""
     gan = gan or {}
     luc = dt.datetime.fromtimestamp(os.path.getmtime(f)).astimezone().timestamp()
+    co_doc = 0   # 30/12: bai doc duoc co; doc trang cong khai khong co co → khong tinh la "khong trung"
     tong = trung = risk = khong = 0; jail = []; loi_pid, ok_pid = set(), set()   # 05/12: nick do lai OK thi khong tinh loi
     for l in open(f, encoding="utf-8"):
         l = l.strip()
@@ -101,12 +102,13 @@ def noi_dung(f, ban, gan=None):
             tuoi = luc - (v.get("createTime") or luc)
             if tuoi < 86400: continue
             tong += 1
+            if v.get("shadow") not in (None, "") or v.get("shadowReason"): co_doc += 1
             if v.get("shadow") in (True, "yes") or v.get("shadowReason"): trung += 1
             if v.get("riskWarn") or v.get("penaltyFlag"): risk += 1
             if (v.get("play") or 0) <= 10: khong += 1
             if tuoi >= 2 * 86400 and (v.get("createTime") or 0) >= gan.get(d.get("pid"), 0): gia48.append(v.get("play") or 0)
         if len(gia48) >= 3 and sum(1 for x in gia48 if x < 5) >= 0.8 * len(gia48): jail.append(d.get("pid"))
-    return {"so_video": tong, "ty_trung": pct(trung, tong), "ty_risk": pct(risk, tong), "ty_0view": pct(khong, tong),
+    return {"so_video": tong, "ty_trung": pct(trung, co_doc), "ty_risk": pct(risk, tong), "ty_0view": pct(khong, tong),
             "nick_jail": len(jail), "nick_do_loi": len(loi_pid - ok_pid)}, jail
 
 

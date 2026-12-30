@@ -151,6 +151,7 @@ def main():
                 if not a: continue
                 r = vids.setdefault(a, {"pid": p, "aweme": a, "snap": []})
                 r["moi"] = v; r["luc_do"] = luc
+                if v.get("shadow") not in (None, ""): r["co"] = v["shadow"], v.get("shadowReason") or ""   # lan doc cong khai khong co co → giu lan co co gan nhat
                 r["snap"].append((luc, v.get("play") or 0))
 
     # ---- chi so Studio (giu chan, nguon view) — ban soi moi nhat cua tung video
@@ -187,7 +188,8 @@ def main():
             "tl_like": round((v.get("like") or 0) / play, 4) if play else None, "tl_share": round((v.get("share") or 0) / play, 4) if play else None,
             "tl_save": round((v.get("save") or 0) / play, 4) if play else None, "tl_comment": round((v.get("comment") or 0) / play, 4) if play else None,
             **moc,
-            "trung": v.get("shadow") == "yes", "ly_do_trung": v.get("shadowReason") or "", "penalty": bool(v.get("penaltyFlag")),
+            "trung": r["co"][0] == "yes" if "co" in r else None, "ly_do_trung": r["co"][1] if "co" in r else "",   # 30/12: None = CHUA RO, khong phai "khong trung"
+            "penalty": bool(v.get("penaltyFlag")),
             "risk": bool(v.get("riskWarn")), "rieng_tu": bool(v.get("isPrivate")), "da_xoa": bool(v.get("isDelete")),
             "giay": dur, "nhom_do_dai": nhom_do_dai(dur),
             "so_chu": len(desc), "so_hashtag": desc.count("#"), "hashtag_yt": bool(YT_TAG.search(desc)), "emoji": bool(EMOJI.search(desc)),

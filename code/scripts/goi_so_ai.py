@@ -151,7 +151,7 @@ def goi() -> dict:
             "chi_so_7n": [{k: x.get(k) for k in ("ngay", "tong_fl", "tang_fl_1n", "tang_fl_tb_nick", "ok24", "loi24", "nick_doc", "bat_lich", "view_tv", "dung_yen")}
                           for x in chuoi],
             "lo_nick": [{k: x[k] for k in ("lo", "nick", "bat_lich", "bai_ok", "bai_loi", "view_tv", "pt_0view", "co_fl", "fl_ngay",
-                                               "nick_do", "bai_do", "khong_xem", "han_che")} for x in lo],
+                                               "nick_do", "bai_do", "khong_xem", "han_che", "han_che_do")} for x in lo],
             "thi_nghiem": tn_gon, "chu_de": cd_gon, "cho_duyet": cho}
 
 
@@ -205,9 +205,9 @@ if __name__ == "__main__":
     print("Chỉ số 7 ngày (ngày tong_fl +fl +fl/nick ok/lỗi nick bật view_tv đứng_im):")
     for x in g["chi_so_7n"]:
         print(f"  {x['ngay']} {x['tong_fl']} +{x['tang_fl_1n']} {x['tang_fl_tb_nick']} {x['ok24']}/{x['loi24']} {x['nick_doc']} {x['bat_lich']} {x['view_tv']} {x['dung_yen']}")
-    print("Lô nick (lô nick bật ok/lỗi cả lô, số nick bật đã đo, bài 0 view/tổng bài 24h trên kênh đang bật, cờ hạn chế, có_fl cả lô, +fl/ngày)")
+    print("Lô nick (lô nick bật ok/lỗi cả lô, số nick bật đã đo, bài 0 view/tổng bài 24h trên kênh đang bật, cờ hạn chế/số bài đọc được cờ, có_fl cả lô, +fl/ngày)")
     for x in g["lo_nick"]:
-        print(f"  {x['lo']} {x['nick']} {x['bat_lich']} {x['bai_ok']}/{x['bai_loi']} {x['nick_do']} {x['khong_xem']}/{x['bai_do']} {x['han_che']} {x['co_fl']} {x['fl_ngay']}")
+        print(f"  {x['lo']} {x['nick']} {x['bat_lich']} {x['bai_ok']}/{x['bai_loi']} {x['nick_do']} {x['khong_xem']}/{x['bai_do']} {x['han_che']}/{x.get('han_che_do')} {x['co_fl']} {x['fl_ngay']}")
     print("Thí nghiệm (mã kết_luận ngày_so | view T/C/t | fl T/C/t):")
     import so_thi_nghiem, phat_hien
     ch = so_thi_nghiem.doi_nghien_cuu()["cau_hoi"]

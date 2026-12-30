@@ -337,7 +337,7 @@ def chu_de() -> dict:
         doi_chieu = toc_do.so_ngach(kv, cd_nick, ngach_nick, kenh_nick, tuoi, fl, ngay_cuoi)
         fl3 = {p:v for p,v in fl3.items() if p in tuoi and p in gan
                and (dt.date.fromisoformat(ngay_cuoi) - gan[p][1].date()).days > 3}
-        tong = collections.defaultdict(lambda: {"nick": set(), "v": [], "v_tuan": [], "v_truoc": [], "trung": 0, "bai": 0, "nhan_cu": collections.Counter()})
+        tong = collections.defaultdict(lambda: {"nick": set(), "v": [], "v_tuan": [], "v_truoc": [], "co": [], "bai": 0, "nhan_cu": collections.Counter()})
         for p, rs in kv.items():
             cd = cd_nick.get(p)
             if not cd or p not in tuoi: continue
@@ -348,7 +348,7 @@ def chu_de() -> dict:
                 ng = r.get("ngay") or ""
                 v = _view48(r)
                 if ng >= moc10:
-                    o["nick"].add(p); o["bai"] += 1; o["trung"] += bool(r.get("trung"))
+                    o["nick"].add(p); o["bai"] += 1; o["co"].append(r)
                     if v is not None: o["v"].append(v)
                 if v is not None:
                     if ng >= moc7: o["v_tuan"].append(v)
@@ -395,7 +395,7 @@ def chu_de() -> dict:
                        "view_tv": round(st.median(o["v"])) if o["v"] else None,
                        "pt_1k": round(100 * sum(v >= 1000 for v in o["v"]) / len(o["v"]), 1) if o["v"] else None,
                        "pt_0view": round(100 * sum(v < 1 for v in o["v"]) / len(o["v"]), 1) if o["v"] else None,
-                       "pt_trung": round(100 * o["trung"] / o["bai"], 1) if o["bai"] else None,
+                       "pt_trung": hq.pt_trung(o["co"]),
                        "fl_ngay": round(st.mean(f), 2) if f else None, "n_fl": len(f),
                        "xu_huong_pt": round(100 * (tv_t / tv_c - 1)) if tv_t and tv_c else None,
                        "xem_het_tv": st_cd.get("xem_het_tv"), "fl_1k_studio": st_cd.get("fl_1k_studio"),
@@ -449,7 +449,7 @@ def lo_nick(so_ngay: int = 14) -> dict:
             pids = [x[0] for x in ds]
             v = [r.get("play") or 0 for p in pids for r in kv.get(p, [])]
             v24 = [r.get("play") or 0 for p in pids for r in kv.get(p, []) if (r.get("tuoi_video_h") or 0) >= 24]
-            tr = [bool(r.get("trung")) for p in pids for r in kv.get(p, [])]
+            tr = [r for p in pids for r in kv.get(p, [])]
             tang = []   # +fl/ngay: tu lan quet SOM NHAT (trong 4 lan gan nhat) co nick toi lan moi nhat
             for p in pids:
                 dau = next((n for n in ngs[-4:-1] if p in fl[n]), None)
@@ -463,7 +463,7 @@ def lo_nick(so_ngay: int = 14) -> dict:
                        "nuoi": sum(1 for x in ds if x[1] == 2), "tat": sum(1 for x in ds if x[1] == 4),
                        "co_bai": sum(1 for p in pids if dang[p][0]), "bai_ok": sum(dang[p][0] for p in pids), "bai_loi": sum(dang[p][1] for p in pids),
                        "view_tv": round(st.median(v)) if v else None, "pt_0view": round(100 * sum(x < 1 for x in v24) / len(v24), 1) if v24 else None,
-                       "pt_trung": round(100 * sum(tr) / len(tr), 1) if tr else None,
+                       "pt_trung": hq.pt_trung(tr),
                        "co_fl": sum(1 for p in pids if fl_moi.get(p, 0) > 0), "tong_fl": sum(fl_moi.get(p, 0) for p in pids),
                        "fl_ngay": round(sum(tang) / len(tang), 2) if tang else None})
         return {"luc": time.strftime("%Y-%m-%d %H:%M"), "ds": ra}

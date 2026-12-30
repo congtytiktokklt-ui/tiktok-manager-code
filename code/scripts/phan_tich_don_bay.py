@@ -18,7 +18,7 @@ LUU Y: TUONG QUAN, chua phai nhan qua — muon chac thi A/B (data/thi_nghiem_*.j
 import collections, datetime as dt, json, os, statistics as st, sys
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
-import kho_video
+import kho_video, hieu_qua_kenh as hq
 
 OUT = os.path.join(DA, "data", "nghien_cuu"); os.makedirs(OUT, exist_ok=True)
 
@@ -65,7 +65,7 @@ def tk(vs):
     sh = [h["share"] / h["play"] * 1000 for h in vs if h["play"]]
     return {"video": len(vs), "nick": len({h["pid"] for h in vs}), "view_tv": st.median(v),
             "pt_1k": round(100 * sum(1 for x in v if x >= 1000) / len(v), 1), "pt_0": round(100 * sum(1 for x in v if x <= 10) / len(v), 1),
-            "pt_trung": round(100 * sum(1 for h in vs if h["trung"]) / len(vs), 1),
+            "pt_trung": hq.pt_trung(vs),
             "like_100": round(st.median(lk), 2) if lk else None, "share_1000": round(st.median(sh), 2) if sh else None}
 
 

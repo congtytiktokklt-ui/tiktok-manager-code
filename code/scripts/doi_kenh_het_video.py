@@ -7,6 +7,7 @@ Nguoi dung duyet 20/12 ("duyet ca 2 ... dam bao nhung lan sau hoat dong muot"): 
 Bo qua: acc da ban / beta / nick bao ve / thi nghiem dang chay. Nick nhom DOI CHUNG A/B doi kenh (thi_nghiem_doi_kenh_1912)
 het video van phai co kenh moi → doi + ghi 'bo' khoi A/B (de C khong bi tinh sai la nick ngung dang).
 25/12: truoc khi doi, doi_kenh_1nick doc thang kenh cu tren YouTube (kenh_con_video.py): con video / van ra deu / khong doc duoc → GIU KENH.
+30/12 (nguoi dung gat): nick BAO VE co ten trong data/kenh_chi_dinh.json {pid: {handle, cid, chu_de, nguong, ...}} con < nguong video → doi sang DUNG kenh do.
 Goi tu doi_kenh_tu_dong.py (task 10:40 + 14:40) TRUOC phan nick chet view (nick het video = khong dang duoc gi, can hon).
     py -X utf8 scripts/doi_kenh_het_video.py          # THU: in danh sach
     py -X utf8 scripts/doi_kenh_het_video.py --that
@@ -21,6 +22,7 @@ from tang_bai import jl, tn_dang_chay
 NGUONG = 9      # giong sua_loi_nhe: < 9 video cho = sap het (2 bai/ngay → < 5 ngay)
 TOI_DA = 15     # moi luot (task 90 phut con phan nick chet view)
 OUT = os.path.join(DA, "data", "doi_kenh_het_video"); os.makedirs(OUT, exist_ok=True)
+CHI_DINH = os.path.join(DA, "data", "kenh_chi_dinh.json")
 AB_TEP = os.path.join(DA, "data", "thi_nghiem_doi_kenh_1912.json")
 
 
@@ -36,9 +38,13 @@ def danh_sach():
                       left join channel_videos v on v.profile_id=s.profile_id and v.auto=0 and (v.source='youtube' or s.video_source='local')
                       where s.enabled=1 and p.deleted_at is null group by 1, 2
                       having coalesce(sum(v.status='pending'),0) < ?""", (NGUONG,)).fetchall()
-    ra, bo = [], []
+    ra, bo, cd = [], [], jl(CHI_DINH, {}) or {}
     for p, f, n in sorted(ds, key=lambda x: x[2]):
         if f != nuoi or p in ban | beta: continue
+        k = cd.get(str(p))
+        if k and p not in tn and not k.get("xong"):
+            if n < k.get("nguong", 5): ra.append({"pid": p, "cho": n, "chi_dinh": k["handle"], "nguong": k.get("nguong", 5)})
+            continue
         if p in bv | tn: bo.append({"pid": p, "cho": n, "ly_do": "thí nghiệm/bảo vệ — không tự đổi"}); continue
         ra.append({"pid": p, "cho": n})
     return ra, bo
@@ -72,10 +78,10 @@ def nap_lai(p):
                                     (p,)).fetchone()[0]
 
 
-def doi(p):
+def doi(p, kenh=None):
     """doi_kenh_1nick CUNG chu de. → dict(xong, kenh, bat, ghi_chu)."""
     r = subprocess.run([sys.executable, "-X", "utf8", os.path.join(S, "doi_kenh_1nick.py"), str(p), "--that",
-                        "--ly-do", "kênh cũ hết video (luật 20/12, người dùng duyệt)"],
+                        "--ly-do", "kênh cũ hết video (luật 20/12, người dùng duyệt)", *(["--kenh", kenh] if kenh else [])],
                        capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=DA)
     out = r.stdout + r.stderr
     giu = re.search(r"^GIỮ KÊNH: (.*)", out, re.M)
@@ -104,6 +110,18 @@ def ab_bo(p):
             return
 
 
+def bao_chi_dinh(p, k):
+    """Nick bao ve doi theo kenh chi dinh: xong thi danh dau, hong / lich de TAT thi bao web (nick manh, khong duoc im)."""
+    import cho_duyet as cdu, so_an_toan
+    if k.get("xong"):
+        d = jl(CHI_DINH, {}) or {}; d[str(p)]["xong"] = f"{dt.datetime.now():%Y-%m-%d %H:%M}"; so_an_toan.ghi(CHI_DINH, d)
+    if k.get("giu") or (k.get("xong") and k.get("bat")): the = None
+    else: the = {"viec": f"#{p} (nick mạnh) còn {k['cho']} video nhưng đổi sang {k['chi_dinh']} chưa xong: {k.get('ghi_chu') or 'không rõ'}",
+                 "de_xuat": "Nhắn chat: kiểm nick #" + str(p), "tu_ngay": f"{dt.date.today()}", "loai": "quyet"}
+    try: cdu.sua_the({f"kenh_chi_dinh_{p}": the})
+    except Exception as loi: print("không ghi được cho_duyet:", loi)
+
+
 def main(that=None):
     that = ("--that" in sys.argv) if that is None else that
     ds, bo = danh_sach()
@@ -118,11 +136,12 @@ def main(that=None):
         if kq.get(str(p), {}).get("xong"): continue
         sau = nap_lai(p)
         if sau is None: continue
-        if sau >= NGUONG: kq[str(p)] = {**x, "xong": True, "ghi_chu": f"nạp lại kênh cũ đủ: {sau} video", "luc": f"{dt.datetime.now():%H:%M}"}
+        if sau >= x.get("nguong", NGUONG): kq[str(p)] = {**x, "xong": True, "ghi_chu": f"nạp lại kênh cũ đủ: {sau} video", "luc": f"{dt.datetime.now():%H:%M}"}
         else:
             lam += 1
-            kq[str(p)] = {**x, **doi(p), "luc": f"{dt.datetime.now():%H:%M}"}
+            kq[str(p)] = {**x, **doi(p, x.get("chi_dinh")), "luc": f"{dt.datetime.now():%H:%M}"}
             if kq[str(p)].get("xong"): ab_bo(p)
+            if x.get("chi_dinh"): bao_chi_dinh(p, kq[str(p)])
         with open(f + ".tmp", "w", encoding="utf-8") as g: json.dump(kq, g, ensure_ascii=False, indent=1)
         os.replace(f + ".tmp", f)
         print(f"#{p}: {kq[str(p)]}")

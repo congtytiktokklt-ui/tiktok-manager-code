@@ -3,7 +3,7 @@
 canh_dang.py goi canh() 5 phut/lan. Khoi dong lai app (KHONG khoi dong lai may) khi:
   a. app khong tra loi 2 lan kiem lien, hoac
   b. 60 phut khong bai nao len trong khi da toi >= 8 gio dang hoac >= 8 luot loi.
-Chan: het ban quyen, gio lam moi app 06:10-06:58, vua mat dien, cach lan truoc < 2 gio, toi da 3 lan/ngay.
+Chan: het ban quyen, gio lam moi app 04:00-04:48, vua mat dien, cach lan truoc < 2 gio, toi da 3 lan/ngay.
 Dong nhe truoc; 60 giay khong thoat moi ep tat (app treo thi khong dong nhe duoc).
 Nhat ky: data/canh_app/khoi_dong_lai.txt
 """
@@ -30,7 +30,7 @@ def ly_do(d, luc, hoi, het_bq, n):
     lien = luc - d.get("kd_kiem", 0) < 15 * 60; d["kd_kiem"] = luc
     d["kd_im"] = (d.get("kd_im", 0) if lien else 0) + 1 if hoi == "khong_ro" else 0
     nay = dt.datetime.fromtimestamp(luc)
-    if het_bq or hoi == "het" or 370 <= nay.hour * 60 + nay.minute <= 418 or luc < d.get("im_den", 0): return ""
+    if het_bq or hoi == "het" or 240 <= nay.hour * 60 + nay.minute <= 288 or luc < d.get("im_den", 0): return ""
     lan = [t for t in d.get("kd_lan", []) if dt.date.fromtimestamp(t) == nay.date() or luc - t < CACH_GIAY]
     d["kd_lan"] = lan
     if (lan and luc - lan[-1] < CACH_GIAY) or len([t for t in lan if dt.date.fromtimestamp(t) == nay.date()]) >= TOI_DA_NGAY: return ""

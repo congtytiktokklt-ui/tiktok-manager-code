@@ -25,7 +25,7 @@ class T(unittest.TestCase):
         self.assertEqual(K.ly_do({}, LUC, "ok", True, IM), "")
         self.assertEqual(K.ly_do({}, LUC, "het", False, IM), "")
         self.assertEqual(K.ly_do({"im_den": LUC + 60}, LUC, "ok", False, IM), "")
-        self.assertEqual(K.ly_do({}, dt.datetime(2026, 12, 29, 6, 20).timestamp(), "ok", False, IM), "")
+        self.assertEqual(K.ly_do({}, dt.datetime(2026, 12, 29, 4, 20).timestamp(), "ok", False, IM), "")
         self.assertEqual(K.ly_do({"kd_lan": [LUC - 3600]}, LUC, "ok", False, IM), "")
         self.assertEqual(K.ly_do({"kd_lan": [LUC - 9 * 3600, LUC - 6 * 3600, LUC - 3 * 3600]}, LUC, "ok", False, IM), "")
 

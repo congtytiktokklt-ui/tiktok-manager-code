@@ -177,7 +177,7 @@ def tep_may_nay() -> dict[str, str | bytes]:
     td = os.path.join(DA, "tasks", "todo.md")
     if os.path.exists(td):
         dong = open(td, encoding="utf-8", errors="replace").read().splitlines()
-        ra[f"so_viec/{ma}.md"] = ("\n".join(dong[:12] + ["…"] + dong[-120:]) + "\n").encode("utf-8")
+        ra[f"so_viec/{ma}.md"] = ("\n".join(dong if len(dong) <= 132 else dong[:12] + ["…"] + dong[-120:]) + "\n").encode("utf-8")
     return ra
 
 

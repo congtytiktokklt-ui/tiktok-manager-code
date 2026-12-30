@@ -19763,12 +19763,515 @@
   {
    "kieu": "chu_de",
    "noi_dung": "Xây nhà mini bằng gạch và xi măng thu nhỏ (miniature brick house), quay thật cận tay, kiểu kênh Mr small house; kênh chưa có TikTok, còn trên 60 Shorts",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "nguoi_giao": "noi_bo",
    "luc": "2026-12-30 15:01:37",
-   "ket_qua": "Bước 3/4 · Đợt 3: Lọc 118 kênh vừa tìm được",
+   "ket_qua": "Gemini tự lướt 922 video, làm 77 lượt tìm/mở/xem · Tìm 697 kênh · 44 kênh đã xét trước đây · 0 kênh đúng đề có sẵn trong kho · 691 kênh loại ngay vì số liệu chung · 131 kênh ít lượt xem · 65 kênh ít Shorts · 93 kênh khác kiểu · Loại trước khi xem 53 · Xem video 9 · Đề xuất 1 · Chỉ tham khảo 2 · Lệch đề 6 · Chưa kiểm được 0 · Chưa đọc được 45 · Chưa tới lượt 0 · Thiếu 2 Shorts trên 1 phút trong mẫu 6 kênh · Chưa đo được độ dài 0 kênh",
    "chay_luc": "2026-12-30T15:38:02",
-   "cap_nhat": "2026-12-30T15:53:24"
+   "cap_nhat": "2026-12-30T15:56:16",
+   "ten_gon": "Xây nhà mini bằng gạch và xi măng cận tay",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu các kênh xây nhà mini bằng gạch và vữa xi măng thật, góc quay cận tay không lộ mặt, nhịp cắt nhanh, có âm thanh vật liệu thật hoặc timelapse để giữ chân người xem trên Shorts/TikTok. Đối chiếu với phong cách kênh Mr small house và tự kiểm tra từng kênh ứng viên xem đã có tài khoản TikTok chưa và còn trên 60 Shorts hay không. Rủi ro tái sử dụng trên TikTok gồm trùng lặp nội dung nếu ",
+   "tu_khoa": [
+    "Mr small house miniature brick house",
+    "miniature brick house cement build",
+    "mini house construction real mini bricks",
+    "tiny brick house building hands only",
+    "miniature house DIY cement and brick shorts",
+    "building tiny house with real bricks ASMR",
+    "mini brick house closeup timelapse",
+    "how to build a miniature brick house",
+    "#miniaturehouse #minibricks cement build",
+    "micro house masonry real mortar"
+   ],
+   "nguon": "agy_neon",
+   "thong_ke": {
+    "loai_so_bo": 691,
+    "it_view": 131,
+    "it_bai": 65,
+    "loai_tieu_de": 93,
+    "loi_do": 45,
+    "ly_do_do": {
+     "rong": 45
+    },
+    "thieu_dai": 6,
+    "chua_do_dai": 0,
+    "vidiq_do": 0,
+    "ung_vien": 697,
+    "da_biet": 44,
+    "co_san": 0,
+    "chua_xet": 0,
+    "loai_som": 53,
+    "vidiq": 0,
+    "vidiq_dat": 0,
+    "da_xet": 9,
+    "dat": 1,
+    "tham_khao": 2,
+    "lech": 6,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 18
+   },
+   "bo_vi": [
+    {
+     "handle": "@minibrickbuilder-b3n",
+     "ly_do": "Video quay hoạt hình búp bê mini sinh hoạt làng quê và chuẩn bị đồ cưới kiểu Pakistan, hoàn toàn không có cảnh quay thật cận tay xây nhà gạch xi măng thu nhỏ."
+    },
+    {
+     "handle": "@minibuildbridges",
+     "ly_do": "Video quay cận tay đổ xi măng làm cầu vòm mini qua rãnh đất cạnh mô hình nhà bìa cứng, không phải xây nhà mini bằng gạch."
+    },
+    {
+     "handle": "@diycraftvillage",
+     "ly_do": "Video quay cận tay đập bỏ hồ bơi hình trái tim cũ và xây hồ bơi mini mới bằng sỏi, xi măng, gạch đỏ, sơn xanh và lắp cầu trượt; đúng kiểu xây dựng thu nhỏ nhưng làm hồ bơi chứ khôn"
+    },
+    {
+     "handle": "@MR.SPARK27",
+     "ly_do": "Video quay cảnh nấu mì gói phô mai (Buldak và Maggi) kèm trứng và bánh xếp, không liên quan đến xây nhà mini bằng gạch và xi măng."
+    },
+    {
+     "handle": "@inventus",
+     "ly_do": "Video quay cận tay tự chế máy trộn bê tông mini từ lon Coca và que kem, không phải xây nhà mini bằng gạch và xi măng."
+    },
+    {
+     "handle": "@topcreator02",
+     "ly_do": "Video quay thật cận tay dùng gạch đỏ mini và xi măng nhưng là để xây một cây cầu nhỏ cho xe tải đồ chơi đi qua kèm mô hình siêu anh hùng, không phải xây nhà mini."
+    }
+   ],
+   "loai_som": [
+    {
+     "cid": "UCjHTBzELattosM9ZaM7qUwA",
+     "handle": "@fuho",
+     "ly_do": "ít Shorts (24/60, cần >= 30)"
+    },
+    {
+     "cid": "UC1rVul3bioLDho2Sk2aK0PQ",
+     "handle": "@projecttinydomain",
+     "ly_do": "video thường dưới 3000 view (trung vị 1900)"
+    },
+    {
+     "cid": "UCmwpEkMjbeXLQFG-7vBf_wg",
+     "handle": "@themicrohomes",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@themicrohomes"
+    },
+    {
+     "cid": "UCTzEm4CYPbxhsJydmdfARIA",
+     "handle": "@smallbrickcity",
+     "ly_do": "ít Shorts (0/60, cần >= 30)"
+    },
+    {
+     "cid": "UCoKbB4juR0QTpI4EBRoIHzg",
+     "handle": "@minibuildfactory-i8u",
+     "ly_do": "ít Shorts (0/60, cần >= 30)"
+    },
+    {
+     "cid": "UClzsVgp8lep9WSj_E7uVQwg",
+     "handle": "@lilyminibuilds",
+     "ly_do": "đã có TikTok @lilyminibuilds (Lily Mini Builds, 470 follower, 75 video)"
+    },
+    {
+     "cid": "UCTxdzyb7E68brYR2uvVaK3g",
+     "handle": "@tinyconstructionzone",
+     "ly_do": "video thường dưới 3000 view (trung vị 2400)"
+    },
+    {
+     "cid": "UCKynvf1tzU4qTi9Ig57ZKIQ",
+     "handle": "@minmincreator",
+     "ly_do": "ít Shorts (28/60, cần >= 30)"
+    },
+    {
+     "cid": "UCrDFQM12GHbxwI6qkK4hfXg",
+     "handle": "@miniatureconstructionstudi-u2u",
+     "ly_do": "video thường dưới 3000 view (trung vị 1400)"
+    },
+    {
+     "cid": "UCHy4RP3AP58T5AvrxfJfmQw",
+     "handle": "@minibuilder-2025",
+     "ly_do": "ít Shorts (28/60, cần >= 30)"
+    },
+    {
+     "cid": "UCceNBLOOhGhW9XQf8JRl8Sg",
+     "handle": "@mrbrickstv",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@mrbricks369"
+    },
+    {
+     "cid": "UC3LPqxfyeKxYh3bVWkiFfpw",
+     "handle": "@handymason-z2m",
+     "ly_do": "video thường dưới 3000 view (trung vị 1200)"
+    },
+    {
+     "cid": "UCH7zR-EDZU8JIzJ7sEfk4Mw",
+     "handle": "@mrnomeeee",
+     "ly_do": "đã có TikTok @mrnome (MrNome, 0 follower, 10 video)"
+    },
+    {
+     "cid": "UCbHdSiZRcONvWOHSrXnzw9Q",
+     "handle": "@mini_house_and_building",
+     "ly_do": "video thường dưới 3000 view (trung vị 495)"
+    },
+    {
+     "cid": "UC1ji1Mg9GfDsxNnF29eZANQ",
+     "handle": "@craftorastudio1",
+     "ly_do": "video thường dưới 3000 view (trung vị 1300)"
+    },
+    {
+     "cid": "UCmwpEkMjbeXLQFG-7vBf_wg",
+     "handle": "@TheMicroHomes",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@themicrohomes"
+    },
+    {
+     "cid": "UCRZji9WT40BDOCIsgmzL4oQ",
+     "handle": "@buildhomie",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@buildhomie"
+    },
+    {
+     "cid": "UCwX3IsfbBJtnGGTj0uOnO8w",
+     "handle": "@MiniBrickCrafts",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@minibrickcrafts"
+    },
+    {
+     "cid": "UCJqct_B5bY-CbRSEPNVRl3Q",
+     "handle": "@arian_dk",
+     "ly_do": "đã có TikTok @arian_dk (Arian_dK, 174800 follower, 152 video)"
+    },
+    {
+     "cid": "UC4aOyaEOr4fqHf_yUvXIkcw",
+     "handle": "@masterminibrick",
+     "ly_do": "ít video >=5000 view (4/47 Shorts + 0/0 dài)"
+    },
+    {
+     "cid": "UC0lrlRBGKtmm6gLH8cgpRLA",
+     "handle": "@metacreatorchannel",
+     "ly_do": "ít Shorts (0/60, cần >= 30)"
+    },
+    {
+     "cid": "UC5ZFMTC9MF_mZarAC-JoDMA",
+     "handle": "@theminiarchitect",
+     "ly_do": "ít Shorts (0/60, cần >= 30)"
+    },
+    {
+     "cid": "UCElnGHS50wphkKrDxQegeLA",
+     "handle": "@abtechmini",
+     "ly_do": "ít video >=5000 view (4/60 Shorts + 0/0 dài)"
+    },
+    {
+     "cid": "UC0E5S34D1SD16SJoDqviXKg",
+     "handle": "@minibuildasmr31",
+     "ly_do": "ít video >=5000 view (3/40 Shorts + 0/0 dài)"
+    },
+    {
+     "cid": "UCmrlV2o_PhRxiDmsb1w4Mww",
+     "handle": "@techforge_pro",
+     "ly_do": "ít video >=5000 view (1/60 Shorts + 0/0 dài)"
+    },
+    {
+     "cid": "UCZ7WC20-26KF2qOFadF2nWg",
+     "handle": "@chadvaillancourt",
+     "ly_do": "ít Shorts (20/60, cần >= 30)"
+    },
+    {
+     "cid": "UCHmwXXWV7lvt97K6ccmxpww",
+     "handle": "@crafterduckgarage",
+     "ly_do": "đã có TikTok @crafterduckgarage (Crafter Duck Garage, 38 follower, 20 video)"
+    },
+    {
+     "cid": "UCKnMPhcfuvbixV4jr1p741g",
+     "handle": "@tinybricksempire24",
+     "ly_do": "video thường dưới 3000 view (trung vị 1100)"
+    },
+    {
+     "cid": "UCnAxg0pMkvY_C5m7Qh30vcw",
+     "handle": "@house_craft_x",
+     "ly_do": "video thường dưới 3000 view (trung vị 1400)"
+    },
+    {
+     "cid": "UCl4f82RWtf2yQd3IxFFXkPw",
+     "handle": "@mkbuildhouse",
+     "ly_do": "video thường dưới 3000 view (trung vị 30)"
+    },
+    {
+     "cid": "UCjhpXNpdxssbUmKr6N9rPSw",
+     "handle": "@oldcargarage-q5u",
+     "ly_do": "video thường dưới 3000 view (trung vị 147)"
+    },
+    {
+     "cid": "UCpBkZcT8z2TEgYNa25Zq4sg",
+     "handle": "@tinybrickbuild4u",
+     "ly_do": "video thường dưới 3000 view (trung vị 1500)"
+    },
+    {
+     "cid": "UCeNEu1SYiDiRAork4JF0rgQ",
+     "handle": "@minihousefactory-n3g",
+     "ly_do": "video thường dưới 3000 view (trung vị 45)"
+    },
+    {
+     "cid": "UCZBD8VtICaDNxeW3OlB4OVg",
+     "handle": "@tinyconstruction",
+     "ly_do": "ít Shorts (29/60, cần >= 30)"
+    },
+    {
+     "cid": "UC7BFDPRYcuvLlAfu43_hrtA",
+     "handle": "@minihouse4s",
+     "ly_do": "video thường dưới 3000 view (trung vị 2000)"
+    },
+    {
+     "cid": "UCYm03kAC7UtusW2oo-aMZdQ",
+     "handle": "@asmrleoofficial",
+     "ly_do": "đã có TikTok @asmrleo (user41090321539, 19 follower, 333 video)"
+    },
+    {
+     "cid": "UC3fs0S97xtnacm3Q7P7dnKw",
+     "handle": "@NyHomeproject",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@nyhome1"
+    },
+    {
+     "cid": "UC0A1kM-q7OGjsKTOog4aLtg",
+     "handle": "@houseofviridian",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@houseofviridian?lang=en"
+    },
+    {
+     "cid": "UC81YxwxL4fgl3SnQG3DPB1g",
+     "handle": "@tinybuildingplus",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@tinybuilding6666"
+    },
+    {
+     "cid": "UC0GtlacSMOv2LwaUoJeAq2Q",
+     "handle": "@tinycrafthouse34",
+     "ly_do": "ít Shorts (27/60, cần >= 30)"
+    },
+    {
+     "cid": "UCkHwlXWBUrXI1D1LUCupThg",
+     "handle": "@tinybuildlabdiybuilds",
+     "ly_do": "ít Shorts (18/60, cần >= 30)"
+    },
+    {
+     "cid": "UCkCDkPHGZbaMRG6NqY6mX3Q",
+     "handle": "@aivideo74r",
+     "ly_do": "ít video >=5000 view (0/38 Shorts + 0/0 dài)"
+    },
+    {
+     "cid": "UCFigTTgdjoQ8fd6zmRXKlqQ",
+     "handle": "@minicrafthouse-p6p",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@minicraft.house.diy"
+    },
+    {
+     "cid": "UC1pnL83jPHbsuFWZ0ve9neg",
+     "handle": "@mini_toys_makers",
+     "ly_do": "video thường dưới 3000 view (trung vị 108)"
+    },
+    {
+     "cid": "UCHw1WsOR0qOKwBHgic7dPSg",
+     "handle": "@nynnprojection",
+     "ly_do": "ít video >=5000 view (2/54 Shorts + 0/0 dài)"
+    },
+    {
+     "cid": "UC41x_fLEKpGO2UTFPMs7N7A",
+     "handle": "@tinyworldminihouse",
+     "ly_do": "ít Shorts (29/60, cần >= 30)"
+    },
+    {
+     "cid": "UC0l6ZhuqZwi2uYu_kPf1qaQ",
+     "handle": "@mrzofyplus",
+     "ly_do": "ít Shorts (3/60, cần >= 30)"
+    },
+    {
+     "cid": "UC7idnZZK-h2qp6NvOEhVBew",
+     "handle": "@miniaturemakers",
+     "ly_do": "video thường dưới 3000 view (trung vị 616)"
+    },
+    {
+     "cid": "UCLVpPV85qPYNGu6n4D3Qhng",
+     "handle": "@katabangjali",
+     "ly_do": "ít video >=5000 view (1/32 Shorts + 0/0 dài)"
+    },
+    {
+     "cid": "UCylf3np5FGgKqtECgJ8WlpQ",
+     "handle": "@microworldid",
+     "ly_do": "ít video >=5000 view (1/60 Shorts + 0/0 dài)"
+    },
+    {
+     "cid": "UCur3xIjYhSEjWnl4JNHjy0g",
+     "handle": "@rollverse-y7h",
+     "ly_do": "video thường dưới 3000 view (trung vị 2800)"
+    },
+    {
+     "cid": "UCzp5_IN_pukRaFfdQPXbfKA",
+     "handle": "@tinycreation-q9i",
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    },
+    {
+     "cid": "UCdSBduUkyLUsWBu_IObfpEg",
+     "handle": "@smolworldworkshop",
+     "ly_do": "đã có TikTok @smolworldworkshop (Smol World Workshop, 20000 follower, 86 video)"
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UC82k-liFP6DoF4ARVT0uz6A",
+     "handle": "@HQminis",
+     "ten": "@HQminis",
+     "sub": 1230,
+     "trung_vi": 10000,
+     "khac_de": "Dùng đá thay vì gạch.",
+     "diem": 6.2,
+     "ngach": "xây nhà mini bằng gạch và xi măng",
+     "de_gay": "",
+     "bang_chung": [
+      "Thấy rõ bàn tay dùng gạch mini, xi măng, xe rùa, xô sắt, cốt thép và lưới thép nhỏ để xây phần thô ngôi nhà mini trong khay cát, khớp đúng yêu cầu.",
+      "Thấy rõ bàn tay dùng xe rùa, xô và bay mini để đổ xi măng, xếp đá và trát tường cho ngôi nhà mini quay cận tay."
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UCYTzszVMd-7C9BJ7tIUcgjA",
+     "handle": "@mr.building168",
+     "ten": "@mr.building168",
+     "sub": 2240,
+     "trung_vi": 2050000,
+     "khac_de": "",
+     "diem": 7.5,
+     "ngach": "xây nhà mini bằng gạch và xi măng",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cận tay xây ngôi nhà 2 tầng thu nhỏ bằng gạch đỏ, khung gỗ và xi măng thật, đúng với yêu cầu về kênh xây nhà mini.",
+      "Thấy cận tay người thật đóng đinh, dựng khuôn đổ móng xi măng và xây tường bằng gạch mini đỏ để làm nhà thu nhỏ."
+     ],
+     "ly_do": "đã có TikTok @168mr.building (1,000,000 follow)"
+    },
+    {
+     "cid": "UCmuYKeQOYH8O66uz1zLyXdQ",
+     "handle": "@ArtifexMiniatures",
+     "ten": "@ArtifexMiniatures",
+     "sub": 2740,
+     "trung_vi": 5650,
+     "khac_de": "Video chưa quay cảnh hoàn thiện cả ngôi nhà (dừng ở phần khung tường và cửa).",
+     "diem": 6.5,
+     "ngach": "miniature brick house construction",
+     "de_gay": "",
+     "bang_chung": [
+      "Thấy rõ tay người thật đổ móng bê tông, dựng 4 cột, xây tường gạch mini và lắp khung cửa bằng dụng cụ thu nhỏ.",
+      "Quay thật cận tay dùng gạch đỏ thu nhỏ, khung gỗ, thép và xi măng đổ móng, dựng 4 cột, xây tường, trát vữa, sơn trắng và lợp mái hoàn chỉnh một ngôi nhà mini."
+     ],
+     "ly_do": "đã có TikTok @artifexminiature (21,300 follow)"
+    }
+   ],
+   "ngoai_de": [
+    {
+     "cid": "UCxF6IWBCuJmNVoT9EmERoTg",
+     "handle": "@minibrickbuilder-b3n",
+     "ten": "@minibrickbuilder-b3n",
+     "sub": null,
+     "trung_vi": 69000,
+     "ly_do": "Video quay hoạt hình búp bê mini sinh hoạt làng quê và chuẩn bị đồ cưới kiểu Pakistan, hoàn toàn không có cảnh quay thật cận tay xây nhà gạch xi măng thu nhỏ."
+    },
+    {
+     "cid": "UCGsBw0YZUw0ZiUlof63vaEw",
+     "handle": "@minibuildbridges",
+     "ten": "@minibuildbridges",
+     "sub": null,
+     "trung_vi": 708000,
+     "ly_do": "Video quay cận tay đổ xi măng làm cầu vòm mini qua rãnh đất cạnh mô hình nhà bìa cứng, không phải xây nhà mini bằng gạch."
+    },
+    {
+     "cid": "UClpTAxDtRcNO_00oJmIXxCw",
+     "handle": "@diycraftvillage",
+     "ten": "@diycraftvillage",
+     "sub": null,
+     "trung_vi": 7600,
+     "ly_do": "Video quay cận tay đập bỏ hồ bơi hình trái tim cũ và xây hồ bơi mini mới bằng sỏi, xi măng, gạch đỏ, sơn xanh và lắp cầu trượt; đúng kiểu xây dựng thu nhỏ nhưng làm hồ bơi chứ khôn"
+    },
+    {
+     "cid": "UCBQqxhYl_pJzoaNYZyirRKg",
+     "handle": "@MR.SPARK27",
+     "ten": "@MR.SPARK27",
+     "sub": null,
+     "trung_vi": 49000,
+     "ly_do": "Video quay cảnh nấu mì gói phô mai (Buldak và Maggi) kèm trứng và bánh xếp, không liên quan đến xây nhà mini bằng gạch và xi măng."
+    },
+    {
+     "cid": "UCJEaZHYLbHWbMmes0NrRQpQ",
+     "handle": "@inventus",
+     "ten": "@inventus",
+     "sub": null,
+     "trung_vi": 118500,
+     "ly_do": "Video quay cận tay tự chế máy trộn bê tông mini từ lon Coca và que kem, không phải xây nhà mini bằng gạch và xi măng."
+    },
+    {
+     "cid": "UCCUUStRyVuAc07ftLmuS8vw",
+     "handle": "@topcreator02",
+     "ten": "@topcreator02",
+     "sub": null,
+     "trung_vi": 17500,
+     "ly_do": "Video quay thật cận tay dùng gạch đỏ mini và xi măng nhưng là để xây một cây cầu nhỏ cho xe tải đồ chơi đi qua kèm mô hình siêu anh hùng, không phải xây nhà mini."
+    }
+   ],
+   "bai_hoc": {
+    "tom_tat": "Trong toàn bộ quá trình quét, mới chỉ có 1 kênh đạt chuẩn rõ ràng là @HQminis (xây nhà mini bằng gạch và xi măng). Phần lớn kênh còn lại bị loại do view hoặc số lượng video thấp (76 kênh), lệch chủ đề sang làm cầu, hồ bơi, búp bê hoặc nấu ăn (66 kênh), thiếu Shorts dài trên 60 giây (6 kênh) hoặc đã có TikTok. Bằng chứng về các kênh xây nhà gạch mini đạt chuẩn chưa có TikTok hiện còn mỏng, nhưng các kênh cùng ngách như Mr ZoFy và Mr. Building cho thấy công thức quay cận tay không lời vẫn hút view tốt.",
+    "cong_thuc": [
+     {
+      "ten": "Xây nhà/biệt thự gạch mini bằng xi măng thật theo từng công đoạn (cận tay, không lời)",
+      "vi_sao": "Trong video Building a Modern 3-Story Villa with Huge Garage | Part 1 (Mr ZoFy, 1.413.796 view, 168s) và Incredible V-Tiny house made with mini bricks part 1 (Mr_Small_House, 448.254.424 view, 60s), người quay dùng góc cận đôi tay làm từ móng, cốp pha gỗ, cốt thép, xây tường gạch đến đổ mái trên nền cát có cây mô hình.",
+      "vi_du": [
+       {
+        "id": "7AM3dK_z2nU",
+        "ten": "Building a Modern 3-Story Villa with Huge Garage | Part 1",
+        "view": 1413796
+       },
+       {
+        "id": "BVAEvMG3el0",
+        "ten": "Incredible V-Tiny house made with mini bricks part 1 #miniature #diy",
+        "view": 448254424
+       }
+      ]
+     },
+     {
+      "ten": "Mở đầu bằng sự cố xe đồ chơi rồi xây công trình xi măng ASMR",
+      "vi_sao": "Trong How to Make a Mini Flyover Bridge with Cement & Tiny Bricks (DIY Craft Village, 5.479.963 view, gấp 730,1 lần mức thường, 86s) và DIY Mini Concrete Bridge Making (Mini Build Bridges, 16.242.305 view, 58s), 3 giây đầu dựng cảnh xe đồ chơi đâm nhau hoặc gặp cầu gỗ hỏng kèm tiếng còi và 'Oh no!', rồi quay cận tay từ",
+      "vi_du": [
+       {
+        "id": "gV2MWwHvLVs",
+        "ten": "How to Make a Mini Flyover Bridge with Cement & Tiny Bricks",
+        "view": 5479963
+       },
+       {
+        "id": "3tgqxwdUOrY",
+        "ten": "DIY Mini Concrete Bridge Making #miniature #diy #asmr",
+        "view": 16242305
+       }
+      ]
+     },
+     {
+      "ten": "Clip siêu ngắn khép kín một chi tiết gạch mini",
+      "vi_sao": "Trong Building a Miniature Brick Arch by Hand — The Top Brick Goes In (The Micro Homes, 34.698 view, 10s), clip mở đầu bằng cảnh gõ búa lấy khuôn khỏi vòm gạch đã xong rồi quay lại cảnh tay xếp từng viên gạch với xi măng lên khuôn tròn. Nhịp gọn 10 giây và tiếng gõ gạch tạo cảm giác thỏa mãn, nhưng bằng chứng còn mỏng",
+      "vi_du": [
+       {
+        "id": "rMDxLLQ7_EA",
+        "ten": "Building a Miniature Brick Arch by Hand — The Top Brick Goes In 🧱 #Shorts #micro",
+        "view": 34698
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Xây biệt thự hoặc nhà gạch đỏ 2-3 tầng có gara từ móng tới mái theo chuỗi Part 1/Part 2: dễ làm Shorts dài 64-180 giây như Mr ZoFy (80 video, trung vị 194.708 view, đỉnh 20,7M view).",
+     "Xây nhà mini dáng chữ cái lạ mắt (chữ V, W, Q) bằng gạch và xi măng thật: tạo tò mò ngay 3 giây đầu từ khung móng và cột, tham khảo Mr_Small_House (nhà chữ V đạt 448.254.424 view).",
+     "Lồng tình huống mở đầu ngắn kiểu va chạm hoặc kết quả hoàn thiện trước khi quay lại bước xây móng: giúp giữ người xem ở đầu video, dù mới thấy rõ ở nhóm làm cầu và vòm gạch."
+    ],
+    "nen_tranh": [
+     "Kênh view lớn nhưng đã có TikTok: Mr. Building (đỉnh 65M view nhưng đã có TikTok @168mr.building với 1.000.000 follow), The Micro Homes, Tiny Building Plus, Crafter Duck GARAGE, ArtifexMiniatures hay Smol World Workshop không dùng được.",
+     "Kênh dễ xem nhưng lệch chủ đề nhà gạch mini: Mini Brick Builder đã chuyển sang nấu ăn/búp bê Ấn Độ; Modern Build Zone và Uncle Builder lệch sang thi công/dụng cụ thật; DIY Craft Village và Mini Build Bridges chỉ làm cầu.",
+     "Kênh ít Shorts hoặc view trung vị thấp: Mr ZoFy Plus (chỉ 3/60 Shorts), MiniatureMakers (trung vị 616 view), RollVerse (trung vị 2.800 view) và @minihouse4s (trung vị 2.000 view) không đủ ổn định về nguồn video."
+    ],
+    "so": {
+     "video": 922,
+     "kenh": 703,
+     "xem": 5,
+     "viec": 77
+    }
+   },
+   "kho_co": [],
+   "xong_luc": "2026-12-30T15:56:16"
   }
  ]
 }

@@ -18,6 +18,7 @@ class ThuKho(unittest.TestCase):
             self.assertNotIn("mo_xong", self.tn)
             self.assertEqual(t.trong_dot(self.tn, self.ds), self.ds[::-1])
             self.assertEqual(t.trong_dot(self.tn, [dict(pid=5), dict(pid=3, url="khac")]), [])
+            self.assertEqual([x["pid"] for x in t.trong_dot({**self.tn, "uu_tien": [self.ds[0]["pid"]]}, self.ds)][0], self.ds[0]["pid"])
 
     def test_het_tam_thoi(self):
         with patch.object(t, "hong_gan_day", return_value=(0, 100)), patch.object(t.shutil, "disk_usage") as dia, patch.object(t, "loc", return_value=[]) as loc, patch.object(t, "ghi") as ghi:

@@ -3,6 +3,7 @@
 ✅ đã chứng minh trên máy (≥15 nick, đo lặp lại) · 🔶 tin nhiều nhưng chưa chắc · ❌ đã bác, đừng thử lại. Thêm dòng mới ở TRÊN CÙNG nhóm, kèm số + ngày. Bằng chứng chi tiết trước 26/12: `data/luu_tru/tai_lieu/cong_ty/`.
 
 ## Làm tăng
+- 🔶 **Follow tụt mà view không tụt = đổi nguồn view.** 28→30/12, M1 cùng 934 nick: view 7,76 → 8,56 triệu/ngày nhưng follow/1k view 1,52 → 0,92. Quân sự hai máy 5.147 → 1.314 follow/ngày (70% mức giảm); clip nổ mới là mẹo vặt: #587 1,36 triệu view +240, #509 1,2 triệu +353. Lứa cũ quân sự M1 clip ≥10k: 4,7% (08–25/12) → 1,7% (26–28/12, 401 bài), một phần lớn do #34 #72 #78; bỏ 3 nick đó thì 2,7 → 1,9%, chưa chắc. (30/12)
 - 🔶 **Soát lại kho kênh từ 08/11** (~1.850 lượt kênh đủ ≥6 bài, hai máy, so trong cùng máy + cùng tuần, 10 bài đầu; quan sát, không chia ngẫu nhiên). Tốt hơn: ngách xây nhà/công trường (33 lượt, 36% có clip ≥10k so 9,5%, chủ yếu M1), câu cá, quân đội; video ≤20 giây; view nguồn trung vị ≥30k. Kém hơn: kênh ≥100k sub, video >60 giây, kênh nghỉ >180 ngày, thú cưng, đồ ăn. Không khác: nước khai của kênh, nghỉ 30–180 ngày. (28/12)
 - 🔶 **Chấm theo NGÁCH NHỎ, không theo chủ đề lớn** (người dùng dặn 28/12; số cũng vậy: bỏ điểm chủ đề lớn, đoán chéo hai máy không kém đi). Trong cùng chủ đề lớn, % lượt kênh có clip ≥10k: quân sự: hải quân đội/drill sergeant 44, đặc nhiệm 45, máy bay chiến đấu 6; sinh tồn: câu cá biển 36, câu sông hồ 21, động vật hoang dã 0; nhà cửa: trát tường/sơn 46, ống nước 17 (6 lượt); game: Roblox 0 (20 lượt), game khác 18. Mỗi ngách chỉ 10–45 lượt nên coi là gợi ý. Bảng: `data/cham_kenh/mo_hinh.json`. (28/12)
 - 🔶 **Cách chọn kênh mới `cham_kenh.py`** (đang chạy từ 28/12, người dùng duyệt): điểm = view YouTube, sub, độ dài, nghỉ >180 ngày, kiểu video, ngách nhỏ. Học máy này đoán máy kia AUC ~0,62 (cách cũ 0,51–0,54). Kênh ≥300k sub mà view cao: 23% có bài ≥1k, kênh nhỏ cùng mức view 52%. Kênh yếu chỉ gác, mỗi chủ đề lớn luôn giữ ≥8 kênh. KIỂM 12/01: lượt kênh gán từ 29/12, hạng A/B so C/D, tỷ lệ có bài ≥1k trong 10 bài đầu. (28/12)
@@ -18,6 +19,7 @@
 - 🔶 Follow trên 1.000 view khác nhau nhiều theo ngách. Dùng TRUNG VỊ theo nick, ≥5 nick (quân đội chung: tổng 0,27, trung vị 0,74 vì 1 video 9 triệu view). (25/12)
 
 ## Không đáng kể hoặc đã bác
+- ❌ Tiêu đề video nguồn rỗng (chỉ ngày tháng/hashtag) làm kém view: cùng nick cùng kênh M1 91 cặp, M2 55 cặp, trung vị ngang nhau. (30/12)
 - ❌ #fyp, #viral, #shorts giúp view: hoà hoặc kém. (08/12, 25/12: −12 tới −14%)
 - ❌ Chrome 158 hơn 150. Trần 75 giây cho video. Quốc gia của kênh nguồn. Nick đăng nhiều hoặc già thì tụt view. (04–14/12)
 - 🔶 Giờ đăng: trong cùng nick chỉ lệch ±5%. (09/12)

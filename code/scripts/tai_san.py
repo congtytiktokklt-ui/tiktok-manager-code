@@ -100,7 +100,7 @@ def trong_dot(tn, ds):
     duyet = tn.get("dot_duyet")
     if duyet is None: return ds
     return sorted([x for x in ds if str(x["pid"]) in duyet and duyet[str(x["pid"])] == x["url"]],
-                  key=lambda x: (-x["hong7"], -x["tang3"]))
+                  key=lambda x: (x["pid"] not in (tn.get("uu_tien") or []), -x["hong7"], -x["tang3"]))   # 30/12: nick manh nguoi dung gat thi mo truoc
 
 
 def lap_dot(tn, so, that, loi):

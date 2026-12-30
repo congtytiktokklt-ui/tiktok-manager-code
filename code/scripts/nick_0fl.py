@@ -9,7 +9,8 @@ Cach lam (khong bo nick ngay):
      >= 14 ngay chua clip >= 1k, khong dang len, fl < 100) -> doi_kenh_tu_dong doi CHU DE:
      kenh chu de KHAC (uu tien ngach dang manh, khong lap chu de da thu), tinh ca nick id chan (dung A/B giu kenh).
   2) Sau moi lan doi, cho `cho_sau_doi_ngay` (7) ngay xem ket qua.
-  3) MUC BO (de xuat nguoi dung quyet, may KHONG tu tat/xoa):
+  30/12 nguoi dung duyet: NGUNG DE XUAT BO (luat "ngung_de_xuat_bo"), nick 0 fl lau ngay con 1 bai/ngay — cho_song.py.
+  3) MUC BO (truoc 30/12: de xuat nguoi dung quyet, may KHONG tu tat/xoa):
        - tuoi nick (tu bai dau) >= tuoi_bo_ngay (14) VA da doi kenh >= 1 lan VA >= 7 ngay tu lan doi cuoi, van 0 fl; HOAC
        - tuoi nick >= tuoi_bo_cung (21) (ke ca chua doi duoc vi kho kenh).
        KHONG de xuat (24/12, #24 that 619 fl bi quet doc ra 0 -> tat lich oan):
@@ -47,6 +48,7 @@ LUAT_MAC_DINH = {
     "tuoi_bo_ngay": 14,        # 0 fl tu 14 ngay tuoi, DA doi kenh >= 1 lan, >= 7 ngay tu lan doi cuoi -> de xuat bo
     "tuoi_bo_cung": 21,        # 0 fl tu 21 ngay tuoi -> de xuat bo (ke ca chua doi duoc vi het kenh)
     "so_lan_quet_0": 3,        # 24/12: phai 0 fl o ca 3 lan quet gan nhat moi tin la 0 that
+    "ngung_de_xuat_bo": True,  # 30/12 nguoi dung duyet: KHONG de xuat bo nua, nick 0 fl lau ngay con 1 bai/ngay (cho_song.py)
     "cho_sau_doi_ngay": 7,     # sau lan doi kenh gan nhat, cho 7 ngay xem ket qua roi moi tinh tiep
 }
 
@@ -267,7 +269,7 @@ def _cap_nhat_cho_duyet(ds_bo, that=True):
             try:
                 with open(cd.TEP_XONG, "a", encoding="utf-8") as f:
                     f.write(json.dumps({"ma": ma, "luc": dt.datetime.now().strftime("%Y-%m-%d %H:%M"),
-                                        "ket_qua": "Hết nick 0 fl quá mức (đã lên fl / đã tắt / người dùng xử lý)", **v},
+                                        "ket_qua": "Đóng: không còn nick quá mức, hoặc đã ngừng đề xuất bỏ (30/12: giữ 1 bài/ngày)", **v},
                                        ensure_ascii=False) + "\n")
             except OSError:
                 pass
@@ -284,7 +286,7 @@ def cap_nhat(that=False):
     print(f"Nick 0 fl dang nuoi + bat lich: {len(ds)} | " + " | ".join(f"{k}: {dem.get(k, 0)}" for k in
           ("moi", "cho_doi", "dang_thu", "bao_ve", "nghi_doc_sai", "de_xuat_bo")))
     if bo:
-        print(f"  Đề xuất bỏ {len(bo)} nick: " + ", ".join(
+        print(f"  Quá mức {len(bo)} nick (giữ 1 bài/ngày): " + ", ".join(
             f"#{x['pid']}({x['tuoi']}ngày,{x['lan_doi']}lần đổi)" for x in bo[:15]) + (" …" if len(bo) > 15 else ""))
     if that:
         os.makedirs(OUT, exist_ok=True)
@@ -294,7 +296,7 @@ def cap_nhat(that=False):
         _ghi_json(BAO_CAO_TEP, bao)
         _ghi_json(os.path.join(OUT, f"bao_cao_{dt.date.today():%d%m}.json"), bao)
         _ghi_json(BO_TEP, {"luc": bao["luc"], "so": len(bo), "pids": [x["pid"] for x in bo], "ds": bo})
-        _cap_nhat_cho_duyet(bo, that=True)
+        _cap_nhat_cho_duyet([] if luat["ngung_de_xuat_bo"] else bo, that=True)
     return ds
 
 

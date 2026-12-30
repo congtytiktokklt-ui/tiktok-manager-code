@@ -67,6 +67,11 @@ class GhiChu(unittest.TestCase):
         self.assertEqual({m: v["noi"] for m, v in gc._doc()["ghi"].items()}, {a["ma"]: "moi"})
         m = gc.ma_link(); gc.hop_nhat({"link": {"ma": "cu", "sua": 1}}); self.assertEqual(gc.ma_link(), m)
 
+    def test_nhung_san_va_so_ban(self):
+        v0 = gc.cho_khach()["v"]; r = self.luu("</script><script>hong()</script>"); self.assertGreater(r["d"]["v"], v0); self.assertEqual(r["d"]["v"], gc.cho_khach()["v"])
+        b = self.goi(f"/g/{gc.ma_link()}")[1]; self.assertIn("\\u003cscript>hong()", b); self.assertNotIn("<script>hong()", b)
+        gc.lam({"viec": "luu", "ma": r["ma"], "goc": r["sua"], "tieu": "T", "noi": "rieng nhe", "rieng": True}, "A"); self.assertNotIn("rieng nhe", self.goi(f"/g/{gc.ma_link()}")[1])
+
     def test_ghi_chu_khong_len_github(self):
         import cum
         self.assertNotIn("ghi_chu_web", json.dumps([cum.CODE, cum.TRI_THUC], default=str))

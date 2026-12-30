@@ -14439,7 +14439,12 @@
     "y": "537/837 kênh (64,2%) chưa xét, 57 lỗi đo, 0 kênh đã xét nên chưa thể kết luận bộ từ khóa kém. Kiểm tra lại lỗi đo, lấy mẫu kênh chưa xét để xác minh đúng Shorts, khán giả Mỹ và số người đăng ký thực tế.",
     "tu": ""
    },
-   "xong_luc": "2026-12-29T10:44:33"
+   "xong_luc": "2026-12-29T10:44:33",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "0 kênh dùng được, 537/837 kênh chưa xét, 57 lỗi đo. Nick mình chưa có kênh tài chính thật: bài có chữ tiền chỉ là đồ nghề, sửa xe. Chưa có số để nhận hay bỏ.",
+    "luc": "2026-12-30 15:45"
+   }
   },
   {
    "kieu": "chu_de",
@@ -14638,7 +14643,12 @@
     "y": "445/756 kênh chưa xét, chỉ 1 kênh đã xét và lệch chủ đề. Chưa đủ căn cứ kết luận từ khóa kém. Kiểm mẫu ngẫu nhiên 30 kênh chưa xét, đối chiếu nội dung Shorts, tỷ lệ người xem Mỹ và số đăng ký thực tế.",
     "tu": ""
    },
-   "xong_luc": "2026-12-29T11:07:21"
+   "xong_luc": "2026-12-29T11:07:21",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "0 kênh dùng được, 445/756 kênh chưa xét, chỉ xem kỹ 2 video. Nick mình chưa có kênh lời khuyên thật: bài trùng từ khoá phần lớn là tập thể hình, dọn nhà. Chưa có số để nhận hay bỏ.",
+    "luc": "2026-12-30 15:45"
+   }
   },
   {
    "kieu": "chu_de",
@@ -18314,7 +18324,12 @@
      "handle": "@RopeUsers"
     }
    ],
-   "xong_luc": "2026-12-29T23:27:06"
+   "xong_luc": "2026-12-29T23:27:06",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "Gemini có 8 kênh đạt nhưng mới xem kỹ 2 video. 23 kênh nút dây nick mình từng đăng: chỉ 5 kênh có lượt xem giữa từ 300, 11 kênh dưới 100 (nhiều nick còn mới). Bài hay lại nằm ở kênh đi rừng có xen nút dây.",
+    "luc": "2026-12-30 15:45"
+   }
   },
   {
    "kieu": "chu_de",
@@ -19751,9 +19766,9 @@
    "trang_thai": "dang_chay",
    "nguoi_giao": "noi_bo",
    "luc": "2026-12-30 15:01:37",
-   "ket_qua": "Bước 4/4 · Gemini xem video, 0/7 kênh",
+   "ket_qua": "Bước 3/4 · Đợt 3: Lọc 118 kênh vừa tìm được",
    "chay_luc": "2026-12-30T15:38:02",
-   "cap_nhat": "2026-12-30T15:44:29"
+   "cap_nhat": "2026-12-30T15:53:24"
   }
  ]
 }

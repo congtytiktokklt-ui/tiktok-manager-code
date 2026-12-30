@@ -254,5 +254,7 @@ if __name__ == "__main__":
             if that and "--nick" not in a:
                 try: import video_hot_lon; video_hot_lon.tu_mo()
                 except Exception as e: print(f"video_hot_lon LOI {type(e).__name__}: {str(e)[:160]}")
+                try: import mo_thu; mo_thu.canh(True)   # 30/12: thu nghiem AI tu mo xau di → tu tra ve cu
+                except Exception as e: print(f"mo_thu LOI {type(e).__name__}: {str(e)[:160]}")
         finally:
             if that and os.path.exists(khoa): os.remove(khoa)

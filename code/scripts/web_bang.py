@@ -915,7 +915,7 @@ class XuLy(BaseHTTPRequestHandler):
                 import web_man_hinh
                 noi_dung = noi_dung.replace(b"</head>", web_man_hinh.DAU_TRANG.encode() + b"</head>", 1)
             except Exception: pass
-        nen = len(noi_dung) > 2048 and "gzip" in (self.headers.get("Accept-Encoding") or "") and not kieu.startswith(("application/zip", "image/"))
+        nen = len(noi_dung) > 2048 and "gzip" in (self.headers.get("Accept-Encoding") or "") and not kieu.startswith(("application/zip", "image/", "video/"))
         # 07/12: ETag — tu cap nhat 5 phut / bam ↻ ma trang khong doi thi tra 304 (khong gui lai ~40 KB)
         tag = '"' + hashlib.md5(noi_dung).hexdigest()[:20] + '"' if ma == 200 else ""
         if tag and self.headers.get("If-None-Match") == tag:
@@ -1255,6 +1255,11 @@ class XuLy(BaseHTTPRequestHandler):
         if u.path == "/xem":
             b = trang_xem(parse_qs(u.query).get("f", [""])[0])
             return self._gui(200, b) if b else self._gui(404, "Không xem được file này".encode())
+        if u.path == "/xem-video":   # 30/12: xem video tu lam truoc khi dang (scripts/gui_video.py), chi admin. Khong nam duoi /chat de web phu tra duoc ngay
+            if self._qua_net() and getattr(self, "_vai", None) != "chu": return self._gui(403, "Chỉ admin được xem video.".encode(), "text/plain; charset=utf-8")
+            import gui_video
+            q = parse_qs(u.query); ma = q.get("ma", [""])[0]; b = gui_video.tep(ma) if q.get("tep") else gui_video.trang(ma)
+            return self._gui(200, b, "video/mp4" if q.get("tep") else "text/html; charset=utf-8") if b else self._gui(404, "Không có video này".encode(), "text/plain; charset=utf-8")
         if u.path == "/tom-tat":
             return self._gui(200, an_nhay_cam(doc("data/cong_ty/tom_tat.md")).encode("utf-8"), "text/plain; charset=utf-8")
         # --- API cho cum nhieu may (scripts/cum.py), chi mang nha / Tailscale ---

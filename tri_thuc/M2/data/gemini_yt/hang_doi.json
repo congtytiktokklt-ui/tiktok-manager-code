@@ -20272,6 +20272,836 @@
    },
    "kho_co": [],
    "xong_luc": "2026-12-30T15:56:16"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "Lướt YouTube tự do 30/12",
+   "trang_thai": "xong",
+   "luc": "2026-12-30 22:45:04",
+   "ket_qua": "Gemini tự lướt 595 video, làm 38 lượt tìm/mở/xem · Tìm 212 kênh · 0 kênh đã xét trước đây · 3 kênh đúng đề có sẵn trong kho · 192 kênh loại ngay vì số liệu chung · 7 kênh ít lượt xem · 7 kênh ít Shorts · 0 kênh khác kiểu · Loại trước khi xem 11 · Xem video 15 · Đề xuất 9 · Chỉ tham khảo 6 · Lệch đề 0 · Chưa kiểm được 0 · Chưa đọc được 4 · Chưa tới lượt 179",
+   "chay_luc": "2026-12-30T22:45:10",
+   "cap_nhat": "2026-12-30T22:59:55",
+   "ten_gon": "Lướt YouTube tự do 30/12",
+   "hop_luat": true,
+   "nhan_xet": "",
+   "tu_khoa": [],
+   "de_bai": "Các kiểu Shorts đang lên mạnh gần đây với người xem Mỹ, không cần lộ mặt, xem hiểu bằng hình hoặc tiếng Anh. Chủ đề nào cũng được, miễn nhiều kênh khác nhau cùng đang có nhiều view.",
+   "thong_ke": {
+    "loai_so_bo": 192,
+    "it_view": 7,
+    "it_bai": 7,
+    "loai_tieu_de": 0,
+    "loi_do": 4,
+    "ly_do_do": {
+     "rong": 4
+    },
+    "thieu_dai": 0,
+    "chua_do_dai": 0,
+    "vidiq_do": 0,
+    "ung_vien": 212,
+    "da_biet": 0,
+    "co_san": 3,
+    "chua_xet": 179,
+    "loai_som": 11,
+    "vidiq": 0,
+    "vidiq_dat": 0,
+    "da_xet": 15,
+    "dat": 9,
+    "tham_khao": 6,
+    "lech": 0,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 15
+   },
+   "bo_vi": [],
+   "loai_som": [
+    {
+     "cid": "UCQZXOa6pTvcq6F0ok8JgJzQ",
+     "handle": "@outdoorshub",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@outdoorsurvivalhub"
+    },
+    {
+     "cid": "UClYdMyAUw-FfjvZPrux4uRg",
+     "handle": "@rankedretro",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@rankedretro"
+    },
+    {
+     "cid": "UCorqH2hysKIge2RQHVFNxlw",
+     "handle": "@sensbloxx",
+     "ly_do": "đã có TikTok @sensbloxx (SensBloxx, 918 follower, 38 video)"
+    },
+    {
+     "cid": "UCh9LuWufOj6ZP-IrBM0BXtA",
+     "handle": "@boomgameka",
+     "ly_do": "tên/@ kênh tiếng Hindi"
+    },
+    {
+     "cid": "UCSQU8xJGb8f_nQiT_uVwu1A",
+     "handle": "@looplab.satisfying",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@looplab.satisfying"
+    },
+    {
+     "cid": "UC6FJPlWBqYRIlGxEWCu7BKQ",
+     "handle": "@3dsatisfyingcode",
+     "ly_do": "ít Shorts (23/60, cần >= 30)"
+    },
+    {
+     "cid": "UC5T1XVC5i8WdGwh1dVetGEg",
+     "handle": "@bouncyphysics",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@bouncy.physics"
+    },
+    {
+     "cid": "UCfcDffLqtFbFVSCz_2qvtzA",
+     "handle": "@sem-disciplina",
+     "ly_do": "đã có TikTok @sem_disciplina (TrueLarp ツ, 9628 follower, 5 video)"
+    },
+    {
+     "cid": "UCRubqTPM_6sNDdmDUKwchuA",
+     "handle": "@myleslasttry",
+     "ly_do": "ít video >=5000 view (3/30 Shorts + 0/0 dài)"
+    },
+    {
+     "cid": "UC3c1YnVHJ5jHB-Dar_q_WsQ",
+     "handle": "@guess.313",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@guess.313"
+    },
+    {
+     "cid": "UCRALQzKb27aa70Xq1XamxSQ",
+     "handle": "@globalhoopss",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com%2F%40globalhoopsreal"
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UClQkDayb7U43UKKlXTyOHSQ",
+     "handle": "@pixellll69",
+     "ten": "@pixellll69",
+     "sub": 79100,
+     "trung_vi": 36000,
+     "khac_de": "",
+     "diem": 5.5,
+     "ngach": "sản xuất mỹ phẩm, xà phòng",
+     "de_gay": "",
+     "bang_chung": [
+      "Video dạng tổng hợp xếp hạng không lộ mặt, chiếu cảnh sản xuất xà phòng và phấn trang điểm dễ hiểu bằng hình.",
+      "Video là dạng tổng hợp xếp hạng 4 clip hài hước liên quan đến GTA VI với giọng đọc tiếng Anh đơn giản, không lộ mặt người dẫn và dễ hiểu qua hình ảnh."
+     ]
+    },
+    {
+     "cid": "UCwowu0Obc6YlC1Q_666bBAw",
+     "handle": "@kairoranks11",
+     "ten": "@kairoranks11",
+     "sub": 117000,
+     "trung_vi": 99000,
+     "khac_de": "",
+     "diem": 7.0,
+     "ngach": "xếp hạng máy bay giấy",
+     "de_gay": "",
+     "bang_chung": [
+      "Video là dạng xếp hạng 9 clip máy bay giấy ấn tượng kèm giọng đọc tiếng Anh và chữ trên màn hình, đúng kiểu Shorts không lộ mặt dễ xem cho khán giả Mỹ.",
+      "Video tổng hợp xếp hạng các món đồ kỳ lạ và hài hước kèm phản ứng người xem Mỹ, đúng kiểu Shorts không lộ mặt dễ hiểu bằng hình và tiếng Anh."
+     ]
+    },
+    {
+     "cid": "UCZtGlKWUUHqmOHjNWpZ8ixQ",
+     "handle": "@bielilyt",
+     "ten": "@bielilyt",
+     "sub": 119000,
+     "trung_vi": 30000,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "xếp hạng video thật hay bánh kem hài hước",
+     "de_gay": "",
+     "bang_chung": [
+      "Video dạng không lộ mặt, xếp hạng các clip cắt bánh kem hài hước kèm bình luận tiếng Anh, đúng kiểu Shorts dễ xem hiểu cho người xem Mỹ.",
+      "Video tổng hợp xếp hạng 5 sản phẩm Amazon (lót ly ô tô, hộp giấu đồ, dụng cụ nhét xúc xích, giày robot, nút chống bụi) kèm lồng tiếng tiếng Anh hài hước và ảnh "
+     ],
+     "vuong_nhe": [
+      "có TikTok cùng tên gần như bỏ trống: @bielilfunny (bielilfunny, 32 follower, 7 video)"
+     ]
+    },
+    {
+     "cid": "UC2W6RepK1MsUyM1bmockzug",
+     "handle": "@roughadventures",
+     "ten": "@roughadventures",
+     "sub": 95300,
+     "trung_vi": 40500,
+     "khac_de": "Có lộ mặt rõ hai bố con xuyên suốt video.",
+     "diem": 7.0,
+     "ngach": "nấu ăn dã ngoại sinh tồn",
+     "de_gay": "Trẻ em thật là nhân vật chính trong clip.",
+     "bang_chung": [
+      "Video quay cảnh hai bố con cắm trại nấu súp thịt nai bằng nước biển có phụ đề và lời tiếng Anh, phù hợp thị hiếu người xem Mỹ.",
+      "Người bố kéo con trai khỏi vũng bùn, nấu mì và lấy dằm ở chân con bằng dụng cụ câu cá khi đi cắm trại; dễ hiểu bằng hình và tiếng Anh."
+     ],
+     "vuong_nhe": [
+      "có TikTok cùng tên gần như bỏ trống: @roughadventures (Roughadventures, 11 follower, 8 video)"
+     ]
+    },
+    {
+     "cid": "UC5lCVcVNZT5jfD-W0uIc3rg",
+     "handle": "@plotraccoon",
+     "ten": "@plotraccoon",
+     "sub": 19300,
+     "trung_vi": 5450,
+     "khac_de": "Có lộ mặt nhân vật chính và có đoạn thoại tiếng Trung ngắn ở giữa video.",
+     "diem": 6.0,
+     "ngach": "hài game thủ và bạn gái",
+     "de_gay": "",
+     "bang_chung": [
+      "Clip hài về cô gái bắt bạn trai xóa biểu tượng game trong thùng rác máy tính, có phụ đề và giọng đọc tiếng Anh giải thích rõ tình huống nên người xem Mỹ dễ hiểu",
+      "Video tổng hợp mẹo bắn nước bằng tay ở hồ bơi, xem hiểu bằng hình và có lồng tiếng Anh phù hợp người xem Mỹ."
+     ],
+     "vuong_nhe": [
+      "view vừa (3300 mỗi bài)"
+     ]
+    },
+    {
+     "cid": "UCJfZ_QCpVWkVQtj-_WmY9cQ",
+     "handle": "@cuttherapyvibes",
+     "ten": "@cuttherapyvibes",
+     "sub": 286000,
+     "trung_vi": 125500,
+     "khac_de": "",
+     "diem": 5.0,
+     "ngach": "cắt dán sticker trang trí ốp điện thoại",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cận cảnh cắt dán sticker gà vàng lên ốp điện thoại kiểu ẩu so với hoàn hảo, không lộ mặt và hiểu ngay bằng hình ảnh.",
+      "Video quay cận cảnh đôi tay cắt sticker trang trí ốp lưng điện thoại theo kiểu sai và đúng, hoàn toàn không lộ mặt và xem hiểu ngay bằng hình ảnh."
+     ]
+    },
+    {
+     "cid": "UCvc-kly7acF6sRUmo6V4okQ",
+     "handle": "@rankgoranking",
+     "ten": "@rankgoranking",
+     "sub": 240000,
+     "trung_vi": 1200000,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "phản ứng hài hước của trẻ em khi bố cạo râu",
+     "de_gay": "Trẻ em ngoài đời thật là nhân vật chính trong video nên dễ bị hạn chế hoặc gỡ khi đăng lại.",
+     "bang_chung": [
+      "Video dạng bảng xếp hạng tổng hợp các cảnh gia đình, người xem hiểu ngay bằng hình ảnh và có thuyết minh tiếng Anh ngắn.",
+      "Video không lộ mặt người làm nội dung, dùng định dạng ranking 5 khoảnh khắc hài hước với hình ảnh dễ hiểu và thuyết minh tiếng Anh."
+     ],
+     "vuong_nhe": [
+      "ít bài (30 Shorts)"
+     ]
+    },
+    {
+     "cid": "UC1XGzIxIiDToBFs5_ATKVrA",
+     "handle": "@ownranked",
+     "ten": "@ownranked",
+     "sub": 88900,
+     "trung_vi": 147500,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "xep hang doan sai quoc ky",
+     "de_gay": "",
+     "bang_chung": [
+      "Video tổng hợp 4 pha đoán sai quốc kỳ hài hước kèm chữ tiếng Anh và cảnh chế, dễ hiểu bằng hình ảnh.",
+      "Video là dạng tổng hợp xếp hạng 5 màn trình diễn kèn và saxophone hài hước, dễ xem hiểu bằng hình ảnh và tiếng Anh."
+     ]
+    },
+    {
+     "cid": "UCNSmCRqv2xxDXBriQW-Yfqw",
+     "handle": "@hiddenblazefilms",
+     "ten": "@hiddenblazefilms",
+     "sub": 14600,
+     "trung_vi": 77000,
+     "khac_de": "",
+     "diem": 7.5,
+     "ngach": "airsoft POV",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay POV trong sân airsoft khi một người không nhận đạn còn đi khiêu khích trẻ em rồi bị người quay đuổi ra ngoài, đúng kiểu Short không lộ mặt dễ hiểu bằ",
+      "Video quay cận cảnh dao Kukri, Ka-Bar và lưỡi lê răng cưa kèm hình thử nghiệm trên hình nộm và tư liệu Thế chiến I, giọng đọc tiếng Anh không lộ mặt, đúng yêu c"
+     ],
+     "vuong_nhe": [
+      "có TikTok cùng tên gần như bỏ trống: @hiddenblazefilms (Hidden Blaze, 20 follower, 7 video)"
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UCUcI8qI34CvG_d4cwQZDxNQ",
+     "handle": "@ali-x8o7w",
+     "ten": "@ali-x8o7w",
+     "sub": null,
+     "trung_vi": 95500,
+     "khac_de": "Thuyết minh và phụ đề đều bằng tiếng Tây Ban Nha thay vì tiếng Anh.",
+     "diem": 4.5,
+     "ngach": "op xop cach nhiet nha",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh thợ thi công ốp các tấm xốp cách nhiệt dày lên tường ngoài nhà, phun keo, đắp lưới và trát vữa hoàn thiện.",
+      "Video quay quá trình nhân giống cây nho bằng cành, có thể xem hiểu phần lớn bằng hình nhưng toàn bộ lời thoại và phụ đề là tiếng Tây Ban Nha."
+     ],
+     "ly_do": "Video có lời thuyết minh và phụ đề tiếng Tây Ban Nha xuyên suốt nên không phù hợp đăng lại cho tài khoản TikTok Mỹ."
+    },
+    {
+     "cid": "UCgs2s8BPQ0BiHpSl1QXMy0w",
+     "handle": "@mrvex_yt",
+     "ten": "@mrvex_yt",
+     "sub": 640000,
+     "trung_vi": 1050000,
+     "khac_de": "Có xuất hiện thoáng qua khuôn mặt và dáng người của thợ trong lúc làm việc.",
+     "diem": 7.2,
+     "ngach": "sửa chữa ống nước đồng (copper manifold plumbing)",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cận cảnh thợ ống nước tự tay cắt, mài, lắp van và hàn bộ chia nước bằng đồng cùng lời kể tiếng Anh dễ hiểu, đúng kiểu Shorts đang thịnh hành với ngườ",
+      "Video quay cảnh thợ sửa ống nước giấu mặt thay đường ống sắt rỉ sét bằng ống đồng và van mới, kèm lời kể chuyện hài hước bằng tiếng Anh dễ hiểu với người xem Mỹ"
+     ],
+     "ly_do": "đã có TikTok @mrvex_onyt (287,700 follow)"
+    },
+    {
+     "cid": "UCZ9RnsbNHeHfNTUqoiTxLsA",
+     "handle": "@supersparkshop",
+     "ten": "@supersparkshop",
+     "sub": 268000,
+     "trung_vi": 273000,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "thu nghiem bat lua no bong bay",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cận cảnh bàn tay thử nghiệm nhiều loại bật lửa khác nhau để làm nổ bóng bay theo bảng điểm, không lộ mặt và xem hiểu hoàn toàn bằng hình ảnh.",
+      "Video quay cận tay thử 8 loại bật lửa đốt hàng que diêm kèm bảng điểm emoji, không lộ mặt và xem hiểu ngay bằng hình với nhạc nền."
+     ],
+     "ly_do": "đã có TikTok @super.sparkz (50,000 follow)"
+    },
+    {
+     "cid": "UCYi8oidYRCzf4r9pLAEkSBw",
+     "handle": "@maxiranks",
+     "ten": "@maxiranks",
+     "sub": null,
+     "trung_vi": 1750000,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "ranking phản ứng thử súng điện",
+     "de_gay": "Cảnh cắt trực tiếp từ phim điện ảnh lớn Home Alone không có bình luận, dễ bị quét bản quyền.",
+     "bang_chung": [
+      "Video tổng hợp dạng xếp hạng 5 đoạn clip phụ nữ trong quân đội/cảnh sát phản ứng hài hước khi thử súng điện huấn luyện, xem hiểu trực tiếp qua hình ảnh và âm th",
+      "Video không lộ mặt, cắt ghép xếp hạng các cảnh hài phim Home Alone bằng hình ảnh và tiếng Anh dễ hiểu với người xem Mỹ."
+     ],
+     "ly_do": "Cảnh cắt từ phim hoặc chương trình truyền hình."
+    },
+    {
+     "cid": "UCI7VYQS51nW1hMvKwoVI-ew",
+     "handle": "@drivesmartacademyus",
+     "ten": "@drivesmartacademyus",
+     "sub": 53500,
+     "trung_vi": 5650,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "mẹo lái xe hộp số tự động và bảo dưỡng ô tô",
+     "de_gay": "",
+     "bang_chung": [
+      "Video dùng đồ họa 3D minh họa cách chuyển số về Park đúng chuẩn để bảo vệ hộp số, không lộ mặt và xem hiểu dễ dàng bằng hình cùng tiếng Anh.",
+      "Video là clip hoạt hình trắc nghiệm biển báo giao thông Mỹ không lộ mặt, hoàn toàn xem hiểu bằng hình và tiếng Anh."
+     ],
+     "ly_do": "đã có TikTok @drivemastery (255,600 follow)"
+    },
+    {
+     "cid": "UCuBRCiaW2udVpxwtwsTp8zw",
+     "handle": "@inexplicablyyy",
+     "ten": "@inexplicablyyy",
+     "sub": 185000,
+     "trung_vi": 19500,
+     "khac_de": "",
+     "diem": 7.0,
+     "ngach": "cung đường leo núi nguy hiểm ở Trung Quốc",
+     "de_gay": "",
+     "bang_chung": [
+      "Video dạng không lộ mặt, tổng hợp các cảnh leo núi hiểm trở ở Trung Quốc kèm thuyết minh và phụ đề tiếng Anh dễ hiểu bằng hình ảnh.",
+      "Video không lộ mặt, trình bày bằng hình ảnh thực tế và giọng đọc tiếng Anh về quy trình làm đường thủ công đắt tiền."
+     ],
+     "ly_do": "đã có TikTok @mr.lizard.ai (22,700 follow)"
+    }
+   ],
+   "ngoai_de": [],
+   "bai_hoc": {
+    "tom_tat": "Hai kiểu Shorts không lộ mặt đang có nhiều kênh cùng hút view mạnh nhất là xếp hạng tổng hợp (Ranking) và mô phỏng vật lý (không lời, dễ xem). Ngoài ra có vài video đơn lẻ thắng lớn ở kiểu thử nghiệm đồ vật bằng tay và hoạt hình 3D kể chuyện giả định hoặc mẹo đời sống Mỹ, nhưng bằng chứng số lượng kênh còn mỏng hơn. Điểm chung của các video giữ chân tốt là đưa câu hỏi, bảng xếp hạng hoặc tình huống bất ngờ ngay giây đầu; tuy nhiên nhiều kênh dẫn đầu đã có sẵn tài khoản TikTok nên phải lọc kỹ trước khi chọn nguồn.",
+    "cong_thuc": [
+     {
+      "ten": "Xếp hạng tổng hợp (Ranking 5–6 mức)",
+      "vi_sao": "Vào thẳng hành động trong 3 giây đầu, có sẵn tiêu đề và bảng xếp hạng 1–5 hoặc mức độ từ thấp đến cao ở bên cạnh để người xem chờ xem mức cuối. Như ở RankGoRanking (24,1 triệu view, ~82,6K view/giờ) còn chèn nhanh ảnh phản ứng hài hước kèm tiếng trầm sau mỗi đoạn; CONUTA (10,6 triệu view, ~40,4K view/giờ) xếp 5 trò đùa",
+      "vi_du": [
+       {
+        "id": "7PclaR1Y-fA",
+        "ten": "Ranking Uncanny Sharpness Moments",
+        "view": 24104424
+       },
+       {
+        "id": "z7cXB7OVvBQ",
+        "ten": "Ranking Uncanny \"Bathroom\" Pranks",
+        "view": 10634091
+       }
+      ]
+     },
+     {
+      "ten": "Mô phỏng vật lý có câu hỏi và luật chơi ngay đầu",
+      "vi_sao": "Không cần lời nói, hoàn toàn hiểu bằng hình và chữ tiếng Anh ngắn. Video của Bouncy Physics (4,8 triệu view, ~62,7K view/giờ) đặt ngay câu hỏi hành tinh nào chạm được hố đen kèm danh sách 6 hành tinh; LOOP LAB (13,67 triệu view, ~13K view/giờ) cho hình vuông lăn liên tục rồi mới mở rộng góc quay ở giây 25 để lộ cú va t",
+      "vi_du": [
+       {
+        "id": "HhpXuOfwMAg",
+        "ten": "Which Planet Can Reach the Black Hole? 🕳️ #simulation #satisfying #shorts",
+        "view": 4813883
+       },
+       {
+        "id": "uirZGyRBjpw",
+        "ten": "It was rolling down a slope the whole time… 6 squares vs 1 steel wall 🌈",
+        "view": 13671360
+       }
+      ]
+     },
+     {
+      "ten": "Thử nghiệm so sánh trực diện bằng tay",
+      "vi_sao": "Không lộ mặt, cùng một cấu trúc lặp lại gọn gàng nên người xem rất dễ theo dõi. Super Spark (5,6 triệu view, ~6.956 view/giờ) chỉ quay bàn tay cầm 8 loại bật lửa đốt hàng 7 que diêm trên nền đen, bên trái hiện bảng điểm số que cháy được nên ai cũng nán lại xem chiếc cuối đốt hết cả 7 que. Bằng chứng hiện chủ yếu từ 1 v",
+      "vi_du": [
+       {
+        "id": "wBiO8i6pyYU",
+        "ten": "Which lighter is the most poweful? 🔥💪",
+        "view": 5612187
+       }
+      ]
+     },
+     {
+      "ten": "Hoạt hình 3D kể chuyện giả định / mẹo đời sống Mỹ",
+      "vi_sao": "Dùng câu hỏi kiểu \"Nếu bạn xây...\" hoặc tình huống bất ngờ ngay 3 giây đầu kèm phụ đề tiếng Anh đơn giản. OmegaTV (1,33 triệu view, ~13,3K view/giờ) mô phỏng cách xây hồ cá đá kiểu gặp lỗi rồi sửa dần; Drive Smart Academy (12,87 triệu view) mở màn bằng cảnh con nai văng lên trời rồi giải thích 3 tín hiệu đèn xe tải Mỹ.",
+      "vi_du": [
+       {
+        "id": "ASM5JK39wU8",
+        "ten": "What If You Built a Circle of Stones on the Beach?",
+        "view": 1331146
+       },
+       {
+        "id": "tk2PZ6YrDbk",
+        "ten": "3 Secret Trucker Light Signals Every Driver Must Know",
+        "view": 12866393
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Ranking hài hước, khoảnh khắc lạ hoặc xếp hạng chủ đề hẹp (quần áo, piano, đồ sắc bén, đoán sai quốc kỳ): nhiều kênh qua kiểm duyệt như PIXELL69 (71,4 triệu view), Memepreme (66,9 triệu view, 68K/bài), RankGoRanking (thường 1,2 triệu/bài), CONUTA (97K/bài), Own Ranks (109K/bài), KairoRanks11 (73K/bài).",
+     "Mô phỏng vật lý / bóng nảy không lời: 7/10 kênh thử nghiệm đạt kiểm duyệt, nổi bật có Pop Physics Sim (284K/bài, 101 video), Satisfy Codes (159K/bài), Intermark (82K/bài) và kênh mới LOOK AGAIN (2.920 sub, 47 bài nhưng có 5 video liên tiếp 294K–499K view, tới 13.967 view/giờ).",
+     "Hoạt hình 3D giả định xây dựng, gặp lỗi rồi sửa dần: còn ít kênh được kiểm nhưng OmegaTV (chỉ 1.480 sub, 46 bài) vừa đạt 1,33 triệu view (~13,3K view/giờ) và qua kiểm duyệt, đáng thử nhỏ.",
+     "Cắt dán thủ công, trang trí bằng tay thư giãn: Cut Therapy (104K/bài, cắt dán sticker ốp điện thoại) đã qua kiểm duyệt, dễ hiểu bằng hình nhưng bằng chứng nhiều kênh cùng lên còn mỏng."
+    ],
+    "nen_tranh": [
+     "Ngách đua bi (marble race) và câu đố chọn 1 trong 2 (would you rather quiz): tưởng dễ làm nhưng thực tế đua bi đa số dưới 20K view (cao nhất chỉ ~391 view/giờ), còn câu đố phần lớn dính kênh Nam Á hoặc view thấp.",
+     "Các kênh nhiều view nhưng đã có sẵn TikTok (như MrVex 1,1 triệu/bài có TikTok 287.700 follow, Drive Smart Academy 255.600 follow, Super Spark 50.000 follow, hay Bouncy Physics, LOOP LAB, RankedRetro): rất dễ trùng bản gốc.",
+     "Kênh Ranking cắt cảnh phim/TV hoặc video dính ngôn ngữ khác: MaxiRanks (1,8 triệu/bài) bị loại vì cắt cảnh phim/chương trình truyền hình; Ali bị loại vì thuyết minh/phụ đề tiếng Tây Ban Nha; BoomGameKA dính tên tiếng Hindi."
+    ],
+    "so": {
+     "video": 595,
+     "kenh": 415,
+     "xem": 7,
+     "viec": 38
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UCx8jC0DXu9Lv6daUdy-tlMQ",
+     "handle": "@xaveroYT"
+    },
+    {
+     "cid": "UCUKAa1d4unH1NpydfJSPZog",
+     "handle": "@Messzck"
+    },
+    {
+     "cid": "UCAq2ppsxWKDNYGz7HhFusLA",
+     "handle": "@rank-dawg"
+    }
+   ],
+   "xong_luc": "2026-12-30T22:59:55"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "Lướt từ video đang nổ 30/12",
+   "trang_thai": "xong",
+   "luc": "2026-12-30 22:45:06",
+   "ket_qua": "Lướt từ 9 video đang nổ · Tìm 55 kênh · 7 kênh đã xét trước đây · 0 kênh đúng đề có sẵn trong kho · 10 kênh loại ngay vì số liệu chung · 1 kênh ít lượt xem · 2 kênh ít Shorts · 0 kênh khác kiểu · Loại trước khi xem 8 · Xem video 15 · Đề xuất 4 · Chỉ tham khảo 11 · Lệch đề 0 · Chưa kiểm được 0 · Chưa đọc được 0 · Chưa tới lượt 12",
+   "chay_luc": "2026-12-30T22:59:55",
+   "cap_nhat": "2026-12-30T23:11:03",
+   "ten_gon": "Lướt từ video đang nổ 30/12",
+   "hop_luat": true,
+   "nhan_xet": "Bắt đầu từ video đang lên view: 🛠️📐 Tile Leveling System and T-Lock Spacer In · Boating gone wrong #fishing #boat #boating #r · Johny lost some oil #johndeere · Impossible Takeoff! 😱 Antonov An-225 Takes Of",
+   "tu_khoa": [],
+   "mam_no": [
+    {
+     "yt": "BCynYAljdsI",
+     "kenh": "@workingglobeshorts",
+     "tang": 276613,
+     "ten": "🛠️📐 Tile Leveling System and T-Lock Spacer Installation"
+    },
+    {
+     "yt": "UzpC3e7H0ls",
+     "kenh": "@nextgenvibes75",
+     "tang": 153787,
+     "ten": "Boating gone wrong #fishing #boat #boating #reels #shorts"
+    },
+    {
+     "yt": "MaoNoxuIyjA",
+     "kenh": "@tractorfails",
+     "tang": 146378,
+     "ten": "Johny lost some oil #johndeere"
+    },
+    {
+     "yt": "ecxfcci0DDg",
+     "kenh": "@captainallee15",
+     "tang": 130607,
+     "ten": "Impossible Takeoff! 😱 Antonov An-225 Takes Off From a Short Runway!"
+    },
+    {
+     "yt": "dBlGQl6gV0M",
+     "kenh": "@sparkynate",
+     "tang": 102470,
+     "ten": "Anyone Use This? #hack #electrician #electricianshorts"
+    },
+    {
+     "yt": "pJ_CKJegrHw",
+     "kenh": "@rosariocooking",
+     "tang": 90478,
+     "ten": "✋️ STOP Serving Boring Potatoes"
+    },
+    {
+     "yt": "9LBltNbbQE0",
+     "kenh": "@rowdyboysplumbing",
+     "tang": 82142,
+     "ten": "Can’t Get Enough of This Tool.  Finding New Uses Everyday! #shorts #plumbing #to"
+    },
+    {
+     "yt": "xkbdeN9196M",
+     "kenh": "@brickrepairdfwexperts",
+     "tang": 73930,
+     "ten": "Bricklaying! Mixing up some concrete! #bricklaying #fy #satisfying #asmr #short "
+    },
+    {
+     "yt": "nnrKuVZ-G1w",
+     "kenh": "@ahmad-archives",
+     "tang": 70773,
+     "ten": "Soldier Hardcore Of The World  #military #army #militaryeverything"
+    }
+   ],
+   "de_bai": "Các kiểu Shorts mà YouTube đưa cho người xem Mỹ ngay sau những video đang nổ trên nick của mình. Chủ đề nào cũng được, xem hiểu bằng hình hoặc tiếng Anh.",
+   "thong_ke": {
+    "loai_so_bo": 10,
+    "it_view": 1,
+    "it_bai": 2,
+    "loai_tieu_de": 0,
+    "loi_do": 0,
+    "ly_do_do": {},
+    "thieu_dai": 0,
+    "chua_do_dai": 0,
+    "vidiq_do": 0,
+    "ung_vien": 55,
+    "da_biet": 7,
+    "co_san": 0,
+    "chua_xet": 12,
+    "loai_som": 8,
+    "vidiq": 0,
+    "vidiq_dat": 0,
+    "da_xet": 15,
+    "dat": 4,
+    "tham_khao": 11,
+    "lech": 0,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 11
+   },
+   "bo_vi": [],
+   "loai_som": [
+    {
+     "cid": "UCd_EkHbEutirFl_XSrg95kA",
+     "handle": "@GDsHighlights",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@gdfactoryclips"
+    },
+    {
+     "cid": "UCJWQl2kwkBwFMcdi8mnbntA",
+     "handle": "@Quickdvice",
+     "ly_do": "đã có TikTok @quickdvice (Quickdvice, 6 follower, 14 video)"
+    },
+    {
+     "cid": "UCHS5k6D-y6TqZo9O0KA2aeA",
+     "handle": "@watercar",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@watercarusa"
+    },
+    {
+     "cid": "UCsNGtpqGsyw0U6qEG-WHadA",
+     "handle": "@DJI",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@dji_official"
+    },
+    {
+     "cid": "UC0LmmdFmxYXLjjG5LzZ0r9A",
+     "handle": "@bosshammerco",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@bosshammerco"
+    },
+    {
+     "cid": "UC2Tyz1Nf24tkgGS1uvZRedA",
+     "handle": "@MohammadSubaidi-ne6us",
+     "ly_do": "đã có TikTok @mohammadsubaidi (mohammadsubaidi, 29 follower, 16 video)"
+    },
+    {
+     "cid": "UChIChKR47i2ZQCHvCWJh1cQ",
+     "handle": "@eltiochicho4965",
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    },
+    {
+     "cid": "UClC45blfNIEUzHSuYeKyrWQ",
+     "handle": "@DeepCut.Explained",
+     "ly_do": "đã có TikTok @deepcutexplained (Dylan McMurrey, 24100 follower, 100 video)"
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCInowG-Mwmc5CHclqGgKeLg",
+     "handle": "@Silenthazec",
+     "ten": "@Silenthazec",
+     "sub": 323000,
+     "trung_vi": 110500,
+     "khac_de": "",
+     "diem": 8.0,
+     "ngach": "funny animals compilation",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị nhiều loài động vật khác nhau như bò, ngựa vằn, cừu và heo với các đoạn lồng tiếng hài hước theo dạng xếp hạng.",
+      "Tôi thấy các clip ngắn hài hước về chó mèo và lừa nói chuyện đúng sở thích giải trí."
+     ]
+    },
+    {
+     "cid": "UCzhMHutuQ7gZuVMfbD1e4Tg",
+     "handle": "@carbuilds_real",
+     "ten": "@carbuilds_real",
+     "sub": 11,
+     "trung_vi": 647000,
+     "khac_de": "",
+     "diem": 8.0,
+     "ngach": "family reaction",
+     "de_gay": "",
+     "bang_chung": [
+      "Tôi thấy người bố bất ngờ khi được gia đình tặng một chiếc xe ô tô cổ màu đỏ trắng trước cửa nhà.",
+      "Video ghi lại cảnh ông cụ hào hứng mở thùng gỗ chứa chiếc đèn chân nổi tiếng trong phim."
+     ],
+     "vuong_nhe": [
+      "có TikTok cùng tên gần như bỏ trống: @carbuilds_real (Car Builds, 20 follower, 7 video)"
+     ]
+    },
+    {
+     "cid": "UCab4tHwfuaK2czeKcipFTaw",
+     "handle": "@norah4you",
+     "ten": "@norah4you",
+     "sub": 94400,
+     "trung_vi": 17500,
+     "khac_de": "",
+     "diem": 5.5,
+     "ngach": "car humor",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại cảnh một người bạn cố gắng mở cửa ô tô bị hỏng tay nắm.",
+      "Video ghi lại cảnh một gia đình chơi trò chơi Whitney Houston challenge trong phòng khách."
+     ]
+    },
+    {
+     "cid": "UCwCZUT1eLnBQY6GJnfFl1Vg",
+     "handle": "@AirsoftDose",
+     "ten": "@AirsoftDose",
+     "sub": 35800,
+     "trung_vi": 75000,
+     "khac_de": "",
+     "diem": 7.0,
+     "ngach": "Nerf gun comedy skit",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ngắn quay tiểu phẩm hài Nerf gun bằng tiếng Anh.",
+      "Video quay góc nhìn POV chơi airsoft trong nhà kho, đúng chủ đề quân sự/airsoft."
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UCvPXLdZInntcqymE0ljwMjA",
+     "handle": "@xStill-Wave",
+     "ten": "@xStill-Wave",
+     "sub": 202000,
+     "trung_vi": 85000,
+     "khac_de": "",
+     "diem": 8.0,
+     "ngach": "funny dog moments",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị các tình huống hài hước của chó Belgian Malinois, đúng với chủ đề thú cưng.",
+      "Video hiển thị các chú mèo có biểu cảm hài hước khi bị trêu bằng dao giả."
+     ],
+     "ly_do": "đã có TikTok @stillwave7 (42,800 follow)"
+    },
+    {
+     "cid": "UCMBhCudpcJGKHcg4C2g-ymA",
+     "handle": "@marcosblakely2513",
+     "ten": "@marcosblakely2513",
+     "sub": null,
+     "trung_vi": 4700000,
+     "khac_de": "",
+     "diem": 7.0,
+     "ngach": "phim hanh dong",
+     "de_gay": "Cắt trực tiếp từ phim truyền hình lớn có bản quyền.",
+     "bang_chung": [
+      "Video hiển thị các phân cảnh nhân vật chính Jack Reacher đánh bại kẻ xấu và còng tay.",
+      "Tôi thấy các nhân vật trong phim X-Men First Class đang chiến đấu."
+     ],
+     "ly_do": "Cảnh cắt từ phim hoặc chương trình truyền hình."
+    },
+    {
+     "cid": "UC2uCUSQaBnt80wVt3lNfoLA",
+     "handle": "@CombatUnit-yt",
+     "ten": "@CombatUnit-yt",
+     "sub": null,
+     "trung_vi": 5600000,
+     "khac_de": "",
+     "diem": 5.5,
+     "ngach": "military training",
+     "de_gay": "Cảnh huấn luyện quân sự và sử dụng lựu đạn thật có thể bị hạn chế.",
+     "bang_chung": [
+      "Video tổng hợp các cảnh lính từ nhiều quốc gia tập luyện ném lựu đạn.",
+      "Xem được các đoạn clip hài hước ngắn về lính các nước như Mỹ, Canada, Ukraine."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UC10mGhiPfC5y1dzEp76wxBw",
+     "handle": "@AUREX717",
+     "ten": "@AUREX717",
+     "sub": null,
+     "trung_vi": 529000,
+     "khac_de": "",
+     "diem": 7.0,
+     "ngach": "wild animal friendship",
+     "de_gay": "Video có trẻ em là nhân vật chính trong tình huống có thể gây nguy hiểm.",
+     "bang_chung": [
+      "Video kể về tình bạn giữa một cậu bé và một con đại bàng, phù hợp với chủ đề động vật.",
+      "Video ghi lại quá trình thí nghiệm chạy game Doom bằng khoai tây và máy tính bỏ túi."
+     ],
+     "ly_do": "Video có cảnh trẻ em tiếp xúc quá gần với chim săn mồi lớn, tiềm ẩn nguy cơ gây thương tích."
+    },
+    {
+     "cid": "UCHcWIp_7HdTlBAYUMAl1V_w",
+     "handle": "@mdscae",
+     "ten": "@mdscae",
+     "sub": null,
+     "trung_vi": 145500,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "comedy sketch",
+     "de_gay": "Đây là một đoạn trích từ phim hoặc chương trình truyền hình có bản quyền.",
+     "bang_chung": [
+      "Video là một tiểu phẩm hài hước bằng tiếng Anh, phù hợp với yêu cầu nội dung giải trí cho người xem Mỹ.",
+      "Video hiển thị cảnh hai nhân vật trò chuyện tâm sự tình cảm trong phòng."
+     ],
+     "ly_do": "Cảnh cắt từ phim hoặc chương trình truyền hình."
+    },
+    {
+     "cid": "UCHz_FoEyrnItLDhcp1Ok3tw",
+     "handle": "@FromHeartToHand",
+     "ten": "@FromHeartToHand",
+     "sub": 90400,
+     "trung_vi": 59000,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "food charity kindness",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh phát đồ ăn Jollibee cho người đi đường ở Mỹ.",
+      "Video hiển thị cảnh quay phát đồ ăn nhanh trên đường phố Mỹ."
+     ],
+     "ly_do": "đã có TikTok @fromhearttohand_ (45,500 follow)"
+    },
+    {
+     "cid": "UC1dnrZnTPHdqkV1SXVf7NvA",
+     "handle": "@RealCubeQ",
+     "ten": "@RealCubeQ",
+     "sub": null,
+     "trung_vi": 264000,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "cake decoration prank",
+     "de_gay": "Trẻ em thực tế làm nhân vật chính trong video.",
+     "bang_chung": [
+      "Tôi thấy người phụ nữ rửa chiếc bánh kem hình ông già Noel xuống bồn rửa chén và hé lộ đó là khuôn nướng.",
+      "Cậu bé đập khối bê tông để tìm quà sinh nhật."
+     ],
+     "ly_do": "Video có chứa hình ảnh trẻ em thực tế tham gia trò đùa nguy hiểm hoặc gây thất vọng nặng nề."
+    },
+    {
+     "cid": "UCQFEJGj8_A8lmDMSo-rcvnw",
+     "handle": "@BealeWeasley-8S",
+     "ten": "@BealeWeasley-8S",
+     "sub": null,
+     "trung_vi": 1000000,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "movie scenes comedy",
+     "de_gay": "Trích đoạn phim từ điện ảnh lớn có thể dính bản quyền nếu không chỉnh sửa đủ khéo.",
+     "bang_chung": [
+      "Xem rõ các nhân vật trong trích đoạn phim The Gentlemen đối đầu nhau.",
+      "Video chiếu các đoạn trích từ phim điện ảnh hành động châm biếm của Mỹ với phụ đề tiếng Anh."
+     ],
+     "ly_do": "Video chứa cảnh súng đạn và bạo lực dân sự không phù hợp để đăng lại."
+    },
+    {
+     "cid": "UC5cGuys3-hc1iqNdUsHK3Bg",
+     "handle": "@DetailCowboy",
+     "ten": "@DetailCowboy",
+     "sub": 44300,
+     "trung_vi": 5850,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "police car interaction",
+     "de_gay": "",
+     "bang_chung": [
+      "Cảnh quay POV xe cảnh sát đuổi theo và cảnh sát bước ra kiểm tra xe màu cam.",
+      "Video hiển thị góc nhìn từ phía sau xe ô tô khi bị cảnh sát chặn lại."
+     ],
+     "ly_do": "đã có TikTok @detailcowboy (detailcowboy, 9749 follower, 421 video)"
+    },
+    {
+     "cid": "UClGB-MhQf2bmsfVsfNSF8Qw",
+     "handle": "@YayaBouley",
+     "ten": "@YayaBouley",
+     "sub": 70100,
+     "trung_vi": 103500,
+     "khac_de": "",
+     "diem": 7.5,
+     "ngach": "funny animals wildlife golf compilation",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị nhiều cảnh quay động vật như nai, đại bàng, cáo xuất hiện trên sân golf.",
+      "Video hiển thị các cảnh quay hài hước của khỉ đột tại sở thú với chú thích vui nhộn trên màn hình."
+     ],
+     "ly_do": "đã có TikTok @pet.humor5 (420,300 follow)"
+    },
+    {
+     "cid": "UCaEHeHeQ6OU0u90gRBxOcDw",
+     "handle": "@MassageKhiemthithaihoa",
+     "ten": "@MassageKhiemthithaihoa",
+     "sub": null,
+     "trung_vi": 3850,
+     "khac_de": "",
+     "diem": 3.5,
+     "ngach": "cute pets compilation",
+     "de_gay": "",
+     "bang_chung": [
+      "Video tổng hợp các khoảnh khắc đáng yêu của chó cưng và con người.",
+      "Video phong cảnh sa mạc khớp với chủ đề du lịch."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    }
+   ],
+   "ngoai_de": [],
+   "kho_co": [],
+   "xong_luc": "2026-12-30T23:11:02"
   }
  ]
 }

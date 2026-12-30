@@ -3983,5 +3983,95 @@
   "bo",
   "@pilotwife3",
   "Gemini AI (0.95): Matches the channel name."
+ ],
+ "UCngWiBCiWXr_MnnljK4QK_Q": [
+  "bo",
+  "@realkatieb",
+  "Gemini AI (0.9): Matches YouTube creator RealKatieB and Twitch handle"
+ ],
+ "UCTHy5P_QO-J5VEQQAG2ETcA": [
+  "bo",
+  "@vigilantegarage",
+  "Gemini AI (0.95): Exact match for Vigilante Garage"
+ ],
+ "UCJiVzASH0YGX69lBEGUXSFg": [
+  "bo",
+  "@riz_shorts",
+  "Gemini AI (0.85): Matches cross-references in bio for IZI MINECRAFT"
+ ],
+ "UCFgtBJubpIxfI_05JD4dZBA": [
+  "bo",
+  "@mukbang.world",
+  "Gemini AI (0.9): Matches BangWorld channel"
+ ],
+ "UCKUGFkMQq-79xYLVSsgXeFQ": [
+  "bo",
+  "@lol_ik_",
+  "Gemini AI (0.9): Matches lol ik YouTube channel"
+ ],
+ "UC7GD8Oq_8fzCR_Szrxerszw": [
+  "bo",
+  "@vincefishing",
+  "Gemini AI (0.95): Exact match for Vince Fishing"
+ ],
+ "UCSR9du0aPaNwR4N222kj5BA": [
+  "bo",
+  "@goodgriefsyt",
+  "Gemini AI (0.95): Matches Good Griefs YouTube channel"
+ ],
+ "UCj7KpXYuBT0Yt9u8GCcSI6Q": [
+  "bo",
+  "@yansuevu.ytb",
+  "Gemini AI (0.85): Matches Yan Bushcraft branding and YouTube reference"
+ ],
+ "UCYGtohVHiH7crFKqsNs2GRg": [
+  "bo",
+  "@small_farm_",
+  "Gemini AI (0.85): Matches Diy Small Farm"
+ ],
+ "UCZtGlKWUUHqmOHjNWpZ8ixQ": [
+  "giu",
+  null,
+  "Gemini AI (0.98): TikTok candidates are @tiktok (official platform) and @billieeilish (singer), both clearly unrelated"
+ ],
+ "UC2W6RepK1MsUyM1bmockzug": [
+  "giu",
+  null,
+  "Gemini AI (0.95): Different creator and niche (outdoor survival vs solo budget travel)"
+ ],
+ "UCgs2s8BPQ0BiHpSl1QXMy0w": [
+  "bo",
+  "@mrvex_onyt",
+  "Gemini AI (0.95): Same name MrVex, handle says onyt, 287.7k followers, DIY bio matches YT plumbing/tiling content"
+ ],
+ "UCZ9RnsbNHeHfNTUqoiTxLsA": [
+  "bo",
+  "@super.sparkz",
+  "Gemini AI (0.9): Same brand name 'Super Spark' and matching niche/shop bio ('The coolest sparks 🔥 Check them out here"
+ ],
+ "UCJfZ_QCpVWkVQtj-_WmY9cQ": [
+  "giu",
+  null,
+  "Gemini AI (0.95): Cut Therapy is a coloring/sticker DIY channel, unrelated to @cut (Cut.com) and @thecut (The Cut maga"
+ ],
+ "UCI7VYQS51nW1hMvKwoVI-ew": [
+  "bo",
+  "@drivemastery",
+  "Gemini AI (0.9): Same brand name 'Drive Smart Academy', identical driving tips/test prep niche and emoji style."
+ ],
+ "UCvPXLdZInntcqymE0ljwMjA": [
+  "bo",
+  "@stillwave7",
+  "Gemini AI (0.9): The TikTok account name, vibe, and follower base strongly align with the YouTube channel's content f"
+ ],
+ "UCHz_FoEyrnItLDhcp1Ok3tw": [
+  "bo",
+  "@fromhearttohand_",
+  "Gemini AI (0.95): The TikTok handle and name match the YouTube channel name, and the bio content matches the emotional"
+ ],
+ "UClGB-MhQf2bmsfVsfNSF8Qw": [
+  "bo",
+  "@pet.humor5",
+  "Gemini AI (0.95): The TikTok handle @pet.humor5 matches the YouTube channel's secondary name/branding 'Pet.humor5' and"
  ]
 }

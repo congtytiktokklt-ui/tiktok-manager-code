@@ -299,7 +299,7 @@ function tai(){clearTimeout(hen);if(ban||document.visibilityState==='hidden')ret
 JS_CHAY = "\nveNay();tai();document.addEventListener('visibilitychange',tai);\n"
 
 JS = JS_CH + r"""
-const soVoi=vt=>{const c=cot(vt),a=c[c.length-1],b=c[c.length-2];if(!a||!b||!a.v||!b.v||a.thieu.length||b.thieu.length||a.d!==homNay())return '';const p=Math.round(100*(a.v/b.v-1));return Math.abs(p)<1?'<em>bằng hôm qua</em>':`<em>${p>0?'▲':'▼'} ${f(Math.abs(p))}% so với hôm qua</em>`};
+const soVoi=vt=>{const c=cot(vt),a=c[c.length-1],b=c[c.length-2];if(!a||!b||!a.v||!b.v||a.thieu.length||b.thieu.length||a.d!==homNay())return '';const p=Math.round(100*(a.v/b.v-1));return Math.abs(p)<1?'<em>bằng hôm qua</em>':`<em${p<0?' class="giam"':''}>${p>0?'▲':'▼'} ${f(Math.abs(p))}% so với hôm qua</em>`};
 let lopGoi='',viecGoi='',soGoi=10;
 document.addEventListener('click',ev=>{
  const b=ev.target.closest('[data-goi]');if(!b)return;
@@ -418,6 +418,7 @@ CSS = """
 #noi,#ds,#bd{max-width:1180px;margin:auto}#s6,#s1,#s2,#s3,#s4,#s5{min-height:120px}
 .tong{background:#103c40;color:#fff}.kpi2{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}
 .kpi2 b{display:block;font-size:27px;line-height:1.2;font-variant-numeric:tabular-nums}.kpi2 div:first-child b{color:#86efcd}.kpi2 span,.ghi{font-size:13px;color:#d5ebe8}.kpi2 em{display:block;font:600 13px/1.5 system-ui;color:#86efcd}
+.kpi2 em.giam{color:#fca5a5}
 .ghi{margin-top:14px;border-top:1px solid #ffffff30;padding-top:10px}
 .tt{display:flex;align-items:center;gap:10px;min-height:52px;padding:7px 0;border-top:1px solid #f1f5f9;color:inherit;text-decoration:none}h2+.tt{border-top:0}
 .tt .g{flex:1;min-width:0}.tt .g b{display:block;font-size:15px;font-weight:600}.tt small{display:block;font-size:13px;color:#64748b;line-height:1.35}.tt .p{font-size:14.5px;font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.tt u{text-decoration:none;color:#94a3b8;font-size:20px}

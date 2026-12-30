@@ -99773,17 +99773,18 @@
   "handle": "@Parasfclips",
   "ten": "PARA SF CLIPS ",
   "dat": false,
-  "diem": 2.0,
+  "diem": 2.5,
   "chu_de_lon": "quan su",
-  "ngach_nho": "military stories",
+  "ngach_nho": "military interview stories",
   "faceless": false,
   "co_watermark": true,
   "vi_pham": [
-   "talking-head expert/personal-brand vlog"
+   "talking-head expert/personal-brand vlog",
+   "non-English spoken content required to understand"
   ],
-  "hook_3s": "Kisan bande aa rahe hain",
-  "goi_y_caption": "An amazing military story from the Indian Special Forces #specialforces #indianarmy",
-  "ly_do": "Video chủ yếu có người nói trước máy quay.",
+  "hook_3s": "",
+  "goi_y_caption": "",
+  "ly_do": "Video có logo hoặc dấu của nền tảng khác.",
   "gemini4": null,
   "nguoi_my": null,
   "khac_de": "",
@@ -99829,30 +99830,72 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=oWraU1ewn60",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 3,
+    "cat_phim_tv": false,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "military interview stories",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": true,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video la talking-head expert vlog va co watermark.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=dhbOx2SzEQM",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "cat_phim_tv": true,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "military interview",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": true,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog",
+     "non-English spoken content required to understand"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video là phỏng vấn cận cảnh (talking head) nói tiếng nước ngoài, không phù hợp cho kênh nước ngoài.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=oWraU1ewn60",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-30T22:34:20"
+  "luc": "2026-12-30T22:38:35"
  },
  "UCQ9QwvYC0FZ6x6KfXSL100w": {
   "cid": "UCQ9QwvYC0FZ6x6KfXSL100w",
   "handle": "@Lucas_Botkin",
   "ten": "Lucas Botkin",
   "dat": false,
-  "diem": 2.5,
+  "diem": 3.0,
   "chu_de_lon": "quan su",
-  "ngach_nho": "firearms accessories",
+  "ngach_nho": "tactical gear review",
   "faceless": false,
   "co_watermark": false,
   "vi_pham": [
-   "real civilian gun violence/gore/sexual"
+   "real civilian gun violence/gore/sexual",
+   "talking-head expert/personal-brand vlog"
   ],
-  "hook_3s": "",
-  "goi_y_caption": "",
+  "hook_3s": "As people have started mounting their red dots higher and higher...",
+  "goi_y_caption": "Stop making this mistake with your rifle cheek risers! 🎯 #tactical #firearms #shootingtips #ar15",
   "ly_do": "Video chủ yếu có người nói trước máy quay.",
   "gemini4": null,
   "nguoi_my": null,
   "khac_de": "",
-  "de_gay": "Nội dung liên quan đến súng đài dễ bị nền tảng hạn chế phân phối.",
+  "de_gay": "",
   "luat": 2812,
   "videos": [
    {
@@ -99892,9 +99935,45 @@
     "ly_do": "Video chứa hình ảnh người sử dụng súng thật tại trường bắn, vi phạm chính sách về nội dung bạo lực súng đạn.",
     "url": "https://www.youtube.com/watch?v=LsJZR7ROMyU",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 3,
+    "cat_phim_tv": false,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "tactical gear review",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "talking-head expert/personal-brand vlog"
+    ],
+    "hook_3s": "As people have started mounting their red dots higher and higher...",
+    "goi_y_caption": "Stop making this mistake with your rifle cheek risers! 🎯 #tactical #firearms #shootingtips #ar15",
+    "ly_do": "Video là dạng talking-head của một chuyên gia cá nhân, không phù hợp với tiêu chí faceless.",
+    "url": "https://www.youtube.com/watch?v=nbOy_5RQdXE",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 3,
+    "cat_phim_tv": false,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "tactical shooting",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [
+     "real civilian gun violence/gore/sexual"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video chứa cảnh sử dụng súng thật, vi phạm chính sách về bạo lực súng đạn.",
+    "url": "https://www.youtube.com/watch?v=LsJZR7ROMyU",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-30T22:34:44"
+  "luc": "2026-12-30T22:38:58"
  },
  "UCrWlSvU5MQLalBw_EMwMadA": {
   "cid": "UCrWlSvU5MQLalBw_EMwMadA",
@@ -99903,17 +99982,17 @@
   "dat": true,
   "diem": 6.0,
   "chu_de_lon": "quan su",
-  "ngach_nho": "air force marshal dancing",
+  "ngach_nho": "air force ground crew dancing",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Nhân viên điều phối máy bay nhảy múa hài hước trên đường băng",
-  "goi_y_caption": "When you truly love your job 😂🇺🇸",
-  "ly_do": "Video tổng hợp khoảnh khắc thú vị của nhân viên quân sự phù hợp làm nội dung giải trí.",
+  "hook_3s": "Nhân viên sân bay nhảy múa hài hước trước máy bay chiến đấu",
+  "goi_y_caption": "When you truly love your job! #airforce #usa #shorts",
+  "ly_do": "Video tổng hợp vui nhộn về nhân viên không quân nhảy múa, phù hợp làm nội dung giải trí faceless.",
   "gemini4": null,
   "nguoi_my": {
-   "diem": 9.0,
-   "ly_do": "Bình luận sử dụng tiếng Anh trôi chảy tự nhiên, nhắc đến cựu chiến binh VA hospital và cờ Mỹ thể hiện rõ khán giả đến từ Mỹ.",
+   "diem": 10.0,
+   "ly_do": "Các bình luận sử dụng tiếng Anh bản ngữ tự nhiên, nhắc đến VA hospital, Airforce và cờ Mỹ, khẳng định rõ ràng người xem là người Mỹ.",
    "so_bl": 40
   },
   "khac_de": "",
@@ -99955,9 +100034,45 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=dz7dNfBL2jc",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "air force ground crew dancing",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Nhân viên sân bay nhảy múa hài hước trước máy bay chiến đấu",
+    "goi_y_caption": "When you truly love your job! #airforce #usa #shorts",
+    "ly_do": "Video tổng hợp vui nhộn về nhân viên không quân nhảy múa, phù hợp làm nội dung giải trí faceless.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=AlroQAnCeJo",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "military funny moments",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Các binh sĩ hải quân nhảy ùm xuống nước hài hước.",
+    "goi_y_caption": "Những khoảnh khắc hài hước và đời thường của lính hải quân Mỹ.",
+    "ly_do": "Video tổng hợp khoảnh khắc quân sự vui nhộn, phù hợp làm nội dung giải trí faceless.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=dz7dNfBL2jc",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-30T22:37:23"
+  "luc": "2026-12-30T22:39:39"
  },
  "UCodbH5mUeF-m_BsNueRDjcw": {
   "cid": "UCodbH5mUeF-m_BsNueRDjcw",
@@ -99966,17 +100081,17 @@
   "dat": true,
   "diem": 5.5,
   "chu_de_lon": "hai",
-  "ngach_nho": "podcast animation",
+  "ngach_nho": "podcast highlights",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
   "hook_3s": "The hits keep coming",
-  "goi_y_caption": "When you hate that one character in Star Wars #podcast #funny #starwars",
-  "ly_do": "Video hoạt hình podcast hài hước, phù hợp đăng lại trên TikTok.",
+  "goi_y_caption": "When you realize your favorite character was actually a villain all along! 😅 #podcast #starwars #funny #overlysarcastic",
+  "ly_do": "Nội dung là đoạn hội thoại hài hước từ podcast, phù hợp để đăng lại trên TikTok.",
   "gemini4": null,
   "nguoi_my": {
    "diem": 8.0,
-   "ly_do": "Ngôn ngữ tiếng Anh tự nhiên, trôi chảy với nhiều câu cỺ miệng và văn hóa internet đẺc trưng của khu vực Bắc Mỹ.",
+   "ly_do": "Ngôn ngữ tiếng Anh tự nhiên, sử dụng nhiều văn hóa đại chúng Mỹ và các thuật ngữ đặc trưng của người bản ngữ.",
    "so_bl": 40
   },
   "khac_de": "",
@@ -100018,23 +100133,55 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=CtmAkOmR5SI",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 5,
+    "cat_phim_tv": false,
+    "chu_de_lon": "hai",
+    "ngach_nho": "podcast highlights",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The hits keep coming",
+    "goi_y_caption": "When you realize your favorite character was actually a villain all along! 😅 #podcast #starwars #funny #overlysarcastic",
+    "ly_do": "Nội dung là đoạn hội thoại hài hước từ podcast, phù hợp để đăng lại trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=WmCChiPnCmU",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "hai",
+    "ngach_nho": "podcast commentary",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "They don't even use the Starbucks symbol, they're too good for it.",
+    "goi_y_caption": "The Starbucks logo design choices are definitely a choice. ☕️✨ #podcast #starbucks #designfail #overlysarcasticpodcast",
+    "ly_do": "Nội dung là đoạn hội thoại hài hước về thiết kế logo, phù hợp để làm video dạng podcast trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=CtmAkOmR5SI",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-30T22:38:31"
+  "luc": "2026-12-30T22:39:58"
  },
  "UCf-U0uPVQZtcqXUWa_Hl4Mw": {
   "cid": "UCf-U0uPVQZtcqXUWa_Hl4Mw",
   "handle": "@IntotheShadows",
   "ten": "Into the Shadows",
   "dat": false,
-  "diem": 7.5,
+  "diem": 8.0,
   "chu_de_lon": "khoa hoc / su that",
-  "ngach_nho": "khoa học vật liệu",
+  "ngach_nho": "nuclear science",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
   "hook_3s": "Cobalt-60 is a radiation source that is not found in nature.",
-  "goi_y_caption": "How Cobalt-60 is made #science #cobalt60 #facts",
+  "goi_y_caption": "How Cobalt-60 is made ☢️ #science #nuclear #cobalt60 #education #facts",
   "ly_do": "Cảnh cắt từ phim hoặc chương trình truyền hình.",
   "gemini4": null,
   "nguoi_my": null,
@@ -100077,9 +100224,43 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=-QHNOq7HPpk",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "nuclear science",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Cobalt-60 is a radiation source that is not found in nature.",
+    "goi_y_caption": "How Cobalt-60 is made ☢️ #science #nuclear #cobalt60 #education #facts",
+    "ly_do": "Video có nội dung khoa học thú vị, hình ảnh minh họa trực quan, dễ hiểu và thu hút người xem.",
+    "url": "https://www.youtube.com/watch?v=-YV7lxi4us4",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": true,
+    "chu_de_lon": "lich su",
+    "ngach_nho": "Vietnam War history",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Sir, my men refuse to go.",
+    "goi_y_caption": "The moment the US military realized the war was over. #history #vietnamwar #militaryhistory #untoldstories",
+    "ly_do": "Nội dung lịch sử được trình bày hấp dẫn với hình ảnh minh họa trực quan, phù hợp với thị hiếu người xem trên TikTok.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=-QHNOq7HPpk",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-30T22:38:43"
+  "luc": "2026-12-30T22:40:07"
  },
  "UCkYbFZNHePDylIkMoTomqqA": {
   "cid": "UCkYbFZNHePDylIkMoTomqqA",
@@ -100092,9 +100273,9 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Tình huống hài hước khi lính Mỹ kẹt trên xe.",
-  "goi_y_caption": "Khi đồng đội của bạn gặp tình huống khó đỡ không thể giải thích nổi #military #shorts",
-  "ly_do": "Video quân sự hài hước ngắn gọn, phù hợp đăng lại.",
+  "hook_3s": "This soldier got stuck on the outside of his own vehicle.",
+  "goi_y_caption": "When you're just trying to get to work but the vehicle has other plans. 🪖😂 #military #funny #fail #army #soldier",
+  "ly_do": "Video hài hước về quân đội, nội dung ngắn gọn, dễ hiểu và phù hợp với thị hiếu người xem trên TikTok.",
   "gemini4": null,
   "nguoi_my": {
    "diem": null,
@@ -100140,9 +100321,43 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=AvPdK2Ny2hA",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "funny military moments",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "This soldier got stuck on the outside of his own vehicle.",
+    "goi_y_caption": "When you're just trying to get to work but the vehicle has other plans. 🪖😂 #military #funny #fail #army #soldier",
+    "ly_do": "Video hài hước về quân đội, nội dung ngắn gọn, dễ hiểu và phù hợp với thị hiếu người xem trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=zeGnmDIa584",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "quan su",
+    "ngach_nho": "military life",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Soldier sleeping in a bouncing military truck.",
+    "goi_y_caption": "Exhaustion hits different in the military.",
+    "ly_do": "Video quân sự hấp dẫn, không vi phạm tiêu chuẩn kiểm duyệt.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=AvPdK2Ny2hA",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-30T22:39:23"
+  "luc": "2026-12-30T22:40:26"
  },
  "UCgm89JBTKXSitiGKlcwfDRg": {
   "cid": "UCgm89JBTKXSitiGKlcwfDRg",
@@ -100273,14 +100488,16 @@
   "handle": "@yutoob.",
   "ten": "yutoob",
   "dat": false,
-  "diem": 5.5,
+  "diem": 4.0,
   "chu_de_lon": "hai",
-  "ngach_nho": "animation comedy",
+  "ngach_nho": "funny cartoon animation",
   "faceless": true,
   "co_watermark": true,
-  "vi_pham": [],
-  "hook_3s": "We're the Bully Busters, we eat straight rocks",
-  "goi_y_caption": "Meet the Bully Busters!",
+  "vi_pham": [
+   "heavy TikTok/other watermark"
+  ],
+  "hook_3s": "we're the Bully Busters we eat straight rocks",
+  "goi_y_caption": "Meet the Bully Busters! #animation #shorts",
   "ly_do": "Video có logo hoặc dấu của nền tảng khác.",
   "gemini4": null,
   "nguoi_my": null,
@@ -100323,9 +100540,45 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=8xXjlXc36kg",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "hai",
+    "ngach_nho": "funny cartoon animation",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "we're the Bully Busters we eat straight rocks",
+    "goi_y_caption": "Meet the Bully Busters! #animation #shorts",
+    "ly_do": "Video hoạt hình ngắn hài hước, nội dung độc lập và phù hợp đăng lại.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=XY9AAG95G6g",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": false,
+    "diem_tiem_nang_fl": 2,
+    "cat_phim_tv": false,
+    "chu_de_lon": "hai",
+    "ngach_nho": "meme",
+    "kieu_noi_dung": "other",
+    "can_nghe_loi": false,
+    "co_watermark": true,
+    "vi_pham": [
+     "heavy TikTok/other watermark"
+    ],
+    "hook_3s": "",
+    "goi_y_caption": "",
+    "ly_do": "Video có watermark của CapCut rất rõ ràng và nội dung không đủ hấp dẫn để giữ chân người xem.",
+    "url": "https://www.youtube.com/watch?v=8xXjlXc36kg",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-30T22:39:58"
+  "luc": "2026-12-30T22:36:56"
  },
  "UCpwJ8qJTyMVBP8XqGdQOQUw": {
   "cid": "UCpwJ8qJTyMVBP8XqGdQOQUw",
@@ -100338,9 +100591,9 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Video mở đầu bằng hành động cài bẫy chim thông minh bằng hộp giấy.",
-  "goi_y_caption": "Sáng tạo bẫy chim cực hay từ hộp giấy bỏ đi! #diy #shorts",
-  "ly_do": "Video hướng dẫn làm bẫy thủ công thú vị, trực quan và dễ thu hút người xem.",
+  "hook_3s": "Video hướng dẫn làm bẫy chim cút bằng bìa carton rất trực quan và thu hút.",
+  "goi_y_caption": "Cách làm bẫy chim cút đơn giản bằng hộp giấy carton #shorts #diy",
+  "ly_do": "Video làm bẫy thủ công sáng tạo, hình ảnh rõ nét và có độ thu hút tốt với khán giả thích DIY.",
   "gemini4": null,
   "nguoi_my": {
    "diem": null,
@@ -100384,9 +100637,43 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=UbGeHl7NwmE",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "bẫy chim thủ công",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video hướng dẫn làm bẫy chim cút bằng bìa carton rất trực quan và thu hút.",
+    "goi_y_caption": "Cách làm bẫy chim cút đơn giản bằng hộp giấy carton #shorts #diy",
+    "ly_do": "Video làm bẫy thủ công sáng tạo, hình ảnh rõ nét và có độ thu hút tốt với khán giả thích DIY.",
+    "url": "https://www.youtube.com/watch?v=nq7R8uKZxHg",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "bẫy chim thủ công",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Video mở đầu bằng hành động cài đặt bẫy bắt chim cút thông minh.",
+    "goi_y_caption": "Mẹo làm bẫy chim cực kỳ sáng tạo từ hộp giấy các tông!",
+    "ly_do": "Video hướng dẫn làm bẫy thủ công ngoài trời hấp dẫn và không vi phạm chính sách.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=UbGeHl7NwmE",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-30T22:40:16"
+  "luc": "2026-12-30T22:37:35"
  },
  "UC2m50stDOEJ_vH5KYMF2aRQ": {
   "cid": "UC2m50stDOEJ_vH5KYMF2aRQ",
@@ -100455,18 +100742,22 @@
   "cid": "UCuD9YsZpLZTXuC6RVVcPeNQ",
   "handle": "@OmniTales360",
   "ten": "OmniTales360",
-  "dat": false,
-  "diem": 5.0,
-  "chu_de_lon": "cau ca",
-  "ngach_nho": "Traditional fishing",
+  "dat": true,
+  "diem": 6.0,
+  "chu_de_lon": "sinh ton / cau ca",
+  "ngach_nho": "Traditional fishing technique",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "The man strikes the water with a stick to drive fish into the net.",
-  "goi_y_caption": "Traditional fishing technique in action!",
-  "ly_do": "Video nói ngôn ngữ không phải tiếng Anh và không phụ đề tiếng Anh, không phù hợp cho tài khoản US TikTok faceless.",
+  "hook_3s": "Người đàn ông dùng cây sào đập mạnh xuống nước để bắt cá tạo ấn tượng mạnh.",
+  "goi_y_caption": "Kỹ thuật bắt cá độc đáo trên sông!",
+  "ly_do": "Video quay cận cảnh kỹ thuật đánh bắt cá độc đáo, thu hút người xem tò mò.",
   "gemini4": null,
-  "nguoi_my": null,
+  "nguoi_my": {
+   "diem": null,
+   "ly_do": "chỉ đọc được 0 bình luận",
+   "so_bl": 0
+  },
   "khac_de": "",
   "de_gay": "",
   "luat": 2812,
@@ -100506,9 +100797,45 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=kd-EV0sEF38",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "Traditional fishing technique",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người đàn ông dùng cây sào đập mạnh xuống nước để bắt cá tạo ấn tượng mạnh.",
+    "goi_y_caption": "Kỹ thuật bắt cá độc đáo trên sông!",
+    "ly_do": "Video quay cận cảnh kỹ thuật đánh bắt cá độc đáo, thu hút người xem tò mò.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=fP8VTamnptE",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "bắt cá tự nhiên",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người đàn ông dùng cây lao phóng xuống nước để bắt cá lớn đầy kịch tính.",
+    "goi_y_caption": "Trải nghiệm bắt cá thiên nhiên cực kỳ thú vị và lôi cuốn!",
+    "ly_do": "Video quay cảnh bắt cá tự nhiên chân thực, hình ảnh rõ nét và không vi phạm chính sách.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=kd-EV0sEF38",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-30T22:40:51"
+  "luc": "2026-12-30T22:38:07"
  },
  "UCTkajROwM9Tk2tgK36gEeQA": {
   "cid": "UCTkajROwM9Tk2tgK36gEeQA",
@@ -100574,21 +100901,21 @@
   "handle": "@GageToday",
   "ten": "Gage Saunders",
   "dat": false,
-  "diem": 5.5,
+  "diem": 7.5,
   "chu_de_lon": "do an",
-  "ngach_nho": "fast food review",
+  "ngach_nho": "food review",
   "faceless": false,
   "co_watermark": false,
   "vi_pham": [
    "talking-head expert/personal-brand vlog"
   ],
-  "hook_3s": "Which drive thru has the best kids meal?",
-  "goi_y_caption": "Testing kids meals from all fast food chains to find the best one! 🍔🍟",
+  "hook_3s": "The creator starts by asking a question about which fast food chain has the best kids meal, immediately engaging the viewer.",
+  "goi_y_caption": "Which fast food chain has the best kids meal? 🍔🍟 #fastfood #foodreview #kidsmeal #burgerking #mcdonalds #wendys",
   "ly_do": "Video chủ yếu có người nói trước máy quay.",
   "gemini4": null,
   "nguoi_my": null,
   "khac_de": "",
-  "de_gay": "Video có sử dụng nhân vật Spongebob và một số thương hiệu lớn có thể gặp vấn đề bản quyền.",
+  "de_gay": "",
   "luat": 2812,
   "videos": [
    {
@@ -100626,9 +100953,41 @@
     "ly_do": "Video là dạng vlog cá nhân của một người sáng tạo nội dung, không phù hợp với tiêu chí nội dung faceless.",
     "url": "https://www.youtube.com/watch?v=0z-kd8xsDq0",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "do an",
+    "ngach_nho": "food review",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The creator starts by asking a question about which fast food chain has the best kids meal, immediately engaging the viewer.",
+    "goi_y_caption": "Which fast food chain has the best kids meal? 🍔🍟 #fastfood #foodreview #kidsmeal #burgerking #mcdonalds #wendys",
+    "ly_do": "Nội dung so sánh đồ ăn nhanh có tính giải trí cao, dễ thu hút người xem và không vi phạm các quy định về nội dung.",
+    "url": "https://www.youtube.com/watch?v=W2MIpa0JpPM",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "do an",
+    "ngach_nho": "fast food review",
+    "kieu_noi_dung": "talking_head",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Which fast food chain has the best french fries?",
+    "goi_y_caption": "Which fast food chain actually has the best fries? 🍟",
+    "ly_do": "Video review khoai tây chiên nhanh, hấp dẫn và phù hợp với kênh ẩm thực.",
+    "url": "https://www.youtube.com/watch?v=0z-kd8xsDq0",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-30T22:41:30"
+  "luc": "2026-12-30T22:42:52"
  },
  "UCWwZXoZlEqMTC58nU0TuKig": {
   "cid": "UCWwZXoZlEqMTC58nU0TuKig",
@@ -100700,13 +101059,13 @@
   "dat": true,
   "diem": 6.5,
   "chu_de_lon": "sinh ton / cau ca",
-  "ngach_nho": "winter survival lifehack",
+  "ngach_nho": "winter survival camping",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Cô gái đi giày ngập nước lạnh giá giữa tuyết",
-  "goi_y_caption": "Mẹo sinh tồn mùa đông cực hay cho anh em đam mê outdoor 🥶🌲 #sinhsurvial #camping #lifehack",
-  "ly_do": "Video sinh tồn mùa đông có nội dung thực tế, hấp dẫn và giữ chân người xem tốt.",
+  "hook_3s": "Cô gái bước chân vào nước lạnh giá và giày bị ngập nước.",
+  "goi_y_caption": "Mẹo sinh tồn mùa đông cực hay khi giày bị ngập nước! 🥶🔥 #survival #camping #bushcraft",
+  "ly_do": "Video hướng dẫn mẹo sinh tồn mùa đông hấp dẫn, nội dung sạch và dễ hút view.",
   "gemini4": null,
   "nguoi_my": {
    "diem": null,
@@ -100752,9 +101111,45 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=1qr9l1gyegU",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "winter survival camping",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Cô gái bước chân vào nước lạnh giá và giày bị ngập nước.",
+    "goi_y_caption": "Mẹo sinh tồn mùa đông cực hay khi giày bị ngập nước! 🥶🔥 #survival #camping #bushcraft",
+    "ly_do": "Video hướng dẫn mẹo sinh tồn mùa đông hấp dẫn, nội dung sạch và dễ hút view.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=jPgmJmqro_U",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "bushcraft camping",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Cô gái bổ củi khéo léo trong rừng.",
+    "goi_y_caption": "Kỹ năng sinh ton tuyệt vời giữa thiên nhiên 🌲🪓 #camping #survival",
+    "ly_do": "Video nội dung sinh tồn ngoài trời hấp dẫn và không vi phạm chính sách.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=1qr9l1gyegU",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-30T22:41:53"
+  "luc": "2026-12-30T22:38:26"
  },
  "UCSG1ISfiDCcjlwRwQMiC4WA": {
   "cid": "UCSG1ISfiDCcjlwRwQMiC4WA",
@@ -100763,13 +101158,13 @@
   "dat": true,
   "diem": 6.5,
   "chu_de_lon": "xe / may moc",
-  "ngach_nho": "xe cơ giới / máy móc công trình",
+  "ngach_nho": "heavy machinery operations",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Cảnh máy xúc đổ bùn liên tục gây ấn tượng mạnh.",
-  "goi_y_caption": "Quá trình máy xúc và xe chở bùn hoạt động chuyên nghiệp.",
-  "ly_do": "Video quay quá trình máy móc làm việc thỏa mãn người xem, phù hợp kênh đăng lại.",
+  "hook_3s": "The video starts with a satisfying close-up of mud being extruded from a machine, immediately grabbing attention.",
+  "goi_y_caption": "Precision at its finest! 🚜💨 Watching this JCB and tractor team work is so satisfying. #heavyequipment #jcb #construction #satisfying #machinery",
+  "ly_do": "Video quay cảnh máy móc xây dựng hoạt động với góc quay cận cảnh bắt mắt, phù hợp với thị hiếu người xem thích nội dung satisfying.",
   "gemini4": null,
   "nguoi_my": {
    "diem": null,
@@ -100815,24 +101210,56 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=p_wE4xYoy8E",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "heavy machinery operations",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video starts with a satisfying close-up of mud being extruded from a machine, immediately grabbing attention.",
+    "goi_y_caption": "Precision at its finest! 🚜💨 Watching this JCB and tractor team work is so satisfying. #heavyequipment #jcb #construction #satisfying #machinery",
+    "ly_do": "Video quay cảnh máy móc xây dựng hoạt động với góc quay cận cảnh bắt mắt, phù hợp với thị hiếu người xem thích nội dung satisfying.",
+    "url": "https://www.youtube.com/watch?v=w_khmNnyJbU",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "xe / may moc",
+    "ngach_nho": "heavy machinery operation",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video starts with a close-up of a JCB excavator digging through thick, heavy mud, immediately showcasing the machine's power.",
+    "goi_y_caption": "JCB power! 🚜 Watch this heavy mud excavation in action. #JCB #Construction #HeavyMachinery #Excavator #Satisfying",
+    "ly_do": "Video quay cảnh máy xúc làm việc thực tế, nội dung đơn giản và dễ thu hút người xem thích máy móc công trình.",
+    "url": "https://www.youtube.com/watch?v=p_wE4xYoy8E",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-30T22:42:08"
+  "luc": "2026-12-30T22:43:11"
  },
  "UC2hOKmJIUOJWKtsqcpRPlew": {
   "cid": "UC2hOKmJIUOJWKtsqcpRPlew",
   "handle": "@MiniProjectVerified",
   "ten": "Mini Project",
   "dat": true,
-  "diem": 6.5,
+  "diem": 7.0,
   "chu_de_lon": "meo vat / DIY",
-  "ngach_nho": "DIY mini tractor bridge making",
+  "ngach_nho": "miniature construction",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Chiếc xe máy cấy và xe tải đồ chơi đi tới một con mương nhỏ không qua được",
-  "goi_y_caption": "Làm cầu mini cho xe đồ chơi qua suối cực khéo tay #diy #minitractor #shorts",
-  "ly_do": "Video DIY làm đồ chơi mô hình xe cộ và cầu qua suối hấp dẫn người xem.",
+  "hook_3s": "The tractor gets stuck in the mud, creating an immediate problem to solve.",
+  "goi_y_caption": "Building a bridge for the mini tractor! 🚜🌉 #diy #miniature #tractor #satisfying #crafts",
+  "ly_do": "Nội dung sáng tạo, thú vị và có tính giải trí cao, phù hợp với thị hiếu người xem trên TikTok.",
   "gemini4": null,
   "nguoi_my": {
    "diem": null,
@@ -100878,9 +101305,41 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=-rc9ImLFQVw",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "miniature construction",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The tractor gets stuck in the mud, creating an immediate problem to solve.",
+    "goi_y_caption": "Building a bridge for the mini tractor! 🚜🌉 #diy #miniature #tractor #satisfying #crafts",
+    "ly_do": "Nội dung sáng tạo, thú vị và có tính giải trí cao, phù hợp với thị hiếu người xem trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=NrPrMhnoRQQ",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": false,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "miniature DIY projects",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video immediately shows a hand placing grapes into a miniature machine, creating an instant visual curiosity.",
+    "goi_y_caption": "This mini tractor is actually a juice maker! 🍇🚜 #diy #miniproject #satisfying #scienceexperiment",
+    "ly_do": "Video có nội dung sáng tạo, hình ảnh rõ nét và mang tính giải trí cao, phù hợp với thị hiếu người xem trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=-rc9ImLFQVw",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-30T22:42:20"
+  "luc": "2026-12-30T22:43:31"
  },
  "UC0hKtTpzMliLCmWLuAVGd5A": {
   "cid": "UC0hKtTpzMliLCmWLuAVGd5A",
@@ -100889,17 +101348,17 @@
   "dat": false,
   "diem": 7.5,
   "chu_de_lon": "thu cung",
-  "ngach_nho": "động vật dễ thương",
+  "ngach_nho": "wild animal interactions",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Khoảnh khắc ôm ấp đầy tình cảm giữa người và các loài động vật hoang dã",
-  "goi_y_caption": "Động vật luôn nhớ ơn và tình cảm chân thành mà con người dành cho chúng ❤️ #animals #heartwarming",
+  "hook_3s": "The video starts with a heartwarming interaction between a man and a gorilla, immediately capturing the viewer's attention.",
+  "goi_y_caption": "Animals never forget kindness. ❤️ Which one was your favorite? #animals #heartwarming #kindness #animalfriends #wholesome",
   "ly_do": "Cảnh cắt từ phim hoặc chương trình truyền hình.",
   "gemini4": null,
   "nguoi_my": null,
   "khac_de": "",
-  "de_gay": "Cảnh quay chất lượng cao từ phim tài liệu thiên nhiên chuyên nghiệp dễ bị quét bản quyền.",
+  "de_gay": "Video có thể chứa bản quyền từ phim tài liệu động vật chuyên nghiệp.",
   "luat": 2812,
   "videos": [
    {
@@ -100937,9 +101396,43 @@
     "ly_do_gay": "Cảnh quay chất lượng cao từ phim tài liệu thiên nhiên chuyên nghiệp dễ bị quét bản quyền.",
     "url": "https://www.youtube.com/watch?v=jahNKYqglr0",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "wild animal interactions",
+    "kieu_noi_dung": "compilation",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video starts with a heartwarming interaction between a man and a gorilla, immediately capturing the viewer's attention.",
+    "goi_y_caption": "Animals never forget kindness. ❤️ Which one was your favorite? #animals #heartwarming #kindness #animalfriends #wholesome",
+    "ly_do": "Nội dung tổng hợp các khoảnh khắc tương tác cảm động giữa con người và động vật hoang dã, rất dễ thu hút người xem trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=3dktg2rfSG4",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 7,
+    "cat_phim_tv": true,
+    "chu_de_lon": "thu cung",
+    "ngach_nho": "wildlife documentary",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "La mayoría de los cachorros de león salvajes nunca llega a la edad adulta.",
+    "goi_y_caption": "The journey of young lion César and his pride #lions #wildlife #animals #nature",
+    "ly_do": "Video tài liệu động vật hoang dã hấp dẫn và phù hợp để đăng lại.",
+    "de_gay": true,
+    "ly_do_gay": "Video có thể chứa bản quyền từ phim tài liệu động vật chuyên nghiệp.",
+    "url": "https://www.youtube.com/watch?v=jahNKYqglr0",
+    "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-30T22:42:34"
+  "luc": "2026-12-30T22:44:43"
  },
  "UClQkDayb7U43UKKlXTyOHSQ": {
   "cid": "UClQkDayb7U43UKKlXTyOHSQ",
@@ -102016,5 +102509,127 @@
     "hook": "These cheaters are testing your patience!"
    }
   }
+ },
+ "UCk_yrKoKi74gKCCWVRyvwYw": {
+  "cid": "UCk_yrKoKi74gKCCWVRyvwYw",
+  "handle": "@WorldofIo",
+  "ten": "World of Io - Ioverse",
+  "dat": true,
+  "diem": 7.0,
+  "chu_de_lon": "hai",
+  "ngach_nho": "dnd animation",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "How much debt are we speaking?",
+  "goi_y_caption": "When the party's debt is a bit too realistic 😂 #dnd #dungeonsanddragons",
+  "ly_do": "Video hoạt hình D&D hài hước, nội dung giải trí phù hợp đăng lại.",
+  "gemini4": null,
+  "nguoi_my": {
+   "diem": 8.0,
+   "ly_do": "Khán giả sử dụng tiếng Anh bản địa trôi chảy, tự nhiên với các từ lóng và văn phong đặc trưng của Mỹ.",
+   "so_bl": 40
+  },
+  "khac_de": "",
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "hai",
+    "ngach_nho": "dnd animation",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "How much debt are we speaking?",
+    "goi_y_caption": "When the party's debt is a bit too realistic 😂 #dnd #dungeonsanddragons",
+    "ly_do": "Video hoạt hình D&D hài hước, nội dung giải trí phù hợp đăng lại.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=Opin3QnCPU8",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "hai",
+    "ngach_nho": "dungeons and dragons comedy",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "What kinda cheese is that?",
+    "goi_y_caption": "When the party insists on buying questionable dungeon cheese 🧀 #dnd #ttrpg #dungeonsanddragons",
+    "ly_do": "Video hoạt hình hài hước về D&D có cốt truyện vui nhộn, phù hợp làm nội dung giải trí.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=kQ3FYqkmyHc",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-30T22:36:30"
+ },
+ "UCg5Heq4CukKOlkCMcb7_0kg": {
+  "cid": "UCg5Heq4CukKOlkCMcb7_0kg",
+  "handle": "@peterunclogged",
+  "ten": "Peter Unclogged ",
+  "dat": true,
+  "diem": 8.0,
+  "chu_de_lon": "satisfying",
+  "ngach_nho": "drain cleaning",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "The immediate visual of the person clearing the blockage and the water starting to flow is very satisfying and keeps viewers watching.",
+  "goi_y_caption": "This simple act of cleaning the drain makes such a huge difference! 🌊✨ #satisfying #cleanup #draincleaning #communityservice",
+  "ly_do": "Nội dung dọn dẹp cống rãnh mang tính thỏa mãn cao, dễ thu hút người xem trên TikTok.",
+  "gemini4": null,
+  "nguoi_my": {
+   "diem": 2.0,
+   "ly_do": "Khán giả chủ yếu sử dụng tiếng Tây Ban Nha, Bồ Đào Nha, Indonesia và các ngôn ngữ khác, không có dấu hiệu đặc trưng của người Mỹ.",
+   "so_bl": 26
+  },
+  "khac_de": "",
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "satisfying",
+    "ngach_nho": "drain cleaning",
+    "kieu_noi_dung": "pov",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The immediate visual of the person clearing the blockage and the water starting to flow is very satisfying and keeps viewers watching.",
+    "goi_y_caption": "This simple act of cleaning the drain makes such a huge difference! 🌊✨ #satisfying #cleanup #draincleaning #communityservice",
+    "ly_do": "Nội dung dọn dẹp cống rãnh mang tính thỏa mãn cao, dễ thu hút người xem trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=ORas_rtMz5o",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "meo vat / DIY",
+    "ngach_nho": "drain cleaning",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "The video immediately shows a man clearing a clogged drain, creating an instant sense of curiosity and satisfaction.",
+    "goi_y_caption": "This simple act saved the street from flooding! 🌧️🙌 #DrainCleaning #Satisfying #FloodPrevention #CommunityService",
+    "ly_do": "Video có nội dung dọn dẹp cống rãnh mang tính thỏa mãn cao, dễ thu hút người xem trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=FHHgM-fcGxk",
+    "nguon": "gemini_api"
+   }
+  ],
+  "luc": "2026-12-30T22:44:58"
  }
 }

@@ -989,7 +989,7 @@ def trang_them(admin: bool, qua_internet: bool) -> bytes:
     goc = dsm[0]["goc"]   # qua Internet luon /may/<ma> (Cloudflare co the dua sang may kia)
     def muc(href, ten, mo_ta): return f'<a class="muc" href="{href}"><b>{ten}</b><small>{mo_ta}</small></a>'
     def khoi(ten, *ds): return f'<section class="the"><h2>{ten}</h2><div class="luoi-muc">{"".join(ds)}</div></section>'
-    d = [khoi("Dùng chung", muc("/ghi-chu", "📝 Ghi chú", "Lưu thứ cần nhớ, gửi link cho người khác xem")),
+    d = [khoi("Dùng chung", muc("/ghichu", "📝 Ghi chú", "Lưu thứ cần nhớ, mọi người cùng xem")),
          khoi("Máy", muc("/thi-dua", "Thi đua", "Máy nào đang hơn"), muc("/chi-tiet", "Vận hành", "Lỗi đăng, nick mới, lượt Claude, thu chi"),
               *([muc(f"{goc}/muc/lich", "Lịch tự động", "Việc nào chạy giờ nào"), muc("/man-hinh", "Màn hình máy", "Xem trực tiếp"),
                  muc(f"{goc}/lenh", "Lệnh nhanh", "Chạy việc bằng 1 nút")] if admin else []))]

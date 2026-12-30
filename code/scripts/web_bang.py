@@ -944,6 +944,17 @@ class XuLy(BaseHTTPRequestHandler):
         if cookie: self.send_header("Set-Cookie", cookie)
         self.send_header("Cache-Control", "no-store"); self.send_header("Content-Length", "0"); self.end_headers()
 
+    @staticmethod
+    def _la_ghi_chu(u) -> bool: return u.path.lower().rstrip("/") in ("/ghichu", "/ghi-chu", "/app/api/ghi-chu")
+
+    def _ghi_chu(self, u) -> None:
+        """31/12: 1 link chung /ghichu. Admin: ghi / sua. Thiet bi chi xem va nguoi la: chi thay ghi chu dang mo."""
+        import web_ghi_chu as gc, web_quyen
+        x = web_quyen.tra(self._cookie()) if self.headers.get("Cf-Connecting-Ip") else {"trang_thai": "duyet", "vai": self.headers.get("X-Vai") if self._qua_net() else "chu"}
+        quen = bool(x and x.get("trang_thai") == "duyet" and x.get("vai")); ad = quen and x["vai"] == "chu"
+        if "/api/" in u.path.lower(): return self._gui(200, json.dumps(gc.cho_admin() if ad else gc.cho_khach(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
+        return self._gui(200, gc.trang(ad, self._qua_net()) if quen else gc.trang_khach())
+
     def do_POST(self):  # noqa: N802
         """12/12: xin vao / duyet quyen (form) + dong bo danh sach quyen giua cac may (noi bo)."""
         try:
@@ -1064,11 +1075,8 @@ class XuLy(BaseHTTPRequestHandler):
         except ValueError: return self._gui(403, b"403", "text/plain")
         self._ma_trang = None; self._vai = None
         u = urlparse(self.path)
-        if u.path.startswith("/g/"):   # 31/12: ghi chu xem bang link, KHONG can duyet thiet bi (nguoi dung chon) — chi doc, sai ma thi 404
-            import web_ghi_chu as gc
-            ma, _, duoi = u.path[3:].partition("/")
-            if duoi not in ("", "so") or not gc.dung_link(ma): return self._gui(404, "Link này không còn dùng được.".encode(), "text/plain; charset=utf-8")
-            return self._gui(200, json.dumps(gc.cho_khach(), ensure_ascii=False).encode(), "application/json; charset=utf-8") if duoi else self._gui(200, gc.trang_khach(ma))
+        if u.path.startswith("/g/"): return self._chuyen("/ghichu")   # link kieu cu
+        if self._la_ghi_chu(u): return self._ghi_chu(u)   # 31/12: truoc buoc kiem quyen — ai cung xem duoc, khong can duyet (nguoi dung chon)
         if not self.headers.get("Cf-Connecting-Ip") and self.headers.get("X-Qua-Cum") == "1":   # 13/12: may ban chuyen tiep (da kiem quyen ben do)
             self._vai = self.headers.get("X-Vai") or None
             if self._vai != "chu" and (u.path in ("/quyen", "/quyen-so", "/tom-tat", "/lenh") or u.path.startswith(("/api/", "/may/", "/man-hinh", "/chat"))):   # 23/12: kiem lai o may nhan
@@ -1157,11 +1165,7 @@ class XuLy(BaseHTTPRequestHandler):
             if u.path == "/app/api/nang-cap": return self._gui(200, json.dumps(nang_cap.cho_web(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
             q = parse_qs(u.query); b = nang_cap.anh(q.get("ma", [""])[0], q.get("ten", [""])[0])
             return self._gui(200, b, "image/jpeg") if b else self._gui(404, b"404", "text/plain")
-        if u.path in ("/ghi-chu", "/app/api/ghi-chu"):   # 31/12: thiet bi chi xem → chi thay ghi chu dang mo
-            import web_ghi_chu as gc
-            net = self._qua_net(); ad = (not net) or getattr(self, "_vai", None) == "chu"
-            if u.path == "/ghi-chu": return self._gui(200, gc.trang(ad, net))
-            return self._gui(200, json.dumps(gc.cho_admin() if ad else gc.cho_khach(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
+        if self._la_ghi_chu(u): return self._ghi_chu(u)   # vao bang /may/<ma>/ghichu
         if u.path in ("/thi-dua", "/app/api/thi-dua"):   # 29/12: ti so hai may; ?rieng=1 = so tho may nay (may kia goi)
             if u.path == "/app/api/thi-dua":
                 import thi_dua

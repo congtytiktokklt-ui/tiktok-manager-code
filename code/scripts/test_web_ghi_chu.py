@@ -1,4 +1,4 @@
-"""Trang ghi chu: khach co link chi xem duoc cai dang mo, khong ghi duoc, khong vao duoc trang khac; hai nguoi sua khong de mat chu."""
+"""Trang ghi chu: nguoi la chi xem duoc cai dang mo, khong ghi duoc, khong vao duoc trang khac; hai nguoi sua khong de mat chu."""
 import http.client, json, os, sys, tempfile, threading, unittest
 from unittest.mock import patch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -24,28 +24,33 @@ class GhiChu(unittest.TestCase):
 
     def luu(self, noi, **k): return gc.lam({"viec": "luu", "tieu": "T", "noi": noi, **k}, "A")
 
-    def test_khach_xem_bang_link_khong_can_duyet(self):
+    def test_nguoi_la_xem_khong_can_duyet(self):
         self.luu("cho moi nguoi"); self.luu("chi minh toi", rieng=True); xoa = self.luu("da xoa"); gc.lam({"viec": "xoa", "ma": xoa["ma"]}, "A")
-        m = gc.ma_link(); st, b = self.goi(f"/g/{m}/so")
+        st, b = self.goi("/app/api/ghi-chu")
         self.assertEqual((st, [x["noi"] for x in json.loads(b)["ghi"]]), (200, ["cho moi nguoi"])); self.assertNotIn('"ai"', b)
-        st, b = self.goi(f"/g/{m}"); self.assertEqual(st, 200)
-        for cam in ("/app", 'class="tab"', "/chat", "manifest.webmanifest"): self.assertNotIn(cam, b)
+        for d in ("/ghichu", "/GhiChu/", "/ghi-chu"):
+            st, b = self.goi(d); self.assertEqual((st, "cho moi nguoi" in b, "chi minh toi" in b, "da xoa" in b), (200, True, False, False), d)
+        for cam in ('href="/app', 'class="tab"', "/chat", "manifest.webmanifest"): self.assertNotIn(cam, b)
 
-    def test_sai_ma_va_doi_link(self):
-        m = gc.ma_link()
-        for d in ("/g/", "/g/sai/so", "/g/sai", f"/g/{m}/khac", f"/g/{m}/../app"): self.assertEqual(self.goi(d)[0], 404, d)
-        gc.lam({"viec": "doi_link"}, "A"); self.assertEqual(self.goi(f"/g/{m}/so")[0], 404); self.assertEqual(self.goi(f"/g/{gc.ma_link()}/so")[0], 200)
+    def test_mot_link_moi_vai_mot_trang(self):
+        for vai, moi, tab in (("chu", True, True), ("xem", False, True), ("", False, False), ("la", False, False)):
+            b = self.goi("/ghichu", vai=vai)[1]; self.assertEqual(('data-v="moi"' in b, 'class="tab"' in b), (moi, tab), vai)
+        for dau, moi in (({"X-Qua-Cum": "1", "X-Vai": "chu"}, True), ({"X-Qua-Cum": "1"}, False), ({"X-Qua-Cum": "1", "Cf-Connecting-Ip": "203.0.113.9"}, False)):
+            c = http.client.HTTPConnection("127.0.0.1", self.cong, timeout=20); c.request("GET", "/ghichu", headers=dau); b = c.getresponse().read().decode(); c.close()
+            self.assertEqual('data-v="moi"' in b, moi, dau)
+        self.assertEqual(self.goi("/may/M1/ghichu")[0], 303); self.assertEqual(self.goi("/g/linkcu")[0], 303)
+        for d in ("/app", "/nick", "/ghichu/../app", "/app/api/live"): self.assertEqual(self.goi(d)[0], 303, d)   # trang khac van phai duyet
 
     def test_chi_admin_ghi(self):
         d = {"viec": "luu", "tieu": "x", "noi": "y"}
         for vai in ("", "xem"): self.assertEqual(self.goi("/app/api/ghi-chu", d, vai)[0], 403)
-        self.assertEqual(self.goi(f"/g/{gc.ma_link()}/so", d)[0], 404); self.assertEqual(gc._doc()["ghi"], {})
+        self.assertEqual(self.goi("/ghichu", d)[0], 404); self.assertEqual(gc._doc()["ghi"], {})
         self.assertEqual(self.goi("/app/api/ghi-chu", d, "chu", {"Origin": "https://la.example"})[0], 403)
         self.assertTrue(json.loads(self.goi("/app/api/ghi-chu", d, "chu")[1])["ok"]); self.assertEqual(next(iter(gc._doc()["ghi"].values()))["ai"], "Máy A")
 
     def test_thiet_bi_chi_xem(self):
         self.luu("bi mat", rieng=True); self.luu("mo"); st, b = self.goi("/app/api/ghi-chu", vai="xem")
-        self.assertEqual((st, len(json.loads(b)["ghi"]), "link" in json.loads(b)), (200, 1, False)); self.assertEqual(self.goi("/app/api/ghi-chu")[0], 303)
+        self.assertEqual((st, len(json.loads(b)["ghi"]), "link" in json.loads(b)), (200, 1, False))
         self.assertEqual(len(json.loads(self.goi("/app/api/ghi-chu", vai="chu")[1])["ghi"]), 2)
 
     def test_so_dong_bo_khong_mo_ra_internet(self):
@@ -65,12 +70,11 @@ class GhiChu(unittest.TestCase):
         a = self.luu("cu"); x = gc._doc()["ghi"][a["ma"]]
         self.assertFalse(gc.hop_nhat({"ghi": {a["ma"]: {**x, "noi": "cu hon", "sua": x["sua"] - 5}}})); self.assertTrue(gc.hop_nhat({"ghi": {a["ma"]: {**x, "noi": "moi", "sua": x["sua"] + 5}, "b": "hong"}}))
         self.assertEqual({m: v["noi"] for m, v in gc._doc()["ghi"].items()}, {a["ma"]: "moi"})
-        m = gc.ma_link(); gc.hop_nhat({"link": {"ma": "cu", "sua": 1}}); self.assertEqual(gc.ma_link(), m)
 
     def test_nhung_san_va_so_ban(self):
         v0 = gc.cho_khach()["v"]; r = self.luu("</script><script>hong()</script>"); self.assertGreater(r["d"]["v"], v0); self.assertEqual(r["d"]["v"], gc.cho_khach()["v"])
-        b = self.goi(f"/g/{gc.ma_link()}")[1]; self.assertIn("\\u003cscript>hong()", b); self.assertNotIn("<script>hong()", b)
-        gc.lam({"viec": "luu", "ma": r["ma"], "goc": r["sua"], "tieu": "T", "noi": "rieng nhe", "rieng": True}, "A"); self.assertNotIn("rieng nhe", self.goi(f"/g/{gc.ma_link()}")[1])
+        b = self.goi("/ghichu")[1]; self.assertIn("\\u003cscript>hong()", b); self.assertNotIn("<script>hong()", b)
+        gc.lam({"viec": "luu", "ma": r["ma"], "goc": r["sua"], "tieu": "T", "noi": "rieng nhe", "rieng": True}, "A"); self.assertNotIn("rieng nhe", self.goi("/ghichu")[1])
 
     def test_ghi_chu_khong_len_github(self):
         import cum

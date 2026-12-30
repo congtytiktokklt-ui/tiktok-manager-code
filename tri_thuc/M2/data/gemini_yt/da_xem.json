@@ -99622,5 +99622,130 @@
     "hook": "Need to tie a rope to a post?"
    }
   }
+ },
+ "UC82k-liFP6DoF4ARVT0uz6A": {
+  "cid": "UC82k-liFP6DoF4ARVT0uz6A",
+  "handle": "@HQminis",
+  "ten": "HQ Mini Building",
+  "dat": true,
+  "diem": 6.2,
+  "chu_de_lon": "nha cua / xay dung",
+  "ngach_nho": "xây nhà mini bằng gạch và xi măng",
+  "faceless": true,
+  "co_watermark": false,
+  "vi_pham": [],
+  "hook_3s": "Cận cảnh bàn tay đặt khuôn cầu thang và dùng xe rùa mini đổ xi măng thật lên nền gạch.",
+  "goi_y_caption": "Building a miniature brick house with real cement! 🧱🏠 #miniature #diy #building #asmr #satisfying",
+  "ly_do": "Video quay thật cận tay xây nhà mini bằng gạch và xi măng thu nhỏ, không watermark, không vi phạm, phù hợp đăng lại lên kênh TikTok nước ngoài.",
+  "gemini4": {
+   "dat": true,
+   "ly_do": "Video quay thật cận tay xây nhà mini bằng đá và xi măng, âm thanh rõ, không có watermark hay vi phạm.",
+   "diem": 6,
+   "tho": {
+    "dat": true,
+    "kieu_noi_dung": "asmr",
+    "vi_pham": [],
+    "co_watermark": false,
+    "can_nghe_loi": false
+   }
+  },
+  "nguoi_my": {
+   "diem": 3.0,
+   "ly_do": "Toàn bình luận tiếng Anh ngắn kiểu khen ngợi chung chung, sai ngữ pháp nhẹ ('What a creativity') và nhiều emoji, không có dấu hiệu khán giả Mỹ.",
+   "so_bl": 8
+  },
+  "khac_de": "Dùng đá thay vì gạch.",
+  "de_gay": "",
+  "luat": 2812,
+  "videos": [
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6.5,
+    "cat_phim_tv": false,
+    "chu_de_lon": "nha cua / xay dung",
+    "ngach_nho": "xây nhà mini bằng gạch và xi măng",
+    "kieu_noi_dung": "asmr",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Cận cảnh bàn tay đặt khuôn cầu thang và dùng xe rùa mini đổ xi măng thật lên nền gạch.",
+    "goi_y_caption": "Building a miniature brick house with real cement! 🧱🏠 #miniature #diy #building #asmr #satisfying",
+    "ly_do": "Video quay thật cận tay xây nhà mini bằng gạch và xi măng thu nhỏ, không watermark, không vi phạm, phù hợp đăng lại lên kênh TikTok nước ngoài.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Thấy rõ bàn tay dùng gạch mini, xi măng, xe rùa, xô sắt, cốt thép và lưới thép nhỏ để xây phần thô ngôi nhà mini trong khay cát, khớp đúng yêu cầu.",
+    "khac_de": "",
+    "url": "https://www.youtube.com/watch?v=1Uk489iZs4I",
+    "nguon": "agy_neon"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "nghe thuat / thu cong",
+    "ngach_nho": "xây nhà mini",
+    "kieu_noi_dung": "asmr",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Bàn tay lắp khung gỗ và lưới trên ngôi nhà đá mini rồi đổ xi măng bằng xe rùa tí hon.",
+    "goi_y_caption": "Building a miniature stone house with real cement! #miniature #diy #satisfying",
+    "ly_do": "Video quay thật cận tay xây nhà mini bằng đá và xi măng, âm thanh rõ, không có watermark hay vi phạm.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Thấy rõ bàn tay dùng xe rùa, xô và bay mini để đổ xi măng, xếp đá và trát tường cho ngôi nhà mini quay cận tay.",
+    "khac_de": "Dùng đá thay vì gạch.",
+    "url": "https://www.youtube.com/watch?v=mhs4Z7P6m-0",
+    "nguon": "agy_neon"
+   }
+  ],
+  "luc": "2026-12-30T15:47:42",
+  "de_bai": "Xây nhà mini bằng gạch và xi măng thu nhỏ (miniature brick house), quay thật cận tay, kiểu kênh Mr small house; kênh chưa có TikTok, còn trên 60 Shorts",
+  "cho_chon": {
+   "cid": "UC82k-liFP6DoF4ARVT0uz6A",
+   "ten": "HQ Mini Building",
+   "handle": "@HQminis",
+   "key": "micro house masonry real mortar",
+   "sub": null,
+   "nguon": "gemini_yt",
+   "pb": 2,
+   "quoc_gia": "Vietnam",
+   "so_video": 63,
+   "tong_view": 595992,
+   "links": [],
+   "tiktok_html": [],
+   "view_tb": 9460,
+   "so_shorts_mau": 57,
+   "shorts_1k": 43,
+   "trung_vi": 9800,
+   "so_dai_mau": 0,
+   "dai_1k": 0,
+   "chia_phan": false,
+   "mau": [
+    "Building a House From Real Natural Stone #StoneHouse #diy  #diyconstruction",
+    "Build a Dream 2-Story Villa with Mini Bricks #diy #miniature #house #construction",
+    "Build a mini house with bricks in 1 week #diy #miniature #minihouse #house",
+    "Building mini house with Bricks #diy #miniature #house #minihouse",
+    "build a 2 story stone house in one minute #diy #minihouse #miniature #home #house #craft",
+    "the process of building a stone house with a red door frame #diy #miniature #diyhouse #hou",
+    "build a small 2 story house in 7 days #diy #minihouse #diyhouse #miniature",
+    "plastering for mini house #diy #minihouse #miniature #diyhouse #minihousebuilding"
+   ],
+   "trung_vi_chung": 9800,
+   "ngon_ngu": "en",
+   "en": 1.0,
+   "hindi": 0.0,
+   "tiktok": [],
+   "dat": true,
+   "gemini": {
+    "diem": 6.2,
+    "ngach": "xây nhà mini bằng gạch và xi măng",
+    "hook": "Cận cảnh bàn tay đặt khuôn cầu thang và dùng xe rùa mini đổ xi măng thật lên nền gạch."
+   }
+  }
  }
 }

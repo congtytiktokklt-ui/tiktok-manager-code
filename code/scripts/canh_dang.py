@@ -1,6 +1,7 @@
-"""CANH DANG BAI — task ten cu 'cuu proxy ytb', 5 phut/lan. 0 luot AI. CHI canh va bao dien thoai, khong bam gi vao trang proxy.
+"""CANH DANG BAI — task ten cu 'cuu proxy ytb', 5 phut/lan. 0 luot AI.
 
-1. 29/12: nguoi dung bao XOA HAN phan tu cuu proxy YouTube (khong hieu qua, hay loi, chiem chuot). Dung lam lai.
+1. 30/12: tu cuu proxy YouTube (cuu_proxy_yt.py), CHI may co 'tu_cuu_proxy_yt' trong may.json. 29/12 nguoi dung bao bo vi chiem chuot, 30/12 bao tu giac lam lai
+   → phai chay ngam, cho may ranh tay, tran 12 lan/ngay.
 2. Ngung dang QUA 30 PHUT / dang lai duoc / may kia khong tra loi → thong bao day len dien thoai (thong_bao.py).
    24/12: 7 ngay 13 lan ngung dang thi 11 lan tu het trong 30 phut → khong bao. Bo han tin "loi tai keo dai / da giam".
 6. Ca 2 may cung mat dien: canh_ngoai.py (Cloudflare) bao thay; o day chi giu danh sach dien thoai cua no cho moi.
@@ -205,6 +206,9 @@ def main():
     try: tb.xa_hen()
     except Exception as loi: print("xa tin hen loi", type(loi).__name__)
     ghi_nho(d)
+    try:
+        import cuu_proxy_yt; cuu_proxy_yt.canh(d, time.time(), ghi_nho); ghi_nho(d)
+    except Exception as loi: print("cuu proxy ytb loi", type(loi).__name__, loi)
     try:   # bo canh ngoai Cloudflare (bao khi ca 2 may cung mat dien): danh sach dien thoai doi thi day len
         import canh_ngoai; canh_ngoai.cap_nhat(); canh_ngoai.tu_kiem()
     except Exception as loi: print("bo canh ngoai loi", type(loi).__name__)

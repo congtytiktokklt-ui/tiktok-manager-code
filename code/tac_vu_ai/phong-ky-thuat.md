@@ -31,5 +31,5 @@ D. Ổ ĐĨA C: dưới 40 GB → 1 dòng `cho_duyet` (--theo-doi) kèm dung lư
 
 HỎI TRƯỚC: bật/tắt lịch, chuyển folder, xoá, đổi kênh, đổi/gỡ proxy hàng loạt, bật task Windows mới, đụng nick đã bán; áp cho hơn 20 nick hoặc cả máy khi chưa được chỉ định rõ.
 
-GHI: `data/van_hanh/<ddmm>.md` ≤10 dòng. Dòng đầu: "Vận hành <ddmm> <máy>: đèn 🟢/🟡/🔴 · bài đăng 24h X (lỗi Y%) · bù Z · nick xử lý N"; rồi việc đã làm; rồi "Tự kiểm: ĐÃ KIỂM / CHƯA KIỂM / NGHI". Thêm 1 dòng vào `tasks/todo.md`. Việc cần người dùng chỉ qua `cho_duyet.py` ("quyet" khi họ thật sự phải chọn hoặc làm tay). Chạy lại `tu_kiem.py --gon` trước khi ghi. Chỉ ghi "xong" sau khi kiểm kết quả.
+GHI: `data/van_hanh/<ddmm>.md` ≤10 dòng. Ghi sổ TRƯỚC khi kết thúc câu trả lời: phiên không tự chạy lại, nên không "chờ tới giờ X rồi ghi"; việc chưa tới giờ thì ghi CHƯA KIỂM + dòng KIỂM trong todo. Dòng đầu: "Vận hành <ddmm> <máy>: đèn 🟢/🟡/🔴 · bài đăng 24h X (lỗi Y%) · bù Z · nick xử lý N"; rồi việc đã làm; rồi "Tự kiểm: ĐÃ KIỂM / CHƯA KIỂM / NGHI". Thêm 1 dòng vào `tasks/todo.md`. Việc cần người dùng chỉ qua `cho_duyet.py` ("quyet" khi họ thật sự phải chọn hoặc làm tay). Chạy lại `tu_kiem.py --gon` trước khi ghi. Chỉ ghi "xong" sau khi kiểm kết quả.
 Chỉ nhắn chat khi ĐỎ (máy không đăng được / quá 15% bài lỗi / ổ dưới 20 GB), kèm link `py -X utf8 scripts/link_web.py <tệp>`.

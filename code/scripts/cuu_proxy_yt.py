@@ -191,7 +191,7 @@ def canh(d, luc, ghi_nho=lambda d: None):
     che_do = _may().get("tu_cuu_proxy_yt")
     if not che_do: return
     nay = dt.datetime.fromtimestamp(luc)
-    if 370 <= nay.hour * 60 + nay.minute <= 418: return   # gio lam moi app
+    if 240 <= nay.hour * 60 + nay.minute <= 288: return   # gio lam moi app
     if d.get("yt_ngay") != nay.date().isoformat(): d.update(yt_ngay=nay.date().isoformat(), yt_so=0)
     tong, chet, bat = p.dem_chet()
     if os.path.exists(DO_DANG): tra_do_dang()

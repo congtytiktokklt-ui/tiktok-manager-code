@@ -10,3 +10,6 @@ metadata:
 
 **Why:** họ không muốn bỏ nick chỉ vì im, vì sóng tới muộn là có thật; giảm bài để nhường lượt tải YouTube cho nick đang lên.
 **How to apply:** đừng đề xuất tắt/bỏ hàng loạt nick im; thêm nick vào sổ chờ sóng là việc cả máy, hỏi trước. Liên quan [[ke-hoach-10k-luat-thuong-truc]], [[nhom-m2-noi-dung-tu-lam]].
+
+30/12/2026 người dùng duyệt tiếp: nick 0 follow lâu ngày cũng giữ 1 bài/ngày, NGỪNG đề xuất bỏ (thẻ bo_nick_0fl); các nick đã tắt trước đó để yên.
+**Why:** nick im lâu vẫn có thể bật lên. **How to apply:** đừng đưa lại đề xuất bỏ nick 0 follow.

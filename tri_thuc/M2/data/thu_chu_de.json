@@ -206,7 +206,7 @@
    ]
   },
   "da quy - khoang san": {
-   "trang_thai": "tim_kenh",
+   "trang_thai": "dang_thu",
    "bat_dau": "2026-12-23",
    "so_nick_muc": 6,
    "nguon": "antigravity",
@@ -216,7 +216,8 @@
     "@blackopaldirect",
     "@Danhurd",
     "@TaylorsRocksmithery"
-   ]
+   ],
+   "bat_dau_thu": "2026-12-30"
   },
   "domino - day chuyen": {
    "trang_thai": "dang_thu",
@@ -581,6 +582,13 @@
   {
    "ngay": "2026-12-29",
    "chu_de": "domino - day chuyen",
+   "tu": "tim_kenh",
+   "toi": "dang_thu",
+   "so_lieu": "da gan 1 nick (cong_ty.py tu chuyen)"
+  },
+  {
+   "ngay": "2026-12-30",
+   "chu_de": "da quy - khoang san",
    "tu": "tim_kenh",
    "toi": "dang_thu",
    "so_lieu": "da gan 1 nick (cong_ty.py tu chuyen)"

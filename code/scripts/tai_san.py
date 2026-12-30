@@ -148,6 +148,8 @@ def lam(that, chi=None):
     tn = doc(TEP, None); t0 = time.time()
     if not tn or tn["may"] != may_nay() or tn["trang_thai"] != "dang_chay": print("khong co danh sach dang chay o may nay"); return
     so = doc(SO, {}); lich = {r[0]: r for r in hoi("select profile_id,enabled,time_slots,youtube_url,video_source from profile_schedules")}
+    import video_hot_lon as vl
+    vl.canh(); hot = vl.dang_thu()   # 30/12: nhom T tai video nhieu view cua chinh kenh truoc
     dai = tt.nick_bai_dai(); T = [x for x in tn["nick"] if (not chi or x["pid"] in chi) and x["pid"] not in dai and lich.get(x["pid"]) and lich[x["pid"]][1] and json.loads(lich[x["pid"]][2] or "[]")]
     T.sort(key=lambda x: tt.phut_toi_gio_dang(json.loads(lich[x["pid"]][2]))); viec = []
     for x in T:
@@ -155,6 +157,7 @@ def lam(that, chi=None):
         if lich[p][3] != x["url"]: continue
         sl = len(json.loads(lich[p][2])); thieu = max(sl * NGAY_TRU, 2) - len(tt.ton(p)) - len(tt.chua_nap(p))
         u = ung(p, hang(p), set(x["giu"]), so.get(str(p), {}), x.get("trung_ten")) if thieu > 0 else []
+        if thieu > 0 and str(p) in hot: u = vl.uu_tien(p, x["giu"], hot[str(p)], u)
         if thieu > 0 and len(u) < sl * NGAY_TRU and that and not x.get("bao_it"): x["bao_it"] = True; ghi(TEP, tn); bao_dong(p, f"kênh nguồn sắp hết video (còn {len(u)})")
         viec.append([(p, *v) for v in u[:thieu]])
     con = sum(map(len, viec)); viec = [x[i] for i in range(max(map(len, viec), default=0)) for x in viec if i < len(x)][:TRAN_LUOT]   # chia deu, nick sap toi gio truoc
@@ -246,6 +249,10 @@ if __name__ == "__main__":
         print(f"== {dt.datetime.now():%d/%m %H:%M}"); khoa = os.path.join(KHO, "dang_chay.txt")
         if that and os.path.exists(khoa) and time.time() - os.path.getmtime(khoa) < 2700: print("luot truoc chua xong, bo qua"); sys.exit()
         if that: os.makedirs(KHO, exist_ok=True); open(khoa, "w").close()
-        try: lam(that, {int(i) for i in a[a.index("--nick") + 1].split(",")} if "--nick" in a else None)
+        try:
+            lam(that, {int(i) for i in a[a.index("--nick") + 1].split(",")} if "--nick" in a else None)
+            if that and "--nick" not in a:
+                try: import video_hot_lon; video_hot_lon.tu_mo()
+                except Exception as e: print(f"video_hot_lon LOI {type(e).__name__}: {str(e)[:160]}")
         finally:
             if that and os.path.exists(khoa): os.remove(khoa)

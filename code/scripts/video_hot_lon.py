@@ -14,7 +14,8 @@ if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", 
 from tai_truoc import doc, ghi, hoi, ten_tep
 MA = "video_hot_lon_3012"
 TEP = os.path.join(DA, "data", f"thi_nghiem_{MA}.json"); DS = os.path.join(DA, "data", "tai_san", "video_hot_lon.json")
-VIEW, SO, VAO, HET = (30_000, 1_000_000), 100, "2026-12-31", "2027-01-10"   # VAO: tinh bai tu hom sau, vi kho san ~2 ngay cu phai dang het truoc
+VIEW, SO, NGAY = (30_000, 1_000_000), 100, 10   # nick vao thu tu ngay mai (kho san cu dang het truoc), chay NGAY ngay
+HAN_MO, CAN_QUOTA = "2027-01-02", 2000   # tu mo khi YouTube API con du luot; qua han thi thoi
 TRUNG_TOI_DA, TRUNG_MAU = .05, 60
 
 
@@ -28,7 +29,7 @@ def dang_thu() -> dict:
 def ty_le_trung():
     """(bai bi Trung, tong bai) cua nhom T, tinh tu sau VAO."""
     import web_do
-    kv = web_do.kho_video(); R = [r for x in doc(TEP, {}).get("nick", []) if x["nhom"] == "T" for r in kv.get(x["pid"], []) if (r.get("ngay") or "") > VAO]
+    kv = web_do.kho_video(); R = [r for x in doc(TEP, {}).get("nick", []) if x["nhom"] == "T" for r in kv.get(x["pid"], []) if (r.get("ngay") or "") > x["vao"]]
     return sum(bool(r.get("trung")) for r in R), len(R)
 
 
@@ -44,6 +45,25 @@ def canh():
     dung(f"Trung {a}/{n}"); print(f"DUNG thu video hot: Trung {a}/{n}")
     subprocess.run([sys.executable, "-X", "utf8", os.path.join(S, "cho_duyet.py"), "them", MA, f"Thử đăng video nhiều view nhất: {a}/{n} bài bị Trùng, đã tự dừng và về cách chọn video cũ",
                     "Nhắn chat: chốt thử nghiệm video nhiều view nhất"], cwd=DA, timeout=120, creationflags=0x08000000, capture_output=True)
+
+
+def uu_tien(p, giu, ds, thuong) -> list:
+    """Hang tai cua nick nhom T: video nhieu view truoc, het thi 'thuong' (video_id, tieu de) nhu cu; khong lap ma / ten tep."""
+    ra, ma, ten = [], set(), set()
+    for v in [*con_dung(p, giu, ds), *thuong]:
+        t = ten_tep(v[1]).casefold()
+        if v[0] in ma or (v in thuong and t in ten): continue
+        ma.add(v[0]); ten.add(t); ra.append((v[0], v[1]))
+    return ra
+
+
+def tu_mo():
+    """tai_san goi moi luot: M1 chua chia nhom va YouTube API con du luot → chia (toi da 1 lan thu moi ngay)."""
+    hom = f"{dt.date.today()}"; moc = os.path.join(DA, "data", "tai_san", "video_hot_lon_thu.json")
+    if os.path.exists(TEP) or hom > HAN_MO or doc(os.path.join(DA, "data", "may.json"), {}).get("ma_may") != "M1" or doc(moc, {}).get("ngay") == hom: return
+    import gemini_youtube as gy
+    if gy.yt_quota_con()["con"] < CAN_QUOTA: return
+    ghi(moc, {"ngay": hom}); chon(True)
 
 
 def ung_vien():
@@ -80,19 +100,21 @@ def chon(that):
     for x, d in zip(uv, kq):
         v = con_dung(x["pid"], x.pop("giu"), d)
         if len(v) >= max(8, x["slot"] * 6): x["co"] = len(v); kho[str(x["pid"])] = [[a[0], a[1], a[2]] for a in v]; tot.append(x)
-    print("khong doc duoc kenh", sum(d is None for d in kq), "| du video nhieu view", len(tot))
+    hong = sum(d is None for d in kq); print("khong doc duoc kenh", hong, "| du video nhieu view", len(tot))
     rd = random.Random(3012); tot.sort(key=lambda x: (x["slot"], x["view"])); cap = [(a, b) for a, b in zip(tot[::2], tot[1::2]) if a["slot"] == b["slot"]]
     cap = rd.sample(cap, min(SO, len(cap))); nick = []
+    if hong > .15 * len(uv) or len(cap) < 50: print(f"CHUA CHIA: chi {len(cap)} cap, {hong}/{len(uv)} kenh khong doc duoc"); return
+    vao = f"{dt.date.today() + dt.timedelta(days=1)}"; het = f"{dt.date.today() + dt.timedelta(days=NGAY + 1)}"
     for i, c in enumerate(cap):
-        c = list(c); rd.shuffle(c); nick += [{**x, "nhom": n, "cap": i, "vao": VAO} for n, x in zip("TC", c)]
+        c = list(c); rd.shuffle(c); nick += [{**x, "nhom": n, "cap": i, "vao": vao} for n, x in zip("TC", c)]
     for n in "TC":
         g = [x for x in nick if x["nhom"] == n]; print(n, len(g), "nick | bai/ngay", sum(x["slot"] for x in g), "| view truoc tv", st.median(x["view"] for x in g), "| fl tv", st.median(x["fl"] for x in g), "| video dung duoc tv", st.median(x["co"] for x in g))
     if not that: print("THU, chua ghi"); return
     ghi(TEP, {"ten": "Đăng video nhiều view nhất của kênh trước (nguồn 30.000 tới 1 triệu view) so với giữ thứ tự cũ", "bat_dau": f"{dt.date.today()}", "bat_dau_luc": dt.datetime.now().isoformat(" ", "seconds"),
-              "so_ket_qua": HET, "trang_thai": "dang_chay", "may": doc(os.path.join(DA, "data", "may.json"), {}).get("ma_may"), "chinh": "view",
+              "so_ket_qua": het, "trang_thai": "dang_chay", "may": doc(os.path.join(DA, "data", "may.json"), {}).get("ma_may"), "chinh": "view",
               "cach_so": "Chính: lượt xem sau 48 giờ, trừ mức sẵn có của từng nick (so_thi_nghiem.cong_bang). Phụ: follow, tỷ lệ Trùng (>5% tự dừng).",
               "hoan_tac": "py -X utf8 scripts/video_hot_lon.py dung --that", "nguoi_dung": "30/12 'duyệt hết bạn tự tối ưu mà làm cho tốt'", "nick": nick})
-    ghi(DS, {"bat_dau": f"{dt.date.today()}", "het": HET, "nick": {str(x["pid"]): kho[str(x["pid"])] for x in nick if x["nhom"] == "T"}}); print("da ghi")
+    ghi(DS, {"bat_dau": f"{dt.date.today()}", "het": het, "nick": {str(x["pid"]): kho[str(x["pid"])] for x in nick if x["nhom"] == "T"}}); print("da ghi")
 
 
 def bao():

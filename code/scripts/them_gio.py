@@ -21,6 +21,11 @@ def du_lieu():
     return host, cu
 
 
+def nguon_san():
+    """Nick lay video tai san (local). 30/12 do 4 ngay: bai dang tre so voi khung p95 8,6-8,9 phut, bang lich 'short' (8,2-9,2) → khong can chiem 25'."""
+    return {p for (p,) in db_app.ket_noi().execute("select profile_id from profile_schedules where video_source='local'")}
+
+
 _city = None
 def _thanh_pho():
     global _city
@@ -33,8 +38,11 @@ def _thanh_pho():
     return _city
 
 
-def them(pid, co, tong, host, cu, hs=None):
-    """Them khung cho nick `pid` dang co `co` len `tong` bai/ngay. Cap nhat `cu` tai cho (de goi lien nhieu nick khong dung nhau)."""
+def them(pid, co, tong, host, cu, hs=None, noi=None):
+    """Them khung cho nick `pid` dang co `co` len `tong` bai/ngay. Cap nhat `cu` tai cho (de goi lien nhieu nick khong dung nhau).
+    noi (30/12, nguoi dung duyet, chi nhom thu data/dieu_tiet/noi_khung.json) = tap nguon_san(): cac nick do khong tinh 25',
+    cung thanh pho cach 3' thay 5'. Cung server van >= 60'."""
+    ct_phut = 5 if noi is None else 3
     phut = lambda s: int(s[:2]) * 60 + int(s[3:])
     co_p = [phut(s) for s in co]
     cach = int(0.6 * 1440 / tong)
@@ -42,7 +50,7 @@ def them(pid, co, tong, host, cu, hs=None):
     hs = hs or xep_gio.he_so_gio()[0]
     BMP = xep_gio.bai_moi_phut()
     chia = {e[0]: bool(e[2]) for e in cu if len(e) > 2}
-    info = lambda q: (host.get(q), city.get(host.get(q)), 25 if chia.get(q) else 0)
+    info = lambda q: (host.get(q), city.get(host.get(q)), 25 if chia.get(q) and q not in (noi or ()) else 0)
     dem = [0] * 1440; lq = []
     me = info(pid)
     for e in cu:
@@ -58,7 +66,7 @@ def them(pid, co, tong, host, cu, hs=None):
     def can(a, b):
         sv = a[0] and a[0] == b[0]; ct = a[1] and a[1] == b[1]
         # 19/12: cung server >= 60' nhu xep_gio.xep (luat 16/12: 2 nick chung 1 server Nord), truoc day o day con 20'
-        return max(60 if sv else 0, 5 if ct else 0, a[2] if (sv or ct) else 0)
+        return max(60 if sv else 0, ct_phut if ct else 0, a[2] if (sv or ct) else 0)
 
     def hop_le(x):
         if dem[x] >= BMP: return False

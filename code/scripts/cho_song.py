@@ -4,7 +4,8 @@ Nick im lau KHONG tat lich, chi con 1 bai/ngay; co bai >= 1.000 view thi tra lai
 
 Vao so khi (chi luc nguoi dung gat, lenh --them): lich BAT, folder "Acc dang nuoi", bai dau >= 14 ngay, >= 8 bai da do,
 chua bai nao >= 1.000 view, dang > 1 khung. Loai: acc ban, beta, buff, bao ve, thi nghiem dang chay, dang bi dieu_tiet, ngoi sao.
-Khong tu them nick moi vao so. dieu_tiet_bai.py goi main() moi luot: lam not nick bi hoan + tra lai nick da bat len.
+Khong tu them nick moi vao so, TRU nick 0 follow (30/12, nguoi dung duyet "giu 1 bai/ngay, ngung de xuat bo"): moi luot tu vao, toi da 20.
+dieu_tiet_bai.py goi main() moi luot: lam not nick bi hoan + tra lai nick da bat len.
     py -X utf8 scripts/cho_song.py                  # THU: nick trong so se giam / tra lai
     py -X utf8 scripts/cho_song.py --them           # THU: danh sach se vao so
     py -X utf8 scripts/cho_song.py --them --that    # vao so + giam (nguoi dung da gat)
@@ -15,7 +16,7 @@ S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S)
 if S not in sys.path: sys.path.insert(0, S)
 import so_an_toan
 SO = os.path.join(DA, "data", "dieu_tiet", "cho_song.json"); KHO = os.path.join(DA, "data", "kho_video", "kho_video.jsonl")
-NGAY, IT_NHAT, MOC, KHO_CU = 14, 8, 1000, 36
+NGAY, IT_NHAT, MOC, KHO_CU, TRAN_0FL = 14, 8, 1000, 36, 20
 
 
 def doc() -> dict: return so_an_toan.doc(SO, {})
@@ -56,6 +57,12 @@ def ung_vien(c, vw) -> list:
     return sorted(ra)
 
 
+def nick_0fl_that() -> set:
+    """0 follow that: bo nick bao ve va nick nghi quet doc sai."""
+    import nick_0fl
+    return {x["pid"] for x in nick_0fl.tinh() if x["trang_thai"] not in ("bao_ve", "nghi_doc_sai")}
+
+
 def viec(so, lich, vw):
     """(giam, tra): giam = [pid] chua cat; tra = [pid] da bat len. Nick tat lich / khong con lich: de yen."""
     giam, tra = [], []
@@ -72,8 +79,12 @@ def main(that=None, them=None):
     them = ("--them" in sys.argv) if them is None else them
     import db_app, dieu_tiet_bai as dtb, khoa_viec, soi_studio as ss, xep_gio
     so = doc()
-    if not so and not them: return
     c = db_app.ket_noi(); vw = view_nick()
+    if not them:
+        khong = nick_0fl_that(); moi = [p for p in ung_vien(c, vw) if p in khong][:TRAN_0FL]
+        if moi: print(f"Chờ sóng: {len(moi)} nick 0 follow lâu ngày vào sổ: {moi}")
+        for p in moi: so[str(p)] = {"vao": f"{dt.date.today()}", "slot_cu": None, "vi": "0 follow"}
+        if moi and that: so_an_toan.ghi(SO, so)
     if them:
         moi = ung_vien(c, vw); print(f"Chờ sóng: {len(moi)} nick vào sổ: {moi}")
         for p in moi: so[str(p)] = {"vao": f"{dt.date.today()}", "slot_cu": None}

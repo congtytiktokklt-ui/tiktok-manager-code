@@ -159,7 +159,7 @@ def kho(cho_soat=False, cho_xem=False):
         elif mau:
             cd_moi, _, ngach_nho = chu_de_lon.chuan_hoa_nhan(mau, cd)
             if ngach_nho != "?": cd = cd_moi or cd
-            elif ai.get("dang") in ("khong_ro", "cat_lai"): cd = "doi song"   # AI doc roi khong ro: dung giu ten tu khoa luc tim (@ChinaInsider "hoat hinh")
+            elif ai: cd = "doi song"   # AI doc roi khong ngach nao hop: dung giu ten tu khoa luc tim (@ChinaInsider "hoat hinh")
         cd_lon = chu_de_lon.NHAN_CU_SANG_LON.get(cd, cd)
         if cd in cam and not chon: continue
         if loc_giau_mat.la_nau_an(cd) and loc_giau_mat.cham(k)[0] == "lo_mat": continue   # 06/12: nau an chi lay kenh giau mat

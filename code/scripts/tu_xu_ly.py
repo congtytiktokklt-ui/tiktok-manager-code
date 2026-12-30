@@ -214,6 +214,10 @@ def main() -> int:
         import nang_cap
         if x := nang_cap.cuu_do_dang(): print("trả lại bản cũ cho bản nâng cấp bị đứt giữa chừng:", x)
     except Exception as loi: print("cuu_do_dang lỗi:", repr(loi)[:200])
+    try:
+        import gemini_youtube
+        if x := gemini_youtube.noi_viec_dut(True): print(x)
+    except Exception as loi: print("noi_viec_dut lỗi:", repr(loi)[:200])
     if khoa:
         import gpt_chu_dong as cd
         v = d["do"][khoa]; ma = f"x{dt.datetime.now():%d%m_%H%M}"

@@ -603,6 +603,10 @@ def _hang_doi_web() -> list[dict]:
         diem = (1 if x.get("ten_gon") else 0, x.get("xong_luc") or "", bool(x.get("phan_bien")), i)
         if k not in tot or diem > tot[k][0]: tot[k] = (diem, x)
     hd = [v[1] for v in sorted(tot.values(), key=lambda v: v[1].get("luc") or "")]
+    # 30/12: mat dien giua chung ma web van ghi "Dang lam" ca buoi. Moi buoc deu ghi cap_nhat; im qua 75 phut (gom 30-45 phut tre dong bo) la bi ngat
+    cu = time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(time.time() - 75 * 60))
+    hd = [{**x, "trang_thai": "cho", "ket_qua": "Máy bị ngắt giữa chừng, sẽ tự chạy lại."}
+          if x.get("trang_thai") == "dang_chay" and (x.get("cap_nhat") or x.get("chay_luc") or "") < cu else x for x in hd]
     return hd[-15:][::-1]
 
 
@@ -798,10 +802,7 @@ def gemini_them_viec(kieu: str, noi_dung: str, ai: str = "") -> dict:
         return {"ok": True, "tb": "Việc này đang có trong danh sách rồi." if cu else "Đã nhận. Máy làm ngay sau việc đang chạy."}
     # 21/12: chay ngay (truoc chi chay luc dem ~22:30 → nguoi dung giao xong khong thay gi). Co khoa chong chay trung.
     try:
-        import subprocess
-        with open(os.path.join(DA, "data", "gemini_yt", "log_hang_doi.txt"), "a", encoding="utf-8") as log:
-            subprocess.Popen([sys.executable, "-X", "utf8", os.path.join(DA, "scripts", "gemini_youtube.py"), "hang-doi", "--that"],
-                             cwd=DA, stdout=log, stderr=subprocess.STDOUT, creationflags=0x08000000)
+        gy.chay_hang_doi_nen()
     except OSError:
         return {"ok": True, "tb": "Đã nhận nhưng chưa chạy ngay được, máy sẽ làm tối nay."}
     return {"ok": True, "tb": "Đã nhận, đang chạy. Gemini tự lướt YouTube nên mất khoảng 10–35 phút, trang tự cập nhật."}

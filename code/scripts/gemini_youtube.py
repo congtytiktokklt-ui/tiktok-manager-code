@@ -1942,7 +1942,7 @@ def _sua_muc_hang_doi(khoa: tuple, sua: dict) -> None:
         hd = _doc_json(HANG_DOI, {"ds": []}) or {"ds": []}
         for it in hd.get("ds") or []:
             if (it.get("noi_dung"), it.get("luc")) == khoa and it.get("trang_thai") != "xong":
-                it.update(sua)
+                it.update(sua, cap_nhat=dt.datetime.now().isoformat(timespec="seconds"))
         _ghi_json(HANG_DOI, hd)
 
 
@@ -1962,10 +1962,10 @@ def _bao_xong(item: dict, sua: dict) -> None:
     thong_bao.tin(*loi_bao.gemini_xong(str(sua.get("ten_gon") or item.get("noi_dung") or ""), n, tk, "" if "thong_ke" in sua else str(sua.get("ket_qua") or "")), moi)
 
 
-def _con_song(pid) -> bool:
+def _con_song(pid, ts=None) -> bool:
     try:
         import psutil
-        return psutil.pid_exists(int(pid))
+        return psutil.pid_exists(int(pid)) and (ts is None or float(ts) >= psutil.boot_time())   # 30/12: may tat bat lai, ma cu trung tien trinh khac
     except (ImportError, TypeError, ValueError):
         return True    # khong biet → coi nhu con song, cho het 90 phut
 
@@ -1974,9 +1974,38 @@ def hang_doi_ban() -> bool:
     """Co tien trinh dang chay hang doi. Tien trinh da chet (mat dien, bi tat) thi khong bat cho 90 phut."""
     lk = _doc_json(CHAY_LOCK, {}) or {}
     try:
-        return (time.time() - float(lk.get("ts") or 0)) < 90 * 60 and _con_song(lk.get("pid"))
+        return (time.time() - float(lk.get("ts") or 0)) < 90 * 60 and _con_song(lk.get("pid"), lk.get("ts") or 0)
     except (TypeError, ValueError):
         return False
+
+
+def chay_hang_doi_nen() -> None:
+    """Mo tien trinh rieng lam hang doi (web giao viec / tu_xu_ly noi lai viec dut)."""
+    import subprocess
+    with open(os.path.join(OUT, "log_hang_doi.txt"), "a", encoding="utf-8") as log:
+        subprocess.Popen([sys.executable, "-X", "utf8", os.path.abspath(__file__), "hang-doi", "--that"],
+                         cwd=DA, stdout=log, stderr=subprocess.STDOUT, creationflags=0x08000000)
+
+
+def noi_viec_dut(that: bool = False) -> str:
+    """30/12: M1 mat dien 09:11 giua viec 'ky nang di rung' → web hien 'Dang lam' ca buoi, cho toi 22:30. tu_xu_ly goi moi 30 phut.
+    Khoa rieng tung may (khong dong bo) con ma tien trinh da chet = chinh may nay lam do → chay lai. Dut 3 lan thi thoi."""
+    if not os.path.exists(CHAY_LOCK) or hang_doi_ban(): return ""
+    if not that: return "có việc Gemini bị ngắt"
+    n = 0
+    with khoa_hang_doi():
+        hd = _doc_json(HANG_DOI, {"ds": []}) or {"ds": []}
+        for it in hd.get("ds") or []:
+            if it.get("trang_thai") != "dang_chay": continue
+            lan = int(it.get("lan_dut") or 0) + 1
+            it.update({"lan_dut": lan, "trang_thai": "cho", "ket_qua": "Máy bị ngắt giữa chừng, đang chạy lại từ đầu."} if lan < 3 else
+                      {"lan_dut": lan, "trang_thai": "xong", "xong_luc": dt.datetime.now().isoformat(timespec="seconds"),
+                       "ket_qua": "Bị ngắt 3 lần nên đã dừng, chưa có kết luận. Giao lại nếu vẫn cần."}); n += 1
+        if n: _ghi_json(HANG_DOI, hd)
+    try: os.remove(CHAY_LOCK)
+    except OSError: pass
+    if n: chay_hang_doi_nen()
+    return f"chạy lại {n} việc Gemini bị ngắt" if n else ""
 
 
 def gon_hang_doi() -> None:

@@ -30,7 +30,8 @@ def ty_le_trung():
     """(bai bi Trung, tong bai) cua nhom T, tinh tu sau VAO."""
     import web_do
     kv = web_do.kho_video(); R = [r for x in doc(TEP, {}).get("nick", []) if x["nhom"] == "T" for r in kv.get(x["pid"], []) if (r.get("ngay") or "") > x["vao"]]
-    return sum(bool(r.get("trung")) for r in R), len(R)
+    R = [r for r in R if r.get("trung") is not None]   # chi bai doc duoc co
+    return sum(bool(r["trung"]) for r in R), len(R)
 
 
 def dung(ly_do):

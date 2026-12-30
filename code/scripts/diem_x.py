@@ -201,7 +201,7 @@ def nghich_dao(A: list[list[float]]) -> list[list[float]]:
 
 
 def hoi_cuu(ngay_goc: bool = False) -> None:
-    import db_app
+    import db_app, hieu_qua_kenh as hq
     c = db_app.ket_noi(); cv = collections.defaultdict(dict)
     for p, v, vc in c.execute("select profile_id,video_id,view_count from channel_videos where source='youtube' and view_count>0"): cv[p][v] = vc
     tv = {p: stt.median(x.values()) for p, x in cv.items() if len(x) >= 20}
@@ -209,7 +209,7 @@ def hoi_cuu(ngay_goc: bool = False) -> None:
     for d in open(os.path.join(DA, "data", "kho_video", "kho_video.jsonl"), encoding="utf-8"):
         h = json.loads(d); p, y = h["pid"], h.get("view_48h")
         if y is None or h.get("da_xoa") or h.get("rieng_tu") or p not in tv or h.get("yt_id") not in cv[p]: continue
-        R.append({"p": p, "y": y, "id": h["yt_id"], "v": cv[p][h["yt_id"]], "m": tv[p], "x": cv[p][h["yt_id"]] / tv[p], "thu": h.get("bai_thu") or 1, "trung": h["trung"], "tao": h["tao"]})
+        R.append({"p": p, "y": y, "id": h["yt_id"], "v": cv[p][h["yt_id"]], "m": tv[p], "x": cv[p][h["yt_id"]] / tv[p], "thu": h.get("bai_thu") or 1, "trung": h.get("trung"), "tao": h["tao"]})
     if ngay_goc:
         tep = os.path.join(KHO, "ngay_goc.json"); g = _g(); ng = g._doc_json(tep, {}) or {}
         thieu = [i for i in dict.fromkeys(r["id"] for r in R) if i not in ng]
@@ -225,7 +225,7 @@ def hoi_cuu(ngay_goc: bool = False) -> None:
     def dong(ten, rs):
         if len(rs) < 30: print(f"{ten:28} n={len(rs)} (it qua)"); return
         k = len({r["p"] for r in rs})
-        print(f"{ten:28} n={len(rs):5} nick={k:4} tv={stt.median(r['y'] for r in rs):6.0f} >=1k {sum(r['y'] >= 1000 for r in rs) / len(rs):5.1%} >=10k {sum(r['y'] >= 10000 for r in rs) / len(rs):5.2%} trung {sum(r['trung'] for r in rs) / len(rs):4.1%}")
+        print(f"{ten:28} n={len(rs):5} nick={k:4} tv={stt.median(r['y'] for r in rs):6.0f} >=1k {sum(r['y'] >= 1000 for r in rs) / len(rs):5.1%} >=10k {sum(r['y'] >= 10000 for r in rs) / len(rs):5.2%} trung {hq.pt_trung(rs)}%")
 
     for a, b in ((0, 2), (2, 5), (5, 20), (20, 1e12)): dong(f"x {a}-{b:g}", [r for r in R if a <= r["x"] < b])
     for a, b in ((0, 45), (45, 180), (180, 365), (365, 1e9)):

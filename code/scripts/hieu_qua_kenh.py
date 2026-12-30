@@ -117,13 +117,20 @@ def bang(kv, cd, ngach, con):
     return ds, {ten: tong(rs) for ten, rs in lon.items()}
 
 
+def pt_trung(ds):
+    """% bai bi Trung tren so bai DOC DUOC co. None = khong bai nao doc duoc co (30/12: truoc day tinh la sach → so M1 thap gia)."""
+    t = [bool(r["trung"]) for r in ds if r.get("trung") is not None]
+    return round(100 * sum(t) / len(t), 1) if t else None
+
+
 def mau_lo(kv, pids, bat):
     ds = [(p, r) for p in pids if bat.get(p) for r in kv.get(p, [])
           if (r.get("tuoi_video_h") or 0) >= 24 and type(r.get("play")) in (int, float)
           and r["play"] >= 0]
     return dict(nick_do=len({p for p, _ in ds}), bai_do=len(ds),
                 khong_xem=sum(r["play"] == 0 for _, r in ds),
-                han_che=sum(bool(r.get("trung")) for _, r in ds))
+                han_che=sum(bool(r.get("trung")) for _, r in ds),
+                han_che_do=sum(r.get("trung") is not None for _, r in ds))   # so bai doc duoc co
 
 
 def sau_cai_to(ds, moc, con, goc=dt.date(2026, 12, 17)):

@@ -1,15 +1,17 @@
 """TU CUU PROXY YOUTUBE (30/12, nguoi dung: "lan sau tu giac nhe, dung de phai nhac" — thay lenh bo han ngay 29/12). 0 luot AI.
-CHI may co "tu_cuu_proxy_yt": true trong data/may.json (M1; M2 tai bang mang may van tot, khong can).
+CHI may co "tu_cuu_proxy_yt": true trong data/may.json (30/12: M1 + M2).
 
 App gap 1 lan HTTP 407/400 la ghi proxy 'chet' va nho mai, nut 'Kiem tra' khong thu lai cai da chet. Cach cua nguoi dung (27/12):
 chep danh sach → 'Bo N proxy chet' → dan lai DU → 'Kiem tra'. Khong go duoc cai bi YouTube chan (app tu cho nghi 30 phut).
 canh_dang.py goi canh() 5 phut/lan. Cuu khi: >= 40% chet va cach lan truoc >= 90 phut, hoac >= 10% chet + dang loi tai day va cach >= 30 phut.
-Tran 12 lan/ngay (nguoi dung chot 22/12). Khong dung chuot, ban phim, clipboard. Bam nut lam app nhay len truoc (WebView2) → tra cua so cu ngay (Tra).
-Chi lam khi may ranh tay >= 2 phut; doi toi da 60 phut thi lam luc ngung tay 5 giay.
+Tran 12 lan cuu duoc/ngay (nguoi dung chot 22/12).
+Cuu hong: khong tru luot, 10 phut sau tu thu lai (hong >= 3 lan lien: 60 phut); hong 2 lan lien → bao dien thoai 1 tin/6 gio, dem khuya thi thoi. Khong dung chuot, ban phim, clipboard. Bam nut lam app nhay len truoc (WebView2) → tra cua so cu ngay (Tra).
+Chi lam khi may ranh tay >= 2 phut; doi toi da 10 phut thi lam luc ngung tay 5 giay.
 Khong mat proxy: ghi DO_DANG truoc khi bo; con tep do = lan truoc dut giua chung (mat dien) → luot sau tra lai du.
 
     py -X utf8 scripts/cuu_proxy_yt.py           # THU: chi in so
     py -X utf8 scripts/cuu_proxy_yt.py --that    # cuu ngay 1 lan (phai chay trong phien man hinh, KHONG qua SSH)
+    py -X utf8 scripts/cuu_proxy_yt.py --hen     # dung duoc qua SSH: luot canh_dang ke tiep (<= 5 phut) cuu ngay
 Log: data/canh_app/log.txt"""
 import ctypes, datetime as dt, json, os, subprocess, sys, tempfile, time
 from contextlib import closing
@@ -17,7 +19,8 @@ S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.pat
 import proxy_yt as p
 NGOAI = os.path.join(os.environ.get("LOCALAPPDATA", os.path.expanduser("~")), "tiktokmanager", "proxy_yt_backup")   # co mat khau: de ngoai kho chung
 DO_DANG = os.path.join(NGOAI, "dang_cuu.txt")
-TRAN_NGAY, NHIEU, IT, CACH, CACH_GAP, DOI_TOI_DA = 12, 40, 10, 90, 30, 60
+TRAN_NGAY, NHIEU, IT, CACH, CACH_GAP, DOI_TOI_DA = 12, 40, 10, 90, 30, 10
+HEN = os.path.join(DA, "data", "canh_app", "cuu_proxy_ngay.co")   # co tep nay → luot canh_dang ke tiep cuu ngay
 
 PS = r"""
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
@@ -144,8 +147,9 @@ def cuu(ly_do=""):
     return dat
 
 
-def nen_cuu(pt, loi_day, so, phut):
-    """→ ly do ('' = chua)."""
+def nen_cuu(pt, loi_day, so, phut, hong=0):
+    """→ ly do ('' = chua). hong: so lan cuu hong lien tiep."""
+    if hong: return "thử lại" if pt >= IT and phut >= (10 if hong < 3 else 60) - 1 else ""
     if so >= TRAN_NGAY: return ""
     if pt >= NHIEU and phut >= CACH: return f"{pt:.0f}% bị ghi chết"
     if pt >= IT and loi_day and phut >= CACH_GAP: return "lỗi tải dồn"
@@ -176,7 +180,7 @@ def _chay_nhanh(lenh):
 
 
 def vuong(dang_dung, nghi, cho_phut):
-    """True = dang co nguoi dung may, doi luot sau. Doi qua 60 phut: chi can khong go phim / chuot 5 giay va khong mo app truoc mat."""
+    """True = dang co nguoi dung may, doi luot sau. Doi qua 10 phut (30/12 nguoi dung: tool chay on dinh la uu tien): chi can khong go phim / chuot 5 giay va khong mo app truoc mat."""
     if nghi >= 120: return False
     return dang_dung or cho_phut < DOI_TOI_DA or nghi < 5
 
@@ -192,15 +196,21 @@ def canh(d, luc, ghi_nho=lambda d: None):
     if not bat or not tong: return
     import db_app
     with closing(db_app.ket_noi()) as c: day = loi_day(c)
-    ly = nen_cuu(100 * chet / tong, day, d["yt_so"], (luc - d.get("yt_luc", 0)) / 60)
+    ly = "theo lệnh" if os.path.exists(HEN) and chet else nen_cuu(100 * chet / tong, day, d["yt_so"], (luc - d.get("yt_luc", 0)) / 60, d.get("yt_hong", 0))
     if not ly: d.pop("yt_cho", None); print(f"proxy YouTube chết {chet}/{tong}, chưa cần cứu ({d['yt_so']}/{TRAN_NGAY})"); return
     d.setdefault("yt_cho", luc)
     if vuong(*man_hinh(), (luc - d["yt_cho"]) / 60): print("proxy YouTube cần cứu nhưng đang có người dùng app, đợi lượt sau"); return
     d.pop("yt_cho"); d["yt_so"] += 1; d["yt_luc"] = luc; ghi_nho(d)
-    cuu(ly)
+    if os.path.exists(HEN): os.remove(HEN)
+    import cum, loi_bao, thong_bao as tb
+    may = cum.may_nay()["ma_may"]
+    if cuu(ly): d["yt_hong"] = 0; tb.quen("cuu_proxy_" + may); return
+    d["yt_so"] -= 1; d["yt_hong"] = d.get("yt_hong", 0) + 1
+    if d["yt_hong"] >= 2 and not tb.dem_khuya(): tb.bao("cuu_proxy_" + may, *loi_bao.cuu_proxy_hong(may, *p.dem_chet()[1::-1]), nghi_gio=6, nhan="may_" + may)
 
 
 if __name__ == "__main__":
     if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
     t, c, b = p.dem_chet(); print(f"Proxy YouTube: {c}/{t} bị app ghi chết, {'bật' if b else 'tắt'}; màn hình (app ở trước, giây nghỉ): {man_hinh()}")
+    if "--hen" in sys.argv: open(HEN, "w").close(); print("đã hẹn, lượt canh kế tiếp cứu ngay")
     if "--that" in sys.argv: sys.exit(0 if cuu("chạy tay") else 1)

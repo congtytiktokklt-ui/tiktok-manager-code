@@ -141,6 +141,11 @@ def dang_lai(may, giay=0):
     return f"🟢 {may} đã đăng lại được", (f"Ngừng khoảng {lau(giay)}, giờ bài lên bình thường." if giay else "Giờ bài lên bình thường.") + " Bạn không cần làm gì.", "/app"
 
 
+def cuu_proxy_hong(may, chet, tong):
+    """30/12 nguoi dung: "co gi thi thong bao, khong thi tu lam" → chi bao khi may tu cuu 2 lan lien khong duoc."""
+    return f"🔴 {may} chưa cứu được proxy YouTube", f"{chet}/{tong} proxy đang bị ghi chết, máy đã tự cứu 2 lần chưa được và sẽ thử tiếp.\n👉 Bấm để hỏi Claude.", chat(may, "Proxy YouTube chết, máy tự cứu không được, xem giúp tôi")
+
+
 def mat_lien_lac(may):
     return f"🔴 Mất liên lạc với {may}", f"{may} không trả lời khoảng 15 phút nay, có thể mất điện hoặc mất mạng.\n👉 Nhờ người ở gần xem máy còn chạy không.", "/app"
 

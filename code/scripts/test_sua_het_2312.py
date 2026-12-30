@@ -99,8 +99,24 @@ class BoCuuProxy(unittest.TestCase):
         import cuu_proxy_yt as c
         self.assertTrue(c.nen_cuu(40, False, 0, 90)); self.assertFalse(c.nen_cuu(39, False, 0, 999)); self.assertFalse(c.nen_cuu(90, False, 0, 89))
         self.assertTrue(c.nen_cuu(10, True, 11, 30)); self.assertFalse(c.nen_cuu(9, True, 0, 999)); self.assertFalse(c.nen_cuu(99, True, 12, 999))
+        self.assertTrue(c.nen_cuu(10, False, 12, 10, 1)); self.assertFalse(c.nen_cuu(9, False, 0, 99, 1)); self.assertFalse(c.nen_cuu(50, False, 0, 30, 3))
         self.assertTrue(c.vuong(False, 30, 0)); self.assertFalse(c.vuong(False, 30, 60)); self.assertTrue(c.vuong(False, 2, 60)); self.assertTrue(c.vuong(True, 30, 60)); self.assertFalse(c.vuong(True, 120, 0))
         with patch.object(c, "_may", return_value={}), patch.object(c.p, "dem_chet") as dem: c.canh({}, 0); dem.assert_not_called()
+
+    def test_cuu_hong_thi_bao(self):
+        """30/12: hong lan 1 tu thu lai, lan 2 moi bao dien thoai, dem khuya khong bao; duoc thi het dem."""
+        import cuu_proxy_yt as c, db_app
+        luc = 1798600000.0 - 1798600000 % 86400 + 5 * 3600   # 12h trua gio VN
+        for khuya, so_tin in ((False, 1), (True, 0)):
+            d = {}
+            with patch.object(c, "_may", return_value={"tu_cuu_proxy_yt": True}), patch.object(c.p, "dem_chet", return_value=(94, 60, True)), patch.object(db_app, "ket_noi"), \
+                 patch.object(c, "loi_day", return_value=False), patch.object(c, "man_hinh", return_value=(False, 999)), patch.object(c, "cuu", side_effect=[False, False, True]) as cuu, \
+                 patch.object(c, "HEN", "khong_co"), patch.object(c, "DO_DANG", "khong_co"), patch.object(tb, "bao") as bao, patch.object(tb, "quen"), patch.object(tb, "dem_khuya", return_value=khuya):
+                c.canh(d, luc); self.assertEqual((d["yt_so"], bao.call_count), (0, 0))
+                c.canh(d, luc + 300); self.assertEqual(cuu.call_count, 1)
+                c.canh(d, luc + 600); self.assertEqual(bao.call_count, so_tin)
+                if so_tin: self.assertIn("60/94", bao.call_args[0][2])
+                c.canh(d, luc + 1200); self.assertEqual((d["yt_so"], d["yt_hong"]), (1, 0))
 
     def test_khong_goi_ban_cu(self):
         """Ban cu hoi_sinh_proxy_yt (29/12 bo) khong duoc goi lai."""

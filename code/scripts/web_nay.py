@@ -51,11 +51,15 @@ def dem_len(fl: dict, nick: dict, so_bai: dict) -> tuple[dict, dict]:
     return dem, ds
 
 
-def xep_buff(fl: dict, nick: dict, buff, so_bai: dict, can: dict) -> list[dict]:
-    """26/12: nick buff (follow mua) dung rieng 1 nhom, khong lan vao top / tong. Co loi dang thi ghi loi."""
-    if not fl: return [{"pid": p, "at": nick[p], "fl": None, "tang": None, "ghi": can.get(p) or f"đã đăng {so_bai.get(p, 0)} bài"} for p in sorted(buff) if p in nick]
+KIEU_BETA = {"ngan": "còn đăng bài dưới 1 phút", "dai": "đăng bài trên 1 phút", "tat": "tắt lịch tự động"}
+
+
+def xep_buff(fl: dict, nick: dict, buff, so_bai: dict, can: dict, kieu: dict | None = None) -> list[dict]:
+    """26/12: nick buff (follow mua) dung rieng 1 nhom, khong lan vao top / tong. Co loi dang thi ghi loi, khong thi ghi do dai bai (30/12, kieu tu canh_beta.tom)."""
+    def ghi(p): return can.get(p) or KIEU_BETA.get((kieu or {}).get(str(p))) or f"đã đăng {so_bai.get(p, 0)} bài"
+    if not fl: return [{"pid": p, "at": nick[p], "fl": None, "tang": None, "ghi": ghi(p)} for p in sorted(buff) if p in nick]
     cuoi = max(fl); b = fl[cuoi]
-    return [{"pid": p, "at": nick[p], "fl": b.get(p), "tang": None, "ghi": can.get(p) or f"đã đăng {so_bai.get(p, 0)} bài"}
+    return [{"pid": p, "at": nick[p], "fl": b.get(p), "tang": None, "ghi": ghi(p)}
             for p in sorted((p for p in buff if p in nick), key=lambda p: (-(b.get(p) or 0), p))]
 
 
@@ -125,7 +129,10 @@ def _tinh() -> dict:
         bat, so_bai, can = _dang_bai(); ds, dem = xep_nick(fl, nick, bat, so_bai, can)
     except Exception: ds, dem = {}, {}
     dem_fl, kl = dem_len(fl, nick, so_bai); ds.update(kl)
-    ds["buff"] = xep_buff(w.fl_theo_ngay(ca_buff=True), moi_nick, buff, so_bai, can); dem["buff"] = len(ds["buff"])
+    try:
+        import canh_beta; beta = canh_beta.tom() or {}   # 30/12: tinh hinh nick beta ngay trang Hom nay
+    except Exception: beta = {}
+    ds["buff"] = xep_buff(w.fl_theo_ngay(ca_buff=True), moi_nick, buff, so_bai, can, beta.pop("kieu", None)); dem["buff"] = len(ds["buff"])
     vt = view_ngay.doc(); cuoi = vt.get(max(vt)) if vt else {}; xem = cuoi.get("theo_nick") or {}
     for x in f1 + f7 + [x for l in ds.values() for x in l]: x.update(cd=nh(x["pid"]), xem=xem.get(str(x["pid"]), 0) if xem else None)
     def bai(p, ma, xem, tao, chu, tang=None):
@@ -138,7 +145,7 @@ def _tinh() -> dict:
     for p, ma, tang, xem, tao, chu in cuoi.get("top") or []:
         if p in nick and str(ma) in theo: no.append(bai(p, ma, xem, dt.date.fromtimestamp(tao or 0).isoformat(), theo[str(ma)].get("yt_title") or chu, tang))
     return {"ngay_fl": max(fl) if fl else None, "fl1": f1, "fl7": f7, **ds, "dem": dem, "dem_fl": dem_fl, "ngay_xem": max(vt) if vt else None, "xem_tang": cuoi.get("tang"), "gio": cuoi.get("gio"),
-            "no": no[:DS_VD], "tong": top(hop), "moi": top([x for x in hop if x["ngay"] >= tu3]), "loc": web_loc_nick.bang(fl, nick, kv), **_phu()}
+            "no": no[:DS_VD], "tong": top(hop), "moi": top([x for x in hop if x["ngay"] >= tu3]), "loc": web_loc_nick.bang(fl, nick, kv), "beta": beta, **_phu()}
 
 
 def du_lieu() -> dict:
@@ -342,6 +349,11 @@ function hieuQua(){
 function s1(){const o=(k,ten,t,ss='')=>{const x=tong(k);return `<div><b>${t(x.v)}</b><span>${ten}${x.rieng}</span>${ss}</div>`},ng=ds().map(x=>x?.ngay_quet).filter(Boolean).sort()[0],l=tong('len').v;
  return `<section class="the tong"><div class="kpi2">${o('fl','follow tăng trong ngày',cong,soVoi(1))}${o('xem_tang','lượt xem trong 24 giờ',cong,soVoi(2))}${o('k1','nick đạt 1.000 follow',f)}${o('k10','nick đạt 10.000 follow',f)}</div>
  <div class="ghi">${!ng?'Đang chờ số quét sáng nay':(ng===homNay()?'Quét sáng nay':'Quét ngày '+ngv(ng))+(l==null?'':' · '+f(l)+' nick tăng')}</div></section>`}
+// 30/12: nick beta len trang dau. So soi cu qua 36 gio thi noi ro, khong gia vo la so hom nay.
+function dongBeta(){const L=ds().map(d=>d?.beta).filter(b=>b?.nick);if(!L.length)return '';const s=k=>L.reduce((a,b)=>a+(b[k]||0),0),soi=L.map(b=>b.luc).filter(Boolean).sort()[0],
+  cu=soi&&Date.now()-new Date(soi.replace(' ','T')+':00+07:00')>36*36e5,xau=s('do'),ngan=s('ngan');
+ return dongTT(xau||ngan||s('chua')||cu||!soi?'vang':'xanh','Nick beta',ngan?f(ngan)+' nick dưới 1 phút':f(s('nick'))+' nick',
+  [s('dai')?f(s('dai'))+' nick đăng bài trên 1 phút':'',s('tat')?f(s('tat'))+' nick tắt lịch':'',s('chua')?f(s('chua'))+' nick chưa đọc được bài':''].filter(Boolean).join(', ')+(!soi?'. Máy chưa soi lỗi':(xau?'. '+f(xau)+' nick cần xử lý':'')+(cu?'. Số soi cũ từ '+ngv(soi):'')),'/nghien-cuu?muc=lv')}
 const dongTT=(mau,ten,chu,nho,href)=>`<a class="tt" href="${href}"><i class="den ${mau}"></i><span class="g"><b>${ten}</b>${nho?`<small>${nho}</small>`:''}</span><span class="p">${chu}</span><u>›</u></a>`;
 // 25/12 nhat ky song: dang ket gi, dang lam gi, hom nay da tu lam gi. Cung 1 viec o nhieu may → 1 dong.
 function s6(){const q=demQuyet(),vang=q?`<a class="viec1" href="/can-quyet"><b>${f(q)} việc cần bạn quyết</b><span>Mở ›</span></a>`:'';
@@ -363,7 +375,7 @@ function s2(){
  const tn=new Map(ds().flatMap(d=>d?.tn||[]).map(x=>[x[0],x])),gan=[...tn.values()].filter(x=>x[2]).sort((x,y)=>x[2].localeCompare(y[2]))[0];
  return `<section class="the"><h2>Tình hình</h2>${dang}
  ${td?dongTT(td.da_cham?'xanh':'vang','Thi đua hai máy',td.da_cham?tdM.map(m=>m+' '+f(td.diem[m])).join(' – '):'chưa đủ số',td.pha==='thu'?'Chạy thử, trận thật từ '+ngv(td.bat_dau):td.pha==='dau'?'Chốt ngày '+ngv(td.chot):'Đã chốt','/thi-dua'):''}
- ${ds().some(d=>d?.dem)?dongTT(can?'vang':'xanh','Nick cần xử lý',f(can)+' nick',can?'Hết video hoặc lỗi 3 bài liền':'','/nick?nhom=can')+dongTT(dung?'vang':'xanh','Nick đứng im',f(dung)+' nick','Đăng từ 15 bài, 7 ngày không thêm follow','/nick?nhom=dung'):''}
+ ${ds().some(d=>d?.dem)?dongTT(can?'vang':'xanh','Nick cần xử lý',f(can)+' nick',can?'Hết video hoặc lỗi 3 bài liền':'','/nick?nhom=can')+dongBeta()+dongTT(dung?'vang':'xanh','Nick đứng im',f(dung)+' nick','Đăng từ 15 bài, 7 ngày không thêm follow','/nick?nhom=dung'):''}
  ${vao.length?dongTT(a<b?'vang':'xanh','Nick mới đăng nhập',f(a)+'/'+f(b),'Các lô trong 14 ngày'+(a<b?', còn '+f(b-a)+' nick chưa vào':''),'/chi-tiet'):''}
  ${tn.size?dongTT('xanh','Thí nghiệm',f(tn.size)+' đang chạy',gan?'Gần nhất chốt ngày '+ngv(gan[2]):'','/nghien-cuu?muc=tn'):''}</section>`}
 function s5(){const T={1:'follow',2:'lượt xem',3:'bài lên'};return `<section class="the"><h2>14 ngày gần đây</h2>${nut('bd',[['1','Follow'],['2','Lượt xem'],['3','Bài đăng']])}${MA.length>1?nut('bm',[['','Cả '+MA.length+' máy'],...MA.map(m=>[m,'Chỉ '+m])],'loc-may'):''}${bieuDo(+chon.bd,T[chon.bd],chon.bm)}</section>`}
@@ -393,7 +405,7 @@ function veNay(){if(chon.loai==='loc'){demQuyet();return veLoc()}if(/^[fk]l\d$/.
  const tg=x=>k==='buff'?'follow buff':x.tang==null?'chưa đủ 7 ngày':(x.tang>0?'+':'')+f(x.tang)+(k==='kl1'?' /1 ngày':' /7 ngày');
  const hang=(x,i)=>vd?hVid(x,i,k==='no'):hNick(x,i,tang?`<b class="len">+${f(x.tang)}</b><small>${f(x.fl)} follow</small>`:`<b>${f(x.fl)}</b><small class="${x.tang>0?'len':''}">${tg(x)}</small>`,x.ghi);
  dat('#ds',nutLoai()+(vd?'':oTong())+nut(vd?'vx':'nk',Object.entries(NH).filter(([a])=>vd||['sap','dung','can','buff'].includes(a)).map(([a,b])=>[a,b[0]+(!vd&&['sap','dung','can','buff'].includes(a)&&so(a)?` <s>${f(so(a))}</s>`:'')]),vd?'ba':'ba hai')+(MA.length>1?nut('may',[['','Cả '+MA.length+' máy'],...MA.map(m=>[m,'Chỉ '+m])],'loc-may'):'')+
- `<section class="the"><div class="nho">${NH[k][1]}${thieu.length?' · chưa có số '+thieu.join(', '):''}</div>${l.slice(0,n).map(hang).join('')||'<div class="nho rong">Không có gì ở nhóm này.</div>'}${l.length>15?`<button class="them" data-mo="ds">${mo.ds?'Thu gọn':'Xem thêm '+f(l.length-n)}</button>`:''}</section>`)}
+ `<section class="the"><div class="nho">${NH[k][1]}${thieu.length?' · chưa có số '+thieu.join(', '):''}</div>${l.slice(0,n).map(hang).join('')||'<div class="nho rong">Không có gì ở nhóm này.</div>'}${k==='buff'&&l.length?'<a class="them" href="/nghien-cuu?muc=lv">Xem chăm sóc nick beta</a>':''}${l.length>15?`<button class="them" data-mo="ds">${mo.ds?'Thu gọn':'Xem thêm '+f(l.length-n)}</button>`:''}</section>`)}
 """
 CSS = """
 .nkd{display:grid;grid-template-columns:42px minmax(0,1fr);align-items:start;padding:7px 0}.nkd i{width:10px;height:10px;border-radius:50%;margin:6px 0 0 4px;background:#16a34a}.nkd.kt i{background:#dc2626}.nkd u{text-decoration:none;font-size:13px;color:#64748b;line-height:21px;font-variant-numeric:tabular-nums}.nkd b{display:block;font-size:15px;font-weight:600;line-height:21px}.nkd small{display:block;font-size:13px;color:#64748b;line-height:1.4;overflow-wrap:anywhere}#s6 h3{font-size:13px;font-weight:600;color:#475569;margin:10px 0 0}#s6 h2+h3{margin-top:2px}

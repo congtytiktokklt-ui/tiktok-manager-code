@@ -123,6 +123,48 @@ def danh_dau_kenh(kenh: list, ra: list, url: dict) -> None:
         if z["muc"] == "cao" and z["pid"] in nick: nick[z["pid"]]["y"].append(("kenh", f"Kênh nguồn {z['kenh']} hay trùng: {z['trung']} trong {z['bai']} bài"))
 
 
+# ---- 30/12: "con bao nhieu nick dang noi dung duoi 1 phut" (nguoi dung hoi 3 lan ngay 29/12, web chua co cho xem).
+# Tra loi theo viec DANG lam, khong theo 7 ngay qua: nick vua doi kenh thi bai cu van ngan.
+def kieu_dai(bat: bool, bai_dai: bool, giay: list) -> str:
+    """tat | dai | ngan | chua. bai_dai = nick do beta_dai.py nap (moi bai tu 72 giay). Nick khac: 1 trong 3 bai moi nhat duoi 60 giay la van dang bai ngan."""
+    if not bat: return "tat"
+    if bai_dai: return "dai"
+    return "chua" if not giay else "ngan" if min(giay) < 60 else "dai"
+
+
+def do_dai(c, ds, so: dict, ghep: dict) -> list:
+    """[{pid, kieu, kenh, giay: 3 bai moi nhat, cho: so bai cho, cho_giay: bai cho ngan nhat | None neu co bai chua ro do dai}]. ghep = so.json cua beta_dai."""
+    ra = []
+    for p in sorted(ds):
+        r = c.execute("select s.enabled, s.video_source, s.youtube_url, s.folder_path from profiles p left join profile_schedules s on s.profile_id=p.id where p.id=?", (p,)).fetchone()
+        if not r: continue
+        bai_dai = r[1] == "local" and "/beta_dai/" in str(r[3] or "").replace("\\", "/")
+        giay = [v["giay"] for v in sorted(so.get(str(p), {}).values(), key=lambda v: -v["luc"]) if v.get("giay")][:3]
+        cho = [os.path.basename(str(x or "").replace("\\", "/")) for x, in c.execute("select local_path from channel_videos where profile_id=? and status='pending' and source=?", (p, r[1]))]
+        biet = {b["tep"]: b["giay"] for b in (ghep.get(str(p)) or {}).get("bai", [])}; g = [biet.get(t) for t in cho]
+        ra.append({"pid": p, "kieu": kieu_dai(bool(r[0]), bai_dai, giay), "kenh": ten_kenh(r[2]), "giay": giay, "cho": len(cho), "cho_giay": int(min(g)) if g and all(g) else None})
+    return ra
+
+
+def dai_nay() -> list:
+    """Do dai bai dang dang cua moi nick beta may nay. Chi doc so + DB."""
+    import nick_buff
+    from contextlib import closing
+    ds = nick_buff.ds()
+    if not ds: return []
+    import db_app
+    with closing(db_app.ket_noi()) as c: return do_dai(c, ds, doc(SO, {}), doc(os.path.join(DA, "data", "beta_dai", "so.json"), {}))
+
+
+def tom() -> dict | None:
+    """1 dong cho trang Hom nay + chu o nhom Nick buff. luc / do = lan soi gan nhat, None neu chua soi."""
+    dai = dai_nay()
+    if not dai: return None
+    d = doc(MOI, {}); k = [x["kieu"] for x in dai]
+    return {"nick": len(dai), **{a: k.count(a) for a in ("ngan", "dai", "tat", "chua")}, "luc": d.get("luc"), "do": sum(x["muc"] == "do" for x in d["nick"]) if d.get("nick") else None,
+            "kieu": {str(x["pid"]): x["kieu"] for x in dai}}
+
+
 # ---- dau hinh: 8 khung/tep, moi khung 64 bit. Chi de thay 2 tep la CUNG mot video.
 def dau_hinh(tep, giay):
     import numpy as np, tai_truoc as tt

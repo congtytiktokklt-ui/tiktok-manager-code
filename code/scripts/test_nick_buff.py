@@ -21,6 +21,8 @@ class Buff(unittest.TestCase):
     def test_nhom_rieng(self):
         d = n.xep_buff({"2026-12-26": {1: 9, 2: 11400}}, {1: "a", 2: "b", 3: "c"}, {2, 3, 9}, {2: 7}, {3: "Hết video"})
         self.assertEqual([(x["pid"], x["fl"], x["ghi"]) for x in d], [(2, 11400, "đã đăng 7 bài"), (3, None, "Hết video")])
+        d = n.xep_buff({"2026-12-26": {1: 9}}, {1: "a", 2: "b", 3: "c"}, {1, 2, 3}, {2: 7}, {3: "Hết video"}, {"1": "ngan", "3": "dai"})   # loi dang quan trong hon do dai
+        self.assertEqual({x["pid"]: x["ghi"] for x in d}, {1: "còn đăng bài dưới 1 phút", 2: "đã đăng 7 bài", 3: "Hết video"})
         self.assertEqual(n.xep_buff({}, {1: "a"}, frozenset(), {}, {}), [])
 
     def test_db_khoa_giu_ban_cu(self):

@@ -1,7 +1,7 @@
 """CANH DANG BAI — task ten cu 'cuu proxy ytb', 5 phut/lan. 0 luot AI.
 
 1. 30/12: tu cuu proxy YouTube (cuu_proxy_yt.py), CHI may co 'tu_cuu_proxy_yt' trong may.json. 29/12 nguoi dung bao bo vi chiem chuot, 30/12 bao tu giac lam lai
-   → phai chay ngam, cho may ranh tay, tran 12 lan/ngay.
+   → phai chay ngam, cho may ranh tay.
 2. Ngung dang QUA 30 PHUT / dang lai duoc / may kia khong tra loi → thong bao day len dien thoai (thong_bao.py).
    24/12: 7 ngay 13 lan ngung dang thi 11 lan tu het trong 30 phut → khong bao. Bo han tin "loi tai keo dai / da giam".
 6. Ca 2 may cung mat dien: canh_ngoai.py (Cloudflare) bao thay; o day chi giu danh sach dien thoai cua no cho moi.

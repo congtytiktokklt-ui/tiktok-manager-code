@@ -14,8 +14,8 @@ metadata:
 
 - 27/12: người dùng duyệt cách tự cứu của họ: chép hết danh sách → bấm nút bỏ proxy chết → dán lại → Kiểm tra (họ làm tay 23:56 26/12 ra 94/94 sống). Máy tự làm, trần 12 lần/ngày vẫn giữ; phải còn đủ số proxy sau khi dán.
 
-- **30/12: người dùng bảo "lần sau tự giác nhé, đừng để phải nhắc, proxy die thì làm sao tool chạy mượt"** → thay lệnh bỏ hẳn 29/12. Đã dựng lại `cuu_proxy_yt.py`, bật cả M1 và M2 (người dùng bảo bật luôn M2). "Có gì thì thông báo, hoặc không thì tự làm, việc tool chạy ổn định là quan trọng, ưu tiên" → tự làm trước, hỏng mới báo điện thoại. Proxy chết nhiều mà máy chưa tự cứu thì tự xử lý luôn, không đợi hỏi.
-- 29/12 từng bảo bỏ hẳn vì "có cứu được tí nào đâu mà toàn lỗi và chiếm chuột" → tự cứu phải chạy ngầm, không chiếm máy, trần 12 lần/ngày. Cũng ghét cửa sổ đen bật lên khi đang dùng máy: việc nền phải chạy ẩn (`scripts/chay_an.py`).
+- **30/12: người dùng bảo "lần sau tự giác nhé, đừng để phải nhắc, proxy die thì làm sao tool chạy mượt"** → thay lệnh bỏ hẳn 29/12. Đã dựng lại `cuu_proxy_yt.py`, bật cả M1 và M2 (người dùng bảo bật luôn M2). "Có gì thì thông báo, hoặc không thì tự làm, việc tool chạy ổn định là quan trọng, ưu tiên" → tự làm trước, hỏng mới báo điện thoại. Sau đó: "cứ làm sao hiệu quả là được, không quan trọng bao nhiêu lần trên ngày" → bỏ trần 12 lần/ngày, chỉnh nhịp theo số đo mà không cần hỏi (M1 cứu khi ≥50% chết, M2 chỉ khi lỗi tải dồn). Proxy chết nhiều mà máy chưa tự cứu thì tự xử lý luôn, không đợi hỏi.
+- 29/12 từng bảo bỏ hẳn vì "có cứu được tí nào đâu mà toàn lỗi và chiếm chuột" → tự cứu phải chạy ngầm, không chiếm máy. Cũng ghét cửa sổ đen bật lên khi đang dùng máy: việc nền phải chạy ẩn (`scripts/chay_an.py`).
 
 **Why:** proxy là đồ họ bỏ tiền mua; số tụt mà không ai báo thì tưởng mất.
 **How to apply:** không gỡ khi chưa gật ĐÚNG việc đó; được gật thì chép cái gỡ ra tệp trên Desktop máy đó và báo số lượng + chỗ để. Đo 25/12: dải 160.187 tải được ~92%, 161.248 ~50–70%, 163.61 gần 0; đo lại bằng `do_proxy_yt_that.py` trước khi mua/gỡ vì YouTube đổi chặn theo ngày. Khi mọi proxy chết, app tự tải bằng IP máy → gỡ bớt có thể làm tệ hơn. Cách xử lý: skill `references/05_su_co.md`.

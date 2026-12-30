@@ -1,11 +1,13 @@
 """TU CUU PROXY YOUTUBE (30/12, nguoi dung: "lan sau tu giac nhe, dung de phai nhac" — thay lenh bo han ngay 29/12). 0 luot AI.
-CHI may co "tu_cuu_proxy_yt": true trong data/may.json (30/12: M1 + M2).
+CHI may co "tu_cuu_proxy_yt" trong data/may.json (30/12: M1 = true, M2 = "khi_loi").
 
 App gap 1 lan HTTP 407/400 la ghi proxy 'chet' va nho mai, nut 'Kiem tra' khong thu lai cai da chet. Cach cua nguoi dung (27/12):
 chep danh sach → 'Bo N proxy chet' → dan lai DU → 'Kiem tra'. Khong go duoc cai bi YouTube chan (app tu cho nghi 30 phut).
-canh_dang.py goi canh() 5 phut/lan. Cuu khi: >= 40% chet va cach lan truoc >= 90 phut, hoac >= 10% chet + dang loi tai day va cach >= 30 phut.
-Tran 12 lan cuu duoc/ngay (nguoi dung chot 22/12).
-Cuu hong: khong tru luot, 10 phut sau tu thu lai (hong >= 3 lan lien: 60 phut); hong 2 lan lien → bao dien thoai 1 tin/6 gio, dem khuya thi thoi. Khong dung chuot, ban phim, clipboard. Bam nut lam app nhay len truoc (WebView2) → tra cua so cu ngay (Tra).
+canh_dang.py goi canh() 5 phut/lan, khong tran so lan (30/12 nguoi dung: "lam sao hieu qua la duoc"). Cuu khi:
+  - "tu_cuu_proxy_yt": true (M1) → >= 50% chet, cach lan truoc >= 60 phut. Do 23–30/12 M1: duoi 80% chet loi tai 9–14%, tu 80% len 21–27%.
+  - "khi_loi" (M2) → KHONG xet so chet. Do 23–30/12 M2: >= 60% chet loi tai chi 2–4% (app tai bang mang may), nhieu proxy song lai 17–23%.
+  - ca hai → loi tai don (20 phut: >= 5 loi, >= 40% luot) + >= 10% chet, cach >= 30 phut.
+Cuu hong: 10 phut sau tu thu lai (hong >= 3 lan lien: 60 phut); hong 2 lan lien → bao dien thoai 1 tin/6 gio, dem khuya thi thoi. Khong dung chuot, ban phim, clipboard. Bam nut lam app nhay len truoc (WebView2) → tra cua so cu ngay (Tra).
 Chi lam khi may ranh tay >= 2 phut; doi toi da 10 phut thi lam luc ngung tay 5 giay.
 Khong mat proxy: ghi DO_DANG truoc khi bo; con tep do = lan truoc dut giua chung (mat dien) → luot sau tra lai du.
 
@@ -19,7 +21,7 @@ S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.pat
 import proxy_yt as p
 NGOAI = os.path.join(os.environ.get("LOCALAPPDATA", os.path.expanduser("~")), "tiktokmanager", "proxy_yt_backup")   # co mat khau: de ngoai kho chung
 DO_DANG = os.path.join(NGOAI, "dang_cuu.txt")
-TRAN_NGAY, NHIEU, IT, CACH, CACH_GAP, DOI_TOI_DA = 12, 40, 10, 90, 30, 10
+NHIEU, IT, CACH, CACH_GAP, DOI_TOI_DA = 50, 10, 60, 30, 10
 HEN = os.path.join(DA, "data", "canh_app", "cuu_proxy_ngay.co")   # co tep nay → luot canh_dang ke tiep cuu ngay
 
 PS = r"""
@@ -147,21 +149,20 @@ def cuu(ly_do=""):
     return dat
 
 
-def nen_cuu(pt, loi_day, so, phut, hong=0):
+def nen_cuu(pt, loi_day, phut, hong=0, khi_loi=False):
     """→ ly do ('' = chua). hong: so lan cuu hong lien tiep."""
     if hong: return "thử lại" if pt >= IT and phut >= (10 if hong < 3 else 60) - 1 else ""
-    if so >= TRAN_NGAY: return ""
-    if pt >= NHIEU and phut >= CACH: return f"{pt:.0f}% bị ghi chết"
+    if pt >= NHIEU and phut >= CACH and not khi_loi: return f"{pt:.0f}% bị ghi chết"
     if pt >= IT and loi_day and phut >= CACH_GAP: return "lỗi tải dồn"
     return ""
 
 
 def loi_day(c, nay=None):
-    """15 phut qua: >= 6 loi tai va loi tai >= 60% luot."""
+    """20 phut qua: >= 5 loi tai va loi tai >= 40% luot."""
     import su_co_dang as sc
-    tu = ((nay or dt.datetime.now(dt.timezone.utc)) - dt.timedelta(minutes=15)).strftime("%Y-%m-%dT%H:%M:%S")
+    tu = ((nay or dt.datetime.now(dt.timezone.utc)) - dt.timedelta(minutes=20)).strftime("%Y-%m-%dT%H:%M:%S")
     ds = [sc.ma_loi(k, e) for k, e in c.execute("select result, error from post_history where source='scheduler' and result in ('success','failed') and posted_at>=?", (tu,))]
-    n = ds.count("tai"); return n >= 6 and n >= .6 * len(ds)
+    n = ds.count("tai"); return n >= 5 and n >= .4 * len(ds)
 
 
 def man_hinh():
@@ -187,7 +188,8 @@ def vuong(dang_dung, nghi, cho_phut):
 
 def canh(d, luc, ghi_nho=lambda d: None):
     """canh_dang.py goi 5 phut/lan. d: so nho cua canh_dang."""
-    if not _may().get("tu_cuu_proxy_yt"): return
+    che_do = _may().get("tu_cuu_proxy_yt")
+    if not che_do: return
     nay = dt.datetime.fromtimestamp(luc)
     if 370 <= nay.hour * 60 + nay.minute <= 418: return   # gio lam moi app
     if d.get("yt_ngay") != nay.date().isoformat(): d.update(yt_ngay=nay.date().isoformat(), yt_so=0)
@@ -196,8 +198,8 @@ def canh(d, luc, ghi_nho=lambda d: None):
     if not bat or not tong: return
     import db_app
     with closing(db_app.ket_noi()) as c: day = loi_day(c)
-    ly = "theo lệnh" if os.path.exists(HEN) and chet else nen_cuu(100 * chet / tong, day, d["yt_so"], (luc - d.get("yt_luc", 0)) / 60, d.get("yt_hong", 0))
-    if not ly: d.pop("yt_cho", None); print(f"proxy YouTube chết {chet}/{tong}, chưa cần cứu ({d['yt_so']}/{TRAN_NGAY})"); return
+    ly = "theo lệnh" if os.path.exists(HEN) and chet else nen_cuu(100 * chet / tong, day, (luc - d.get("yt_luc", 0)) / 60, d.get("yt_hong", 0), che_do == "khi_loi")
+    if not ly: d.pop("yt_cho", None); print(f"proxy YouTube chết {chet}/{tong}, chưa cần cứu (hôm nay đã cứu {d['yt_so']} lần)"); return
     d.setdefault("yt_cho", luc)
     if vuong(*man_hinh(), (luc - d["yt_cho"]) / 60): print("proxy YouTube cần cứu nhưng đang có người dùng app, đợi lượt sau"); return
     d.pop("yt_cho"); d["yt_so"] += 1; d["yt_luc"] = luc; ghi_nho(d)

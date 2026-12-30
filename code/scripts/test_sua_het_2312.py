@@ -95,11 +95,11 @@ class ThongBao(unittest.TestCase):
 
 class BoCuuProxy(unittest.TestCase):
     def test_tu_cuu_proxy(self):
-        """30/12: nguoi dung bao tu giac cuu lai, nhung khong chiem may, tran 12 lan/ngay, chi may co co trong may.json."""
+        """30/12: nguoi dung bao tu giac cuu lai, nhung khong chiem may, khong tran, chi may co co trong may.json."""
         import cuu_proxy_yt as c
-        self.assertTrue(c.nen_cuu(40, False, 0, 90)); self.assertFalse(c.nen_cuu(39, False, 0, 999)); self.assertFalse(c.nen_cuu(90, False, 0, 89))
-        self.assertTrue(c.nen_cuu(10, True, 11, 30)); self.assertFalse(c.nen_cuu(9, True, 0, 999)); self.assertFalse(c.nen_cuu(99, True, 12, 999))
-        self.assertTrue(c.nen_cuu(10, False, 12, 10, 1)); self.assertFalse(c.nen_cuu(9, False, 0, 99, 1)); self.assertFalse(c.nen_cuu(50, False, 0, 30, 3))
+        self.assertTrue(c.nen_cuu(50, False, 60)); self.assertFalse(c.nen_cuu(49, False, 999)); self.assertFalse(c.nen_cuu(90, False, 59))
+        self.assertTrue(c.nen_cuu(10, True, 30)); self.assertFalse(c.nen_cuu(9, True, 999)); self.assertFalse(c.nen_cuu(100, False, 999, khi_loi=True)); self.assertTrue(c.nen_cuu(20, True, 30, khi_loi=True))
+        self.assertTrue(c.nen_cuu(10, False, 10, 1)); self.assertFalse(c.nen_cuu(9, False, 99, 1)); self.assertFalse(c.nen_cuu(50, False, 30, 3))
         self.assertTrue(c.vuong(False, 30, 0)); self.assertFalse(c.vuong(False, 30, 60)); self.assertTrue(c.vuong(False, 2, 60)); self.assertTrue(c.vuong(True, 30, 60)); self.assertFalse(c.vuong(True, 120, 0))
         with patch.object(c, "_may", return_value={}), patch.object(c.p, "dem_chet") as dem: c.canh({}, 0); dem.assert_not_called()
 

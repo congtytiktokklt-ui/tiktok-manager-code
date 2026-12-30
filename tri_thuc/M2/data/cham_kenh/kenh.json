@@ -11144,11 +11144,11 @@
   "doc": "2026-12-30"
  },
  "UCk_yrKoKi74gKCCWVRyvwYw": {
-  "view": 258875.5,
+  "view": 258896.5,
   "giay": 29.5,
   "moi": "2026-12-29",
   "lon": "hoạt hình",
-  "nho": "hoat hinh 2D / meme",
+  "nho": "hoat hinh 3D ke chuyen",
   "dang": "hoat_hinh",
   "doc": "2026-12-30"
  },
@@ -11183,8 +11183,8 @@
   "view": 12242.5,
   "giay": 14.0,
   "moi": "2025-12-13",
-  "lon": "mẹo vặt/DIY",
-  "nho": "dung cu / gadget",
+  "lon": "xe/máy móc",
+  "nho": "may moc / nha may",
   "dang": "that",
   "doc": "2026-12-30"
  },
@@ -11210,17 +11210,17 @@
   "view": 5194.0,
   "giay": 11.0,
   "moi": "2026-12-14",
-  "lon": "xe/máy móc",
-  "nho": "o to / do xe",
+  "lon": "mẹo vặt/DIY",
+  "nho": "sua chua / tu lam",
   "dang": "that",
   "doc": "2026-12-30"
  },
  "UCWRMFxeBM9qo1-hO6NaYX-g": {
-  "view": 2791.0,
+  "view": 2791.5,
   "giay": 29.0,
   "moi": "2026-12-30",
-  "lon": "đời sống",
-  "nho": "xep hang / so sanh",
+  "lon": "hài",
+  "nho": "fail",
   "dang": "cat_lai",
   "doc": "2026-12-30"
  },
@@ -11228,9 +11228,9 @@
   "view": 11372.0,
   "giay": 11.0,
   "moi": "2025-11-02",
-  "lon": "?",
-  "nho": "?",
-  "dang": "khong_ro",
+  "lon": "hoạt hình",
+  "nho": "mo phong vat ly 3D (bong, domino, gach roi)",
+  "dang": "hoat_hinh",
   "doc": "2026-12-30",
   "moi_ten": "Ball Rolling Challenges"
  },
@@ -11239,7 +11239,7 @@
   "giay": 21.0,
   "moi": "2026-12-28",
   "lon": "hoạt hình",
-  "nho": "hoat hinh 3D ke chuyen",
+  "nho": "hoat hinh tre em",
   "dang": "hoat_hinh",
   "doc": "2026-12-30"
  },
@@ -11247,8 +11247,8 @@
   "view": 9844.0,
   "giay": 14.0,
   "moi": "2026-12-20",
-  "lon": "nhà cửa/xây dựng",
-  "nho": "may cong trinh",
+  "lon": "xe/máy móc",
+  "nho": "xe tai / may keo",
   "dang": "that",
   "doc": "2026-12-30"
  },
@@ -11271,7 +11271,7 @@
   "doc": "2026-12-30"
  },
  "UCbOgHb09cFKEIftQLKBLJdg": {
-  "view": 14.0,
+  "view": 15.0,
   "giay": 11.0,
   "moi": "2026-12-30",
   "lon": "đồ ăn",
@@ -11292,9 +11292,9 @@
   "view": 48413.0,
   "giay": 26.0,
   "moi": "2026-12-20",
-  "lon": "?",
-  "nho": "?",
-  "dang": "khong_ro",
+  "lon": "nhà cửa/xây dựng",
+  "nho": "be tong / lat san / da",
+  "dang": "that",
   "doc": "2026-12-30",
   "moi_ten": "Decorative Epoxy Flooring"
  },
@@ -11302,8 +11302,8 @@
   "view": 5348.5,
   "giay": 58.0,
   "moi": "2026-12-29",
-  "lon": "nghệ thuật/thủ công",
-  "nho": "origami / giay",
+  "lon": "mẹo vặt/DIY",
+  "nho": "sua chua / tu lam",
   "dang": "that",
   "doc": "2026-12-30"
  },
@@ -11312,8 +11312,8 @@
   "giay": 58.5,
   "moi": "2026-03-28",
   "lon": "đời sống",
-  "nho": "xem bai / tam linh",
-  "dang": "khong_ro",
+  "nho": "ton giao",
+  "dang": "that",
   "doc": "2026-12-30"
  },
  "UCt9VpzOQX7mO_sZ93z-P0dQ": {
@@ -11329,8 +11329,8 @@
   "view": 1290.0,
   "giay": 37.5,
   "moi": "2022-01-23",
-  "lon": "khoa học/sự thật",
-  "nho": "robot / cong nghe",
+  "lon": "mẹo vặt/DIY",
+  "nho": "dung cu / gadget",
   "dang": "that",
   "doc": "2026-12-30"
  },
@@ -11348,7 +11348,7 @@
   "giay": 12.0,
   "moi": "2023-08-17",
   "lon": "ảo thuật / đồ chơi",
-  "nho": "do choi / fidget",
+  "nho": "domino / marble run",
   "dang": "that",
   "doc": "2026-12-30"
  },
@@ -11366,8 +11366,8 @@
   "giay": 5.0,
   "moi": "2026-12-29",
   "lon": "hài",
-  "nho": "meme / phan ung",
-  "dang": "khong_ro",
+  "nho": "skit / hai kich",
+  "dang": "that",
   "doc": "2026-12-30"
  },
  "UCCPpnJtbqEXcyqYJArhs6oQ": {
@@ -11383,9 +11383,9 @@
   "view": 26326.5,
   "giay": 41.0,
   "moi": "2026-04-30",
-  "lon": "?",
-  "nho": "?",
-  "dang": "that",
+  "lon": "game",
+  "nho": "minecraft",
+  "dang": "game",
   "doc": "2026-12-30",
   "moi_ten": "Underground Coal Mining"
  },
@@ -11393,9 +11393,9 @@
   "view": 32.0,
   "giay": 11.0,
   "moi": "2026-08-08",
-  "lon": "khoa học/sự thật",
-  "nho": "thi nghiem",
-  "dang": "khong_ro",
+  "lon": "satisfying",
+  "nho": "ep thuy luc / pha huy",
+  "dang": "that",
   "doc": "2026-12-30"
  },
  "UCk0aNNZAuj-WMzFMJp0Sj9Q": {

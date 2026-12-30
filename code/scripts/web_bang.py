@@ -990,6 +990,17 @@ class XuLy(BaseHTTPRequestHandler):
             try: r = {"ten": wc.luu_anh(than)}
             except ValueError as loi: r = {"tb": str(loi)}
             return self._gui(200, json.dumps(r, ensure_ascii=False).encode(), "application/json; charset=utf-8")
+        if u.path in ("/app/api/ghi-chu", "/api/ghi-chu-dong-bo"):   # 31/12: trang ghi chu — ghi: chi admin; dong bo: chi may trong cum
+            import web_ghi_chu as gc
+            try: d = json.loads(than)
+            except ValueError: d = None
+            if not isinstance(d, dict): return self._gui(400, b"400", "text/plain")
+            if u.path == "/api/ghi-chu-dong-bo":
+                if net or not _ip_cum(ip): return self._gui(403, b"403", "text/plain")
+                gc.hop_nhat(d); return self._gui(200, b"ok", "text/plain")
+            x = web_quyen.tra(self._cookie()) if net else {"trang_thai": "duyet", "vai": "chu", "ten": "noi_bo"}
+            if not (x and x.get("trang_thai") == "duyet" and x.get("vai") == "chu"): return self._gui(403, "Chỉ admin.".encode(), "text/plain; charset=utf-8")
+            return self._gui(200, json.dumps(gc.lam(d, x.get("ten") or "admin"), ensure_ascii=False).encode(), "application/json; charset=utf-8")
         f = {k: v[0] for k, v in parse_qs(than.decode("utf-8", "replace")).items()}
         if u.path in ("/app/api/quyet", "/app/api/lenh", "/app/api/gemini-duyet", "/app/api/gemini-them-viec", "/app/api/thong-bao", "/app/api/key", "/app/api/nang-cap-lui"):   # 12/12: web nhieu quyen — CHI ADMIN (noi bo = tin cay)
             ai = "noi_bo"
@@ -1053,6 +1064,11 @@ class XuLy(BaseHTTPRequestHandler):
         except ValueError: return self._gui(403, b"403", "text/plain")
         self._ma_trang = None; self._vai = None
         u = urlparse(self.path)
+        if u.path.startswith("/g/"):   # 31/12: ghi chu xem bang link, KHONG can duyet thiet bi (nguoi dung chon) — chi doc, sai ma thi 404
+            import web_ghi_chu as gc
+            ma, _, duoi = u.path[3:].partition("/")
+            if duoi not in ("", "so") or not gc.dung_link(ma): return self._gui(404, "Link này không còn dùng được.".encode(), "text/plain; charset=utf-8")
+            return self._gui(200, json.dumps(gc.cho_khach(), ensure_ascii=False).encode(), "application/json; charset=utf-8") if duoi else self._gui(200, gc.trang_khach(ma))
         if not self.headers.get("Cf-Connecting-Ip") and self.headers.get("X-Qua-Cum") == "1":   # 13/12: may ban chuyen tiep (da kiem quyen ben do)
             self._vai = self.headers.get("X-Vai") or None
             if self._vai != "chu" and (u.path in ("/quyen", "/quyen-so", "/tom-tat", "/lenh") or u.path.startswith(("/api/", "/may/", "/man-hinh", "/chat"))):   # 23/12: kiem lai o may nhan
@@ -1141,6 +1157,11 @@ class XuLy(BaseHTTPRequestHandler):
             if u.path == "/app/api/nang-cap": return self._gui(200, json.dumps(nang_cap.cho_web(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
             q = parse_qs(u.query); b = nang_cap.anh(q.get("ma", [""])[0], q.get("ten", [""])[0])
             return self._gui(200, b, "image/jpeg") if b else self._gui(404, b"404", "text/plain")
+        if u.path in ("/ghi-chu", "/app/api/ghi-chu"):   # 31/12: thiet bi chi xem → chi thay ghi chu dang mo
+            import web_ghi_chu as gc
+            net = self._qua_net(); ad = (not net) or getattr(self, "_vai", None) == "chu"
+            if u.path == "/ghi-chu": return self._gui(200, gc.trang(ad, net))
+            return self._gui(200, json.dumps(gc.cho_admin() if ad else gc.cho_khach(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
         if u.path in ("/thi-dua", "/app/api/thi-dua"):   # 29/12: ti so hai may; ?rieng=1 = so tho may nay (may kia goi)
             if u.path == "/app/api/thi-dua":
                 import thi_dua
@@ -1272,6 +1293,9 @@ class XuLy(BaseHTTPRequestHandler):
                     import thong_bao as tb
                     if not _ip_cum(ip): return self._gui(403, b"403", "text/plain")
                     return self._gui(200, json.dumps({**tb._doc(), "gan": tb.gan_day_may_nay()}).encode(), "application/json; charset=utf-8")
+                if u.path == "/api/ghi-chu":   # 31/12: so ghi chu, CHI may trong cum
+                    import web_ghi_chu as gc
+                    return self._gui(200, json.dumps(gc._doc(), ensure_ascii=False).encode(), "application/json; charset=utf-8") if _ip_cum(ip) else self._gui(403, b"403", "text/plain")
                 if u.path == "/api/kenh":
                     return self._gui(200, json.dumps({"ma_may": cum.may_nay()["ma_may"], "kenh": cum.kenh_cua_may_nay()}).encode(), "application/json; charset=utf-8")
                 if u.path == "/api/nord-server":   # 10/12: server Nord da tung dung — may khac doc de khong chon trung
@@ -1403,6 +1427,7 @@ def main() -> None:
             time.sleep(60)
     threading.Thread(target=task_windows, daemon=True).start()   # 29/12: nap san → mo trang Lich lan dau khong phai cho PowerShell 3–5 giay
     threading.Thread(target=_giu_nong, daemon=True).start()
+    threading.Thread(target=__import__("web_ghi_chu").giu_khop, daemon=True).start()   # 31/12
     threading.Thread(target=_so_moi, daemon=True).start()
     sv.serve_forever()
 

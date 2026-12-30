@@ -21,6 +21,8 @@
 - 🔶 Follow trên 1.000 view khác nhau nhiều theo ngách. Dùng TRUNG VỊ theo nick, ≥5 nick (quân đội chung: tổng 0,27, trung vị 0,74 vì 1 video 9 triệu view). (25/12)
 
 ## Không đáng kể hoặc đã bác
+- ✅ **Cỡ nhóm 15–20 nick chỉ thấy được mẹo làm view tăng gấp đôi** (784 nick M1, đã trừ mức sẵn có, 80% cơ hội thấy): 20 nick +101%, 50 +55%, 100 +37%, 200 +25%, 300 +20%. "Không khác rõ" ở thử nghiệm nhỏ KHÔNG phải là đã bác. Đổi kênh gộp 2 máy vẫn kém: view −20% (−34 tới −4). (30/12)
+- 🔶 So trong cùng nick, 27.442 bài từ 08/12 (quan sát): clip 91–180 giây −20% view so với 16–30 giây, 61–90 giây −7%; giờ Mỹ 06–11h +10% so với 20–23h. Lợi nhỏ, chưa đáng mở thử riêng. (30/12)
 - ❌ Tiêu đề video nguồn rỗng (chỉ ngày tháng/hashtag) làm kém view: cùng nick cùng kênh M1 91 cặp, M2 55 cặp, trung vị ngang nhau. (30/12)
 - ❌ #fyp, #viral, #shorts giúp view: hoà hoặc kém. (08/12, 25/12: −12 tới −14%)
 - ❌ Chrome 158 hơn 150. Trần 75 giây cho video. Quốc gia của kênh nguồn. Nick đăng nhiều hoặc già thì tụt view. (04–14/12)
@@ -28,7 +30,7 @@
 - 🔶 Độ dài tự nó không hại tới 3 phút. Kém thật là: trên 3 phút, có chữ "Part", video dài cắt khúc. (06/12)
 - ❌ Khán giả Pháp, Anh: 42 nick Pháp +0,20 follow/ngày, 7 nick Anh 0. (08/12)
 - 🔶 Đổi kênh nick chết view: chưa thấy lợi, người dùng cho TẠM DỪNG luật 28/12. A/B `doi_kenh_1912`, 5 ngày sau khi vào nhóm, nick có tăng follow: M1 đổi 29% (75 nick) / giữ 56% (90), M2 29% (65) / 43% (171). Nhiễu: nhóm đổi đăng ít bài hơn (4 so 6 bài), M2 có 63 nick nhóm giữ bị đổi từ 23/12. Trước đó 09–18/12: 0,93 so với 0,85.
-- 🔶 Đăng video hot nhất của chính kênh: không hơn hàng chờ cũ. Bài ≥1.000 xem: M1 21,6% / 15,1%, M2 19,7% / 24,6% (37 nick mỗi bên, 23–29/12). (29/12)
+- 🔶 Đăng video hot nhất của chính kênh: không hơn hàng chờ cũ. Bài ≥1.000 xem: M1 21,6% / 15,1%, M2 19,7% / 24,6% (37 nick mỗi bên, 23–29/12). (29/12) **Chấm lại 30/12, trừ view sẵn có của từng nick, gộp 2 máy (35 nick mỗi bên): view +68% (95%: +5 tới +170), follow chưa rõ.** Chưa đủ để dùng, cũng chưa đủ để bác, vì soát 13 thử nghiệm thì một cái hơn do may rủi là bình thường. Video nguồn càng nhiều view càng dễ bị Trùng: M1 0,7% (<30k) tới 4,2% (>1 triệu); M2 1,8% tới 15–19% (từ 30k).
 - 🔶 Đổi tên + bio theo clip nổ: không hơn (53 nick, 72% tăng; giữ 26 nick, 85%). Clip trên 15 giây: dừng, chỉ 8–9 nick mỗi bên. (28/12)
 - 🔶 Điểm "người Mỹ xem" chấm từ bình luận YouTube không đoán được view: 350 lượt kênh, điểm ≥7 so với <7: có bài ≥1k 54% / 52%, ≥10k 36% / 34% (so trong cùng máy, cùng tuần). Mẫu cố ý lấy nhiều kênh có clip lớn nên chỉ so hai bên với nhau. Chưa đo follow. Số "14/35, 23/33" ghi trưa 28/12 bỏ vì bài cũ bị ghi nhầm kênh. (28/12)
 - ❌ Kênh nguồn lớn bị "Trùng" nhiều hơn: nay 0,5% (<50k sub, 7.758 video) / 0,6% / 0,9% (từ 200k, 1.114 video). Kênh từ 200k kém ở chỗ khác: 14,7% bài đạt 1.000 xem so với 25–27%. (27/12)

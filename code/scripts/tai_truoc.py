@@ -178,7 +178,7 @@ def lam(that, chi=None):
     tn = doc(TEP, None)
     if not tn: print("chua chon nick"); return
     if doc(os.path.join(DA, "data", "may.json"), {}).get("ma_may") != tn["may"]: print("nhom thu o may khac"); return
-    if tn["trang_thai"] != "dang_chay": print("thi nghiem da dung"); return
+    if tn["trang_thai"] not in ("dang_chay", "da_chot_thang"): print("thi nghiem da dung"); return   # 30/12 chot THANG: nhom T van tai san tiep
     if tn.get("mo_dau"):   # chot an toan: vai nick truoc, dang that duoc >= 2 bai tu tep tai san moi mo ca nhom
         ds = ",".join(str(int(x)) for x in tn["mo_dau"])
         # 23/12: app ghi post_history.video_id RONG cho bai tu tep → truoc day dem mai ra 0, ket o 3 nick
@@ -197,11 +197,13 @@ def lam(that, chi=None):
         else: chi = (chi or set(tn["mo_dau"])) & set(tn["mo_dau"])
     elif "mo_dau_xong" not in tn: print("tep thu nghiem thieu chot mo_dau, dung"); return
     so = doc(SO, {}); viec = []; T = [x for x in tn["nick"] if x["nhom"] == "T" and (not chi or x["pid"] in chi) and x["pid"] not in nick_bai_dai()]
-    lich = {r[0]: r for r in hoi("select profile_id,enabled,time_slots,video_source,content_type from profile_schedules")}
+    lich = {r[0]: r for r in hoi("select profile_id,enabled,time_slots,video_source,content_type,youtube_url from profile_schedules")}
+    doi = {x["pid"] for x in T if x["pid"] in lich and lich[x["pid"]][5] != x["goc"]["youtubeUrl"]}   # da chot → nick co the bi doi kenh: khong nap / dang tiep video kenh cu
     T.sort(key=lambda x: phut_toi_gio_dang(json.loads(lich[x["pid"]][2] or "[]")))
     for x in T:
         p = x["pid"]; sl = json.loads(lich[p][2] or "[]")
         if not lich[p][1]: print(f"#{p} lich tat, bo qua"); continue
+        if p in doi: continue
         thieu = max(len(sl) * NGAY_TRU, 2) - len(ton(p)) - len(chua_nap(p)); da = so.get(str(p), {})
         if thieu <= 0: continue
         dang_dang = {r[0] for r in hoi("select video_id from post_history where profile_id=? and result='success'", (p,))}
@@ -230,6 +232,10 @@ def lam(that, chi=None):
         if not lich[p][1]: continue
         try:
             cfg = nd.cau_hinh(p); muc = os.path.join(KHO, "nick", str(p))
+            if p in doi:
+                if cfg["videoSource"] == "local" and os.path.normcase(cfg.get("folderPath") or "") == os.path.normcase(muc):
+                    dat(p, cfg, videoSource="youtube", folderPath="", contentType=x["goc"]["contentType"]); print(f"#{p} da doi kenh → ve YouTube")
+                continue
             nap = bool(chua_nap(p))
             if nap: may.json_tool("schedule_import_folder", {"profile": p, "folderPath": muc, "renderMode": "render"})
             n = len(ton(p))

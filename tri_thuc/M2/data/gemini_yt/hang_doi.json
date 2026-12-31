@@ -3261,7 +3261,12 @@
      "ly_do": "Video chủ yếu có người nói trước máy quay."
     }
    ],
-   "xong_luc": "2026-12-24T13:38:35"
+   "xong_luc": "2026-12-24T13:38:35",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "119 kênh, xét 3, 0 đạt, Gemini không ghi kết luận. Lượt tìm lại 28/12 xét 30 kênh cũng 0 đạt. Chưa đo nick sức khỏe riêng của mình, cần ít nhất 3 kênh đạt mới thử.",
+    "luc": "2026-12-31 15:45"
+   }
   },
   {
    "kieu": "chu_de",
@@ -3378,7 +3383,12 @@
      "handle": "@kidshut"
     }
    ],
-   "xong_luc": "2026-12-24T13:46:58"
+   "xong_luc": "2026-12-24T13:46:58",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "160 kênh, 41 kênh ít xem, xét 7, 0 đạt, Gemini không ghi kết luận. Cộng ba lượt tìm sức khỏe là 40 lần xét mà chưa có kênh nào dùng được, nên chưa thử.",
+    "luc": "2026-12-31 15:45"
+   }
   },
   {
    "kieu": "chu_de",
@@ -14825,7 +14835,12 @@
     "y": "239/558 kênh chưa xét, 52 lỗi đo, 204 ít view. Chưa xét kênh nào nên 0 đạt chưa phản ánh chất lượng. Đo lại kênh lỗi, kiểm Shorts bán nội thất nhỏ, giá USD, giao hàng Mỹ và số đăng ký thực tế.",
     "tu": ""
    },
-   "xong_luc": "2026-12-29T11:18:33"
+   "xong_luc": "2026-12-29T11:18:33",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "0 kênh đạt, nhưng 239/558 kênh chưa xét và 52 lỗi đo nên chưa chê được ngách. 23 nick nội thất của mình (23 kênh): 7 nick tăng trên 2 follow trong 7 ngày, chỉ 2-6% bài đạt 1.000 xem. Có 3 kênh đạt mới đổi kết luận.",
+    "luc": "2026-12-31 15:45"
+   }
   },
   {
    "kieu": "chu_de",

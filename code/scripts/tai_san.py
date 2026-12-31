@@ -52,11 +52,19 @@ def dich_tep(p, td):
 
 def ung(p, hc, giu, da, trung=False):
     """Video duoc phep tu tai: theo thu tu hang cho, bo phan 'giu', bo cai da tai / da dang / trung ten.
-    trung=True (co "trung_ten" cua nick, 25/12 #351): kenh dat cung 1 tieu de cho nhieu video KHAC nhau → van lay, ten tep them (2), (3)."""
+    trung=True (goi qua du_trung_ten): lay ca video trung ten tep, dich_tep them (2), (3)."""
     roi = {r[0] for r in hoi("select video_id from post_history where profile_id=? and result='success'", (p,))}
     import loc_noi_dung
     ten = ten_da_co(p)
     return [r for r in hc if not loc_noi_dung.cam_dang(r[1]) and r[0] not in giu and r[0] not in da and r[0] not in roi and (trung or tt.ten_tep(r[1]).casefold() not in ten)]
+
+
+def du_trung_ten(u, can, p, hc, giu, da):
+    """31/12: 'u' (video ten rieng) khong du 'can' thi lay tiep video trung tieu de nhung KHAC ma, chua dang, van chua phan 'giu'.
+    Nhieu kenh dat 1 tieu de cho moi video → truoc day bao nham "sap het video", 8/9 the 25-30/12 deu phai gat tay tung nick (co "trung_ten" cu, nay thua)."""
+    if len(u) >= can: return u
+    co = {v[0] for v in u}
+    return u + [v for v in ung(p, hc, giu, da, True) if v[0] not in co]
 
 
 def loc(so, da_co=()):
@@ -156,9 +164,13 @@ def lam(that, chi=None):
         p = x["pid"]
         if lich[p][3] != x["url"]: continue
         sl = len(json.loads(lich[p][2])); thieu = max(sl * NGAY_TRU, 2) - len(tt.ton(p)) - len(tt.chua_nap(p))
-        u = ung(p, hang(p), set(x["giu"]), so.get(str(p), {}), x.get("trung_ten")) if thieu > 0 else []
-        if thieu > 0 and str(p) in hot: u = vl.uu_tien(p, x["giu"], hot[str(p)], u)
-        if thieu > 0 and len(u) < sl * NGAY_TRU and that and not x.get("bao_it"): x["bao_it"] = True; ghi(TEP, tn); bao_dong(p, f"kênh nguồn sắp hết video (còn {len(u)})")
+        if thieu > 0:
+            tu = (p, hang(p), set(x["giu"]), so.get(str(p), {})); u = ung(*tu)
+            if str(p) in hot: u = vl.uu_tien(p, x["giu"], hot[str(p)], u)
+            rieng = len(u); u = du_trung_ten(u, sl * NGAY_TRU, *tu)
+            if len(u) > rieng: print(f"#{p} con {rieng} video ten rieng, lay them tu {len(u) - rieng} video trung tieu de")
+            if len(u) < sl * NGAY_TRU and that and not x.get("bao_it"): x["bao_it"] = True; ghi(TEP, tn); bao_dong(p, f"kênh nguồn sắp hết video (còn {len(u)}, đã tính cả video trùng tên)")
+        else: u = []
         viec.append([(p, *v) for v in u[:thieu]])
     con = sum(map(len, viec)); viec = [x[i] for i in range(max(map(len, viec), default=0)) for x in viec if i < len(x)][:TRAN_LUOT]   # chia deu, nick sap toi gio truoc
     print(f"{len(T)} nick, con thieu {con} video, luot nay toi da {len(viec)}")
@@ -192,7 +204,7 @@ def lam(that, chi=None):
             if n: tt.dat(p, cfg, videoSource="local", folderPath=muc, contentType="both")
             elif cfg["videoSource"] == "local":
                 if doi or ve_youtube_duoc(hang(p), so.get(str(p), {})): tt.dat(p, cfg, videoSource="youtube", folderPath="", contentType=x["goc"]["contentType"]); print(f"#{p} het video san → tam ve YouTube")
-                elif ung(p, hang(p), set(x["giu"]), so.get(str(p), {}), x.get("trung_ten")): print(f"#{p} chua tai duoc video nao, luot sau tai tiep")   # 28/12: con video sach thi chua phai het
+                elif ung(p, hang(p), set(x["giu"]), so.get(str(p), {}), True): print(f"#{p} chua tai duoc video nao, luot sau tai tiep")   # 28/12: con video sach thi chua phai het
                 else: bao_dong(p, "hết video sẵn và hết phần dự phòng, nick đang không có gì để đăng")
             sau = nd.cau_hinh(p); lech = [k for k in nd.NHAN if sau.get(k) != cfg.get(k) and k not in ("videoSource", "folderPath", "contentType")]
             if lech: print(f"#{p} CANH BAO lich lech {lech}")

@@ -1,112 +1,119 @@
 {
- "luc": "2026-12-30 22:51",
+ "luc": "2026-12-31 18:37",
  "that": true,
  "tu_khoa": [
   {
    "chu_de": "thien nhien - sinh ton",
-   "key": "guy shows survival skills shorts"
-  },
-  {
-   "chu_de": "meo vat - DIY",
-   "key": "make diy mini powerful shorts"
+   "key": "survival skills restored rusty shorts"
   },
   {
    "chu_de": "quan su - chien tranh",
-   "key": "marines unleash m240b machine shorts"
+   "key": "marine simulation firing javelin shorts"
   },
   {
    "chu_de": "nha cua - xay dung",
-   "key": "incredible new tiny house shorts"
-  },
-  {
-   "chu_de": "ve - nghe thuat",
-   "key": "sew zippers onto shorts"
-  },
-  {
-   "chu_de": "thien nhien - sinh ton",
-   "key": "autumn fishing hand crank shorts"
+   "key": "motor mechanic funny shorts"
   },
   {
    "chu_de": "meo vat - DIY",
-   "key": "pedestal sink caulk shorts"
+   "key": "professional angle stop shorts"
+  },
+  {
+   "chu_de": "ve - nghe thuat",
+   "key": "clever sewing hacks shorts"
+  },
+  {
+   "chu_de": "thien nhien - sinh ton",
+   "key": "bushcraft gloves making shorts"
   },
   {
    "chu_de": "quan su - chien tranh",
-   "key": "military posture drill shorts"
-  },
-  {
-   "chu_de": "ve - nghe thuat",
-   "key": "sewing sewingtutorial shorts"
-  },
-  {
-   "chu_de": "thien nhien - sinh ton",
-   "key": "bushcraft survival gloves shorts"
+   "key": "soldier discipline moments shorts"
   },
   {
    "chu_de": "meo vat - DIY",
-   "key": "home improvement trick shorts"
-  },
-  {
-   "chu_de": "quan su - chien tranh",
-   "key": "military discipline moments shorts"
+   "key": "plumbing plumbingtips shorts"
   },
   {
    "chu_de": "ve - nghe thuat",
-   "key": "tiny sewing hacks shorts"
+   "key": "tiny sewing details shorts"
   },
   {
    "chu_de": "thien nhien - sinh ton",
-   "key": "making gear from scratch shorts"
+   "key": "primitive survival gear shorts"
   },
   {
    "chu_de": "meo vat - DIY",
-   "key": "genius hardware hack shorts"
+   "key": "bathroom caulking tricks shorts"
   },
   {
    "chu_de": "ve - nghe thuat",
-   "key": "zipper sewing tutorial shorts"
+   "key": "satisfying industrial machines shorts"
   },
   {
    "chu_de": "thien nhien - sinh ton",
-   "key": "chill fishing session shorts"
+   "key": "relaxing indoor fishing shorts"
+  },
+  {
+   "chu_de": "meo vat - DIY",
+   "key": "pro caulking tips shorts"
   },
   {
    "chu_de": "ve - nghe thuat",
-   "key": "clever strap shortening"
+   "key": "diy strap adjustment shorts"
+  },
+  {
+   "chu_de": "thien nhien - sinh ton",
+   "key": "chill backyard fishing shorts"
+  },
+  {
+   "chu_de": "meo vat - DIY",
+   "key": "heavy duty hardware tricks shorts"
   },
   {
    "chu_de": "ve - nghe thuat",
-   "key": "ultrasonic welding machine shorts"
+   "key": "ultrasonic welding test shorts"
   },
   {
-   "chu_de": "ve - nghe thuat",
-   "key": "industrial manufacturing process shorts"
+   "chu_de": "meo vat - DIY",
+   "key": "drywall toggle bolts shorts"
   }
  ],
  "da_cham": 60,
- "dat": 2,
+ "dat": 3,
  "kenh_dat": [
   {
-   "cid": "UC2ja3_CotoU80IB_s0P03xg",
-   "handle": "@TrefaCraft",
-   "ten": "Trefa Craft",
+   "cid": "UCwVFijLg1AoE0IFJoWSVVWg",
+   "handle": "",
+   "ten": "Jony Fire",
    "sub": null,
-   "trung_vi": 21000,
-   "chu_de_lon": "nghệ thuật/thủ công",
-   "ngach_nho": "theu / dan / may",
-   "key": "sewing sewingtutorial shorts",
-   "link": "https://www.youtube.com/@TrefaCraft/shorts"
+   "trung_vi": 47000,
+   "chu_de_lon": "mẹo vặt/DIY",
+   "ngach_nho": "sua chua / tu lam",
+   "key": "primitive survival gear shorts",
+   "link": "https://www.youtube.com/channel/UCwVFijLg1AoE0IFJoWSVVWg/shorts"
   },
   {
-   "cid": "UCStCH7IZ9w5pwHRGf5g4WfA",
-   "handle": "@sewquaint",
-   "ten": "SEW QUAINT.",
+   "cid": "UC5gFBJJue2Y95WR7IDJGwHQ",
+   "handle": "@TaleHandmade",
+   "ten": "Tale Handmade",
    "sub": null,
-   "trung_vi": 8400,
+   "trung_vi": 10000,
    "chu_de_lon": "nghệ thuật/thủ công",
    "ngach_nho": "theu / dan / may",
-   "key": "tiny sewing hacks shorts",
-   "link": "https://www.youtube.com/@sewquaint/shorts"
+   "key": "clever sewing hacks shorts",
+   "link": "https://www.youtube.com/@TaleHandmade/shorts"
+  },
+  {
+   "cid": "UCotGVGnECC6n_FNt98ZFsYA",
+   "handle": "@scorpionmart",
+   "ten": "Scorpion Mart",
+   "sub": null,
+   "trung_vi": 7400,
+   "chu_de_lon": "?",
+   "ngach_nho": "?",
+   "key": "survival skills restored rusty shorts",
+   "link": "https://www.youtube.com/@scorpionmart/shorts"
   }
  ]
 }

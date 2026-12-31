@@ -21117,6 +21117,826 @@
    "ngoai_de": [],
    "kho_co": [],
    "xong_luc": "2026-12-30T23:11:02"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "Lướt YouTube tự do 31/12",
+   "trang_thai": "xong",
+   "luc": "2026-12-31 22:41:24",
+   "ket_qua": "Gemini tự lướt 176 video, làm 15 lượt tìm/mở/xem · Tìm 113 kênh · 0 kênh đã xét trước đây · 0 kênh đúng đề có sẵn trong kho · 74 kênh loại ngay vì số liệu chung · 35 kênh ít lượt xem · 11 kênh ít Shorts · 0 kênh khác kiểu · Loại trước khi xem 9 · Xem video 15 · Đề xuất 6 · Chỉ tham khảo 9 · Lệch đề 0 · Chưa kiểm được 0 · Chưa đọc được 7 · Chưa tới lượt 42",
+   "chay_luc": "2026-12-31T22:41:31",
+   "cap_nhat": "2026-12-31T22:48:21",
+   "ten_gon": "Lướt YouTube tự do 31/12",
+   "hop_luat": true,
+   "nhan_xet": "",
+   "tu_khoa": [],
+   "de_bai": "Các kiểu Shorts đang lên mạnh gần đây với người xem Mỹ, không cần lộ mặt, xem hiểu bằng hình hoặc tiếng Anh. Chủ đề nào cũng được, miễn nhiều kênh khác nhau cùng đang có nhiều view.",
+   "thong_ke": {
+    "loai_so_bo": 74,
+    "it_view": 35,
+    "it_bai": 11,
+    "loai_tieu_de": 0,
+    "loi_do": 7,
+    "ly_do_do": {
+     "rong": 7
+    },
+    "thieu_dai": 0,
+    "chua_do_dai": 0,
+    "vidiq_do": 0,
+    "ung_vien": 113,
+    "da_biet": 0,
+    "co_san": 0,
+    "chua_xet": 42,
+    "loai_som": 9,
+    "vidiq": 0,
+    "vidiq_dat": 0,
+    "da_xet": 15,
+    "dat": 6,
+    "tham_khao": 9,
+    "lech": 0,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 7
+   },
+   "bo_vi": [],
+   "loai_som": [
+    {
+     "cid": "UC6i_LnpxeGVp8uDl9AOfKqw",
+     "handle": "@aviontra",
+     "ly_do": "đã có TikTok @aviontra (Aviontra, 134 follower, 85 video)"
+    },
+    {
+     "cid": "UC9XZ-MZ3F45XJ76eIyPX7PQ",
+     "handle": "@khskills-j4x3t",
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    },
+    {
+     "cid": "UCzpZnvtozFWjUji7w7OHy-Q",
+     "handle": "@trashkingstore",
+     "ly_do": "đã có TikTok @trashkingstore (Trash King Trash Smarter, 22700 follower, 1069 video)"
+    },
+    {
+     "cid": "UCWkEKD1KYYlnaDYY-ORu0SQ",
+     "handle": "@technicalworld545",
+     "ly_do": "đã có TikTok @technicalworld545 (Technical world, 103 follower, 52 video)"
+    },
+    {
+     "cid": "UCiVwt5yzXeyl4LYXLIHD-1A",
+     "handle": "@bushcraftideas-e9q",
+     "ly_do": "ít Shorts (1/60, cần >= 30)"
+    },
+    {
+     "cid": "UCBsp9Vhj8RCgo6NRrWkgkhA",
+     "handle": "@engineeringinsiders",
+     "ly_do": "video thường dưới 3000 view (trung vị 2100)"
+    },
+    {
+     "cid": "UCSgOvW_qa20F7LxNOpVpxTQ",
+     "handle": "@jjcraftandstyle",
+     "ly_do": "đã có TikTok @jjcraftandstyle (JJ CRAFT & STYLE - STORE, 7173 follower, 230 video)"
+    },
+    {
+     "cid": "UC5ezaYrzZpyItPSRG27MLpg",
+     "handle": "@popskids",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@popskids"
+    },
+    {
+     "cid": "UCkgdDBHO7zl3tWIjldQeK7g",
+     "handle": "@popsanime",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@pops.animeofficial"
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCyajvfqClyjC4pKQbyA59pA",
+     "handle": "@rvtravelvehicle",
+     "ten": "@rvtravelvehicle",
+     "sub": 297000,
+     "trung_vi": 35500,
+     "khac_de": "",
+     "diem": 7.5,
+     "ngach": "solo female RV camping",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại cảnh một cô gái làm các công việc chuẩn bị khi cắm trại xe RV trong trời mưa.",
+      "Video hiển thị chi tiết không gian bên trong và cách sử dụng xe RV."
+     ]
+    },
+    {
+     "cid": "UCZtfK-NmSYrCbm5UMDj3F6g",
+     "handle": "@mojocraftlife",
+     "ten": "@mojocraftlife",
+     "sub": 23200,
+     "trung_vi": 641500,
+     "khac_de": "Video sử dụng tiếng nước ngoài nhưng không cần nghe vẫn hiểu được nội dung.",
+     "diem": 6.5,
+     "ngach": "life hacks",
+     "de_gay": "",
+     "bang_chung": [
+      "Video thể hiện quá trình làm găng tay chống nhiệt từ vỏ kẹo, đúng với chủ đề mẹo vặt DIY.",
+      "Video thể hiện quá trình làm diêm chống nước bằng sơn móng tay, phù hợp với chủ đề mẹo vặt DIY."
+     ]
+    },
+    {
+     "cid": "UCzo1LuLdb9HXn5EQgK4rLNA",
+     "handle": "@creativeai-z9q",
+     "ten": "@creativeai-z9q",
+     "sub": 437000,
+     "trung_vi": 4800,
+     "khac_de": "",
+     "diem": 8.0,
+     "ngach": "plastic recycling crafts",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị quá trình nung chảy nắp chai nhựa và đổ khuôn thành đôi dép.",
+      "Video quay quá trình nung chảy nhựa nắp chai và đúc thành mô hình xe máy."
+     ],
+     "vuong_nhe": [
+      "view vừa (4600 mỗi bài)"
+     ]
+    },
+    {
+     "cid": "UCQqBMRTpeEcfkPYN-dQ2zdQ",
+     "handle": "@anvicuteart",
+     "ten": "@anvicuteart",
+     "sub": 645000,
+     "trung_vi": 247500,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "Cardboard DIY crafts",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hướng dẫn làm điện thoại bằng các tấm bìa carton và bút vẽ.",
+      "Video quay cận cảnh quá trình làm vòng tay thủ công DIY từ chỉ màu và cườm."
+     ]
+    },
+    {
+     "cid": "UCMLUHpqVwQ_Mio6o_YJPXFA",
+     "handle": "@craftyliciousart",
+     "ten": "@craftyliciousart",
+     "sub": 203000,
+     "trung_vi": 220500,
+     "khac_de": "",
+     "diem": 7.5,
+     "ngach": "miniature crafting ASMR",
+     "de_gay": "nhân vật thiếu nhi có hãng giữ bản quyền",
+     "bang_chung": [
+      "Video hướng dẫn làm bể cá mini bằng keo và nhựa trong suốt.",
+      "Video hiển thị quá trình tự tay làm các món ăn đồ chơi mini thủ công từ xốp nhũ và keo."
+     ]
+    },
+    {
+     "cid": "UCQbS_fuaSWc9e9m11rl6DRQ",
+     "handle": "@easydiyminiatures",
+     "ten": "@easydiyminiatures",
+     "sub": 744000,
+     "trung_vi": 3050,
+     "khac_de": "",
+     "diem": 7.0,
+     "ngach": "miniature DIY",
+     "de_gay": "nhân vật thiếu nhi có hãng giữ bản quyền",
+     "bang_chung": [
+      "Video quay cận cảnh quá trình mở hộp và lắp ráp một khẩu súng Desert Eagle tí hon, đúng với chủ đề làm đồ thủ công/miniature.",
+      "Video quay cận cảnh quá trình lắp ráp mô hình máy tính tí hon bằng giấy, phù hợp với chủ đề làm đồ thủ công không lộ mặt."
+     ],
+     "vuong_nhe": [
+      "view vừa (3700 mỗi bài)"
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UCQmQjouu14Le3R1pWEJamIQ",
+     "handle": "@vivida-xg",
+     "ten": "@vivida-xg",
+     "sub": null,
+     "trung_vi": 590500,
+     "khac_de": "",
+     "diem": 7.0,
+     "ngach": "marble run ASMR",
+     "de_gay": "",
+     "bang_chung": [
+      "Tôi thấy một quả bóng màu xanh lăn trên các đường ray kim loại và gỗ tạo ra âm thanh giai điệu.",
+      "Video hiển thị một viên bi lăn qua các nhạc cụ khác nhau tạo thành giai điệu."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UCHXsg_LpzSuo9cRZfdkp2lA",
+     "handle": "@uzigang2",
+     "ten": "@uzigang2",
+     "sub": null,
+     "trung_vi": 1050000,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "roblox story",
+     "de_gay": "Sử dụng tài sản đồ họa và nhân vật hoạt hình từ Roblox.",
+     "bang_chung": [
+      "Video hoạt hình Roblox kể về một gia đình đi du lịch biển với nhân vật chính tàng hình.",
+      "Video hoạt hình Roblox kể về cuộc đối đầu của người mẹ và học sinh lớn nhất trường."
+     ],
+     "ly_do": "Video sử dụng nhân vật hoạt hình nổi tiếng từ game Roblox nên có rủi ro bản quyền khi reup."
+    },
+    {
+     "cid": "UC18oTyJ-s45yBVQQw_9AoXg",
+     "handle": "@danko1764",
+     "ten": "@danko1764",
+     "sub": 500,
+     "trung_vi": 57000,
+     "khac_de": "",
+     "diem": 7.0,
+     "ngach": "aviation stunts",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại cảnh một người lái máy bay nhỏ trên không trung với góc quay POV.",
+      "Video ghi lại cảnh quay POV góc nhìn từ một chiếc máy bay siêu nhẹ tự chế bay trên bầu trời hoàng hôn."
+     ],
+     "ly_do": "đã có TikTok @_danko.k_ (124,200 follow)"
+    },
+    {
+     "cid": "UCuZWPVECBCO-WHacKtrmFAw",
+     "handle": "@indonesianarborist",
+     "ten": "@indonesianarborist",
+     "sub": 91500,
+     "trung_vi": 95000,
+     "khac_de": "Video không có lời bình hoặc nhạc nền, quay tại Indonesia thay vì Mỹ.",
+     "diem": 7.0,
+     "ngach": "tree trimming",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh người thợ đang cắt tỉa cành cây trên cao, phù hợp với các nội dung kỹ năng lao động đang phổ biến.",
+      "Video thể hiện kỹ năng cắt tỉa cây bằng máy cưa, phù hợp với chủ đề xây dựng/công việc tay chân."
+     ],
+     "ly_do": "đã có TikTok @indonesian_arborist (251,200 follow)"
+    },
+    {
+     "cid": "UCXD1GvNXnGB1A1r5ljXsUsw",
+     "handle": "@vssmax",
+     "ten": "@vssmax",
+     "sub": 298000,
+     "trung_vi": 62000,
+     "khac_de": "",
+     "diem": 7.0,
+     "ngach": "extreme eating",
+     "de_gay": "",
+     "bang_chung": [
+      "Nhân vật quay góc nhìn thứ nhất ăn gà tây và hạ cánh bằng dù.",
+      "Video POV ghi lại cảnh người nhảy dù tự tay chuẩn bị xúc xích và rau xanh trên không trung."
+     ],
+     "ly_do": "đã có TikTok @vss_max_official (206,200 follow)"
+    },
+    {
+     "cid": "UC4LvrpNXujjbGOS4RDvr41g",
+     "handle": "@fptbongdaofficial",
+     "ten": "@fptbongdaofficial",
+     "sub": null,
+     "trung_vi": 19000,
+     "khac_de": "Video sử dụng tiếng Việt và có watermark của đơn vị phát sóng tại Việt Nam, không phù hợp với đối tượng người xem Mỹ.",
+     "diem": 5.0,
+     "ngach": "bóng đá",
+     "de_gay": "Sử dụng bản quyền hình ảnh từ giải đấu lớn Premier League và có watermark của đơn vị phát sóng.",
+     "bang_chung": [
+      "Video ghi lại cảnh ghi bàn trong một trận đấu bóng đá của Manchester United.",
+      "Video quay cảnh thi đấu bóng đá chuyên nghiệp, phù hợp với chủ đề thể thao."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UCrExZRSLSCcZ2kEmdXxEd_A",
+     "handle": "@zuprank-r8s",
+     "ten": "@zuprank-r8s",
+     "sub": null,
+     "trung_vi": 395500,
+     "khac_de": "",
+     "diem": 7.5,
+     "ngach": "funny delivery moments",
+     "de_gay": "Sử dụng hình ảnh từ phim hoạt hình nổi tiếng của DreamWorks, có thể bị quét bản quyền nếu không chỉnh sửa đủ.",
+     "bang_chung": [
+      "Video tổng hợp các khoảnh khắc hài hước của nhân viên giao hàng đúng như yêu cầu về nội dung giải trí không cần lộ mặt.",
+      "Video hiển thị các đoạn cắt từ phim Kung Fu Panda với tiêu đề xếp hạng các khoảnh khắc hài hước."
+     ],
+     "ly_do": "Cảnh cắt từ phim hoặc chương trình truyền hình."
+    },
+    {
+     "cid": "UCTZfshAstC5XukpE3OY62Jg",
+     "handle": "@phimhaibinhminh",
+     "ten": "@phimhaibinhminh",
+     "sub": null,
+     "trung_vi": 20500,
+     "khac_de": "Không có tiếng Anh hoặc hình ảnh dễ hiểu hoàn toàn với người xem Mỹ.",
+     "diem": 5.0,
+     "ngach": "funny daily life",
+     "de_gay": "Cảnh cắt từ phim truyền hình dài tập Việt Nam có thể dính bản quyền.",
+     "bang_chung": [
+      "Video hiển thị cảnh nghệ sĩ Bình Trọng đang ở quê cùng người phụ nữ đang nhặt rau đậu.",
+      "Video ghi lại cảnh diễn xuất hài hước tình huống vợ chồng ghen tuông tại một quán hàng."
+     ],
+     "ly_do": "Video sử dụng tiếng nước ngoài (tiếng Việt) không có phụ đề tiếng Anh, không phù hợp cho khán giả Mỹ."
+    },
+    {
+     "cid": "UCy5Z57UyGbrnzmzK35nukOg",
+     "handle": "@saddamhussain-b6v9s",
+     "ten": "@saddamhussain-b6v9s",
+     "sub": 226,
+     "trung_vi": 20000,
+     "khac_de": "",
+     "diem": 6.0,
+     "ngach": "life hacks",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hướng dẫn quấn băng dính quanh chân để đi qua vùng bùn lầy.",
+      "Video cận cảnh cắt khoai tây bằng dao tạo âm thanh ASMR thư giãn."
+     ],
+     "ly_do": "đã có TikTok @survivalskills161224 (1,800,000 follow)"
+    }
+   ],
+   "ngoai_de": [],
+   "bai_hoc": {
+    "tom_tat": "Khảo sát YouTube Shorts cho thấy các nội dung thủ công, sáng tạo đồ vật, DIY và đời sống không lộ mặt đang thu hút lượng view cực khủng từ khán giả Mỹ. Nhiều kênh đạt hàng chục đến hàng trăm triệu view mỗi video và chưa có mặt trên TikTok, mở ra cơ hội lớn để tái sử dụng nội dung.",
+    "cong_thuc": [
+     {
+      "ten": "Thủ công và sáng tạo đồ vật (DIY & Craft)",
+      "vi_sao": "Nội dung trực quan, dễ hiểu bằng hình ảnh không cần tiếng, giữ chân người xem rất tốt với hàng triệu view.",
+      "vi_du": [
+       {
+        "id": "hm83noeK52I",
+        "ten": "DIY Realistic Grapes Craft #diy #viralshort #craft #fruits #trending #handmade #",
+        "view": 521175490
+       }
+      ]
+     },
+     {
+      "ten": "Trải nghiệm du lịch và xe cộ (RV & Camper)",
+      "vi_sao": "Khám phá không gian xe camper và du lịch cá nhân thu hút lượng view ổn định và cao.",
+      "vi_du": [
+       {
+        "id": "sH0rsZwslGA",
+        "ten": "Ford T8 camper car business travel version Ford T8 ford T8 camper car Shenyang F",
+        "view": 111184960
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "DIY miniature crafts - Kênh thủ công mô hình thu nhỏ với lượng view rất cao như DIY Cardboard House trung bình 9.3 triệu view.",
+     "Wood carving - Điêu khắc gỗ thủ công như kênh Vlad Carving đạt trung bình 1.4 triệu view.",
+     "Life hacks & creative crafts - Các mẹo vặt và sáng tạo đồ vật từ Mojo Craft."
+    ],
+    "nen_tranh": [
+     "Kênh công nghệ và kỹ thuật (Aviontra, Technical world) - Đã có mặt trên TikTok riêng, dễ bị trùng lặp.",
+     "Kênh Nam Á (World Art World, AshZeno Gadgets, Inaya creates) - Không phù hợp với tệp khán giả mục tiêu.",
+     "Kênh có logo hoặc dấu nền tảng khác (Vivida) - Vi phạm tiêu chuẩn nội dung."
+    ],
+    "so": {
+     "video": 176,
+     "kenh": 193,
+     "xem": 0,
+     "viec": 15
+    }
+   },
+   "kho_co": [],
+   "xong_luc": "2026-12-31T22:48:21"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "Lướt từ video đang nổ 31/12",
+   "trang_thai": "xong",
+   "luc": "2026-12-31 22:41:26",
+   "ket_qua": "Lướt từ 9 video đang nổ · Tìm 73 kênh · 13 kênh đã xét trước đây · 0 kênh đúng đề có sẵn trong kho · 9 kênh loại ngay vì số liệu chung · 7 kênh ít lượt xem · 1 kênh ít Shorts · 0 kênh khác kiểu · Loại trước khi xem 19 · Xem video 15 · Đề xuất 3 · Chỉ tham khảo 12 · Lệch đề 0 · Chưa kiểm được 0 · Chưa đọc được 0 · Chưa tới lượt 9",
+   "chay_luc": "2026-12-31T22:48:21",
+   "cap_nhat": "2026-12-31T22:55:51",
+   "ten_gon": "Lướt từ video đang nổ 31/12",
+   "hop_luat": true,
+   "nhan_xet": "Bắt đầu từ video đang lên view: 🔪🎋 Fast Sugarcane Stalk Chopping on a Wooden  · The Best Trap Mechanism from Luka Saw Part 1  · Easily Remove a sharkBite fitting with a piec · Surprising fence wash ! #pressurewashing #cle",
+   "tu_khoa": [],
+   "mam_no": [
+    {
+     "yt": "KEqdfdFspmE",
+     "kenh": "@work_factory-c2h",
+     "tang": 238862,
+     "ten": "🔪🎋 Fast Sugarcane Stalk Chopping on a Wooden Block Using a Cleaver #shorts"
+    },
+    {
+     "yt": "2b29MlpwAug",
+     "kenh": "@notoolgenius",
+     "tang": 228781,
+     "ten": "The Best Trap Mechanism from Luka Saw Part 1 #lifehack #diy #experiements #youtu"
+    },
+    {
+     "yt": "-S2YTv9LBeg",
+     "kenh": "@irfanfarid",
+     "tang": 58847,
+     "ten": "Easily Remove a sharkBite fitting with a piece of PEX. #shorts"
+    },
+    {
+     "yt": "6a2aB3Nw0mE",
+     "kenh": "@petersonspressurewashingfl",
+     "tang": 56177,
+     "ten": "Surprising fence wash ! #pressurewashing #cleanwithpetersons #shorts #beforeanda"
+    },
+    {
+     "yt": "69nGxNc21Zk",
+     "kenh": "@aisebutter",
+     "tang": 55719,
+     "ten": "Polish SPAP in Kosovo 🇵🇱 #shorts #police #military"
+    },
+    {
+     "yt": "V_AK3u7a8nw",
+     "kenh": "@bearded_dragon_hacks",
+     "tang": 55525,
+     "ten": "From Rough to Smooth Bearded Dragon Shedding Sounds #SmoothDragon #SheddingSeaso"
+    },
+    {
+     "yt": "DXAuhA2O4m8",
+     "kenh": "@mrsulo",
+     "tang": 41651,
+     "ten": "Building a Hidden Underground Cave Shelter | Wilderness Adventure ASMR"
+    },
+    {
+     "yt": "6yH--znkYTg",
+     "kenh": "@holz-stille",
+     "tang": 40676,
+     "ten": "How to Create a Perfect Row of Tacks on Upholstered Furniture! #shorts"
+    },
+    {
+     "yt": "9LwtY2lNaV4",
+     "kenh": "@prankboom-d4i",
+     "tang": 35114,
+     "ten": "#trend"
+    }
+   ],
+   "de_bai": "Các kiểu Shorts mà YouTube đưa cho người xem Mỹ ngay sau những video đang nổ trên nick của mình. Chủ đề nào cũng được, xem hiểu bằng hình hoặc tiếng Anh.",
+   "thong_ke": {
+    "loai_so_bo": 9,
+    "it_view": 7,
+    "it_bai": 1,
+    "loai_tieu_de": 0,
+    "loi_do": 0,
+    "ly_do_do": {},
+    "thieu_dai": 0,
+    "chua_do_dai": 0,
+    "vidiq_do": 0,
+    "ung_vien": 73,
+    "da_biet": 13,
+    "co_san": 0,
+    "chua_xet": 9,
+    "loai_som": 19,
+    "vidiq": 0,
+    "vidiq_dat": 0,
+    "da_xet": 15,
+    "dat": 3,
+    "tham_khao": 12,
+    "lech": 0,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 7
+   },
+   "bo_vi": [],
+   "loai_som": [
+    {
+     "cid": "UCJWQl2kwkBwFMcdi8mnbntA",
+     "handle": "@Quickdvice",
+     "ly_do": "đã có TikTok @quickdvice (Quickdvice, 7 follower, 14 video)"
+    },
+    {
+     "cid": "UCrqDOanWUSGYLBD9oy_AKTA",
+     "handle": "@allsidespressurewashing",
+     "ly_do": "đã có TikTok @allsidespressurewashing (All Sides Pressure Washing, 463500 follower, 401 video)"
+    },
+    {
+     "cid": "UCJe3rQQ2eQ9xkZZK9ZpaOsA",
+     "handle": "@IamCharmieMedia",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@officialymttw?_r=1&_t=ZS-97VgwahdLoP"
+    },
+    {
+     "cid": "UCaWE1A2cUaQKomMrkG6sqIQ",
+     "handle": "@Staminagear",
+     "ly_do": "đã có TikTok @staminagear (StaminaGear, 14000 follower, 23 video)"
+    },
+    {
+     "cid": "UCqkrWqUmtxY7UOIaaUYg_4w",
+     "handle": "@tipsintelligent2605",
+     "ly_do": "đã có TikTok @tipsintelligent2605 (tipsintelligent2605, 85 follower, 28 video)"
+    },
+    {
+     "cid": "UC7IzNUuFfF22uJDEDJCqGeQ",
+     "handle": "@giadungviet-b1r",
+     "ly_do": "đã có TikTok @giadungviet (Gia Dụng Tiện ích 5551, 25 follower, 175 video)"
+    },
+    {
+     "cid": "UCrKcLa3NFPvC9BO2RlG2nHQ",
+     "handle": "@ProtectaPet",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com%2F%40protectapetofficial"
+    },
+    {
+     "cid": "UCma7cEqmpyT_z_FNslUDRDA",
+     "handle": "@khoislife",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@khoislife?lang=de-DE&is_copy_url=1&is_from_webapp=v2"
+    },
+    {
+     "cid": "UCbyqvaKvqz6u6IgfwqYEm8Q",
+     "handle": "@allstarsteven",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@allstarsteven"
+    },
+    {
+     "cid": "UCawOj7nVgnkTd4KKd-FsuVg",
+     "handle": "@interestingasfckhowtos",
+     "ly_do": "đã có TikTok @interestingasfckhowtos (Gardening HOW TOs, 190 follower, 17 video)"
+    },
+    {
+     "cid": "UC5QESDRf1F0v1Ig8KHpCVCQ",
+     "handle": "@peakzmotivation",
+     "ly_do": "đã có TikTok @peakzmotivation (Peakz, 578400 follower, 966 video)"
+    },
+    {
+     "cid": "UCeUN_lUpTdSF8sV6OoBh8wg",
+     "handle": "@zooderloopers",
+     "ly_do": "đã có TikTok @zooderloopers (zooder loopers, 155800 follower, 250 video)"
+    },
+    {
+     "cid": "UCW5WULq1M4PSgjWLxUW9K8Q",
+     "handle": "@1phuttrithucofficial",
+     "ly_do": "đã có TikTok @1phuttrithucofficial (Ghiền Săn Deal VN, 110 follower, 15 video)"
+    },
+    {
+     "cid": "UCsWD52JLgK0TKKel2Tpc9uA",
+     "handle": "@gruhbology",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@gruhbology"
+    },
+    {
+     "cid": "UCUWCJKn296tvjt5sif5DVjQ",
+     "handle": "@ShackCentral",
+     "ly_do": "đã có TikTok @shackcentral (ShackCentral, 12 follower, 43 video)"
+    },
+    {
+     "cid": "UCy7Krej7EpMbBJ4yxYR-Uzw",
+     "handle": "@DarkLightTh",
+     "ly_do": "đã có TikTok @darklightth (Dark Light, 13200 follower, 40 video)"
+    },
+    {
+     "cid": "UCnJ4_k4JY_O45NdJHoLxjJA",
+     "handle": "@focusonthefamily",
+     "ly_do": "đã có TikTok @focusonthefamily (Focus on the Family, 9731 follower, 297 video)"
+    },
+    {
+     "cid": "UCoMbfk5CY5Biiuc4t-79AxA",
+     "handle": "@rollerbearding",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@rollerbearding"
+    },
+    {
+     "cid": "UCUe_zt9Vgvp9clVu5DDe5eQ",
+     "handle": "@TheZephTV",
+     "ly_do": "đã có TikTok @thezephtv (thezephtv, 846 follower, 186 video)"
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCZfckb-Pc7qpmZIiWexhDvg",
+     "handle": "@Hy-Ideas-tech",
+     "ten": "@Hy-Ideas-tech",
+     "sub": 55700,
+     "trung_vi": 75000,
+     "khac_de": "",
+     "diem": 7.5,
+     "ngach": "winter survival shelter building",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại cảnh một người đàn ông xây dựng nơi trú ẩn bằng đá để chống chọi với bão tuyết.",
+      "Toi thay mot nguoi dan ong sua sang lai trailer cu de sinh ton trong mua dong."
+     ]
+    },
+    {
+     "cid": "UC6fI76oTpVWegUPnsQl8KNA",
+     "handle": "@BuiltDifAnimation",
+     "ten": "@BuiltDifAnimation",
+     "sub": 1960,
+     "trung_vi": 3250,
+     "khac_de": "",
+     "diem": 8.0,
+     "ngach": "kiến trúc lịch sử",
+     "de_gay": "",
+     "bang_chung": [
+      "Tôi đã xem video hoạt hình 3D về quá trình xây dựng mái vòm của nhà thờ Florence.",
+      "Video hoạt hình 3D minh họa cách người Ba Tư xưa xây dựng tháp gió làm mát không cần điện."
+     ],
+     "vuong_nhe": [
+      "ít bài (36 Shorts)",
+      "view vừa (3200 mỗi bài)"
+     ]
+    },
+    {
+     "cid": "UCJMT_SYL2A7JKbsrMNVqk9w",
+     "handle": "@FamousNewNew",
+     "ten": "@FamousNewNew",
+     "sub": 604000,
+     "trung_vi": 5450,
+     "khac_de": "",
+     "diem": 7.5,
+     "ngach": "prank bus money",
+     "de_gay": "",
+     "bang_chung": [
+      "Cảnh quay POV một người cầm bí ngô chứa tiền thử lòng hành khách trên xe buýt ở Mỹ.",
+      "Video ghi lại cảnh một nữ y tá chơi khăm đồng nghiệp nam bằng bóng bay chứa bột mì trong văn phòng."
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UCQFEJGj8_A8lmDMSo-rcvnw",
+     "handle": "@BealeWeasley-8S",
+     "ten": "@BealeWeasley-8S",
+     "sub": null,
+     "trung_vi": 1100000,
+     "khac_de": "",
+     "diem": 8.0,
+     "ngach": "movie scenes",
+     "de_gay": "Trích đoạn phim từ hãng lớn có thể gặp vấn đề bản quyền.",
+     "bang_chung": [
+      "Xem được các cảnh trích từ phim The Gentlemen với các màn đối đầu hài hước và căng thẳng.",
+      "Video chiếu các phân cảnh nhân vật nam trong phim trả đũa những tình huống bực bội ở nơi công cộng."
+     ],
+     "ly_do": "Cảnh cắt từ phim hoặc chương trình truyền hình."
+    },
+    {
+     "cid": "UC-U6hnCuuhVGHdkCJ--NfgA",
+     "handle": "@TheWoofWorldTV",
+     "ten": "@TheWoofWorldTV",
+     "sub": 1890000,
+     "trung_vi": 613500,
+     "khac_de": "",
+     "diem": 7.5,
+     "ngach": "dog rescue and friendship",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị hai chú chó trong nhà với chú pitbull sợ hãi và chú golden retriever đến gần làm quen.",
+      "Video quay cận cảnh một chú chó nhỏ dính đầy bùn đất chạy lăng xăng trên sàn nhà."
+     ],
+     "ly_do": "đã có TikTok @woofworld32 (29,700 follow)"
+    },
+    {
+     "cid": "UCVybgKWJMHz0_hyl4aNONhQ",
+     "handle": "@SKYNICWILD",
+     "ten": "@SKYNICWILD",
+     "sub": 88200,
+     "trung_vi": 148500,
+     "khac_de": "",
+     "diem": 8.0,
+     "ngach": "bushcraft survival skills",
+     "de_gay": "",
+     "bang_chung": [
+      "Tôi thấy cô gái cắt khúc gỗ, cột dây và nhóm lửa trên tuyết để đun nước.",
+      "Video hiển thị cách làm mồi lửa bằng vaseline và bông gòn đúng chủ đề sinh tồn ngoài trời."
+     ],
+     "ly_do": "đã có TikTok @skynic_wild (70,000 follow)"
+    },
+    {
+     "cid": "UCRmfbkYDdlH0vwvjjNpbY3g",
+     "handle": "@SakiGoesPlaces",
+     "ten": "@SakiGoesPlaces",
+     "sub": null,
+     "trung_vi": 41500,
+     "khac_de": "",
+     "diem": 6.0,
+     "ngach": "travel destinations",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị các cảnh quay danh lam thắng cảnh và địa điểm kỳ lạ trên thế giới.",
+      "Video hiển thị các địa điểm du lịch nổi tiếng trên mạng xã hội so với thực tế."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UC5d5X56T1s1zwgI-VbX3Tkw",
+     "handle": "@HoopsByBallislife",
+     "ten": "@HoopsByBallislife",
+     "sub": null,
+     "trung_vi": 10000,
+     "khac_de": "",
+     "diem": 7.0,
+     "ngach": "basketball highlights",
+     "de_gay": "Video có chứa logo của Ballislife ở góc màn hình.",
+     "bang_chung": [
+      "Video ghi lại cảnh cầu thủ bóng rổ Mikey Williams thi đấu và thực hiện các pha úp rổ.",
+      "Video ghi lại các pha bóng rổ nữ nổi bật của học sinh trung học."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UC6724KrlIB9fsWXTdmOfriw",
+     "handle": "@Amit_Biker",
+     "ten": "@Amit_Biker",
+     "sub": null,
+     "trung_vi": 1950000,
+     "khac_de": "",
+     "diem": 5.5,
+     "ngach": "funny kid encounter",
+     "de_gay": "Video có trẻ em ngoài đời thực làm nhân vật chính.",
+     "bang_chung": [
+      "Người đi xe máy gặp nhóm trẻ em cầm đầu lâu động vật ở vùng quê.",
+      "Video ghi lại cảnh tay đua Marc Marquez ăn mừng và những vòng đua cuối trong MotoGP."
+     ],
+     "ly_do": "Video chứa cảnh quay trẻ em ngoài đời thực có thể gây phản cảm hoặc nguy hiểm."
+    },
+    {
+     "cid": "UCHcWIp_7HdTlBAYUMAl1V_w",
+     "handle": "@mdscae",
+     "ten": "@mdscae",
+     "sub": null,
+     "trung_vi": 141000,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "phim ngan hai huoc",
+     "de_gay": "Doan phim cat tu phim truyen hinh co the co van de ban quyen.",
+     "bang_chung": [
+      "Video ghi lai canh mot nguoi dan ong di mua hang giup do nguoi khac va gay ra nhieu tinh det hai huoc.",
+      "Video trích đoạn phim có nam nữ nhân vật trò chuyện về ý nghĩa cuộc sống."
+     ],
+     "ly_do": "Cảnh cắt từ phim hoặc chương trình truyền hình."
+    },
+    {
+     "cid": "UCoQXRgrmNF9zIVdgMLmQJiQ",
+     "handle": "@cutodds2763",
+     "ten": "@cutodds2763",
+     "sub": null,
+     "trung_vi": 288500,
+     "khac_de": "",
+     "diem": 7.0,
+     "ngach": "movies",
+     "de_gay": "Sử dụng cảnh phim bản quyền từ loạt phim James Bond nổi tiếng.",
+     "bang_chung": [
+      "Xem được các đoạn cắt từ các phim James Bond khác nhau và tên các diễn viên xuất hiện trên màn hình.",
+      "Video hiển thị các cảnh phim có các diễn viên nổi tiếng hóa thân thành giới tính khác kèm tiêu đề Actors Who Played Different Genders."
+     ],
+     "ly_do": "Cảnh cắt từ phim hoặc chương trình truyền hình."
+    },
+    {
+     "cid": "UCJn4UelNRIVs4SogjbzNMQQ",
+     "handle": "@WoodAH0287",
+     "ten": "@WoodAH0287",
+     "sub": 141000,
+     "trung_vi": 14000,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "woodworking carpentry",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cận cảnh thợ mộc đo đạc, vạch dấu và bắt vít khung gỗ làm mái nhà.",
+      "Video hiển thị quy trình đo, cắt và lắp ráp thanh gỗ làm góc mộc."
+     ],
+     "ly_do": "đã có TikTok @ajihid (86,800 follow)"
+    },
+    {
+     "cid": "UCEczWco28OE6TnENPQKYrbg",
+     "handle": "@sir_gronk",
+     "ten": "@sir_gronk",
+     "sub": null,
+     "trung_vi": 142500,
+     "khac_de": "",
+     "diem": 4.0,
+     "ngach": "parenting humor",
+     "de_gay": "Có hình ảnh trẻ em thực tế tham gia vào tình huống nguy hiểm.",
+     "bang_chung": [
+      "Video POV người bố đưa đồ uống và lựu đạn cho trẻ nhỏ.",
+      "Video ghi lại cảnh một em bé chạy đến với bà và bị bà lừa bóng cực kỳ hài hước."
+     ],
+     "ly_do": "Video chứa nội dung nguy hiểm liên quan đến trẻ em cầm lựu đạn giả/thật."
+    },
+    {
+     "cid": "UCgkVTK08_FY_sqp58B-M0cg",
+     "handle": "@Hidden_Mechanic",
+     "ten": "@Hidden_Mechanic",
+     "sub": 38100,
+     "trung_vi": 74000,
+     "khac_de": "",
+     "diem": 8.0,
+     "ngach": "3D animation facts",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hoạt hình 3D mô phỏng quy trình bơm và trộn kem đánh răng, khớp hoàn toàn với nội dung DIY và mẹo vặt.",
+      "Video mô phỏng 3D cách hoạt động của ống phát sáng glow stick từ cấu tạo bên trong đến phản ứng hóa học."
+     ],
+     "ly_do": "đã có TikTok @hiddenmechanicer (15,600 follow)"
+    },
+    {
+     "cid": "UCdrbSpYUqqlCZhVDlt2E-7A",
+     "handle": "@AllovexYT",
+     "ten": "@AllovexYT",
+     "sub": null,
+     "trung_vi": 39500,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "prank/social experiment",
+     "de_gay": "Video có trẻ em làm chủ đề chính dễ bị giới hạn kiểm duyệt.",
+     "bang_chung": [
+      "Video ghi lại cảnh một cô gái chặn và chất vấn một người đàn ông đi đường.",
+      "Video ghi lại cảnh một ông bố và cô con gái nhỏ cùng bị phạt đứng úp mặt vào tường theo yêu cầu của người mẹ."
+     ],
+     "ly_do": "Video có chứa hình ảnh phạt trẻ em đứng úp mặt vào tường không phù hợp."
+    }
+   ],
+   "ngoai_de": [],
+   "kho_co": [],
+   "xong_luc": "2026-12-31T22:55:51"
   }
  ]
 }

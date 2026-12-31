@@ -99407,6 +99407,50 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=cl76lTLTjbA",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 5,
+    "cat_phim_tv": false,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "xây chỗ trú ẩn mùa đông / bushcraft",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "Người đàn ông chui vào hốc đá giữa núi tuyết để tìm nơi trú ẩn.",
+    "goi_y_caption": "Building a cozy rock shelter beneath frozen cliffs #survival #bushcraft #winter",
+    "ly_do": "Cảnh quay sinh tồn thực tế, không có watermark hay vi phạm, phù hợp đăng lại lên TikTok.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Video quay cảnh một người đàn ông xếp đá xây nơi trú ẩn dưới vách đá và nhóm lửa giữa núi tuyết, đúng với chủ đề kỹ năng đi rừng sinh tồn.",
+    "khac_de": "",
+    "url": "https://www.youtube.com/watch?v=c20KerG9k68",
+    "nguon": "agy_neon"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 6,
+    "cat_phim_tv": false,
+    "chu_de_lon": "sinh ton / cau ca",
+    "ngach_nho": "bushcraft / cave shelter",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "A sudden snowstorm forced him into this tiny rock cave",
+    "goi_y_caption": "Turning a tiny rock cave into a warm survival shelter in a snowstorm",
+    "ly_do": "Video sinh tồn quay thật, không có watermark hay nội dung vi phạm, dễ hiểu khi xem hình.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "da_xem_duoc": true,
+    "dung_chu_de": true,
+    "bang_chung": "Video quay một người đàn ông tìm hang đá giữa núi, đào rộng bên trong, xếp đá chắn gió và nhóm lửa sưởi ấm, đúng chủ đề kỹ năng đi rừng.",
+    "khac_de": "",
+    "url": "https://www.youtube.com/watch?v=30aR8Ab31W4",
+    "nguon": "agy_neon"
    }
   ],
   "luc": "2026-12-31T22:52:15",
@@ -99439,7 +99483,10 @@
     "7 Months Later Returning to My Hidden Winter Survival Shelter in the Forest by @ramizinthe",
     "He Found a Mysterious Cabin Built Inside a Cliff and Spent the Night by @ForestHobby_",
     "Trapped in a Brutal Blizzard With His Dog! Building a Cozy Rock Shelter by @mrsulo",
-    "Returning to His Forgotten Forest Cabin After Finding It Locked by @Woodland_Craft_by_Alex"
+    "Returning to His Forgotten Forest Cabin After Finding It Locked by @Woodland_Craft_by_Alex",
+    "Buried in a −27°C Blizzard! Alone in a Hot Tent Facing the Brutal Winter by @wildcampp",
+    "A Hidden Rock Shelter Became His Only Refuge in the Winter Storm by @DawidOutdoorAdventure",
+    "A Hidden Cave Between Giant Rocks Became His Winter Refuge by @nazaricamping"
    ],
    "trung_vi_chung": 52000,
    "ngon_ngu": "en",
@@ -104104,6 +104151,40 @@
     "ly_do_gay": "",
     "url": "https://www.youtube.com/watch?v=_wiP1AQRWBs",
     "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "astronomy facts",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "On December 24, something special will happen with the Moon.",
+    "goi_y_caption": "Mark your calendars for this rare lunar event! 🌕✨ #space #astronomy #moon #supermoon #sciencefacts",
+    "ly_do": "Nội dung khoa học thú vị, hình ảnh minh họa trực quan, dễ thu hút người xem quan tâm đến thiên văn học.",
+    "de_gay": false,
+    "ly_do_gay": "",
+    "url": "https://www.youtube.com/watch?v=WWvLdHs0tUw",
+    "nguon": "gemini_api"
+   },
+   {
+    "dat": true,
+    "diem_tiem_nang_fl": 8,
+    "cat_phim_tv": false,
+    "chu_de_lon": "khoa hoc / su that",
+    "ngach_nho": "space facts",
+    "kieu_noi_dung": "faceless_visual",
+    "can_nghe_loi": false,
+    "co_watermark": false,
+    "vi_pham": [],
+    "hook_3s": "What if Earth and Jupiter collide?",
+    "goi_y_caption": "What would happen if Earth and Jupiter collided? 🌍💥🪐 #space #science #universe #astronomy #whatif",
+    "ly_do": "Nội dung về vũ trụ luôn thu hút sự tò mò và có tiềm năng lan tỏa cao trên TikTok.",
+    "url": "https://www.youtube.com/watch?v=EGr1P9fk2ks",
+    "nguon": "gemini_api"
    }
   ],
   "luc": "2026-12-31T22:59:29"
@@ -104292,17 +104373,17 @@
   "dat": true,
   "diem": 7.0,
   "chu_de_lon": "meo vat / DIY",
-  "ngach_nho": "survival life hacks",
+  "ngach_nho": "survival hacks",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Lam diem tich hop chong nuoc cho diem",
-  "goi_y_caption": "Meo sinh ton lam diem chong nuoc cuc hay! #survival #diy #lifehacks",
-  "ly_do": "Video huong dan lam meo vat sinh ton truc quan, de hieu va phu hop tai len TikTok.",
+  "hook_3s": "Lam diem diêm chong nuoc de di sinh ton",
+  "goi_y_caption": "Meo lam diêm chong nuoc cuc hay cho chuyen di phuot!",
+  "ly_do": "Video meo vat lam diêm chong nuoc thuc te, hap dan va khong co vi pham.",
   "gemini4": null,
   "nguoi_my": {
    "diem": 1.0,
-   "ly_do": "Các bình luận chủ yếu là tiếng Việt, tiếng Hin-đi, tiếng Tây Ban Nha và Ả Rập, hoàn toàn không có dấu hiệu khán giả Mỹ.",
+   "ly_do": "Các bình luận chủ yếu dùng tiếng Hindi, Bengali, Tây Ban Nha và tiếng Ả Rập, không có dấu hiệu của khán giả Mỹ.",
    "so_bl": 20
   },
   "khac_de": "",
@@ -104380,7 +104461,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-31T22:32:05"
+  "luc": "2026-12-31T22:32:50"
  },
  "UCVMtxlZI5x2ZQiKoZ5oXulA": {
   "cid": "UCVMtxlZI5x2ZQiKoZ5oXulA",
@@ -104389,13 +104470,13 @@
   "dat": true,
   "diem": 5.5,
   "chu_de_lon": "meo vat / DIY",
-  "ngach_nho": "",
+  "ngach_nho": "foot cleaning life hack",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Boy walking through mud in flip-flops",
-  "goi_y_caption": "Simple monsoon life hack using duct tape! 🌧️🛠️",
-  "ly_do": "Video hướng dẫn mẹo DIY thực tế và thú vị, phù hợp để phát triển kênh TikTok.",
+  "hook_3s": "Boy walking in mud with sandals",
+  "goi_y_caption": "Genius monsoon survival hack using tape!",
+  "ly_do": "Video hướng dẫn mẹo làm giày chống bùn đơn giản và thú vị.",
   "gemini4": null,
   "nguoi_my": {
    "diem": null,
@@ -104479,7 +104560,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-31T22:32:14"
+  "luc": "2026-12-31T22:33:00"
  },
  "UCNi4kbRS3TXTOiVIdp2vrMA": {
   "cid": "UCNi4kbRS3TXTOiVIdp2vrMA",
@@ -104544,16 +104625,16 @@
   "cid": "UCv0DXgVW2lIM7QyrksKgxng",
   "handle": "@Rsanshorts",
   "ten": "Rsan shorts",
-  "dat": false,
+  "dat": true,
   "diem": 6.0,
   "chu_de_lon": "do an",
-  "ngach_nho": "candy opening ASMR",
+  "ngach_nho": "candy unboxing",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Mở hộp kẹo hình viên thuốc có kẹo bên trong",
-  "goi_y_caption": "Unboxing these fun candy capsules! 💊🍬 #shorts #candy #candyopening",
-  "ly_do": "Ngách dễ gãy: Sử dụng đồ chơi có thể liên quan đến bản quyền thương hiệu trẻ em.",
+  "hook_3s": "The video starts with a hand interacting with colorful toy capsules and candy on a green surface, immediately creating curiosity.",
+  "goi_y_caption": "Which color would you pick? 💊🍬 #candy #asmr #satisfying #toys #shorts",
+  "ly_do": "Video có nội dung mở đồ chơi và kẹo bắt mắt, phù hợp với thị hiếu người xem trên TikTok.",
   "gemini4": null,
   "nguoi_my": {
    "diem": null,
@@ -104561,7 +104642,7 @@
    "so_bl": 3
   },
   "khac_de": "",
-  "de_gay": "Sử dụng đồ chơi có thể liên quan đến bản quyền thương hiệu trẻ em.",
+  "de_gay": "",
   "luat": 2812,
   "videos": [
    {
@@ -104635,22 +104716,22 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-31T22:32:28"
+  "luc": "2026-12-31T22:33:30"
  },
  "UC9e-SLZP_RkGw2je8n67u9A": {
   "cid": "UC9e-SLZP_RkGw2je8n67u9A",
   "handle": "@Wirecora",
   "ten": "Wirecora",
   "dat": true,
-  "diem": 6.5,
+  "diem": 7.0,
   "chu_de_lon": "xe / may moc",
-  "ngach_nho": "xe máy và kỹ thuật",
+  "ngach_nho": "motorcycle safety",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "So sánh trực quan giữa hệ thống phanh có ABS và không có ABS khi gặp chướng ngại vật.",
-  "goi_y_caption": "Sự khác biệt cực kỳ rõ ràng giữa có ABS và không có ABS! 🏍️💨",
-  "ly_do": "Video mô phỏng trực quan hấp dẫn, dễ hiểu và thu hút người xem từ giây đầu tiên.",
+  "hook_3s": "Visual comparison of ABS vs non-ABS braking performance.",
+  "goi_y_caption": "ABS vs No ABS: See the difference for yourself! 🏍️🛑 #motorcycle #safety #abs #brakes #tech",
+  "ly_do": "Video minh họa trực quan và dễ hiểu về tác dụng của phanh ABS trên xe máy, rất phù hợp để chia sẻ trên TikTok.",
   "gemini4": null,
   "nguoi_my": {
    "diem": null,
@@ -104730,7 +104811,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-31T22:32:39"
+  "luc": "2026-12-31T22:33:44"
  },
  "UCm2SNIb2D5aGZDCBdHenCxA": {
   "cid": "UCm2SNIb2D5aGZDCBdHenCxA",
@@ -104739,17 +104820,17 @@
   "dat": true,
   "diem": 6.0,
   "chu_de_lon": "meo vat / DIY",
-  "ngach_nho": "life hacks",
+  "ngach_nho": "life hack washing hands",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "The video starts immediately with a visual demonstration of cleaning hands with shampoo in a natural water source.",
-  "goi_y_caption": "Did you know you could do this? 🧼✨ #lifehacks #camping #survival #cleanhands #outdoors",
-  "ly_do": "Video có nội dung mẹo vặt đơn giản, dễ hiểu và không vi phạm các quy định về nội dung.",
+  "hook_3s": "Người đàn ông dùng dầu gội để làm sạch vết mực trên tay.",
+  "goi_y_caption": "Cách đơn giản để tẩy sạch vết mực bám trên tay #diy #lifehack #tips",
+  "ly_do": "Video trực quan, ngắn gọn, phù hợp đăng lại trên TikTok để thu hút tương tác.",
   "gemini4": null,
   "nguoi_my": {
-   "diem": 2.0,
-   "ly_do": "Các bình luận chủ yếu sử dụng tiếng Ả Rập, tiếng Hindi và tiếng Anh bồi, không có dấu hiệu đặc trưng của người dùng Mỹ.",
+   "diem": 1.0,
+   "ly_do": "Các bình luận chủ yếu sử dụng tiếng Hindi, tiếng Ả Rập và tiếng Anh bập bẹ không rõ vùng miền.",
    "so_bl": 9
   },
   "khac_de": "",
@@ -104825,22 +104906,22 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-31T22:33:07"
+  "luc": "2026-12-31T22:34:12"
  },
  "UCwUapK5kTZDNlAZxBmoEgLA": {
   "cid": "UCwUapK5kTZDNlAZxBmoEgLA",
   "handle": "@WildRunCrazyW4R",
   "ten": "WildRun Crazy",
-  "dat": true,
-  "diem": 5.5,
+  "dat": false,
+  "diem": 4.5,
   "chu_de_lon": "meo vat / DIY",
-  "ngach_nho": "life hacks",
+  "ngach_nho": "cleaning dirty objects",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Cleaning a dirty snack package in a muddy puddle.",
-  "goi_y_caption": "Would you eat this? 😅 #lifehacks #survival #camping #outdoors #snack",
-  "ly_do": "Nội dung là một mẹo vặt đơn giản, dễ hiểu và không vi phạm các tiêu chuẩn cộng đồng.",
+  "hook_3s": "Nhặt gói snack bẩn dưới bùn",
+  "goi_y_caption": "Tìm thấy bất ngờ dưới bùn! 😲",
+  "ly_do": "Video dơ bẩn và nội dung nhàm chán, không phù hợp để giữ chân người xem TikTok Mỹ.",
   "gemini4": null,
   "nguoi_my": {
    "diem": null,
@@ -104920,22 +105001,22 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-31T22:33:16"
+  "luc": "2026-12-31T22:34:24"
  },
  "UC60OOI6oMyuK8Wjw4PA6tAg": {
   "cid": "UC60OOI6oMyuK8Wjw4PA6tAg",
   "handle": "@AlphaZoneX-g5A",
   "ten": "Alpha Zone X",
   "dat": true,
-  "diem": 5.5,
-  "chu_de_lon": "meo vat / DIY",
-  "ngach_nho": "life hacks",
+  "diem": 5.0,
+  "chu_de_lon": "sinh ton / cau ca",
+  "ngach_nho": "bushcraft",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "The video starts with a dirty snack bag being pulled out of mud, immediately creating curiosity about what happens next.",
-  "goi_y_caption": "Cleaning hack you didn't know you needed! 🧼✨ #lifehacks #cleaninghacks #satisfying #smartideas",
-  "ly_do": "Video có nội dung mẹo vặt thú vị, dễ thu hút người xem trên TikTok mà không vi phạm chính sách.",
+  "hook_3s": "Lấy gói snack bị bẩn dưới bùn lên rửa sạch",
+  "goi_y_caption": "Survival skill in the wild #survival #bushcraft",
+  "ly_do": "Video ngắn nội dung sinh tồn và mẹo vặt, không vi phạm chính sách.",
   "gemini4": null,
   "nguoi_my": {
    "diem": null,
@@ -105017,22 +105098,22 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-31T22:33:41"
+  "luc": "2026-12-31T22:34:32"
  },
  "UCuupBcaupcF7auRJ9tZ3NWw": {
   "cid": "UCuupBcaupcF7auRJ9tZ3NWw",
   "handle": "@WildCoreFact",
   "ten": "WildCoreFacts",
-  "dat": true,
-  "diem": 7.5,
+  "dat": false,
+  "diem": 4.0,
   "chu_de_lon": "khoa hoc / su that",
   "ngach_nho": "ocean facts",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Những thợ lặn bị cuốn vào dòng nước xiết mạnh dưới lòng đại dương.",
-  "goi_y_caption": "Cảm giác thật đáng sợ khi đối mặt với dòng nước xiết dưới đáy biển sâu. #ocean #scary #diving",
-  "ly_do": "Video khoa học tự nhiên về hiểm họa lặn biển có hình ảnh trực quan và chú thích hấp dẫn, phù hợp đăng kênh faceless.",
+  "hook_3s": "Video mở đầu bằng cảnh thợ lặn gặp dòng nước xiết nguy hiểm dưới đại dương.",
+  "goi_y_caption": "What happens when you get caught in a downcurrent? 🌊 #ocean #scuba #diving #scary",
+  "ly_do": "Video ghi lại hành động đùa giỡn nguy hiểm với động vật hoang dã, không phù hợp để reup tài khoản.",
   "gemini4": null,
   "nguoi_my": {
    "diem": 8.0,
@@ -105116,14 +105197,14 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-31T22:33:58"
+  "luc": "2026-12-31T22:34:56"
  },
  "UCodH2csrtlZdQt5HO4MK2vw": {
   "cid": "UCodH2csrtlZdQt5HO4MK2vw",
   "handle": "@NichAdventureOutside",
   "ten": "Nich Adventure Outside",
   "dat": false,
-  "diem": 3.5,
+  "diem": 4.5,
   "chu_de_lon": "me va be",
   "ngach_nho": "kids playing outdoors",
   "faceless": true,
@@ -105131,13 +105212,13 @@
   "vi_pham": [
    "humiliating or dangerous footage of real children"
   ],
-  "hook_3s": "Em bé chạy ra sân và nhặt quả ngọt lên chơi.",
-  "goi_y_caption": "Survival skills with candy and fun outdoor moments!",
-  "ly_do": "Video có trẻ em làm nhân vật chính nguy hiểm hoặc nhạy cảm nên không phù hợp.",
+  "hook_3s": "Cô gái phát hiện con bọ cạp trên quả cầu gai và tìm găng tay bảo vệ.",
+  "goi_y_caption": "Smart survival trick in the forest! #bushcraft #survival #outdoors",
+  "ly_do": "Video có nội dung trẻ em thực hiện các hành động nguy hiểm như ăn đồ vật không rõ nguồn gốc và chơi với đất cát không đảm bảo vệ sinh.",
   "gemini4": null,
   "nguoi_my": null,
   "khac_de": "",
-  "de_gay": "Video có sự tham gia của trẻ em nhỏ làm chủ đề chính dễ bị giới hạn.",
+  "de_gay": "",
   "luat": 2812,
   "videos": [
    {
@@ -105213,7 +105294,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-31T22:34:15"
+  "luc": "2026-12-31T22:35:18"
  },
  "UCianqsXOUlcWAnyTsQ4FlIw": {
   "cid": "UCianqsXOUlcWAnyTsQ4FlIw",
@@ -105279,15 +105360,15 @@
   "handle": "@SOutdoors-i8x",
   "ten": "S Outdoors",
   "dat": true,
-  "diem": 7.0,
-  "chu_de_lon": "meo vat / DIY",
-  "ngach_nho": "life hacks",
+  "diem": 6.0,
+  "chu_de_lon": "sinh ton / cau ca",
+  "ngach_nho": "survival life hack",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Fixing a leaking clay pot in the wild.",
-  "goi_y_caption": "Who knew this could fix a leak? 🤯 #lifehacks #diy #survival #clever",
-  "ly_do": "Video có nội dung mẹo vặt thực tế, hình ảnh rõ nét, không có watermark và phù hợp với thị hiếu người xem trên TikTok.",
+  "hook_3s": "Múc nước bằng nồi đất bị thủng và nước chảy ra ngoài.",
+  "goi_y_caption": "Mẹo sinh ton cực hay khi đồ dùng bị thủng #survival #diy #lifehack",
+  "ly_do": "Video ngắn trực quan về mẹo sinh tồn và sửa đồ không có vi phạm.",
   "gemini4": null,
   "nguoi_my": {
    "diem": null,
@@ -105369,7 +105450,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-31T22:34:57"
+  "luc": "2026-12-31T22:36:00"
  },
  "UC010te9601WNsLRL2JDz8yg": {
   "cid": "UC010te9601WNsLRL2JDz8yg",
@@ -105561,19 +105642,19 @@
   "handle": "@spookycorner-l1o",
   "ten": "spooky corner ",
   "dat": true,
-  "diem": 6.0,
+  "diem": 6.5,
   "chu_de_lon": "sinh ton / cau ca",
-  "ngach_nho": "mountain camping survival",
+  "ngach_nho": "mountain camping",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Người đàn ông chỉ tay vào chỗ người khác xếp đá làm lều trên núi.",
-  "goi_y_caption": "Trải nghiệm dựng lều sinh ton trên núi khắc nghiệt #outdoors #survival #camping",
-  "ly_do": "Video nội dung sinh tồn ngoài trời hấp dẫn và dễ thu hút người xem.",
+  "hook_3s": "Người đàn ông đi bộ 17 dặm trên núi và xây chỗ trú ẩn từ đá.",
+  "goi_y_caption": "Trải nghiệm sinh ton khắc nghiệt trên núi đá. #outdoors #shorts #nature #camping",
+  "ly_do": "Video sinh tồn trực quan hấp dẫn, nội dung tự nhiên phù hợp phát triển kênh TikTok.",
   "gemini4": null,
   "nguoi_my": {
    "diem": 7.0,
-   "ly_do": "Khán giả sử dụng tiếng Anh lưu loát, tự nhiên và có văn phong giống người Mỹ.",
+   "ly_do": "Ngôn ngữ sử dụng là tiếng Anh tự nhiên, phong cách bình luận mang đặc trưng của người dùng mạng xã hội tại Mỹ.",
    "so_bl": 17
   },
   "khac_de": "",
@@ -105651,7 +105732,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-31T22:35:32"
+  "luc": "2026-12-31T22:37:06"
  },
  "UCDKTegOUL3k-tuHNEBbAv8A": {
   "cid": "UCDKTegOUL3k-tuHNEBbAv8A",
@@ -105660,13 +105741,13 @@
   "dat": true,
   "diem": 6.5,
   "chu_de_lon": "meo vat / DIY",
-  "ngach_nho": "mechanical hacks",
+  "ngach_nho": "tool hacks",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "A simple, effective tool hack that solves a common problem instantly.",
-  "goi_y_caption": "Did you know you could do this? 🛠️ #diy #tools #lifehacks #mechanical #tipsandtricks",
-  "ly_do": "Video hướng dẫn mẹo vặt cơ khí đơn giản, trực quan và dễ hiểu cho người xem toàn cầu.",
+  "hook_3s": "Meo xu ly xich bi ket nhanh chong",
+  "goi_y_caption": "Meo hay giup ban thao xich cuc don gian #tools #diy #satisfying",
+  "ly_do": "Video huong dan meo xu ly dung cu tien ich phu hop cho kenh DIY.",
   "gemini4": null,
   "nguoi_my": {
    "diem": null,
@@ -105746,7 +105827,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-31T22:36:37"
+  "luc": "2026-12-31T22:37:17"
  },
  "UCCM8ZAxFWiwS4YLPdndL5sA": {
   "cid": "UCCM8ZAxFWiwS4YLPdndL5sA",
@@ -105755,13 +105836,13 @@
   "dat": true,
   "diem": 6.0,
   "chu_de_lon": "meo vat / DIY",
-  "ngach_nho": "life hack with clay pot",
+  "ngach_nho": "life hack",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "Dùng kẹo cao su bịt lỗ bình nước gây tò mò",
-  "goi_y_caption": "Mẹo vặt sinh tồn cực hay với bình nước đất nung! #survival #lifehack #diy",
-  "ly_do": "Video mẹo vặt DIY trực quan, hấp dẫn người xem từ giây đầu tiên.",
+  "hook_3s": "Mẹo vá bình nước bằng kẹo cao su rất thu hút sự tò mò.",
+  "goi_y_caption": "Mẹo thông minh cứu chiếc bình bị rò nước!",
+  "ly_do": "Video mẹo vặt thủ công thú vị, phù hợp làm nội dung phát triển kênh.",
   "gemini4": null,
   "nguoi_my": {
    "diem": null,
@@ -105843,7 +105924,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-31T22:36:51"
+  "luc": "2026-12-31T22:37:36"
  },
  "UC7DlfvDHcaW7s2AHenOXaRw": {
   "cid": "UC7DlfvDHcaW7s2AHenOXaRw",
@@ -105856,9 +105937,9 @@
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "The video starts with a close-up of a snack being placed on the ground, creating curiosity about what will happen next.",
-  "goi_y_caption": "Survival skills in the wild! 🌲🔥 #bushcraft #survival #nature",
-  "ly_do": "Video có nội dung đơn giản, dễ hiểu và phù hợp với thị hiếu người xem trên TikTok.",
+  "hook_3s": "Mở túi snack ngoài thiên nhiên",
+  "goi_y_caption": "Survival snack hacks!",
+  "ly_do": "Video quay cận cảnh sinh tồn vui nhộn, không vi phạm chính sách.",
   "gemini4": null,
   "nguoi_my": {
    "diem": null,
@@ -105940,7 +106021,7 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2026-12-31T22:37:20"
+  "luc": "2026-12-31T22:37:45"
  },
  "UC6K4m7TRFqQo6z8Ag9oBFoA": {
   "cid": "UC6K4m7TRFqQo6z8Ag9oBFoA",

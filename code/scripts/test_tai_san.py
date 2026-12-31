@@ -1,5 +1,6 @@
 import contextlib, io, json, unittest
 from unittest.mock import patch
+import hot_truoc
 import tai_san as t
 
 
@@ -53,7 +54,7 @@ class TrungTieuDe(unittest.TestCase):
             return []
         import khoa_viec, nap_dung, soi_studio, video_hot_lon as vl   # nap truoc khi bat stdout: vai tep goi sys.stdout.reconfigure luc nap
         gia = [patch.object(t, "doc", lambda p, md: {t.TEP: tn, t.SO: {"7": da or {}}}.get(p, md)), patch.object(t, "ghi"), patch.object(t, "may_nay", return_value="M1"), patch.object(t, "hoi", hoi),
-               patch.object(t, "hang", return_value=hc), patch.object(t, "ten_da_co", return_value=set(tep)), patch.object(t, "mo_rong"), patch.object(t, "bao_dong", lambda p, m: self.bao.append(m)),
+               patch.object(t, "hang", return_value=hc), patch.object(t, "ten_da_co", return_value=set(tep)), patch.object(t, "mo_rong"), patch.object(t, "nhieu_view", return_value=0), patch.object(hot_truoc, "canh"), patch.object(hot_truoc, "dang_thu", return_value={}), patch.object(t, "bao_dong", lambda p, m: self.bao.append(m)),
                patch.object(t.os, "makedirs"), patch.object(t.shutil, "disk_usage"), patch.object(khoa_viec, "giu", return_value=False), patch.object(vl, "canh"), patch.object(vl, "dang_thu", return_value=hot or {}),
                patch.object(vl, "hoi", return_value=[]), patch.object(vl, "doc", lambda p, md: md), patch.object(t.time, "sleep"),
                patch.multiple(t.tt, nick_bai_dai=lambda: set(), ton=lambda p: [], chua_nap=lambda p: [], proxy_dung=lambda: [], ghi_proxy=lambda nk: None, don=lambda: None,

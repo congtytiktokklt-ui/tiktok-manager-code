@@ -15,11 +15,12 @@ Loai: acc ban/BETA, folder khac "Acc đang nuôi", nick 5 thi nghiem dang chay (
     py -X utf8 scripts/tang_bai.py --that
     py -X utf8 scripts/tang_bai.py --chi-noi [--that]   # chi nhom thu noi khung (data/dieu_tiet/noi_khung.json, rieng tung may)
 30/12: nhom thu noi khung (nguoi dung duyet) duoc xep TRUOC va noi luat gio (them_gio.them noi=); nick khac giu luat cu.
+31/12: nhom thu dat (02/01, mo_khung.py) → nick ket khung cung duoc noi, dan 40 nick/luot.
 """
 import datetime as dt, glob, json, os, re, sys, time
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
 sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
-import db_app, soi_studio as ss, them_gio, xep_gio
+import db_app, mo_khung, soi_studio as ss, them_gio, xep_gio
 import dieu_tiet_bai as dtb
 from do_luot_xem import co_bop, chua_ro_bop
 
@@ -115,18 +116,21 @@ def main(that=None):
         if p in muc:
             if n < muc[p] and sach(p): viec.append((p, muc[p], f"ngôi sao {muc[p]} bài"))
         elif n == 1 and p not in cho and sach(p): viec.append((p, 2, "qua 7 ngày sạch"))
-    noi = {int(p) for p in (jl(NOI, {}) or {}).get("thu", [])}; san = them_gio.nguon_san() if noi else set()
+    noi = {int(p) for p in (jl(NOI, {}) or {}).get("thu", [])}; mo = 0 if "--chi-noi" in sys.argv else mo_khung.con_mo(that)
+    san = them_gio.nguon_san() if noi or mo else set()
     viec.sort(key=lambda v: v[0] not in noi)   # nhom thu xep truoc; con lai giu thu tu cu
     if "--chi-noi" in sys.argv: viec = [v for v in viec if v[0] in noi]
     print(f"Nguồn {tep}. Ngôi sao: {len(g['nick'])} (T {sum(1 for x in g['nick'] if x['nhom'] == 'T')}). Sẽ thêm khung: {len(viec)} nick")
     host, cu = them_gio.du_lieu(); hs = xep_gio.he_so_gio()[0]
     for p, tong, ly in viec:
-        co = lich[p]; moi = them_gio.them(p, co, tong, host, cu, hs, san if p in noi else None)
+        co = lich[p]; moi = them_gio.them(p, co, tong, host, cu, hs, san if p in noi else None); rong = False
+        if not moi and mo and p not in noi: moi = them_gio.them(p, co, tong, host, cu, hs, san); rong = bool(moi); mo -= rong
         if not moi: ghi(f"#{p}: không tìm được khung giờ hợp lệ ({ly})"); continue
         slots = sorted(co + moi)
-        if not that: print(f"  #{p}: {co} → {slots} ({ly})"); continue
+        if not that: print(f"  #{p}: {co} → {slots} ({ly}{', nới khung' if rong else ''})"); continue
         if ss.sat_gio_dang(co, 15): ghi(f"#{p}: hoãn (sát giờ đăng)"); continue
         ok, r = dtb.luu_slot(p, slots)
+        if ok and rong: mo_khung.da_mo(p); ly += ", nới khung"
         ghi(f"#{p}: {'THÊM' if ok else 'LỖI'} {co} → {slots} ({ly})" + ("" if ok else f" DB={r}"))
     if not that: print("THỬ — thêm --that để làm thật")
 

@@ -12,7 +12,7 @@ Giong tai_truoc.py (nap tu thu muc, videoSource='local', contentType='both'), kh
     py -X utf8 scripts/tai_san.py bao                         # bai hong truoc / sau
     py -X utf8 scripts/tai_san.py tra-lai --that              # ve YouTube (chi an toan khi con video 'giu')
 """
-import datetime as dt, json, os, random, shutil, subprocess, sys, time
+import concurrent.futures as cf, datetime as dt, json, os, random, shutil, subprocess, sys, time
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
 if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 import tai_truoc as tt
@@ -21,6 +21,9 @@ KHO = os.path.join(DA, "data", "tai_san"); TEP = os.path.join(KHO, "nick.json");
 tt.KHO, tt.PX = KHO, os.path.join(KHO, "suc_khoe_proxy.json")
 NGAY_TRU, TRAN_LUOT, TRAN_PHUT, HANG_IT = 2, 30, 20, 40
 DOT, MO_KHI_THIEU, DIA_IT = 40, 40, 60   # mo rong: nick/dot, video con thieu toi da, GB trong toi thieu
+# 31/12: M1 tai 1 video mot luc het 20 phut chi duoc ~28 video, khong kip 631 nick → 2 video cung luc. App bot tai dung bay nhieu nen tong luot qua proxy khong tang.
+# M2 it proxy song (23/12: 3 luong lam ca 50 proxy bi chan) → van 1.
+LUONG, TRAN_LUOT_NHANH = {"M1": 2}, 60
 
 
 def may_nay(): return doc(os.path.join(DA, "data", "may.json"), {}).get("ma_may")
@@ -124,15 +127,36 @@ def lap_dot(tn, so, that, loi):
     if that: ghi(TEP, tn)
 
 
+def chua_mo(tn, con_thieu):
+    """Ly do chua nen them nick luc nay; "" = them duoc."""
+    trong = shutil.disk_usage(DA).free // 2**30; h, t = hong_gan_day(tn)
+    return f"con thieu {con_thieu} video" if con_thieu > MO_KHI_THIEU else f"o dia con {trong} GB" if trong < DIA_IT else f"bai tu tep hong {h}/{t}" if t >= 30 and h > .08 * t else ""
+
+
+def nhieu_view(that, tn, con_thieu):
+    """31/12 (nguoi dung 'duyệt cả 3'): nick moi duoc tai video nhieu view cua chinh kenh truoc (hot_truoc.py). → so nick vua them."""
+    if chua_mo(tn, con_thieu): return 0
+    try: import hot_truoc; return hot_truoc.them(that, tn)
+    except Exception as e: print(f"hot_truoc LOI {type(e).__name__}: {str(e)[:160]}"); return 0
+
+
+def lay_dot(viec, n):
+    """Lay toi da n viec dau hang, moi nick 1 viec → hai video cung ten cua 1 nick khong ghi de tep nhau."""
+    ra = []; co = set()
+    for v in viec:
+        if len(ra) == n: break
+        if v[0] not in co: co.add(v[0]); ra.append(v)
+    for v in ra: viec.remove(v)
+    return ra
+
+
 def mo_rong(that, tn, con_thieu):
     """24/12 (nguoi dung 'dung'): them dan DOT nick/luot toi tn['mo_them'], chi khi kho cu da gan du, o dia con cho va bai tu tep it hong."""
     can = tn.get("mo_them", 0) - sum("dot" in x for x in tn["nick"])
     if can <= 0: return
     # Het ung vien chi la tam thoi. Moi 6 gio kiem tra lai trong han muc da duyet.
     if tn.get("mo_xong") and dt.datetime.now() - dt.datetime.fromisoformat(tn["mo_xong"]) < dt.timedelta(hours=6): return
-    trong = shutil.disk_usage(DA).free // 2**30; h, t = hong_gan_day(tn)
-    ly = f"con thieu {con_thieu} video" if con_thieu > MO_KHI_THIEU else f"o dia con {trong} GB" if trong < DIA_IT else f"bai tu tep hong {h}/{t}" if t >= 30 and h > .08 * t else ""
-    if ly: print(f"chua mo them nick: {ly}"); return
+    if ly := chua_mo(tn, con_thieu): print(f"chua mo them nick: {ly}"); return
     import nap_dung as nd
     so = min(DOT, can)
     ds = loc(sys.maxsize if "dot_duyet" in tn else so, {x["pid"] for x in tn["nick"]})
@@ -158,6 +182,11 @@ def lam(that, chi=None):
     so = doc(SO, {}); lich = {r[0]: r for r in hoi("select profile_id,enabled,time_slots,youtube_url,video_source from profile_schedules")}
     import video_hot_lon as vl
     vl.canh(); hot = vl.dang_thu()   # 30/12: nhom T tai video nhieu view cua chinh kenh truoc
+    try:
+        import hot_truoc
+        if that: hot_truoc.canh(True)
+        hot = {**hot_truoc.dang_thu(tn), **hot}   # 31/12: nick moi + 100 nick M2
+    except Exception as e: print(f"hot_truoc LOI {type(e).__name__}: {str(e)[:160]}")
     dai = tt.nick_bai_dai(); T = [x for x in tn["nick"] if (not chi or x["pid"] in chi) and x["pid"] not in dai and lich.get(x["pid"]) and lich[x["pid"]][1] and json.loads(lich[x["pid"]][2] or "[]")]
     T.sort(key=lambda x: tt.phut_toi_gio_dang(json.loads(lich[x["pid"]][2]))); viec = []
     for x in T:
@@ -172,22 +201,24 @@ def lam(that, chi=None):
             if len(u) < sl * NGAY_TRU and that and not x.get("bao_it"): x["bao_it"] = True; ghi(TEP, tn); bao_dong(p, f"kênh nguồn sắp hết video (còn {len(u)}, đã tính cả video trùng tên)")
         else: u = []
         viec.append([(p, *v) for v in u[:thieu]])
-    con = sum(map(len, viec)); viec = [x[i] for i in range(max(map(len, viec), default=0)) for x in viec if i < len(x)][:TRAN_LUOT]   # chia deu, nick sap toi gio truoc
+    con = sum(map(len, viec)); viec = [x[i] for i in range(max(map(len, viec), default=0)) for x in viec if i < len(x)][:TRAN_LUOT_NHANH if (luong := LUONG.get(may_nay(), 1)) > 1 else TRAN_LUOT]   # chia deu, nick sap toi gio truoc
     print(f"{len(T)} nick, con thieu {con} video, luot nay toi da {len(viec)}")
-    if not chi: mo_rong(that, tn, con)   # nick moi vao luot sau
+    if not chi and not nhieu_view(that, tn, con): mo_rong(that, tn, con)   # nick moi vao luot sau
     if not that: print("THU", [(p, v) for p, v, _ in viec[:6]]); return
     os.makedirs(os.path.join(KHO, "dang_tai"), exist_ok=True); chan = 0
-    for p, vid, td in viec:
-        if time.time() - t0 > TRAN_PHUT * 60: print("  het gio, de luot sau"); break
-        if shutil.disk_usage(DA).free < DIA_IT * 2**30: print("  dung tai, dia con it"); break
-        dich = dich_tep(p, td)
-        try: duong, loi, lan, nk = tt.tai(vid, dich, tt.proxy_dung()[:2])
-        except Exception as e: duong, loi, lan, nk = None, f"loi {type(e).__name__}", 0, []
-        tt.ghi_proxy(nk)
-        if duong or loi == "video_hong": so.setdefault(str(p), {})[vid] = {"tep": duong, "loi": loi, "luc": dt.datetime.now().isoformat(timespec="seconds")}; ghi(SO, so)
-        print(f"  #{p} {vid} {'OK' if duong else 'HONG ' + loi} ({lan} lan)")
-        chan += loi in ("chan", "het proxy")
-        if chan >= 3: print("  YouTube dang chan proxy, de luot sau"); break
+    def mot(v):
+        try: return (*v, *tt.tai(v[1], dich_tep(v[0], v[2]), tt.proxy_dung()[:2]))
+        except Exception as e: return (*v, None, f"loi {type(e).__name__}", 0, [])
+    with cf.ThreadPoolExecutor(luong) as ex:
+        while viec:
+            if time.time() - t0 > TRAN_PHUT * 60: print("  het gio, de luot sau"); break
+            if shutil.disk_usage(DA).free < DIA_IT * 2**30: print("  dung tai, dia con it"); break
+            for p, vid, td, duong, loi, lan, nk in ex.map(mot, lay_dot(viec, luong)):   # so sach chi ghi o luong chinh
+                tt.ghi_proxy(nk)
+                if duong or loi == "video_hong": so.setdefault(str(p), {})[vid] = {"tep": duong, "loi": loi, "luc": dt.datetime.now().isoformat(timespec="seconds")}; ghi(SO, so)
+                print(f"  #{p} {vid} {'OK' if duong else 'HONG ' + loi} ({lan} lan)")
+                chan += loi in ("chan", "het proxy")
+            if chan >= 3: print("  YouTube dang chan proxy, de luot sau"); break
     dem = 0
     for x in T:
         p = x["pid"]; phien = f"tai-san-{os.getpid()}"; r = hoi("select enabled,time_slots,youtube_url,video_source from profile_schedules where profile_id=?", (p,))[0]
@@ -219,6 +250,7 @@ def lam(that, chi=None):
 def bao():
     tn = doc(TEP, None)
     if not tn: print("chua chon"); return
+    tn = {**tn, "nick": [x for x in tn["nick"] if "hot_luc" not in x]}   # 31/12: nick cua hot_truoc.py xem rieng
     n2 = [x for x in tn["nick"] if "dot" in x]
     if n2:
         h = t = 0

@@ -948,7 +948,7 @@ class XuLy(BaseHTTPRequestHandler):
     def _la_ghi_chu(u) -> bool: return u.path.lower().rstrip("/") in ("/ghichu", "/ghi-chu", "/app/api/ghi-chu")
 
     def _ghi_chu(self, u) -> None:
-        """31/12: 1 link chung /ghichu. Admin: ghi / sua. Thiet bi chi xem va nguoi la: chi thay ghi chu dang mo."""
+        """31/12: 1 link chung /ghichu, ai cung xem va ghi. Ghi chu rieng + muc Đã xoá: chi admin."""
         import web_ghi_chu as gc, web_quyen
         x = web_quyen.tra(self._cookie()) if self.headers.get("Cf-Connecting-Ip") else {"trang_thai": "duyet", "vai": self.headers.get("X-Vai") if self._qua_net() else "chu"}
         quen = bool(x and x.get("trang_thai") == "duyet" and x.get("vai")); ad = quen and x["vai"] == "chu"
@@ -1001,7 +1001,7 @@ class XuLy(BaseHTTPRequestHandler):
             try: r = {"ten": wc.luu_anh(than)}
             except ValueError as loi: r = {"tb": str(loi)}
             return self._gui(200, json.dumps(r, ensure_ascii=False).encode(), "application/json; charset=utf-8")
-        if u.path in ("/app/api/ghi-chu", "/api/ghi-chu-dong-bo"):   # 31/12: trang ghi chu — ghi: chi admin; dong bo: chi may trong cum
+        if u.path in ("/app/api/ghi-chu", "/api/ghi-chu-dong-bo"):   # 31/12: trang ghi chu — ghi: ai cung duoc (nguoi dung chon); dong bo: chi may trong cum
             import web_ghi_chu as gc
             try: d = json.loads(than)
             except ValueError: d = None
@@ -1010,8 +1010,9 @@ class XuLy(BaseHTTPRequestHandler):
                 if net or not _ip_cum(ip): return self._gui(403, b"403", "text/plain")
                 gc.hop_nhat(d); return self._gui(200, b"ok", "text/plain")
             x = web_quyen.tra(self._cookie()) if net else {"trang_thai": "duyet", "vai": "chu", "ten": "noi_bo"}
-            if not (x and x.get("trang_thai") == "duyet" and x.get("vai") == "chu"): return self._gui(403, "Chỉ admin.".encode(), "text/plain; charset=utf-8")
-            return self._gui(200, json.dumps(gc.lam(d, x.get("ten") or "admin"), ensure_ascii=False).encode(), "application/json; charset=utf-8")
+            quen = bool(x and x.get("trang_thai") == "duyet"); ad = quen and x.get("vai") == "chu"
+            if not quen and gc.qua_nhanh(self.headers.get("Cf-Connecting-Ip") or ""): return self._gui(429, b"429", "text/plain")
+            return self._gui(200, json.dumps(gc.lam(d, (x.get("ten") or "admin") if quen else "Khách", ad), ensure_ascii=False).encode(), "application/json; charset=utf-8")
         f = {k: v[0] for k, v in parse_qs(than.decode("utf-8", "replace")).items()}
         if u.path in ("/app/api/quyet", "/app/api/lenh", "/app/api/gemini-duyet", "/app/api/gemini-them-viec", "/app/api/thong-bao", "/app/api/key", "/app/api/nang-cap-lui"):   # 12/12: web nhieu quyen — CHI ADMIN (noi bo = tin cay)
             ai = "noi_bo"
@@ -1076,7 +1077,7 @@ class XuLy(BaseHTTPRequestHandler):
         self._ma_trang = None; self._vai = None
         u = urlparse(self.path)
         if u.path.startswith("/g/"): return self._chuyen("/ghichu")   # link kieu cu
-        if self._la_ghi_chu(u): return self._ghi_chu(u)   # 31/12: truoc buoc kiem quyen — ai cung xem duoc, khong can duyet (nguoi dung chon)
+        if self._la_ghi_chu(u): return self._ghi_chu(u)   # 31/12: truoc buoc kiem quyen — ai cung xem va ghi duoc, khong can duyet (nguoi dung chon)
         if not self.headers.get("Cf-Connecting-Ip") and self.headers.get("X-Qua-Cum") == "1":   # 13/12: may ban chuyen tiep (da kiem quyen ben do)
             self._vai = self.headers.get("X-Vai") or None
             if self._vai != "chu" and (u.path in ("/quyen", "/quyen-so", "/tom-tat", "/lenh") or u.path.startswith(("/api/", "/may/", "/man-hinh", "/chat"))):   # 23/12: kiem lai o may nhan

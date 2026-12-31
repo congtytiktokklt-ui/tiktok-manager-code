@@ -1,6 +1,6 @@
-"""TRANG GHI CHU (31/12) — 1 link ngan dung chung /ghichu, ai mo cung XEM duoc, khong can xin duyet (nguoi dung chon). Thiet bi admin mo cung link do thi ghi / sua duoc.
+"""TRANG GHI CHU (31/12) — 1 link ngan dung chung /ghichu, ai mo cung XEM, GHI, SUA, XOA duoc, khong can xin duyet (nguoi dung chon "cho ghi").
 
-- Ghi chu tat "Mọi người xem được" = chi admin thay. Xoa = danh dau, lay lai duoc. Nguoi la khong ghi duoc, khong thay trang khac cua web.
+- Ghi chu tat "Mọi người xem được" = chi admin thay va sua. Xoa = danh dau, admin lay lai duoc. Nguoi la khong thay trang khac cua web.
 - Moi 2 giay trang hoi lai 1 lan (ETag, khong doi thi 304) → gan nhu thoi gian thuc.
 - Duong ham chia khach ngau nhien M1/M2 → luu xong day ngay sang may kia, 20 giay/lan keo lai cho khop (giong web_quyen).
 - So o data/ghi_chu_web/ — KHONG dua len GitHub (kho cong khai). nhat_ky.jsonl giu moi ban da luu, lo tay thi tim lai o do.
@@ -107,28 +107,43 @@ def cho_admin() -> dict:
     return {"v": _ban(d), "ghi": _xep([x for x in ds if not x.get("xoa")]), "xoa": _xep([x for x in ds if x.get("xoa")]), "link": f"https://{duong_ham.TEN_MIEN}/ghichu"}
 
 
-# ---------- ghi (chi admin, web_bang da kiem quyen) ----------
-def lam(f: dict, ai: str) -> dict:
+# ---------- ghi (ai cung ghi duoc; admin=False: khong dung toi ghi chu rieng, khong lay lai) ----------
+_lan: dict[str, list[float]] = {}   # dia chi nguoi la → cac lan ghi trong 1 phut
+TOI_DA_PHUT, TOI_DA_SO = 60, 3000
+
+
+def qua_nhanh(ip: str) -> bool:
+    """Chi chan may tu dong bom bai; nguoi go tay khong bao gio cham muc nay."""
+    with _khoa:
+        nay = time.time()
+        for k in [k for k, v in _lan.items() if nay - v[-1] > 60]: _lan.pop(k)
+        ds = [x for x in _lan.get(ip, []) if nay - x < 60]
+        if len(ds) >= TOI_DA_PHUT: return True
+        _lan[ip] = ds + [nay]; return False
+
+
+def lam(f: dict, ai: str, admin: bool = True) -> dict:
     viec = f.get("viec"); ma = str(f.get("ma") or "")
-    if viec not in ("luu", "xoa", "lay_lai"): return {"ok": False, "tb": "Không rõ việc"}
+    if viec not in (("luu", "xoa", "lay_lai") if admin else ("luu", "xoa")): return {"ok": False, "tb": "Không rõ việc"}
     keo(1)   # lay ban moi nhat cua may kia truoc → biet co ai vua sua khong
     with _khoa:
         d = _doc(); nay = int(time.time() * 1000)
         cu = d["ghi"].get(ma)
-        if ma and cu is None: return {"ok": False, "tb": "Không thấy ghi chú này"}
+        if ma and (cu is None or (cu.get("rieng") and not admin)): return {"ok": False, "tb": "Không thấy ghi chú này"}
+        if not admin and not cu and len(d["ghi"]) >= TOI_DA_SO: return {"ok": False, "tb": "Sổ đã đầy, nhờ chủ web dọn bớt"}
         if viec == "luu":
             tieu, noi = str(f.get("tieu") or "").strip()[:200], str(f.get("noi") or "").rstrip()
             if not tieu and not noi.strip(): return {"ok": False, "tb": "Ghi chú đang trống"}
             if cu and f.get("goc") != cu["sua"] and (cu.get("xoa") or (cu["tieu"], cu["noi"]) != (tieu, noi)):
-                return {"ok": False, "xung_dot": {"ma": ma, **cu}}
-            x = {"tieu": tieu, "noi": noi, "ghim": bool(f.get("ghim")), "rieng": bool(f.get("rieng")), "xoa": False, "tao": cu["tao"] if cu else nay}
+                return {"ok": False, "xung_dot": {"ma": ma, **{k: cu.get(k) for k in ("tieu", "noi", "sua", "xoa")}}}
+            x = {"tieu": tieu, "noi": noi, "ghim": bool(f.get("ghim")), "rieng": admin and bool(f.get("rieng")), "xoa": False, "tao": cu["tao"] if cu else nay}
             ma = ma or secrets.token_hex(6)
         elif not cu: return {"ok": False, "tb": "Không thấy ghi chú này"}
         else: x = {**cu, "xoa": viec == "xoa"}
         x.update(ai=ai[:40], sua=max(nay, (cu or {}).get("sua", 0) + 1))
         d["ghi"][ma] = x; _ghi(d); _nhat_ky(ma, x)
     _day({"ghi": {ma: x}})
-    return {"ok": True, "ma": ma, "sua": x["sua"], "d": cho_admin()}   # tra luon ca so → trang ve ngay, khong phai hoi them 1 lan
+    return {"ok": True, "ma": ma, "sua": x["sua"], "d": cho_admin() if admin else cho_khach()}   # tra luon ca so → trang ve ngay, khong phai hoi them 1 lan
 
 
 # ---------- trang ----------
@@ -149,6 +164,7 @@ textarea.gc-o{min-height:42vh;resize:vertical;line-height:1.5;margin:8px 0}
 THAN = """<div id="gc-mat" class="gc-bao" hidden>Mất kết nối, đang tự thử lại…</div><div id="gc-sua"></div><div id="gc-xem">
 <div class="gc-dau"><input class="gc-o" id="gc-tim" type="search" placeholder="Tìm ghi chú" aria-label="Tìm ghi chú">%s</div><div id="gc-ds"><div class="tai">Đang tải…</div></div>%s</div>"""
 
+NUT_MOI = '<button class="gc-nut" data-v="moi">＋ Mới</button>'
 JS = r"""
 const $g=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let GC=null,GCtho='',MO={},SUA=null,dangHoi=0,hong=0;
@@ -159,13 +175,13 @@ async function chep(s,n){let ok=1;try{await navigator.clipboard.writeText(s)}cat
  const cu=n.dataset.cu||(n.dataset.cu=n.textContent);n.textContent=ok?'✓ Đã chép':'Chưa chép được';setTimeout(()=>n.textContent=cu,1500)}
 function the(x){const dai=x.noi.length>420||x.noi.split('\n').length>7;
  return `<div class="the">${x.tieu?`<div class="gc-ten">${x.ghim?'📌 ':''}${E(x.tieu)}</div>`:x.ghim?'📌':''}<div class="gc-noi${dai&&!MO[x.ma]?' gon':''}">${coLink(x.noi)}</div>
- <div class="nho" style="margin-top:6px">Sửa ${gio(x.sua)}${GCsua?` · ${x.rieng?'🔒 Chỉ admin xem':'👁 Mọi người xem được'}`:''}</div>
- <div class="gc-hang">${dai?`<button class="gc-nut phu" data-v="mo" data-ma="${x.ma}">${MO[x.ma]?'Thu gọn':'Xem hết'}</button>`:''}<button class="gc-nut phu" data-v="chep" data-ma="${x.ma}">Chép</button>${GCsua?`<button class="gc-nut phu" data-v="sua" data-ma="${x.ma}">Sửa</button>`:''}</div></div>`}
+ <div class="nho" style="margin-top:6px">Sửa ${gio(x.sua)}${GCad?` · ${E(x.ai)} · ${x.rieng?'🔒 Chỉ admin xem':'👁 Mọi người xem được'}`:''}</div>
+ <div class="gc-hang">${dai?`<button class="gc-nut phu" data-v="mo" data-ma="${x.ma}">${MO[x.ma]?'Thu gọn':'Xem hết'}</button>`:''}<button class="gc-nut phu" data-v="chep" data-ma="${x.ma}">Chép</button><button class="gc-nut phu" data-v="sua" data-ma="${x.ma}">Sửa</button></div></div>`}
 function ve(){if(!GC)return;const q=boDau($g('gc-tim').value.trim()),ds=GC.ghi.filter(x=>!q||boDau(x.tieu+' '+x.noi).includes(q));
  $g('gc-ds').innerHTML=ds.map(the).join('')||`<div class="the nho">${q?'Không có ghi chú nào khớp.':'Chưa có ghi chú nào.'}</div>`;
- if(GCsua){$g('gc-link').textContent=GC.link;const t=$g('gc-thung');t.hidden=!GC.xoa.length;t.querySelector('summary').textContent=`Đã xoá (${GC.xoa.length})`;
+ if(GCad){$g('gc-link').textContent=GC.link;const t=$g('gc-thung');t.hidden=!GC.xoa.length;t.querySelector('summary').textContent=`Đã xoá (${GC.xoa.length})`;
   t.querySelector('div').innerHTML=GC.xoa.map(x=>`<div class="dong"><b>${E(x.tieu||x.noi.slice(0,60))}</b><br><button class="gc-nut phu" data-v="lay_lai" data-ma="${x.ma}" style="margin-top:6px">Lấy lại</button></div>`).join('')}}
-function nhan(d){if(GCsua&&!d.xoa)return location.reload();if(GC&&d.v<GC.v)return;const t=JSON.stringify(d);if(t===GCtho)return;GC=d;GCtho=t;if(!SUA)ve();coNguoiSua()}
+function nhan(d){if(GCad&&!d.xoa)return location.reload();if(GC&&d.v<GC.v)return;const t=JSON.stringify(d);if(t===GCtho)return;GC=d;GCtho=t;if(!SUA)ve();coNguoiSua()}
 async function hoi(){if(dangHoi||document.visibilityState!=='visible')return;dangHoi=1;const ac=new AbortController(),h=setTimeout(()=>ac.abort(),8000);
  try{const r=await fetch(GCapi,{cache:'no-cache',signal:ac.signal});
   if(!r.ok)throw r.status;const d=await r.json();hong=0;$g('gc-mat').hidden=true;nhan(d)}
@@ -173,7 +189,7 @@ async function hoi(){if(dangHoi||document.visibilityState!=='visible')return;dan
 function coNguoiSua(){if(!SUA||!SUA.ma)return;const x=GC.ghi.find(y=>y.ma===SUA.ma),b=$g('gc-khac');if(b)b.hidden=!!x&&x.sua===SUA.goc}
 $g('gc-tim').oninput=ve;
 document.addEventListener('click',ev=>{const n=ev.target.closest('[data-v]');if(!n)return;const v=n.dataset.v,x=GC&&[...GC.ghi,...(GC.xoa||[])].find(y=>y.ma===n.dataset.ma);
- if(v==='mo'){MO[x.ma]=!MO[x.ma];ve()}else if(v==='chep')chep((x.tieu?x.tieu+'\n':'')+x.noi,n);else if(GCsua)bam(v,x,n)});
+ if(v==='mo'){MO[x.ma]=!MO[x.ma];ve()}else if(v==='chep')chep((x.tieu?x.tieu+'\n':'')+x.noi,n);else bam(v,x,n)});
 nhan(GCdau);setInterval(hoi,2000);document.addEventListener('visibilitychange',hoi);
 """
 
@@ -183,7 +199,7 @@ const NHAP='gc-nhap',luuNhap=()=>{try{SUA?localStorage.setItem(NHAP,JSON.stringi
 function moSua(s){clearTimeout(henNhap);SUA=s;$g('gc-xem').hidden=!!s;luuNhap();if(!s){$g('gc-sua').innerHTML='';ve();return}
  $g('gc-sua').innerHTML=`<div class="the"><div id="gc-khac" class="gc-bao" hidden>Ghi chú này vừa được sửa ở máy khác. Bạn cứ viết tiếp, lúc lưu sẽ được hỏi giữ bản nào.</div><div id="gc-tb"></div>
  <input class="gc-o" id="gc-t" maxlength="200" placeholder="Tiêu đề" aria-label="Tiêu đề"><textarea class="gc-o" id="gc-n" placeholder="Nội dung" aria-label="Nội dung"></textarea>
- <label class="gc-kt"><input type="checkbox" id="gc-m">Mọi người xem được</label><label class="gc-kt"><input type="checkbox" id="gc-g">Ghim lên đầu</label>
+ <label class="gc-kt"${GCad?'':' hidden'}><input type="checkbox" id="gc-m">Mọi người xem được</label><label class="gc-kt"><input type="checkbox" id="gc-g">Ghim lên đầu</label>
  <div class="gc-hang"><button class="gc-nut" data-v="luu">Lưu</button><button class="gc-nut phu" data-v="dong">Đóng</button>${s.ma?'<button class="gc-nut do" data-v="xoa" style="margin-left:auto">Xoá</button>':''}</div></div>`;
  $g('gc-t').value=s.tieu;$g('gc-n').value=s.noi;$g('gc-m').checked=!s.rieng;$g('gc-g').checked=s.ghim;
  $g('gc-sua').oninput=()=>{Object.assign(SUA,{tieu:$g('gc-t').value,noi:$g('gc-n').value,rieng:!$g('gc-m').checked,ghim:$g('gc-g').checked,doi:1});clearTimeout(henNhap);henNhap=setTimeout(luuNhap,300)};
@@ -200,7 +216,7 @@ async function bam(v,x,n){
  if(v==='chep_link')return chep(GC.link,n);
  if(v==='gop'){Object.assign(SUA,{goc:XD.sua,noi:XD.noi+'\n\n--- Bản của tôi ---\n'+SUA.noi,doi:1});return moSua(SUA)}
  if(v==='de'){SUA.goc=XD.sua;v='luu'}
- if(v==='xoa'&&!confirm('Xoá ghi chú này? Lấy lại được ở mục Đã xoá.'))return;
+ if(v==='xoa'&&!confirm(GCad?'Xoá ghi chú này? Lấy lại được ở mục Đã xoá.':'Xoá ghi chú này?'))return;
  const r=await gui(v==='luu'?{viec:v,ma:SUA.ma,goc:SUA.goc,tieu:SUA.tieu,noi:SUA.noi,rieng:SUA.rieng,ghim:SUA.ghim}:{viec:v,ma:x?x.ma:SUA?SUA.ma:''},n);if(!r)return;
  if(r.xung_dot){XD=r.xung_dot;return baoSua(`<b>Ghi chú này vừa được ${XD.xoa?'xoá':'sửa'} ở máy khác.</b><div class="gc-noi" style="margin:6px 0">${E(XD.noi)}</div><div class="gc-hang"><button class="gc-nut" data-v="gop">Giữ cả hai</button><button class="gc-nut phu" data-v="de">Dùng bản của tôi</button></div>`)}
  if(!r.ok)return baoSua(E(r.tb));if(v==='luu'||v==='xoa')moSua(null);r.d?nhan(r.d):hoi()}
@@ -215,11 +231,11 @@ def _nhung(d: dict) -> str:
 
 def trang(admin: bool, qua_internet: bool) -> bytes:
     import web_app
-    than = THAN % ('<button class="gc-nut" data-v="moi">＋ Mới</button>' if admin else "",
+    than = THAN % (NUT_MOI,
                    '<details class="the" id="gc-thung" hidden><summary>Đã xoá</summary><div></div></details><section class="the"><h2>Link dùng chung</h2>'
-                   '<div class="gc-link" id="gc-link"></div><div class="nho" style="margin-top:4px">Ai mở cũng xem được, không cần duyệt. Máy admin mở cùng link này thì ghi được.</div>'
+                   '<div class="gc-link" id="gc-link"></div><div class="nho" style="margin-top:4px">Ai mở cũng xem và ghi được, không cần duyệt.</div>'
                    '<div class="gc-hang"><button class="gc-nut" data-v="chep_link">Chép link</button></div></section>' if admin else "")
-    js = f"const GCsua={json.dumps(admin)},GCapi='/app/api/ghi-chu',GCdau={_nhung(cho_admin() if admin else cho_khach())};" + JS + (JS_SUA if admin else "")
+    js = f"const GCad={json.dumps(admin)},GCapi='/app/api/ghi-chu',GCdau={_nhung(cho_admin() if admin else cho_khach())};" + JS + JS_SUA
     return web_app.khung("Ghi chú", than, "them", admin, qua_internet, js=js, css_them=CSS)
 
 
@@ -228,4 +244,4 @@ def trang_khach() -> bytes:
     import web_app
     dau = web_app.DAU_HTML + '<meta name="robots" content="noindex,nofollow"><!-- rel="manifest" khong cai nhu app -->'
     return (f'{dau}<title>Ghi chú</title><style>{web_app.CSS}{CSS}main>*{{max-width:760px;margin-inline:auto}}</style></head><body><div class="dau"><h1>📝 Ghi chú</h1></div>'
-            f'<main>{THAN % ("", "")}</main><script>const GCsua=false,GCapi="/app/api/ghi-chu",GCdau={_nhung(cho_khach())};{JS}</script></body></html>').encode("utf-8")
+            f'<main>{THAN % (NUT_MOI, "")}</main><script>const GCad=false,GCapi="/app/api/ghi-chu",GCdau={_nhung(cho_khach())};{JS}{JS_SUA}</script></body></html>').encode("utf-8")

@@ -1,4 +1,4 @@
-"""Trang ghi chu: nguoi la chi xem duoc cai dang mo, khong ghi duoc, khong vao duoc trang khac; hai nguoi sua khong de mat chu."""
+"""Trang ghi chu: nguoi la xem va ghi duoc cai dang mo, khong dung toi ghi chu rieng, khong vao duoc trang khac; hai nguoi sua khong de mat chu."""
 import http.client, json, os, sys, tempfile, threading, unittest
 from unittest.mock import patch
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -10,7 +10,7 @@ NET = {"Cf-Connecting-Ip": "203.0.113.9"}
 class GhiChu(unittest.TestCase):
     def setUp(self):
         t = tempfile.TemporaryDirectory(); self.addCleanup(t.cleanup)
-        for x in (patch.object(gc, "TEP", os.path.join(t.name, "gc", "so.json")), patch.object(gc, "_may_khac", lambda: []),
+        for x in (patch.object(gc, "TEP", os.path.join(t.name, "gc", "so.json")), patch.object(gc, "_may_khac", lambda: []), patch.dict(gc._lan, clear=True),
                   patch.object(web_quyen, "tra", lambda tk: {"chu": {"trang_thai": "duyet", "vai": "chu", "ten": "Máy A"}, "xem": {"trang_thai": "duyet", "vai": "xem"}}.get(tk))):
             x.start(); self.addCleanup(x.stop)
         sv = web_bang._MayChuWeb(("127.0.0.1", 0), web_bang.XuLy); threading.Thread(target=sv.serve_forever, daemon=True).start()
@@ -33,20 +33,34 @@ class GhiChu(unittest.TestCase):
         for cam in ('href="/app', 'class="tab"', "/chat", "manifest.webmanifest"): self.assertNotIn(cam, b)
 
     def test_mot_link_moi_vai_mot_trang(self):
-        for vai, moi, tab in (("chu", True, True), ("xem", False, True), ("", False, False), ("la", False, False)):
-            b = self.goi("/ghichu", vai=vai)[1]; self.assertEqual(('data-v="moi"' in b, 'class="tab"' in b), (moi, tab), vai)
-        for dau, moi in (({"X-Qua-Cum": "1", "X-Vai": "chu"}, True), ({"X-Qua-Cum": "1"}, False), ({"X-Qua-Cum": "1", "Cf-Connecting-Ip": "203.0.113.9"}, False)):
+        for vai, chu, tab in (("chu", True, True), ("xem", False, True), ("", False, False), ("la", False, False)):
+            b = self.goi("/ghichu", vai=vai)[1]; self.assertEqual(('data-v="moi"' in b, 'id="gc-thung"' in b, 'class="tab"' in b), (True, chu, tab), vai)
+        for dau, chu in (({"X-Qua-Cum": "1", "X-Vai": "chu"}, True), ({"X-Qua-Cum": "1"}, False), ({"X-Qua-Cum": "1", "Cf-Connecting-Ip": "203.0.113.9"}, False)):
             c = http.client.HTTPConnection("127.0.0.1", self.cong, timeout=20); c.request("GET", "/ghichu", headers=dau); b = c.getresponse().read().decode(); c.close()
-            self.assertEqual('data-v="moi"' in b, moi, dau)
+            self.assertEqual('id="gc-thung"' in b, chu, dau)
         self.assertEqual(self.goi("/may/M1/ghichu")[0], 303); self.assertEqual(self.goi("/g/linkcu")[0], 303)
         for d in ("/app", "/nick", "/ghichu/../app", "/app/api/live"): self.assertEqual(self.goi(d)[0], 303, d)   # trang khac van phai duyet
 
-    def test_chi_admin_ghi(self):
-        d = {"viec": "luu", "tieu": "x", "noi": "y"}
-        for vai in ("", "xem"): self.assertEqual(self.goi("/app/api/ghi-chu", d, vai)[0], 403)
-        self.assertEqual(self.goi("/ghichu", d)[0], 404); self.assertEqual(gc._doc()["ghi"], {})
-        self.assertEqual(self.goi("/app/api/ghi-chu", d, "chu", {"Origin": "https://la.example"})[0], 403)
-        self.assertTrue(json.loads(self.goi("/app/api/ghi-chu", d, "chu")[1])["ok"]); self.assertEqual(next(iter(gc._doc()["ghi"].values()))["ai"], "Máy A")
+    def _gui(self, vai="", **d): return json.loads(self.goi("/app/api/ghi-chu", d, vai)[1])
+
+    def test_ai_cung_ghi_duoc(self):
+        for vai, ten in (("", "Khách"), ("chu", "Máy A")):
+            r = self._gui(vai, viec="luu", tieu="x", noi="y"); self.assertTrue(r["ok"]); self.assertEqual(gc._doc()["ghi"][r["ma"]]["ai"], ten)
+        r = self._gui(viec="luu", ma=r["ma"], goc=r["sua"], tieu="x", noi="khach sua"); self.assertTrue(r["ok"]); self.assertNotIn("xoa", r["d"])
+        self.assertTrue(self._gui(viec="xoa", ma=r["ma"])["ok"]); self.assertFalse(self._gui(viec="lay_lai", ma=r["ma"])["ok"])
+        self.assertTrue(self._gui("chu", viec="lay_lai", ma=r["ma"])["ok"]); self.assertEqual(gc._doc()["ghi"][r["ma"]]["noi"], "khach sua")
+        self.assertEqual(self.goi("/app/api/ghi-chu", {"viec": "luu", "noi": "y"}, "", {"Origin": "https://la.example"})[0], 403)
+
+    def test_nguoi_la_khong_dung_toi_ghi_chu_rieng(self):
+        a = self.luu("bi mat", rieng=True)
+        for d in ({"viec": "luu", "ma": a["ma"], "noi": "pha"}, {"viec": "luu", "ma": a["ma"], "goc": a["sua"], "noi": "pha"}, {"viec": "xoa", "ma": a["ma"]}):
+            for vai in ("", "xem"): r = self._gui(vai, **d); self.assertFalse(r["ok"]); self.assertNotIn("bi mat", json.dumps(r))
+        self.assertEqual(gc._doc()["ghi"][a["ma"]]["noi"], "bi mat"); r = self._gui(viec="luu", noi="cua khach", rieng=True); self.assertFalse(gc._doc()["ghi"][r["ma"]]["rieng"])
+        b = self.luu("mo"); self.luu("mo 2", ma=b["ma"], goc=b["sua"]); self.assertNotIn("ai", self._gui(viec="luu", ma=b["ma"], goc=1, noi="z")["xung_dot"])
+
+    def test_may_bom_bai_bi_chan_admin_thi_khong(self):
+        with patch.object(gc, "TOI_DA_PHUT", 2): self.assertEqual([self.goi("/app/api/ghi-chu", {"viec": "luu", "noi": "y"}, v)[0] for v in ("", "", "", "chu", "chu", "chu")], [200, 200, 429, 200, 200, 200])
+        with patch.object(gc, "TOI_DA_SO", 3), patch.dict(gc._lan, clear=True): self.assertFalse(self._gui(viec="luu", noi="y")["ok"])
 
     def test_thiet_bi_chi_xem(self):
         self.luu("bi mat", rieng=True); self.luu("mo"); st, b = self.goi("/app/api/ghi-chu", vai="xem")

@@ -19,3 +19,12 @@ Không động tới: #74 #486 (Cuba – Mỹ) và 5 nick m2 #127 #226 #296 #316
 **31/12 tối, dặn thêm (qua phiên phụ):** "làm xong thì gửi để xem luôn nhé". **How to apply:** xong video nào gửi video đó ngay, không gom; ghi bài học của video đó liền vào sổ "SO BAI HOC TUNG VIDEO" trong GHI_CHU.txt và đọc lại trước khi dựng video kế. Gửi xem không phải là được đăng, vẫn chờ gật từng video.
 
 **Bị chê (31/12 tối):** cắt phim nửa tiếng, một tiếng thành 1 video hơn 1 phút "thì truyền tải được nội dung gì, người xem họ có hiểu không", "đi học 2 ngày rồi mà làm vẫn như mèo mửa". **Why:** nén quá, mất câu chuyện. **How to apply:** đừng mặc định 65–104 giây; giữ cảnh dài hơn, giữ lý do và con người, xem báo cáo Gemini ở `data/tam/day_chuyen_3112/cham/bc/`. Người dùng dặn chờ họ giao việc rồi mới sửa. Liên quan: [[mau-tuan-tu-do]].
+
+**01/01/2027:** xem 3 tập dài #133, người dùng nói cách dựng đã ổn, vấn đề là chọn video gốc chưa hay.
+**Áp dụng:** dồn sức chọn video gốc trước khi cắt; đừng sửa thêm cách dựng vì điểm Gemini.
+
+**01/01/2027, chia phần:** người dùng muốn tôi TỰ đánh giá phim nào nên chia phần, để làm gọn, mỗi ngày tối ưu hơn, video sau tốt hơn video trước.
+**Áp dụng:** tự quyết theo mục LUAT CHIA PHAN trong GHI_CHU.txt, gửi video kèm một câu lý do, đừng đẩy câu hỏi "chia hay không" về cho họ.
+
+**01/01/2027, dặn làm cẩn thận:** "video sau làm cẩn thận hơn nhé, đỡ phải soát đi soát lại" (sau khi #29 bị lỗi tiếng).
+**Áp dụng:** chạy `kiem.py truoc` rồi `kiem.py sau` (data/tam/day_chuyen_3112), phải ĐẠT mới gửi; phim không lời trộn tiếng bằng `tieng_moc.py`.

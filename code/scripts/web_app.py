@@ -340,12 +340,13 @@ def chuoi_do(so_ngay: int = 30) -> list[dict]:
                 if d.get("ngay"): theo[d["ngay"]] = d
     except OSError: return []
     ra = []
-    import view_ngay
+    import fl_24h, view_ngay
     vt = view_ngay.doc()
     for ng in sorted(theo)[-so_ngay:]:
         d = theo[ng]; mc = d.get("qua_moc") or {}
         ra.append({"ngay": ng, **{k: d.get(k) for k in KHOA_DO}, "moc100": mc.get("100"), "moc1k": mc.get("1000"),
                    "view_tang": (vt.get(ng) or {}).get("tang")})
+        ra[-1]["tang_fl_1n"] = fl_24h.quy(d)   # 31/12: hai lan quet cach 20–28 gio → quy ve 24 gio
         if d.get("du_doc") is False: ra[-1].update(dict.fromkeys(KHOA_QUET))   # 25/12: quet do dang → de trong, khong ve tong gia
     return ra
 

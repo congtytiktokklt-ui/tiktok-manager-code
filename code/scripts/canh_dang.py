@@ -15,7 +15,7 @@
 import datetime as dt, json, os, re, sys, time, urllib.request
 from contextlib import closing
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.insert(0, S)
-import loi_bao
+import fl_24h, loi_bao
 if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
 NHO = os.path.join(DA, "data", "canh_app", "canh_dang.json")
 NGUNG_PHUT = 30
@@ -120,7 +120,7 @@ def tong_ket_sang(d, tb, nay=None, lay=None):
     qua = truoc.get("tang") if truoc.get("ngay") == (nay.date() - dt.timedelta(days=1)).isoformat() else None
     if not tb.gui(*loi_bao.tong_ket(ds, qua, cho), nhan="tong_ket")[0]: return
     d["tong_ket"] = hom; print("đã gửi tổng kết sáng")
-    if all(cs for _, cs in ds): d["tong_ket_so"] = {"ngay": hom, "tang": sum(cs.get("tang_fl_1n") or 0 for _, cs in ds)}
+    if all(cs for _, cs in ds): d["tong_ket_so"] = {"ngay": hom, "tang": sum(fl_24h.quy(cs) or 0 for _, cs in ds)}
 
 
 CAM_DANG, MAT_DN = re.compile(r"Community Guideline|prevented from posting", re.I), re.compile(r"Login expired", re.I)

@@ -7,6 +7,7 @@ Bieu tuong: 🔴 can xem ngay · ⚠️ nick tot gap chuyen · 🟢 da on lai ·
 """
 import re
 from urllib.parse import quote
+import fl_24h
 
 
 def so(n): return f"{n:,}".replace(",", ".")
@@ -109,8 +110,8 @@ def tong_ket(ds, hom_qua=None, cho_quyet=0):
     co = [(m, x) for m, x in ds if x]; thieu = [m for m, x in ds if not x]
     if not co: return "☀️ Sáng nay chưa có số follow", "Các máy chưa quét xong nên chưa tổng kết được.\n👉 Bấm để nhờ Claude kiểm tra.", chat(ds[0][0] if ds else "M1", "kiểm tra quét sáng nay")
     lay = lambda k: sum(x.get(k) or 0 for _, x in co)
-    tang, ok, loi = lay("tang_fl_1n"), lay("ok24"), lay("loi24")
-    rieng = " · ".join(f"{m} {dau(x.get('tang_fl_1n') or 0)}" for m, x in co)
+    tang, ok, loi = sum(fl_24h.quy(x) or 0 for _, x in co), lay("ok24"), lay("loi24")   # 31/12: quy ve 24 gio
+    rieng = " · ".join(f"{m} {dau(fl_24h.quy(x) or 0)}" for m, x in co)
     if hom_qua is None or thieu: dong = [rieng]
     elif tang == hom_qua: dong = [f"Bằng hôm qua ({rieng})"]
     else: dong = [f"{'Nhiều' if tang > hom_qua else 'Ít'} hơn hôm qua {so(abs(tang - hom_qua))} ({rieng})"]

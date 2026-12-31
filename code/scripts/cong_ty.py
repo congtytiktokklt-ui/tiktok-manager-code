@@ -13,6 +13,7 @@ Chay: py -X utf8 scripts/cong_ty.py          (them --mo de mo bang trong trinh d
 import ctypes, shutil, sys, os, json, glob, re, html, statistics as st, subprocess, collections, datetime as dt, socket
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from db_app import ket_noi
+import fl_24h
 from tinh_hinh_dang_bai import nhom_loi, gio, acc_da_ban
 
 DA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -421,9 +422,13 @@ def main():
     cho, cho_theo = _cd.chia(cho)
     dt_giam = len(jload(os.path.join(DA, "data", "dieu_tiet", "trang_thai.json"), {}) or {})
     tg = hom["tang_fl_tb_nick"]
+    den_tt = den(None if tg is None else (tg / tb_truoc if tb_truoc else (1 if tg > 0 else 0)), 0.8, 0.5)
+    giam = fl_24h.giam_lien(lich_su); hom["giam_lien"] = giam   # 31/12: giam nhieu ngay lien thi vang, du van gan bang TB tuan
+    if giam >= fl_24h.NGAY_GIAM and den_tt == "🟢": den_tt = "🟡"
     phong = [
-        ("Tăng trưởng", den(None if tg is None else (tg / tb_truoc if tb_truoc else (1 if tg > 0 else 0)), 0.8, 0.5),
-         f"+{tong_tang1:,} fl/ngày, TB {tg} fl/nick" + (f" (7 ngày trước TB {tb_truoc:.1f})" if tb_truoc else "")),
+        ("Tăng trưởng", den_tt,
+         f"{fl_24h.quy(hom):+,} fl/24 giờ, TB {tg} fl/nick" + (f" (7 ngày trước TB {tb_truoc:.1f})" if tb_truoc else "")
+         + (f", giảm {giam} ngày liền" if giam >= fl_24h.NGAY_GIAM else "")),
         ("Thành phẩm", "🟢" if hom["du_gio_hang"] else ("🟡" if sap_1k else "⚪"),
          f"{hom['du_gio_hang']} nick đủ giỏ hàng, {len(sap_1k)} nick dự kiến chạm 1k trong 30 ngày; từ {ngay_goc:%d/%m} qua mốc 100: {qua_moc[100]}, 500: {qua_moc[500]}, 1k: {qua_moc[1000]}"),
         ("Vận hành đăng", den(ty_loi, 8, 15, False), f"24h: {ok24} OK / {loi24} lỗi ({ty_loi:.1f}%)"),

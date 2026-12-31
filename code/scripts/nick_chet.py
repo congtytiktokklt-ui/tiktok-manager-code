@@ -96,9 +96,10 @@ def main():
         elif kq == "hoan": ghi(f"#{x['pid']}: hoãn (sát giờ đăng) — lượt sau tắt"); hoan.append(x["pid"])
         else: ghi(f"#{x['pid']}: {kq}")
     cd = {"nick_chet": None, "nick_nghi_chet": None}   # None = go the
-    tat_het = sorted(map(int, tt))
+    # 31/12: so nay chung voi tat_lich_ds (nguoi dung chot tat tam, co "ly_do") → chi nick may TU phat hien moi la chet
+    tat_het = sorted(int(k) for k, v in tt.items() if "ly_do" not in v)
     # 22/12 nguoi dung: shop chi bao hanh nick trong 3 ngay gan day; nick chet can >= 8 video nen da qua han → khong hoi bao hanh
-    can_hoi = sorted(int(k) for k, v in tt.items() if not v.get("da_xu_ly"))   # da chuyen folder/bao hanh thi thoi hoi
+    can_hoi = sorted(k for k in tat_het if not tt[str(k)].get("da_xu_ly"))   # da chuyen folder/bao hanh thi thoi hoi
     if can_hoi:
         cd["nick_chet"] = ({"viec": f"{len(can_hoi)} nick CHẾT (0 view từ bài đầu, đổi kênh vẫn chết) — máy đã TỰ TẮT LỊCH: {can_hoi}",
                                 "de_xuat": "Chuyển sang folder 'Acc tắt lịch'? (lịch đã tắt, chỉ còn việc này)"})

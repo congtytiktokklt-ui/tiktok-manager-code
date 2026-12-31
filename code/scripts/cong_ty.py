@@ -13,7 +13,6 @@ Chay: py -X utf8 scripts/cong_ty.py          (them --mo de mo bang trong trinh d
 import ctypes, shutil, sys, os, json, glob, re, html, statistics as st, subprocess, collections, datetime as dt, socket
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from db_app import ket_noi
-import fl_24h
 from tinh_hinh_dang_bai import nhom_loi, gio, acc_da_ban
 
 DA = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -116,6 +115,28 @@ def tang_24h_tb(tang, g_nay, g_truoc, toi_thieu_gio=6.0):
         tong_fl += t; tong_gio += h; n += 1
     if not n: return None, None
     return round(tong_fl / tong_gio * 24, 2), round(tong_gio / n, 1)
+
+
+def tang_24h(tang, g_nay, g_truoc, toi_thieu_gio=6.0):
+    """Tong follow tang, tung nick quy ve 24 gio that. 31/12: hai lan quet cach 20 toi 31 gio → cot 28/12 tren web cao gia 18.103, that 15.867."""
+    tong = 0.0
+    for p, t in tang.items():
+        a, b = g_nay.get(p), g_truoc.get(p)
+        tong += t * 24 / max((a - b).total_seconds() / 3600 if a and b else 24.0, toi_thieu_gio)
+    return round(tong)
+
+
+def bu_24h(lich_su, qs, ban, so_ngay=15):
+    """Dong cu chua quy ve 24 gio (thieu 'tang_fl_tho') → tinh lai tu hai tep quet lien nhau, giu so tho."""
+    import nick_buff
+    theo = {x["ngay"]: x for x in lich_su}
+    for (_, f0), (n1, f1), (n2, f2) in list(zip(qs, qs[1:], qs[2:]))[-so_ngay:]:
+        x = theo.get(str(n2))
+        if not x or "tang_fl_tho" in x or x.get("tang_fl_1n") is None or (n2 - n1).days != 1: continue
+        k, a, b = doc_quet(f0)[0], doc_quet(f1)[0], nick_buff.bo(doc_quet(f2)[0])
+        tang = {p: b[p] - a[p] for p in b if p in a and p not in ban and (a[p] or k.get(p, 0) < 10) and (b[p] or a[p] < 10)}   # 0 sau khi co >= 10 = doc nham, nhu main
+        if not tang: continue
+        x["tang_fl_tho"] = x["tang_fl_1n"]; x["tang_fl_1n"] = tang_24h(tang, gio_quet(f2), gio_quet(f1))
 
 
 def trung_vi(xs): return st.median(xs) if xs else 0
@@ -355,7 +376,8 @@ def main():
         for l in open(f_cs, encoding="utf-8"):
             try: lich_su.append(json.loads(l))
             except ValueError: pass
-    hom = {"ngay": str(ngay_q), "nick_doc": len(fl), "tong_fl": sum(fl.values()), "tang_fl_1n": tong_tang1,
+    hom = {"ngay": str(ngay_q), "nick_doc": len(fl), "tong_fl": sum(fl.values()), "tang_fl_tho": tong_tang1,
+           "tang_fl_1n": tang_24h(tang_1, gio_quet(f_nay), gio_quet(qs[-2][1])) if len(qs) >= 2 else tong_tang1,   # 31/12: quy ve 24 gio
            "tang_fl_tb_nick": tb24 if tb24 is not None else (round(tong_tang1 / len(chung), 2) if chung else None),   # 06/12: quy ve 24h that
            "tang_fl_tb_nick_tho": round(tong_tang1 / len(chung), 2) if chung else None, "gio_quet_tb": gio_tb,
            "fl_tv": trung_vi(list(fl.values())), "du_gio_hang": sum(1 for v in fl.values() if v >= 1000),
@@ -393,6 +415,7 @@ def main():
                             "du_gio_hang": sum(1 for v in f_ng.values() if v >= 1000), "ok24": 0, "loi24": 0, "bu": True})
         truoc_do = f_ng
     lich_su.sort(key=lambda x: x["ngay"])
+    bu_24h(lich_su, qs, ban)
     # 05/12: ok24/loi24 cua cac ngay DA QUA = dem theo ngay lich gio may (00:00–24:00), khong phai 24h luc chay cuoi
     hom_nay_lich = BAY_GIO.date()
     for x in lich_su:
@@ -422,13 +445,9 @@ def main():
     cho, cho_theo = _cd.chia(cho)
     dt_giam = len(jload(os.path.join(DA, "data", "dieu_tiet", "trang_thai.json"), {}) or {})
     tg = hom["tang_fl_tb_nick"]
-    den_tt = den(None if tg is None else (tg / tb_truoc if tb_truoc else (1 if tg > 0 else 0)), 0.8, 0.5)
-    giam = fl_24h.giam_lien(lich_su); hom["giam_lien"] = giam   # 31/12: giam nhieu ngay lien thi vang, du van gan bang TB tuan
-    if giam >= fl_24h.NGAY_GIAM and den_tt == "🟢": den_tt = "🟡"
     phong = [
-        ("Tăng trưởng", den_tt,
-         f"{fl_24h.quy(hom):+,} fl/24 giờ, TB {tg} fl/nick" + (f" (7 ngày trước TB {tb_truoc:.1f})" if tb_truoc else "")
-         + (f", giảm {giam} ngày liền" if giam >= fl_24h.NGAY_GIAM else "")),
+        ("Tăng trưởng", den(None if tg is None else (tg / tb_truoc if tb_truoc else (1 if tg > 0 else 0)), 0.8, 0.5),
+         f"+{hom['tang_fl_1n']:,} fl/ngày, TB {tg} fl/nick" + (f" (7 ngày trước TB {tb_truoc:.1f})" if tb_truoc else "")),
         ("Thành phẩm", "🟢" if hom["du_gio_hang"] else ("🟡" if sap_1k else "⚪"),
          f"{hom['du_gio_hang']} nick đủ giỏ hàng, {len(sap_1k)} nick dự kiến chạm 1k trong 30 ngày; từ {ngay_goc:%d/%m} qua mốc 100: {qua_moc[100]}, 500: {qua_moc[500]}, 1k: {qua_moc[1000]}"),
         ("Vận hành đăng", den(ty_loi, 8, 15, False), f"24h: {ok24} OK / {loi24} lỗi ({ty_loi:.1f}%)"),
@@ -440,6 +459,10 @@ def main():
         ("Nhân viên (script)", "🔴" if task_loi else ("🟡" if hom["kiem"]["thieu"] else "🟢") if tasks else "⚪",
          f"{len(tasks)} tác vụ, {len(task_loi)} lỗi hoặc bị dừng, thiếu {len(hom['kiem']['thieu'])} tác vụ" if tasks else "Chưa đọc được tác vụ Windows"),
     ]
+
+    import fl_24h   # 31/12: follow giam nhieu ngay lien thi den vang, du van gan bang TB tuan
+    giam = hom["giam_lien"] = fl_24h.giam_lien(lich_su)
+    if giam >= fl_24h.NGAY_GIAM: phong[0] = (phong[0][0], "🟡" if phong[0][1] == "🟢" else phong[0][1], f"{phong[0][2]}, giảm {giam} ngày liền")
 
     # ---- 7. tom_tat.md cho AI
     w = []; a = w.append

@@ -11,6 +11,7 @@ class Thu(unittest.TestCase):
     def test_quy(self):
         self.assertEqual(fl_24h.quy({"tang_fl_1n": 4211, "gio_quet_tb": 28.2}), 3584)
         self.assertEqual(fl_24h.quy({"tang_fl_1n": -10, "gio_quet_tb": 20}), -12)
+        self.assertEqual(fl_24h.quy({"tang_fl_1n": 3550, "tang_fl_tho": 4211, "gio_quet_tb": 28.2}), 3550)   # da quy san
         self.assertEqual(fl_24h.quy({"tang_fl_1n": 50}), 50); self.assertIsNone(fl_24h.quy({"gio_quet_tb": 24}))
 
     def test_giam_lien(self):

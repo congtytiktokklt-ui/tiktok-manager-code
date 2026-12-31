@@ -6,7 +6,9 @@ NGAY_GIAM = 3   # giam tu chung nay ngay lien thi den Tang truong vang
 
 
 def quy(x: dict):
-    """x = 1 dong chi_so.jsonl → so follow tang quy ve 24 gio. Khong biet cach may gio (dong cu) → giu so goc."""
+    """x = 1 dong chi_so.jsonl → so follow tang quy ve 24 gio. Khong biet cach may gio (dong cu) → giu so goc.
+    Dong co 'tang_fl_tho' = cong_ty.tang_24h da quy san tung nick → KHONG quy lan nua."""
+    if "tang_fl_tho" in x: return x.get("tang_fl_1n")
     tang, gio = x.get("tang_fl_1n"), x.get("gio_quet_tb")
     return tang if tang is None or not gio else round(tang * 24 / gio)
 

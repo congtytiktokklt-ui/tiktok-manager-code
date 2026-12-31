@@ -12,7 +12,7 @@ Tu dung: bai bi Trung > 5% (tu 60 bai), tinh rieng tung nhom → nhom do ve thu 
     py -X utf8 scripts/hot_truoc.py dung moi|m2 [--that]  # dung tay
 """
 import concurrent.futures as cf, datetime as dt, json, os, random, re, statistics as st, subprocess, sys
-S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S)
+S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path.append(DA)
 if S not in sys.path: sys.path.insert(0, S)
 from tai_truoc import doc, ghi, hoi, nick_bai_dai, utc
 import video_hot_lon as vl

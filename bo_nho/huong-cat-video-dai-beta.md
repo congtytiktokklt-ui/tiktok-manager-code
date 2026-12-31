@@ -11,3 +11,5 @@ Không động tới: #74 #486 (Cuba – Mỹ) và 5 nick m2 #127 #226 #296 #316
 
 **Why:** hai bài này không bị trùng và là loại người dùng ưng; đăng lại clip dài của người khác bị loại tiền.
 **How to apply:** chủ đề không cần giống chủ đề cũ của nick (đã nói 30/12). Người dùng bảo "báo lại trước sau đó tôi giao việc tiếp": đừng tự tìm nguồn hay dựng khi chưa được giao. Liên quan: [[mau-tuan-tu-do]], [[tap-trung-nick-beta]], [[ghep-bang-giong-that]], [[nhom-m2-noi-dung-tu-lam]].
+
+**31/12 chiều, bị chê chậm:** "cả chiều làm đc mỗi 1 video", trong khi còn cả danh sách 17 nick. **Why:** dựng tay từng cảnh, chăm một nick quá lâu. **How to apply:** dùng dây chuyền chung `data/tam/day_chuyen_3112/dc.py` (đọc GHI_CHU.txt cạnh nó), làm vài nick song song, ưu tiên nick đang trống video, đo giờ thật rồi mới báo.

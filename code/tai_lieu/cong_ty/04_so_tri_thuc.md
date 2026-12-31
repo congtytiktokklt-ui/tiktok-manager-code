@@ -45,6 +45,7 @@
 - ⚪ Video đã có người khác đăng trên TikTok có gây 0 view không: CHƯA ĐO ĐƯỢC, trang tìm video bật ô kéo hình chống robot sau vài lượt (dừng, không vượt). (29/12)
 - 🔶 Chờ ≥1 ngày sau gán kênh rồi 1 bài/ngày trong 7 ngày: bài đầu gần như không bị bóp (0–4% khi chờ ≥2 ngày; người dùng rút xuống 1 ngày 11/12).
 - ✅ Nick 7–10 ngày tuổi đứng im là thường. Nick đứng chỉ thoát khi có clip ≥1.000 view (41% so với 1,5%); đăng ≥12 video/tuần thì 40% có clip như vậy. (19/12)
+- 🔶 **M2 ít xem hơn chủ yếu vì ít nick khoẻ, không phải vì số bài.** Nick 15–40 ngày, từ 12 bài/tuần, trước đó đã quen ≥600 xem/bài: M1 191 nick, M2 20. Cùng mức xem sẵn có thì hai máy gần nhau (100–600 xem: 18–21% bài đạt 1.000 ở M1, 11–28% ở M2). Nhiều bài đi kèm nhiều clip đạt hơn ở nick đã quen 100–600 xem, dưới 100 xem thì lợi ít; chưa phải thử nghiệm chia ngẫu nhiên. (31/12)
 - 🔶 Cờ bóp trong 48 giờ đầu thường tự hết. Bị bóp hoặc 141: 1 bài/ngày trong 5–7 ngày, 18/19 nick hồi. (08/12, 11/12)
 - 🔶 0 view từ bài đầu / shadowban: ngâm 7 ngày không đủ (23/26 vẫn 0 view) → tắt lịch, không chờ. (11/12, người dùng chốt 17/12)
 - ✅ 0 view của nick vừa đổi kênh là bài kênh cũ: chỉ tính bài sau ngày gán. (04/12)

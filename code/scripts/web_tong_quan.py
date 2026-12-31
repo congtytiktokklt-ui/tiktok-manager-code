@@ -17,6 +17,7 @@ TEP_SO_LIEU = os.path.join(DA, "data", "cong_ty", "so_lieu.json")
 MUC_TIEU_NICK = 10000   # muc tieu cong ty (bo nho 01/12): 10k nick
 
 # Ten de doc cua task Windows "TiktokManager - <ten>" (dung o web_bang + Tong quan)
+import fl_24h
 import web_lich as _wl
 TEN_TASK = _wl.ten_hien()   # 22/12: ten de doc nam o tac_vu_cum.json ('hien'), khong chep tay o day nua
 
@@ -209,7 +210,7 @@ def tom_tat_bang_loi(s: dict, cho: dict) -> tuple[str, str, list[str]]:
     if tg is not None and tb:
         d = pct(tg - tb, tb)
         so_sanh = f" — {'nhanh hơn' if d >= 0 else 'chậm hơn'} trung bình 7 ngày trước {abs(d):.0f}%"
-    cau.append(f"📈 Hôm qua cả công ty tăng <b>{so(h.get('tang_fl_1n'), True)} follower</b> "
+    cau.append(f"📈 Hôm qua cả công ty tăng <b>{so(fl_24h.quy(h), True)} follower</b> "
                f"(trung bình {so(tg)}/nick){so_sanh}. Tổng hiện có <b>{so(h.get('tong_fl'))}</b> follower trên {so(h.get('nick_doc'))} nick.")
     gan = (s.get("sap_1k") or [None])[0]
     if h.get("du_gio_hang"): cau.append(f"🏆 Đã có <b>{h['du_gio_hang']} nick đủ 1.000 follower</b> (bán được / mở giỏ hàng).")
@@ -267,7 +268,7 @@ def tab_tong_quan(cho: dict | None = None) -> str | None:
     except (OSError, ValueError, KeyError): pass
     the = "".join([
         the_so("👥 Tổng follower", so(h.get("tong_fl")), f"{so(d_fl, True)} so với lần quét trước (cả nick mới/bỏ)", "Cộng follower của mọi nick đang nuôi (không tính nick đã bán)."),
-        the_so("📈 Tăng hôm qua", so(h.get("tang_fl_1n"), True), f"TB {so(h.get('tang_fl_tb_nick'))}/nick · tuần trước {so(s.get('tb_truoc'))}", "Follower mới trong 1 ngày, giữa 2 lần quét sáng."),
+        the_so("📈 Tăng hôm qua", so(fl_24h.quy(h), True), f"TB {so(h.get('tang_fl_tb_nick'))}/nick · tuần trước {so(s.get('tb_truoc'))}", "Follower mới giữa 2 lần quét sáng, tính đều về 24 giờ."),
         the_so("💬 Follower / 1.000 view", fl1k_txt, fl1k_phu, "Cứ 1.000 lượt xem thì được bao nhiêu follower. Mục tiêu ≥0,35. Số này cho biết video có làm người xem muốn theo dõi không, khác với việc có nhiều view."),
         the_so("🏆 Nick đủ 1.000 fl", so(h.get("du_gio_hang")), f"{so(h.get('sap_1k_30n'))} nick sắp đủ (≤30 ngày)", "Đủ 1k follower = mở giỏ hàng / bán được. Đây là thành phẩm của công ty.", "noi"),
         the_so("📤 Đăng bài 24h", f"{tl_ok:.0f}% OK", f"{so(h.get('ok24'))} thành công · {so(h.get('loi24'))} lỗi" + (f" · 3h: {so(h.get('loi3'))} lỗi" if h.get('ok3') is not None else ""), "Tỷ lệ bài đăng thành công. Trên 92% là tốt."),
@@ -291,7 +292,7 @@ def tab_tong_quan(cho: dict | None = None) -> str | None:
     nh = lambda x: f'{x["ngay"][8:]}/{x["ngay"][5:7]}'
     bd = (f'<div class="luoi2"><div class="khoi"><h2>Tổng follower theo ngày</h2>{bieu_do_duong([(nh(x), x.get("tong_fl") or 0) for x in ls14], "Tổng follower theo ngày")}'
           f'<p class="gt">Chạm vào điểm (hoặc rê chuột) để xem số từng ngày.</p></div>'
-          f'<div class="khoi"><h2>Follower tăng mỗi ngày</h2>{bieu_do_cot([(nh(x), x.get("tang_fl_1n") or 0) for x in ls14[1:]], "Follower tăng mỗi ngày", True)}'
+          f'<div class="khoi"><h2>Follower tăng mỗi ngày</h2>{bieu_do_cot([(nh(x), fl_24h.quy(x) or 0) for x in ls14[1:]], "Follower tăng mỗi ngày", True)}'
           f'<p class="gt">Mỗi cột = số follower mới của cả công ty trong ngày đó.</p></div></div>')
     # den cac phong
     phong = "".join(

@@ -180,7 +180,13 @@ def may_nay() -> dict:
         import gpt_chu_dong
         hq = gpt_chu_dong.hieu_qua()
     except Exception: hq = {}
-    return {"ma": cum.may_nay()["ma_may"], "luc": time.time(), **(r := rut_gon(web_app.live())), **bai_hom_nay(du_lieu(), r["ok"]), "nk": nhat_ky_song.du_lieu(), "hq": hq}
+    return {"ma": cum.may_nay()["ma_may"], "luc": time.time(), **(r := rut_gon(web_app.live())), **(d := bai_hom_nay(du_lieu(), r["ok"])), "fl": fl_hom_nay(r, d), "nk": nhat_ky_song.du_lieu(), "hq": hq}
+
+
+def fl_hom_nay(r: dict, d: dict):
+    """31/12: so dau trang = cot cung ngay cua bieu do (da quy ve 24 gio). Chua co cot do → so vua quet."""
+    cot = {x[0]: x[1] for x in d.get("ngay14") or []}.get(r["ngay_quet"])
+    return r["fl"] if r["fl"] is None or cot is None else cot
 
 
 def bai_hom_nay(d: dict, ok) -> dict:
@@ -352,9 +358,10 @@ function hieuQua(){
  <p><b>Định nghĩa rõ thành công.</b> Sau nhiều lần thất bại, <a href="https://nssdc.gsfc.nasa.gov/spacewarn/spx659.html" target="_blank" rel="noopener noreferrer">Falcon 1</a> vào quỹ đạo ngày 28/9/2008. Tải thử vẫn không tách khỏi tầng hai. Tương tự, ở đây cần tách ba kết quả riêng — tác vụ chạy xong, bài đăng lên và nick tăng follow.</p>
  <p>Đánh giá nhân viên theo kết quả họ có thể tác động và cách họ phát hiện sai. Ghi một người chịu trách nhiệm, số ban đầu, ngày đo lại và điều kiện dừng. Chưa đủ mẫu hoặc trùng nhóm thì chưa nhân rộng.</p>
  </div>`:''}</section>`}
-function s1(){const o=(k,ten,t,ss='')=>{const x=tong(k);return `<div><b>${t(x.v)}</b><span>${ten}${x.rieng}</span>${ss}</div>`},ng=ds().map(x=>x?.ngay_quet).filter(Boolean).sort()[0],l=tong('len').v;
+const giamLien=()=>{const c=cot(1);let n=0;for(let i=c.length-1;i>0;i--){const a=c[i],b=c[i-1];if(a.v==null||b.v==null||a.thieu.length||b.thieu.length||a.v>=b.v)break;n++}return n};   // 31/12
+function s1(){const gl=giamLien();const o=(k,ten,t,ss='')=>{const x=tong(k);return `<div><b>${t(x.v)}</b><span>${ten}${x.rieng}</span>${ss}</div>`},ng=ds().map(x=>x?.ngay_quet).filter(Boolean).sort()[0],l=tong('len').v;
  return `<section class="the tong"><div class="kpi2">${o('fl','follow tăng trong ngày',cong,soVoi(1))}${o('xem_tang','lượt xem trong 24 giờ',cong,soVoi(2))}${o('k1','nick đạt 1.000 follow',f)}${o('k10','nick đạt 10.000 follow',f)}</div>
- <div class="ghi">${!ng?'Đang chờ số quét sáng nay':(ng===homNay()?'Quét sáng nay':'Quét ngày '+ngv(ng))+(l==null?'':' · '+f(l)+' nick tăng')}</div></section>`}
+ <div class="ghi">${!ng?'Đang chờ số quét sáng nay':(ng===homNay()?'Quét sáng nay':'Quét ngày '+ngv(ng))+(l==null?'':' · '+f(l)+' nick tăng')}${gl>=3?`<br><b style="color:#92400e">Follow giảm ${gl} ngày liền</b>`:''}</div></section>`}
 // 30/12: nick beta len trang dau. So soi cu qua 36 gio thi noi ro, khong gia vo la so hom nay.
 function dongBeta(){const L=ds().map(d=>d?.beta).filter(b=>b?.nick);if(!L.length)return '';const s=k=>L.reduce((a,b)=>a+(b[k]||0),0),soi=L.map(b=>b.luc).filter(Boolean).sort()[0],
   cu=soi&&Date.now()-new Date(soi.replace(' ','T')+':00+07:00')>36*36e5,xau=s('do'),ngan=s('ngan');

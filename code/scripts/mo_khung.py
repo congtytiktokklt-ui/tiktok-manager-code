@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """NOI LUAT GIO CHO MOI NICK KET 1 KHUNG (31/12, nguoi dung "duyet ca 3", viec 2: chi mo neu nhom thu ngay 02/01 KHONG tang loi).
-Nhom thu / doi chung: data/dieu_tiet/noi_khung.json (chi M1). Tu ngay 'xem', luot tang_bai.py dau tien du mau thi ket luan MOT lan:
+Nhom thu / doi chung: data/dieu_tiet/noi_khung.json, RIENG TUNG MAY (M1 6 va 11 nick, M2 14 va 25). Tu ngay 'xem', luot tang_bai.py dau tien du mau thi ket luan MOT lan:
   loi dang = bai failed (tru loi tai YouTube, khong do gio dang) / tong bai, tu 'bat_dau'. Thu <= doi chung → mo. Cao hon → giu luat cu, the cho nguoi dung.
-Ket luan nam o KQ (cum.TRI_THUC) → kho chung mang sang M2; M2 chi doc. Mo dan MOI_LUOT nick/luot/may.
+Moi may tu ket luan cho nick cua minh (KQ). Mo dan MOI_LUOT nick/luot/may.
 Tu dung rieng tung may: tu MAU_CANH bai cua nick da mo, loi cao hon nick con lai cung luc qua BIEN → khong mo them.
     py -X utf8 scripts/mo_khung.py     # chi xem
 """
@@ -84,4 +84,4 @@ if __name__ == "__main__":
     n = doc(NOI, None); s = doc(SO, {"nick": {}})
     if n and n.get("doi_chung"):
         for x in ("thu", "doi_chung"): print(x, "lỗi/bài", dem({int(p): utc(n["bat_dau"]) for p in n[x]}))
-    print("kết luận:", doc(KQ, None) or f"chưa (xem {(n or {}).get('xem', 'M1')})", "| đã mở", len(s["nick"]), "nick | dừng:", s.get("dung"))
+    print("kết luận:", doc(KQ, None) or f"chưa (xem {(n or {}).get('xem', '?')})", "| đã mở", len(s["nick"]), "nick | dừng:", s.get("dung"))

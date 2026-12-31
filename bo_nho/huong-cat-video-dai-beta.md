@@ -1,0 +1,13 @@
+---
+name: huong-cat-video-dai-beta
+description: "31/12/2026 người dùng chốt hướng cho 18 nick beta: cắt dựng lại video dài kiểu #333 và #504, mỗi nick một nội dung xuyên suốt"
+metadata:
+  type: project
+---
+
+31/12/2026 người dùng chốt: 18 nick beta còn lại đi theo hướng cắt dựng lại từ video dài, dạng bài như #333 (hầm gỗ 4 phút 33, không lời, trọn một câu chuyện) và #504 (cứu xe bão tuyết, giọng thật, chia phần): "khá ổn, khá ưng". Việc tiếp theo là tìm thêm chủ đề để mỗi kênh làm MỘT nội dung xuyên suốt.
+Không động tới: #74 #486 (Cuba – Mỹ) và 5 nick m2 #127 #226 #296 #316 #457.
+18 nick: #29 33 40 42 59 108 110 126 133 162 250 279 333 438 490 504 594 885.
+
+**Why:** hai bài này không bị trùng và là loại người dùng ưng; đăng lại clip dài của người khác bị loại tiền.
+**How to apply:** chủ đề không cần giống chủ đề cũ của nick (đã nói 30/12). Người dùng bảo "báo lại trước sau đó tôi giao việc tiếp": đừng tự tìm nguồn hay dựng khi chưa được giao. Liên quan: [[mau-tuan-tu-do]], [[tap-trung-nick-beta]], [[ghep-bang-giong-that]], [[nhom-m2-noi-dung-tu-lam]].

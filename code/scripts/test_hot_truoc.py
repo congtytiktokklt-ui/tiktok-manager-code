@@ -53,5 +53,10 @@ class ThuHot(unittest.TestCase):
         v = [(1, "a", "x"), (1, "b", "x"), (2, "c", "y")]
         self.assertEqual(t.lay_dot(v, 2), [(1, "a", "x"), (2, "c", "y")]); self.assertEqual(v, [(1, "b", "x")])
 
+    def test_truot_nhieu_luot_thi_bo(self):
+        d = {"x": t.TRUOT_TOI_DA - 2}
+        with patch.object(t, "doc", lambda p, md: d), patch.object(t, "ghi"):
+            self.assertEqual([t.truot_mai("x", "thoang_qua"), t.truot_mai("x", "thoang_qua"), t.truot_mai("x", "chan"), t.truot_mai("y", "")], ["thoang_qua", "video_hong", "chan", ""])
+
 
 if __name__ == "__main__": unittest.main()

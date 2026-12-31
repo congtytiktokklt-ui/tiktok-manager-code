@@ -18,6 +18,7 @@ if hasattr(sys.stdout, "reconfigure"): sys.stdout.reconfigure(encoding="utf-8", 
 import tai_truoc as tt
 from tai_truoc import doc, ghi, hoi
 KHO = os.path.join(DA, "data", "tai_san"); TEP = os.path.join(KHO, "nick.json"); SO = os.path.join(KHO, "so_video.json")
+TRUOT, TRUOT_TOI_DA = os.path.join(KHO, "truot.json"), 5
 tt.KHO, tt.PX = KHO, os.path.join(KHO, "suc_khoe_proxy.json")
 NGAY_TRU, TRAN_LUOT, TRAN_PHUT, HANG_IT = 2, 30, 20, 40
 DOT, MO_KHI_THIEU, DIA_IT = 40, 40, 60   # mo rong: nick/dot, video con thieu toi da, GB trong toi thieu
@@ -140,6 +141,13 @@ def nhieu_view(that, tn, con_thieu):
     except Exception as e: print(f"hot_truoc LOI {type(e).__name__}: {str(e)[:160]}"); return 0
 
 
+def truot_mai(vid, loi):
+    """31/12: vai video truot 'thoang_qua' moi luot, luon nam dau hang → moi luot mat ~5 phut. Truot du TRUOT_TOI_DA luot → coi nhu video hong, lay video ke tiep."""
+    if loi != "thoang_qua": return loi
+    d = doc(TRUOT, {}); d[vid] = d.get(vid, 0) + 1; ghi(TRUOT, d)
+    return "video_hong" if d[vid] >= TRUOT_TOI_DA else loi
+
+
 def lay_dot(viec, n):
     """Lay toi da n viec dau hang, moi nick 1 viec → hai video cung ten cua 1 nick khong ghi de tep nhau."""
     ra = []; co = set()
@@ -214,7 +222,7 @@ def lam(that, chi=None):
             if time.time() - t0 > TRAN_PHUT * 60: print("  het gio, de luot sau"); break
             if shutil.disk_usage(DA).free < DIA_IT * 2**30: print("  dung tai, dia con it"); break
             for p, vid, td, duong, loi, lan, nk in ex.map(mot, lay_dot(viec, luong)):   # so sach chi ghi o luong chinh
-                tt.ghi_proxy(nk)
+                tt.ghi_proxy(nk); loi = truot_mai(vid, loi)
                 if duong or loi == "video_hong": so.setdefault(str(p), {})[vid] = {"tep": duong, "loi": loi, "luc": dt.datetime.now().isoformat(timespec="seconds")}; ghi(SO, so)
                 print(f"  #{p} {vid} {'OK' if duong else 'HONG ' + loi} ({lan} lan)")
                 chan += loi in ("chan", "het proxy")

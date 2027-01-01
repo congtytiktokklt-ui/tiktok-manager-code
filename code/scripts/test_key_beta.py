@@ -18,3 +18,21 @@ x = tom({f"u{i}": kenh([500] * 3, [900] * 3) for i in range(5)}, {"video": []}, 
 print("test_key_beta: DAT")
 assert k._so_dai(kenh([1] * 4, [1] * 5)) == 4 and k._so_dai(kenh([1] * 4, tuoi=150)) == 0 and k._so_dai(None) == 0
 print("so bai dai: DAT")
+
+# 01/01: het han muc Gemini tuan → hoan viet cach lam, KHONG lam ca task soi key bao loi; SystemExit khac van phai noi len
+import tempfile, antigravity as ag, gemini_youtube as g, luot_youtube as ly
+with tempfile.TemporaryDirectory() as tm:
+    k.KHO, k.KQ, k.SOI, k.CACH = tm, *(os.path.join(tm, x) for x in ("kq.json", "soi.json", "cach.json"))
+    k.ghi(k.KQ, {"key": [dict(ma=m, ten=m, muc="test", diem=60) for m in ("a", "b")]})
+    k.ghi(k.SOI, {m: {"yt": {"video": [dict(id="v", ten="x", view=90000, giay=90, sub=10)]}} for m in ("a", "b")})
+    goi = []
+    def dung(*a, **b): goi.append(1); sys.exit("het han muc")
+    ly.xem = lambda *a, **b: {"da_xem_duoc": True, "tra_loi": "DUNG"}; g.gemini_goi = dung
+    ag.han = lambda: .01
+    k.viet_cach(); assert len(goi) == 1 and not os.path.exists(k.CACH), goi
+    for con in (.9, None):
+        ag.han = lambda: con
+        try: k.viet_cach()
+        except SystemExit: pass
+        else: raise AssertionError("nuot mat loi khac")
+print("het han muc Gemini: DAT")

@@ -262,7 +262,12 @@ def viet_cach(ma_ds: list[str] | None = None, toi_da: int = 3) -> None:
                  "Never claim what TikTok rules or pays. Never tell him to take other people's clips from the web as is: say film it yourself, public archives, licensed stock, or ask the owner. "
                  'Return ONLY JSON: {"mot_cau":"what the video is, max 18 words","mo_dau":"what to show and say in the first 3 seconds, with one example line","cac_buoc":["3 to 5 steps in order, each max 25 words, with seconds"],'
                  '"lay_canh":"where the footage comes from legally and what to add so it is his own work, max 35 words","tieu_de":["2 short English titles"],"can_tranh":"one main mistake or risk, max 25 words"}')
-        r, tl, _ = g.gemini_goi([{"text": cau}], viec="luot_ket")
+        try: r, tl, _ = g.gemini_goi([{"text": cau}], viec="luot_ket")
+        except SystemExit as e:   # 01/01: chot de danh han muc tuan (antigravity.hoi) → hoan buoc nay, so soi da luu roi; loi khac van bao do
+            import antigravity as ag
+            con = ag.han()
+            if con is None or con >= ag.HAN_TOI_THIEU: raise
+            print("HOAN viet cach lam, lan sau lam tiep:", e); return
         if not isinstance(r, dict) or not r.get("mot_cau") or not isinstance(r.get("cac_buoc"), list): print(x["ma"], "Gemini khong viet duoc:", str(tl)[:120]); continue
         chu = lambda t, n=260: re.sub(r"\s+", " ", str(t or "")).strip()[:n]
         cu = doc(CACH, {}); cu[x["ma"]] = {"ngay": hom.isoformat(), "mot_cau": chu(r["mot_cau"]), "mo_dau": chu(r.get("mo_dau"), 320), "cac_buoc": [chu(t) for t in r["cac_buoc"] if str(t).strip()][:5], "lay_canh": chu(r.get("lay_canh"), 320),

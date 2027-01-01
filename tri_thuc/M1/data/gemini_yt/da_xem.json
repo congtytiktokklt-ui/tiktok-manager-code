@@ -111263,15 +111263,15 @@
   "handle": "@Bestprankofficial",
   "ten": "BEST PRANK",
   "dat": true,
-  "diem": 6.0,
+  "diem": 6.5,
   "chu_de_lon": "hai",
-  "ngach_nho": "prank/troll",
+  "ngach_nho": "prank",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "A woman asks for help and then performs a surprising act.",
-  "goi_y_caption": "She really just did that! 😳 #prank #funny #unexpected",
-  "ly_do": "Nội dung là một video hài hước dàn dựng (prank) phù hợp với thị hiếu người xem trẻ trên TikTok.",
+  "hook_3s": "A woman asks for help, then performs a surprising action with a rubber band.",
+  "goi_y_caption": "She really just did that! 😳😂 #prank #unexpected #funny",
+  "ly_do": "Video có tính giải trí cao, tình huống bất ngờ và hài hước, phù hợp với thị hiếu người xem trẻ.",
   "gemini4": null,
   "nguoi_my": {
    "diem": null,
@@ -111371,13 +111371,13 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2027-01-01T22:48:45",
+  "luc": "2027-01-01T22:52:48",
   "de_bai": "Chủ đề lớn “prank/troll cho người xem trẻ”: chia thành các ngách nhỏ mà nhiều kênh khác nhau đang có nhiều view với người xem Mỹ",
   "cho_chon": {
    "cid": "UCG4W6mV1dy3RLj858ZEA79w",
    "ten": "BEST PRANK",
    "handle": "@Bestprankofficial",
-   "key": "reacting to absurd pranks",
+   "key": "public prank shorts",
    "sub": null,
    "nguon": "gemini_yt",
    "pb": 2,
@@ -111427,9 +111427,9 @@
    ],
    "dat": true,
    "gemini": {
-    "diem": 6.0,
-    "ngach": "prank/troll",
-    "hook": "A woman asks for help and then performs a surprising act."
+    "diem": 6.5,
+    "ngach": "prank",
+    "hook": "A woman asks for help, then performs a surprising action with a rubber band."
    }
   }
  },
@@ -111552,17 +111552,17 @@
   "dat": true,
   "diem": 7.0,
   "chu_de_lon": "hai",
-  "ngach_nho": "prank",
+  "ngach_nho": "prank và troll đường phố",
   "faceless": true,
   "co_watermark": false,
   "vi_pham": [],
-  "hook_3s": "A giant burger balloon floating towards people on the street with magic prank effect.",
-  "goi_y_caption": "Wait for their reactions... 🤯 #telekinesis",
-  "ly_do": "Video prank đường phố thú vị và dễ thu hút người xem.",
+  "hook_3s": "Chàng trai biểu diễn năng lực giả vờ điều khiển bóng bay burger bằng ý nghĩ trên phố.",
+  "goi_y_caption": "Wait until they see the magic trick! 🤯 #telekinesis #prank",
+  "ly_do": "Video prank vui nhộn gây tò mò tốt với người xem Mỹ.",
   "gemini4": null,
   "nguoi_my": {
    "diem": 2.0,
-   "ly_do": "Khu vực bình luận chứa rất nhiều ngôn ngữ khác nhau như tiếng Nga, Pháp, Tây Ban Nha và Indonesia, không có dấu hiệu rõ ràng của khán giả Mỹ.",
+   "ly_do": "Khu vực người xem rất đa dạng với nhiều ngôn ngữ khác nhau như tiếng Nga, tiếng Pháp, tiếng Indonesia và tiếng Tây Ban Nha.",
    "so_bl": 49
   },
   "khac_de": "",
@@ -111658,13 +111658,13 @@
     "nguon": "gemini_api"
    }
   ],
-  "luc": "2027-01-01T22:49:25",
+  "luc": "2027-01-01T22:53:01",
   "de_bai": "Chủ đề lớn “prank/troll cho người xem trẻ”: chia thành các ngách nhỏ mà nhiều kênh khác nhau đang có nhiều view với người xem Mỹ",
   "cho_chon": {
    "cid": "UC4aIyDqvZ9X9qIE7Hr8vlkw",
    "ten": "Nikolas Pranks",
    "handle": "@NikolasPranks",
-   "key": "people being pranked compilation",
+   "key": "public prank shorts",
    "sub": null,
    "nguon": "gemini_yt",
    "pb": 2,
@@ -111698,8 +111698,8 @@
    "dat": true,
    "gemini": {
     "diem": 7.0,
-    "ngach": "prank",
-    "hook": "A giant burger balloon floating towards people on the street with magic prank effect."
+    "ngach": "prank và troll đường phố",
+    "hook": "Chàng trai biểu diễn năng lực giả vờ điều khiển bóng bay burger bằng ý nghĩ trên phố."
    }
   }
  },

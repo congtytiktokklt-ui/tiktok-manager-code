@@ -10,7 +10,7 @@ Giu tu het han sau `--gio` (mac dinh 3) gio -> phien chet giua chung khong khoa 
     Trong code: from khoa_viec import giu, tha, ai_giu
 Giu bi tu choi (thoat ma 2) neu nick/file da co phien khac giu -> phai cho, hoac hoi nguoi dung.
 """
-import json, os, sys
+import json, os, sys, time
 from datetime import datetime, timedelta
 from contextlib import contextmanager
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S)
@@ -48,7 +48,11 @@ def _ghi(ds):
     tam = TEP + ".tmp"
     with open(tam, "w", encoding="utf-8") as f:
         json.dump(ds, f, ensure_ascii=False, indent=1); f.flush(); os.fsync(f.fileno())
-    os.replace(tam, TEP)
+    for lan in range(40):   # 01/01: script khac dang doc so → Windows bao Access denied, lam dung ca luot tai_san; cho roi thu lai (nhu so_an_toan.ghi)
+        try: os.replace(tam, TEP); return
+        except PermissionError:
+            if lan == 39: raise
+            time.sleep(.05)
 
 
 def ai_giu(nick=(), file=()):

@@ -22669,6 +22669,488 @@
    },
    "kho_co": [],
    "xong_luc": "2027-01-01T22:55:30"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "Lướt YouTube tự do 01/01",
+   "trang_thai": "xong",
+   "luc": "2027-01-01 22:43:15",
+   "ket_qua": "Gemini tự lướt 206 video, làm 23 lượt tìm/mở/xem · Tìm 142 kênh · 0 kênh đã xét trước đây · 2 kênh đúng đề có sẵn trong kho · 72 kênh loại ngay vì số liệu chung · 22 kênh ít lượt xem · 12 kênh ít Shorts · 0 kênh khác kiểu · Loại trước khi xem 21 · Xem video 15 · Đề xuất 7 · Chỉ tham khảo 7 · Lệch đề 1 · Chưa kiểm được 0 · Chưa đọc được 17 · Chưa tới lượt 62",
+   "chay_luc": "2027-01-01T22:51:38",
+   "cap_nhat": "2027-01-01T22:57:57",
+   "ten_gon": "Lướt YouTube tự do 01/01",
+   "hop_luat": true,
+   "nhan_xet": "",
+   "tu_khoa": [],
+   "de_bai": "Các kiểu Shorts đang lên mạnh gần đây với người xem Mỹ, không cần lộ mặt, xem hiểu bằng hình hoặc tiếng Anh. Chủ đề nào cũng được, miễn nhiều kênh khác nhau cùng đang có nhiều view.",
+   "thong_ke": {
+    "loai_so_bo": 72,
+    "it_view": 22,
+    "it_bai": 12,
+    "loai_tieu_de": 0,
+    "loi_do": 17,
+    "ly_do_do": {
+     "rong": 17
+    },
+    "thieu_dai": 0,
+    "chua_do_dai": 0,
+    "vidiq_do": 0,
+    "ung_vien": 142,
+    "da_biet": 0,
+    "co_san": 2,
+    "chua_xet": 62,
+    "loai_som": 21,
+    "vidiq": 0,
+    "vidiq_dat": 0,
+    "da_xet": 15,
+    "dat": 7,
+    "tham_khao": 7,
+    "lech": 1,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 6
+   },
+   "bo_vi": [
+    {
+     "handle": "@cbc_ana",
+     "ly_do": "Video ghi lại cảnh ba nữ phát thanh viên Nhật Bản trò chuyện về tấm biển quảng cáo, không liên quan đến các chủ đề Shorts đang thịnh hành tại Mỹ."
+    }
+   ],
+   "loai_som": [
+    {
+     "cid": "UC54-pT5vD6n-DJtdX9P9Jag",
+     "handle": "@fuelmotivationyt",
+     "ly_do": "đã có TikTok @fuelmotivationyt (Fuel Motivation, 8755 follower, 63 video)"
+    },
+    {
+     "cid": "UCp4AYpuvGeZLOgvFeE6v6mw",
+     "handle": "@tophistory-c1f",
+     "ly_do": "ít Shorts (0/60, cần >= 30)"
+    },
+    {
+     "cid": "UCbeZrLhKIvgCwN7okJ-gI5w",
+     "handle": "@tophistorybd",
+     "ly_do": "ít Shorts (0/60, cần >= 30)"
+    },
+    {
+     "cid": "UC37cVaKynB7feswo4_2lz_w",
+     "handle": "@ilovefunscience",
+     "ly_do": "video thường dưới 3000 view (trung vị 513)"
+    },
+    {
+     "cid": "UCBx-0dz8GNlvjNw0rxsugzg",
+     "handle": "@magicfoodasmrai",
+     "ly_do": "video thường dưới 3000 view (trung vị 1900)"
+    },
+    {
+     "cid": "UCD0xkQPCgMBbkLBdO7QOwyw",
+     "handle": "@arbabworldofficial",
+     "ly_do": "video thường dưới 3000 view (trung vị 2100)"
+    },
+    {
+     "cid": "UCxb3rXTxdRVfqIZ18hFoUyw",
+     "handle": "@factscrafts-f8c",
+     "ly_do": "video thường dưới 3000 view (trung vị 1100)"
+    },
+    {
+     "cid": "UCpQ7OcBa-aGjIXwKF8bpvlQ",
+     "handle": "@blendycraft",
+     "ly_do": "đã có TikTok @blendycraft (blendycraft, 85800 follower, 113 video)"
+    },
+    {
+     "cid": "UCdtRAcd3L_UpV4tMXCw63NQ",
+     "handle": "@피지컬갤러리",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@physicalgallery.official"
+    },
+    {
+     "cid": "UC1Gn9q8kREs6a-LWt3CNXxQ",
+     "handle": "@bks_simulation",
+     "ly_do": "đã có TikTok @bkssimulation (@bks_simulation, 25 follower, 44 video)"
+    },
+    {
+     "cid": "UCdmgZ5RkuO5coD-WZiPjgvg",
+     "handle": "@senesenesgaran",
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    },
+    {
+     "cid": "UC5ezaYrzZpyItPSRG27MLpg",
+     "handle": "@popskids",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@popskids"
+    },
+    {
+     "cid": "UCsNGtpqGsyw0U6qEG-WHadA",
+     "handle": "@dji",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@dji_official"
+    },
+    {
+     "cid": "UCKfbVBTIboIqqYSui9F5ssA",
+     "handle": "@erikdoesvfx",
+     "ly_do": "đã có TikTok @erikdoesvfx (ErikDoesVFX, 2600000 follower, 219 video)"
+    },
+    {
+     "cid": "UCKHGKR_8mQcCuSOoagfpdBA",
+     "handle": "@bihuynhroblox",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com%2F%40bihuynh199x"
+    },
+    {
+     "cid": "UCA_23dkEYToAc37hjSsCnXA",
+     "handle": "@mixigaming3con",
+     "ly_do": "tiêu đề tiếng Hindi / nội dung Ấn Độ (16%)"
+    },
+    {
+     "cid": "UCJfNJmcv6LXCDsaa2kB_-7A",
+     "handle": "@mavigadgets",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com%2F%40mavigadget"
+    },
+    {
+     "cid": "UCzrkEn0Y1J6NtB04KT2oRkg",
+     "handle": "@ychenfarm",
+     "ly_do": "đã có TikTok @ychenfarm (Eyse Fam, 67600 follower, 25 video)"
+    },
+    {
+     "cid": "UCTVaalXSOt419ccBCKbLrBA",
+     "handle": "@dalemgumino",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@dalemgumino5"
+    },
+    {
+     "cid": "UC10mGhiPfC5y1dzEp76wxBw",
+     "handle": "@aurex717",
+     "ly_do": "đã có TikTok @aurex717 (Aurexlux, 105 follower, 60 video)"
+    },
+    {
+     "cid": "UC-IIlp6bknwqdQbenV8Ow6A",
+     "handle": "@spk3241",
+     "ly_do": "đã có TikTok @spk3241 (SPK3241, 2900000 follower, 1894 video)"
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCaQ6EqUfgrxfbVPxEB1uoaA",
+     "handle": "@一分ミステリー",
+     "ten": "@一分ミステリー",
+     "sub": 36200,
+     "trung_vi": 54500,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "snow art compilation",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị các cảnh quay cận cảnh người vẽ hình mặt cười, thỏ và trái tim trên tuyết.",
+      "Video hiển thị top 5 khoảnh khắc bất ngờ hài hước trên toàn thế giới."
+     ]
+    },
+    {
+     "cid": "UCMJxU8iICBiXHdtbAA7YOMg",
+     "handle": "@wildclippings",
+     "ten": "@wildclippings",
+     "sub": 12200,
+     "trung_vi": 118000,
+     "khac_de": "",
+     "diem": 8.0,
+     "ngach": "Japanese history",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hoạt hình kể chuyện lịch sử samurai cạo đầu bằng tiếng Anh, phù hợp với xu hướng shorts không lộ mặt.",
+      "Video hoạt họa 3D giải thích lí do các bức tường La Mã có nhiều lỗ nhỏ từ quá trình xây dựng."
+     ]
+    },
+    {
+     "cid": "UCfUd5LpBL8G4JM3FYqYfQBg",
+     "handle": "@visualverse0",
+     "ten": "@visualverse0",
+     "sub": 23400,
+     "trung_vi": 247000,
+     "khac_de": "",
+     "diem": 6.0,
+     "ngach": "monument evolution timeline",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị mốc thời gian ngược của tháp Monas từ 2026 đến 1964.",
+      "Video hiển thị cảnh quay lịch sử của Algeria năm 1970 chuyển sang cảnh thành phố hiện đại năm 2026."
+     ]
+    },
+    {
+     "cid": "UCZP4o0eZB_PxNuP1VRuuPlg",
+     "handle": "@geography_ph",
+     "ten": "@geography_ph",
+     "sub": 12500,
+     "trung_vi": 8650,
+     "khac_de": "",
+     "diem": 6.0,
+     "ngach": "geography comparison",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị vòng quay chọn quốc gia và so sánh các số liệu thống kê giữa Czech Republic và Oman.",
+      "Video hiển thị bản đồ Úc và Châu Đại Dương với góc nhìn POV."
+     ]
+    },
+    {
+     "cid": "UCkChzkW48nj-SNMw_PgdjsQ",
+     "handle": "@moain.official",
+     "ten": "@moain.official",
+     "sub": 294000,
+     "trung_vi": 84000,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "wax experiments",
+     "de_gay": "",
+     "bang_chung": [
+      "Người không lộ mặt nhúng thanh bơ phủ các tỷ lệ sáp khác nhau vào nồi nóng và bóc ra.",
+      "Video quay cảnh một người dùng búa và dụng cụ để đập vỡ khối băng giải cứu món đồ chơi bên trong, đúng với chủ đề satisfying."
+     ]
+    },
+    {
+     "cid": "UCWhaD3q9y41QOYlw636oX-w",
+     "handle": "@mdhappens",
+     "ten": "@mdhappens",
+     "sub": 56000,
+     "trung_vi": 14500,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "heartwarming sports moments",
+     "de_gay": "Video sử dụng hình ảnh từ trận đấu bóng bầu dục chuyên nghiệp có thể dính bản quyền từ nhà đài.",
+     "bang_chung": [
+      "Video ghi lại cảnh một cô gái nhận ra bạn cũ đang thi đấu bóng bầu dục và chạy đến ôm sau trận đấu.",
+      "Video ghi lại cảnh hai học sinh tham gia thử thách đút thức ăn cho nhau gây cười."
+     ]
+    },
+    {
+     "cid": "UCUWroO9uFDyFadJgKtfDlvA",
+     "handle": "@eyeplace",
+     "ten": "@eyeplace",
+     "sub": 47700,
+     "trung_vi": 119500,
+     "khac_de": "Có chèn chữ tiếng Hàn trên màn hình.",
+     "diem": 8.0,
+     "ngach": "travel destinations",
+     "de_gay": "",
+     "bang_chung": [
+      "Tôi đã xem video tổng hợp các cảnh đẹp du lịch tại Pháp, khớp với chủ đề du lịch.",
+      "Video hiển thị danh sách các địa điểm kỳ lạ và đẹp mắt tại Oman, Tây Ban Nha, Brazil, Seychelles và Philippines."
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UCXD1GvNXnGB1A1r5ljXsUsw",
+     "handle": "@vssmax",
+     "ten": "@vssmax",
+     "sub": 299000,
+     "trung_vi": 54500,
+     "khac_de": "",
+     "diem": 7.0,
+     "ngach": "eating while skydiving",
+     "de_gay": "",
+     "bang_chung": [
+      "Người nhảy dù mở hộp đựng thức ăn và ăn gà tây trên không trung rồi hạ cánh.",
+      "Video quay góc nhìn thứ nhất (POV) một người vừa nhảy dù vừa dùng đũa ăn sủi cảo."
+     ],
+     "ly_do": "đã có TikTok @vss_max_official (206,300 follow)"
+    },
+    {
+     "cid": "UC3MJVwoumJMTqCe9IaEhtiw",
+     "handle": "@worldatwar",
+     "ten": "@worldatwar",
+     "sub": null,
+     "trung_vi": 30000,
+     "khac_de": "",
+     "diem": 5.5,
+     "ngach": "military training pack march",
+     "de_gay": "",
+     "bang_chung": [
+      "Các học viên quân sự mặc đồng phục mang vác ba lô rất nặng di chuyển ngoài trời.",
+      "Video hiển thị tư liệu lịch sử Nuremberg tháng 9 năm 1934 với lời bình tiếng Anh."
+     ],
+     "ly_do": "Cảnh cắt từ phim hoặc chương trình truyền hình."
+    },
+    {
+     "cid": "UC1OyORzPiaG8RheXsqqzImg",
+     "handle": "@country.comparison.1",
+     "ten": "@country.comparison.1",
+     "sub": null,
+     "trung_vi": 40000,
+     "khac_de": "",
+     "diem": 5.0,
+     "ngach": "countryball animation",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hoạt hình countryballs thể hiện các xe tăng với quốc kỳ các nước.",
+      "Video hiển thị hoạt hình các quả bóng quốc gia (countryballs) chuyển động liên tục theo nhạc."
+     ],
+     "ly_do": "Video liên quan đến chủ đề chính trị nhạy cảm giữa các quốc gia."
+    },
+    {
+     "cid": "UCXRs9Vpmn-_wVgAXUjXEkcQ",
+     "handle": "@satisfying3dsims",
+     "ten": "@satisfying3dsims",
+     "sub": 49500,
+     "trung_vi": 8550,
+     "khac_de": "",
+     "diem": 8.0,
+     "ngach": "cutting simulation ASMR",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị quả lựu được cắt nhiều lần tạo ra số lượng mảnh tăng theo cấp số nhân trên đĩa.",
+      "Video ghi lại quá trình cắt chiếc bánh kem nhiều lần tạo ra hàng nghìn mảnh nhỏ."
+     ],
+     "ly_do": "đã có TikTok @satisfying2dsims (7,867 follow)"
+    },
+    {
+     "cid": "UCk3asCovru3ABSkUzcRMM_g",
+     "handle": "@historiasxenganos",
+     "ten": "@historiasxenganos",
+     "sub": null,
+     "trung_vi": 41500,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "fast food drive-thru humor",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại cảnh nhân viên Chick-fil-A lặp lại câu chào hỏi đặc trưng một cách hài hước tại quầy drive-thru.",
+      "Video ghi lại một thử nghiệm xã hội về lòng tốt của người lạ, phù hợp với xu hướng nội dung trên TikTok Mỹ."
+     ],
+     "ly_do": "Video có nhắc đến việc mua rượu, vi phạm quy định về nội dung liên quan đến đồ uống có cồn."
+    },
+    {
+     "cid": "UCgYPzPVigCHZlD2fwHjH0jw",
+     "handle": "@thedannycooks",
+     "ten": "@thedannycooks",
+     "sub": 1290000,
+     "trung_vi": 8700000,
+     "khac_de": "",
+     "diem": 7.0,
+     "ngach": "food experiments",
+     "de_gay": "",
+     "bang_chung": [
+      "Video thể hiện các thí nghiệm nấu ăn đơn giản bằng cách so sánh luộc trong nước và chiên trong dầu, phù hợp với nội dung giải trí không cần lời.",
+      "Video thực hiện thí nghiệm đốt xúc xích với các mốc thời gian tăng dần, đúng với chủ đề nội dung giải trí trực quan."
+     ],
+     "ly_do": "đã có TikTok @thedannyco0ks (76,800 follow)"
+    },
+    {
+     "cid": "UC1mPOIfkHdZInXpD3iUgmuw",
+     "handle": "@diinho_ranks",
+     "ten": "@diinho_ranks",
+     "sub": null,
+     "trung_vi": 69000,
+     "khac_de": "",
+     "diem": 6.0,
+     "ngach": "haircut fails",
+     "de_gay": "",
+     "bang_chung": [
+      "Video tổng hợp các tình huống cắt tóc hỏng hài hước, đúng với chủ đề giải trí không cần lộ mặt.",
+      "Video tổng hợp các tình huống ASMR thất bại hài hước và kì quặc."
+     ],
+     "ly_do": "Video chứa cảnh trẻ em có hành vi nguy hiểm hoặc nhạy cảm."
+    }
+   ],
+   "ngoai_de": [
+    {
+     "cid": "UCgb9SfbNBjqCeacvWQ9LeXw",
+     "handle": "@cbc_ana",
+     "ten": "@cbc_ana",
+     "sub": null,
+     "trung_vi": 4200,
+     "ly_do": "Video ghi lại cảnh ba nữ phát thanh viên Nhật Bản trò chuyện về tấm biển quảng cáo, không liên quan đến các chủ đề Shorts đang thịnh hành tại Mỹ."
+    }
+   ],
+   "bai_hoc": {
+    "tom_tat": "Các video dạng top 4-5 sự thật kỳ lạ, nghệ thuật tuyết và thí nghiệm khoa học ngắn đang đạt lượng view cực khủng tại thị trường Mỹ mà không cần lộ mặt. Nhiều kênh tiềm năng chưa có TikTok riêng, giúp bạn dễ dàng tái sử dụng nội dung với hình ảnh trực quan hoặc tiếng Anh đơn giản.",
+    "cong_thuc": [
+     {
+      "ten": "Video danh sách top 4-5 sự thật kỳ lạ và kiến trúc lịch sử",
+      "vi_sao": "Thu hút người xem nhờ thông tin cô đọng, hình ảnh trực quan dễ hiểu bằng tiếng Anh, đạt hàng triệu view như kênh Wild Clippings với video 'Why Castle Walls Are Thicker at the Bottom'.",
+      "vi_du": [
+       {
+        "id": "vrsU9omppZw",
+        "ten": "Why Castle Walls Are Thicker at the Bottom #shorts  #science",
+        "view": 13273123
+       }
+      ]
+     },
+     {
+      "ten": "Video tổng hợp nghệ thuật và khoảnh khắc ấn tượng",
+      "vi_sao": "Giữ chân khán giả tuyệt đối qua các khung hình đẹp mắt và nội dung sáng tạo không lời thoại, ví dụ như video vẽ tranh trên tuyết đạt hơn 38 triệu view của kênh 一分ミステリー.",
+      "vi_du": [
+       {
+        "id": "QTxCF1dv5yo",
+        "ten": "世界でバズった! 雪に絵を描く瞬間TOP4",
+        "view": 38098217
+       }
+      ]
+     },
+     {
+      "ten": "Video thí nghiệm khoa học và mẹo thủ công",
+      "vi_sao": "Khai thác sự tò mò của người xem bằng các thử nghiệm vật lý trực quan, đơn cử như kênh MOAIN 모아인 với video thử nghiệm sáp nến đạt hơn 78 triệu view.",
+      "vi_du": [
+       {
+        "id": "_RmqyBDOk5Q",
+        "ten": "왁스 몇 퍼센트가 가장 좋을까??",
+        "view": 78256483
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Lịch sử kỳ lạ và kiến trúc cổ: Chưa có TikTok riêng, nội dung dễ khai thác hình ảnh.",
+     "Nghệ thuật và khoảnh khắc ấn tượng: Thu hút lượng view tự nhiên lớn, không cần biên dịch phức tạp.",
+     "Thí nghiệm khoa học ngắn: Dễ thu hút khán giả Mỹ nhờ tính trực quan cao."
+    ],
+    "nen_tranh": [
+     "Kênh đã có sẵn tài khoản TikTok riêng hoặc chứa liên kết mạng xã hội chính chủ để tránh trùng lặp bản quyền.",
+     "Video dùng cảnh cắt từ phim hoặc chương trình truyền hình bản quyền như kênh World at War.",
+     "Các chủ đề nhạy cảm như chính trị giữa các quốc gia hoặc nội dung liên quan đến đồ uống có cồn."
+    ],
+    "so": {
+     "video": 206,
+     "kenh": 221,
+     "xem": 0,
+     "viec": 23
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UCC-c_flaRCqllr9ykJ2gmdg",
+     "handle": "@brender-lab"
+    },
+    {
+     "cid": "UCkVMSoS1zPDVlfG5vOQzHpg",
+     "handle": "@RainbowBallSimulation"
+    }
+   ],
+   "xong_luc": "2027-01-01T22:57:57"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "Lướt từ video đang nổ 01/01",
+   "trang_thai": "dang_chay",
+   "luc": "2027-01-01 22:43:16",
+   "ket_qua": "Bước 4/4 · Gemini xem video, 3/15 kênh",
+   "chay_luc": "2027-01-01T22:57:57",
+   "cap_nhat": "2027-01-01T23:00:01"
+  },
+  {
+   "kieu": "chu_de",
+   "noi_dung": "Chuẩn bị hộp cơm cho bé đi mẫu giáo, quay cận tay xếp từng món vào khay nhiều ngăn",
+   "trang_thai": "cho",
+   "luc": "2027-01-01 22:43:27",
+   "de_gpt": {
+    "ten": "Chuẩn bị hộp cơm cho bé đi mẫu giáo, quay cận tay xếp từng món vào khay nhiều ngăn",
+    "tu": [
+     "pack my toddlers daycare lunch",
+     "preschool bento lunch ideas",
+     "toddler lunchbox packing ASMR",
+     "what I packed vs what my toddler ate"
+    ],
+    "vi": "Màu sắc và thao tác xếp món có thể hút người xem Mỹ trên nhiều kênh. Bác bỏ nếu lượt xem cao chỉ tập trung ở vài gia đình nổi tiếng hoặc video có mặt bé.",
+    "goc": "me va be",
+    "tac_gia": "ChatGPT"
+   },
+   "tu_chon": {
+    "kieu": "chu_de_lon",
+    "khoa": "me va be",
+    "vi_sao": "Cả các máy mới có 7 nick làm chủ đề này"
+   }
   }
  ]
 }

@@ -1,119 +1,107 @@
 {
- "luc": "2026-12-31 18:37",
+ "luc": "2027-01-01 18:35",
  "that": true,
  "tu_khoa": [
   {
    "chu_de": "thien nhien - sinh ton",
-   "key": "survival skills restored rusty shorts"
+   "key": "survival skills used sharp shorts"
   },
   {
    "chu_de": "quan su - chien tranh",
-   "key": "marine simulation firing javelin shorts"
+   "key": "polish spap kosovo shorts"
+  },
+  {
+   "chu_de": "meo vat - DIY",
+   "key": "yellow headlights try simple shorts"
   },
   {
    "chu_de": "nha cua - xay dung",
-   "key": "motor mechanic funny shorts"
-  },
-  {
-   "chu_de": "meo vat - DIY",
-   "key": "professional angle stop shorts"
+   "key": "diy tractor concrete bridge shorts"
   },
   {
    "chu_de": "ve - nghe thuat",
-   "key": "clever sewing hacks shorts"
+   "key": "tiny sewing tips shorts"
+  },
+  {
+   "chu_de": "me va be",
+   "key": "sweet sibling moments shorts"
   },
   {
    "chu_de": "thien nhien - sinh ton",
-   "key": "bushcraft gloves making shorts"
+   "key": "indoor fishing relaxing shorts"
   },
   {
    "chu_de": "quan su - chien tranh",
-   "key": "soldier discipline moments shorts"
+   "key": "hardcore soldiers world shorts"
   },
   {
    "chu_de": "meo vat - DIY",
-   "key": "plumbing plumbingtips shorts"
+   "key": "plumbing repair tips shorts"
   },
   {
    "chu_de": "ve - nghe thuat",
-   "key": "tiny sewing details shorts"
+   "key": "miniature sewing tricks shorts"
+  },
+  {
+   "chu_de": "me va be",
+   "key": "protective big brother shorts"
   },
   {
    "chu_de": "thien nhien - sinh ton",
-   "key": "primitive survival gear shorts"
+   "key": "forest bushcraft projects shorts"
+  },
+  {
+   "chu_de": "quan su - chien tranh",
+   "key": "elite military units shorts"
   },
   {
    "chu_de": "meo vat - DIY",
-   "key": "bathroom caulking tricks shorts"
+   "key": "professional tool hacks shorts"
   },
   {
    "chu_de": "ve - nghe thuat",
-   "key": "satisfying industrial machines shorts"
-  },
-  {
-   "chu_de": "thien nhien - sinh ton",
-   "key": "relaxing indoor fishing shorts"
-  },
-  {
-   "chu_de": "meo vat - DIY",
-   "key": "pro caulking tips shorts"
+   "key": "industrial machine testing shorts"
   },
   {
    "chu_de": "ve - nghe thuat",
-   "key": "diy strap adjustment shorts"
-  },
-  {
-   "chu_de": "thien nhien - sinh ton",
-   "key": "chill backyard fishing shorts"
-  },
-  {
-   "chu_de": "meo vat - DIY",
-   "key": "heavy duty hardware tricks shorts"
-  },
-  {
-   "chu_de": "ve - nghe thuat",
-   "key": "ultrasonic welding test shorts"
-  },
-  {
-   "chu_de": "meo vat - DIY",
-   "key": "drywall toggle bolts shorts"
+   "key": "precision metal welding shorts"
   }
  ],
  "da_cham": 60,
  "dat": 3,
  "kenh_dat": [
   {
-   "cid": "UCwVFijLg1AoE0IFJoWSVVWg",
-   "handle": "",
-   "ten": "Jony Fire",
+   "cid": "UCn3V4G0g7djfPT_u7Sp47xg",
+   "handle": "@BallEngReview",
+   "ten": "Sreyvorng Survival ",
    "sub": null,
-   "trung_vi": 47000,
-   "chu_de_lon": "mẹo vặt/DIY",
-   "ngach_nho": "sua chua / tu lam",
-   "key": "primitive survival gear shorts",
-   "link": "https://www.youtube.com/channel/UCwVFijLg1AoE0IFJoWSVVWg/shorts"
+   "trung_vi": 178000,
+   "chu_de_lon": "sinh tồn/câu cá",
+   "ngach_nho": "bushcraft / sinh ton",
+   "key": "forest bushcraft projects shorts",
+   "link": "https://www.youtube.com/@BallEngReview/shorts"
   },
   {
-   "cid": "UC5gFBJJue2Y95WR7IDJGwHQ",
-   "handle": "@TaleHandmade",
-   "ten": "Tale Handmade",
+   "cid": "UCMliswJ7oukCeW35GSayhRA",
+   "handle": "@WSJNews",
+   "ten": "WSJ News",
    "sub": null,
-   "trung_vi": 10000,
-   "chu_de_lon": "nghệ thuật/thủ công",
-   "ngach_nho": "theu / dan / may",
-   "key": "clever sewing hacks shorts",
-   "link": "https://www.youtube.com/@TaleHandmade/shorts"
-  },
-  {
-   "cid": "UCotGVGnECC6n_FNt98ZFsYA",
-   "handle": "@scorpionmart",
-   "ten": "Scorpion Mart",
-   "sub": null,
-   "trung_vi": 7400,
+   "trung_vi": 14000,
    "chu_de_lon": "?",
    "ngach_nho": "?",
-   "key": "survival skills restored rusty shorts",
-   "link": "https://www.youtube.com/@scorpionmart/shorts"
+   "key": "hardcore soldiers world shorts",
+   "link": "https://www.youtube.com/@WSJNews/shorts"
+  },
+  {
+   "cid": "UCCrVCpbfomdYB2KjFH9u9tA",
+   "handle": "@BHK_DIYAtHome",
+   "ten": "BHK_DIY At Home",
+   "sub": null,
+   "trung_vi": 5100,
+   "chu_de_lon": "mẹo vặt/DIY",
+   "ngach_nho": "dung cu / gadget",
+   "key": "plumbing repair tips shorts",
+   "link": "https://www.youtube.com/@BHK_DIYAtHome/shorts"
   }
  ]
 }

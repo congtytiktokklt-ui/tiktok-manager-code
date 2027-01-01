@@ -8,9 +8,13 @@ Bo qua: acc da ban / beta / nick bao ve / thi nghiem dang chay. Nick nhom DOI CH
 het video van phai co kenh moi → doi + ghi 'bo' khoi A/B (de C khong bi tinh sai la nick ngung dang).
 25/12: truoc khi doi, doi_kenh_1nick doc thang kenh cu tren YouTube (kenh_con_video.py): con video / van ra deu / khong doc duoc → GIU KENH.
 30/12 (nguoi dung gat): nick BAO VE co ten trong data/kenh_chi_dinh.json {pid: {handle, cid, chu_de, nguong, ...}} con < nguong video → doi sang DUNG kenh do.
+01/01 (nguoi dung: "nhung cai nay sau tu de y ma tu quyet dinh, dung bao toi, tuong tu het video"): nick bao ve sap het video thi AI TU CHON kenh
+  cung NOI DUNG THAT (khong theo nhan chu de: nhan rong, nick nha gach ti hon bi goi y kenh LEGO tieng Tay Ban Nha) roi ghi bang lenh chi-dinh.
+  Nick dang tu tep tai san: dem bang tai_san.con_that, khong dem dong 'pending'.
 Goi tu doi_kenh_tu_dong.py (task 10:40 + 14:40) TRUOC phan nick chet view (nick het video = khong dang duoc gi, can hon).
     py -X utf8 scripts/doi_kenh_het_video.py          # THU: in danh sach
     py -X utf8 scripts/doi_kenh_het_video.py --that
+    py -X utf8 scripts/doi_kenh_het_video.py chi-dinh <pid> <@kenh> "<vi sao hop noi dung>" [--that]   # chi ghi so, may doi khi con < 5 video
 Ket qua: data/doi_kenh_het_video/<ddmm>.json + dong 'theo doi' tren web (nick khong co kenh cung chu de → can them kenh kho).
 """
 import datetime as dt, json, os, re, subprocess, sys
@@ -35,6 +39,15 @@ def video_moi(c, p):
     return len({khoa(t) for s, st, t in r if st == "pending"} - da)
 
 
+def tep_san_can(c, bo_qua):
+    """Nick dang tu tep tai san (tai_san.py) con < NGUONG video that; cau SQL cua danh_sach khong thay vi dong 'pending' cu van con."""
+    if "folder_path" not in {x[1] for x in c.execute("pragma table_info(profile_schedules)")}: return []
+    import tai_san
+    r = c.execute("""select s.profile_id, p.folder_id from profile_schedules s join profiles p on p.id=s.profile_id where s.enabled=1 and p.deleted_at is null
+                     and s.video_source='local' and replace(s.folder_path,'/','\\') like '%\\tai_san\\nick\\%'""").fetchall()
+    return [(p, f, n) for p, f in r if p not in bo_qua and (n := tai_san.con_that(p)) < NGUONG]
+
+
 def danh_sach():
     c = db_app.ket_noi()
     ban, beta = ss.acc_da_ban(c), ss.acc_beta(c)
@@ -56,13 +69,14 @@ def danh_sach():
             r = c.execute("""select p.folder_id from profile_schedules s join profiles p on p.id=s.profile_id
                              where p.id=? and s.enabled=1 and p.deleted_at is null""", (p,)).fetchone()
             if r and (n := video_moi(c, p)) < rieng[p].get("nguong", 5): ds.append((p, r[0], n))
+    ds += tep_san_can(c, {x[0] for x in ds} | set(rieng))
     for p, f, n in sorted(ds, key=lambda x: x[2]):
         if f != nuoi or p in ban | beta: continue
         k = cd.get(str(p))
         if k and p not in tn and not k.get("xong"):
             if n < k.get("nguong", 5): ra.append({"pid": p, "cho": n, "chi_dinh": k["handle"], "nguong": k.get("nguong", 5)})
             continue
-        if p in bv | tn: bo.append({"pid": p, "cho": n, "ly_do": "thí nghiệm/bảo vệ — không tự đổi"}); continue
+        if p in bv | tn: bo.append({"pid": p, "cho": n, "bao_ve": p not in tn, "ly_do": "thí nghiệm/bảo vệ — không tự đổi"}); continue
         ra.append({"pid": p, "cho": n})
     return ra, bo
 
@@ -72,6 +86,7 @@ def nap_lai(p):
     from mcp import may
     import nap_dung
     from chan_reset_video import video_chan
+    import kenh_con_video
     c = db_app.ket_noi()
     try:
         chan = video_chan(c, p)
@@ -84,15 +99,21 @@ def nap_lai(p):
             may.json_tool("schedule_videos", {"profile": p, "action": "reset-errored"})
         hc = nap_dung.hang_cho(p)
         if not (ct == "both" and sum(hc.values()) > 2 and not hc.get("video")):   # giai doan uu tien short: de yen
-            nap_dung.nap(p, "short" if ct == "short" else "both")
+            # Nap kenh lam app lat nguon 'tep san' ve YouTube; nick bao ve thi khoa chan luon viec TRA LAI cau hinh cu (#500 01/01)
+            cu = os.environ.get("CHO_DOI_KENH_NICK_NGON"); os.environ["CHO_DOI_KENH_NICK_NGON"] = str(p)
+            try: nap_dung.nap(p, "short" if ct == "short" else "both")
+            finally:
+                if cu is None: os.environ.pop("CHO_DOI_KENH_NICK_NGON", None)
+                else: os.environ["CHO_DOI_KENH_NICK_NGON"] = cu
     except Exception as loi:
         print(f"  #{p}: nạp lại kênh cũ lỗi {loi!r}"[:200])
     if chan:
         # Khong tu doi kenh chi vi khong the reset tung video.
         print(f"  #{p}: giữ kênh, bỏ qua khôi phục hàng loạt vì có {len(chan)} video không dùng được")
         return None
-    return db_app.ket_noi().execute("select count(*) from channel_videos where profile_id=? and auto=0 and status='pending'",
-                                    (p,)).fetchone()[0]
+    c = db_app.ket_noi()
+    try: return kenh_con_video.dem_tep_san(c, p, c.execute("select count(*) from channel_videos where profile_id=? and auto=0 and status='pending'", (p,)).fetchone()[0])[0]
+    finally: c.close()
 
 
 def doi(p, kenh=None):
@@ -141,9 +162,37 @@ def bao_chi_dinh(p, k):
         except Exception as loi: print("không đóng được thẻ:", loi)
     if k.get("giu") or (k.get("xong") and k.get("bat")): the = None
     else: the = {"viec": f"#{p} (nick mạnh) còn {k['cho']} video nhưng đổi sang {k['chi_dinh']} chưa xong: {k.get('ghi_chu') or 'không rõ'}",
-                 "de_xuat": "Nhắn chat: kiểm nick #" + str(p), "tu_ngay": f"{dt.date.today()}", "loai": "quyet"}
+                 "de_xuat": f"AI tự lo, không hỏi người dùng: kiểm lịch #{p} có bật không, kênh hỏng thì chi-dinh kênh khác",
+                 "tu_ngay": f"{dt.date.today()}", "han": f"{dt.date.today()}", "loai": "theo_doi"}
     try: cdu.sua_the({f"kenh_chi_dinh_{p}": the})
     except Exception as loi: print("không ghi được cho_duyet:", loi)
+
+
+def chi_dinh(p, kenh, ly_do, that):
+    """Ghi kenh ke tiep cho 1 nick (bao ve hoac thuong). Chi ghi so; main() doi khi con < 5 video va kenh cu het that."""
+    import gem_cong_cu as gc, kho_kenh, so_an_toan, doi_kenh_1nick as d1
+    if not ly_do.strip(): sys.exit("thiếu lý do hợp nội dung")
+    c = db_app.ket_noi()
+    r = c.execute("select s.enabled, s.video_source, f.name from profile_schedules s join profiles p on p.id=s.profile_id join folders f on f.id=p.folder_id where p.id=? and p.deleted_at is null", (p,)).fetchone()
+    if not r or not r[0] or r[2] != "Acc đang nuôi" or p in ss.acc_da_ban(c) | ss.acc_beta(c) | tn_dang_chay():
+        sys.exit(f"#{p}: lịch tắt / ngoài folder nuôi / đã bán / beta / đang thí nghiệm → không ghi")
+    cu = (jl(CHI_DINH, {}) or {}).get(str(p))
+    if cu and not cu.get("xong"): sys.exit(f"#{p} đã có kênh kế tiếp {cu['handle']}")
+    k = gc._tim_kenh(kenh)
+    if not k: sys.exit(f"không thấy kênh {kenh}")
+    h = k["snippet"].get("customUrl") or ""; so = gc.tom_kenh(gc._ds_phat("UUSH" + k["id"][2:]), [])
+    print(f"{h} | {k['snippet']['title']} | {k['snippet'].get('country')} | {so.get('shorts_doc')} Shorts, trung vị {so.get('trung_vi_view')} view | {so.get('tieu_de_moi')}")
+    if not h.startswith("@") or (so.get("shorts_doc") or 0) < 30 or (so.get("trung_vi_view") or 0) < 2000: sys.exit("kênh không có @, dưới 30 Shorts hoặc trung vị dưới 2.000 view → không ghi")
+    if k["id"] in set(kho_kenh.doc_duyet()["bo"]): sys.exit("kênh đã bị loại khỏi kho → không ghi")
+    muc = {"handle": h, "cid": k["id"], "ten": k["snippet"]["title"], "sub": int((k.get("statistics") or {}).get("subscriberCount") or 0), "quoc_gia": k["snippet"].get("country") or "",
+           "chu_de": d1.nick(p)["chu_de_cu"], "trung_vi_chung": so["trung_vi_view"], "so_shorts_mau": so["shorts_doc"], "en": 1.0, "hindi": 0, "chia_phan": False, "nguong": 5,
+           **({"dem_moi": True} if r[1] == "local" else {}), "duyet": f"{dt.date.today():%d/%m/%Y} AI tự chọn (quyền 01/01/2027): {ly_do.strip()[:160]}"}
+    with_moi = {**(jl(CHI_DINH, {}) or {}), str(p): muc}
+    dung = [q for q, v in with_moi.items() if q != str(p) and not v.get("xong") and v["handle"].lower() == h.lower()]
+    dang = [q for q, u in c.execute("select s.profile_id, s.youtube_url from profile_schedules s join profiles p on p.id=s.profile_id where p.deleted_at is null") if h.lower() in re.split(r"[/?]", str(u or "").lower())]
+    if dung or dang or h.lower() in {str(x).lower() for x in (kho_kenh.doc_json("cham_kenh/da_dang.json", {}) or {})}: sys.exit(f"kênh đã có nick dùng / đã hứa: {dung + dang} → không ghi")
+    if not that: print("THỬ — thêm --that"); return
+    so_an_toan.ghi(CHI_DINH, with_moi); print(f"Đã ghi: #{p} còn < 5 video thì đổi sang {h}")
 
 
 def main(that=None):
@@ -151,6 +200,8 @@ def main(that=None):
     ds, bo = danh_sach()
     print(f"Nick lịch bật còn < {NGUONG} video chờ: {len(ds)} (tối đa {TOI_DA}/lượt)" + (f"; bỏ qua {len(bo)} nick thí nghiệm/bảo vệ" if bo else ""))
     for x in ds[:40]: print(f"  #{x['pid']}: còn {x['cho']} video")
+    can = [x for x in bo if x.get("bao_ve")]
+    if can: print("CẦN AI CHỌN KÊNH (nick bảo vệ, chưa có kênh kế tiếp): " + ", ".join(f"#{x['pid']} còn {x['cho']}" for x in can))
     if not that: print("THỬ — thêm --that"); return {}
     f = os.path.join(OUT, f"{dt.datetime.now():%d%m}.json"); kq = jl(f, {}) or {}
     lam = 0
@@ -188,4 +239,8 @@ def main(that=None):
 
 
 if __name__ == "__main__":
-    main()
+    if "chi-dinh" in sys.argv:
+        a = [x for x in sys.argv[sys.argv.index("chi-dinh") + 1:] if x != "--that"]
+        if len(a) < 3 or not a[0].isdigit(): sys.exit(__doc__)
+        chi_dinh(int(a[0]), a[1], a[2], "--that" in sys.argv)
+    else: main()

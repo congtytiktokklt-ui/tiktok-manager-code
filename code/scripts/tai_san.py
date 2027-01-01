@@ -63,6 +63,12 @@ def ung(p, hc, giu, da, trung=False):
     return [r for r in hc if not loc_noi_dung.cam_dang(r[1]) and r[0] not in giu and r[0] not in da and r[0] not in roi and (trung or tt.ten_tep(r[1]).casefold() not in ten)]
 
 
+def con_that(p):
+    """01/01: so video CHUA DANG cua nick dang tu tep san = tep san + hang YouTube (ca phan 'giu') tru video da tai / da dang. Dem dong 'pending' la thua."""
+    da = doc(SO, {}).get(str(p), {}); roi = {r[0] for r in hoi("select video_id from post_history where profile_id=? and result='success'", (p,))}
+    return len(tt.ton(p)) + len(tt.chua_nap(p)) + sum(r[0] not in da and r[0] not in roi for r in hang(p))
+
+
 def du_trung_ten(u, can, p, hc, giu, da):
     """31/12: 'u' (video ten rieng) khong du 'can' thi lay tiep video trung tieu de nhung KHAC ma, chua dang, van chua phan 'giu'.
     Nhieu kenh dat 1 tieu de cho moi video → truoc day bao nham "sap het video", 8/9 the 25-30/12 deu phai gat tay tung nick (co "trung_ten" cu, nay thua)."""
@@ -177,8 +183,10 @@ def mo_rong(that, tn, con_thieu):
 
 
 def bao_dong(p, m):
+    """01/01 nguoi dung: nick het video thi may / AI tu lo, dung hoi → the 'theo_doi' han hom nay, phien Van hanh 12:00 xu ly (doi_kenh_het_video.py chi-dinh)."""
     print(f"#{p} CANH BAO {m}")
-    subprocess.run([sys.executable, "-X", "utf8", os.path.join(S, "cho_duyet.py"), "them", f"tai_san_{p}", f"Nick #{p}: {m}", "Nhắn chat: nạp thêm video cho nick này"],
+    subprocess.run([sys.executable, "-X", "utf8", os.path.join(S, "cho_duyet.py"), "them", f"tai_san_{p}", f"Nick #{p}: {m}",
+                    "AI tự lo, không hỏi người dùng: chọn kênh cùng nội dung bằng doi_kenh_het_video.py chi-dinh", "--theo-doi", f"--han={dt.date.today()}"],
                    cwd=DA, timeout=120, creationflags=0x08000000, capture_output=True)
 
 

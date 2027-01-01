@@ -80,7 +80,7 @@ def nhip(ds, ids, bay=None):
     return len(gan) / (max(max(gan), 1) if len(ds) >= 15 and len(gan) == len(tuoi) else 30)   # feed day 15 = chi thay mot doan ngan
 
 
-def ket_luan(cho, bai_ngay, ids, biet, ds_ngay):
+def ket_luan(cho, bai_ngay, ids, biet, ds_ngay, DU=DU):
     chua = [i for i in ids if i not in biet]
     if cho >= DU: return {"het": False, "ly_do": f"nick còn {cho} video chờ trong app", "chua_nap": len(chua)}
     if chua and cho + len(chua) >= DU:
@@ -93,6 +93,20 @@ def ket_luan(cho, bai_ngay, ids, biet, ds_ngay):
     return {"het": True, "ly_do": f"kênh cũ hết thật: {len(ids)} video, còn {cho + len(chua)} chưa đăng, ra {n:.1f} video/ngày", "chua_nap": len(chua), "nhip": round(n, 2)}
 
 
+def dem_tep_san(c, pid, cho):
+    """01/01: nick dang tu tep tai san con dong 'pending' cua video da dang (#427: 52 dong, that 21) → luon 'GIU KENH', khong bao gio doi. → (so video that, muc du)."""
+    try: k = json.load(open(os.path.join(os.path.dirname(S), "data", "kenh_chi_dinh.json"), encoding="utf-8")).get(str(pid)) or {}
+    except (OSError, ValueError): k = {}
+    if k.get("dem_moi") and not k.get("xong"):
+        import doi_kenh_het_video as hv
+        return hv.video_moi(c, pid), max(DU, k.get("nguong", 5))
+    t = c.execute("select video_source, folder_path from profile_schedules where profile_id=?", (pid,)).fetchone()
+    if t[0] == "local" and "tai_san" in (t[1] or ""):
+        import tai_san
+        return tai_san.con_that(pid), DU
+    return cho, DU
+
+
 def xem(pid):
     import db_app
     c = db_app.ket_noi()
@@ -101,14 +115,15 @@ def xem(pid):
         if not r: return {"het": False, "ly_do": "không thấy lịch của nick"}
         cho = c.execute("select count(*) from channel_videos v join profile_schedules s on s.profile_id=v.profile_id where v.profile_id=? and v.auto=0 and v.status='pending' and (v.source='youtube' or s.video_source='local')", (pid,)).fetchone()[0]
         biet = {x[0] for x in c.execute("select video_id from channel_videos where profile_id=? union select video_id from post_history where profile_id=? and result='success'", (pid, pid))}
+        cho, du = dem_tep_san(c, pid, cho)
     finally: c.close()
     goc = goc_kenh(r[0])
     if not goc: return {"het": False, "ly_do": f"không nhận ra link kênh cũ {r[0]!r}"} if r[0] else {"het": True, "ly_do": "nick chưa có kênh"}
     ids, cid = doc_kenh(goc, {"short": ("shorts",), "video": ("videos",)}.get(r[1], ("shorts", "videos")))
     if ids is None: return {"het": False, "ly_do": "không đọc được kênh cũ trên YouTube, lượt sau xem lại"}
     ds_ngay = ngay_ra(cid) if cid else None
-    if ds_ngay is None and r[1] == "short" and cho + len([i for i in ids if i not in biet]) < DU: ds_ngay = ngay_du_phong(ids)
-    return ket_luan(cho, len(json.loads(r[2] or "[]")), ids, biet, ds_ngay)
+    if ds_ngay is None and r[1] == "short" and cho + len([i for i in ids if i not in biet]) < du: ds_ngay = ngay_du_phong(ids)
+    return ket_luan(cho, len(json.loads(r[2] or "[]")), ids, biet, ds_ngay, du)
 
 
 if __name__ == "__main__":

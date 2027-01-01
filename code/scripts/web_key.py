@@ -6,6 +6,7 @@ CSS_KEY = """
 .ky-d{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.ky-d b:last-child{font-size:20px;font-variant-numeric:tabular-nums}
 .ky-n{border-top:1px solid #f1f5f9;padding-bottom:6px}.ky-n summary{padding:8px 0}.ky-c p{margin:0 0 6px;line-height:1.55}.ky-c ol{margin:4px 0 0;padding-left:22px;line-height:1.55}.ky-c li{margin-bottom:6px}.ky-c summary b{font-size:17px}
 .ky-t{flex:1;min-width:0}.ky-d{margin-bottom:4px}.ky-t .nho{margin-top:6px}.ky .dong a,.ky .dong{line-height:1.6}
+@media(max-width:899px),(pointer:coarse){.ky a.nk{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;vertical-align:middle}}
 .ky a{color:#1d4ed8}.ky .dong{overflow-wrap:anywhere}.ky summary{min-height:44px;line-height:1.5}.ky h3{font-size:14px;margin:12px 0 2px}
 @media(min-width:900px){main:has(#noi[data-muc="lv"]){scrollbar-gutter:stable}}
 /* 31/12: moi the 1 o rieng; cho nhan "Dang cap nhat" luon duoc chua san nen hien/an nhan khong lam the doi cao */

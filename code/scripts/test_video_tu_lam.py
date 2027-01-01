@@ -36,6 +36,14 @@ class Tim(unittest.TestCase):
         x = k.chua_dang([], {50}, self.nay)[0]; _ghi(os.path.join(self.d, "data", "m2_lich", "bo.json"), {x["ma"]: int(x["luc"])}); self.assertEqual(self.cho([], {50}), [])
         self.video("50c", 1); self.assertEqual(self.cho([], {50}), [(50, 0)])   # dung lai sau khi bo → hien lai
 
+    def test_phim_khac_khong_phai_phan(self):
+        """02/01: 133a 133b la 2 phan, 133d cat tu phim khac ma web ghi "Phan 4". 133e lam lai 133d thi chi con 133e."""
+        def them(n, phim, gio): self.video(n, gio); _ghi(os.path.join(self.d, "data", "tam", "dot", n, "ket_qua.md"), f'https://www.youtube.com/watch?v={phim * 11} "P"'.encode())
+        ds = lambda: sorted((os.path.basename(x["tep"]), x["phan"]) for x in k.chua_dang([], {50}, self.nay))
+        for n, m in (("50a", "a"), ("50b", "a"), ("50d", "b")): them(n, m, 2)
+        self.assertEqual(ds(), [("xem_50a.mp4", 1), ("xem_50b.mp4", 2), ("xem_50d.mp4", 0)])
+        them("50e", "b", 1); them("50f", "c", 1); self.assertEqual(ds(), [("xem_50a.mp4", 1), ("xem_50b.mp4", 2), ("xem_50e.mp4", 0), ("xem_50f.mp4", 0)])
+
     def test_phim_goc(self):
         """01/01: 110c lam tu phim khac nhung web ghi phim cua 110."""
         for n in ("50", "50b", "50c"): self.video(n, 2)

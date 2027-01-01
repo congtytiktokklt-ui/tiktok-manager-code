@@ -108,7 +108,12 @@ def _ban_cu(ds: dict) -> dict:
     for x in ds.values(): nhom.setdefault((os.path.dirname(os.path.dirname(x["tep"])), x["nick"]), []).append(x)
     for xs in nhom.values():
         phan, moi = any(x["phan"] == 1 for x in xs), max(x["phan"] for x in xs)
-        for x in xs: x["cu"] = not x["phan"] if phan else x["phan"] < moi; x["phan"] = x["phan"] if phan else 0
+        phim = {x["phan"]: _ma_phim(os.path.dirname(x["tep"])) for x in xs} if phan else {}   # 02/01: 133e cat tu phim KHAC 133a → chuyen rieng, khong phai "Phan 5"
+        rieng = {i: m for i, m in phim.items() if i and m and phim.get(1) and m != phim[1]}
+        for x in xs:
+            i = x["phan"]
+            if i in rieng: x["cu"], x["phan"] = any(j > i and m == rieng[i] for j, m in rieng.items()), 0   # cung phim ma dung sau = ban lam lai
+            else: x["cu"] = not i if phan else i < moi; x["phan"] = i if phan else 0
     return ds
 
 

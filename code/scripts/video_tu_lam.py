@@ -84,7 +84,7 @@ def loi_dang(thu_muc) -> dict | None:
         with open(p, encoding="utf-8-sig") as f: ds = [re.sub(r"[*`]", "", x).strip(" -\t\r\n") for x in f]
         lay = lambda m: next((y[1].strip(" \"“”") for x in ds if (y := re.match(rf"(?:{m})\s*:\s*(.+)", x, re.I))), "")
         the = [y for x in ds if (y := re.sub(r"^(?:\d+ )?hashtags?\s*:\s*", "", x, flags=re.I)) and re.fullmatch(r"(?:#\w+[\s,]*){2,}", y)]
-        d = {"title": lay("tên bài|tiêu đề"), "caption": lay("mô tả|caption"), "hashtags": " ".join(re.findall(r"#\w+", the[-1])) if the else ""}
+        d = {"title": lay("tên bài|tiêu đề|tên"), "caption": lay("mô tả|caption"), "hashtags": " ".join(re.findall(r"#\w+", the[-1])) if the else ""}
         return d if all(d.values()) else None
     return _nho_tep("loi", os.path.join(thu_muc, "ket_qua.md"), do)
 

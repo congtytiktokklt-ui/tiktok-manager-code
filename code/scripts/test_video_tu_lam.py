@@ -61,7 +61,7 @@ class Tim(unittest.TestCase):
 
     def test_loi_dang(self):
         p = os.path.join(self.d, "data", "tam", "dot", "40"); self.assertIsNone(k.loi_dang(p))
-        for chu in (KQ, "**Tên bài:** He fixed it: twice\n**Mô tả:** Would you?\n**Hashtag:** #a1 #b2 #c3\n"):
+        for chu in (KQ, KQ.replace("Tên bài", "Tên"), "**Tên bài:** He fixed it: twice\n**Mô tả:** Would you?\n**Hashtag:** #a1 #b2 #c3\n"):
             k._nho.clear(); _ghi(os.path.join(p, "ket_qua.md"), chu.encode()); self.assertEqual(k.loi_dang(p), {"title": "He fixed it: twice", "caption": "Would you?", "hashtags": "#a1 #b2 #c3"})
         k._nho.clear(); _ghi(os.path.join(p, "ket_qua.md"), "- Tên bài: A\n- #a #b".encode()); self.assertIsNone(k.loi_dang(p))   # thieu mo ta: khong doan
 

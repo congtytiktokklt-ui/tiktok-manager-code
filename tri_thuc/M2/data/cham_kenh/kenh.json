@@ -12629,12 +12629,12 @@
   "doc": "2027-01-01"
  },
  "UCc55M6y3NOQpxKUWfrpZzOw": {
-  "view": 71013.0,
+  "view": 71020.0,
   "giay": 18.5,
   "moi": "2027-01-01",
   "lon": "hàng không",
   "nho": "may bay cho khach / ha cat canh",
-  "dang": "that",
+  "dang": "khong_ro",
   "doc": "2027-01-01"
  },
  "UCjGBO_h85TbMy7FeLlvhAvQ": {
@@ -12643,7 +12643,7 @@
   "moi": "2026-12-26",
   "lon": "sinh tồn/câu cá",
   "nho": "bushcraft / sinh ton",
-  "dang": "that",
+  "dang": "khong_ro",
   "doc": "2027-01-01"
  },
  "UC4NBmkNVAxVIr8fCKWBaxxw": {
@@ -12651,7 +12651,7 @@
   "giay": 43.0,
   "moi": "2027-01-01",
   "lon": "game",
-  "nho": "minecraft",
+  "nho": "game khac",
   "dang": "game",
   "doc": "2027-01-01"
  },
@@ -12659,18 +12659,18 @@
   "view": 15453.5,
   "giay": 58.0,
   "moi": "2027-01-01",
-  "lon": "nhà cửa/xây dựng",
+  "lon": "nội thất/nhà nhỏ ấm cúng",
   "nho": "noi that / trang tri",
-  "dang": "that",
+  "dang": "hoat_hinh",
   "doc": "2027-01-01"
  },
  "UCUA3SLbQtAhl2kKorGJy4ug": {
   "view": 38302.5,
   "giay": 34.5,
   "moi": "2025-11-01",
-  "lon": "đời sống",
-  "nho": "dong luc / bai hoc",
-  "dang": "that",
+  "lon": "?",
+  "nho": "?",
+  "dang": "khong_ro",
   "doc": "2027-01-01",
   "moi_ten": "Kindness and Heroic Acts"
  },
@@ -12680,7 +12680,7 @@
   "moi": "2026-12-17",
   "lon": "đời sống",
   "nho": "xep hang / so sanh",
-  "dang": "that",
+  "dang": "cat_lai",
   "doc": "2027-01-01"
  },
  "UCUKYgIAwTs9ROH7_C36pSPg": {
@@ -12702,7 +12702,7 @@
   "doc": "2027-01-01"
  },
  "UCpywv0KsEXlurrpsPvnWzQg": {
-  "view": 21706.5,
+  "view": 21697.0,
   "giay": 12.0,
   "moi": "2026-12-07",
   "lon": "nghệ thuật/thủ công",
@@ -12711,11 +12711,11 @@
   "doc": "2027-01-01"
  },
  "UCk2LX5wFqYWv0HM1HFA-HtA": {
-  "view": 16658.5,
+  "view": 16688.0,
   "giay": 22.5,
   "moi": "2027-01-01",
-  "lon": "quân sự",
-  "nho": "may bay chien dau",
+  "lon": "đời sống",
+  "nho": "tau hoa",
   "dang": "that",
   "doc": "2027-01-01"
  },
@@ -12726,7 +12726,7 @@
   "lon": "?",
   "nho": "?",
   "dang": "that",
-  "moi_ten": "billiards",
+  "moi_ten": "Billiards Techniques",
   "doc": "2027-01-01"
  },
  "UCvkXpxNDpA28VAhnLvzZIPA": {
@@ -12735,21 +12735,21 @@
   "moi": "2027-01-01",
   "lon": "game",
   "nho": "roblox",
-  "dang": "game",
+  "dang": "hoat_hinh",
   "doc": "2027-01-01"
  },
  "UC9HfQ0MtTxlmPBE0MVEV-yg": {
-  "view": 15895.5,
+  "view": 15901.5,
   "giay": 56.5,
   "moi": "2027-01-01",
   "lon": "?",
   "nho": "?",
   "dang": "that",
-  "moi_ten": "table tennis",
+  "moi_ten": "Table Tennis Techniques",
   "doc": "2027-01-01"
  },
  "UChjiLisYR9oTO-ICuqrSNlw": {
-  "view": 16355.5,
+  "view": 16365.0,
   "giay": 35.5,
   "moi": "2027-01-01",
   "lon": "khoa học/sự thật",
@@ -12758,11 +12758,11 @@
   "doc": "2027-01-01"
  },
  "UCxXBjH8I-4bq311RQxKf4fA": {
-  "view": 8471.5,
+  "view": 8459.5,
   "giay": 74.5,
   "moi": "2026-12-31",
-  "lon": "sinh tồn/câu cá",
-  "nho": "tim kho bau / do kim loai",
+  "lon": "?",
+  "nho": "?",
   "dang": "that",
   "doc": "2027-01-01",
   "moi_ten": "Dumpster Diving"
@@ -12773,7 +12773,7 @@
   "moi": "2027-01-01",
   "lon": "quân sự",
   "nho": "vu khi / xe tang",
-  "dang": "that",
+  "dang": "khong_ro",
   "doc": "2027-01-01"
  },
  "UCiwigU-btKz3hFTdskMyYHQ": {
@@ -12792,21 +12792,21 @@
   "lon": "?",
   "nho": "?",
   "dang": "that",
-  "moi_ten": "watches",
+  "moi_ten": "Luxury Watches",
   "doc": "2027-01-01"
  },
  "UCLTFq21_obhEUcHIyH-J8Dg": {
   "view": 10706.5,
   "giay": 52.5,
   "moi": "2021-05-16",
-  "lon": "hoạt hình",
-  "nho": "mo phong vat ly 3D (bong, domino, gach roi)",
+  "lon": "?",
+  "nho": "?",
   "dang": "hoat_hinh",
   "doc": "2027-01-01",
   "moi_ten": "Pacman Stop Motion"
  },
  "UCYSDEavy1dwHnkSPCfnaNpA": {
-  "view": 61834.5,
+  "view": 61845.0,
   "giay": 16.0,
   "moi": "2027-01-01",
   "lon": "satisfying",
@@ -12820,7 +12820,7 @@
   "moi": "2026-07-07",
   "lon": "quân sự",
   "nho": "duyet binh / huan luyen",
-  "dang": "that",
+  "dang": "cat_lai",
   "doc": "2027-01-01"
  },
  "UCiSFycP6issP2W9e4IxjDYw": {
@@ -12828,17 +12828,17 @@
   "giay": 37.0,
   "moi": "2026-05-10",
   "lon": "satisfying",
-  "nho": "rua tham / pressure wash",
-  "dang": "that",
+  "nho": "ep thuy luc / pha huy",
+  "dang": "khong_ro",
   "doc": "2027-01-01"
  },
  "UCZyX9Ml33w0HU393Otug_-w": {
   "view": 34888.5,
   "giay": 31.0,
   "moi": "2027-01-01",
-  "lon": "game",
-  "nho": "minecraft",
-  "dang": "game",
+  "lon": "hài",
+  "nho": "skit / hai kich",
+  "dang": "khong_ro",
   "doc": "2027-01-01"
  },
  "UCxHts6UCiKbBOmiWuQbdaRw": {
@@ -12863,9 +12863,9 @@
   "view": 33206.0,
   "giay": 15.0,
   "moi": "2027-01-01",
-  "lon": "sinh tồn/câu cá",
-  "nho": "bushcraft / sinh ton",
-  "dang": "that",
+  "lon": "?",
+  "nho": "?",
+  "dang": "khong_ro",
   "doc": "2027-01-01"
  },
  "UCFAPVv_NOhv07V4a2aBT8sw": {
@@ -12874,7 +12874,7 @@
   "moi": "2026-11-23",
   "lon": "thể thao",
   "nho": "the thao mao hiem",
-  "dang": "that",
+  "dang": "cat_lai",
   "doc": "2027-01-01"
  },
  "UCEgIcBw0aj2FZr270FNSxGA": {
@@ -12891,7 +12891,7 @@
   "giay": 11.0,
   "moi": "2026-12-28",
   "lon": "game",
-  "nho": "mo phong xe / tai nan (beamng)",
+  "nho": "gta",
   "dang": "game",
   "doc": "2027-01-01"
  },
@@ -12901,15 +12901,15 @@
   "moi": "2026-12-04",
   "lon": "khoa học/sự thật",
   "nho": "thi nghiem",
-  "dang": "that",
+  "dang": "cat_lai",
   "doc": "2027-01-01"
  },
  "UCclik4uCa4JAlRrv60v688A": {
   "view": 21233.0,
   "giay": 8.0,
   "moi": "2026-09-25",
-  "lon": "?",
-  "nho": "?",
+  "lon": "thể thao",
+  "nho": "trick shot",
   "dang": "that",
   "moi_ten": "billiards",
   "doc": "2027-01-01"
@@ -12918,9 +12918,9 @@
   "view": 41221.5,
   "giay": 21.0,
   "moi": "2026-12-27",
-  "lon": "đời sống",
-  "nho": "cong nhan / nghe nghiep",
-  "dang": "that",
+  "lon": "?",
+  "nho": "?",
+  "dang": "khong_ro",
   "doc": "2027-01-01"
  },
  "UCrUYxcBSQfEW_8J9rVraYuQ": {
@@ -12929,8 +12929,8 @@
   "moi": "2026-08-09",
   "lon": "?",
   "nho": "?",
-  "dang": "that",
-  "moi_ten": "chess",
+  "dang": "khong_ro",
+  "moi_ten": "Chess Memes",
   "doc": "2027-01-01"
  },
  "UCCxGZbPbjG60X7cjNUhPMLw": {
@@ -12938,8 +12938,8 @@
   "giay": 29.5,
   "moi": "2027-01-01",
   "lon": "khoa học/sự thật",
-  "nho": "su that thu vi",
-  "dang": "that",
+  "nho": "what if / gia thuyet",
+  "dang": "khong_ro",
   "doc": "2027-01-01"
  },
  "UC0pP5MdeC57X5Dhhlv1sGCg": {
@@ -12947,7 +12947,7 @@
   "giay": 33.0,
   "moi": "2027-01-01",
   "lon": "đồ ăn",
-  "nho": "banh / do ngot",
+  "nho": "keo / do uong",
   "dang": "that",
   "doc": "2027-01-01"
  },
@@ -12957,7 +12957,7 @@
   "moi": "2026-12-31",
   "lon": "khoa học/sự thật",
   "nho": "su that thu vi",
-  "dang": "that",
+  "dang": "cat_lai",
   "doc": "2027-01-01"
  },
  "UCdRe_UYSoZealooqv_Voahg": {
@@ -12966,16 +12966,16 @@
   "moi": "2026-08-05",
   "lon": "?",
   "nho": "?",
-  "dang": "that",
-  "moi_ten": "word play",
+  "dang": "khong_ro",
+  "moi_ten": "English Vocabulary Humor",
   "doc": "2027-01-01"
  },
  "UCNzEFcJBxtdKrSy3d44l55g": {
   "view": 11160.5,
   "giay": 8.5,
   "moi": "2026-01-31",
-  "lon": "mẹ và bé",
-  "nho": "do dung em be",
+  "lon": "đời sống",
+  "nho": "cong nhan / nghe nghiep",
   "dang": "that",
   "doc": "2027-01-01"
  },
@@ -13001,8 +13001,8 @@
   "view": 4369.0,
   "giay": 16.0,
   "moi": "2026-11-10",
-  "lon": "khoa học/sự thật",
-  "nho": "su that thu vi",
+  "lon": "hoạt hình",
+  "nho": "video AI tao",
   "dang": "hoat_hinh",
   "doc": "2027-01-01"
  },
@@ -13019,9 +13019,9 @@
   "view": 21328.5,
   "giay": 18.5,
   "moi": "2026-02-26",
-  "lon": "satisfying",
-  "nho": "ep thuy luc / pha huy",
-  "dang": "that",
+  "lon": "?",
+  "nho": "?",
+  "dang": "khong_ro",
   "doc": "2027-01-01"
  },
  "UCkXbmvzAJ5I7Cro2aPhkxgw": {
@@ -13031,7 +13031,7 @@
   "lon": "?",
   "nho": "?",
   "dang": "that",
-  "moi_ten": "tornado siren",
+  "moi_ten": "Warning Siren Testing",
   "doc": "2027-01-01"
  },
  "UCNOjnnfVdDWhhoijFxq8Srg": {
@@ -13049,7 +13049,7 @@
   "moi": "2026-12-23",
   "lon": "hài",
   "nho": "meme / phan ung",
-  "dang": "that",
+  "dang": "khong_ro",
   "doc": "2027-01-01"
  },
  "UCu54DOEVwIBTjz0t6ycB1Yw": {
@@ -13076,8 +13076,8 @@
   "moi": "2027-01-01",
   "lon": "?",
   "nho": "?",
-  "dang": "that",
-  "moi_ten": "gold buyer",
+  "dang": "khong_ro",
+  "moi_ten": "Gold Trading Appraisals",
   "doc": "2027-01-01"
  },
  "UCHa7fc9e3sgMmdzWV_XYY5A": {
@@ -13093,8 +13093,8 @@
   "view": 32442.0,
   "giay": 69.0,
   "moi": "2026-12-31",
-  "lon": "game",
-  "nho": "game khac",
+  "lon": "?",
+  "nho": "?",
   "dang": "game",
   "doc": "2027-01-01",
   "moi_ten": "Chess Tactics Memes"
@@ -13103,9 +13103,9 @@
   "view": 6840.5,
   "giay": 23.0,
   "moi": "2026-06-09",
-  "lon": "nội thất/nhà nhỏ ấm cúng",
+  "lon": "nhà cửa/xây dựng",
   "nho": "noi that / trang tri",
-  "dang": "that",
+  "dang": "khong_ro",
   "doc": "2027-01-01"
  },
  "UCbK2fwl2qAI38aDLe2ZBshQ": {
@@ -13121,9 +13121,9 @@
   "view": 1278.5,
   "giay": 15.0,
   "moi": "2026-11-27",
-  "lon": "ảo thuật / đồ chơi",
-  "nho": "domino / marble run",
-  "dang": "that",
+  "lon": "hoạt hình",
+  "nho": "mo phong vat ly 3D (bong, domino, gach roi)",
+  "dang": "hoat_hinh",
   "doc": "2027-01-01"
  },
  "UC73vn32RYioRx7O8YIxvfeA": {
@@ -13132,7 +13132,7 @@
   "moi": "2026-09-22",
   "lon": "xe/máy móc",
   "nho": "o to / do xe",
-  "dang": "that",
+  "dang": "cat_lai",
   "doc": "2027-01-01"
  },
  "UCd2-SwSGx-HBf0QY7Fkq3Tw": {
@@ -13141,7 +13141,7 @@
   "moi": "2026-12-20",
   "lon": "sinh tồn/câu cá",
   "nho": "dong vat hoang da",
-  "dang": "that",
+  "dang": "khong_ro",
   "doc": "2027-01-01"
  },
  "UCrk-4rzb-7c5BKtmjm696_A": {
@@ -13168,7 +13168,7 @@
   "moi": "2026-03-24",
   "lon": "hài",
   "nho": "fail",
-  "dang": "that",
+  "dang": "cat_lai",
   "doc": "2027-01-01"
  },
  "UCh0Obc3zTUdDxZJgmakBMKQ": {
@@ -13176,17 +13176,17 @@
   "giay": 7.0,
   "moi": "2026-11-14",
   "lon": "sinh tồn/câu cá",
-  "nho": "cau ca lon / bien",
-  "dang": "that",
+  "nho": "dong vat hoang da",
+  "dang": "khong_ro",
   "doc": "2027-01-01"
  },
  "UCea3XWqbzHTkivDyY-ZrmlQ": {
   "view": 27302.0,
   "giay": 19.5,
   "moi": "2026-09-12",
-  "lon": "hoạt hình",
-  "nho": "hoat hinh 2D / meme",
-  "dang": "hoat_hinh",
+  "lon": "?",
+  "nho": "?",
+  "dang": "khong_ro",
   "doc": "2027-01-01",
   "moi_ten": "Cardboard ASMR Comedy"
  },
@@ -13230,9 +13230,9 @@
   "view": 8669.5,
   "giay": 6.5,
   "moi": "2026-12-29",
-  "lon": "game",
-  "nho": "mo phong xe / tai nan (beamng)",
-  "dang": "game",
+  "lon": "hoạt hình",
+  "nho": "hoat hinh 3D ke chuyen",
+  "dang": "hoat_hinh",
   "doc": "2027-01-01"
  },
  "UCipYaYvuxQPq3S0ndiqKdCw": {
@@ -13250,7 +13250,7 @@
   "moi": "2026-12-31",
   "lon": "đời sống",
   "nho": "xep hang / so sanh",
-  "dang": "that",
+  "dang": "cat_lai",
   "doc": "2027-01-01"
  },
  "UCefqstENxtkyUPYqP04GZUg": {
@@ -13275,27 +13275,27 @@
   "view": 15358.5,
   "giay": 12.5,
   "moi": "2025-02-05",
-  "lon": "nhà cửa/xây dựng",
-  "nho": "san vuon / bai co",
+  "lon": "?",
+  "nho": "?",
   "dang": "that",
   "doc": "2027-01-01",
   "moi_ten": "Plant Grafting Techniques"
  },
  "UC07nM2EL-aa9b5uF5uc_2jw": {
-  "view": 5965.0,
+  "view": 5970.0,
   "giay": 16.0,
   "moi": "2026-12-30",
   "lon": "khoa học/sự thật",
   "nho": "su that thu vi",
-  "dang": "that",
+  "dang": "cat_lai",
   "doc": "2027-01-01"
  },
  "UC5R5h4Ro85iEhnmn03ikrxA": {
   "view": 3434.5,
   "giay": 11.0,
   "moi": "2027-01-01",
-  "lon": "trẻ: thử thách",
-  "nho": "thu thach suc manh",
+  "lon": "trẻ: gym",
+  "nho": "gym / ta",
   "dang": "that",
   "doc": "2027-01-01"
  },
@@ -13312,14 +13312,14 @@
   "view": 22588.0,
   "giay": 13.5,
   "moi": "2027-01-01",
-  "lon": "thể thao",
-  "nho": "skate / bmx / parkour",
+  "lon": "?",
+  "nho": "?",
   "dang": "that",
   "doc": "2027-01-01",
   "moi_ten": "Volleyball Highlights"
  },
  "UCfQv3EK_4Dy4smYQ0VF5skQ": {
-  "view": 12758.5,
+  "view": 12761.5,
   "giay": 31.0,
   "moi": "2026-12-30",
   "lon": "khoa học/sự thật",

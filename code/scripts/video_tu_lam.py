@@ -159,9 +159,15 @@ def _vuong(x, loi, cam) -> str | None:
 def chua_dang(so: list, buff, nay: float, cu=False) -> list:
     ds, moi = _con_lai(so, buff, nay, cu), {}
     cam = {x.get("pid") for x in _doc(os.path.join(CANH, "moi_nhat.json"), {}).get("nick") or [] if any(y[0] == "chan" for y in x.get("y") or [])}
+    def gan(nick):   # bai gan nhat cua nick trong 20 gio qua, de web nhac truoc khi dang ngay
+        L = []
+        for y in so:
+            try: L.append(dt.datetime.strptime(y["luc"], "%Y-%m-%d %H:%M").timestamp() if y.get("nick") == nick else 0)
+            except (KeyError, ValueError, TypeError): pass
+        return max((t for t in L if nay - t < 20 * 3600), default=None)
     def duyet(x):
         loi = loi_dang(os.path.dirname(x["tep"])); kt = _vuong(x, loi, cam)
-        return {"loi": loi, "kt": kt, "gio": None if kt else gio_toi(x["nick"], so, nay).timestamp()}
+        return {"loi": loi, "kt": kt, "gio": None if kt else gio_toi(x["nick"], so, nay).timestamp(), "gan": gan(x["nick"])}
     for _, x in ds: moi[x["nick"]] = max(moi.get(x["nick"], 0), x["luc"])
     ds.sort(key=lambda a: (-moi[a[1]["nick"]], a[1]["nick"], a[1]["phan"] or 99, -a[1]["luc"]))   # nick vua dung len truoc, trong nick thi phan 1, 2, 3
     return [{"ma": m, **{k: x[k] for k in ("nick", "phan", "luc")}, "ten": x.get("ten"), "giay": _giay(x["tep"]), "goc": None if x.get("ten") else _goc(os.path.dirname(x["tep"])),
@@ -200,6 +206,13 @@ def so_chua_dang() -> int | None:
     so = _so_dang(); return None if so is None else len(_con_lai(so, nick_buff.ds(), time.time()))
 
 
+def ket_qua_gon() -> dict | None:
+    """Cho trang Hom nay: {n bai da cham, hon muc thuong}."""
+    import ket_qua_tu_lam as kq
+    so = _so_dang(); t = kq.them_kq(da_hen(so, time.time())) if so else {}
+    return {"n": t["n"], "hon": t["hon"]} if t.get("n") else None
+
+
 def cho_web() -> dict | None:
     """None = may nay khong co nick beta."""
     import canh_beta, nick_buff
@@ -208,10 +221,11 @@ def cho_web() -> dict | None:
     so = _so_dang()
     if so is None: return {"loi": True}
     cho, hen = chua_dang(so, buff, nay), da_hen(so, nay)
+    import ket_qua_tu_lam as kq; tong = kq.them_kq(hen)   # 01/01: bai da len so voi muc thuong cua nick
     co = {x["nick"] for x in cho} | {x["nick"] for x in hen if x["tt"] in ("hen", "cho")}
     try: thieu = [x["pid"] for x in canh_beta.dai_nay() if x["kieu"] == "tat" and x["pid"] not in co]
     except Exception: thieu = None   # app khoa DB: van hien phan con lai
-    return {"cho": cho, "cu": chua_dang(so, buff, nay, True), "hen": hen, "thieu": thieu, "soi": _doc(os.path.join(CANH, "moi_nhat.json"), {}).get("luc")}
+    return {"cho": cho, "cu": chua_dang(so, buff, nay, True), "hen": hen, "kq": tong, "thieu": thieu, "soi": _doc(os.path.join(CANH, "moi_nhat.json"), {}).get("luc")}
 
 
 if __name__ == "__main__":

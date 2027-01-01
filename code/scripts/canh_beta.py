@@ -163,7 +163,9 @@ def tom() -> dict | None:
     d = doc(MOI, {}); k = [x["kieu"] for x in dai]
     try: import video_tu_lam; xem = video_tu_lam.so_chua_dang()   # 01/01: video tu lam dung xong, nguoi dung chua xem / chua gat
     except Exception: xem = None
-    return {"nick": len(dai), "xem": xem, **{a: k.count(a) for a in ("ngan", "dai", "tat", "chua")}, "luc": d.get("luc"), "do": sum(x["muc"] == "do" for x in d["nick"]) if d.get("nick") else None,
+    try: kq = video_tu_lam.ket_qua_gon()
+    except Exception: kq = None
+    return {"nick": len(dai), "xem": xem, "kq": kq, **{a: k.count(a) for a in ("ngan", "dai", "tat", "chua")}, "luc": d.get("luc"), "do": sum(x["muc"] == "do" for x in d["nick"]) if d.get("nick") else None,
             "kieu": {str(x["pid"]): x["kieu"] for x in dai}}
 
 

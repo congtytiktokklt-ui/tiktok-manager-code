@@ -39,6 +39,7 @@ Mỗi điều chỉ ghi ở MỘT chỗ, xem bản đồ cuối tệp. Thấy ha
 | Làm việc với profile/acc/lịch/quét/bán/lỗi | skill `tiktok-manager-van-hanh` (SKILL.md chỉ đúng tệp con) |
 | Mục tiêu, ai làm gì, giờ chạy | `tai_lieu/cong_ty/00_tong_quan.md` (giờ thật: `scripts/tac_vu_cum.json`) |
 | Cái gì làm tăng view/follow, đã thử gì | `tai_lieu/cong_ty/04_so_tri_thuc.md` |
+| Video tự làm bài nào thắng, bài nào thua (đọc trước khi chọn phim, viết kịch bản) | `tai_lieu/cong_ty/05_ket_qua_video_tu_lam.md` (máy tự viết) |
 | Đèn, chờ duyệt, kiểm trước khi kết luận | `tai_lieu/luat_bao_cao.md` |
 | Bài học theo nhóm việc | skill `references/07_bai_hoc.md` |
 | Người dùng từng dặn gì | bộ nhớ (`MEMORY.md`) |

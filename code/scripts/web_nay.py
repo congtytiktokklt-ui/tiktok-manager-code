@@ -367,7 +367,7 @@ function s1(){const gl=giamLien();const o=(k,ten,t,ss='')=>{const x=tong(k);retu
 function dongBeta(){const L=ds().map(d=>d?.beta).filter(b=>b?.nick);if(!L.length)return '';const s=k=>L.reduce((a,b)=>a+(b[k]||0),0),soi=L.map(b=>b.luc).filter(Boolean).sort()[0],
   cu=soi&&Date.now()-new Date(soi.replace(' ','T')+':00+07:00')>36*36e5,xau=s('do'),ngan=s('ngan');
  return dongTT(xau||ngan||s('chua')||cu||!soi?'vang':'xanh','Nick beta',ngan?f(ngan)+' nick dưới 1 phút':f(s('nick'))+' nick',
-  [s('dai')?f(s('dai'))+' nick đăng bài trên 1 phút':'',s('tat')?f(s('tat'))+' nick tắt lịch':'',s('chua')?f(s('chua'))+' nick chưa đọc được bài':''].filter(Boolean).join(', ')+(s('xem')?'. '+f(s('xem'))+' video tự làm chưa đăng':'')+(!soi?'. Máy chưa soi lỗi':(xau?'. '+f(xau)+' nick cần xử lý':'')+(cu?'. Số soi cũ từ '+ngv(soi):'')),'/nghien-cuu?muc=lv')}
+  [s('dai')?f(s('dai'))+' nick đăng bài trên 1 phút':'',s('tat')?f(s('tat'))+' nick tắt lịch':'',s('chua')?f(s('chua'))+' nick chưa đọc được bài':''].filter(Boolean).join(', ')+(s('xem')?'. '+f(s('xem'))+' video tự làm chưa đăng':'')+(L.find(b=>b.kq)?'. '+(k=>f(k.hon)+'/'+f(k.n)+' video tự làm hơn mức thường')(L.find(b=>b.kq).kq):'')+(!soi?'. Máy chưa soi lỗi':(xau?'. '+f(xau)+' nick cần xử lý':'')+(cu?'. Số soi cũ từ '+ngv(soi):'')),'/nghien-cuu?muc=lv')}
 const dongTT=(mau,ten,chu,nho,href)=>`<a class="tt" href="${href}"><i class="den ${mau}"></i><span class="g"><b>${ten}</b>${nho?`<small>${nho}</small>`:''}</span><span class="p">${chu}</span><u>›</u></a>`;
 // 25/12 nhat ky song: dang ket gi, dang lam gi, hom nay da tu lam gi. Cung 1 viec o nhieu may → 1 dong.
 function s6(){const q=demQuyet(),vang=q?`<a class="viec1" href="/can-quyet"><b>${f(q)} việc cần bạn quyết</b><span>Mở ›</span></a>`:'';

@@ -74,6 +74,13 @@ class Tim(unittest.TestCase):
         self.assertEqual(([x["nick"] for x in d["cho"]], d["hen"][0]["tt"]), ([133, 133], "hen")); self.assertFalse(self.nut("vd_dang", ma, luc)[0]["ok"])   # bam 2 lan: khong hen 2 lan
         dau = os.path.join(self.d, "data", "m2_lich", "da_gui", v["ma"] + ".json"); _ghi(dau, {}); self.assertFalse(self.nut("vd_huy", v["ma"], 0)[0]["ok"]); os.remove(dau)   # da gui: khong huy
         r, d = self.nut("vd_huy", v["ma"], 0); self.assertTrue(r["ok"]); self.assertEqual((len(d["cho"]), d["hen"]), (3, []))
+        with patch.object(dv, "_gui") as gui:   # Dang ngay: ghi so gio hien tai + goi dang.py dung 1 bai
+            r, _ = self.nut("vd_ngay", ma, luc); self.assertTrue(r["ok"], r); w = k._doc(so, {})["ds"][0]; gui.assert_called_once_with(w["ma"]); self.assertTrue(w["duyet"]); self.assertLess(abs(time.time() - time.mktime(time.strptime(w["luc"], "%Y-%m-%d %H:%M"))), 120)
+            self.assertFalse(self.nut("vd_ngay", ma, luc)[0]["ok"]); gui.assert_called_once()   # bam 2 lan: gui 1 lan
+        _ghi(so, {"ds": []})
+        with patch.object(dv, "_gui", side_effect=OSError("x")): self.assertFalse(self.nut("vd_ngay", ma, luc)[0]["ok"])
+        self.assertEqual(k._doc(so, {})["ds"], [])   # khong mo duoc lenh thi khong de sot trong so
+        with patch.object(dv, "_gui") as gui: self.assertFalse(self.nut("vd_ngay", ma, luc, "nhap")[0]["ok"]); gui.assert_not_called()
         _ghi(so, {"ds": [{**v, "luc": time.strftime("%Y-%m-%d %H:%M", time.localtime(time.time() + 120))}]}); self.assertFalse(self.nut("vd_huy", v["ma"], 0)[0]["ok"]); _ghi(so, {"ds": []})   # sat gio
         r, d = self.nut("vd_bo", ma, luc); self.assertTrue(r["ok"]); self.assertEqual((len(d["cho"]), [x["nick"] for x in d["cu"] if x["bo"]]), (2, [40]))
         r, d = self.nut("vd_lay", ma, luc); self.assertTrue(r["ok"]); self.assertEqual(len(d["cho"]), 3)
@@ -125,7 +132,7 @@ class Ve(unittest.TestCase):
               + next(x for x in web_chu_de.JS_DAU.splitlines() if x.startswith("const hang=")) + web_key.JS_KEY + """
 assert.equal(kyTuLam([{},{tu_lam:null}]),'');assert.ok(kyTuLam([null,{tu_lam:null}]).includes('Chưa nhận được số của M1'));   // may cu / khong co nick beta thi im, mat mang thi noi
 assert.ok(kyTuLam([{tu_lam:{loi:true}},null]).includes('Chưa đọc được sổ đăng'));
-const loi={title:'T<1',caption:'C?',hashtags:'#a #b'},v=(nick,phan,goc,t)=>({ma:'a'.repeat(12),nick,phan,luc:1798740000.7,giay:217,goc,tep:'data/x.mp4',loi,kt:null,gio:1798819200,...t}),d={cu:[v(8,0,null,{bo:true}),v(9,0,null,{bo:false})],cho:[v(133,1,{ten:'<b>',link:'https://y/1'}),v(133,2),v(162,0,null,{kt:'cam',gio:null}),v(5,0),v(6,0),v(7,0)],soi:'2026-12-31 09:47',thieu:[29,40],
+const loi={title:'T<1',caption:'C?',hashtags:'#a #b'},v=(nick,phan,goc,t)=>({ma:'a'.repeat(12),nick,phan,luc:1798740000.7,giay:217,goc,tep:'data/x.mp4',loi,kt:null,gio:1798819200,gan:null,...t}),d={cu:[v(8,0,null,{bo:true}),v(9,0,null,{bo:false})],cho:[v(133,1,{ten:'<b>',link:'https://y/1'}),v(133,2),v(162,0,null,{kt:'cam',gio:null}),v(5,0),v(6,0),v(7,0)],soi:'2026-12-31 09:47',thieu:[29,40],
  hen:[{ma:'h1',nick:60,ten:'Hẹn',tt:'hen',luc:1798819200},{nick:504,at:'abc',ten:'P2',tt:'len',luc:1798740000,bai:'77',xem:null},{nick:504,at:'abc',ten:'P1',tt:'len',luc:1798740000,bai:'76',xem:693,trung:true,giay:123},{nick:162,ten:'A',tt:'chua_thay',luc:null}]};
 let h=kyTuLam([{tu_lam:d},null]);
 for(const x of ['6 video chờ bạn xem','M1#133 · Phần 1','T&lt;1','đang cấm nick này','2 bản cũ hoặc đã bỏ','Lấy lại','Có bản mới hơn','Huỷ hẹn','1 bài chờ tới giờ','lúc 01:00 ngày 01/01','Dài 3 phút 37 giây','/may/M1/xem-video?ma=aaaaaaaaaaaa','/may/M1/chat?nhap=','Xem thêm 2 video','#6, #7','2 bài đã lên','1 bài có vấn đề','chưa đo lượt xem','693 xem','TikTok coi là trùng','@abc/video/77','Đã gửi, chưa thấy trên nick','2 nick chưa có video tiếp theo','09:47 ngày 31/12','https://y/1'])assert.ok(h.includes(x),x);

@@ -3,6 +3,8 @@ Danh sach: data/nick_bao_ve.json (scripts/lap_nick_bao_ve.py lap lai moi ngay tu
 Chan o tang goi API (scripts/mcp.py call + tool_profile/mcp_client.MayChu.goi): schedule_save doi youtubeUrl/folderPath/videoSource
 cua nick trong danh sach -> TU CHOI (tra loi nhu loi app), tru khi bien moi truong CHO_DOI_KENH_NICK_NGON=<id,...> (nguoi dung noi ro dung nick do).
 Luu lich giu nguyen kenh (bat/tat, gio, hashtag...) van cho.
+01/01/2027 (loi lap o ca 2 may): schedule_import_channel lam app lat nick dang tu TEP SAN (videoSource=local) ve YouTube → chan goi thang.
+Chi scripts/nap_dung.py duoc nap (dat bien CHO_NAP_KENH_NICK_TEP), vi no tra lai dung nguon cu va kiem lai.
 """
 import json, os, sqlite3, time
 from functools import lru_cache
@@ -55,8 +57,28 @@ def chan_tu_dong(ten):
             "đưa vào Cần quyết rồi dừng.")
 
 
+def nguon_tep(pid) -> bool:
+    """Nick dang dang tu tep tai san? DB loi thi bao loi len, khong doan."""
+    c = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+    try: r = c.execute("select video_source from profile_schedules where profile_id=?", (int(pid),)).fetchone()
+    finally: c.close()
+    return bool(r) and r[0] == "local"
+
+
+def _chan_nap_kenh(p):
+    try: pid = int(p)
+    except (TypeError, ValueError): return "NẠP KÊNH: phải ghi số nick (không dùng @ hay tên) để máy kiểm được nick đang đăng từ đâu."
+    if str(pid) in {x.strip() for x in os.environ.get("CHO_NAP_KENH_NICK_TEP", "").split(",")}: return None
+    try: tep = nguon_tep(pid)
+    except sqlite3.Error as loi: return f"NẠP KÊNH: không đọc được lịch của #{pid} ({loi}) nên chưa cho nạp. Thử lại sau."
+    if not tep: return None
+    return (f"NẠP KÊNH: #{pid} đang đăng từ tệp tải sẵn, nạp thẳng sẽ làm app đổi về lấy từ YouTube. "
+            "Dùng nap_dung.nap (tự trả lại nguồn cũ), hoặc đổi videoSource='youtube' trước nếu đổi kênh thật.")
+
+
 def ly_do_chan(ten, tham_so):
     """Tra ve chuoi ly do neu phai chan, None neu cho."""
+    if ten == "schedule_import_channel" and isinstance(tham_so, dict): return _chan_nap_kenh(tham_so.get("profile"))
     if ten != "schedule_save" or not isinstance(tham_so, dict): return None
     try: pid = int(tham_so.get("profile"))
     except (TypeError, ValueError): return None

@@ -101,12 +101,7 @@ def nap_lai(p):
             may.json_tool("schedule_videos", {"profile": p, "action": "reset-errored"})
         hc = nap_dung.hang_cho(p)
         if not (ct == "both" and sum(hc.values()) > 2 and not hc.get("video")):   # giai doan uu tien short: de yen
-            # Nap kenh lam app lat nguon 'tep san' ve YouTube; nick bao ve thi khoa chan luon viec TRA LAI cau hinh cu (#500 01/01)
-            cu = os.environ.get("CHO_DOI_KENH_NICK_NGON"); os.environ["CHO_DOI_KENH_NICK_NGON"] = str(p)
-            try: nap_dung.nap(p, "short" if ct == "short" else "both")
-            finally:
-                if cu is None: os.environ.pop("CHO_DOI_KENH_NICK_NGON", None)
-                else: os.environ["CHO_DOI_KENH_NICK_NGON"] = cu
+            nap_dung.nap(p, "short" if ct == "short" else "both")   # 01/01: nap_dung tu tra lai nguon 'tep san' (#500)
     except Exception as loi:
         print(f"  #{p}: nạp lại kênh cũ lỗi {loi!r}"[:200])
     if chan:

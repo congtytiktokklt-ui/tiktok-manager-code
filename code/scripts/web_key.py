@@ -17,7 +17,7 @@ CSS_KEY = """
 .ky-m+.ky-m>.dong:first-child{border-top:1px solid #f1f5f9}.ky-che{position:relative}.ky-che>*,.ky-o.che .the>:not(h2){visibility:hidden}
 .ky-che::after,.ky-o.che .the::after{content:attr(data-che);position:absolute;left:0;top:10px;right:0;font-size:14px;line-height:1.5;color:#334155}.ky-o.che .the::after{content:'Đang lấy lại số…';left:14px;top:44px}
 .ky form{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ky input,.ky select{min-height:44px;border:1px solid #94a3b8;border-radius:10px;padding:8px 10px;font-size:16px;box-sizing:border-box;flex:1 1 150px;min-width:0;background:#fff;color:#0f172a}
-.ky .nut{min-height:44px;cursor:pointer}.ky .tl-n{display:flex;gap:8px}.ky .tl-n .nut{color:#fff;padding:10px 16px}.ky .tl-n .phu{color:#0f172a}.ky .bo{background:none;border:0;color:#b91c1c;min-height:44px;padding:0 8px;font-size:14px;cursor:pointer}
+.ky .nut{min-height:44px;cursor:pointer}.ky .tl-n{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ky .tl-n .nut{color:#fff;padding:10px 14px}.ky .tl-n .bo{padding:0 10px}.ky .tl-l{margin:6px 0;padding-left:10px;border-left:3px solid #ccfbf1;line-height:1.5}.ky .tl-n .phu{color:#0f172a}.ky .bo{background:none;border:0;color:#b91c1c;min-height:44px;padding:0 8px;font-size:14px;cursor:pointer}
 """
 
 JS_KEY = r"""
@@ -67,20 +67,31 @@ function kyDuoc(i,ma){if(kyMoi(i)&&(!ma||KYS.ds.some((d,j)=>kyMoi(j)&&d.key?.som
  if(kyQuaHan(KYS.ds[i])){alert('Số liệu của máy này đã cũ. Trang sẽ lấy lại số, nháp của bạn vẫn còn.');kyTai();return false}
  const dang=KYS.xong.some(x=>!x);alert(kyMoi(i)?'Loại video này không còn trong danh sách vừa nhận, chưa gửi. Số bạn gõ vẫn còn.':dang?`Đang lấy lại số từ ${DS_MAY[i].ma}, chưa gửi. Chờ vài giây rồi bấm lại.`:`Chưa lấy lại được số từ ${DS_MAY[i].ma}, chưa gửi. Máy đang lấy lại, chờ vài giây rồi bấm lại.`);
  if(!dang&&!kyMoi(i)){DL={};KYD={};ve()}return false}
-/* 01/01: video tu lam cho nick beta: xem ngay ban chua dang, bai nao da len, nick nao chua co video (video_tu_lam.py). Dang van phai nguoi dung gat */
+/* 01/01: video tu lam cho nick beta: xem ngay ban chua dang, bai nao da len, nick nao chua co video (video_tu_lam.py).
+   Nut Dang / Sua / Bo (duyet_video.py): chi dang khi nguoi dung bam, may chu kiem lai dung ban dang nhin roi moi ghi */
+const tlVS={cam:'TikTok đang cấm nick này đăng bài, chưa đăng được.',loi:'Chưa có tên bài và mô tả nên chưa đăng được. Bấm Sửa để nhắn máy viết.',tep:'Chưa thấy bản đủ nét nên chưa đăng được. Bấm Sửa để nhắn máy kiểm.',khac:'Bản để đăng không khớp bản xem. Bấm Sửa để nhắn máy kiểm.'};
+function tlBam(viec,ma){const i=DS_MAY.findIndex((m,j)=>KYS.ds?.[j]?.tu_lam),d=KYS.ds?.[i]?.tu_lam;if(i<0||!kyDuoc(i))return;
+ const x=(viec==='vd_huy'?d.hen:viec==='vd_lay'?d.cu:d.cho).find(x=>x.ma===ma);if(!x)return;
+ const hoi={vd_dang:()=>`Đăng video này lên #${x.nick} lúc ${tlLuc(x.gio)}?\n\nTên bài: ${x.loi.title}\n\nMô tả: ${x.loi.caption}\n\n${x.loi.hashtags}`,vd_bo:()=>`Bỏ video này của #${x.nick}? Tệp vẫn còn, lấy lại được.`,vd_huy:()=>`Huỷ hẹn đăng bài "${x.ten}" của #${x.nick}?`}[viec];
+ if(hoi&&!confirm(hoi()))return;
+ kyGui(DS_MAY[i].goc,{viec,ma,luc:Math.floor(x.luc||0)},r=>alert(r.tb))}
 const tlLuc=t=>{if(!t)return 'chưa rõ giờ';const d=new Date(t*1000+7*36e5).toISOString();return d.slice(11,16)+' ngày '+d.slice(8,10)+'/'+d.slice(5,7)},
  tlDai=g=>!g?'':g<60?f(g)+' giây':f(Math.floor(g/60))+' phút'+(g%60?' '+f(g%60)+' giây':''),
  tlTT={hen:['Đã hẹn giờ','n-chay'],cho:['Chưa được duyệt','n-som'],lo:['Lỡ giờ, chưa đăng','n-thua'],hong:['Gửi bị lỗi','n-thua'],chua_thay:['Đã gửi, chưa thấy trên nick','n-thua'],len:['Đã lên','n-thang'],mat:['Không còn công khai','n-thua']};
 function kyTuLam(ds){const co=ds.findIndex(d=>d?.tu_lam),d=ds[co]?.tu_lam,m=DS_MAY[co],the=x=>`<div class="the"><h2>Video tự làm</h2>${x}</div>`;
  if(!d){const mat=DS_MAY.filter((_,i)=>!ds[i]).map(x=>x.ma);return mat.length?the(`<div class="nho">Chưa nhận được số của ${e(mat.join(', '))}. Kiểm tra mạng rồi mở lại trang.</div>`):''}
  if(d.loi)return the('<div class="nho">Chưa đọc được sổ đăng nên không biết video nào đã lên. Máy tự đọc lại sau 2 phút.</div>');
- const C=d.cho,H=d.hen,phan=new Set(C.filter(x=>x.phan).map(x=>x.nick)),ten=x=>x.phan?'Phần '+f(x.phan):phan.has(x.nick)?'Bản một tập':'',
+ const C=d.cho,H=d.hen,cu=d.cu||[],ten=x=>x.phan?'Phần '+f(x.phan):'',
+  nut=(x,v,t,k='nut')=>`<button class="${k}" onclick="tlBam('${v}','${e(x.ma)}')">${t}</button>`,xem=x=>`<a class="nut" href="${m.goc}/xem-video?ma=${e(x.ma)}">▶ Xem</a>`,
   cho=(x,i,L)=>`<div class="dong"><b>${nk(m.ma,x.nick)}${ten(x)?' · '+ten(x):''}</b>${x.ten?`<div>${e(x.ten)}</div>`:''}<div class="nho">${x.giay?'Dài '+tlDai(x.giay)+', dựng':'Dựng'} lúc ${tlLuc(x.luc)}${x.goc&&L[i-1]?.goc?.link!==x.goc.link?`<br>Phim gốc: <a href="${e(x.goc.link)}" target="_blank" rel="noopener">${e(x.goc.ten||'mở YouTube')}</a>`:''}</div>
-  ${ADMIN?`<div class="tl-n"><a class="nut" href="${m.goc}/xem-video?ma=${e(x.ma)}">▶ Xem</a><a class="nut phu" href="${m.goc}/chat?nhap=${encodeURIComponent(`Về video tự làm #${x.nick}${ten(x)?' '+ten(x).toLowerCase():''} (${x.tep}): `)}">💬 Góp ý</a></div>`:''}</div>`,
-  hen=x=>`<div class="dong"><b>${nk(m.ma,x.nick)}</b> <span class="nhan ${tlTT[x.tt][1]}">${tlTT[x.tt][0]}</span>${x.trung?' <span class="nhan n-thua">TikTok coi là trùng</span>':''}<div>${x.bai&&x.at&&x.tt==='len'?`<a href="https://www.tiktok.com/@${encodeURIComponent(x.at)}/video/${encodeURIComponent(x.bai)}" target="_blank" rel="noopener">${e(x.ten)}</a>`:e(x.ten)}</div><div class="nho">${tlLuc(x.luc)}${x.tt==='len'?x.xem==null?' · chưa đo lượt xem':` · ${f(x.xem)} xem`:''}${x.giay?' · '+tlDai(x.giay):''}</div></div>`,
+  ${x.loi?`<div class="tl-l"><b>${e(x.loi.title)}</b><div class="nho">${e(x.loi.caption)}<br>${e(x.loi.hashtags)}</div></div>`:''}${x.kt?`<div class="nho">${tlVS[x.kt]||'Chưa đăng được.'}</div>`:''}
+  ${ADMIN?`<div class="tl-n">${xem(x)}${x.gio?nut(x,'vd_dang','✅ Đăng'):''}<a class="nut phu" href="${m.goc}/chat?nhap=${encodeURIComponent(`Sửa video tự làm #${x.nick}${ten(x)?' '+ten(x).toLowerCase():''} (${x.tep}): `)}">✏️ Sửa</a>${nut(x,'vd_bo','Bỏ','bo')}</div>`:''}</div>`,
+  boRoi=x=>`<div class="dong"><b>${nk(m.ma,x.nick)}${ten(x)?' · '+ten(x):''}</b> <span class="nhan n-ngang">${x.bo?'Đã bỏ':'Có bản mới hơn'}</span><div class="nho">${x.giay?'Dài '+tlDai(x.giay)+', dựng':'Dựng'} lúc ${tlLuc(x.luc)}</div>${ADMIN?`<div class="tl-n">${xem(x)}${x.bo?nut(x,'vd_lay','Lấy lại','bo'):''}</div>`:''}</div>`,
+  hen=x=>`<div class="dong"><b>${nk(m.ma,x.nick)}</b> <span class="nhan ${tlTT[x.tt][1]}">${tlTT[x.tt][0]}</span>${x.trung?' <span class="nhan n-thua">TikTok coi là trùng</span>':''}<div>${x.bai&&x.at&&x.tt==='len'?`<a href="https://www.tiktok.com/@${encodeURIComponent(x.at)}/video/${encodeURIComponent(x.bai)}" target="_blank" rel="noopener">${e(x.ten)}</a>`:e(x.ten)}</div><div class="nho">${tlLuc(x.luc)}${x.tt==='len'?x.xem==null?' · chưa đo lượt xem':` · ${f(x.xem)} xem`:''}${x.giay?' · '+tlDai(x.giay):''}</div>${ADMIN&&x.tt==='hen'?nut(x,'vd_huy','Huỷ hẹn','bo'):''}</div>`,
   n=C.length>5?4:C.length,len=H.filter(x=>x.tt==='len').length,kt=H.filter(x=>['lo','hong','chua_thay','mat'].includes(x.tt)).length,doi=H.filter(x=>x.tt==='hen'||x.tt==='cho').length;
- return the(`<div><b>${f(C.length)} video dựng xong, chưa đăng</b></div>${C.length?'<div class="nho">Xem xong muốn đăng hay sửa thì bấm Góp ý để nhắn máy.</div>':''}${C.slice(0,n).map(cho).join('')}${C.length>n?hang('tl-c',`Xem thêm ${f(C.length-n)} video chưa đăng`,'#'+[...new Set(C.slice(n).map(x=>x.nick))].join(', #'),'',C.slice(n).map(cho).join('')):''}
+ return the(`<div><b>${C.length?f(C.length)+' video chờ bạn xem':'Không có video nào chờ bạn'}</b></div>${C.length?'<div class="nho">Chỉ đăng khi bạn bấm Đăng. Bấm nhầm thì huỷ được trước giờ đăng.</div>':''}${C.slice(0,n).map(cho).join('')}${C.length>n?hang('tl-c',`Xem thêm ${f(C.length-n)} video chờ bạn`,'#'+[...new Set(C.slice(n).map(x=>x.nick))].join(', #'),'',C.slice(n).map(cho).join('')):''}
  ${H.length?hang('tl-h',`${f(len)} bài đã lên${doi?`, ${f(doi)} bài chờ tới giờ`:''}`,kt?f(kt)+' bài có vấn đề':'','',H.map(hen).join('')+(d.soi?`<div class="nho">Lượt xem đo lúc ${e(d.soi.slice(11)+' ngày '+d.soi.slice(8,10)+'/'+d.soi.slice(5,7))}. Muốn số mới, bấm vào số nick.</div>`:'')):''}
+ ${cu.length?hang('tl-b',`${f(cu.length)} bản cũ hoặc đã bỏ`,'Không đăng, giữ lại để xem','',cu.map(boRoi).join('')):''}
  ${d.thieu==null?'<div class="nho">Chưa kiểm được nick nào còn thiếu video.</div>':d.thieu.length?hang('tl-t',`${f(d.thieu.length)} nick chưa có video tiếp theo`,'Đã tắt lịch tự động, không có video chưa đăng hay hẹn giờ','',`<div class="dong">${d.thieu.map(p=>nk(m.ma,p)).join(' &nbsp; ')}</div>`):''}`)}
 /* 29/12: bang cham soc rieng nick beta, so do canh_beta.py soi moi sang */
 function kyBeta(){const KS0=kyLay('kiem-soat'),d=(KS0||[]).map(x=>x?.soi).filter(x=>x?.nick?.length).sort((a,b)=>b.luc.localeCompare(a.luc))[0];
@@ -165,7 +176,7 @@ function kyGui(goc,d,xong){const k=goc+'|'+new URLSearchParams(d);
  if(KYG){if(KYG!==k)alert('Đang gửi lệnh trước, chưa gửi lệnh này. Chờ vài giây rồi bấm lại.');return}
  KYG=k;kyBan();const ac=new AbortController(),h=setTimeout(()=>ac.abort(),30000),
   lai=()=>{DL.lv=null;const o=$('#noi>.ky')?._o;if(o)o[0]._w=0;if(MUC==='lv')ve()};   // _w=0: cho the dau co lai, kyVe bu cuon
- return fetch(goc+'/app/api/key',{method:'POST',signal:ac.signal,body:new URLSearchParams(d)}).then(r=>r.json()).then(r=>{KYG='';if(!r.ok)alert(r.tb||'Chưa lưu được.');else{xong&&xong();lai()}})
+ return fetch(goc+'/app/api/key',{method:'POST',signal:ac.signal,body:new URLSearchParams(d)}).then(r=>r.json()).then(r=>{KYG='';if(!r.ok)alert(r.tb||'Chưa lưu được.');else{xong&&xong(r);lai()}})
   .catch(()=>{KYG='';alert('Mất kết nối, chưa rõ máy chủ đã nhận chưa. Trang sẽ lấy lại số, xem lại rồi hãy gửi lần nữa.');lai()}).finally(()=>{clearTimeout(h);KYG='';kyBan()})}
 function kyTest(ev){ev.preventDefault();const o=ev.target,m=DS_MAY.find(x=>x.ma===o.may.value),p=o.pid.value.trim();if(!m||!/^\d{1,10}$/.test(p)||!Number(p)){o.pid.focus();return}
  if(!kyDuoc(DS_MAY.indexOf(m),o.dataset.ma))return;const cu=kyNhap(o),k=KYS.ds.flatMap((d,i)=>kyMoi(i)?d.key||[]:[]).find(x=>x.ma===o.dataset.ma);kyGui(m.goc,{viec:'test',ma:o.dataset.ma,ten:k?.ten||'',pid:p},()=>kyXoa(o,cu))}
@@ -200,6 +211,11 @@ def luu(f: dict) -> dict:
     import re, key_beta as k, web_do
     viec = f.get("viec")
     try:
+        if viec in ("vd_dang", "vd_bo", "vd_lay", "vd_huy"):   # 01/01: nut o video tu lam
+            import duyet_video
+            r = duyet_video.lam(f)
+            with web_do._khoa: web_do._nho.pop("key_beta", None)
+            return r
         if viec in ("test", "bo"):
             ma, so = f.get("ma", ""), f.get("pid", "")
             if not re.fullmatch(r"\w{1,40}", ma) or not re.fullmatch(r"[0-9]{1,10}", so) or not int(so):

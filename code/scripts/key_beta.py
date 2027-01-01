@@ -434,8 +434,11 @@ def cho_web() -> dict:
     import web_do
     # Bo ban nho cu khi so thay doi trong luc tinh hoac duoc ghi tu web phu.
     def phien():
-        try: return os.stat(TEST).st_mtime_ns
-        except FileNotFoundError: return 0
+        import video_tu_lam as vt   # 01/01: bam Dang / Bo / Huy video o web phu thi web chinh cung phai tinh lai
+        def luc(p):
+            try: return os.stat(p).st_mtime_ns
+            except FileNotFoundError: return 0
+        return "-".join(str(luc(p)) for p in (TEST, os.path.join(vt.LICH, "hang_cho.json"), os.path.join(vt.LICH, "bo.json")))
 
     def tinh(phien_cu):
         luc = int(time.time())

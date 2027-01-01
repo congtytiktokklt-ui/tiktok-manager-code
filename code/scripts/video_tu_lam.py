@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """VIDEO TU LAM CUA NICK BETA (01/01/2027): nguoi dung phai nhan chat hoi "phan 1 dau nhi", "gui link video goc", "dang kenh nao", "bao nhieu nick chua co video".
 Gop cho web (Nghien cuu → Lam video): video dung xong chua dang (xem duoc ngay), bai da len / hen gio kem luot xem, nick tat lich chua co video.
-CHI DOC, 0 luot AI. Khong dang, khong duyet, khong sua hang cho.
+CHI DOC, 0 luot AI. Nut Dang / Bo / Huy nam o duyet_video.py.
 Nguon: data/tam/<dot>/<nick>[a-z]/xem_<nick>[a-z].mp4 (ban nhe cua day chuyen cat dung), data/xem_video (gui_video.py), data/m2_lich (so hen dang), data/canh_beta/bai.json.
 
     py -X utf8 scripts/video_tu_lam.py      # in ra
@@ -12,6 +12,7 @@ if S not in sys.path: sys.path.insert(0, S)
 TAM, LICH, KHO, CANH = (os.path.join(DA, "data", x) for x in ("tam", "m2_lich", "xem_video", "canh_beta"))
 TEN = re.compile(r"(\d+)([a-z]?)"); NGAY = 86400
 GIU = 14        # video dung qua 14 ngay ma khong dang thi thoi hien
+GIO = (23, 0, 1, 2, 3, 4, 5)   # gio VN dang video tu lam, moi gio 1 bai (ban ngay o My); task "dang video da duyet" chay phut 05 cac gio nay
 TRE = 3 * 3600  # m2_lich/dang.py bo bai tre qua 3 gio
 _nho = {}
 
@@ -60,19 +61,59 @@ def _giay(p): return _nho_tep("giay", p, _dai_mp4)
 
 
 def _goc(thu_muc):
-    """Phim goc {ten, link}. 133a, 133b dung chung phim cua 133."""
+    """Phim goc {ten, link}. Link AI ghi trong ket_qua.md cua CHINH ban do thang (110c lam tu phim khac 110). 133a, 133b (cac phan) dung chung phim cua 133."""
+    def ghi(p):
+        with open(p, encoding="utf-8-sig") as f: m = re.search(r"(?:youtube\.com/watch\?v=|youtu\.be/)([\w-]{11})(?![\w-])(.*)", f.read())
+        if not m: return None
+        t = re.search(r'["“]([^"”]{4,})["”]', m.group(2)); return {"ten": t.group(1)[:90] if t else "Mở phim gốc trên YouTube", "link": "https://www.youtube.com/watch?v=" + m.group(1)}
     def do(p):
         with open(p, encoding="utf-8") as f: d = json.load(f)
         u = str(d.get("webpage_url") or ""); return {"ten": str(d.get("title") or "")[:90], "link": u} if u.startswith("https://") else None
-    cha, ten = os.path.split(thu_muc)
-    for t in dict.fromkeys((ten, TEN.fullmatch(ten).group(1))):
+    cha, ten = os.path.split(thu_muc); so = TEN.fullmatch(ten).group(1)
+    rieng, tai = _nho_tep("goc_ghi", os.path.join(thu_muc, "ket_qua.md"), ghi), _nho_tep("goc", os.path.join(thu_muc, "goc.info.json"), do)
+    if rieng: return tai if tai and rieng["link"][-11:] in tai["link"] else rieng
+    for t in (ten, so) if os.path.isdir(os.path.join(cha, so + "a")) else (ten,):
         x = _nho_tep("goc", os.path.join(cha, t, "goc.info.json"), do)
         if x: return x
     return None
 
 
+def loi_dang(thu_muc) -> dict | None:
+    """{title, caption, hashtags} AI dung video da viet trong ket_qua.md. Thieu mot thu → None, khong tu bia."""
+    def do(p):
+        with open(p, encoding="utf-8-sig") as f: ds = [re.sub(r"[*`]", "", x).strip(" -\t\r\n") for x in f]
+        lay = lambda m: next((y[1].strip(" \"“”") for x in ds if (y := re.match(rf"(?:{m})\s*:\s*(.+)", x, re.I))), "")
+        the = [y for x in ds if (y := re.sub(r"^(?:\d+ )?hashtags?\s*:\s*", "", x, flags=re.I)) and re.fullmatch(r"(?:#\w+[\s,]*){2,}", y)]
+        d = {"title": lay("tên bài|tiêu đề"), "caption": lay("mô tả|caption"), "hashtags": " ".join(re.findall(r"#\w+", the[-1])) if the else ""}
+        return d if all(d.values()) else None
+    return _nho_tep("loi", os.path.join(thu_muc, "ket_qua.md"), do)
+
+
+def gio_toi(nick: int, so: list, nay: float, cach=20 * 3600) -> dt.datetime:
+    """Gio trong ke tiep: chua bai nao hen, cach bai khac cua chinh nick it nhat 20 gio, con it nhat 20 phut."""
+    ban, rieng = set(), []
+    for x in so:
+        try: t = dt.datetime.strptime(x["luc"], "%Y-%m-%d %H:%M")
+        except (KeyError, ValueError, TypeError): continue
+        ban.add(t.replace(minute=0))
+        if x.get("nick") == nick: rieng.append(t)
+    g = dt.datetime.fromtimestamp(nay + 1200).replace(minute=0, second=0, microsecond=0) + dt.timedelta(hours=1)
+    while g.hour not in GIO or g in ban or any(abs((g - t).total_seconds()) < cach for t in rieng): g += dt.timedelta(hours=1)
+    return g
+
+
+def _ban_cu(ds: dict) -> dict:
+    """Danh dau tai cho. Co ban 'a' thi a, b, c la cac PHAN (133a 133b 133c); khong co 'a' thi chu cai sau la BAN LAM LAI thay ban truoc (110 → 110b → 110c)."""
+    nhom = {}
+    for x in ds.values(): nhom.setdefault((os.path.dirname(os.path.dirname(x["tep"])), x["nick"]), []).append(x)
+    for xs in nhom.values():
+        phan, moi = any(x["phan"] == 1 for x in xs), max(x["phan"] for x in xs)
+        for x in xs: x["cu"] = not x["phan"] if phan else x["phan"] < moi; x["phan"] = x["phan"] if phan else 0
+    return ds
+
+
 def ban_nhap() -> dict:
-    """{ma: {tep, nick, phan, luc}} moi video dung xong de xem, ke ca da dang (duong dan cu van mo duoc). ma = 12 ky tu nhu gui_video."""
+    """{ma: {tep, nick, phan, luc, cu}} moi video dung xong de xem, ke ca da dang (duong dan cu van mo duoc). ma = 12 ky tu nhu gui_video. cu = da co ban moi hon."""
     ra = {}
     for p in glob.glob(os.path.join(TAM, "*", "[0-9]*", "xem_[0-9]*.mp4")):
         d = os.path.dirname(p); m = TEN.fullmatch(os.path.basename(d))
@@ -82,7 +123,7 @@ def ban_nhap() -> dict:
         if time.time() - luc < 30: continue   # dang ghi do
         ma = hashlib.md5(os.path.relpath(p, TAM).replace("\\", "/").encode()).hexdigest()[:12]
         ra[ma] = {"tep": p, "nick": int(m.group(1)), "phan": ord(m.group(2)) - 96 if m.group(2) else 0, "luc": luc}
-    return ra
+    return _ban_cu(ra)
 
 
 def _da_gui():
@@ -95,19 +136,36 @@ def _da_gui():
 def _duong(p): return os.path.normcase(os.path.abspath(os.path.join(DA, str(p or ""))))
 
 
-def _con_lai(so: list, buff, nay: float) -> list:
-    """[(ma, video)] cua nick beta chua nam trong so hen dang. So ghi tep trong CUNG thu muc = video do da duoc hen / da len."""
+def _con_lai(so: list, buff, nay: float, cu=False) -> list:
+    """[(ma, video)] con cho nguoi dung. cu=True: ban cu + ban da bo. Cua nick beta chua nam trong so hen dang. So ghi tep trong CUNG thu muc = video do da duoc hen / da len."""
     tep = {_duong(v.get("tep")) for v in so}; thu = {os.path.dirname(t) for t in tep}
     ds = [(m, x) for m, x in ban_nhap().items() if _duong(os.path.dirname(x["tep"])) not in thu] + [(m, x) for m, x in _da_gui() if _duong(x["goc_tep"]) not in tep]
-    return [(m, x) for m, x in ds if x["nick"] in buff and nay - x["luc"] < GIU * NGAY]
+    bo = _doc(os.path.join(LICH, "bo.json"), {})   # {ma: luc dung cua ban bi bo}: dung lai thi hien lai
+    for m, x in ds: x["bo"] = bo.get(m) == int(x["luc"])
+    return [(m, x) for m, x in ds if x["nick"] in buff and nay - x["luc"] < GIU * NGAY and bool(x.get("cu") or x["bo"]) == cu]
 
 
-def chua_dang(so: list, buff, nay: float) -> list:
-    ds, moi = _con_lai(so, buff, nay), {}
+def _vuong(x, loi, cam) -> str | None:
+    """Vi sao chua dang duoc: cam (TikTok cam nick) | loi (thieu ten bai, mo ta) | tep (thieu ban du net) | khac (ban du net khong phai ban da xem). None = dang duoc."""
+    if x["nick"] in cam: return "cam"
+    if not loi: return "loi"
+    ra = os.path.join(os.path.dirname(x["tep"]), "ra.mp4")
+    try: lech = os.path.getmtime(ra) - x["luc"]
+    except OSError: return "tep"
+    a, b = _giay(ra), _giay(x["tep"])
+    return None if lech < 600 and a and b and abs(a - b) <= 1 else "khac"   # chep tu may kia sang thi gio hai tep lech vai phut
+
+
+def chua_dang(so: list, buff, nay: float, cu=False) -> list:
+    ds, moi = _con_lai(so, buff, nay, cu), {}
+    cam = {x.get("pid") for x in _doc(os.path.join(CANH, "moi_nhat.json"), {}).get("nick") or [] if any(y[0] == "chan" for y in x.get("y") or [])}
+    def duyet(x):
+        loi = loi_dang(os.path.dirname(x["tep"])); kt = _vuong(x, loi, cam)
+        return {"loi": loi, "kt": kt, "gio": None if kt else gio_toi(x["nick"], so, nay).timestamp()}
     for _, x in ds: moi[x["nick"]] = max(moi.get(x["nick"], 0), x["luc"])
     ds.sort(key=lambda a: (-moi[a[1]["nick"]], a[1]["nick"], a[1]["phan"] or 99, -a[1]["luc"]))   # nick vua dung len truoc, trong nick thi phan 1, 2, 3
     return [{"ma": m, **{k: x[k] for k in ("nick", "phan", "luc")}, "ten": x.get("ten"), "giay": _giay(x["tep"]), "goc": None if x.get("ten") else _goc(os.path.dirname(x["tep"])),
-             "tep": os.path.relpath(x["tep"], DA).replace("\\", "/")} for m, x in ds]
+             "tep": os.path.relpath(x["tep"], DA).replace("\\", "/"), **({"bo": x["bo"]} if cu else duyet(x))} for m, x in ds]
 
 
 def trang_thai(v: dict, dau, bai: dict, nay: float) -> dict:
@@ -132,12 +190,12 @@ def da_hen(so: list, nay: float) -> list:
     for v in so:
         ma = str(v.get("ma") or "")
         dau = os.path.join(LICH, "da_gui", ma + ".json")
-        ra.append({"nick": v.get("nick"), "at": at.get(v.get("nick")) or "", "ten": str(v.get("title") or ma)[:120], **trang_thai(v, _doc(dau, {}) if os.path.exists(dau) else None, bai.get(str(v.get("nick"))) or {}, nay)})
+        ra.append({"ma": ma, "nick": v.get("nick"), "at": at.get(v.get("nick")) or "", "ten": str(v.get("title") or ma)[:120], **trang_thai(v, _doc(dau, {}) if os.path.exists(dau) else None, bai.get(str(v.get("nick"))) or {}, nay)})
     return sorted(ra, key=lambda x: -(x["luc"] or 0))
 
 
 def so_chua_dang() -> int | None:
-    """Cho dong Nick beta o Hom nay: chi dem, khong mo tep video."""
+    """Cho dong Nick beta o Hom nay: chi dem video con cho nguoi dung, khong mo tep video."""
     import nick_buff
     so = _so_dang(); return None if so is None else len(_con_lai(so, nick_buff.ds(), time.time()))
 
@@ -153,7 +211,7 @@ def cho_web() -> dict | None:
     co = {x["nick"] for x in cho} | {x["nick"] for x in hen if x["tt"] in ("hen", "cho")}
     try: thieu = [x["pid"] for x in canh_beta.dai_nay() if x["kieu"] == "tat" and x["pid"] not in co]
     except Exception: thieu = None   # app khoa DB: van hien phan con lai
-    return {"cho": cho, "hen": hen, "thieu": thieu, "soi": _doc(os.path.join(CANH, "moi_nhat.json"), {}).get("luc")}
+    return {"cho": cho, "cu": chua_dang(so, buff, nay, True), "hen": hen, "thieu": thieu, "soi": _doc(os.path.join(CANH, "moi_nhat.json"), {}).get("luc")}
 
 
 if __name__ == "__main__":

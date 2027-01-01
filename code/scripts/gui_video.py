@@ -9,25 +9,37 @@ S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S)
 KHO = os.path.join(DA, "data", "xem_video"); MA = re.compile(r"[0-9a-f]{12}")
 
 
-def tep(ma):
-    """bytes video | None. Chi nhan ma 12 ky tu, khong nhan duong dan."""
+def _tim(ma):
+    """(duong dan, ten) | None. Chi nhan ma 12 ky tu, khong nhan duong dan. 01/01: ca video day chuyen cat dung de xem (video_tu_lam.py)."""
     if not MA.fullmatch(ma or ""): return None
+    p = os.path.join(KHO, ma + ".mp4")
+    if os.path.exists(p):
+        try:
+            with open(os.path.join(KHO, ma + ".json"), encoding="utf-8") as f: return p, json.load(f)["ten"]
+        except (OSError, ValueError, KeyError): return p, "Video"
+    import video_tu_lam
+    x = video_tu_lam.ban_nhap().get(ma)
+    return (x["tep"], f"#{x['nick']}" + (f" · Phần {x['phan']}" if x["phan"] else "")) if x else None
+
+
+def tep(ma):
+    """bytes video | None."""
     try:
-        with open(os.path.join(KHO, ma + ".mp4"), "rb") as f: return f.read()
-    except OSError: return None
+        with open(_tim(ma)[0], "rb") as f: return f.read()
+    except (OSError, TypeError): return None
 
 
 def trang(ma):
     """Tai ca tep roi phat tu bo nho: iPhone doi may chu tra tung khuc (Range) ma duong chuyen tiep giua hai may khong co."""
-    if not MA.fullmatch(ma or "") or not os.path.exists(os.path.join(KHO, ma + ".mp4")): return None
-    try:
-        with open(os.path.join(KHO, ma + ".json"), encoding="utf-8") as f: ten = json.load(f)["ten"]
-    except (OSError, ValueError, KeyError): ten = "Video"
-    t = html.escape(ten)
+    x = _tim(ma)
+    try: t, n = html.escape(x[1]), os.path.getsize(x[0])
+    except (OSError, TypeError): return None
     return f"""<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{t}</title>
-<style>body{{margin:0;background:#111;color:#fff;font:16px system-ui;text-align:center}}h1{{font-size:17px;margin:12px 16px}}video{{width:100%;max-height:80vh;background:#000}}p{{margin:12px 16px;color:#ccc}}</style></head>
-<body><h1>{t}</h1><video id="v" controls playsinline></video><p id="t">Đang tải video…</p>
-<script>fetch('?ma={ma}&tep=1').then(r=>{{if(!r.ok)throw 0;return r.blob()}}).then(b=>{{v.src=URL.createObjectURL(new Blob([b],{{type:'video/mp4'}}));t.textContent='Bấm nút phát để xem.'}}).catch(()=>{{t.textContent='Chưa tải được video. Kéo xuống để tải lại trang.'}})</script></body></html>""".encode()
+<style>body{{margin:0;background:#111;color:#fff;font:16px system-ui;text-align:center}}h1{{font-size:17px;margin:12px 16px}}video{{width:100%;max-height:76vh;background:#000}}p{{margin:12px 16px;color:#ccc}}button{{min-height:44px;padding:0 18px;border:0;border-radius:10px;font:600 15px system-ui;margin:0 4px}}</style></head>
+<body><h1>{t}</h1><video id="v" controls playsinline></video><p id="t" role="status">Đang tải video…</p><button onclick="history.back()">‹ Quay lại</button><button id="l" hidden onclick="location.reload()">Tải lại</button>
+<script>const N={n};(async()=>{{try{{const r=await fetch('?ma={ma}&tep=1');if(!r.ok)throw 0;const d=r.body.getReader(),k=[];let c=0;
+for(;;){{const x=await d.read();if(x.done)break;k.push(x.value);c+=x.value.length;t.textContent='Đang tải '+Math.min(100,Math.floor(100*c/N))+'% của '+Math.ceil(N/1e6)+' MB'}}
+if(c<N)throw 0;v.src=URL.createObjectURL(new Blob(k,{{type:'video/mp4'}}));t.textContent='Bấm nút phát để xem.'}}catch(x){{t.textContent='Chưa tải được video.';l.hidden=false}}}})()</script></body></html>""".encode()
 
 
 def gui(nguon, ten):

@@ -3,9 +3,9 @@
 Máy tự viết (`scripts/ket_qua_tu_lam.py`), đừng sửa tay. ĐỌC TRƯỚC KHI CHỌN PHIM GỐC.
 Tỉ lệ = lượt xem ở lần đo đầu tiên sau 24 giờ chia cho mức thường của chính nick đó ở cùng tuổi bài. Trên 1 là thắng.
 
-**Tổng:** 3/15 bài hơn mức thường của nick, bài đứng giữa đạt 25%.
+**Tổng:** 3/17 bài hơn mức thường của nick, bài đứng giữa đạt 49%.
 - Từ 2 phút: 1/2 bài hơn mức thường, bài giữa 122% (ít bài, mới là dấu hiệu).
-- Dưới 2 phút: 2/13 bài hơn mức thường, bài giữa 22% (ít bài, mới là dấu hiệu).
+- Dưới 2 phút: 2/15 bài hơn mức thường, bài giữa 25%.
 
 | Tỉ lệ | Nick | Dài | Xem / mức thường | Tên bài | Phim gốc |
 |---|---|---|---|---|---|
@@ -16,6 +16,8 @@ Tỉ lệ = lượt xem ở lần đo đầu tiên sau 24 giờ chia cho mức t
 | 0.85 | #127 | 68s | 614 / 720 | In my town, broken promises make you shrink. |  |
 | 0.69 | #296 | 64s | 1.123 / 1.638 | He stole a tank. Nobody could stop him. |  |
 | 0.57 | #296 | 70s | 940 / 1.638 | This race car flew. Three times. |  |
+| 0.52 | #40 | 82s | 55 / 106 | This is a dog | https://www.youtube.com/watch?v=L4gSiDzyoXs |
+| 0.49 | #250 | 72s | 522 / 1.068 | Only his head was above water | https://www.youtube.com/watch?v=JA00x-flCZg |
 | 0.25 | #226 | 62s | 739 / 3.009 | One storm could have knocked over this skyscraper. |  |
 | 0.22 | #457 | 63s | 101 / 456 | The day a whole lake went down the drain. |  |
 | 0.16 | #74 | 68s | 782 / 4.926 | Cuba, 1962 and 2026 |  |
@@ -27,4 +29,4 @@ Tỉ lệ = lượt xem ở lần đo đầu tiên sau 24 giờ chia cho mức t
 
 Cách dùng: xem phim gốc, câu mở đầu của bài trên 1 để học; đừng lặp kiểu chuyện và kiểu mở đầu của bài dưới 0,3 trên cùng nick. Ghi vào `ket_qua.md` phim mới giống bài nào trong bảng.
 
-**Phim ĐÃ DÙNG, không nick nào được chọn lại:** 0b49NnHYM_Q, 0fhpqStMZho, 20LlK1mSMls, 8ojJYHVw7yo, CDzSwBVEVPM, DVdDonk1twM, FP3Uu4tM8QI, IWahsx_YgUY, JA00x-flCZg, KU9JmdUR530, Kq8mtJKizCo, L4gSiDzyoXs, MpJRVjtXvtE, NOV98CPg7L0, O238vGvNwp0, Qb_NifGUBy8, RB8THjryI5Q, RJffdXniTic, XgN2hp590pc, YM0rp5fzzuQ, d52TdWSE8fo, e8bfj2Mx65k, efxZDQdE7pw, fCXUpIYjfyw, fQkGOU1idjE, geGa7Fq1-2s, gz0fJkk_DV0, ougWxkWdHxo, r3RpDa_hu2Y, udxVWJxP35U, umo8EdliDlc, yVrf7jXiC9s, ygMcTjUvl7Q, zBxqEdSq4-E
+**Phim ĐÃ DÙNG, không nick nào được chọn lại:** 0b49NnHYM_Q, 0fhpqStMZho, 20LlK1mSMls, 8ojJYHVw7yo, CDzSwBVEVPM, DVdDonk1twM, FP3Uu4tM8QI, IWahsx_YgUY, JA00x-flCZg, KU9JmdUR530, Kq8mtJKizCo, L4gSiDzyoXs, MpJRVjtXvtE, NOV98CPg7L0, O238vGvNwp0, Qb_NifGUBy8, RB8THjryI5Q, RJffdXniTic, XgN2hp590pc, YM0rp5fzzuQ, d52TdWSE8fo, e8bfj2Mx65k, efxZDQdE7pw, fCXUpIYjfyw, fQkGOU1idjE, geGa7Fq1-2s, gz0fJkk_DV0, ougWxkWdHxo, r3RpDa_hu2Y, udxVWJxP35U, umo8EdliDlc, xtDdf1K73j0, yVrf7jXiC9s, ygMcTjUvl7Q, zBxqEdSq4-E

@@ -31,6 +31,12 @@ def lay(dia_chi, duong, cho, tieu_de=None):
             time.sleep(0.2)
 
 
+def mo(dia_chi, duong, cho, tieu_de=None):
+    """02/01: mo ma KHONG doc het (video): noi goi tu doc tung khuc roi dong. May kia bao loi (404, 416) cung tra ve de chuyen nguyen."""
+    try: return urllib.request.urlopen(urllib.request.Request(f"http://{dia_chi}{duong}", headers=dict(tieu_de or {})), timeout=cho)
+    except urllib.error.HTTPError as loi: return loi
+
+
 if __name__ == "__main__":
     import cum
     for m in cum.ds_may():

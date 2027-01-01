@@ -98,6 +98,10 @@ for _t in sorted(glob.glob(os.path.join(DA, "data", "luot_xem", "[0-9]*.jsonl"))
         if _x.get("ok"): VIEW[_x["pid"]] = sum((v.get("play") or 0) for v in _x.get("video") or [])
 _vs = sorted(VIEW.values()); NGUONG_TOP = _vs[-max(1, len(_vs) // 10)] if _vs else 10 ** 12
 ban = [v for v in ban if VIEW.get(v["id"], 0) < NGUONG_TOP]   # 10% nick nhieu view nhat KHONG bao gio bi ghep
+# 01/01: nick beta / buff / bao ve de rieng server, khong ghep nick thuong vao
+_BV = open(os.path.join(DA, "data", "nick_bao_ve.json"), encoding="utf-8").read()
+_BV = {int(x) for x in json.loads(_BV).get("nick", {})}
+ban = [v for v in ban if not re.search(r"beta|buff", v["folder"], re.I) and v["id"] not in _BV]
 ban.sort(key=lambda v: (0 if not v["acc"] else 1 if not v["bat"] else 2, VIEW.get(v["id"], 0)))
 # 28/12: bo server thuoc cum /24 bi ROT GOI khi di tu may nay (M2 5 cum rot 19-36% → lỗi upload/timeout; do lai sau 7 ngay)
 import socket, time

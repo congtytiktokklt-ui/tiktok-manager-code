@@ -26,6 +26,15 @@ CHI_DINH = os.path.join(DA, "data", "kenh_chi_dinh.json")
 AB_TEP = os.path.join(DA, "data", "thi_nghiem_doi_kenh_1912.json")
 
 
+def video_moi(c, p):
+    """01/01 (tai_san_507): nick dang tu tep tai san con dong YouTube 'pending' cua video da tai/da dang → dem theo tieu de chua dang."""
+    import tai_truoc as tt
+    r = c.execute("select source, status, title from channel_videos where profile_id=? and auto=0", (p,)).fetchall()
+    khoa = lambda t: tt.ten_tep(t or "").casefold()
+    da = {khoa(t) for s, st, t in r if s == "local" and st == "posted"} | {khoa(t) for s, st, t in r if st == "posted"}
+    return len({khoa(t) for s, st, t in r if st == "pending"} - da)
+
+
 def danh_sach():
     c = db_app.ket_noi()
     ban, beta = ss.acc_da_ban(c), ss.acc_beta(c)
@@ -39,6 +48,14 @@ def danh_sach():
                       where s.enabled=1 and p.deleted_at is null group by 1, 2
                       having coalesce(sum(v.status='pending'),0) < ?""", (NGUONG,)).fetchall()
     ra, bo, cd = [], [], jl(CHI_DINH, {}) or {}
+    # Muc co "dem_moi": nguong rieng tren so video CHUA DANG (co the > NGUONG nen khong nam trong cau SQL tren)
+    rieng = {int(k): v for k, v in cd.items() if v.get("dem_moi") and not v.get("xong")}
+    if rieng:
+        ds = [x for x in ds if x[0] not in rieng]
+        for p in rieng:
+            r = c.execute("""select p.folder_id from profile_schedules s join profiles p on p.id=s.profile_id
+                             where p.id=? and s.enabled=1 and p.deleted_at is null""", (p,)).fetchone()
+            if r and (n := video_moi(c, p)) < rieng[p].get("nguong", 5): ds.append((p, r[0], n))
     for p, f, n in sorted(ds, key=lambda x: x[2]):
         if f != nuoi or p in ban | beta: continue
         k = cd.get(str(p))
@@ -115,6 +132,11 @@ def bao_chi_dinh(p, k):
     import cho_duyet as cdu, so_an_toan
     if k.get("xong"):
         d = jl(CHI_DINH, {}) or {}; d[str(p)]["xong"] = f"{dt.datetime.now():%Y-%m-%d %H:%M}"; so_an_toan.ghi(CHI_DINH, d)
+    ma = (jl(CHI_DINH, {}) or {}).get(str(p), {}).get("the")
+    if ma and k.get("xong") and k.get("bat"):
+        try: subprocess.run([sys.executable, "-X", "utf8", os.path.join(S, "cho_duyet.py"), "xong", ma,
+                             f"Đã đổi #{p} sang {k['chi_dinh']}, lịch đang bật"], cwd=DA, timeout=120)
+        except Exception as loi: print("không đóng được thẻ:", loi)
     if k.get("giu") or (k.get("xong") and k.get("bat")): the = None
     else: the = {"viec": f"#{p} (nick mạnh) còn {k['cho']} video nhưng đổi sang {k['chi_dinh']} chưa xong: {k.get('ghi_chu') or 'không rõ'}",
                  "de_xuat": "Nhắn chat: kiểm nick #" + str(p), "tu_ngay": f"{dt.date.today()}", "loai": "quyet"}
@@ -136,6 +158,8 @@ def main(that=None):
         if kq.get(str(p), {}).get("xong"): continue
         sau = nap_lai(p)
         if sau is None: continue
+        if (jl(CHI_DINH, {}) or {}).get(str(p), {}).get("dem_moi"):
+            c = db_app.ket_noi(); sau = video_moi(c, p); c.close()
         if sau >= x.get("nguong", NGUONG): kq[str(p)] = {**x, "xong": True, "ghi_chu": f"nạp lại kênh cũ đủ: {sau} video", "luc": f"{dt.datetime.now():%H:%M}"}
         else:
             lam += 1

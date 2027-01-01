@@ -181,6 +181,8 @@ def da_duyet(ds=None, gac=True):
     except (OSError, ValueError):
         bo_h = set()
     bo_h |= set(doc_json("cham_kenh/da_dang.json", {}) or {})   # 29/12: kenh nick minh (ca cum) da tung dang → gan lai la trung video
+    # 01/01: kenh da hua cho 1 nick (chua doi) thi khong gan cho nick khac
+    bo_h |= {str(x.get("handle") or "").lower() for x in (doc_json("kenh_chi_dinh.json", {}) or {}).values() if not x.get("xong")}
     nguon = kho() if ds is None else ds
     ra = [k for k in nguon if k["cid"] not in bo and (k.get("handle") or "").strip()   # 28/12: kenh khong co @ thi khong gan duoc
           and unquote(k.get("handle") or "").lower() not in bo_h]

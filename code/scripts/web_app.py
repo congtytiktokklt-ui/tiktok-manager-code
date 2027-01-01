@@ -432,10 +432,10 @@ const NHAN={thang:['✅ THẮNG','n-thang'],thua:['❌ THUA','n-thua'],trai_chie
  lech_san:['⚖️ Hai nhóm lệch sẵn, chưa kết luận được','n-ngang'],dinh_cheo:['Dính thử nghiệm khác, chưa kết luận được','n-ngang'],
  som_thang:['↗ Nghiêng thắng (chưa đủ ngày)','n-som'],som_thua:['↘ Nghiêng thua (chưa đủ ngày)','n-som'],som_trai_chieu:['↕ Trái chiều (sớm)','n-som'],
  dang_chay:['⏳ Đang chạy','n-chay'],thieu_so:['… Chưa đủ số','n-ngang']};
-function chon(m){MUC=m;history.replaceState(null,'','?muc='+m);document.querySelectorAll('.chon button').forEach(b=>{b.classList.toggle('on',b.dataset.m===m);b.setAttribute('aria-pressed',b.dataset.m===m)});const o=$('main');if(o)o.scrollTop=0;ve()}
+function chon(m){if(MUC==='lv'&&m!=='lv')document.querySelectorAll('#noi .ky form').forEach(kyLuu);MUC=m;history.replaceState(null,'','?muc='+m);document.querySelectorAll('.chon button').forEach(b=>{b.classList.toggle('on',b.dataset.m===m);b.setAttribute('aria-pressed',b.dataset.m===m)});const o=$('main');if(o)o.scrollTop=0;ve()}
 /* tai them so cua muc khac roi ve lai muc dang mo; tra null khi chua co */
 let KYD={};
-function kyLay(api){const x=KYD[api],m=MUC;if(x)return x.ds;KYD[api]={ds:null};layMay(api,ds=>{KYD[api]={ds};if(MUC===m&&$('#noi').dataset.muc===m)veLai()},40000);return null}
+function kyLay(api){const x=KYD[api];if(x)return x.ds;const o=KYD[api]={ds:null};layMay(api,(ds,xong)=>{if(KYD[api]!==o)return;o.ds=ds;o.xong=xong;if(MUC===(api==='kiem-soat'?'lv':'kl')&&$('#noi').dataset.muc===MUC)veLai()},40000);return null}
 
 // 24/12 lam lai muc Gemini: o nhap co dinh (khong bi ve lai luc dang go), viec dang chay tu cap nhat, ket qua gon theo tung chu de
 let GMD=null,GMB={},GMH=0,GMX={};   // GMD = so moi nhat tung may, GMB = trang thai nut tung kenh, GMX = viec dang theo doi
@@ -567,19 +567,22 @@ function themGm(ev){ev.preventDefault();const o=$('#gm_in'),v=o.value.trim();if(
 const GM_DOI=`<div class="doi-gm"><a class="on">Tìm kênh</a><a href="/nghien-cuu/chat">💬 Chat</a></div>`;
 function moGM(){const noi=$('#noi');if($('#gm_than'))return;noi._h=null;noi.dataset.muc='gm';
  noi.innerHTML=`<div class="gm">${ADMIN?GM_DOI:''}${ADMIN?`<form class="the" onsubmit="themGm(event)"><h2>Tìm kênh theo chủ đề</h2><input id="gm_in" maxlength="300" enterkeyhint="search" autocomplete="off" placeholder="Ví dụ: sửa đồ cũ" aria-label="Chủ đề hoặc link kênh"><div class="nho">Gõ chủ đề, dán link kênh YouTube để tìm kênh giống vậy, hoặc gõ “lướt youtube” để Gemini tự đi tìm thứ đang nổi.</div><button class="nut">Tìm kênh</button><div id="gm_tb" class="nho" role="status"></div></form>`:''}<div id="gm_than"><div class="tai">Đang tải…</div></div></div>`}
-const VE={kl:d=>'<div class="ph">'+veKL(d)+'</div>',lv:d=>veKey(d),tn:d=>veTN(d)};
-function veLai(){if(DL[MUC])dat('#noi',VE[MUC](DL[MUC]));else ve()}
+const VE={kl:d=>'<div class="ph">'+veKL(d)+'</div>',tn:d=>veTN(d)};
+function veLai(){if(MUC==='lv')kyVe();else if(DL[MUC])dat('#noi',VE[MUC](DL[MUC]));else ve()}
 function ve(){const k=MUC,api={kl:'phat-hien',lv:'key',tn:'thi-nghiem',gm:'gemini'}[k],fn=VE[k];
  if(k==='gm'){moGM();if(GMD)gmVe();
   layMay(api,ds=>{if(!ds.some(Boolean)){if(!GMD)dat('#gm_than','<div class="the">Chưa nhận được dữ liệu từ máy. <button class="nut" onclick="ve()">Thử lại</button></div>');return}
    GMD=ds.map((d,i)=>d||(GMD&&GMD[i])||null);gmVe();gmHoi();gmDoLai(ds)});return}
  clearTimeout(GMH);
+ if(k==='lv'){if(DL.lv&&Date.now()-KYS.luc<600000)kyVe();else kyTai();return}   // 31/12: moi the 1 o rieng, xem web_key
  if(DL[k]){$('#noi').dataset.muc=k;dat('#noi',fn(DL[k]),1);return}
  const noi=$('#noi');
  if(noi.dataset.muc!==k){noi.dataset.muc=k;noi._h=null;noi.innerHTML='<div class="tai">Đang tính…</div>'}
  layMay(api,ds=>{if(ds.every(Boolean))DL[k]=ds;if(MUC===k)dat('#noi',ds.some(Boolean)?(ds.every(Boolean)||k!=='tn'?'':'<div class="the danh-sach">Thiếu dữ liệu từ một máy. Chọn lại mục này để thử lại.</div>')+fn(ds):'<div class="the">Chưa nhận được dữ liệu. Chọn lại mục để thử.</div>')})}
 document.querySelectorAll('.chon button').forEach(b=>b.onclick=()=>chon(b.dataset.m));chon(MUC);
 setInterval(()=>{if(document.visibilityState==='visible'){DL={};KYD={};ve()}},600000);
+// 31/12: tab an lau roi mo lai → so cu, lay lai ngay (nhip 10 phut khong chay luc an)
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&MUC==='lv'&&Date.now()-KYS.luc>600000){DL={};KYD={};ve()}});
 """
 
 
@@ -881,10 +884,14 @@ function danhDau(id,i,o){o.checked?LC[id].bo.delete(i):LC[id].bo.add(i);o.toggle
 function chonCach(goc,may,ma,i){const t=LC[may+'-'+ma].ds[i];quyet(goc,may,ma,'dong_y',0,{hoi:'Chọn cách này?\n\n'+t,ghi:'CHỈ CHỌN cách này: "'+t+'". KHÔNG làm các cách còn lại'})}
 function chonViec(goc,may,ma){const {ds,bo}=LC[may+'-'+ma],so=co=>ds.map((_,i)=>i).filter(i=>bo.has(i)!==co).map(i=>'('+(i+1)+')').join(', ');if(bo.size===ds.length)return;
  quyet(goc,may,ma,'dong_y',0,{hoi:(bo.size?'Chỉ làm':'Làm cả '+ds.length+' việc')+':\n\n'+ds.filter((_,i)=>!bo.has(i)).map(t=>'• '+t).join('\n'),ghi:bo.size?'CHỈ làm việc số '+so(true)+' trong đề xuất. KHÔNG làm việc số '+so(false):'Làm cả '+ds.length+' việc'})}
+// 31/12: tu_ngay thuong la ngay mo the, nhung co noi ghi lai ngay moi (doi_kenh_het_video.bao_chi_dinh) → chi goi la moc, khong phai ngay do so. Theo ngay Viet Nam; moc thieu, sai dang, tuong lai → khong ro; may khong cho biet hom nay → van hien moc, khong doan so ngay
+const homNayVN=()=>{try{return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Ho_Chi_Minh'}).format(new Date())}catch(x){return ''}};
+const nhanMoc=s=>{const so=z=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(z);if(!m)return null;const t=Date.UTC(+m[1],m[2]-1,+m[3]);return new Date(t).toISOString().slice(0,10)===z?t:null},t=typeof s==='string'?so(s):null,h=so(homNayVN());
+ return '<b>'+(t===null||h!==null&&t>h?'Không rõ mốc ngày':`Từ ngày ${s.slice(8)}/${s.slice(5,7)}/${s.slice(0,4)} · `+(h===null?'chưa tính được số ngày':`đã ${(h-t)/864e5} ngày kể từ mốc này`))+'</b> · Hãy kiểm tra thời điểm đo số liệu.'};
 function tai(){if(dangQuyet)return;const so=++dot;layMay('live',(ds,xong)=>{
  if(so!==dot)return;
  const q=[],t=[];ds.forEach((d,i)=>{if(!d)return;Object.entries(d.cho_duyet||{}).forEach(([k,v])=>v.loai!=='gop'&&(v.loai==='quyet'?q:t).push({k,...v,m:DS_MAY[i]}))});
- const the=x=>x.nc?theNC(x):`<div class="the"><div class="nho">${x.m.ma} · từ ${e(x.tu_ngay)}</div><div style="margin:4px 0 6px"><b>${e(x.viec)}</b></div>${ADMIN&&x.chon?[x.chon.dau,x.chon.cuoi].filter(Boolean).map(t=>`<div class="nho">${e(t)}</div>`).join(''):`<div class="nho">Đề xuất: ${e(x.de_xuat)}</div>`}`+
+ const the=x=>x.nc?theNC(x):`<div class="the"><div style="font-size:15px;line-height:1.45;color:#1e293b">${x.m.ma} · ${nhanMoc(x.tu_ngay)}</div><div style="margin:4px 0 6px"><b>${e(x.viec)}</b></div>${ADMIN&&x.chon?[x.chon.dau,x.chon.cuoi].filter(Boolean).map(t=>`<div class="nho">${e(t)}</div>`).join(''):`<div class="nho">Đề xuất: ${e(x.de_xuat)}</div>`}`+
   (x.gop?`<details data-k="gop-${e(x.k)}"><summary class="nho">Cùng chuyện này, đã gộp ${x.gop.length} thẻ</summary>${x.gop.map(g=>`<div class="nho">${e(g)}</div>`).join('')}</details>`:'')+
   (x.ai_tra_loi?`<div class="nho" style="background:#fff6e2;color:#754100;border-radius:10px;padding:8px 10px;margin-top:6px"><b>Bạn đã đồng ý nhưng AI chưa làm xong:</b> ${e(x.ai_tra_loi)}${ADMIN&&x.chat_cu?` <a href="${x.m.goc}/chat?c=${encodeURIComponent(x.chat_cu)}">Trả lời AI</a>`:''}</div>`:'')+
   (ADMIN?`<div id="q-${e(x.m.ma)}-${e(x.k)}">${x.chon?nutChon(x):`<button class="nut" onclick="quyet('${x.m.goc}','${x.m.ma}','${x.k}','dong_y')">✅ Đồng ý</button> `}<button class="nut phu" onclick="quyet('${x.m.goc}','${x.m.ma}','${x.k}','khong')">✖ Không${x.chon&&!x.chon.nhieu?' làm':''}</button>

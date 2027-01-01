@@ -7,11 +7,64 @@ CSS_KEY = """
 .ky-n{border-top:1px solid #f1f5f9;padding-bottom:6px}.ky-n summary{padding:8px 0}.ky-c p{margin:0 0 6px;line-height:1.55}.ky-c ol{margin:4px 0 0;padding-left:22px;line-height:1.55}.ky-c li{margin-bottom:6px}.ky-c summary b{font-size:17px}
 .ky-t{flex:1;min-width:0}.ky-d{margin-bottom:4px}.ky-t .nho{margin-top:6px}.ky .dong a,.ky .dong{line-height:1.6}
 .ky a{color:#1d4ed8}.ky .dong{overflow-wrap:anywhere}.ky summary{min-height:44px;line-height:1.5}.ky h3{font-size:14px;margin:12px 0 2px}
+@media(min-width:900px){main:has(#noi[data-muc="lv"]){scrollbar-gutter:stable}}
+/* 31/12: moi the 1 o rieng; cho nhan "Dang cap nhat" luon duoc chua san nen hien/an nhan khong lam the doi cao */
+.ky-o{position:relative;min-width:0;display:grid;grid-template-columns:minmax(0,1fr)}.ky-o:empty{display:none}.ky-o h2{padding-right:86px}
+.ky-o[data-tt]::after{content:attr(data-tt);position:absolute;top:16px;right:14px;font-size:12px;font-weight:600;color:#854d0e}
+.ky-o[data-khoa] form .nut,.ky[data-gui] form .nut,.ky[data-gui] .bo{opacity:.5}
+.ky-m+.ky-m>.dong:first-child{border-top:1px solid #f1f5f9}.ky-che{position:relative}.ky-che>*,.ky-o.che .the>:not(h2){visibility:hidden}
+.ky-che::after,.ky-o.che .the::after{content:attr(data-che);position:absolute;left:0;top:10px;right:0;font-size:14px;line-height:1.5;color:#334155}.ky-o.che .the::after{content:'Đang lấy lại số…';left:14px;top:44px}
 .ky form{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.ky input,.ky select{min-height:44px;border:1px solid #94a3b8;border-radius:10px;padding:8px 10px;font-size:16px;box-sizing:border-box;flex:1 1 150px;min-width:0;background:#fff;color:#0f172a}
 .ky .nut{min-height:44px;cursor:pointer}.ky .tl-n{display:flex;gap:8px}.ky .tl-n .nut{color:#fff;padding:10px 16px}.ky .tl-n .phu{color:#0f172a}.ky .bo{background:none;border:0;color:#b91c1c;min-height:44px;padding:0 8px;font-size:14px;cursor:pointer}
 """
 
 JS_KEY = r"""
+/* 31/12: moi the 1 o rieng de the tai cham khong day the khac. KYS = luot tai hien tai: xong[i]&&ds[i] = so VUA NHAN tu may i.
+   Vua nhan khong co nghia la vua tinh: may chu duoc phep tra so da tinh toi 1 gio truoc (web_do._nho_tam).
+   Chua nhan lai duoc: the so lieu bi che (giu nguyen cho), the huong dan ghi nhan, va khong cho gui. */
+let KYS={luc:0,ds:null,xong:[]},KYL=0;
+const kyQuaHan=d=>d?.tuoi_giay!=null&&(!Number.isFinite(d.tuoi_giay)||d.tuoi_giay>=120||d.tuoi_giay<0),
+ kyMoi=i=>!!(KYS.xong[i]&&KYS.ds[i])&&!kyQuaHan(KYS.ds[i])&&Date.now()-KYS.luc<660000,
+ kyDo=o=>[...o.querySelectorAll('form input,form select')].some(x=>x===document.activeElement||(x.tagName==='SELECT'?x.selectedIndex>0:x.value)),
+ kyCu=i=>{try{return JSON.parse(localStorage.getItem('v1|'+DS_MAY[i].goc+'|key')||'null')}catch(x){return null}};
+/* du lieu sai dang (thieu o, ve bi loi) → coi nhu may do chua tra loi, khong keo hong may kia. Thu ve rieng tung may */
+function kySach(d,i){if(!d)return null;try{if(!Array.isArray(d.test)||d.test.some(x=>!Number.isSafeInteger(x?.pid)||x.pid<=0||typeof x.ma!=='string'||!/^\w+$/.test(x.ma))||d.key!=null&&!Array.isArray(d.key)||d.key?.length&&typeof d.luc!=='string'||d.key?.some(x=>!x?.ma||!Object.hasOwn(kyMuc,x.muc)))throw Error('sai dang');kyCacThe(DS_MAY.map((m,j)=>j===i?d:null));return d}catch(x){console.warn('Lam video: bo so sai dang tu '+DS_MAY[i].ma,x);return null}}
+function kySachBeta(B){if(!B.ds||B.ds===B.sach)return;const D=B.ds;B.sach=B.ds=D.map((d,i)=>{if(!d)return null;B.ds=D.map((x,j)=>j===i?x:null);try{if(d.soi?.nick?.some(x=>!x?.pid||!x.muc||!Array.isArray(x.y)))throw Error('sai dang');kyBeta();return d}catch(x){console.warn('Nick beta: bo so sai dang tu '+DS_MAY[i].ma,x);return null}})}
+function kyTai(lan=0){const noi=$('#noi'),l=++KYL;KYS={luc:Date.now(),ds:KYS.ds,xong:DS_MAY.map(()=>0)};
+ if(noi.dataset.muc!=='lv'){noi.dataset.muc='lv';noi._h=null;noi.innerHTML='<div class="tai">Đang tính…</div>';KYS.ds=null}
+ try{kyVe()}catch(x){console.warn(x)}   // ve hong cung phai hoi lai so
+ layMay('key',(ds,xong)=>{if(l!==KYL)return;ds=ds.map(kySach);KYS.ds=ds;KYS.xong=xong;if(xong.every(Boolean)){
+   if(ds.some(kyQuaHan)){
+    DL.lv=null;if(!lan)setTimeout(()=>{if(l===KYL&&MUC==='lv')kyTai(1)},3500)
+   }else if(ds.every(Boolean))DL.lv=ds
+  }if(MUC==='lv')kyVe()})}
+function kyO(){const noi=$('#noi');let w=noi.querySelector(':scope>.ky');if(w?._o)return w._o;
+ noi.dataset.muc='lv';noi._h=null;noi.innerHTML='<div class="ky"></div>';w=noi.firstChild;
+ return w._o=[0,1,2,3,4,5].map(()=>{const o=w.appendChild(document.createElement('div'));o.className='ky-o';o.addEventListener('focusout',()=>setTimeout(()=>{if(MUC==='lv'&&o._cho)kyVe()},600));return o})}
+/* dang go do ma co ban moi → khoan ve lai the do, chi ghi nhan; go xong hoac xoa trong thi doi */
+function kyDat(o,h,tt){o._cho=o._h!==h&&kyDo(o);if(!o._cho){dat(o,h);kyKhoiPhuc(o)}const n=o._cho&&!tt?'Có bản khác':tt;if(n)o.dataset.tt=n;else delete o.dataset.tt}
+function kyVe(){const D=KYS.ds;if(!D)return;
+ const X=KYS.xong,K=D.map((d,i)=>d||(X[i]?kySach(kyCu(i),i):null)),cho=DS_MAY.some((m,i)=>!X[i]),hong=DS_MAY.filter((m,i)=>X[i]&&!D[i]).map(m=>m.ma),
+  nhan=cho?'Đang cập nhật':hong.length?'Thiếu '+hong.join(', '):'',noi=$('#noi');
+ if(!K.some(Boolean)){const o=noi.querySelector(':scope>.ky')?._o;if(o?.some(kyDo)){o.forEach(x=>{x.dataset.tt='Số cũ';x.dataset.khoa=1});return}
+  noi._h=null;dat(noi,'<div class="the">Chưa nhận được dữ liệu. Chọn lại mục để thử.</div>');return}
+ kyLay('kiem-soat');kySachBeta(KYD['kiem-soat']);const O=kyO(),H=kyCacThe(K),m=$('main'),mr=m.getBoundingClientRect(),giua=mr.top+mr.height/2,R=x=>x.getBoundingClientRect(),
+  neo=O.find(o=>o.contains(document.activeElement))||O.find(o=>o._h&&R(o).top<=giua&&R(o).bottom>giua),tr=neo&&R(neo).top,
+  c=K.map((d,i)=>[d,i]).filter(x=>x[0]?.key?.length).sort((a,b)=>b[0].luc.localeCompare(a[0].luc))[0],cu=!cho&&c&&!D[c[1]]?'Số cũ':nhan;
+ const w=O[0].offsetWidth;if(O[0]._h)O[0].style.minHeight=O[0]._w===w?O[0].getBoundingClientRect().height+'px':'';O[0]._w=w;   // khong co lai giua chung → nut ben duoi dung yen
+ H.forEach((h,i)=>{kyDat(O[i],h,i?cu:nhan);if(DS_MAY.some((x,j)=>kyMoi(j)))delete O[i].dataset.khoa;else O[i].dataset.khoa=1});
+ const tl=O[5];
+ let phim='';try{phim=cho?(tl._h||''):kyTuLam(D)}catch(x){phim='<div class="the">Chưa đọc được danh sách video tự làm.</div>'}
+ dat(tl,phim);tl.inert=cho;if(nhan)tl.dataset.tt=nhan;else delete tl.dataset.tt;
+ const B=KYD['kiem-soat'],bx=B.xong||[],bc=DS_MAY.some((x,i)=>!bx[i]),bh=DS_MAY.filter((x,i)=>bx[i]&&!B.ds[i]).map(x=>x.ma);
+ dat(O[4],kyBeta()||(bh.length?`<div class="the"><h2>Chăm sóc nick beta</h2><div class="nho">Chưa lấy được số nick beta từ ${e(bh.join(', '))}.</div></div>`:''));
+ O[4].classList.toggle('che',!!(bc&&B.ds));const bn=bc?'Đang cập nhật':bh.length?'Thiếu '+bh.join(', '):'';if(bn)O[4].dataset.tt=bn;else delete O[4].dataset.tt;
+ kyBan();if(neo){const d=R(neo).top-tr;if(d)m.scrollTop+=d}}
+/* chi gui khi vua nhan duoc so cua may do; khong tu gui lai, so dang go van con */
+function kyDuoc(i,ma){if(kyMoi(i)&&(!ma||KYS.ds.some((d,j)=>kyMoi(j)&&d.key?.some(x=>x.ma===ma))))return true;
+ if(kyQuaHan(KYS.ds[i])){alert('Số liệu của máy này đã cũ. Trang sẽ lấy lại số, nháp của bạn vẫn còn.');kyTai();return false}
+ const dang=KYS.xong.some(x=>!x);alert(kyMoi(i)?'Loại video này không còn trong danh sách vừa nhận, chưa gửi. Số bạn gõ vẫn còn.':dang?`Đang lấy lại số từ ${DS_MAY[i].ma}, chưa gửi. Chờ vài giây rồi bấm lại.`:`Chưa lấy lại được số từ ${DS_MAY[i].ma}, chưa gửi. Máy đang lấy lại, chờ vài giây rồi bấm lại.`);
+ if(!dang&&!kyMoi(i)){DL={};KYD={};ve()}return false}
 /* 01/01: video tu lam cho nick beta: xem ngay ban chua dang, bai nao da len, nick nao chua co video (video_tu_lam.py). Dang van phai nguoi dung gat */
 const tlLuc=t=>{if(!t)return 'chưa rõ giờ';const d=new Date(t*1000+7*36e5).toISOString();return d.slice(11,16)+' ngày '+d.slice(8,10)+'/'+d.slice(5,7)},
  tlDai=g=>!g?'':g<60?f(g)+' giây':f(Math.floor(g/60))+' phút'+(g%60?' '+f(g%60)+' giây':''),
@@ -64,11 +117,52 @@ const kyMuc={test:['Nên test','n-thang'],doi:['Theo dõi thêm','n-som'],bo:['C
  kyKL={dang:['Đang gom bài','n-chay'],dat:['✅ Đạt, làm tiếp','n-thang'],truot:['❌ Trượt, đổi loại khác','n-thua'],them:['Lưng chừng, đăng thêm 8 bài','n-som']},
  kyG=n=>n==null?'chưa rõ':n>=1e6?f(n/1e6,1)+' triệu':n>=1e4?f(n/1e3)+' nghìn':f(n),
  kyU=(u,id)=>`<a href="https://www.tiktok.com/@${encodeURIComponent(u)}${id?'/video/'+encodeURIComponent(id):''}" target="_blank" rel="noopener">@${e(u)}</a>`;
-function kyGui(goc,d,xong){return fetch(goc+'/app/api/key',{method:'POST',body:new URLSearchParams(d)}).then(r=>r.json()).then(r=>{if(!r.ok)alert(r.tb||'Chưa lưu được.');else{DL.lv=null;ve()}}).catch(()=>alert('Mất kết nối, thử lại.'))}
-function kyTest(ev){ev.preventDefault();const o=ev.target,m=DS_MAY.find(x=>x.ma===o.may.value),p=o.pid.value.replace(/\D/g,'');if(!p){o.pid.focus();return}
- const k=(DL.lv||[]).flatMap(d=>d?.key||[]).find(x=>x.ma===o.dataset.ma);kyGui(m.goc,{viec:'test',ma:o.dataset.ma,ten:k?.ten||'',pid:p})}
-function kyThem(ev){ev.preventDefault();const o=ev.target;if(!o.ten.value.trim()||!o.q.value.trim())return;kyGui(o.dataset.goc,{viec:'them',ten:o.ten.value.trim(),q:o.q.value.trim()})}
-function kyBo(goc,ma,pid){if(confirm('Bỏ theo dõi test ở nick #'+pid+'?'))kyGui(goc,{viec:'bo',ma,pid})}
+/* KYG = lenh dang gui. Chi chan bam lap TREN TRANG NAY; trang khac, may khac van gui duoc, may chu tu lo chong trung */
+let KYG='';
+// Nho nhap trong tab, tach theo may va loai video. Khong tu gui.
+const kyNhaps=new Map(),kyId=o=>'lv1|'+DS_MAY.map(m=>m.ma+'@'+m.goc).join(',')+'|'+(o.dataset.ma?'test:'+o.dataset.ma:'them');
+function kyNho(o,v){
+ const k=kyId(o);kyNhaps.set(k,v);
+ try{if(v)sessionStorage.setItem(k,v);else sessionStorage.removeItem(k)}catch(x){}
+}
+function kyDoc(o){
+ const k=kyId(o);if(kyNhaps.has(k))return kyNhaps.get(k);
+ try{return sessionStorage.getItem(k)}catch(x){return null}
+}
+function kyLuu(o){
+ if(!o?.matches('.ky form'))return;
+ const co=[...o.elements].some(x=>x.name&&(x.tagName==='SELECT'?x.selectedIndex>0:x.value));
+ kyNho(o,co?kyNhap(o):null)
+}
+function kyKhoiPhuc(o){
+ if(!ADMIN)return;
+ for(const f of o.querySelectorAll('form')){
+  if(f._daDoc)continue;f._daDoc=true;
+  const v=kyDoc(f);if(!v)continue;
+  const d=new URLSearchParams(v);
+  if(f.elements.may&&!DS_MAY.some(m=>m.ma===d.get('may')))continue;
+  for(const x of f.elements)if(x.name&&d.has(x.name))x.value=d.get(x.name);
+ }
+}
+if(typeof document!=='undefined'){
+ for(const t of ['input','change'])document.addEventListener(t,ev=>kyLuu(ev.target.form));
+}
+const kyBan=()=>$('#noi>.ky')?.toggleAttribute('data-gui',!!KYG),kyNhap=o=>new URLSearchParams(new FormData(o)).toString(),
+ kyXoa=(o,cu)=>{
+  if(kyDoc(o)===cu)kyNho(o,null);
+  for(const f of new Set([o,...document.querySelectorAll('#noi .ky form')]))
+   if(kyId(f)===kyId(o)&&kyNhap(f)===cu)f.reset()
+ };   // da go tiep trong luc cho → giu nguyen
+function kyGui(goc,d,xong){const k=goc+'|'+new URLSearchParams(d);
+ if(KYG){if(KYG!==k)alert('Đang gửi lệnh trước, chưa gửi lệnh này. Chờ vài giây rồi bấm lại.');return}
+ KYG=k;kyBan();const ac=new AbortController(),h=setTimeout(()=>ac.abort(),30000),
+  lai=()=>{DL.lv=null;const o=$('#noi>.ky')?._o;if(o)o[0]._w=0;if(MUC==='lv')ve()};   // _w=0: cho the dau co lai, kyVe bu cuon
+ return fetch(goc+'/app/api/key',{method:'POST',signal:ac.signal,body:new URLSearchParams(d)}).then(r=>r.json()).then(r=>{KYG='';if(!r.ok)alert(r.tb||'Chưa lưu được.');else{xong&&xong();lai()}})
+  .catch(()=>{KYG='';alert('Mất kết nối, chưa rõ máy chủ đã nhận chưa. Trang sẽ lấy lại số, xem lại rồi hãy gửi lần nữa.');lai()}).finally(()=>{clearTimeout(h);KYG='';kyBan()})}
+function kyTest(ev){ev.preventDefault();const o=ev.target,m=DS_MAY.find(x=>x.ma===o.may.value),p=o.pid.value.trim();if(!m||!/^\d{1,10}$/.test(p)||!Number(p)){o.pid.focus();return}
+ if(!kyDuoc(DS_MAY.indexOf(m),o.dataset.ma))return;const cu=kyNhap(o),k=KYS.ds.flatMap((d,i)=>kyMoi(i)?d.key||[]:[]).find(x=>x.ma===o.dataset.ma);kyGui(m.goc,{viec:'test',ma:o.dataset.ma,ten:k?.ten||'',pid:p},()=>kyXoa(o,cu))}
+function kyThem(ev){ev.preventDefault();const o=ev.target;if(!o.ten.value.trim()||!o.q.value.trim()||!kyDuoc(DS_MAY.findIndex(x=>x.goc===o.dataset.goc)))return;const cu=kyNhap(o);kyGui(o.dataset.goc,{viec:'them',ten:o.ten.value.trim(),q:o.q.value.trim()},()=>kyXoa(o,cu))}
+function kyBo(goc,ma,pid){const i=DS_MAY.findIndex(x=>x.goc===goc);if(i>=0&&kyDuoc(i)&&KYS.ds[i].test.some(x=>x.ma===ma&&x.pid===pid)&&confirm('Bỏ theo dõi test ở nick #'+pid+'?'))kyGui(goc,{viec:'bo',ma,pid})}
 function kyThe(x){const d=x.truoc==null?0:x.diem-x.truoc,nho=x.kenh_nho+x.yt_nho;
  return `<details class="the" data-k="ky-${e(x.ma)}"><summary><div class="ky-t"><div class="ky-d"><b>${e(x.ten)}</b><b>${x.muc==='chua'?'–':f(x.diem)}</b></div>
  <span class="nhan ${kyMuc[x.muc][1]}">${kyMuc[x.muc][0]}</span>${d&&x.muc!=='chua'?` <span class="${d>0?'len':'xuong'}">${d>0?'+':''}${f(d)} so với lần trước</span>`:''}
@@ -79,35 +173,43 @@ function kyThe(x){const d=x.truoc==null?0:x.diem-x.truoc,nho=x.kenh_nho+x.yt_nho
  ${x.mau_yt.length?`<h3>Kênh YouTube nhỏ đang nổ</h3>${x.mau_yt.map(v=>`<div class="dong"><a href="https://youtu.be/${encodeURIComponent(v.id)}" target="_blank" rel="noopener">${e(v.ten)}</a><div class="nho">${e(v.kenh)}, ${kyG(v.sub)} đăng ký · ${kyG(v.view)} xem · ${f(v.giay)} giây</div></div>`).join('')}`:''}
  <h3>Từ để tìm và gắn thẻ</h3><div class="nho">${e(x.q)} · ${[x.tag0,...x.tag].filter((t,i,a)=>t&&a.indexOf(t)===i).map(t=>'#'+e(t)).join(' ')}</div>
  </details>`}
-function veKey(ds){const c=ds.filter(x=>x?.key?.length).sort((a,b)=>b.luc.localeCompare(a.luc))[0],T=ds.flatMap((d,i)=>(d?.test||[]).map(x=>({...x,m:DS_MAY[i]}))),C=c?.cach||{},may=x=>c.tai_may.includes(x.ma),
+function veKey(ds){return [...kyCacThe(ds),kyTuLam(ds),kyBeta()].join('')}
+function kyCacThe(ds){const c=ds.filter(x=>x?.key?.length).sort((a,b)=>b.luc.localeCompare(a.luc))[0],T=DS_MAY.map((m,i)=>{const moi=kyMoi(i),r=(ds[i]?.test||[]).map(x=>kyTestThe({...x,m})).join(''),cho=!KYS.xong[i];
+   return r?`<div class="ky-m${moi?'':' ky-che'}" data-che="${cho?'Đang lấy lại số':'Chưa lấy lại được số'} từ ${e(m.ma)}">${r}</div>`:moi||ds[i]?'':`<div class="nho">${cho?'Đang lấy số':'Chưa lấy được số'} từ ${e(m.ma)}.</div>`}).join(''),C=c?.cach||{},may=x=>c.tai_may.includes(x.ma),
   L=(c?.key||[]).filter(x=>C[x.ma]&&x.khoe>0&&(x.muc==='test'||x.muc==='doi')),tai=L.filter(may).slice(0,3),quay=L.filter(x=>!may(x)).slice(0,4),
   nhom=(m,t)=>{const a=(c?.key||[]).filter(x=>x.muc===m);return a.length?`<h3>${t} (${a.length})</h3>${a.map(kyThe).join('')}`:''};
- return `<div class="ky">${T.length?`<div class="the"><h2>Bạn đang làm</h2>${T.map(kyTestThe).join('')}</div>`:''}${kyTuLam(ds)}${kyBeta()}
- <div class="the"><h2>Làm được trên máy tính</h2>${tai.length?`<div class="nho">Dài 1 đến 3 phút, dành cho nick beta. Bấm vào để xem cách làm từng bước.</div>${tai.map(x=>kyCach(x,C[x.ma])).join('')}`:'<div class="nho">Chưa có gợi ý. Máy soi lại lúc 12:30 mỗi ngày.</div>'}</div>
- ${quay.length?`<div class="the"><h2>Nếu bạn quay được cảnh thật</h2>${quay.map(x=>kyCach(x,C[x.ma])).join('')}</div>`:''}
- <div class="the"><h2>Thêm</h2>${c?hang('ky-het',`Tất cả ${f(c.key.length)} loại video đã soi`,'','',`${nhom('test','Nên test')}${nhom('doi','Theo dõi thêm')}${nhom('chua','Chưa đủ đối thủ để chấm')}${nhom('bo','Chưa nên làm')}
+ return [`<div class="the"><h2>Bạn đang làm</h2><div class="nho">${ds.map((d,i)=>d?e(DS_MAY[i].ma)+' · '+(Number.isFinite(d.tinh_luc)?'tổng hợp lúc '+tlLuc(d.tinh_luc):'chưa rõ giờ tổng hợp')+(kyQuaHan(d)?' (số cũ, chọn lại mục để cập nhật)':''):'').filter(Boolean).join('<br>')}</div>${T||'<div class="nho">Chưa theo dõi nick nào.</div>'}</div>`,
+ `<div class="the"><h2>Làm được trên máy tính</h2>${tai.length?`<div class="nho">Dài 1 đến 3 phút, dành cho nick beta. Bấm vào để xem cách làm từng bước.</div>${tai.map(x=>kyCach(x,C[x.ma])).join('')}`:'<div class="nho">Chưa có gợi ý. Máy soi lại lúc 12:30 mỗi ngày.</div>'}</div>`,
+ quay.length?`<div class="the"><h2>Nếu bạn quay được cảnh thật</h2>${quay.map(x=>kyCach(x,C[x.ma])).join('')}</div>`:'',
+ `<div class="the"><h2>Thêm</h2>${c?hang('ky-het',`Tất cả ${f(c.key.length)} loại video đã soi`,'','',`${nhom('test','Nên test')}${nhom('doi','Theo dõi thêm')}${nhom('chua','Chưa đủ đối thủ để chấm')}${nhom('bo','Chưa nên làm')}
  <h3>Cách chấm</h3><div class="nho">Tối đa 100 điểm: bài dài thường ngày của đối thủ (40), kênh TikTok nhỏ có bài dài nổ (20), kênh YouTube nhỏ có bài dài nổ (15), nick nhà mình (25). Thiếu phần nào thì chia lại và ghi rõ.<br>Chấm bài bạn làm: đủ 8 bài dài qua 48 giờ. Đạt khi bài thường từ 1.000 xem hoặc có 2 bài từ 10.000. Trượt khi thường dưới 300.<br>Cập nhật ${e(c.luc.slice(11))} ngày ${e(c.luc.slice(8,10)+'/'+c.luc.slice(5,7))}.</div>`):''}
- ${ADMIN?hang('ky-them','Thêm loại video của bạn','Máy tự đi soi đối thủ','',`<form data-goc="${e(DS_MAY[0].goc)}" onsubmit="kyThem(event)"><input name="ten" style="flex-basis:100%" maxlength="60" placeholder="Tên, ví dụ: Sửa đồng hồ" aria-label="Tên loại video"><input name="q" style="flex-basis:100%" maxlength="60" placeholder="Từ tiếng Anh: watch repair" aria-label="Từ tìm tiếng Anh"><button class="nut">Thêm</button></form><div class="nho">Máy soi trong lượt 12:30 kế tiếp.</div>`):''}</div></div>`}
+ ${ADMIN?hang('ky-them','Thêm loại video của bạn','Máy tự đi soi đối thủ','',`<form data-goc="${e(DS_MAY[0].goc)}" onsubmit="kyThem(event)"><input name="ten" style="flex-basis:100%" maxlength="60" placeholder="Tên, ví dụ: Sửa đồng hồ" aria-label="Tên loại video"><input name="q" style="flex-basis:100%" maxlength="60" placeholder="Từ tiếng Anh: watch repair" aria-label="Từ tìm tiếng Anh"><button class="nut">Thêm</button></form><div class="nho">Máy soi trong lượt 12:30 kế tiếp.</div>`):''}</div>`]}
 """
 
 
 def luu(f: dict) -> dict:
-    """Nut tren web: test / bo / them. Chi ghi so cua key_beta, khong dung vao app."""
-    import datetime as dt, re, key_beta as k, web_do
-    viec = f.get("viec"); ma = re.sub(r"\W", "", f.get("ma", ""))[:40]; so = f.get("pid", "")
-    if viec in ("test", "bo"):
-        if not ma or not so.isdigit(): return {"ok": False, "tb": "Thiếu key hoặc số nick."}
-        import db_app
-        c = db_app.ket_noi(); co = c.execute("select 1 from profiles where id=? and deleted_at is null", (int(so),)).fetchone(); c.close()
-        if viec == "test" and not co: return {"ok": False, "tb": f"Máy này không có nick #{so}."}
-        cu = k.doc(k.TEST, [])
-        if viec == "test" and any(x["pid"] == int(so) for x in cu): return {"ok": False, "tb": f"Nick #{so} đang test loại khác, bỏ theo dõi loại đó trước."}
-        ds = [x for x in cu if (x["ma"], x["pid"]) != (ma, int(so))]
-        if viec == "test": ds.append({"ma": ma, "ten": f.get("ten", "")[:60], "pid": int(so), "ngay": dt.date.today().isoformat()})
-        k.ghi(k.TEST, ds)
-    elif viec == "them":
-        loi = k.them_key(f.get("ten", ""), f.get("q", ""))
-        if loi: return {"ok": False, "tb": loi}
-    else: return {"ok": False, "tb": "Lệnh lạ."}
-    web_do._nho.pop("key_beta", None)   # hien ngay, khong doi 2 phut
+    """Chi ghi so theo doi. Kiem tra lai ngay trong khoa de tranh hai tab ghi de nhau."""
+    import re, key_beta as k, web_do
+    viec = f.get("viec")
+    try:
+        if viec in ("test", "bo"):
+            ma, so = f.get("ma", ""), f.get("pid", "")
+            if not re.fullmatch(r"\w{1,40}", ma) or not re.fullmatch(r"[0-9]{1,10}", so) or not int(so):
+                return {"ok": False, "tb": "Kiểm tra lại loại video và số nick."}
+            if viec == "test":
+                import db_app
+                from contextlib import closing
+                with closing(db_app.ket_noi()) as c:
+                    co = c.execute("select 1 from profiles where id=? and deleted_at is null", (int(so),)).fetchone()
+                if not co: return {"ok": False, "tb": f"Máy này không có nick #{so}."}
+            loi = k.sua_test(ma, int(so), viec == "test", f.get("ten", "")[:60])
+        elif viec == "them":
+            loi = k.them_key(f.get("ten", ""), f.get("q", ""))
+        else:
+            return {"ok": False, "tb": "Lệnh lạ."}
+    except (OSError, ValueError):
+        return {"ok": False, "tb": "Chưa ghi được sổ. Hãy kiểm tra sổ rồi thử lại."}
+    if loi: return {"ok": False, "tb": loi}
+    with web_do._khoa:
+        web_do._nho.pop("key_beta", None)
     return {"ok": True}

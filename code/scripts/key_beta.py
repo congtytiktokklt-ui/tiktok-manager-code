@@ -16,6 +16,8 @@ Nuoc: TikTok khong cho biet, chi biet ngon ngu tai khoan → bo kenh khong dung 
 """
 from __future__ import annotations
 
+from contextlib import contextmanager
+import threading
 import collections, datetime as dt, json, os, re, statistics as stt, sys, time, urllib.parse
 
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S)
@@ -360,13 +362,66 @@ def in_ra(kq: dict) -> None:
         print(f"{x['diem']:3} {x['muc']:5} {x['ten']:32} doi thu khoe {x['khoe']}/{x['du']} (doc {x['doc']}, bo {x['bo_ngon']}) | nho no TT {x['kenh_nho']} YT {x['yt_nho'] if x['yt_co'] else '?'} | dai hon ngan {x['dai_hon']}/{x['so_hai']} | nha {x['nha_dat']}/{x['nha']} | thieu {x['thieu']}")
 
 
+_ghi_trong_web = threading.Lock()
+
+
+@contextmanager
+def _khoa_so():
+    """Cung mot khoa cho web chinh, web phu va dong lenh tren may nay."""
+    import msvcrt
+    os.makedirs(KHO, exist_ok=True)
+    with _ghi_trong_web, open(os.path.join(KHO, "ghi_so.lock"), "a+b") as f:
+        f.seek(0)
+        msvcrt.locking(f.fileno(), msvcrt.LK_LOCK, 1)
+        try: yield
+        finally:
+            f.seek(0)
+            msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+
+
+def _doc_ds(tep, cot):
+    import so_an_toan
+    ds = so_an_toan.doc(tep, [])
+    if not isinstance(ds, list) or any(not isinstance(x, dict) or not cot <= x.keys() for x in ds):
+        raise ValueError("So sai dang")
+    return ds
+
+
+def sua_test(ma, pid, them, ten="", ngay=None, thay_ngay=False):
+    import so_an_toan
+    with _khoa_so():
+        cu = _doc_ds(TEST, {"ma", "pid", "ngay"})
+        if any(type(x["pid"]) is not int or not isinstance(x["ma"], str) for x in cu):
+            raise ValueError("So test sai dang")
+        ds = [x for x in cu if (x["ma"], x["pid"]) != (ma, pid)]
+        if them:
+            if any(x["pid"] == pid for x in ds):
+                return f"Nick #{pid} đang theo dõi loại khác. Hãy kiểm tra lại."
+            if len(ds) != len(cu) and not thay_ngay:
+                return f"Nick #{pid} đã theo dõi loại này."
+            ds.append(dict(ma=ma, ten=ten, pid=pid, ngay=ngay or dt.date.today().isoformat()))
+        elif len(ds) == len(cu):
+            return f"Nick #{pid} đã ngừng theo dõi loại này."
+        so_an_toan.ghi(TEST, ds)
+    return ""
+
+
 def them_key(ten: str, q: str, tag: str = "") -> str:
-    """Them key cua nguoi dung → "" neu xong, khong thi ly do."""
-    ten, q = ten.strip()[:60], re.sub(r"\s+", " ", q).strip().lower()[:60]; ma = re.sub(r"\W+", "_", q).strip("_")[:30]
+    import so_an_toan
+    ten, q = ten.strip()[:60], re.sub(r"\s+", " ", q).strip().lower()[:60]
+    ma = re.sub(r"\W+", "_", q).strip("_")[:30]
     if not ten or not re.search(r"[a-z]{3}", q): return "Cần tên và từ tìm bằng tiếng Anh."
-    if ma in {k["ma"] for k in ds_key()} or q in {k["q"] for k in ds_key()}: return "Key này có rồi."
-    if len(doc(KEY, [])) >= 20: return "Đã có 20 key tự thêm, nhiều hơn thì lượt soi sáng quá lâu."
-    ghi(KEY, doc(KEY, []) + [dict(ma=ma, nhom="Bạn thêm", ten=ten, q=q, tag=re.sub(r"\W", "", tag or q).lower(), mau=re.escape(q))]); return ""
+    with _khoa_so():
+        ds = _doc_ds(KEY, {"ma", "q", "ten"})
+        if any(not isinstance(x["q"], str) or not isinstance(x["ma"], str) for x in ds):
+            raise ValueError("So key sai dang")
+        if any(ma == m or q == tu.strip().lower() for m, tu in
+               [(x[0], x[3]) for x in MAC_DINH] + [(x["ma"], x["q"]) for x in ds]):
+            return "Key này có rồi."
+        if len(ds) >= 20: return "Đã có 20 key tự thêm, nhiều hơn thì lượt soi sáng quá lâu."
+        ds.append(dict(ma=ma, nhom="Bạn thêm", ten=ten, q=q, tag=re.sub(r"\W", "", tag or q).lower(), mau=re.escape(q)))
+        so_an_toan.ghi(KEY, ds)
+    return ""
 
 
 def _tu_lam():
@@ -377,7 +432,25 @@ def _tu_lam():
 
 def cho_web() -> dict:
     import web_do
-    return web_do._nho_tam("key_beta", 120, lambda: {**{k: v for k, v in doc(KQ, {}).items() if k != "lich_su"}, "cach": doc(CACH, {}), "tai_may": sorted(TAI_MAY), "test": cham_test(ds_key()), "tu_lam": _tu_lam()})
+    # Bo ban nho cu khi so thay doi trong luc tinh hoac duoc ghi tu web phu.
+    def phien():
+        try: return os.stat(TEST).st_mtime_ns
+        except FileNotFoundError: return 0
+
+    def tinh(phien_cu):
+        luc = int(time.time())
+        return {**{k: v for k, v in doc(KQ, {}).items() if k != "lich_su"},
+                "cach": doc(CACH, {}), "tai_may": sorted(TAI_MAY),
+                "test": cham_test(ds_key()), "tu_lam": _tu_lam(), "tinh_luc": luc, "_so": phien_cu}
+
+    for _ in range(2):
+        phien_cu = phien()
+        d = web_do._nho_tam("key_beta", 120, lambda ph=phien_cu: tinh(ph))
+        if d["_so"] == phien():
+            return {**{x: v for x, v in d.items() if x != "_so"}, "tuoi_giay": int(time.time()) - d["tinh_luc"]}
+        with web_do._khoa:
+            web_do._nho.pop("key_beta", None)
+    raise RuntimeError("So test dang thay doi")
 
 
 if __name__ == "__main__":
@@ -390,7 +463,8 @@ if __name__ == "__main__":
     elif a[0] == "them" and len(a) >= 3: print(them_key(a[1], a[2], a[3] if len(a) > 3 else "") or "da them")
     elif a[0] in ("test", "bo-test") and len(a) >= 3:
         if a[1] not in {k["ma"] for k in ds_key()}: sys.exit("khong co key " + a[1])
-        ds = [x for x in doc(TEST, []) if (x["ma"], x["pid"]) != (a[1], int(a[2]))]
-        if a[0] == "test": ds.append(dict(ma=a[1], pid=int(a[2]), ngay=a[a.index("--ngay") + 1] if "--ngay" in a else dt.date.today().isoformat()))
-        ghi(TEST, ds); print("dang test:", ds)
+        loi = sua_test(a[1], int(a[2]), a[0] == "test",
+                       ngay=a[a.index("--ngay") + 1] if "--ngay" in a else None, thay_ngay=True)
+        if loi: sys.exit(loi)
+        print("dang test:", doc(TEST, []))
     else: sys.exit(__doc__)

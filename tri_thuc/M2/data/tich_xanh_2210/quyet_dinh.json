@@ -4242,17 +4242,17 @@
  "UCuXihRJu5g0EXV3bhhqCn-A": [
   "bo",
   "@kayakcatfish",
-  "Gemini AI (0.9): Bio explicitly mentions the Kayak Catfish YouTube channel."
+  "Gemini AI (0.95): Bio explicitly mentions the Kayak Catfish YouTube channel."
  ],
  "UCuLznjTGxoW1X9az6Sz9j_A": [
   "bo",
   "@robrichmeister",
-  "Gemini AI (0.9): Links to official website robschneider.com."
+  "Gemini AI (0.9): Matches Rob Schneider with official website link."
  ],
  "UCi4yxnyO5H6niscXqEKLwWw": [
   "bo",
   "@jalapeno.solutions",
-  "Gemini AI (0.9): Matching name and contact email."
+  "Gemini AI (0.95): Matches Jalapeno Solutions branding and contact email."
  ],
  "UCJEjbiwMc0CUvr766GgZepw": [
   "bo",
@@ -4267,7 +4267,7 @@
  "UCPcJXS_kJV5MoMvXtce6trA": [
   "giu",
   null,
-  "Gemini AI (0.9): No matching official TikTok found for Fun Sniper."
+  "Gemini AI (0.9): All TikTok options belong to unrelated users or other entities (e.g., SSSniperWolf)."
  ],
  "UCjvVcLLjDwnJTLNok5DdZoQ": [
   "bo",
@@ -4277,22 +4277,22 @@
  "UCa7ZALaGiQNTmjaufEp6GUw": [
   "giu",
   null,
-  "Gemini AI (0.9): The provided accounts belong to the TV show S.W.A.T. and a music group, not SwatBusterOfficial."
+  "Gemini AI (0.9): TikTok accounts are for the TV show S.W.A.T. and a music group, not the YouTube channel."
  ],
  "UChEAk90YsBeNeRkmO9oKTOA": [
   "bo",
   "@alexruddfishing",
-  "Gemini AI (0.95): Exact name match and bio confirms YouTuber identity."
+  "Gemini AI (0.95): Exact match for Alex Rudd Fishing."
  ],
  "UCP1AejCL4DA7jYkZAELRhHQ": [
   "giu",
   null,
-  "Gemini AI (0.9): The TikTok account is unrelated to the World War Two channel."
+  "Gemini AI (0.9): TikTok account belongs to an unrelated individual."
  ],
  "UCefqstENxtkyUPYqP04GZUg": [
   "giu",
   null,
-  "Gemini AI (0.9): Accounts belong to Minecraft official and Ned Luke, not Mikey Shorts."
+  "Gemini AI (0.9): TikTok accounts belong to official Minecraft and Ned Luke, not Mikey Shorts."
  ],
  "UCT5jAORHlcZlyVC1Gr16tcw": [
   "bo",
@@ -4302,7 +4302,7 @@
  "UCTlo9YEeqD-4jDR7v1w3otw": [
   "bo",
   "@adifishy",
-  "Gemini AI (0.95): Verified account with matching name and email matching Adi Fishman."
+  "Gemini AI (0.95): Official TikTok for Adi Fishman."
  ],
  "UC1nHfnH3SwqnuRy3zbEJcXQ": [
   "bo",
@@ -4317,17 +4317,17 @@
  "UC9FkeEFIGd9FXRfxpTltXYA": [
   "bo",
   "@luke_thenotable",
-  "Gemini AI (0.95): Bio explicitly states 'The 1000 Days Guy OFFICIAL TIKTOK'."
+  "Gemini AI (0.95): Official TikTok for Luke TheNotable."
  ],
  "UCzzOKT1SkE7qdycJvPCR3Gg": [
   "bo",
   "@realiomiamaples",
-  "Gemini AI (0.9): Username and name match Mia Maples."
+  "Gemini AI (0.95): Official TikTok for Mia Maples."
  ],
  "UCBODyKF0JMbUd6D9Bklyzbw": [
   "bo",
   "@alphaaarad",
-  "Gemini AI (0.85): Username matches Jacob Alpharad."
+  "Gemini AI (0.85): Personal TikTok for Jacob Alpharad."
  ],
  "UCnM1ay_QoQOpa1N2iejLA7A": [
   "bo",
@@ -4433,5 +4433,30 @@
   "giu",
   null,
   "Gemini AI (0.9): YouTube channel posts content about places and travel, while the TikTok accounts belong to a Korean "
+ ],
+ "UCsq8ehjqANUQyTcw6UJ9S6A": [
+  "giu",
+  null,
+  "Gemini AI (0.95): TikTok account name is Aafaq Abbasi with a different follower-begging bio, unrelated to the industri"
+ ],
+ "UC9zhXluRrd-M2GiveZznFlQ": [
+  "bo",
+  "@hamnazhappyplace",
+  "Gemini AI (1.0): The TikTok bio explicitly links to the YouTube channel @Hamna's Food Planet and uses the same brandi"
+ ],
+ "UCLzb7SvxFMG2Ld5AKXcWi-w": [
+  "bo",
+  "@lulu__make",
+  "Gemini AI (1.0): The TikTok bio matches the YouTube channel name and content niche (DIY/Crafts/Food), and the partner"
+ ],
+ "UCaiGE_7ASQwOlZEVk0ksgkA": [
+  "bo",
+  "@bento_club",
+  "Gemini AI (0.95): The content, niche (bento/lunch box ASMR), and branding name 'Bento Club' match perfectly between th"
+ ],
+ "UCmFvdbTWK4kNCXjWXVpIa2w": [
+  "giu",
+  "@_rituhossain_",
+  "Gemini AI (0.95): The YouTube creator is Ritu Phutela, a food/lunchbox content creator. The TikTok account @_rituhossa"
  ]
 }

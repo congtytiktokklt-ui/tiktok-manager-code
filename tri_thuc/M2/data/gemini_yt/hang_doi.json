@@ -21956,12 +21956,719 @@
   {
    "kieu": "chu_de",
    "noi_dung": "Chủ đề lớn “prank/troll cho người xem trẻ”: chia thành các ngách nhỏ mà nhiều kênh khác nhau đang có nhiều view với người xem Mỹ",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "nguoi_giao": "iphone13pro",
    "luc": "2027-01-01 09:08:45",
-   "ket_qua": "Bước 3/4 · Kiểm nguồn 15 kênh, 13 kênh qua để Gemini xem",
+   "ket_qua": "Gemini tự lướt 435 video, làm 29 lượt tìm/mở/xem · Tìm 528 kênh · 28 kênh đã xét trước đây · 0 kênh đúng đề có sẵn trong kho · 254 kênh loại ngay vì số liệu chung · 22 kênh ít lượt xem · 15 kênh ít Shorts · 86 kênh khác kiểu · Loại trước khi xem 29 · Xem video 30 · Đề xuất 9 · Chỉ tham khảo 20 · Lệch đề 1 · Chưa kiểm được 0 · Chưa đọc được 8 · Chưa tới lượt 187",
    "chay_luc": "2027-01-01T22:40:52",
-   "cap_nhat": "2027-01-01T22:45:00"
+   "cap_nhat": "2027-01-01T22:55:30",
+   "ten_gon": "Prank và troll cho khán giả trẻ Mỹ trên YouTube Shorts",
+   "hop_luat": true,
+   "nhan_xet": "Nội dung prank và troll có thể đạt lượng view cao tại Mỹ nhưng ẩn chứa rủi ro lớn khi đăng lại trên TikTok do chính sách vi phạm nguyên tắc cộng đồng về hành vi nguy hiểm, bắt nạt và quấy rối. Các ngách nhỏ bao gồm prank người lạ ở nơi công cộng, prank bạn bè trong phòng ký túc xá đại học, troll người yêu bằng các câu đố hiểm, và thử thách phản ứng của phụ huynh.",
+   "tu_khoa": [
+    "public prank shorts",
+    "#collegeprank",
+    "boyfriend girlfriend funny troll",
+    "surprising strangers challenge",
+    "extreme roommate prank",
+    "funny public reaction",
+    "mom reacts to prank",
+    "viral TikTok prank trends"
+   ],
+   "nguon": "gemini_api",
+   "thong_ke": {
+    "loai_so_bo": 254,
+    "it_view": 22,
+    "it_bai": 15,
+    "loai_tieu_de": 86,
+    "loi_do": 8,
+    "ly_do_do": {
+     "rong": 8
+    },
+    "thieu_dai": 0,
+    "chua_do_dai": 0,
+    "vidiq_do": 0,
+    "ung_vien": 528,
+    "da_biet": 28,
+    "co_san": 0,
+    "chua_xet": 187,
+    "loai_som": 29,
+    "vidiq": 0,
+    "vidiq_dat": 0,
+    "da_xet": 30,
+    "dat": 9,
+    "tham_khao": 20,
+    "lech": 1,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 15
+   },
+   "bo_vi": [
+    {
+     "handle": "@mememedals",
+     "ly_do": "Video hiển thị các cặp đôi và người tập gym tạo hình trái tim bằng cơ bắp tay."
+    }
+   ],
+   "loai_som": [
+    {
+     "cid": "UCFa1I3RfmIL9rMBjrxPVrgg",
+     "handle": "@freewillfound",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@freewillfound"
+    },
+    {
+     "cid": "UCq2HFIpIZbXt2IVXxgvMSIw",
+     "handle": "@danielmxedout",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@dani.nadel?_r=1&_t=ZT-98bqBzC4YRy"
+    },
+    {
+     "cid": "UC71Qwn7PYHU_gQ3KlOZsMdg",
+     "handle": "@beastonkeys",
+     "ly_do": "đã có TikTok @beastonkeys (BeastOnKeys, 234600 follower, 83 video)"
+    },
+    {
+     "cid": "UCoCAU3xLPHSTpzSRlqJZZSw",
+     "handle": "@sadiepranks12",
+     "ly_do": "đã có TikTok @sadiepranks12 (Sadie, 8 follower, 23 video)"
+    },
+    {
+     "cid": "UChBr2qNuU4YP6ceuNUV1nJA",
+     "handle": "@fabioandben",
+     "ly_do": "đã có TikTok @fabioandben (Fabio&Ben, 2200000 follower, 326 video)"
+    },
+    {
+     "cid": "UCLrCFZ57bXLbjDMuTv0OjlQ",
+     "handle": "@pianoman-ok",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@pianomanwashere"
+    },
+    {
+     "cid": "UCY2EGE4544O2JlrP9ey4MUA",
+     "handle": "@princekeyss",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@prince.keyss"
+    },
+    {
+     "cid": "UC0Hi8nx6O_XspHP8GWDmusA",
+     "handle": "@theculturescave",
+     "ly_do": "đã có TikTok @theculturescave (theculturescave, 235 follower, 62 video)"
+    },
+    {
+     "cid": "UCZU-ntFGANcJNSNzNt1uAmg",
+     "handle": "@wzlfskeys",
+     "ly_do": "đã có TikTok @wzlfs (Enrq, 49 follower, 11 video)"
+    },
+    {
+     "cid": "UCy6rul6YjD0n_sRoAwNR-Iw",
+     "handle": "@ekrwi",
+     "ly_do": "đã có TikTok @ekrwi (️ek🎹, 36500 follower, 210 video)"
+    },
+    {
+     "cid": "UC1GkyUm4JYmH1qKUIMXROgA",
+     "handle": "@TheBurnsTwins",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com%2F%40theburnstwins.."
+    },
+    {
+     "cid": "UCQULqkHi-4ebKbzG-keM_ZQ",
+     "handle": "@migaurbj",
+     "ly_do": "đã có TikTok @migaurbj (funnypranks109, 110300 follower, 80 video)"
+    },
+    {
+     "cid": "UCbvMQDE-W_DdHWzxwLTz0Iw",
+     "handle": "@pianicam",
+     "ly_do": "đã có TikTok @pianicam (pianicam, 459200 follower, 763 video)"
+    },
+    {
+     "cid": "UCSUNkz-mO-sc3DUE65d_Hfw",
+     "handle": "@sbtcclear",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@clja96"
+    },
+    {
+     "cid": "UC86gCJNl80Q7e3HH2-1Y1Fg",
+     "handle": "@deikyt",
+     "ly_do": "đã có TikTok @deikyt (DeiK, 139500 follower, 29 video)"
+    },
+    {
+     "cid": "UC-ngX6gfIUBcPtlZ77es05w",
+     "handle": "@cyranmakesmusic",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@cyranmakesmusic"
+    },
+    {
+     "cid": "UCbME5PT-nJDEZ5pwHln0Xqg",
+     "handle": "@catspdmeme",
+     "ly_do": "ít Shorts (0/60, cần >= 30)"
+    },
+    {
+     "cid": "UCRs_jcZrHybnDiTCY0ZGdyg",
+     "handle": "@luxurypranks",
+     "ly_do": "ít Shorts (0/60, cần >= 30)"
+    },
+    {
+     "cid": "UCw38mRiCYqV-ll7y0WvrDJw",
+     "handle": "@johal",
+     "ly_do": "ít Shorts (0/60, cần >= 30)"
+    },
+    {
+     "cid": "UC-DUrA-h7-s_C57ECJ1BFPA",
+     "handle": "@coby",
+     "ly_do": "đã có TikTok @cobypersin (Coby Persin, tích xanh)"
+    },
+    {
+     "cid": "UCNr_3eV0jjz6jrlR6vcDl1Q",
+     "handle": "@wouldyoureact",
+     "ly_do": "ít Shorts (1/60, cần >= 30)"
+    },
+    {
+     "cid": "UCBHu7LsKiwiYViR230RtsCA",
+     "handle": "@joeysalads",
+     "ly_do": "đã có TikTok @joeysalads (Joey Salads, tích xanh)"
+    },
+    {
+     "cid": "UCTnjdx7Ahxn91mxjFsgrmKw",
+     "handle": "@qadarkikey",
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    },
+    {
+     "cid": "UC6VAIqNQBc7ggiqvsOHOBqw",
+     "handle": "@NichLmao",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@nichlmao?lang=en"
+    },
+    {
+     "cid": "UCvfXqy6htwyEiQo5LnT3hHA",
+     "handle": "@bequietlybrav",
+     "ly_do": "đã có TikTok @bequietlybrave (Ethan Yuan, 259100 follower, 291 video)"
+    },
+    {
+     "cid": "UC2zlwthcT_VQZ4kuc8QHBfQ",
+     "handle": "@nyyearpriceUTP",
+     "ly_do": "đã có TikTok @nyyearpriceutp (Nyyear price, 241 follower, 22 video)"
+    },
+    {
+     "cid": "UC2c9n37y3hk24XZJHrvfEIg",
+     "handle": "@sillyjokes0",
+     "ly_do": "đã có TikTok @sillyjokes0 (🏴󠁧󠁢󠁷󠁬󠁳󠁿welshandproud🐑, 106 follower, 14 video)"
+    },
+    {
+     "cid": "UCP-HSjW-i-LWzctN0pFdFCA",
+     "handle": "@JFLGAGSSHORTS",
+     "ly_do": "đã có TikTok @jflgagsshorts (Just For Laughs Gags (Shorts), 35 follower, 22 video)"
+    },
+    {
+     "cid": "UCrPVId3En1tKQlBzi5ykM_A",
+     "handle": "@funny_yt_clips0",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@dailypranks01?is_from_webapp=1&sender_device=pc"
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCRhmhAW1-pAcNNVqOIntn9Q",
+     "handle": "@theravidevmusic",
+     "ten": "@theravidevmusic",
+     "sub": 136000,
+     "trung_vi": 23500,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "piano comedy",
+     "de_gay": "",
+     "bang_chung": [
+      "Video thể hiện một tình huống hài hước về việc chơi đàn piano, phù hợp với chủ đề prank/troll.",
+      "Video hiển thị các phong cách chơi piano hài hước khác nhau phù hợp với chủ đề giải trí."
+     ]
+    },
+    {
+     "cid": "UCzdmVo0pEDTBAmgep-mutXA",
+     "handle": "@AfricanfunnyTV24",
+     "ten": "@AfricanfunnyTV24",
+     "sub": 24800,
+     "trung_vi": 12800,
+     "khac_de": "",
+     "diem": 6.0,
+     "ngach": "prank",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh một nhóm người thực hiện trò đùa kéo ghế khiến người khác ngã, đúng với chủ đề prank/troll.",
+      "Video ghi lại cảnh một nhóm người thực hiện trò đùa rút ghế đối với những người ngồi trên đó."
+     ],
+     "vuong_nhe": [
+      "view vừa (4400 mỗi bài)"
+     ]
+    },
+    {
+     "cid": "UC4rK049V0A0xVUgXewVIYTQ",
+     "handle": "@JacksonODoherty",
+     "ten": "@JacksonODoherty",
+     "sub": 523000,
+     "trung_vi": 119500,
+     "khac_de": "",
+     "diem": 7.5,
+     "ngach": "prank",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại các tình huống prank hài hước ở nơi công cộng, đúng với chủ đề yêu cầu.",
+      "Video thể hiện tình huống hài hước khi nhân vật chính bị những người đi đường trêu chọc sau khi gặp tai nạn xe hơi."
+     ]
+    },
+    {
+     "cid": "UCLq4qgrXZk1zGz2B-1IjJag",
+     "handle": "@prankersalimyt",
+     "ten": "@prankersalimyt",
+     "sub": 761000,
+     "trung_vi": 610000,
+     "khac_de": "Ngôn ngữ không phải tiếng Anh nhưng có thể hiểu tình huống",
+     "diem": 5.0,
+     "ngach": "prank",
+     "de_gay": "",
+     "bang_chung": [
+      "Các hình ảnh người dân qua đường cúi xuống nhặt chai nước giả định rõ ràng thuộc chủ đề prank.",
+      "Video ghi lại cảnh một nhóm người trong thang máy tham gia một trò đùa prank."
+     ]
+    },
+    {
+     "cid": "UC37tI3DchsKiZJuKuVFu1lQ",
+     "handle": "@SamPro-01",
+     "ten": "@SamPro-01",
+     "sub": 7150,
+     "trung_vi": 4650,
+     "khac_de": "",
+     "diem": 7.0,
+     "ngach": "train prank",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại cảnh nhóm người thực hiện trò đùa qua loa phát thanh trên tàu và phản ứng của hành khách.",
+      "Video quay cảnh những người chơi bị hất văng khỏi đệm nước theo cách hài hước, đúng với chủ đề prank/troll và giải trí cho giới trẻ."
+     ],
+     "vuong_nhe": [
+      "view vừa (4800 mỗi bài)"
+     ]
+    },
+    {
+     "cid": "UCqprvKlxYMeEiqjVct9gF4g",
+     "handle": "@Funnypetworld-p7g",
+     "ten": "@Funnypetworld-p7g",
+     "sub": 29200,
+     "trung_vi": 29000,
+     "khac_de": "",
+     "diem": 7.5,
+     "ngach": "family pranks",
+     "de_gay": "có trẻ em thật trong video, TikTok kiểm rất chặt",
+     "bang_chung": [
+      "Video ghi lại các tình huống trêu chọc (prank) giữa con cái và cha mẹ trong gia đình, đúng với chủ đề yêu cầu.",
+      "Video ghi lại các tình huống trêu đùa giữa các cặp đôi về việc quên ngày hẹn hò, đúng với chủ đề prank/troll."
+     ]
+    },
+    {
+     "cid": "UCG4W6mV1dy3RLj858ZEA79w",
+     "handle": "@Bestprankofficial",
+     "ten": "@Bestprankofficial",
+     "sub": 1350000,
+     "trung_vi": 9950,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "prank",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại một tình huống dàn dựng hài hước (prank) nơi một người phụ nữ thực hiện hành động bất ngờ sau khi nhờ giúp đỡ.",
+      "Video quay cảnh một cô gái thực hiện trò đùa xịt nước hoa vào người lạ trong công viên, đúng với chủ đề prank."
+     ]
+    },
+    {
+     "cid": "UC4aIyDqvZ9X9qIE7Hr8vlkw",
+     "handle": "@NikolasPranks",
+     "ten": "@NikolasPranks",
+     "sub": 42300,
+     "trung_vi": 73500,
+     "khac_de": "",
+     "diem": 7.0,
+     "ngach": "prank và troll đường phố",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại một màn prank điều khiển bóng bay trên phố khiến người ngồi ghế ngạc nhiên.",
+      "Video ghi lại một trò đùa đường phố với bánh mì khổng lồ lơ lửng, đúng chủ đề prank cho người xem trẻ."
+     ]
+    },
+    {
+     "cid": "UCwLw1OsvVQjMzKZmeO5vNrQ",
+     "handle": "@adamstory-i3c",
+     "ten": "@adamstory-i3c",
+     "sub": 307000,
+     "trung_vi": 373000,
+     "khac_de": "",
+     "diem": 7.5,
+     "ngach": "prank thu cưng giả vờ bị thương",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại cảnh nam thanh niên prank bạn gái bằng cách giả vờ đập bị thương con chồn cưng.",
+      "Video quay cảnh hai người tham gia thử thách tìm ngọc trong bể bóng xốp, đúng với chủ đề prank/troll."
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UCpU4eyljzr9o4ndChe9SB7A",
+     "handle": "@davidboveshorts",
+     "ten": "@davidboveshorts",
+     "sub": 40300,
+     "trung_vi": 40500,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "prank trong lớp học",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại cảnh nhóm học sinh hóa trang thành các siêu anh hùng để troll trong giảng đường.",
+      "Video ghi lại cảnh một nhóm bạn trẻ thực hiện tình huống prank gọi điện thoại cho bảo vệ để vào sự kiện."
+     ],
+     "ly_do": "đã có TikTok @davidboveyt (38,700 follow)"
+    },
+    {
+     "cid": "UCiGl6RnFdxQWZgWGseSB1Dw",
+     "handle": "@dailywwyd",
+     "ten": "@dailywwyd",
+     "sub": null,
+     "trung_vi": 346500,
+     "khac_de": "",
+     "diem": 7.0,
+     "ngach": "prank và mua bán lật mặt",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại cảnh một người đàn ông mua chiếc áo cũ và lật kèo bán lại với giá cao hơn trong một tình huống prank.",
+      "Video ghi lại cảnh một người đàn ông tiếp cận cô gái hỏi giờ và xin nước, sau đó tặng quà Rolex đắt tiền."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UCPqpQKwMvbopUdmpdiKS7LA",
+     "handle": "@600bl",
+     "ten": "@600bl",
+     "sub": null,
+     "trung_vi": 73000,
+     "khac_de": "Thiếu nội dung mang tính chất prank/troll chủ động cho người xem trẻ theo đúng yêu cầu gốc.",
+     "diem": 6.0,
+     "ngach": "funny baby reactions",
+     "de_gay": "Video tổng hợp nhiều trẻ em thực tế khác nhau làm nhân vật chính.",
+     "bang_chung": [
+      "Video là tổng hợp các khoảnh khắc hài hước và phản ứng của trẻ em em bé.",
+      "Video ghi lại các tình huống hài hước và trớ trêu của nhân vật trong chương trình thực tế."
+     ],
+     "ly_do": "Video chứa một số phân đoạn trẻ em khóc hoặc bị trêu chọc gây khó chịu, không phù hợp để đăng lại."
+    },
+    {
+     "cid": "UCzPWQSnSiOCSGEci-u-BjhA",
+     "handle": "@funnylistcentral25",
+     "ten": "@funnylistcentral25",
+     "sub": 12200,
+     "trung_vi": 5150,
+     "khac_de": "",
+     "diem": 8.0,
+     "ngach": "prank",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại cảnh một người dùng đàn piano cầm tay để troll những người lạ trong siêu thị Costco ở Mỹ.",
+      "Video ghi lại cảnh một chú chó bất ngờ ăn chiếc bánh trên mặt người phụ nữ, phù hợp với chủ đề prank/troll."
+     ],
+     "ly_do": "đã có TikTok @funny__central (56,600 follow)"
+    },
+    {
+     "cid": "UCC9h5fW8-GX-X7uTLgBzezg",
+     "handle": "@wannaconcepts",
+     "ten": "@wannaconcepts",
+     "sub": null,
+     "trung_vi": 3400,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "prank strangers with music",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại cảnh một người cầm đàn piano di động đi prank người lạ ở nhiều nơi công cộng.",
+      "Video quay cảnh người dùng sử dụng đàn piano nhỏ để trêu chọc người lạ trong trung tâm thương mại, đúng với chủ đề prank/troll."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UCvp-t33dEzT6R-w6fYgJE7A",
+     "handle": "@TopViralAmerica-u1k",
+     "ten": "@TopViralAmerica-u1k",
+     "sub": null,
+     "trung_vi": 113500,
+     "khac_de": "",
+     "diem": 5.5,
+     "ngach": "prank",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại cảnh thanh niên thực hiện trò đùa giả tiếng đánh rắm với người qua đường và phản ứng hài hước của họ.",
+      "Video ghi lại các tình huống trêu chọc và phản ứng bất ngờ của người qua đường."
+     ],
+     "ly_do": "Video có chứa văn bản ghép và sticker lòe loẹt dính sẵn từ nguồn."
+    },
+    {
+     "cid": "UCDDt7EuS2k5jORRXTMHA9ww",
+     "handle": "@Itzjasonhype",
+     "ten": "@Itzjasonhype",
+     "sub": null,
+     "trung_vi": 129500,
+     "khac_de": "",
+     "diem": 5.5,
+     "ngach": "street prank",
+     "de_gay": "",
+     "bang_chung": [
+      "Một cô gái bất ngờ kéo rách áo chiếc áo phông của người đàn ông đi phía trước trên đường phố.",
+      "Video ghi lại một tình huống troll/prank phản ứng bất ngờ khi đánh rơi đồ."
+     ],
+     "ly_do": "Video có nội dung lộ nội y nhạy cảm của nhân vật nữ, vi phạm tiêu chuẩn an toàn."
+    },
+    {
+     "cid": "UC6tPE_q2JUTSdbgZhAjG5hw",
+     "handle": "@Jaydatroll07",
+     "ten": "@Jaydatroll07",
+     "sub": 211000,
+     "trung_vi": 92000,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "prank tại nhà hàng",
+     "de_gay": "",
+     "bang_chung": [
+      "Nhóm bạn trẻ làm trò troll nhân viên cửa hàng đồ ăn nhanh trong video POV.",
+      "Video ghi lại cảnh một người mặc trang phục Santa Claus troll buổi họp hội đồng thành phố đúng chủ đề prank."
+     ],
+     "ly_do": "đã có TikTok @jeremyshields_theman (780,300 follow)"
+    },
+    {
+     "cid": "UCGfjj9KpsViOJnLdQofI29Q",
+     "handle": "@CameronPetty-y3k",
+     "ten": "@CameronPetty-y3k",
+     "sub": 199000,
+     "trung_vi": 135500,
+     "khac_de": "",
+     "diem": 7.0,
+     "ngach": "prank and troll mom",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại cảnh con trai thực hiện các màn troll hài hước với người mẹ đang ngủ bằng mèo và âm thanh.",
+      "Video ghi lại cảnh một nhóm bạn thực hiện các trò đùa (prank) lẫn nhau, đúng với chủ đề yêu cầu."
+     ],
+     "ly_do": "đã có TikTok @kameron_pettyy (9,172 follow)"
+    },
+    {
+     "cid": "UCb5NuUv1oseIPRJm3MyJUUw",
+     "handle": "@Shaxxxx",
+     "ten": "@Shaxxxx",
+     "sub": 10000,
+     "trung_vi": 366500,
+     "khac_de": "",
+     "diem": 6.0,
+     "ngach": "prank",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại một tình huống trêu đùa (prank) giữa nhóm bạn trẻ ở công viên, đúng với chủ đề yêu cầu.",
+      "Video quay cảnh một người đàn ông giả vờ cướp điện thoại của một cô gái trên phố, đúng với chủ đề prank."
+     ],
+     "ly_do": "đã có TikTok @its_shax (4,700,000 follow)"
+    },
+    {
+     "cid": "UCvRbN435TJ4s7np-SjQeACw",
+     "handle": "@officialziptvclips",
+     "ten": "@officialziptvclips",
+     "sub": 53800,
+     "trung_vi": 10000,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "prank/troll",
+     "de_gay": "cảnh phim, hoạt hình của hãng lớn, dễ bị gỡ vì bản quyền",
+     "bang_chung": [
+      "Video quay cảnh một người đàn ông thực hiện trò đùa troll người đi đường bằng cách kể các tình tiết giả về phim Avengers.",
+      "Video ghi lại màn prank chủ cửa hàng rượu với tình huống bất ngờ."
+     ],
+     "ly_do": "đã có TikTok @ziptvclipss (10,500 follow)"
+    },
+    {
+     "cid": "UC943Kwwuzcvyf7XVinXVkyg",
+     "handle": "@shintarovsk1y",
+     "ten": "@shintarovsk1y",
+     "sub": null,
+     "trung_vi": 20500,
+     "khac_de": "",
+     "diem": 7.0,
+     "ngach": "prank strangers",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại cảnh quay POV prank bất ngờ hôn hoặc trêu chọc người lạ ngoài đường phố.",
+      "Video ghi lại cảnh một người thực hiện prank ban phước cho người lạ trên đường phố."
+     ],
+     "ly_do": "Video có chứa nội dung troll người lạ nhạy cảm và có thể gây phiền toái cho người khác."
+    },
+    {
+     "cid": "UChxVoTsSyfNe-V-3BuRGzVw",
+     "handle": "@Amelia_Kevin",
+     "ten": "@Amelia_Kevin",
+     "sub": 9010,
+     "trung_vi": 20000,
+     "khac_de": "",
+     "diem": 6.0,
+     "ngach": "couple comedy prank",
+     "de_gay": "",
+     "bang_chung": [
+      "Bạn gái đang dán giấy viết tên bạn trai lên tường để xếp hạng theo dạng kim tự tháp.",
+      "Video ghi lại cảnh một cặp đôi làm tiểu phẩm hài hước ngắn về việc người nam đi hóng chuyện."
+     ],
+     "ly_do": "đã có TikTok @ameliaandkevin (394,500 follow)"
+    },
+    {
+     "cid": "UCuN8jKH52b6-Tsn7oWQYtng",
+     "handle": "@bshv-x8w",
+     "ten": "@bshv-x8w",
+     "sub": null,
+     "trung_vi": 630000,
+     "khac_de": "",
+     "diem": 5.0,
+     "ngach": "prank gia dinh",
+     "de_gay": "Su dung dien vien tre em lam noi dung chinh cho video giai tri.",
+     "bang_chung": [
+      "Video ghi lai canh dua gỡ giua me va con gai ve viec mua hang.",
+      "Video ghi lại các màn prank trốn thoát giữa hai mẹ con với nhiều đạo cụ khác nhau."
+     ],
+     "ly_do": "Video co hinh anh tre em that tham gia vao cac tinh thuos tro truyen, dat vao danh muc vi pham an toan tre em."
+    },
+    {
+     "cid": "UCp6QdtNHGUD7z91ZAZF2hlw",
+     "handle": "@PrankforLife",
+     "ten": "@PrankforLife",
+     "sub": null,
+     "trung_vi": 40500,
+     "khac_de": "",
+     "diem": 4.0,
+     "ngach": "prank",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại cảnh chơi khăm (prank) tiếng động nhạy cảm trên bãi biển.",
+      "Video ghi lại cảnh một người giả làm ghế công viên và phát ra tiếng động trêu chọc người qua đường, đúng với chủ đề prank."
+     ],
+     "ly_do": "Video chứa nội dung nhạy cảm, sexualized, không phù hợp."
+    },
+    {
+     "cid": "UCg-SdV0xLajDuc6qm8M3DWw",
+     "handle": "@ranksterYT",
+     "ten": "@ranksterYT",
+     "sub": 67000,
+     "trung_vi": 7400,
+     "khac_de": "",
+     "diem": 6.0,
+     "ngach": "celebrity transformation prank",
+     "de_gay": "",
+     "bang_chung": [
+      "Video thể hiện quá trình biến đổi hài hước thành các ngôi sao nổi tiếng qua từng số thứ tự.",
+      "Video ghi lại cảnh các nhân vật thực hiện thử thách uống Sprite và phản ứng hài hước."
+     ],
+     "ly_do": "đã có TikTok @rankster_r (13,200 follow)"
+    },
+    {
+     "cid": "UCV9z0Mb5DDp6kghuxgA8h7g",
+     "handle": "@mahdi_official",
+     "ten": "@mahdi_official",
+     "sub": 51100,
+     "trung_vi": 14500,
+     "khac_de": "",
+     "diem": 6.0,
+     "ngach": "street prank",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại cảnh một nhóm người thực hiện trò đùa trêu chọc cô gái đang ngồi.",
+      "Video ghi lại một trò đùa tiền bạc (money prank) ngoài đường phố với người qua đường."
+     ],
+     "ly_do": "đã có TikTok @mahdi.boukharii (843,100 follow)"
+    },
+    {
+     "cid": "UCC3nJONeQMe8unwxMigFLgA",
+     "handle": "@marcuskell",
+     "ten": "@marcuskell",
+     "sub": null,
+     "trung_vi": 59000,
+     "khac_de": "",
+     "diem": 6.0,
+     "ngach": "couple prank",
+     "de_gay": "Video có sự xuất hiện của trẻ em trong tình huống nguy hiểm, dễ bị TikTok đánh dấu vi phạm an toàn trẻ em.",
+     "bang_chung": [
+      "Vợ đưa ra các tờ giấy để lừa chồng chọn điểm du lịch.",
+      "Video ghi lại cảnh một người mẹ trêu đùa con trai bằng cách đưa chiếc chảo nóng, phù hợp với chủ đề prank/troll."
+     ],
+     "ly_do": "Video có nội dung gây nguy hiểm cho trẻ em khi người mẹ đưa chảo nóng cho con cầm."
+    },
+    {
+     "cid": "UC8gaaiztaztXnQ2KYRHC0-A",
+     "handle": "@SteazyGoCrazy",
+     "ten": "@SteazyGoCrazy",
+     "sub": null,
+     "trung_vi": 9400,
+     "khac_de": "",
+     "diem": 3.0,
+     "ngach": "prank",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh một người đàn ông thực hiện các trò đùa (prank) tiếp cận người lạ trong cửa hàng, đúng với chủ đề prank cho người xem trẻ.",
+      "Video là một màn kịch (prank) về chủ đề ngoại tình, phù hợp với yêu cầu về nội dung troll/prank."
+     ],
+     "ly_do": "Video có chứa cảnh quay trong cửa hàng rượu và đề cập đến đồ uống có cồn, vi phạm quy định về nội dung."
+    },
+    {
+     "cid": "UCFllT8w3fVNnt1iCJsqbCEg",
+     "handle": "@NMShortScenes",
+     "ten": "@NMShortScenes",
+     "sub": null,
+     "trung_vi": 10000,
+     "khac_de": "",
+     "diem": 5.0,
+     "ngach": "prank",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh một người phụ nữ dùng đồ lót để bịt miệng người đàn ông đang ngủ trên máy bay, đúng với chủ đề prank/troll.",
+      "Video ghi lại cảnh một người chị trêu đùa em gái vì quên tháo lô cuốn tóc trước khi ra ngoài, đúng với chủ đề prank/troll."
+     ],
+     "ly_do": "Video có yếu tố nhạy cảm khi sử dụng đồ lót phụ nữ để bịt miệng người đàn ông đang ngủ."
+    }
+   ],
+   "ngoai_de": [
+    {
+     "cid": "UCwa_ayUeZurgYc7wSeLEr7A",
+     "handle": "@mememedals",
+     "ten": "@mememedals",
+     "sub": null,
+     "trung_vi": 25500,
+     "ly_do": "Video hiển thị các cặp đôi và người tập gym tạo hình trái tim bằng cơ bắp tay."
+    }
+   ],
+   "bai_hoc": {
+    "tom_tat": "Ngách 'Piano Trolling' và 'Social Experiment' đang thu hút lượng người xem khổng lồ tại Mỹ nhờ tính giải trí cao và sự tương tác tự nhiên. Bạn nên tập trung vào các kênh chưa có dấu hiệu hoạt động trên TikTok để đảm bảo tính độc quyền và an toàn cho nội dung tái sử dụng.",
+    "cong_thuc": [
+     {
+      "ten": "Piano Trolling",
+      "vi_sao": "Người xem Mỹ rất thích các tình huống bất ngờ khi nhạc công chơi nhạc theo phản ứng của người lạ, tạo ra sự hài hước tự nhiên.",
+      "vi_du": []
+     },
+     {
+      "ten": "Social Experiment/Prank nhẹ nhàng",
+      "vi_sao": "Các tình huống thử thách xã hội hoặc prank trong môi trường công cộng tạo ra cảm xúc mạnh (cảm động hoặc hài hước) giúp giữ chân người xem.",
+      "vi_du": []
+     },
+     {
+      "ten": "Prank cặp đôi/gia đình",
+      "vi_sao": "Nội dung gần gũi, dễ hiểu và có tính lan tỏa cao trong cộng đồng người xem trẻ tuổi.",
+      "vi_du": []
+     }
+    ],
+    "ngach_nen_thu": [
+     "Piano comedy (kênh Ravi Dev Music): Đang có sức hút lớn và chưa bị bão hòa như các kênh piano khác.",
+     "Prank đường phố (kênh NikolasPranks): Tương tác cao với người lạ, phù hợp với thị hiếu khán giả Mỹ.",
+     "Prank thú cưng (kênh adamstory): Nội dung nhẹ nhàng, an toàn và dễ tiếp cận đối tượng khán giả rộng."
+    ],
+    "nen_tranh": [
+     "Các kênh đã có tài khoản TikTok (như Wzlfs, Daniel, Beast on Keys): Dễ bị đánh bản quyền hoặc trùng lặp nội dung.",
+     "Nội dung có trẻ em hoặc cảnh nhạy cảm (như 600bl, PrankforLife): Rủi ro cao bị YouTube hạn chế hoặc xóa kênh.",
+     "Video có logo/dấu nền tảng khác (như wannaconcepts, dailywwyd): Vi phạm tiêu chuẩn nội dung tái sử dụng chất lượng cao."
+    ],
+    "so": {
+     "video": 435,
+     "kenh": 317,
+     "xem": 0,
+     "viec": 29
+    }
+   },
+   "kho_co": [],
+   "xong_luc": "2027-01-01T22:55:30"
   }
  ]
 }

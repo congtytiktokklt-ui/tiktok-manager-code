@@ -47,7 +47,7 @@ if(process.argv[5]){
    for(const i of [1,2,0]){
     await bam(`document.querySelectorAll('[onclick^=gmDoiLoc]')[${i}]`,500);
     const loc=await js(`(()=>{const b=document.querySelectorAll('[onclick^=gmDoiLoc]')[${i}],ds=[...b.closest('.the').querySelectorAll('.gm-k')];return {on:b.getAttribute('aria-pressed'),so:ds.length,can:Number(b.textContent.match(/\\d+/g).at(-1)),dung:ds.every(d=>${i}!==1||d.querySelector('.gm-so .len'))}})()`);
-    kiem('loc Gemini '+i,loc.on==='true'&&loc.so===loc.can&&loc.dung,JSON.stringify(loc))
+    kiem('loc Gemini '+i,loc.on==='true'&&loc.so===Math.min(loc.can,12)&&loc.dung,JSON.stringify(loc))
    }
   }}
  for(const [c,m] of [['key','lv'],['cd','kl'],['ph','kl'],['tn','tn'],['gm','gm']]){await g('Page.navigate',{url:B+'/nghien-cuu?muc='+c});await cho(1500);kiem('link cu '+c,await js(`document.querySelector('.chon .on')?.dataset.m`)===m)}

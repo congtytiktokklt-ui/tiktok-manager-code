@@ -1352,11 +1352,19 @@ def _hoi_ban_moi(u, net: bool, vai) -> tuple[bytes, str] | None:
     except Exception: return None
 
 
+def tinh_san_nghien_cuu(gemini: bool = True) -> None:
+    """01/01: moi muc trang Nghien cuu phai co so san (tinh lan dau 4-17 giay, dien thoai thay trang trong). Web chinh, web phu, thu_web.py dung chung."""
+    import kiem_soat, phat_hien, web_app, web_do
+    for ham in (web_do.chu_de, web_do.thi_nghiem, phat_hien.cho_web, kiem_soat.cho_web) + ((web_app.du_lieu_gemini,) if gemini else ()):
+        try: ham()
+        except (Exception, SystemExit): pass
+
+
 def _chay_phu(sv) -> None:
     """Web phu: tinh san so roi moi bao "san sang"; tu tat sau 13 gio phong khi khong ai tat."""
     def lam_nong():
         import thi_dua, web_do, web_nay
-        for ham in (web_nay.lam_moi, thi_dua.cho_web, web_do.thi_nghiem, web_do.chu_de, task_windows):
+        for ham in (web_nay.lam_moi, thi_dua.cho_web, web_do.nap_tieu_de, lambda: tinh_san_nghien_cuu(False), task_windows):
             try: ham()
             except (Exception, SystemExit): pass
         het = time.time() + 13 * 3600; lan = 0
@@ -1368,6 +1376,7 @@ def _chay_phu(sv) -> None:
             if lan % 6 == 0:
                 try: web_nay.lam_moi()
                 except (Exception, SystemExit): pass
+            if lan % 180 == 0: threading.Thread(target=tinh_san_nghien_cuu, args=(False,), daemon=True).start()   # 30 phut/lan; o nen de nhip 10 giay khong dut
         sv.shutdown()
     threading.Thread(target=lam_nong, daemon=True).start()
     sv.serve_forever()
@@ -1408,12 +1417,7 @@ def main() -> None:
                     web_app.kiem_gemini()
                 except (Exception, SystemExit): pass
             if lan % 16 == 0:   # 23/12: 32 phut/lan tinh san trang Nghien cuu (lan dau 9–11 giay)
-                try:
-                    import web_do
-                    web_do.chu_de(); web_do.thi_nghiem()
-                    import phat_hien
-                    phat_hien.cho_web()
-                except (Exception, SystemExit): pass
+                tinh_san_nghien_cuu()
             lan += 1
             try:
                 import web_quyen

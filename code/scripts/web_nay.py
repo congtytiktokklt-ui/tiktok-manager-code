@@ -334,12 +334,13 @@ function hieuQua(){
  const may=co.filter(x=>x.nhip.ngay===ng),sum=k=>may.reduce((a,x)=>a+x.nhip[k],0);
  const phamvi=may.length===MA.length?'':(' · chỉ '+may.map(x=>e(x.ma)).join(', '));
  const tim=may.find(x=>x.ma==='M1'&&x.hq?.tim)||may.find(x=>x.hq?.tim),t=tim?.hq.tim;
- const roi=may.filter(x=>x.nhip.thu?.so>2||x.nhip.thu?.trung>0);
+ const roi=may.filter(x=>x.nhip.thu?.trung>0),thieu=may.filter(x=>x.nhip.thu?.thieu>0);
  if(!may.length)return '';
  return `<section class="the"><h2>Tiến độ tới 10.000 follow</h2>
  <div class="nho">Ngày ${ngv(ng)} · Đọc được ${f(sum('doc'))}/${f(sum('bat'))} nick đang chạy${phamvi}, bỏ nhóm buff.</div>
  ${goiDau()}
  ${roi.map(x=>`<p class="canh">${e(x.ma)} có ${f(x.nhip.thu.so)} thử nghiệm, ${f(x.nhip.thu.trung)} nick trùng nhóm. Cần tách nhóm trước khi kết luận.</p>`).join('')}
+ ${thieu.map(x=>`<p class="canh">${e(x.ma)} chưa đọc được ${f(x.nhip.thu.thieu)} tệp thử nghiệm. Chưa kiểm tra đủ các nhóm.</p>`).join('')}
  <button class="them" data-mo="hieuqua" aria-expanded="${!!mo.hieuqua}">${mo.hieuqua?'Thu gọn':'Xem hiệu quả từng việc và cách điều hành'}</button>
  ${mo.hieuqua?`<div style="line-height:1.55">
  <h3>Vận hành · 12:00</h3>

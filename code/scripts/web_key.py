@@ -9,6 +9,7 @@ CSS_KEY = """
 .ky a{color:#1d4ed8}.ky .dong{overflow-wrap:anywhere}.ky summary{min-height:44px;line-height:1.5}.ky h3{font-size:14px;margin:12px 0 2px}
 @media(min-width:900px){main:has(#noi[data-muc="lv"]){scrollbar-gutter:stable}}
 /* 31/12: moi the 1 o rieng; cho nhan "Dang cap nhat" luon duoc chua san nen hien/an nhan khong lam the doi cao */
+.ky details[data-nhap]>summary .g>b::after{content:'Có nháp';display:inline-block;font-size:12px;color:#115e59;background:#ccfbf1;border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:middle}
 .ky-o{position:relative;min-width:0;display:grid;grid-template-columns:minmax(0,1fr)}.ky-o:empty{display:none}.ky-o h2{padding-right:86px}
 .ky-o[data-tt]::after{content:attr(data-tt);position:absolute;top:16px;right:14px;font-size:12px;font-weight:600;color:#854d0e}
 .ky-o[data-khoa] form .nut,.ky[data-gui] form .nut,.ky[data-gui] .bo{opacity:.5}
@@ -30,7 +31,7 @@ const kyQuaHan=d=>d?.tuoi_giay!=null&&(!Number.isFinite(d.tuoi_giay)||d.tuoi_gia
 /* du lieu sai dang (thieu o, ve bi loi) → coi nhu may do chua tra loi, khong keo hong may kia. Thu ve rieng tung may */
 function kySach(d,i){if(!d)return null;try{if(!Array.isArray(d.test)||d.test.some(x=>!Number.isSafeInteger(x?.pid)||x.pid<=0||typeof x.ma!=='string'||!/^\w+$/.test(x.ma))||d.key!=null&&!Array.isArray(d.key)||d.key?.length&&typeof d.luc!=='string'||d.key?.some(x=>!x?.ma||!Object.hasOwn(kyMuc,x.muc)))throw Error('sai dang');kyCacThe(DS_MAY.map((m,j)=>j===i?d:null));return d}catch(x){console.warn('Lam video: bo so sai dang tu '+DS_MAY[i].ma,x);return null}}
 function kySachBeta(B){if(!B.ds||B.ds===B.sach)return;const D=B.ds;B.sach=B.ds=D.map((d,i)=>{if(!d)return null;B.ds=D.map((x,j)=>j===i?x:null);try{if(d.soi?.nick?.some(x=>!x?.pid||!x.muc||!Array.isArray(x.y)))throw Error('sai dang');kyBeta();return d}catch(x){console.warn('Nick beta: bo so sai dang tu '+DS_MAY[i].ma,x);return null}})}
-function kyTai(lan=0){const noi=$('#noi'),l=++KYL;KYS={luc:Date.now(),ds:KYS.ds,xong:DS_MAY.map(()=>0)};
+function kyTai(lan=0){const noi=$('#noi'),l=++KYL;KYS={luc:Date.now(),lan,ds:KYS.ds,xong:DS_MAY.map(()=>0)};
  if(noi.dataset.muc!=='lv'){noi.dataset.muc='lv';noi._h=null;noi.innerHTML='<div class="tai">Đang tính…</div>';KYS.ds=null}
  try{kyVe()}catch(x){console.warn(x)}   // ve hong cung phai hoi lai so
  layMay('key',(ds,xong)=>{if(l!==KYL)return;ds=ds.map(kySach);KYS.ds=ds;KYS.xong=xong;if(xong.every(Boolean)){
@@ -45,7 +46,7 @@ function kyO(){const noi=$('#noi');let w=noi.querySelector(':scope>.ky');if(w?._
 function kyDat(o,h,tt){o._cho=o._h!==h&&kyDo(o);if(!o._cho){dat(o,h);kyKhoiPhuc(o)}const n=o._cho&&!tt?'Có bản khác':tt;if(n)o.dataset.tt=n;else delete o.dataset.tt}
 function kyVe(){const D=KYS.ds;if(!D)return;
  const X=KYS.xong,K=D.map((d,i)=>d||(X[i]?kySach(kyCu(i),i):null)),cho=DS_MAY.some((m,i)=>!X[i]),hong=DS_MAY.filter((m,i)=>X[i]&&!D[i]).map(m=>m.ma),
-  nhan=cho?'Đang cập nhật':hong.length?'Thiếu '+hong.join(', '):'',noi=$('#noi');
+  nhan=cho||(!KYS.lan&&D.some(kyQuaHan))?'Đang cập nhật':hong.length?'Thiếu '+hong.join(', '):'',noi=$('#noi');
  if(!K.some(Boolean)){const o=noi.querySelector(':scope>.ky')?._o;if(o?.some(kyDo)){o.forEach(x=>{x.dataset.tt='Số cũ';x.dataset.khoa=1});return}
   noi._h=null;dat(noi,'<div class="the">Chưa nhận được dữ liệu. Chọn lại mục để thử.</div>');return}
  kyLay('kiem-soat');kySachBeta(KYD['kiem-soat']);const O=kyO(),H=kyCacThe(K),m=$('main'),mr=m.getBoundingClientRect(),giua=mr.top+mr.height/2,R=x=>x.getBoundingClientRect(),
@@ -110,7 +111,7 @@ function kyCach(x,c){const v=x.mau[0];
  <h3>Lấy cảnh ở đâu</h3><p>${e(c.lay_canh)}</p>${c.can_tranh?`<h3>Tránh</h3><p>${e(c.can_tranh)}</p>`:''}${c.tieu_de.length?`<h3>Tiêu đề mẫu</h3><p>${c.tieu_de.map(e).join('<br>')}</p>`:''}
  <h3>Xem mẫu</h3>${c.xem.map(y=>`<div class="dong"><a href="https://youtu.be/${encodeURIComponent(y.id)}" target="_blank" rel="noopener">${e(y.ten)}</a><div class="nho">YouTube, ${kyG(y.view)} xem, ${f(y.giay)} giây</div></div>`).join('')}${v?`<div class="dong">${kyU(v.u,v.id)}<div class="nho">TikTok, ${kyG(v.view)} xem, ${f(v.giay)} giây</div></div>`:''}
  ${kyForm(x)}</div>`)}
-const kyForm=x=>ADMIN?`<h3>Bạn làm loại này?</h3><form data-ma="${e(x.ma)}" onsubmit="kyTest(event)"><select name="may" aria-label="Máy">${DS_MAY.map(m=>`<option>${e(m.ma)}</option>`).join('')}</select><input name="pid" inputmode="numeric" placeholder="Số nick, ví dụ 490" aria-label="Số nick"><button class="nut">Theo dõi giúp tôi</button></form><div class="nho">Đăng đủ 8 bài dài, máy sẽ ghi ở đây nên làm tiếp hay đổi. Không đổi gì trên nick.</div>`:'';
+const kyForm=x=>ADMIN?`<h3>Bạn làm loại này?</h3><form data-ma="${e(x.ma)}" onsubmit="kyTest(event)"><select name="may" aria-label="Máy">${DS_MAY.map(m=>`<option>${e(m.ma)}</option>`).join('')}</select><input name="pid" required pattern="(?=[0-9]*[1-9])[0-9]{1,10}" title="Nhập số nick bằng chữ số" inputmode="numeric" placeholder="Số nick, ví dụ 490" aria-label="Số nick"><button class="nut">Theo dõi giúp tôi</button></form><div class="nho">Đăng đủ 8 bài dài, máy sẽ ghi ở đây nên làm tiếp hay đổi. Không đổi gì trên nick.</div>`:'';
 const kyTestThe=x=>`<div class="dong"><b>${nk(x.m.ma,x.pid)} · ${e(x.ten)}</b> <span class="nhan ${kyKL[x.kl][1]}">${kyKL[x.kl][0]}</span>
  <div class="nho">Từ ${e(x.ngay.slice(8)+'/'+x.ngay.slice(5,7))}: ${f(x.dai)} bài dài trên ${f(x.bai)} bài, ${f(x.du)}/8 bài đã qua 48 giờ.${x.tv!=null?` Thường ${kyG(x.tv)} xem, cao nhất ${kyG(x.cao)}.`:''}</div>${ADMIN?`<button class="bo" onclick="kyBo('${e(x.m.goc)}','${e(x.ma)}',${Number(x.pid)})">Bỏ theo dõi</button>`:''}</div>`;
 const kyMuc={test:['Nên test','n-thang'],doi:['Theo dõi thêm','n-som'],bo:['Chưa nên làm','n-thua'],chua:['Chưa đủ đối thủ để chấm','n-ngang']},
@@ -120,6 +121,10 @@ const kyMuc={test:['Nên test','n-thang'],doi:['Theo dõi thêm','n-som'],bo:['C
 /* KYG = lenh dang gui. Chi chan bam lap TREN TRANG NAY; trang khac, may khac van gui duoc, may chu tu lo chong trung */
 let KYG='';
 // Nho nhap trong tab, tach theo may va loai video. Khong tu gui.
+function kyDauNhap(o,co){
+ const the=o.closest('details');if(!the)return;
+ the.toggleAttribute('data-nhap',co)
+}
 const kyNhaps=new Map(),kyId=o=>'lv1|'+DS_MAY.map(m=>m.ma+'@'+m.goc).join(',')+'|'+(o.dataset.ma?'test:'+o.dataset.ma:'them');
 function kyNho(o,v){
  const k=kyId(o);kyNhaps.set(k,v);
@@ -132,7 +137,7 @@ function kyDoc(o){
 function kyLuu(o){
  if(!o?.matches('.ky form'))return;
  const co=[...o.elements].some(x=>x.name&&(x.tagName==='SELECT'?x.selectedIndex>0:x.value));
- kyNho(o,co?kyNhap(o):null)
+ kyNho(o,co?kyNhap(o):null);kyDauNhap(o,co)
 }
 function kyKhoiPhuc(o){
  if(!ADMIN)return;
@@ -142,6 +147,8 @@ function kyKhoiPhuc(o){
   const d=new URLSearchParams(v);
   if(f.elements.may&&!DS_MAY.some(m=>m.ma===d.get('may')))continue;
   for(const x of f.elements)if(x.name&&d.has(x.name))x.value=d.get(x.name);
+  kyDauNhap(f,true);
+  const the=f.closest('details');if(the)the.open=true;
  }
 }
 if(typeof document!=='undefined'){
@@ -151,7 +158,7 @@ const kyBan=()=>$('#noi>.ky')?.toggleAttribute('data-gui',!!KYG),kyNhap=o=>new U
  kyXoa=(o,cu)=>{
   if(kyDoc(o)===cu)kyNho(o,null);
   for(const f of new Set([o,...document.querySelectorAll('#noi .ky form')]))
-   if(kyId(f)===kyId(o)&&kyNhap(f)===cu)f.reset()
+   if(kyId(f)===kyId(o)&&kyNhap(f)===cu){f.reset();kyDauNhap(f,false)}
  };   // da go tiep trong luc cho → giu nguyen
 function kyGui(goc,d,xong){const k=goc+'|'+new URLSearchParams(d);
  if(KYG){if(KYG!==k)alert('Đang gửi lệnh trước, chưa gửi lệnh này. Chờ vài giây rồi bấm lại.');return}
@@ -174,16 +181,16 @@ function kyThe(x){const d=x.truoc==null?0:x.diem-x.truoc,nho=x.kenh_nho+x.yt_nho
  <h3>Từ để tìm và gắn thẻ</h3><div class="nho">${e(x.q)} · ${[x.tag0,...x.tag].filter((t,i,a)=>t&&a.indexOf(t)===i).map(t=>'#'+e(t)).join(' ')}</div>
  </details>`}
 function veKey(ds){return [...kyCacThe(ds),kyTuLam(ds),kyBeta()].join('')}
-function kyCacThe(ds){const c=ds.filter(x=>x?.key?.length).sort((a,b)=>b.luc.localeCompare(a.luc))[0],T=DS_MAY.map((m,i)=>{const moi=kyMoi(i),r=(ds[i]?.test||[]).map(x=>kyTestThe({...x,m})).join(''),cho=!KYS.xong[i];
-   return r?`<div class="ky-m${moi?'':' ky-che'}" data-che="${cho?'Đang lấy lại số':'Chưa lấy lại được số'} từ ${e(m.ma)}">${r}</div>`:moi||ds[i]?'':`<div class="nho">${cho?'Đang lấy số':'Chưa lấy được số'} từ ${e(m.ma)}.</div>`}).join(''),C=c?.cach||{},may=x=>c.tai_may.includes(x.ma),
+function kyCacThe(ds){const c=ds.filter(x=>x?.key?.length).sort((a,b)=>b.luc.localeCompare(a.luc))[0],T=DS_MAY.map((m,i)=>{const moi=kyMoi(i),r=(ds[i]?.test||[]).map(x=>kyTestThe({...x,m})).join(''),cho=!KYS.xong[i]||(!KYS.lan&&kyQuaHan(ds[i]));
+   return r?`<div class="ky-m${moi?'':' ky-che'}" data-che="${cho?'Đang lấy lại số':'Chưa lấy lại được số'} từ ${e(m.ma)}">${r}</div>`:moi?'':`<div class="nho">${cho?'Đang lấy số':'Chưa lấy được số'} từ ${e(m.ma)}.</div>`}).join(''),C=c?.cach||{},may=x=>c.tai_may.includes(x.ma),
   L=(c?.key||[]).filter(x=>C[x.ma]&&x.khoe>0&&(x.muc==='test'||x.muc==='doi')),tai=L.filter(may).slice(0,3),quay=L.filter(x=>!may(x)).slice(0,4),
   nhom=(m,t)=>{const a=(c?.key||[]).filter(x=>x.muc===m);return a.length?`<h3>${t} (${a.length})</h3>${a.map(kyThe).join('')}`:''};
- return [`<div class="the"><h2>Bạn đang làm</h2><div class="nho">${ds.map((d,i)=>d?e(DS_MAY[i].ma)+' · '+(Number.isFinite(d.tinh_luc)?'tổng hợp lúc '+tlLuc(d.tinh_luc):'chưa rõ giờ tổng hợp')+(kyQuaHan(d)?' (số cũ, chọn lại mục để cập nhật)':''):'').filter(Boolean).join('<br>')}</div>${T||'<div class="nho">Chưa theo dõi nick nào.</div>'}</div>`,
+ return [`<div class="the"><h2>Bạn đang làm</h2><div class="nho">${ds.map((d,i)=>d?e(DS_MAY[i].ma)+' · '+(Number.isFinite(d.tinh_luc)?'tổng hợp lúc '+tlLuc(d.tinh_luc):'chưa rõ giờ tổng hợp')+(kyQuaHan(d)&&KYS.lan&&KYS.xong[i]?' (số cũ, bấm Làm video để thử lại)':''):'').filter(Boolean).join('<br>')}</div>${T||'<div class="nho">Chưa theo dõi nick nào.</div>'}</div>`,
  `<div class="the"><h2>Làm được trên máy tính</h2>${tai.length?`<div class="nho">Dài 1 đến 3 phút, dành cho nick beta. Bấm vào để xem cách làm từng bước.</div>${tai.map(x=>kyCach(x,C[x.ma])).join('')}`:'<div class="nho">Chưa có gợi ý. Máy soi lại lúc 12:30 mỗi ngày.</div>'}</div>`,
  quay.length?`<div class="the"><h2>Nếu bạn quay được cảnh thật</h2>${quay.map(x=>kyCach(x,C[x.ma])).join('')}</div>`:'',
  `<div class="the"><h2>Thêm</h2>${c?hang('ky-het',`Tất cả ${f(c.key.length)} loại video đã soi`,'','',`${nhom('test','Nên test')}${nhom('doi','Theo dõi thêm')}${nhom('chua','Chưa đủ đối thủ để chấm')}${nhom('bo','Chưa nên làm')}
  <h3>Cách chấm</h3><div class="nho">Tối đa 100 điểm: bài dài thường ngày của đối thủ (40), kênh TikTok nhỏ có bài dài nổ (20), kênh YouTube nhỏ có bài dài nổ (15), nick nhà mình (25). Thiếu phần nào thì chia lại và ghi rõ.<br>Chấm bài bạn làm: đủ 8 bài dài qua 48 giờ. Đạt khi bài thường từ 1.000 xem hoặc có 2 bài từ 10.000. Trượt khi thường dưới 300.<br>Cập nhật ${e(c.luc.slice(11))} ngày ${e(c.luc.slice(8,10)+'/'+c.luc.slice(5,7))}.</div>`):''}
- ${ADMIN?hang('ky-them','Thêm loại video của bạn','Máy tự đi soi đối thủ','',`<form data-goc="${e(DS_MAY[0].goc)}" onsubmit="kyThem(event)"><input name="ten" style="flex-basis:100%" maxlength="60" placeholder="Tên, ví dụ: Sửa đồng hồ" aria-label="Tên loại video"><input name="q" style="flex-basis:100%" maxlength="60" placeholder="Từ tiếng Anh: watch repair" aria-label="Từ tìm tiếng Anh"><button class="nut">Thêm</button></form><div class="nho">Máy soi trong lượt 12:30 kế tiếp.</div>`):''}</div>`]}
+ ${ADMIN?hang('ky-them','Thêm loại video của bạn','Máy tự đi soi đối thủ','',`<form data-goc="${e(DS_MAY[0].goc)}" onsubmit="kyThem(event)"><input name="ten" required pattern=".*\\S.*" style="flex-basis:100%" maxlength="60" placeholder="Tên, ví dụ: Sửa đồng hồ" aria-label="Tên loại video"><input name="q" required pattern=".*\\S.*" style="flex-basis:100%" maxlength="60" placeholder="Từ tiếng Anh: watch repair" aria-label="Từ tìm tiếng Anh"><button class="nut">Thêm</button></form><div class="nho">Máy soi trong lượt 12:30 kế tiếp.</div>`):''}</div>`]}
 """
 
 

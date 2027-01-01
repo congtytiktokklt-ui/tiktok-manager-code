@@ -69,6 +69,13 @@ class Ve(unittest.TestCase):
         ma = "const ADMIN=false,DS_MAY=[{ma:'M1'},{ma:'M2'}],localStorage={getItem(){return '{\"vd\":\"xau\"}'},setItem(){}},o={},document={addEventListener(){},getElementById:i=>o[i]??={},visibilityState:'visible'};let R={};const dat=(a,h)=>{R[a]=h};" \
              + "const BAN_DAU=" + json.dumps({"may": {"M1": may("M1", 10), "M2": may("M2", 20, 8)}}) + ";" + n.JS + """
 const assert=require('node:assert/strict');veNay();
+D.M1.nhip.thu={so:3,trung:0,thieu:0};
+assert.ok(!hieuQua().includes('Cần tách nhóm'));
+D.M1.nhip.thu={so:2,trung:1,thieu:0};
+assert.ok(hieuQua().includes('1 nick trùng nhóm'));
+D.M1.nhip.thu={so:3,trung:0,thieu:1};
+assert.ok(hieuQua().includes('chưa đọc được 1 tệp')&&!hieuQua().includes('Cần tách nhóm'));
+delete D.M1.nhip.thu;
 BAN_DAU.goi_dau={ngay:homNay(),thieu:[],qua:[{so:1,ngay:7}],viec:{loi:'<kiểm>'},lop:['Dưới 100'],ds:[['M2',4,0,20,7,3,0,'loi']]};
 assert.ok(!goiDau().includes('id=4'));
 mo.goi=true;assert.ok(goiDau().includes('may=M2&id=4')&&!goiDau().includes('<kiểm>'));

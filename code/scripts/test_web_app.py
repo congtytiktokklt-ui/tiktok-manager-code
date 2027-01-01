@@ -19,10 +19,17 @@ class KiemThuWeb(unittest.TestCase):
 const assert=require('node:assert/strict');
 const nut={innerHTML:'<button>Đồng ý</button>',querySelector(){return null}};
 const document={addEventListener(){},getElementById(){return nut}};
-const layMay=()=>{}, setInterval=()=>{}, setTimeout=()=>{}, clearTimeout=()=>{};
+let phanHoi;const layMay=(api,fn)=>{phanHoi=fn}, setInterval=()=>{}, setTimeout=()=>{}, clearTimeout=()=>{};
 const prompt=()=>'', ADMIN=false;
 const fetch=()=>Promise.reject(Error('mất mạng'));
 """ + web_app.JS_QUYET + """
+assert.match(nhanMoc(homNayVN()),/hôm nay/);
+assert.match(nhanMoc('2026-02-29'),/Không rõ mốc ngày/);
+assert.match(nhanMoc(null),/Không rõ mốc ngày/);
+assert.match(nhanMoc('2099-01-01'),/Không rõ mốc ngày/);
+tai();
+phanHoi([{cho_duyet:{}},null],[1,0]);
+assert.equal(nut.innerHTML,'<button>Đồng ý</button>');
 quyet('/may/M2','M2','viec-thu','dong_y');
 assert.match(nut.innerHTML,/Đang ghi/);
 setImmediate(()=>{

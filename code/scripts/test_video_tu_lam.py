@@ -52,6 +52,13 @@ class Tim(unittest.TestCase):
         self.assertEqual(kt([{"tep": "data/xem/khac/a.mp4"}, {}])[60], "trung")   # so co tep ngoai day chuyen: khong vo
         self.assertEqual(k.phim_da_dung()["b" * 11], {50, 60})
 
+    def test_nhan_bai_mat_mo_ta(self):
+        """01/01 #29: bai len that nhung mo ta chi con #bushcraft."""
+        t = lambda bai, giay=246, gui="2027-01-01T17:42:00": k.trang_thai({"luc": "2027-01-01 17:09", "caption": "Two friends tried to stay dry under roofs"}, {"luc_gui": gui}, bai, self.nay, giay)
+        g = dt.datetime(2027, 1, 1, 17, 42).timestamp(); b = lambda phut, giay=246: {"luc": g + phut * 60, "giay": giay, "ten": "#bushcraft", "view": 213}
+        self.assertEqual([t({"a": b(2)})[x] for x in ("tt", "bai", "xem")], ["len", "a", 213])
+        for bai, kw in (({"a": b(2, 218)}, {}), ({"a": b(-30)}, {}), ({"a": b(200)}, {}), ({"a": b(2), "b": b(9)}, {}), ({"a": b(2)}, {"giay": None}), ({"a": b(2)}, {"gui": "hong"})): self.assertEqual(t(bai, **kw)["tt"], "chua_thay", (bai, kw))
+
     def test_loi_dang(self):
         p = os.path.join(self.d, "data", "tam", "dot", "40"); self.assertIsNone(k.loi_dang(p))
         for chu in (KQ, "**Tên bài:** He fixed it: twice\n**Mô tả:** Would you?\n**Hashtag:** #a1 #b2 #c3\n"):

@@ -197,13 +197,18 @@ def chua_dang(so: list, buff, nay: float, cu=False) -> list:
              "tep": os.path.relpath(x["tep"], DA).replace("\\", "/"), **({"bo": x["bo"]} if cu else duyet(x))} for m, x in ds]
 
 
-def trang_thai(v: dict, dau, bai: dict, nay: float) -> dict:
+def trang_thai(v: dict, dau, bai: dict, nay: float, giay=None) -> dict:
     """tt: hen | cho (chua duyet) | lo (qua gio) | hong | chua_thay | len | mat. dau = da_gui/<ma>.json, None neu chua gui."""
     try: luc = dt.datetime.strptime(v["luc"], "%Y-%m-%d %H:%M").timestamp()
     except (KeyError, ValueError, TypeError): luc = None
     if dau is None: return {"tt": "lo" if luc and nay - luc > TRE else "hen" if v.get("duyet") else "cho", "luc": luc}
     ma, chu = dau.get("ma_bai"), str(v.get("caption") or "")[:40]
     if not ma and len(chu) >= 20: ma = next((i for i, b in bai.items() if str(b.get("ten") or "").startswith(chu) and (not luc or b["luc"] > luc - NGAY)), None)   # len tre qua 15 phut
+    if not ma and giay:   # 01/01 #29: TikTok lam mat mo ta, chi con #bushcraft → nhan bang do dai + len trong 3 gio sau luc gui. Hai bai cung khop thi khong doan
+        try: gui = dt.datetime.fromisoformat(dau["luc_gui"]).timestamp()
+        except (KeyError, ValueError, TypeError): gui = None
+        hop = [i for i, b in bai.items() if gui and -60 <= b["luc"] - gui <= 3 * 3600 and abs((b.get("giay") or 0) - giay) <= 1]
+        ma = hop[0] if len(hop) == 1 else None
     b = bai.get(str(ma)) or {}
     return {"tt": "mat" if b.get("mat") else "len" if ma else "hong" if dau.get("loi") else "chua_thay", "luc": b.get("luc") or luc, "bai": ma, "xem": b.get("view"), "trung": bool(b.get("trung")), "giay": b.get("giay")}
 
@@ -219,7 +224,7 @@ def da_hen(so: list, nay: float) -> list:
     for v in so:
         ma = str(v.get("ma") or "")
         dau = os.path.join(LICH, "da_gui", ma + ".json")
-        ra.append({"ma": ma, "nick": v.get("nick"), "at": at.get(v.get("nick")) or "", "ten": str(v.get("title") or ma)[:120], **trang_thai(v, _doc(dau, {}) if os.path.exists(dau) else None, bai.get(str(v.get("nick"))) or {}, nay)})
+        ra.append({"ma": ma, "nick": v.get("nick"), "at": at.get(v.get("nick")) or "", "ten": str(v.get("title") or ma)[:120], **trang_thai(v, _doc(dau, {}) if os.path.exists(dau) else None, bai.get(str(v.get("nick"))) or {}, nay, _giay(_duong(v["tep"])) if v.get("tep") else None)})
     return sorted(ra, key=lambda x: -(x["luc"] or 0))
 
 

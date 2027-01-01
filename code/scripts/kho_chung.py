@@ -40,6 +40,7 @@ Luat:
 """
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 import re
@@ -572,7 +573,41 @@ def giu_code_hong(ds: dict) -> list[str]:
     return []
 
 
+CHO_LUOT_TRUOC = 15 * 60   # giay; task Windows bi cat sau 30 phut nen khong cho lau hon
+
+
+@contextlib.contextmanager
+def _mot_luot():
+    """01/01: 2 luot chay chong nhau (cach 12 giay) cung dung 1 thu muc git → 1 luot bi tu choi, bao loi.
+    Moi luc chi 1 luot; luot sau CHO. Khoa tep cua Windows tu nha khi tien trinh chet → khong bao gio ket khoa.
+    yield False = cho qua lau ma luot truoc chua xong."""
+    import msvcrt
+    os.makedirs(THU_MUC, exist_ok=True)
+    with open(os.path.join(THU_MUC, "dang_chay.lock"), "a+b") as f:
+        het = time.time() + CHO_LUOT_TRUOC; bao = False
+        while True:
+            f.seek(0)
+            try:
+                msvcrt.locking(f.fileno(), msvcrt.LK_NBLCK, 1); break
+            except OSError:
+                if time.time() >= het:
+                    yield False; return
+                if not bao: print("  Luot dong bo khac dang chay → cho no xong.", flush=True); bao = True
+                time.sleep(1)
+        try:
+            yield True
+        finally:
+            f.seek(0); msvcrt.locking(f.fileno(), msvcrt.LK_UNLCK, 1)
+
+
 def chay(that=False) -> int:
+    with _mot_luot() as duoc:
+        if duoc: return _chay(that)
+    print(f"  [!] Cho {CHO_LUOT_TRUOC // 60} phut ma luot dong bo truoc chua xong (co the bi treo) → bo luot nay.")
+    return 1
+
+
+def _chay(that=False) -> int:
     if cum.la_ban_nhap(): print("Bản nháp nâng cấp không được đồng bộ sang máy khác."); return 3   # 25/12
     ma = ma_may(); rieng = f"may-{ma}"
     print(f"[{time.strftime('%d/%m %H:%M')}] KHO CHUNG — may {ma} ({'THAT' if that else 'THU'})")

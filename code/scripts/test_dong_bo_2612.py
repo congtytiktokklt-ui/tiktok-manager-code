@@ -1,5 +1,5 @@
 """DB01: dong bo 2 may khong ghi de tep vua sua. Git that, kho gia, khong dung ma that.   py -X utf8 scripts/test_dong_bo_2612.py"""
-import contextlib, datetime as dt, io, json, os, re, sqlite3, subprocess, sys, tempfile, time, unittest
+import contextlib, datetime as dt, io, json, os, re, sqlite3, subprocess, sys, tempfile, threading, time, unittest
 from unittest import mock
 S = os.path.dirname(os.path.abspath(__file__)); DA = os.path.dirname(S); sys.path[:0] = [S, DA]
 import cum, gon_may, kho_chung as kc
@@ -64,6 +64,37 @@ class DongBo(unittest.TestCase):
         with mock.patch.object(gon_may, "sao_code", sao): self.assertIn("Giu ban vua sua", self.chay("M1"))
         self.assertIn("d8 = 'M1'", doc(self.tep("M1"))); self.chay("M1"); self.chay("M2")
         for m in ("M1", "M2"): self.assertIn("d8 = 'M1'", doc(self.tep(m))); self.assertIn("d3 = 'M2'", doc(self.tep(m)))
+
+
+class MotLuot(unittest.TestCase):
+    """01/01: hai luot kho_chung goi cung luc → luot sau cho, khong chay chong."""
+    def hai_luot(self, cho):
+        moc = []; kq = []
+        def than(that):
+            moc.append("vao"); time.sleep(2); moc.append("ra"); return 0
+        with tempfile.TemporaryDirectory() as t, mock.patch.multiple(kc, THU_MUC=t, _chay=than, CHO_LUOT_TRUOC=cho), contextlib.redirect_stdout(io.StringIO()):
+            ds = [threading.Thread(target=lambda: kq.append(kc.chay(True))) for _ in range(2)]
+            for x in ds: x.start()
+            for x in ds: x.join()
+        return moc, sorted(kq)
+
+    def test_luot_sau_cho(self): self.assertEqual(self.hai_luot(30), (["vao", "ra", "vao", "ra"], [0, 0]))
+
+    def test_cho_qua_lau_thi_bo(self): self.assertEqual(self.hai_luot(0), (["vao", "ra"], [0, 1]))
+
+    def test_khac_tien_trinh(self):   # nhu task Windows va phien chat: 2 tien trinh rieng; tien trinh bi tat giua chung khong de lai khoa
+        with tempfile.TemporaryDirectory() as t:
+            ma = f"import sys,time; sys.path.insert(0,{S!r}); import kho_chung as k; k.THU_MUC={t!r}; k._chay=lambda that: (print('vao', flush=True), time.sleep(60), 0)[2]; k.chay(True)"
+            p = subprocess.Popen([sys.executable, "-X", "utf8", "-c", ma], stdout=subprocess.PIPE, text=True)
+            try:
+                self.assertEqual(p.stdout.readline().strip(), "vao")
+                with mock.patch.multiple(kc, THU_MUC=t, CHO_LUOT_TRUOC=0):
+                    with kc._mot_luot() as duoc: self.assertFalse(duoc)
+                    p.kill(); p.wait()
+                    kc.CHO_LUOT_TRUOC = 10
+                    with kc._mot_luot() as duoc: self.assertTrue(duoc)
+            finally:
+                p.kill(); p.wait(); p.stdout.close()
 
 
 if __name__ == "__main__": unittest.main()

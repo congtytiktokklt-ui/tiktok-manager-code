@@ -69,7 +69,7 @@ function kyDuoc(i,ma){if(kyMoi(i)&&(!ma||KYS.ds.some((d,j)=>kyMoi(j)&&d.key?.som
  if(!dang&&!kyMoi(i)){DL={};KYD={};ve()}return false}
 /* 01/01: video tu lam cho nick beta: xem ngay ban chua dang, bai nao da len, nick nao chua co video (video_tu_lam.py).
    Nut Dang / Sua / Bo (duyet_video.py): chi dang khi nguoi dung bam, may chu kiem lai dung ban dang nhin roi moi ghi */
-const tlVS={cam:'TikTok đang cấm nick này đăng bài, chưa đăng được.',loi:'Chưa có tên bài và mô tả nên chưa đăng được. Bấm Sửa để nhắn máy viết.',tep:'Chưa thấy bản đủ nét nên chưa đăng được. Bấm Sửa để nhắn máy kiểm.',khac:'Bản để đăng không khớp bản xem. Bấm Sửa để nhắn máy kiểm.'};
+const tlVS={trung:'Phim gốc này đã dùng cho nick khác, đăng nữa dễ bị đánh trùng. Bấm Bỏ, hoặc Sửa để nhắn máy chọn phim khác.',cam:'TikTok đang cấm nick này đăng bài, chưa đăng được.',loi:'Chưa có tên bài và mô tả nên chưa đăng được. Bấm Sửa để nhắn máy viết.',tep:'Chưa thấy bản đủ nét nên chưa đăng được. Bấm Sửa để nhắn máy kiểm.',khac:'Bản để đăng không khớp bản xem. Bấm Sửa để nhắn máy kiểm.'};
 function tlBam(viec,ma){const i=DS_MAY.findIndex((m,j)=>KYS.ds?.[j]?.tu_lam),d=KYS.ds?.[i]?.tu_lam;if(i<0||!kyDuoc(i))return;
  const x=(viec==='vd_huy'?d.hen:viec==='vd_lay'?d.cu:d.cho).find(x=>x.ma===ma);if(!x)return;
  const loi=()=>(x.gan?`\n\nLưu ý: nick này đã có bài lúc ${tlLuc(x.gan)}.`:'')+`\n\nTên bài: ${x.loi.title}\n\nMô tả: ${x.loi.caption}\n\n${x.loi.hashtags}`,hoi={vd_ngay:()=>`Đăng NGAY video này lên #${x.nick}? Gửi rồi không huỷ được.`+loi(),vd_dang:()=>`Hẹn đăng video này lên #${x.nick} lúc ${tlLuc(x.gio)}?`+loi(),vd_bo:()=>`Bỏ video này của #${x.nick}? Tệp vẫn còn, lấy lại được.`,vd_huy:()=>`Huỷ hẹn đăng bài "${x.ten}" của #${x.nick}?`}[viec];

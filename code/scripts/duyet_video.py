@@ -11,7 +11,7 @@ import video_tu_lam as v
 from ghi_ben import ghi_json
 LAU = 20 * 3600   # hai video cua mot nick cach nhau it nhat 20 gio
 MUON = 240        # con duoi 4 phut thi khong huy nua: dang.py bat dau gui som 2 phut
-LOI = {"cam": "TikTok đang cấm nick này đăng bài.", "loi": "Video chưa có tên bài và mô tả. Bấm Sửa để nhắn máy viết.", "tep": "Chưa thấy bản đủ nét để đăng. Bấm Sửa để nhắn máy kiểm.",
+LOI = {"trung": "Phim gốc này đã dùng cho nick khác, đăng nữa dễ bị TikTok đánh trùng.", "cam": "TikTok đang cấm nick này đăng bài.", "loi": "Video chưa có tên bài và mô tả. Bấm Sửa để nhắn máy viết.", "tep": "Chưa thấy bản đủ nét để đăng. Bấm Sửa để nhắn máy kiểm.",
        "khac": "Bản để đăng không khớp bản bạn xem, có thể vừa dựng lại. Bấm Sửa để nhắn máy kiểm."}
 
 

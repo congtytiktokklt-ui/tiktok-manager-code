@@ -37,7 +37,7 @@ class T(unittest.TestCase):
         s = q.do(hen, doc, nay); self.assertEqual((goi, s["hong"], sorted(s["bai"])), ([5, 6], [6], ["a", "b"]))   # bai qua 8 ngay thi thoi, nick hong thi noi ra
         self.ghi(q.DO, s); self.ghi(q.MUC, MUC); t = q.them_kq(hen)
         self.assertEqual((t["n"], t["hon"], t["giua"], t["dai"]["n"], t["ngan"]["n"], t["doi"]), (1, 1, 1.5, 1, 0, 3)); self.assertEqual((hen[1]["xem"], hen[1].get("kq"), hen[0]["kq"]["ti"]), (70, None, 1.5))
-        m = q.viet(hen, t, lambda x: {"link": "https://y/1"}); self.assertIn("| 1.5 | #5 | 200s | 1.500 / 1.000 | T/a | https://y/1 |", m); self.assertIn("mới là dấu hiệu", m); self.assertNotIn("T/b", m)
+        m = q.viet(hen, t, lambda x: {"link": "https://y/1"}); self.assertIn("| 1.5 | #5 | 200s | 1.500 / 1.000 | T/a | https://y/1 |", m); self.assertIn("mới là dấu hiệu", m); self.assertNotIn("T/b", m); self.assertNotIn("ĐÃ DÙNG", m); self.assertIn("chọn lại:** aa, bb", q.viet(hen, t, lambda x: None, {"bb": {1}, "aa": {2}}))
         os.remove(q.DO); self.assertEqual(q.them_kq([])["n"], 0); self.assertIn("Chưa bài nào", q.nhan_xet(q.them_kq([])))
 
     def test_web(self):

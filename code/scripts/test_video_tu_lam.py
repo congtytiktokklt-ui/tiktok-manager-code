@@ -43,6 +43,15 @@ class Tim(unittest.TestCase):
         self.assertEqual(k._goc(t("50"))["ten"], "Ghế"); self.assertIsNone(k._goc(t("50b")))   # ban lam lai khong ghi phim: de trong, khong muon phim ban cu
         _ghi(t("50c", "ket_qua.md"), '## Phim gốc\nhttps://www.youtube.com/watch?v=bbbbbbbbbbb "Violin", kênh X'.encode()); self.assertEqual(k._goc(t("50c")), {"ten": "Violin", "link": "https://www.youtube.com/watch?v=bbbbbbbbbbb"})
 
+    def test_trung_phim(self):
+        """01/01: 133d va 504b cung cat tu 1 phim. Chi ban dung xong truoc duoc dang; cung nick (cac phan) thi khong tinh."""
+        for n, g in (("50", 3), ("60", 2), ("70", 1)): self.video(n, g); _ghi(os.path.join(self.d, "data", "tam", "dot", n, "ket_qua.md"), f"https://www.youtube.com/watch?v={'c' * 11 if n == '70' else 'b' * 11} \"P\"".encode())
+        kt = lambda so=[], b={50, 60, 70, 133}: {x["nick"]: x["kt"] for x in k.chua_dang(so, b, self.nay)}
+        self.assertEqual([kt()[n] == "trung" for n in (50, 60, 70, 133)], [False, True, False, False])
+        self.assertEqual(kt([{"tep": "data/tam/dot/60/dang_60.mp4"}])[50], "trung")   # ban sau da len truoc → ban kia bi chan
+        self.assertEqual(kt([{"tep": "data/xem/khac/a.mp4"}, {}])[60], "trung")   # so co tep ngoai day chuyen: khong vo
+        self.assertEqual(k.phim_da_dung()["b" * 11], {50, 60})
+
     def test_loi_dang(self):
         p = os.path.join(self.d, "data", "tam", "dot", "40"); self.assertIsNone(k.loi_dang(p))
         for chu in (KQ, "**Tên bài:** He fixed it: twice\n**Mô tả:** Would you?\n**Hashtag:** #a1 #b2 #c3\n"):

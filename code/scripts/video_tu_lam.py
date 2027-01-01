@@ -145,8 +145,31 @@ def _con_lai(so: list, buff, nay: float, cu=False) -> list:
     return [(m, x) for m, x in ds if x["nick"] in buff and nay - x["luc"] < GIU * NGAY and bool(x.get("cu") or x["bo"]) == cu]
 
 
+def _ma_phim(thu_muc) -> str | None:
+    """Ma YouTube 11 ky tu cua phim goc, None neu khong biet."""
+    if not TEN.fullmatch(os.path.basename(thu_muc)): return None
+    return ((_goc(thu_muc) or {}).get("link") or "")[-11:] or None
+
+
+def phim_da_dung() -> dict:
+    """{ma phim: {nick}} cua MOI video tu lam, ke ca chua dang: dung chon lai (05_ket_qua_video_tu_lam.md)."""
+    ra = {}
+    for p in glob.glob(os.path.join(TAM, "*", "[0-9]*")):
+        m = _ma_phim(p) if os.path.isdir(p) else None
+        if m: ra.setdefault(m, set()).add(int(TEN.fullmatch(os.path.basename(p)).group(1)))
+    return ra
+
+
+def _trung_phim(x, so, ds) -> bool:
+    """01/01: 133d va 504b cung cat tu 1 phim. Nick KHAC da hen / da len, hoac dang cho ma dung xong truoc → ban nay khong duoc dang. Cung nick thi la cac phan."""
+    m = _ma_phim(os.path.dirname(x["tep"]))
+    if not m: return False
+    khac = [_duong(v.get("tep")) for v in so] + [y["tep"] for _, y in ds if y["luc"] < x["luc"]]
+    return any(_ma_phim(t) == m and int(TEN.fullmatch(os.path.basename(t)).group(1)) != x["nick"] for t in {os.path.dirname(t) for t in khac})
+
+
 def _vuong(x, loi, cam) -> str | None:
-    """Vi sao chua dang duoc: cam (TikTok cam nick) | loi (thieu ten bai, mo ta) | tep (thieu ban du net) | khac (ban du net khong phai ban da xem). None = dang duoc."""
+    """Vi sao chua dang duoc: trung (phim goc da dung cho nick khac, xem _trung_phim) | cam (TikTok cam nick) | loi (thieu ten bai, mo ta) | tep (thieu ban du net) | khac (ban du net khong phai ban da xem). None = dang duoc."""
     if x["nick"] in cam: return "cam"
     if not loi: return "loi"
     ra = os.path.join(os.path.dirname(x["tep"]), "ra.mp4")
@@ -166,7 +189,7 @@ def chua_dang(so: list, buff, nay: float, cu=False) -> list:
             except (KeyError, ValueError, TypeError): pass
         return max((t for t in L if nay - t < 20 * 3600), default=None)
     def duyet(x):
-        loi = loi_dang(os.path.dirname(x["tep"])); kt = _vuong(x, loi, cam)
+        loi = loi_dang(os.path.dirname(x["tep"])); kt = "trung" if _trung_phim(x, so, [y for y in ds if not y[1].get("bo")]) else _vuong(x, loi, cam)
         return {"loi": loi, "kt": kt, "gio": None if kt else gio_toi(x["nick"], so, nay).timestamp(), "gan": gan(x["nick"])}
     for _, x in ds: moi[x["nick"]] = max(moi.get(x["nick"], 0), x["luc"])
     ds.sort(key=lambda a: (-moi[a[1]["nick"]], a[1]["nick"], a[1]["phan"] or 99, -a[1]["luc"]))   # nick vua dung len truoc, trong nick thi phan 1, 2, 3

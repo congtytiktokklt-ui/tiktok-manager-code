@@ -26,3 +26,5 @@ Tỉ lệ = lượt xem ở lần đo đầu tiên sau 24 giờ chia cho mức t
 | 0.05 | #316 | 72s | 207 / 3.920 | A ruler goes on trial for losing a NASA spaceship. |  |
 
 Cách dùng: xem phim gốc, câu mở đầu của bài trên 1 để học; đừng lặp kiểu chuyện và kiểu mở đầu của bài dưới 0,3 trên cùng nick. Ghi vào `ket_qua.md` phim mới giống bài nào trong bảng.
+
+**Phim ĐÃ DÙNG, không nick nào được chọn lại:** 0b49NnHYM_Q, 0fhpqStMZho, 20LlK1mSMls, 8ojJYHVw7yo, CDzSwBVEVPM, DVdDonk1twM, FP3Uu4tM8QI, IWahsx_YgUY, JA00x-flCZg, KU9JmdUR530, Kq8mtJKizCo, L4gSiDzyoXs, MpJRVjtXvtE, NOV98CPg7L0, O238vGvNwp0, Qb_NifGUBy8, RB8THjryI5Q, RJffdXniTic, XgN2hp590pc, YM0rp5fzzuQ, d52TdWSE8fo, e8bfj2Mx65k, efxZDQdE7pw, fCXUpIYjfyw, fQkGOU1idjE, geGa7Fq1-2s, gz0fJkk_DV0, ougWxkWdHxo, r3RpDa_hu2Y, udxVWJxP35U, umo8EdliDlc, yVrf7jXiC9s, ygMcTjUvl7Q, zBxqEdSq4-E

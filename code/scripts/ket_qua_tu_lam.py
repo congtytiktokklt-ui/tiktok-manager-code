@@ -86,7 +86,7 @@ def nhan_xet(k: dict) -> str:
     return f"{k['hon']}/{k['n']} bài hơn mức thường của nick, bài đứng giữa đạt {round(k['giua'] * 100)}%."
 
 
-def viet(hen: list, tong: dict, goc) -> str:
+def viet(hen: list, tong: dict, goc, da_dung=()) -> str:
     """Bai cho AI dung video. KHONG ghi gio do de noi dung khong doi thi kho chung khong day lai."""
     L = sorted((x for x in hen if (x.get("kq") or {}).get("ti") is not None), key=lambda x: -x["kq"]["ti"]); n = lambda v: f"{v:,}".replace(",", ".")
     d, g = tong["dai"], tong["ngan"]
@@ -96,7 +96,8 @@ def viet(hen: list, tong: dict, goc) -> str:
         if k["n"]: ra.append(f"- {ten}: {k['hon']}/{k['n']} bài hơn mức thường, bài giữa {round(k['giua'] * 100)}%" + (" (ít bài, mới là dấu hiệu)." if k["n"] < IT else "."))
     ra += ["", "| Tỉ lệ | Nick | Dài | Xem / mức thường | Tên bài | Phim gốc |", "|---|---|---|---|---|---|"]
     ra += [f"| {x['kq']['ti']} | #{x['nick']} | {x.get('giay') or '?'}s | {n(x['kq']['xem'])} / {n(x['kq']['thuong'])} | {x['ten'].replace('|', '/')} | {(goc(x) or {}).get('link', '')} |" for x in L]
-    return "\n".join(ra + ["", "Cách dùng: xem phim gốc, câu mở đầu của bài trên 1 để học; đừng lặp kiểu chuyện và kiểu mở đầu của bài dưới 0,3 trên cùng nick. Ghi vào `ket_qua.md` phim mới giống bài nào trong bảng.", ""])
+    return "\n".join(ra + ["", "Cách dùng: xem phim gốc, câu mở đầu của bài trên 1 để học; đừng lặp kiểu chuyện và kiểu mở đầu của bài dưới 0,3 trên cùng nick. Ghi vào `ket_qua.md` phim mới giống bài nào trong bảng."]
+                     + (["", "**Phim ĐÃ DÙNG, không nick nào được chọn lại:** " + ", ".join(sorted(da_dung))] if da_dung else []) + [""])
 
 
 def chay(that: bool) -> int:
@@ -114,7 +115,7 @@ def chay(that: bool) -> int:
     def goc(x):
         try: return v._goc(os.path.dirname(tep[x["ma"]]))
         except (KeyError, AttributeError): return None
-    chu = viet(hen, tong, goc)
+    chu = viet(hen, tong, goc, v.phim_da_dung())
     if not that: print(chu); return 0
     try: cu = open(BAI, encoding="utf-8").read()
     except OSError: cu = ""

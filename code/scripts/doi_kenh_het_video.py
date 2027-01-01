@@ -97,9 +97,11 @@ def nap_lai(p):
 
 def doi(p, kenh=None):
     """doi_kenh_1nick CUNG chu de. → dict(xong, kenh, bat, ghi_chu)."""
+    # kenh chi dinh = nguoi dung da gat dung nick nay → mo khoa bao ve nick ngon cho rieng nick do
+    env = {**os.environ, "CHO_DOI_KENH_NICK_NGON": str(p)} if kenh else None
     r = subprocess.run([sys.executable, "-X", "utf8", os.path.join(S, "doi_kenh_1nick.py"), str(p), "--that",
                         "--ly-do", "kênh cũ hết video (luật 20/12, người dùng duyệt)", *(["--kenh", kenh] if kenh else [])],
-                       capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=DA)
+                       capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=DA, env=env)
     out = r.stdout + r.stderr
     giu = re.search(r"^GIỮ KÊNH: (.*)", out, re.M)
     if giu: return {"xong": False, "giu": True, "ghi_chu": f"giữ kênh: {giu[1].strip()}"[:160]}

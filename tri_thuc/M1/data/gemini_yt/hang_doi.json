@@ -3753,7 +3753,12 @@
      "handle": "@abcnewsaustralia"
     }
    ],
-   "xong_luc": "2026-12-25T11:03:41"
+   "xong_luc": "2026-12-25T11:03:41",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "Tìm 116 kênh mà 0 kênh đạt, mất nhiều nhất vì ít view (48 kênh). Nick mình có tiêu đề khoa học/thí nghiệm: Máy 1 có 22,9% bài đạt 1.000 xem (cả máy 24,4%), Máy 2 13,2% (cả máy 9,5%), hai máy trái chiều. Đổi ý khi có từ 3 kênh dùng được.",
+    "luc": "2027-01-01 15:46"
+   }
   },
   {
    "kieu": "chu_de",
@@ -6874,7 +6879,12 @@
      "handle": "Army Edit"
     }
    ],
-   "xong_luc": "2026-12-25T22:50:22"
+   "xong_luc": "2026-12-25T22:50:22",
+   "phan_bien": {
+    "kq": "bo",
+    "chu": "Mình đã làm video Ranking trên 144 nick và thua mặt bằng ở cả hai máy: bài đạt 1.000 xem chỉ 15,7% so 24,4% (Máy 1), 5,5% so 9,5% (Máy 2). Ranking động vật còn thấp hơn (9,4% và 1,7%). Gemini chỉ ra 1 kênh dùng được. Đổi ý khi có từ 3 kênh mới vượt mặt bằng.",
+    "luc": "2027-01-01 15:46"
+   }
   },
   {
    "kieu": "chu_de",
@@ -7242,7 +7252,12 @@
      "handle": "@HistoryBoxChannel"
     }
    ],
-   "xong_luc": "2026-12-26T23:21:28"
+   "xong_luc": "2026-12-26T23:21:28",
+   "phan_bien": {
+    "kq": "bo",
+    "chu": "Minecraft/Roblox trên 122 nick của mình: bài đạt 1.000 xem 15,9% so 24,4% (Máy 1) và 1,0% so 9,5% (Máy 2). Chỉ 1 kênh dùng được trong 160 kênh. 6 nick có follow/1.000 xem khá (2,08) nhưng mẫu quá nhỏ. Chỉ bỏ gợi ý này, chủ đề gaming vẫn giữ.",
+    "luc": "2027-01-01 15:46"
+   }
   },
   {
    "kieu": "chu_de",

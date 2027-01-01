@@ -364,9 +364,15 @@ def them_key(ten: str, q: str, tag: str = "") -> str:
     ghi(KEY, doc(KEY, []) + [dict(ma=ma, nhom="Bạn thêm", ten=ten, q=q, tag=re.sub(r"\W", "", tag or q).lower(), mau=re.escape(q))]); return ""
 
 
+def _tu_lam():
+    """01/01: video tu lam cho nick beta. {"loi"} = chua doc duoc, None = may khong co nick beta."""
+    try: import video_tu_lam; return video_tu_lam.cho_web()
+    except Exception as e: print("video tu lam:", type(e).__name__, e); return {"loi": True}
+
+
 def cho_web() -> dict:
     import web_do
-    return web_do._nho_tam("key_beta", 120, lambda: {**{k: v for k, v in doc(KQ, {}).items() if k != "lich_su"}, "cach": doc(CACH, {}), "tai_may": sorted(TAI_MAY), "test": cham_test(ds_key())})
+    return web_do._nho_tam("key_beta", 120, lambda: {**{k: v for k, v in doc(KQ, {}).items() if k != "lich_su"}, "cach": doc(CACH, {}), "tai_may": sorted(TAI_MAY), "test": cham_test(ds_key()), "tu_lam": _tu_lam()})
 
 
 if __name__ == "__main__":

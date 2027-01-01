@@ -14,8 +14,8 @@ Mỗi điều chỉ ghi ở MỘT chỗ, xem bản đồ cuối tệp. Thấy ha
 - **Ghi vào app CHỈ qua `scripts/mcp.py`**, app phải mở. DB `profiles.db` CHỈ ĐỌC (`scripts/db_app.py`).
 - Chạy ở thư mục này: `py -X utf8 scripts/<tên>.py`. Script ghi mặc định chạy THỬ, làm thật thêm `--that`.
 - ≤10 profile mở cùng lúc. Gặp 407 / "Proxy die" → dừng mở profile, chờ 15 phút.
-- **Hỏi trước:** tắt/bật lịch, chuyển folder, xoá, đổi kênh, gỡ proxy, đụng acc đã bán. Áp >20 nick / cả máy mà họ chưa nói rõ → nhắc lại 1 câu "Tôi sẽ … cho N nick, đúng không?". Câu chung chung ("xử lý hết đi") không tính là gật cho xoá/gỡ. Script tự động đã được duyệt sẵn: danh sách trong SKILL.md.
-- Video bị gõ (141): giữ "Only me", không xoá. Nick bảo vệ (`data/nick_bao_ve.json`): không đổi kênh.
+- **Hỏi trước:** tắt/bật lịch, chuyển folder, xoá, đổi kênh (trừ nick hết video: máy/AI tự lo, không hỏi, 01/01), gỡ proxy, đụng acc đã bán. Áp >20 nick / cả máy mà họ chưa nói rõ → nhắc lại 1 câu "Tôi sẽ … cho N nick, đúng không?". Câu chung chung ("xử lý hết đi") không tính là gật cho xoá/gỡ. Script tự động đã được duyệt sẵn: danh sách trong SKILL.md.
+- Video bị gõ (141): giữ "Only me", không xoá. Nick bảo vệ (`data/nick_bao_ve.json`): không đổi kênh, trừ khi kênh nguồn hết video thật (`doi_kenh_het_video.py chi-dinh`).
 - Nick trong folder tên có "buff" = follow mua: không tính vào số chung, đích 10k, kết luận nghiên cứu (script mới lọc qua `nick_buff.bo`).
 - `data/lo_*.json`, `Desktop\da_ban\*.txt` có mật khẩu: không gửi đi, không in.
 - Trước khi GHI vào app hoặc sửa tệp chung: `py -X utf8 scripts/khoa_viec.py` xem ai đang giữ → `giu <phiên> "<việc>" --nick … --file …` → xong `tha`. Đề xuất cũ → đọc lại DB ngay trước khi làm.

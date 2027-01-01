@@ -11,6 +11,7 @@ Từ 29/11/2026 người dùng muốn mọi việc hằng ngày tự động, "g
 - Nick chết (0 view từ bài đầu, đổi kênh vẫn chết) tự TẮT LỊCH (03/12); chuyển folder vẫn hỏi.
 - `canh_app.py` mỗi giờ chỉ mở lại app khi tắt + cảnh báo (01/12). Làm mới app 1 lần/ngày.
 - Nhập nick mới 2 lần/ngày, 08:00 và 20:00 (22/12); không tự tăng nhịp. Đăng bù là việc riêng mỗi giờ.
+- Nick sắp hết / hết video nguồn, kể cả nick bảo vệ: máy và AI tự chọn kênh cùng nội dung, tự đổi, "tự quyết định đi đừng bảo tôi" (01/01/2027, từ thẻ #427). Không đưa thẻ Cần quyết loại này. Không gồm beta, đã bán, đang thí nghiệm, đổi kênh vì lý do khác.
 RÚT LẠI 03/12: video bị gõ 141 GIỮ "Only me", không xoá.
 
 **Why:** người dùng không biết code, vận hành hàng trăm nick; nhịp dày trông rối.

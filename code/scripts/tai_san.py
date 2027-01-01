@@ -34,6 +34,15 @@ def hang(p):
     return hoi("select video_id,title from channel_videos where profile_id=? and source='youtube' and auto=0 and status='pending' order by sort_seq,published_at,id", (p,))
 
 
+def ve_youtube(p, cfg, loai):
+    """Het tep san → ve lai DUNG kenh dang gan. 01/01 (nguoi dung cho tu lo nick het video): mo khoa bao ve rieng lan luu nay, neu khong nick manh het tep la nam im (#500)."""
+    cu = os.environ.get("CHO_DOI_KENH_NICK_NGON"); os.environ["CHO_DOI_KENH_NICK_NGON"] = str(p)
+    try: tt.dat(p, cfg, videoSource="youtube", folderPath="", contentType=loai)
+    finally:
+        if cu is None: os.environ.pop("CHO_DOI_KENH_NICK_NGON", None)
+        else: os.environ["CHO_DOI_KENH_NICK_NGON"] = cu
+
+
 def ve_youtube_duoc(hc, da):
     """Bai app se dang ke tiep khi ve YouTube co phai video minh chua tu tai khong."""
     import loc_noi_dung
@@ -63,9 +72,15 @@ def ung(p, hc, giu, da, trung=False):
     return [r for r in hc if not loc_noi_dung.cam_dang(r[1]) and r[0] not in giu and r[0] not in da and r[0] not in roi and (trung or tt.ten_tep(r[1]).casefold() not in ten)]
 
 
-def con_that(p):
+def cua_minh():
+    """{pid: link kenh} nick tai_san dang lo (kenh trong lich khac link nay = da doi kenh, khong con thuoc tai_san)."""
+    tn = doc(TEP, None) or {}
+    return {x["pid"]: x["url"] for x in tn.get("nick", [])} if tn.get("trang_thai") == "dang_chay" and tn.get("may") == may_nay() else {}
+
+
+def con_that(p, so=None):
     """01/01: so video CHUA DANG cua nick dang tu tep san = tep san + hang YouTube (ca phan 'giu') tru video da tai / da dang. Dem dong 'pending' la thua."""
-    da = doc(SO, {}).get(str(p), {}); roi = {r[0] for r in hoi("select video_id from post_history where profile_id=? and result='success'", (p,))}
+    da = (doc(SO, {}) if so is None else so).get(str(p), {}); roi = {r[0] for r in hoi("select video_id from post_history where profile_id=? and result='success'", (p,))}
     return len(tt.ton(p)) + len(tt.chua_nap(p)) + sum(r[0] not in da and r[0] not in roi for r in hang(p))
 
 
@@ -250,7 +265,7 @@ def lam(that, chi=None):
             n = len(tt.ton(p)) if not doi else 0
             if n: tt.dat(p, cfg, videoSource="local", folderPath=muc, contentType="both")
             elif cfg["videoSource"] == "local":
-                if doi or ve_youtube_duoc(hang(p), so.get(str(p), {})): tt.dat(p, cfg, videoSource="youtube", folderPath="", contentType=x["goc"]["contentType"]); print(f"#{p} het video san → tam ve YouTube")
+                if doi or ve_youtube_duoc(hang(p), so.get(str(p), {})): ve_youtube(p, cfg, x["goc"]["contentType"]); print(f"#{p} het video san → tam ve YouTube")
                 elif ung(p, hang(p), set(x["giu"]), so.get(str(p), {}), True): print(f"#{p} chua tai duoc video nao, luot sau tai tiep")   # 28/12: con video sach thi chua phai het
                 else: bao_dong(p, "hết video sẵn và hết phần dự phòng, nick đang không có gì để đăng")
             sau = nd.cau_hinh(p); lech = [k for k in nd.NHAN if sau.get(k) != cfg.get(k) and k not in ("videoSource", "folderPath", "contentType")]

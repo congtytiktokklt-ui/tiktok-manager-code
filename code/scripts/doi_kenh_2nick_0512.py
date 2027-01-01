@@ -140,6 +140,7 @@ def mot_nick(x, tt, may):
     if cau.get('aiTargetLang') not in ('ja', 'en', 'ko', 'de', 'fr', 'pt', 'es', 'it'):
         print(f"  {pid}: aiTargetLang {cau.get('aiTargetLang')!r} -> 'en'"); t['sua_lang'] = cau.get('aiTargetLang'); cau['aiTargetLang'] = 'en'
     cau.update(CHIA if x['chia'] else TRAN3P)
+    if cau.get('videoSource') == 'local': cau.update(videoSource='youtube', folderPath='')   # 01/01: nick dang tu tep tai san, doi kenh ma giu nguon 'local' thi khong co gi de dang
     may.json_tool('schedule_save', cau)
     g = may.json_tool('schedule_get', {'profile': pid})['config']
     sai = [kk for kk in ('enabled', 'youtubeUrl', 'timeSlots', 'postOrder', 'aiTargetLang', 'useAiContent', 'splitEnabled', 'contentType') if g.get(kk) != cau[kk]]

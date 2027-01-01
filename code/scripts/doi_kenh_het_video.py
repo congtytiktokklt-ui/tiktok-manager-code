@@ -41,11 +41,13 @@ def video_moi(c, p):
 
 def tep_san_can(c, bo_qua):
     """Nick dang tu tep tai san (tai_san.py) con < NGUONG video that; cau SQL cua danh_sach khong thay vi dong 'pending' cu van con."""
-    if "folder_path" not in {x[1] for x in c.execute("pragma table_info(profile_schedules)")}: return []
     import tai_san
-    r = c.execute("""select s.profile_id, p.folder_id from profile_schedules s join profiles p on p.id=s.profile_id where s.enabled=1 and p.deleted_at is null
-                     and s.video_source='local' and replace(s.folder_path,'/','\\') like '%\\tai_san\\nick\\%'""").fetchall()
-    return [(p, f, n) for p, f in r if p not in bo_qua and (n := tai_san.con_that(p)) < NGUONG]
+    cua = tai_san.cua_minh()
+    if not cua: return []
+    so = tai_san.doc(tai_san.SO, {})
+    r = c.execute("""select s.profile_id, p.folder_id, s.youtube_url from profile_schedules s join profiles p on p.id=s.profile_id
+                     where s.enabled=1 and p.deleted_at is null""").fetchall()
+    return [(p, f, n) for p, f, u in r if p not in bo_qua and cua.get(p) == u and (n := tai_san.con_that(p, so)) < NGUONG]
 
 
 def danh_sach():
@@ -205,6 +207,8 @@ def main(that=None):
     if not that: print("THỬ — thêm --that"); return {}
     f = os.path.join(OUT, f"{dt.datetime.now():%d%m}.json"); kq = jl(f, {}) or {}
     lam = 0
+    for x in can:   # nick bao ve: chi nap them tu CHINH kenh cu (kenh con video app chua nap: #253 #270 01/01), khong doi kenh
+        sau = nap_lai(x["pid"]); print(f"#{x['pid']} bảo vệ: nạp lại kênh cũ {x['cho']} → {sau}")
     for x in ds:
         if lam >= TOI_DA: break
         p = x["pid"]

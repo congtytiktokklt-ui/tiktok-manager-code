@@ -100,10 +100,9 @@ def dem_tep_san(c, pid, cho):
     if k.get("dem_moi") and not k.get("xong"):
         import doi_kenh_het_video as hv
         return hv.video_moi(c, pid), max(DU, k.get("nguong", 5))
-    t = c.execute("select video_source, folder_path from profile_schedules where profile_id=?", (pid,)).fetchone()
-    if t[0] == "local" and "tai_san" in (t[1] or ""):
-        import tai_san
-        return tai_san.con_that(pid), DU
+    import tai_san
+    url = tai_san.cua_minh().get(pid)
+    if url and url == c.execute("select youtube_url from profile_schedules where profile_id=?", (pid,)).fetchone()[0]: return tai_san.con_that(pid), DU
     return cho, DU
 
 

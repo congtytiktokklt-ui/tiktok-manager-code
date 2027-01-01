@@ -109,8 +109,8 @@ class Tim(unittest.TestCase):
 
     def test_xem(self):
         m = next(m for m, x in k.ban_nhap().items() if x["phan"] == 2)
-        self.assertEqual(g.tep(m), b"133b"); self.assertIn("#133 · Phần 2", g.trang(m).decode())
-        for x in ("../../CLAUDE", "", None, "b" * 12): self.assertIsNone(g.tep(x)); self.assertIsNone(g.trang(x))
+        self.assertEqual(open(g.duong(m), "rb").read(), b"133b"); self.assertIn("#133 · Phần 2", g.trang(m).decode())
+        for x in ("../../CLAUDE", "", None, "b" * 12): self.assertIsNone(g.duong(x)); self.assertIsNone(g.trang(x))
 
     def test_so_dang(self):
         import canh_beta, nick_buff

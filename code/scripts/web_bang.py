@@ -891,6 +891,9 @@ def viet_lai_link(b: bytes, ma_trang: str) -> bytes:
     return t.encode("utf-8")
 
 
+def _la_tep_video(u) -> bool: return u.path == "/xem-video" and bool(parse_qs(u.query).get("tep"))
+
+
 class XuLy(BaseHTTPRequestHandler):
     def setup(self):
         super().setup()
@@ -930,6 +933,47 @@ class XuLy(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(noi_dung)))
         self.end_headers()
         self.wfile.write(noi_dung)
+
+    def _gui_tep(self, duong: str | None, kieu: str) -> None:
+        """02/01: gui tep lon tung khuc, co Range: video phat ngay, tua duoc, iPhone moi chiu phat. Truoc day doc ca tep, dien thoai tai het moi xem."""
+        try: f = open(duong, "rb")
+        except (OSError, TypeError): return self._gui(404, "Không có video này".encode(), "text/plain; charset=utf-8")
+        with f:
+            st = os.fstat(f.fileno()); n = st.st_size; tag = f'"{st.st_mtime_ns:x}-{n:x}"'; dau, cuoi, ma = 0, n - 1, 200
+            m = re.fullmatch(r"bytes=(\d*)-(\d*)", (self.headers.get("Range") or "").strip())
+            if m and (m[1] or m[2]) and self.headers.get("If-Range", tag) == tag:
+                ma = 206
+                if m[1]: dau, cuoi = int(m[1]), min(int(m[2]), n - 1) if m[2] else n - 1
+                else: dau = max(0, n - int(m[2]))
+                if dau >= n or cuoi < dau:
+                    self.send_response(416); self.send_header("Content-Range", f"bytes */{n}"); self.send_header("Content-Length", "0"); self.end_headers(); return
+            self.send_response(ma)
+            if ma == 206: self.send_header("Content-Range", f"bytes {dau}-{cuoi}/{n}")
+            for k, v in (("Content-Type", kieu), ("Content-Length", str(cuoi - dau + 1)), ("Accept-Ranges", "bytes"), ("ETag", tag), ("Cache-Control", "private, max-age=86400")): self.send_header(k, v)
+            self.end_headers(); f.seek(dau); con = cuoi - dau + 1
+            try:
+                while con > 0:
+                    b = f.read(min(262144, con))
+                    if not b: break
+                    self.wfile.write(b); con -= len(b)
+            except OSError: pass   # nguoi xem tua / dong trang: trinh duyet tu cat duong nay
+            if con: self.close_connection = True
+
+    def _chuyen_tep(self, dc: str, con: str) -> None:
+        """02/01: video o may kia: nhan toi dau chuyen toi do, giu nguyen Range (truoc day may nay keo het tep roi moi gui byte dau)."""
+        from duong_noi import mo
+        td = {"X-Qua-Cum": "1", "X-Vai": str(self._vai or "")} if self._qua_net() else {}
+        td.update({k: self.headers[k] for k in ("Range", "If-Range") if self.headers.get(k)})
+        try: r = mo(dc, con, 25, td)
+        except Exception as loi: return self._gui(502, f"Máy kia không trả lời ({type(loi).__name__})".encode(), "text/plain; charset=utf-8")
+        with r:
+            self.send_response(r.status)
+            for k in ("Content-Type", "Content-Length", "Content-Range", "Accept-Ranges", "ETag", "Cache-Control"):
+                if r.headers.get(k): self.send_header(k, r.headers[k])
+            self.end_headers()
+            try:
+                while b := r.read1(262144): self.wfile.write(b)
+            except Exception: self.close_connection = True   # dut giua chung: trinh duyet tu xin tiep phan con thieu
 
     def _cookie(self) -> str:
         from http.cookies import SimpleCookie
@@ -1118,6 +1162,7 @@ class XuLy(BaseHTTPRequestHandler):
                 if ma != toi:
                     dc = _may_cum().get(ma)
                     if not dc: return self._gui(404, f"Không có máy {ma}".encode(), "text/plain; charset=utf-8")
+                    if _la_tep_video(urlparse(con)): return self._chuyen_tep(dc, con)
                     try:
                         import urllib.request as _ur
                         # 13/12: bao may kia "khach vao tu Internet" de trang ve dung tien to /may/<ma> (chat M2 truoc bi lac sang M1)
@@ -1142,6 +1187,7 @@ class XuLy(BaseHTTPRequestHandler):
                 if con.startswith(("//", "/may/")) or not ip.is_loopback: return self._gui(403, b"403", "text/plain")   # 23/12: khong lam cau noi cho may khac
                 dc = _may_cum().get(ma)
                 if not dc: return self._gui(404, f"Không có máy {ma}".encode(), "text/plain; charset=utf-8")
+                if _la_tep_video(urlparse(con)): return self._chuyen_tep(dc, con)
                 try:
                     import urllib.request as _ur
                     from duong_noi import lay
@@ -1259,6 +1305,11 @@ class XuLy(BaseHTTPRequestHandler):
             if u.path == "/man-hinh": return self._gui(200, wm.trang(self._qua_net(), True))
             if u.path == "/man-hinh/so-man": return self._gui(200, json.dumps(wm.so_man_hinh()).encode(), "application/json")
             if u.path == "/man-hinh/ds-profile": return self._gui(200, json.dumps(wm.ds_profile()).encode(), "application/json")
+            if u.path == "/man-hinh.jpg" and parse_qs(u.query).get("rong"):   # 02/01: xem truc tiep — cho toi khi man hinh doi moi tra hinh
+                q = {k: v[0] for k, v in parse_qs(u.query).items()}
+                try: b = wm.khung_hinh(q.get("mh", "1"), q["rong"], q.get("sau", ""))
+                except Exception as loi: return self._gui(500, f"Không chụp được: {loi}".encode(), "text/plain; charset=utf-8")
+                return self._gui(200, b, "image/jpeg")
             if u.path == "/man-hinh.jpg":
                 try: return self._gui(200, wm.chup_man_hinh(int((parse_qs(u.query).get("mh", ["1"])[0] or "1")[:2]) if (parse_qs(u.query).get("mh", ["1"])[0] or "1")[:2].isdigit() else 1), "image/jpeg")
                 except Exception as loi: return self._gui(500, f"Không chụp được: {loi}".encode(), "text/plain; charset=utf-8")
@@ -1284,8 +1335,10 @@ class XuLy(BaseHTTPRequestHandler):
         if u.path == "/xem-video":   # 30/12: xem video tu lam truoc khi dang (scripts/gui_video.py), chi admin. Khong nam duoi /chat de web phu tra duoc ngay
             if self._qua_net() and getattr(self, "_vai", None) != "chu": return self._gui(403, "Chỉ admin được xem video.".encode(), "text/plain; charset=utf-8")
             import gui_video
-            q = parse_qs(u.query); ma = q.get("ma", [""])[0]; b = gui_video.tep(ma) if q.get("tep") else gui_video.trang(ma)
-            return self._gui(200, b, "video/mp4" if q.get("tep") else "text/html; charset=utf-8") if b else self._gui(404, "Không có video này".encode(), "text/plain; charset=utf-8")
+            ma = parse_qs(u.query).get("ma", [""])[0]
+            if _la_tep_video(u): return self._gui_tep(gui_video.duong(ma), "video/mp4")
+            b = gui_video.trang(ma)
+            return self._gui(200, b) if b else self._gui(404, "Không có video này".encode(), "text/plain; charset=utf-8")
         if u.path == "/tom-tat":
             return self._gui(200, an_nhay_cam(doc("data/cong_ty/tom_tat.md")).encode("utf-8"), "text/plain; charset=utf-8")
         # --- API cho cum nhieu may (scripts/cum.py), chi mang nha / Tailscale ---
@@ -1344,7 +1397,7 @@ _la_web_chinh = False   # chi main() bat; web thu (thu_web.py) va web phu khong 
 
 
 def _hoi_ban_moi(u, net: bool, vai) -> tuple[bytes, str] | None:
-    if not _la_web_chinh or u.path.startswith(GIU_O_CHINH): return None
+    if not _la_web_chinh or u.path.startswith(GIU_O_CHINH) or _la_tep_video(u): return None
     try:
         if time.time() - os.path.getmtime(TEP_BAN_MOI) > 40: return None   # web phu ghi 10 giay/lan khi con song
         from duong_noi import lay

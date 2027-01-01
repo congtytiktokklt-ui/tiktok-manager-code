@@ -58,8 +58,8 @@ class Khac(unittest.TestCase):
     def test_trang_video(self):
         with tempfile.TemporaryDirectory() as t, patch.object(g, "KHO", t):
             open(os.path.join(t, "a" * 12 + ".mp4"), "wb").write(b"x"); json.dump({"ten": "<b>"}, open(os.path.join(t, "a" * 12 + ".json"), "w"))
-            self.assertEqual(g.tep("a" * 12), b"x"); self.assertIn("&lt;b&gt;".encode(), g.trang("a" * 12))
-            for x in ("../../CLAUDE", "", None, "b" * 12): self.assertIsNone(g.tep(x)); self.assertIsNone(g.trang(x))
+            self.assertEqual(os.path.getsize(g.duong("a" * 12)), 1); self.assertIn("&lt;b&gt;".encode(), g.trang("a" * 12))
+            for x in ("../../CLAUDE", "", None, "b" * 12): self.assertIsNone(g.duong(x)); self.assertIsNone(g.trang(x))
 
 
 if __name__ == "__main__": unittest.main()

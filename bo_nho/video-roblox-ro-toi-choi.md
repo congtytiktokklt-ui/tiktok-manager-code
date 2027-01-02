@@ -1,0 +1,20 @@
+---
+name: video-roblox-ro-toi-choi
+description: "02/01/2027 người dùng nhờ nghiên cứu cách làm video truyện Roblox kiểu Rô Tới Chơi / \"In this town\"; số đo, cách dựng, chưa được gật làm thử"
+metadata:
+  node_type: memory
+  type: project
+  originSessionId: 6ea61b3b-43b4-442e-8817-96a28946a806
+  modified: 2027-01-02T06:50:36.022Z
+---
+
+02/01/2027 người dùng nhờ nghiên cứu kỹ kiểu video truyện Roblox của Rô Tới Chơi (TikTok @rotoichoi) và các kênh nước ngoài cùng kiểu. Mới là nghiên cứu, CHƯA gật làm thử.
+
+**Số đo 02/01/2027 (yt-dlp):** Rô: 124 bài từ 03/11/2026, tổng ~328,7 triệu xem, trung vị 2,3 triệu, dài trung vị 160 giây; nửa đầu 12 trung vị 2,5 triệu, từ 16/12 còn 1,25 triệu. 3 bài tải về: đổi cảnh 1,4–1,9 giây/lần. Kênh tiếng Anh: @larpniverse (1 bài 69 triệu, cuối 12 còn 50–150 nghìn), @jexario (từ 16/12 trung vị ~541 nghìn), @talesbyyoshi (2,85 triệu → 216 nghìn), @nr1chad (~7,5 nghìn).
+
+**Cách dựng người khác công bố:** Roblox Studio có sẵn cổng MCP (create.roblox.com/docs/studio/mcp) cho Claude điều khiển; bộ hướng dẫn mở github.com/laSenu/roblox-in-this-town. Lúc xuất hình cửa sổ Studio phải hiện trên màn hình. Rô chưa nói rõ dùng công cụ gì.
+
+**Chưa kiểm:** luật chính thức của Roblox về kiếm tiền từ video, luật Creator Rewards (trang không mở được từ máy).
+
+**Why:** kiểu này đang nguội dần ở tiếng Anh và nhiều người làm theo; các nguồn đều nói câu chuyện quyết định, không phải hình.
+**How to apply:** nếu làm thì tự viết truyện, nhân vật và giọng riêng, không chép truyện hay nhân bản giọng Rô; thử ít bài rồi đo. Liên quan [[hoat-hinh-tu-lam-theo-video-no]], [[tap-trung-nick-beta]], [[kenh-nguon-cho-nguoi-my]].

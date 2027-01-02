@@ -1,4 +1,4 @@
-# Tổng quan (viết lại 26/12/2026)
+# Tổng quan vận hành
 
 ## 1. Mục đích
 Xưởng nuôi nick TikTok khán giả Mỹ, đăng Shorts lấy từ kênh YouTube. **Thành phẩm** là nick đủ điều kiện:
@@ -13,7 +13,7 @@ Số quan trọng là số nick ĐẠT CHUẨN và tốc độ tiến lên, khô
 |---|---|---|
 | Người dùng | Đặt hướng, bấm "Cần quyết" trên web, việc rủi ro | — |
 | AI Vận hành (`phong-ky-thuat`, mỗi máy) | Máy chạy đủ, lỗi đăng/bù, nick hỏng/đứng im, ổ đĩa → `data/van_hanh/<ddmm>.md`, chỉ nhắn khi ĐỎ | 12:00 |
-| AI Tăng trưởng (`phong-nghien-cuu`, 1 máy) | Đánh giá thí nghiệm, chủ đề/kênh/tiêu đề/giờ; chỉ ĐỀ XUẤT → `data/tang_truong/<ddmm>.md` | 15:30 |
+| AI Tăng trưởng (`phong-nghien-cuu`, 1 máy) | Đánh giá thí nghiệm, chủ đề/kênh/tiêu đề/giờ; đề xuất và thử đúng giới hạn `mo_thu.py` → `data/tang_truong/<ddmm>.md` | 15:30 |
 | Script (task Windows, 0 lượt AI) | Mọi việc lặp lại | mục 3 |
 
 Tên phòng cũ gặp trong code hay báo cáo cũ (Trưởng ca, Kỹ thuật, Sức khoẻ nick → Vận hành; Nghiên cứu, Tối ưu, Nội dung → Tăng trưởng).
@@ -39,13 +39,14 @@ Tên phòng cũ gặp trong code hay báo cáo cũ (Trưởng ca, Kỹ thuật, 
 | 16:30 | Đổi hồ sơ nick mới |
 | 18:30 | Tìm kênh |
 | 20:00 | Cập nhật trọng số chủ đề |
-| 22:30 | Gemini xem video + tự lướt từ video đang nổ (`luot_no.py`) + tự chọn 1 ngách đào thêm (`mo_rong.py`) |
+| 22:30 | Gemini xem video + tự lướt từ video đang nổ (`luot_no.py`) + tự chọn tối đa 1 ngách (`mo_rong.py`) khi đã kiểm hết lượt trước |
 
 **Lặp:** kho chung 30 phút (06–24h) · tự xử lý khi đèn đỏ 30 phút (`tu_xu_ly.py`: đỏ 2 lần liền → gọi AI, ≤3 lần/ngày/máy) · canh đăng bài 5 phút (báo điện thoại; tự cứu proxy YouTube, `cuu_proxy_yt.py`) · canh app, thư ký, đăng bù (08–22h) mỗi giờ · nhập nick mới 08:00 và 20:00 · canh nick kẹt 2 giờ (07–23h).
 **Chủ nhật:** 00:30 soi toàn bộ Studio · 04:30 dọn rác (chỉ chuyển vào lưu trữ) · 15:10 dọn cache trình duyệt (thêm thứ Tư 15:10).
 M2 lệch vài phút tới 20 phút (`lech_may`). M1 có thêm việc thử nghiệm riêng: xem `Get-ScheduledTask`; lời dặn từng việc: tìm tên trong `tasks/cu/`.
 
-**Vòng nghiên cứu:** 22:30 máy chọn chỗ đào → Gemini tìm kênh → người dùng bấm Dùng/Bỏ → 15:30 Claude phản biện → web đếm nick đang dùng có lên không.
+**Vòng nghiên cứu** nằm ở Nghiên cứu → Gemini → Sổ phản biện. Một mã cho mỗi lần tìm, dùng chung giữa hai máy. Giữ riêng ba kết quả đáng nghiên cứu tiếp, dừng và chưa rõ. Hướng được chọn có thể đi vào lượt tìm mới. Người dùng vẫn quyết định dùng kênh. Cách chấm trong `tac_vu_ai/phong-nghien-cuu.md` mục 6.
+Khi còn việc chưa kiểm, chưa chạy xong hoặc sổ bị lỗi, cả ba luồng tự tìm đêm đều nhường lượt. Việc đã giao vẫn được xử lý. Số nick có tăng chỉ tính trên nick đủ hai mốc và không chứng minh tác dụng của nguồn.
 
 ## 3b. 5 chỉ số chính (đề xuất nào cũng phải nói nó đẩy chỉ số nào)
 1. **Nick đủ 1.000 follow** (tổng, +mới)
@@ -63,4 +64,4 @@ M2 lệch vài phút tới 20 phút (`lech_may`). M1 có thêm việc thử nghi
 - Nghẽn thật hiện nay là tải video từ YouTube (skill `references/05_su_co.md`).
 
 ## 6. Việc đang mở
-Web "Cần quyết" (`cho_duyet.py`) và cuối `tasks/todo.md`.
+Web Công việc tổng hợp hai máy, mục Cần quyết chỉ dành cho lựa chọn của chủ. Sổ bàn giao gốc nằm tại máy nhận việc. Lịch và thẩm quyền xem `CLAUDE.md`.

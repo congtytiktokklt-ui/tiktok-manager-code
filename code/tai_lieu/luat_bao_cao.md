@@ -15,7 +15,9 @@ Kết luận trước. Mỗi vấn đề 1 dòng: chuyện gì / máy đã làm 
 - **quyet** = người dùng phải chọn hoặc làm tay. **theo_doi** = AI đang lo / đang thử, luôn kèm hạn. Việc AI tự làm được không đưa vào "quyet".
 - **Hết là đóng NGAY** trong phiên đó: làm xong, họ đã quyết, hoặc sự cố tự khỏi.
 
-## 4. (bỏ: tin nhắn sáng/tối, báo cáo tuần/tháng — người dùng bỏ 12/12)
+## 4. Nghiệm thu
+- Việc trong sổ chờ kiểm phải có nguồn đọc lại và người kiểm khác người làm. Chưa có lượt đo sau sửa thì vẫn chờ kiểm. Không coi báo cáo của chính phiên làm là xác nhận độc lập.
+- Đếm riêng lượt tìm, mã kênh khác nhau, kênh được duyệt và nick đủ mốc. Số đo lỗi khác số không đạt. Khi một đợt đã khép lại, chưa đủ bằng chứng cũng là kết quả, không được tự dùng nó để mở rộng.
 
 ## 5. Kiểm kỹ trước khi kết luận
 Rút từ lỗi thật. Áp cho mọi phiên, nhất là phiên tự động và thí nghiệm.

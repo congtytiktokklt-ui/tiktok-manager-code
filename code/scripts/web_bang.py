@@ -1298,7 +1298,7 @@ class XuLy(BaseHTTPRequestHandler):
                 return self._gui(200, wc.trang(self._qua_net()))
             if u.path == "/chat/api/ds": return self._gui(200, json.dumps(wc.danh_sach(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
             q = parse_qs(u.query); tu = q.get("tu", [""])[0]; wc._xem[q.get("id", [""])[0]] = time.time()   # 20/12: tu = dien thoai da co bao nhieu tin → chi tra phan moi
-            return self._gui(200, json.dumps(wc.tra_cuoc(q.get("id", [""])[0], int(tu) if tu.isdigit() else None), ensure_ascii=False).encode(), "application/json; charset=utf-8")
+            return self._gui(200, json.dumps(wc.cho_doi(q.get("id", [""])[0], int(tu) if tu.isdigit() else None, q.get("dau", [""])[0]), ensure_ascii=False).encode(), "application/json; charset=utf-8")
         if u.path in ("/man-hinh", "/man-hinh.jpg", "/man-hinh/ds-profile", "/man-hinh/profile.jpg", "/man-hinh/so-man") or u.path in __import__("web_man_hinh").DUONG_PWA:
             import web_man_hinh as wm
             if u.path in wm.DUONG_PWA: return self._gui(200, wm.tep_pwa(u.path), wm.DUONG_PWA[u.path])

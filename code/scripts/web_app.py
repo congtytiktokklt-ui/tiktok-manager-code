@@ -156,7 +156,11 @@ document.addEventListener('toggle',e=>{const d=e.target;if(d.tagName!=='DETAILS'
 (()=>{const T=[...document.querySelectorAll('nav.tab a')],on=T.find(a=>a.classList.contains('on')),dat=x=>T.forEach(a=>a.classList.toggle('on',a===x));
  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||e.defaultPrevented||e.ctrlKey||e.metaKey||e.button||a.target||a.origin!==location.origin||a.getAttribute('href')[0]==='#')return;
   document.body.classList.add('dang-di');setTimeout(()=>document.body.classList.remove('dang-di'),8000);if(T.includes(a))dat(a)});
- addEventListener('pageshow',()=>{document.body.classList.remove('dang-di');dat(on)})})();
+ addEventListener('pageshow',()=>{document.body.classList.remove('dang-di');dat(on)});
+ // 02/01: tai san 4 tab + nut chat khi vua mo trang va khi nguoi dung cham man hinh; link khac thi tai ngay luc ngon tay cham (truoc khi nhac tay)
+ const sw=navigator.serviceWorker,pf=a=>{try{sw.controller&&sw.controller.postMessage({pf:a.href.split('#')[0]})}catch(x){}};let am=0;
+ const nong=()=>{if(document.hidden||Date.now()-am<45000||navigator.connection?.saveData)return;am=Date.now();[...T,...document.querySelectorAll('.nc a')].forEach(a=>{if(a!==on&&!a.classList.contains('on'))pf(a)})};
+ if(sw){setTimeout(nong,1200);document.addEventListener('pointerdown',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a&&!a.target&&a.origin===location.origin&&a.getAttribute('href')[0]!=='#')pf(a);nong()},{passive:true})}})();
 """
 
 

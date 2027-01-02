@@ -3,8 +3,8 @@
 Máy tự viết (`scripts/ket_qua_tu_lam.py`), đừng sửa tay. ĐỌC TRƯỚC KHI CHỌN PHIM GỐC.
 Tỉ lệ = lượt xem ở lần đo đầu tiên sau 24 giờ chia cho mức thường của chính nick đó ở cùng tuổi bài. Trên 1 là thắng.
 
-**Tổng:** 5/20 bài hơn mức thường của nick, bài đứng giữa đạt 51%.
-- Từ 2 phút: 3/4 bài hơn mức thường, bài giữa 137% (ít bài, mới là dấu hiệu).
+**Tổng:** 6/22 bài hơn mức thường của nick, bài đứng giữa đạt 51%.
+- Từ 2 phút: 4/6 bài hơn mức thường, bài giữa 116% (ít bài, mới là dấu hiệu).
 - Dưới 2 phút: 2/16 bài hơn mức thường, bài giữa 35%.
 
 | Tỉ lệ | Nick | Dài | Xem / mức thường | Tên bài | Phim gốc |
@@ -14,6 +14,7 @@ Tỉ lệ = lượt xem ở lần đo đầu tiên sau 24 giờ chia cho mức t
 | 1.5 | #333 | 273s | 2.603 / 1.734 | One man, one year, one hidden house |  |
 | 1.38 | #457 | 62s | 628 / 456 | The diver came for bodies. A hand grabbed back. |  |
 | 1.24 | #885 | 239s | 391 / 316 | She cleaned their house for free. Then she got this text. | https://www.youtube.com/watch?v=r3RpDa_hu2Y |
+| 1.07 | #133 | 276s | 274 / 256 | He went out alone in this (Part 2) | https://www.youtube.com/watch?v=Kq8mtJKizCo |
 | 0.93 | #504 | 123s | 834 / 894 | He can't see anything (Part 1) |  |
 | 0.85 | #127 | 68s | 614 / 720 | In my town, broken promises make you shrink. |  |
 | 0.69 | #296 | 64s | 1.123 / 1.638 | He stole a tank. Nobody could stop him. |  |
@@ -21,6 +22,7 @@ Tỉ lệ = lượt xem ở lần đo đầu tiên sau 24 giờ chia cho mức t
 | 0.52 | #40 | 82s | 55 / 106 | This is a dog | https://www.youtube.com/watch?v=L4gSiDzyoXs |
 | 0.49 | #250 | 72s | 522 / 1.068 | Only his head was above water | https://www.youtube.com/watch?v=JA00x-flCZg |
 | 0.46 | #504 | 80s | 411 / 894 | He's not out yet (Part 2) |  |
+| 0.32 | #29 | 218s | 414 / 1.277 | He built a log cabin on a dead tree. Then he lit a stove inside. | https://www.youtube.com/watch?v=yVrf7jXiC9s |
 | 0.25 | #226 | 62s | 739 / 3.009 | One storm could have knocked over this skyscraper. |  |
 | 0.22 | #457 | 63s | 101 / 456 | The day a whole lake went down the drain. |  |
 | 0.16 | #74 | 68s | 782 / 4.926 | Cuba, 1962 and 2026 |  |

@@ -57,5 +57,17 @@ class T(unittest.TestCase):
             threading.Timer(0.3, lambda: hinh.__setitem__(0, b"B")).start(); self.assertEqual(wm.khung_hinh("1", "1080", ma, cho=3), b"B")
         wm._nho.clear()
 
+    def test_chat_cho_doi(self):
+        """02/01: cuoc dang chay thi giu lai toi khi co chu moi; cuoc da xong thi tra ngay."""
+        import time, web_chat as wc
+        c = {"id": "x", "tin": [{"ai": "ban", "chu": "a", "xong": True}, {"ai": "ai", "chu": "b"}]}
+        with patch.dict(wc._cuoc, {"x": c}), patch.object(wc, "_ghi", lambda c: None):
+            with patch.object(wc, "_chay", {"x": 1}):
+                a = wc.cho_doi("x", None, ""); self.assertEqual(a["tin"][1]["chu"], "b")
+                t = time.time(); self.assertEqual(wc.cho_doi("x", 1, a["dau"], cho=0.5)["dau"], a["dau"]); self.assertGreaterEqual(time.time() - t, 0.5)
+                threading.Timer(0.3, lambda: c["tin"][1].update(chu="b c")).start(); t = time.time()
+                b = wc.cho_doi("x", 1, a["dau"], cho=5); self.assertEqual(b["tin"][0]["chu"], "b c"); self.assertLess(time.time() - t, 1.5)
+            c["tin"][1]["xong"] = True; d = wc.tra_cuoc("x")["dau"]; t = time.time(); wc.cho_doi("x", 1, d, cho=5); self.assertLess(time.time() - t, 0.5)
+
 
 if __name__ == "__main__": unittest.main()

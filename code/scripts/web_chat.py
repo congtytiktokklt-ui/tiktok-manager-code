@@ -12,6 +12,7 @@ Chi ADMIN (vao tu Internet) — gate o web_bang.py. Luu gon: data/web_chat/<id>.
 from __future__ import annotations
 
 import glob
+import hashlib
 import re
 import json
 import os
@@ -467,11 +468,21 @@ def tra_cuoc(cid: str, tu: int | None = None) -> dict:
         c["vi_tri"] = list(_doi).index(cid) + 1 if cid in _doi else None
         c["so_chay"] = len(_chay)
         c["toi_da"] = TOI_DA_CHAY
+    c["dau"] = hashlib.md5(json.dumps([c, dang], sort_keys=True).encode()).hexdigest()[:16]
     tin = c.get("tin") or []
     c["dang_chay"] = dang; c["bay_gio"] = time.time(); c["tong"] = len(tin)
     if tu is not None and 0 <= tu <= len(tin): c["tu"] = tu; c["tin"] = tin[tu:]
     else: c["tu"] = 0
     return c
+
+
+def cho_doi(cid: str, tu: int | None, dau: str, cho: float = 12) -> dict:
+    """02/01: cuoc dang chay thi giu lai toi khi co chu moi roi tra ngay (truoc: dien thoai 1 giay hoi 1 lan). dau = ma ban dien thoai dang co."""
+    het = time.time() + cho
+    while True:
+        c = tra_cuoc(cid, tu)
+        if c["dau"] != dau or not (c["dang_chay"] or c["vi_tri"]) or time.time() >= het: return c
+        time.sleep(0.25)
 
 
 # ---------- trang (khung app chung — web_app.khung) ----------
@@ -567,16 +578,16 @@ function veDs(){if(cid)return;clearTimeout(hen);fetch(G+'/chat/api/ds',{cache:'n
  $('#taiChat').textContent=so+'/'+TOI_DA_CHAT+' cuộc đang chạy'+(cho?' · '+cho+' đang chờ':'');
  noi.innerHTML=(L.length?'':'<div class="nho" style="padding:8px 4px">Chưa có cuộc chat nào. Gõ bên dưới để bắt đầu.</div>')+
  nhomDs(L)}).catch(()=>{if(!cid)$('#taiChat').textContent='Chưa tải được danh sách. Đang thử lại…'}).finally(()=>{if(!cid)hen=setTimeout(veDs,10000)})}
-let lanTai=0;
+let lanTai=0,dauCuoc='';
 function tai(){if(!cid)return;const lan=++lanTai;clearTimeout(hen);const tu=Math.max(0,ds.length-1);
- fetch(G+'/chat/api/cuoc?id='+cid+'&tu='+tu,{cache:'no-store'}).then(r=>r.json()).then(c=>{if(lan!==lanTai)return;if(c.bay_gio)lech=Date.now()/1000-c.bay_gio;
+ fetch(G+'/chat/api/cuoc?id='+cid+'&tu='+tu+'&dau='+dauCuoc,{cache:'no-store'}).then(r=>r.json()).then(c=>{if(lan!==lanTai)return;dauCuoc=c.dau||'';if(c.bay_gio)lech=Date.now()/1000-c.bay_gio;
   if(typeof c.tu==='number'&&c.tu<=ds.length){ds.length=c.tu;ds.push(...(c.tin||[]))}else ds=c.tin||[];
   const truoc=chay;chay=!!(c.dang_chay||c.vi_tri);ve(c.cho,c.vi_tri);
   $('#taiChat').textContent=c.vi_tri?'Đang chờ lượt số '+c.vi_tri+' · '+c.so_chay+'/'+c.toi_da+' cuộc đang chạy':'';
   o.placeholder=chay?'Nhắn thêm, tự gửi khi đến lượt':'Nhắn Claude…';
   if(truoc&&!chay)hanMuc(1);
   if(truoc&&!chay&&document.hidden)document.title='✅ Claude xong';
-  hen=setTimeout(tai,c.vi_tri?3000:chay?1000:6000)}).catch(()=>{if(lan===lanTai){$('#taiChat').textContent='Mất kết nối, đang thử lại…';hen=setTimeout(tai,3000)}})}
+  hen=setTimeout(tai,chay?(c.dau?200:1000):6000)}).catch(()=>{if(lan===lanTai){$('#taiChat').textContent='Mất kết nối, đang thử lại…';hen=setTimeout(tai,3000)}})}
 function mo(){$('#moi').hidden=!cid;if(cid)tai();else veDs()}
 function goi(u,b){return fetch(G+u,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(b)})}
 // 25/12: gui anh. Thu nho ngay tren dien thoai, tai len lien, bam Gui thi cho anh len du

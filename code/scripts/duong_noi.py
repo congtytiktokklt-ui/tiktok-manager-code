@@ -13,8 +13,7 @@ DOC = frozenset(('/api/may','/api/cum','/api/kenh','/api/tom-tat',
 def lay(dia_chi, duong, cho, tieu_de=None):
     rq = urllib.request.Request(f"http://{dia_chi}{duong}", headers=dict(tieu_de or {}))
     doc = duong in DOC
-    if doc:
-        rq.add_header("Accept-Encoding", "gzip")
+    rq.add_header("Accept-Encoding", "gzip")   # 02/01: moi duong (truoc chi DOC); hai may noi vong Hong Kong, 46 KB mat 0,4 giay
     han = time.monotonic() + cho
     for lan in range(2):
         try:

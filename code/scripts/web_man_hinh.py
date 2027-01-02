@@ -126,12 +126,18 @@ SW = """const C='app-v4';
 self.addEventListener('install',e=>self.skipWaiting());
 self.addEventListener('activate',e=>e.waitUntil((async()=>{const k=(await caches.keys()).filter(x=>x!==C);await Promise.all(k.map(x=>caches.delete(x)));await self.clients.claim();
  if(k.length)for(const w of await self.clients.matchAll({type:'window'}))if(!/chat|quyen|man-hinh|lenh/.test(new URL(w.url).pathname))w.navigate(w.url).catch(()=>{})})()));
+// 02/01: trang tai san (web_app.JS_CHUNG bao khi ngon tay cham man hinh) → bam tab la hien ngay. Chi nam trong bo nho, qua 60 giay thi bo; keo tai lai luon lay moi
+const P=new Map();
+self.addEventListener('message',e=>{const u=e.data&&e.data.pf;if(typeof u!=='string'||new URL(u).origin!==location.origin)return;const x=P.get(u);if(x&&Date.now()-x.t<45000)return;
+ const h=fetch(u).then(r=>r.ok&&!r.redirected&&(r.headers.get('content-type')||'').includes('text/html')?r:null).catch(()=>null);
+ P.delete(u);P.set(u,{t:Date.now(),h});if(P.size>12)P.delete(P.keys().next().value);e.waitUntil(h)});
+function lay(rq){const x=P.get(rq.url);P.delete(rq.url);return x&&Date.now()-x.t<60000&&!/reload|no-cache/.test(rq.cache)?x.h.then(r=>r||fetch(rq)):fetch(rq)}
 function luu(rq,r){if(r.redirected||r.type==='opaqueredirect'){caches.delete(C);return r}
  if(r.ok&&(r.headers.get('content-type')||'').includes('text/html')){const r2=r.clone();caches.open(C).then(c=>c.put(rq,r2)).catch(()=>{})}return r}
 const HONG='<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><body style="font:17px system-ui;text-align:center;padding:30vh 24px 0;color:#334155"><p>Chưa vào được web. Kiểm tra mạng rồi thử lại.<p><button onclick="location.reload()" style="font:600 16px system-ui;padding:12px 22px;border:0;border-radius:10px;background:#0b6b5c;color:#fff">Thử lại</button>';
 self.addEventListener('fetch',e=>{const rq=e.request,u=new URL(rq.url);
  if(rq.method!=='GET'||rq.mode!=='navigate'||u.origin!==location.origin)return;
- const mang=fetch(rq).then(r=>luu(rq,r)),cu=()=>caches.match(rq);e.waitUntil(mang.catch(()=>{}));
+ const mang=lay(rq).then(r=>luu(rq,r)),cu=()=>caches.match(rq);e.waitUntil(mang.catch(()=>{}));
  e.respondWith(Promise.race([mang,new Promise(x=>setTimeout(x,6000)).then(cu)]).then(r=>r||mang).catch(()=>cu().then(c=>c||new Response(HONG,{headers:{'Content-Type':'text/html; charset=utf-8'}}))))});
 self.addEventListener('push',e=>{let d={};try{d=e.data.json()}catch(x){}
  e.waitUntil(self.registration.showNotification(d.t||'TikTok',{body:d.n||'',icon:'/icon-192.png',badge:'/icon-192.png',data:d.u||'/app',lang:'vi',...(d.l?{timestamp:d.l}:{}),...(d.k?{tag:d.k,renotify:true}:{})}))});

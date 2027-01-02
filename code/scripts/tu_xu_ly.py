@@ -141,7 +141,13 @@ def kiem_lai(d, moc):
         if k.get("luc") != moc: return
         ds = {x["nhom"] + "|" + x["ten"].split(" (")[0]: x["trang_thai"] for x in k["muc"]}
     except (OSError, KeyError, TypeError, ValueError): return
+    from dieu_phoi_viec import doc as doc_ngoai, DATA, kiem_task
+    try: task = doc_ngoai(DATA/"cong_ty/so_lieu.json", {})
+    except (OSError, ValueError): task = {}
     for v in d["viec"]:
+        if v["tt"] == "da_sua" and v["khoa"].startswith("Task|"):
+            kiem_task(v, task)
+            continue
         if v["tt"] != "da_sua" or not 0 < luc - v["xong"] < 86400: continue
         tt = ds.get(v["khoa"])
         if tt in ("ok", "loi", "nghi"):
@@ -218,7 +224,7 @@ def main() -> int:
         import gemini_youtube
         if x := gemini_youtube.noi_viec_dut(True): print(x)
     except Exception as loi: print("noi_viec_dut lỗi:", repr(loi)[:200])
-    if khoa:
+    if khoa and not ly:
         import gpt_chu_dong as cd
         v = d["do"][khoa]; ma = f"x{dt.datetime.now():%d%m_%H%M}"
         de = cd.soan("loi", {**v, "truoc": [x["tt"] for x in d["viec"] if x["khoa"] == khoa]})

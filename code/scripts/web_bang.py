@@ -1169,7 +1169,7 @@ class XuLy(BaseHTTPRequestHandler):
                 con += ("?" + u.query) if u.query else ""
                 cp = "/" + (phan[1] if len(phan) > 1 else "")   # 16/12 audit: kiem quyen LAI sau khi bo tien to /may/<ma>
                 # 23/12: /may/M2/may/M1/quyen va /may/M2//quyen lot qua (may kia chuyen tiep nguoc, coi la noi bo) → chi cho duong sach
-                if cp.startswith(("//", "/may/")) or cp.startswith("/api/") or cp == "/tom-tat" or (cp in ("/quyen", "/quyen-so") and self._vai != "chu"):
+                if cp.startswith(("//", "/may/")) or cp.startswith("/api/") or cp == "/tom-tat" or (cp in ("/quyen", "/quyen-so", "/app/api/cong-viec") and self._vai != "chu"):
                     return self._gui(403, b"403", "text/plain")   # truoc: /may/M1/api/dang-ky, /may/M2/quyen lot qua
                 if cp in DUONG_WEB_CU: return self._chuyen("/app")
                 if ma != toi:
@@ -1219,8 +1219,11 @@ class XuLy(BaseHTTPRequestHandler):
             import web_chat_gemini as wg
             if u.path == "/nghien-cuu/chat": return self._gui(200, wg.trang(net))
             return self._gui(200, json.dumps(wg.api(u.path[len(wg.API):], {k: v[0] for k, v in parse_qs(u.query).items()}), ensure_ascii=False).encode(), "application/json; charset=utf-8")
-        if u.path in ("/app/api/nang-cap", "/app/api/nang-cap-anh"):   # 25/12: ban nang cap may tu soan dem — chi admin
+        if u.path in ("/app/api/nang-cap", "/app/api/nang-cap-anh", "/app/api/cong-viec"):   # 25/12: ban nang cap may tu soan dem — chi admin
             if self._qua_net() and getattr(self, "_vai", None) != "chu": return self._gui(403, b"403", "text/plain")
+            if u.path == "/app/api/cong-viec":
+                import dieu_phoi_viec
+                return self._gui(200, json.dumps(dieu_phoi_viec.bang(an_nhay_cam), ensure_ascii=False).encode(), "application/json; charset=utf-8")
             import nang_cap
             if u.path == "/app/api/nang-cap": return self._gui(200, json.dumps(nang_cap.cho_web(), ensure_ascii=False).encode(), "application/json; charset=utf-8")
             q = parse_qs(u.query); b = nang_cap.anh(q.get("ma", [""])[0], q.get("ten", [""])[0])

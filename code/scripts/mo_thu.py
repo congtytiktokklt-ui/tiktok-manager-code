@@ -42,7 +42,9 @@ def kiem_de(x):
     if type(x.get("so_ngay")) is not int or not NGAY[0] <= x["so_ngay"] <= NGAY[1]: return f"số ngày phải từ {NGAY[0]} tới {NGAY[1]}"
     if len(str(x.get("vi_sao") or "")) < 40: return "thiếu lý do có số"
     if tu_mo(): return "đang có một thử nghiệm tự mở chưa xong"
-    chay = [t["ma"] for t in so.doc()[0] if not t["da_chot"]]
+    ds, hong = so.doc()
+    if hong: return "chưa đọc đủ danh sách thử nghiệm"
+    chay = [t["ma"] for t in ds if not t["da_chot"]]
     if len(chay) >= CUNG_LUC: return f"máy đang chạy đủ {CUNG_LUC} thử nghiệm: {', '.join(chay)}"
     if os.path.exists(tep(x["ma"])): return "mã này đã dùng"
     return None
@@ -147,6 +149,13 @@ def dung(ma, ly_do, chot, that):
     p = tep(ma); d = doc(p, {})
     if not d.get("tu_mo"): print("không phải thử nghiệm tự mở"); return
     if chot == "da_chot_thang":   # thang: 100 nick thu giu cach moi; nhan rong them phai hoi nguoi dung
+        import so_thi_nghiem as so
+        bao = so.bang()
+        r = next((x for x in bao["ds"] if x["ma"]==ma and not x.get("da_chot")), None)
+        if (bao.get("hong") or not r or not r.get("den_han") or r.get("ket_luan")!="thang"
+                or r.get("con_thieu") or r.get("trung") or not any(c.isdigit() for c in ly_do)):
+            print("Chưa thể ghi thắng. Kiểm ngày chốt, mẫu, giao nhóm, số liệu và lý do có số.")
+            return False
         print("ghi thắng, nhóm thử giữ cách mới" if that else "THỬ: sẽ ghi thắng")
         if that: d.update(trang_thai=chot, chot_luc=f"{dt.datetime.now():%Y-%m-%d %H:%M}", ly_do_dung=ly_do); ghi(p, d)
         return
@@ -196,7 +205,7 @@ if __name__ == "__main__":
     elif a[:1] == ["dung"]:
         chot = a[a.index("--chot") + 1] if "--chot" in a else "da_chot_bo"
         if chot not in ("da_chot_bo", "da_chot_ngang", "da_chot_thang", "da_chot_chua_ro"): sys.exit("--chot sai")
-        dung(a[1], a[2], chot, that)
+        if dung(a[1], a[2], chot, that) is False: sys.exit(2)
     else:
         for p, d in tu_mo(): print(os.path.basename(p), d["trang_thai"], d["ten"], "| chấm", d["so_ket_qua"], "| còn nợ", d.get("con_no") or 0)
         if not tu_mo(): print("chưa có thử nghiệm AI tự mở")

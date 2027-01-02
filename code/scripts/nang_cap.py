@@ -105,8 +105,8 @@ def loi_nhac(thu: str) -> str:
     bo_nho = os.path.join(os.path.expanduser("~"), ".claude", "projects", re.sub(r"[^A-Za-z0-9]", "-", DA), "memory", "MEMORY.md")
     return ("Bạn là người nâng cấp web và công cụ của dự án này. Phiên này MÁY TỰ CHẠY lúc đêm, không có người trả lời câu hỏi.\n"
             f"Đang ở BẢN NHÁP {thu} (mã riêng; thư mục data là lối tắt tới số thật nên CHỈ ĐỌC data). Đọc GOI.md, rồi đọc {bo_nho} để biết sở thích và quyết định cũ của người dùng.\n"
-            "Mục tiêu: chọn ĐÚNG MỘT điểm đáng sửa nhất rồi làm trọn vẹn. Ưu tiên: (1) điều người dùng chê hoặc phải nhắc nhiều lần, (2) việc họ phải làm tay hoặc khó làm từ điện thoại, "
-            "(3) lỗi lặp mà máy có thể tự tránh. Đọc mã để chắc điều đó CHƯA được sửa. Bỏ/gọn trước, thêm sau. Người dùng không biết code, xem web trên điện thoại.\n"
+            "Chọn tối đa một vấn đề đã tái hiện. Ưu tiên mất dữ liệu, quyết định sai, lỗi lặp rồi việc người dùng phải làm tay. Không đủ bằng chứng thì bỏ lượt theo mẫu bên dưới. "
+            "Đối chiếu mã hiện tại, thử bác bỏ nguyên nhân trước khi xem đề xuất. Chọn một chỉ số, ghi số trước và sau trên cùng tình huống. Kiểm cả khi thiếu số. Bỏ/gọn trước, thêm sau. Người dùng xem bằng điện thoại.\n"
             f"Giới hạn cứng (máy kiểm, sai là bỏ cả bản): chỉ sửa trong scripts/, tối đa {TRAN_TEP} tệp và {TRAN_DONG} dòng, không xoá tệp, không đụng: {', '.join(web_chat.TEP_CAM)}. "
             "Không thêm thư viện ngoài. Không đổi luật vận hành (đổi kênh, bật/tắt lịch, số bài, ngưỡng, thí nghiệm). Không chạy lệnh có --that, không ghi vào data, không sửa thư mục dự án thật. "
             "Không thêm cách vượt kiểm tra \"không phải robot\". Giữ kiểu viết của mã xung quanh, comment tiếng Việt không dấu.\n"
@@ -114,7 +114,7 @@ def loi_nhac(thu: str) -> str:
             "Ghi cách thử và kết quả quan sát vào trường thu_nghiem trong KET_QUA.json. Không bấm nút ghi thật. "
             "Phải có bài test cho phần mới (scripts/test_*.py). Tự chạy: test liên quan và `py -X utf8 scripts/thu_web.py --luot=8 <trang đã sửa>`, xem ảnh trong data/thu_web_8 bằng Read.\n"
             "Xong thì ghi KET_QUA.json ở gốc bản nháp, UTF-8, tiếng Việt có dấu, đơn giản, không tên tệp hay thuật ngữ code: "
-            '{"ten": "<≤60 chữ, đổi gì>", "vi_sao": "<≤200 chữ, dựa trên câu nào của người dùng hoặc số nào>", "truoc": "<1 câu>", "sau": "<1 câu>", "rui_ro": "<1 câu>", "trang": "</đường dẫn trang web đổi, hoặc rỗng>", "thu_nghiem":"<thao tác và kết quả>"}\n'
+            '{"ten": "<≤60 chữ, đổi gì>", "vi_sao": "<≤200 chữ, dựa trên câu nào của người dùng hoặc số nào>", "truoc": "<1 câu>", "sau": "<1 câu>", "rui_ro": "<1 câu>", "trang": "</đường dẫn trang web đổi, hoặc rỗng>", "thu_nghiem":"<thao tác và kết quả>", "do_lai":"<chỉ số kiểm sau 24 giờ, nguồn, ngưỡng và cách quay lại>"}\n'
             'Nếu không có điểm nào đáng làm: ghi {"khong": "<lý do>"} và không sửa gì. Không làm cho có.')
 
 
@@ -310,6 +310,7 @@ def thieu_bang_chung(ma, thu, kq):
     if not any(k.startswith("scripts/test_") and k.endswith(".py") for k in doi):
         loi.append("thiếu bài kiểm thử mới hoặc cập nhật cho thay đổi này")
     if len(kq.get("thu_nghiem", "")) < 15: loi.append("thiếu cách thử và kết quả quan sát")
+    if not isinstance(kq.get("do_lai"), str) or len(kq["do_lai"].strip()) < 20: loi.append("thiếu kế hoạch đo lại và điều kiện quay lui")
     return loi
 
 
@@ -320,8 +321,8 @@ def dem(that: bool) -> int:
     ly = f"đang có {len(cho)} bản chờ bạn xem" if len(cho) >= TRAN_CHO else ""
     if any(v["tt"] == "lam" and time.time() - v["luc"] < 4 * 3600 for v in doc()["ds"]): ly = "đang soạn 1 bản"
     import gpt_chu_dong as cd
-    de = cd.soan("nhap") if that and not ly else {}
     if not ly: ly = cho_luot() if that else tu_xu_ly.du_luot()
+    de = cd.soan("nhap") if that and not ly else {}
     if ly and de.get("ham"): print("Giữ bản ChatGPT chờ Claude phản biện", flush=True)
     print(f"{dt.datetime.now():%d/%m %H:%M} tự nâng cấp: " + (("bỏ lượt: " + ly) if ly else "làm"), flush=True)
     if not that: print(goi()[:6000]); return 0
@@ -353,7 +354,7 @@ def dem(that: bool) -> int:
             p = os.path.join(KHO, ma, "moi", k); os.makedirs(os.path.dirname(p), exist_ok=True); shutil.copy2(os.path.join(thu, k), p)
         co = chup(ma, kq.get("trang", ""))
         luu(ma, tt="cho", tep=doi, dong=dong, anh=co, gpt=gpt, phan_bien=kq.get("phan_bien") if nhac_gpt else None,
-            **{k: kq.get(k, "") for k in ("ten", "vi_sao", "truoc", "sau", "rui_ro", "trang", "thu_nghiem")})
+            **{k: kq.get(k, "") for k in ("ten", "vi_sao", "truoc", "sau", "rui_ro", "trang", "thu_nghiem", "do_lai")})
         cho_duyet.dat_viec("nang_cap_" + ma, viec="Bản nâng cấp mới: " + kq["ten"], de_xuat=kq.get("vi_sao", ""), nc=ma, loai="quyet")
         print("ĐẠT, đã đưa vào Cần quyết", doi); return 0
     except Exception as loi:
@@ -485,7 +486,7 @@ def bam(ma: str, dong_y: bool, ghi: str = "", lui: bool = False) -> dict:
 
 def cho_web() -> dict:
     """{ma: the cho xem} + cac ban da ap (de quay lai)."""
-    ds = doc()["ds"]; k = ("ma", "ten", "vi_sao", "truoc", "sau", "rui_ro", "anh", "tt", "ly_do", "gpt", "thu_nghiem", "tac_gia", "phan_bien")
+    ds = doc()["ds"]; k = ("ma", "ten", "vi_sao", "truoc", "sau", "rui_ro", "anh", "tt", "ly_do", "gpt", "thu_nghiem", "do_lai", "tac_gia", "phan_bien")
     ra = [{**{x: v.get(x) for x in k}, "luc": dt.datetime.fromtimestamp(v.get("ap_luc") or v["luc"]).strftime("%d/%m %H:%M"), "tt_chu": TT.get(v["tt"], "")} for v in ds[:15]]
     return {"cho": {v["ma"]: v for v in ra if v["tt"] == "cho"}, "qua": [v for v in ra if v["tt"] not in ("cho", "lam")][:8]}
 

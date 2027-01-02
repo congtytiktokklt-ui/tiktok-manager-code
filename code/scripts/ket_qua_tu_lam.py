@@ -5,7 +5,7 @@ Vong: dang → do 3 gio/lan → cham o moc 24 gio so voi MUC THUONG cua chinh ni
 
     py -X utf8 scripts/ket_qua_tu_lam.py            # THU: in bang cham tu so da co
     py -X utf8 scripts/ket_qua_tu_lam.py --that     # doc so xem moi, ghi so
-Cham: lan do DAU TIEN sau 24 gio (chia view_24h) hoac sau 48 gio (chia view_48h), muc thuong = giua 20 bai gan nhat KHONG tu lam cua nick, trong kho_video.
+Cham rieng 24-<27h va 48-<51h (1 chu ky do 3 gio). Chi dung nhom 24h trong bang hoc.
 Duoi 24 gio thi chua cham. Duoi IT bai thi chi la dau hieu, khong ket luan.
 """
 import collections, json, os, statistics as st, sys, time
@@ -41,27 +41,40 @@ def muc_thuong(nick, tu_lam: set) -> dict:
     return ra
 
 
-def cham(b: dict | None, muc: dict | None) -> dict | None:
-    """{xem, gio, thuong, ti} o moc dau tien sau 24 gio. ti None = nick chua du 10 bai cu de so. None = chua toi 24 gio."""
-    d = next((x for x in (b or {}).get("do") or [] if x[0] >= 24), None)
+def cham(b, muc, moc=24):
+    """Khong lay so o tuoi muon de thay so chua do. Khong noi suy."""
+    ds = (b or {}).get("do") or []
+    d = min((x for x in ds if moc <= x[0] < moc+3),key=lambda x:x[0],default=None)
     if not d: return None
-    m = ((muc or {}).get("24" if d[0] < 48 else "48") or [None])[0]
-    return {"xem": d[1], "gio": round(d[0]), "thuong": round(m) if m else None, "ti": round(d[1] / m, 2) if m else None}
+    m = ((muc or {}).get(str(moc)) or [None])[0]
+    return dict(xem=d[1],gio=d[0],thuong=m,ti=round(d[1]/m,4) if m and m>0 else None)
 
 
-def them_kq(hen: list) -> dict:
-    """Gan kq + so xem moi nhat vao tung bai da len (video_tu_lam.da_hen), tra tong. Doc tep, khong goi app."""
-    s, muc = _doc(DO, {}), _doc(MUC, {}); ti = []
+def them_kq(hen: list, nay=None) -> dict:
+    s, muc = _doc(DO, {}), _doc(MUC, {})
+    nay = time.time() if nay is None else nay
+    ti=[]; doi=tre=thieu=0
     for x in hen:
-        b = (s.get("bai") or {}).get(str(x.get("bai")))
-        if x["tt"] != "len" or not b: continue
-        if b.get("do"): x["xem"] = b["do"][-1][1]
-        x["giay"] = x.get("giay") or b.get("giay"); k = cham(b, muc.get(str(x["nick"])))
-        if k: x["kq"] = k
-        if k and k["ti"] is not None: ti.append((k["ti"], x.get("giay") or 0))
-    nhom = lambda ds: {"n": len(ds), "hon": sum(t > 1 for t in ds), "giua": round(st.median(ds), 2) if ds else None}
-    return {"luc": s.get("luc"), **nhom([t for t, _ in ti]), "dai": nhom([t for t, g in ti if g >= DAI]), "ngan": nhom([t for t, g in ti if 0 < g < DAI]),
-            "doi": sum(x["tt"] == "len" and not x.get("kq") for x in hen)}
+        if x["tt"] != "len": continue
+        b = (s.get("bai") or {}).get(str(x.get("bai"))) or {}
+        for f in ("kq","kq48","mat_moc"): x.pop(f,None)
+        if b.get("do"): x["xem"]=b["do"][-1][1]
+        x["giay"] = x.get("giay") or b.get("giay")
+        m=muc.get(str(x["nick"]))
+        k, sau = cham(b,m),cham(b,m,48)
+        if sau: x["kq48"]=sau
+        if k:
+            x["kq"]=k
+            if k["ti"] is not None: ti.append((k["ti"],x.get("giay") or 0,x["nick"]))
+            else: thieu+=1
+        elif (nay-(b.get("luc") or x.get("luc") or 0)) >= 27*3600:
+            x["mat_moc"]=True; tre+=1
+        else: doi+=1
+    def nhom(ds):
+        return dict(n=len(ds),hon=sum(t>1 for t,_,_ in ds),nick=len({p for _,_,p in ds}),
+                    giua=round(st.median(t for t,_,_ in ds),2) if ds else None)
+    return dict(luc=s.get("luc"),**nhom(ti),dai=nhom([x for x in ti if x[1]>=DAI]),
+                ngan=nhom([x for x in ti if 0<x[1]<DAI]),doi=doi,tre=tre,thieu=thieu)
 
 
 def do(hen: list, doc_bai, nay=None) -> dict:
@@ -82,7 +95,7 @@ def do(hen: list, doc_bai, nay=None) -> dict:
 
 
 def nhan_xet(k: dict) -> str:
-    if not k["n"]: return "Chưa bài nào đủ 24 giờ để chấm."
+    if not k["n"]: return "Chưa bài nào có đủ số đo đúng mốc và mức thường."
     return f"{k['hon']}/{k['n']} bài hơn mức thường của nick, bài đứng giữa đạt {round(k['giua'] * 100)}%."
 
 
@@ -91,22 +104,22 @@ def viet(hen: list, tong: dict, goc, da_dung=()) -> str:
     L = sorted((x for x in hen if (x.get("kq") or {}).get("ti") is not None), key=lambda x: -x["kq"]["ti"]); n = lambda v: f"{v:,}".replace(",", ".")
     d, g = tong["dai"], tong["ngan"]
     ra = ["# Video tự làm: bài nào thắng, bài nào thua", "", "Máy tự viết (`scripts/ket_qua_tu_lam.py`), đừng sửa tay. ĐỌC TRƯỚC KHI CHỌN PHIM GỐC.",
-          "Tỉ lệ = lượt xem ở lần đo đầu tiên sau 24 giờ chia cho mức thường của chính nick đó ở cùng tuổi bài. Trên 1 là thắng.", "", "**Tổng:** " + nhan_xet(tong)]
+          "Chỉ so lần đo từ 24 đến trước 27 giờ với mức 24 giờ của chính nick. Trên 1 là hơn mức thường. Đây là quan sát, chưa chứng minh tác động của độ dài.", "", "**Tổng:** " + nhan_xet(tong)]
     for ten, k in (("Từ 2 phút", d), ("Dưới 2 phút", g)):
-        if k["n"]: ra.append(f"- {ten}: {k['hon']}/{k['n']} bài hơn mức thường, bài giữa {round(k['giua'] * 100)}%" + (" (ít bài, mới là dấu hiệu)." if k["n"] < IT else "."))
+        if k["n"]: ra.append(f"- {ten}: {k['hon']}/{k['n']} bài hơn mức thường, bài giữa {round(k['giua'] * 100)}%" + (" (ít bài, mới là dấu hiệu)." if k["n"] < 30 or k["nick"] < IT else "."))
     ra += ["", "| Tỉ lệ | Nick | Dài | Xem / mức thường | Tên bài | Phim gốc |", "|---|---|---|---|---|---|"]
     ra += [f"| {x['kq']['ti']} | #{x['nick']} | {x.get('giay') or '?'}s | {n(x['kq']['xem'])} / {n(x['kq']['thuong'])} | {x['ten'].replace('|', '/')} | {(goc(x) or {}).get('link', '')} |" for x in L]
     return "\n".join(ra + ["", "Cách dùng: xem phim gốc, câu mở đầu của bài trên 1 để học; đừng lặp kiểu chuyện và kiểu mở đầu của bài dưới 0,3 trên cùng nick. Ghi vào `ket_qua.md` phim mới giống bài nào trong bảng."]
                      + (["", "**Phim ĐÃ DÙNG, không nick nào được chọn lại:** " + ", ".join(sorted(da_dung))] if da_dung else []) + [""])
 
 
-def chay(that: bool) -> int:
+def chay(that: bool, tu_so=False) -> int:
     import canh_beta, video_tu_lam as v
     from ghi_ben import ghi_json
     so = v._so_dang()
     if not so: print("may nay khong co video tu lam" if so == [] else "chua doc duoc so dang"); return 0 if so == [] else 1
     hen = v.da_hen(so, time.time())
-    if that:
+    if that and not tu_so:
         s = do(hen, canh_beta.doc_bai); os.makedirs(KHO, exist_ok=True); ghi_json(DO, s, 30)
         ghi_json(MUC, {**_doc(MUC, {}), **muc_thuong({x["nick"] for x in hen}, {str(x["bai"]) for x in hen if x.get("bai")})}, 30)
         print(f"{s['luc']} doc {s['doc']} nick, hong {s['hong']}")
@@ -119,10 +132,10 @@ def chay(that: bool) -> int:
     if not that: print(chu); return 0
     try: cu = open(BAI, encoding="utf-8").read()
     except OSError: cu = ""
-    if tong["n"] and chu != cu:
+    if chu != cu and (tong["n"] or s.get("doc")):
         with open(BAI, "w", encoding="utf-8", newline="\n") as f: f.write(chu)
-    return 1 if s["hong"] and not s["doc"] else 0
+    return 1 if not tu_so and s["hong"] and not s["doc"] else 0
 
 
 if __name__ == "__main__":
-    sys.stdout.reconfigure(encoding="utf-8", line_buffering=True); sys.exit(chay("--that" in sys.argv[1:]))
+    sys.stdout.reconfigure(encoding="utf-8", line_buffering=True); sys.exit(chay("--that" in sys.argv[1:], "--tu-so" in sys.argv[1:]))

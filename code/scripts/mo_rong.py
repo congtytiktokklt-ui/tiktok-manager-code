@@ -95,6 +95,8 @@ def giao(that: bool = False) -> bool:
     if not cum.phu_trach("phong_nghien_cuu"): print("may khac phu trach"); return False
     han = ((cau_hinh_ai.kiem(thu_ket_noi=False) or {}).get("agy_local") or {}).get("han_con")
     if isinstance(han, (int, float)) and han < HAN_TUAN: print(f"han muc tuan con {han:.0%} → de danh"); return False
+    if len(cho_phan_bien()) >= 21:
+        print("Đã tồn ít nhất 7 lượt làm việc, ưu tiên kiểm kết quả cũ"); return False
     k = ke_hoach()
     if not k: print("khong con cho nao can tim"); return False
     print(f"mo rong [{k['kieu']}]: {k['noi_dung']} | vi: {k['vi_sao']}")
@@ -123,10 +125,10 @@ def can_doc(x):
 
 
 def cho_phan_bien() -> list[dict]:
-    """Giu ca lan khong ra kenh va lan khong co bai hoc. Uu tien viec tu chon va viec da co y kien thu hai."""
-    moc = (dt.date.today() - dt.timedelta(days=7)).isoformat()
-    return sorted((x for x in _ds() if can_doc(x) and not x.get("phan_bien") and (x.get("xong_luc") or "") >= moc),
-                  key=lambda x: (not x.get("de_gpt"), not x.get("tu_chon"), not (x.get("gpt") or {}).get("y"), x.get("xong_luc")))
+    """Khong de muc qua 7 ngay bien mat. Cu truoc, cung ngay thi uu tien muc co du kien."""
+    return sorted((x for x in _ds() if can_doc(x) and not x.get("phan_bien")),
+                  key=lambda x: ((x.get("xong_luc") or "")[:10],not x.get("de_gpt"),not x.get("tu_chon"),
+                                 not (x.get("gpt") or {}).get("y"),x.get("xong_luc") or ""))
 
 
 def phan_bien(m: str, kq: str, chu: str) -> int:

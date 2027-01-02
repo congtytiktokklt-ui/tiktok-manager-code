@@ -19,8 +19,11 @@ class T(unittest.TestCase):
         c = lambda *do: q.cham({"do": [list(x) for x in do]}, MUC["5"])
         self.assertIsNone(c((3, 900), (23.9, 5000))); self.assertIsNone(q.cham(None, MUC["5"]))
         self.assertEqual(c((3, 9), (25, 1500), (60, 9000)), {"xem": 1500, "gio": 25, "thuong": 1000, "ti": 1.5})   # lan DAU sau 24 gio, khong lay so dep hon ve sau
-        self.assertEqual(c((50, 1500))["ti"], .75)   # do muon: so voi muc 48 gio
-        self.assertIsNone(q.cham({"do": [[30, 9]]}, {})["ti"]); self.assertEqual(c((30, 0))["ti"], 0)
+        self.assertIsNone(c((50,1500)))
+        self.assertEqual(q.cham({"do":[[50,1500]]}, MUC["5"],48)["ti"],.75)
+        self.assertIsNone(c((27,1200)))
+        self.assertIsNone(q.cham({"do":[[82,1500]]}, MUC["5"],48))
+        self.assertIsNone(q.cham({"do": [[26, 9]]}, {})["ti"]); self.assertEqual(c((26, 0))["ti"], 0)
 
     def test_muc_thuong_bo_bai_tu_lam(self):
         ds = [{"pid": 5, "aweme": str(i), "tao": f"2026-12-{i:02}", "view_24h": 100 * (i > 5), "view_48h": None} for i in range(1, 26)] + [{"pid": 5, "aweme": "tl", "tao": "2026-12-30", "view_24h": 99999}, {"pid": 5, "aweme": "kin", "tao": "2026-12-30", "view_24h": 99999, "rieng_tu": True}, {"pid": 6, "aweme": "z", "tao": "1", "view_24h": 1}]
@@ -33,10 +36,10 @@ class T(unittest.TestCase):
         def doc(p):
             goi.append(p)
             if p == 6: raise RuntimeError("app ban")
-            return [b("a", 30, 1500), b("b", 5, 70, 60)]
+            return [b("a", 26, 1500), b("b", 5, 70, 60)]
         s = q.do(hen, doc, nay); self.assertEqual((goi, s["hong"], sorted(s["bai"])), ([5, 6], [6], ["a", "b"]))   # bai qua 8 ngay thi thoi, nick hong thi noi ra
-        self.ghi(q.DO, s); self.ghi(q.MUC, MUC); t = q.them_kq(hen)
-        self.assertEqual((t["n"], t["hon"], t["giua"], t["dai"]["n"], t["ngan"]["n"], t["doi"]), (1, 1, 1.5, 1, 0, 3)); self.assertEqual((hen[1]["xem"], hen[1].get("kq"), hen[0]["kq"]["ti"]), (70, None, 1.5))
+        self.ghi(q.DO, s); self.ghi(q.MUC, MUC); t = q.them_kq(hen,nay)
+        self.assertEqual((t["n"], t["hon"], t["giua"], t["dai"]["n"], t["ngan"]["n"], t["doi"]), (1, 1, 1.5, 1, 0, 1)); self.assertEqual(t["tre"],2); self.assertEqual((hen[1]["xem"], hen[1].get("kq"), hen[0]["kq"]["ti"]), (70, None, 1.5))
         m = q.viet(hen, t, lambda x: {"link": "https://y/1"}); self.assertIn("| 1.5 | #5 | 200s | 1.500 / 1.000 | T/a | https://y/1 |", m); self.assertIn("mới là dấu hiệu", m); self.assertNotIn("T/b", m); self.assertNotIn("ĐÃ DÙNG", m); self.assertIn("chọn lại:** aa, bb", q.viet(hen, t, lambda x: None, {"bb": {1}, "aa": {2}}))
         os.remove(q.DO); self.assertEqual(q.them_kq([])["n"], 0); self.assertIn("Chưa bài nào", q.nhan_xet(q.them_kq([])))
 

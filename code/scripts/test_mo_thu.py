@@ -46,10 +46,16 @@ class Chay(unittest.TestCase):
     def test_con_no_tra_lai_sau(self):
         m.mo(DE["ma"], True); self.hong = {min(self.moi())}; m.dung(DE["ma"], "x", "da_chot_bo", True); self.assertEqual(self.moi(), self.hong); self.assertTrue(m.tu_mo())
         self.hong = set(); m.dung(DE["ma"], "", "", True); self.assertFalse(self.moi()); self.assertFalse(m.tu_mo()); self.assertEqual(self.tep()["trang_thai"], "da_chot_bo")
-    def test_thang_giu_cach_moi(self): m.mo(DE["ma"], True); m.dung(DE["ma"], "hơn rõ", "da_chot_thang", True); self.assertEqual(len(self.moi()), 100); self.assertFalse(m.tu_mo())
-
-
-class Khac(unittest.TestCase):
+    def test_thang_giu_cach_moi(self):
+        m.mo(DE["ma"],True)
+        r={"ma":DE["ma"],"den_han":False,"ket_luan":"thang"}
+        with patch.object(so,"bang",return_value={"ds":[r]}):
+            self.assertFalse(m.dung(DE["ma"],"hơn 10%","da_chot_thang",True))
+            self.assertTrue(m.tu_mo())
+            r["den_han"]=True
+            m.dung(DE["ma"],"hơn 10%","da_chot_thang",True)
+        self.assertEqual(len(self.moi()),100)
+        self.assertFalse(m.tu_mo())
     def test_xau(self):
         d = {"so_ket_qua": f"{dt.date.today()}"}; o = {"T": (0, 0), "C": (0, 0)}
         self.assertIsNone(m.xau(d, None, o)); self.assertIsNone(m.xau(d, {"view": {"pt": -10, "thap": -30, "cao": 5}}, o)); self.assertTrue(m.xau(d, {"view": {"pt": -30, "thap": -50, "cao": -5}}, o))

@@ -20,8 +20,8 @@ function soTN(x){const T=x.T,C=x.C,t=v=>v==null||Math.abs(v)<1.96?'':` <span cla
 const KQ_TN={som_thang:['Nhóm thử đang hơn','n-thang'],som_thua:['Nhóm thử đang kém','n-thua'],dang_chay:['Chưa thấy khác','n-ngang'],ngang:['Không khác rõ','n-ngang'],
  trai_chieu:['Số trái chiều','n-ngang'],som_trai_chieu:['Số trái chiều','n-ngang'],lech_san:['Hai nhóm lệch sẵn từ trước','n-som'],dinh_cheo:['Dính thử nghiệm khác','n-som'],thieu_so:['Chưa đủ số','n-som']};
 const kqTN=x=>x.it_nick?['Quá ít nick, chỉ tham khảo','n-som']:x.ket_luan==='thang'||x.ket_luan==='thua'?NHAN[x.ket_luan]:KQ_TN[x.ket_luan]||[x.ket_luan,'n-ngang'];
-function soChinh(x){const c=x.chinh,T=c?c.T:x.T.fl_ngay,C=c?c.C:x.C.fl_ngay,s=v=>v==null?'chưa có':f(v,x.don_vi==='%'?0:1)+x.don_vi;
- return `<div style="margin-top:8px">${e(x.ten_chinh)}: nhóm thử <b>${s(T)}</b>, đối chứng <b>${s(C)}</b></div>${c||x.T.ty_le_tang==null||x.C.ty_le_tang==null?'':`<div>Nick có tăng follow: nhóm thử <b>${f(x.T.ty_le_tang)}%</b>, đối chứng <b>${f(x.C.ty_le_tang)}%</b></div>`}${
+function soChinh(x){const c=x.chinh,T=c?c.T:x.T.fl_ngay,C=c?c.C:x.C.fl_ngay,s=v=>v==null?'chưa có':f(v,2)+x.don_vi;
+ return `<div style="margin-top:8px">${e(x.ten_chinh)}${c?.gopT!=null?" · trung bình theo nick":""}: nhóm thử <b>${s(T)}</b>, đối chứng <b>${s(C)}</b></div>${c?.gopT!=null&&c?.gopC!=null?`<div class="nho">Gộp theo bài: ${s(c.gopT)} và ${s(c.gopC)}.</div>`:""}${c||x.T.ty_le_tang==null||x.C.ty_le_tang==null?'':`<div>Nick có tăng follow: nhóm thử <b>${f(x.T.ty_le_tang)}%</b>, đối chứng <b>${f(x.C.ty_le_tang)}%</b></div>`}${
   !c&&x.ket_luan==='dang_chay'&&Math.max(T,C)>1.5*Math.min(T,C)&&Math.min(T,C)>0?'<div class="nho">Số trung bình lệch nhưng chưa chắc, vài nick nổ có thể kéo cả nhóm.</div>':''}`}
 /* 30/12: hieu qua da tru muc san co cua tung nick, kem khoang va muc nho nhat ma co nhom nay nhan ra duoc */
 const cbTN=x=>{const c=x.cong_bang;if(!c)return '';const d=v=>(v>0?'+':'')+f(v)+'%',g=(t,q)=>q?`<div>${t}: <b>${d(q.pt)}</b> <span class="nho">(có thể từ ${d(q.thap)} tới ${d(q.cao)})</span></div>`:'';
@@ -54,7 +54,7 @@ function veTN(ds){const R=tnGop(ds),chot=R.filter(x=>x.da_chot),N=[[],[],[],[]],
  return (hong.length?`<div class="the">⚠️ Không đọc được nhóm nick của: ${e(hong.join(', '))}</div>`:'')+
  (N.map((L,i)=>L.length?`<div class="the"><h2>${NHOM_TN[i][0]}</h2>${L.map(x=>dongTN(x,i)).join('')}</div>`:'').join('')||'<div class="the">Không có thử nghiệm nào đang chạy.</div>')+
  `<div class="the"><h2>Khác</h2>`+
- (sap.length?hang('tn-sap',`Sắp thử (${sap.length})`,'Có chỗ trống mới mở và sẽ hỏi bạn trước','',sap.map(x=>`<div class="dong"><b>${e(x.ten)}</b><br><small>${e(x.vi_sao||'')} ${e(x.nhom||'')}</small></div>`).join('')):'')+
+ (sap.length?hang('tn-sap',`Sắp thử (${sap.length})`,'Chỉ mở khi còn chỗ và đúng phạm vi đã duyệt','',sap.map(x=>`<div class="dong"><b>${e(x.ten)}</b><br><small>${e(x.vi_sao||'')} ${e(x.nhom||'')}</small></div>`).join('')):'')+
  (hoi.length?hang('tn-hoi',`Câu hỏi đang chờ tra (${hoi.length})`,'','',hoi.map(x=>`<div class="dong">${e(x.hoi)}<br><small>chờ từ ${nTN(x.ngay)}</small></div>`).join('')):'')+
  (chot.length?hang('tn-chot',`Đã chốt (${chot.length})`,'','',chot.map(x=>`<div class="dong"><b>${e(x.ten_gon||x.ten)}</b><br><span class="nhan ${/^Thắng/.test(x.chot)?'n-thang':'n-ngang'}">${e(x.chot)}</span> <small>${e(x.may)} · ${nTN(x.bat_dau)}–${nTN(x.ngay_so)}</small><details data-k="tn-${e(x.may+x.ma)}"><summary>Xem số</summary>${soTN(x)}${cbTN(x)}</details></div>`).join('')):'')+
  `<div class="nho" style="margin-top:6px">${D?`Đội nghiên cứu xem lại mỗi ngày lúc 15:30, lần cuối ${e(D.lan_cuoi.slice(11))} ngày ${nTN(D.lan_cuoi)}.`:'Chưa đọc được lần làm việc gần nhất của đội nghiên cứu.'}</div></div>`}

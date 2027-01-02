@@ -282,6 +282,10 @@ def xu_ly() -> int:
         if han:
             if not _ngay(han): print("Hạn phải dạng yyyy-mm-dd"); return 2
             v["han"] = han
+        for k in ("phu_trach","bang_chung","rui_ro","dieu_kien","buoc_tiep"):
+            co = "--"+k.replace("_","-")+"="
+            gt = next((x[len(co):].strip() for x in sys.argv if x.startswith(co)), "")
+            if gt: v[k] = gt[:500]
         d[ma] = {**d.get(ma, {}), **v}; ghi(d); print(f"Đã ghi '{ma}' ({v['loai']}).")
     elif lenh == "hoi" and len(a) >= 4:   # 25/12: dang lam ma phai hoi lai → sua CHINH the do, khong mo the moi
         ma = a[1]

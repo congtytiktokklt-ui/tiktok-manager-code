@@ -10,6 +10,12 @@ Mỗi điều chỉ ghi ở MỘT chỗ, xem bản đồ cuối tệp. Thấy ha
 - "có lẽ / thử xem / tôi thấy" = giả thuyết → đưa số, thử nhóm nhỏ; không áp cả máy.
 - Model: Opus nghĩ/quyết, Sonnet/Haiku chạy/quét, task hẹn giờ dùng Opus, không Fable.
 
+## Điều phối và bàn giao
+- Trước khi làm việc kéo dài, chạy `py -X utf8 scripts/dieu_phoi_viec.py xem` trên máy sở hữu. Đối chiếu nguồn thật. Chọn tối đa 3 ưu tiên theo sự cố, việc quá hạn và tác động tới đích 10k. Một việc một người chịu trách nhiệm. Vai Điều phối xếp việc trong phiên hiện tại. Chỉ gọi Nội dung hoặc Kỹ thuật khi cần chuyên môn. Không tạo lịch AI mới.
+- Việc còn dở qua phiên hoặc cần người khác kiểm thì dùng sổ trên máy gốc. Lệnh sau nối vào `py -X utf8 scripts/dieu_phoi_viec.py`. Mở bằng `giao <ma> --ten "..." --vai "Vận hành" --tep "pham_vi_1,pham_vi_2" --han YYYY-MM-DD --dat "chỉ số và điều kiện đạt"`. Cập nhật bằng `tiep|cho|kiem|tra|chuyen <ma> --ban N` (chuyen thêm --cho-ai). Mọi lệnh ghi kèm `--ai "tên người hoặc phiên thật" --bang-chung "nguồn, giờ, số" --tiep "việc kế, điều kiện dừng hoặc lùi"`, có chi phí thực thêm --phi VND. Thử rồi thêm --that và đọc lại `xem <ma>`. Không ghi bí mật. Sổ ở từng máy, web ghép khi đọc. Không thay khoá hay quyền duyệt.
+- Ghi mốc trước bước dài để nối tiếp nếu đứt phiên. Chỉ chạy song song sau khi kiểm tệp, nick và tài nguyên tách biệt. Người làm chuyển cho kiểm bằng cho. Phiên khác đọc nguồn độc lập, tìm phản ví dụ trước khi xem kết luận, ghi kiem hoặc tra. Không giả tên để tự duyệt. Thiếu bằng chứng thì giữ mở. Bản đêm đã áp dùng mã nc_<mã>, đo lại sau 24 giờ, sai thì đề xuất quay lui.
+- Đề xuất qua `cho_duyet.py them` thêm --phu-trach=, --han=, --bang-chung=, --rui-ro=, --dieu-kien= và --buoc-tiep= (đặt mỗi tham số có dấu cách trong ngoặc kép). Chủ nhật xem tuan, số đạt, số bị trả, chi phí còn thiếu và thay đổi thật ở đích 10k trước khi quyết định giữ hay bỏ việc lặp.
+
 ## Luật cứng
 - **Ghi vào app CHỈ qua `scripts/mcp.py`**, app phải mở. DB `profiles.db` CHỈ ĐỌC (`scripts/db_app.py`).
 - Chạy ở thư mục này: `py -X utf8 scripts/<tên>.py`. Script ghi mặc định chạy THỬ, làm thật thêm `--that`.

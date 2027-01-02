@@ -102,7 +102,9 @@ class Thu(unittest.TestCase):
 
     def test_thieu_bai_thu(self):
         with patch.object(n, "khac", return_value=(["scripts/a.py"], [], 1)):
-            self.assertEqual(len(n.thieu_bang_chung("ma", "", {"ten": "a"})), 2)
+            loi = n.thieu_bang_chung("ma", "", {"ten": "a"})
+            self.assertEqual(len(loi), 3)
+            self.assertTrue(any("đo lại" in x for x in loi))
         self.assertTrue(n.cam("scripts/dong_kiem.py"))
 
     def test_nguon_khong_lan_nhau(self):

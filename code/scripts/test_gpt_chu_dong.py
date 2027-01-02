@@ -74,7 +74,7 @@ class ChuDong(unittest.TestCase):
         self.assertIn("phản biện", n.phan_bien_gpt(str(self.thu), self.de))
         self.assertEqual(c.doc(self.thu / "DE_XUAT_GPT.json"), self.de)
         with patch.object(n, "tim", return_value={"tac_gia":"ChatGPT", "ham_gpt":"x.tinh"}), patch.object(n, "khac", return_value=(["scripts/test_a.py","scripts/x.py"], [], 1)):
-            kq = dict(ten="A", thu_nghiem="Thử số không, giữ được số không")
+            kq = dict(ten="A", thu_nghiem="Thử số không, giữ được số không", do_lai="Kiểm sau 24 giờ, sai số thì quay lại")
             self.assertTrue(n.thieu_bang_chung("ma", "", kq))
             self.assertFalse(n.thieu_bang_chung("ma", "", dict(kq, quyet_dinh="giu", phan_bien="So với trường hợp thiếu số, kết quả khác nhau")))
 

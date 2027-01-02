@@ -177,7 +177,8 @@ def con_thieu(a, b) -> list[str]:
     for ten, x in (("nhóm thử", a), ("đối chứng", b)):
         if x["nick"] < 15: ra.append(f"{ten} chỉ có {x['nick']} nick, cần 15"); continue
         if x["n_fl"] < max(15, .8 * x["nick"]): ra.append(f"{ten} mới {x['n_fl']}/{x['nick']} nick có số follow")
-        if x["nick_co_bai"] < 15 or x["bai"] < 30: ra.append(f"{ten} mới {x['bai']} bài đủ 48 giờ")
+        if x["nick_co_bai"] < 15: ra.append(f"{ten} có {x['nick_co_bai']}/{x['nick']} nick có bài đủ 48 giờ, cần 15")
+        if x["bai"] < 30: ra.append(f"{ten} mới {x['bai']} bài đủ 48 giờ")
     return ra
 
 
@@ -272,15 +273,44 @@ def so_chinh(t, w, kv, fl, dang, cb=None) -> dict | None:
                 a, b = (None if f is None else f * (dt.date.fromisoformat(ngay) - dt.date.fromisoformat(vao)).days), ok
             if b and a is not None: gt.append(a / b); tu += a; mau += b
         he = 100 if CHINH[k][1] == "%" else 1
-        o[g] = round(he * tu / mau, 1) if mau else None; o["n" + g] = len(gt); o["m" + g] = mau
+        o[g] = round(he * sum(gt) / len(gt), 2) if gt else None; o["n" + g] = len(gt); o["m" + g] = mau
+        o["gop"+g] = round(he * tu / mau, 2) if mau else None
         o["_" + g] = [math.copysign(math.log1p(abs(x)), x) for x in gt] if k == "fl_bai" else gt
     _, tt = w._welch(o.pop("_T"), o.pop("_C"))
     return {**o, "t": round(tt * CHINH[k][2], 2) if tt is not None else None}
 
 
-def thieu_chinh(x) -> list[str]:
-    return [m for ten, g in (("nhóm thử", "T"), ("đối chứng", "C")) if (m := f"{ten} mới có {x['n' + g]} nick đủ số, cần 15" if x["n" + g] < 15 else
-                                                                      f"{ten} mới có {x['m' + g]} bài, cần 30" if x["m" + g] < 30 else "")]
+def thieu_chinh(x, t=None):
+    ra = []
+    for ten,g in (("nhóm thử","T"), ("đối chứng","C")):
+        n, m = x["n"+g], x["m"+g]
+        so = len(t[g]) if t else n
+        can = max(15, math.ceil(.8 * so))
+        if n < can: ra.append(f"{ten} có {n}/{so} nick đủ số, cần {can} (ít nhất 80% và 15 nick)")
+        if m < 30: ra.append(f"{ten} có {m} bài, cần 30")
+    return ra
+
+
+def kiem_chung(t, a, b, chinh, lich, kl, con, cheo, lech):
+    # Cung mot cong kiem cho moi chi so. Khong cho viec doi nhanh ghi de ly do thieu.
+    if t["chinh"] != "fl" and chinh is None: con.append("chưa đọc được chỉ số chính")
+    if not lich: con.append("chưa kiểm được lịch")
+    for g in "TC":
+        if len(t[g]) != len(set(t[g])): con.append("trùng nick trong một nhóm")
+        if lich and lich[g] < .8*len(t[g]): con.append(f"nhóm {g} còn dưới 80% nick bật lịch")
+    if set(t["T"]) & set(t["C"]): con.append("trùng nick giữa hai nhóm")
+    if cheo: con.append("có thử nghiệm khác phân bổ lệch")
+    if lech is not None and abs(lech)>=1.96: con.append("hai nhóm lệch từ trước")
+    if chinh and t["chinh"] in ("pt_1k","hong","fl_bai"):
+        if all(chinh.get(g) is not None for g in ("T","C","gopT","gopC")):
+            d=chinh["T"]-chinh["C"]
+            if d*(chinh["gopT"]-chinh["gopC"]) < 0:
+                con.append("tính theo nick và theo bài cho hai hướng khác nhau")
+    if kl in ("thang","thua","som_thang","som_thua"):
+        x,y = (chinh["T"],chinh["C"]) if chinh else (a.get("fl_ngay"),b.get("fl_ngay"))
+        if x is None or y is None or (x-y)*CHINH[t["chinh"]][2]*(1 if kl.endswith("thang") else -1)<=0:
+            con.append("chênh lệch hiển thị không cùng hướng với kết luận")
+    return "thieu_so" if con else kl
 
 
 def con_bat_lich(t, c) -> dict:
@@ -317,9 +347,14 @@ def bang(w=None, c=None) -> dict:
         if c is not None and not t["da_chot"]:
             lich = con_bat_lich(t, c)
             if t["chinh"] != "fl":
-                chinh = so_chinh(t, w, kv, fl, bai_dang(t, c) if t["chinh"] == "hong" or t["chinh"] == "fl_bai" else {}, cb); con = thieu_chinh(chinh)
+                chinh = so_chinh(t, w, kv, fl, bai_dang(t, c) if t["chinh"] == "hong" or t["chinh"] == "fl_bai" else {}, cb); con = thieu_chinh(chinh,t)
                 kl = "thieu_so" if con or T & C else w.ket_luan("fl", None, chinh["t"], du_ngay)
                 if t["chinh"] == "fl_bai": kl = soat_ket_luan(kl, t_truoc, None, cheo)
+        if not t["da_chot"]:
+            if hong: con.append("có tệp thử nghiệm chưa đọc được")
+            if t["chinh"] == "fl" and cf is not None and any(cb["fl"]["n"+g] < max(15,.8*len(t[g])) for g in "TC"):
+                con.append("mẫu đã điều chỉnh chưa đạt 80% và 15 nick mỗi bên")
+            kl = kiem_chung(t,a,b,chinh,lich,kl,con,cheo,t_truoc)
         chot = t["chot"]   # 30/12: nhom nho khong thay khac ≠ cach do vo dung → noi ro de con thu lai
         if chot in ("Không dùng", "Không khác rõ, giữ như cũ") and (min(len(T), len(C)) < 15 or ((cb or {}).get("can") or (100 if min(len(T), len(C)) < 40 else 0)) >= 40) and all(abs((cb or {}).get(k, {}).get("t") or 0) < 1.96 for k in ("view", "fl")):
             chot += " (ít nick, chưa chắc)"

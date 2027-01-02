@@ -313,21 +313,36 @@ document.addEventListener('click',ev=>{
  else{soGoi=10;if(b.dataset.goi==='lop')lopGoi=b.dataset.v;else viecGoi=b.dataset.v}
  veNay()
 });
+function chamLai(k){
+ return k&&k.ngay===homNay()&&!k.cho?(k.ds||[]).filter(x=>x[2]===3&&x[6]>0&&x[5]!=null&&x[5]<x[6]).sort((a,b)=>(b[6]-b[5])-(a[6]-a[5])):[]}
+function uuTien(){
+ const l=[],q=ds().reduce((a,d)=>a+(d?.quyet||0),0),cham=chamLai(BAN_DAU.goi_dau),toi=typeof ADMIN!=='undefined'&&ADMIN;
+ const them=(t,u)=>l.push(`<a class="hang" href="${u}"><i>${l.length+1}</i><span class="g">${e(t)}</span><span>→</span></a>`);
+ const mat=MA.filter(m=>!D[m]||Date.now()/1000-D[m].luc>1500),doLoi=MA.filter(m=>{const d=D[m];return d&&!mat.includes(m)&&(d.cho||(d.gan&&d.gan_ok<=.7*d.gan))});
+ if(mat.length)them('Kiểm tra kết nối '+mat.join(', '),'/chi-tiet');
+ if(doLoi.length)them('Kiểm tra lỗi đăng trên '+doLoi.join(', '),'/chi-tiet');
+ if(q)them(f(q)+' việc cần quyết','/can-quyet');
+ const thu=ds().filter(x=>x?.nhip?.thu?.trung>0||x?.nhip?.thu?.so>2);
+ if(thu.length)them('Rà nhóm thử trùng hoặc vượt trần trên '+thu.map(x=>x.ma).join(', '),'/nghien-cuu?muc=tn');
+ if(cham.length)them('Xem '+f(cham.length)+' nick gần 10.000 đang chậm lại','#cham-lai');
+ return l.length||toi?`<section class="the"><div style="display:flex;justify-content:space-between;align-items:center"><b>Ưu tiên hôm nay</b>${toi?'<a style="padding:12px 0;color:#0b6b5c;text-decoration:none;font-weight:600" href="/can-quyet?muc=viec">Công việc →</a>':''}</div>${l.slice(0,3).join('')||'<div class="nho">Theo dõi các mốc tăng trưởng bên dưới.</div>'}</section>`:''}
 function goiDau(){
  const k=BAN_DAU.goi_dau;
  if(!k||k.cho||k.ngay!==homNay())return `<div class="nho">${e(k?.cho||'Chờ số quét hôm nay')}</div>`;
  const l=k.ds.filter(x=>lopGoi===''||String(x[2])===lopGoi),ds=l.filter(x=>!viecGoi||x[7]===viecGoi);
  const btn=(a,b,chu,on)=>`<button class="nut phu" style="min-height:44px;${on?'background:#0b6b5c;color:white':''}" aria-pressed="${on}" data-goi="${a}" data-v="${e(b)}">${e(chu)}</button>`;
  const nut=(a,o,chon,dem)=>`<div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0">${btn(a,'','Tất cả',!chon)}${Object.entries(o).map(([i,t])=>btn(a,i,t+' · '+f(dem(i)),i===chon)).join('')}</div>`;
+ const cham=chamLai(k);
  return `<h3>Qua mốc trong 7 ngày</h3>
  ${k.thieu.length?`<p class="canh">Chưa tính ${e(k.thieu.join(', '))}</p>`:''}
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${k.qua.map((x,i)=>`<div><b>${['100','1.000','5.000','10.000'][i]} · ${f(x.so)} nick</b><div class="nho">${x.ngay==null?'Chưa có thời gian':f(x.ngay)+' ngày từ bài đầu'}</div></div>`).join('')}</div>
  <p class="nho">Tính lần đầu quan sát được từ dưới mốc lên, trên nick đang chạy. Thời gian là trung vị. Một nick có thể qua nhiều mốc.</p>
+ ${cham.length?`<details id="cham-lai" data-k="cham-lai" style="scroll-margin-top:70px"><summary style="padding:13px 0">${f(cham.length)} nick từ 5.000 đến dưới 10.000 tăng chậm lại</summary><div class="nho">Follow tăng trong 3 ngày trước → 3 ngày gần nhất. Xếp theo mức giảm tốc.</div>${cham.map(([ma,p,j,v,a,t,q])=>`<a class="hang hai-cot" href="/nick?may=${encodeURIComponent(ma)}&id=${Number(p)}"><b>${e(ma)} #${Number(p)}</b><span>${cong(q)} → ${cong(t)}</span></a>`).join('')}</details>`:''}
  <button class="them" data-mo="goi" aria-expanded="${!!mo.goi}">${mo.goi?'Thu gọn':'Việc cần làm cho '+f(k.ds.length)+' nick'}</button>
  ${mo.goi?`<h3>Chọn mức follow hiện tại</h3>${nut('lop',k.lop,lopGoi,i=>k.ds.filter(x=>String(x[2])===i).length)}
  <h3>Việc chính trong nhóm</h3>${nut('viec',k.viec,viecGoi,i=>l.filter(x=>x[7]===i).length)}
  <div class="nho">${f(ds.length)} nick · Biến động follow trong 3 ngày. Thiếu số hiển thị dấu …</div>
- ${ds.slice(0,soGoi).map(([ma,p,j,v,tuoi,t,q,a])=>`<a class="hang" href="/nick?may=${encodeURIComponent(ma)}&id=${p}"><span class="g"><b>${e(ma)} #${p} · ${f(v)} follow</b><small>${e(k.viec[a])}</small></span><span class="p">${cong(t)}<small>${tuoi==null?'Chưa rõ tuổi':f(tuoi)+' ngày'}</small></span></a>`).join('')}
+ ${ds.slice(0,soGoi).map(([ma,p,j,v,tuoi,t,q,a])=>`<a class="hang hai-cot" href="/nick?may=${encodeURIComponent(ma)}&id=${p}"><span class="g"><b>${e(ma)} #${p} · ${f(v)} follow</b><small>${e(k.viec[a])}</small></span><span class="p">${cong(t)}<small>${tuoi==null?'Chưa rõ tuổi':f(tuoi)+' ngày'}</small></span></a>`).join('')}
  ${ds.length>soGoi?btn('them','','Xem thêm',false):''}`:''}`}
 function hieuQua(){
  const co=ds().filter(x=>x?.nhip?.doc>0&&Date.now()/1000-x.luc<1500),ng=co.map(x=>x.nhip.ngay).sort().pop();
@@ -339,6 +354,7 @@ function hieuQua(){
  return `<section class="the"><h2>Tiến độ tới 10.000 follow</h2>
  <div class="nho">Ngày ${ngv(ng)} · Đọc được ${f(sum('doc'))}/${f(sum('bat'))} nick đang chạy${phamvi}, bỏ nhóm buff.</div>
  ${goiDau()}
+ ${may.filter(x=>x.nhip.thu?.so>2).map(x=>`<p class="canh">${e(x.ma)} có ${f(x.nhip.thu.so)} thử nghiệm, trần là 2. Tạm dừng mở thêm.</p>`).join('')}
  ${roi.map(x=>`<p class="canh">${e(x.ma)} có ${f(x.nhip.thu.so)} thử nghiệm, ${f(x.nhip.thu.trung)} nick trùng nhóm. Cần tách nhóm trước khi kết luận.</p>`).join('')}
  ${thieu.map(x=>`<p class="canh">${e(x.ma)} chưa đọc được ${f(x.nhip.thu.thieu)} tệp thử nghiệm. Chưa kiểm tra đủ các nhóm.</p>`).join('')}
  <button class="them" data-mo="hieuqua" aria-expanded="${!!mo.hieuqua}">${mo.hieuqua?'Thu gọn':'Xem hiệu quả từng việc và cách điều hành'}</button>
@@ -400,7 +416,7 @@ function s4(){const no=chon.vd==='no',l=gopTop(chon.vd,no?'tang':'xem');
  return `<section class="the"><h2>Video nhiều lượt xem nhất</h2>${nut('vd',[['no','Đang lên'],['tong','Từ trước tới nay']])}<div>
  ${l.slice(0,5).map((x,i)=>hVid(x,i,no)).join('')||rong}</div><a class="them" href="/nick?nhom=${chon.vd}">Xem tất cả video</a></section>`}
 function veNay(){const t=ds().map(d=>d?.luc).filter(Boolean);if(!t.length)return;
- dat('#s1',s1()+hieuQua());dat('#s6',s6());dat('#s2',s2());dat('#s5',s5());dat('#s3',s3());dat('#s4',s4());document.getElementById('luc').textContent=gio(Math.max(...t))}
+ dat('#s1',uuTien()+hieuQua()+s1());dat('#s6',s6());dat('#s2',s2());dat('#s5',s5());dat('#s3',s3());dat('#s4',s4());document.getElementById('luc').textContent=gio(Math.max(...t))}
 """
 
 JS_NICK = JS_CH + r"""
@@ -435,7 +451,7 @@ CSS = """
 .chon{display:flex;gap:4px;padding:3px;border-radius:12px;background:#e6ecf0;margin:0 0 8px}
 .chon button{flex:1;background:none;min-height:42px;border:0;font:600 14px system-ui;color:#41566d;border-radius:9px;cursor:pointer;padding:0 4px}.chon button[aria-pressed=true]{background:#fff;color:#06584c;box-shadow:0 1px 3px #16363a26}
 .chon.ba{display:grid;grid-template-columns:repeat(3,1fr)}.chon.hai{grid-template-columns:repeat(2,1fr)}.chon s{text-decoration:none;font-size:12px;color:#92400e;background:#fdeecb;border-radius:8px;padding:1px 6px;margin-left:2px}.chon.so3{display:grid;grid-template-columns:repeat(3,1fr);margin:0}.chon.so3 button{padding:8px 4px;font-size:13px;line-height:1.35}.chon.so3 b{display:block;font-size:22px;line-height:1.25;color:#0f172a;font-variant-numeric:tabular-nums}.chon.so3 b.len{color:#15803d}.chon.so3 b.xuong{color:#b91c1c}.chon.so3 small{display:block;font-weight:500;font-size:12.5px;color:#64748b}.chon.so3+.nho{margin-top:8px}.chon.loc-may button{min-height:36px;font-size:13.5px}
-.hang{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:0 10px;align-items:center;min-height:58px;padding:8px 0;border-top:1px solid #f1f5f9;color:inherit;text-decoration:none}.hang:first-child{border-top:0}
+.hang{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:0 10px;align-items:center;min-height:58px;padding:8px 0;border-top:1px solid #f1f5f9;color:inherit;text-decoration:none}.hang.hai-cot{grid-template-columns:minmax(0,1fr) auto}.hang:first-child{border-top:0}
 .hang i{font-style:normal;color:#94a3b8;font-size:14px;text-align:center}.hang small{color:#64748b;font-size:13px;display:block}.hang .g{min-width:0}
 .hang .g>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hang .g b{display:block;font-size:15px;font-weight:600}.hang .g .canh{white-space:normal;color:#92400e}.hang .p{text-align:right;font-variant-numeric:tabular-nums}.hang .p b{font-size:16px}.hang small.len{color:#16a34a}
 .them{display:flex;align-items:center;justify-content:center;width:100%;min-height:46px;border:0;border-top:1px solid #f1f5f9;background:none;color:#125d55;font:600 14px system-ui;cursor:pointer;text-decoration:none}.rong{padding:14px 0}

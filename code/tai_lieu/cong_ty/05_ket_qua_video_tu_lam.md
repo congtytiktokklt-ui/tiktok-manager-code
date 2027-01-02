@@ -28,8 +28,8 @@ Tỉ lệ = lượt xem ở lần đo đầu tiên sau 24 giờ chia cho mức t
 | 0.16 | #74 | 68s | 782 / 4.926 | Cuba, 1962 and 2026 |  |
 | 0.15 | #74 | 30s | 743 / 4.926 | 6 minutes to find Soviet missiles in Cuba |  |
 | 0.12 | #594 | 79s | 285 / 2.353 | Why your deck railing wobbles |  |
-| 0.09 | #486 | 30s | 485 / 5.493 | An $80 million jet vs this drone |  |
-| 0.06 | #486 | 74s | 349 / 5.493 | Can Cuba's drone reach Florida? |  |
+| 0.08 | #486 | 30s | 485 / 5.721 | An $80 million jet vs this drone |  |
+| 0.06 | #486 | 74s | 349 / 5.721 | Can Cuba's drone reach Florida? |  |
 | 0.05 | #316 | 72s | 207 / 3.920 | A ruler goes on trial for losing a NASA spaceship. |  |
 
 Cách dùng: xem phim gốc, câu mở đầu của bài trên 1 để học; đừng lặp kiểu chuyện và kiểu mở đầu của bài dưới 0,3 trên cùng nick. Ghi vào `ket_qua.md` phim mới giống bài nào trong bảng.

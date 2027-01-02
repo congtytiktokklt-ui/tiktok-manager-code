@@ -20,3 +20,6 @@ metadata:
 
 **Why:** kiểu này đang nguội dần ở tiếng Anh và nhiều người làm theo; các nguồn đều nói câu chuyện quyết định, không phải hình.
 **How to apply:** nếu làm thì tự viết truyện, nhân vật và giọng riêng, không chép truyện hay nhân bản giọng Rô; thử ít bài rồi đo. Liên quan [[hoat-hinh-tu-lam-theo-video-no]], [[tap-trung-nick-beta]], [[kenh-nguon-cho-nguoi-my]].
+
+**02/01/2027 chê mẫu đầu (tiếng Anh "bong_ve_nha"):** phải làm TIẾNG VIỆT; truyện, chuyển động và âm thanh chưa bằng Rô Tới Chơi, còn nhiều sạn. Đã làm bản 2 "Mất một ngày" (`data/video_roblox/mat_mot_ngay`).
+**Why:** họ so thẳng với kênh lớn. **How to apply:** trước khi gửi phải đo so với Rô (`cong_cu/dong.py` độ động, `do_tieng.py` âm thanh), xem dải khung cả phim (`luoi.py`) rồi sửa sạn; quy trình: kich_ban.json → `giong_viet.py` doc/khop → `nap.py` → `xuat3.py … 10 thu` (bản thử 2 phút) → `xuat3.py` (bản thật, 20–25 phút) → `nhac.py` → `ghep2.py` → `kiem.py`.

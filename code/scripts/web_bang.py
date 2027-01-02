@@ -934,6 +934,19 @@ class XuLy(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(noi_dung)
 
+    def _loi_may_kia(self, ma: str, loi: Exception) -> None:
+        """02/01: may kia bao 403/404 thi chuyen nguyen, khong bien thanh 502 (Cloudflare thay 502 bang trang "Bad gateway", nguoi dung tuong web sap).
+        May kia im that → 503 kem trang tieng Viet tu tai lai; loi goi du lieu (/api/) van nhan chu ngan."""
+        code = getattr(loi, "code", None)
+        if isinstance(code, int) and 400 <= code < 500:
+            try: b, k = loi.read(), loi.headers.get("Content-Type") or "text/plain; charset=utf-8"
+            except Exception: b, k = str(code).encode(), "text/plain; charset=utf-8"
+            return self._gui(code, b, k)
+        chu = f"Máy {ma} đang bận hoặc đang cập nhật"
+        if "/api/" in self.path: return self._gui(503, chu.encode(), "text/plain; charset=utf-8")
+        self._gui(503, f'<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="6"><title>{chu}</title></head>'
+                  f'<body style="font:17px system-ui;text-align:center;padding:20vh 20px"><p><b>{chu}.</b></p><p>Trang tự tải lại sau vài giây.</p><p><a href="/app">‹ Về app</a></p></body></html>'.encode())
+
     def _gui_tep(self, duong: str | None, kieu: str) -> None:
         """02/01: gui tep lon tung khuc, co Range: video phat ngay, tua duoc, iPhone moi chiu phat. Truoc day doc ca tep, dien thoai tai het moi xem."""
         try: f = open(duong, "rb")
@@ -1169,7 +1182,7 @@ class XuLy(BaseHTTPRequestHandler):
                         from duong_noi import lay
                         b, kieu = lay(dc, con, 25, {"X-Qua-Cum": "1", "X-Vai": str(self._vai or "")})
                     except Exception as loi:
-                        return self._gui(502, f"Máy {ma} không trả lời ({type(loi).__name__}) — có thể đang tắt.".encode(), "text/plain; charset=utf-8")
+                        return self._loi_may_kia(ma, loi)
                     self._ma_trang = ma
                     return self._gui(200, b, kieu)
                 self._ma_trang = toi
@@ -1193,7 +1206,7 @@ class XuLy(BaseHTTPRequestHandler):
                     from duong_noi import lay
                     b, kieu = lay(dc, con, 25)
                 except Exception as loi:
-                    return self._gui(502, f"Máy {ma} không trả lời ({type(loi).__name__}) — có thể đang tắt.".encode(), "text/plain; charset=utf-8")
+                    return self._loi_may_kia(ma, loi)
                 self._ma_trang = ma
                 return self._gui(200, b, kieu)
             u = urlparse(con)
@@ -1335,7 +1348,7 @@ class XuLy(BaseHTTPRequestHandler):
         if u.path == "/xem-video":   # 30/12: xem video tu lam truoc khi dang (scripts/gui_video.py), chi admin. Khong nam duoi /chat de web phu tra duoc ngay
             if self._qua_net() and getattr(self, "_vai", None) != "chu": return self._gui(403, "Chỉ admin được xem video.".encode(), "text/plain; charset=utf-8")
             import gui_video
-            ma = parse_qs(u.query).get("ma", [""])[0]
+            ma = parse_qs(u.query).get("ma", [""])[0].rstrip(" .,;:!?)…")   # 02/01: link chep tu chat dinh dau cau
             if _la_tep_video(u): return self._gui_tep(gui_video.duong(ma), "video/mp4")
             b = gui_video.trang(ma)
             return self._gui(200, b) if b else self._gui(404, "Không có video này".encode(), "text/plain; charset=utf-8")

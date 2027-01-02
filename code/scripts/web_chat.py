@@ -532,7 +532,7 @@ function md(s){s=e(s);const ma=[];s=s.replace(/```[^\n]*\n?([\s\S]*?)```/g,(m,c)
   if(/^\s*([-*_])(\s*\1){2,}\s*$/.test(l)){ra.push('<hr>\u0002');continue}
   ra.push(l.replace(/^(\s*)[-*+]\s+/,'$1• '))}
  s=ra.join('\n').replace(/\u0002\n?/g,'');
- s=s.replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/(https?:\/\/[^\s<)]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
+ s=s.replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/(https?:\/\/(?:(?!&(?:quot|gt|#39);)[^\s<)])*(?!&(?:quot|gt|#39);)[^\s<).,;:!?'\"*…])/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');
  return s.replace(/\u0001(\d+)\u0001\n?/g,(m,i)=>ma[i])}
 """
 

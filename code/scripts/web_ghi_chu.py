@@ -169,7 +169,7 @@ JS = r"""
 const $g=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let GC=null,GCtho='',MO={},SUA=null,dangHoi=0,hong=0;
 const gio=t=>{const d=new Date(t),h=d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});return d.toDateString()===new Date().toDateString()?h+' hôm nay':h+' ngày '+d.getDate()+'/'+(d.getMonth()+1)};
-const coLink=s=>E(s).replace(/https?:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
+const coLink=s=>E(s).replace(/https?:\/\/[^\s<]*[^\s<.,;:!?)…]/g,u=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
 const boDau=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
 async function chep(s,n){let ok=1;try{await navigator.clipboard.writeText(s)}catch(_){const t=document.createElement('textarea');t.value=s;document.body.append(t);t.select();ok=document.execCommand('copy');t.remove()}
  const cu=n.dataset.cu||(n.dataset.cu=n.textContent);n.textContent=ok?'✓ Đã chép':'Chưa chép được';setTimeout(()=>n.textContent=cu,1500)}

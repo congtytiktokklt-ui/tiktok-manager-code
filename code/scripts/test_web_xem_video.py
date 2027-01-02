@@ -49,6 +49,17 @@ class T(unittest.TestCase):
         with patch.object(web_quyen, "tra", return_value={"trang_thai": "duyet", "vai": "chu"}):
             self.assertEqual(hoi(self.u.replace("/xem-video", "/may/M9/xem-video"), Cf_Connecting_Ip="1.2.3.4", Range="bytes=0-99")[2], DL[:100])
 
+    def test_loi_may_kia(self):
+        """02/01: link dinh dau cham van mo; may kia bao 404 thi la 404, may kia tat thi 503 co chu Viet, khong bao gio 502."""
+        ad = patch.object(web_quyen, "tra", return_value={"trang_thai": "duyet", "vai": "chu"})
+        with ad, patch.object(gui_video, "trang", lambda ma: b"<p>co</p>" if ma == "aaaaaaaaaaaa" else None):
+            for goc in ("/xem-video", "/may/M1/xem-video", "/may/M9/xem-video"):
+                for td in ({}, {"Cf_Connecting_Ip": "1.2.3.4"}):
+                    u = f"http://{self.dc}{goc}?ma="
+                    self.assertEqual(hoi(u + "aaaaaaaaaaaa.", **td)[0], 200, goc); self.assertEqual(hoi(u + "bbbbbbbbbbbb", **td)[0], 404, goc)
+            with patch.object(web_bang, "_may_cum", lambda: {"M9": "127.0.0.1:9"}):
+                ma, _, b = hoi(f"http://{self.dc}/may/M9/app", Cf_Connecting_Ip="1.2.3.4"); self.assertEqual(ma, 503); self.assertIn("tự tải lại", b.decode())
+
     def test_man_hinh(self):
         wm._nho.clear(); hinh = [b"A"]
         with patch.object(wm, "_chup_nhanh", lambda m, r: hinh[0]):

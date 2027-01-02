@@ -1,6 +1,6 @@
 ---
 name: video-roblox-ro-toi-choi
-description: "02/01/2027 người dùng nhờ nghiên cứu cách làm video truyện Roblox kiểu Rô Tới Chơi / \"In this town\"; số đo, cách dựng, chưa được gật làm thử"
+description: "02/01/2027 người dùng nhờ nghiên cứu cách làm video truyện Roblox kiểu Rô Tới Chơi / \"In this town\"; số đo, cách dựng, đã gật làm 1 video mẫu, công cụ nằm ở data/video_roblox trên M1"
 metadata:
   node_type: memory
   type: project
@@ -8,11 +8,13 @@ metadata:
   modified: 2027-01-02T06:50:36.022Z
 ---
 
-02/01/2027 người dùng nhờ nghiên cứu kỹ kiểu video truyện Roblox của Rô Tới Chơi (TikTok @rotoichoi) và các kênh nước ngoài cùng kiểu. Mới là nghiên cứu, CHƯA gật làm thử.
+02/01/2027 người dùng nhờ nghiên cứu kỹ kiểu video truyện Roblox của Rô Tới Chơi (TikTok @rotoichoi) và các kênh nước ngoài cùng kiểu. Cùng ngày họ bảo "làm 1 video mẫu đi, cần công cụ thì cứ cài": đã được gật làm 1 MẪU, chưa gật đăng hay làm loạt. Họ muốn cách làm ít tốn quota.
 
 **Số đo 02/01/2027 (yt-dlp):** Rô: 124 bài từ 03/11/2026, tổng ~328,7 triệu xem, trung vị 2,3 triệu, dài trung vị 160 giây; nửa đầu 12 trung vị 2,5 triệu, từ 16/12 còn 1,25 triệu. 3 bài tải về: đổi cảnh 1,4–1,9 giây/lần. Kênh tiếng Anh: @larpniverse (1 bài 69 triệu, cuối 12 còn 50–150 nghìn), @jexario (từ 16/12 trung vị ~541 nghìn), @talesbyyoshi (2,85 triệu → 216 nghìn), @nr1chad (~7,5 nghìn).
 
 **Cách dựng người khác công bố:** Roblox Studio có sẵn cổng MCP (create.roblox.com/docs/studio/mcp) cho Claude điều khiển; bộ hướng dẫn mở github.com/laSenu/roblox-in-this-town. Lúc xuất hình cửa sổ Studio phải hiện trên màn hình. Rô chưa nói rõ dùng công cụ gì.
+
+**Công cụ đã dựng (M1, `data/video_roblox/cong_cu`):** giong.py (giọng Kokoro + giờ từng chữ) → nap.py (nạp nhân vật, phố, cảnh vào Studio) → soi.py (bảng ảnh kiểm) → xuat2.py (chạy qua man.ps1, 0,13 giây/khung, chạy tiếp được) → ghep.py (chữ, tiếng động, mp4). Người dùng ngồi máy khác: bấm nút Studio trên M1 bằng bam.ps1, đừng nhờ họ bấm. Studio tự trả máy quay về thẳng, phải giữ bằng RenderStepped (có sẵn trong canh.luau).
 
 **Chưa kiểm:** luật chính thức của Roblox về kiếm tiền từ video, luật Creator Rewards (trang không mở được từ máy).
 

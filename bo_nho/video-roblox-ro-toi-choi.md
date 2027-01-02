@@ -26,3 +26,8 @@ metadata:
 
 **02/01/2027 hỏi cách nhanh hơn để "1 ngày làm được nhiều video cho nhiều nick".** Đã trả lời: kho cảnh + động tác dùng lại, quay thẳng thời gian thực (chưa thử), mỗi nick một loạt truyện riêng, không đăng cùng một video lên nhiều nick.
 **How to apply:** tập 2 phải bấm giờ từng khâu (viết, dàn cảnh, chụp, ghép) để có số thật trước khi hứa số video mỗi ngày. Bản "Mất một ngày": chụp 20 phút máy cho 104 giây phim.
+
+**02/01/2027 (chiều) chê tiếp bản "Mất một ngày":** giọng không hay, hình chưa chi tiết, màu chưa đẹp, tương tác chưa thú vị, tốn quota quá; muốn con khác / three.js nếu rẻ và đẹp hơn; bảo đọc kỹ skill trên mạng.
+Đã đọc mã (chưa chạy): CocajolaOffical/town-story-engine (Blender, MIT, 33 nhân vật Roblox thật, kho cảnh + động tác, tự kiểm lỗi, AI chỉ viết plan.json), playlikemen/roblox-reels-skill (three.js + Remotion, nhìn kiểu truyện tranh viền đen, xa Rô), laSenu/roblox-in-this-town (Studio, 75 lỗi đã giải). Giọng người ta khuyên: ElevenLabs v3; Vbee cho giọng vùng miền.
+**Why:** tự dựng từng cảnh bằng code ở Studio viết ~7 nghìn ký tự cho 10 giây phim, bộ Blender ~3,3 nghìn và ít vòng sửa hơn.
+**How to apply:** đừng làm tiếp kiểu dựng tay ở Studio; đề xuất thử 20 giây bằng bộ Blender, chờ họ gật cài và chọn giọng.

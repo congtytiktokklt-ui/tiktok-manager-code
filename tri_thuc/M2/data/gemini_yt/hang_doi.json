@@ -24465,19 +24465,1004 @@
   {
    "kieu": "chu_de",
    "noi_dung": "thể thao mạo hiểm",
-   "trang_thai": "dang_chay",
+   "trang_thai": "xong",
    "nguoi_giao": "noi_bo",
    "luc": "2027-01-02 15:55:02",
-   "ket_qua": "Bước 3/4 · Lọc 120 kênh vừa tìm được",
+   "ket_qua": "Gemini tự lướt 195 video, làm 15 lượt tìm/mở/xem · Tìm 896 kênh · 49 kênh đã xét trước đây · 2 kênh đúng đề có sẵn trong kho · 316 kênh loại ngay vì số liệu chung · 19 kênh ít lượt xem · 9 kênh ít Shorts · 34 kênh khác kiểu · Loại trước khi xem 36 · Xem video 15 · Đề xuất 8 · Chỉ tham khảo 4 · Lệch đề 3 · Chưa kiểm được 0 · Chưa đọc được 5 · Chưa tới lượt 495 · vidIQ góp 50 kênh, đã đưa 34 vào lọc, 1 kênh được đề xuất",
    "chay_luc": "2027-01-02T15:55:02",
-   "cap_nhat": "2027-01-02T15:57:40"
+   "cap_nhat": "2027-01-02T16:12:01",
+   "ten_gon": "Thể thao mạo hiểm",
+   "hop_luat": true,
+   "nhan_xet": "Nên nghiên cứu cách mở đầu bằng tình huống kịch tính, góc quay POV (GoPro, drone), nhịp cắt nhanh và cách tận dụng âm thanh thực tế. Rủi ro khi đăng lại trên TikTok gồm khiếu nại bản quyền từ các thương hiệu hoặc giải đấu lớn (như clip chuyên nghiệp từ Red Bull, X Games), rủi ro nội dung không nguyên bản nếu ít biên tập thêm giá trị, và vi phạm quy định về hành động nguy hiểm. Các ngách nhạy cảm d",
+   "tu_khoa": [
+    "extreme sports shorts",
+    "insane parkour rooftop pov",
+    "wingsuit flying close call",
+    "downhill mountain biking pov",
+    "free solo rock climbing clips",
+    "skateboard trick fail compilation",
+    "big wave surfing wipeout",
+    "crazy stunts caught on gopro",
+    "#extremesports #adrenaline",
+    "bmx dirt jump insane tricks"
+   ],
+   "nguon": "gemini_api",
+   "thong_ke": {
+    "loai_so_bo": 316,
+    "it_view": 19,
+    "it_bai": 9,
+    "loai_tieu_de": 34,
+    "loi_do": 5,
+    "ly_do_do": {
+     "rong": 5
+    },
+    "thieu_dai": 0,
+    "chua_do_dai": 0,
+    "vidiq_do": 34,
+    "ung_vien": 896,
+    "da_biet": 49,
+    "co_san": 2,
+    "chua_xet": 495,
+    "loai_som": 36,
+    "vidiq": 50,
+    "vidiq_dat": 1,
+    "da_xet": 15,
+    "dat": 8,
+    "tham_khao": 4,
+    "lech": 3,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 17
+   },
+   "bo_vi": [
+    {
+     "handle": "@SKY-RUNNERS-04",
+     "ly_do": "Video chỉ quay cảnh chạy bộ đuổi bắt và làm động tác hài hước trong tòa nhà đang xây với trang phục Money Heist, hoàn toàn không có pha mạo hiểm hay kỹ thuật parkour."
+    },
+    {
+     "handle": "@rooftopdivers",
+     "ly_do": "Video quay góc nhìn thứ nhất một người đàn ông trượt hai máng trượt nước tại công viên nước, đây là trò giải trí chứ không phải thể thao mạo hiểm."
+    },
+    {
+     "handle": "@speedupparkour",
+     "ly_do": "Video chủ yếu là trò đùa úp mũ bảo hiểm rồi chạy xuống cầu thang bộ tòa nhà đang xây, không có pha nhào lộn hay kỹ thuật thể thao mạo hiểm rõ rệt."
+    }
+   ],
+   "loai_som": [
+    {
+     "cid": "UC3XFUdFHHU9bd_FcRXJ-GKg",
+     "handle": "@kunalunleashed-r2v",
+     "ly_do": "video thường dưới 3000 view (trung vị 2300)"
+    },
+    {
+     "cid": "UC-qhAaTplCK0Or7WtrCmzRw",
+     "handle": "@ajk_parkour",
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    },
+    {
+     "cid": "UCJFTqJPNTnPZdp7h_reb8Ng",
+     "handle": "@parkour_yk",
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    },
+    {
+     "cid": "UCmBD4IfITvHh5O29uQrpFUQ",
+     "handle": "@parkoursmudge56",
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    },
+    {
+     "cid": "UCI_CEidHMpYuvpk5Sm0lDqQ",
+     "handle": "@proparkour2",
+     "ly_do": "video thường dưới 3000 view (trung vị 1300)"
+    },
+    {
+     "cid": "UCPt2Yx4uJo-vAiyXUfaBuig",
+     "handle": "@shaolinmotion",
+     "ly_do": "video thường dưới 3000 view (trung vị 2900)"
+    },
+    {
+     "cid": "UCrUP38Gv4spk2rHoIxZmG3A",
+     "handle": "@adrenalineaddiction",
+     "ly_do": "đã có TikTok @adrenalineaddiction (Adrenaline Addiction, 802300 follower, 29 video)"
+    },
+    {
+     "cid": "UCxDUpWgQ9RHqeR5BnK85OPA",
+     "handle": "@theadrenalineaddicted",
+     "ly_do": "ít Shorts (0/60, cần >= 30)"
+    },
+    {
+     "cid": "UCwaTD4WCPlUQuy08Mwm2yGQ",
+     "handle": "@elkl.studios",
+     "ly_do": "đã có TikTok @elkl.studios (ELKL Studios, 232600 follower, 50 video)"
+    },
+    {
+     "cid": "UCu8YylsPiu9XfaQC74Hr_Gw",
+     "handle": "@sethsbikehacks",
+     "ly_do": "ít Shorts (9/60, cần >= 30)"
+    },
+    {
+     "cid": "UCTBcuf8vF4_xmshZiDKb4wA",
+     "handle": "@tikzic86",
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    },
+    {
+     "cid": "UCK9_cn7oHentW5J0m31U2Wg",
+     "handle": "@mz_parkour",
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    },
+    {
+     "cid": "UCWhMeA7TdkaClRf2jlkcBgg",
+     "handle": "@billyperry",
+     "ly_do": "có link TikTok trên YouTube: vm.tiktok.com/ZMJmG1Hje"
+    },
+    {
+     "cid": "UCc7A2Km9BSgdyRS1sJfYwFA",
+     "handle": "@calebgravesbmx",
+     "ly_do": "đã có TikTok @calebgravesbmx (calebgravesbmx, 2719 follower, 381 video)"
+    },
+    {
+     "cid": "UCqhnX4jA0A5paNd1v-zEysw",
+     "handle": "@GoPro",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@gopro"
+    },
+    {
+     "cid": "UC51l3lH7blXiPlbqtGqP5Dg",
+     "handle": "@JoHannesWingsuit",
+     "ly_do": "đã có TikTok @johanneswingsuit (JoHannes | Wingsuit, 8 follower, 17 video)"
+    },
+    {
+     "cid": "UCzT0HdV3SKFg_IUvK05CbjA",
+     "handle": "@hoannguyenkim6604",
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    },
+    {
+     "cid": "UCVNmlLEekcehIdRBeMk2pKg",
+     "handle": "@preston_murray230",
+     "ly_do": "đã có TikTok @prestonmurray (prestonmurray, 68 follower, 41 video)"
+    },
+    {
+     "cid": "UCTB7xIF9U_-EsKi67N_NALg",
+     "handle": "@AMPISOUND",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@ampisound"
+    },
+    {
+     "cid": "UC5N8I1_vFay4dnsJ9vTZyvw",
+     "handle": "@fynnbullock",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@fynnbullock"
+    },
+    {
+     "cid": "UCVo06dBGK9VBBhq15wJxZHQ",
+     "handle": "@WavesoftheWorld",
+     "ly_do": "đã có TikTok @wavesoftheworld (Waves of the World on YouTube, 124400 follower, 659 video)"
+    },
+    {
+     "cid": "UCOIuP43DU6sfDsrZ0j805kw",
+     "handle": "@nicholi-rogatkin",
+     "ly_do": "đã có TikTok @nicholirogatkin (Nicholi Rogatkin, 639300 follower, 358 video)"
+    },
+    {
+     "cid": "UC_mKdO3JHkf3y3MqGpA8njA",
+     "handle": "@Ridge_Lenny",
+     "ly_do": "đã có TikTok @ridgelenny (Ridge Lenny, 711600 follower, 919 video)"
+    },
+    {
+     "cid": "UCpgNCixwec3KtYLpAh-AOXw",
+     "handle": "@dontaycooper",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@dontaycooper?_t=ZS-8zmFhtjmg6x&_r=1"
+    },
+    {
+     "cid": "UCifxZqNWnxCs7X_B64cmFuw",
+     "handle": "@shotovercanyonswingqueenstown",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@shotovercanyonswing"
+    },
+    {
+     "cid": "UCDKv64uzKtuoTJUb7qjt2kg",
+     "handle": "@freddychase",
+     "ly_do": "đã có TikTok @freddychase (Freddychase, tích xanh)"
+    },
+    {
+     "cid": "UCkkH0PE0t75a8OA6r4t-MfQ",
+     "handle": "@quickcuts-148",
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    },
+    {
+     "cid": "UCLP5IF0PkhF-M1idMZgGbBw",
+     "handle": "@pangea_crew",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@pangea.crew?_r=1&_t=ZP-9AHas36tT3f"
+    },
+    {
+     "cid": "UCZZCBzMYBlxZDLIpiZUAJgQ",
+     "handle": "@Twinstunts",
+     "ly_do": "đã có TikTok @twinstunts (Twinstunts, 114400 follower, 779 video)"
+    },
+    {
+     "cid": "UC9c6y6qAVoF1iIZFOI_GbRQ",
+     "handle": "@natures.pulse.official",
+     "ly_do": "đã có TikTok @naturespulse (Nature's Pulse, 248 follower, 43 video)"
+    },
+    {
+     "cid": "UCGWpyCX6k5q-4NzkyNtgEQA",
+     "handle": "@urbanamadei",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@urbanamadei"
+    },
+    {
+     "cid": "UCg1uYO329KcAEN-PQdoQMKQ",
+     "handle": "@MonsterEnergy",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@monsterenergy"
+    },
+    {
+     "cid": "UCmBD4IfITvHh5O29uQrpFUQ",
+     "handle": "@Parkoursmudge56",
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    },
+    {
+     "cid": "UCK9_cn7oHentW5J0m31U2Wg",
+     "handle": "@MZ_parkour",
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    },
+    {
+     "cid": "UCKEhjc8fonQQ0mZWw3LO9SQ",
+     "handle": "@BradonSweeney",
+     "ly_do": "đã có TikTok @bradonsweeney (Jooj Natu FAN, 4754 follower, 301 video)"
+    },
+    {
+     "cid": "UC8wgL5si3oCwm2PV7He4Q2Q",
+     "handle": "@zh_spiderman",
+     "ly_do": "tiêu đề lặp / chỉ có hashtag"
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCip6LEdFwvT_W1PJUC40ONg",
+     "handle": "@vector_parkour",
+     "ten": "@vector_parkour",
+     "sub": 1080,
+     "trung_vi": 7650,
+     "khac_de": "",
+     "diem": 6.0,
+     "ngach": "parkour POV",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị góc nhìn thứ nhất (POV) rượt đuổi parkour phong cách Money Heist, phù hợp thể thao mạo hiểm.",
+      "Video ghi lại cảnh rượt đuổi góc nhìn thứ nhất với yếu tố vận động và nhảy nhót."
+     ]
+    },
+    {
+     "cid": "UC8DjAI26daPKmdO11zfpREw",
+     "handle": "@RyanWilliamsYoutube",
+     "ten": "@RyanWilliamsYoutube",
+     "sub": 3100000,
+     "trung_vi": 213500,
+     "khac_de": "",
+     "diem": 8.0,
+     "ngach": "bmx stunt",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại cảnh một vận động viên đạp xe BMX thực hiện cú nhảy lớn mạo hiểm.",
+      "Video ghi lại cảnh vận động viên phóng xe đạp BMX thực hiện cú lộn nhào trên không trung tại một nhà thi đấu."
+     ]
+    },
+    {
+     "cid": "UCkz61dHxdf9CfjCTLMcmKxw",
+     "handle": "@cliffjumpingworld-y6l",
+     "ten": "@cliffjumpingworld-y6l",
+     "sub": 809,
+     "trung_vi": 3800,
+     "khac_de": "",
+     "diem": 7.5,
+     "ngach": "cliff jumping",
+     "de_gay": "",
+     "bang_chung": [
+      "Nhìn thấy người phụ nữ đứng trên vách núi cao chuẩn bị nhảy xuống dòng nước.",
+      "Người đàn ông nhảy từ vách đá cao xuống hồ nước."
+     ],
+     "vuong_nhe": [
+      "view vừa (3900 mỗi bài)"
+     ]
+    },
+    {
+     "cid": "UC8sDNfM7636LWnN7pGnjiTA",
+     "handle": "@Vitogyms",
+     "ten": "@Vitogyms",
+     "sub": 2880,
+     "trung_vi": 19000,
+     "khac_de": "",
+     "diem": 7.5,
+     "ngach": "mountain climbing",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị cảnh người leo núi trên đỉnh Matterhorn hiểm trở và phủ đầy tuyết, hoàn toàn khớp với thể thao mạo hiểm.",
+      "Video ghi lại cảnh một vận động viên leo núi mạo hiểm thực hiện thử thách đầy khó khăn trước sự chứng kiến của đám đông."
+     ]
+    },
+    {
+     "cid": "UCMWiyxWqrBPboOgrcy2qauA",
+     "handle": "@SamReynolds26",
+     "ten": "@SamReynolds26",
+     "sub": 3670000,
+     "trung_vi": 24500,
+     "khac_de": "",
+     "diem": 8.0,
+     "ngach": "mountain biking",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại cảnh đạp xe mạo hiểm góc nhìn thứ nhất, hoàn toàn phù hợp với chủ đề thể thao mạo hiểm.",
+      "Video ghi lại cảnh một vận động viên xe đạp mạo hiểm thực hiện các cú nhảy lớn trên đường đua đất."
+     ],
+     "vuong_nhe": [
+      "ít bài (38 Shorts)"
+     ]
+    },
+    {
+     "cid": "UCumTIZ0-dsiXYoMKW12LhpQ",
+     "handle": "@sendrank",
+     "ten": "@sendrank",
+     "sub": 1290,
+     "trung_vi": 35000,
+     "khac_de": "",
+     "diem": 8.0,
+     "ngach": "skiing and snowboarding POV",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị các cảnh quay góc nhìn thứ nhất trượt tuyết và trượt ván trên núi tuyết.",
+      "Video hiển thị góc quay POV trượt tuyết mạo hiểm qua các vách núi tuyết."
+     ]
+    },
+    {
+     "cid": "UC_usAspuu93nOk47hqva-Xw",
+     "handle": "@Tobypk",
+     "ten": "@Tobypk",
+     "sub": 3000000,
+     "trung_vi": 7200,
+     "khac_de": "",
+     "diem": 8.0,
+     "ngach": "parkour pov",
+     "de_gay": "",
+     "bang_chung": [
+      "Video thể hiện các pha nhảy nhót vượt chướng ngại vật dưới góc nhìn thứ nhất thuộc thể loại thể thao mạo hiểm.",
+      "Video thể hiện các pha parkour mạo hiểm từ góc nhìn thứ nhất (POV)."
+     ],
+     "vuong_nhe": [
+      "có TikTok cùng tên gần như bỏ trống: @tobypk (tobypk, 58 follower, 3 video)"
+     ]
+    },
+    {
+     "cid": "UC6wFA6YAffOT0e66yE7bauA",
+     "handle": "@gavingardner.114",
+     "ten": "@gavingardner.114",
+     "sub": 2790,
+     "trung_vi": 4900,
+     "tu_vidiq": true,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "bmx training",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại cảnh một vận động viên tập xuất phát BMX từ cổng tập.",
+      "Video thể hiện vận động viên lái xe đạp BMX nhào lộn và đua trên đường đua mạo hiểm đúng chủ đề thể thao mạo hiểm."
+     ],
+     "vuong_nhe": [
+      "view vừa (3900 mỗi bài)"
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UCW1Z3c8vMG-G4Ckqa7wi0oQ",
+     "handle": "@ff7xeditz",
+     "ten": "@ff7xeditz",
+     "sub": null,
+     "trung_vi": 3250,
+     "khac_de": "Không phải thể thao mạo hiểm.",
+     "diem": 5.5,
+     "ngach": "football free kick goal",
+     "de_gay": "Cảnh quay trận đấu bóng đá phong trào có nguy cơ dính bản quyền phát sóng.",
+     "bang_chung": [
+      "Video ghi lại tình huống cầu thủ đá bóng vào lưới trong một trận đấu bóng đá ngoài trời.",
+      "Video ghi lại cảnh Neymar đứng trên nóc nhà cao tầng rồi nhảy xuống đệm hơi."
+     ],
+     "ly_do": "Video sử dụng kỹ xảo AI tạo hình ảnh Neymar nhảy lầu giả mạo làm người xem tưởng thật."
+    },
+    {
+     "cid": "UCp3VwHPaKgFZWEKyRSZs4Kg",
+     "handle": "@extremesportslive",
+     "ten": "@extremesportslive",
+     "sub": null,
+     "trung_vi": 64500,
+     "khac_de": "",
+     "diem": 7.5,
+     "ngach": "bmx extreme sports",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại cảnh vận động viên lái xe đạp BMX thực hiện động tác mạo hiểm trên tường.",
+      "Cảnh quay VĐV đạp xe BMX thực hiện động tác nhào lộn trong đường ống lớn phù hợp với thể thao mạo hiểm."
+     ],
+     "ly_do": "Video có logo hoặc dấu của nền tảng khác."
+    },
+    {
+     "cid": "UCe00-5VluZ6W2k7MGoXVrGA",
+     "handle": "@baseinspiredtravels",
+     "ten": "@baseinspiredtravels",
+     "sub": 79400,
+     "trung_vi": 6950,
+     "khac_de": "",
+     "diem": 8.0,
+     "ngach": "BASE jumping",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại cảnh một vận động viên dùng máy phóng để nhảy base jump từ vách núi cao xuống thung lũng ở Na Uy.",
+      "Video cho thấy một người thực hiện cú nhảy BASE từ cây cầu cao xuống vực sâu đúng với chủ đề thể thao mạo hiểm."
+     ],
+     "ly_do": "đã có TikTok @bit.______ (5,689 follow)"
+    },
+    {
+     "cid": "UCz1HSBaPuDcgWxyzPaky4LA",
+     "handle": "@URBANVEX-j4l",
+     "ten": "@URBANVEX-j4l",
+     "sub": 766,
+     "trung_vi": 23000,
+     "khac_de": "",
+     "diem": 6.0,
+     "ngach": "parkour pov",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại cảnh rượt đuổi parkour theo góc nhìn thứ nhất khớp với thể loại thể thao mạo hiểm.",
+      "Video ghi lại cảnh chạy nhảy parkour trên mái nhà."
+     ],
+     "ly_do": "đã có TikTok @urban.vzx (8,278 follow)"
+    }
+   ],
+   "ngoai_de": [
+    {
+     "cid": "UC2DjHCw0gfoyj7_FNrU9Rtw",
+     "handle": "@SKY-RUNNERS-04",
+     "ten": "@SKY-RUNNERS-04",
+     "sub": null,
+     "trung_vi": 26500,
+     "ly_do": "Video chỉ quay cảnh chạy bộ đuổi bắt và làm động tác hài hước trong tòa nhà đang xây với trang phục Money Heist, hoàn toàn không có pha mạo hiểm hay kỹ thuật parkour."
+    },
+    {
+     "cid": "UCRBuIoYrKw9JRVOGrQeCWMQ",
+     "handle": "@rooftopdivers",
+     "ten": "@rooftopdivers",
+     "sub": null,
+     "trung_vi": 12000,
+     "ly_do": "Video quay góc nhìn thứ nhất một người đàn ông trượt hai máng trượt nước tại công viên nước, đây là trò giải trí chứ không phải thể thao mạo hiểm."
+    },
+    {
+     "cid": "UCWCpcD8eZeKQCoHly9tWkoA",
+     "handle": "@speedupparkour",
+     "ten": "@speedupparkour",
+     "sub": null,
+     "trung_vi": 27000,
+     "ly_do": "Video chủ yếu là trò đùa úp mũ bảo hiểm rồi chạy xuống cầu thang bộ tòa nhà đang xây, không có pha nhào lộn hay kỹ thuật thể thao mạo hiểm rõ rệt."
+    }
+   ],
+   "bai_hoc": {
+    "tom_tat": "Tìm kiếm các video thể thao mạo hiểm cho thấy ngách parkour phong cách Money Heist và POV đang thu hút lượng view cực lớn. Tuy nhiên, cần tránh các kênh lặp tiêu đề hoặc thuộc Nam Á và chú ý kiểm tra kỹ liên kết mạng xã hội của kênh.",
+    "cong_thuc": [
+     {
+      "ten": "Parkour phong cách Money Heist",
+      "vi_sao": "Nội dung rượt đuổi kịch tính kết hợp tạo hình quen thuộc giữ chân khán giả rất tốt, đạt lượng view cao như video PARKOUR VS MONEY HEIST! 6 trên kênh Thunder Freerunning.",
+      "vi_du": [
+       {
+        "id": "QiBiXRyl0ns",
+        "ten": "PARKOUR VS MONEY HEIST! 6",
+        "view": 84187148
+       }
+      ]
+     },
+     {
+      "ten": "POV thể thao mạo hiểm",
+      "vi_sao": "Góc nhìn thứ nhất tạo cảm giác chân thực và kích thích mạnh, ví dụ như các video trượt tuyết, nhảy vách đá hay đạp xe địa hình.",
+      "vi_du": [
+       {
+        "id": "sLnkRsYXlpk",
+        "ten": "Ever Wondered How Cliff Diving Is Filmed? 👀",
+        "view": 476223256
+       },
+       {
+        "id": "hqgY8a39TiM",
+        "ten": "REAL LIFE MARIO KARTS AT FULL SPEED DOWN A MOUNTAIN - PURE CARNAGE!",
+        "view": 7537606
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Parkour POV và Rooftop chạy trốn: Có tỷ lệ tăng trưởng view tốt và được khán giả đón nhận ổn định.",
+     "Cliff diving và Snowboard POV: Mang lại cảm giác mạnh rõ nét, phù hợp để khai thác lại nội dung.",
+     "BMX Stunt và Mountain Biking: Lượng người xem trung thành cao và ít bị trùng lặp nội dung."
+    ],
+    "nen_tranh": [
+     "Kênh có tiêu đề lặp hoặc chỉ dùng hashtag như TIKZIC: Dễ bị đánh giá thấp và không tạo được dấu ấn riêng.",
+     "Kênh có liên kết TikTok hoặc sử dụng kỹ xảo AI giả mạo: Tiềm ẩn rủi ro bản quyền và không bền vững.",
+     "Các kênh thuộc khu vực Nam Á như POV_Thrills: Thường có tỷ lệ tương tác và chất lượng không đồng đều."
+    ],
+    "so": {
+     "video": 195,
+     "kenh": 295,
+     "xem": 0,
+     "viec": 15
+    }
+   },
+   "kho_co": [
+    {
+     "cid": "UCcnWk-CxUc39cAJkuH56pCg",
+     "handle": "@Rooftop_Money"
+    },
+    {
+     "cid": "UCWRMFxeBM9qo1-hO6NaYX-g",
+     "handle": "@Alberishorts"
+    }
+   ],
+   "xong_luc": "2027-01-02T16:12:01"
   },
   {
    "kieu": "chu_de",
    "noi_dung": "leo núi",
-   "trang_thai": "cho",
+   "trang_thai": "xong",
    "nguoi_giao": "noi_bo",
-   "luc": "2027-01-02 15:55:07"
+   "luc": "2027-01-02 15:55:07",
+   "ket_qua": "Gemini tự lướt 231 video, làm 15 lượt tìm/mở/xem · Tìm 726 kênh · 27 kênh đã xét trước đây · 0 kênh đúng đề có sẵn trong kho · 224 kênh loại ngay vì số liệu chung · 18 kênh ít lượt xem · 16 kênh ít Shorts · 33 kênh khác kiểu · Loại trước khi xem 17 · Xem video 15 · Đề xuất 9 · Chỉ tham khảo 6 · Lệch đề 0 · Chưa kiểm được 0 · Chưa đọc được 9 · Chưa tới lượt 442 · vidIQ góp 50 kênh, đã đưa 34 vào lọc, 2 kênh được đề xuất",
+   "chay_luc": "2027-01-02T16:12:03",
+   "cap_nhat": "2027-01-02T16:19:06",
+   "ten_gon": "Leo núi",
+   "hop_luat": true,
+   "nhan_xet": "Nội dung về leo núi thường an toàn để khai thác lại, tập trung vào phong cảnh và kỹ năng sinh tồn. Tuy nhiên, các rủi ro trên TikTok bao gồm tai nạn nguy hiểm khi leo núi tự do hoặc thiếu đồ bảo hộ, có thể bị nền tảng quét và hạn chế phân phối do vi phạm tiêu chuẩn cộng đồng về hành vi nguy hiểm.",
+   "tu_khoa": [
+    "rock climbing fails",
+    "free solo climbing",
+    "#bouldering",
+    "mountaineering expedition",
+    "how to start rock climbing",
+    "insane climbing peaks",
+    "indoor climbing session",
+    "mountain summit view"
+   ],
+   "nguon": "gemini_api",
+   "thong_ke": {
+    "loai_so_bo": 224,
+    "it_view": 18,
+    "it_bai": 16,
+    "loai_tieu_de": 33,
+    "loi_do": 9,
+    "ly_do_do": {
+     "rong": 9
+    },
+    "thieu_dai": 0,
+    "chua_do_dai": 0,
+    "vidiq_do": 34,
+    "ung_vien": 726,
+    "da_biet": 27,
+    "co_san": 0,
+    "chua_xet": 442,
+    "loai_som": 17,
+    "vidiq": 50,
+    "vidiq_dat": 2,
+    "da_xet": 15,
+    "dat": 9,
+    "tham_khao": 6,
+    "lech": 0,
+    "gemini_loi": 0,
+    "loi_tim": 0,
+    "phut": 7
+   },
+   "bo_vi": [],
+   "loai_som": [
+    {
+     "cid": "UCMuDqExNJkCJpOHsX4VKY9g",
+     "handle": "@reelrock1",
+     "ly_do": "đã có TikTok @reelrock (Reel Rock, 4528 follower, 46 video)"
+    },
+    {
+     "cid": "UC0a97Oea9mdUvkzznvyOTFw",
+     "handle": "@afterhoursclimbing",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@afterhoursclimbing"
+    },
+    {
+     "cid": "UCcUQgjlYTq0T01mYq4n9USQ",
+     "handle": "@mikeboydclimbs",
+     "ly_do": "ít Shorts (18/60, cần >= 30)"
+    },
+    {
+     "cid": "UC6-rliFvsdCUTZndrZTQjMA",
+     "handle": "@movementforclimbers",
+     "ly_do": "ít Shorts (5/60, cần >= 30)"
+    },
+    {
+     "cid": "UCbNtwQzF7HMgsybTeylH4Pg",
+     "handle": "@psychedbouldering",
+     "ly_do": "ít Shorts (1/60, cần >= 30)"
+    },
+    {
+     "cid": "UCzHJie29XpO_3IPH5Z5fJMA",
+     "handle": "@ryanmitchellyt",
+     "ly_do": "ít Shorts (8/60, cần >= 30)"
+    },
+    {
+     "cid": "UC7I0Y-ZDRLN2awgTN9VgF9Q",
+     "handle": "@jostkobusch",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@jostkobusch"
+    },
+    {
+     "cid": "UCnMjXpv0hODwdms83KoPrPA",
+     "handle": "@jacklikesrocks",
+     "ly_do": "ít Shorts (8/60, cần >= 30)"
+    },
+    {
+     "cid": "UCAyl158kL6I68rf56yMSuGg",
+     "handle": "@shortguysbetaworks",
+     "ly_do": "video thường dưới 3000 view (trung vị 2700)"
+    },
+    {
+     "cid": "UCLNnkrMnHUsY6yQIgMQTGWQ",
+     "handle": "@tenille_climbs",
+     "ly_do": "đã có TikTok @tenille_climbs (Tenille, 1520 follower, 264 video)"
+    },
+    {
+     "cid": "UCZgXLJrZRpepCzqc5Ok52xA",
+     "handle": "@ajflynnbouldering",
+     "ly_do": "ít Shorts (21/60, cần >= 30)"
+    },
+    {
+     "cid": "UCV9As0YwRllK66LwAPKxiqQ",
+     "handle": "@walrusclimbing",
+     "ly_do": "video thường dưới 3000 view (trung vị 2100)"
+    },
+    {
+     "cid": "UCzMGMVcH5QrQZouHnsbr5jg",
+     "handle": "@silot15",
+     "ly_do": "ít Shorts (6/60, cần >= 30)"
+    },
+    {
+     "cid": "UCMuDqExNJkCJpOHsX4VKY9g",
+     "handle": "@REELROCK1",
+     "ly_do": "đã có TikTok @reelrock (Reel Rock, 4528 follower, 46 video)"
+    },
+    {
+     "cid": "UC0a97Oea9mdUvkzznvyOTFw",
+     "handle": "@afterhoursclimbing",
+     "ly_do": "có link TikTok trên YouTube: tiktok.com/@afterhoursclimbing"
+    },
+    {
+     "cid": "UCyGqObd717uKwGWf_KdNbXw",
+     "handle": "@annahazelnutt",
+     "ly_do": "đã có TikTok @annahazelnutt (Maddie • Drywall Finisher, 905 follower, 34 video)"
+    },
+    {
+     "cid": "UCViLiewBCEJDfF8hfR3RRDw",
+     "handle": "@RustyClimbs",
+     "ly_do": "đã có TikTok @rustyclimbs (Rusty, 35400 follower, 1232 video)"
+    }
+   ],
+   "kenh_dat": [
+    {
+     "cid": "UCqiKFGkSZwrbMSfkkd2CQGg",
+     "handle": "@emilabrahamsson",
+     "ten": "@emilabrahamsson",
+     "sub": 373000,
+     "trung_vi": 342000,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "bouldering",
+     "de_gay": "",
+     "bang_chung": [
+      "Video thể hiện quá trình leo núi trong nhà và ngoài tự nhiên.",
+      "Video hiển thị cảnh vận động viên leo núi thể thao bám vào khe đá để thực hiện pull-up, khớp với chủ đề leo núi."
+     ],
+     "vuong_nhe": [
+      "ít bài (38 Shorts)"
+     ]
+    },
+    {
+     "cid": "UCYzDpuX5lS4AMZ1nvIUS08g",
+     "handle": "@saam.richard",
+     "ten": "@saam.richard",
+     "sub": 14000,
+     "trung_vi": 33000,
+     "khac_de": "",
+     "diem": 8.0,
+     "ngach": "rock climbing",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị một vận động viên leo núi đá ngoài trời thử sức với cung đường The Big Island 8C/V15.",
+      "Video ghi lại cảnh một vận động viên leo núi trong nhà thực hiện động tác đu người khó."
+     ],
+     "vuong_nhe": [
+      "ít bài (33 Shorts)"
+     ]
+    },
+    {
+     "cid": "UCQjOvZN9Gg54zlSnojo3ziA",
+     "handle": "@innerpahadi",
+     "ten": "@innerpahadi",
+     "sub": 25600,
+     "trung_vi": 17000,
+     "khac_de": "",
+     "diem": 8.0,
+     "ngach": "leo núi hiểm trở",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị cảnh người leo núi ở đỉnh Everest đúng chủ đề leo núi.",
+      "Video hiển thị cảnh leo núi tuyết và đỉnh núi Everest."
+     ]
+    },
+    {
+     "cid": "UCW1RatMCiKLxI3VAKJCZYUQ",
+     "handle": "@bteambouldering",
+     "ten": "@bteambouldering",
+     "sub": 413,
+     "trung_vi": 3700,
+     "khac_de": "",
+     "diem": 6.0,
+     "ngach": "bouldering",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh người leo núi thực hiện các kỹ thuật leo bouldering trong nhà.",
+      "Video ghi lại cảnh hai người đang thực hiện các bài tập leo núi trong nhà trên tường đá nhân tạo."
+     ],
+     "vuong_nhe": [
+      "view vừa (3100 mỗi bài)"
+     ]
+    },
+    {
+     "cid": "UCJv-BK7-da0NsWAt7Yie2GA",
+     "handle": "@BetaBreakerz",
+     "ten": "@BetaBreakerz",
+     "sub": 5600,
+     "trung_vi": 5200,
+     "khac_de": "",
+     "diem": 7.0,
+     "ngach": "bouldering",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh một vận động viên đang thực hiện thử thách leo núi trong nhà.",
+      "Video quay cảnh một người đang thực hiện leo núi trong nhà (bouldering) với các động tác kỹ thuật."
+     ],
+     "vuong_nhe": [
+      "view vừa (4600 mỗi bài)"
+     ]
+    },
+    {
+     "cid": "UC5r4Qt-Bt46zkdatK2kjxuQ",
+     "handle": "@verticalnetwork1",
+     "ten": "@verticalnetwork1",
+     "sub": 13900,
+     "trung_vi": 13500,
+     "khac_de": "",
+     "diem": 7.0,
+     "ngach": "bouldering technique",
+     "de_gay": "",
+     "bang_chung": [
+      "Video hiển thị người leo núi trên tường leo đá với hướng dẫn chi tiết về kỹ thuật chân.",
+      "Video hướng dẫn các kỹ thuật leo núi (bouldering) với hình ảnh minh họa tư thế đúng và sai."
+     ]
+    },
+    {
+     "cid": "UCxtYN4EMRKmTqxl0LlZ4oVw",
+     "handle": "@britrockfilms",
+     "ten": "@britrockfilms",
+     "sub": 7750,
+     "trung_vi": 3350,
+     "tu_vidiq": true,
+     "khac_de": "",
+     "diem": 7.0,
+     "ngach": "bouldering",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay một phụ nữ đang leo vách núi đá tự nhiên.",
+      "Video ghi lại cảnh Pete Whittaker leo núi mạo hiểm trên vách đá."
+     ],
+     "vuong_nhe": [
+      "view vừa (3300 mỗi bài)"
+     ]
+    },
+    {
+     "cid": "UCIJKYB7qeIraVxfVDIOiQuw",
+     "handle": "@avantclimbinginnovations",
+     "ten": "@avantclimbinginnovations",
+     "sub": 14000,
+     "trung_vi": 13500,
+     "tu_vidiq": true,
+     "khac_de": "",
+     "diem": 5.5,
+     "ngach": "climbing gear test",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh thử nghiệm thiết bị kẹp dây leo núi với các loại dây khác nhau.",
+      "Video quay cận cảnh một người đang leo núi và giới thiệu thiết bị nối an toàn PAS."
+     ]
+    },
+    {
+     "cid": "UC2KX6zDs4wgMt_Avb0BvuIQ",
+     "handle": "@RabidZebra-h2c",
+     "ten": "@RabidZebra-h2c",
+     "sub": 1000,
+     "trung_vi": 6750,
+     "khac_de": "",
+     "diem": 7.0,
+     "ngach": "bouldering",
+     "de_gay": "",
+     "bang_chung": [
+      "Video ghi lại cảnh người leo núi thực hiện các động tác leo trèo bouldering khó trong garage.",
+      "Video hiển thị nhiều nữ vận động viên leo núi nhân tạo bouldering."
+     ]
+    }
+   ],
+   "tham_khao": [
+    {
+     "cid": "UCCTPjv_M1V1JHDwSYiy17kg",
+     "handle": "@Mejdi.Schalck",
+     "ten": "@Mejdi.Schalck",
+     "sub": 86100,
+     "trung_vi": 229000,
+     "khac_de": "",
+     "diem": 5.5,
+     "ngach": "rock climbing",
+     "de_gay": "",
+     "bang_chung": [
+      "Video thể hiện cảnh một vận động viên đang leo vách đá tự nhiên.",
+      "Video hiển thị vận động viên đang thực hiện leo núi trong nhà đúng với yêu cầu."
+     ],
+     "ly_do": "đã có TikTok @mejdi_schalck (125,000 follow)"
+    },
+    {
+     "cid": "UCBFa0mQ1rq7TupXPcfv8wFA",
+     "handle": "@colinclimbs",
+     "ten": "@colinclimbs",
+     "sub": 25600,
+     "trung_vi": 73000,
+     "khac_de": "",
+     "diem": 7.5,
+     "ngach": "bouldering dyno",
+     "de_gay": "cảnh trận đấu của giải lớn, chủ bản quyền hay quét gỡ",
+     "bang_chung": [
+      "Video ghi lại cảnh một vận động viên leo núi trong nhà thực hiện các cú nhảy bám đá rất ngoạn mục.",
+      "Video ghi lại cảnh một vận động viên leo núi nhân tạo bouldering."
+     ],
+     "ly_do": "đã có TikTok @colinduffy89 (32,800 follow)"
+    },
+    {
+     "cid": "UC5dTGCcpHK6SiSn3C_LKGSw",
+     "handle": "@kierenbrodnik308",
+     "ten": "@kierenbrodnik308",
+     "sub": 926,
+     "trung_vi": 4500,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "bouldering",
+     "de_gay": "",
+     "bang_chung": [
+      "Video quay cảnh một người đang thực hiện leo núi đá (bouldering) ngoài trời.",
+      "Video quay cảnh một người phụ nữ đang thực hiện kỹ thuật leo núi trong nhà, bao gồm cả động tác nhảy và bắt lấy mấu bám bằng một tay."
+     ],
+     "ly_do": "đã có TikTok @kierenbrodnik (735,900 follow)"
+    },
+    {
+     "cid": "UCrq7CrFwKG1X5mrDUj_mJrA",
+     "handle": "@tobyclimbing",
+     "ten": "@tobyclimbing",
+     "sub": 4340,
+     "trung_vi": 61000,
+     "khac_de": "",
+     "diem": 6.5,
+     "ngach": "bouldering",
+     "de_gay": "cảnh trận đấu của giải lớn, chủ bản quyền hay quét gỡ",
+     "bang_chung": [
+      "Video ghi lại cảnh một người đang thực hiện các động tác leo núi (bouldering) trên tường đá nhân tạo.",
+      "Video quay cảnh một người đang thực hiện các bài tập giãn cơ tại phòng tập leo núi, phù hợp với chủ đề leo núi."
+     ],
+     "ly_do": "đã có TikTok @toby_climbing (96 follow)"
+    },
+    {
+     "cid": "UCrRS75jyxFYWmBu6Q9tzl6A",
+     "handle": "@topout3",
+     "ten": "@topout3",
+     "sub": null,
+     "trung_vi": 38000,
+     "khac_de": "",
+     "diem": 8.0,
+     "ngach": "bouldering",
+     "de_gay": "Video có logo của đơn vị phát sóng giải đấu leo núi chuyên nghiệp.",
+     "bang_chung": [
+      "Video ghi lại cảnh các vận động viên thực hiện các bài leo núi trong nhà (bouldering) tại một giải đấu.",
+      "Video ghi lại cảnh vận động viên leo núi thi đấu tại giải bouldering, đúng với chủ đề leo núi."
+     ],
+     "ly_do": "Cảnh cắt từ phim hoặc chương trình truyền hình."
+    },
+    {
+     "cid": "UCNjDj334fBPEiMTOdCA_5qw",
+     "handle": "@touchthepeakchannel",
+     "ten": "@touchthepeakchannel",
+     "sub": null,
+     "trung_vi": 27000,
+     "khac_de": "",
+     "diem": 7.5,
+     "ngach": "bouldering",
+     "de_gay": "Video chứa logo của đơn vị phát sóng và là cảnh quay từ giải đấu chuyên nghiệp.",
+     "bang_chung": [
+      "Video ghi lại cảnh vận động viên leo núi thực hiện các kỹ thuật khó trong một giải đấu bouldering.",
+      "Video hiển thị các vận động viên nữ thi đấu bộ môn leo núi bouldering."
+     ],
+     "ly_do": "Cảnh cắt từ phim hoặc chương trình truyền hình."
+    }
+   ],
+   "ngoai_de": [],
+   "bai_hoc": {
+    "tom_tat": "Chủ đề leo núi và bouldering trên YouTube thu hút lượng người xem khổng lồ với các video trải nghiệm thực tế, mạo hiểm và thử thách khắc nghiệt. Các kênh chất lượng cao tập trung vào nội dung tự thực hiện hoặc khám phá giới hạn bản thân mang lại khả năng tái sử dụng nội dung tốt.",
+    "cong_thuc": [
+     {
+      "ten": "Trải nghiệm leo núi mạo hiểm và khắc nghiệt",
+      "vi_sao": "Khán giả bị thu hút bởi các thử thách leo núi nguy hiểm, độc đáo hoặc các chuyến thám hiểm đỉnh cao như Everest, tạo sự hồi hộp xuyên suốt thời lượng video.",
+      "vi_du": [
+       {
+        "id": "cjZvFY6__qw",
+        "ten": "I Skied Down Mount Everest (world first, no oxygen)",
+        "view": 59578455
+       }
+      ]
+     },
+     {
+      "ten": "Thử thách kỹ năng cùng chuyên gia hoặc người nổi tiếng",
+      "vi_sao": "Sự kết hợp giữa vận động viên leo núi chuyên nghiệp và khách mời nổi tiếng giúp video đạt lượng tương tác và lượt xem rất cao nhờ tính giải trí kết합 chuyên môn.",
+      "vi_du": [
+       {
+        "id": "Cyya23MPoAI",
+        "ten": "Climbing SOLO with Alex Honnold   **INSANE EXPERIENCE**",
+        "view": 14769591
+       },
+       {
+        "id": "ooFQ4OMFdSI",
+        "ten": "PewDiePie takes me bouldering in Tokyo",
+        "view": 8483863
+       },
+       {
+        "id": "__sKCTs_ldI",
+        "ten": "Can I Beat A Rock Climbing World Champion? Ft Magnus Midtbø",
+        "view": 4689079
+       }
+      ]
+     },
+     {
+      "ten": "Thi đấu và chinh phục các giải đấu khắc nghiệt",
+      "vi_sao": "Ghi lại hành trình tham gia các cuộc thi hoặc đường đua khó khăn nhất thế giới tạo cảm giác chân thực và nỗ lực vượt qua giới hạn.",
+      "vi_du": [
+       {
+        "id": "q9UYRS6hdg0",
+        "ten": "I Tried the HARDEST Race on the Planet (Norseman Xtreme Triathlon)",
+        "view": 8392911
+       },
+       {
+        "id": "hzfMVymAduk",
+        "ten": "I entered Japan's HARDEST Climbing Competiton",
+        "view": 4681157
+       },
+       {
+        "id": "vWQhDBYvFWQ",
+        "ten": "I competed against PRO climbers in UK's biggest comp",
+        "view": 4619507
+       }
+      ]
+     }
+    ],
+    "ngach_nen_thu": [
+     "Bouldering và kỹ thuật leo núi trong nhà (kênh như @emilabrahamsson, @bteambouldering) vì có lượng người xem ổn định và cộng đồng quan tâm lớn.",
+     "Leo núi địa hình hiểm trở ngoài trời (kênh như @innerpahadi) thu hút nhờ cảnh quan độc đáo và tính mạo hiểm cao."
+    ],
+    "nen_tranh": [
+     "Các video cắt ghép từ phim hoặc chương trình truyền hình (như kênh @topout3, @touchthepeakchannel) vì rủi ro bản quyền và không bền vững.",
+     "Các kênh có quá ít video dạng ngắn (Shorts) dưới 30 video như Ryan Mitchell hoặc Jack Likes Rocks, không đủ điều kiện phân tích và tái sử dụng.",
+     "Các kênh nước ngoài có liên kết trực tiếp với TikTok cá nhân hoặc nội dung trùng lặp cao dễ gặp vấn đề kiểm duyệt bản quyền."
+    ],
+    "so": {
+     "video": 231,
+     "kenh": 337,
+     "xem": 0,
+     "viec": 15
+    }
+   },
+   "kho_co": [],
+   "xong_luc": "2027-01-02T16:19:06"
   }
  ]
 }

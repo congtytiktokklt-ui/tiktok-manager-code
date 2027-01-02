@@ -31,3 +31,10 @@ metadata:
 Đã đọc mã (chưa chạy): CocajolaOffical/town-story-engine (Blender, MIT, 33 nhân vật Roblox thật, kho cảnh + động tác, tự kiểm lỗi, AI chỉ viết plan.json), playlikemen/roblox-reels-skill (three.js + Remotion, nhìn kiểu truyện tranh viền đen, xa Rô), laSenu/roblox-in-this-town (Studio, 75 lỗi đã giải). Giọng người ta khuyên: ElevenLabs v3; Vbee cho giọng vùng miền.
 **Why:** tự dựng từng cảnh bằng code ở Studio viết ~7 nghìn ký tự cho 10 giây phim, bộ Blender ~3,3 nghìn và ít vòng sửa hơn.
 **How to apply:** đừng làm tiếp kiểu dựng tay ở Studio; đề xuất thử 20 giây bằng bộ Blender, chờ họ gật cài và chọn giọng.
+
+**02/01/2027 (tối) cho phép "thử hết đi nhưng tìm giọng hay đã".** Đã cài Blender + town-story-engine ở `data/video_roblox/town`, giọng OmniVoice (chạy bằng CPU), đang chờ họ chọn giọng từ 6 mẫu.
+- Giọng: lần trước nhạt vì dùng giọng đọc tin tức của vieneu. OmniVoice rõ lời nhất (whisper khớp 0,90–0,92; vieneu 0,8–0,87). Kéo cao độ bằng pyworld làm méo lời (0,64), đừng dùng lại. Bản ghép nhiều vai đạt 4,6 nửa cung, Rô 4,5–4,7.
+- "Scutla" họ nghe nói là Sculta: chỉ nặn mô hình, không làm phim, không thay được Blender.
+- Quy trình mới: loi.json + vai.json → `dien3.py` (giọng, chia 3 phần) → `dien2.py khop` (giờ từng chữ) → `dua_sang_town.py` → `make_video.py check` → `story_render.py --jobs 1` → nhạc `nhac_town.py`.
+**How to apply:** card 4 GB chỉ dựng 1 cảnh/lần (`--jobs 1`); 4 cảnh cùng lúc đầy bộ nhớ, gần như đứng và có thể đụng nick. Đừng chạy giọng và dựng chồng quá nhiều, CPU từng chạm 99%.
+- Phim thử Blender 15,8 giây "nói dối là lún đất" (`lun2/phim_thu_blender.mp4`): dựng 1080p + ráp mất 13 phút máy trên M1, tức bài 70 giây cỡ 1 tiếng (ước từ bản này). `--quality final` làm Blender sập trên card 4 GB, dùng `cong_cu/dung_town.sh` (mức preview, tự thử lại). Biển hiệu trong cảnh còn tiếng Anh. Chờ người dùng chọn giọng và chấm hình trước khi làm bài dài.

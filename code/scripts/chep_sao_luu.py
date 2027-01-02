@@ -49,7 +49,7 @@ def keo(ma, x, thu_muc):
     with tempfile.TemporaryFile() as f:
         r = subprocess.run(["scp", "-q", "-B", "-l", "200000", "-o", "ConnectTimeout=10", "-o", "ServerAliveInterval=15", "-o", "StrictHostKeyChecking=yes",
                             f"{may_kia.NGUOI_DUNG[ma]}@{may_kia._dia_chi(ma)}:{x['duong'].replace(chr(92), '/')}", tam],
-                           stdin=subprocess.DEVNULL, stdout=f, stderr=f, timeout=1500)
+                           stdin=subprocess.DEVNULL, stdout=f, stderr=f, timeout=2700)   # 02/01 nguoi dung duyet toi da 45 phut
         f.seek(0); loi = f.read().decode("utf-8", "replace").strip()
     if r.returncode or not os.path.exists(tam): raise RuntimeError(f"scp lỗi {r.returncode}: {loi[-200:]}")
     if sha(tam) != x["sha"]: os.remove(tam); raise RuntimeError("SHA256 không khớp, đã bỏ bản chép")

@@ -6,7 +6,14 @@
    "trang_thai": "xong",
    "ly_do": "17/12 tang truong: xe/may moc diem hai ky 5.66, +17.4 diem % tang so cung tuoi (40/58)",
    "ket_qua": "Tim duoc 0 kenh dat cho 'xe may moc / heavy machinery, engine restoration (US audience, original or licensed)'",
-   "xong_luc": "2026-12-17T22:46:56"
+   "xong_luc": "2026-12-17T22:46:56",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "0 kênh, thiếu mẫu gốc và số kênh đã xét. Chưa thể kết luận về phục chế máy.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "cu_020127"
+   }
   },
   {
    "kieu": "chu_de",
@@ -14,7 +21,14 @@
    "trang_thai": "xong",
    "ly_do": "17/12: ngach sua chua/tu lam 16/25 tang, diem 6.28",
    "ket_qua": "Tim duoc 0 kenh dat cho 'DIY repair / fix it yourself restoration (US audience, original or licensed)'",
-   "xong_luc": "2026-12-17T22:47:02"
+   "xong_luc": "2026-12-17T22:47:02",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "0 kênh, không có danh sách đo. Chỉ đối chiếu các lượt DIY mới hơn.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "cu_020127"
+   }
   },
   {
    "kieu": "chu_de",
@@ -192,7 +206,15 @@
     }
    ],
    "kenh_dat": [],
-   "xong_luc": "2026-12-21T10:34:09"
+   "xong_luc": "2026-12-21T10:34:09",
+   "phan_bien": {
+    "kq": "bo",
+    "chu": "49 ứng viên · 0 kênh trong danh sách. Sổ đếm 1 đạt nhưng không còn mã kênh nào trong kết quả. Podcast lộ người nói, bỏ cách tìm dựa vào tên người nổi tiếng.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -301,7 +323,15 @@
      "ngach": "makeup removal asmr"
     }
    ],
-   "xong_luc": "2026-12-21T10:37:15"
+   "xong_luc": "2026-12-21T10:37:15",
+   "phan_bien": {
+    "kq": "bo",
+    "chu": "57 ứng viên · 8 kênh trong danh sách. 8 kênh còn lại trải từ ảo thuật đến đồ ăn. Không có một nhóm nhảy hay hài nhất quán, bỏ truy vấn ghép tin tức với giải trí.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -378,7 +408,15 @@
      "ngach": "AI CGI fruit transformation animations"
     }
    ],
-   "xong_luc": "2026-12-21T10:41:19"
+   "xong_luc": "2026-12-21T10:41:19",
+   "phan_bien": {
+    "kq": "bo",
+    "chu": "59 ứng viên · 3 kênh trong danh sách. 3 kênh còn lại về kỹ xảo, trang phục và biến hình, 1 đã bị loại. Không dùng chúng để kết luận về review phim.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -495,7 +533,15 @@
      "ngach": "yard drainage fixing"
     }
    ],
-   "xong_luc": "2026-12-21T20:55:42"
+   "xong_luc": "2026-12-21T20:55:42",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "41 ứng viên · 9 kênh trong danh sách. 9 kênh trộn phục chế, đồ chơi và sân vườn. Nick đang dùng kênh sân vườn tăng 0 trong 7 ngày. Giữ kỹ thuật quay tay ở nghiên cứu riêng.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -604,7 +650,15 @@
      "ngach": "funny frogs"
     }
    ],
-   "xong_luc": "2026-12-22T12:17:14"
+   "xong_luc": "2026-12-22T12:17:14",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "54 ứng viên · 7 kênh trong danh sách. 7 kênh gồm hoạt hình, lồng tiếng và cả cưỡi ngựa. Hai nick tăng 17 và 1 trong 7 ngày, chưa chứng minh góc nhìn thú cưng.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -734,7 +788,15 @@
      "ly_do": "ít Shorts (0/60, cần >= 30)"
     }
    ],
-   "xong_luc": "2026-12-22T21:59:34"
+   "xong_luc": "2026-12-22T21:59:34",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "47 ứng viên · 12 đã xét · 0 kênh trong danh sách. 6 lệch đề, 2 lỗi khi chấm. Chưa tách được hoạt hình giả định khỏi nội dung trò chơi.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -892,7 +954,15 @@
      "ly_do": "ít video >=5000 view (1/60 Shorts + 0/0 dài)"
     }
    ],
-   "xong_luc": "2026-12-22T21:35:22"
+   "xong_luc": "2026-12-22T21:35:22",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "30 ứng viên · 12 đã xét · 2 kênh trong danh sách. 2 kênh gồm thái cực quyền và đồ ăn, 1 bị loại sau đó. Không có số tuổi người xem.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -1041,7 +1111,15 @@
      "ly_do": "Video là ảnh tĩnh ghép chuyển đổi kiểu AI tạo trông như người thật để hướng dẫn tập thể dục trên ghế cho người già."
     }
    ],
-   "xong_luc": "2026-12-22T22:07:29"
+   "xong_luc": "2026-12-22T22:07:29",
+   "phan_bien": {
+    "kq": "bo",
+    "chu": "30 ứng viên · 12 đã xét · 0 kênh trong danh sách. 0 kênh mới. Mẫu có cả làm bánh đại trà, không xác nhận người cao tuổi. Dừng lặp đề chung.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -1185,7 +1263,15 @@
      "ly_do": "ít Shorts (5/60, cần >= 30)"
     }
    ],
-   "xong_luc": "2026-12-22T22:11:42"
+   "xong_luc": "2026-12-22T22:11:42",
+   "phan_bien": {
+    "kq": "bo",
+    "chu": "36 ứng viên · 12 đã xét · 0 kênh trong danh sách. 0 đạt, 6 lệch đề. Đóng lượt tìm chung, thay bằng bằng chứng trực tiếp ở lần tìm kỹ thuật mộc và hàn.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -1276,7 +1362,15 @@
      "ly_do": "Video có dấu hiệu rõ là cảnh quay giả thực tế do AI tạo ra (chân mèo dài bất thường, thời tiết và bối cảnh chuyển đổi thiếu nhất quán)."
     }
    ],
-   "xong_luc": "2026-12-22T22:14:08"
+   "xong_luc": "2026-12-22T22:14:08",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "29 ứng viên · 12 đã xét · 0 kênh trong danh sách. 7 lệch đề, 3 lỗi chấm. Hoạt hình góc thứ ba không kiểm chứng camera đeo trên thú cưng.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -1442,7 +1536,15 @@
      "ly_do": "Kênh đã có trong dữ liệu. Video có logo hoặc dấu của nền tảng khác."
     }
    ],
-   "xong_luc": "2026-12-22T22:18:07"
+   "xong_luc": "2026-12-22T22:18:07",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "36 ứng viên · 12 đã xét · 0 kênh trong danh sách. 2 lỗi chấm và không có kênh đạt. Kiểm tra bánh xe khác với phục chế động cơ hạng nặng.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -1583,7 +1685,15 @@
     }
    ],
    "ket_qua": "Tìm 29 kênh · Loại 1 vì tiêu đề không đúng kiểu · Xem video 12 · Đề xuất 0 · Chỉ tham khảo 7 · Lệch đề 2 · Chưa kiểm được 3",
-   "xong_luc": "2026-12-22T22:21:50"
+   "xong_luc": "2026-12-22T22:21:50",
+   "phan_bien": {
+    "kq": "bo",
+    "chu": "29 ứng viên · 12 đã xét · 0 kênh trong danh sách. 0 đạt. Kết quả có cảnh họp báo lẫn vào phục chế, bỏ tổ hợp từ khóa này.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -1710,7 +1820,15 @@
      "ly_do": "Video chứa nội dung chính trị (Trump, J.D. Vance, Viktor Orbán) và người nổi tiếng (Kanye West) nên không đạt."
     }
    ],
-   "xong_luc": "2026-12-22T22:25:01"
+   "xong_luc": "2026-12-22T22:25:01",
+   "phan_bien": {
+    "kq": "bo",
+    "chu": "30 ứng viên · 12 đã xét · 0 kênh trong danh sách. 4 lỗi chấm, đề trộn nhảy, đời sống và tin tức. Bỏ cách tìm không có nhóm so sánh.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -1797,7 +1915,15 @@
      "ly_do": "Video dùng ảnh poster và cảnh phim có bản quyền của Netflix nên không đạt chuẩn đăng lại."
     }
    ],
-   "xong_luc": "2026-12-22T22:27:22"
+   "xong_luc": "2026-12-22T22:27:22",
+   "phan_bien": {
+    "kq": "bo",
+    "chu": "30 ứng viên · 12 đã xét · 0 kênh trong danh sách. 6 lệch đề, 4 lỗi. Đi xem phim và quay poster không phải phân tích phim. Không dùng lại cảnh phim chưa có quyền.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -1976,7 +2102,15 @@
     }
    ],
    "ket_qua": "Tìm 28 kênh · Loại 2 vì tiêu đề không đúng kiểu · Xem video 12 · Đề xuất 0 · Chỉ tham khảo 10 · Lệch đề 1 · Chưa kiểm được 1",
-   "xong_luc": "2026-12-22T22:31:10"
+   "xong_luc": "2026-12-22T22:31:10",
+   "phan_bien": {
+    "kq": "bo",
+    "chu": "28 ứng viên · 12 đã xét · 0 kênh trong danh sách. 0 đạt, có cảnh hậu trường nhảy. Dừng hướng tìm theo một người nổi tiếng, không suy ra hiệu quả trên TikTok.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -2156,7 +2290,15 @@
      "ly_do": "Video chủ yếu có người nói trước máy quay."
     }
    ],
-   "xong_luc": "2026-12-22T22:35:15"
+   "xong_luc": "2026-12-22T22:35:15",
+   "phan_bien": {
+    "kq": "bo",
+    "chu": "36 ứng viên · 12 đã xét · 0 kênh trong danh sách. 0 đạt. Độc thoại sân khấu lẫn trong podcast và phỏng vấn. Dừng đề trùng.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -2226,7 +2368,15 @@
      "ly_do": "Video chủ yếu có người nói trước máy quay."
     }
    ],
-   "xong_luc": "2026-12-22T22:40:22"
+   "xong_luc": "2026-12-22T22:40:22",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "79 ứng viên · 3 đã xét · 0 kênh trong danh sách. 46 kênh ít lượt xem, chỉ 3 được xem kỹ. Không có dữ liệu tuổi người xem để kết luận.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -2338,7 +2488,15 @@
      "ly_do": "kênh Nam Á (India)"
     }
    ],
-   "xong_luc": "2026-12-22T22:43:50"
+   "xong_luc": "2026-12-22T22:43:50",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "109 ứng viên · 6 đã xét · 2 kênh trong danh sách. 2 kênh được duyệt, một về hàn, một về mộc. Mỗi kỹ thuật chỉ có một ví dụ, gộp tham khảo cho hướng thao tác tay.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -2476,7 +2634,15 @@
      "ly_do": "ít video (9)"
     }
    ],
-   "xong_luc": "2026-12-22T22:48:32"
+   "xong_luc": "2026-12-22T22:48:32",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "27 ứng viên · 9 đã xét · 4 kênh trong danh sách. 4 kênh đề xuất nhưng chỉ 2 quay từ vòng cổ mèo. Hai kênh còn lại là trò với chim và ảo thuật.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -2660,7 +2826,15 @@
      "ly_do": "kênh Nam Á (India)"
     }
    ],
-   "xong_luc": "2026-12-22T22:52:37"
+   "xong_luc": "2026-12-22T22:52:37",
+   "phan_bien": {
+    "kq": "bo",
+    "chu": "34 ứng viên · 12 đã xét · 0 kênh trong danh sách. 0 đạt sau lần tìm thứ hai. Cắt cây không đại diện cho phục chế động cơ, dừng truy vấn ghép.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -2830,7 +3004,15 @@
      "ly_do": "kênh Nam Á (India)"
     }
    ],
-   "xong_luc": "2026-12-22T22:57:36"
+   "xong_luc": "2026-12-22T22:57:36",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "32 ứng viên · 12 đã xét · 1 kênh trong danh sách. 1 kênh phục chế nội thất được duyệt. Chỉ giữ làm ví dụ trước và sau, thiếu nguồn lặp.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -3000,7 +3182,15 @@
      "ly_do": "ít Shorts (0/60, cần >= 30)"
     }
    ],
-   "xong_luc": "2026-12-22T23:04:42"
+   "xong_luc": "2026-12-22T23:04:42",
+   "phan_bien": {
+    "kq": "bo",
+    "chu": "47 ứng viên · 12 đã xét · 0 kênh trong danh sách. 0 đạt trong lần tìm lại. Định dạng hoạt hình lẫn nhiều kiểu kể chuyện, bỏ truy vấn cũ.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -3182,7 +3372,15 @@
      "ly_do": "Video là bản tin chính trị về quốc hội Israel và xung đột ở Lebanon nên bị từ chối."
     }
    ],
-   "xong_luc": "2026-12-23T08:24:33"
+   "xong_luc": "2026-12-23T08:24:33",
+   "phan_bien": {
+    "kq": "bo",
+    "chu": "148 ứng viên · 11 đã xét · 0 kênh trong danh sách. 11 kênh được xem, không có nguồn mới. Không theo hướng tổng hợp tin từ đài và clip bên thứ ba.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -3452,7 +3650,15 @@
      "handle": "@abcnewsaustralia"
     }
    ],
-   "xong_luc": "2026-12-24T22:44:31"
+   "xong_luc": "2026-12-24T22:44:31",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "175 ứng viên · 2 đã xét · 0 kênh trong danh sách. Chỉ 2 kênh được xem, cả hai lệch đề. Không kết luận tin AI kém từ mẫu này.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -3581,7 +3787,15 @@
      "handle": "@WanseeEntertainment"
     }
    ],
-   "xong_luc": "2026-12-24T22:47:44"
+   "xong_luc": "2026-12-24T22:47:44",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "94 ứng viên · 6 đã xét · 0 kênh trong danh sách. 6 kênh được xem, có nội dung reaction khác ngôn ngữ. Chưa đủ bằng chứng về truyện ngắn gốc.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -3636,7 +3850,15 @@
      "handle": "@Tony_Jeffries"
     }
    ],
-   "xong_luc": "2026-12-24T22:49:14"
+   "xong_luc": "2026-12-24T22:49:14",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "79 ứng viên · 0 đã xét · 0 kênh trong danh sách. 0 kênh được xem kỹ. Không thể kết luận hiệu quả hoạt hình chỉ từ lượt xem ngoài.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -6947,7 +7169,14 @@
    ],
    "bo_vi": [],
    "kho_co": [],
-   "ket_qua": "Claude tìm 12 cụm từ, chấm điểm x cho 256 video mới, soát 22 kênh · Gemini xem 4 kênh · Đề xuất 2"
+   "ket_qua": "Claude tìm 12 cụm từ, chấm điểm x cho 256 video mới, soát 22 kênh · Gemini xem 4 kênh · Đề xuất 2",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "2 kênh khác nhau về dựng nơi trú và hài quân đội. Không xác nhận chỉ số chọn video vượt trội.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "cu_020127"
+   }
   },
   {
    "kieu": "chu_de",
@@ -7849,7 +8078,15 @@
      "handle": "Nutshell Animations"
     }
    ],
-   "xong_luc": "2026-12-27T23:11:12"
+   "xong_luc": "2026-12-27T23:11:12",
+   "phan_bien": {
+    "kq": "bo",
+    "chu": "241 ứng viên · 15 đã xét · 1 kênh trong danh sách. 1 kênh xếp hạng máy bay giấy, xuất hiện lại ngày 30/12. Không tính hai lần và không theo hướng xếp hạng đại trà.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -8857,7 +9094,15 @@
      "handle": "Jeff Nippard"
     }
    ],
-   "xong_luc": "2026-12-28T09:29:27"
+   "xong_luc": "2026-12-28T09:29:27",
+   "phan_bien": {
+    "kq": "bo",
+    "chu": "865 ứng viên · 30 đã xét · 0 kênh trong danh sách. 30 kênh đã xét nhưng không có kênh mới đạt. Dừng đề sức khỏe quá rộng, không dùng số xem thay kiểm chứng chuyên môn.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -9674,7 +9919,15 @@
      "handle": "Renaissance Periodization"
     }
    ],
-   "xong_luc": "2026-12-28T10:04:22"
+   "xong_luc": "2026-12-28T10:04:22",
+   "phan_bien": {
+    "kq": "bo",
+    "chu": "807 ứng viên · 45 đã xét · 7 kênh trong danh sách. 7 kênh được đề xuất nhưng 6 đã bị loại. Kênh còn lại là ép dẻo, không xác nhận đề tập sức mạnh.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -10274,7 +10527,15 @@
      "handle": "Raythesharpener"
     }
    ],
-   "xong_luc": "2026-12-28T10:54:48"
+   "xong_luc": "2026-12-28T10:54:48",
+   "phan_bien": {
+    "kq": "bo",
+    "chu": "879 ứng viên · 30 đã xét · 4 kênh trong danh sách. 3/4 kênh có cảnh báo cảnh phim, kênh thứ tư kể phim. Không dùng lượt xem phim làm căn cứ cho nội dung nguyên bản.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -10435,7 +10696,15 @@
      "handle": "Cadel and Mia"
     }
    ],
-   "xong_luc": "2026-12-28T11:07:10"
+   "xong_luc": "2026-12-28T11:07:10",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "1088 ứng viên · 1 đã xét · 0 kênh trong danh sách. 198 kênh ít lượt xem, chỉ 1 kênh được xem kỹ và lệch đề. Chưa kiểm chứng định dạng sci-fi.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -10913,7 +11182,15 @@
      "handle": "Why? I watch This "
     }
    ],
-   "xong_luc": "2026-12-28T11:33:24"
+   "xong_luc": "2026-12-28T11:33:24",
+   "phan_bien": {
+    "kq": "bo",
+    "chu": "655 ứng viên · 27 đã xét · 1 kênh trong danh sách. Kênh duy nhất bị loại, có cảnh phim hãng lớn. Bỏ hướng dùng cảnh phim để minh họa cách dựng.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -11092,7 +11369,15 @@
      "handle": "@zackdfilms"
     }
    ],
-   "xong_luc": "2026-12-28T11:39:02"
+   "xong_luc": "2026-12-28T11:39:02",
+   "phan_bien": {
+    "kq": "bo",
+    "chu": "791 ứng viên · 4 đã xét · 1 kênh trong danh sách. 1 kênh kể bằng Minecraft đã bị loại. Không có bằng chứng cho tài chính cá nhân Mỹ.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -11721,7 +12006,15 @@
      "handle": "Raythesharpener"
     }
    ],
-   "xong_luc": "2026-12-28T12:44:09"
+   "xong_luc": "2026-12-28T12:44:09",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "642 ứng viên · 8 đã xét · 3 kênh trong danh sách. 3 kênh được duyệt nhưng chỉ 2 có hoạt hình người que, kênh còn lại là chữ. Không gộp hai định dạng.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -12158,7 +12451,15 @@
     }
    ],
    "chay_luc": "2026-12-28T12:20:30",
-   "xong_luc": "2026-12-28T12:34:02"
+   "xong_luc": "2026-12-28T12:34:02",
+   "phan_bien": {
+    "kq": "thu",
+    "chu": "64 ứng viên · 15 đã xét · 8 kênh trong danh sách. 7/8 kênh được duyệt. Giữ cách quay cận thao tác thêu, mài gỗ, tách linh kiện với kết quả nhìn thấy. Nick đang dùng thiếu mốc đầu, chưa đo được tăng trưởng.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": "Thao tác thủ công cận tay từ nguyên liệu đến thành phẩm"
+   }
   },
   {
    "kieu": "chu_de",
@@ -13170,7 +13471,15 @@
    "gpt": {
     "bo": "máy chưa có Codex"
    },
-   "xong_luc": "2026-12-28T18:36:09"
+   "xong_luc": "2026-12-28T18:36:09",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "760 ứng viên · 12 đã xét · 1 kênh trong danh sách. 8 lệch đề và 7 lỗi đo. Kênh duy nhất bị loại, không kết luận câu cá kém.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -13611,7 +13920,15 @@
    "gpt": {
     "bo": "máy chưa có Codex"
    },
-   "xong_luc": "2026-12-28T18:59:12"
+   "xong_luc": "2026-12-28T18:59:12",
+   "phan_bien": {
+    "kq": "thu",
+    "chu": "955 ứng viên · 14 đã xét · 5 kênh trong danh sách. 4 nick khớp 4 nguồn tăng 1, 10, 75 và 371 follow. Mốc đầu có trước lần tìm, 1 nick chiếm 371/457. Chỉ nghiên cứu kể chuyện đời sống và hạ cánh, chưa chứng minh tác động.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": "Đời sống lính dù và câu chuyện sau khi hạ cánh"
+   }
   },
   {
    "kieu": "chu_de",
@@ -15135,7 +15452,15 @@
      "handle": "Yudi Cekodt Short"
     }
    ],
-   "xong_luc": "2026-12-29T18:25:46"
+   "xong_luc": "2026-12-29T18:25:46",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "1046 ứng viên · 1 đã xét · 0 kênh trong danh sách. 23 lỗi đo và chỉ 1 kênh được xem kỹ. Thiếu bằng chứng về hoạt hình công trình dài hơn một phút.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -15350,7 +15675,15 @@
      "handle": "MrBeast 2"
     }
    ],
-   "xong_luc": "2026-12-29T18:36:11"
+   "xong_luc": "2026-12-29T18:36:11",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "1413 ứng viên · 0 đã xét · 0 kênh trong danh sách. 17 lỗi đo, 0 kênh được xem kỹ. Chưa thể đánh giá chủ đề chi phí sinh hoạt.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -15747,7 +16080,15 @@
      "handle": "Starving Electrician"
     }
    ],
-   "xong_luc": "2026-12-29T18:59:50"
+   "xong_luc": "2026-12-29T18:59:50",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "927 ứng viên · 12 đã xét · 0 kênh trong danh sách. 17 lỗi đo và 9 lệch đề. Không coi số 0 đầu ra là thất bại của nội dung thợ thật.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -16450,7 +16791,15 @@
     }
    },
    "kho_co": [],
-   "xong_luc": "2026-12-29T20:23:46"
+   "xong_luc": "2026-12-29T20:23:46",
+   "phan_bien": {
+    "kq": "bo",
+    "chu": "1103 ứng viên · 18 đã xét · 9 kênh trong danh sách. 8/9 kênh lệch ít nhất một yêu cầu. Chỉ một ví dụ khớp trọn, bỏ kết luận đã có nhiều nguồn hướng dẫn đúng đề.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -17106,7 +17455,15 @@
     }
    },
    "kho_co": [],
-   "xong_luc": "2026-12-29T20:47:44"
+   "xong_luc": "2026-12-29T20:47:44",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "808 ứng viên · 20 đã xét · 1 kênh trong danh sách. 24 lỗi đo, chỉ 1 kênh xếp tiền vào phong bì và đã bị loại. Không suy ra toàn bộ tài chính Mỹ.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -17507,7 +17864,15 @@
      "handle": "@TiggifyRBLX"
     }
    ],
-   "xong_luc": "2026-12-29T23:03:43"
+   "xong_luc": "2026-12-29T23:03:43",
+   "phan_bien": {
+    "kq": "bo",
+    "chu": "133 ứng viên · 15 đã xét · 3 kênh trong danh sách. 3 đề xuất thuộc thú cưng, địa lý, đồ ăn. Không kênh nào chứng minh đề xuất xếp hạng hài.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -17950,7 +18315,15 @@
      "handle": "@daniel_IA03"
     }
    ],
-   "xong_luc": "2026-12-29T23:13:17"
+   "xong_luc": "2026-12-29T23:13:17",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "87 ứng viên · 15 đã xét · 3 kênh trong danh sách. 3 kênh khác nhau về trang điểm, bóng rổ, nướng bánh. Bóng rổ có cảnh báo quyền sử dụng. Không có mẫu lặp.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -18896,7 +19269,15 @@
     }
    },
    "kho_co": [],
-   "xong_luc": "2026-12-30T09:09:05"
+   "xong_luc": "2026-12-30T09:09:05",
+   "phan_bien": {
+    "kq": "thu",
+    "chu": "829 ứng viên · 15 đã xét · 9 kênh trong danh sách. 6/9 kênh được duyệt. Có ví dụ dựng bể, trồng rêu, chăm cây và bố cục hoàn thiện. Giữ chuỗi biến đổi bể, chưa suy ra hiệu quả của terrarium.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": "Biến đổi bể thủy sinh từ bố trí nền tới trồng rêu"
+   }
   },
   {
    "kieu": "chu_de",
@@ -19788,7 +20169,15 @@
      "handle": "@sarimulshorts"
     }
    ],
-   "xong_luc": "2026-12-30T15:38:00"
+   "xong_luc": "2026-12-30T15:38:00",
+   "phan_bien": {
+    "kq": "thu",
+    "chu": "945 ứng viên · 30 đã xét · 10 kênh trong danh sách. 4 nguồn đã duyệt có chòi, lều, võng, chỗ trú. Một nick khớp tăng 0 trong 7 ngày. Giữ trình tự dựng nơi trú, chưa coi là thắng.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": "Dựng chỗ trú ngoài trời theo từng bước, không lời"
+   }
   },
   {
    "kieu": "chu_de",
@@ -20301,7 +20690,15 @@
     }
    },
    "kho_co": [],
-   "xong_luc": "2026-12-30T15:56:16"
+   "xong_luc": "2026-12-30T15:56:16",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "697 ứng viên · 9 đã xét · 1 kênh trong danh sách. 45 lỗi đo, một nguồn duy nhất dùng đá thay gạch. Không xác nhận mô hình nhà gạch.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -20747,7 +21144,15 @@
      "handle": "@rank-dawg"
     }
    ],
-   "xong_luc": "2026-12-30T22:59:55"
+   "xong_luc": "2026-12-30T22:59:55",
+   "phan_bien": {
+    "kq": "bo",
+    "chu": "212 ứng viên · 15 đã xét · 9 kênh trong danh sách. 9 đề xuất, có kênh lặp và chủ đề phân tán. Đánh giá nội bộ 01/01 cho thấy xếp hạng dưới mặt bằng, dừng theo đuổi.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -21131,7 +21536,15 @@
    ],
    "ngoai_de": [],
    "kho_co": [],
-   "xong_luc": "2026-12-30T23:11:02"
+   "xong_luc": "2026-12-30T23:11:02",
+   "phan_bien": {
+    "kq": "bo",
+    "chu": "55 ứng viên · 15 đã xét · 4 kênh trong danh sách. 3 kênh được duyệt nhưng là động vật, phản ứng gia đình và tiểu phẩm. Không có giả thuyết chung để thử.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -21510,7 +21923,15 @@
     }
    },
    "kho_co": [],
-   "xong_luc": "2026-12-31T22:48:21"
+   "xong_luc": "2026-12-31T22:48:21",
+   "phan_bien": {
+    "kq": "bo",
+    "chu": "113 ứng viên · 15 đã xét · 6 kênh trong danh sách. 4/6 đã bị loại, 2 ví dụ mô hình có cảnh báo nhân vật bản quyền. Bỏ kết luận về mô hình thu nhỏ.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -21951,7 +22372,15 @@
    ],
    "ngoai_de": [],
    "kho_co": [],
-   "xong_luc": "2026-12-31T22:55:51"
+   "xong_luc": "2026-12-31T22:55:51",
+   "phan_bien": {
+    "kq": "bo",
+    "chu": "73 ứng viên · 15 đã xét · 3 kênh trong danh sách. 1 nguồn trú đông trùng lượt 30/12, còn lại là lịch sử và prank. Gộp bằng chứng cũ, không mở hướng thứ hai.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -22668,7 +23097,15 @@
     }
    },
    "kho_co": [],
-   "xong_luc": "2027-01-01T22:55:30"
+   "xong_luc": "2027-01-01T22:55:30",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "528 ứng viên · 30 đã xét · 9 kênh trong danh sách. 3/9 kênh được duyệt nhưng chỉ một ví dụ hài piano. Không đủ căn cứ gọi ngách này chưa bão hòa.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -23118,7 +23555,15 @@
      "handle": "@RainbowBallSimulation"
     }
    ],
-   "xong_luc": "2027-01-01T22:57:57"
+   "xong_luc": "2027-01-01T22:57:57",
+   "phan_bien": {
+    "kq": "bo",
+    "chu": "142 ứng viên · 15 đã xét · 7 kênh trong danh sách. 5/7 kênh đã bị loại. Không có chuỗi nguồn được duyệt cho lịch sử và kiến trúc như gợi ý.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -23481,7 +23926,15 @@
      "handle": "@SmritiPotro"
     }
    ],
-   "xong_luc": "2027-01-01T23:05:46"
+   "xong_luc": "2027-01-01T23:05:46",
+   "phan_bien": {
+    "kq": "chua_ro",
+    "chu": "69 ứng viên · 15 đã xét · 6 kênh trong danh sách. 4 kênh được duyệt, một kênh mộc trùng lượt 28/12. Dụng cụ, đường sắt và du lịch chưa thành một nhóm. Gộp ví dụ mộc vào lượt trước.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   },
   {
    "kieu": "chu_de",
@@ -23999,7 +24452,15 @@
     }
    },
    "kho_co": [],
-   "xong_luc": "2027-01-01T23:14:11"
+   "xong_luc": "2027-01-01T23:14:11",
+   "phan_bien": {
+    "kq": "bo",
+    "chu": "421 ứng viên · 15 đã xét · 5 kênh trong danh sách. Cả 5 kênh đều lệch yêu cầu và đã bị loại. Dừng đề bento mẫu giáo, không dùng làm hạt giống tự tìm.",
+    "luc": "2027-01-02T13:55",
+    "ai": "Codex",
+    "dot": "020127",
+    "huong": ""
+   }
   }
  ]
 }

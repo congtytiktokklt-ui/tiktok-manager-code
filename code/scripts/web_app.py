@@ -650,7 +650,7 @@ def du_lieu_gemini() -> dict:
         dang_dung = set()
     kenh_xem = []
     for i, (cid, v) in enumerate(sorted(da_xem.items(), key=lambda kv: kv[1].get("luc", ""), reverse=True)):
-        if i >= 30 and not (v.get("cho_chon") and cid not in da_duyet_set):
+        if i >= 30 and not v.get("cho_chon"):   # 02/01: gui ca kenh DA duyet, neu khong may kia chua dong bo van bao "cho" → web hien lai kenh vua duyet
             continue
         quyet, vuong = (("ok" if cid in ok_set else "bo") if cid in da_duyet_set else None), ""
         if v.get("dat") and quyet is None:

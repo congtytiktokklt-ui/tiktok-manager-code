@@ -361,6 +361,9 @@ def bang(w=None, c=None) -> dict:
         it_nick = min(len(T), len(C)) < 15   # chia it nick tu dau thi doi bao lau cung khong du
         trung = {} if t["da_chot"] else {o["ma"]: n for o in chay if o["ma"] != t["ma"]
                                          and (n := len((T | C) & (set(o["T"]) | set(o["C"]))))}
+        if trung:
+            con.append("trùng nick với thử nghiệm khác, chưa tách được tác động")
+            kl = "thieu_so"
         ngay_dau = dt.date.fromisoformat(t["bat_dau"])
         tong = (dt.date.fromisoformat(t["ngay_so"]) - ngay_dau).days if t["ngay_so"] else None
         ra.append({k: t[k] for k in ("ma", "ten", "ten_gon", "loai", "bat_dau", "ngay_so", "trang_thai", "nguon", "buoc_ap", "cach_so", "da_chot")} | {"chot": chot}

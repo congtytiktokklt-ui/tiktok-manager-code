@@ -21,6 +21,7 @@ def sua(so, a):
     cu = so.get(ma,{})
     if a.ban != cu.get("ban",0): raise ValueError("Sổ đã đổi, đọc lại trước khi làm")
     if buoc=="giao":
+        a.tep=",".join(sorted({x.strip().replace(chr(92),"/").casefold() for x in a.tep.split(",") if x.strip()}))
         if cu or not all((a.ten,a.vai,a.dat,a.han,a.tep)): raise ValueError("Cần việc mới, vai trò, hạn, phạm vi và điều kiện đạt")
         if dt.date.fromisoformat(a.han)<dt.date.today(): raise ValueError("Hạn đã qua")
         if any(set(v["tep"].lower().replace(chr(92),"/").split(",")) & set(a.tep.lower().replace(chr(92),"/").split(",")) and v["buoc"]!="kiem" for v in so.values()):
@@ -107,9 +108,9 @@ def bang(loc=str):
             if not han and ma in t and x.get("tu_ngay"):
                 han=(dt.date.fromisoformat(x["tu_ngay"])+dt.timedelta(days=cho_duyet.NGAY_THEO_DOI)).isoformat()
             vai=x.get("phu_trach") or ("Kỹ thuật" if x.get("nc") else "Tăng trưởng" if ma.startswith(("thu_","goidau")) else "Vận hành")
-            them(ma,x.get("viec"),vai,"Cần bạn" if ma in q else "Theo dõi",x.get("bang_chung") or x.get("de_xuat"),
+            them(ma,x.get("viec"),vai,"Cần bạn" if ma in q else "Theo dõi",x.get("bang_chung") or ("Đề xuất · "+str(x.get("de_xuat") or "Chưa ghi")),
                  x.get("buoc_tiep") or ("Xem đề xuất trong Cần quyết" if ma in q else "Đọc lại nguồn và ghi kết quả khi đến hạn"),han,
-                 1 if han and han<=hom else 2 if ma in q else 4,x.get("dieu_kien"))
+                 1 if ma in q or (han and han<=hom) else 4,x.get("dieu_kien"))
     except Exception: thieu.append("duyệt")
     try:
         ls=doc(DATA/"tu_xu_ly/so.json",{}).get("viec",[])
@@ -122,8 +123,10 @@ def bang(loc=str):
             do=v.get("do_lai")
             tt={"da_sua":{"ok":"Đã kiểm","loi":"Tái diễn"}.get(do,"Chờ kiểm"),"can_ban":"Đã trình","chua_duoc":"Còn vướng","dang":"Đang làm"}[v["tt"]]
             if tt=="Đã trình": continue
-            them(v["ma"],v["ten"],"Vận hành",tt,("Lần đo "+str(v["moc_do"])+" · " if do else "")+str(v.get("ket") or v.get("ct") or ""),
-                 "Theo dõi tái diễn" if tt=="Đã kiểm" else "Đối chiếu lần chạy mới với lỗi gốc",uu=9 if tt=="Đã kiểm" else 0 if tt=="Tái diễn" else 2)
+            moc = dt.datetime.fromtimestamp(v["luc"]).strftime("%d/%m %H:%M")
+            if tt=="Còn vướng" and time.time()-v["luc"]>86400: tt="Cần kiểm lại"
+            them(v["ma"],v["ten"],"Vận hành",tt,("Lần đo "+str(v.get("moc_do") or moc)+" · " if do else moc+" · ")+str(v.get("ket") or v.get("ct") or ""),
+                 "Theo dõi tái diễn" if tt=="Đã kiểm" else "Đối chiếu lần chạy mới với lỗi gốc",uu=9 if tt=="Đã kiểm" else 0 if tt=="Tái diễn" else 5 if tt=="Cần kiểm lại" else 2)
     except Exception: thieu.append("sự cố")
     try:
         tn,loi=so_thi_nghiem.doc()
@@ -152,7 +155,7 @@ def bang(loc=str):
         if (DATA/"ket_qua_tu_lam/do.json").exists():
             import ket_qua_tu_lam as k,video_tu_lam as v
             h=v.da_hen(v._so_dang(),time.time()); r=k.them_kq(h)
-            them("noi_dung","Chất lượng mẫu video tự làm","Nội dung","Đang đo",f'{r["n"]} bài đúng mốc · {r["tre"]} thiếu mốc · {r["doi"]} chờ đo',
+            them("noi_dung","Chất lượng mẫu video tự làm","Nội dung","Đang đo",f'{r["n"]} bài so được · {r["tre"]} thiếu mốc · {r["thieu"]} thiếu mức thường · {r["doi"]} chờ đo',
                  "So cùng tuổi bài. Ghi nguồn, quyền dùng và phiên bản kịch bản trước khi rút kinh nghiệm.",uu=3)
     except Exception: thieu.append("nội dung")
     ds.sort(key=lambda x:(x["uu"],x["han"] or "9999",x["ma"]))

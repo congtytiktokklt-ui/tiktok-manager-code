@@ -37,15 +37,20 @@ JS = r"""
  function the(x,i){
   const url=x.tt==='Cần bạn'?'/can-quyet':x.ma==='phan_bien'?'/nghien-cuu?muc=gm':x.ma==='noi_dung'?'/nghien-cuu?muc=lv':x.vai==='Tăng trưởng'&&!x.ban?'/nghien-cuu?muc=tn':'';
   return `<article class="the cv-muc ${x.uu<2?'cv-gap':''}">
-  <div class="nho">${e(x.m.ma)} · ${e(x.vai)}${x.chu?' · '+e(x.chu):''} · ${e(x.tt)}${x.han?' · Hạn '+e(x.han):''}</div>
+  <div class="nho">${e(x.cum||x.m.ma)} · ${e(x.vai)}${x.chu?' · '+e(x.chu):''} · ${e(x.tt)}${x.han?' · '+(x.han<homNayVN()&&x.uu<9?'Quá hạn ':'Hạn ')+e(x.han.split('-').reverse().join('/')):''}</div>
   <b>${i<3&&x.uu<9?(i+1)+'. ':''}${e(x.ten)}</b>
   <div class="cv-nguon">${e(x.bc||'Chưa có bằng chứng')}</div>
-  ${e(x.tiep)}${x.dat?`<div class="nho">Điều kiện đạt · ${e(x.dat)}</div>`:''}
-  <div>${url?`<a href="${url}">Xem chi tiết →</a>`:''}<a href="${x.m.goc}/chat?nhap=${encodeURIComponent('Cùng xem việc '+x.ma+' trên '+x.m.ma+' và kiểm lại bằng chứng. ')}">Bàn với AI</a></div></article>`
+  ${e(x.tiep)}${x.ban?`<div class="nho">${e(x.ma)} · Bản ${Number(x.ban)}</div>`:''}${x.dat?`<div class="nho">Điều kiện đạt · ${e(x.dat)}</div>`:''}
+  <div>${url?`<a href="${url}">Xem chi tiết →</a>`:''}<a href="${x.m.goc}/chat?nhap=${encodeURIComponent('Cùng xem việc '+x.ma+' trên '+(x.cum||x.m.ma)+' và kiểm lại bằng chứng. ')}">Bàn với AI</a></div></article>`
  }
  function ve(){
   const may=x=>!el('may').value||x.m.ma===el('may').value;
-  const ds=tat.filter(x=>may(x)&&(!el('tt').value||x.tt===el('tt').value)),t=tuan.filter(may);
+  let ds=tat.filter(x=>may(x)&&(!el('tt').value||x.tt===el('tt').value)),t=tuan.filter(may);
+  const tran=ds.filter(x=>x.ma==='tran'&&!x.ban);
+  if(tran.length>1){
+   const g={...tran[0],cum:tran.map(x=>x.m.ma).join(' + '),bc:tran.map(x=>x.m.ma+' · '+x.bc).join(' / ')};
+   ds=ds.flatMap(x=>x===tran[0]?[g]:tran.includes(x)?[]:[x])
+  }
   const nhom=ds.filter(x=>x.uu<9),xong=ds.filter(x=>x.uu>=9);
   const so=el('tt').value==='Đã kiểm'?0:Math.min(3,nhom.length);
   dat('#cv-ds',`${so?'<h2>Ưu tiên trước</h2>':ds.length?'':'<div class="the">'+(thieu.length?'Chưa đủ dữ liệu':'Không có việc phù hợp')+'</div>'}

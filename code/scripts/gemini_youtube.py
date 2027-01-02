@@ -129,7 +129,12 @@ def _yt_get(endpoint: str, params: dict, cost: int = 1) -> dict | None:
             _cong_quota_yt(cost)
             return json.loads(r.read().decode("utf-8"))
     except urllib.error.HTTPError as loi:
-        _ghi_log({"nguon": "youtube_api", "viec": endpoint, "ok": False, "loi": f"HTTP {loi.code}"})
+        try: than = loi.read().decode("utf-8", "replace")
+        except Exception: than = ""
+        het = loi.code == 403 and ("quotaExceeded" in than or "dailyLimitExceeded" in than)
+        # 02/01: het luot NGAY that (may kia dung chung khoa) ma so dem may nay con → goi hong 593 lan. Danh dau het, tu mo lai khi YouTube sang ngay moi
+        if het: _cong_quota_yt(TRAN_QUOTA_YT)
+        _ghi_log({"nguon": "youtube_api", "viec": endpoint, "ok": False, "loi": f"HTTP {loi.code}" + (" het luot ngay" if het else "")})
         return None
     except Exception as loi:
         _ghi_log({"nguon": "youtube_api", "viec": endpoint, "ok": False, "loi": str(loi)[:120]})

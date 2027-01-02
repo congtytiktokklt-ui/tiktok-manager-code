@@ -117,7 +117,8 @@ def gemini_hong(gio: int = 24) -> list[str]:
             for l in f:
                 try: r = json.loads(l)
                 except ValueError: continue
-                if str(r.get("luc", "")) >= moc and not str(r.get("viec", "")).startswith("test"):
+                # 02/01: dong "youtube_api" la tra so lieu YouTube, khong phai Gemini → truoc bao nham "Gemini hong: HTTP 403"
+                if str(r.get("luc", "")) >= moc and not str(r.get("viec", "")).startswith("test") and r.get("nguon") != "youtube_api":
                     dong.append(r)
         dong = dong[-30:]   # chi xet 30 lan goi gan nhat → sua xong la het bao ngay
         # 19/12: 5 lan gan nhat deu ok (bo qua lan hong trung gian khi lui model) → da het hong, khong treo bao vi cau dao cu

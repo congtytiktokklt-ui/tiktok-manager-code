@@ -17,13 +17,20 @@ BO = ("__pycache__",)
 BO_DUOI = (".mp4", ".webm", ".mkv", ".part", ".ytdl")   # 22/12: video tam AI xem, tai lai duoc
 BO_DUONG = (os.path.join(DA, "data", "kho_chung", "git"), os.path.join(DA, "data", "sao_luu_code"))   # 29/12: sao_luu_code = ban sao cua code (lich su da co o kho chung), nen lai moi dem ton 111 MB/ban.   # 22/12: ban sao GitHub, tai lai duoc (55 MB/ban)
 TAM = os.path.join(DA, "data", "tam")
-BO_DUOI_TAM = (".wav", ".s16")   # 31/12: am thanh tho khi dung video, chi bo trong data/tam (M1 phinh 722 MB → tren 2 GB, may kia chep qua 25 phut bi cat)
+# 02/01 nguoi dung duyet: trong data/tam (do tam dung video) bo am thanh tho va tep tren 20 MB, van giu chu va so lieu (M2 phinh 14,7 GB)
+BO_DUOI_TAM = (".wav", ".s16", ".f32", ".raw", ".pcm")
+TAM_TOI_DA = 20_000_000
+GIU_DUOI_TAM = (".txt", ".json", ".jsonl", ".csv", ".tsv", ".md", ".log", ".srt", ".vtt", ".ass", ".db", ".py")
 
 
 def bo_tep(p):
     """Tep nay co bo khoi ban sao luu khong."""
     t = p.lower()
-    return t.endswith(BO_DUOI) or (t.endswith(BO_DUOI_TAM) and t.startswith(TAM.lower() + os.sep))
+    if t.endswith(BO_DUOI): return True
+    if not t.startswith(TAM.lower() + os.sep): return False
+    if t.endswith(BO_DUOI_TAM): return True
+    try: return not t.endswith(GIU_DUOI_TAM) and os.path.getsize(p) > TAM_TOI_DA
+    except OSError: return False
 
 
 def main():

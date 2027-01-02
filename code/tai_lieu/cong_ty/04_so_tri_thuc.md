@@ -75,7 +75,7 @@
 - 🔶 **Bài trên 1 phút: key "không gian nhỏ" (tiny house, mini camper van, small bedroom makeover) mạnh nhất.** 4.421 bài ≥60 giây hai máy, 1,5–21 ngày, bỏ buff: chung 2,5% đạt ≥10k; nhà tí hon / xe cắm trại 19,8% (86 bài, 13 nick, nhưng chỉ 3 nick có bài nổ), giữa #681 7.521, #124 6.733; nick beta #110 phòng ngủ nhỏ 3D giữa 4.019 (25 bài). Dựng lều / bushcraft: ngắn 8%, dài chỉ 1/117. Đăng lại nên trùng nhiều: 19/24, 16/20, 20/25. Bản tự làm chưa thử, chưa có số tiền. (30/12)
 - 🔶 Nick beta chuyển HẲN sang bài ghép trên 1 phút thì view tụt: #490 4.528→287, #504 6.110→233, #594 2.899→279 (trung vị, trước/sau 26/12), trong khi 18 nick beta vẫn đăng bài ngắn chỉ còn 0,86 lần. Ngược lại #110 đăng bài dài liền mạch một clip: 3.859 (28 bài). → bài dài xen với bài ngắn, đừng thay hết. (29/12)
 - 🔶 TikTok không đưa lên For You video dùng lại mà không thêm gì mới; đổi caption nhiều khả năng không đủ. (07/12)
-- ✅ Video lấy từ tệp có sẵn hầu như không lỗi đăng (1/710), tải từ YouTube lỗi 608/1.473. (25/12)
+- ✅ Video lấy từ tệp có sẵn hầu như không lỗi đăng (1/710), tải từ YouTube lỗi 608/1.473. (25/12) Đo lại 29/12–02/01: tệp sẵn hỏng 3,0% (M1), 4,3% (M2); tải YouTube hỏng 19,6% và 8,3%.
 
 ## TikTok chấm video thế nào (nguồn ngoài, TikTok không công bố trọng số)
 Xem hết, xem lại, chia sẻ, lưu mạnh hơn like/comment. Video đưa cho nhóm nhỏ trước, giữ được người xem mới mở rộng → 3 giây đầu quyết định. Vi phạm lặp lại thì mất For You, có thể lan sang tài khoản liên quan (`tai_lieu/dieu_khoan_tiktok.md`).

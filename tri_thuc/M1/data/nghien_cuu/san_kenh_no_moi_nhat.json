@@ -1,107 +1,106 @@
 {
- "luc": "2027-01-01 18:35",
+ "luc": "2027-01-02 18:35",
  "that": true,
  "tu_khoa": [
   {
    "chu_de": "thien nhien - sinh ton",
-   "key": "survival skills used sharp shorts"
+   "key": "boy shows survival skills shorts"
   },
   {
    "chu_de": "quan su - chien tranh",
-   "key": "polish spap kosovo shorts"
+   "key": "marines sailors unleash m240b shorts"
   },
   {
    "chu_de": "meo vat - DIY",
-   "key": "yellow headlights try simple shorts"
+   "key": "stray cats last find shorts"
   },
   {
    "chu_de": "nha cua - xay dung",
-   "key": "diy tractor concrete bridge shorts"
+   "key": "morph paper tape folder shorts"
   },
   {
    "chu_de": "ve - nghe thuat",
-   "key": "tiny sewing tips shorts"
-  },
-  {
-   "chu_de": "me va be",
-   "key": "sweet sibling moments shorts"
+   "key": "tiny sewing tricks shorts"
   },
   {
    "chu_de": "thien nhien - sinh ton",
-   "key": "indoor fishing relaxing shorts"
+   "key": "relaxing home fishing shorts"
   },
   {
    "chu_de": "quan su - chien tranh",
-   "key": "hardcore soldiers world shorts"
+   "key": "marine corps reality"
   },
   {
    "chu_de": "meo vat - DIY",
-   "key": "plumbing repair tips shorts"
+   "key": "professional diy fixes shorts"
   },
   {
    "chu_de": "ve - nghe thuat",
-   "key": "miniature sewing tricks shorts"
+   "key": "ultrasonic metal welding shorts"
   },
   {
-   "chu_de": "me va be",
-   "key": "protective big brother shorts"
+   "chu_de": "meo vat - DIY",
+   "key": "angle stop replacement shorts"
   },
   {
-   "chu_de": "thien nhien - sinh ton",
-   "key": "forest bushcraft projects shorts"
+   "chu_de": "ve - nghe thuat",
+   "key": "wire harness assembly shorts"
   },
   {
    "chu_de": "quan su - chien tranh",
-   "key": "elite military units shorts"
+   "key": "military discipline shorts"
   },
   {
-   "chu_de": "meo vat - DIY",
-   "key": "professional tool hacks shorts"
-  },
-  {
-   "chu_de": "ve - nghe thuat",
-   "key": "industrial machine testing shorts"
-  },
-  {
-   "chu_de": "ve - nghe thuat",
-   "key": "precision metal welding shorts"
+   "chu_de": "quan su - chien tranh",
+   "key": "hardcore soldiers shorts"
   }
  ],
  "da_cham": 60,
- "dat": 3,
+ "dat": 4,
  "kenh_dat": [
   {
-   "cid": "UCn3V4G0g7djfPT_u7Sp47xg",
-   "handle": "@BallEngReview",
-   "ten": "Sreyvorng Survival ",
+   "cid": "UCZi4Z3E4pNwOZAj52tIL9Fg",
+   "handle": "@SanzioZodo",
+   "ten": " 𝚂𝚊𝚗𝚣𝚒𝚘𝚉𝚘𝚍𝚘",
    "sub": null,
-   "trung_vi": 178000,
-   "chu_de_lon": "sinh tồn/câu cá",
-   "ngach_nho": "bushcraft / sinh ton",
-   "key": "forest bushcraft projects shorts",
-   "link": "https://www.youtube.com/@BallEngReview/shorts"
-  },
-  {
-   "cid": "UCMliswJ7oukCeW35GSayhRA",
-   "handle": "@WSJNews",
-   "ten": "WSJ News",
-   "sub": null,
-   "trung_vi": 14000,
+   "trung_vi": 33000,
    "chu_de_lon": "?",
    "ngach_nho": "?",
-   "key": "hardcore soldiers world shorts",
-   "link": "https://www.youtube.com/@WSJNews/shorts"
+   "key": "hardcore soldiers shorts",
+   "link": "https://www.youtube.com/@SanzioZodo/shorts"
   },
   {
-   "cid": "UCCrVCpbfomdYB2KjFH9u9tA",
-   "handle": "@BHK_DIYAtHome",
-   "ten": "BHK_DIY At Home",
+   "cid": "UCrf6f8hn5oy4alB2WXJCIqA",
+   "handle": "@ScannerDanner",
+   "ten": "ScannerDanner",
    "sub": null,
-   "trung_vi": 5100,
+   "trung_vi": 12000,
+   "chu_de_lon": "?",
+   "ngach_nho": "?",
+   "key": "wire harness assembly shorts",
+   "link": "https://www.youtube.com/@ScannerDanner/shorts"
+  },
+  {
+   "cid": "UCeWtTcc3K-hpZow1SGLMy8Q",
+   "handle": "",
+   "ten": "Farjana's Art&Crafts ",
+   "sub": null,
+   "trung_vi": 10000,
    "chu_de_lon": "mẹo vặt/DIY",
-   "ngach_nho": "dung cu / gadget",
-   "key": "plumbing repair tips shorts",
-   "link": "https://www.youtube.com/@BHK_DIYAtHome/shorts"
+   "ngach_nho": "sua chua / tu lam",
+   "key": "tiny sewing tricks shorts",
+   "link": "https://www.youtube.com/channel/UCeWtTcc3K-hpZow1SGLMy8Q/shorts"
+  },
+  {
+   "cid": "UCqlYzSgsh5jdtWYfVIBoTDw",
+   "handle": "@FoxNewsChannelClips",
+   "ten": "Fox News Clips",
+   "sub": null,
+   "trung_vi": 5600,
+   "chu_de_lon": "?",
+   "ngach_nho": "?",
+   "key": "marines sailors unleash m240b shorts",
+   "link": "https://www.youtube.com/@FoxNewsChannelClips/shorts"
   }
  ]
 }

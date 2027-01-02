@@ -23,3 +23,6 @@ metadata:
 
 **02/01/2027 chê mẫu đầu (tiếng Anh "bong_ve_nha"):** phải làm TIẾNG VIỆT; truyện, chuyển động và âm thanh chưa bằng Rô Tới Chơi, còn nhiều sạn. Đã làm bản 2 "Mất một ngày" (`data/video_roblox/mat_mot_ngay`).
 **Why:** họ so thẳng với kênh lớn. **How to apply:** trước khi gửi phải đo so với Rô (`cong_cu/dong.py` độ động, `do_tieng.py` âm thanh), xem dải khung cả phim (`luoi.py`) rồi sửa sạn; quy trình: kich_ban.json → `giong_viet.py` doc/khop → `nap.py` → `xuat3.py … 10 thu` (bản thử 2 phút) → `xuat3.py` (bản thật, 20–25 phút) → `nhac.py` → `ghep2.py` → `kiem.py`.
+
+**02/01/2027 hỏi cách nhanh hơn để "1 ngày làm được nhiều video cho nhiều nick".** Đã trả lời: kho cảnh + động tác dùng lại, quay thẳng thời gian thực (chưa thử), mỗi nick một loạt truyện riêng, không đăng cùng một video lên nhiều nick.
+**How to apply:** tập 2 phải bấm giờ từng khâu (viết, dàn cảnh, chụp, ghép) để có số thật trước khi hứa số video mỗi ngày. Bản "Mất một ngày": chụp 20 phút máy cho 104 giây phim.
